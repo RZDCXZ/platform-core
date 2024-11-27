@@ -82,6 +82,9 @@
     "to-data-view": "^2.0.0"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/jest-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
     "@36node/openapi-ts-gen": "^0.2.9",
     "@nestjs/cli": "^9.0.0",
     "@nestjs/schematics": "^9.0.0",
@@ -95,7 +98,6 @@
     "@types/lodash": "^4.14.202",
     "@types/node": "18.16.12",
     "@types/supertest": "^2.0.11",
-    "@repo/eslint-config": "workspace:*",
     "jest": "29.5.0",
     "libsodium-wrappers": "^0.7.13",
     "supertest": "^6.1.3",
