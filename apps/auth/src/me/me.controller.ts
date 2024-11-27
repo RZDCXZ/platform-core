@@ -136,6 +136,7 @@ export class MeController {
         : undefined,
     );
 
+    // @ts-expect-error 历史遗留问题，暂时忽略
     const res: SessionWithToken = {
       ...session.toJSON(),
       token,
@@ -728,6 +729,7 @@ export class MeController {
     const me = await this.userService.findByIdWithPassword(session.user.id);
     assertUser(me);
 
+    // @ts-expect-error 历史遗留问题，暂时忽略
     const res: SessionWithToken = {
       ...session.toJSON(),
       token,

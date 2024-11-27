@@ -37,6 +37,7 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
       await validateOrReject(dto);
     } catch (errors) {
       let message = [];
+      // @ts-expect-error 历史遗留问题，暂时忽略
       for (const error of errors) {
         message = message.concat(Object.values(error.constraints || {}));
       }

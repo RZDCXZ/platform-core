@@ -6,11 +6,11 @@
   "author": "",
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "turbo dev",
-    "build": "turbo build",
-    "test": "turbo test",
-    "test:e2e": "turbo test:e2e",
-    "lint": "turbo lint",
+    "dev": "turbo dev --ui tui",
+    "build": "turbo build  --ui tui",
+    "test": "turbo test  --ui tui",
+    "test:e2e": "turbo test:e2e  --ui tui",
+    "lint": "turbo lint  --ui tui",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky"
   },
