@@ -8,8 +8,8 @@
   "scripts": {
     "dev": "turbo dev --ui tui",
     "build": "turbo build  --ui tui",
-    "test": "turbo test  --ui tui",
-    "test:e2e": "turbo test:e2e  --ui tui",
+    "test": "turbo test  --ui tui --concurrency=1",
+    "test:e2e": "turbo test:e2e  --ui tui --concurrency=1",
     "lint": "turbo lint  --ui tui",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky"
