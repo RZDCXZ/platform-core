@@ -7,10 +7,10 @@ import {
   Param,
   Delete,
 } from '@nestjs/common';
-import { LinksService } from './links.service';
-
 import { CreateLinkDto } from '@repo/shared-module/links/dto/create-link.dto';
 import { UpdateLinkDto } from '@repo/shared-module/links/dto/update-link.dto';
+
+import { LinksService } from './links.service';
 
 @Controller('links')
 export class LinksController {

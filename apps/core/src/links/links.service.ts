@@ -1,9 +1,7 @@
 import { Injectable } from '@nestjs/common';
-
-import { Link } from '@repo/shared-module/links/entities/link.entity';
-
 import { CreateLinkDto } from '@repo/shared-module/links/dto/create-link.dto';
 import { UpdateLinkDto } from '@repo/shared-module/links/dto/update-link.dto';
+import { Link } from '@repo/shared-module/links/entities/link.entity';
 
 @Injectable()
 export class LinksService {

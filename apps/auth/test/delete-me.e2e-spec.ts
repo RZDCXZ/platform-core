@@ -1,0 +1,84 @@
+import { INestApplication } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import { startsWith } from 'lodash';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import request from 'supertest';
+
+import { AppModule } from 'src/app.module';
+import { SessionService } from 'src/session';
+import { UserService } from 'src/user';
+
+describe('Delete me (e2e)', () => {
+  let app: INestApplication;
+  let userService: UserService;
+  let mongod: MongoMemoryServer;
+  let sessionService: SessionService;
+
+  beforeEach(async () => {
+    mongod = await MongoMemoryServer.create();
+    const uri = mongod.getUri();
+
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [MongooseModule.forRoot(uri), AppModule],
+    }).compile();
+
+    app = moduleFixture.createNestApplication();
+    await app.init();
+
+    userService = moduleFixture.get<UserService>(UserService);
+    sessionService = moduleFixture.get<SessionService>(SessionService);
+  });
+
+  afterEach(async () => {
+    await app.close();
+    await mongod.stop();
+  });
+
+  it(`clear user`, async () => {
+    const user = await userService.upsert({
+      username: 'test-user',
+      ns: 'test-ns',
+      email: 'test@test.com',
+      phone: '1234567890',
+      roles: ['user', 'role2'],
+    });
+    user.password = 'test123';
+    await user.save();
+
+    const loginResp = await request(app.getHttpServer())
+      .post('/me/@login')
+      .send({
+        scope: 'test-ns',
+        login: user.username,
+        password: 'test123',
+      })
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
+
+    const token = loginResp.body.token;
+
+    let sessions = await sessionService.listByUser(user.id);
+    expect(sessions.length).toBe(1);
+
+    await request(app.getHttpServer())
+      .delete('/me')
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(204);
+
+    const userCleared = await userService.get(user.id);
+
+    expect(userCleared.email).toBeUndefined();
+    expect(userCleared.phone).toBeUndefined();
+    expect(userCleared.dialingPrefix).toBeUndefined();
+    expect(userCleared.roles.length).toBe(0);
+    expect(startsWith(userCleared.username, 'deleted_')).toBe(true);
+    expect(userCleared.nickname).toBe('deleted_test@test.com');
+
+    sessions = await sessionService.listByUser(user.id);
+    expect(sessions.length).toBe(0);
+  });
+});

@@ -1,0 +1,89 @@
+<div style="
+    padding: 40px; 
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    font-family: 'Noto Sans S Chinese', sans-serif;
+    background-color: white;
+    box-sizing: border-box;
+">
+    <div style="
+        width: 100%; 
+        text-align: center;
+        padding-bottom: 40px;
+        border-bottom: 2px solid #F5F6F8;
+    ">
+        <div style="
+            width: 137px;
+            height: 30px;
+            margin: auto;
+            background: url('https://static.haivivi.cn/public/assets/images/haivivi_text.png') no-repeat center;
+            background-size: contain;
+        ">
+        </div>
+    </div>
+
+    <div style="
+        font-size: 16px;
+        line-height: 32px;
+        padding-top: 40px;
+        text-align: center;
+    ">
+        亲爱的用户
+        <span style="color: #2CADE4; padding-left: 8px;">{{email}}</span>
+    </div>
+
+    <div style="
+        font-size: 16px;
+        line-height: 32px;
+        padding-top: 12px;
+        text-align: center;
+    ">
+        您的验证码为:
+    </div>
+
+    <div style="
+        font-size: 40px;
+        line-height: 32px;
+        padding-top: 12px;
+        font-weight: 700;
+        padding: 32px;
+        color: #2CADE4;
+        text-align: center;
+    ">
+        {{code}}
+    </div>
+
+    <div style="
+        font-size: 16px;
+        line-height: 32px;
+        width: 100%;
+        text-align: center;
+        padding-bottom: 40px;
+        border-bottom: 2px solid #F5F6F8;
+		color: #000000
+    ">
+        请保管好验证码并尽快验证。
+    </div>
+
+    <div style="
+        color: #969598;
+        font-size: 14px;
+        line-height: 28px;
+        padding-top: 24px;
+        text-align: center;
+    ">
+        Haivivi 跃然创新官方
+    </div>
+
+    <div style="
+        color: #969598;
+        font-size: 12px;
+        line-height: 19.2px;
+        padding-top: 12px;
+        text-align: center;
+    ">
+        <p>致力于通过新科技打造独特而又美好的玩具产品，向每一个鲜艳的生命（vivid）招手问好（hai!），</p>
+        <p>陪伴他们在成长之旅中探索未知的乐趣，发挥想象，最终抵达心灵深处的情感共鸣。</p>
+    </div>
+</div>
