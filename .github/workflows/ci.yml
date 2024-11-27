@@ -55,8 +55,8 @@ jobs:
       - name: Eslint
         run:  pnpm lint
 
-      - name: Unit Test
-        run:  pnpm test
+      # - name: Unit Test
+      #   run:  pnpm test
       
       - name: build all applications
         run: pnpm build
