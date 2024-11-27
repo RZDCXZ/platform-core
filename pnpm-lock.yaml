@@ -558,6 +558,226 @@ importers:
         specifier: 5.5.4
         version: 5.5.4
 
+  apps/pms:
+    dependencies:
+      '@faker-js/faker':
+        specifier: ^8.3.1
+        version: 8.4.1
+      '@haivivi/aiot-sdk-ts':
+        specifier: ^1.10.0
+        version: 1.10.0(debug@4.3.7)
+      '@haivivi/auth-sdk-ts':
+        specifier: ^1.16.0
+        version: 1.16.1(debug@4.3.7)
+      '@haivivi/pal-sdk-ts':
+        specifier: ^1.18.0
+        version: 1.18.2(debug@4.3.7)
+      '@nestjs/bull':
+        specifier: ^10.0.1
+        version: 10.2.2(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))(bull@4.16.4)
+      '@nestjs/cache-manager':
+        specifier: ^2.1.1
+        version: 2.3.0(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))(cache-manager@5.7.6)(rxjs@7.8.1)
+      '@nestjs/common':
+        specifier: ^9.0.0
+        version: 9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1)
+      '@nestjs/core':
+        specifier: ^9.0.0
+        version: 9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1)
+      '@nestjs/event-emitter':
+        specifier: ^2.0.3
+        version: 2.1.1(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))
+      '@nestjs/jwt':
+        specifier: ^10.2.0
+        version: 10.2.0(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))
+      '@nestjs/microservices':
+        specifier: ^10.2.10
+        version: 10.4.9(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3)(cache-manager@5.7.6)(ioredis@5.4.1)(mqtt@5.10.3)(reflect-metadata@0.1.14)(rxjs@7.8.1)
+      '@nestjs/mongoose':
+        specifier: ^10.0.2
+        version: 10.1.0(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))(mongoose@8.8.3(socks@2.8.3))(rxjs@7.8.1)
+      '@nestjs/passport':
+        specifier: ^10.0.3
+        version: 10.0.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(passport@0.7.0)
+      '@nestjs/platform-express':
+        specifier: ^9.0.0
+        version: 9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3)
+      '@nestjs/schedule':
+        specifier: ^4.0.2
+        version: 4.1.1(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))
+      '@nestjs/swagger':
+        specifier: ^7.1.17
+        version: 7.4.2(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@repo/jest-config':
+        specifier: workspace:*
+        version: link:../../packages/jest-config
+      axios:
+        specifier: 1.6.7
+        version: 1.6.7(debug@4.3.7)
+      body-parser:
+        specifier: ^1.20.2
+        version: 1.20.2
+      bull:
+        specifier: ^4.12.0
+        version: 4.16.4
+      cache-manager:
+        specifier: ^5.3.2
+        version: 5.7.6
+      cache-manager-memcached-store:
+        specifier: ^5.0.0
+        version: 5.0.0
+      class-transformer:
+        specifier: ^0.5.1
+        version: 0.5.1
+      class-validator:
+        specifier: ^0.14.0
+        version: 0.14.1
+      compression:
+        specifier: ^1.7.4
+        version: 1.7.5
+      crypto-js:
+        specifier: ^4.2.0
+        version: 4.2.0
+      dayjs:
+        specifier: ^1.11.10
+        version: 1.11.13
+      debug:
+        specifier: ^4.3.4
+        version: 4.3.7
+      dotenv:
+        specifier: ^16.3.1
+        version: 16.4.5
+      express-basic-auth:
+        specifier: ^1.2.1
+        version: 1.2.1
+      js-yaml:
+        specifier: ^4.1.0
+        version: 4.1.0
+      jsonwebtoken:
+        specifier: ^9.0.2
+        version: 9.0.2
+      lodash:
+        specifier: ^4.17.21
+        version: 4.17.21
+      memcache-pp:
+        specifier: ^0.3.3
+        version: 0.3.3
+      mongodb:
+        specifier: 6.2.0
+        version: 6.2.0(socks@2.8.3)
+      mongodb-memory-server:
+        specifier: ^9.1.5
+        version: 9.5.0
+      mongoose:
+        specifier: ^8.0.3
+        version: 8.8.3(socks@2.8.3)
+      mongoose-autopopulate:
+        specifier: ^1.1.0
+        version: 1.1.0(mongoose@8.8.3(socks@2.8.3))
+      mongoose-hidden:
+        specifier: ^1.9.1
+        version: 1.9.1
+      mqtt:
+        specifier: ^5.3.3
+        version: 5.10.3
+      nanoid:
+        specifier: ^3.3.7
+        version: 3.3.8
+      passport:
+        specifier: ^0.7.0
+        version: 0.7.0
+      passport-jwt:
+        specifier: ^4.0.1
+        version: 4.0.1
+      path-to-regexp:
+        specifier: 0.1.7
+        version: 0.1.7
+      redis:
+        specifier: ^4.6.12
+        version: 4.7.0
+      reflect-metadata:
+        specifier: ^0.1.13
+        version: 0.1.14
+      rxjs:
+        specifier: ^7.2.0
+        version: 7.8.1
+      source-map-support:
+        specifier: ^0.5.20
+        version: 0.5.21
+      xlsx:
+        specifier: ^0.18.5
+        version: 0.18.5
+    devDependencies:
+      '@36node/openapi-ts-gen':
+        specifier: ^0.2.9
+        version: 0.2.12
+      '@nestjs/cli':
+        specifier: ^9.0.0
+        version: 9.5.0
+      '@nestjs/schematics':
+        specifier: ^9.0.0
+        version: 9.2.0(chokidar@3.6.0)(typescript@5.1.6)
+      '@nestjs/testing':
+        specifier: ^9.0.0
+        version: 9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3)(cache-manager@5.7.6)(ioredis@5.4.1)(mqtt@5.10.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/platform-express@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3))
+      '@octokit/core':
+        specifier: ^5.1.0
+        version: 5.2.0
+      '@types/body-parser':
+        specifier: ^1.19.5
+        version: 1.19.5
+      '@types/cache-manager-memcached-store':
+        specifier: ^3.0.3
+        version: 3.0.3
+      '@types/crypto-js':
+        specifier: ^4.2.2
+        version: 4.2.2
+      '@types/express':
+        specifier: ^4.17.13
+        version: 4.17.21
+      '@types/jest':
+        specifier: 29.5.1
+        version: 29.5.1
+      '@types/lodash':
+        specifier: ^4.14.202
+        version: 4.17.13
+      '@types/node':
+        specifier: 18.16.12
+        version: 18.16.12
+      '@types/supertest':
+        specifier: ^2.0.11
+        version: 2.0.16
+      commander:
+        specifier: ^11.1.0
+        version: 11.1.0
+      jest:
+        specifier: 29.5.0
+        version: 29.5.0(@types/node@18.16.12)(ts-node@10.9.2(@types/node@18.16.12)(typescript@5.1.6))
+      libsodium-wrappers:
+        specifier: ^0.7.13
+        version: 0.7.15
+      supertest:
+        specifier: ^6.1.3
+        version: 6.3.4
+      ts-jest:
+        specifier: 29.1.0
+        version: 29.1.0(@babel/core@7.24.5)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.24.5))(jest@29.5.0(@types/node@18.16.12)(ts-node@10.9.2(@types/node@18.16.12)(typescript@5.1.6)))(typescript@5.1.6)
+      ts-loader:
+        specifier: ^9.2.3
+        version: 9.5.1(typescript@5.1.6)(webpack@5.91.0)
+      ts-node:
+        specifier: ^10.0.0
+        version: 10.9.2(@types/node@18.16.12)(typescript@5.1.6)
+      tsconfig-paths:
+        specifier: 4.2.0
+        version: 4.2.0
+      typescript:
+        specifier: ~5.1.0
+        version: 5.1.6
+
   packages/eslint-config:
     devDependencies:
       '@typescript-eslint/eslint-plugin':
@@ -979,8 +1199,17 @@ packages:
     resolution: {integrity: sha512-XQ3cU+Q8Uqmrbf2e0cIC/QN43sTBSC8KF12u29Mb47tWrt2hAgBXSgpZMj4Ao8Uk0iJcU99QsOCaIL8934obCg==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0, npm: '>=6.14.13'}
 
+  '@haivivi/aiot-sdk-ts@1.10.0':
+    resolution: {integrity: sha512-qbYY80TdUJaBUywbY2iR1fJabw1U3skt7r1vAfWP1aAtlTEG8AfiKBB3v77PweDOhPblSW94JsF0UZzOLQli0g==, tarball: https://npm.pkg.github.com/download/@haivivi/aiot-sdk-ts/1.10.0/9e8c7d9617927c03ba4f1ad4f750a3901c87b542}
+
   '@haivivi/auth-sdk-ts@1.15.0':
     resolution: {integrity: sha512-isJ9ZZtF7gwhj3CSEO5WFh8gT6BQBWB2t2cj1UFgk++0bI7HQ8mZ9JlyDMc0HrEWkT0aNx9BxfJj7fdC6lzu4Q==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.15.0/5ef94fa313a8181b480a4c353d4d563ba1d08bd0}
+
+  '@haivivi/auth-sdk-ts@1.16.1':
+    resolution: {integrity: sha512-u2R6dWx1svcya25YgjekTOZ+kuJgFbKXAKQtYOraa0NPZ//+45KqNMjJU0xg+jd+CE/S3+N/eM40dvdJM2kuSw==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.16.1/fc6ba9919191b0ae9853b0cf38fbed6cc6520d98}
+
+  '@haivivi/pal-sdk-ts@1.18.2':
+    resolution: {integrity: sha512-W3ij/s5e5ip27GcLPN8oBbzIfqNpRF19RjWMClupkNdn3JmjqDfE4UOEHUNWTCxf5yZK9B+qR+M3t8c2vARWFQ==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.18.2/bfb299a2ff555976a2ebc23094a0e2d45c6a6506}
 
   '@humanwhocodes/config-array@0.11.14':
     resolution: {integrity: sha512-3T8LkOmg45BV5FICb15QQMsyUSWrQ8AygVfC7ZG32zOalnqrilm018ZVCw0eapXux8FtA33q8PSRSstjee3jSg==}
@@ -1957,6 +2186,10 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
+  adler-32@1.3.1:
+    resolution: {integrity: sha512-ynZ4w/nUUv5rrsR8UUGoe1VC9hZj6V5hU9Qw1HlMDJGEJw5S7TfTErWTjMys6M7vr0YWcPqs3qAr4ss0nDfP+A==}
+    engines: {node: '>=0.8'}
+
   agent-base@7.1.1:
     resolution: {integrity: sha512-H0TSyFNDMomMNJQBn8wFV5YC/2eJ+VXECwOadZJT554xP6cODZHPX3H9QMQECxvrgiSOP1pHjy1sMWQVYJOUOA==}
     engines: {node: '>= 14'}
@@ -2301,6 +2534,10 @@ packages:
     resolution: {integrity: sha512-G0Unz6R11Pdg/9N0qr5muv5ZOF2+oe3WH7i6eiClSd5kozdY5a2nKFfGOTajhoM1vioaAfbnj2RnRQFUDyb9Mw==}
     engines: {node: '>=0.3.0'}
 
+  cfb@1.2.2:
+    resolution: {integrity: sha512-KfdUZsSOw19/ObEWasvBP/Ac4reZvAGauZhs6S/gqNhXhI7cKwvlH7ulj+dOEYnca4bm4SGo8C1bTAQvnTjgQA==}
+    engines: {node: '>=0.8'}
+
   chalk@2.4.2:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
     engines: {node: '>=4'}
@@ -2390,6 +2627,10 @@ packages:
 
   code-block-writer@10.1.1:
     resolution: {integrity: sha512-67ueh2IRGst/51p0n6FvPrnRjAGHY5F8xdjkgrYE7DDzpJe6qA07RYQ9VcoUeo5ATOjSOiWpSL3SWBRRbempMw==}
+
+  codepage@1.15.0:
+    resolution: {integrity: sha512-3g6NUTPd/YtuuGrhMnOMRjFc+LJw/bnMp3+0r/Wcz3IXUuCosKRJvMphm5+Q+bvTVGcJJuRvVLuYba+WojaFaA==}
+    engines: {node: '>=0.8'}
 
   collect-v8-coverage@1.0.2:
     resolution: {integrity: sha512-lHl4d5/ONEbLlJvaJNtsF/Lz+WvB07u2ycqTYbdrq7UypDXailES4valYb2eWiJFxZlVmpGekfqoxQhzyFdT4Q==}
@@ -2548,6 +2789,11 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  crc-32@1.2.2:
+    resolution: {integrity: sha512-ROmzCKrTnOwybPcJApAA6WBWij23HVfGVNKqqrZpuyZOHqK2CwHSvpGuyt/UNNvaIjEd8X5IFGp4Mh+Ie1IHJQ==}
+    engines: {node: '>=0.8'}
+    hasBin: true
 
   crc@4.3.2:
     resolution: {integrity: sha512-uGDHf4KLLh2zsHa8D8hIQ1H/HtFQhyHrc0uhHBcoKGol/Xnb+MPYfUMw7cvON6ze/GUESTudKayDcJC5HnJv1A==}
@@ -3266,6 +3512,10 @@ packages:
   forwarded@0.2.0:
     resolution: {integrity: sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==}
     engines: {node: '>= 0.6'}
+
+  frac@1.1.2:
+    resolution: {integrity: sha512-w/XBfkibaTl3YDqASwfDUqkna4Z2p9cFSr1aHDt0WoMTECnRfBOv2WArlZILlqgWlmdIlALXGpM2AOhEk5W3IA==}
+    engines: {node: '>=0.8'}
 
   fresh@0.5.2:
     resolution: {integrity: sha512-zJ2mQYM18rEFOudeV4GShTGIQ7RbzA7ozbU9I/XBpm7kqgMywgmylMwXHxZJmkVoYkna9d2pVXVXPdYTP9ej8Q==}
@@ -5248,6 +5498,10 @@ packages:
   sprintf-js@1.1.3:
     resolution: {integrity: sha512-Oo+0REFV59/rz3gfJNKQiBlwfHaSESl1pcGyABQsnnIfWOFt6JNj5gCog2U6MLZ//IGYD+nA8nI+mTShREReaA==}
 
+  ssf@0.11.2:
+    resolution: {integrity: sha512-+idbmIXoYET47hH+d7dfm2epdOMUDjqcB4648sTZ+t2JwoyBFL/insLfB/racrDmsKB3diwsDA696pZMieAC5g==}
+    engines: {node: '>=0.8'}
+
   stack-utils@2.0.6:
     resolution: {integrity: sha512-XlkWvfIm6RmsWtNJx+uqtKLS8eqFbxUg0ZzLXqY0caEy9l7hruX8IpiDnjsLavoBgqCCR71TqWO8MaXYheJ3RQ==}
     engines: {node: '>=10'}
@@ -5875,6 +6129,14 @@ packages:
     resolution: {integrity: sha512-OxmV4wzDKB1x7AZaZgXMVsdJ1qER1ed83ZrTYd5Bwq2HfJVg3DJS8nqlAG4sMoJ7mu8cuRmLEYyU13BKwctRAg==}
     engines: {node: '>=10'}
 
+  wmf@1.0.2:
+    resolution: {integrity: sha512-/p9K7bEh0Dj6WbXg4JG0xvLQmIadrner1bi45VMJTfnbVHsc7yIajZyoSoK60/dtVBs12Fm6WkUI5/3WAVsNMw==}
+    engines: {node: '>=0.8'}
+
+  word@0.3.0:
+    resolution: {integrity: sha512-OELeY0Q61OXpdUfTp+oweA/vtLVg5VDOXh+3he3PNzLGG/y0oylSOC1xRVj0+l4vQ3tj/bB1HVHv1ocXkQceFA==}
+    engines: {node: '>=0.8'}
+
   worker-timers-broker@6.1.8:
     resolution: {integrity: sha512-FUCJu9jlK3A8WqLTKXM9E6kAmI/dR1vAJ8dHYLMisLNB/n3GuaFIjJ7pn16ZcD1zCOf7P6H62lWIEBi+yz/zQQ==}
 
@@ -5914,6 +6176,11 @@ packages:
         optional: true
       utf-8-validate:
         optional: true
+
+  xlsx@0.18.5:
+    resolution: {integrity: sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==}
+    engines: {node: '>=0.8'}
+    hasBin: true
 
   xml2js@0.4.23:
     resolution: {integrity: sha512-ySPiMjM0+pLDftHgXY4By0uswI3SPKLDw/i3UXbnO8M/p28zqexCUoPmQFrYD+/1BzhGJSs2i1ERWKJAtiLrug==}
@@ -6467,7 +6734,25 @@ snapshots:
 
   '@faker-js/faker@8.4.1': {}
 
+  '@haivivi/aiot-sdk-ts@1.10.0(debug@4.3.7)':
+    dependencies:
+      axios: 1.6.7(debug@4.3.7)
+    transitivePeerDependencies:
+      - debug
+
   '@haivivi/auth-sdk-ts@1.15.0(debug@4.3.7)':
+    dependencies:
+      axios: 1.6.7(debug@4.3.7)
+    transitivePeerDependencies:
+      - debug
+
+  '@haivivi/auth-sdk-ts@1.16.1(debug@4.3.7)':
+    dependencies:
+      axios: 1.6.7(debug@4.3.7)
+    transitivePeerDependencies:
+      - debug
+
+  '@haivivi/pal-sdk-ts@1.18.2(debug@4.3.7)':
     dependencies:
       axios: 1.6.7(debug@4.3.7)
     transitivePeerDependencies:
@@ -7832,6 +8117,8 @@ snapshots:
 
   acorn@8.10.0: {}
 
+  adler-32@1.3.1: {}
+
   agent-base@7.1.1:
     dependencies:
       debug: 4.3.7
@@ -8275,6 +8562,11 @@ snapshots:
 
   carrier@0.3.0: {}
 
+  cfb@1.2.2:
+    dependencies:
+      adler-32: 1.3.1
+      crc-32: 1.2.2
+
   chalk@2.4.2:
     dependencies:
       ansi-styles: 3.2.1
@@ -8378,6 +8670,8 @@ snapshots:
   co@4.6.0: {}
 
   code-block-writer@10.1.1: {}
+
+  codepage@1.15.0: {}
 
   collect-v8-coverage@1.0.2: {}
 
@@ -8538,6 +8832,8 @@ snapshots:
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 5.5.4
+
+  crc-32@1.2.2: {}
 
   crc@4.3.2(buffer@6.0.3):
     optionalDependencies:
@@ -9567,6 +9863,8 @@ snapshots:
       qs: 6.12.1
 
   forwarded@0.2.0: {}
+
+  frac@1.1.2: {}
 
   fresh@0.5.2: {}
 
@@ -11940,6 +12238,10 @@ snapshots:
 
   sprintf-js@1.1.3: {}
 
+  ssf@0.11.2:
+    dependencies:
+      frac: 1.1.2
+
   stack-utils@2.0.6:
     dependencies:
       escape-string-regexp: 2.0.0
@@ -12738,6 +13040,10 @@ snapshots:
     dependencies:
       execa: 4.1.0
 
+  wmf@1.0.2: {}
+
+  word@0.3.0: {}
+
   worker-timers-broker@6.1.8:
     dependencies:
       '@babel/runtime': 7.26.0
@@ -12783,6 +13089,16 @@ snapshots:
       signal-exit: 3.0.7
 
   ws@8.18.0: {}
+
+  xlsx@0.18.5:
+    dependencies:
+      adler-32: 1.3.1
+      cfb: 1.2.2
+      codepage: 1.15.0
+      crc-32: 1.2.2
+      ssf: 0.11.2
+      wmf: 1.0.2
+      word: 0.3.0
 
   xml2js@0.4.23:
     dependencies:
