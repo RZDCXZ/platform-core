@@ -1,0 +1,218 @@
+import { getModelToken } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import dayjs from 'dayjs';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import { connect, Connection, Model, Query, Types } from 'mongoose';
+
+import { Counter, CounterSchema, CounterService } from 'src/counter';
+
+import { CreateProjectDto } from './dto/create-project.dto';
+import { Project, ProjectSchema } from './entities/project.entity';
+import { ProjectService } from './project.service';
+
+const mockProject: CreateProjectDto = {
+  name: 'mock',
+  key: 'mock',
+  desc: '123456',
+};
+
+describe('ProjectService', () => {
+  let mongod: MongoMemoryServer;
+  let mongoConnection: Connection;
+  let service: ProjectService;
+  let projectModel: Model<Project>;
+  let counterModel: Model<Counter>;
+
+  beforeAll(async () => {
+    mongod = await MongoMemoryServer.create();
+    const uri = mongod.getUri();
+    mongoConnection = (await connect(uri)).connection;
+    projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
+    counterModel = mongoConnection.model<Counter>(Counter.name, CounterSchema);
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        ProjectService,
+        {
+          provide: getModelToken(Project.name),
+          useValue: projectModel,
+        },
+        CounterService,
+        {
+          provide: getModelToken(Counter.name),
+          useValue: counterModel,
+        },
+      ],
+    }).compile();
+
+    service = module.get<ProjectService>(ProjectService);
+    await projectModel.syncIndexes();
+  });
+
+  afterAll(async () => {
+    await mongoConnection.close();
+    await mongod.stop();
+  });
+
+  afterEach(async () => {
+    const collections = mongoConnection.collections;
+    for (const key in collections) {
+      const collection = collections[key];
+      await collection.deleteMany({});
+    }
+  });
+
+  describe('createProject', () => {
+    it('should create a project', async () => {
+      const owner = new Types.ObjectId().toString();
+      const project = await service.create(owner, mockProject);
+
+      expect(project).toBeDefined();
+      expect(project).toMatchObject({ ...mockProject, owner });
+
+      await service.create(owner, { key: 'test-counter1' });
+      const counterProject = await service.create(owner, {
+        key: 'test-counter2',
+      });
+      expect(counterProject).toBeDefined();
+      expect(counterProject.name).toBe('项目2');
+    });
+  });
+
+  describe('countProject', () => {
+    it('should count projects', async () => {
+      const owner = new Types.ObjectId().toString();
+      await service.create(owner, mockProject);
+
+      const count = await service.count({});
+      expect(count).toBe(1);
+    });
+  });
+
+  describe('listProjects', () => {
+    it('should list projects', async () => {
+      const owner1 = new Types.ObjectId().toString();
+      const owner2 = new Types.ObjectId().toString();
+      await service.create(owner1, mockProject);
+      await service.create(owner2, {
+        ...mockProject,
+        key: 'mock2',
+        collaborators: [owner1],
+      });
+
+      let projects = await service.list({});
+      expect(projects).toHaveLength(2);
+
+      // list with updateAt filter
+      projects = await service.list({
+        updateAt_gte: dayjs().subtract(2, 'hour').toDate(),
+        updateAt_lte: dayjs().subtract(1, 'hour').toDate(),
+      });
+      expect(projects).toHaveLength(0);
+
+      projects = await service.list({
+        updateAt_gte: dayjs().subtract(1, 'hour').toDate(),
+        updateAt_lte: dayjs().add(1, 'hour').toDate(),
+      });
+      expect(projects).toHaveLength(2);
+    });
+  });
+
+  describe('getProject', () => {
+    it('should get a project', async () => {
+      const owner = new Types.ObjectId().toString();
+      const project = await service.create(owner, mockProject);
+      const found = await service.get(project.id);
+
+      expect(found).toBeDefined();
+      expect(found).toMatchObject({ ...mockProject, owner });
+    });
+  });
+
+  describe('getProjectByKeyOrId', () => {
+    it('should get a project', async () => {
+      const owner = new Types.ObjectId().toString();
+      const project = await service.create(owner, mockProject);
+      const foundById = await service.getByKeyOrId(project.id);
+
+      expect(foundById).toBeDefined();
+      expect(foundById).toMatchObject({ ...mockProject, owner });
+
+      const foundByKey = await service.getByKeyOrId(project.key);
+
+      expect(foundByKey).toBeDefined();
+      expect(foundByKey).toMatchObject({ ...mockProject, owner });
+    });
+  });
+
+  describe('updateProject', () => {
+    it('should update a project', async () => {
+      const owner = new Types.ObjectId().toString();
+      const project = await service.create(owner, mockProject);
+      const updateDoc = { name: 'updated name' };
+      const updated = await service.update(project.id, updateDoc);
+      expect(updated).toBeDefined();
+      expect(updated).toMatchObject(updateDoc);
+    });
+  });
+
+  describe('upsertProject', () => {
+    it.only('should upsert a project', async () => {
+      const owner = new Types.ObjectId().toString();
+      const key = 'test-upsert';
+      const project = await service.upsert(owner, { key, desc: '11' });
+
+      expect(project).toBeDefined();
+      expect(project).toMatchObject({ key, desc: '11' });
+
+      const project1 = await service.upsert(owner, { key, desc: '22' });
+      expect(project1.id).toBe(project.id);
+      expect(project1.desc).toBe('22');
+    });
+  });
+
+  describe('deleteProject', () => {
+    it('should delete a project', async () => {
+      const owner = new Types.ObjectId().toString();
+      const project = await service.create(owner, mockProject);
+      await service.delete(project.id);
+      const found = await service.get(project.id);
+      expect(found).toEqual(null);
+    });
+  });
+
+  describe('generateShortId', () => {
+    it('should generate a unique shortId', async () => {
+      jest
+        .spyOn(projectModel, 'findOne')
+        .mockReturnThis()
+        .mockReturnValue({
+          exec: jest.fn().mockResolvedValueOnce({}),
+        } as unknown as Query<Project, any>);
+
+      const length = 6;
+
+      const shortId = await service.generateShortId.call(
+        { projectModel },
+        length,
+      );
+
+      expect(shortId).toHaveLength(length);
+    });
+
+    it('should throw an error if unable to generate a unique shortId', async () => {
+      jest
+        .spyOn(projectModel, 'findOne')
+        .mockReturnThis()
+        .mockReturnValue({
+          exec: jest.fn().mockResolvedValue({ key: '1' }),
+        } as unknown as Query<Project, any>);
+
+      const length = 6;
+
+      await expect(
+        service.generateShortId.call({ projectModel }, length),
+      ).rejects.toThrowError();
+    });
+  });
+});

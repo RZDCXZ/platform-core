@@ -1,0 +1,74 @@
+import { BullModule } from '@nestjs/bull';
+import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
+import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { EventEmitterModule } from '@nestjs/event-emitter';
+import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import memcachedStore from 'cache-manager-memcached-store';
+import MemCache from 'memcache-pp';
+
+import { AccessControlModule } from 'src/access-control';
+import { AccessControlGuard } from 'src/access-control/access-control.guard';
+import { AgentModule } from 'src/agent';
+import { AuthModule, JwtAuthGuard } from 'src/auth';
+import { AuthClientModule } from 'src/auth-client';
+import { RouteLoggerMiddleware } from 'src/common/route-logger.middleware';
+import { settings } from 'src/config';
+import { CounterModule } from 'src/counter';
+import { GearModule } from 'src/gear';
+import { HelloController } from 'src/hello.controller';
+import { ProjectModule } from 'src/project';
+import { RedisModule } from 'src/redis';
+
+@Module({
+  imports: [
+    MongooseModule.forRoot(settings.mongo.url),
+    BullModule.forRoot({
+      redis: settings.redis,
+    }),
+    CacheModule.register({
+      isGlobal: true,
+      store: memcachedStore,
+      driver: MemCache,
+      // Store-specific configuration:
+      options: {
+        hosts: [settings.memcached.url],
+      },
+    }),
+    AccessControlModule,
+    AuthModule,
+    EventEmitterModule.forRoot(),
+    RedisModule,
+    ScheduleModule.forRoot(),
+    AuthClientModule,
+    AgentModule,
+    GearModule,
+    ProjectModule,
+    CounterModule,
+  ],
+  controllers: [HelloController],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AccessControlGuard,
+    },
+  ],
+})
+export class AppModule implements NestModule {
+  constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
+
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
+  }
+
+  async onModuleDestroy() {
+    this.cacheManager.store.getClient((_, { client }) => {
+      client.disconnect();
+    });
+  }
+}

@@ -1,0 +1,599 @@
+import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
+import {
+  Body,
+  Controller,
+  Delete,
+  ForbiddenException,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Inject,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  PreconditionFailedException,
+  Put,
+  Query,
+  Req,
+  Res,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiParam,
+  ApiTags,
+} from '@nestjs/swagger';
+import dayjs from 'dayjs';
+import { Request, Response } from 'express';
+import { get } from 'lodash';
+
+import {
+  Agent,
+  AgentService,
+  AgentState,
+  CreateAgentDto,
+  ListAgentQuery,
+  UpdateAgentDto,
+} from 'src/agent';
+import { RequestWithPassport } from 'src/auth';
+import { errCodes } from 'src/common/err-code';
+import { settings } from 'src/config';
+import {
+  CreateGearDto,
+  Gear,
+  GearService,
+  GearSignToken,
+  GetGearByEidDto,
+  ListGearsQuery,
+  UpdateGearDto,
+} from 'src/gear';
+import { CountGearsQuery } from 'src/gear/dto/count-gears.dto';
+import { GetGearBySnDto } from 'src/gear/dto/get-gear-by-sn.dto';
+import { GearCountByScopeResult } from 'src/gear/entities/gear-count-by-scope-result.entity';
+import { GearCountResult } from 'src/gear/entities/gear-count-result.entity';
+import { GearStateResult } from 'src/gear/entities/gear-state-result.entity';
+import { splitShortTimeSpan } from 'src/lib/lang/time';
+
+import { CreateProjectDto } from './dto/create-project.dto';
+import { ListProjectsQuery } from './dto/list-projects.dto';
+import { UpdateProjectDto } from './dto/update-project.dto';
+import { Project } from './entities/project.entity';
+import { ProjectService } from './project.service';
+
+@ApiTags('projects')
+@ApiBearerAuth()
+@Controller('projects')
+export class ProjectController {
+  constructor(
+    private readonly projectService: ProjectService,
+    private readonly gearService: GearService,
+    private readonly agentService: AgentService,
+    @Inject('AUTH_CLIENT') private readonly authClient: AuthCoreAPIClient,
+  ) {}
+
+  /**
+   * create project
+   */
+  @ApiOperation({ operationId: 'createProject' })
+  @ApiCreatedResponse({
+    description: 'The project has been successfully created.',
+    type: Project,
+  })
+  @Post()
+  create(@Req() req: RequestWithPassport, @Body() createDto: CreateProjectDto) {
+    const uid = req.user.subject;
+    return this.projectService.create(uid, createDto);
+  }
+
+  /**
+   * upsert project
+   */
+  @ApiOperation({ operationId: 'upsertProject' })
+  @ApiCreatedResponse({
+    description: 'The project has been successfully upserted.',
+    type: Project,
+  })
+  @Put()
+  upsert(
+    @Req() req: RequestWithPassport,
+    @Body() dto: CreateProjectDto,
+  ): Promise<Project> {
+    const uid = req.user.subject;
+    return this.projectService.upsert(uid, dto);
+  }
+
+  /**
+   * List projects
+   */
+  @ApiOperation({ operationId: 'listProjects' })
+  @ApiOkResponse({
+    description: 'A paged array of projects.',
+    type: [Project],
+  })
+  @Get()
+  async list(@Query() query: ListProjectsQuery, @Res() res: Response) {
+    const count = await this.projectService.count(query);
+    const data = await this.projectService.list(query);
+
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Find project
+   */
+  @ApiOperation({ operationId: 'getProject' })
+  @ApiOkResponse({
+    description: 'The project with expected key or id.',
+    type: Project,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Get(':projectKeyOrId')
+  async get(@Req() req: Request) {
+    return get(req, 'state.project');
+  }
+
+  /**
+   * Update project
+   */
+  @ApiOperation({ operationId: 'updateProject' })
+  @ApiOkResponse({
+    description: 'The project updated with expected key or id.',
+    type: Project,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Patch(':projectKeyOrId')
+  async update(@Req() req: Request, @Body() updateDto: UpdateProjectDto) {
+    const projectId = get(req, 'state.project.id');
+    return this.projectService.update(projectId, updateDto);
+  }
+
+  /**
+   * Delete project
+   */
+  @ApiOperation({ operationId: 'deleteProject' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Delete(':projectKeyOrId')
+  async delete(@Req() req: Request) {
+    const projectId = get(req, 'state.project.id');
+    await this.projectService.delete(projectId);
+  }
+
+  /**
+   * create gear with project
+   */
+  @ApiOperation({ operationId: 'createProjectGear' })
+  @ApiCreatedResponse({
+    description: 'The gear with project has been successfully created.',
+    type: Gear,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Post(':projectKeyOrId/gears')
+  async createGear(@Req() req: Request, @Body() createDto: CreateGearDto) {
+    const projectId = get(req, 'state.project.id');
+    const createBy = get(req, 'user.subject');
+    return await this.gearService.create(projectId, createBy, createDto);
+  }
+
+  /**
+   * List gears with project
+   */
+  @ApiOperation({ operationId: 'listProjectGears' })
+  @ApiOkResponse({
+    description: 'A paged array of gears with project.',
+    type: [Gear],
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Get(':projectKeyOrId/gears')
+  async listGears(
+    @Req() req: Request,
+    @Query() query: ListGearsQuery,
+    @Res() res: Response,
+  ) {
+    const projectId = get(req, 'state.project.id');
+    const count = await this.gearService.count(projectId, query);
+    const data = await this.gearService.list(projectId, query);
+
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Count gears with project
+   */
+  @ApiOperation({ operationId: 'countProjectGears' })
+  @ApiOkResponse({
+    description: 'A count result of gears with project.',
+    type: GearCountResult,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Get(':projectKeyOrId/@countGears')
+  async countGears(@Req() req: Request, @Query() query: CountGearsQuery) {
+    const projectId = get(req, 'state.project.id');
+    const count = await this.gearService.count(projectId, query);
+
+    return {
+      count,
+    };
+  }
+
+  /**
+   * Count gears grouped by userScope within a project
+   */
+  @ApiOperation({ operationId: 'countProjectGearsByScope' })
+  @ApiOkResponse({
+    description: 'A list of gear counts grouped by userScope.',
+    type: [GearCountByScopeResult],
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Get(':projectKeyOrId/@countGearsByScope')
+  async countGearsByScope(
+    @Req() req: Request,
+    @Query() query: CountGearsQuery,
+  ): Promise<GearCountByScopeResult[]> {
+    const projectId = get(req, 'state.project.id');
+    return this.gearService.countGearsByScope(projectId, query);
+  }
+
+  /**
+   * Find gear with project by id
+   */
+  @ApiOperation({ operationId: 'getProjectGear' })
+  @ApiOkResponse({
+    description: 'The gear with expected id.',
+    type: Gear,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @ApiParam({
+    name: 'gearId',
+    type: 'string',
+    description: 'Gear id',
+  })
+  @Get(':projectKeyOrId/gears/:gearId')
+  getGear(@Req() req: Request) {
+    return get(req, 'state.gear');
+  }
+
+  /**
+   * Update gear with project by id
+   */
+  @ApiOperation({ operationId: 'updateProjectGear' })
+  @ApiOkResponse({
+    description: 'The gear with project updated.',
+    type: Gear,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Patch(':projectKeyOrId/gears/:gearId')
+  async updateGear(
+    @Param('gearId') gearId: string,
+    @Body() updateDto: UpdateGearDto,
+  ) {
+    return await this.gearService.update(gearId, updateDto);
+  }
+
+  /**
+   * Delete gear with project
+   */
+  @ApiOperation({ operationId: 'deleteProjectGear' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Delete(':projectKeyOrId/gears/:gearId')
+  async deleteGear(@Param('gearId') gearId: string) {
+    await this.gearService.delete(gearId);
+  }
+
+  /**
+   * Find gear by eid
+   */
+  @ApiOperation({ operationId: 'getProjectGearByEid' })
+  @ApiOkResponse({
+    description: 'The gear with expected eid.',
+    type: Gear,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Post(':projectKeyOrId/gears/@getByEid')
+  async getGearByEid(@Req() req: Request, @Body() body: GetGearByEidDto) {
+    const project = get(req, 'state.project') as Project;
+    const gearEid = body.eid;
+    const gear = await this.gearService.getByEid(project?.id, gearEid);
+    if (!gear) {
+      throw new NotFoundException({
+        code: errCodes.GEAR_NOT_FOUND,
+        message: `Gear by eid ${gearEid} not found.`,
+        details: [
+          {
+            message: `Gear by eid ${gearEid} not found.`,
+            field: 'eid',
+          },
+        ],
+      });
+    }
+
+    if (project.id !== gear.projectId) {
+      throw new ForbiddenException({
+        code: errCodes.FORBIDDEN,
+        message: `no permission with gear by eid ${gearEid}`,
+      });
+    }
+    return gear;
+  }
+
+  /**
+   * Find gear by sn
+   */
+  @ApiOperation({ operationId: 'getProjectGearBySn' })
+  @ApiOkResponse({
+    description: 'The gear with expected sn.',
+    type: Gear,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Post(':projectKeyOrId/gears/@getBySn')
+  async getGearBySn(@Req() req: Request, @Body() body: GetGearBySnDto) {
+    const project = get(req, 'state.project') as Project;
+    const gearSn = body.sn;
+    const gear = await this.gearService.getBySn(project?.id, gearSn);
+    if (!gear) {
+      throw new NotFoundException({
+        code: errCodes.GEAR_NOT_FOUND,
+        message: `Gear by sn ${gearSn} not found.`,
+        details: [
+          {
+            message: `Gear by sn ${gearSn} not found.`,
+            field: 'sn',
+          },
+        ],
+      });
+    }
+
+    if (project.id !== gear.projectId) {
+      throw new ForbiddenException({
+        code: errCodes.FORBIDDEN,
+        message: `no permission with gear by sn ${gearSn}`,
+      });
+    }
+    return gear;
+  }
+
+  /**
+   * Get gear state
+   */
+  @ApiOperation({ operationId: 'getGearState' })
+  @ApiOkResponse({
+    description: 'The gear state with expected gear id',
+    type: GearStateResult,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Get(':projectKeyOrId/gears/:gearId/state')
+  getGearState(@Param('gearId') gearId: string) {
+    return this.gearService.getGearStateResult(gearId);
+  }
+
+  /**
+   * create gear sign-token
+   */
+  @ApiOperation({ operationId: 'createGearSignToken' })
+  @ApiCreatedResponse({
+    description: 'The gear sign token has been successfully created.',
+    type: GearSignToken,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Post(':projectKeyOrId/gears/:gearId/@sign-token')
+  async createSignToken(@Req() req: Request, @Param('gearId') gearId: string) {
+    const project = get(req, 'state.project') as Project;
+    const gear = get(req, 'state.gear') as Gear;
+
+    const { bindTo } = gear;
+    if (!bindTo) {
+      throw new PreconditionFailedException(
+        `The gear ${gear.id} is not bind with any user`,
+      );
+    }
+    // 创建 MQTT ACL
+    const acl = this.gearService.buildAcl(gear.id, project.shortId);
+    const [spanK, unitK] = splitShortTimeSpan(settings.gear.sessionExpiresIn);
+
+    const sessionResp = await this.authClient.createSession({
+      body: {
+        uid: bindTo,
+        client: gearId,
+        acl,
+        expireAt: dayjs().add(spanK, unitK).toISOString(),
+        tokenExpiresIn: settings.gear.tokenExpiresIn,
+      },
+    });
+    const sessionData = sessionResp.data;
+
+    const refreshResp = await this.authClient.refreshSession({
+      body: { key: sessionData.key },
+    });
+    const refreshData = refreshResp.data;
+    return {
+      keyId: gear.id,
+      key: sessionData.key,
+      token: refreshData.token,
+      expiryUnixSec: dayjs(refreshData.tokenExpireAt).unix(),
+    };
+  }
+
+  /**
+   * Register agent with project
+   */
+  @ApiOperation({ operationId: 'registerProjectAgent' })
+  @ApiCreatedResponse({
+    description: 'The agent with project has been successfully registered.',
+    type: Agent,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Post(':projectKeyOrId/agents/@register')
+  registerAgent(@Req() req: Request, @Body() createDto: CreateAgentDto) {
+    const projectId = get(req, 'state.project.id');
+    const createBy = get(req, 'user.subject');
+    return this.agentService.upsert(projectId, createBy, createDto);
+  }
+
+  /**
+   * List agents with project
+   */
+  @ApiOperation({ operationId: 'listProjectAgents' })
+  @ApiOkResponse({
+    description: 'A paged array of agents with project.',
+    type: [Agent],
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Get(':projectKeyOrId/agents')
+  async listAgents(
+    @Req() req: Request,
+    @Query() query: ListAgentQuery,
+    @Res() res: Response,
+  ) {
+    const projectId = get(req, 'state.project.id');
+    const count = await this.agentService.count(projectId, query);
+    const data = await this.agentService.list(projectId, query);
+
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Find agent with project by id
+   */
+  @ApiOperation({ operationId: 'getProjectAgent' })
+  @ApiOkResponse({
+    description: 'The agent with expected id.',
+    type: Agent,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @ApiParam({
+    name: 'agentId',
+    type: 'string',
+    description: 'Agent id',
+  })
+  @Get(':projectKeyOrId/agents/:agentId')
+  async getAgent(@Req() req: Request) {
+    return get(req, 'state.agent');
+  }
+
+  /**
+   * Get agent state with project
+   */
+  @ApiOperation({ operationId: 'getProjectAgentState' })
+  @ApiOkResponse({
+    description: 'The agent state with expected id',
+    type: AgentState,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Get(':projectKeyOrId/agents/:agentId/state')
+  async getAgentState(@Param('agentId') agentId: string) {
+    return this.agentService.getAgentState(agentId);
+  }
+
+  /**
+   * Update agent with project by id
+   */
+  @ApiOperation({ operationId: 'updateProjectAgent' })
+  @ApiOkResponse({
+    description: 'The agent with project updated.',
+    type: Agent,
+  })
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Patch(':projectKeyOrId/agents/:agentId')
+  async updateAgent(
+    @Param('agentId') agentId: string,
+    @Body() updateDto: UpdateAgentDto,
+  ) {
+    return this.agentService.update(agentId, updateDto);
+  }
+
+  @ApiParam({
+    name: 'projectKeyOrId',
+    type: 'string',
+    description: 'Project key or id',
+  })
+  @Delete(':projectKeyOrId/agents/:agentId')
+  async deleteAgent(@Param('agentId') agentId: string) {
+    return this.agentService.delete(agentId);
+  }
+}
