@@ -1,0 +1,98 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import {
+  ApiHideProperty,
+  ApiProperty,
+  IntersectionType,
+} from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  IsBoolean,
+  IsDate,
+  IsInt,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
+import dayjs from 'dayjs';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import { Document } from 'mongoose';
+
+import { helper } from 'src/lib/mongoose-helper';
+import { MongoEntity } from 'src/mongo';
+
+dayjs.extend(isSameOrAfter);
+
+@Schema({
+  collection: 'membership',
+  toJSON: {
+    virtuals: true,
+  },
+  toObject: {
+    virtuals: true,
+  },
+})
+export class MembershipDoc {
+  @IsNotEmpty()
+  @IsInt()
+  @Prop()
+  @ApiHideProperty()
+  expiryUnixSec: number;
+
+  /**
+   * 会员过期时间
+   */
+  @IsNotEmpty()
+  @IsDate()
+  @Type(() => Date)
+  expireAt: Date;
+
+  /**
+   * 用户 Id
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ unique: true })
+  uid: string;
+
+  /**
+   * 用户 scope
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  userScope?: string;
+
+  /**
+   * 激活状态
+   */
+  @IsBoolean()
+  @ApiProperty({ type: 'boolean' })
+  active: boolean;
+
+  /**
+   * gtm 标签
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop()
+  gtmLabels?: string[];
+}
+
+export const MembershipSchema = helper(
+  SchemaFactory.createForClass(MembershipDoc),
+);
+export class Membership extends IntersectionType(MembershipDoc, MongoEntity) {}
+export type MembershipDocument = Membership & Document;
+
+MembershipSchema.virtual('expireAt').get(function (): Date {
+  return new Date((this.expiryUnixSec as number) * 1000);
+});
+
+MembershipSchema.virtual('expireAt').set(function (expireAt: Date) {
+  this.expiryUnixSec = Math.floor(expireAt.getTime() / 1000);
+});
+
+MembershipSchema.virtual('active').get(function (): boolean {
+  return dayjs(this.expireAt as Date).isSameOrAfter(dayjs());
+});

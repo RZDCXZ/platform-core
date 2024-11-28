@@ -1,0 +1,4986 @@
+{
+  "hash": "15378ca3c98303e9fa1ab9b4287f8c4b30a0f55fa6e7fe54cce806d8d3eb8f12",
+  "openapi": "3.0.0",
+  "paths": {
+    "/palapp/v1/hello": {
+      "get": {
+        "operationId": "hello",
+        "summary": "",
+        "description": "health check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "A paged array of vehicles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthCheckResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/palapp/v1/achievement-types": {
+      "get": {
+        "operationId": "listAchievementType",
+        "summary": "",
+        "description": "List achievementTypes",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "分类名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of achievementType.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppAchievementType"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "achievement-types"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/achievement-types/{achievementTypeId}": {
+      "get": {
+        "operationId": "getAchievementType",
+        "summary": "",
+        "description": "Find achievementType by id",
+        "parameters": [
+          {
+            "name": "achievementTypeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The achievementType with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppAchievementType"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "achievement-types"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/achievements": {
+      "get": {
+        "operationId": "listAchievements",
+        "summary": "",
+        "description": "List achievements",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "achievementTypeId",
+            "required": false,
+            "in": "query",
+            "description": "分类",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "开始时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "结束时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "成就名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of achievements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppAchievement"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "achievements"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/achievements/{achievementId}": {
+      "get": {
+        "operationId": "getAchievement",
+        "summary": "",
+        "description": "Find achievement by id",
+        "parameters": [
+          {
+            "name": "achievementId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The achievement with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppAchievement"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "achievements"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/characters": {
+      "get": {
+        "operationId": "listCharacters",
+        "summary": "",
+        "description": "List characters",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "$ref": "#/components/schemas/CharacterType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "deviceNum",
+                "-deviceNum",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "tagIds",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "tunedLLMId",
+            "required": false,
+            "in": "query",
+            "description": "预训练模型Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "voiceId",
+            "required": false,
+            "in": "query",
+            "description": "声音资源Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "series",
+            "required": false,
+            "in": "query",
+            "description": "系列编码列表",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of characters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppCharacter"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "characters"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/characters/{characterId}": {
+      "get": {
+        "operationId": "getCharacter",
+        "summary": "",
+        "description": "Find character by id",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The character with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppCharacter"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "characters"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/settings": {
+      "get": {
+        "operationId": "getProjectSettings",
+        "summary": "",
+        "description": "Get project settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "project settings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSettings"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/palapp/v1/settings/{gearId}": {
+      "get": {
+        "operationId": "getGearSettingsById",
+        "summary": "",
+        "description": "Get gear settings by gear id",
+        "parameters": [
+          {
+            "name": "gearId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "gear settings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GearSettings"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/palapp/v1/settings/@byDeviceSn/{sn}": {
+      "get": {
+        "operationId": "getGearSettingsBySn",
+        "summary": "",
+        "description": "Get gear settings by gear sn",
+        "parameters": [
+          {
+            "name": "sn",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "gear settings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GearSettings"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/palapp/v1/plans": {
+      "get": {
+        "operationId": "listPlans",
+        "summary": "",
+        "description": "List Plans",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "套餐属性",
+            "schema": {
+              "$ref": "#/components/schemas/PlanType"
+            }
+          },
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "description": "时长",
+            "schema": {
+              "$ref": "#/components/schemas/PlanPeriod"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "套餐名 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channels",
+            "required": false,
+            "in": "query",
+            "description": "支付渠道",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "套餐名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of plans.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppPlan"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "plans"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/plans/{planId}": {
+      "get": {
+        "operationId": "getPlan",
+        "summary": "",
+        "description": "Find Plan by id",
+        "parameters": [
+          {
+            "name": "planId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The plan with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPlan"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "plans"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/preset-prompts": {
+      "get": {
+        "operationId": "listPresetPrompts",
+        "summary": "",
+        "description": "List preset prompts",
+        "parameters": [
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prompt_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "提示词标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of preset prompts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppPresetPrompt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "preset-prompts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/preset-prompts/{presetPromptId}": {
+      "get": {
+        "operationId": "getPresetPrompt",
+        "summary": "",
+        "description": "Get preset prompt",
+        "parameters": [
+          {
+            "name": "presetPromptId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The preset prompt with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPresetPrompt"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "preset-prompts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/subscriptions": {
+      "get": {
+        "operationId": "listSubscriptions",
+        "summary": "",
+        "description": "List Subscriptions",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "续订状态",
+            "schema": {
+              "$ref": "#/components/schemas/SubscriptionStatus"
+            }
+          },
+          {
+            "name": "channel",
+            "required": false,
+            "in": "query",
+            "description": "支付渠道",
+            "schema": {
+              "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of subscription.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppSubscription"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "subscriptions"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/subscriptions/{subscriptionId}": {
+      "get": {
+        "operationId": "getSubscription",
+        "summary": "",
+        "description": "Find Subscription by id",
+        "parameters": [
+          {
+            "name": "subscriptionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The subscription with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppSubscription"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "subscriptions"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices": {
+      "post": {
+        "operationId": "createVirtualDevice",
+        "summary": "",
+        "description": "Create virtualDevice",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppCreateVirtualDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The virtualDevice has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDevice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listVirtualDevices",
+        "summary": "",
+        "description": "List virtualDevices",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "presetPromptIds",
+            "required": false,
+            "in": "query",
+            "description": "预设提示词 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gearId",
+            "required": false,
+            "in": "query",
+            "description": "设备ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceSn",
+            "required": false,
+            "in": "query",
+            "description": "设备sn",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of virtualDevices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppVirtualDevice"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}": {
+      "get": {
+        "operationId": "getVirtualDevice",
+        "summary": "",
+        "description": "Find virtualDevice by id",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The virtualDevice with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDevice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateVirtualDevice",
+        "summary": "",
+        "description": "Update virtualDevice",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppUpdateVirtualDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The virtualDevice updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDevice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteVirtualDevice",
+        "summary": "",
+        "description": "Delete virtualDevice",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/family-members": {
+      "get": {
+        "operationId": "listVdFamilyMembers",
+        "summary": "",
+        "description": "List family member",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A array of virtual device family member.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppVdFamilyMember"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/family-members/{familyMemberId}": {
+      "patch": {
+        "operationId": "updateVdFamilyMember",
+        "summary": "",
+        "description": "Update family member",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "familyMemberId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppUpdateVdFamilyMemberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The family member has been updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVdFamilyMember"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteVdFamilyMember",
+        "summary": "",
+        "description": "Delete family member",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "familyMemberId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/family-members/@invite": {
+      "post": {
+        "operationId": "inviteVdFamilyMember",
+        "summary": "",
+        "description": "Invite family member",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The family member has been invited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVdFamilyMember"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVdInvitationResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/family-members/@accept": {
+      "post": {
+        "operationId": "acceptInviteVdFamilyMember",
+        "summary": "",
+        "description": "accept invite family member",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppAcceptInviteVdFamilyMemberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The family member invitation has been accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVdFamilyMember"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/family-members/@reject": {
+      "post": {
+        "operationId": "rejectInviteVdFamilyMember",
+        "summary": "",
+        "description": "reject invite family member",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppRejectInviteVdFamilyMemberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/state": {
+      "get": {
+        "operationId": "getGearState",
+        "summary": "",
+        "description": "Get device state",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The device state with expected id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppGearStateResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/conversations": {
+      "get": {
+        "operationId": "listConversations",
+        "summary": "",
+        "description": "List conversations",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of conversations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppConversation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/conversations/{conversationId}": {
+      "get": {
+        "operationId": "getConversation",
+        "summary": "",
+        "description": "Get conversation",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conversationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The conversation with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppConversation"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/reports": {
+      "get": {
+        "operationId": "listReports",
+        "summary": "",
+        "description": "List reports",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态",
+            "schema": {
+              "$ref": "#/components/schemas/ReportStatus"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "标题 精确查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "标题 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "开始时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "结束时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "所属用户",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceSn",
+            "required": false,
+            "in": "query",
+            "description": "设备SN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of reports.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppReport"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/reports/{reportId}": {
+      "get": {
+        "operationId": "getReport",
+        "summary": "",
+        "description": "Get report",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reportId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The report with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppReport"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/achievements": {
+      "get": {
+        "operationId": "listAchievementProgress",
+        "summary": "",
+        "description": "List achievement progress",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of achievement progress.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppAchievementProgress"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/achievements/{achievementProgressId}": {
+      "get": {
+        "operationId": "getAchievementProgress",
+        "summary": "",
+        "description": "Get achievement progress",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "achievementProgressId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The achievement progress with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppAchievementProgress"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/@unbind": {
+      "post": {
+        "operationId": "unbindDevice",
+        "summary": "",
+        "description": "解绑设备",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/voices": {
+      "get": {
+        "operationId": "listVoices",
+        "summary": "",
+        "description": "List voices",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "声音名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of voices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppVoice"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "voices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/voices/{voiceId}": {
+      "get": {
+        "operationId": "getVoice",
+        "summary": "",
+        "description": "Find voice by id",
+        "parameters": [
+          {
+            "name": "voiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Voice with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVoice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "voices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/membership": {
+      "get": {
+        "operationId": "getMyMembership",
+        "summary": "",
+        "description": "获取当前用户的信息",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "User membership of current logged-in user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppMembership"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-profiles/{userId}": {
+      "get": {
+        "operationId": "getUserProfile",
+        "summary": "",
+        "description": "获取用户的信息",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User profile with expect user id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUser"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/sign-push-token": {
+      "post": {
+        "operationId": "restrictToken",
+        "summary": "",
+        "description": "返回一个 token\n\n用于用户的消息推送",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppOnlyToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The restricted token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppOnlyToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/membership-changes": {
+      "get": {
+        "operationId": "listMembershipChanges",
+        "summary": "",
+        "description": "List payments",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscriptionId",
+            "required": false,
+            "in": "query",
+            "description": "订阅Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderId",
+            "required": false,
+            "in": "query",
+            "description": "订单Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of membership changes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppPayment"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/membership-changes/{paymentId}": {
+      "get": {
+        "operationId": "getMembershipChange",
+        "summary": "",
+        "description": "Find payment by id",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The membership change with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPayment"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/memberships/@redeemByCode": {
+      "post": {
+        "operationId": "redeemByCode",
+        "summary": "",
+        "description": "Redeem device gift card",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDgcByRedeem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The code has been redeemed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppRedeemByCodeResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/upload-file": {
+      "post": {
+        "operationId": "uploadFile",
+        "summary": "",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadFileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The uploaded file info.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadFile"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "upload-file"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/invitations/{invitationId}": {
+      "get": {
+        "operationId": "getInvitation",
+        "summary": "",
+        "description": "Find invitation by id",
+        "parameters": [
+          {
+            "name": "invitationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The invitation with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppInvitation"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "invitations"
+        ]
+      }
+    },
+    "/palapp/v1/feedbacks": {
+      "post": {
+        "operationId": "createFeedback",
+        "summary": "",
+        "description": "Create feedback",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppCreateFeedbackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The feedback has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppFeedback"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "feedbacks"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listFeedbacks",
+        "summary": "",
+        "description": "List feedbacks",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "$ref": "#/components/schemas/FeedbackType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "createAt",
+                "-createAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of feedbacks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppFeedback"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "feedbacks"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Haivivi API Server",
+    "description": "Haivivi API for palapp service",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "HealthCheckResult": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "PalAppAchievementType": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "分类名称"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ]
+      },
+      "PalAppAchievement": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "成就名"
+          },
+          "achievementType": {
+            "description": "分类",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppAchievementType"
+              }
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "简要介绍"
+          },
+          "detail": {
+            "type": "string",
+            "description": "详细介绍"
+          },
+          "badge": {
+            "type": "string",
+            "description": "成就激活时的徽章图片"
+          },
+          "badgeInactive": {
+            "type": "string",
+            "description": "成就未激活时的徽章图片"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "achievementType",
+          "summary",
+          "detail",
+          "badge",
+          "badgeInactive",
+          "id"
+        ]
+      },
+      "CharacterType": {
+        "type": "string",
+        "description": "类型",
+        "enum": [
+          "IP",
+          "PRESET"
+        ]
+      },
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "avatar"
+        ]
+      },
+      "Gender": {
+        "type": "string",
+        "description": "角色性别",
+        "enum": [
+          "MALE",
+          "FEMALE",
+          "UNKNOWN"
+        ]
+      },
+      "PalAppTag": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "标签名称"
+          },
+          "color": {
+            "type": "string",
+            "description": "标签颜色\n\n格式 #hexstring",
+            "example": "#ffffff"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "id"
+        ]
+      },
+      "PalAppVoice": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          },
+          "name": {
+            "type": "string",
+            "description": "声音名称"
+          },
+          "voicer": {
+            "type": "string",
+            "description": "声优"
+          },
+          "showcase": {
+            "type": "string",
+            "description": "演示文本"
+          },
+          "showcaseAudio": {
+            "type": "string",
+            "description": "演示音频"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "voicer",
+          "showcase",
+          "id"
+        ]
+      },
+      "PalAppCharacter": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/CharacterType"
+          },
+          "animator": {
+            "description": "动画师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppTag"
+            }
+          },
+          "age": {
+            "type": "number",
+            "description": "年龄"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "主题颜色\n\n格式 #hexstring",
+            "example": "#ffffff"
+          },
+          "designer": {
+            "description": "设计师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
+          "intro": {
+            "type": "string",
+            "description": "角色介绍"
+          },
+          "name": {
+            "type": "string",
+            "description": "角色名称"
+          },
+          "portraitPhotoUrl": {
+            "type": "string",
+            "description": "肖像图的 URL"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示语"
+          },
+          "story": {
+            "type": "string",
+            "description": "背景故事"
+          },
+          "voice": {
+            "description": "声音资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVoice"
+              }
+            ]
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "series": {
+            "description": "系列编码列表",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "type",
+          "animator",
+          "tags",
+          "avatar",
+          "bgColor",
+          "designer",
+          "intro",
+          "name",
+          "portraitPhotoUrl",
+          "prompt",
+          "id"
+        ]
+      },
+      "ProjectSettings": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Project settings"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "GearSettings": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Gear settings"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "PlanType": {
+        "type": "string",
+        "description": "套餐属性",
+        "enum": [
+          "ONE_TIME",
+          "SUBSCRIPTION"
+        ]
+      },
+      "PlanPeriod": {
+        "type": "string",
+        "description": "时长",
+        "enum": [
+          "MONTH",
+          "QUARTER",
+          "YEAR"
+        ]
+      },
+      "PlanChannel": {
+        "type": "string",
+        "description": "支付渠道",
+        "enum": [
+          "APP_STORE",
+          "WECHAT",
+          "ALIPAY",
+          "TEST",
+          "DISCOUNT_ORDER_TICKET",
+          "DEVICE_GIFT_CARD",
+          "DEVICE_FIRST_BIND"
+        ]
+      },
+      "PalAppPlanChannelItem": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "config": {
+            "type": "string",
+            "description": "应用信息"
+          }
+        },
+        "required": [
+          "channel",
+          "config"
+        ]
+      },
+      "PalAppPlan": {
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          "type": {
+            "$ref": "#/components/schemas/PlanType"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PlanPeriod"
+          },
+          "name": {
+            "type": "string",
+            "description": "套餐名"
+          },
+          "channelItems": {
+            "description": "支付渠道配置",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppPlanChannelItem"
+            }
+          },
+          "originalPrice": {
+            "type": "string",
+            "description": "原价"
+          },
+          "discountPrice": {
+            "type": "string",
+            "description": "优惠价"
+          },
+          "firsttimePrice": {
+            "type": "string",
+            "description": "首购优惠价"
+          },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "channels",
+          "type",
+          "period",
+          "name",
+          "channelItems",
+          "discountPrice",
+          "id"
+        ]
+      },
+      "PalAppPresetPrompt": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "提示词标题"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "提示词图标"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
+          "prompt",
+          "id"
+        ]
+      },
+      "SubscriptionStatus": {
+        "type": "string",
+        "description": "续订状态",
+        "enum": [
+          "CREATED",
+          "VALID",
+          "CANCELLED"
+        ]
+      },
+      "PalAppSubscription": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SubscriptionStatus"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "plan": {
+            "description": "套餐",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPlan"
+              }
+            ]
+          },
+          "nextRenewAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "下次续订时间"
+          },
+          "maximumRenewCount": {
+            "type": "number",
+            "description": "最大续订次数"
+          },
+          "renewCount": {
+            "type": "number",
+            "description": "续订次数"
+          },
+          "paidTotal": {
+            "type": "string",
+            "description": "累计支付金额"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "externalId"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "status",
+          "channel",
+          "uid",
+          "plan",
+          "id"
+        ]
+      },
+      "PalAppVdPermissionType": {
+        "type": "string",
+        "description": "用户权限",
+        "enum": [
+          "READ",
+          "WRITE",
+          "ADMIN"
+        ]
+      },
+      "PalAppChild": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "calcGender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "calcAge": {
+            "type": "number",
+            "description": "推断年龄"
+          },
+          "birthday": {
+            "format": "date-time",
+            "type": "string",
+            "description": "生日"
+          },
+          "relationship": {
+            "type": "string",
+            "description": "亲子关系"
+          }
+        }
+      },
+      "PalAppMITheory": {
+        "type": "object",
+        "properties": {
+          "linguistic": {
+            "type": "number",
+            "description": "语言智能（Linguistic Intelligence）"
+          },
+          "logical": {
+            "type": "number",
+            "description": "逻辑-数学智能（Logical-Mathematical Intelligence）"
+          },
+          "spatial": {
+            "type": "number",
+            "description": "空间智能（Spatial Intelligence）"
+          },
+          "kinesthetic": {
+            "type": "number",
+            "description": "身体-动觉智能（Bodily-Kinesthetic Intelligence）"
+          },
+          "musical": {
+            "type": "number",
+            "description": "音乐智能（Musical Intelligence）"
+          },
+          "interpersonal": {
+            "type": "number",
+            "description": "人际智能（Interpersonal Intelligence）"
+          },
+          "introspective": {
+            "type": "number",
+            "description": "内省智能（Intrapersonal Intelligence）"
+          },
+          "naturalistic": {
+            "type": "number",
+            "description": "自然观察智能（Naturalistic Intelligence）"
+          },
+          "existential": {
+            "type": "number",
+            "description": "存在智能（Existential Intelligence）"
+          }
+        },
+        "required": [
+          "linguistic",
+          "logical",
+          "spatial",
+          "kinesthetic",
+          "musical",
+          "interpersonal",
+          "introspective",
+          "naturalistic",
+          "existential"
+        ]
+      },
+      "PalAppCreateVirtualDeviceDto": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppVdPermissionType"
+            }
+          },
+          "presetPromptIds": {
+            "description": "预设提示词 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "avatar": {
+            "type": "string",
+            "description": "角色头像"
+          },
+          "characterId": {
+            "type": "string",
+            "description": "角色ID"
+          },
+          "child": {
+            "description": "儿童信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppChild"
+              }
+            ]
+          },
+          "miTheory": {
+            "description": "多元智能理论",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppMITheory"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "名称，这里指角色名称"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "角色额外提示词"
+          },
+          "story": {
+            "type": "string",
+            "description": "角色背景故事"
+          },
+          "voiceId": {
+            "type": "string",
+            "description": "角色声音ID"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备ID"
+          },
+          "deviceSn": {
+            "type": "string",
+            "description": "设备sn"
+          },
+          "chatMilliSec": {
+            "type": "number",
+            "description": "总聊天时长"
+          },
+          "chatCount": {
+            "type": "number",
+            "description": "总聊天次数"
+          }
+        }
+      },
+      "FamilyMemberRelationship": {
+        "type": "string",
+        "description": "亲子关系",
+        "enum": [
+          "MOM",
+          "DAD",
+          "GRANDMA",
+          "GRANDPA",
+          "UNCLE",
+          "AUNTIE",
+          "SISTER",
+          "BROTHER",
+          "OTHER"
+        ]
+      },
+      "PalAppVdFamilyMember": {
+        "type": "object",
+        "properties": {
+          "relationship": {
+            "$ref": "#/components/schemas/FamilyMemberRelationship"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "joinAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "加入时间"
+          },
+          "lastVisitAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后访问时间"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "uid",
+          "joinAt",
+          "lastVisitAt",
+          "id"
+        ]
+      },
+      "PalAppVirtualDevice": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppVdPermissionType"
+            }
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "角色头像"
+          },
+          "bindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "绑定物理设备的时间"
+          },
+          "characterId": {
+            "type": "string",
+            "description": "角色ID"
+          },
+          "child": {
+            "description": "儿童信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppChild"
+              }
+            ]
+          },
+          "familyMembers": {
+            "description": "家庭成员",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppVdFamilyMember"
+            }
+          },
+          "miTheory": {
+            "description": "多元智能理论",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppMITheory"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "名称，这里指角色名称"
+          },
+          "presetPrompts": {
+            "description": "提示语",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppPresetPrompt"
+            }
+          },
+          "prompt": {
+            "type": "string",
+            "description": "角色额外提示词"
+          },
+          "story": {
+            "type": "string",
+            "description": "角色背景故事"
+          },
+          "voiceId": {
+            "type": "string",
+            "description": "角色声音ID"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备ID"
+          },
+          "deviceSn": {
+            "type": "string",
+            "description": "设备sn"
+          },
+          "lastUsedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后一次使用时间"
+          },
+          "chatMilliSec": {
+            "type": "number",
+            "description": "总聊天时长"
+          },
+          "chatCount": {
+            "type": "number",
+            "description": "总聊天次数"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "uid",
+          "presetPrompts",
+          "id"
+        ]
+      },
+      "PalAppUpdateVirtualDeviceDto": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "characterId": {
+            "type": "string",
+            "description": "角色ID"
+          },
+          "child": {
+            "description": "儿童信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppChild"
+              }
+            ]
+          },
+          "avatar": {
+            "type": "string",
+            "description": "角色头像"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称，这里指角色名称"
+          },
+          "presetPromptIds": {
+            "description": "预设提示词 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prompt": {
+            "type": "string",
+            "description": "角色额外提示词"
+          },
+          "story": {
+            "type": "string",
+            "description": "角色背景故事"
+          },
+          "voiceId": {
+            "type": "string",
+            "description": "角色声音ID"
+          }
+        }
+      },
+      "PalAppUpdateVdFamilyMemberDto": {
+        "type": "object",
+        "properties": {
+          "relationship": {
+            "$ref": "#/components/schemas/FamilyMemberRelationship"
+          }
+        }
+      },
+      "PalAppVdInvitationResult": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "邀请链接"
+          },
+          "code": {
+            "type": "string",
+            "description": "邀请 code"
+          },
+          "invitationId": {
+            "type": "string",
+            "description": "邀请 ID"
+          }
+        },
+        "required": [
+          "url",
+          "code",
+          "invitationId"
+        ]
+      },
+      "PalAppAcceptInviteVdFamilyMemberDto": {
+        "type": "object",
+        "properties": {
+          "relationship": {
+            "$ref": "#/components/schemas/FamilyMemberRelationship"
+          },
+          "code": {
+            "type": "string",
+            "description": "邀请码"
+          },
+          "invitationId": {
+            "type": "string",
+            "description": "邀请 ID"
+          }
+        },
+        "required": [
+          "code",
+          "invitationId"
+        ]
+      },
+      "PalAppRejectInviteVdFamilyMemberDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "邀请码"
+          },
+          "invitationId": {
+            "type": "string",
+            "description": "邀请 ID"
+          }
+        },
+        "required": [
+          "code",
+          "invitationId"
+        ]
+      },
+      "PalAppGearState": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "number",
+            "description": "更新时间: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "PalAppGearVolume": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          }
+        },
+        "required": [
+          "update_at"
+        ]
+      },
+      "PalAppGearBattery": {
+        "type": "object",
+        "properties": {
+          "percentage": {
+            "type": "number",
+            "description": "当前的百分比"
+          },
+          "is_charging": {
+            "type": "boolean",
+            "description": "是否在充电"
+          },
+          "voltage": {
+            "type": "number",
+            "description": "电压(毫伏)"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "摄氏度"
+          },
+          "original_capacity": {
+            "type": "number",
+            "description": "电池原始容量 mAh"
+          },
+          "current_capacity": {
+            "type": "number",
+            "description": "电池当前容量 mAh"
+          },
+          "cycle_count": {
+            "type": "number",
+            "description": "充电循环次数"
+          }
+        }
+      },
+      "PalAppGearWifiNetwork": {
+        "type": "object",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "IP"
+          },
+          "gateway": {
+            "type": "string",
+            "description": "gateway"
+          },
+          "dns": {
+            "description": "dns",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          },
+          "rssi": {
+            "type": "number",
+            "description": "rssi"
+          },
+          "mac": {
+            "type": "string",
+            "description": "mac"
+          }
+        }
+      },
+      "PalAppGearSystemVersion": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "description": "更新时间",
+            "format": "epoch-millis"
+          },
+          "current_build": {
+            "type": "number",
+            "description": "当前 build 版本"
+          },
+          "currenct_version": {
+            "type": "string",
+            "description": "当前版本"
+          },
+          "installing_build": {
+            "type": "number",
+            "description": "当前安装的 build 版本"
+          },
+          "installing_version": {
+            "type": "string",
+            "description": "当前安装的版本"
+          },
+          "installing_percentage": {
+            "type": "number",
+            "description": "安装进度"
+          }
+        }
+      },
+      "PalAppWifiStore": {
+        "type": "object",
+        "properties": {
+          "last_connect_at": {
+            "type": "number",
+            "description": "该 WiFi 的上次连接时间，如果存储后从未连接过（例如通过 Command 设置的），则不上传此字段，或者上传 0",
+            "format": "epoch-millis"
+          },
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          }
+        }
+      },
+      "PalAppGearWifiStore": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "list": {
+            "description": "list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppWifiStore"
+            }
+          }
+        }
+      },
+      "PalAppWifiScan": {
+        "type": "object",
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "rssi": {
+            "type": "number",
+            "description": "rssi"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          }
+        }
+      },
+      "PalAppGearWifiScan": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "list": {
+            "description": "list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppWifiScan"
+            }
+          }
+        }
+      },
+      "PalAppGearSystemCpu": {
+        "type": "object",
+        "properties": {
+          "load_avg": {
+            "type": "number",
+            "description": "5 分钟的平均 load"
+          },
+          "cores": {
+            "type": "number",
+            "description": "cores"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "摄氏度"
+          }
+        }
+      },
+      "PalAppGearSystemMem": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总数 KB"
+          },
+          "free": {
+            "type": "number",
+            "description": "空闲 KB"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用 KB"
+          }
+        }
+      },
+      "PalAppGearSystemDisk": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总数 KB"
+          },
+          "available": {
+            "type": "number",
+            "description": "可用 KB"
+          }
+        }
+      },
+      "PalAppGearStats": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "number",
+            "description": "更新时间: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "last_reset_at": {
+            "type": "number",
+            "description": "上次的系统重置时间戳: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "volume": {
+            "description": "音量",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearVolume"
+              }
+            ]
+          },
+          "battery": {
+            "description": "电量",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearBattery"
+              }
+            ]
+          },
+          "wifi_network": {
+            "description": "WIFI",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearWifiNetwork"
+              }
+            ]
+          },
+          "system_version": {
+            "description": "系统版本",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearSystemVersion"
+              }
+            ]
+          },
+          "wifi_store": {
+            "description": "已存储 WiFi 记录",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearWifiStore"
+              }
+            ]
+          },
+          "wifi_scan": {
+            "description": "WiFi 扫描结果",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearWifiScan"
+              }
+            ]
+          },
+          "system_cpu": {
+            "description": "系统CPU",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearSystemCpu"
+              }
+            ]
+          },
+          "system_mem": {
+            "description": "系统内存",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearSystemMem"
+              }
+            ]
+          },
+          "system_disk": {
+            "description": "闪存/硬盘",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppGearSystemDisk"
+            }
+          }
+        }
+      },
+      "PalAppGearStateResult": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "description": "state",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearState"
+              }
+            ]
+          },
+          "stats": {
+            "description": "stats",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppGearStats"
+              }
+            ]
+          }
+        }
+      },
+      "PalAppConversationSource": {
+        "type": "string",
+        "description": "来源",
+        "enum": [
+          "User",
+          "AIOT",
+          "system"
+        ]
+      },
+      "PalAppConversationType": {
+        "type": "string",
+        "description": "类别",
+        "enum": [
+          "AIOT_INPUT_MESSAGE",
+          "AITO_OUTPUT_MESSAGE",
+          "AITO_INPUT_COMMAND",
+          "AITO_OUTPUT_COMMAND"
+        ]
+      },
+      "PalAppConversation": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/PalAppConversationSource"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PalAppConversationType"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "userIds": {
+            "description": "用户ID数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "virtualDeviceIds": {
+            "description": "虚拟设备 ID 数组数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gearIds": {
+            "description": "设备 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "characterIds": {
+            "description": "角色 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reportIds": {
+            "description": "报告 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "achievementIds": {
+            "description": "成就 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "achievementTypeIds": {
+            "description": "成就类别 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "achievementProgressIds": {
+            "description": "成就进度 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "type": "string",
+            "description": "日志详情"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "source",
+          "type",
+          "userId",
+          "id"
+        ]
+      },
+      "ReportStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "DOING",
+          "DONE",
+          "ERROR"
+        ]
+      },
+      "ContentDoc": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "score": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "content",
+          "color",
+          "score"
+        ]
+      },
+      "DailyDurationDoc": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number",
+            "description": "时长(分钟)"
+          }
+        },
+        "required": [
+          "date",
+          "minutes"
+        ]
+      },
+      "EmotionStatDoc": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "content",
+          "percent",
+          "color"
+        ]
+      },
+      "HightlightWordDoc": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string"
+          },
+          "unicodeIcon": {
+            "type": "string"
+          },
+          "iconUrl": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "score": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "word",
+          "unicodeIcon",
+          "iconUrl",
+          "color",
+          "score"
+        ]
+      },
+      "PalAppReport": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "开始时间"
+          },
+          "endAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "结束时间"
+          },
+          "virtualDevice": {
+            "description": "虚拟设备",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVirtualDevice"
+              }
+            ]
+          },
+          "deviceSn": {
+            "type": "string",
+            "description": "设备SN"
+          },
+          "uid": {
+            "type": "string",
+            "description": "所属用户"
+          },
+          "summary": {
+            "description": "内容总结",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentDoc"
+            }
+          },
+          "dailyDuration": {
+            "description": "每日对话时长",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyDurationDoc"
+            }
+          },
+          "weekDurationMetrics": {
+            "type": "string",
+            "description": "对话时长同上周的环比数值, 百分制"
+          },
+          "emotionStat": {
+            "description": "情绪统计",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmotionStatDoc"
+            }
+          },
+          "hightlightWord": {
+            "description": "hightlight word 词表",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HightlightWordDoc"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
+          "virtualDevice",
+          "id"
+        ]
+      },
+      "ProgressStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "UNFINISHED",
+          "FINISHED",
+          "SEALED"
+        ]
+      },
+      "PalAppAchievementProgress": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ProgressStatus"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "virtualDevice": {
+            "description": "虚拟设备",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVirtualDevice"
+              }
+            ]
+          },
+          "achievement": {
+            "description": "成就",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppAchievement"
+              }
+            ]
+          },
+          "achievementType": {
+            "description": "成就分类",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppAchievementType"
+              }
+            ]
+          },
+          "progress": {
+            "type": "number",
+            "description": "成就进度值"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "status",
+          "uid",
+          "virtualDevice",
+          "achievement",
+          "achievementType",
+          "id"
+        ]
+      },
+      "PalAppMembership": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "激活状态"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "会员过期时间"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户 Id"
+          },
+          "gtmLabels": {
+            "description": "gtm 标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "active",
+          "expireAt",
+          "uid",
+          "id"
+        ]
+      },
+      "PalAppUser": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          },
+          "intro": {
+            "type": "string",
+            "description": "简介"
+          },
+          "data": {
+            "type": "string",
+            "description": "额外数据"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
+          "language": {
+            "type": "string",
+            "description": "使用语言"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
+          "lastLoginIp": {
+            "type": "string",
+            "description": "最后登录 IP"
+          },
+          "registerRegion": {
+            "type": "string",
+            "description": "注册地区，存地区编号"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "registerIp": {
+            "type": "string",
+            "description": "注册 IP"
+          },
+          "roles": {
+            "description": "角色",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "super": {
+            "type": "boolean",
+            "description": "是否超级管理员"
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "roles",
+          "id"
+        ]
+      },
+      "PalAppOnlyToken": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "token"
+          },
+          "tokenExpireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "token 过期时间"
+          }
+        },
+        "required": [
+          "token",
+          "tokenExpireAt"
+        ]
+      },
+      "OrderStatus": {
+        "type": "string",
+        "description": "订单状态",
+        "enum": [
+          "CREATED",
+          "UNPAID",
+          "COMPLETED",
+          "CANCELLED"
+        ]
+      },
+      "PalAppOrder": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "description": "套餐",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPlan"
+              }
+            ]
+          },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "purchaseAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "支付时间"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "外部订单编号"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "planId": {
+            "type": "string",
+            "description": "套餐ID"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "plan",
+          "channel",
+          "status",
+          "uid",
+          "planId",
+          "id"
+        ]
+      },
+      "PalAppPayment": {
+        "type": "object",
+        "properties": {
+          "subscription": {
+            "description": "订阅",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppSubscription"
+              }
+            ]
+          },
+          "order": {
+            "description": "订单",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppOrder"
+              }
+            ]
+          },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "txn": {
+            "type": "string",
+            "description": "交易流水号"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "订单外部ID"
+          },
+          "purchaseAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "购买时间"
+          },
+          "amount": {
+            "type": "string",
+            "description": "购买金额"
+          },
+          "receiptAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "取得回执时间"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "uid",
+          "txn",
+          "externalId",
+          "purchaseAt",
+          "amount",
+          "id"
+        ]
+      },
+      "UpdateDgcByRedeem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "礼品卡 code"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "PalAppRedeemByCodeResult": {
+        "type": "object",
+        "properties": {
+          "campaigId": {
+            "type": "string",
+            "description": "促销 ID"
+          },
+          "campaigName": {
+            "type": "string",
+            "description": "促销名称"
+          }
+        },
+        "required": [
+          "campaigId",
+          "campaigName"
+        ]
+      },
+      "UploadFileDto": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "文件",
+            "format": "binary"
+          },
+          "dir": {
+            "type": "string",
+            "description": "存储目录"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
+      "UploadFile": {
+        "type": "object",
+        "properties": {
+          "desc": {
+            "type": "string",
+            "description": "描述"
+          },
+          "name": {
+            "type": "string",
+            "description": "文件名称"
+          },
+          "url": {
+            "type": "string",
+            "description": "地址, 例如\n\n`https://oss.aliyun.com/uploads/2020/01/01/xxx.jpg`"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "InvitationStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "PENDING",
+          "ACCEPTED",
+          "REJECTED"
+        ]
+      },
+      "PalAppInvitation": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/InvitationStatus"
+          },
+          "id": {
+            "type": "string",
+            "description": "id"
+          },
+          "code": {
+            "type": "string",
+            "description": "邀请码"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "邀请过期时间"
+          },
+          "virtualDeviceId": {
+            "type": "string",
+            "description": "虚拟设备的id"
+          },
+          "vdAvatar": {
+            "type": "string",
+            "description": "虚拟设备的头像"
+          },
+          "vdChildName": {
+            "type": "string",
+            "description": "儿童姓名"
+          },
+          "vdName": {
+            "type": "string",
+            "description": "玩具名"
+          },
+          "creatorName": {
+            "type": "string",
+            "description": "邀请人姓名"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "expireAt",
+          "virtualDeviceId",
+          "vdAvatar",
+          "vdChildName",
+          "vdName",
+          "creatorName"
+        ]
+      },
+      "FeedbackType": {
+        "type": "string",
+        "description": "类型",
+        "enum": [
+          "APP_WISH_LIST",
+          "ABUSE_REPORT"
+        ]
+      },
+      "PalAppCreateFeedbackDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/FeedbackType"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "content"
+        ]
+      },
+      "PalAppFeedback": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/FeedbackType"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "content": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "type",
+          "uid",
+          "content",
+          "id"
+        ]
+      }
+    }
+  }
+}

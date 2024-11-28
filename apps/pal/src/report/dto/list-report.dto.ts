@@ -1,0 +1,73 @@
+import {
+  ApiProperty,
+  IntersectionType,
+  OmitType,
+  PickType,
+} from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+
+import { QueryDto } from 'src/common';
+import { getSortParams } from 'src/lib/sort';
+
+import { ReportDoc } from '../entities/report.entity';
+
+import { UpdateReportDto } from './update-report.dto';
+
+const sortParams = getSortParams(ReportDoc);
+
+export class ListReportQuery extends IntersectionType(
+  PickType(UpdateReportDto, [
+    'virtualDeviceId',
+    'status',
+    'uid',
+    'deviceSn',
+  ] as const),
+  OmitType(QueryDto, ['_sort']),
+  PickType(ReportDoc, ['userScope'] as const),
+) {
+  /**
+   * 按id筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  id?: string[];
+
+  /**
+   * 标题 精确查询
+   */
+  @IsOptional()
+  @IsString()
+  title?: string;
+
+  /**
+   * 标题 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  title_like?: string;
+
+  /**
+   * 开始时间大于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  startAt_gte?: Date;
+
+  /**
+   * 结束时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  endAt_lte?: Date;
+
+  /**
+   * 排序参数
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  _sort?: (typeof sortParams)[number];
+}

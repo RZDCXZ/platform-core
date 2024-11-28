@@ -1,0 +1,54 @@
+import {
+  ApiProperty,
+  IntersectionType,
+  OmitType,
+  PickType,
+} from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+
+import { QueryDto } from 'src/common';
+import { getSortParams } from 'src/lib/sort';
+
+import { FeedbackDoc } from '../entities/feedback.entity';
+
+import { UpdateFeedbackDto } from './update-feedback.dto';
+
+const sortParams = getSortParams(FeedbackDoc);
+
+export class ListFeedbackQuery extends IntersectionType(
+  PickType(UpdateFeedbackDto, ['uid', 'type'] as const),
+  OmitType(QueryDto, ['_sort']),
+  PickType(FeedbackDoc, ['userScope'] as const),
+) {
+  /**
+   * 创建时间大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_gt?: Date;
+
+  /**
+   * 创建时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_lt?: Date;
+
+  /**
+   * 按id筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  id?: string[];
+
+  /**
+   * 排序参数
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  _sort?: (typeof sortParams)[number];
+}

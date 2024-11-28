@@ -1,0 +1,67 @@
+import {
+  ApiProperty,
+  IntersectionType,
+  OmitType,
+  PickType,
+} from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+
+import { QueryDto } from 'src/common';
+import { getSortParams } from 'src/lib/sort';
+
+import { CampaignDoc } from '../entities/campaign.entity';
+
+import { UpdateCampaignDto } from './update-campaign.dto';
+
+const sortParams = getSortParams(CampaignDoc);
+
+export class ListCampaignQuery extends IntersectionType(
+  PickType(UpdateCampaignDto, ['gtmLabels', 'name'] as const),
+  OmitType(QueryDto, ['_sort']),
+) {
+  /**
+   * 创建时间大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_gt'?: Date;
+
+  /**
+   * 创建时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_lt'?: Date;
+
+  /**
+   * 按id筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  'id'?: string[];
+
+  /**
+   * 名称 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  'name_like'?: string;
+
+  /**
+   * 排序参数
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  '_sort'?: (typeof sortParams)[number];
+
+  /**
+   * plan id
+   */
+  @IsOptional()
+  @IsString()
+  'freePlan.id'?: string;
+}

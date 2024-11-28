@@ -1,0 +1,231 @@
+import { getModelToken } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import { ObjectId } from 'mongodb';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import { connect, Connection, Model } from 'mongoose';
+
+import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
+import { settings } from 'src/config';
+import { Order, OrderSchema } from 'src/order';
+import { UserService } from 'src/user';
+
+import { DeviceGiftCardService } from './device-gift-card.service';
+import { CreateDeviceGiftCardDto } from './dto/create-device-gift-card.dto';
+import {
+  DeviceGiftCard,
+  DeviceGiftCardSchema,
+} from './entities/device-gift-card.entity';
+
+const mockDeviceGiftCard = (): CreateDeviceGiftCardDto => ({
+  campaignId: new ObjectId().toString(),
+  code: 'code',
+  tags: ['tag1', 'tag2'],
+});
+
+describe('DeviceGiftCardService', () => {
+  let deviceGiftCardService: DeviceGiftCardService;
+  let campaignService: CampaignService;
+  let mongod: MongoMemoryServer;
+  let mongoConnection: Connection;
+  let deviceGiftCardModel: Model<DeviceGiftCard>;
+  let campaignModel: Model<Campaign>;
+  let orderModel: Model<Order>;
+
+  beforeAll(async () => {
+    mongod = await MongoMemoryServer.create();
+    const uri = mongod.getUri();
+    mongoConnection = (await connect(uri)).connection;
+    deviceGiftCardModel = mongoConnection.model<DeviceGiftCard>(
+      DeviceGiftCard.name,
+      DeviceGiftCardSchema,
+    );
+
+    // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
+    campaignModel = mongoConnection.model<Campaign>(
+      Campaign.name,
+      CampaignSchema,
+    );
+    orderModel = mongoConnection.model<Order>(Order.name, OrderSchema);
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        DeviceGiftCardService,
+        {
+          provide: getModelToken(DeviceGiftCard.name),
+          useValue: deviceGiftCardModel,
+        },
+        CampaignService,
+        {
+          provide: getModelToken(Campaign.name),
+          useValue: campaignModel,
+        },
+        {
+          provide: getModelToken(Order.name),
+          useValue: orderModel,
+        },
+        UserService,
+        {
+          provide: 'AUTH_CLIENT',
+          useValue: {
+            getUser: jest.fn().mockResolvedValue({
+              data: {
+                id: new ObjectId().toString(),
+                ns: settings.init.namespace.key,
+                scope: 'scope',
+              },
+            }),
+          },
+        },
+      ],
+    }).compile();
+
+    deviceGiftCardService = module.get<DeviceGiftCardService>(
+      DeviceGiftCardService,
+    );
+    campaignService = module.get<CampaignService>(CampaignService);
+  });
+
+  afterAll(async () => {
+    await mongoConnection.close();
+    await mongod.stop();
+  });
+
+  afterEach(async () => {
+    const collections = mongoConnection.collections;
+    for (const key in collections) {
+      const collection = collections[key];
+      await collection.deleteMany({});
+    }
+  });
+
+  it('should be defined', () => {
+    expect(deviceGiftCardModel).toBeDefined();
+    expect(campaignModel).toBeDefined();
+  });
+
+  describe('createDeviceGiftCard', () => {
+    it('should create a deviceGiftCard', async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+
+      expect(deviceGiftCard).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(deviceGiftCard).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+  });
+
+  describe('updateDeviceGiftCard', () => {
+    it('should update a deviceGiftCard', async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const updateDoc = { tags: ['tag1'] };
+      const updated = await deviceGiftCardService.update(
+        deviceGiftCard.id,
+        updateDoc,
+      );
+
+      expect(updated).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(updated).toMatchObject({
+        ...rest,
+        ...updateDoc,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+  });
+
+  describe('listDeviceGiftCard', () => {
+    it('should list deviceGiftCard', async () => {
+      await deviceGiftCardService.create(
+        { ...mockDeviceGiftCard(), code: 'code1' },
+        new Date(),
+      );
+      await deviceGiftCardService.create(
+        { ...mockDeviceGiftCard(), code: 'code2' },
+        new Date(),
+      );
+      await deviceGiftCardService.create(
+        { ...mockDeviceGiftCard(), code: 'code3' },
+        new Date(),
+      );
+      const deviceGiftCard = await deviceGiftCardService.list({});
+      expect(deviceGiftCard).toBeDefined();
+      expect(deviceGiftCard).toHaveLength(3);
+    });
+  });
+
+  describe('countDeviceGiftCard', () => {
+    it('should count deviceGiftCard', async () => {
+      await deviceGiftCardService.create(
+        { ...mockDeviceGiftCard(), code: 'code1' },
+        new Date(),
+      );
+      await deviceGiftCardService.create(
+        { ...mockDeviceGiftCard(), code: 'code2' },
+        new Date(),
+      );
+      await deviceGiftCardService.create(
+        { ...mockDeviceGiftCard(), code: 'code3' },
+        new Date(),
+      );
+      const count = await deviceGiftCardService.count({});
+      expect(count).toBeDefined();
+      expect(count).toBe(3);
+    });
+  });
+
+  describe('getDeviceGiftCard', () => {
+    it('should get a deviceGiftCard', async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const found = await deviceGiftCardService.get(deviceGiftCard.id);
+      expect(found).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(deviceGiftCard).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+  });
+
+  describe('deleteDeviceGiftCard', () => {
+    it('should delete a deviceGiftCard', async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const deleted = await deviceGiftCardService.delete(deviceGiftCard.id);
+
+      expect(deleted).toBeDefined();
+      const { campaignId, ...rest } = toBeCreated;
+      expect(deviceGiftCard).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+  });
+});

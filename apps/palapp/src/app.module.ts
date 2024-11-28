@@ -1,0 +1,110 @@
+import { BullModule } from '@nestjs/bull';
+import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
+import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import { seconds, ThrottlerModule } from '@nestjs/throttler';
+import memcachedStore from 'cache-manager-memcached-store';
+import MemCache from 'memcache-pp';
+import { ThrottlerStorageRedisService } from 'nestjs-throttler-storage-redis';
+
+import { AccessControlModule } from './access-control';
+import { AccessControlGuard } from './access-control/access-control.guard';
+import { AchievementModule } from './achievement';
+import { AchievementTypeModule } from './achievement-type';
+import { AiotClientModule } from './aiot-client';
+import { AuthModule, JwtAuthGuard } from './auth';
+import { AuthClientModule } from './auth-client';
+import { CharacterModule } from './character';
+import { FieldNullMiddleware } from './common/field-null.middleware';
+import { RouteLoggerMiddleware } from './common/route-logger.middleware';
+import { settings } from './config';
+import { FeedbackModule } from './feedback';
+import { HelloController } from './hello.controller';
+import { InvitationModule } from './invitation';
+import { PalClientModule } from './pal-client';
+import { PlanModule } from './plan';
+import { PmsClientModule } from './pms-client';
+import { PresetPromptModule } from './preset-prompt';
+import { RedisModule } from './redis';
+import { SettingsModule } from './settings/settings.module';
+import { SubscriptionModule } from './subscription';
+import { UploaderModule } from './uploader';
+import { UserModule } from './user';
+import { VirtualDeviceModule } from './virtual-device/virtual-device.module';
+import { VoiceModule } from './voice';
+
+@Module({
+  imports: [
+    MongooseModule.forRoot(settings.mongo.url),
+    BullModule.forRoot({
+      redis: settings.redis,
+    }),
+    CacheModule.register({
+      isGlobal: true,
+      store: memcachedStore,
+      driver: MemCache,
+      max: 100,
+      ttl: 5,
+      // Store-specific configuration:
+      options: {
+        hosts: [settings.memcached.url],
+      },
+    }),
+    ThrottlerModule.forRootAsync({
+      useFactory: () => {
+        return {
+          throttlers: [{ ttl: seconds(60), limit: 10 }],
+          storage: new ThrottlerStorageRedisService(settings.redis),
+        };
+      },
+    }),
+    AccessControlModule,
+    AchievementTypeModule,
+    AchievementModule,
+    AuthModule,
+    CharacterModule,
+    SettingsModule,
+    PlanModule,
+    PresetPromptModule,
+    RedisModule,
+    SubscriptionModule,
+    ScheduleModule.forRoot(),
+    VirtualDeviceModule,
+    VoiceModule,
+    UserModule,
+    AuthClientModule,
+    PalClientModule,
+    AiotClientModule,
+    PmsClientModule,
+    UploaderModule,
+    InvitationModule,
+    FeedbackModule,
+  ],
+  controllers: [HelloController],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AccessControlGuard,
+    },
+  ],
+})
+export class AppModule implements NestModule {
+  constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
+
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
+    consumer.apply(FieldNullMiddleware).forRoutes('*');
+  }
+
+  async onModuleDestroy() {
+    this.cacheManager.store.getClient((_, { client }) => {
+      client.disconnect();
+    });
+  }
+}

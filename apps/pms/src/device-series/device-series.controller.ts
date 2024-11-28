@@ -1,0 +1,134 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Res,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+import { Response } from 'express';
+
+import { errCodes } from 'src/common';
+
+import { DeviceSeriesService } from './device-series.service';
+import { CreateDeviceSeriesDto } from './dto/create-device-series.dto';
+import { ListDeviceSeriesQuery } from './dto/list-device-series.dto';
+import { UpdateDeviceSeriesDto } from './dto/update-device-series.dto';
+import { DeviceSeries } from './entities/device-series.entity';
+
+@ApiTags('device')
+@ApiBearerAuth()
+@Controller('device-series')
+export class DeviceSeriesController {
+  constructor(private readonly deviceSeriesService: DeviceSeriesService) {}
+
+  /**
+   * Create device series
+   */
+  @ApiOperation({ operationId: 'createDeviceSeries' })
+  @ApiCreatedResponse({
+    description: 'The device series has been successfully created.',
+    type: DeviceSeries,
+  })
+  @Post()
+  create(@Body() createDto: CreateDeviceSeriesDto) {
+    return this.deviceSeriesService.create(createDto);
+  }
+
+  /**
+   * List device series
+   */
+  @ApiOperation({ operationId: 'listDeviceSeries' })
+  @ApiOkResponse({
+    description: 'A paged array of device series.',
+    type: [DeviceSeries],
+  })
+  @Get()
+  async list(@Query() query: ListDeviceSeriesQuery, @Res() res: Response) {
+    const count = await this.deviceSeriesService.count(query);
+    const data = await this.deviceSeriesService.list(query);
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Find device series by id
+   */
+  @ApiOperation({ operationId: 'getDeviceSeries' })
+  @ApiOkResponse({
+    description: 'The device series with expected id.',
+    type: DeviceSeries,
+  })
+  @Get(':deviceSeriesId')
+  async get(@Param('deviceSeriesId') deviceSeriesId: string) {
+    const deviceSeries = await this.deviceSeriesService.get(deviceSeriesId);
+    if (!deviceSeries)
+      throw new NotFoundException({
+        code: errCodes.DEVICE_SERIES_NOT_FOUND,
+        message: `Device series ${deviceSeriesId} not found.`,
+        details: [
+          {
+            message: `Device series ${deviceSeriesId} not found.`,
+            field: 'deviceSeriesId',
+          },
+        ],
+      });
+    return deviceSeries;
+  }
+
+  /**
+   * Update device series
+   */
+  @ApiOperation({ operationId: 'updateDeviceSeries' })
+  @ApiOkResponse({
+    description: 'The device series updated.',
+    type: DeviceSeries,
+  })
+  @Patch(':deviceSeriesId')
+  async update(
+    @Param('deviceSeriesId') deviceSeriesId: string,
+    @Body() updateDto: UpdateDeviceSeriesDto,
+  ) {
+    const deviceSeries = await this.deviceSeriesService.update(
+      deviceSeriesId,
+      updateDto,
+    );
+    if (!deviceSeries)
+      throw new NotFoundException({
+        code: errCodes.DEVICE_SERIES_NOT_FOUND,
+        message: `Device series ${deviceSeriesId} not found.`,
+        details: [
+          {
+            message: `Device series ${deviceSeriesId} not found.`,
+            field: 'deviceSeriesId',
+          },
+        ],
+      });
+    return deviceSeries;
+  }
+
+  /**
+   * Delete device series
+   */
+  @ApiOperation({ operationId: 'deleteDeviceSeries' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(':deviceSeriesId')
+  async delete(@Param('deviceSeriesId') deviceSeriesId: string) {
+    await this.deviceSeriesService.delete(deviceSeriesId);
+  }
+}

@@ -1,0 +1,149 @@
+import { InjectQueue } from '@nestjs/bull';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Res,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+import { Queue } from 'bull';
+import { Response } from 'express';
+
+import { errCodes } from 'src/common';
+
+import { DeviceGenRecordService } from './device-gen-record.service';
+import { CreateDeviceGenRecordDto } from './dto/create-device-gen-record.dto';
+import { ListDeviceGenRecordQuery } from './dto/list-device-gen-record.dto';
+import { UpdateDeviceGenRecordDto } from './dto/update-device-gen-record.dto';
+import { DeviceGenRecord } from './entities/device-gen-record.entity';
+
+@ApiTags('device')
+@ApiBearerAuth()
+@Controller('device-gen-records')
+export class DeviceGenRecordController {
+  constructor(
+    private readonly deviceGenRecordService: DeviceGenRecordService,
+    @InjectQueue('device-gen-record')
+    private readonly deviceGenRecordQueue: Queue,
+  ) {}
+
+  /**
+   * Create device generation record
+   */
+  @ApiOperation({ operationId: 'createDeviceGenRecord' })
+  @ApiCreatedResponse({
+    description: 'The device generation record has been successfully created.',
+    type: DeviceGenRecord,
+  })
+  @Post()
+  async create(@Body() createDto: CreateDeviceGenRecordDto) {
+    const deviceGenRecord = await this.deviceGenRecordService.create(createDto);
+
+    await this.deviceGenRecordQueue.add(
+      'batch-create-device',
+      deviceGenRecord.id,
+    );
+
+    return deviceGenRecord;
+  }
+
+  /**
+   * List device generation records
+   */
+  @ApiOperation({ operationId: 'listDeviceGenRecords' })
+  @ApiOkResponse({
+    description: 'A paged array of device generation records.',
+    type: [DeviceGenRecord],
+  })
+  @Get()
+  async list(@Query() query: ListDeviceGenRecordQuery, @Res() res: Response) {
+    const count = await this.deviceGenRecordService.count(query);
+    const data = await this.deviceGenRecordService.list(query);
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Find device generation record by id
+   */
+  @ApiOperation({ operationId: 'getDeviceGenRecord' })
+  @ApiOkResponse({
+    description: 'The device generation record with the expected id.',
+    type: DeviceGenRecord,
+  })
+  @Get(':deviceGenRecordId')
+  async get(@Param('deviceGenRecordId') deviceGenRecordId: string) {
+    const deviceGenRecord =
+      await this.deviceGenRecordService.get(deviceGenRecordId);
+    if (!deviceGenRecord)
+      throw new NotFoundException({
+        code: errCodes.DEVICE_GEN_RECORD_NOT_FOUND,
+        message: `Device generation record ${deviceGenRecordId} not found.`,
+        details: [
+          {
+            message: `Device generation record ${deviceGenRecordId} not found.`,
+            field: 'deviceGenRecordId',
+          },
+        ],
+      });
+    return deviceGenRecord;
+  }
+
+  /**
+   * Update device generation record
+   */
+  @ApiOperation({ operationId: 'updateDeviceGenRecord' })
+  @ApiOkResponse({
+    description: 'The device generation record updated.',
+    type: DeviceGenRecord,
+  })
+  @Patch(':deviceGenRecordId')
+  async update(
+    @Param('deviceGenRecordId') deviceGenRecordId: string,
+    @Body() updateDto: UpdateDeviceGenRecordDto,
+  ) {
+    const deviceGenRecord = await this.deviceGenRecordService.update(
+      deviceGenRecordId,
+      updateDto,
+    );
+    if (!deviceGenRecord)
+      throw new NotFoundException({
+        code: errCodes.DEVICE_GEN_RECORD_NOT_FOUND,
+        message: `Device generation record ${deviceGenRecordId} not found.`,
+        details: [
+          {
+            message: `Device generation record ${deviceGenRecordId} not found.`,
+            field: 'deviceGenRecordId',
+          },
+        ],
+      });
+    return deviceGenRecord;
+  }
+
+  /**
+   * Delete device generation record
+   */
+  @ApiOperation({ operationId: 'deleteDeviceGenRecord' })
+  @ApiNoContentResponse({
+    description: 'The device generation record has been successfully deleted.',
+  })
+  @Delete(':deviceGenRecordId')
+  @HttpCode(204)
+  async delete(@Param('deviceGenRecordId') deviceGenRecordId: string) {
+    await this.deviceGenRecordService.delete(deviceGenRecordId);
+  }
+}

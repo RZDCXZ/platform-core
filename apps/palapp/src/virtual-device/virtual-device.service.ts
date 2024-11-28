@@ -1,0 +1,672 @@
+import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import {
+  CreateVirtualDeviceDto,
+  FamilyMemberRelationship,
+  ListConversationsRequest,
+  ListReportsRequest,
+  ListVirtualDevicesRequest,
+  CoreAPIClient as PalCoreAPIClient,
+  UpdateVirtualDeviceDto,
+} from '@haivivi/pal-sdk-ts';
+import { ForbiddenException, Inject, Injectable } from '@nestjs/common';
+import dayjs from 'dayjs';
+import { intersection, uniqBy } from 'lodash';
+
+import { errCodes } from 'src/common';
+import { ResourceRole } from 'src/common/resource-role';
+import { settings } from 'src/config';
+
+import { PalAppAcceptInviteVdFamilyMemberDto } from './dto/accept-invite-family-member.dto';
+import { PalAppCreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
+import { PalAppListConversationQuery } from './dto/list-conversation.dto';
+import { PalAppListReportQuery } from './dto/list-report.dto';
+import { PalAppListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
+import { PalAppRejectInviteVdFamilyMemberDto } from './dto/reject-invite-family-member.dto';
+import { PalAppUpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
+import { PalAppUpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
+import { PalAppAchievementProgress } from './entities/achievement-progress.entity';
+import { PalAppConversation } from './entities/conversation.entity';
+import { PalAppGearStateResult } from './entities/gear-state/gear-state-result.entity';
+import { PalAppVdInvitationResult } from './entities/invitation.entity';
+import { PalAppReport } from './entities/report.entity';
+import {
+  PalAppVdFamilyMember,
+  PalAppVdRolePermission,
+  PalAppVirtualDevice,
+} from './entities/virtual-device.entity';
+
+export type ListVirtualDeviceResult = {
+  list: PalAppVirtualDevice[];
+  count: number;
+};
+
+export type ListConversationResult = {
+  list: PalAppConversation[];
+  count: number;
+};
+
+export type ListReportResult = {
+  list: PalAppReport[];
+  count: number;
+};
+
+export type ListAchievementProgressResult = {
+  list: PalAppAchievementProgress[];
+  count: number;
+};
+
+const LIST_LIMIT = 1000;
+
+@Injectable()
+export class VirtualDeviceService {
+  constructor(
+    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
+    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
+  ) {}
+
+  async create(
+    uid: string,
+    createDto: PalAppCreateVirtualDeviceDto,
+  ): Promise<PalAppVirtualDevice> {
+    const { child, ...rest } = createDto;
+    const body: CreateVirtualDeviceDto = { uid, ...rest };
+    if (child) {
+      const { birthday, ...childRest } = child;
+      body.child = {
+        ...childRest,
+        ...(birthday && { birthday: birthday.toISOString() }),
+      };
+    }
+    const res = await this.palClient.createVirtualDevice(
+      {
+        body,
+      },
+      { headers: { 'x-service-run-as': uid } },
+    );
+    return PalAppVirtualDevice.transToInstance(res.data);
+  }
+
+  async list(
+    uid: string,
+    query: PalAppListVirtualDeviceQuery,
+  ): Promise<ListVirtualDeviceResult> {
+    // 分别获取 用户拥有的设备 和 用户被共享的设备，需要去重
+    const ownerVds = await this.palClient.listVirtualDevices({
+      ...query,
+      _limit: LIST_LIMIT,
+      uid,
+    } as ListVirtualDevicesRequest);
+    const memberVds = await this.palClient.listVirtualDevices({
+      ...query,
+      _limit: LIST_LIMIT,
+      'familyMembers.uid': uid,
+    } as ListVirtualDevicesRequest);
+
+    const list = uniqBy([...ownerVds.data, ...memberVds.data], 'id').map(
+      (vd) => {
+        const { uid: ownerId, familyMembers } = vd;
+        if (ownerId === uid) {
+          return {
+            ...PalAppVirtualDevice.transToInstance(vd),
+            permissions: PalAppVdRolePermission[ResourceRole.OWNER],
+          };
+        } else {
+          const member = familyMembers.find((m) => m.uid === uid);
+          if (member) {
+            return {
+              ...PalAppVirtualDevice.transToInstance(vd),
+              permissions: PalAppVdRolePermission[ResourceRole.FAMILY_MEMBER],
+            };
+          }
+        }
+        return PalAppVirtualDevice.transToInstance(vd);
+      },
+    );
+
+    const count = list.length;
+
+    return { list, count };
+  }
+
+  async get(id: string): Promise<PalAppVirtualDevice> {
+    const res = await this.palClient.getVirtualDevice({
+      virtualDeviceId: id,
+    });
+    return PalAppVirtualDevice.transToInstance(res.data);
+  }
+
+  async update(
+    uid: string,
+    id: string,
+    updateDto: PalAppUpdateVirtualDeviceDto,
+  ): Promise<PalAppVirtualDevice> {
+    const { child, ...rest } = updateDto;
+    const body: UpdateVirtualDeviceDto = { ...rest };
+    if (child) {
+      const { birthday, ...childRest } = child;
+      body.child = {
+        ...childRest,
+        ...(birthday && { birthday: birthday.toISOString() }),
+      };
+    }
+    const res = await this.palClient.updateVirtualDevice(
+      {
+        virtualDeviceId: id,
+        body,
+      },
+      { headers: { 'x-service-run-as': uid } },
+    );
+    return PalAppVirtualDevice.transToInstance(res.data);
+  }
+
+  async delete(uid: string, id: string) {
+    return await this.palClient.deleteVirtualDevice(
+      {
+        virtualDeviceId: id,
+      },
+      { headers: { 'x-service-run-as': uid } },
+    );
+  }
+
+  /**
+   * Family Member
+   */
+
+  /**
+   * List family members
+   *
+   * @param virtualDeviceId virtual device id
+   * @returns
+   */
+  async listFamilyMembers(
+    virtualDeviceId: string,
+  ): Promise<PalAppVdFamilyMember[]> {
+    const res = await this.palClient.listVdFamilyMembers({
+      virtualDeviceId,
+    });
+    const list = res.data.map((member) =>
+      PalAppVdFamilyMember.transToInstance(member),
+    );
+    return list;
+  }
+
+  /**
+   * Delete family member
+   *
+   * @param virtualDeviceId virtual device id
+   * @param familyMemberId family member id
+   */
+  async deleteFamilyMember(
+    uid: string,
+    virtualDeviceId: string,
+    familyMemberId: string,
+  ) {
+    await this.palClient.deleteVdFamilyMember(
+      {
+        virtualDeviceId,
+        familyMemberId,
+      },
+      { headers: { 'x-service-run-as': uid } },
+    );
+  }
+
+  /**
+   * Update family member
+   *
+   * @param virtualDeviceId virtual device id
+   * @param familyMemberId family member id
+   */
+  async updateFamilyMember(
+    uid: string,
+    virtualDeviceId: string,
+    familyMemberId: string,
+    updateDto: PalAppUpdateVdFamilyMemberDto,
+  ): Promise<PalAppVdFamilyMember> {
+    const { relationship, ...rest } = updateDto;
+    const res = await this.palClient.updateVdFamilyMember(
+      {
+        virtualDeviceId,
+        familyMemberId,
+        body: {
+          relationship: FamilyMemberRelationship[relationship],
+          ...rest,
+        },
+      },
+      { headers: { 'x-service-run-as': uid } },
+    );
+    return PalAppVdFamilyMember.transToInstance(res.data);
+  }
+
+  /**
+   * Invite family member
+   *
+   * @param virtualDeviceId virtual device id
+   * @returns
+   */
+  async inviteFamilyMember(
+    userId: string,
+    virtualDeviceId: string,
+  ): Promise<PalAppVdInvitationResult> {
+    const res = await this.palClient.createInvitation(
+      {
+        body: { virtualDeviceId, createBy: userId },
+      },
+      { headers: { 'x-service-run-as': userId } },
+    );
+    return {
+      url: `${settings.www.endpoint}/invitation/${res.data.id}`,
+      code: res.data.code,
+      invitationId: res.data.id,
+    };
+  }
+
+  /**
+   * Accept family member invatation
+   *
+   * @param virtualDeviceId virtual device id
+   * @param acceptlInviteDto PalAppAcceptInviteVdFamilyMemberDto
+   */
+  async acceptInviteFamilyMember(
+    userId: string,
+    virtualDeviceId: string,
+    acceptlInviteDto: PalAppAcceptInviteVdFamilyMemberDto,
+  ): Promise<PalAppVdFamilyMember> {
+    const { invitationId, relationship, ...rest } = acceptlInviteDto;
+    await this.palClient.acceptInvitation(
+      {
+        invitationId,
+        body: {
+          uid: userId,
+          relationship: FamilyMemberRelationship[relationship],
+          ...rest,
+        },
+      },
+      { headers: { 'x-service-run-as': userId } },
+    );
+    const members = await this.listFamilyMembers(virtualDeviceId);
+    return members.find((item) => item.uid === userId);
+  }
+
+  /**
+   * Reject family member invatation
+   *
+   * @param virtualDeviceId virtual device id
+   * @param arejectInviteDto PalAppRejectInviteVdFamilyMemberDto
+   */
+  async rejectInviteFamilyMember(
+    userId: string,
+    virtualDeviceId: string,
+    arejectInviteDto: PalAppRejectInviteVdFamilyMemberDto,
+  ) {
+    const { invitationId, ...rest } = arejectInviteDto;
+    await this.palClient.rejectInvitation(
+      {
+        invitationId,
+        body: rest,
+      },
+      { headers: { 'x-service-run-as': userId } },
+    );
+  }
+
+  /**
+   * Device state
+   */
+
+  /**
+   * Get gear state
+   * @param gearId
+   * @returns
+   */
+  async getGearState(gearId: string): Promise<PalAppGearStateResult> {
+    const res = await this.aiotClient.getGearState({
+      projectKeyOrId: settings.aiot.project.key,
+      gearId,
+    });
+    return PalAppGearStateResult.transToInstance(res.data);
+  }
+
+  /**
+   * list convertsation
+   * @param virtualDeviceId
+   * @param uid
+   * @returns
+   */
+  async listConversations(
+    virtualDeviceId: string,
+    uid: string,
+    query: PalAppListConversationQuery,
+  ): Promise<ListConversationResult> {
+    const { _sort, createAt_gt, createAt_lt, ...rest } = query;
+    const res = await this.palClient.listConversations({
+      virtualDeviceIds: [virtualDeviceId],
+      userId: uid,
+      ...(query && { _sort: _sort as ListConversationsRequest.Sort }),
+      ...(createAt_gt && { createAt_gt: dayjs(createAt_gt).toISOString() }),
+      ...(createAt_lt && { createAt_lt: dayjs(createAt_lt).toISOString() }),
+      ...rest,
+    });
+    const list = res.data.map((conversation) =>
+      PalAppConversation.transToInstance(conversation),
+    );
+    const count = res.headers['x-total-count'];
+    return { list, count };
+  }
+
+  /**
+   * get convertsation
+   * @param id
+   * @returns
+   */
+  async getConversation(id: string): Promise<PalAppConversation> {
+    const res = await this.palClient.getConversation({
+      conversationId: id,
+    });
+    return PalAppConversation.transToInstance(res.data);
+  }
+
+  /**
+   * list reports
+   * @param virtualDeviceId
+   * @param uid
+   * @returns
+   */
+  async listReports(
+    virtualDeviceId: string,
+    uid: string,
+    query: PalAppListReportQuery,
+  ): Promise<ListReportResult> {
+    const { _sort, startAt_gte, endAt_lte, ...rest } = query;
+    const res = await this.palClient.listReports({
+      virtualDeviceId,
+      uid,
+      ...(query && { _sort: _sort as ListReportsRequest.Sort }),
+      ...(startAt_gte && { startAt_gte: dayjs(startAt_gte).toISOString() }),
+      ...(endAt_lte && { endAt_lte: dayjs(endAt_lte).toISOString() }),
+      ...rest,
+    } as ListReportsRequest);
+    const list = res.data.map((report) => PalAppReport.transToInstance(report));
+    const count = res.headers['x-total-count'];
+    return { list, count };
+  }
+
+  /**
+   * get report
+   * @param id
+   * @returns
+   */
+  async getReport(id: string): Promise<PalAppReport> {
+    const res = await this.palClient.getReport({
+      reportId: id,
+    });
+    return PalAppReport.transToInstance(res.data);
+  }
+
+  /**
+   * list achievement progress
+   * @param virtualDeviceId
+   * @param uid
+   * @returns
+   */
+  async listAchievementProgress(
+    virtualDeviceId: string,
+    uid: string,
+  ): Promise<ListAchievementProgressResult> {
+    const res = await this.palClient.listAchievementProgress({
+      virtualDeviceId,
+      uid,
+    });
+    const list = res.data.map((achievementProgress) =>
+      PalAppAchievementProgress.transToInstance(achievementProgress),
+    );
+    const count = res.headers['x-total-count'];
+    return { list, count };
+  }
+
+  /**
+   * get achievement progress
+   * @param id
+   * @returns
+   */
+  async getAchievementProgress(id: string): Promise<PalAppAchievementProgress> {
+    const res = await this.palClient.getAchievementProgress({
+      AchievementProgressId: id,
+    });
+    return PalAppAchievementProgress.transToInstance(res.data);
+  }
+
+  /**
+   * Unbind device
+   * @param id
+   * @param dto
+   * @returns
+   */
+  async unbind(uid: string, id: string) {
+    return await this.palClient.unbindDevice(
+      {
+        virtualDeviceId: id,
+      },
+      { headers: { 'x-service-run-as': uid } },
+    );
+  }
+
+  /**
+   * 获取用户在该资源中的角色列表
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  getRoles(userId: string, vd: PalAppVirtualDevice): ResourceRole[] {
+    const roles = [];
+    if (vd.uid === userId) {
+      roles.push(ResourceRole.OWNER);
+    }
+    if (vd.familyMembers) {
+      const acceptFamilyUids = vd.familyMembers.map((item) => item.uid);
+      if (acceptFamilyUids.includes(userId)) {
+        roles.push(ResourceRole.FAMILY_MEMBER);
+      }
+    }
+    return roles;
+  }
+
+  /**
+   * 判断是否可以查看该资源
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  canView(userId: string, vd: PalAppVirtualDevice): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (
+      intersection([ResourceRole.OWNER, ResourceRole.FAMILY_MEMBER], roles)
+        .length > 0
+    ) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VIRTUAL_DEVICE_VIEW_FORBIDDEN,
+      message: `The user ${userId} has no permission to view the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to view the virtual device ${vd.id}.`,
+          field: 'userId',
+        },
+        {
+          message: `The user ${userId} has no permission to view the virtual device ${vd.id}.`,
+          field: 'virtualDeviceId',
+        },
+      ],
+    });
+  }
+
+  /**
+   * 判断是否可以更新该资源
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  canUpdate(userId: string, vd: PalAppVirtualDevice): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (roles.includes(ResourceRole.OWNER)) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VIRTUAL_DEVICE_UPDATE_FORBIDDEN,
+      message: `The user ${userId} has no permission to update the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to update the virtual device ${vd.id}.`,
+          field: 'userId',
+        },
+        {
+          message: `The user ${userId} has no permission to update the virtual device ${vd.id}.`,
+          field: 'virtualDeviceId',
+        },
+      ],
+    });
+  }
+
+  /**
+   * 判断是否可以更新该资源
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  canDelete(userId: string, vd: PalAppVirtualDevice): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (roles.includes(ResourceRole.OWNER)) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VIRTUAL_DEVICE_DELETE_FORBIDDEN,
+      message: `The user ${userId} has no permission to delete the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to delete the virtual device ${vd.id}.`,
+          field: 'userId',
+        },
+        {
+          message: `The user ${userId} has no permission to delete the virtual device ${vd.id}.`,
+          field: 'virtualDeviceId',
+        },
+      ],
+    });
+  }
+
+  /**
+   * 判断是否可以邀请家庭成员
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  canInviteFamilyMember(
+    userId: string,
+    vd: PalAppVirtualDevice,
+  ): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (roles.includes(ResourceRole.OWNER)) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VD_INVITE_FAMILY_MEMBER_FORBIDDEN,
+      message: `The user ${userId} has no permission to invite family member to the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to invite family member to the virtual device ${vd.id}.`,
+          field: 'userId',
+        },
+        {
+          message: `The user ${userId} has no permission to invite family member to the virtual device ${vd.id}.`,
+          field: 'virtualDeviceId',
+        },
+      ],
+    });
+  }
+
+  /**
+   * 判断是否可以删除家庭成员
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  canDeleteFamilyMember(
+    userId: string,
+    vd: PalAppVirtualDevice,
+  ): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (roles.includes(ResourceRole.OWNER)) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VD_INVITE_FAMILY_MEMBER_FORBIDDEN,
+      message: `The user ${userId} has no permission to delete family member from the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to delete family member from the virtual device ${vd.id}.`,
+          field: 'userId',
+        },
+        {
+          message: `The user ${userId} has no permission to delete family member from the virtual device ${vd.id}.`,
+          field: 'virtualDeviceId',
+        },
+      ],
+    });
+  }
+
+  /**
+   * 判断是否可以更新家庭成员
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  canUpdateFamilyMember(
+    userId: string,
+    vd: PalAppVirtualDevice,
+  ): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (roles.includes(ResourceRole.OWNER)) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VD_INVITE_FAMILY_MEMBER_FORBIDDEN,
+      message: `The user ${userId} has no permission to update family member about the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to update family member about the virtual device ${vd.id}.`,
+          field: 'userId',
+        },
+        {
+          message: `The user ${userId} has no permission to update family member about the virtual device ${vd.id}.`,
+          field: 'virtualDeviceId',
+        },
+      ],
+    });
+  }
+
+  /**
+   * 判断是否可以解绑设备
+   * @param userId
+   * @param vd
+   * @returns
+   */
+  canUnbind(userId: string, vd: PalAppVirtualDevice): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (roles.includes(ResourceRole.OWNER)) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VD_INVITE_FAMILY_MEMBER_FORBIDDEN,
+      message: `The user ${userId} has no permission to unbind the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to unbind the virtual device ${vd.id}.`,
+          field: 'userId',
+        },
+        {
+          message: `The user ${userId} has no permission to unbind the virtual device ${vd.id}.`,
+          field: 'virtualDeviceId',
+        },
+      ],
+    });
+  }
+}

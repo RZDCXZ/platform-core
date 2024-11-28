@@ -1,0 +1,336 @@
+import { Injectable } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
+import { InjectModel } from '@nestjs/mongoose';
+import dayjs from 'dayjs';
+import { Model } from 'mongoose';
+
+import { settings } from 'src/config';
+import { MembershipRenewedEvent } from 'src/events';
+import { MEMBERSHIP_RENEWED } from 'src/events/constants';
+import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { OrderService, OrderStatus } from 'src/order';
+import { PaymentDocument, PaymentService } from 'src/payment';
+import { Plan, PlanPeriod } from 'src/plan';
+import { SubscriptionService, SubscriptionStatus } from 'src/subscription';
+import { UserService } from 'src/user';
+import { PalUser } from 'src/user/entities/user.entity';
+
+import { CreateMembershipDto } from './dto/create-membership.dto';
+import { ListMembershipQuery } from './dto/list-membership.dto';
+import { UpdateMembershipDto } from './dto/update-membership.dto';
+import { Membership, MembershipDocument } from './entities/membership.entity';
+
+@Injectable()
+export class MembershipService {
+  constructor(
+    @InjectModel(Membership.name)
+    private readonly membershipModel: Model<MembershipDocument>,
+    private readonly orderService: OrderService,
+    private readonly paymentService: PaymentService,
+    private readonly subscriptionService: SubscriptionService,
+    private readonly userService: UserService,
+  ) {}
+
+  async create(createDto: CreateMembershipDto) {
+    let user: PalUser;
+    try {
+      user = await this.userService.get(createDto.uid);
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during membership creation:',
+        error,
+      );
+    }
+    const createdMembership = new this.membershipModel({
+      ...createDto,
+      userScope: user?.scope,
+    });
+    return createdMembership.save();
+  }
+
+  count(query: ListMembershipQuery): Promise<number> {
+    const { filter } = buildMongooseQuery(query);
+    return this.membershipModel.countDocuments(filter).exec();
+  }
+
+  list(query: ListMembershipQuery): Promise<MembershipDocument[]> {
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    return this.membershipModel
+      .find(filter)
+      .sort(sort)
+      .skip(offset)
+      .limit(limit)
+      .exec();
+  }
+
+  get(id: string): Promise<MembershipDocument> {
+    return this.membershipModel.findById(id).exec();
+  }
+
+  getByUId(uid: string): Promise<MembershipDocument> {
+    return this.membershipModel.findOne({ uid }).exec();
+  }
+
+  async update(
+    id: string,
+    updateDto: UpdateMembershipDto,
+  ): Promise<MembershipDocument> {
+    try {
+      if (updateDto.uid) {
+        const user = await this.userService.get(updateDto.uid);
+        updateDto['userScope'] = user.scope;
+      }
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during membership update:',
+        error,
+      );
+    }
+    return this.membershipModel
+      .findByIdAndUpdate(id, updateDto, { new: true })
+      .exec();
+  }
+
+  delete(id: string) {
+    return this.membershipModel.findByIdAndDelete(id).exec();
+  }
+
+  deleteByUId(uid: string) {
+    return this.membershipModel.findOneAndDelete({ uid }).exec();
+  }
+
+  async upsertByUId(uid: string, createDto: CreateMembershipDto) {
+    let user: PalUser;
+    try {
+      user = await this.userService.get(createDto.uid);
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during membership upsert:',
+        error,
+      );
+    }
+    return this.membershipModel
+      .findOneAndUpdate(
+        { uid },
+        { ...createDto, userScope: user?.scope },
+        { upsert: true, new: true },
+      )
+      .exec();
+  }
+
+  async getOrCreate(
+    query: Partial<Membership>,
+    update: Partial<Membership>,
+  ): Promise<MembershipDocument> {
+    try {
+      const user = await this.userService.get(query.uid);
+      update['userScope'] = user.scope;
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during membership get or create:',
+        error,
+      );
+    }
+    return this.membershipModel
+      .findOneAndUpdate(
+        query,
+        { $setOnInsert: update },
+        {
+          new: true, // Return the updated or inserted document
+          upsert: true, // Insert a new document if no document matches the query
+        },
+      )
+      .exec();
+  }
+
+  /**
+   * 获取会员有效期天数
+   * @param period
+   * @returns
+   */
+  getPeriodDays(period: PlanPeriod) {
+    switch (period) {
+      case PlanPeriod.MONTH:
+        return 31;
+      case PlanPeriod.QUARTER:
+        return 3 * 31;
+      case PlanPeriod.YEAR:
+        return 12 * 31;
+      default:
+        return 0;
+    }
+  }
+
+  /**
+   * 延长会员有效期
+   */
+  @OnEvent(MEMBERSHIP_RENEWED)
+  async renew(payload: MembershipRenewedEvent): Promise<PaymentDocument> {
+    const { payment, gtmLabels } = payload;
+
+    const { order, subscription, uid } = payment;
+
+    let plan: Plan;
+    let periodDays = 0;
+
+    // 订单来的
+    if (order) {
+      if (!order.plan) {
+        console.error(
+          `Failed to renew membership: No plan found in order, orderId=${order.id}`,
+        );
+        return;
+      }
+      plan = order.plan;
+      periodDays = this.getPeriodDays(plan.period);
+
+      // 更新 order
+      const ok = await this.orderService.compareStatusAndUpdate(
+        payment.order.id,
+        OrderStatus.UNPAID,
+        {
+          status: OrderStatus.COMPLETED,
+          purchaseAt: payment.purchaseAt,
+          channel: payment.channel,
+        },
+      );
+      if (!ok) {
+        throw new Error(
+          `Failed to renew membership: Order status is not UNPAID, orderId=${order.id}`,
+        );
+      }
+    }
+    // 订阅来的
+    else if (subscription) {
+      if (!subscription.plan) {
+        console.error(
+          `Failed to renew membership: No plan found in subscription, subscriptionId=${subscription.id}`,
+        );
+        return;
+      }
+      plan = subscription.plan;
+      periodDays = this.getPeriodDays(plan.period);
+
+      // 下次订阅时间
+      const nextRenewAt = dayjs()
+        .add(periodDays * 24 - settings.subscription.triggerBufferTime, 'h')
+        .toDate();
+
+      let status = SubscriptionStatus.VALID;
+      const nextRenewCount = subscription.renewCount + 1;
+
+      if (
+        nextRenewCount >= subscription.maximumRenewCount &&
+        subscription.maximumRenewCount > 0
+      ) {
+        status = SubscriptionStatus.CANCELLED;
+      }
+
+      // 更新订阅
+      const ok = await this.subscriptionService.compareRenewCountAndUpdate(
+        subscription.id,
+        subscription.renewCount,
+        {
+          renewCount: nextRenewCount,
+          paidTotal: (+subscription.paidTotal + +payment.amount).toString(),
+          nextRenewAt,
+          status,
+          channel: payment.channel,
+        },
+      );
+      if (!ok) {
+        return;
+      }
+    } else {
+      console.error(
+        `Failed to renew membership: Unknown payment source, paymentId=${payment.id}`,
+      );
+      return;
+    }
+
+    if (periodDays == 0) {
+      return;
+    }
+
+    const nowSec = Math.ceil(Date.now() / 1000);
+    const addSec = periodDays * 24 * 60 * 60;
+
+    // 给会员延长期限(或创建新会员)
+    // 1. 尝试新建会员
+    const user = await this.userService.get(uid);
+    let membership = await this.membershipModel
+      .findOneAndUpdate(
+        { uid },
+        {
+          $setOnInsert: {
+            uid,
+            gtmLabels: gtmLabels || [],
+            expiryUnixSec: nowSec + addSec,
+            userScope: user?.scope,
+          },
+        },
+        {
+          upsert: true,
+          new: false,
+        },
+      )
+      .exec();
+
+    if (!membership) {
+      // 更新 payment
+      return await this.paymentService.update(payment.id, {
+        data: JSON.stringify({
+          extendSec: addSec,
+          expireAtAfterPurchase: new Date((nowSec + addSec) * 1000),
+        }),
+      });
+    }
+
+    // 2. 尝试更新已过期会员
+    membership = await this.membershipModel
+      .findOneAndUpdate(
+        {
+          uid,
+          expiryUnixSec: { $lte: nowSec },
+        },
+        {
+          $set: { expiryUnixSec: nowSec + addSec },
+          $addToSet: { gtmLabels: { $each: gtmLabels || [] } },
+        },
+        { new: true },
+      )
+      .exec();
+    if (!membership) {
+      // 3. 尝试延长会员有效期
+      membership = await this.membershipModel
+        .findOneAndUpdate(
+          {
+            uid,
+            expiryUnixSec: { $gt: nowSec },
+          },
+          {
+            $inc: { expiryUnixSec: addSec },
+            $addToSet: { gtmLabels: { $each: gtmLabels || [] } },
+          },
+          { new: true },
+        )
+        .exec();
+    }
+
+    if (!membership) {
+      // 理论上不会存在此情况，出现此情况只能是在尝试更新过期会员后，会员的有效期被设置
+      // 为过去的值（如可能以后出现的：会员被禁用等其他情况）
+      throw new Error(
+        `Failed to renew membership: Membership not found, uid=${uid}`,
+      );
+    }
+
+    // 更新 payment
+    return await this.paymentService.update(payment.id, {
+      data: JSON.stringify({
+        extendSec: addSec,
+        expireAtAfterPurchase: membership.expireAt,
+      }),
+    });
+  }
+}

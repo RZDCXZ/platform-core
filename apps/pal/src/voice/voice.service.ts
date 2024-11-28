@@ -1,0 +1,103 @@
+import { Injectable } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+
+import {
+  EVENT_VOICE_CREATED,
+  EVENT_VOICE_DELETED,
+  EVENT_VOICE_UPDATED,
+} from 'src/config/constants';
+import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+
+import { CreateVoiceDto } from './dto/create-voice.dto';
+import { ListVoiceQuery } from './dto/list-voice.dto';
+import { UpdateVoiceDto } from './dto/update-voice.dto';
+import { Voice, VoiceDocument } from './entities/voice.entity';
+import {
+  VoiceCreatedEvent,
+  VoiceDeletedEvent,
+  VoiceUpdatedEvent,
+} from './voice.events';
+
+const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
+  const { ttsModelId, ...rest } = obj;
+  return {
+    ...rest,
+    ...(ttsModelId && { ttsModel: ttsModelId }),
+  };
+};
+
+@Injectable()
+export class VoiceService {
+  constructor(
+    private readonly eventEmitter: EventEmitter2,
+    @InjectModel(Voice.name) private readonly VoiceModel: Model<VoiceDocument>,
+  ) {}
+
+  async create(createDto: CreateVoiceDto) {
+    const createdVoice = new this.VoiceModel(changeDto(createDto));
+    await createdVoice.save();
+
+    this.eventEmitter.emit(
+      EVENT_VOICE_CREATED,
+      new VoiceCreatedEvent(createdVoice),
+    );
+
+    return createdVoice;
+  }
+
+  count(query: ListVoiceQuery): Promise<number> {
+    const { filter } = buildMongooseQuery(changeDto(query));
+    return this.VoiceModel.countDocuments(filter).exec();
+  }
+
+  list(query: ListVoiceQuery): Promise<VoiceDocument[]> {
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeDto(query));
+    return this.VoiceModel.find(filter)
+      .sort(sort)
+      .skip(offset)
+      .limit(limit)
+      .exec();
+  }
+
+  get(id: string): Promise<VoiceDocument> {
+    return this.VoiceModel.findById(id).exec();
+  }
+
+  async update(id: string, updateDto: UpdateVoiceDto): Promise<VoiceDocument> {
+    // 判断 `showcaseAudio` 是否为 null 或空字符串
+    const updateData: any = { $set: changeDto(updateDto) };
+    if (updateDto.showcaseAudio === null || updateDto.showcaseAudio === '') {
+      updateData['$unset'] = { showcaseAudio: '' }; // 使用 `$unset` 移除 `showcaseAudio` 字段
+      delete (updateData.$set as any).showcaseAudio; // 删除原始的 `showcaseAudio` 字段以避免冲突
+    }
+    const updatedVoice = await this.VoiceModel.findByIdAndUpdate(
+      id,
+      updateData,
+      {
+        new: true,
+      },
+    ).exec();
+
+    this.eventEmitter.emit(
+      EVENT_VOICE_UPDATED,
+      new VoiceUpdatedEvent(updatedVoice),
+    );
+
+    return updatedVoice;
+  }
+
+  async delete(id: string) {
+    const result = await this.VoiceModel.findByIdAndDelete(id).exec();
+
+    this.eventEmitter.emit(EVENT_VOICE_DELETED, new VoiceDeletedEvent(id));
+
+    return result;
+  }
+}

@@ -1,0 +1,187 @@
+import {
+  Character,
+  CharacterType,
+  CharacterTypeType,
+  Gender,
+  GenderType,
+} from '@haivivi/pal-sdk-ts';
+import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  IsEnum,
+  IsHexColor,
+  IsMongoId,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
+
+import { Person } from 'src/common/person';
+import { iosStringToDate } from 'src/lib/lang/time';
+import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
+import { SortFields } from 'src/lib/sort';
+import { MongoEntity } from 'src/mongo';
+import { PalAppVoice } from 'src/voice';
+
+import { PalAppTag } from './tag.entity';
+
+@SortFields(['deviceNum', 'displayOrder'])
+export class PalAppCharacterDoc {
+  /**
+   * 类型
+   */
+  @IsNotEmpty()
+  @IsEnum(CharacterType)
+  @ApiProperty({ enum: CharacterType, enumName: 'CharacterType' })
+  type: CharacterTypeType;
+
+  /**
+   * 年龄
+   */
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Type(() => Number)
+  age?: number;
+
+  /**
+   * 动画师
+   */
+  @IsNotEmpty()
+  @ApiProperty({ type: Person })
+  animator: Person;
+
+  /**
+   * 头像
+   */
+  @IsNotEmpty()
+  @IsString()
+  avatar: string;
+
+  /**
+   * 主题颜色
+   *
+   * 格式 #hexstring
+   *
+   * @example #ffffff
+   */
+  @IsNotEmpty()
+  @IsHexColor()
+  bgColor: string;
+
+  /**
+   * 设计师
+   */
+  @IsNotEmpty()
+  @Type(() => Person)
+  designer: Person;
+
+  /**
+   * 角色性别
+   */
+  @IsOptional()
+  @IsEnum(Gender)
+  @ApiProperty({ enum: Gender, enumName: 'Gender' })
+  gender?: GenderType;
+
+  /**
+   * 角色介绍
+   */
+  @IsNotEmpty()
+  @IsString()
+  intro: string;
+
+  /**
+   * 角色名称
+   */
+  @IsNotEmpty()
+  @IsString()
+  name: string;
+
+  /**
+   * 肖像图的 URL
+   */
+  @IsNotEmpty()
+  @IsString()
+  portraitPhotoUrl: string;
+
+  /**
+   * 提示语
+   */
+  @IsNotEmpty()
+  @IsString()
+  prompt: string;
+
+  /**
+   * 背景故事
+   */
+  @IsOptional()
+  @IsString()
+  story?: string;
+
+  /**
+   * 标签
+   */
+  @IsNotEmpty()
+  @IsString({ each: true })
+  @ApiProperty({ type: [PalAppTag] })
+  tags: PalAppTag[];
+
+  /**
+   * 声音资源
+   */
+  @IsOptional()
+  @IsMongoId()
+  voice?: PalAppVoice;
+
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  displayOrder?: number;
+
+  /**
+   * 系列编码列表
+   */
+  @IsOptional()
+  @IsNumber({}, { each: true })
+  @Type(() => Number)
+  series?: number[];
+}
+
+export class PalAppCharacter extends IntersectionType(
+  PalAppCharacterDoc,
+  MongoEntity,
+) {
+  static transToInstance(character: Character) {
+    if (!character) return null;
+    const palappCharacter = new PalAppCharacter();
+    palappCharacter.age = character.age;
+    palappCharacter.animator = character.animator;
+    palappCharacter.avatar = character.avatar;
+    palappCharacter.bgColor = character.bgColor;
+    palappCharacter.createAt = iosStringToDate(character.createAt);
+    palappCharacter.createBy = character.createBy;
+    palappCharacter.designer = character.designer;
+    palappCharacter.displayOrder = character.displayOrder;
+    palappCharacter.gender = character.gender;
+    palappCharacter.id = character.id;
+    palappCharacter.intro = character.intro;
+    palappCharacter.name = character.name;
+    palappCharacter.portraitPhotoUrl = character.portraitPhotoUrl;
+    palappCharacter.prompt = character.prompt;
+    palappCharacter.series = character.series;
+    palappCharacter.story = character.story;
+    palappCharacter.tags = character.tags
+      ? character.tags.map((tag) => PalAppTag.transToInstance(tag))
+      : [];
+    palappCharacter.type = character.type;
+    palappCharacter.updateAt = iosStringToDate(character.updateAt);
+    palappCharacter.updateBy = character.updateBy;
+    palappCharacter.voice = character.voice
+      ? PalAppVoice.transToInstance(character.voice)
+      : undefined;
+    return removeUndefinedProperties(palappCharacter);
+  }
+}

@@ -1,0 +1,517 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Request,
+  Res,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+import { Response } from 'express';
+
+import { RequestWithPassport } from 'src/auth';
+import { errCodes } from 'src/common';
+
+import { PalAppAcceptInviteVdFamilyMemberDto } from './dto/accept-invite-family-member.dto';
+import { PalAppCreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
+import { PalAppListConversationQuery } from './dto/list-conversation.dto';
+import { PalAppListReportQuery } from './dto/list-report.dto';
+import { PalAppListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
+import { PalAppRejectInviteVdFamilyMemberDto } from './dto/reject-invite-family-member.dto';
+import { PalAppUpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
+import { PalAppUpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
+import { PalAppAchievementProgress } from './entities/achievement-progress.entity';
+import { PalAppConversation } from './entities/conversation.entity';
+import { PalAppGearStateResult } from './entities/gear-state/gear-state-result.entity';
+import { PalAppVdInvitationResult } from './entities/invitation.entity';
+import { PalAppReport } from './entities/report.entity';
+import {
+  PalAppVdFamilyMember,
+  PalAppVirtualDevice,
+} from './entities/virtual-device.entity';
+import { VirtualDeviceService } from './virtual-device.service';
+
+@ApiTags('virtual-devices')
+@ApiBearerAuth()
+@Controller('virtual-devices')
+export class VirtualDeviceController {
+  constructor(private virtualDeviceService: VirtualDeviceService) {}
+
+  /**
+   * Create virtualDevice
+   */
+  @ApiOperation({ operationId: 'createVirtualDevice' })
+  @ApiCreatedResponse({
+    description: 'The virtualDevice has been successfully created.',
+    type: PalAppVirtualDevice,
+  })
+  @Post()
+  create(
+    @Request() req: RequestWithPassport,
+    @Body() createDto: PalAppCreateVirtualDeviceDto,
+  ) {
+    return this.virtualDeviceService.create(req.user.subject, createDto);
+  }
+
+  /**
+   * List virtualDevices
+   */
+  @ApiOperation({ operationId: 'listVirtualDevices' })
+  @ApiOkResponse({
+    description: 'A paged array of virtualDevices.',
+    type: [PalAppVirtualDevice],
+  })
+  @Get()
+  async list(
+    @Request() req: RequestWithPassport,
+    @Query() query: PalAppListVirtualDeviceQuery,
+    @Res() res: Response,
+  ) {
+    const { count, list } = await this.virtualDeviceService.list(
+      req.user.subject,
+      query,
+    );
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
+  }
+
+  /**
+   * Find virtualDevice by id
+   */
+  @ApiOperation({ operationId: 'getVirtualDevice' })
+  @ApiOkResponse({
+    description: 'The virtualDevice with expected id.',
+    type: PalAppVirtualDevice,
+  })
+  @Get(':virtualDeviceId')
+  async get(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+  ) {
+    const vd = await this.virtualDeviceService.get(virtualDeviceId);
+    return this.virtualDeviceService.canView(req.user.subject, vd);
+  }
+
+  /**
+   * Update virtualDevice
+   */
+  @ApiOperation({ operationId: 'updateVirtualDevice' })
+  @ApiOkResponse({
+    description: 'The virtualDevice updated.',
+    type: PalAppVirtualDevice,
+  })
+  @Patch(':virtualDeviceId')
+  async update(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Body() updateDto: PalAppUpdateVirtualDeviceDto,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canUpdate(req.user.subject, virtualDevice);
+    return await this.virtualDeviceService.update(
+      req.user.subject,
+      virtualDeviceId,
+      updateDto,
+    );
+  }
+
+  /**
+   * Delete virtualDevice
+   */
+  @ApiOperation({ operationId: 'deleteVirtualDevice' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(':virtualDeviceId')
+  async delete(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canDelete(req.user.subject, virtualDevice);
+    await this.virtualDeviceService.delete(req.user.subject, virtualDeviceId);
+  }
+
+  /**
+   * List family member
+   */
+  @ApiOperation({ operationId: 'listVdFamilyMembers' })
+  @ApiOkResponse({
+    description: 'A array of virtual device family member.',
+    type: [PalAppVdFamilyMember],
+  })
+  @Get(':virtualDeviceId/family-members')
+  async listFamilyMembers(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+  ): Promise<PalAppVdFamilyMember[]> {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    return await this.virtualDeviceService.listFamilyMembers(virtualDeviceId);
+  }
+
+  /**
+   * Update family member
+   */
+  @ApiOperation({ operationId: 'updateVdFamilyMember' })
+  @ApiOkResponse({
+    description: 'The family member has been updated.',
+    type: PalAppVdFamilyMember,
+  })
+  @Patch(':virtualDeviceId/family-members/:familyMemberId')
+  async updateFamilyMember(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('familyMemberId') familyMemberId: string,
+    @Body() updateDto: PalAppUpdateVdFamilyMemberDto,
+  ): Promise<PalAppVdFamilyMember> {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canDeleteFamilyMember(
+      req.user.subject,
+      virtualDevice,
+    );
+    return await this.virtualDeviceService.updateFamilyMember(
+      req.user.subject,
+      virtualDeviceId,
+      familyMemberId,
+      updateDto,
+    );
+  }
+
+  /**
+   * Delete family member
+   */
+  @ApiOperation({ operationId: 'deleteVdFamilyMember' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(':virtualDeviceId/family-members/:familyMemberId')
+  async deleteFamilyMembe(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('familyMemberId') familyMemberId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canDeleteFamilyMember(
+      req.user.subject,
+      virtualDevice,
+    );
+    await this.virtualDeviceService.deleteFamilyMember(
+      req.user.subject,
+      virtualDeviceId,
+      familyMemberId,
+    );
+  }
+
+  /**
+   * Invite family member
+   */
+  @ApiOperation({ operationId: 'inviteVdFamilyMember' })
+  @ApiOkResponse({
+    description: 'The family member has been invited.',
+    type: PalAppVdFamilyMember,
+  })
+  @Post(':virtualDeviceId/family-members/@invite')
+  async inviteFamilyMember(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+  ): Promise<PalAppVdInvitationResult> {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canInviteFamilyMember(
+      req.user.subject,
+      virtualDevice,
+    );
+    return this.virtualDeviceService.inviteFamilyMember(
+      req.user.subject,
+      virtualDeviceId,
+    );
+  }
+
+  /**
+   * accept invite family member
+   */
+  @ApiOperation({ operationId: 'acceptInviteVdFamilyMember' })
+  @ApiOkResponse({
+    description: 'The family member invitation has been accepted.',
+    type: PalAppVdFamilyMember,
+  })
+  @Post(':virtualDeviceId/family-members/@accept')
+  @HttpCode(HttpStatus.OK)
+  async acceptInviteFamilyMember(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Body() acceptDto: PalAppAcceptInviteVdFamilyMemberDto,
+  ): Promise<PalAppVdFamilyMember> {
+    return await this.virtualDeviceService.acceptInviteFamilyMember(
+      req.user.subject,
+      virtualDeviceId,
+      acceptDto,
+    );
+  }
+
+  /**
+   * reject invite family member
+   */
+  @ApiOperation({ operationId: 'rejectInviteVdFamilyMember' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(':virtualDeviceId/family-members/@reject')
+  async rejectInviteFamilyMember(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Body() rejectDto: PalAppRejectInviteVdFamilyMemberDto,
+  ) {
+    await this.virtualDeviceService.rejectInviteFamilyMember(
+      req.user.subject,
+      virtualDeviceId,
+      rejectDto,
+    );
+  }
+
+  /**
+   * Get device state
+   */
+  @ApiOperation({ operationId: 'getGearState' })
+  @ApiOkResponse({
+    description: 'The device state with expected id',
+    type: PalAppGearStateResult,
+  })
+  @Get(':virtualDeviceId/state')
+  async getState(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    if (!virtualDevice.gearId) {
+      throw new NotFoundException({
+        code: errCodes.DEVICE_NOT_FOUND,
+        message: `No bind device found`,
+      });
+    }
+    return this.virtualDeviceService.getGearState(virtualDevice.gearId);
+  }
+
+  /**
+   * List conversations
+   */
+  @ApiOperation({ operationId: 'listConversations' })
+  @ApiOkResponse({
+    description: 'A paged array of conversations.',
+    type: [PalAppConversation],
+  })
+  @Get(':virtualDeviceId/conversations')
+  async listConversations(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Query() query: PalAppListConversationQuery,
+    @Res() res: Response,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const { count, list } = await this.virtualDeviceService.listConversations(
+      virtualDeviceId,
+      req.user.subject,
+      query,
+    );
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
+  }
+
+  /**
+   * Get conversation
+   */
+  @ApiOperation({ operationId: 'getConversation' })
+  @ApiOkResponse({
+    description: 'The conversation with expected id.',
+    type: PalAppConversation,
+  })
+  @Get(':virtualDeviceId/conversations/:conversationId')
+  async getConversation(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('conversationId') conversationId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const conversation =
+      await this.virtualDeviceService.getConversation(conversationId);
+    if (!conversation.virtualDeviceIds.includes(virtualDeviceId)) {
+      throw new NotFoundException({
+        code: errCodes.CONVERSATION_NOT_FOUND,
+        message: `No conversation ${conversationId} matching the virtual device ${virtualDeviceId} was found`,
+        details: [
+          {
+            message: `No conversation ${conversationId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'conversationId',
+          },
+          {
+            message: `No conversation ${conversationId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'virtualDeviceId',
+          },
+        ],
+      });
+    }
+    return conversation;
+  }
+
+  /**
+   * List reports
+   */
+  @ApiOperation({ operationId: 'listReports' })
+  @ApiOkResponse({
+    description: 'A paged array of reports.',
+    type: [PalAppReport],
+  })
+  @Get(':virtualDeviceId/reports')
+  async listReports(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Query() query: PalAppListReportQuery,
+    @Res() res: Response,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const { count, list } = await this.virtualDeviceService.listReports(
+      virtualDeviceId,
+      req.user.subject,
+      query,
+    );
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
+  }
+
+  /**
+   * Get report
+   */
+  @ApiOperation({ operationId: 'getReport' })
+  @ApiOkResponse({
+    description: 'The report with expected id.',
+    type: PalAppReport,
+  })
+  @Get(':virtualDeviceId/reports/:reportId')
+  async getReport(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('reportId') reportId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const report = await this.virtualDeviceService.getReport(reportId);
+    if (report.virtualDevice.id !== virtualDeviceId) {
+      throw new NotFoundException({
+        code: errCodes.CONVERSATION_NOT_FOUND,
+        message: `No report ${reportId} matching the virtual device ${virtualDeviceId} was found`,
+        details: [
+          {
+            message: `No report ${reportId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'reportId',
+          },
+          {
+            message: `No report ${reportId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'virtualDeviceId',
+          },
+        ],
+      });
+    }
+    return report;
+  }
+
+  /**
+   * List achievement progress
+   */
+  @ApiOperation({ operationId: 'listAchievementProgress' })
+  @ApiOkResponse({
+    description: 'A paged array of achievement progress.',
+    type: [PalAppAchievementProgress],
+  })
+  @Get(':virtualDeviceId/achievements')
+  async listAchievementProgress(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Res() res: Response,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const { count, list } =
+      await this.virtualDeviceService.listAchievementProgress(
+        virtualDeviceId,
+        req.user.subject,
+      );
+
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+
+    return list;
+  }
+
+  /**
+   * Get achievement progress
+   */
+  @ApiOperation({ operationId: 'getAchievementProgress' })
+  @ApiOkResponse({
+    description: 'The achievement progress with expected id.',
+    type: PalAppAchievementProgress,
+  })
+  @Get(':virtualDeviceId/achievements/:achievementProgressId')
+  async getAchievementProgress(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('achievementProgressId') achievementProgressId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const achievementProgress =
+      await this.virtualDeviceService.getAchievementProgress(
+        achievementProgressId,
+      );
+    if (achievementProgress.virtualDevice.id !== virtualDeviceId) {
+      throw new NotFoundException({
+        code: errCodes.CONVERSATION_NOT_FOUND,
+        message: `No achievement progress ${achievementProgressId} matching the virtual device ${virtualDeviceId} was found`,
+        details: [
+          {
+            message: `No achievement progress ${achievementProgressId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'achievementProgressId',
+          },
+          {
+            message: `No achievement progress ${achievementProgressId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'virtualDeviceId',
+          },
+        ],
+      });
+    }
+    return achievementProgress;
+  }
+
+  /**
+   * 解绑设备
+   *
+   * @param setupDto - 设备认证信息
+   * @returns
+   */
+  @ApiBearerAuth()
+  @ApiOperation({ operationId: 'unbindDevice' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(':virtualDeviceId/@unbind')
+  async unbind(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canUnbind(req.user.subject, virtualDevice);
+    await this.virtualDeviceService.unbind(req.user.subject, virtualDeviceId);
+  }
+}

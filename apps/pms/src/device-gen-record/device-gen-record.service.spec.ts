@@ -1,0 +1,221 @@
+import { getModelToken } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import dayjs from 'dayjs';
+import { ObjectId } from 'mongodb';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import { connect, Connection, Model } from 'mongoose';
+
+import { Counter, CounterSchema, CounterService } from 'src/counter';
+import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from 'src/device-mfr';
+import {
+  DeviceSeller,
+  DeviceSellerSchema,
+  DeviceSellerService,
+} from 'src/device-seller';
+import {
+  DeviceSeries,
+  DeviceSeriesSchema,
+  DeviceSeriesService,
+} from 'src/device-series';
+
+import { DeviceGenRecordService } from './device-gen-record.service';
+import { CreateDeviceGenRecordDto } from './dto/create-device-gen-record.dto';
+import {
+  DeviceGenRecord,
+  DeviceGenRecordSchema,
+} from './entities/device-gen-record.entity';
+
+describe('DeviceGenRecordService', () => {
+  let deviceGenRecordService: DeviceGenRecordService;
+  let deviceMfrService: DeviceMfrService;
+  let deviceSellerService: DeviceSellerService;
+  let deviceSeriesService: DeviceSeriesService;
+  let mongod: MongoMemoryServer;
+  let mongoConnection: Connection;
+  let deviceGenRecordModel: Model<DeviceGenRecord>;
+  let deviceMfrModel: Model<DeviceMfr>;
+  let deviceSellerModel: Model<DeviceSeller>;
+  let deviceSeriesModel: Model<DeviceSeries>;
+  let counterModel: Model<Counter>;
+
+  const mockDeviceGenRecord = (
+    sku: string,
+    quantity: number,
+  ): CreateDeviceGenRecordDto => ({
+    mfrId: new ObjectId().toString(),
+    seriesId: new ObjectId().toString(),
+    sellerId: new ObjectId().toString(),
+    mfrWeek: dayjs().format('YYYYWW'),
+    sku,
+    quantity,
+  });
+
+  beforeAll(async () => {
+    mongod = await MongoMemoryServer.create();
+    const uri = mongod.getUri();
+    mongoConnection = (await connect(uri)).connection;
+
+    deviceGenRecordModel = mongoConnection.model<DeviceGenRecord>(
+      DeviceGenRecord.name,
+      DeviceGenRecordSchema,
+    );
+
+    deviceSeriesModel = mongoConnection.model<DeviceSeries>(
+      DeviceSeries.name,
+      DeviceSeriesSchema,
+    );
+    deviceMfrModel = mongoConnection.model<DeviceMfr>(
+      DeviceMfr.name,
+      DeviceMfrSchema,
+    );
+    deviceSellerModel = mongoConnection.model<DeviceSeller>(
+      DeviceSeller.name,
+      DeviceSellerSchema,
+    );
+    counterModel = mongoConnection.model<Counter>(Counter.name, CounterSchema);
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        DeviceGenRecordService,
+        {
+          provide: getModelToken(DeviceGenRecord.name),
+          useValue: deviceGenRecordModel,
+        },
+        DeviceSeriesService,
+        {
+          provide: getModelToken(DeviceSeries.name),
+          useValue: deviceSeriesModel,
+        },
+        DeviceMfrService,
+        {
+          provide: getModelToken(DeviceMfr.name),
+          useValue: deviceMfrModel,
+        },
+        DeviceSellerService,
+        {
+          provide: getModelToken(DeviceSeller.name),
+          useValue: deviceSellerModel,
+        },
+        CounterService,
+        {
+          provide: getModelToken(Counter.name),
+          useValue: counterModel,
+        },
+      ],
+    }).compile();
+
+    deviceGenRecordService = module.get<DeviceGenRecordService>(
+      DeviceGenRecordService,
+    );
+    deviceMfrService = module.get<DeviceMfrService>(DeviceMfrService);
+    deviceSellerService = module.get<DeviceSellerService>(DeviceSellerService);
+    deviceSeriesService = module.get<DeviceSeriesService>(DeviceSeriesService);
+  });
+
+  afterAll(async () => {
+    await mongoConnection.close();
+    await mongod.stop();
+  });
+
+  afterEach(async () => {
+    const collections = mongoConnection.collections;
+    for (const key in collections) {
+      const collection = collections[key];
+      await collection.deleteMany({});
+    }
+  });
+
+  it('should be defined', () => {
+    expect(deviceGenRecordService).toBeDefined();
+    expect(deviceMfrService).toBeDefined();
+    expect(deviceSellerService).toBeDefined();
+    expect(deviceSeriesService).toBeDefined();
+  });
+
+  describe('createDeviceGenRecord', () => {
+    it('should create a device gen record', async () => {
+      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+      const deviceGenRecord = await deviceGenRecordService.create(toBeCreated);
+
+      const { seriesId, sellerId, mfrId, ...rest } = toBeCreated;
+
+      expect(deviceGenRecord).toMatchObject({
+        ...rest,
+        series: await deviceSeriesService.get(seriesId),
+        seller: await deviceSellerService.get(sellerId),
+        mfr: await deviceMfrService.get(mfrId),
+      });
+    });
+  });
+
+  describe('updateDeviceGenRecord', () => {
+    it('should update a device manufacture', async () => {
+      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+      const DeviceGenRecord = await deviceGenRecordService.create(toBeCreated);
+      const updateDoc = { sku: 'new_sku' };
+      const updated = await deviceGenRecordService.update(
+        DeviceGenRecord.id,
+        updateDoc,
+      );
+      expect(updated).toBeDefined();
+
+      expect(updated).toMatchObject(updateDoc);
+    });
+  });
+
+  describe('listDeviceGenRecord', () => {
+    it('should list device manufacture', async () => {
+      await deviceGenRecordService.create(mockDeviceGenRecord('sku1', 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord('sku2', 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord('sku3', 10));
+      const DeviceGenRecords = await deviceGenRecordService.list({});
+      expect(DeviceGenRecords).toBeDefined();
+      expect(DeviceGenRecords).toHaveLength(3);
+    });
+  });
+
+  describe('countDeviceGenRecord', () => {
+    it('should count device manufacture', async () => {
+      await deviceGenRecordService.create(mockDeviceGenRecord('sku1', 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord('sku2', 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord('sku3', 10));
+      const count = await deviceGenRecordService.count({});
+      expect(count).toBeDefined();
+      expect(count).toBe(3);
+    });
+  });
+
+  describe('getDeviceGenRecord', () => {
+    it('should get a device manufacture', async () => {
+      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+      const DeviceGenRecord = await deviceGenRecordService.create(toBeCreated);
+      const found = await deviceGenRecordService.get(DeviceGenRecord.id);
+      expect(found).toBeDefined();
+
+      const { seriesId, sellerId, mfrId, ...rest } = toBeCreated;
+
+      expect(found).toMatchObject({
+        ...rest,
+        series: await deviceSeriesService.get(seriesId),
+        seller: await deviceSellerService.get(sellerId),
+        mfr: await deviceMfrService.get(mfrId),
+      });
+    });
+  });
+
+  describe('deleteDeviceGenRecord', () => {
+    it('should delete a device manufacture', async () => {
+      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+      const DeviceGenRecord = await deviceGenRecordService.create(toBeCreated);
+      const deleted = await deviceGenRecordService.delete(DeviceGenRecord.id);
+      expect(deleted).toBeDefined();
+      const { seriesId, sellerId, mfrId, ...rest } = toBeCreated;
+      expect(deleted).toMatchObject({
+        ...rest,
+        series: await deviceSeriesService.get(seriesId),
+        seller: await deviceSellerService.get(sellerId),
+        mfr: await deviceMfrService.get(mfrId),
+      });
+    });
+  });
+});

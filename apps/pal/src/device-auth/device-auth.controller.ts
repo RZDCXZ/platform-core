@@ -1,0 +1,156 @@
+import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Inject,
+  NotFoundException,
+  Post,
+  Query,
+  Request,
+  Res,
+  UnauthorizedException,
+  UseInterceptors,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
+import dayjs from 'dayjs';
+import { Response } from 'express';
+
+import { Public, RequestWithPassport } from 'src/auth';
+import { errCodes } from 'src/common';
+import { DeviceLogType } from 'src/device-log';
+import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
+import { LogRecord, LogRecordAction } from 'src/lib/log';
+import { VirtualDeviceService } from 'src/virtual-device';
+
+import { DeviceAuthService } from './device-auth.service';
+import { RefreshTokenDto } from './dto/refresh-token.dto';
+import { SetupDeviceDto } from './dto/setup-device.dto';
+import { DeviceAuth } from './entities/device-auth.entity';
+import { PingResult } from './entities/ping-result';
+
+@ApiTags('device-auth')
+@Controller('device-auth')
+@UseInterceptors(DeviceLogInterceptor)
+export class DeviceAuthController {
+  constructor(
+    private deviceAuthService: DeviceAuthService,
+    private virtualDeviceService: VirtualDeviceService,
+    @Inject('AUTH_CLIENT') private readonly authClient: AuthCoreAPIClient,
+    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
+  ) {}
+
+  /**
+   * 认证和配置设备
+   *
+   * @param setupDto - 设备认证信息
+   * @returns
+   */
+  @ApiBearerAuth()
+  @ApiOperation({ operationId: 'setupDeviceAuth' })
+  @ApiCreatedResponse({
+    description: '认证结果',
+    type: DeviceAuth,
+  })
+  @Post('setup')
+  @HttpCode(200)
+  @LogRecord({
+    type: DeviceLogType.VD_BINDING_CHANGED,
+    action: LogRecordAction.BIND,
+  })
+  async setup(
+    @Request() req: RequestWithPassport,
+    @Body() setupDto: SetupDeviceDto,
+    @Res() res: Response,
+  ): Promise<DeviceAuth> {
+    const { vid, eid } = setupDto;
+    // 检查绑定
+    const virtualDevice = await this.virtualDeviceService.get(vid);
+    if (!virtualDevice) {
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device ${vid} not found`,
+        details: [
+          {
+            field: 'vid',
+            message: `Virtual device ${vid} not found`,
+          },
+        ],
+      });
+    }
+
+    // VID 和 user 的关系
+    const uid = req.user.subject;
+    if (virtualDevice.uid !== uid) {
+      throw new UnauthorizedException({
+        code: errCodes.USER_NOT_MATCH,
+        message: `User token not match virtual device ${setupDto.vid}`,
+        details: [
+          {
+            field: 'vid',
+            message: `User token not match virtual device ${setupDto.vid}`,
+          },
+        ],
+      });
+    }
+
+    const data = await this.virtualDeviceService.bindDevice(vid, eid);
+    res.set({ 'after-gear-id': data.keyId }).json(data);
+    return data;
+  }
+
+  /**
+   * 刷新 token
+   *
+   * @param refreshDto - 刷新 token 需要携带的参数
+   * @returns
+   */
+  @ApiOperation({ operationId: 'refreshDeviceToken' })
+  @ApiCreatedResponse({
+    description: '刷新认证的结果结果.',
+    type: DeviceAuth,
+  })
+  @Public()
+  @Post('refresh-token')
+  @HttpCode(200)
+  async refreshToken(@Body() refreshDto: RefreshTokenDto): Promise<DeviceAuth> {
+    const sessionRes = await this.authClient.refreshSession({
+      body: {
+        key: refreshDto.key,
+      },
+    });
+    const session = sessionRes.data;
+
+    return {
+      keyId: session.client,
+      key: session.key,
+      token: session.token,
+      expiryUnixSec: dayjs(session.tokenExpireAt).unix(),
+    };
+  }
+
+  @ApiOperation({ operationId: 'ping' })
+  @ApiOkResponse({
+    description: 'A ntp service.',
+    type: PingResult,
+  })
+  @ApiQuery({ name: 'timestamp', type: 'number', required: false })
+  @Public()
+  @Get('/ping')
+  ping(@Query('timestamp') timestamp?: number): PingResult {
+    return {
+      recv_at: Date.now(),
+      send_at: Date.now(),
+      ...(timestamp >= 0 && { timestamp }),
+    };
+  }
+}

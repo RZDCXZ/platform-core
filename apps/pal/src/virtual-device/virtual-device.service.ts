@@ -1,0 +1,385 @@
+import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { InjectModel } from '@nestjs/mongoose';
+import { last } from 'lodash';
+import { Model } from 'mongoose';
+
+import { errCodes } from 'src/common';
+import { settings } from 'src/config';
+import {
+  EVENT_VIRTUAL_DEVICE_CREATED,
+  EVENT_VIRTUAL_DEVICE_DELETED,
+  EVENT_VIRTUAL_DEVICE_UPDATED,
+  EXTERNAL_DEVICE_FIRST_BIND,
+} from 'src/config/constants';
+import { DeviceAuth } from 'src/device-auth/entities/device-auth.entity';
+import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { OrderService } from 'src/order';
+import { PlanChannel, PlanService } from 'src/plan';
+import { UserService } from 'src/user';
+import { PalUser } from 'src/user/entities/user.entity';
+
+import { AddVdFamilyMemberDto } from './dto/add-family-member.dto';
+import { BindVirtualDeviceDto } from './dto/bind-virtual-device.dto';
+import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
+import { ListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
+import { UpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
+import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
+import { UpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
+import {
+  VdFamilyMember,
+  VirtualDevice,
+  VirtualDeviceDocument,
+} from './entities/virtual-device.entity';
+import {
+  VirtualDeviceCreatedEvent,
+  VirtualDeviceDeletedEvent,
+  VirtualDeviceUpdatedEvent,
+} from './virtual-device.events';
+
+const changeDto = (
+  obj: CreateVirtualDeviceDto | UpdateVirtualDeviceDto | ListVirtualDeviceQuery,
+) => {
+  const { presetPromptIds, ...rest } = obj;
+  return {
+    ...rest,
+    ...(presetPromptIds && { presetPrompts: presetPromptIds }),
+  };
+};
+
+@Injectable()
+export class VirtualDeviceService {
+  constructor(
+    private readonly eventEmitter: EventEmitter2,
+    @InjectModel(VirtualDevice.name)
+    private readonly virtualDeviceModel: Model<VirtualDeviceDocument>,
+    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
+    private readonly orderService: OrderService,
+    private readonly planService: PlanService,
+    private readonly userService: UserService,
+  ) {}
+
+  async create(createDto: CreateVirtualDeviceDto) {
+    let user: PalUser;
+    try {
+      user = await this.userService.get(createDto.uid);
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during virtual device creation:',
+        error,
+      );
+    }
+    const virtualDevice = new this.virtualDeviceModel({
+      ...changeDto(createDto),
+      userScope: user?.scope,
+    });
+
+    await virtualDevice.save();
+
+    this.eventEmitter.emit(
+      EVENT_VIRTUAL_DEVICE_CREATED,
+      new VirtualDeviceCreatedEvent(virtualDevice),
+    );
+    return virtualDevice;
+  }
+
+  count(query: ListVirtualDeviceQuery): Promise<number> {
+    const { filter } = buildMongooseQuery(changeDto(query));
+    return this.virtualDeviceModel.countDocuments(filter).exec();
+  }
+
+  list(query: ListVirtualDeviceQuery): Promise<VirtualDeviceDocument[]> {
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeDto(query));
+    return this.virtualDeviceModel
+      .find(filter)
+      .sort(sort)
+      .skip(offset)
+      .limit(limit)
+      .exec();
+  }
+
+  get(id: string): Promise<VirtualDeviceDocument> {
+    return this.virtualDeviceModel.findById(id).exec();
+  }
+
+  getByGearId(gearId: string): Promise<VirtualDeviceDocument> {
+    return this.virtualDeviceModel.findOne({ gearId }).exec();
+  }
+
+  getByDeviceSn(deviceSn: string): Promise<VirtualDeviceDocument> {
+    return this.virtualDeviceModel.findOne({ deviceSn }).exec();
+  }
+
+  async update(
+    id: string,
+    updateDto: UpdateVirtualDeviceDto,
+  ): Promise<VirtualDeviceDocument> {
+    const virtualDevice = await this.virtualDeviceModel
+      .findByIdAndUpdate(id, changeDto(updateDto), { new: true })
+      .exec();
+    if (virtualDevice) {
+      this.eventEmitter.emit(
+        EVENT_VIRTUAL_DEVICE_UPDATED,
+        new VirtualDeviceUpdatedEvent(virtualDevice),
+      );
+    }
+    return virtualDevice;
+  }
+
+  async bind(
+    id: string,
+    bindDto: BindVirtualDeviceDto,
+  ): Promise<VirtualDeviceDocument> {
+    // 删除该设备其他的绑定信息
+    await this.virtualDeviceModel
+      .updateMany(
+        { gearId: bindDto.gearId },
+        { gearId: '', deviceSn: '', bindAt: null },
+      )
+      .exec();
+
+    // 绑定该设备
+    const virtualDevice = await this.virtualDeviceModel
+      .findByIdAndUpdate(id, bindDto, { new: true })
+      .exec();
+    if (virtualDevice) {
+      this.eventEmitter.emit(
+        EVENT_VIRTUAL_DEVICE_UPDATED,
+        new VirtualDeviceUpdatedEvent(virtualDevice),
+      );
+    }
+    return virtualDevice;
+  }
+
+  async unbind(id: string): Promise<VirtualDeviceDocument> {
+    const virtualDevice = await this.virtualDeviceModel
+      .findByIdAndUpdate(
+        id,
+        {
+          gearId: null,
+          deviceSn: null,
+          bindAt: null,
+        },
+        { new: true },
+      )
+      .exec();
+    if (virtualDevice) {
+      this.eventEmitter.emit(
+        EVENT_VIRTUAL_DEVICE_UPDATED,
+        new VirtualDeviceUpdatedEvent(virtualDevice),
+      );
+    }
+    return virtualDevice;
+  }
+
+  async updateMiTheory(
+    id: string,
+    updateDto: UpdateVirtualDeviceMiTheoryDto,
+  ): Promise<VirtualDeviceDocument> {
+    const virtualDevice = await this.virtualDeviceModel
+      .findByIdAndUpdate(
+        id,
+        {
+          miTheory: {
+            linguistic: updateDto.linguistic.toString(),
+            logical: updateDto.logical.toString(),
+            spatial: updateDto.spatial.toString(),
+            kinesthetic: updateDto.kinesthetic.toString(),
+            musical: updateDto.musical.toString(),
+            interpersonal: updateDto.interpersonal.toString(),
+            introspective: updateDto.introspective.toString(),
+            naturalistic: updateDto.naturalistic.toString(),
+            existential: updateDto.existential.toString(),
+          },
+        },
+        { new: true },
+      )
+      .exec();
+    if (virtualDevice) {
+      this.eventEmitter.emit(
+        EVENT_VIRTUAL_DEVICE_UPDATED,
+        new VirtualDeviceUpdatedEvent(virtualDevice),
+      );
+    }
+    return virtualDevice;
+  }
+
+  async delete(id: string) {
+    await this.virtualDeviceModel.findByIdAndDelete(id).exec();
+    this.eventEmitter.emit(
+      EVENT_VIRTUAL_DEVICE_DELETED,
+      new VirtualDeviceDeletedEvent(id),
+    );
+  }
+
+  /**
+   * Family Member
+   */
+
+  /**
+   * Add family member
+   *
+   * @param virtualDeviceId virtual device id
+   * @param addDto add family member dto
+   * @returns
+   */
+  async addFamilyMember(
+    virtualDeviceId: string,
+    addDto: AddVdFamilyMemberDto,
+  ): Promise<VdFamilyMember | undefined> {
+    const virtualDevice = await this.virtualDeviceModel
+      .findOneAndUpdate(
+        { _id: virtualDeviceId },
+        {
+          $push: {
+            familyMembers: {
+              ...addDto,
+              joinAt: new Date(),
+              lastVisitAt: new Date(),
+            },
+          },
+        },
+        { new: true },
+      )
+      .exec();
+    return last(virtualDevice?.familyMembers);
+  }
+
+  /**
+   * Update family member
+   *
+   * @param virtualDeviceId virtual device id
+   * @param familyMemberId family member
+   * @param updateDto
+   * @returns
+   */
+  async updateFamilyMember(
+    virtualDeviceId: string,
+    familyMemberId: string,
+    updateDto: UpdateVdFamilyMemberDto,
+  ): Promise<VdFamilyMember | undefined> {
+    // 为了 partial update，需要将 updateDto 的字段转换为 { 'subDocs.$.field': value } 的形式
+    const set = {};
+    for (const field in updateDto) {
+      set['familyMembers.$.' + field] = updateDto[field];
+    }
+    const virtualDevice = await this.virtualDeviceModel
+      .findOneAndUpdate(
+        { _id: virtualDeviceId, 'familyMembers._id': familyMemberId },
+        { $set: set },
+        { new: true },
+      )
+      .exec();
+    return virtualDevice?.familyMembers?.find(
+      (item) => item.id == familyMemberId,
+    );
+  }
+
+  /**
+   * Delete family member
+   *
+   * @param virtualDeviceId virtual device id
+   * @param familyMemberId family member
+   */
+  async deleteFamilyMember(virtualDeviceId: string, familyMemberId: string) {
+    await this.virtualDeviceModel
+      .findOneAndUpdate(
+        { _id: virtualDeviceId, 'familyMembers._id': familyMemberId },
+        { $pull: { familyMembers: { _id: familyMemberId } } },
+      )
+      .exec();
+  }
+
+  /**
+   * 更新聊天时长和聊天次数
+   * @param virtualDeviceId 虚拟设备 ID
+   * @param durationMilliSec 本次聊天时长
+   */
+  async updateChatStatistics(
+    virtualDeviceId: string,
+    durationMilliSec: number,
+  ): Promise<VirtualDeviceDocument> {
+    return this.virtualDeviceModel
+      .findByIdAndUpdate(
+        virtualDeviceId,
+        {
+          $inc: { chatMilliSec: durationMilliSec || 0, chatCount: 1 },
+          $set: { lastUsedAt: new Date() },
+        },
+        { new: true },
+      )
+      .exec();
+  }
+
+  async bindDevice(id: string, eid: string): Promise<DeviceAuth> {
+    // 绑定设备信息
+    const gearResp = await this.aiotClient.getProjectGearByEid({
+      projectKeyOrId: settings.aiot.project.key,
+      body: { eid },
+    });
+    if (!gearResp.data) {
+      throw new NotFoundException({
+        code: errCodes.GEAR_NOT_FOUND,
+        message: `Bind gear ${eid} failed`,
+        keyPattern: 'eid',
+        keyValue: { eid },
+      });
+    }
+    const gear = gearResp.data;
+    const virtualDevice = await this.get(id);
+
+    // 设备中绑定用户信息
+    await this.aiotClient.updateProjectGear({
+      projectKeyOrId: settings.aiot.project.key,
+      gearId: gear.id,
+      body: {
+        bindTo: virtualDevice.uid,
+      },
+    });
+
+    // 在虚拟设备中绑定设备信息, 同时解绑该设备的其他绑定关系
+    await this.bind(id, {
+      gearId: gear.id,
+      deviceSn: gear.sn,
+      bindAt: new Date(),
+    });
+
+    // 签发 token
+    const signTokenResp = await this.aiotClient.createGearSignToken({
+      projectKeyOrId: settings.aiot.project.key,
+      gearId: gear.id,
+    });
+
+    // 处理首次绑定逻辑
+    const externalId = `${EXTERNAL_DEVICE_FIRST_BIND}/${gear.sn}`;
+    const order = await this.orderService.list({
+      externalId,
+    });
+
+    // 没有绑定过
+    if (order.length == 0) {
+      const plan = await this.planService.list({
+        channels: [PlanChannel.DEVICE_FIRST_BIND],
+      });
+
+      // 存在首次绑定计划
+      if (plan.length > 0) {
+        await this.orderService.create({
+          planId: plan[0].id,
+          channel: PlanChannel.DEVICE_FIRST_BIND,
+          externalId,
+          uid: virtualDevice.uid,
+          description: `${virtualDevice.uid} 首次绑定设备 ${gear.sn} 赠送订单`,
+        });
+      }
+    }
+
+    return signTokenResp.data;
+  }
+}

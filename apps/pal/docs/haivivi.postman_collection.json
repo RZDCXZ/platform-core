@@ -1,0 +1,51 @@
+{
+	"info": {
+		"_postman_id": "2c25cd0a-b12f-47b9-81d2-fac08cf286b1",
+		"name": "haivivi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4548657"
+	},
+	"item": [
+		{
+			"name": "上传文件",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhdXRoIiwic3ViIjoic2Vzc2lvbiIsImp0aSI6MSwibnMiOiJoYWl2aXZpLmNvbSIsInByb3ZpZGVyIjoiNjIzYzhlZWMzMDg0NGEwMDEzN2MxOTVkIiwicm9sZXMiOlsiQURNSU4iLCJVU0VSTUFOQUdFUiJdLCJ1c2VyIjoiNjIxNGZiNTFhMTg5NjYwMDEyN2Q5NjQ0IiwiYWN0aXZlIjp0cnVlLCJpYXQiOjE3MDk0NTk5NTMsImV4cCI6MTk2ODY1OTk1M30.pWPaFe5LtFB7eM_GHD1OpeQ-OMsH7abC98Z0Lj0VOq-KQNf-y7aVPyUC_HEhv2tBXYlrVEaTu8_81fVokJYWmE0-cHzZ3BTC0YmdKO8dknbEk8oVpmE3L_CDEF97fkEql1nIjN1I3OJEm5FxcxIH2nMrMCqXXNntEfy2_FFDlIQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/Users/cc-mac/Downloads/ping.yaml"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:9527/pal/v1/upload-file",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9527",
+					"path": [
+						"pal",
+						"v1",
+						"upload-file"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

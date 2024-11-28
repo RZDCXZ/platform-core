@@ -1,0 +1,82 @@
+import { env } from './env';
+
+export const settings = env({
+  port: 9527,
+  prefix: '/palapp/v1',
+  mqtt: {
+    url: 'mqtt://localhost:1883',
+    username: 'admin',
+    password: 'admin',
+    group: 'haivivi',
+    prefix: 'haivivi/',
+    publicHost: 'localhost',
+    clientId: 'palapp_server_' + Math.random().toString(16).substring(2, 10),
+    keepalive: 20,
+    reconnectPeriod: 1000,
+    resubscribe: true,
+  },
+  mongo: {
+    url: 'mongodb://localhost:27017/haivivi-palapp-dev',
+  },
+  memcached: {
+    url: 'localhost:11211',
+  },
+  redis: {
+    host: 'localhost',
+  },
+  swagger: {
+    username: 'admin',
+    password: 'Hai12345',
+  },
+  oss: {
+    domain: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat',
+    endpoint: 'https://minio-api.z-ctyun-stage.36node.com',
+    accessKeyId: 'X5stX43sF6CcCofpv0oa',
+    accessKeySecret: 'CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH',
+    bucket: 'haivivi-uat',
+    region: 'cn',
+    forcePathStyle: true,
+  },
+  init: {
+    namespace: {
+      name: 'bubblepal',
+      key: 'bubblepal.haivivi.cn',
+    },
+  },
+  auth: {
+    endpoint: 'https://api.uat.haivivi.com',
+  },
+  pal: {
+    endpoint: 'https://api.uat.haivivi.com',
+  },
+  aiot: {
+    endpoint: 'https://api.uat.haivivi.com',
+    project: {
+      key: 'bubblepal',
+    },
+  },
+  pms: {
+    endpoint: 'https://api.uat.haivivi.com',
+  },
+  www: {
+    endpoint: 'https://www.uat.haivivi.com',
+  },
+  authentication: {
+    key: 'root-session-key',
+    tokenExpiresIn: '1h',
+  },
+  access: {
+    control: {
+      file: 'access.yaml',
+      watch: false,
+    },
+  },
+  json: {
+    limit: '200kb',
+  },
+  response: {
+    cache: {
+      ttl: 5,
+    },
+  },
+});
