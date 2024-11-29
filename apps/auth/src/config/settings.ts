@@ -16,7 +16,7 @@ export const settings = env({
   },
   mongo: {
     url: 'mongodb://localhost:27017/haivivi-auth-dev',
-    test: 'mongodb://localhost:27017',
+    testBaseUrl: 'mongodb://localhost:27017',
   },
   memcached: {
     url: 'localhost:11211',

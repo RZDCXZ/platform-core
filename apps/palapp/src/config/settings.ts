@@ -17,6 +17,7 @@ export const settings = env({
   },
   mongo: {
     url: 'mongodb://localhost:27017/haivivi-palapp-dev',
+    testBaseUrl: 'mongodb://localhost:27017',
   },
   memcached: {
     url: 'localhost:11211',

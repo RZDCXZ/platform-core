@@ -2,9 +2,9 @@ import { faker } from '@faker-js/faker';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import {
   StockTxn,
   StockTxnMethod,
@@ -23,22 +23,23 @@ const mockReseller = (name: string): CreateResellerDto => ({
   bu: 'pal',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-reseller-test`;
+
 describe('ResellerService', () => {
   let resellerService: ResellerService;
   let stockTxnService: StockTxnService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let resellerModel: Model<Reseller>;
   let stockTxnModel: Model<StockTxn>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
+    await mongoConnection.db.dropDatabase();
     resellerModel = mongoConnection.model<Reseller>(
       Reseller.name,
       ResellerSchema,
     );
+
     stockTxnModel = mongoConnection.model<StockTxn>(
       StockTxn.name,
       StockTxnSchema,
@@ -64,8 +65,9 @@ describe('ResellerService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -78,6 +80,11 @@ describe('ResellerService', () => {
 
   it('should be defined', () => {
     expect(resellerService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createReseller', () => {

@@ -1,8 +1,9 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CaptchaService } from './captcha.service';
 import {
@@ -18,16 +19,15 @@ const mockCaptcha = {
   scope: 'test',
 };
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-auth-captcha-test`;
+
 describe('CaptchaService', () => {
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let service: CaptchaService;
   let captchaModel: Model<Captcha>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     captchaModel = mongoConnection.model<Captcha>(Captcha.name, CaptchaSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -45,8 +45,14 @@ describe('CaptchaService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   afterEach(async () => {

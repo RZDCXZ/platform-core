@@ -1,22 +1,22 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { range } from 'lodash';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CounterService } from './counter.service';
 import { Counter, CounterSchema } from './entities/counter.entity';
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-counter-server-test`;
+
 describe('CounterService', () => {
   let counterService: CounterService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let CounterModel: Model<Counter>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     CounterModel = mongoConnection.model<Counter>(Counter.name, CounterSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -33,8 +33,9 @@ describe('CounterService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -47,6 +48,11 @@ describe('CounterService', () => {
 
   it('should be defined', () => {
     expect(counterService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('incrementCounter', () => {

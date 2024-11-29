@@ -1,7 +1,8 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreateLabelDto } from './dto/create-label.dto';
 import { Label, LabelSchema } from './entities/label.entity';
@@ -12,16 +13,15 @@ const mockLabel = (name?: string): CreateLabelDto => ({
   description: 'Test Label description',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-label-test`;
+
 describe('LabelService', () => {
   let labelService: LabelService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let labelModel: Model<Label>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -38,8 +38,9 @@ describe('LabelService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -53,6 +54,11 @@ describe('LabelService', () => {
   it('should be defined', () => {
     expect(labelModel).toBeDefined();
     expect(labelService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createLabel', () => {

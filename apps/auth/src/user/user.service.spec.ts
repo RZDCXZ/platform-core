@@ -1,8 +1,8 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import { aesDecrypt, aesEncrypt } from 'src/lib/crypt';
 
 import { CreateUserDto } from './dto/create-user.dto';
@@ -17,16 +17,15 @@ const mockUser: CreateUserDto = {
   phone: '13510000000',
 };
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-auth-user-test`;
+
 describe('UserService', () => {
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let service: UserService;
   let userModel: Model<User>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     userModel = mongoConnection.model<User>(User.name, UserSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -44,8 +43,13 @@ describe('UserService', () => {
   });
 
   afterAll(async () => {
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   afterEach(async () => {

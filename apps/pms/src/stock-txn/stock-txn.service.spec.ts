@@ -1,8 +1,9 @@
 import { faker } from '@faker-js/faker';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreateStockTxnDto } from './dto/create-stock-txn.dto';
 import {
@@ -24,16 +25,15 @@ const mockStockTxn = (uid: string): CreateStockTxnDto => ({
   status: StockTxnStatus.COMPLETED,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-stock-txn-test`;
+
 describe('StockTxnService', () => {
   let stockTxnService: StockTxnService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let stockTxnModel: Model<StockTxn>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     stockTxnModel = mongoConnection.model<StockTxn>(
       StockTxn.name,
       StockTxnSchema,
@@ -53,8 +53,9 @@ describe('StockTxnService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -67,6 +68,11 @@ describe('StockTxnService', () => {
 
   it('should be defined', () => {
     expect(stockTxnService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createStockTxn', () => {

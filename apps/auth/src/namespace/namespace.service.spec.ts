@@ -1,8 +1,9 @@
 import { faker } from '@faker-js/faker/locale/af_ZA';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreateNamespaceDto } from './dto/create-namespace.dto';
 import { EmailStatus, EmailTransporter } from './entities/email.entity';
@@ -16,16 +17,15 @@ const mockNamespace = (ns: string, parent?: string): CreateNamespaceDto => ({
   parent,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-auth-namespace-service`;
+
 describe('NamespaceService', () => {
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let service: NamespaceService;
   let namespaceModel: Model<Namespace>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     namespaceModel = mongoConnection.model<Namespace>(
       Namespace.name,
       NamespaceSchema,
@@ -46,8 +46,9 @@ describe('NamespaceService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -56,6 +57,11 @@ describe('NamespaceService', () => {
       const collection = collections[key];
       await collection.deleteMany({});
     }
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createNamespace', () => {

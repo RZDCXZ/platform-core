@@ -1,7 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -20,16 +19,16 @@ const mockFeedback = (): CreateFeedbackDto => ({
   uid: new ObjectId().toString(),
   content: 'content',
 });
+
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-feedback-service-test`;
+
 describe('FeedbackService', () => {
   let feedbackService: FeedbackService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let feedbackModel: Model<Feedback>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     feedbackModel = mongoConnection.model<Feedback>(
       Feedback.name,
       FeedbackSchema,
@@ -62,8 +61,9 @@ describe('FeedbackService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -76,6 +76,11 @@ describe('FeedbackService', () => {
 
   it('should be defined', () => {
     expect(feedbackModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createFeedback', () => {

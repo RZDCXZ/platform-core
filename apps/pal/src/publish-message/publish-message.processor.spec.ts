@@ -1,6 +1,5 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import {
@@ -44,19 +43,18 @@ const mockPublishMessage = (): PublishMessage => ({
   id: '662252f0fb9647cdc23baaf3',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-publish-message-processor-service-test`;
+
 describe('PublishMessageProcessor', () => {
   let publishMessageProcessor: PublishMessageProcessor;
   let inboxMessageService: InboxMessageService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let inboxMessageModel: Model<InboxMessage>;
   let achievementProgressModel: Model<AchievementProgress>;
   let publishMessageModel: Model<PublishMessage>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     achievementProgressModel = mongoConnection.model<AchievementProgress>(
       AchievementProgress.name,
       AchievementProgressSchema,
@@ -133,8 +131,9 @@ describe('PublishMessageProcessor', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -147,6 +146,11 @@ describe('PublishMessageProcessor', () => {
 
   it('should be defined', () => {
     expect(publishMessageProcessor).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('processByPublishMessage', () => {

@@ -2,9 +2,9 @@ import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import { Counter, CounterSchema, CounterService } from 'src/counter';
 import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from 'src/device-mfr';
 import {
@@ -25,12 +25,13 @@ import {
   DeviceGenRecordSchema,
 } from './entities/device-gen-record.entity';
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-gen-record-test`;
+
 describe('DeviceGenRecordService', () => {
   let deviceGenRecordService: DeviceGenRecordService;
   let deviceMfrService: DeviceMfrService;
   let deviceSellerService: DeviceSellerService;
   let deviceSeriesService: DeviceSeriesService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let deviceGenRecordModel: Model<DeviceGenRecord>;
   let deviceMfrModel: Model<DeviceMfr>;
@@ -51,9 +52,7 @@ describe('DeviceGenRecordService', () => {
   });
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
 
     deviceGenRecordModel = mongoConnection.model<DeviceGenRecord>(
       DeviceGenRecord.name,
@@ -113,8 +112,9 @@ describe('DeviceGenRecordService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -130,6 +130,11 @@ describe('DeviceGenRecordService', () => {
     expect(deviceMfrService).toBeDefined();
     expect(deviceSellerService).toBeDefined();
     expect(deviceSeriesService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createDeviceGenRecord', () => {

@@ -1,9 +1,9 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { range } from 'lodash';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import { Counter, CounterSchema, CounterService } from 'src/counter';
 
 import { DeviceSeriesService } from './device-series.service';
@@ -18,17 +18,17 @@ const mockDeviceSeries = (seriesName: string): CreateDeviceSeriesDto => ({
   bu: 'Test device series business unit',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-series-test`;
+
 describe('DeviceSeriesService', () => {
   let deviceSeriesService: DeviceSeriesService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let deviceSeriesModel: Model<DeviceSeries>;
   let counterModel: Model<Counter>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
+    await mongoConnection.db.dropDatabase();
     deviceSeriesModel = mongoConnection.model<DeviceSeries>(
       DeviceSeries.name,
       DeviceSeriesSchema,
@@ -54,8 +54,9 @@ describe('DeviceSeriesService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -68,6 +69,11 @@ describe('DeviceSeriesService', () => {
 
   it('should be defined', () => {
     expect(deviceSeriesService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createDeviceSeries', () => {

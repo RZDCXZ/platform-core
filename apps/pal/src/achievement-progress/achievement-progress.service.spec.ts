@@ -2,7 +2,6 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 // eslint-disable-next-line import/order
@@ -50,13 +49,14 @@ const mockAchievementProgress = (
   progress,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-achievement-progress-test`;
+
 describe('AchievementProgressService', () => {
   let achievementProgressService: AchievementProgressService;
   let achievementTypeService: AchievementTypeService;
   let achievementService: AchievementService;
   let virtualDeviceService: VirtualDeviceService;
   let userService: UserService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let achievementProgressModel: Model<AchievementProgress>;
   let achievementTypeModel: Model<AchievementType>;
@@ -64,9 +64,7 @@ describe('AchievementProgressService', () => {
   let virtualDeviceModel: Model<VirtualDevice>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
 
     achievementProgressModel = mongoConnection.model<AchievementProgress>(
       AchievementProgress.name,
@@ -157,8 +155,9 @@ describe('AchievementProgressService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -167,6 +166,11 @@ describe('AchievementProgressService', () => {
       const collection = collections[key];
       await collection.deleteMany({});
     }
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   it('should be defined', () => {

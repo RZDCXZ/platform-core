@@ -3,10 +3,10 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model, Types } from 'mongoose';
 import { nanoid } from 'nanoid';
 
+import { settings } from 'src/config';
 import { Counter, CounterSchema, CounterService } from 'src/counter';
 import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from 'src/device-mfr';
 import {
@@ -51,6 +51,8 @@ const mockDevice = (eid: string): CreateDeviceDto => ({
   guaranteeDays: 365,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-test`;
+
 describe('DeviceService', () => {
   let deviceService: DeviceService;
   let deviceMfrService: DeviceMfrService;
@@ -58,7 +60,6 @@ describe('DeviceService', () => {
   let deviceSeriesService: DeviceSeriesService;
   let resellerService: ResellerService;
   let stockTxnService: StockTxnService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let deviceModel: Model<Device>;
   let deviceMfrModel: Model<DeviceMfr>;
@@ -69,9 +70,7 @@ describe('DeviceService', () => {
   let counterModel: Model<Counter>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     deviceModel = mongoConnection.model<Device>(Device.name, DeviceSchema);
     deviceMfrModel = mongoConnection.model<DeviceMfr>(
       DeviceMfr.name,
@@ -149,8 +148,9 @@ describe('DeviceService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -168,6 +168,11 @@ describe('DeviceService', () => {
     expect(deviceSeriesService).toBeDefined();
     expect(resellerService).toBeDefined();
     expect(stockTxnService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createDevice', () => {
@@ -189,6 +194,7 @@ describe('DeviceService', () => {
     it('should not create device with duplicated eid', async () => {
       const eid = 'eid-1';
       await deviceService.create(mockDevice(eid));
+
       await expect(
         deviceService.create(mockDevice(eid)),
       ).rejects.toThrowError();

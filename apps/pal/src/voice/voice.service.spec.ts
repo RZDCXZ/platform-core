@@ -2,9 +2,9 @@ import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import {
   EVENT_VOICE_CREATED,
   EVENT_VOICE_DELETED,
@@ -30,10 +30,11 @@ const mockVoice = (name: string): CreateVoiceDto => ({
   showcase: 'Test voice showcase',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-voice-test`;
+
 describe('voiceService', () => {
   let voiceService: VoiceService;
   let ttsModelService: TtsModelService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let voiceModel: Model<Voice>;
   let ttsModelModel: Model<TtsModel>;
@@ -41,9 +42,7 @@ describe('voiceService', () => {
   let voiceListener: VoiceListener;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     voiceModel = mongoConnection.model<Voice>(Voice.name, VoiceSchema);
 
     // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
@@ -84,8 +83,9 @@ describe('voiceService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -99,6 +99,11 @@ describe('voiceService', () => {
 
   it('should be defined', () => {
     expect(voiceModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createVoice', () => {

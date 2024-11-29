@@ -1,10 +1,10 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
+import { settings } from 'src/config';
 
 import { DgcGenRecordService } from './dgc-gen-record.service';
 import { CreateDgcGenRecordDto } from './dto/create-dgc-gen-record.dto';
@@ -13,10 +13,11 @@ import {
   DgcGenRecordSchema,
 } from './entities/dgc-gen-record.entity';
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-dgc-gen-record-service-test`;
+
 describe('DgcGenRecordService', () => {
   let dgcGenRecordService: DgcGenRecordService;
   let campaignService: CampaignService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let dgcGenRecordModel: Model<DgcGenRecord>;
   let campaignModel: Model<Campaign>;
@@ -31,9 +32,7 @@ describe('DgcGenRecordService', () => {
   });
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
 
     dgcGenRecordModel = mongoConnection.model<DgcGenRecord>(
       DgcGenRecord.name,
@@ -64,8 +63,8 @@ describe('DgcGenRecordService', () => {
   });
 
   afterAll(async () => {
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -79,6 +78,11 @@ describe('DgcGenRecordService', () => {
   it('should be defined', () => {
     expect(dgcGenRecordService).toBeDefined();
     expect(campaignService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createDgcGenRecord', () => {

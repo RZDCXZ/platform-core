@@ -1,9 +1,8 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { range } from 'lodash';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import { Counter, CounterSchema, CounterService } from 'src/counter';
 
 import { DeviceSellerService } from './device-seller.service';
@@ -17,17 +16,16 @@ const mockDeviceSeller = (sellerName: string): CreateDeviceSellerDto => ({
   sellerName,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-seller-test`;
+
 describe('DeviceSellerService', () => {
   let deviceSellerService: DeviceSellerService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let deviceSellerModel: Model<DeviceSeller>;
   let counterModel: Model<Counter>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     deviceSellerModel = mongoConnection.model<DeviceSeller>(
       DeviceSeller.name,
       DeviceSellerSchema,
@@ -53,8 +51,9 @@ describe('DeviceSellerService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -69,6 +68,11 @@ describe('DeviceSellerService', () => {
     expect(deviceSellerService).toBeDefined();
   });
 
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
+  });
+
   describe('createDeviceSeller', () => {
     it('should create a device seller', async () => {
       const toBeCreated = mockDeviceSeller('seller-name-1');
@@ -78,11 +82,10 @@ describe('DeviceSellerService', () => {
     });
 
     it('should create a device seller with increment mfrNo', async () => {
-      await Promise.all(
-        range(30).map(async () =>
-          deviceSellerService.create(mockDeviceSeller('seller-name')),
-        ),
-      );
+      for (let i = 1; i <= 30; i++) {
+        await deviceSellerService.create(mockDeviceSeller('seller-name'));
+      }
+
       const deviceSeller = await deviceSellerService.create(
         mockDeviceSeller('seller-name'),
       );

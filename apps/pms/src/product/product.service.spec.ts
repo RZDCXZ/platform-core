@@ -1,7 +1,8 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreateProductDto } from './dto/create-product.dto';
 import { Product, ProductSchema } from './entities/product.entity';
@@ -17,16 +18,15 @@ const mockProduct = (code: string): CreateProductDto => ({
   picture: 'https://picsum.photos/200',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-product-service-test`;
+
 describe('ProductService', () => {
   let productService: ProductService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let productModel: Model<Product>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     productModel = mongoConnection.model<Product>(Product.name, ProductSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -43,8 +43,9 @@ describe('ProductService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -57,6 +58,11 @@ describe('ProductService', () => {
 
   it('should be defined', () => {
     expect(productService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createproduct', () => {

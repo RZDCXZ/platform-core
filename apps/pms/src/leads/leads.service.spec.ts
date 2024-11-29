@@ -1,8 +1,9 @@
 import { faker } from '@faker-js/faker/locale/af_ZA';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreateLeadsDto } from './dto/create-leads.dto';
 import { Leads, LeadsSchema } from './entities/leads.entity';
@@ -12,16 +13,15 @@ const mockLeads = (): CreateLeadsDto => ({
   email: faker.internet.email(),
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-leads-test`;
+
 describe('LeadsService', () => {
   let leadsService: LeadsService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let leadsModel: Model<Leads>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     leadsModel = mongoConnection.model<Leads>(Leads.name, LeadsSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -38,8 +38,9 @@ describe('LeadsService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -53,6 +54,11 @@ describe('LeadsService', () => {
   it('should be defined', () => {
     expect(leadsModel).toBeDefined();
     expect(leadsService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createLeads', () => {

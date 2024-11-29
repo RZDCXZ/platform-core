@@ -6,9 +6,9 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model, Types } from 'mongoose';
 
+import { settings } from 'src/config';
 import {
   Device,
   DeviceAbnormalState,
@@ -203,8 +203,9 @@ export const listPayments = Array.from({ length: 10 }, (_, i) => {
   };
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-work-service-test`;
+
 describe('WorkService', () => {
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let deviceModel: Model<Device>;
   let stockHourlySnapshotModel: Model<StockHourlySnapshot>;
@@ -218,9 +219,7 @@ describe('WorkService', () => {
   let productModel: Model<Product>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     deviceModel = mongoConnection.model<Device>(Device.name, DeviceSchema);
     stockHourlySnapshotModel = mongoConnection.model<StockHourlySnapshot>(
       StockHourlySnapshot.name,
@@ -341,8 +340,9 @@ describe('WorkService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -351,6 +351,11 @@ describe('WorkService', () => {
       const collection = collections[key];
       await collection.deleteMany({});
     }
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   const createDevices = async () => {

@@ -1,7 +1,8 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreateTagDto } from './dto/create-tag.dto';
 import { Tag, TagSchema } from './entities/tag.entity';
@@ -12,16 +13,15 @@ const mockTag = (name: string): CreateTagDto => ({
   color: '#ffffff',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-tag-service-test`;
+
 describe('TagService', () => {
   let tagService: TagService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let tagModel: Model<Tag>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -38,8 +38,9 @@ describe('TagService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -52,6 +53,11 @@ describe('TagService', () => {
 
   it('should be defined', () => {
     expect(tagService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createTag', () => {

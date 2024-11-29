@@ -1,7 +1,8 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreateMarkdownContentDto } from './dto/create-markdown-content.dto';
 import {
@@ -15,16 +16,15 @@ const mockMarkdownContent = (mfrName: string): CreateMarkdownContentDto => ({
   content: '<h1>Hello World</h1>',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-markdown-content-test`;
+
 describe('MarkdownContentService', () => {
   let markdownContentService: MarkdownContentService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let markdownContentModel: Model<MarkdownContent>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     markdownContentModel = mongoConnection.model<MarkdownContent>(
       MarkdownContent.name,
       MarkdownContentSchema,
@@ -46,8 +46,9 @@ describe('MarkdownContentService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -60,6 +61,11 @@ describe('MarkdownContentService', () => {
 
   it('should be defined', () => {
     expect(markdownContentService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createMarkdownContent', () => {

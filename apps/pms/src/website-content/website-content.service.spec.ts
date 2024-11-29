@@ -1,14 +1,15 @@
 import { faker } from '@faker-js/faker';
 import {
+  getConnectionToken,
   getModelToken,
   MongooseModule,
   MongooseModuleOptions,
 } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import { disconnect, Model } from 'mongoose';
+import { Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import {
   MarkdownContent,
   MarkdownContentSchema,
@@ -133,26 +134,28 @@ const mockShop = (): UpsertShopDto => ({
   officialUrl: faker.image.url(),
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-website-content-test`;
+
 describe('WebsiteContentService', () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   let websiteContentModule: Model<WebsiteContent>;
   let websiteContentService: WebsiteContentService;
   let markdownService: MarkdownContentService;
-  let mongod: MongoMemoryServer;
+  let testModule: TestingModule;
+  let mongoConnection: Connection;
 
   const rootMongooseTestModule = (options: MongooseModuleOptions = {}) =>
     MongooseModule.forRootAsync({
       useFactory: async () => {
-        mongod = await MongoMemoryServer.create();
-        const mongoUri = mongod.getUri();
         return {
-          uri: mongoUri,
+          uri: mongoUrl,
           ...options,
         };
       },
     });
 
   beforeAll(async () => {
-    const module: TestingModule = await Test.createTestingModule({
+    testModule = await Test.createTestingModule({
       imports: [
         rootMongooseTestModule(),
         MongooseModule.forFeature([
@@ -216,26 +219,38 @@ describe('WebsiteContentService', () => {
       providers: [WebsiteContentService, MarkdownContentService],
     }).compile();
 
-    websiteContentModule = module.get(getModelToken(WebsiteContent.name));
-    websiteContentService = module.get<WebsiteContentService>(
+    websiteContentModule = testModule.get(getModelToken(WebsiteContent.name));
+    websiteContentService = testModule.get<WebsiteContentService>(
       WebsiteContentService,
     );
-    markdownService = module.get<MarkdownContentService>(
+    markdownService = testModule.get<MarkdownContentService>(
       MarkdownContentService,
     );
+
+    mongoConnection = testModule.get<Connection>(getConnectionToken());
   });
 
   afterAll(async () => {
-    await disconnect();
-    if (mongod) await mongod.stop();
+    // drop the database
+    await mongoConnection.db.dropDatabase();
+    await mongoConnection.close();
   });
 
   afterEach(async () => {
-    await websiteContentModule.deleteMany({});
+    const collections = mongoConnection.collections;
+    for (const key in collections) {
+      const collection = collections[key];
+      await collection.deleteMany({});
+    }
   });
 
   it('should be defined', () => {
     expect(websiteContentService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('getAboutUsPage', () => {

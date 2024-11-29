@@ -5,7 +5,6 @@ import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import {
@@ -14,6 +13,7 @@ import {
   CharacterService,
   CharacterType,
 } from 'src/character';
+import { settings } from 'src/config';
 import { Tag, TagSchema } from 'src/tag';
 
 import { DataAggAggregationService } from './data-agg.aggregation.service';
@@ -162,21 +162,20 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
   ];
 };
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-agg-aggregation-service-test`;
+
 describe('DataAggAggregationService', () => {
   let dataAggAggregationService: DataAggAggregationService;
   let dataAggService: DataAggService;
   let characterService: CharacterService;
 
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let hourlyAggregationModel: Model<HourlyAggregation>;
   let characterModel: Model<Character>;
   let tagModel: Model<Tag>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     hourlyAggregationModel = mongoConnection.model<HourlyAggregation>(
       HourlyAggregation.name,
       HourlyAggregationSchema,
@@ -240,12 +239,18 @@ describe('DataAggAggregationService', () => {
       await collection.deleteMany({});
     }
 
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   it('should be defined', () => {
     expect(hourlyAggregationModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('getCharStats', () => {

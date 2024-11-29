@@ -7,7 +7,6 @@ import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import lodash from 'lodash';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { Character, CharacterSchema, CharacterType } from 'src/character';
@@ -65,9 +64,10 @@ const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   series: series,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-aggregation-service-test`;
+
 describe('DataAggregationService', () => {
   let dataAggregationService: DataAggregationService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let hourlyCharAggModel: Model<HourlyCharAgg>;
   let deviceLogModel: Model<DeviceLog>;
@@ -75,9 +75,7 @@ describe('DataAggregationService', () => {
   let tagModel: Model<Tag>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     hourlyCharAggModel = mongoConnection.model<HourlyCharAgg>(
       HourlyCharAgg.name,
       HourlyCharAggSchema,
@@ -153,8 +151,9 @@ describe('DataAggregationService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -167,6 +166,11 @@ describe('DataAggregationService', () => {
 
   it('should be defined', () => {
     expect(hourlyCharAggModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createHourlyCharAgg', () => {

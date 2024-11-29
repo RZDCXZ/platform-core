@@ -1,6 +1,5 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model, Types } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -53,17 +52,16 @@ const mockPublishMessage = (): PublishMessage => ({
   status: PublishMessageStatus.CREATED,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-inbox-message-service-test`;
+
 describe('InboxMessageService', () => {
   let inboxMessageService: InboxMessageService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let inboxMessageModel: Model<InboxMessage>;
   let publishMessageModel: Model<PublishMessage>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     inboxMessageModel = mongoConnection.model<InboxMessage>(
       InboxMessage.name,
       InboxMessageSchema,
@@ -100,8 +98,9 @@ describe('InboxMessageService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -114,6 +113,11 @@ describe('InboxMessageService', () => {
 
   it('should be defined', () => {
     expect(inboxMessageService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createByPublishMessage', () => {

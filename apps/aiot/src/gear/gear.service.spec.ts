@@ -1,7 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model, Types } from 'mongoose';
 import { createClient, RedisClientType } from 'redis';
 
@@ -137,18 +136,16 @@ const mockGear: CreateGearDto = {
   eid: 'eid',
   sn: 'sn',
 };
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-gear-service-test`;
 
 describe('GearService', () => {
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let service: GearService;
   let gearModel: Model<Gear>;
   let redisClient: RedisClientType;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     gearModel = mongoConnection.model<Gear>(Gear.name, GearSchema);
     redisClient = createClient({ database: 2, url: `redis://${host}` });
     await redisClient.connect();
@@ -180,8 +177,8 @@ describe('GearService', () => {
 
   afterAll(async () => {
     await redisClient.disconnect();
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -191,6 +188,11 @@ describe('GearService', () => {
       const collection = collections[key];
       await collection.deleteMany({});
     }
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createGear', () => {

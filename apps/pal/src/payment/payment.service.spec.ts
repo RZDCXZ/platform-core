@@ -4,7 +4,6 @@ import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
@@ -67,13 +66,13 @@ const mockPlan = (): CreatePlanDto => ({
   discountPrice: '20',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-payment-service-test`;
+
 describe('PaymentService', () => {
   let paymentService: PaymentService;
   let subscriptionService: SubscriptionService;
   let orderService: OrderService;
   let planService: PlanService;
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let paymentModel: Model<Payment>;
   let subscriptionModel: Model<Subscription>;
@@ -84,9 +83,7 @@ describe('PaymentService', () => {
   let dgcModel: Model<DeviceGiftCard>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     paymentModel = mongoConnection.model<Payment>(Payment.name, PaymentSchema);
     campaignModel = mongoConnection.model<Campaign>(
       Campaign.name,
@@ -172,8 +169,9 @@ describe('PaymentService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -188,6 +186,11 @@ describe('PaymentService', () => {
     expect(paymentService).toBeDefined();
     expect(subscriptionService).toBeDefined();
     expect(orderService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createPayment', () => {

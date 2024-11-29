@@ -1,7 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
@@ -22,19 +21,18 @@ const mockDeviceGiftCard = (): CreateDeviceGiftCardDto => ({
   tags: ['tag1', 'tag2'],
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-gift-card-service-test`;
+
 describe('DeviceGiftCardService', () => {
   let deviceGiftCardService: DeviceGiftCardService;
   let campaignService: CampaignService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let deviceGiftCardModel: Model<DeviceGiftCard>;
   let campaignModel: Model<Campaign>;
   let orderModel: Model<Order>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     deviceGiftCardModel = mongoConnection.model<DeviceGiftCard>(
       DeviceGiftCard.name,
       DeviceGiftCardSchema,
@@ -86,8 +84,9 @@ describe('DeviceGiftCardService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -101,6 +100,11 @@ describe('DeviceGiftCardService', () => {
   it('should be defined', () => {
     expect(deviceGiftCardModel).toBeDefined();
     expect(campaignModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createDeviceGiftCard', () => {

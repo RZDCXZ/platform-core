@@ -3,7 +3,6 @@ import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -97,18 +96,17 @@ const mockReport = (): CreateReportDto => ({
   ],
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-report-test`;
+
 describe('ReportService', () => {
   let reportService: ReportService;
   let virtualDeviceService: VirtualDeviceService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let reportModel: Model<Report>;
   let virtualDeviceModel: Model<VirtualDevice>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     reportModel = mongoConnection.model<Report>(Report.name, ReportSchema);
 
     // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
@@ -172,8 +170,9 @@ describe('ReportService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -187,6 +186,11 @@ describe('ReportService', () => {
   it('should be defined', () => {
     expect(reportService).toBeDefined();
     expect(virtualDeviceService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createReport', () => {

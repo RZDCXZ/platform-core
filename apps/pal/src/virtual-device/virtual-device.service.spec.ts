@@ -1,7 +1,6 @@
 import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { CharacterService } from 'src/character';
@@ -45,20 +44,19 @@ const mockVirtualDevice = (): CreateVirtualDeviceDto => ({
   child: {},
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-virtual-device-test`;
+
 describe('VirtualDeviceService', () => {
   let virtualDeviceService: VirtualDeviceService;
   let presetPromptService: PresetPromptService;
   let virtualDeviceListener: VirtualDeviceListener;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let virtualDeviceModel: Model<VirtualDevice>;
   let presetPromptModel: Model<PresetPrompt>;
   let eventEmitter: EventEmitter2;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
 
     virtualDeviceModel = mongoConnection.model<VirtualDevice>(
       VirtualDevice.name,
@@ -163,8 +161,9 @@ describe('VirtualDeviceService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -178,6 +177,11 @@ describe('VirtualDeviceService', () => {
 
   it('should be defined', () => {
     expect(virtualDeviceService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createVirtualDevice', () => {

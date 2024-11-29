@@ -7,9 +7,9 @@ import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import lodash from 'lodash';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
+import { settings } from 'src/config';
 import {
   DeviceLog,
   DeviceLogSchema,
@@ -26,17 +26,16 @@ import {
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-agg-schedule-service-test`;
+
 describe('DataAggScheduleService', () => {
   let dataAggScheduleService: DataAggScheduleService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let hourlyAggregationModel: Model<HourlyAggregation>;
   let deviceLogModel: Model<DeviceLog>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     hourlyAggregationModel = mongoConnection.model<HourlyAggregation>(
       HourlyAggregation.name,
       HourlyAggregationSchema,
@@ -102,8 +101,9 @@ describe('DataAggScheduleService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -116,6 +116,11 @@ describe('DataAggScheduleService', () => {
 
   it('should be defined', () => {
     expect(hourlyAggregationModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('aggregateDataFromDeviceLog ', () => {

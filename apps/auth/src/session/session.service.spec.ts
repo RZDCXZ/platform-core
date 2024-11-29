@@ -1,10 +1,10 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { Role } from 'src/common/role.guard';
+import { settings } from 'src/config';
 import { UserService } from 'src/user';
 import { User, UserSchema } from 'src/user/entities/user.entity';
 
@@ -17,18 +17,17 @@ const mockSession = (uid: string): CreateSessionDto => ({
   uid,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-auth-session-test`;
+
 describe('SessionService', () => {
   let sessionService: SessionService;
   let userService: UserService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let sessionModel: Model<Session>;
   let userModel: Model<User>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     sessionModel = mongoConnection.model<Session>(Session.name, SessionSchema);
 
     // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
@@ -59,9 +58,15 @@ describe('SessionService', () => {
     expect(sessionService).toBeDefined();
   });
 
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
+  });
+
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {

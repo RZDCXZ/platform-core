@@ -1,7 +1,8 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
+
+import { settings } from 'src/config';
 
 import { CreatePlanDto } from './dto/create-plan.dto';
 import {
@@ -24,16 +25,15 @@ const mockPlan = (name: string): CreatePlanDto => ({
   enableFirsttimePrice: true,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-plan-service-test`;
+
 describe('PlanService', () => {
   let planService: PlanService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let planModel: Model<Plan>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     planModel = mongoConnection.model<Plan>(Plan.name, PlanSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -50,8 +50,9 @@ describe('PlanService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -64,6 +65,11 @@ describe('PlanService', () => {
 
   it('should be defined', () => {
     expect(planModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createPlan', () => {

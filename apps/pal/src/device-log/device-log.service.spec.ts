@@ -1,6 +1,5 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model, Types } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -36,16 +35,15 @@ const mockDeviceLog = (): CreateDeviceLogDto => ({
   userId: '659602f51c6b08c9d3f4ef43',
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-log-service-test`;
+
 describe('DeviceLogService', () => {
   let deviceLogService: DeviceLogService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let deviceLogModel: Model<DeviceLog>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     deviceLogModel = mongoConnection.model<DeviceLog>(
       DeviceLog.name,
       DeviceLogSchema,
@@ -90,8 +88,9 @@ describe('DeviceLogService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -104,6 +103,11 @@ describe('DeviceLogService', () => {
 
   it('should be defined', () => {
     expect(deviceLogService).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createDeviceLog', () => {

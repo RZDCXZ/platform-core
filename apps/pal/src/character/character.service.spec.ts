@@ -3,10 +3,10 @@ import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model } from 'mongoose';
 
 import { Gender } from 'src/common/person';
+import { settings } from 'src/config';
 import {
   EVENT_CHARACTER_CREATED,
   EVENT_CHARACTER_DELETED,
@@ -49,12 +49,13 @@ const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   series: series,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-character-test`;
+
 describe('CharacterService', () => {
   let characterService: CharacterService;
   let voiceService: VoiceService;
   let tunedLLMService: TunedLLMService;
   let tagService: TagService;
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let characterModel: Model<Character>;
   let voiceModel: Model<Voice>;
@@ -64,9 +65,7 @@ describe('CharacterService', () => {
   let characterListener: CharacterListener;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     characterModel = mongoConnection.model<Character>(
       Character.name,
       CharacterSchema,
@@ -124,8 +123,9 @@ describe('CharacterService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -142,6 +142,11 @@ describe('CharacterService', () => {
     expect(voiceModel).toBeDefined();
     expect(tunedLLMModel).toBeDefined();
     expect(tagModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createCharacter', () => {

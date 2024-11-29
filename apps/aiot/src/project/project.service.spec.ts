@@ -1,9 +1,9 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model, Query, Types } from 'mongoose';
 
+import { settings } from 'src/config';
 import { Counter, CounterSchema, CounterService } from 'src/counter';
 
 import { CreateProjectDto } from './dto/create-project.dto';
@@ -16,17 +16,16 @@ const mockProject: CreateProjectDto = {
   desc: '123456',
 };
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-project-server-test`;
+
 describe('ProjectService', () => {
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let service: ProjectService;
   let projectModel: Model<Project>;
   let counterModel: Model<Counter>;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
+    mongoConnection = (await connect(mongoUrl)).connection;
     projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
     counterModel = mongoConnection.model<Counter>(Counter.name, CounterSchema);
 
@@ -50,8 +49,9 @@ describe('ProjectService', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   afterEach(async () => {
@@ -60,6 +60,11 @@ describe('ProjectService', () => {
       const collection = collections[key];
       await collection.deleteMany({});
     }
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createProject', () => {

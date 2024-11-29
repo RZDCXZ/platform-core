@@ -1,7 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { connect, Connection, Model, Types } from 'mongoose';
 import { createClient, RedisClientType } from 'redis';
 
@@ -22,20 +21,18 @@ const mockAgent = (gearId: string): CreateAgentDto => ({
   gearId,
 });
 
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-agent-service-test`;
+
 describe('AgentService', () => {
   let service: AgentService;
 
-  let mongod: MongoMemoryServer;
   let mongoConnection: Connection;
   let agentModel: Model<Agent>;
 
   let redisClient: RedisClientType;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-    mongoConnection = (await connect(uri)).connection;
-
+    mongoConnection = (await connect(mongoUrl)).connection;
     agentModel = mongoConnection.model<Agent>(Agent.name, AgentSchema);
 
     redisClient = createClient({ database: 1, url: `redis://${host}` });
@@ -70,14 +67,19 @@ describe('AgentService', () => {
 
   afterAll(async () => {
     await redisClient.disconnect();
-
+    // drop the database
+    await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await mongod.stop();
   });
 
   it('should be defined', () => {
     expect(service).toBeDefined();
     expect(redisClient).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
   });
 
   describe('createAgent', () => {
