@@ -1,9 +1,8 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
+import { client } from '@haivivi-platform/auth-sdk-ts';
 import { Module } from '@nestjs/common';
-import axios from 'axios';
 
-import { axiosErrorHanding } from 'src/common';
-import { injectToken, settings } from 'src/config';
+import { fetchErrorHanding } from 'src/common';
+import { injectFetchToken, settings } from 'src/config';
 
 import { AuthClientService } from './auth-client.service';
 
@@ -13,15 +12,10 @@ import { AuthClientService } from './auth-client.service';
     {
       provide: 'AUTH_CLIENT',
       useFactory: async () => {
-        const authInstance = axios.create({
-          baseURL: settings.auth.endpoint,
-        });
-        authInstance.interceptors.request.use(injectToken());
-        authInstance.interceptors.response.use(
-          (response) => response,
-          axiosErrorHanding,
-        );
-        return new CoreAPIClient(authInstance);
+        client.setConfig({ baseUrl: settings.auth.endpoint });
+        client.interceptors.request.use(injectFetchToken());
+        client.interceptors.error.use(fetchErrorHanding);
+        return client;
       },
     },
   ],

@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient, User } from '@haivivi/auth-sdk-ts';
+import { deleteUser, User } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -21,7 +21,6 @@ describe('create-report (e2e)', () => {
   let mockReseller: Reseller;
   let user: User;
   let token: string;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = 'mongodb://localhost/device-stock-e2e';
@@ -43,9 +42,7 @@ describe('create-report (e2e)', () => {
     deviceService = moduleFixture.get<DeviceService>(DeviceService);
     resellerService = moduleFixture.get<ResellerService>(ResellerService);
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const mocked = await mockUser(authClient, true);
+    const mocked = await mockUser(true);
     user = mocked.user;
     token = mocked.token;
 
@@ -64,7 +61,7 @@ describe('create-report (e2e)', () => {
   });
 
   afterEach(async () => {
-    await authClient.deleteUser({ userId: user.id });
+    await deleteUser({ path: { userId: user.id } });
     await app.close();
     await mongod.stop();
   });

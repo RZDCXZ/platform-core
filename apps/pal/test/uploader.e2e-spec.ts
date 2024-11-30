@@ -1,4 +1,3 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -13,7 +12,6 @@ import { mockUser } from './factory/user';
 describe('uploader (e2e)', () => {
   let app: INestApplication;
   let token: string;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   beforeEach(async () => {
@@ -30,9 +28,7 @@ describe('uploader (e2e)', () => {
     );
     await app.init();
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     token = userMocked.token;
   });
 

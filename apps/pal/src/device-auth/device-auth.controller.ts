@@ -1,5 +1,5 @@
 import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
+import { refreshSession } from '@haivivi-platform/auth-sdk-ts';
 import {
   Body,
   Controller,
@@ -45,7 +45,6 @@ export class DeviceAuthController {
   constructor(
     private deviceAuthService: DeviceAuthService,
     private virtualDeviceService: VirtualDeviceService,
-    @Inject('AUTH_CLIENT') private readonly authClient: AuthCoreAPIClient,
     @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
   ) {}
 
@@ -123,7 +122,7 @@ export class DeviceAuthController {
   @Post('refresh-token')
   @HttpCode(200)
   async refreshToken(@Body() refreshDto: RefreshTokenDto): Promise<DeviceAuth> {
-    const sessionRes = await this.authClient.refreshSession({
+    const sessionRes = await refreshSession({
       body: {
         key: refreshDto.key,
       },

@@ -1,5 +1,4 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -18,7 +17,6 @@ describe('DiscountOrderTicket process (e2e)', () => {
   let planService: PlanService;
   let user: PalUser;
   let token: string;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = `${settings.mongo.test}/discount-order-ticket-approval-e2e`;
@@ -37,10 +35,9 @@ describe('DiscountOrderTicket process (e2e)', () => {
     );
     await app.init();
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
     planService = moduleFixture.get<PlanService>(PlanService);
 
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
   });

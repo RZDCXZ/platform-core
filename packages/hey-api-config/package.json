@@ -1,0 +1,14 @@
+{
+    "name": "@repo/hey-api-config",
+    "version": "0.0.0",
+    "private": true,
+    "license": "MIT",
+    "publishConfig": {
+      "access": "public"
+    },
+    "dependencies": {
+      "@hey-api/client-fetch": "^0.5.0",
+      "@hey-api/openapi-ts": "^0.57.1"
+    }
+  }
+  

@@ -9,3 +9,4 @@ export * from './cache.interceptor';
 export * from './err-code';
 export * from './axios.interceptor';
 export * from './metadata';
+export * from './fetch.interceptor';

@@ -1,4 +1,4 @@
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
+import { createSession, refreshSession } from '@haivivi-platform/auth-sdk-ts';
 import {
   Body,
   Controller,
@@ -7,7 +7,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  Inject,
   NotFoundException,
   Param,
   Patch,
@@ -72,7 +71,6 @@ export class ProjectController {
     private readonly projectService: ProjectService,
     private readonly gearService: GearService,
     private readonly agentService: AgentService,
-    @Inject('AUTH_CLIENT') private readonly authClient: AuthCoreAPIClient,
   ) {}
 
   /**
@@ -455,7 +453,7 @@ export class ProjectController {
     const acl = this.gearService.buildAcl(gear.id, project.shortId);
     const [spanK, unitK] = splitShortTimeSpan(settings.gear.sessionExpiresIn);
 
-    const sessionResp = await this.authClient.createSession({
+    const sessionResp = await createSession({
       body: {
         uid: bindTo,
         client: gearId,
@@ -466,7 +464,7 @@ export class ProjectController {
     });
     const sessionData = sessionResp.data;
 
-    const refreshResp = await this.authClient.refreshSession({
+    const refreshResp = await refreshSession({
       body: { key: sessionData.key },
     });
     const refreshData = refreshResp.data;

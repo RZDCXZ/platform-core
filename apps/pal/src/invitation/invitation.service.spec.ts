@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -22,6 +23,9 @@ const mockInvitation = (): CreateInvitationDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-invitation-service-test`;
 
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 describe('InvitationService', () => {
   let invitationService: InvitationService;
   let mongoConnection: Connection;
@@ -42,22 +46,17 @@ describe('InvitationService', () => {
           useValue: invitationModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: new ObjectId().toString(),
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
     invitationService = module.get<InvitationService>(InvitationService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

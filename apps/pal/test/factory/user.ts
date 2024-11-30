@@ -1,10 +1,15 @@
-import { CoreAPIClient, CreateUserDto, Namespace } from '@haivivi/auth-sdk-ts';
+import {
+  createNamespace,
+  createUser,
+  CreateUserDto,
+  login,
+  Namespace,
+} from '@haivivi-platform/auth-sdk-ts';
 import { plainToClass } from 'class-transformer';
 
 import { PalUser } from 'src/user/entities/user.entity';
 
 export const mockUser = async (
-  authClient: CoreAPIClient,
   withToken?: boolean,
 ): Promise<{
   user: PalUser;
@@ -14,7 +19,7 @@ export const mockUser = async (
 }> => {
   const namespaceKey = `mock-ns-${Math.random().toString(36).substring(4)}`;
   const namespace = (
-    await authClient.createNamespace({
+    await createNamespace({
       body: {
         name: 'test',
         key: namespaceKey,
@@ -27,12 +32,12 @@ export const mockUser = async (
     password: 'Hai12345',
     ns: namespaceKey,
   };
-  const userCreateResp = await authClient.createUser({ body: mockUser });
+  const userCreateResp = await createUser({ body: mockUser });
   const user = plainToClass(PalUser, userCreateResp.data);
   if (!withToken) {
     return { user, namespace };
   }
-  const loginResp = await authClient.login({
+  const loginResp = await login({
     body: {
       login: mockUser.username,
       password: mockUser.password,

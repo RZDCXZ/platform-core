@@ -1,4 +1,4 @@
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
+import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -16,7 +16,6 @@ describe('uploader (e2e)', () => {
   let app: INestApplication;
   let user: PalAppUser;
   let token: string;
-  let authClient: AuthCoreAPIClient;
   let mongod: MongoMemoryServer;
 
   beforeEach(async () => {
@@ -36,16 +35,14 @@ describe('uploader (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
   });
 
   afterEach(async () => {
     try {
-      await authClient.deleteUser({ userId: user.id });
+      await deleteUser({ path: { userId: user.id } });
     } catch (error) {
       console.error(error);
     }

@@ -127,18 +127,6 @@ describe('AchievementProgressService', () => {
           useValue: {},
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: uid,
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
@@ -152,6 +140,11 @@ describe('AchievementProgressService', () => {
     virtualDeviceService =
       module.get<VirtualDeviceService>(VirtualDeviceService);
     userService = module.get<UserService>(UserService);
+    userService.get = jest.fn().mockReturnValue({
+      id: uid,
+      ns: settings.init.namespace.key,
+      scope: 'scope',
+    });
   });
 
   afterAll(async () => {

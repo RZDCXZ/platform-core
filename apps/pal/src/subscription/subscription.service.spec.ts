@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
@@ -38,6 +39,9 @@ const mockSubscription = (): CreateSubscriptionDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-subscription-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('SubscriptionService', () => {
   let subscriptionService: SubscriptionService;
@@ -163,24 +167,19 @@ describe('SubscriptionService', () => {
           },
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: '6699ca86a0c47321ad2c70b6',
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
         EventEmitter2,
       ],
     }).compile();
 
     subscriptionService = module.get<SubscriptionService>(SubscriptionService);
     planService = module.get<PlanService>(PlanService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: '6699ca86a0c47321ad2c70b6',
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

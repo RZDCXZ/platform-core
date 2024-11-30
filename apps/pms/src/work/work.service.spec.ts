@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { getUser as getAuthUser } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
@@ -204,6 +205,9 @@ export const listPayments = Array.from({ length: 10 }, (_, i) => {
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-work-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('WorkService', () => {
   let mongoConnection: Connection;
@@ -317,14 +321,6 @@ describe('WorkService', () => {
           },
         },
         {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: getUser,
-            }),
-          },
-        },
-        {
           provide: getModelToken(DeviceSeries.name),
           useValue: deviceSeriesModel,
         },
@@ -337,6 +333,10 @@ describe('WorkService', () => {
 
     workService = module.get<WorkService>(WorkService);
     productService = module.get<ProductService>(ProductService);
+
+    (getAuthUser as jest.Mock).mockResolvedValue({
+      data: getUser,
+    });
   });
 
   afterAll(async () => {

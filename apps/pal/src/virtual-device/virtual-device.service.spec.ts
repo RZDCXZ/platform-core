@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -45,6 +46,9 @@ const mockVirtualDevice = (): CreateVirtualDeviceDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-virtual-device-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('VirtualDeviceService', () => {
   let virtualDeviceService: VirtualDeviceService;
@@ -129,18 +133,6 @@ describe('VirtualDeviceService', () => {
         },
         UserService,
         {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: '1234',
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
-        {
           provide: 'MQTT_CLIENT',
           useValue: {
             emit: jest.fn(),
@@ -158,6 +150,13 @@ describe('VirtualDeviceService', () => {
       VirtualDeviceListener,
     );
     eventEmitter = module.get<EventEmitter2>(EventEmitter2);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: '1234',
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

@@ -1,10 +1,14 @@
 import { faker } from '@faker-js/faker';
 import {
-  CoreAPIClient,
-  CreateUserDto,
-  Namespace,
+  createNamespace,
+  createUser,
+  getNamespace,
   User,
-} from '@haivivi/auth-sdk-ts';
+  Namespace,
+  CreateUserDto,
+  login,
+  deleteUser,
+} from '@haivivi-platform/auth-sdk-ts/src';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -29,7 +33,6 @@ describe('Gear crud (e2e)', () => {
   let gearService: GearService;
   let projectService: ProjectService;
   let token: string;
-  let authClient: CoreAPIClient;
   let user: User;
   let namespace: Namespace;
   let mongod: MongoMemoryServer;
@@ -53,19 +56,18 @@ describe('Gear crud (e2e)', () => {
 
     gearService = moduleFixture.get<GearService>(GearService);
     projectService = moduleFixture.get<ProjectService>(ProjectService);
-    authClient = moduleFixture.get('AUTH_CLIENT');
 
     try {
       namespace = (
-        await authClient.getNamespace({
-          namespaceIdOrNs: ns,
+        await getNamespace({
+          path: { namespaceIdOrNs: ns },
         })
       )?.data;
     } catch (error) {}
 
     if (!namespace) {
       namespace = (
-        await authClient.createNamespace({
+        await createNamespace({
           body: {
             name: 'pal',
             key: ns,
@@ -80,9 +82,9 @@ describe('Gear crud (e2e)', () => {
       roles: ['sys:root'],
       ns,
     };
-    const userResp = await authClient.createUser({ body: mockUser });
+    const userResp = await createUser({ body: mockUser });
     user = userResp.data;
-    const loginResp = await authClient.login({
+    const loginResp = await login({
       body: {
         login: mockUser.username,
         password: mockUser.password,
@@ -94,7 +96,7 @@ describe('Gear crud (e2e)', () => {
 
   afterEach(async () => {
     try {
-      await authClient.deleteUser({ userId: user.id });
+      await deleteUser({ path: { userId: user.id } });
     } catch (error) {
       console.error(error);
     }

@@ -1,6 +1,5 @@
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
+import { client } from '@haivivi-platform/auth-sdk-ts';
 import { Injectable } from '@nestjs/common';
-import axios from 'axios';
 import { MongoClient } from 'mongodb';
 
 import { settings } from 'src/config';
@@ -36,10 +35,6 @@ export class MocksService {
   }
 
   async mock() {
-    const authInstance = axios.create({
-      baseURL: settings.auth.endpoint,
-    });
-    const authClient = new AuthCoreAPIClient(authInstance);
-    await authClient.init({});
+    client.setConfig({ baseUrl: settings.auth.endpoint });
   }
 }

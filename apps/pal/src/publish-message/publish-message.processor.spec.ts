@@ -1,3 +1,4 @@
+import { createUser, getUser, listUsers } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model } from 'mongoose';
@@ -44,6 +45,11 @@ const mockPublishMessage = (): PublishMessage => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-publish-message-processor-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  createUser: jest.fn(),
+  getUser: jest.fn(),
+  listUsers: jest.fn(),
+}));
 
 describe('PublishMessageProcessor', () => {
   let publishMessageProcessor: PublishMessageProcessor;
@@ -94,33 +100,6 @@ describe('PublishMessageProcessor', () => {
           useValue: achievementProgressModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            createUser: jest.fn().mockResolvedValue({
-              data: {
-                id: 'xxxx',
-                ns: settings.init.namespace.key,
-                ...mockUser,
-              },
-            }),
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: 'xxxx',
-                ns: settings.init.namespace.key,
-                ...mockUser,
-              },
-            }),
-            listUsers: jest.fn().mockResolvedValue({
-              data: [
-                { id: 'xxxx', ns: settings.init.namespace.key, ...mockUser },
-              ],
-              headers: {
-                'x-total-count': 3,
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
@@ -128,6 +107,28 @@ describe('PublishMessageProcessor', () => {
     publishMessageProcessor = module.get<PublishMessageProcessor>(
       PublishMessageProcessor,
     );
+    (createUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'xxxx',
+        ns: settings.init.namespace.key,
+        ...mockUser,
+      },
+    });
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'xxxx',
+        ns: settings.init.namespace.key,
+        ...mockUser,
+      },
+    });
+    const headers = new Headers();
+    headers.set('x-total-count', '3');
+    (listUsers as jest.Mock).mockResolvedValue({
+      data: [{ id: 'xxxx', ns: settings.init.namespace.key, ...mockUser }],
+      response: {
+        headers,
+      } as unknown as Response,
+    });
   });
 
   afterAll(async () => {

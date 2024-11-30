@@ -1,5 +1,12 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient, Namespace, User } from '@haivivi/auth-sdk-ts';
+import {
+  createNamespace,
+  createUser,
+  getNamespace,
+  login,
+  Namespace,
+  User,
+} from '@haivivi-platform/auth-sdk-ts';
 
 const createNamespaceDto = {
   name: 'haivivi',
@@ -15,7 +22,6 @@ const createUserDto = {
 };
 
 export const mockUser = async (
-  authClient: CoreAPIClient,
   withToken?: boolean,
 ): Promise<{
   user: User;
@@ -26,23 +32,24 @@ export const mockUser = async (
   let namespace: Namespace;
   try {
     namespace = (
-      await authClient.getNamespace({
-        namespaceIdOrNs: encodeURIComponent(createNamespaceDto.key),
+      await getNamespace({
+        path: {
+          namespaceIdOrNs: encodeURIComponent(createNamespaceDto.key),
+        },
       })
     )?.data;
   } catch (error) {}
 
   if (!namespace) {
-    namespace = (await authClient.createNamespace({ body: createNamespaceDto }))
-      ?.data;
+    namespace = (await createNamespace({ body: createNamespaceDto }))?.data;
   }
 
-  const userCreateResp = await authClient.createUser({ body: createUserDto });
+  const userCreateResp = await createUser({ body: createUserDto });
   const user = userCreateResp.data;
   if (!withToken) {
     return { user, namespace };
   }
-  const loginResp = await authClient.login({
+  const loginResp = await login({
     body: {
       login: createUserDto.username,
       password: createUserDto.password,

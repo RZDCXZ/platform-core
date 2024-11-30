@@ -1,9 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import {
-  CoreAPIClient as AuthCoreAPIClient,
-  OnlyToken,
-} from '@haivivi/auth-sdk-ts';
+import { OnlyToken, restrictToken } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -42,7 +39,6 @@ describe('device-auth-setup (e2e)', () => {
   let tunedLLMService: TunedLLMService;
   let voiceService: VoiceService;
   let userService: UserService;
-  let authClient: AuthCoreAPIClient;
   let aiotClient: AiotCoreAPIClient;
   let mongod: MongoMemoryServer;
 
@@ -72,8 +68,6 @@ describe('device-auth-setup (e2e)', () => {
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
     userService = moduleFixture.get<UserService>(UserService);
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
     aiotClient = moduleFixture.get('AIOT_CLIENT');
   });
 
@@ -83,7 +77,7 @@ describe('device-auth-setup (e2e)', () => {
   });
 
   it(`device auth`, async () => {
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     const user = userMocked.user;
     const token = userMocked.token;
     const key = userMocked.key;
@@ -142,7 +136,7 @@ describe('device-auth-setup (e2e)', () => {
     expect(virtualDevice).toBeDefined();
 
     //App 申请临时的 User Access Token
-    const uatRes = await authClient.restrictToken({
+    const uatRes = await restrictToken({
       body: {
         key,
         expiresIn: '5m',

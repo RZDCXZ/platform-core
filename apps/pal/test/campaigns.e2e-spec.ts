@@ -1,4 +1,3 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -15,7 +14,6 @@ describe('device gift card campaigns (e2e)', () => {
   let app: INestApplication;
   let planService: PlanService;
   let token: string;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
   let plan: Plan;
 
@@ -34,9 +32,8 @@ describe('device gift card campaigns (e2e)', () => {
     await app.init();
 
     planService = moduleFixture.get<PlanService>(PlanService);
-    authClient = moduleFixture.get('AUTH_CLIENT');
 
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     token = userMocked.token;
 
     plan = await planService.create({

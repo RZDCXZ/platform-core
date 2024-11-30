@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -19,6 +20,9 @@ const mockOrder = (): CreateOrderDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-order-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('OrderService', () => {
   let orderService: OrderService;
@@ -47,24 +51,19 @@ describe('OrderService', () => {
           useValue: planModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: new ObjectId().toString(),
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
         EventEmitter2,
       ],
     }).compile();
 
     orderService = module.get<OrderService>(OrderService);
     planService = module.get<PlanService>(PlanService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

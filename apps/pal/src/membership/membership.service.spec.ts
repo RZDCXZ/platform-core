@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
@@ -46,6 +47,10 @@ const mockMembership = (
   gtmLabels: gtmLabels || [],
   uid: uid || '6711f5e3e7868fc9830285f5',
 });
+
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('MembershipService', () => {
   let membershipService: MembershipService;
@@ -129,18 +134,6 @@ describe('MembershipService', () => {
           useValue: campaignModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: '6711f5e3e7868fc9830285f5',
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
         EventEmitter2,
       ],
     }).compile();
@@ -150,6 +143,13 @@ describe('MembershipService', () => {
     paymentService = module.get<PaymentService>(PaymentService);
     subscriptionService = module.get<SubscriptionService>(SubscriptionService);
     planService = module.get<PlanService>(PlanService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: '6711f5e3e7868fc9830285f5',
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

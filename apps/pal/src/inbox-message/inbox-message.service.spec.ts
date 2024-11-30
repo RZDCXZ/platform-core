@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model, Types } from 'mongoose';
@@ -53,6 +54,9 @@ const mockPublishMessage = (): PublishMessage => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-inbox-message-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('InboxMessageService', () => {
   let inboxMessageService: InboxMessageService;
@@ -79,22 +83,17 @@ describe('InboxMessageService', () => {
           useValue: inboxMessageModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: 'test-uid-1',
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
     inboxMessageService = module.get<InboxMessageService>(InboxMessageService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'test-uid-1',
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

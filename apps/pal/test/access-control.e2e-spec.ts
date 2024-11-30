@@ -1,4 +1,3 @@
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -18,7 +17,6 @@ describe('Access control (e2e)', () => {
   let jwtService: JwtService;
   let mongod: MongoMemoryServer;
   let invitationService: InvitationService;
-  let authClient: AuthCoreAPIClient;
 
   // const mongoUrl = `${settings.mongo.test}/pal-access-control-e2e`;
 
@@ -50,8 +48,6 @@ describe('Access control (e2e)', () => {
 
     jwtService = moduleFixture.get<JwtService>(JwtService);
     invitationService = moduleFixture.get<InvitationService>(InvitationService);
-
-    authClient = moduleFixture.get('AUTH_CLIENT');
   });
 
   afterEach(async () => {
@@ -68,7 +64,7 @@ describe('Access control (e2e)', () => {
   });
 
   it(`access control for protected api`, async () => {
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     const user = userMocked.user;
 
     const invitation = await invitationService.create({

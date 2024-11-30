@@ -1,4 +1,3 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -39,7 +38,6 @@ describe('Virtual device share (e2e)', () => {
   let token: string;
   let ttsModel: TtsModel;
   let voice: Voice;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // 既然使用了内存数据库，那这个就没作用的
@@ -66,9 +64,7 @@ describe('Virtual device share (e2e)', () => {
     ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
 
-    authClient = await moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
@@ -161,10 +157,7 @@ describe('Virtual device share (e2e)', () => {
     expect(invitationResp.statusCode).toBe(400);
 
     // 接受邀请, 使用正确code
-    const { user: memberUser, token: memberToken } = await mockUser(
-      authClient,
-      true,
-    );
+    const { user: memberUser, token: memberToken } = await mockUser(true);
     invitationResp = await request(app.getHttpServer())
       .post(`/invitations/${invitation.id}/@accept`)
       .send({
@@ -362,10 +355,7 @@ describe('Virtual device share (e2e)', () => {
       }),
     );
 
-    const { user: memberUser, token: memberToken } = await mockUser(
-      authClient,
-      true,
-    );
+    const { user: memberUser, token: memberToken } = await mockUser(true);
     invitationResp = await request(app.getHttpServer())
       .post(`/invitations/${invitation.id}/@reject`)
       .send({

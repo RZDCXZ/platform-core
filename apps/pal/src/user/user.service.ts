@@ -1,5 +1,12 @@
-import { CoreAPIClient, ListUsersRequest } from '@haivivi/auth-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+import {
+  createUser,
+  deleteUser,
+  getUser,
+  listUsers,
+  ListUsersData,
+  updateUser,
+} from '@haivivi-platform/auth-sdk-ts';
+import { Injectable } from '@nestjs/common';
 import { plainToClass } from 'class-transformer';
 
 import { settings } from 'src/config';
@@ -16,13 +23,9 @@ export type ListUserResult = {
 
 @Injectable()
 export class UserService {
-  constructor(
-    @Inject('AUTH_CLIENT') private readonly authClient: CoreAPIClient,
-  ) {}
-
   async create(createDto: CreatePalUserDto): Promise<PalUser> {
     const { lastSeenAt, ...rest } = createDto;
-    const res = await this.authClient.createUser({
+    const res = await createUser({
       body: {
         ...rest,
         ns: settings.init.namespace.key,
@@ -33,26 +36,28 @@ export class UserService {
   }
 
   async list(query: ListPalUserQuery): Promise<ListUserResult> {
-    const res = await this.authClient.listUsers({
+    const res = await listUsers({
       ...query,
       ns_scope: [settings.init.namespace.key],
-    } as ListUsersRequest);
+    } as ListUsersData);
     const list = res.data.map((user) => plainToClass(PalUser, user));
-    const count = res.headers['x-total-count'];
-    return { list, count };
+    const count = res.response.headers.get('x-total-count');
+    return { list, count: Number(count) };
   }
 
   async get(id: string): Promise<PalUser> {
-    const res = await this.authClient.getUser({
-      userId: id,
+    const res = await getUser({
+      path: { userId: id },
     });
     return plainToClass(PalUser, res.data);
   }
 
   async update(id: string, updateDto: UpdatePalUserDto): Promise<PalUser> {
     const { lastSeenAt, ...rest } = updateDto;
-    const res = await this.authClient.updateUser({
-      userId: id,
+    const res = await updateUser({
+      path: {
+        userId: id,
+      },
       body: {
         ...rest,
         ...(lastSeenAt && { lastSeenAt: lastSeenAt.toISOString() }),
@@ -62,8 +67,10 @@ export class UserService {
   }
 
   delete(id: string) {
-    return this.authClient.deleteUser({
-      userId: id,
+    return deleteUser({
+      path: {
+        userId: id,
+      },
     });
   }
 }

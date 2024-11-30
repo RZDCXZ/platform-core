@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -21,6 +22,9 @@ const mockFeedback = (): CreateFeedbackDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-feedback-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('FeedbackService', () => {
   let feedbackService: FeedbackService;
@@ -42,22 +46,17 @@ describe('FeedbackService', () => {
           useValue: feedbackModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: new ObjectId().toString(),
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
     feedbackService = module.get<FeedbackService>(FeedbackService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

@@ -19,9 +19,31 @@ concurrency:
 jobs:
   test:
     runs-on: contabo-hosted
+    services:
+      mongodb:
+        image: mongo
+        ports:
+          - 27017:27017
+      memcached:
+        image: memcached:1.6
+        ports:
+          - 11211:11211
+      emqx:
+        image: emqx/emqx:4.3.0
+        ports:
+          - 1883:1883
+          - 8083:8083
+          - 18083:18083
+      redis:
+        image: redis/redis-stack-server
+        ports:
+          - 6379:6379
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: '0'
 
       - name: Install Node.js
         uses: actions/setup-node@v4
@@ -55,8 +77,11 @@ jobs:
       - name: Eslint
         run:  pnpm lint
 
-      # - name: Unit Test
-      #   run:  pnpm test
+      - name: Unit Test
+        run:  pnpm test
+
+      - name: Generate auth sdk
+        run:  pnpm gen:sdk --filter=@haivivi/auth
       
       - name: build all applications
         run: pnpm build

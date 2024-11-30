@@ -1,4 +1,5 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -65,6 +66,9 @@ const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-aggregation-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('DataAggregationService', () => {
   let dataAggregationService: DataAggregationService;
@@ -130,24 +134,23 @@ describe('DataAggregationService', () => {
           useValue: tagModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: new ObjectId().toString(),
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
     dataAggregationService = module.get<DataAggregationService>(
       DataAggregationService,
     );
+
+    jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+      getUser: jest.fn(),
+    }));
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

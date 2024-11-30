@@ -11,14 +11,11 @@
     "build": {
       "dependsOn": [
         "^build"
-      ],
-      "outputs": [
-        ".next/**",
-        "!.next/cache/**"
       ]
     },
     "lint": {},
     "test": {},
-    "test:e2e": {}
+    "test:e2e": {},
+    "gen:sdk": {}
   }
 }

@@ -9,7 +9,10 @@
     "build": "nest build",
     "build:docker": "docker buildx build --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-auth:main .",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "gen:sdk": "ts-node scripts/gen-sdk.ts -o ./sdk",
+    "gen:sdk":"openapi-ts && pnpm fix:heyapi",
+    "fix:heyapi": "find ../../packages/auth-sdk-ts/src -type f | xargs perl -pi -e 's/ThrowOnError extends boolean = false/ThrowOnError extends boolean = true/'",
+    "gen:sdk-pkg":"ts-node ./scripts/gen-sdk-pkg-config.ts -o ./sdk",
+    "build:sdk": "tsc -p ./sdk/tsconfig.json",
     "mock": "node bin/mock.js",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
@@ -26,8 +29,6 @@
     "migrate:create": "node bin/db-migrate -o create"
   },
   "dependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/jest-config": "workspace:*",
     "@alicloud/sms-sdk": "^1.1.6",
     "@faker-js/faker": "^8.3.1",
     "@nestjs/bull": "^10.0.1",
@@ -85,6 +86,7 @@
     "@repo/eslint-config": "workspace:*",
     "@repo/jest-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "@repo/hey-api-config": "workspace:*",
     "@36node/openapi-ts-gen": "^0.2.9",
     "@nestjs/cli": "^9.0.0",
     "@nestjs/schematics": "^9.0.0",
@@ -105,7 +107,9 @@
     "ts-loader": "^9.2.3",
     "ts-node": "^10.0.0",
     "tsconfig-paths": "4.2.0",
-    "typescript": "~5.1.0"
+    "typescript": "~5.1.0",
+    "@hey-api/client-fetch": "^0.5.0",
+    "@hey-api/openapi-ts": "^0.57.1"
   },
   "jest": {
     "moduleNameMapper": {

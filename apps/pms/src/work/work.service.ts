@@ -1,5 +1,4 @@
 import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
 import {
   DeviceLog,
   ListDeviceLogsRequest,
@@ -7,6 +6,7 @@ import {
   CoreAPIClient as PalCoreAPIClient,
   Payment,
 } from '@haivivi/pal-sdk-ts';
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
@@ -59,7 +59,6 @@ export class WorkService {
     private readonly productService: ProductService,
     @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
     @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-    @Inject('AUTH_CLIENT') private readonly authClient: AuthCoreAPIClient,
   ) {}
 
   // 统计库存状态快照数量
@@ -555,8 +554,10 @@ export class WorkService {
    */
   async getWorkSnInfoPal(sn: string): Promise<WorkPalInfo> {
     const { data: vDevice } = await this.palClient.getVirtualDeviceBySn({ sn });
-    const { data: user } = await this.authClient.getUser({
-      userId: vDevice.uid,
+    const { data: user } = await getUser({
+      path: {
+        userId: vDevice.uid,
+      },
     });
     const projectKeyOrId = settings.aiot.project.key;
 

@@ -1,5 +1,4 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
 import {
   CharacterType,
   Gender,
@@ -9,6 +8,7 @@ import {
   TunedLLM,
   Voice,
 } from '@haivivi/pal-sdk-ts';
+import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -24,7 +24,6 @@ import { mockUser } from './factory/user';
 
 describe('Character (e2e)', () => {
   let app: INestApplication;
-  let authClient: AuthCoreAPIClient;
   let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let ttsModel: TtsModel;
@@ -54,10 +53,9 @@ describe('Character (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
     palClient = moduleFixture.get('PAL_CLIENT');
 
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
@@ -135,7 +133,7 @@ describe('Character (e2e)', () => {
 
   afterEach(async () => {
     try {
-      await authClient.deleteUser({ userId: user.id });
+      await deleteUser({ path: { userId: user.id } });
       await palClient.deleteTtsModel({ ttsModelId: ttsModel.id });
       await palClient.deleteTunedLLM({ tunedLLMId: tunedLLM.id });
       await palClient.deleteTag({ tagId: tag.id });

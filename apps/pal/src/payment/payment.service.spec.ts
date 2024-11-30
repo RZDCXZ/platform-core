@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
@@ -67,6 +68,9 @@ const mockPlan = (): CreatePlanDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-payment-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('PaymentService', () => {
   let paymentService: PaymentService;
@@ -146,18 +150,6 @@ describe('PaymentService', () => {
           useValue: dgcModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: new ObjectId().toString(),
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
         EventEmitter2,
       ],
     }).compile();
@@ -166,6 +158,13 @@ describe('PaymentService', () => {
     subscriptionService = module.get<SubscriptionService>(SubscriptionService);
     orderService = module.get<OrderService>(OrderService);
     planService = module.get<PlanService>(PlanService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

@@ -1,4 +1,3 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -26,7 +25,6 @@ describe('create or renew membership (e2e)', () => {
   let membershipService: MembershipService;
   let user: PalUser;
   let token: string;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = `${settings.mongo.test}/create-renew-membership-e2e`;
@@ -50,10 +48,7 @@ describe('create or renew membership (e2e)', () => {
       moduleFixture.get<SubscriptionService>(SubscriptionService);
     orderService = moduleFixture.get<OrderService>(OrderService);
     membershipService = moduleFixture.get<MembershipService>(MembershipService);
-
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
   });

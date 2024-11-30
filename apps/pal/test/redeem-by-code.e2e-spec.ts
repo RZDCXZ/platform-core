@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { BullModule } from '@nestjs/bull';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -28,7 +27,6 @@ import { generateSn, mockUser } from './factory';
 
 describe('redeem by code (e2e)', () => {
   let app: INestApplication;
-  let authClient: AuthCoreAPIClient;
   let aiotClient: AiotCoreAPIClient;
   let uid: string;
   let deviceService: DeviceService;
@@ -156,13 +154,12 @@ describe('redeem by code (e2e)', () => {
       DeviceGiftCardService,
     );
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
     aiotClient = moduleFixture.get('AIOT_CLIENT');
 
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     token = userMocked.token;
 
-    const dgcUserMocked = await mockUser(authClient, true);
+    const dgcUserMocked = await mockUser(true);
     uid = dgcUserMocked.user.id;
   });
 

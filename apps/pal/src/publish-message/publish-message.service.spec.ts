@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model } from 'mongoose';
@@ -21,6 +22,9 @@ const mockPublishMessage = (): CreatePublishMessageDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-publish-message-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('PublishMessageService', () => {
   let publishMessageService: PublishMessageService;
@@ -42,24 +46,19 @@ describe('PublishMessageService', () => {
           useValue: publishMessageModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: mockUid,
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
     publishMessageService = module.get<PublishMessageService>(
       PublishMessageService,
     );
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: mockUid,
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

@@ -1,5 +1,4 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -22,7 +21,6 @@ describe('conversation (e2e)', () => {
   let user: PalUser;
   let token: string;
   let virtualDevice: VirtualDevice;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = `${settings.mongo.test}/conversation-e2e`;
@@ -44,9 +42,7 @@ describe('conversation (e2e)', () => {
     virtualDeviceService =
       moduleFixture.get<VirtualDeviceService>(VirtualDeviceService);
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 

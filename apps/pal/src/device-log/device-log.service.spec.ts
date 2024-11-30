@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model, Types } from 'mongoose';
@@ -36,6 +37,9 @@ const mockDeviceLog = (): CreateDeviceLogDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-log-service-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('DeviceLogService', () => {
   let deviceLogService: DeviceLogService;
@@ -58,18 +62,6 @@ describe('DeviceLogService', () => {
         },
         UserService,
         {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: '659602f51c6b08c9d3f4ef43',
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
-        {
           provide: 'AIOT_CLIENT',
           useValue: {
             listProjectGears: jest.fn().mockResolvedValue({
@@ -85,6 +77,13 @@ describe('DeviceLogService', () => {
     }).compile();
 
     deviceLogService = module.get<DeviceLogService>(DeviceLogService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: '659602f51c6b08c9d3f4ef43',
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

@@ -1,9 +1,9 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
 import {
   CoreAPIClient as PalCoreAPIClient,
   ProgressStatus,
 } from '@haivivi/pal-sdk-ts';
+import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -23,7 +23,6 @@ import { mockUser } from './factory/user';
 
 describe('Achievement progress (e2e)', () => {
   let app: INestApplication;
-  let authClient: AuthCoreAPIClient;
   let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let otheruser: PalAppUser;
@@ -53,14 +52,13 @@ describe('Achievement progress (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
     palClient = moduleFixture.get('PAL_CLIENT');
 
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
-    const otherUserMocked = await mockUser(authClient, true);
+    const otherUserMocked = await mockUser(true);
     otheruser = otherUserMocked.user;
     otherToken = otherUserMocked.token;
 
@@ -97,8 +95,8 @@ describe('Achievement progress (e2e)', () => {
 
   afterEach(async () => {
     try {
-      await authClient.deleteUser({ userId: user.id });
-      await authClient.deleteUser({ userId: otheruser.id });
+      await deleteUser({ path: { userId: user.id } });
+      await deleteUser({ path: { userId: otheruser.id } });
       await palClient.deleteVirtualDevice({
         virtualDeviceId: virtualDevice.id,
       });

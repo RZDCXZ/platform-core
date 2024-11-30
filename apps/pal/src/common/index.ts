@@ -9,3 +9,4 @@ export * from './err-code';
 export * from './company-size';
 export * from './axios.interceptor';
 export * from './metadata';
+export * from './fetch.interceptor';

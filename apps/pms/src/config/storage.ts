@@ -16,3 +16,11 @@ export const injectToken = () => (config: InternalAxiosRequestConfig) => {
   }
   return nc;
 };
+
+export const injectFetchToken = () => (request: Request) => {
+  const token = storage.authentication?.token;
+  if (token && !request.headers.has('Authorization')) {
+    request.headers.set('Authorization', `Bearer ${token}`);
+  }
+  return request;
+};

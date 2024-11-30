@@ -1,5 +1,4 @@
 import { CoreAPIClient as AiotCoreAPIClient, Gear } from '@haivivi/aiot-sdk-ts';
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -43,7 +42,6 @@ describe('character-setup (e2e)', () => {
   let characterIP: Character;
   let characterPreset: Character;
   let gear: Gear;
-  let authClient: AuthCoreAPIClient;
   let aiotClient: AiotCoreAPIClient;
   let mongod: MongoMemoryServer;
 
@@ -72,10 +70,9 @@ describe('character-setup (e2e)', () => {
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
     tunedLLMService = moduleFixture.get<TunedLLMService>(TunedLLMService);
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
     aiotClient = moduleFixture.get('AIOT_CLIENT');
 
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 

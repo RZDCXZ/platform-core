@@ -1,4 +1,4 @@
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { plainToInstance } from 'class-transformer';
@@ -91,14 +91,15 @@ export class GearService {
   constructor(
     @InjectModel(Gear.name) private readonly gearModel: Model<GearDocument>,
     @Inject('REDIS_CLIENT') private readonly redisClient: RedisClientType,
-    @Inject('AUTH_CLIENT') private readonly authClient: AuthCoreAPIClient,
   ) {}
 
   async create(projectId: string, createBy: string, createDto: CreateGearDto) {
     if (createDto.bindTo) {
       try {
-        const result = await this.authClient.getUser({
-          userId: createDto.bindTo,
+        const result = await getUser({
+          path: {
+            userId: createDto.bindTo,
+          },
         });
         if (result.data && result.data.scope) {
           createDto.userScope = result.data.scope;
@@ -200,8 +201,10 @@ export class GearService {
 
     if (updateDto.bindTo) {
       try {
-        const result = await this.authClient.getUser({
-          userId: updateDto.bindTo,
+        const result = await getUser({
+          path: {
+            userId: updateDto.bindTo,
+          },
         });
         if (result.data && result.data.scope) {
           fieldsToSet.userScope = result.data.scope;

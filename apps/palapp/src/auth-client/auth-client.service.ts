@@ -1,7 +1,6 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
+import { refreshSession } from '@haivivi-platform/auth-sdk-ts';
 import { Injectable } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import axios from 'axios';
 
 import { settings, storage } from 'src/config';
 
@@ -9,13 +8,8 @@ import { settings, storage } from 'src/config';
 export class AuthClientService {
   @Cron(CronExpression.EVERY_30_MINUTES)
   async refreshToken() {
-    const authClient = new CoreAPIClient(
-      axios.create({
-        baseURL: settings.auth.endpoint,
-      }),
-    );
     const { key } = settings.authentication;
-    const resp = await authClient.refreshSession({
+    const resp = await refreshSession({
       body: {
         key,
       },

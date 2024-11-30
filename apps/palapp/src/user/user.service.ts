@@ -1,9 +1,9 @@
 import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { CoreAPIClient as AuthCoreAPIClient } from '@haivivi/auth-sdk-ts';
 import {
   ListPaymentsRequest,
   CoreAPIClient as PalCoreAPIClient,
 } from '@haivivi/pal-sdk-ts';
+import { createSession, restrictToken } from '@haivivi-platform/auth-sdk-ts';
 import { ForbiddenException, Inject, Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 
@@ -31,7 +31,6 @@ export type ListPaymentResult = {
 @Injectable()
 export class UserService {
   constructor(
-    @Inject('AUTH_CLIENT') private readonly authClient: AuthCoreAPIClient,
     @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
     @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
   ) {}
@@ -54,7 +53,7 @@ export class UserService {
 
   async restrictToken(uid: string): Promise<PalAppOnlyToken> {
     const [spanK, unitK] = splitShortTimeSpan(KEY_EXPIRES_IN);
-    const sessionRes = await this.authClient.createSession({
+    const sessionRes = await createSession({
       body: {
         uid,
         expireAt: dayjs().add(spanK, unitK).toISOString(),
@@ -76,7 +75,7 @@ export class UserService {
       );
     }
 
-    const tokenResp = await this.authClient.restrictToken({
+    const tokenResp = await restrictToken({
       body: {
         key: session.key,
         acl: { all: [`${MQTT_SCOPE}${projectShotId}/user/${uid}/#`] },

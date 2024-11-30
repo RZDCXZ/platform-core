@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -98,6 +99,10 @@ const mockReport = (): CreateReportDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-report-test`;
 
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
+
 describe('ReportService', () => {
   let reportService: ReportService;
   let virtualDeviceService: VirtualDeviceService;
@@ -149,24 +154,20 @@ describe('ReportService', () => {
           useValue: {},
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: new ObjectId().toString(),
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
     reportService = module.get<ReportService>(ReportService);
     virtualDeviceService =
       module.get<VirtualDeviceService>(VirtualDeviceService);
+
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

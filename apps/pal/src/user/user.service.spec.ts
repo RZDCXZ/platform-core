@@ -1,3 +1,10 @@
+import {
+  getUser,
+  createUser,
+  listUsers,
+  updateUser,
+  deleteUser,
+} from '@haivivi-platform/auth-sdk-ts';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { settings } from 'src/config';
@@ -13,53 +20,55 @@ const mockUser: CreatePalUserDto = {
   ns: settings.init.namespace.key,
 };
 
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  createUser: jest.fn(),
+  getUser: jest.fn(),
+  listUsers: jest.fn(),
+  updateUser: jest.fn(),
+  deleteUser: jest.fn(),
+}));
+
 describe('UserService', () => {
   let service: UserService;
 
   beforeAll(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            createUser: jest.fn().mockResolvedValue({
-              data: {
-                id: 'xxxx',
-                ns: settings.init.namespace.key,
-                ...mockUser,
-              },
-            }),
-            listUsers: jest.fn().mockResolvedValue({
-              data: [
-                { id: 'xxxx', ns: settings.init.namespace.key, ...mockUser },
-              ],
-              headers: {
-                'x-total-count': 3,
-              },
-            }),
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: 'xxxx',
-                ns: settings.init.namespace.key,
-                ...mockUser,
-              },
-            }),
-            updateUser: jest.fn().mockResolvedValue({
-              data: {
-                id: 'xxxx',
-                ns: settings.init.namespace.key,
-                ...mockUser,
-                name: 'updated name',
-              },
-            }),
-            deleteUser: jest.fn().mockResolvedValue({}),
-          },
-        },
-      ],
+      providers: [UserService],
     }).compile();
 
     service = module.get<UserService>(UserService);
+
+    (createUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'xxxx',
+        ns: settings.init.namespace.key,
+        ...mockUser,
+      },
+    });
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'xxxx',
+        ns: settings.init.namespace.key,
+        ...mockUser,
+      },
+    });
+    const headers = new Headers();
+    headers.set('x-total-count', '3');
+    (listUsers as jest.Mock).mockResolvedValue({
+      data: [{ id: 'xxxx', ns: settings.init.namespace.key, ...mockUser }],
+      response: {
+        headers,
+      } as unknown as Response,
+    });
+    (updateUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'xxxx',
+        ns: settings.init.namespace.key,
+        ...mockUser,
+        name: 'updated name',
+      },
+    });
+    (deleteUser as jest.Mock).mockResolvedValue({});
   });
 
   describe('createUser', () => {

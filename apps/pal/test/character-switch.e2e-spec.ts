@@ -1,4 +1,3 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -32,7 +31,6 @@ describe('character-switch (e2e)', () => {
   let voice: Voice;
   let tunedLLM: TunedLLM;
   let character: Character;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = `${settings.mongo.test}/character-switch-e2e`;
@@ -58,9 +56,7 @@ describe('character-switch (e2e)', () => {
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
     tunedLLMService = moduleFixture.get<TunedLLMService>(TunedLLMService);
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 

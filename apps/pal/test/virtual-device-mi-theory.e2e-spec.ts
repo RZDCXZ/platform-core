@@ -1,5 +1,4 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -32,7 +31,6 @@ describe('virtual device multiple intelligence theory (e2e)', () => {
   let token: string;
   let ttsModel: TtsModel;
   let voice: Voice;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = `${settings.mongo.test}/virtual-device-mi-theory-e2e`;
@@ -57,9 +55,7 @@ describe('virtual device multiple intelligence theory (e2e)', () => {
     ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 

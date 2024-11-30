@@ -1,3 +1,4 @@
+import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -29,6 +30,9 @@ const mockDiscountOrderTicket = (): CreateDiscountOrderTicketDto => ({
 const createtor = new ObjectId().toString();
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-discount-order-ticket-test`;
+jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+  getUser: jest.fn(),
+}));
 
 describe('DiscountOrderTicketService', () => {
   let dotService: DiscountOrderTicketService;
@@ -58,18 +62,6 @@ describe('DiscountOrderTicketService', () => {
           useValue: planModel,
         },
         UserService,
-        {
-          provide: 'AUTH_CLIENT',
-          useValue: {
-            getUser: jest.fn().mockResolvedValue({
-              data: {
-                id: new ObjectId().toString(),
-                ns: settings.init.namespace.key,
-                scope: 'scope',
-              },
-            }),
-          },
-        },
       ],
     }).compile();
 
@@ -77,6 +69,13 @@ describe('DiscountOrderTicketService', () => {
       DiscountOrderTicketService,
     );
     planService = module.get<PlanService>(PlanService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+    });
   });
 
   afterAll(async () => {

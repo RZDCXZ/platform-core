@@ -1,4 +1,3 @@
-import { CoreAPIClient } from '@haivivi/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -32,7 +31,6 @@ describe('create-report (e2e)', () => {
   let token: string;
   let ttsModel: TtsModel;
   let voice: Voice;
-  let authClient: CoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = `${settings.mongo.test}/report-create-e2e`;
@@ -57,9 +55,7 @@ describe('create-report (e2e)', () => {
     ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
 
-    authClient = moduleFixture.get('AUTH_CLIENT');
-
-    const userMocked = await mockUser(authClient, true);
+    const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
