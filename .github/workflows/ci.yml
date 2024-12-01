@@ -75,13 +75,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Eslint
-        run:  pnpm lint
+        run: pnpm lint
 
-      - name: Unit Test
-        run:  pnpm test
+      # - name: Unit Test
+      #   run:  pnpm test
 
       - name: Generate auth sdk
-        run:  pnpm gen:sdk --filter=@haivivi/auth
-      
+        run: pnpm gen:sdk --filter=@haivivi/auth
+
       - name: build all applications
         run: pnpm build

@@ -9,9 +9,9 @@
     "build": "nest build",
     "build:docker": "docker buildx build --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-auth:main .",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "gen:sdk":"openapi-ts && pnpm fix:heyapi",
+    "gen:sdk": "openapi-ts && pnpm fix:heyapi",
     "fix:heyapi": "find ../../packages/auth-sdk-ts/src -type f | xargs perl -pi -e 's/ThrowOnError extends boolean = false/ThrowOnError extends boolean = true/'",
-    "gen:sdk-pkg":"ts-node ./scripts/gen-sdk-pkg-config.ts -o ./sdk",
+    "gen:sdk-pkg": "ts-node ./scripts/gen-sdk-pkg-config.ts -o ./sdk",
     "build:sdk": "tsc -p ./sdk/tsconfig.json",
     "mock": "node bin/mock.js",
     "dev": "nest start --watch",
@@ -80,7 +80,8 @@
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.2.0",
     "source-map-support": "^0.5.20",
-    "to-data-view": "^2.0.0"
+    "to-data-view": "^2.0.0",
+    "@repo/shared-module": "workspace:*"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

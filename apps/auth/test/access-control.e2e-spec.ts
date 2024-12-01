@@ -2,10 +2,10 @@ import { INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
+import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
 
-import { AccessControlService } from 'src/access-control';
 import { AppModule } from 'src/app.module';
 import { UserDocument, UserService } from 'src/user';
 

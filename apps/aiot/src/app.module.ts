@@ -1,15 +1,16 @@
 import { BullModule } from '@nestjs/bull';
 import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
 import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, Reflector } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
 import memcachedStore from 'cache-manager-memcached-store';
 import MemCache from 'memcache-pp';
 
 import { AccessControlModule } from 'src/access-control';
-import { AccessControlGuard } from 'src/access-control/access-control.guard';
+import { AiotAccessControlGuard } from 'src/access-control/access-control.guard';
 import { AgentModule } from 'src/agent';
 import { AuthModule, JwtAuthGuard } from 'src/auth';
 import { AuthClientModule } from 'src/auth-client';
@@ -55,7 +56,10 @@ import { RedisModule } from 'src/redis';
     },
     {
       provide: APP_GUARD,
-      useClass: AccessControlGuard,
+      useFactory: (reflector, accessControlService) => {
+        return new AiotAccessControlGuard(reflector, accessControlService);
+      },
+      inject: [Reflector, AccessControlService],
     },
   ],
 })

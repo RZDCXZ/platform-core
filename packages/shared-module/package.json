@@ -35,7 +35,14 @@
     }
   },
   "dependencies": {
-    "@nestjs/mapped-types": "*"
+    "@nestjs/mapped-types": "*",
+    "@nestjs/common": "^9.0.0",
+    "@nestjs/core": "^9.0.0",
+    "debug": "^4.3.4",
+    "rxjs": "^7.2.0",
+    "js-yaml": "^4.1.0",
+    "lodash": "^4.17.21",
+    "path-to-regexp": "0.1.7"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
@@ -43,6 +50,8 @@
     "@types/node": "^20.3.1",
     "ts-loader": "^9.4.3",
     "ts-node": "^10.9.2",
-    "typescript": "5.5.4"
+    "typescript": "5.5.4",
+    "@nestjs/testing": "^9.0.0",
+    "@types/jest": "29.5.1"
   }
 }

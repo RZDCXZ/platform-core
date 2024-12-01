@@ -1,15 +1,15 @@
 import { BullModule } from '@nestjs/bull';
 import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
 import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, Reflector } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
 import memcachedStore from 'cache-manager-memcached-store';
 import MemCache from 'memcache-pp';
 
-import { AccessControlModule } from './access-control';
-import { AccessControlGuard } from './access-control/access-control.guard';
+import { AccessControlModule, PalAccessControlGuard } from './access-control';
 import { AchievementModule } from './achievement';
 import { AchievementProgressModule } from './achievement-progress/achievement-progress.module';
 import { AchievementTypeModule } from './achievement-type';
@@ -125,7 +125,10 @@ import { WebsiteContentModule } from './website-content';
     },
     {
       provide: APP_GUARD,
-      useClass: AccessControlGuard,
+      useFactory: (reflector, accessControlService) => {
+        return new PalAccessControlGuard(reflector, accessControlService);
+      },
+      inject: [Reflector, AccessControlService],
     },
   ],
 })

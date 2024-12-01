@@ -3,15 +3,16 @@ import fs from 'fs';
 import { BullModule } from '@nestjs/bull';
 import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
 import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, Reflector } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { JwtModule } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
 import memcachedStore from 'cache-manager-memcached-store';
 import MemCache from 'memcache-pp';
 
-import { AccessControlGuard, AccessControlModule } from './access-control';
+import { AccessControlModule, PmsAccessControlGuard } from './access-control';
 import { ArtAssetModule } from './art-asset';
 import { AuthModule, JwtAuthGuard } from './auth';
 import { AuthClientModule } from './auth-client';
@@ -92,7 +93,10 @@ import { WorkModule } from './work';
     },
     {
       provide: APP_GUARD,
-      useClass: AccessControlGuard,
+      useFactory: (reflector, accessControlService) => {
+        return new PmsAccessControlGuard(reflector, accessControlService);
+      },
+      inject: [Reflector, AccessControlService],
     },
   ],
 })

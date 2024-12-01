@@ -42,7 +42,7 @@ export const settings = env({
     },
   },
   auth: {
-    endpoint: 'https://api.uat.haivivi.com',
+    endpoint: 'https://v13.uat.haivivi.com',
   },
   authentication: {
     key: 'root-session-key',
