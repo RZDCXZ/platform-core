@@ -1,4 +1,4 @@
-import { CharacterType, CharacterTypeType } from '@haivivi/pal-sdk-ts';
+import { CharacterType } from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsBoolean,
@@ -9,14 +9,19 @@ import {
   IsString,
 } from 'class-validator';
 
+export const CharacterTypeEnum: { [K in CharacterType]: K } = {
+  IP: 'IP',
+  PRESET: 'PRESET',
+};
+
 export class PalInfoVirtualDevice {
   /**
    * 虚拟设备绑定的角色类型
    */
   @IsNotEmpty()
-  @IsEnum(CharacterType)
-  @ApiProperty({ enum: CharacterType, enumName: 'CharacterType' })
-  characterType: CharacterTypeType;
+  @IsEnum(CharacterTypeEnum)
+  @ApiProperty({ enum: CharacterTypeEnum, enumName: 'CharacterType' })
+  characterType: CharacterType;
 
   /**
    * 虚拟设备绑定的角色名称

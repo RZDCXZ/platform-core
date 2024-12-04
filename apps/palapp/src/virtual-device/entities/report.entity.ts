@@ -2,8 +2,7 @@ import {
   DailyDurationDoc as PalDailyDurationDoc,
   Report,
   ReportStatus,
-  ReportStatusType,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi-platform/pal-sdk-ts';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -25,6 +24,12 @@ import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppVirtualDevice } from 'src/virtual-device';
+
+export const ReportStatusEnum: { [K in ReportStatus]: K } = {
+  DOING: 'DOING',
+  DONE: 'DONE',
+  ERROR: 'ERROR',
+};
 
 /**
  * 内容schema
@@ -175,9 +180,9 @@ export class PalAppReportDoc {
    * 状态
    */
   @IsOptional()
-  @IsEnum(ReportStatus)
-  @ApiProperty({ enum: ReportStatus, enumName: 'ReportStatus' })
-  status?: ReportStatusType;
+  @IsEnum(ReportStatusEnum)
+  @ApiProperty({ enum: ReportStatusEnum, enumName: 'ReportStatus' })
+  status?: ReportStatus;
 
   /**
    * 内容总结

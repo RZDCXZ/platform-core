@@ -1,6 +1,9 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient as PalCoreAPIClient } from '@haivivi/pal-sdk-ts';
 import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+import {
+  createPresetPrompt,
+  deletePresetPrompt,
+} from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -16,7 +19,6 @@ import { mockUser } from './factory/user';
 
 describe('Preset prompt (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let presetPrompt: PalAppPresetPrompt;
   let token: string;
@@ -40,13 +42,12 @@ describe('Preset prompt (e2e)', () => {
       moduleFixture.get<AuthClientService>(AuthClientService);
     await authClientService.refreshToken();
     await app.init();
-    palClient = moduleFixture.get('PAL_CLIENT');
 
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
-    const presetPromptResp = await palClient.createPresetPrompt({
+    const presetPromptResp = await createPresetPrompt({
       body: {
         title: faker.person.fullName(),
         prompt: faker.lorem.sentence(),
@@ -58,7 +59,7 @@ describe('Preset prompt (e2e)', () => {
   afterEach(async () => {
     try {
       await deleteUser({ path: { userId: user.id } });
-      await palClient.deletePresetPrompt({ presetPromptId: presetPrompt.id });
+      await deletePresetPrompt({ path: { presetPromptId: presetPrompt.id } });
     } catch (error) {
       console.error(error);
     }

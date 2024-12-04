@@ -1,11 +1,15 @@
 import { faker } from '@faker-js/faker';
-import {
-  CoreAPIClient as PalCoreAPIClient,
-  PlanChannel,
-  PlanPeriod,
-  PlanType,
-} from '@haivivi/pal-sdk-ts';
 import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+import {
+  createMembership,
+  createPayment,
+  createPlan,
+  createSubscription,
+  deleteMembership,
+  deletePayment,
+  deletePlan,
+  deleteSubscription,
+} from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -15,7 +19,12 @@ import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { PalAppPlan } from 'src/plan';
+import {
+  PalAppPlan,
+  PlanChannelEnum,
+  PlanPeriodEnum,
+  PlanTypeEnum,
+} from 'src/plan';
 import { PalAppSubscription } from 'src/subscription';
 import { PalAppMembership } from 'src/user/entities/membership.entity';
 import { PalAppPayment } from 'src/user/entities/payment.entity';
@@ -25,7 +34,6 @@ import { mockUser } from './factory/user';
 
 describe('User (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let userAnyone: PalAppUser;
   let plan: PalAppPlan;
@@ -56,13 +64,11 @@ describe('User (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    palClient = moduleFixture.get('PAL_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
-    const membershipCreateResp = await palClient.createMembership({
+    const membershipCreateResp = await createMembership({
       body: {
         uid: user.id,
       },
@@ -73,7 +79,7 @@ describe('User (e2e)', () => {
     userAnyone = userAnyoneMocked.user;
     otherToken = userAnyoneMocked.token;
 
-    const membershipAnyoneCreateResp = await palClient.createMembership({
+    const membershipAnyoneCreateResp = await createMembership({
       body: {
         uid: userAnyone.id,
       },
@@ -82,17 +88,17 @@ describe('User (e2e)', () => {
       membershipAnyoneCreateResp.data,
     );
 
-    const planResp = await palClient.createPlan({
+    const planResp = await createPlan({
       body: {
         name: faker.animal.cat(),
         channelItems: [
           {
-            channel: PlanChannel.TEST,
+            channel: PlanChannelEnum.TEST,
             config: faker.finance.accountNumber(),
           },
         ],
-        type: faker.helpers.arrayElement(Object.values(PlanType)),
-        period: faker.helpers.arrayElement(Object.values(PlanPeriod)),
+        type: faker.helpers.arrayElement(Object.values(PlanTypeEnum)),
+        period: faker.helpers.arrayElement(Object.values(PlanPeriodEnum)),
         originalPrice: faker.finance.amount({ min: 10, max: 50 }),
         discountPrice: faker.finance.amount({ min: 10, max: 50 }),
         firsttimePrice: faker.finance.amount({ min: 10, max: 50 }),
@@ -103,24 +109,24 @@ describe('User (e2e)', () => {
 
     const orderAt = faker.date.anytime().toISOString();
 
-    const subscriptionResp = await palClient.createSubscription({
+    const subscriptionResp = await createSubscription({
       body: {
         uid: user.id,
         planId: plan.id,
         nextRenewAt: dayjs(orderAt).add(1, 'month').toISOString(),
-        channel: PlanChannel[faker.helpers.arrayElement(plan.channels)],
+        channel: PlanChannelEnum[faker.helpers.arrayElement(plan.channels)],
       },
     });
     subscription = PalAppSubscription.transToInstance(subscriptionResp.data);
 
-    const paymentResp = await palClient.createPayment({
+    const paymentResp = await createPayment({
       body: {
         uid: user.id,
         txn: faker.finance.accountNumber(),
         purchaseAt: faker.date.recent().toISOString(),
         amount: faker.finance.amount({ min: 10, max: 50 }),
         subscriptionId: subscription.id,
-        channel: PlanChannel[subscription.channel],
+        channel: PlanChannelEnum[subscription.channel],
         externalId: faker.string.uuid(),
       },
     });
@@ -131,11 +137,11 @@ describe('User (e2e)', () => {
     try {
       await deleteUser({ path: { userId: user.id } });
       await deleteUser({ path: { userId: userAnyone.id } });
-      await palClient.deleteMembership({ membershipId: membership.id });
-      await palClient.deleteMembership({ membershipId: membershipAnyone.id });
-      await palClient.deletePlan({ planId: plan.id });
-      await palClient.deleteSubscription({ subscriptionId: subscription.id });
-      await palClient.deletePayment({ paymentId: payment.id });
+      await deleteMembership({ path: { membershipId: membership.id } });
+      await deleteMembership({ path: { membershipId: membershipAnyone.id } });
+      await deletePlan({ path: { planId: plan.id } });
+      await deleteSubscription({ path: { subscriptionId: subscription.id } });
+      await deletePayment({ path: { paymentId: payment.id } });
     } catch (error) {
       console.error(error);
     }

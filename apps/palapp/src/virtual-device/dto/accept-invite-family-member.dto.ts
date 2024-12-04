@@ -1,7 +1,4 @@
-import {
-  FamilyMemberRelationship,
-  FamilyMemberRelationshipType,
-} from '@haivivi/pal-sdk-ts';
+import { FamilyMemberRelationship } from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsEnum,
@@ -11,17 +8,31 @@ import {
   IsString,
 } from 'class-validator';
 
+export const FamilyMemberRelationshipEnum: {
+  [K in FamilyMemberRelationship]: K;
+} = {
+  MOM: 'MOM',
+  DAD: 'DAD',
+  GRANDMA: 'GRANDMA',
+  GRANDPA: 'GRANDPA',
+  UNCLE: 'UNCLE',
+  AUNTIE: 'AUNTIE',
+  SISTER: 'SISTER',
+  BROTHER: 'BROTHER',
+  OTHER: 'OTHER',
+};
+
 export class PalAppAcceptInviteVdFamilyMemberDto {
   /**
    * 亲子关系
    */
   @IsOptional()
-  @IsEnum(FamilyMemberRelationship)
+  @IsEnum(FamilyMemberRelationshipEnum)
   @ApiProperty({
-    enum: FamilyMemberRelationship,
+    enum: FamilyMemberRelationshipEnum,
     enumName: 'FamilyMemberRelationship',
   })
-  relationship?: FamilyMemberRelationshipType;
+  relationship?: FamilyMemberRelationship;
 
   /**
    * 邀请码

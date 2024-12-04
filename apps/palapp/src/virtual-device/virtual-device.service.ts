@@ -1,14 +1,30 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { getGearState } from '@haivivi-platform/aiot-sdk-ts';
 import {
+  acceptInvitation,
+  createInvitation,
+  createVirtualDevice,
   CreateVirtualDeviceDto,
-  FamilyMemberRelationship,
-  ListConversationsRequest,
-  ListReportsRequest,
-  ListVirtualDevicesRequest,
-  CoreAPIClient as PalCoreAPIClient,
+  deleteVdFamilyMember,
+  deleteVirtualDevice,
+  getAchievementProgress,
+  getConversation,
+  getReport,
+  getVirtualDevice,
+  listAchievementProgress,
+  listConversations,
+  ListConversationsData,
+  listReports,
+  ListReportsData,
+  listVdFamilyMembers,
+  listVirtualDevices,
+  ListVirtualDevicesData,
+  rejectInvitation,
+  unbindDevice,
+  updateVdFamilyMember,
+  updateVirtualDevice,
   UpdateVirtualDeviceDto,
-} from '@haivivi/pal-sdk-ts';
-import { ForbiddenException, Inject, Injectable } from '@nestjs/common';
+} from '@haivivi-platform/pal-sdk-ts';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 import { intersection, uniqBy } from 'lodash';
 
@@ -59,11 +75,6 @@ const LIST_LIMIT = 1000;
 
 @Injectable()
 export class VirtualDeviceService {
-  constructor(
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
-  ) {}
-
   async create(
     uid: string,
     createDto: PalAppCreateVirtualDeviceDto,
@@ -77,12 +88,10 @@ export class VirtualDeviceService {
         ...(birthday && { birthday: birthday.toISOString() }),
       };
     }
-    const res = await this.palClient.createVirtualDevice(
-      {
-        body,
-      },
-      { headers: { 'x-service-run-as': uid } },
-    );
+    const res = await createVirtualDevice({
+      headers: { 'x-service-run-as': uid },
+      body,
+    });
     return PalAppVirtualDevice.transToInstance(res.data);
   }
 
@@ -91,16 +100,20 @@ export class VirtualDeviceService {
     query: PalAppListVirtualDeviceQuery,
   ): Promise<ListVirtualDeviceResult> {
     // 分别获取 用户拥有的设备 和 用户被共享的设备，需要去重
-    const ownerVds = await this.palClient.listVirtualDevices({
-      ...query,
-      _limit: LIST_LIMIT,
-      uid,
-    } as ListVirtualDevicesRequest);
-    const memberVds = await this.palClient.listVirtualDevices({
-      ...query,
-      _limit: LIST_LIMIT,
-      'familyMembers.uid': uid,
-    } as ListVirtualDevicesRequest);
+    const ownerVds = await listVirtualDevices({
+      query: {
+        ...query,
+        _limit: LIST_LIMIT,
+        uid,
+      },
+    } as ListVirtualDevicesData);
+    const memberVds = await listVirtualDevices({
+      query: {
+        ...query,
+        _limit: LIST_LIMIT,
+        'familyMembers.uid': uid,
+      },
+    } as ListVirtualDevicesData);
 
     const list = uniqBy([...ownerVds.data, ...memberVds.data], 'id').map(
       (vd) => {
@@ -129,8 +142,10 @@ export class VirtualDeviceService {
   }
 
   async get(id: string): Promise<PalAppVirtualDevice> {
-    const res = await this.palClient.getVirtualDevice({
-      virtualDeviceId: id,
+    const res = await getVirtualDevice({
+      path: {
+        virtualDeviceId: id,
+      },
     });
     return PalAppVirtualDevice.transToInstance(res.data);
   }
@@ -149,23 +164,23 @@ export class VirtualDeviceService {
         ...(birthday && { birthday: birthday.toISOString() }),
       };
     }
-    const res = await this.palClient.updateVirtualDevice(
-      {
+    const res = await updateVirtualDevice({
+      headers: { 'x-service-run-as': uid },
+      path: {
         virtualDeviceId: id,
-        body,
       },
-      { headers: { 'x-service-run-as': uid } },
-    );
+      body,
+    });
     return PalAppVirtualDevice.transToInstance(res.data);
   }
 
   async delete(uid: string, id: string) {
-    return await this.palClient.deleteVirtualDevice(
-      {
+    return await deleteVirtualDevice({
+      headers: { 'x-service-run-as': uid },
+      path: {
         virtualDeviceId: id,
       },
-      { headers: { 'x-service-run-as': uid } },
-    );
+    });
   }
 
   /**
@@ -181,8 +196,8 @@ export class VirtualDeviceService {
   async listFamilyMembers(
     virtualDeviceId: string,
   ): Promise<PalAppVdFamilyMember[]> {
-    const res = await this.palClient.listVdFamilyMembers({
-      virtualDeviceId,
+    const res = await listVdFamilyMembers({
+      path: { virtualDeviceId },
     });
     const list = res.data.map((member) =>
       PalAppVdFamilyMember.transToInstance(member),
@@ -201,13 +216,13 @@ export class VirtualDeviceService {
     virtualDeviceId: string,
     familyMemberId: string,
   ) {
-    await this.palClient.deleteVdFamilyMember(
-      {
+    await deleteVdFamilyMember({
+      headers: { 'x-service-run-as': uid },
+      path: {
         virtualDeviceId,
         familyMemberId,
       },
-      { headers: { 'x-service-run-as': uid } },
-    );
+    });
   }
 
   /**
@@ -223,17 +238,17 @@ export class VirtualDeviceService {
     updateDto: PalAppUpdateVdFamilyMemberDto,
   ): Promise<PalAppVdFamilyMember> {
     const { relationship, ...rest } = updateDto;
-    const res = await this.palClient.updateVdFamilyMember(
-      {
+    const res = await updateVdFamilyMember({
+      headers: { 'x-service-run-as': uid },
+      path: {
         virtualDeviceId,
         familyMemberId,
-        body: {
-          relationship: FamilyMemberRelationship[relationship],
-          ...rest,
-        },
       },
-      { headers: { 'x-service-run-as': uid } },
-    );
+      body: {
+        relationship: relationship,
+        ...rest,
+      },
+    });
     return PalAppVdFamilyMember.transToInstance(res.data);
   }
 
@@ -247,12 +262,10 @@ export class VirtualDeviceService {
     userId: string,
     virtualDeviceId: string,
   ): Promise<PalAppVdInvitationResult> {
-    const res = await this.palClient.createInvitation(
-      {
-        body: { virtualDeviceId, createBy: userId },
-      },
-      { headers: { 'x-service-run-as': userId } },
-    );
+    const res = await createInvitation({
+      headers: { 'x-service-run-as': userId },
+      body: { virtualDeviceId, createBy: userId },
+    });
     return {
       url: `${settings.www.endpoint}/invitation/${res.data.id}`,
       code: res.data.code,
@@ -272,17 +285,15 @@ export class VirtualDeviceService {
     acceptlInviteDto: PalAppAcceptInviteVdFamilyMemberDto,
   ): Promise<PalAppVdFamilyMember> {
     const { invitationId, relationship, ...rest } = acceptlInviteDto;
-    await this.palClient.acceptInvitation(
-      {
-        invitationId,
-        body: {
-          uid: userId,
-          relationship: FamilyMemberRelationship[relationship],
-          ...rest,
-        },
+    await acceptInvitation({
+      headers: { 'x-service-run-as': userId },
+      path: { invitationId },
+      body: {
+        uid: userId,
+        relationship: relationship,
+        ...rest,
       },
-      { headers: { 'x-service-run-as': userId } },
-    );
+    });
     const members = await this.listFamilyMembers(virtualDeviceId);
     return members.find((item) => item.uid === userId);
   }
@@ -299,13 +310,11 @@ export class VirtualDeviceService {
     arejectInviteDto: PalAppRejectInviteVdFamilyMemberDto,
   ) {
     const { invitationId, ...rest } = arejectInviteDto;
-    await this.palClient.rejectInvitation(
-      {
-        invitationId,
-        body: rest,
-      },
-      { headers: { 'x-service-run-as': userId } },
-    );
+    await rejectInvitation({
+      headers: { 'x-service-run-as': userId },
+      path: { invitationId },
+      body: rest,
+    });
   }
 
   /**
@@ -318,9 +327,11 @@ export class VirtualDeviceService {
    * @returns
    */
   async getGearState(gearId: string): Promise<PalAppGearStateResult> {
-    const res = await this.aiotClient.getGearState({
-      projectKeyOrId: settings.aiot.project.key,
-      gearId,
+    const res = await getGearState({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+        gearId,
+      },
     });
     return PalAppGearStateResult.transToInstance(res.data);
   }
@@ -337,18 +348,20 @@ export class VirtualDeviceService {
     query: PalAppListConversationQuery,
   ): Promise<ListConversationResult> {
     const { _sort, createAt_gt, createAt_lt, ...rest } = query;
-    const res = await this.palClient.listConversations({
-      virtualDeviceIds: [virtualDeviceId],
-      userId: uid,
-      ...(query && { _sort: _sort as ListConversationsRequest.Sort }),
-      ...(createAt_gt && { createAt_gt: dayjs(createAt_gt).toISOString() }),
-      ...(createAt_lt && { createAt_lt: dayjs(createAt_lt).toISOString() }),
-      ...rest,
-    });
+    const res = await listConversations({
+      query: {
+        virtualDeviceIds: [virtualDeviceId],
+        userId: uid,
+        ...(_sort && { _sort: _sort }),
+        ...(createAt_gt && { createAt_gt: dayjs(createAt_gt).toISOString() }),
+        ...(createAt_lt && { createAt_lt: dayjs(createAt_lt).toISOString() }),
+        ...rest,
+      },
+    } as ListConversationsData);
     const list = res.data.map((conversation) =>
       PalAppConversation.transToInstance(conversation),
     );
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
@@ -358,8 +371,10 @@ export class VirtualDeviceService {
    * @returns
    */
   async getConversation(id: string): Promise<PalAppConversation> {
-    const res = await this.palClient.getConversation({
-      conversationId: id,
+    const res = await getConversation({
+      path: {
+        conversationId: id,
+      },
     });
     return PalAppConversation.transToInstance(res.data);
   }
@@ -376,16 +391,18 @@ export class VirtualDeviceService {
     query: PalAppListReportQuery,
   ): Promise<ListReportResult> {
     const { _sort, startAt_gte, endAt_lte, ...rest } = query;
-    const res = await this.palClient.listReports({
-      virtualDeviceId,
-      uid,
-      ...(query && { _sort: _sort as ListReportsRequest.Sort }),
-      ...(startAt_gte && { startAt_gte: dayjs(startAt_gte).toISOString() }),
-      ...(endAt_lte && { endAt_lte: dayjs(endAt_lte).toISOString() }),
-      ...rest,
-    } as ListReportsRequest);
+    const res = await listReports({
+      query: {
+        virtualDeviceId,
+        uid,
+        ...(_sort && { _sort: _sort }),
+        ...(startAt_gte && { startAt_gte: dayjs(startAt_gte).toISOString() }),
+        ...(endAt_lte && { endAt_lte: dayjs(endAt_lte).toISOString() }),
+        ...rest,
+      },
+    } as ListReportsData);
     const list = res.data.map((report) => PalAppReport.transToInstance(report));
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
@@ -395,8 +412,10 @@ export class VirtualDeviceService {
    * @returns
    */
   async getReport(id: string): Promise<PalAppReport> {
-    const res = await this.palClient.getReport({
-      reportId: id,
+    const res = await getReport({
+      path: {
+        reportId: id,
+      },
     });
     return PalAppReport.transToInstance(res.data);
   }
@@ -411,14 +430,16 @@ export class VirtualDeviceService {
     virtualDeviceId: string,
     uid: string,
   ): Promise<ListAchievementProgressResult> {
-    const res = await this.palClient.listAchievementProgress({
-      virtualDeviceId,
-      uid,
+    const res = await listAchievementProgress({
+      query: {
+        virtualDeviceId,
+        uid,
+      },
     });
     const list = res.data.map((achievementProgress) =>
       PalAppAchievementProgress.transToInstance(achievementProgress),
     );
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
@@ -428,8 +449,10 @@ export class VirtualDeviceService {
    * @returns
    */
   async getAchievementProgress(id: string): Promise<PalAppAchievementProgress> {
-    const res = await this.palClient.getAchievementProgress({
-      AchievementProgressId: id,
+    const res = await getAchievementProgress({
+      path: {
+        achievementProgressId: id,
+      },
     });
     return PalAppAchievementProgress.transToInstance(res.data);
   }
@@ -441,12 +464,12 @@ export class VirtualDeviceService {
    * @returns
    */
   async unbind(uid: string, id: string) {
-    return await this.palClient.unbindDevice(
-      {
+    return await unbindDevice({
+      headers: { 'x-service-run-as': uid },
+      path: {
         virtualDeviceId: id,
       },
-      { headers: { 'x-service-run-as': uid } },
-    );
+    });
   }
 
   /**

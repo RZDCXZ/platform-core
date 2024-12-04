@@ -1,13 +1,22 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
 import {
-  DeviceLog,
-  ListDeviceLogsRequest,
-  ListPaymentsRequest,
-  CoreAPIClient as PalCoreAPIClient,
-  Payment,
-} from '@haivivi/pal-sdk-ts';
+  countProjectGears,
+  Gear,
+  getGearState,
+  getProjectGearBySn,
+} from '@haivivi-platform/aiot-sdk-ts';
 import { getUser } from '@haivivi-platform/auth-sdk-ts';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  countVirtualDevices,
+  DeviceLog,
+  getMembershipByUser,
+  getVirtualDeviceBySn,
+  listDeviceLogs,
+  ListDeviceLogsData,
+  listPayments,
+  ListPaymentsData,
+  Payment,
+} from '@haivivi-platform/pal-sdk-ts';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import dayjs from 'dayjs';
@@ -57,8 +66,6 @@ export class WorkService {
     @InjectModel(Device.name)
     private readonly deviceModel: Model<DeviceDocument>,
     private readonly productService: ProductService,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
   ) {}
 
   // 统计库存状态快照数量
@@ -423,14 +430,16 @@ export class WorkService {
 
   async getWorkSnInfoAIot(sn: string): Promise<WorkAIotInfo> {
     const projectKeyOrId = settings.aiot.project.key;
-    const gearResp = await this.aiotClient.getProjectGearBySn({
-      projectKeyOrId,
+    const gearResp = await getProjectGearBySn({
+      path: {
+        projectKeyOrId,
+      },
       body: {
         sn,
       },
     });
 
-    const gear = gearResp.data;
+    const gear = gearResp.data as Gear;
     const {
       firstSeenAt: activateAt,
       firstSeenIp: activateIp,
@@ -438,9 +447,11 @@ export class WorkService {
       lastSeenIp,
       id: gearId,
     } = gear;
-    const stateResp = await this.aiotClient.getGearState({
-      gearId,
-      projectKeyOrId,
+    const stateResp = await getGearState({
+      path: {
+        gearId,
+        projectKeyOrId,
+      },
     });
     const state = stateResp.data;
     return { activateAt, activateIp, lastSeenAt, lastSeenIp, state };
@@ -478,13 +489,18 @@ export class WorkService {
     sn: string,
     query?: WorkPalPaymentsQuery,
   ): Promise<ListPalResult<WorkPalPayment>> {
-    const { data: vDevice } = await this.palClient.getVirtualDeviceBySn({ sn });
-    const { data: payments, headers } = await this.palClient.listPayments({
-      uid: vDevice.uid,
-      ...query,
-    } as ListPaymentsRequest);
+    const { data: vDevice } = await getVirtualDeviceBySn({ path: { sn } });
+    const {
+      data: payments,
+      response: { headers },
+    } = await listPayments({
+      query: {
+        uid: vDevice.uid,
+        ...query,
+      },
+    } as ListPaymentsData);
 
-    const count = headers['x-total-count'];
+    const count = Number(headers.get('x-total-count'));
     return {
       list: payments.map((payment: Payment) => {
         let expireAtAfterPurchase = '';
@@ -510,17 +526,24 @@ export class WorkService {
   ): Promise<ListPalResult<WorkPalDeviceLog>> {
     const projectKeyOrId = settings.aiot.project.key;
 
-    const { data: projectGear } = await this.aiotClient.getProjectGearBySn({
-      projectKeyOrId,
+    const { data: projectGear } = await getProjectGearBySn({
+      path: {
+        projectKeyOrId,
+      },
       body: {
         sn,
       },
     });
-    const { data: deviceLogs, headers } = await this.palClient.listDeviceLogs({
-      gearIds: [projectGear.id],
-      ...query,
-    } as ListDeviceLogsRequest);
-    const count = headers['x-total-count'];
+    const {
+      data: deviceLogs,
+      response: { headers },
+    } = await listDeviceLogs({
+      query: {
+        gearIds: [projectGear.id],
+        ...query,
+      },
+    } as ListDeviceLogsData);
+    const count = Number(headers.get('x-total-count'));
     return {
       list: deviceLogs.map((deviceLog: DeviceLog) => {
         let payload = deviceLog.payload;
@@ -553,7 +576,7 @@ export class WorkService {
    * @param sn
    */
   async getWorkSnInfoPal(sn: string): Promise<WorkPalInfo> {
-    const { data: vDevice } = await this.palClient.getVirtualDeviceBySn({ sn });
+    const { data: vDevice } = await getVirtualDeviceBySn({ path: { sn } });
     const { data: user } = await getUser({
       path: {
         userId: vDevice.uid,
@@ -562,13 +585,13 @@ export class WorkService {
     const projectKeyOrId = settings.aiot.project.key;
 
     const [
-      { data: countVirtualDevices },
-      { data: countGears },
+      { data: countVirtualDevicesData },
+      { data: countGearsData },
       { data: memberInfo },
     ] = await Promise.all([
-      this.palClient.countVirtualDevices({ uid: user.id }),
-      this.aiotClient.countProjectGears({ bindTo: user.id, projectKeyOrId }),
-      this.palClient.getMembershipByUser({ body: { uid: user.id } }),
+      countVirtualDevices({ path: { uid: user.id } }),
+      countProjectGears({ path: { bindTo: user.id, projectKeyOrId } }),
+      getMembershipByUser({ body: { uid: user.id } }),
     ]);
     return {
       virtualDevice: {
@@ -588,8 +611,8 @@ export class WorkService {
         dialingPrefix: user.dialingPrefix,
         registerIp: user.registerIp,
         idVerified: Boolean(user?.identity?.verified),
-        vdTtl: countVirtualDevices.count,
-        deviceTtl: countGears.count,
+        vdTtl: countVirtualDevicesData.count,
+        deviceTtl: countGearsData.count,
         gtmLabels: memberInfo.gtmLabels,
         expireAt: memberInfo.expireAt,
       },

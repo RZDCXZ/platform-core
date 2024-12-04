@@ -1,3 +1,8 @@
+import {
+  createGearSignToken,
+  getProjectGearByEid,
+  updateProjectGear,
+} from '@haivivi-platform/aiot-sdk-ts';
 import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
@@ -48,6 +53,11 @@ const mockVirtualDevice = (): CreateVirtualDeviceDto => ({
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-virtual-device-test`;
 jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
   getUser: jest.fn(),
+}));
+jest.mock('@haivivi-platform/aiot-sdk-ts', () => ({
+  getProjectGearByEid: jest.fn(),
+  updateProjectGear: jest.fn(),
+  createGearSignToken: jest.fn(),
 }));
 
 describe('VirtualDeviceService', () => {
@@ -113,23 +123,7 @@ describe('VirtualDeviceService', () => {
         },
         {
           provide: 'AIOT_CLIENT',
-          useValue: {
-            getProjectGearByEid: jest.fn().mockResolvedValue({
-              data: {
-                id: 'gear-id',
-                sn: 'gear-sn',
-              },
-            }),
-            updateProjectGear: jest.fn().mockResolvedValue({}),
-            createGearSignToken: jest.fn().mockResolvedValue({
-              data: {
-                keyId: 'gear-id',
-                key: 'gear-key',
-                token: 'gear-token',
-                expiryUnixSec: 10,
-              },
-            }),
-          },
+          useValue: {},
         },
         UserService,
         {
@@ -155,6 +149,24 @@ describe('VirtualDeviceService', () => {
         id: '1234',
         ns: settings.init.namespace.key,
         scope: 'scope',
+      },
+    });
+
+    (getProjectGearByEid as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'gear-id',
+        sn: 'gear-sn',
+      },
+    });
+
+    (updateProjectGear as jest.Mock).mockResolvedValue({});
+
+    (createGearSignToken as jest.Mock).mockResolvedValue({
+      data: {
+        keyId: 'gear-id',
+        key: 'gear-key',
+        token: 'gear-token',
+        expiryUnixSec: 10,
       },
     });
   });

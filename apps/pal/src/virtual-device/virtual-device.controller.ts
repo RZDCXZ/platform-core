@@ -1,4 +1,7 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import {
+  getProjectGear,
+  updateProjectGear,
+} from '@haivivi-platform/aiot-sdk-ts';
 import {
   Body,
   Controller,
@@ -6,7 +9,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  Inject,
   NotFoundException,
   Param,
   Patch,
@@ -56,7 +58,6 @@ export class VirtualDeviceController {
   constructor(
     private virtualDeviceService: VirtualDeviceService,
     private characterService: CharacterService,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
   ) {}
 
   /**
@@ -427,9 +428,11 @@ export class VirtualDeviceController {
         ],
       });
     }
-    const gearResp = await this.aiotClient.getProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
-      gearId: virtualDevice.gearId,
+    const gearResp = await getProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+        gearId: virtualDevice.gearId,
+      },
     });
     const gear = gearResp.data;
     if (!gear) {
@@ -446,9 +449,11 @@ export class VirtualDeviceController {
     }
 
     // 在设备中移除用户信息
-    await this.aiotClient.updateProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
-      gearId: gear.id,
+    await updateProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+        gearId: gear.id,
+      },
       body: {
         bindTo: null,
       },

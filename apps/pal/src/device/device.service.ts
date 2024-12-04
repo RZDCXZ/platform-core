@@ -1,9 +1,14 @@
 import {
-  DeviceStatus,
-  ListDevicesRequest,
-  CoreAPIClient as PmsCoreAPIClient,
-} from '@haivivi/pms-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+  createDevice,
+  deleteDevice,
+  getDevice,
+  getDeviceByEid,
+  getDeviceBySn,
+  listDevices,
+  ListDevicesData,
+  updateDevice,
+} from '@haivivi-platform/pms-sdk-ts';
+import { Injectable } from '@nestjs/common';
 import { plainToClass } from 'class-transformer';
 
 import { settings } from 'src/config';
@@ -20,16 +25,12 @@ export type ListDeviceResult = {
 
 @Injectable()
 export class DeviceService {
-  constructor(
-    @Inject('PMS_CLIENT') private readonly pmsClient: PmsCoreAPIClient,
-  ) {}
-
   async create(createDto: CreatePalDeviceDto): Promise<PalDevice> {
     const { status, activeAt, lastSeenAt, ...rest } = createDto;
-    const res = await this.pmsClient.createDevice({
+    const res = await createDevice({
       body: {
         ...rest,
-        ...(status && { status: DeviceStatus[status] }),
+        ...(status && { status: status }),
         ...(activeAt && { activeAt: activeAt.toISOString() }),
         ...(lastSeenAt && { lastSeenAt: lastSeenAt.toISOString() }),
       },
@@ -39,27 +40,31 @@ export class DeviceService {
 
   async list(query: ListPalDeviceQuery): Promise<ListDeviceResult> {
     const { activeAt_gt, activeAt_lt, status, ...rest } = query;
-    const res = await this.pmsClient.listDevices({
-      ...rest,
-      bu: settings.init.device.bu,
-      ...(activeAt_gt && { activeAt_gt: activeAt_gt.toISOString() }),
-      ...(activeAt_lt && { activeAt_lt: activeAt_lt.toISOString() }),
-      ...(status && { status: DeviceStatus[status] }),
-    } as ListDevicesRequest);
+    const res = await listDevices({
+      query: {
+        ...rest,
+        bu: settings.init.device.bu,
+        ...(activeAt_gt && { activeAt_gt: activeAt_gt.toISOString() }),
+        ...(activeAt_lt && { activeAt_lt: activeAt_lt.toISOString() }),
+        ...(status && { status: status }),
+      },
+    } as ListDevicesData);
     const list = res.data.map((device) => plainToClass(PalDevice, device));
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
   async get(id: string): Promise<PalDevice> {
-    const res = await this.pmsClient.getDevice({
-      deviceIdOrSN: id,
+    const res = await getDevice({
+      path: {
+        deviceIdOrSN: id,
+      },
     });
     return plainToClass(PalDevice, res.data);
   }
 
   async getByEid(eid: string): Promise<PalDevice> {
-    const res = await this.pmsClient.getDeviceByEid({
+    const res = await getDeviceByEid({
       body: {
         eid,
       },
@@ -68,7 +73,7 @@ export class DeviceService {
   }
 
   async getBySn(sn: string): Promise<PalDevice> {
-    const res = await this.pmsClient.getDeviceBySn({
+    const res = await getDeviceBySn({
       body: {
         sn,
       },
@@ -78,11 +83,13 @@ export class DeviceService {
 
   async update(id: string, updateDto: UpdatePalDeviceDto): Promise<PalDevice> {
     const { status, activeAt, lastSeenAt, ...rest } = updateDto;
-    const res = await this.pmsClient.updateDevice({
-      deviceIdOrSN: id,
+    const res = await updateDevice({
+      path: {
+        deviceIdOrSN: id,
+      },
       body: {
         ...rest,
-        ...(status && { status: DeviceStatus[status] }),
+        ...(status && { status: status }),
         ...(activeAt && { activeAt: activeAt.toISOString() }),
         ...(lastSeenAt && { lastSeenAt: lastSeenAt.toISOString() }),
       },
@@ -91,8 +98,10 @@ export class DeviceService {
   }
 
   async delete(id: string) {
-    return await this.pmsClient.deleteDevice({
-      deviceIdOrSN: id,
+    return await deleteDevice({
+      path: {
+        deviceIdOrSN: id,
+      },
     });
   }
 }

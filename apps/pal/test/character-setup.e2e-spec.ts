@@ -1,4 +1,8 @@
-import { CoreAPIClient as AiotCoreAPIClient, Gear } from '@haivivi/aiot-sdk-ts';
+import {
+  createProjectGear,
+  deleteProjectGear,
+  Gear,
+} from '@haivivi-platform/aiot-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -42,7 +46,6 @@ describe('character-setup (e2e)', () => {
   let characterIP: Character;
   let characterPreset: Character;
   let gear: Gear;
-  let aiotClient: AiotCoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // 既然使用了内存数据库，那这个就没作用的
@@ -70,8 +73,6 @@ describe('character-setup (e2e)', () => {
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
     tunedLLMService = moduleFixture.get<TunedLLMService>(TunedLLMService);
 
-    aiotClient = moduleFixture.get('AIOT_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
@@ -98,8 +99,10 @@ describe('character-setup (e2e)', () => {
       secrets: 'xxx',
     });
 
-    const gearResp = await aiotClient.createProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
+    const gearResp = await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: {
         eid: Math.random().toString(36).substring(7),
         sn: generateSn(),
@@ -144,9 +147,11 @@ describe('character-setup (e2e)', () => {
 
   afterEach(async () => {
     try {
-      await aiotClient.deleteProjectGear({
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: gear.id,
+      await deleteProjectGear({
+        path: {
+          projectKeyOrId: settings.aiot.project.key,
+          gearId: gear.id,
+        },
       });
     } catch (error) {
       console.error(error);

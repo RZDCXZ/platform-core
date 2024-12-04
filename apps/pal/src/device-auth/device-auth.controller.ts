@@ -1,11 +1,9 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
 import { refreshSession } from '@haivivi-platform/auth-sdk-ts';
 import {
   Body,
   Controller,
   Get,
   HttpCode,
-  Inject,
   NotFoundException,
   Post,
   Query,
@@ -45,7 +43,6 @@ export class DeviceAuthController {
   constructor(
     private deviceAuthService: DeviceAuthService,
     private virtualDeviceService: VirtualDeviceService,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
   ) {}
 
   /**

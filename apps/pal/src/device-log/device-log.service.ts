@@ -1,5 +1,5 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+import { listProjectGears } from '@haivivi-platform/aiot-sdk-ts';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -39,7 +39,6 @@ export class DeviceLogService {
     @InjectModel(DeviceLog.name)
     private readonly deviceLogModel: Model<DeviceLogDocument>,
     private readonly userService: UserService,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
   ) {}
 
   async getSeriesNoOfGears(gearIds: string[]) {
@@ -48,9 +47,13 @@ export class DeviceLogService {
     }
     let series: number[] = [];
     try {
-      const gearsResp = await this.aiotClient.listProjectGears({
-        projectKeyOrId: settings.aiot.project.key,
-        id: gearIds,
+      const gearsResp = await listProjectGears({
+        path: {
+          projectKeyOrId: settings.aiot.project.key,
+        },
+        query: {
+          id: gearIds,
+        },
       });
       const gears = gearsResp.data;
       series = gears.map((gear) => {

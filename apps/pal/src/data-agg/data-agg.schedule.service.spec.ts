@@ -1,4 +1,8 @@
 import { faker } from '@faker-js/faker';
+import {
+  countProjectGearsByScope,
+  listProjectGears,
+} from '@haivivi-platform/aiot-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -27,6 +31,10 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-agg-schedule-service-test`;
+jest.mock('@haivivi-platform/aiot-sdk-ts', () => ({
+  listProjectGears: jest.fn(),
+  countProjectGearsByScope: jest.fn(),
+}));
 
 describe('DataAggScheduleService', () => {
   let dataAggScheduleService: DataAggScheduleService;
@@ -64,33 +72,7 @@ describe('DataAggScheduleService', () => {
         },
         {
           provide: 'AIOT_CLIENT',
-          useValue: {
-            listProjectGears: jest.fn().mockResolvedValue({
-              headers: {
-                'x-total-count': 3,
-              },
-              data: [
-                {
-                  id: new ObjectId().toString(),
-                  userScope: 'scope',
-                  sn: '7G096XG0036R03BQ',
-                },
-                {
-                  id: new ObjectId().toString(),
-                  userScope: 'scope',
-                  sn: '4R09DH000360023A',
-                },
-                {
-                  id: new ObjectId().toString(),
-                  userScope: 'scope',
-                  sn: '7R092N00036M024Q',
-                },
-              ],
-            }),
-            countProjectGearsByScope: jest.fn().mockResolvedValue({
-              data: [{ userScope: 'scope', count: 3 }],
-            }),
-          },
+          useValue: {},
         },
       ],
     }).compile();
@@ -98,6 +80,40 @@ describe('DataAggScheduleService', () => {
     dataAggScheduleService = module.get<DataAggScheduleService>(
       DataAggScheduleService,
     );
+
+    (listProjectGears as jest.Mock).mockResolvedValue({
+      response: {
+        headers: {
+          get: (header: string) => {
+            if (header === 'x-total-count') {
+              return '3';
+            }
+            return null;
+          },
+        },
+      },
+      data: [
+        {
+          id: new ObjectId().toString(),
+          userScope: 'scope',
+          sn: '7G096XG0036R03BQ',
+        },
+        {
+          id: new ObjectId().toString(),
+          userScope: 'scope',
+          sn: '4R09DH000360023A',
+        },
+        {
+          id: new ObjectId().toString(),
+          userScope: 'scope',
+          sn: '7R092N00036M024Q',
+        },
+      ],
+    });
+
+    (countProjectGearsByScope as jest.Mock).mockResolvedValue({
+      data: [{ userScope: 'scope', count: 3 }],
+    });
   });
 
   afterAll(async () => {

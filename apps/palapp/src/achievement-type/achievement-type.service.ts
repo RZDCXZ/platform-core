@@ -1,8 +1,9 @@
 import {
-  ListAchievementTypeRequest,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+  getAchievementType,
+  listAchievementType,
+  ListAchievementTypeData,
+} from '@haivivi-platform/pal-sdk-ts';
+import { Injectable } from '@nestjs/common';
 
 import { PalAppListAchievementTypeQuery } from './dto/list-achievement-type.dto';
 import { PalAppAchievementType } from './entities/achievement-type.entity';
@@ -14,26 +15,22 @@ export type ListAchievementTypeResult = {
 
 @Injectable()
 export class AchievementTypeService {
-  constructor(
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-  ) {}
-
   async list(
     query: PalAppListAchievementTypeQuery,
   ): Promise<ListAchievementTypeResult> {
-    const res = await this.palClient.listAchievementType(
-      query as ListAchievementTypeRequest,
-    );
+    const res = await listAchievementType({ query } as ListAchievementTypeData);
     const list = res.data.map((achievementType) =>
       PalAppAchievementType.transToInstance(achievementType),
     );
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
   async get(id: string): Promise<PalAppAchievementType> {
-    const res = await this.palClient.getAchievementType({
-      achievementTypeId: id,
+    const res = await getAchievementType({
+      path: {
+        achievementTypeId: id,
+      },
     });
     return PalAppAchievementType.transToInstance(res.data);
   }

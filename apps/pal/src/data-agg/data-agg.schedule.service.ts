@@ -1,6 +1,6 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { listProjectGears } from '@haivivi-platform/aiot-sdk-ts';
 import { InjectQueue } from '@nestjs/bull';
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Queue } from 'bull';
 import dayjs from 'dayjs';
@@ -24,7 +24,6 @@ export class DataAggScheduleService {
     private readonly hourlyAggregationModel: Model<HourlyAggregationDocument>,
     @InjectModel(DeviceLog.name)
     private readonly deviceLogModel: Model<DeviceLogDocument>,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
     @InjectQueue('hourly-aggregation-processor')
     private readonly hourlyAggregationActionsQueue: Queue,
   ) {}
@@ -221,11 +220,15 @@ export class DataAggScheduleService {
   // 按 userScope 和 series 统计设备激活数
   async aggregateDataFromAIot(start: Date, end: Date) {
     // TODO 这里可能需要在 aiot 中增加接口
-    const resp = await this.aiotClient.listProjectGears({
-      projectKeyOrId: settings.aiot.project.key,
-      firstSeenAt_gte: start.toISOString(),
-      firstSeenAt_lte: end.toISOString(),
-      _limit: 1000,
+    const resp = await listProjectGears({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      query: {
+        firstSeenAt_gte: start.toISOString(),
+        firstSeenAt_lte: end.toISOString(),
+        _limit: 1000,
+      },
     });
     // 填充 gear 的 series字段
     const gears = resp.data.map((item) => {

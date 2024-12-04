@@ -1,8 +1,7 @@
 import {
   AchievementProgress,
   ProgressStatus,
-  ProgressStatusType,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi-platform/pal-sdk-ts';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -24,6 +23,12 @@ import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
 
 import { PalAppVirtualDevice } from './virtual-device.entity';
+
+export const ProgressStatusEnum: { [K in ProgressStatus]: K } = {
+  UNFINISHED: 'UNFINISHED',
+  FINISHED: 'FINISHED',
+  SEALED: 'SEALED',
+};
 
 @SortFields(['displayOrder'])
 export class PalAppAchievementProgressDoc {
@@ -69,10 +74,10 @@ export class PalAppAchievementProgressDoc {
    * 状态
    */
   @IsOptional()
-  @IsEnum(ProgressStatus)
-  @ApiProperty({ enum: ProgressStatus, enumName: 'ProgressStatus' })
+  @IsEnum(ProgressStatusEnum)
+  @ApiProperty({ enum: ProgressStatusEnum, enumName: 'ProgressStatus' })
   @Prop()
-  status: ProgressStatusType;
+  status: ProgressStatus;
 }
 
 export class PalAppAchievementProgress extends IntersectionType(

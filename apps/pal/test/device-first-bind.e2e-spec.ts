@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { createProjectGear } from '@haivivi-platform/aiot-sdk-ts';
 import { OnlyToken, restrictToken } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -35,7 +35,6 @@ describe('device-first-bind (e2e)', () => {
   let planService: PlanService;
   let orderService: OrderService;
   let paymentService: PaymentService;
-  let aiotClient: AiotCoreAPIClient;
   let mongod: MongoMemoryServer;
 
   beforeAll(async () => {
@@ -62,8 +61,6 @@ describe('device-first-bind (e2e)', () => {
     planService = moduleFixture.get<PlanService>(PlanService);
     orderService = moduleFixture.get<OrderService>(OrderService);
     paymentService = moduleFixture.get<PaymentService>(PaymentService);
-
-    aiotClient = moduleFixture.get('AIOT_CLIENT');
   });
 
   afterAll(async () => {
@@ -161,8 +158,10 @@ describe('device-first-bind (e2e)', () => {
       seriesId: new ObjectId().toString(),
       status: PalDeviceStatus.WAITING,
     });
-    await aiotClient.createProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
+    await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: {
         eid: device.eid,
         sn: device.sn,

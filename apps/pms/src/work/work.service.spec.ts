@@ -1,5 +1,17 @@
 import { faker } from '@faker-js/faker';
+import {
+  getGearState,
+  getProjectGearBySn,
+  countProjectGears as countProjectGearsFn,
+} from '@haivivi-platform/aiot-sdk-ts';
 import { getUser as getAuthUser } from '@haivivi-platform/auth-sdk-ts';
+import {
+  getMembershipByUser as getMembershipByUserFn,
+  getVirtualDeviceBySn as getVirtualDeviceBySnFn,
+  countVirtualDevices as countVirtualDevicesFn,
+  listDeviceLogs as listDeviceLogsFn,
+  listPayments as listPaymentsFn,
+} from '@haivivi-platform/pal-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
@@ -208,6 +220,18 @@ const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-work-service-test`;
 jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
   getUser: jest.fn(),
 }));
+jest.mock('@haivivi-platform/aiot-sdk-ts', () => ({
+  getProjectGearBySn: jest.fn(),
+  getGearState: jest.fn(),
+  countProjectGears: jest.fn(),
+}));
+jest.mock('@haivivi-platform/pal-sdk-ts', () => ({
+  getMembershipByUser: jest.fn(),
+  getVirtualDeviceBySn: jest.fn(),
+  countVirtualDevices: jest.fn(),
+  listDeviceLogs: jest.fn(),
+  listPayments: jest.fn(),
+}));
 
 describe('WorkService', () => {
   let mongoConnection: Connection;
@@ -281,44 +305,11 @@ describe('WorkService', () => {
         },
         {
           provide: 'AIOT_CLIENT',
-          useValue: {
-            getProjectGearBySn: jest.fn().mockResolvedValue({
-              data: mockGearInfo,
-            }),
-            getGearState: jest.fn().mockResolvedValue({
-              data: mockGearStateResult,
-            }),
-            countProjectGears: jest.fn().mockResolvedValue({
-              data: countProjectGears,
-            }),
-          },
+          useValue: {},
         },
         {
           provide: 'PAL_CLIENT',
-          useValue: {
-            getMembershipByUser: jest.fn().mockResolvedValue({
-              data: getMembershipByUser,
-            }),
-            getVirtualDeviceBySn: jest.fn().mockResolvedValue({
-              data: getVirtualDeviceBySn,
-            }),
-
-            countVirtualDevices: jest.fn().mockResolvedValue({
-              data: countVirtualDevices,
-            }),
-            listDeviceLogs: jest.fn().mockResolvedValue({
-              data: listDeviceLogs,
-              headers: {
-                'x-total-count': 10,
-              },
-            }),
-            listPayments: jest.fn().mockResolvedValue({
-              data: listPayments,
-              headers: {
-                'x-total-count': 10,
-              },
-            }),
-          },
+          useValue: {},
         },
         {
           provide: getModelToken(DeviceSeries.name),
@@ -336,6 +327,58 @@ describe('WorkService', () => {
 
     (getAuthUser as jest.Mock).mockResolvedValue({
       data: getUser,
+    });
+
+    (getProjectGearBySn as jest.Mock).mockResolvedValue({
+      data: mockGearInfo,
+    });
+
+    (getGearState as jest.Mock).mockResolvedValue({
+      data: mockGearStateResult,
+    });
+
+    (countProjectGearsFn as jest.Mock).mockResolvedValue({
+      data: countProjectGears,
+    });
+
+    (getMembershipByUserFn as jest.Mock).mockResolvedValue({
+      data: getMembershipByUser,
+    });
+
+    (getVirtualDeviceBySnFn as jest.Mock).mockResolvedValue({
+      data: getVirtualDeviceBySn,
+    });
+
+    (countVirtualDevicesFn as jest.Mock).mockResolvedValue({
+      data: countVirtualDevices,
+    });
+
+    (listDeviceLogsFn as jest.Mock).mockResolvedValue({
+      data: listDeviceLogs,
+      response: {
+        headers: {
+          get: (header: string) => {
+            if (header === 'x-total-count') {
+              return '10';
+            }
+            return null;
+          },
+        },
+      },
+    });
+
+    (listPaymentsFn as jest.Mock).mockResolvedValue({
+      data: listPayments,
+      response: {
+        headers: {
+          get: (header: string) => {
+            if (header === 'x-total-count') {
+              return '10';
+            }
+            return null;
+          },
+        },
+      },
     });
   });
 
@@ -1003,6 +1046,10 @@ describe('WorkService', () => {
   });
 
   it('should get work pay system info by sn', async () => {
+    // getVirtualDeviceBySn: jest.fn().mockResolvedValue({
+    //   data: getVirtualDeviceBySn,
+    // }),
+
     const mockVirtualDevice = getVirtualDeviceBySn;
     const mockUser = getUser;
     const { count } = countVirtualDevices;

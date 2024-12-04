@@ -80,8 +80,8 @@ jobs:
       # - name: Unit Test
       #   run:  pnpm test
 
-      - name: Generate auth sdk
-        run: pnpm gen:sdk --filter=@haivivi/auth
+      - name: Generate sdk
+        run: pnpm gen:sdk
 
       - name: build all applications
         run: pnpm build

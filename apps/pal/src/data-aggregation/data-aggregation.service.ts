@@ -1,6 +1,6 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { countProjectGears } from '@haivivi-platform/aiot-sdk-ts';
 import { InjectQueue } from '@nestjs/bull';
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Queue } from 'bull';
 import dayjs from 'dayjs';
@@ -45,7 +45,6 @@ export class DataAggregationService {
     @InjectModel(DeviceLog.name)
     private readonly deviceLogModel: Model<DeviceLogDocument>,
     private readonly deviceLogService: DeviceLogService,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
     @InjectQueue('hourly-char-agg-actions')
     private readonly hourlyCharAggActionsQueue: Queue,
   ) {}
@@ -269,10 +268,14 @@ export class DataAggregationService {
       (await this.hourlyCharAggModel.bulkWrite(hourlyCharAggBulkOps));
 
     // gear
-    const resp = await this.aiotClient.countProjectGears({
-      projectKeyOrId: settings.aiot.project.key,
-      firstSeenAt_gte: start.toISOString(),
-      firstSeenAt_lte: end.toISOString(),
+    const resp = await countProjectGears({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      query: {
+        firstSeenAt_gte: start.toISOString(),
+        firstSeenAt_lte: end.toISOString(),
+      },
     });
 
     // 记录数

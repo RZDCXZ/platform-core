@@ -1,9 +1,12 @@
+import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
 import {
+  createDeviceLog,
+  createVirtualDevice,
+  deleteConversation,
+  deleteVirtualDevice,
   DeviceLogSource,
   DeviceLogType,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
-import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+} from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -17,9 +20,29 @@ import { PalAppConversation, PalAppVirtualDevice } from 'src/virtual-device';
 
 import { mockUser } from './factory/user';
 
+export const DeviceLogSourceEnum: { [K in DeviceLogSource]: K } = {
+  User: 'User',
+  AIOT: 'AIOT',
+  system: 'system',
+};
+
+export const DeviceLogTypeEnum: { [K in DeviceLogType]: K } = {
+  VD_BINDING_CHANGED: 'VD_BINDING_CHANGED',
+  VD_UPDATED: 'VD_UPDATED',
+  VD_INVITATION: 'VD_INVITATION',
+  VD_CREATED: 'VD_CREATED',
+  VD_DELETED: 'VD_DELETED',
+  VD_REPORT_CREATED: 'VD_REPORT_CREATED',
+  VD_MIT_UPDATED: 'VD_MIT_UPDATED',
+  VD_ACHIEVEMENT_UPDATED: 'VD_ACHIEVEMENT_UPDATED',
+  AIOT_INPUT_MESSAGE: 'AIOT_INPUT_MESSAGE',
+  AITO_OUTPUT_MESSAGE: 'AITO_OUTPUT_MESSAGE',
+  AITO_INPUT_COMMAND: 'AITO_INPUT_COMMAND',
+  AITO_OUTPUT_COMMAND: 'AITO_OUTPUT_COMMAND',
+};
+
 describe('Conversation (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let otherUser: PalAppUser;
   let token: string;
@@ -48,8 +71,6 @@ describe('Conversation (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    palClient = moduleFixture.get('PAL_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
@@ -58,14 +79,14 @@ describe('Conversation (e2e)', () => {
     otherUser = otherUserMocked.user;
     otherToken = otherUserMocked.token;
 
-    const virtualDeviceResp = await palClient.createVirtualDevice({
+    const virtualDeviceResp = await createVirtualDevice({
       body: {
         uid: user.id,
       },
     });
     virtualDevice = PalAppVirtualDevice.transToInstance(virtualDeviceResp.data);
 
-    const virtualDeviceResp1 = await palClient.createVirtualDevice({
+    const virtualDeviceResp1 = await createVirtualDevice({
       body: {
         uid: user.id,
       },
@@ -74,10 +95,10 @@ describe('Conversation (e2e)', () => {
       virtualDeviceResp1.data,
     );
 
-    const conversationResp = await palClient.createDeviceLog({
+    const conversationResp = await createDeviceLog({
       body: {
-        source: DeviceLogSource.AIOT,
-        type: DeviceLogType.AIOT_INPUT_MESSAGE,
+        source: DeviceLogSourceEnum.AIOT,
+        type: DeviceLogTypeEnum.AIOT_INPUT_MESSAGE,
         userId: user.id,
         virtualDeviceIds: [virtualDevice.id],
       },
@@ -89,13 +110,17 @@ describe('Conversation (e2e)', () => {
     try {
       await deleteUser({ path: { userId: user.id } });
       await deleteUser({ path: { userId: otherUser.id } });
-      await palClient.deleteVirtualDevice({
-        virtualDeviceId: virtualDevice.id,
+      await deleteVirtualDevice({
+        path: {
+          virtualDeviceId: virtualDevice.id,
+        },
       });
-      await palClient.deleteVirtualDevice({
-        virtualDeviceId: virtualDevice1.id,
+      await deleteVirtualDevice({
+        path: {
+          virtualDeviceId: virtualDevice1.id,
+        },
       });
-      await palClient.deleteConversation({ conversationId: conversation.id });
+      await deleteConversation({ path: { conversationId: conversation.id } });
     } catch (error) {
       console.error(error);
     }

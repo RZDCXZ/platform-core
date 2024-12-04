@@ -1,5 +1,10 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import {
+  createProjectGear,
+  deleteProjectGear,
+  Gear,
+  getProjectGearByEid,
+} from '@haivivi-platform/aiot-sdk-ts';
 import { OnlyToken, restrictToken } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -39,7 +44,6 @@ describe('device-auth-setup (e2e)', () => {
   let tunedLLMService: TunedLLMService;
   let voiceService: VoiceService;
   let userService: UserService;
-  let aiotClient: AiotCoreAPIClient;
   let mongod: MongoMemoryServer;
 
   // const mongoUrl = `${settings.mongo.test}/device-auth-setup-e2e`;
@@ -67,8 +71,6 @@ describe('device-auth-setup (e2e)', () => {
     tunedLLMService = moduleFixture.get<TunedLLMService>(TunedLLMService);
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
     userService = moduleFixture.get<UserService>(UserService);
-
-    aiotClient = moduleFixture.get('AIOT_CLIENT');
   });
 
   afterEach(async () => {
@@ -155,8 +157,10 @@ describe('device-auth-setup (e2e)', () => {
       seriesId: new ObjectId().toString(),
       status: PalDeviceStatus.WAITING,
     });
-    await aiotClient.createProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
+    await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: {
         eid: device.eid,
         sn: device.sn,
@@ -174,8 +178,10 @@ describe('device-auth-setup (e2e)', () => {
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
 
     // 校验 Device 的绑定情况
-    const deviceAfterBindResp = await aiotClient.getProjectGearByEid({
-      projectKeyOrId: settings.aiot.project.key,
+    const deviceAfterBindResp = await getProjectGearByEid({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: { eid: device.eid },
     });
     const deviceAfterBind = deviceAfterBindResp.data;
@@ -228,8 +234,10 @@ describe('device-auth-setup (e2e)', () => {
       .set('Accept', 'application/json')
       .expect(204);
 
-    const deviceAfterUnbindResp = await aiotClient.getProjectGearByEid({
-      projectKeyOrId: settings.aiot.project.key,
+    const deviceAfterUnbindResp = await getProjectGearByEid({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: { eid: device.eid },
     });
     const deviceAfterUnbind = deviceAfterUnbindResp.data;
@@ -275,11 +283,13 @@ describe('device-auth-setup (e2e)', () => {
       .expect(200);
 
     // 校验 Device 的绑定情况
-    const deviceRebindResp = await aiotClient.getProjectGearByEid({
-      projectKeyOrId: settings.aiot.project.key,
+    const deviceRebindResp = await getProjectGearByEid({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: { eid: device.eid },
     });
-    const deviceRebind = deviceRebindResp.data;
+    const deviceRebind = deviceRebindResp.data as Gear;
     expect(deviceRebind.eid).toBe(device.eid);
     expect(deviceRebind.bindTo).toBe(user.id);
 
@@ -328,8 +338,10 @@ describe('device-auth-setup (e2e)', () => {
       .expect(200);
 
     // 校验 Device 的绑定情况
-    const deviceBindForThirdResp = await aiotClient.getProjectGearByEid({
-      projectKeyOrId: settings.aiot.project.key,
+    const deviceBindForThirdResp = await getProjectGearByEid({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: { eid: device.eid },
     });
     const deviceBindForThird = deviceBindForThirdResp.data;
@@ -345,9 +357,11 @@ describe('device-auth-setup (e2e)', () => {
     try {
       if (user) await userService.delete(user.id);
       await deviceService.delete(device.id);
-      await aiotClient.deleteProjectGear({
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: deviceRebind.id,
+      await deleteProjectGear({
+        path: {
+          projectKeyOrId: settings.aiot.project.key,
+          gearId: deviceRebind.id,
+        },
       });
     } catch (error) {
       console.error(error);

@@ -1,4 +1,12 @@
 import { faker } from '@faker-js/faker';
+import {
+  createDevice,
+  deleteDevice,
+  getDevice,
+  getDeviceByEid,
+  listDevices,
+  updateDevice,
+} from '@haivivi-platform/pms-sdk-ts';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
 
@@ -19,6 +27,15 @@ const mockDevice: CreatePalDeviceDto = {
   status: PalDeviceStatus.WAITING,
 };
 
+jest.mock('@haivivi-platform/pms-sdk-ts', () => ({
+  createDevice: jest.fn(),
+  listDevices: jest.fn(),
+  getDevice: jest.fn(),
+  getDeviceByEid: jest.fn(),
+  updateDevice: jest.fn(),
+  deleteDevice: jest.fn(),
+}));
+
 describe('DeviceService', () => {
   let deviceService: DeviceService;
 
@@ -28,43 +45,53 @@ describe('DeviceService', () => {
         DeviceService,
         {
           provide: 'PMS_CLIENT',
-          useValue: {
-            createDevice: jest.fn().mockResolvedValue({
-              data: {
-                id: 'xxxx',
-                bu: settings.init.device.bu,
-                ...mockDevice,
-              },
-            }),
-            listDevices: jest.fn().mockResolvedValue({
-              data: [
-                { id: 'xxxx', bu: settings.init.device.bu, ...mockDevice },
-              ],
-              headers: {
-                'x-total-count': 3,
-              },
-            }),
-            getDevice: jest.fn().mockResolvedValue({
-              data: { id: 'xxxx', bu: settings.init.device.bu, ...mockDevice },
-            }),
-            getDeviceByEid: jest.fn().mockResolvedValue({
-              data: { id: 'xxxx', bu: settings.init.device.bu, ...mockDevice },
-            }),
-            updateDevice: jest.fn().mockResolvedValue({
-              data: {
-                id: 'xxxx',
-                bu: settings.init.device.bu,
-                ...mockDevice,
-                name: 'updated name',
-              },
-            }),
-            deleteDevice: jest.fn().mockResolvedValue({}),
-          },
+          useValue: {},
         },
       ],
     }).compile();
 
     deviceService = module.get<DeviceService>(DeviceService);
+
+    (createDevice as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'xxxx',
+        bu: settings.init.device.bu,
+        ...mockDevice,
+      },
+    });
+
+    (listDevices as jest.Mock).mockResolvedValue({
+      response: {
+        headers: {
+          get: (header: string) => {
+            if (header === 'x-total-count') {
+              return '3';
+            }
+            return null;
+          },
+        },
+      },
+      data: [{ id: 'xxxx', bu: settings.init.device.bu, ...mockDevice }],
+    });
+
+    (getDevice as jest.Mock).mockResolvedValue({
+      data: { id: 'xxxx', bu: settings.init.device.bu, ...mockDevice },
+    });
+
+    (getDeviceByEid as jest.Mock).mockResolvedValue({
+      data: { id: 'xxxx', bu: settings.init.device.bu, ...mockDevice },
+    });
+
+    (updateDevice as jest.Mock).mockResolvedValue({
+      data: {
+        id: 'xxxx',
+        bu: settings.init.device.bu,
+        ...mockDevice,
+        name: 'updated name',
+      },
+    });
+
+    (deleteDevice as jest.Mock).mockResolvedValue({});
   });
 
   it('should be defined', () => {

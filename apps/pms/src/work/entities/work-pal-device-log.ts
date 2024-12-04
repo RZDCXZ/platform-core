@@ -1,6 +1,21 @@
-import { DeviceLogType, DeviceLogTypeType } from '@haivivi/pal-sdk-ts';
+import { DeviceLogType } from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+
+export const DeviceLogTypeEnum: { [K in DeviceLogType]: K } = {
+  VD_BINDING_CHANGED: 'VD_BINDING_CHANGED',
+  VD_UPDATED: 'VD_UPDATED',
+  VD_INVITATION: 'VD_INVITATION',
+  VD_CREATED: 'VD_CREATED',
+  VD_DELETED: 'VD_DELETED',
+  VD_REPORT_CREATED: 'VD_REPORT_CREATED',
+  VD_MIT_UPDATED: 'VD_MIT_UPDATED',
+  VD_ACHIEVEMENT_UPDATED: 'VD_ACHIEVEMENT_UPDATED',
+  AIOT_INPUT_MESSAGE: 'AIOT_INPUT_MESSAGE',
+  AITO_OUTPUT_MESSAGE: 'AITO_OUTPUT_MESSAGE',
+  AITO_INPUT_COMMAND: 'AITO_INPUT_COMMAND',
+  AITO_OUTPUT_COMMAND: 'AITO_OUTPUT_COMMAND',
+};
 
 export class WorkPalDeviceLog {
   /**
@@ -15,9 +30,9 @@ export class WorkPalDeviceLog {
    * 类别
    */
   @IsNotEmpty()
-  @IsEnum(DeviceLogType)
-  @ApiProperty({ enum: DeviceLogType, enumName: 'DeviceLogType' })
-  type: DeviceLogTypeType;
+  @IsEnum(DeviceLogTypeEnum)
+  @ApiProperty({ enum: DeviceLogTypeEnum, enumName: 'DeviceLogType' })
+  type: DeviceLogType;
 
   /**
    * 日志内容

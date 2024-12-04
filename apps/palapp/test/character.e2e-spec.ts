@@ -1,14 +1,21 @@
 import { faker } from '@faker-js/faker';
+import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
 import {
-  CharacterType,
-  Gender,
-  CoreAPIClient as PalCoreAPIClient,
+  createCharacter,
+  createTag,
+  createTtsModel,
+  createTunedLlm,
+  createVoice,
+  deleteCharacter,
+  deleteTag,
+  deleteTtsModel,
+  deleteTunedLlm,
+  deleteVoice,
   Tag,
   TtsModel,
   TunedLLM,
   Voice,
-} from '@haivivi/pal-sdk-ts';
-import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+} from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -17,14 +24,13 @@ import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { PalAppCharacter } from 'src/character';
+import { CharacterTypeEnum, GenderEnum, PalAppCharacter } from 'src/character';
 import { PalAppUser } from 'src/user/entities/user.entity';
 
 import { mockUser } from './factory/user';
 
 describe('Character (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let ttsModel: TtsModel;
   let tunedLLM: TunedLLM;
@@ -53,13 +59,11 @@ describe('Character (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    palClient = moduleFixture.get('PAL_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
-    const ttsModelResp = await palClient.createTtsModel({
+    const ttsModelResp = await createTtsModel({
       body: {
         name: faker.person.fullName(),
         vendor: faker.person.fullName(),
@@ -70,7 +74,7 @@ describe('Character (e2e)', () => {
     });
     ttsModel = ttsModelResp.data;
 
-    const voiceResp = await palClient.createVoice({
+    const voiceResp = await createVoice({
       body: {
         name: faker.person.fullName(),
         ttsModelId: ttsModel.id,
@@ -82,7 +86,7 @@ describe('Character (e2e)', () => {
     });
     voice = voiceResp.data;
 
-    const tunedLLMResp = await palClient.createTunedLLM({
+    const tunedLLMResp = await createTunedLlm({
       body: {
         name: faker.person.fullName(),
         llm: faker.person.fullName(),
@@ -93,7 +97,7 @@ describe('Character (e2e)', () => {
     });
     tunedLLM = tunedLLMResp.data;
 
-    const tagResp = await palClient.createTag({
+    const tagResp = await createTag({
       body: {
         name: faker.person.fullName(),
         color: faker.internet.color(),
@@ -101,10 +105,10 @@ describe('Character (e2e)', () => {
     });
     tag = tagResp.data;
 
-    const characterResp = await palClient.createCharacter({
+    const characterResp = await createCharacter({
       body: {
         displayOrder: 101,
-        type: CharacterType.IP,
+        type: CharacterTypeEnum.IP,
         age: 10,
         animator: {
           name: faker.person.fullName(),
@@ -116,7 +120,7 @@ describe('Character (e2e)', () => {
           name: faker.person.fullName(),
           avatar: faker.image.avatar(),
         },
-        gender: Gender.MALE,
+        gender: GenderEnum.MALE,
         intro: faker.person.fullName(),
         name: faker.person.fullName(),
         parameter: '',
@@ -134,11 +138,11 @@ describe('Character (e2e)', () => {
   afterEach(async () => {
     try {
       await deleteUser({ path: { userId: user.id } });
-      await palClient.deleteTtsModel({ ttsModelId: ttsModel.id });
-      await palClient.deleteTunedLLM({ tunedLLMId: tunedLLM.id });
-      await palClient.deleteTag({ tagId: tag.id });
-      await palClient.deleteVoice({ voiceId: voice.id });
-      await palClient.deleteCharacter({ characterId: character.id });
+      await deleteTtsModel({ path: { ttsModelId: ttsModel.id } });
+      await deleteTunedLlm({ path: { tunedLLMId: tunedLLM.id } });
+      await deleteTag({ path: { tagId: tag.id } });
+      await deleteVoice({ path: { voiceId: voice.id } });
+      await deleteCharacter({ path: { characterId: character.id } });
     } catch (error) {
       console.error(error);
     }

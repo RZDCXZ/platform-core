@@ -1,5 +1,4 @@
-import { CoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { Controller, Get, Inject, Param, Query, Res } from '@nestjs/common';
+import { Controller, Get, Param, Query, Res } from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -41,7 +40,6 @@ export class CustomerComplaintController {
     private readonly userService: UserService,
     private readonly paymentService: PaymentService,
     private readonly virtualDeviceService: VirtualDeviceService,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: CoreAPIClient,
   ) {}
 
   /**

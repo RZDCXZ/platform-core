@@ -1,15 +1,20 @@
-import { PlanType, PlanTypeType } from '@haivivi/pal-sdk-ts';
+import { PlanType } from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+
+export const PlanTypeEnum: { [K in PlanType]: K } = {
+  ONE_TIME: 'ONE_TIME',
+  SUBSCRIPTION: 'SUBSCRIPTION',
+};
 
 export class WorkPalPayment {
   /**
    * 套餐类型
    */
   @IsNotEmpty()
-  @IsEnum(PlanType)
-  @ApiProperty({ enum: PlanType, enumName: 'PlanType' })
-  planType: PlanTypeType;
+  @IsEnum(PlanTypeEnum)
+  @ApiProperty({ enum: PlanTypeEnum, enumName: 'PlanType' })
+  planType: PlanType;
 
   /**
    * 套餐名称

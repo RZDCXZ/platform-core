@@ -1,5 +1,10 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  createGearSignToken,
+  Gear,
+  getProjectGearByEid,
+  updateProjectGear,
+} from '@haivivi-platform/aiot-sdk-ts';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectModel } from '@nestjs/mongoose';
 import { last } from 'lodash';
@@ -54,7 +59,6 @@ export class VirtualDeviceService {
     private readonly eventEmitter: EventEmitter2,
     @InjectModel(VirtualDevice.name)
     private readonly virtualDeviceModel: Model<VirtualDeviceDocument>,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
     private readonly orderService: OrderService,
     private readonly planService: PlanService,
     private readonly userService: UserService,
@@ -319,8 +323,10 @@ export class VirtualDeviceService {
 
   async bindDevice(id: string, eid: string): Promise<DeviceAuth> {
     // 绑定设备信息
-    const gearResp = await this.aiotClient.getProjectGearByEid({
-      projectKeyOrId: settings.aiot.project.key,
+    const gearResp = await getProjectGearByEid({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: { eid },
     });
     if (!gearResp.data) {
@@ -331,13 +337,15 @@ export class VirtualDeviceService {
         keyValue: { eid },
       });
     }
-    const gear = gearResp.data;
+    const gear = gearResp.data as Gear;
     const virtualDevice = await this.get(id);
 
     // 设备中绑定用户信息
-    await this.aiotClient.updateProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
-      gearId: gear.id,
+    await updateProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+        gearId: gear.id,
+      },
       body: {
         bindTo: virtualDevice.uid,
       },
@@ -351,9 +359,11 @@ export class VirtualDeviceService {
     });
 
     // 签发 token
-    const signTokenResp = await this.aiotClient.createGearSignToken({
-      projectKeyOrId: settings.aiot.project.key,
-      gearId: gear.id,
+    const signTokenResp = await createGearSignToken({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+        gearId: gear.id,
+      },
     });
 
     // 处理首次绑定逻辑

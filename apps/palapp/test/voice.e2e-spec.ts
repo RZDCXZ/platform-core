@@ -1,9 +1,12 @@
 import { faker } from '@faker-js/faker';
-import {
-  CoreAPIClient as PalCoreAPIClient,
-  TtsModel,
-} from '@haivivi/pal-sdk-ts';
 import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+import {
+  createTtsModel,
+  createVoice,
+  deleteTtsModel,
+  deleteVoice,
+  TtsModel,
+} from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -19,7 +22,6 @@ import { mockUser } from './factory/user';
 
 describe('Voice (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let ttsModel: TtsModel;
   let voice: PalAppVoice;
@@ -45,13 +47,11 @@ describe('Voice (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    palClient = moduleFixture.get('PAL_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
 
-    const ttsModelResp = await palClient.createTtsModel({
+    const ttsModelResp = await createTtsModel({
       body: {
         name: faker.person.fullName(),
         vendor: faker.person.fullName(),
@@ -62,7 +62,7 @@ describe('Voice (e2e)', () => {
     });
     ttsModel = ttsModelResp.data;
 
-    const voiceResp = await palClient.createVoice({
+    const voiceResp = await createVoice({
       body: {
         name: faker.person.fullName(),
         ttsModelId: ttsModel.id,
@@ -78,8 +78,8 @@ describe('Voice (e2e)', () => {
   afterEach(async () => {
     try {
       await deleteUser({ path: { userId: user.id } });
-      await palClient.deleteTtsModel({ ttsModelId: ttsModel.id });
-      await palClient.deleteVoice({ voiceId: voice.id });
+      await deleteTtsModel({ path: { ttsModelId: ttsModel.id } });
+      await deleteVoice({ path: { voiceId: voice.id } });
     } catch (error) {
       console.error(error);
     }

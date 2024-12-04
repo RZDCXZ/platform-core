@@ -1,9 +1,11 @@
 import { faker } from '@faker-js/faker';
-import {
-  CoreAPIClient as PalCoreAPIClient,
-  ProgressStatus,
-} from '@haivivi/pal-sdk-ts';
 import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+import {
+  createAchievementProgress,
+  createVirtualDevice,
+  deleteAchievementProgress,
+  deleteVirtualDevice,
+} from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -17,13 +19,13 @@ import { PalAppUser } from 'src/user/entities/user.entity';
 import {
   PalAppAchievementProgress,
   PalAppVirtualDevice,
+  ProgressStatusEnum,
 } from 'src/virtual-device';
 
 import { mockUser } from './factory/user';
 
 describe('Achievement progress (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let otheruser: PalAppUser;
   let token: string;
@@ -52,8 +54,6 @@ describe('Achievement progress (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    palClient = moduleFixture.get('PAL_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
@@ -62,14 +62,14 @@ describe('Achievement progress (e2e)', () => {
     otheruser = otherUserMocked.user;
     otherToken = otherUserMocked.token;
 
-    const virtualDeviceResp = await palClient.createVirtualDevice({
+    const virtualDeviceResp = await createVirtualDevice({
       body: {
         uid: user.id,
       },
     });
     virtualDevice = PalAppVirtualDevice.transToInstance(virtualDeviceResp.data);
 
-    const virtualDeviceResp1 = await palClient.createVirtualDevice({
+    const virtualDeviceResp1 = await createVirtualDevice({
       body: {
         uid: user.id,
       },
@@ -78,14 +78,14 @@ describe('Achievement progress (e2e)', () => {
       virtualDeviceResp1.data,
     );
 
-    const achievementProgressResp = await palClient.createAchievementProgress({
+    const achievementProgressResp = await createAchievementProgress({
       body: {
         achievementId: new Types.ObjectId().toString(),
         achievementTypeId: new Types.ObjectId().toString(),
         virtualDeviceId: virtualDevice.id,
         uid: user.id,
         progress: faker.number.int({ min: 0, max: 100 }),
-        status: ProgressStatus.FINISHED,
+        status: ProgressStatusEnum.FINISHED,
       },
     });
     achievementProgress = PalAppAchievementProgress.transToInstance(
@@ -97,14 +97,20 @@ describe('Achievement progress (e2e)', () => {
     try {
       await deleteUser({ path: { userId: user.id } });
       await deleteUser({ path: { userId: otheruser.id } });
-      await palClient.deleteVirtualDevice({
-        virtualDeviceId: virtualDevice.id,
+      await deleteVirtualDevice({
+        path: {
+          virtualDeviceId: virtualDevice.id,
+        },
       });
-      await palClient.deleteVirtualDevice({
-        virtualDeviceId: virtualDevice1.id,
+      await deleteVirtualDevice({
+        path: {
+          virtualDeviceId: virtualDevice1.id,
+        },
       });
-      await palClient.deleteAchievementProgress({
-        AchievementProgressId: achievementProgress.id,
+      await deleteAchievementProgress({
+        path: {
+          achievementProgressId: achievementProgress.id,
+        },
       });
     } catch (error) {
       console.error(error);

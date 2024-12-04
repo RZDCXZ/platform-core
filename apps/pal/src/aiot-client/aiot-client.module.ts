@@ -1,10 +1,9 @@
-import { CoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { client } from '@haivivi-platform/aiot-sdk-ts';
 import { Module } from '@nestjs/common';
-import axios from 'axios';
 
 import { AuthClientModule } from 'src/auth-client';
-import { axiosErrorHanding } from 'src/common';
-import { injectToken, settings } from 'src/config';
+import { fetchErrorHanding } from 'src/common';
+import { injectFetchToken, settings } from 'src/config';
 
 import { AiotClientService } from './aiot-client.service';
 
@@ -15,15 +14,10 @@ import { AiotClientService } from './aiot-client.service';
     {
       provide: 'AIOT_CLIENT',
       useFactory: async () => {
-        const aiotInstance = axios.create({
-          baseURL: settings.aiot.endpoint,
-        });
-        aiotInstance.interceptors.request.use(injectToken());
-        aiotInstance.interceptors.response.use(
-          (response) => response,
-          axiosErrorHanding,
-        );
-        return new CoreAPIClient(aiotInstance);
+        client.setConfig({ baseUrl: settings.aiot.endpoint });
+        client.interceptors.request.use(injectFetchToken());
+        client.interceptors.error.use(fetchErrorHanding);
+        return client;
       },
     },
   ],

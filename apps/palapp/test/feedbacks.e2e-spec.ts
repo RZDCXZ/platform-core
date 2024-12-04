@@ -1,10 +1,6 @@
 import { faker } from '@faker-js/faker';
-import {
-  Feedback,
-  FeedbackType,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
 import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+import { deleteFeedback, Feedback } from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -13,14 +9,13 @@ import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { PalAppFeedback } from 'src/feedback';
+import { FeedbackTypeEnum, PalAppFeedback } from 'src/feedback';
 import { PalAppUser } from 'src/user/entities/user.entity';
 
 import { mockUser } from './factory/user';
 
 describe('Feedbacks (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let otheruser: PalAppUser;
   let token: string;
@@ -46,8 +41,6 @@ describe('Feedbacks (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    palClient = moduleFixture.get('PAL_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
@@ -61,11 +54,11 @@ describe('Feedbacks (e2e)', () => {
     try {
       await deleteUser({ path: { userId: user.id } });
       if (feedback?.id) {
-        await palClient.deleteFeedback({ feedbackId: feedback.id });
+        await deleteFeedback({ path: { feedbackId: feedback.id } });
       }
 
       if (otherFeedback?.id) {
-        await palClient.deleteFeedback({ feedbackId: otherFeedback.id });
+        await deleteFeedback({ path: { feedbackId: otherFeedback.id } });
       }
     } catch (error) {
       console.log(error);
@@ -77,7 +70,7 @@ describe('Feedbacks (e2e)', () => {
       .post('/feedbacks')
       .send({
         content: faker.lorem.sentence(),
-        type: FeedbackType.APP_WISH_LIST,
+        type: FeedbackTypeEnum.APP_WISH_LIST,
       })
       .set('Authorization', `Bearer ${token}`)
       .set('Content-Type', 'application/json')
@@ -92,7 +85,7 @@ describe('Feedbacks (e2e)', () => {
       .post('/feedbacks')
       .send({
         content: faker.lorem.sentence(),
-        type: FeedbackType.APP_WISH_LIST,
+        type: FeedbackTypeEnum.APP_WISH_LIST,
       })
       .set('Authorization', `Bearer ${otherToken}`)
       .set('Content-Type', 'application/json')

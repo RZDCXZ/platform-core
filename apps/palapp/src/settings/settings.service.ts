@@ -1,5 +1,9 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+import {
+  getProject,
+  getProjectGear,
+  getProjectGearBySn,
+} from '@haivivi-platform/aiot-sdk-ts';
+import { Injectable } from '@nestjs/common';
 
 import { settings } from 'src/config';
 
@@ -8,13 +12,11 @@ import { ProjectSettings } from './entities/project-settings.entity';
 
 @Injectable()
 export class SettingsService {
-  constructor(
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
-  ) {}
-
   async getProjectSettings(): Promise<ProjectSettings> {
-    const projectRes = await this.aiotClient.getProject({
-      projectKeyOrId: settings.aiot.project.key,
+    const projectRes = await getProject({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
     });
     return {
       data: projectRes?.data?.data,
@@ -22,9 +24,11 @@ export class SettingsService {
   }
 
   async getGearSettingsById(gearId: string): Promise<GearSettings> {
-    const gearRes = await this.aiotClient.getProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
-      gearId,
+    const gearRes = await getProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+        gearId,
+      },
     });
     return {
       data: gearRes?.data?.data,
@@ -32,14 +36,16 @@ export class SettingsService {
   }
 
   async getGearSettingsBySn(gearSn: string): Promise<GearSettings> {
-    const gearRes = await this.aiotClient.getProjectGearBySn({
-      projectKeyOrId: settings.aiot.project.key,
+    const gearRes = await getProjectGearBySn({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: {
         sn: gearSn,
       },
     });
     return {
-      data: gearRes?.data?.data,
+      data: gearRes?.data?.data as string,
     };
   }
 }

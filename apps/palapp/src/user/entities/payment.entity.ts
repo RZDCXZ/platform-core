@@ -1,4 +1,4 @@
-import { Payment, PlanChannel, PlanChannelType } from '@haivivi/pal-sdk-ts';
+import { Payment, PlanChannel } from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
@@ -16,6 +16,16 @@ import { MongoEntity } from 'src/mongo';
 import { PalAppSubscription } from 'src/subscription';
 
 import { PalAppOrder } from './order.entity';
+
+export const PlanChannelEnum: { [K in PlanChannel]: K } = {
+  APP_STORE: 'APP_STORE',
+  WECHAT: 'WECHAT',
+  ALIPAY: 'ALIPAY',
+  TEST: 'TEST',
+  DISCOUNT_ORDER_TICKET: 'DISCOUNT_ORDER_TICKET',
+  DEVICE_GIFT_CARD: 'DEVICE_GIFT_CARD',
+  DEVICE_FIRST_BIND: 'DEVICE_FIRST_BIND',
+};
 
 export class PalAppPaymentDoc {
   /**
@@ -74,9 +84,9 @@ export class PalAppPaymentDoc {
    * 支付渠道
    */
   @IsOptional()
-  @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel' })
-  channel?: PlanChannelType;
+  @IsEnum(PlanChannelEnum)
+  @ApiProperty({ enum: PlanChannelEnum, enumName: 'PlanChannel' })
+  channel?: PlanChannel;
 
   /**
    * 取得回执时间

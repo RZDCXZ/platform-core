@@ -1,4 +1,4 @@
-import { DeviceLog } from '@haivivi/pal-sdk-ts';
+import { DeviceLog } from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import {
   IsEnum,

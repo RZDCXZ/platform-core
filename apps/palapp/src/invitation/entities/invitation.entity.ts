@@ -1,4 +1,4 @@
-import { InvitationStatus, InvitationStatusType } from '@haivivi/pal-sdk-ts';
+import { InvitationStatus } from '@haivivi-platform/pal-sdk-ts';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -10,6 +10,12 @@ import {
   IsOptional,
   IsString,
 } from 'class-validator';
+
+export const InvitationStatusEnum: { [K in InvitationStatus]: K } = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+};
 
 export class PalAppInvitationDoc {
   /**
@@ -24,9 +30,9 @@ export class PalAppInvitationDoc {
    * 状态
    */
   @IsOptional()
-  @IsEnum(InvitationStatus)
-  @ApiProperty({ enum: InvitationStatus, enumName: 'InvitationStatus' })
-  status?: InvitationStatusType;
+  @IsEnum(InvitationStatusEnum)
+  @ApiProperty({ enum: InvitationStatusEnum, enumName: 'InvitationStatus' })
+  status?: InvitationStatus;
 
   /**
    * 邀请码

@@ -1,10 +1,9 @@
 import {
-  ListPlansRequest,
-  CoreAPIClient as PalCoreAPIClient,
-  PlanPeriod,
-  PlanType,
-} from '@haivivi/pal-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+  getPlan,
+  listPlans,
+  ListPlansData,
+} from '@haivivi-platform/pal-sdk-ts';
+import { Injectable } from '@nestjs/common';
 
 import { PalAppListPlanQuery } from './dto/list-plan.dto';
 import { PalAppPlan } from './entities/plan.entity';
@@ -16,25 +15,25 @@ export type ListPlanResult = {
 
 @Injectable()
 export class PlanService {
-  constructor(
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-  ) {}
-
   async list(query: PalAppListPlanQuery): Promise<ListPlanResult> {
     const { type, period, ...rest } = query;
-    const res = await this.palClient.listPlans({
-      ...rest,
-      ...(type && { type: PlanType[type] }),
-      ...(period && { period: PlanPeriod[period] }),
-    } as ListPlansRequest);
+    const res = await listPlans({
+      query: {
+        ...rest,
+        ...(type && { type: type }),
+        ...(period && { period: period }),
+      },
+    } as ListPlansData);
     const list = res.data.map((plan) => PalAppPlan.transToInstance(plan));
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
   async get(id: string): Promise<PalAppPlan> {
-    const res = await this.palClient.getPlan({
-      planId: id,
+    const res = await getPlan({
+      path: {
+        planId: id,
+      },
     });
     return PalAppPlan.transToInstance(res.data);
   }

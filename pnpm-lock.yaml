@@ -195,6 +195,9 @@ importers:
       '@36node/openapi-ts-gen':
         specifier: ^0.2.9
         version: 0.2.12
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
       '@nestjs/cli':
         specifier: ^9.0.0
         version: 9.5.0
@@ -210,6 +213,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
+      '@repo/hey-api-config':
+        specifier: workspace:*
+        version: link:../../packages/hey-api-config
       '@repo/jest-config':
         specifier: workspace:*
         version: link:../../packages/jest-config
@@ -723,15 +729,15 @@ importers:
       '@faker-js/faker':
         specifier: ^8.3.1
         version: 8.4.1
+      '@haivivi-platform/aiot-sdk-ts':
+        specifier: workspace:*
+        version: link:../../packages/aiot-sdk-ts
       '@haivivi-platform/auth-sdk-ts':
         specifier: workspace:*
         version: link:../../packages/auth-sdk-ts
-      '@haivivi/aiot-sdk-ts':
-        specifier: ^1.10.0
-        version: 1.10.0(debug@4.3.7)
-      '@haivivi/pms-sdk-ts':
-        specifier: ^1.7.0
-        version: 1.7.0(debug@4.3.7)
+      '@haivivi-platform/pms-sdk-ts':
+        specifier: workspace:*
+        version: link:../../packages/pms-sdk-ts
       '@hey-api/client-fetch':
         specifier: ^0.5.0
         version: 0.5.0
@@ -889,6 +895,9 @@ importers:
       '@36node/openapi-ts-gen':
         specifier: ^0.2.9
         version: 0.2.12
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
       '@nestjs/cli':
         specifier: ^9.0.0
         version: 9.5.0
@@ -904,6 +913,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
+      '@repo/hey-api-config':
+        specifier: workspace:*
+        version: link:../../packages/hey-api-config
       '@repo/jest-config':
         specifier: workspace:*
         version: link:../../packages/jest-config
@@ -973,18 +985,18 @@ importers:
       '@faker-js/faker':
         specifier: ^8.3.1
         version: 8.4.1
+      '@haivivi-platform/aiot-sdk-ts':
+        specifier: workspace:*
+        version: link:../../packages/aiot-sdk-ts
       '@haivivi-platform/auth-sdk-ts':
         specifier: workspace:*
         version: link:../../packages/auth-sdk-ts
-      '@haivivi/aiot-sdk-ts':
-        specifier: ^1.10.0
-        version: 1.10.0(debug@4.3.7)
-      '@haivivi/pal-sdk-ts':
-        specifier: ^1.18.0
-        version: 1.18.2(debug@4.3.7)
-      '@haivivi/pms-sdk-ts':
-        specifier: ^1.7.0
-        version: 1.7.0(debug@4.3.7)
+      '@haivivi-platform/pal-sdk-ts':
+        specifier: workspace:*
+        version: link:../../packages/pal-sdk-ts
+      '@haivivi-platform/pms-sdk-ts':
+        specifier: workspace:*
+        version: link:../../packages/pms-sdk-ts
       '@hey-api/client-fetch':
         specifier: ^0.5.0
         version: 0.5.0
@@ -1136,6 +1148,9 @@ importers:
       '@36node/openapi-ts-gen':
         specifier: ^0.2.9
         version: 0.2.12
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
       '@nestjs/cli':
         specifier: ^9.0.0
         version: 9.5.0
@@ -1151,6 +1166,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
+      '@repo/hey-api-config':
+        specifier: workspace:*
+        version: link:../../packages/hey-api-config
       '@repo/jest-config':
         specifier: workspace:*
         version: link:../../packages/jest-config
@@ -1217,15 +1235,15 @@ importers:
       '@faker-js/faker':
         specifier: ^8.3.1
         version: 8.4.1
+      '@haivivi-platform/aiot-sdk-ts':
+        specifier: workspace:*
+        version: link:../../packages/aiot-sdk-ts
       '@haivivi-platform/auth-sdk-ts':
         specifier: workspace:*
         version: link:../../packages/auth-sdk-ts
-      '@haivivi/aiot-sdk-ts':
-        specifier: ^1.10.0
-        version: 1.10.0(debug@4.3.7)
-      '@haivivi/pal-sdk-ts':
-        specifier: ^1.18.0
-        version: 1.18.2(debug@4.3.7)
+      '@haivivi-platform/pal-sdk-ts':
+        specifier: workspace:*
+        version: link:../../packages/pal-sdk-ts
       '@nestjs/bull':
         specifier: ^10.0.1
         version: 10.2.2(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.1))(@nestjs/microservices@10.4.9)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.1))(bull@4.16.4)
@@ -1365,6 +1383,12 @@ importers:
       '@36node/openapi-ts-gen':
         specifier: ^0.2.9
         version: 0.2.12
+      '@hey-api/client-fetch':
+        specifier: ^0.5.0
+        version: 0.5.0
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
       '@nestjs/cli':
         specifier: ^9.0.0
         version: 9.5.0
@@ -1380,6 +1404,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
+      '@repo/hey-api-config':
+        specifier: workspace:*
+        version: link:../../packages/hey-api-config
       '@repo/jest-config':
         specifier: workspace:*
         version: link:../../packages/jest-config
@@ -1434,6 +1461,22 @@ importers:
       tsconfig-paths:
         specifier: 4.2.0
         version: 4.2.0
+      typescript:
+        specifier: ~5.1.0
+        version: 5.1.6
+
+  packages/aiot-sdk-ts:
+    dependencies:
+      '@hey-api/client-fetch':
+        specifier: ^0.5.0
+        version: 0.5.0
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
+    devDependencies:
+      ts-node:
+        specifier: ^10.0.0
+        version: 10.9.2(@types/node@20.11.24)(typescript@5.1.6)
       typescript:
         specifier: ~5.1.0
         version: 5.1.6
@@ -1510,6 +1553,54 @@ importers:
       typescript:
         specifier: 5.5.4
         version: 5.5.4
+
+  packages/pal-sdk-ts:
+    dependencies:
+      '@hey-api/client-fetch':
+        specifier: ^0.5.0
+        version: 0.5.0
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
+    devDependencies:
+      ts-node:
+        specifier: ^10.0.0
+        version: 10.9.2(@types/node@20.11.24)(typescript@5.1.6)
+      typescript:
+        specifier: ~5.1.0
+        version: 5.1.6
+
+  packages/palapp-sdk-ts:
+    dependencies:
+      '@hey-api/client-fetch':
+        specifier: ^0.5.0
+        version: 0.5.0
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
+    devDependencies:
+      ts-node:
+        specifier: ^10.0.0
+        version: 10.9.2(@types/node@20.11.24)(typescript@5.1.6)
+      typescript:
+        specifier: ~5.1.0
+        version: 5.1.6
+
+  packages/pms-sdk-ts:
+    dependencies:
+      '@hey-api/client-fetch':
+        specifier: ^0.5.0
+        version: 0.5.0
+      '@hey-api/openapi-ts':
+        specifier: ^0.57.1
+        version: 0.57.1(typescript@5.1.6)
+    devDependencies:
+      ts-node:
+        specifier: ^10.0.0
+        version: 10.9.2(@types/node@20.11.24)(typescript@5.1.6)
+      typescript:
+        specifier: ~5.1.0
+        version: 5.1.6
 
   packages/migrate: {}
 
@@ -2101,15 +2192,6 @@ packages:
     resolution: {integrity: sha512-AiXO/bfe9bmxBjxxtYxFAXGZvMaN5s8kO+jBHAJCON8rJoB5YS/D6X7ZNc6XQkuHNmyl4CYaMI1fJ/Gn27RGGw==}
     engines: {node: '>=6'}
     hasBin: true
-
-  '@haivivi/aiot-sdk-ts@1.10.0':
-    resolution: {integrity: sha512-qbYY80TdUJaBUywbY2iR1fJabw1U3skt7r1vAfWP1aAtlTEG8AfiKBB3v77PweDOhPblSW94JsF0UZzOLQli0g==, tarball: https://npm.pkg.github.com/download/@haivivi/aiot-sdk-ts/1.10.0/9e8c7d9617927c03ba4f1ad4f750a3901c87b542}
-
-  '@haivivi/pal-sdk-ts@1.18.2':
-    resolution: {integrity: sha512-W3ij/s5e5ip27GcLPN8oBbzIfqNpRF19RjWMClupkNdn3JmjqDfE4UOEHUNWTCxf5yZK9B+qR+M3t8c2vARWFQ==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.18.2/bfb299a2ff555976a2ebc23094a0e2d45c6a6506}
-
-  '@haivivi/pms-sdk-ts@1.7.0':
-    resolution: {integrity: sha512-SW3UrJ50JtwSpRHqM+PG5eNkpoi3nWHi5XsXIxy4HW3NcoBVbvQGuvLlom4IVHDmxuWZz04d4CsDF2RuXx7ZYQ==, tarball: https://npm.pkg.github.com/download/@haivivi/pms-sdk-ts/1.7.0/55745813a6c6e56c6d4fc453b9b1e29908169b15}
 
   '@hey-api/client-fetch@0.5.0':
     resolution: {integrity: sha512-dAgsc4ypMuA0tYZL+8Gz5Mpc3OE3+daIO8eCmfRDw2Tjt0G6CoNKIGTRxJQxBGro5m8Z3k2np0MUc8gzE9RIFQ==}
@@ -8677,24 +8759,6 @@ snapshots:
       long: 5.2.3
       protobufjs: 7.4.0
       yargs: 17.7.2
-
-  '@haivivi/aiot-sdk-ts@1.10.0(debug@4.3.7)':
-    dependencies:
-      axios: 1.6.7(debug@4.3.7)
-    transitivePeerDependencies:
-      - debug
-
-  '@haivivi/pal-sdk-ts@1.18.2(debug@4.3.7)':
-    dependencies:
-      axios: 1.6.7(debug@4.3.7)
-    transitivePeerDependencies:
-      - debug
-
-  '@haivivi/pms-sdk-ts@1.7.0(debug@4.3.7)':
-    dependencies:
-      axios: 1.6.7(debug@4.3.7)
-    transitivePeerDependencies:
-      - debug
 
   '@hey-api/client-fetch@0.5.0': {}
 

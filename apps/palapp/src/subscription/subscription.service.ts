@@ -1,8 +1,9 @@
 import {
-  ListSubscriptionsRequest,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
-import { ForbiddenException, Inject, Injectable } from '@nestjs/common';
+  getSubscription,
+  listSubscriptions,
+  ListSubscriptionsData,
+} from '@haivivi-platform/pal-sdk-ts';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 
 import { errCodes } from 'src/common';
 import { ResourceRole } from 'src/common/resource-role';
@@ -17,28 +18,28 @@ export type ListSubscriptionResult = {
 
 @Injectable()
 export class SubscriptionService {
-  constructor(
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-  ) {}
-
   async list(
     uid: string,
     query: PalAppListSubscriptionQuery,
   ): Promise<ListSubscriptionResult> {
-    const res = await this.palClient.listSubscriptions({
-      ...query,
-      uid,
-    } as ListSubscriptionsRequest);
+    const res = await listSubscriptions({
+      query: {
+        ...query,
+        uid,
+      },
+    } as ListSubscriptionsData);
     const list = res.data.map((subscription) =>
       PalAppSubscription.transToInstance(subscription),
     );
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
   async get(id: string): Promise<PalAppSubscription> {
-    const res = await this.palClient.getSubscription({
-      subscriptionId: id,
+    const res = await getSubscription({
+      path: {
+        subscriptionId: id,
+      },
     });
     return PalAppSubscription.transToInstance(res.data);
   }

@@ -1,10 +1,14 @@
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
-import {
-  ListPaymentsRequest,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
+import { getProject } from '@haivivi-platform/aiot-sdk-ts';
 import { createSession, restrictToken } from '@haivivi-platform/auth-sdk-ts';
-import { ForbiddenException, Inject, Injectable } from '@nestjs/common';
+import {
+  getMembershipByUser,
+  getPayment,
+  getUser,
+  listPayments,
+  ListPaymentsData,
+  redeemMembershipByCode,
+} from '@haivivi-platform/pal-sdk-ts';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 
 import { errCodes } from 'src/common';
@@ -30,20 +34,17 @@ export type ListPaymentResult = {
 
 @Injectable()
 export class UserService {
-  constructor(
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-    @Inject('AIOT_CLIENT') private readonly aiotClient: AiotCoreAPIClient,
-  ) {}
-
   async getUserProfile(userId: string): Promise<PalAppUser> {
-    const res = await this.palClient.getUser({
-      userId,
+    const res = await getUser({
+      path: {
+        userId,
+      },
     });
     return PalAppUser.transToInstance(res.data);
   }
 
   async getUserMembership(userId: string): Promise<PalAppMembership> {
-    const membershipRes = await this.palClient.getMembershipByUser({
+    const membershipRes = await getMembershipByUser({
       body: {
         uid: userId,
       },
@@ -63,8 +64,10 @@ export class UserService {
 
     let projectShotId = storage.project.shortId;
     try {
-      const projectRes = await this.aiotClient.getProject({
-        projectKeyOrId: settings.aiot.project.key,
+      const projectRes = await getProject({
+        path: {
+          projectKeyOrId: settings.aiot.project.key,
+        },
       });
 
       projectShotId = projectRes.data?.shortId;
@@ -94,20 +97,24 @@ export class UserService {
     uid: string,
     query: PalAppListPaymentQuery,
   ): Promise<ListPaymentResult> {
-    const res = await this.palClient.listPayments({
-      ...query,
-      uid,
-    } as ListPaymentsRequest);
+    const res = await listPayments({
+      query: {
+        ...query,
+        uid,
+      },
+    } as ListPaymentsData);
     const list = res.data.map((payment) =>
       PalAppPayment.transToInstance(payment),
     );
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
   async getPayment(id: string): Promise<PalAppPayment> {
-    const res = await this.palClient.getPayment({
-      paymentId: id,
+    const res = await getPayment({
+      path: {
+        paymentId: id,
+      },
     });
     return PalAppPayment.transToInstance(res.data);
   }
@@ -143,7 +150,7 @@ export class UserService {
     updateDgcByRedeem: UpdateDgcByRedeem,
   ): Promise<PalAppRedeemByCodeResult> {
     const { code } = updateDgcByRedeem;
-    const result = await this.palClient.redeemMembershipByCode({
+    const result = await redeemMembershipByCode({
       body: { uid, code },
     });
     return {

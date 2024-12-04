@@ -1,4 +1,8 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
+import {
+  countProjectGears,
+  listProjectGears,
+} from '@haivivi-platform/aiot-sdk-ts';
 import { getUser } from '@haivivi-platform/auth-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
@@ -69,6 +73,10 @@ const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-aggregation-ser
 jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
   getUser: jest.fn(),
 }));
+jest.mock('@haivivi-platform/aiot-sdk-ts', () => ({
+  listProjectGears: jest.fn(),
+  countProjectGears: jest.fn(),
+}));
 
 describe('DataAggregationService', () => {
   let dataAggregationService: DataAggregationService;
@@ -114,16 +122,7 @@ describe('DataAggregationService', () => {
         },
         {
           provide: 'AIOT_CLIENT',
-          useValue: {
-            listProjectGears: jest.fn().mockResolvedValue({
-              headers: {
-                'x-total-count': 3,
-              },
-            }),
-            countProjectGears: jest.fn().mockResolvedValue({
-              data: { count: 3 },
-            }),
-          },
+          useValue: {},
         },
         {
           provide: getModelToken(Character.name),
@@ -141,15 +140,29 @@ describe('DataAggregationService', () => {
       DataAggregationService,
     );
 
-    jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
-      getUser: jest.fn(),
-    }));
     (getUser as jest.Mock).mockResolvedValue({
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
         scope: 'scope',
       },
+    });
+
+    (listProjectGears as jest.Mock).mockResolvedValue({
+      response: {
+        headers: {
+          get: (header: string) => {
+            if (header === 'x-total-count') {
+              return '3';
+            }
+            return null;
+          },
+        },
+      },
+    });
+
+    (countProjectGears as jest.Mock).mockResolvedValue({
+      data: { count: 3 },
     });
   });
 

@@ -1,9 +1,10 @@
 import {
+  createFeedback,
   CreateFeedbackDto,
-  ListFeedbackRequest,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+  listFeedback,
+  ListFeedbackData,
+} from '@haivivi-platform/pal-sdk-ts';
+import { Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 
 import { PalAppCreateFeedbackDto } from './dto/create-feedback.dto';
@@ -17,26 +18,24 @@ export type ListFeedbackResult = {
 
 @Injectable()
 export class FeedbackService {
-  constructor(
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-  ) {}
-
   async list(
     uid: string,
     query: PalAppFeedbackQuery,
   ): Promise<ListFeedbackResult> {
     const { _sort, createAt_gt, createAt_lt, ...rest } = query;
 
-    const res = await this.palClient.listFeedback({
-      uid,
-      ...(query && { _sort: _sort as ListFeedbackRequest.Sort }),
-      ...(createAt_gt && { createAt_gt: dayjs(createAt_gt).toISOString() }),
-      ...(createAt_lt && { createAt_lt: dayjs(createAt_lt).toISOString() }),
-      ...rest,
-    } as ListFeedbackRequest);
+    const res = await listFeedback({
+      query: {
+        uid,
+        ...(_sort && { _sort: _sort }),
+        ...(createAt_gt && { createAt_gt: dayjs(createAt_gt).toISOString() }),
+        ...(createAt_lt && { createAt_lt: dayjs(createAt_lt).toISOString() }),
+        ...rest,
+      },
+    } as ListFeedbackData);
 
     const list = res.data.map((item) => PalAppFeedback.transToInstance(item));
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
 
     return { list, count };
   }
@@ -50,7 +49,7 @@ export class FeedbackService {
       ...createDto,
     };
 
-    const res = await this.palClient.createFeedback({
+    const res = await createFeedback({
       body,
     });
 

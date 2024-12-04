@@ -1,10 +1,9 @@
-import { CoreAPIClient } from '@haivivi/pal-sdk-ts';
+import { client } from '@haivivi-platform/pal-sdk-ts';
 import { Module } from '@nestjs/common';
-import axios from 'axios';
 
 import { AuthClientModule } from 'src/auth-client';
-import { axiosErrorHanding } from 'src/common';
-import { injectToken, settings } from 'src/config';
+import { fetchErrorHanding } from 'src/common';
+import { injectFetchToken, settings } from 'src/config';
 
 @Module({
   imports: [AuthClientModule],
@@ -12,15 +11,10 @@ import { injectToken, settings } from 'src/config';
     {
       provide: 'PAL_CLIENT',
       useFactory: async () => {
-        const palInstance = axios.create({
-          baseURL: settings.pal.endpoint,
-        });
-        palInstance.interceptors.request.use(injectToken());
-        palInstance.interceptors.response.use(
-          (response) => response,
-          axiosErrorHanding,
-        );
-        return new CoreAPIClient(palInstance);
+        client.setConfig({ baseUrl: settings.pal.endpoint });
+        client.interceptors.request.use(injectFetchToken());
+        client.interceptors.error.use(fetchErrorHanding);
+        return client;
       },
     },
   ],

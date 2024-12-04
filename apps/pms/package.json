@@ -9,6 +9,8 @@
     "build": "nest build",
     "build:docker": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-pms:main .",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "gen:sdk": "openapi-ts && pnpm fix:heyapi",
+    "fix:heyapi": "find ../../packages/pms-sdk-ts/src -type f | xargs perl -pi -e 's/ThrowOnError extends boolean = false/ThrowOnError extends boolean = true/'",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
@@ -21,8 +23,8 @@
   },
   "dependencies": {
     "@faker-js/faker": "^8.3.1",
-    "@haivivi/aiot-sdk-ts": "^1.10.0",
-    "@haivivi/pal-sdk-ts": "^1.18.0",
+    "@haivivi-platform/aiot-sdk-ts": "workspace:*",
+    "@haivivi-platform/pal-sdk-ts": "workspace:*",
     "@haivivi-platform/auth-sdk-ts": "workspace:*",
     "@nestjs/bull": "^10.0.1",
     "@nestjs/cache-manager": "^2.1.1",
@@ -79,6 +81,7 @@
     "@repo/eslint-config": "workspace:*",
     "@repo/jest-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "@repo/hey-api-config": "workspace:*",
     "@types/body-parser": "^1.19.5",
     "@types/cache-manager-memcached-store": "^3.0.3",
     "@types/crypto-js": "^4.2.2",
@@ -95,7 +98,9 @@
     "ts-loader": "^9.2.3",
     "ts-node": "^10.0.0",
     "tsconfig-paths": "4.2.0",
-    "typescript": "~5.1.0"
+    "typescript": "~5.1.0",
+    "@hey-api/client-fetch": "^0.5.0",
+    "@hey-api/openapi-ts": "^0.57.1"
   },
   "jest": {
     "testTimeout": 20000,

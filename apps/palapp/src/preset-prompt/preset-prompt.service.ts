@@ -1,8 +1,9 @@
 import {
-  ListPresetPromptsRequest,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
-import { Inject, Injectable } from '@nestjs/common';
+  getPresetPrompt,
+  listPresetPrompts,
+  ListPresetPromptsData,
+} from '@haivivi-platform/pal-sdk-ts';
+import { Injectable } from '@nestjs/common';
 
 import { PalAppListPresetPromptQuery } from './dto/list-preset-prompt.dto';
 import { PalAppPresetPrompt } from './entities/preset-prompt.entity';
@@ -14,28 +15,28 @@ export type ListPresetPromptResult = {
 
 @Injectable()
 export class PresetPromptService {
-  constructor(
-    @Inject('PAL_CLIENT') private readonly palClient: PalCoreAPIClient,
-  ) {}
-
   async list(
     query: PalAppListPresetPromptQuery,
   ): Promise<ListPresetPromptResult> {
     const { createdAt, ...rest } = query;
-    const res = await this.palClient.listPresetPrompts({
-      ...rest,
-      ...(createdAt && { createdAt: createdAt.toISOString() }),
-    } as ListPresetPromptsRequest);
+    const res = await listPresetPrompts({
+      query: {
+        ...rest,
+        ...(createdAt && { createdAt: createdAt.toISOString() }),
+      },
+    } as ListPresetPromptsData);
     const list = res.data.map((presetPrompt) =>
       PalAppPresetPrompt.transToInstance(presetPrompt),
     );
-    const count = res.headers['x-total-count'];
+    const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
 
   async get(id: string): Promise<PalAppPresetPrompt> {
-    const res = await this.palClient.getPresetPrompt({
-      presetPromptId: id,
+    const res = await getPresetPrompt({
+      path: {
+        presetPromptId: id,
+      },
     });
     return PalAppPresetPrompt.transToInstance(res.data);
   }

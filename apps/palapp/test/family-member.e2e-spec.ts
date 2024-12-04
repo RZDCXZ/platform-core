@@ -1,9 +1,11 @@
 import { faker } from '@faker-js/faker';
-import {
-  FamilyMemberRelationship,
-  CoreAPIClient as PalCoreAPIClient,
-} from '@haivivi/pal-sdk-ts';
 import { deleteUser, updateUser } from '@haivivi-platform/auth-sdk-ts';
+import {
+  createInvitation,
+  createVirtualDevice,
+  deleteInvitation,
+  deleteVirtualDevice,
+} from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -15,7 +17,10 @@ import { AppModule } from 'src/app.module';
 import { AuthClientService } from 'src/auth-client/auth-client.service';
 import { settings } from 'src/config';
 import { PalAppUser } from 'src/user/entities/user.entity';
-import { PalAppVirtualDevice } from 'src/virtual-device';
+import {
+  FamilyMemberRelationshipEnum,
+  PalAppVirtualDevice,
+} from 'src/virtual-device';
 
 import { mockUser } from './factory/user';
 
@@ -27,7 +32,6 @@ const invitationData = {
 
 describe('Family member (e2e)', () => {
   let app: INestApplication;
-  let palClient: PalCoreAPIClient;
   let user: PalAppUser;
   let virtualDevice: PalAppVirtualDevice;
   let token: string;
@@ -52,8 +56,6 @@ describe('Family member (e2e)', () => {
     await authClientService.refreshToken();
     await app.init();
 
-    palClient = moduleFixture.get('PAL_CLIENT');
-
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
@@ -67,7 +69,7 @@ describe('Family member (e2e)', () => {
       },
     });
 
-    const virtualDeviceResp = await palClient.createVirtualDevice({
+    const virtualDeviceResp = await createVirtualDevice({
       body: {
         uid: user.id,
         avatar: invitationData.vdAvatar,
@@ -81,8 +83,10 @@ describe('Family member (e2e)', () => {
   afterEach(async () => {
     try {
       await deleteUser({ path: { userId: user.id } });
-      await palClient.deleteVirtualDevice({
-        virtualDeviceId: virtualDevice.id,
+      await deleteVirtualDevice({
+        path: {
+          virtualDeviceId: virtualDevice.id,
+        },
       });
     } catch (error) {
       console.error(error);
@@ -217,7 +221,7 @@ describe('Family member (e2e)', () => {
     const mockMember3 = await mockUser(true);
     const user3 = mockMember3.user;
     const token3 = mockMember3.token;
-    const invitation2Resp = await palClient.createInvitation({
+    const invitation2Resp = await createInvitation({
       body: { virtualDeviceId: virtualDevice.id },
     });
     const invitation2 = invitation2Resp.data;
@@ -248,7 +252,7 @@ describe('Family member (e2e)', () => {
         `/virtual-devices/${virtualDevice.id}/family-members/${acceptMember.id}`,
       )
       .send({
-        relationship: FamilyMemberRelationship.BROTHER,
+        relationship: FamilyMemberRelationshipEnum.BROTHER,
       })
       .set('Authorization', `Bearer ${token}`)
       .set('Content-Type', 'application/json')
@@ -257,7 +261,7 @@ describe('Family member (e2e)', () => {
     const updated = updatedRes.body;
     expect(updated).toBeDefined();
     expect(updated.id).toBe(acceptMember.id);
-    expect(updated.relationship).toBe(FamilyMemberRelationship.BROTHER);
+    expect(updated.relationship).toBe(FamilyMemberRelationshipEnum.BROTHER);
 
     // 非 owner 无法更新家庭成员
     await request(app.getHttpServer())
@@ -265,7 +269,7 @@ describe('Family member (e2e)', () => {
         `/virtual-devices/${virtualDevice.id}/family-members/${acceptMember.id}`,
       )
       .send({
-        relationship: FamilyMemberRelationship.DAD,
+        relationship: FamilyMemberRelationshipEnum.DAD,
       })
       .set('Authorization', `Bearer ${token2}`)
       .set('Content-Type', 'application/json')
@@ -305,10 +309,12 @@ describe('Family member (e2e)', () => {
     try {
       await deleteUser({ path: { userId: user2.id } });
       await deleteUser({ path: { userId: user3.id } });
-      await palClient.deleteInvitation({
-        invitationId: invitation.invitationId,
+      await deleteInvitation({
+        path: {
+          invitationId: invitation.invitationId,
+        },
       });
-      await palClient.deleteInvitation({ invitationId: invitation2.id });
+      await deleteInvitation({ path: { invitationId: invitation2.id } });
     } catch (error) {}
   });
 });

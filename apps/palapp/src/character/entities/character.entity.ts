@@ -1,10 +1,4 @@
-import {
-  Character,
-  CharacterType,
-  CharacterTypeType,
-  Gender,
-  GenderType,
-} from '@haivivi/pal-sdk-ts';
+import { Character, CharacterType, Gender } from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
@@ -27,15 +21,26 @@ import { PalAppVoice } from 'src/voice';
 
 import { PalAppTag } from './tag.entity';
 
+export const CharacterTypeEnum: { [K in CharacterType]: K } = {
+  IP: 'IP',
+  PRESET: 'PRESET',
+};
+
+export const GenderEnum: { [K in Gender]: K } = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  UNKNOWN: 'UNKNOWN',
+};
+
 @SortFields(['deviceNum', 'displayOrder'])
 export class PalAppCharacterDoc {
   /**
    * 类型
    */
   @IsNotEmpty()
-  @IsEnum(CharacterType)
-  @ApiProperty({ enum: CharacterType, enumName: 'CharacterType' })
-  type: CharacterTypeType;
+  @IsEnum(CharacterTypeEnum)
+  @ApiProperty({ enum: CharacterTypeEnum, enumName: 'CharacterType' })
+  type: CharacterType;
 
   /**
    * 年龄
@@ -82,9 +87,9 @@ export class PalAppCharacterDoc {
    * 角色性别
    */
   @IsOptional()
-  @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
-  gender?: GenderType;
+  @IsEnum(GenderEnum)
+  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
+  gender?: Gender;
 
   /**
    * 角色介绍

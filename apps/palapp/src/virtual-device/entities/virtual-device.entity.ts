@@ -1,12 +1,10 @@
 import {
   Child,
   FamilyMemberRelationship,
-  FamilyMemberRelationshipType,
   Gender,
-  GenderType,
   VdFamilyMember,
   VirtualDevice,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi-platform/pal-sdk-ts';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -47,6 +45,26 @@ export const PalAppVdRolePermission = {
   [ResourceRole.FAMILY_MEMBER]: [PalAppVdPermissionType.READ],
 };
 
+export const FamilyMemberRelationshipEnum: {
+  [K in FamilyMemberRelationship]: K;
+} = {
+  MOM: 'MOM',
+  DAD: 'DAD',
+  GRANDMA: 'GRANDMA',
+  GRANDPA: 'GRANDPA',
+  UNCLE: 'UNCLE',
+  AUNTIE: 'AUNTIE',
+  SISTER: 'SISTER',
+  BROTHER: 'BROTHER',
+  OTHER: 'OTHER',
+};
+
+export const GenderEnum: { [K in Gender]: K } = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  UNKNOWN: 'UNKNOWN',
+};
+
 /**
  * 家庭成员
  */
@@ -69,12 +87,12 @@ export class PalAppVdFamilyMemberDoc {
    * 亲子关系
    */
   @IsOptional()
-  @IsEnum(FamilyMemberRelationship)
+  @IsEnum(FamilyMemberRelationshipEnum)
   @ApiProperty({
-    enum: FamilyMemberRelationship,
+    enum: FamilyMemberRelationshipEnum,
     enumName: 'FamilyMemberRelationship',
   })
-  relationship?: FamilyMemberRelationshipType;
+  relationship?: FamilyMemberRelationship;
 
   /**
    * 用户ID
@@ -156,17 +174,17 @@ export class PalAppChild {
    * 性别
    */
   @IsOptional()
-  @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
-  gender?: GenderType;
+  @IsEnum(GenderEnum)
+  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
+  gender?: Gender;
 
   /**
    * 推断性别
    */
   @IsOptional()
-  @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
-  calcGender?: GenderType;
+  @IsEnum(GenderEnum)
+  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
+  calcGender?: Gender;
 
   /**
    * 亲子关系
@@ -326,10 +344,10 @@ export class PalAppVirtualDeviceDoc {
    * 角色性别
    */
   @IsOptional()
-  @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
+  @IsEnum(GenderEnum)
+  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
   @Prop()
-  gender?: GenderType;
+  gender?: Gender;
 
   /**
    * 家庭成员

@@ -1,12 +1,9 @@
 import {
   Plan,
   PlanChannel,
-  PlanChannelType,
   PlanPeriod,
-  PlanPeriodType,
   PlanType,
-  PlanTypeType,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi-platform/pal-sdk-ts';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
@@ -23,14 +20,35 @@ import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
+export const PlanChannelEnum: { [K in PlanChannel]: K } = {
+  APP_STORE: 'APP_STORE',
+  WECHAT: 'WECHAT',
+  ALIPAY: 'ALIPAY',
+  TEST: 'TEST',
+  DISCOUNT_ORDER_TICKET: 'DISCOUNT_ORDER_TICKET',
+  DEVICE_GIFT_CARD: 'DEVICE_GIFT_CARD',
+  DEVICE_FIRST_BIND: 'DEVICE_FIRST_BIND',
+};
+
+export const PlanPeriodEnum: { [K in PlanPeriod]: K } = {
+  MONTH: 'MONTH',
+  QUARTER: 'QUARTER',
+  YEAR: 'YEAR',
+};
+
+export const PlanTypeEnum: { [K in PlanType]: K } = {
+  ONE_TIME: 'ONE_TIME',
+  SUBSCRIPTION: 'SUBSCRIPTION',
+};
+
 export class PalAppPlanChannelItem {
   /**
    * 支付渠道
    */
   @IsNotEmpty()
-  @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel' })
-  channel: PlanChannelType;
+  @IsEnum(PlanChannelEnum)
+  @ApiProperty({ enum: PlanChannelEnum, enumName: 'PlanChannel' })
+  channel: PlanChannel;
 
   /**
    * 应用信息
@@ -53,8 +71,12 @@ export class PalAppPlanDoc {
    */
   @IsNotEmpty()
   @IsString({ each: true })
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel', isArray: true })
-  channels: PlanChannelType[];
+  @ApiProperty({
+    enum: PlanChannelEnum,
+    enumName: 'PlanChannel',
+    isArray: true,
+  })
+  channels: PlanChannel[];
 
   /**
    * 支付渠道配置
@@ -69,17 +91,17 @@ export class PalAppPlanDoc {
    * 套餐属性
    */
   @IsNotEmpty()
-  @IsEnum(PlanType)
-  @ApiProperty({ enum: PlanType, enumName: 'PlanType' })
-  type: PlanTypeType;
+  @IsEnum(PlanTypeEnum)
+  @ApiProperty({ enum: PlanTypeEnum, enumName: 'PlanType' })
+  type: PlanType;
 
   /**
    * 时长
    */
   @IsNotEmpty()
-  @IsEnum(PlanPeriod)
-  @ApiProperty({ enum: PlanPeriod, enumName: 'PlanPeriod' })
-  period: PlanPeriodType;
+  @IsEnum(PlanPeriodEnum)
+  @ApiProperty({ enum: PlanPeriodEnum, enumName: 'PlanPeriod' })
+  period: PlanPeriod;
 
   /**
    * 原价

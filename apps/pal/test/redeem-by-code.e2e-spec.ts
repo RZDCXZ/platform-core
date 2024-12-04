@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { CoreAPIClient as AiotCoreAPIClient } from '@haivivi/aiot-sdk-ts';
+import { createProjectGear } from '@haivivi-platform/aiot-sdk-ts';
 import { BullModule } from '@nestjs/bull';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -27,7 +27,6 @@ import { generateSn, mockUser } from './factory';
 
 describe('redeem by code (e2e)', () => {
   let app: INestApplication;
-  let aiotClient: AiotCoreAPIClient;
   let uid: string;
   let deviceService: DeviceService;
   let token: string;
@@ -154,8 +153,6 @@ describe('redeem by code (e2e)', () => {
       DeviceGiftCardService,
     );
 
-    aiotClient = moduleFixture.get('AIOT_CLIENT');
-
     const userMocked = await mockUser(true);
     token = userMocked.token;
 
@@ -273,8 +270,10 @@ describe('redeem by code (e2e)', () => {
       seriesId: new ObjectId().toString(),
       status: PalDeviceStatus.WAITING,
     });
-    await aiotClient.createProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
+    await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: {
         eid: device.eid,
         sn: device.sn,
@@ -327,8 +326,10 @@ describe('redeem by code (e2e)', () => {
       seriesId: new ObjectId().toString(),
       status: PalDeviceStatus.WAITING,
     });
-    await aiotClient.createProjectGear({
-      projectKeyOrId: settings.aiot.project.key,
+    await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
       body: {
         eid: device.eid,
         sn: device.sn,

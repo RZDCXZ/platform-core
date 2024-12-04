@@ -7,13 +7,13 @@
   "license": "UNLICENSED",
   "scripts": {
     "dev": "turbo dev --ui tui",
-    "build": "turbo build  --ui tui",
-    "test": "turbo test  --ui tui",
-    "test:e2e": "turbo test:e2e  --ui tui",
-    "lint": "turbo lint  --ui tui",
+    "build": "turbo build  --ui tui --concurrency=2",
+    "test": "turbo test  --ui tui --concurrency=2",
+    "test:e2e": "turbo test:e2e  --ui tui --concurrency=2",
+    "lint": "turbo lint  --ui tui --concurrency=2",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky",
-    "gen:sdk": "turbo gen:sdk"
+    "gen:sdk": "turbo gen:sdk --concurrency=2"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",
