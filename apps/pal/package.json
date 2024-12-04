@@ -20,11 +20,10 @@
     "test:e2e": "NODE_ENV=test jest --testTimeout=30000 --passWithNoTests --config ./test/jest-e2e.json",
     "milvus": "ts-node scripts/milvus.ts",
     "device-log-mock": "ts-node scripts/device-log-mock.ts",
-    "migrate:up": "node bin/db-migrate -o up",
-    "migrate:down": "node bin/db-migrate -o down",
-    "migrate:batch-down": "node bin/db-migrate -o batch-down",
-    "migrate:status": "node bin/db-migrate -o status",
-    "migrate:create": "node bin/db-migrate -o create"
+    "migrate:up": "migrate-mongo up ",
+    "migrate:down": "migrate-mongo down",
+    "migrate:status": "migrate-mongo status",
+    "migrate:create": "migrate-mongo create"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.537.0",
@@ -47,6 +46,7 @@
     "@nestjs/schedule": "^4.0.2",
     "@nestjs/swagger": "^7.1.17",
     "@repo/shared-module": "workspace:*",
+    "@repo/migrate": "workspace:*",
     "@zilliz/milvus2-sdk-node": "^2.3.5",
     "axios": "^1.6.7",
     "body-parser": "^1.20.2",

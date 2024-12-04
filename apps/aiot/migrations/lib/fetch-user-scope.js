@@ -1,12 +1,13 @@
 const axios = require('axios');
-const { settings } = require('../../dist/config');
 
-const auth_endpoint = settings.auth.endpoint;
+const auth_endpoint =
+  process.env['AUTH_ENDPOINT'] ?? 'https://v13.uat.haivivi.com';
+
 const authClient = axios.create({
   baseURL: auth_endpoint,
   headers: {
     'Content-Type': 'application/json',
-  }
+  },
 });
 
 let token;
@@ -28,7 +29,7 @@ const fetchToken = async () => {
   fetchTokenPromise = (async () => {
     try {
       const auth_resp = await authClient.post(`/auth/v1/me/@refresh`, {
-        key: settings.authentication.key,
+        key: process.env['AUTHENTICATION_KEY'] ?? 'root-session-key',
       });
       if (auth_resp.status !== 200) {
         throw new Error('Failed to get auth authentication token');
@@ -81,7 +82,9 @@ const fetchUserScope = async (userId, retry = true) => {
   } catch (error) {
     // 检查是否由于 token 过期导致的错误
     if (error.response && error.response.status === 401 && retry) {
-      console.warn(`Token expired. Fetching new token and retrying for userId: ${userId}`);
+      console.warn(
+        `Token expired. Fetching new token and retrying for userId: ${userId}`,
+      );
       token = null; // 重置 token
 
       try {

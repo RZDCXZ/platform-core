@@ -23,10 +23,10 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "NODE_ENV=test jest --passWithNoTests --config ./test/jest-e2e.json",
-    "migrate:up": "node bin/db-migrate -o up",
-    "migrate:down": "node bin/db-migrate -o down",
-    "migrate:status": "node bin/db-migrate -o status",
-    "migrate:create": "node bin/db-migrate -o create"
+    "migrate:up": "migrate-mongo up ",
+    "migrate:down": "migrate-mongo down",
+    "migrate:status": "migrate-mongo status",
+    "migrate:create": "migrate-mongo create"
   },
   "dependencies": {
     "@alicloud/sms-sdk": "^1.1.6",
@@ -43,6 +43,7 @@
     "@nestjs/platform-express": "^9.0.0",
     "@nestjs/swagger": "^7.1.17",
     "@volcengine/openapi": "^1.19.0",
+    "@repo/migrate": "workspace:*",
     "axios": "^1.7.2",
     "body-parser": "^1.20.2",
     "bull": "^4.12.0",

@@ -1,11 +1,14 @@
-const { aesDecrypt } = require('../../dist/lib/crypt');
+const { aesDecrypt } = require('../dist/src/lib/crypt');
 module.exports = {
-  async up(db, client) {
+  async up(db) {
     const users = db.collection('users');
-    await users.updateMany({ phone: { $exists: true } }, { $unset: { phone: '' } });
+    await users.updateMany(
+      { phone: { $exists: true } },
+      { $unset: { phone: '' } },
+    );
   },
 
-  async down(db, client) {
+  async down(db) {
     const users = db.collection('users');
     const docs = await users
       .find({ phoneEncrypted: { $exists: true, $ne: null, $nin: [''] } })

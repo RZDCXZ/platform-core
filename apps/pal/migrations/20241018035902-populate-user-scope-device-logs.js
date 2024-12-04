@@ -1,9 +1,9 @@
-const { BATCH_SIZE } = require('../constants');
-const { fetchDeviceSeries } = require('../lib/fetch-device-series');
-const { fetchUserScope } = require('../lib/fetch-user-scope');
+const { BATCH_SIZE } = require('./lib/constants');
+const { fetchDeviceSeries } = require('./lib/fetch-device-series');
+const { fetchUserScope } = require('./lib/fetch-user-scope');
 
 module.exports = {
-  async up(db, client) {
+  async up(db) {
     // 使用游标遍历集合
     const cursor = db
       .collection('devicelogs')
@@ -35,7 +35,10 @@ module.exports = {
         }
       } catch (error) {
         // 记录错误日志并继续处理剩余文档
-        console.warn(`Skipping document with _id ${doc._id} due to error:`, error.message);
+        console.warn(
+          `Skipping document with _id ${doc._id} due to error:`,
+          error.message,
+        );
       }
     }
 
@@ -48,14 +51,20 @@ module.exports = {
       }
     }
   },
-  async down(db, client) {
+  async down(db) {
     // 将 userScope 字段移除
     try {
       await db
         .collection('devicelogs')
-        .updateMany({ userScope: { $exists: true } }, { $unset: { userScope: '' } });
+        .updateMany(
+          { userScope: { $exists: true } },
+          { $unset: { userScope: '' } },
+        );
     } catch (error) {
-      console.error('Failed to remove userScope of Device Logs:', error.message);
+      console.error(
+        'Failed to remove userScope of Device Logs:',
+        error.message,
+      );
     }
   },
 };

@@ -1,11 +1,11 @@
-const { BATCH_SIZE } = require('../constants');
-const { fetchUserScope } = require('../lib/fetch-user-scope');
+const { BATCH_SIZE } = require('./lib/constants');
+const { fetchUserScope } = require('./lib/fetch-user-scope');
 
 module.exports = {
-  async up(db, client) {
+  async up(db) {
     // 使用游标遍历集合
     const cursor = db
-      .collection('virtualdevices')
+      .collection('achievementprogresses')
       .find({})
       .project({ uid: 1 })
       .batchSize(BATCH_SIZE);
@@ -25,35 +25,49 @@ module.exports = {
         // 如果达到批量大小，执行批量更新
         if (batch.length === BATCH_SIZE) {
           try {
-            await db.collection('virtualdevices').bulkWrite(batch);
+            await db.collection('achievementprogresses').bulkWrite(batch);
             batch = []; // 只有在成功时才重置 batch
           } catch (error) {
-            console.error('Virtual Devices bulk update failed:', error.message);
+            console.error(
+              'Achievement Progresses bulk update failed:',
+              error.message,
+            );
           }
         }
       } catch (error) {
-        // 记录错误日志并继续处理剩余文档
-        console.warn(`Skipping document with _id ${doc._id} due to error:`, error.message);
+        console.warn(
+          `Skipping document with _id ${doc._id} due to error:`,
+          error.message,
+        );
       }
     }
 
     // 如果还有剩余的更新操作，执行最后的批量更新
     if (batch.length > 0) {
       try {
-        await db.collection('virtualdevices').bulkWrite(batch);
+        await db.collection('achievementprogresses').bulkWrite(batch);
       } catch (error) {
-        console.error('Virtual Devices bulk update failed:', error.message);
+        console.error(
+          'Achievement Progresses bulk update failed:',
+          error.message,
+        );
       }
     }
   },
-  async down(db, client) {
+  async down(db) {
     // 将 userScope 字段移除
     try {
       await db
-        .collection('virtualdevices')
-        .updateMany({ userScope: { $exists: true } }, { $unset: { userScope: '' } });
+        .collection('achievementprogresses')
+        .updateMany(
+          { userScope: { $exists: true } },
+          { $unset: { userScope: '' } },
+        );
     } catch (error) {
-      console.error('Failed to remove userScope of Virtual Devices:', error.message);
+      console.error(
+        'Failed to remove userScope of Achievement Progresses:',
+        error.message,
+      );
     }
   },
 };

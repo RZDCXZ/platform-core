@@ -1,8 +1,8 @@
-const { BATCH_SIZE } = require('../lib/constants');
-const { fetchUserScope } = require('../lib/fetch-user-scope');
+const { BATCH_SIZE } = require('./lib/constants');
+const { fetchUserScope } = require('./lib/fetch-user-scope');
 
 module.exports = {
-  async up(db, client) {
+  async up(db) {
     const gear_collection = db.collection('gears');
     const userScopeCache = {};
 
@@ -49,19 +49,27 @@ module.exports = {
           });
         } else {
           skippedGears++;
-          console.warn(`No scope found for userId: ${userId}, skipping gear ${gear._id}`);
+          console.warn(
+            `No scope found for userId: ${userId}, skipping gear ${gear._id}`,
+          );
         }
       } else {
         skippedGears++;
-        console.warn(`Skipping gear ${gear._id} as it is not bound to any user`);
+        console.warn(
+          `Skipping gear ${gear._id} as it is not bound to any user`,
+        );
       }
 
       processedGears++;
 
       if (batch.length === BATCH_SIZE) {
         try {
-          const bulkWriteResult = await gear_collection.bulkWrite(batch, { ordered: false });
-          console.log(`Successfully updated ${bulkWriteResult.modifiedCount} gears in this batch`);
+          const bulkWriteResult = await gear_collection.bulkWrite(batch, {
+            ordered: false,
+          });
+          console.log(
+            `Successfully updated ${bulkWriteResult.modifiedCount} gears in this batch`,
+          );
         } catch (error) {
           console.error('Failed to perform bulk write:', error.message);
         }
@@ -71,20 +79,28 @@ module.exports = {
 
     if (batch.length > 0) {
       try {
-        const bulkWriteResult = await gear_collection.bulkWrite(batch, { ordered: false });
-        console.log(`Successfully updated ${bulkWriteResult.modifiedCount} gears in the final batch`);
+        const bulkWriteResult = await gear_collection.bulkWrite(batch, {
+          ordered: false,
+        });
+        console.log(
+          `Successfully updated ${bulkWriteResult.modifiedCount} gears in the final batch`,
+        );
       } catch (error) {
         console.error('Failed to perform bulk write:', error.message);
       }
     }
 
-    console.log(`Processing completed. Total processed gears: ${processedGears}, skipped gears: ${skippedGears}`);
+    console.log(
+      `Processing completed. Total processed gears: ${processedGears}, skipped gears: ${skippedGears}`,
+    );
   },
 
-  async down(db, client) {
-    await db.collection('gears').updateMany(
-      { userScope: { $exists: true } },
-      { $unset: { userScope: '' } }
-    );
+  async down(db) {
+    await db
+      .collection('gears')
+      .updateMany(
+        { userScope: { $exists: true } },
+        { $unset: { userScope: '' } },
+      );
   },
 };

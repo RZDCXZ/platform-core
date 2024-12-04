@@ -1,8 +1,8 @@
-const { BATCH_SIZE } = require('../constants');
-const { fetchUserScope } = require('../lib/fetch-user-scope');
+const { BATCH_SIZE } = require('./lib/constants');
+const { fetchUserScope } = require('./lib/fetch-user-scope');
 
 module.exports = {
-  async up(db, client) {
+  async up(db) {
     // 使用游标遍历集合
     const cursor = db
       .collection('discountordertickets')
@@ -28,11 +28,17 @@ module.exports = {
             await db.collection('discountordertickets').bulkWrite(batch);
             batch = []; // 只有在成功时才重置 batch
           } catch (error) {
-            console.error('Discount Order Tickets bulk update failed:', error.message);
+            console.error(
+              'Discount Order Tickets bulk update failed:',
+              error.message,
+            );
           }
         }
       } catch (error) {
-        console.warn(`Skipping document with _id ${doc._id} due to error:`, error.message);
+        console.warn(
+          `Skipping document with _id ${doc._id} due to error:`,
+          error.message,
+        );
       }
     }
 
@@ -41,18 +47,27 @@ module.exports = {
       try {
         await db.collection('discountordertickets').bulkWrite(batch);
       } catch (error) {
-        console.error('Discount Order Tickets bulk update failed:', error.message);
+        console.error(
+          'Discount Order Tickets bulk update failed:',
+          error.message,
+        );
       }
     }
   },
-  async down(db, client) {
+  async down(db) {
     // 将 userScope 字段移除
     try {
       await db
         .collection('discountordertickets')
-        .updateMany({ customerScope: { $exists: true } }, { $unset: { customerScope: '' } });
+        .updateMany(
+          { customerScope: { $exists: true } },
+          { $unset: { customerScope: '' } },
+        );
     } catch (error) {
-      console.error('Failed to remove customerScope of Discount Order Tickets:', error.message);
+      console.error(
+        'Failed to remove customerScope of Discount Order Tickets:',
+        error.message,
+      );
     }
   },
 };

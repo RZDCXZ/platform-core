@@ -1,8 +1,9 @@
 const axios = require('axios');
-const { settings } = require('../../dist/config');
-const { SerialNumber } = require('../../dist/device-log/utilities/sn');
 
-const auth_endpoint = settings.auth.endpoint;
+const { SerialNumber } = require('../../dist/src/device-log/utilities/sn');
+
+const auth_endpoint =
+  process.env['AUTH_ENDPOINT'] ?? 'https://v13.uat.haivivi.com';
 const authClient = axios.create({
   baseURL: auth_endpoint,
   headers: {
@@ -10,13 +11,14 @@ const authClient = axios.create({
   },
 });
 
-const aiot_endpoint = settings.aiot.endpoint;
+const aiot_endpoint =
+  process.env['AIOT_ENDPOINT'] ?? 'https://v13.uat.haivivi.com';
 const aiotClient = axios.create({
   baseURL: aiot_endpoint,
   headers: {
     'Content-Type': 'application/json',
-  }
-})
+  },
+});
 
 let token;
 
@@ -24,7 +26,7 @@ let token;
 const fetchToken = async () => {
   if (!token) {
     const auth_resp = await authClient.post(`/auth/v1/me/@refresh`, {
-      key: settings.authentication.key,
+      key: process.env['AUTHENTICATION_KEY'] ?? 'root-session-key',
     });
     if (auth_resp.status !== 200) {
       throw new Error('Failed to get auth authentication token');
@@ -44,18 +46,24 @@ const fetchDeviceSeries = async (gearIds) => {
   let gears = [];
   try {
     const queryStr = gearIds.map((gearId) => `id=${gearId}`).join('&');
-    const response = await aiotClient.get(`/aiot/v1/projects/${settings.aiot.project.key}/gears?${queryStr}`, {
-      headers: {
-        Authorization: `Bearer ${token}`, // 添加 Bearer Token
+    const response = await aiotClient.get(
+      `/aiot/v1/projects/${process.env['AIOT_PROJECT_KEY'] ?? 'bubblepal'}/gears?${queryStr}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`, // 添加 Bearer Token
+        },
       },
-    });
+    );
     gears = response.data;
     const deviceSeries = gears.map((gear) => {
       return SerialNumber.decodeSn(gear.sn).model;
     });
     return [...new Set(deviceSeries)];
   } catch (error) {
-    console.error(`Failed to fetch device series, gearIds: ${gearIds}, sn: ${gears.map(v => v.sn)}`, error.message);
+    console.error(
+      `Failed to fetch device series, gearIds: ${gearIds}, sn: ${gears.map((v) => v.sn)}`,
+      error.message,
+    );
     throw error;
   }
 };
