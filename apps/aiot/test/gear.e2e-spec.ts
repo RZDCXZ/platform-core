@@ -8,18 +8,22 @@ import {
   CreateUserDto,
   login,
   deleteUser,
+  client,
 } from '@haivivi-platform/auth-sdk-ts/src';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { JwtService } from '@nestjs/jwt';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection, Types } from 'mongoose';
 import request from 'supertest';
 
+import { JwtPayload } from 'src/auth';
 import { GearService } from 'src/gear';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { CreateProjectDto, ProjectService } from 'src/project';
 
 import { AppModule } from '../src/app.module';
+import { settings } from '../src/config/settings';
 
 const ns = 'pal';
 
@@ -28,6 +32,11 @@ const mockProject = (key = 'key'): CreateProjectDto => ({
   key,
 });
 
+const defaultJwtpayload: JwtPayload = {
+  roles: [],
+  ns: '',
+};
+
 describe('Gear crud (e2e)', () => {
   let app: INestApplication;
   let gearService: GearService;
@@ -35,16 +44,14 @@ describe('Gear crud (e2e)', () => {
   let token: string;
   let user: User;
   let namespace: Namespace;
-  let mongod: MongoMemoryServer;
+  let jwtService: JwtService;
+  let superUser: string;
 
-  // const mongoUrl = 'mongodb://localhost/gear-e2e';
+  const mongoUrl = `${settings.mongo.testBaseUrl}/aiot-gear-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -56,6 +63,24 @@ describe('Gear crud (e2e)', () => {
 
     gearService = moduleFixture.get<GearService>(GearService);
     projectService = moduleFixture.get<ProjectService>(ProjectService);
+    jwtService = moduleFixture.get<JwtService>(JwtService);
+
+    superUser = new Types.ObjectId().toString();
+    token = jwtService.sign(
+      {
+        ...defaultJwtpayload,
+        super: true,
+      },
+      {
+        expiresIn: '10s',
+        subject: superUser,
+      },
+    );
+
+    client.setConfig({
+      baseUrl: settings.auth.endpoint,
+      headers: { Authorization: `Bearer ${token}` },
+    });
 
     try {
       namespace = (
@@ -100,8 +125,9 @@ describe('Gear crud (e2e)', () => {
     } catch (error) {
       console.error(error);
     }
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   it(`Create gear sign token(Guard)`, async () => {

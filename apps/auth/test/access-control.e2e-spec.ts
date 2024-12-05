@@ -1,29 +1,26 @@
 import { INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
+import { settings } from 'src/config/settings';
 import { UserDocument, UserService } from 'src/user';
 
 describe('Access control (e2e)', () => {
   let app: INestApplication;
   let userService: UserService;
   let jwtService: JwtService;
-  let mongod: MongoMemoryServer;
   let user: UserDocument;
 
-  // const mongoUrl = `${settings.mongo.test}/auth-access-control-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/auth-access-control-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     })
       .overrideProvider(AccessControlService)
       .useFactory({
@@ -58,8 +55,8 @@ describe('Access control (e2e)', () => {
   });
 
   afterEach(async () => {
+    await (app.get(getConnectionToken()) as Connection).db.dropDatabase();
     await app.close();
-    await mongod.stop();
   });
 
   it(`access control for public api`, async () => {

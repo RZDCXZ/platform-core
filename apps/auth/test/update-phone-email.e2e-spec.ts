@@ -1,12 +1,13 @@
 import { faker } from '@faker-js/faker';
 import { INestApplication } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { CaptchaPurpose, CaptchaService } from 'src/captcha';
 import { Role } from 'src/common';
+import { settings } from 'src/config/settings';
 import { NamespaceService } from 'src/namespace';
 import { SessionWithToken } from 'src/session';
 import { UserService } from 'src/user';
@@ -25,16 +26,12 @@ describe('update phone and email (e2e)', () => {
   let captchaService: CaptchaService;
   let user: UserDocument;
   let namespaceService: NamespaceService;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = `${settings.mongo.test}/update-phone-email`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/update-phone-email`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -55,8 +52,8 @@ describe('update phone and email (e2e)', () => {
   });
 
   afterEach(async () => {
+    await (app.get(getConnectionToken()) as Connection).db.dropDatabase();
     await app.close();
-    await mongod.stop();
   });
 
   it(`update phone and email`, async () => {

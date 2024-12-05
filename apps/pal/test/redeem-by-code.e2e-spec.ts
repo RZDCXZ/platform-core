@@ -2,10 +2,10 @@ import { faker } from '@faker-js/faker';
 import { createProjectGear } from '@haivivi-platform/aiot-sdk-ts';
 import { BullModule } from '@nestjs/bull';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
@@ -34,12 +34,13 @@ describe('redeem by code (e2e)', () => {
   let planService: PlanService;
   let deviceGiftCard: DeviceGiftCard;
   let deviceGiftCardService: DeviceGiftCardService;
-  let mongod: MongoMemoryServer;
   let campaignService: CampaignService;
   let characterService: CharacterService;
   let ttsModelService: TtsModelService;
   let voiceService: VoiceService;
   let tunedLLMService: TunedLLMService;
+
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-redeem-by-code-e2e`;
 
   const mockDeviceGiftCard = async (
     code: string,
@@ -122,12 +123,9 @@ describe('redeem by code (e2e)', () => {
   };
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [
-        MongooseModule.forRoot(uri),
+        MongooseModule.forRoot(mongoUrl),
         AppModule,
         BullModule.forRoot({ redis: settings.redis }),
         BullModule.registerQueue({ name: 'payment-follow-up-actions' }),
@@ -161,8 +159,9 @@ describe('redeem by code (e2e)', () => {
   });
 
   afterEach(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   it('Device gift card not found', async () => {

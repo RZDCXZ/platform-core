@@ -1,13 +1,14 @@
 import { faker } from '@faker-js/faker';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { JwtPayload } from 'src/auth';
 import { Role } from 'src/common';
+import { settings } from 'src/config/settings';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { NamespaceService } from 'src/namespace';
 import { UserService } from 'src/user';
@@ -20,16 +21,12 @@ describe('User crud (e2e)', () => {
   let namespaceService: NamespaceService;
   let userService: UserService;
   let jwtService: JwtService;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = `${settings.mongo.test}/user-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/user-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -52,8 +49,8 @@ describe('User crud (e2e)', () => {
   });
 
   afterEach(async () => {
+    await (app.get(getConnectionToken()) as Connection).db.dropDatabase();
     await app.close();
-    await mongod.stop();
   });
 
   it(`Create user`, async () => {

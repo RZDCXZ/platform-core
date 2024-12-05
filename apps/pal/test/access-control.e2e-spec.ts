@@ -1,13 +1,13 @@
 import { INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import { Types } from 'mongoose';
+import { Connection, Types } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
+import { settings } from 'src/config';
 import { InvitationService } from 'src/invitation';
 
 import { mockUser } from './factory';
@@ -15,17 +15,13 @@ import { mockUser } from './factory';
 describe('Access control (e2e)', () => {
   let app: INestApplication;
   let jwtService: JwtService;
-  let mongod: MongoMemoryServer;
   let invitationService: InvitationService;
 
-  // const mongoUrl = `${settings.mongo.test}/pal-access-control-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-access-control-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     })
       .overrideProvider(AccessControlService)
       .useFactory({
@@ -51,8 +47,11 @@ describe('Access control (e2e)', () => {
   });
 
   afterEach(async () => {
+    // drop the database
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+    // close app
     await app.close();
-    await mongod.stop();
   });
 
   it(`access control for public api`, async () => {

@@ -1,11 +1,10 @@
 import { faker } from '@faker-js/faker';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import { Types } from 'mongoose';
+import { Types, Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AgentService } from 'src/agent';
@@ -16,7 +15,7 @@ import { CreateProjectDto, ProjectService } from 'src/project';
 import { RedisModule } from 'src/redis';
 
 import { AppModule } from '../src/app.module';
-
+import { settings } from '../src/config/settings';
 const mockProject = (key = 'key'): CreateProjectDto => ({
   name: faker.lorem.words(),
   key,
@@ -40,16 +39,12 @@ describe('Project crud (e2e)', () => {
   let jwtService: JwtService;
   let token: string;
   let owner: string;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = 'mongodb://localhost/project-e2e';
+  const mongoUrl = `${settings.mongo.testBaseUrl}/aiot-project-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule, RedisModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule, RedisModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -72,8 +67,9 @@ describe('Project crud (e2e)', () => {
   });
 
   afterEach(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   it(`Create project`, async () => {

@@ -1,12 +1,13 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { Gender } from 'src/common/person';
+import { settings } from 'src/config';
 import {
   DeviceLogService,
   DeviceLogSource,
@@ -31,16 +32,12 @@ describe('create-report (e2e)', () => {
   let token: string;
   let ttsModel: TtsModel;
   let voice: Voice;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = `${settings.mongo.test}/report-create-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-report-create-e2e`;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -76,8 +73,9 @@ describe('create-report (e2e)', () => {
   });
 
   afterAll(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   // 创建报告

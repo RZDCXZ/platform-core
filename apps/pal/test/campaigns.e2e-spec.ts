@@ -1,11 +1,12 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
+import { settings } from 'src/config';
 import { Plan, PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
 
 import { mockUser } from './factory/user';
@@ -14,15 +15,13 @@ describe('device gift card campaigns (e2e)', () => {
   let app: INestApplication;
   let planService: PlanService;
   let token: string;
-  let mongod: MongoMemoryServer;
   let plan: Plan;
 
-  beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-campaigns-e2e`;
 
+  beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -49,8 +48,11 @@ describe('device gift card campaigns (e2e)', () => {
   });
 
   afterAll(async () => {
+    // drop the database
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+    // close app
     await app.close();
-    await mongod.stop();
   });
 
   it('should create a device gift card campaign', async () => {

@@ -1,11 +1,12 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
+import { settings } from 'src/config';
 import { delay } from 'src/lib/lang/time';
 import { MembershipService } from 'src/membership';
 import { OrderService } from 'src/order';
@@ -25,16 +26,12 @@ describe('create or renew membership (e2e)', () => {
   let membershipService: MembershipService;
   let user: PalUser;
   let token: string;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = `${settings.mongo.test}/create-renew-membership-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-create-renew-membership-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -54,8 +51,9 @@ describe('create or renew membership (e2e)', () => {
   });
 
   afterEach(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   // 开通会员
@@ -78,7 +76,7 @@ describe('create or renew membership (e2e)', () => {
     });
 
     // 续费会员是通过事件触发的，事件是异步函数，因此这里需要 await 一下，等待会员延期成功
-    await delay(500);
+    await delay(2000);
     const membership = await membershipService.getByUId(user.id);
     expect(
       dayjs(membership.expireAt).diff(dayjs().startOf('days'), 'months'),
@@ -125,7 +123,7 @@ describe('create or renew membership (e2e)', () => {
       externalId: randomString(),
     });
     // 续费会员是通过事件触发的，事件是异步函数，因此这里需要 await 一下，等待会员延期成功
-    await delay(500);
+    await delay(2000);
     const membership = await membershipService.getByUId(user.id);
     expect(
       dayjs(membership.expireAt).diff(
@@ -160,7 +158,7 @@ describe('create or renew membership (e2e)', () => {
     });
 
     // 续费会员是通过事件触发的，事件是异步函数，因此这里需要 await 一下，等待会员延期成功
-    await delay(500);
+    await delay(2000);
     const membership1 = await membershipService.getByUId(user.id);
     expect(
       dayjs(membership1.expireAt).diff(dayjs(membership.expireAt), 'years'),

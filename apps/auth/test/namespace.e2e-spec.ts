@@ -1,14 +1,19 @@
 import { faker } from '@faker-js/faker';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { getModelToken, MongooseModule } from '@nestjs/mongoose';
+import {
+  getModelToken,
+  MongooseModule,
+  getConnectionToken,
+} from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import { Model, Types } from 'mongoose';
 import request from 'supertest';
 
 import { JwtPayload } from 'src/auth';
 import { Role } from 'src/common';
+import { settings } from 'src/config/settings';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { Namespace, NamespaceDocument, NamespaceService } from 'src/namespace';
 import { UserService } from 'src/user';
@@ -21,16 +26,12 @@ describe('Namespace crud (e2e)', () => {
   let jwtService: JwtService;
   let namespaceService: NamespaceService;
   let token: string;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = `${settings.mongo.test}/namesapce-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/namespace-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -59,8 +60,8 @@ describe('Namespace crud (e2e)', () => {
   });
 
   afterEach(async () => {
+    await (app.get(getConnectionToken()) as Connection).db.dropDatabase();
     await app.close();
-    await mongod.stop();
   });
 
   it(`Create namespace`, async () => {
@@ -153,7 +154,11 @@ describe('Namespace crud (e2e)', () => {
   });
 
   it(`List namespaces`, async () => {
-    await namespaceService.create({ name: faker.company.name(), key: 'aaa' });
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: 'aaa',
+    });
+
     await namespaceService.create({
       name: faker.company.name(),
       key: 'bbb',

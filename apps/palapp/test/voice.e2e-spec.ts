@@ -8,13 +8,14 @@ import {
   TtsModel,
 } from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { AuthClientService } from 'src/auth-client/auth-client.service';
+import { settings } from 'src/config';
 import { PalAppUser } from 'src/user/entities/user.entity';
 import { PalAppVoice } from 'src/voice';
 
@@ -26,16 +27,12 @@ describe('Voice (e2e)', () => {
   let ttsModel: TtsModel;
   let voice: PalAppVoice;
   let token: string;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = 'mongodb://localhost/voice-e2e';
+  const mongoUrl = `${settings.mongo.testBaseUrl}/palapp-voice-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -84,8 +81,11 @@ describe('Voice (e2e)', () => {
       console.error(error);
     }
 
+    // drop the database
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+    // close app
     await app.close();
-    await mongod.stop();
   });
 
   it(`List voices`, async () => {

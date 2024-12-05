@@ -2,13 +2,14 @@ import { faker } from '@faker-js/faker';
 import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
 import { deleteFeedback, Feedback } from '@haivivi-platform/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { AuthClientService } from 'src/auth-client/auth-client.service';
+import { settings } from 'src/config';
 import { FeedbackTypeEnum, PalAppFeedback } from 'src/feedback';
 import { PalAppUser } from 'src/user/entities/user.entity';
 
@@ -20,16 +21,14 @@ describe('Feedbacks (e2e)', () => {
   let otheruser: PalAppUser;
   let token: string;
   let otherToken: string;
-  let mongod: MongoMemoryServer;
   let feedback: Feedback;
   let otherFeedback: Feedback;
 
-  beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
+  const mongoUrl = `${settings.mongo.testBaseUrl}/palapp-feedbacks-e2e`;
 
+  beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -63,6 +62,12 @@ describe('Feedbacks (e2e)', () => {
     } catch (error) {
       console.log(error);
     }
+
+    // drop the database
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+    // close app
+    await app.close();
   });
 
   it('should create and list a wish feedback', async () => {

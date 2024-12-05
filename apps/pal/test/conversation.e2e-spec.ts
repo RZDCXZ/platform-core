@@ -1,13 +1,13 @@
 import { faker } from '@faker-js/faker';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import { Types } from 'mongoose';
+import { Connection, Types } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { Gender } from 'src/common/person';
+import { settings } from 'src/config';
 import { ConversationType } from 'src/conversation/dto/create-conversation.dto';
 import { AiotMessageEmotion } from 'src/device-log/entities/payload-aiot-input-message.entity';
 import { PalUser } from 'src/user/entities/user.entity';
@@ -21,16 +21,12 @@ describe('conversation (e2e)', () => {
   let user: PalUser;
   let token: string;
   let virtualDevice: VirtualDevice;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = `${settings.mongo.test}/conversation-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-conversation-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -56,8 +52,9 @@ describe('conversation (e2e)', () => {
   });
 
   afterEach(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   // 创建对话日志

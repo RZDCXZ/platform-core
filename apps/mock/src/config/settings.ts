@@ -1,7 +1,7 @@
 import { env } from './env';
 
 export const settings = env({
-  port: 9527,
+  port: 9523,
   prefix: '/mock/v1',
   pal: {
     endpoint: 'http://localhost:9527',

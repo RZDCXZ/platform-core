@@ -1,12 +1,13 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { JwtPayload } from 'src/auth';
 import { errCodes, Role } from 'src/common';
+import { settings } from 'src/config/settings';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { IdentityType, User, UserService } from 'src/user';
 
@@ -18,16 +19,11 @@ describe('Verify Identity (e2e)', () => {
   let jwtService: JwtService;
   let token: string;
   let user: User;
-  let mongod: MongoMemoryServer;
-
-  // const mongoUrl = `${settings.mongo.test}/verify-identity`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/verify-identity`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -49,8 +45,8 @@ describe('Verify Identity (e2e)', () => {
   });
 
   afterEach(async () => {
+    await (app.get(getConnectionToken()) as Connection).db.dropDatabase();
     await app.close();
-    await mongod.stop();
   });
 
   it(`Verify identity success`, async () => {

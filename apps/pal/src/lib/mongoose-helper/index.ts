@@ -63,6 +63,9 @@ export function buildMongooseQuery(query) {
   const filter = Object.keys(raw).reduce((acc, key) => {
     let val = raw[key];
 
+    // 如果值为 undefined，跳过该属性
+    if (val === undefined) return acc;
+
     // 处理一下布尔值
     if (val === 'false') val = false;
     if (val === 'true') val = true;

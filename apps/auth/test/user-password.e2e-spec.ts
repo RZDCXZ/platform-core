@@ -1,8 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { CaptchaPurpose, CaptchaService } from 'src/captcha';
@@ -21,18 +21,14 @@ describe('user password workflow (e2e)', () => {
   let app: INestApplication;
   let namespaceService: NamespaceService;
   let captchaService: CaptchaService;
-  let mongod: MongoMemoryServer;
 
   settings.captcha.fake = true; // 不进行短信及邮件的实际发送
 
-  // const mongoUrl = `${settings.mongo.test}/password-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/password-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -53,8 +49,8 @@ describe('user password workflow (e2e)', () => {
   });
 
   afterEach(async () => {
+    await (app.get(getConnectionToken()) as Connection).db.dropDatabase();
     await app.close();
-    await mongod.stop();
   });
 
   // 用手机号注册，并设置密码，然后用密码登录

@@ -1,7 +1,7 @@
 import { env } from './env';
 
 export const settings = env({
-  port: 9527,
+  port: 9525,
   prefix: '/palapp/v1',
   mqtt: {
     url: 'mqtt://localhost:1883',
@@ -45,19 +45,19 @@ export const settings = env({
     },
   },
   auth: {
-    endpoint: 'https://api.uat.haivivi.com',
+    endpoint: 'https://v13.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.uat.haivivi.com',
+    endpoint: 'https://v13.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.uat.haivivi.com',
+    endpoint: 'https://v13.uat.haivivi.com',
     project: {
       key: 'bubblepal',
     },
   },
   pms: {
-    endpoint: 'https://api.uat.haivivi.com',
+    endpoint: 'https://v13.uat.haivivi.com',
   },
   www: {
     endpoint: 'https://www.uat.haivivi.com',

@@ -2,10 +2,10 @@ import { faker } from '@faker-js/faker';
 import { createProjectGear } from '@haivivi-platform/aiot-sdk-ts';
 import { OnlyToken, restrictToken } from '@haivivi-platform/auth-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
@@ -35,14 +35,12 @@ describe('device-first-bind (e2e)', () => {
   let planService: PlanService;
   let orderService: OrderService;
   let paymentService: PaymentService;
-  let mongod: MongoMemoryServer;
+
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-device-first-bind-e2e`;
 
   beforeAll(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -64,8 +62,9 @@ describe('device-first-bind (e2e)', () => {
   });
 
   afterAll(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   it('bind device', async () => {

@@ -1,15 +1,16 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
 import { omit } from 'lodash';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-imports
 import { Character, CharacterService, CharacterType } from 'src/character';
 import { Gender } from 'src/common/person';
+import { settings } from 'src/config';
 import { TtsModel, TtsModelService } from 'src/tts-model';
 import { TunedLLM, TunedLLMService } from 'src/tuned-llm';
 import { PalUser } from 'src/user/entities/user.entity';
@@ -31,16 +32,12 @@ describe('character-switch (e2e)', () => {
   let voice: Voice;
   let tunedLLM: TunedLLM;
   let character: Character;
-  let mongod: MongoMemoryServer;
 
-  // const mongoUrl = `${settings.mongo.test}/character-switch-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-character-switch-e2e`;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
-
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -101,8 +98,9 @@ describe('character-switch (e2e)', () => {
   });
 
   afterEach(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     await app.close();
-    await mongod.stop();
   });
 
   // 切换角色

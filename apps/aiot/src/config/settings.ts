@@ -1,7 +1,7 @@
 import { env } from './env';
 
 export const settings = env({
-  port: 9527,
+  port: 9521,
   prefix: '/aiot/v1',
   mqtt: {
     url: 'mqtt://localhost:1883',

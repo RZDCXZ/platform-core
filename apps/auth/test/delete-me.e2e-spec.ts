@@ -1,26 +1,25 @@
 import { INestApplication } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { startsWith } from 'lodash';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
+import { settings } from 'src/config/settings';
 import { SessionService } from 'src/session';
 import { UserService } from 'src/user';
 
 describe('Delete me (e2e)', () => {
   let app: INestApplication;
   let userService: UserService;
-  let mongod: MongoMemoryServer;
   let sessionService: SessionService;
 
   beforeEach(async () => {
-    mongod = await MongoMemoryServer.create();
-    const uri = mongod.getUri();
+    const mongoUrl = `${settings.mongo.testBaseUrl}/delete-me-e2e`;
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(uri), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -31,8 +30,8 @@ describe('Delete me (e2e)', () => {
   });
 
   afterEach(async () => {
+    await (app.get(getConnectionToken()) as Connection).db.dropDatabase();
     await app.close();
-    await mongod.stop();
   });
 
   it(`clear user`, async () => {
