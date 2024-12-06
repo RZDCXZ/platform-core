@@ -1,7 +1,7 @@
 import { env } from './env';
 
 export const settings = env({
-  port: 9524,
+  port: 9527,
   prefix: '/pal/v1',
   mqtt: {
     url: 'mqtt://localhost:1883',
@@ -27,7 +27,7 @@ export const settings = env({
     },
   },
   mongo: {
-    url: 'mongodb://localhost:27017/haivivi-pal-dev',
+    url: 'mongodb://localhost:27017/haivivi-local',
     testBaseUrl: 'mongodb://localhost:27017',
   },
   memcached: {
@@ -62,13 +62,13 @@ export const settings = env({
     triggerBufferTime: 3 * 24, // 订阅触发缓冲时间 单位：小时
   },
   auth: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
   },
   pms: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
     project: {
       key: 'bubblepal',
     },

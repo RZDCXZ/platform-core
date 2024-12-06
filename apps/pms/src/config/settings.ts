@@ -1,7 +1,7 @@
 import { env } from './env';
 
 export const settings = env({
-  port: 9526,
+  port: 9527,
   prefix: '/pms/v1',
   mqtt: {
     url: 'mqtt://localhost:1883',
@@ -15,7 +15,7 @@ export const settings = env({
     resubscribe: true,
   },
   mongo: {
-    url: 'mongodb://localhost:27017/haivivi-pms-dev',
+    url: 'mongodb://localhost:27017/haivivi-local',
     testBaseUrl: 'mongodb://localhost:27017',
   },
   memcached: {
@@ -32,13 +32,13 @@ export const settings = env({
     bu: 'bubblepal',
   },
   auth: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
     project: {
       key: 'bubblepal',
     },

@@ -1,7 +1,7 @@
 import { env } from './env';
 
 export const settings = env({
-  port: 9522,
+  port: 9527,
   prefix: '/auth/v1',
   mqtt: {
     url: 'mqtt://localhost:1883',
@@ -15,7 +15,7 @@ export const settings = env({
     resubscribe: true,
   },
   mongo: {
-    url: 'mongodb://localhost:27017/haivivi-auth-dev',
+    url: 'mongodb://localhost:27017/haivivi-local',
     testBaseUrl: 'mongodb://localhost:27017',
   },
   memcached: {

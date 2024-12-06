@@ -1,9 +1,10 @@
-const migrateConfig = require('@repo/migrate/migrate-mongo-config');
-
 module.exports = {
-  ...migrateConfig,
+  migrationsDir: 'migrations',
+  changelogCollectionName: 'changelog',
+  migrationFileExtension: '.js',
+  moduleSystem: 'commonjs',
   mongodb: {
     url:
-      process.env['MONGO_URL'] ?? 'mongodb://localhost:27017/haivivi-aiot-dev',
+      process.env['MONGO_URL'] ?? 'mongodb://localhost:27017/haivivi-auth-dev',
   },
 };

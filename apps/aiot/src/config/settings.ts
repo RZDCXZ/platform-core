@@ -1,7 +1,7 @@
 import { env } from './env';
 
 export const settings = env({
-  port: 9521,
+  port: 9527,
   prefix: '/aiot/v1',
   mqtt: {
     url: 'mqtt://localhost:1883',
@@ -15,7 +15,7 @@ export const settings = env({
     resubscribe: true,
   },
   mongo: {
-    url: 'mongodb://localhost:27017/haivivi-aiot-dev',
+    url: 'mongodb://localhost:27017/haivivi-local',
     testBaseUrl: 'mongodb://localhost:27017',
   },
   memcached: {
@@ -42,7 +42,7 @@ export const settings = env({
     },
   },
   auth: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
   },
   authentication: {
     key: 'root-session-key',
