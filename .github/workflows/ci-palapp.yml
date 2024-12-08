@@ -36,23 +36,152 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
-    runs-on: contabo-hosted
-    steps:
-      - name: Wait On Test Workflow
-        uses: lucasssvaz/wait-on-workflow@v1
-        id: wait-on-test-workflow
-        with:
-          workflow: test.yml
-          max-wait: 3
-          interval: 5
-          timeout: 30
-          sha: ${{ github.event.pull_request.head.sha || github.sha }}
+    runs-on: mock-env
+    services:
+      mongodb:
+        image: mongo
+        ports:
+          - 27017:27017
+      memcached:
+        image: memcached:1.6
+        ports:
+          - 11211:11211
+      emqx:
+        image: emqx/emqx:4.3.0
+        ports:
+          - 1883:1883
+          - 8083:8083
+          - 18083:18083
+      redis:
+        image: redis/redis-stack-server
+        ports:
+          - 6379:6379
+      auth:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-auth:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9527:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-test
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: auth/v1
+      aiot:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-aiot:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9528:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-test
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: /aiot/v1
+          AUTH_ENDPOINT: 'http://auth:9527'
+      pal:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-pal:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9529:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-pal-dev
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: /pal/v1
+          AUTH_ENDPOINT: 'http://auth:9527'
+          AIOT_ENDPOINT: 'http://aiot:9527'
+          PMS_ENDPOINT: 'http://pms:9527'
+      pms:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-pms:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9530:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-test
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: /pms/v1
+          AUTH_ENDPOINT: 'http://auth:9527'
+          AIOT_ENDPOINT: 'http://aiot:9527'
+          PAL_ENDPOINT: 'http://pal:9527'
 
-      - name: Fail if test workflow failed
-        if: ${{ steps.wait-on-test-workflow.outputs.conclusion != 'success' }}
+    steps:
+      - name: Extract env from pr body
+        id: pr-env
+        uses: 36node/action-pr-env@v1.0.0
+        with:
+          text: '${{ github.event.pull_request.body }}'
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: '0'
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: pnpm/action-setup@v3
+        name: Install pnpm
+        with:
+          version: 9.6.0
+          run_install: false
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
         run: |
-          echo "test workflow did not succeed. Conclusion: ${{ steps.wait-on-test-workflow.outputs.conclusion }}"
-          exit 1
+          echo "PNPM_STORE_PATH=$($(pnpm store path) | base64)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache for github runner
+        uses: actions/cache@v4
+        with:
+          path: $(${{ steps.pnpm-cache.outputs.PNPM_STORE_PATH }} | base64 -d)
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Eslint
+        run: pnpm lint
+
+      - name: Build Package
+        run:  pnpm build --filter=@haivivi-platform/*-sdk-ts --filter=@repo/*
+
+      - name: Unit Test
+        run:  pnpm test --filter=@haivivi/palapp
+
+      - name: Check Service Status
+        run: |
+          curl -X GET http://localhost:9527/auth/v1/hello
+          curl -X GET http://localhost:9528/aiot/v1/hello
+          curl -X GET http://localhost:9529/pal/v1/hello
+          curl -X GET http://localhost:9530/pms/v1/hello
+
+      - name: Integration Test
+        run: cd apps/palapp && pnpm test:e2e
+        env:
+          NODE_ENV: test
+          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
+          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
+          PAL_ENDPOINT: ${{ env.PAL_ENDPOINT || 'http://localhost:9529' }}
+          PMS_ENDPOINT: ${{ env.PMS_ENDPOINT || 'http://localhost:9530' }}
           
   build:
     runs-on: contabo-hosted

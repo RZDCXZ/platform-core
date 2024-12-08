@@ -35,28 +35,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
-    runs-on: contabo-hosted
-    steps:
-      - name: Wait On Test Workflow
-        uses: lucasssvaz/wait-on-workflow@v1
-        id: wait-on-test-workflow
-        with:
-          workflow: test.yml
-          max-wait: 3
-          interval: 5
-          timeout: 30
-          sha: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Fail if test workflow failed
-        if: ${{ steps.wait-on-test-workflow.outputs.conclusion != 'success' }}
-        run: |
-          echo "test workflow did not succeed. Conclusion: ${{ steps.wait-on-test-workflow.outputs.conclusion }}"
-          exit 1
-          
   build:
     runs-on: contabo-hosted
-    needs: [ test ]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
