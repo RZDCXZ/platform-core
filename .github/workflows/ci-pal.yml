@@ -287,7 +287,7 @@ jobs:
   deploy-uat:
     needs: [build]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
-    runs-on: contabo-`hosted
+    runs-on: contabo-hosted
     steps:
       - name: Deploy
         uses: appleboy/ssh-action@v1.0.0
