@@ -8,6 +8,7 @@ import request from 'supertest';
 import { AppModule } from 'src/app.module';
 import { settings } from 'src/config';
 import { DOTOperationAction, DOTStatus } from 'src/discount-order-ticket';
+import { delay } from 'src/lib/lang/time';
 import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
 import { PalUser } from 'src/user/entities/user.entity';
 
@@ -90,6 +91,9 @@ describe('DiscountOrderTicket process (e2e)', () => {
       .set('Content-Type', 'application/json')
       .set('Accept', 'application/json')
       .expect(200);
+
+    // @approve接口会创建订单，触发ORDER_CREATED事件，创建payment，触发MEMBERSHIP_RENEWED事件，需要等待一段时间
+    await delay(2000);
 
     const approvedDiscountOrderTicket = approveDiscountOrderTicketResp.body;
 

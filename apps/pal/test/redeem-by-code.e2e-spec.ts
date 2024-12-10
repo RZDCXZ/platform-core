@@ -16,6 +16,7 @@ import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
 import { DeviceService, PalDeviceStatus } from 'src/device';
 import { DeviceGiftCard, DeviceGiftCardService } from 'src/device-gift-card';
+import { delay } from 'src/lib/lang/time';
 import { RedeemByCodeDto } from 'src/membership/dto/redeem-by-code.dto';
 import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
 import { TtsModelService } from 'src/tts-model';
@@ -342,6 +343,8 @@ describe('redeem by code (e2e)', () => {
       .set('Authorization', `Bearer ${token}`)
       .set('Content-Type', 'application/json')
       .set('Accept', 'application/json');
+    // @redeemByCode会创建ONE_TIME类型的plan，之后创建订单，触发ORDER_CREATED事件，创建payment，触发MEMBERSHIP_RENEWED事件，需要等待一段时间
+    await delay(2000);
 
     const updatedCard = await deviceGiftCardService.get(deviceGiftCard.id);
     expect(updatedCard.uid).toMatch(uid);

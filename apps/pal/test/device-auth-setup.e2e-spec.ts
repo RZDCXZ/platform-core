@@ -364,4 +364,410 @@ describe('device-auth-setup (e2e)', () => {
       console.error(error);
     }
   });
+
+  it(`device auth no virtual device is bound`, async () => {
+    const userMocked = await mockUser(true);
+    const user = userMocked.user;
+    const token = userMocked.token;
+    const key = userMocked.key;
+    const ttsModel = await ttsModelService.create({
+      driver: 'xxx',
+      name: 'xxx',
+      parameter: 'xxx',
+      secrets: 'xxx',
+      vendor: 'xxx',
+    });
+    const voice = await voiceService.create({
+      name: 'xxx',
+      ttsModelId: ttsModel.id,
+      parameter: 'xxx',
+      showcase: 'Test voice showcase',
+      voicer: 'Test voicer',
+    });
+    const tunedLLM = await tunedLLMService.create({
+      driver: 'xxx',
+      llm: 'sss',
+      name: 'xxx',
+      parameter: 'xxx',
+      secrets: 'xxx',
+    });
+    const character = await characterService.create({
+      avatar: 'xxx',
+      designer: { name: 'xxx' },
+      animator: { name: 'xxx' },
+      gender: Gender.FEMALE,
+      intro: 'xxx',
+      name: 'xxx',
+      prompt: 'prompt',
+      type: CharacterType.IP,
+      tagIds: [],
+      voiceId: voice.id,
+      tunedLLMId: tunedLLM.id,
+      bgColor: '#ffffff',
+      portraitPhotoUrl: 'https://xx.xx.xx',
+      story: 'xxx',
+    });
+
+    //App 创建虚拟设备
+    const virtualDeviceResp = await request(app.getHttpServer())
+      .post('/virtual-devices')
+      .send({
+        name: 'virtual-one',
+        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        uid: user.id,
+        characterId: character.id,
+      })
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(201);
+    const virtualDevice: VirtualDevice = virtualDeviceResp.body;
+    expect(virtualDevice).toBeDefined();
+
+    //App 申请临时的 User Access Token
+    const uatRes = await restrictToken({
+      body: {
+        key,
+        expiresIn: '5m',
+      },
+    });
+    const uat: OnlyToken = uatRes.data;
+    expect(uat).toBeDefined();
+    // Device 初始化
+    const device = await deviceService.create({
+      eid: faker.string.uuid(),
+      name: 'xxxx',
+      sku: faker.string.uuid(),
+      sn: generateSn(),
+      mfrId: new ObjectId().toString(),
+      sellerId: new ObjectId().toString(),
+      seriesId: new ObjectId().toString(),
+      status: PalDeviceStatus.WAITING,
+    });
+    await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      body: {
+        eid: device.eid,
+        sn: device.sn,
+      },
+    });
+    //绑定设备
+    const deviceAuthRes = await request(app.getHttpServer())
+      .post('/device-auth/setup')
+      .send({ vid: virtualDevice.id, eid: device.eid })
+      .set('Authorization', `Bearer ${uat.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
+    expect(deviceAuthRes).toBeDefined();
+    const deviceAuth: DeviceAuth = deviceAuthRes.body;
+
+    const deviceAfterBindResp = await getProjectGearByEid({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      body: { eid: device.eid },
+    });
+    const deviceAfterBind = deviceAfterBindResp.data;
+
+    // 解绑
+    await request(app.getHttpServer())
+      .post(`/virtual-devices/${virtualDevice.id}/@unbind`)
+      .set('Authorization', `Bearer ${uat.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(204);
+
+    // 校验解绑状态刷新token
+    const refreshResUnbind = await request(app.getHttpServer())
+      .post('/device-auth/refresh-token')
+      .send({ key: deviceAuth.key })
+      .set('Authorization', `Bearer ${deviceAuth.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(403);
+    // 确认响应体与预期一致
+    const expectedResponse = {
+      code: 'VIRTUAL_DEVICE_NOT_BIND',
+      message: 'Cannot refresh token: no virtual device is bound.',
+      details: [
+        {
+          field: 'key',
+          message: 'No virtual device is bound to refresh the token.',
+        },
+      ],
+    };
+    expect(refreshResUnbind.body).toEqual(expectedResponse);
+
+    try {
+      if (user) await userService.delete(user.id);
+      await deviceService.delete(device.id);
+      await deleteProjectGear({
+        path: {
+          projectKeyOrId: settings.aiot.project.key,
+          gearId: deviceAfterBind.id as string,
+        },
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  });
+
+  it(`the user to which the virtual device belongs is different from the user in the token`, async () => {
+    const userMocked = await mockUser(true);
+    const user = userMocked.user;
+    const token = userMocked.token;
+    const key = userMocked.key;
+    const ttsModel = await ttsModelService.create({
+      driver: 'xxx',
+      name: 'xxx',
+      parameter: 'xxx',
+      secrets: 'xxx',
+      vendor: 'xxx',
+    });
+    const voice = await voiceService.create({
+      name: 'xxx',
+      ttsModelId: ttsModel.id,
+      parameter: 'xxx',
+      showcase: 'Test voice showcase',
+      voicer: 'Test voicer',
+    });
+    const tunedLLM = await tunedLLMService.create({
+      driver: 'xxx',
+      llm: 'sss',
+      name: 'xxx',
+      parameter: 'xxx',
+      secrets: 'xxx',
+    });
+    const character = await characterService.create({
+      avatar: 'xxx',
+      designer: { name: 'xxx' },
+      animator: { name: 'xxx' },
+      gender: Gender.FEMALE,
+      intro: 'xxx',
+      name: 'xxx',
+      prompt: 'prompt',
+      type: CharacterType.IP,
+      tagIds: [],
+      voiceId: voice.id,
+      tunedLLMId: tunedLLM.id,
+      bgColor: '#ffffff',
+      portraitPhotoUrl: 'https://xx.xx.xx',
+      story: 'xxx',
+    });
+
+    //App 创建虚拟设备
+    const virtualDeviceResp = await request(app.getHttpServer())
+      .post('/virtual-devices')
+      .send({
+        name: 'virtual-one',
+        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        uid: user.id,
+        characterId: character.id,
+      })
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(201);
+    const virtualDevice: VirtualDevice = virtualDeviceResp.body;
+    expect(virtualDevice).toBeDefined();
+
+    //App 申请临时的 User Access Token
+    const uatRes = await restrictToken({
+      body: {
+        key,
+        expiresIn: '5m',
+      },
+    });
+    const uat: OnlyToken = uatRes.data;
+    expect(uat).toBeDefined();
+    // Device 初始化
+    const device = await deviceService.create({
+      eid: faker.string.uuid(),
+      name: 'xxxx',
+      sku: faker.string.uuid(),
+      sn: generateSn(),
+      mfrId: new ObjectId().toString(),
+      sellerId: new ObjectId().toString(),
+      seriesId: new ObjectId().toString(),
+      status: PalDeviceStatus.WAITING,
+    });
+    await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      body: {
+        eid: device.eid,
+        sn: device.sn,
+      },
+    });
+
+    // 绑定设备
+    const deviceAuthRes = await request(app.getHttpServer())
+      .post('/device-auth/setup')
+      .send({ vid: virtualDevice.id, eid: device.eid })
+      .set('Authorization', `Bearer ${uat.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
+    expect(deviceAuthRes).toBeDefined();
+    const deviceAuth: DeviceAuth = deviceAuthRes.body;
+    const deviceAfterBindResp = await getProjectGearByEid({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      body: { eid: device.eid },
+    });
+    const deviceAfterBind = deviceAfterBindResp.data;
+
+    // 刷新token
+    const refreshRes = await request(app.getHttpServer())
+      .post('/device-auth/refresh-token')
+      .send({ key: deviceAuth.key })
+      .set('Authorization', `Bearer ${deviceAuth.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
+    const refreshResult: DeviceAuth = refreshRes.body;
+    expect(refreshResult.token).toBeDefined();
+
+    // 解绑
+    await request(app.getHttpServer())
+      .post(`/virtual-devices/${virtualDevice.id}/@unbind`)
+      .set('Authorization', `Bearer ${uat.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(204);
+
+    //创建用户2
+    const userMocked2 = await mockUser(true);
+    const user2 = userMocked2.user;
+    const token2 = userMocked2.token;
+    const key2 = userMocked2.key;
+    const ttsModel2 = await ttsModelService.create({
+      driver: 'xxx',
+      name: 'xxx',
+      parameter: 'xxx',
+      secrets: 'xxx',
+      vendor: 'xxx',
+    });
+    const voice2 = await voiceService.create({
+      name: 'xxx',
+      ttsModelId: ttsModel2.id,
+      parameter: 'xxx',
+      showcase: 'Test voice showcase',
+      voicer: 'Test voicer',
+    });
+    const tunedLLM2 = await tunedLLMService.create({
+      driver: 'xxx',
+      llm: 'sss',
+      name: 'xxx',
+      parameter: 'xxx',
+      secrets: 'xxx',
+    });
+    const character2 = await characterService.create({
+      avatar: 'xxx',
+      designer: { name: 'xxx' },
+      animator: { name: 'xxx' },
+      gender: Gender.FEMALE,
+      intro: 'xxx',
+      name: 'xxx',
+      prompt: 'prompt',
+      type: CharacterType.IP,
+      tagIds: [],
+      voiceId: voice2.id,
+      tunedLLMId: tunedLLM2.id,
+      bgColor: '#ffffff',
+      portraitPhotoUrl: 'https://xx.xx.xx',
+      story: 'xxx',
+    });
+
+    //App 创建基于用户2的虚拟设备2
+    const virtualDeviceResp2 = await request(app.getHttpServer())
+      .post('/virtual-devices')
+      .send({
+        name: 'virtual-one',
+        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        uid: user2.id,
+        characterId: character2.id,
+      })
+      .set('Authorization', `Bearer ${token2}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(201);
+    const virtualDevice2: VirtualDevice = virtualDeviceResp2.body;
+    expect(virtualDevice2).toBeDefined();
+
+    //App 申请临时的 User Access Token
+    const uatRes2 = await restrictToken({
+      body: {
+        key: key2,
+        expiresIn: '5m',
+      },
+    });
+    const uat2: OnlyToken = uatRes2.data;
+    expect(uat2).toBeDefined();
+
+    // 绑定设备
+    const deviceAuthRes2 = await request(app.getHttpServer())
+      .post('/device-auth/setup')
+      .send({ vid: virtualDevice2.id, eid: device.eid })
+      .set('Authorization', `Bearer ${uat2.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
+    expect(deviceAuthRes2).toBeDefined();
+    const deviceAuth2: DeviceAuth = deviceAuthRes2.body;
+
+    // 刷新token
+    const refreshRes2 = await request(app.getHttpServer())
+      .post('/device-auth/refresh-token')
+      .send({ key: deviceAuth2.key })
+      .set('Authorization', `Bearer ${deviceAuth2.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
+    const refreshResult2: DeviceAuth = refreshRes2.body;
+    expect(refreshResult2.token).toBeDefined();
+
+    // 校验设备用户和session中用户不一致的问题
+    const refreshResUnbind = await request(app.getHttpServer())
+      .post('/device-auth/refresh-token')
+      .send({ key: deviceAuth.key })
+      .set('Authorization', `Bearer ${deviceAuth.token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(403);
+    // 确认响应体与预期一致
+    const expectedResponse = {
+      code: 'VIRTUAL_DEVICE_NOT_MATCH_USER',
+      message:
+        'Cannot refresh token: virtual device does not belong to the user.',
+      details: [
+        {
+          field: 'key',
+          message:
+            'The virtual device is not associated with the current user.',
+        },
+      ],
+    };
+    expect(refreshResUnbind.body).toEqual(expectedResponse);
+
+    try {
+      if (user) await userService.delete(user.id);
+      await deviceService.delete(device.id);
+      await deleteProjectGear({
+        path: {
+          projectKeyOrId: settings.aiot.project.key,
+          gearId: deviceAfterBind.id as string,
+        },
+      });
+
+      if (user2) await userService.delete(user2.id);
+    } catch (error) {
+      console.error(error);
+    }
+  });
 });

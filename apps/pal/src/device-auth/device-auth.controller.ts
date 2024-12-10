@@ -1,7 +1,8 @@
-import { refreshSession } from '@haivivi-platform/auth-sdk-ts';
+import { deleteSession, refreshSession } from '@haivivi-platform/auth-sdk-ts';
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
   HttpCode,
   NotFoundException,
@@ -112,7 +113,7 @@ export class DeviceAuthController {
    */
   @ApiOperation({ operationId: 'refreshDeviceToken' })
   @ApiCreatedResponse({
-    description: '刷新认证的结果结果.',
+    description: '刷新认证的结果',
     type: DeviceAuth,
   })
   @Public()
@@ -125,6 +126,37 @@ export class DeviceAuthController {
       },
     });
     const session = sessionRes.data;
+
+    // 校验设备是否绑定虚拟设备
+    const vd = await this.virtualDeviceService.getByGearId(session.client);
+    if (!vd) {
+      await deleteSession({ path: { sessionId: session.id } });
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_BIND,
+        message: `Cannot refresh token: no virtual device is bound.`,
+        details: [
+          {
+            field: 'key',
+            message: `No virtual device is bound to refresh the token.`,
+          },
+        ],
+      });
+    }
+
+    // 校验虚拟设备所属用户是否与 token 中的用户一致
+    if (vd.uid !== session.user.id) {
+      await deleteSession({ path: { sessionId: session.id } });
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_MATCH_USER,
+        message: `Cannot refresh token: virtual device does not belong to the user.`,
+        details: [
+          {
+            field: 'key',
+            message: `The virtual device is not associated with the current user.`,
+          },
+        ],
+      });
+    }
 
     return {
       keyId: session.client,
