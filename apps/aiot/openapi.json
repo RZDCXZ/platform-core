@@ -1,11 +1,12 @@
 {
-  "hash": "b8fe975fa89fc8e609e77546d10c7e889fefff68350eb74086b68a879f94e29f",
+  "hash": "23b9587813b9377ac50a5c937b7e9d1e65b473923637623645191fe14565ed2c",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
       "get": {
         "operationId": "hello",
         "summary": "",
+        "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
@@ -59,6 +60,7 @@
       "post": {
         "operationId": "createProject",
         "summary": "",
+        "description": "create project",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -94,6 +96,7 @@
       "put": {
         "operationId": "upsertProject",
         "summary": "",
+        "description": "upsert project",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -106,6 +109,16 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
           "201": {
             "description": "The project has been successfully upserted.",
             "content": {
@@ -129,11 +142,13 @@
       "get": {
         "operationId": "listProjects",
         "summary": "",
+        "description": "List projects",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -142,6 +157,112 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "id",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key_like",
+            "required": false,
+            "in": "query",
+            "description": "key 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "项目名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "唯一 key",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -174,6 +295,7 @@
       "get": {
         "operationId": "getProject",
         "summary": "",
+        "description": "Find project",
         "parameters": [
           {
             "name": "projectKeyOrId",
@@ -209,6 +331,7 @@
       "patch": {
         "operationId": "updateProject",
         "summary": "",
+        "description": "Update project",
         "parameters": [
           {
             "name": "projectKeyOrId",
@@ -254,6 +377,7 @@
       "delete": {
         "operationId": "deleteProject",
         "summary": "",
+        "description": "Delete project",
         "parameters": [
           {
             "name": "projectKeyOrId",
@@ -284,6 +408,7 @@
       "post": {
         "operationId": "createProjectGear",
         "summary": "",
+        "description": "create gear with project",
         "parameters": [
           {
             "name": "projectKeyOrId",
@@ -329,11 +454,13 @@
       "get": {
         "operationId": "listProjectGears",
         "summary": "",
+        "description": "List gears with project",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -342,6 +469,137 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "id",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "eid",
+            "required": false,
+            "in": "query",
+            "description": "设备 eid",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "设备 sn",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "bindTo",
+            "required": false,
+            "in": "query",
+            "description": "设备绑定用户id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           },
           {
@@ -383,7 +641,121 @@
       "get": {
         "operationId": "countProjectGears",
         "summary": "",
+        "description": "Count gears with project",
         "parameters": [
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "id",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "eid",
+            "required": false,
+            "in": "query",
+            "description": "设备 eid",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "设备 sn",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "bindTo",
+            "required": false,
+            "in": "query",
+            "description": "设备绑定用户id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "projectKeyOrId",
             "required": true,
@@ -420,7 +792,121 @@
       "get": {
         "operationId": "countProjectGearsByScope",
         "summary": "",
+        "description": "Count gears grouped by userScope within a project",
         "parameters": [
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "id",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "eid",
+            "required": false,
+            "in": "query",
+            "description": "设备 eid",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "设备 sn",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "bindTo",
+            "required": false,
+            "in": "query",
+            "description": "设备绑定用户id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "projectKeyOrId",
             "required": true,
@@ -460,6 +946,7 @@
       "get": {
         "operationId": "getProjectGear",
         "summary": "",
+        "description": "Find gear with project by id",
         "parameters": [
           {
             "name": "gearId",
@@ -504,6 +991,7 @@
       "patch": {
         "operationId": "updateProjectGear",
         "summary": "",
+        "description": "Update gear with project by id",
         "parameters": [
           {
             "name": "gearId",
@@ -557,6 +1045,7 @@
       "delete": {
         "operationId": "deleteProjectGear",
         "summary": "",
+        "description": "Delete gear with project",
         "parameters": [
           {
             "name": "gearId",
@@ -595,6 +1084,7 @@
       "post": {
         "operationId": "getProjectGearByEid",
         "summary": "",
+        "description": "Find gear by eid",
         "parameters": [
           {
             "name": "projectKeyOrId",
@@ -626,6 +1116,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -642,6 +1142,7 @@
       "post": {
         "operationId": "getProjectGearBySn",
         "summary": "",
+        "description": "Find gear by sn",
         "parameters": [
           {
             "name": "projectKeyOrId",
@@ -673,6 +1174,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -689,6 +1200,7 @@
       "get": {
         "operationId": "getGearState",
         "summary": "",
+        "description": "Get gear state",
         "parameters": [
           {
             "name": "gearId",
@@ -734,6 +1246,7 @@
       "post": {
         "operationId": "createGearSignToken",
         "summary": "",
+        "description": "create gear sign-token",
         "parameters": [
           {
             "name": "gearId",
@@ -779,6 +1292,7 @@
       "post": {
         "operationId": "registerProjectAgent",
         "summary": "",
+        "description": "Register agent with project",
         "parameters": [
           {
             "name": "projectKeyOrId",
@@ -826,11 +1340,13 @@
       "get": {
         "operationId": "listProjectAgents",
         "summary": "",
+        "description": "List agents with project",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -839,6 +1355,85 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "id",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "gearId",
+            "required": false,
+            "in": "query",
+            "description": "设备 id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           },
           {
@@ -880,6 +1475,7 @@
       "get": {
         "operationId": "getProjectAgent",
         "summary": "",
+        "description": "Find agent with project by id",
         "parameters": [
           {
             "name": "agentId",
@@ -924,6 +1520,7 @@
       "patch": {
         "operationId": "updateProjectAgent",
         "summary": "",
+        "description": "Update agent with project by id",
         "parameters": [
           {
             "name": "agentId",
@@ -997,7 +1594,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1014,6 +1618,7 @@
       "get": {
         "operationId": "getProjectAgentState",
         "summary": "",
+        "description": "Get agent state with project",
         "parameters": [
           {
             "name": "agentId",
@@ -1111,36 +1716,628 @@
         "properties": {
           "beatAt": {
             "type": "number",
+            "description": "心跳时间 int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          }
+        }
+      },
+      "AgentState": {
+        "type": "object",
+        "properties": {
+          "beatAt": {
+            "type": "number",
+            "description": "心跳时间 int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          }
+        }
+      },
+      "GearState": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "number",
+            "description": "更新时间: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "GearVolume": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
             "format": "epoch-millis"
           }
         },
         "required": [
-          "beatAt"
+          "update_at"
         ]
+      },
+      "GearBattery": {
+        "type": "object",
+        "properties": {
+          "percentage": {
+            "type": "number",
+            "description": "当前的百分比"
+          },
+          "is_charging": {
+            "type": "boolean",
+            "description": "是否在充电"
+          },
+          "voltage": {
+            "type": "number",
+            "description": "电压(毫伏)"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "摄氏度"
+          },
+          "original_capacity": {
+            "type": "number",
+            "description": "电池原始容量 mAh"
+          },
+          "current_capacity": {
+            "type": "number",
+            "description": "电池当前容量 mAh"
+          },
+          "cycle_count": {
+            "type": "number",
+            "description": "充电循环次数"
+          }
+        }
+      },
+      "GearWifiNetwork": {
+        "type": "object",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "IP"
+          },
+          "gateway": {
+            "type": "string",
+            "description": "gateway"
+          },
+          "dns": {
+            "description": "dns",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          },
+          "rssi": {
+            "type": "number",
+            "description": "rssi"
+          },
+          "mac": {
+            "type": "string",
+            "description": "mac"
+          }
+        }
+      },
+      "GearSystemVersion": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "description": "更新时间",
+            "format": "epoch-millis"
+          },
+          "current_build": {
+            "type": "number",
+            "description": "当前 build 版本"
+          },
+          "currenct_version": {
+            "type": "string",
+            "description": "当前版本"
+          },
+          "installing_build": {
+            "type": "number",
+            "description": "当前安装的 build 版本"
+          },
+          "installing_version": {
+            "type": "string",
+            "description": "当前安装的版本"
+          },
+          "installing_percentage": {
+            "type": "number",
+            "description": "安装进度"
+          }
+        }
+      },
+      "WifiStore": {
+        "type": "object",
+        "properties": {
+          "last_connect_at": {
+            "type": "number",
+            "description": "该 WiFi 的上次连接时间，如果存储后从未连接过（例如通过 Command 设置的），则不上传此字段，或者上传 0",
+            "format": "epoch-millis"
+          },
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          }
+        }
+      },
+      "GearWifiStore": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "list": {
+            "description": "list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WifiStore"
+            }
+          }
+        }
+      },
+      "WifiScan": {
+        "type": "object",
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "rssi": {
+            "type": "number",
+            "description": "rssi"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          }
+        }
+      },
+      "GearWifiScan": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "list": {
+            "description": "list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WifiScan"
+            }
+          }
+        }
+      },
+      "GearSystemCpu": {
+        "type": "object",
+        "properties": {
+          "load_avg": {
+            "type": "number",
+            "description": "5 分钟的平均 load"
+          },
+          "cores": {
+            "type": "number",
+            "description": "cores"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "摄氏度"
+          }
+        }
+      },
+      "GearSystemMem": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总数 KB"
+          },
+          "free": {
+            "type": "number",
+            "description": "空闲 KB"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用 KB"
+          }
+        }
+      },
+      "GearSystemDisk": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总数 KB"
+          },
+          "available": {
+            "type": "number",
+            "description": "可用 KB"
+          }
+        }
+      },
+      "GearStats": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "number",
+            "description": "更新时间: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "last_reset_at": {
+            "type": "number",
+            "description": "上次的系统重置时间戳: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "volume": {
+            "description": "音量",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearVolume"
+              }
+            ]
+          },
+          "battery": {
+            "description": "电量",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearBattery"
+              }
+            ]
+          },
+          "wifi_network": {
+            "description": "WIFI",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearWifiNetwork"
+              }
+            ]
+          },
+          "system_version": {
+            "description": "系统版本",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearSystemVersion"
+              }
+            ]
+          },
+          "wifi_store": {
+            "description": "已存储 WiFi 记录",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearWifiStore"
+              }
+            ]
+          },
+          "wifi_scan": {
+            "description": "WiFi 扫描结果",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearWifiScan"
+              }
+            ]
+          },
+          "system_cpu": {
+            "description": "系统CPU",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearSystemCpu"
+              }
+            ]
+          },
+          "system_mem": {
+            "description": "系统内存",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearSystemMem"
+              }
+            ]
+          },
+          "system_disk": {
+            "description": "闪存/硬盘",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GearSystemDisk"
+            }
+          }
+        }
+      },
+      "GearStateResult": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "description": "state",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearState"
+              }
+            ]
+          },
+          "stats": {
+            "description": "stats",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearStats"
+              }
+            ]
+          }
+        }
       },
       "CreateProjectDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "项目名称"
+          },
+          "key": {
+            "type": "string",
+            "description": "唯一 key"
+          },
+          "desc": {
+            "type": "string",
+            "description": "项目描述"
+          },
+          "collaborators": {
+            "description": "项目协作者 ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          }
+        },
+        "required": [
+          "key"
+        ]
       },
       "Project": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "项目名称"
+          },
+          "key": {
+            "type": "string",
+            "description": "唯一 key"
+          },
+          "shortId": {
+            "type": "string",
+            "description": "唯一 shortId"
+          },
+          "desc": {
+            "type": "string",
+            "description": "项目描述"
+          },
+          "owner": {
+            "type": "string",
+            "description": "项目拥有者 id"
+          },
+          "collaborators": {
+            "description": "项目协作者 ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "key",
+          "shortId",
+          "owner",
+          "id"
+        ]
       },
       "UpdateProjectDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "项目名称"
+          },
+          "desc": {
+            "type": "string",
+            "description": "项目描述"
+          },
+          "collaborators": {
+            "description": "项目协作者 ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          }
+        }
       },
       "CreateGearDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
+          },
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          },
+          "bindTo": {
+            "type": "string",
+            "description": "设备绑定用户id"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          },
+          "firstSeenIp": {
+            "type": "string",
+            "description": "激活IP"
+          },
+          "firstSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间"
+          },
+          "lastSeenIp": {
+            "type": "string",
+            "description": "最近活跃IP"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最近活跃时间"
+          },
+          "userScope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eid",
+          "sn"
+        ]
       },
       "Gear": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "设备所属 project id"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
+          },
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          },
+          "bindTo": {
+            "type": "string",
+            "description": "设备绑定用户id"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          },
+          "firstSeenIp": {
+            "type": "string",
+            "description": "激活IP"
+          },
+          "firstSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间"
+          },
+          "lastSeenIp": {
+            "type": "string",
+            "description": "最近活跃IP"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最近活跃时间"
+          },
+          "userScope": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          }
+        },
+        "required": [
+          "projectId",
+          "eid",
+          "sn",
+          "id"
+        ]
       },
       "GearCountResult": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "count": {
+            "type": "number",
+            "description": "count"
+          }
+        },
+        "required": [
+          "count"
+        ]
       },
       "GearCountByScopeResult": {
         "type": "object",
@@ -1163,47 +2360,164 @@
       },
       "UpdateGearDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
+          },
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          },
+          "bindTo": {
+            "type": "string",
+            "description": "设备绑定用户id"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          },
+          "firstSeenIp": {
+            "type": "string",
+            "description": "激活IP"
+          },
+          "firstSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间"
+          },
+          "lastSeenIp": {
+            "type": "string",
+            "description": "最近活跃IP"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最近活跃时间"
+          },
+          "userScope": {
+            "type": "string"
+          }
+        }
       },
       "GetGearByEidDto": {
         "type": "object",
-        "properties": {}
-      },
-      "GetGearBySnDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "GearStateResult": {
-        "type": "object",
-        "properties": {}
-      },
-      "GearSignToken": {
-        "type": "object",
-        "properties": {}
-      },
-      "CreateAgentDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "Agent": {
-        "type": "object",
-        "properties": {}
-      },
-      "AgentState": {
-        "type": "object",
         "properties": {
-          "beatAt": {
-            "type": "number",
-            "format": "epoch-millis"
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
           }
         },
         "required": [
-          "beatAt"
+          "eid"
+        ]
+      },
+      "GetGearBySnDto": {
+        "type": "object",
+        "properties": {
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          }
+        },
+        "required": [
+          "sn"
+        ]
+      },
+      "GearSignToken": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "expiryUnixSec": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "keyId",
+          "key",
+          "token",
+          "expiryUnixSec"
+        ]
+      },
+      "CreateAgentDto": {
+        "type": "object",
+        "properties": {
+          "gearId": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          }
+        },
+        "required": [
+          "gearId"
+        ]
+      },
+      "Agent": {
+        "type": "object",
+        "properties": {
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "设备所属 project id"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备 id"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          }
+        },
+        "required": [
+          "projectId",
+          "id"
         ]
       },
       "UpdateAgentDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "updateAt_lte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "更新时间小于改时间"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          }
+        }
       }
     }
   }

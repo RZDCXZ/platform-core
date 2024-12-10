@@ -34,14 +34,15 @@
     }
   },
   "dependencies": {
-    "@nestjs/mapped-types": "*",
     "@nestjs/common": "^9.0.0",
     "@nestjs/core": "^9.0.0",
+    "@nestjs/swagger": "^7.1.17",
     "debug": "^4.3.4",
     "rxjs": "^7.2.0",
     "js-yaml": "^4.1.0",
     "lodash": "^4.17.21",
-    "path-to-regexp": "0.1.7"
+    "path-to-regexp": "0.1.7",
+    "reflect-metadata": "^0.1.12"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

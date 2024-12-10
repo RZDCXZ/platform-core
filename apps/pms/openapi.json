@@ -1,11 +1,12 @@
 {
-  "hash": "4d0ae3818e74b4caf6bb6459d59c37ffc592d4613f3263349178d7e4a5b0549b",
+  "hash": "06c6ae0821239ec9fb17340d818e8ca94fb8fc930218f3560d4691385c3984b7",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
       "get": {
         "operationId": "hello",
         "summary": "",
+        "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
@@ -28,6 +29,7 @@
       "post": {
         "operationId": "createDeviceGenRecord",
         "summary": "",
+        "description": "Create device generation record",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -63,11 +65,13 @@
       "get": {
         "operationId": "listDeviceGenRecords",
         "summary": "",
+        "description": "List device generation records",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -76,6 +80,66 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mfrId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seriesId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sellerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "guaranteeDays",
+            "required": false,
+            "in": "query",
+            "description": "保修天数",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -108,6 +172,7 @@
       "get": {
         "operationId": "getDeviceGenRecord",
         "summary": "",
+        "description": "Find device generation record by id",
         "parameters": [
           {
             "name": "deviceGenRecordId",
@@ -142,6 +207,7 @@
       "patch": {
         "operationId": "updateDeviceGenRecord",
         "summary": "",
+        "description": "Update device generation record",
         "parameters": [
           {
             "name": "deviceGenRecordId",
@@ -186,6 +252,7 @@
       "delete": {
         "operationId": "deleteDeviceGenRecord",
         "summary": "",
+        "description": "Delete device generation record",
         "parameters": [
           {
             "name": "deviceGenRecordId",
@@ -215,6 +282,7 @@
       "post": {
         "operationId": "createDeviceSeries",
         "summary": "",
+        "description": "Create device series",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -250,11 +318,13 @@
       "get": {
         "operationId": "listDeviceSeries",
         "summary": "",
+        "description": "List device series",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -263,6 +333,72 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "seriesName_like",
+            "required": false,
+            "in": "query",
+            "description": "系列模型名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seriesNo",
+            "required": false,
+            "in": "query",
+            "description": "系列模型编号",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "seriesName",
+            "required": false,
+            "in": "query",
+            "description": "系列模型名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bu",
+            "required": false,
+            "in": "query",
+            "description": "商业单位（business unit）",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -295,6 +431,7 @@
       "get": {
         "operationId": "getDeviceSeries",
         "summary": "",
+        "description": "Find device series by id",
         "parameters": [
           {
             "name": "deviceSeriesId",
@@ -329,6 +466,7 @@
       "patch": {
         "operationId": "updateDeviceSeries",
         "summary": "",
+        "description": "Update device series",
         "parameters": [
           {
             "name": "deviceSeriesId",
@@ -373,6 +511,7 @@
       "delete": {
         "operationId": "deleteDeviceSeries",
         "summary": "",
+        "description": "Delete device series",
         "parameters": [
           {
             "name": "deviceSeriesId",
@@ -402,6 +541,7 @@
       "post": {
         "operationId": "createDeviceSeller",
         "summary": "",
+        "description": "Create device seller",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -437,11 +577,13 @@
       "get": {
         "operationId": "listDeviceSellers",
         "summary": "",
+        "description": "List device sellers",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -450,6 +592,63 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sellerName_like",
+            "required": false,
+            "in": "query",
+            "description": "销售渠道名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sellerNo",
+            "required": false,
+            "in": "query",
+            "description": "销售渠道编号",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "sellerName",
+            "required": false,
+            "in": "query",
+            "description": "销售渠道名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -482,6 +681,7 @@
       "get": {
         "operationId": "getDeviceSeller",
         "summary": "",
+        "description": "Find device seller by id",
         "parameters": [
           {
             "name": "deviceSellerId",
@@ -516,6 +716,7 @@
       "patch": {
         "operationId": "updateDeviceSeller",
         "summary": "",
+        "description": "Update device seller",
         "parameters": [
           {
             "name": "deviceSellerId",
@@ -560,6 +761,7 @@
       "delete": {
         "operationId": "deleteDeviceSeller",
         "summary": "",
+        "description": "Delete device seller",
         "parameters": [
           {
             "name": "deviceSellerId",
@@ -589,6 +791,7 @@
       "post": {
         "operationId": "createDeviceMfr",
         "summary": "",
+        "description": "Create device manufacture",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -624,11 +827,13 @@
       "get": {
         "operationId": "listDeviceMfrs",
         "summary": "",
+        "description": "List device manufactures",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -637,6 +842,63 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "mfrName_like",
+            "required": false,
+            "in": "query",
+            "description": "生产商名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mfrNo",
+            "required": false,
+            "in": "query",
+            "description": "生产商编号",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "mfrName",
+            "required": false,
+            "in": "query",
+            "description": "生产商名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -669,6 +931,7 @@
       "get": {
         "operationId": "getDeviceMfr",
         "summary": "",
+        "description": "Find device manufacture by id",
         "parameters": [
           {
             "name": "deviceMfrId",
@@ -703,6 +966,7 @@
       "patch": {
         "operationId": "updateDeviceMfr",
         "summary": "",
+        "description": "Update device manufacture",
         "parameters": [
           {
             "name": "deviceMfrId",
@@ -747,6 +1011,7 @@
       "delete": {
         "operationId": "deleteDeviceMfr",
         "summary": "",
+        "description": "Delete device manufacture",
         "parameters": [
           {
             "name": "deviceMfrId",
@@ -776,6 +1041,7 @@
       "post": {
         "operationId": "createDevice",
         "summary": "",
+        "description": "Create device",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -811,19 +1077,22 @@
       "get": {
         "operationId": "listDevices",
         "summary": "",
+        "description": "List devices",
         "parameters": [
           {
             "name": "status",
             "required": false,
             "in": "query",
+            "description": "设备状态",
             "schema": {
               "$ref": "#/components/schemas/DeviceStatus"
             }
           },
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -840,18 +1109,229 @@
           },
           {
             "name": "stockState.status",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "PMS状态",
             "schema": {
               "$ref": "#/components/schemas/DeviceStockStatus"
             }
           },
           {
             "name": "stockState.outboundType",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "出入库类型",
             "schema": {
               "$ref": "#/components/schemas/StockTxnOutboundType"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "eid",
+            "required": false,
+            "in": "query",
+            "description": "设备 eid",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户 id",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "activateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "activateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.reseller",
+            "required": false,
+            "in": "query",
+            "description": "经销商ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "salesOrderNo",
+            "required": false,
+            "in": "query",
+            "description": "销售订单号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "activateCity",
+            "required": false,
+            "in": "query",
+            "description": "激活城市",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "guaranteeDays",
+            "required": false,
+            "in": "query",
+            "description": "保修天数",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "设备名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "SN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mfrId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seriesId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sellerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genRecordId",
+            "required": false,
+            "in": "query",
+            "description": "批量生成 Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -884,6 +1364,7 @@
       "get": {
         "operationId": "getDevice",
         "summary": "",
+        "description": "Find device by id",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -918,6 +1399,7 @@
       "patch": {
         "operationId": "updateDevice",
         "summary": "",
+        "description": "Update device",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -962,6 +1444,7 @@
       "delete": {
         "operationId": "deleteDevice",
         "summary": "",
+        "description": "Delete device",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -991,6 +1474,7 @@
       "post": {
         "operationId": "getDeviceByEid",
         "summary": "",
+        "description": "Find device by eid",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1012,6 +1496,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1028,6 +1522,7 @@
       "post": {
         "operationId": "getDeviceBySn",
         "summary": "",
+        "description": "Find device by sn",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1049,6 +1544,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1065,19 +1570,22 @@
       "post": {
         "operationId": "aggregateDevices",
         "summary": "",
+        "description": "Aggregate devices",
         "parameters": [
           {
             "name": "status",
             "required": false,
             "in": "query",
+            "description": "设备状态",
             "schema": {
               "$ref": "#/components/schemas/DeviceStatus"
             }
           },
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -1094,18 +1602,229 @@
           },
           {
             "name": "stockState.status",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "PMS状态",
             "schema": {
               "$ref": "#/components/schemas/DeviceStockStatus"
             }
           },
           {
             "name": "stockState.outboundType",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "出入库类型",
             "schema": {
               "$ref": "#/components/schemas/StockTxnOutboundType"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "eid",
+            "required": false,
+            "in": "query",
+            "description": "设备 eid",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户 id",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "activateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "activateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.reseller",
+            "required": false,
+            "in": "query",
+            "description": "经销商ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "salesOrderNo",
+            "required": false,
+            "in": "query",
+            "description": "销售订单号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "activateCity",
+            "required": false,
+            "in": "query",
+            "description": "激活城市",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "guaranteeDays",
+            "required": false,
+            "in": "query",
+            "description": "保修天数",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "设备名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "SN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mfrId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seriesId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sellerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genRecordId",
+            "required": false,
+            "in": "query",
+            "description": "批量生成 Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -1132,6 +1851,19 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceAggregateResult"
+                  }
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1148,6 +1880,7 @@
       "post": {
         "operationId": "outboundDevice",
         "summary": "",
+        "description": "Outbound Device",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -1197,6 +1930,7 @@
       "post": {
         "operationId": "inboundDevice",
         "summary": "",
+        "description": "Inbound Device",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -1246,6 +1980,7 @@
       "post": {
         "operationId": "inboundDeviceBatch",
         "summary": "",
+        "description": "Batch inbound Device",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1276,6 +2011,7 @@
       "post": {
         "operationId": "outboundDeviceBatch",
         "summary": "",
+        "description": "Batch outbound Device",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1306,6 +2042,7 @@
       "post": {
         "operationId": "updateDeviceActivationStatus",
         "summary": "",
+        "description": "Update activation status",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -1336,6 +2073,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1352,6 +2099,7 @@
       "post": {
         "operationId": "updateDeviceLastSeen",
         "summary": "",
+        "description": "Update last seen",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -1382,6 +2130,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1398,6 +2156,7 @@
       "post": {
         "operationId": "updateDeviceStatus",
         "summary": "",
+        "description": "Update status",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -1428,6 +2187,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1444,6 +2213,7 @@
       "post": {
         "operationId": "calcDeviceAbnormalStates",
         "summary": "",
+        "description": "Update abnormal states",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -1464,6 +2234,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1480,6 +2260,7 @@
       "post": {
         "operationId": "updateDeviceSalesOrderNo",
         "summary": "",
+        "description": "Update salesOrderNo",
         "parameters": [
           {
             "name": "deviceIdOrSN",
@@ -1510,6 +2291,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1526,11 +2317,13 @@
       "get": {
         "operationId": "listStockTxn",
         "summary": "",
+        "description": "List StockTxn",
         "parameters": [
           {
             "name": "method",
             "required": false,
             "in": "query",
+            "description": "方法",
             "schema": {
               "$ref": "#/components/schemas/StockTxnMethod"
             }
@@ -1539,6 +2332,7 @@
             "name": "type",
             "required": false,
             "in": "query",
+            "description": "类型",
             "schema": {
               "$ref": "#/components/schemas/StockTxnType"
             }
@@ -1547,14 +2341,16 @@
             "name": "status",
             "required": false,
             "in": "query",
+            "description": "状态",
             "schema": {
               "$ref": "#/components/schemas/StockTxnStatus"
             }
           },
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -1565,6 +2361,92 @@
                 "-completeAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID精确查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "completeAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "完成时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "completeAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "完成时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "completeAt",
+            "required": false,
+            "in": "query",
+            "description": "完成时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "操作员的用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -1597,6 +2479,7 @@
       "get": {
         "operationId": "getStockTxn",
         "summary": "",
+        "description": "Find StockTxn by id",
         "parameters": [
           {
             "name": "stockTxnId",
@@ -1633,6 +2516,7 @@
       "post": {
         "operationId": "createReseller",
         "summary": "",
+        "description": "Create reseller",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1668,11 +2552,13 @@
       "get": {
         "operationId": "listReseller",
         "summary": "",
+        "description": "List reseller",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -1681,6 +2567,81 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID精确查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lastOutboundAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "最近出库时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "lastOutboundAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "最近出库时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lastOutboundAt",
+            "required": false,
+            "in": "query",
+            "description": "最近出库时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -1711,6 +2672,7 @@
       "put": {
         "operationId": "upsertReseller",
         "summary": "",
+        "description": "Upsert reseller",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1723,6 +2685,16 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reseller"
+                }
+              }
+            }
+          },
           "201": {
             "description": "The reseller has been successfully upserted.",
             "content": {
@@ -1748,6 +2720,7 @@
       "get": {
         "operationId": "getReseller",
         "summary": "",
+        "description": "Find reseller by id",
         "parameters": [
           {
             "name": "resellerId",
@@ -1782,6 +2755,7 @@
       "patch": {
         "operationId": "updateReseller",
         "summary": "",
+        "description": "Update reseller",
         "parameters": [
           {
             "name": "resellerId",
@@ -1826,6 +2800,7 @@
       "delete": {
         "operationId": "deleteReseller",
         "summary": "",
+        "description": "Delete reseller",
         "parameters": [
           {
             "name": "resellerId",
@@ -1855,6 +2830,7 @@
       "post": {
         "operationId": "createMaterial",
         "summary": "",
+        "description": "Create Material",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1890,6 +2866,7 @@
       "put": {
         "operationId": "upsertMaterial",
         "summary": "",
+        "description": "Upsert Material",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1902,6 +2879,16 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Material"
+                }
+              }
+            }
+          },
           "201": {
             "description": "The Material has been successfully upserted.",
             "content": {
@@ -1925,19 +2912,22 @@
       "get": {
         "operationId": "listMaterials",
         "summary": "",
+        "description": "List Material",
         "parameters": [
           {
             "name": "type",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "物料分类",
             "schema": {
               "$ref": "#/components/schemas/MaterialType"
             }
           },
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -1946,6 +2936,81 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "archived",
+            "required": false,
+            "in": "query",
+            "description": "是否归档",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "required": false,
+            "in": "query",
+            "description": "物料号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "名称/物料号 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "物料名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -1978,6 +3043,7 @@
       "get": {
         "operationId": "getMaterial",
         "summary": "",
+        "description": "Find Material by id",
         "parameters": [
           {
             "name": "materialId",
@@ -2012,6 +3078,7 @@
       "patch": {
         "operationId": "updateMaterial",
         "summary": "",
+        "description": "Update Material",
         "parameters": [
           {
             "name": "materialId",
@@ -2056,6 +3123,7 @@
       "delete": {
         "operationId": "deleteMaterial",
         "summary": "",
+        "description": "Delete Material",
         "parameters": [
           {
             "name": "materialId",
@@ -2085,6 +3153,7 @@
       "get": {
         "operationId": "listMaterialBomItems",
         "summary": "",
+        "description": "List bom item",
         "parameters": [
           {
             "name": "materialId",
@@ -2122,6 +3191,7 @@
       "post": {
         "operationId": "addMaterialBomItem",
         "summary": "",
+        "description": "Add bom item",
         "parameters": [
           {
             "name": "materialId",
@@ -2152,6 +3222,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BomItem"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2168,6 +3248,7 @@
       "patch": {
         "operationId": "updateMaterialBomItem",
         "summary": "",
+        "description": "Update bom item",
         "parameters": [
           {
             "name": "materialId",
@@ -2220,6 +3301,7 @@
       "delete": {
         "operationId": "deleteMaterialBomItem",
         "summary": "",
+        "description": "Delete bom item",
         "parameters": [
           {
             "name": "materialId",
@@ -2257,6 +3339,7 @@
       "get": {
         "operationId": "listMaterialResources",
         "summary": "",
+        "description": "List resource",
         "parameters": [
           {
             "name": "materialId",
@@ -2294,6 +3377,7 @@
       "post": {
         "operationId": "addMaterialResource",
         "summary": "",
+        "description": "Add resource",
         "parameters": [
           {
             "name": "materialId",
@@ -2324,6 +3408,16 @@
                 }
               }
             }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialResource"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2340,6 +3434,7 @@
       "patch": {
         "operationId": "updateMaterialResource",
         "summary": "",
+        "description": "Update resource",
         "parameters": [
           {
             "name": "materialId",
@@ -2392,6 +3487,7 @@
       "delete": {
         "operationId": "deleteMaterialResource",
         "summary": "",
+        "description": "Delete resource",
         "parameters": [
           {
             "name": "materialId",
@@ -2429,6 +3525,7 @@
       "post": {
         "operationId": "createProduct",
         "summary": "",
+        "description": "Create Product",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2464,11 +3561,13 @@
       "get": {
         "operationId": "listProducts",
         "summary": "",
+        "description": "List Product",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -2477,6 +3576,99 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "商品名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "SKU",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "spu",
+            "required": false,
+            "in": "query",
+            "description": "SPU",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "required": false,
+            "in": "query",
+            "description": "物料号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "required": false,
+            "in": "query",
+            "description": "型号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "barcode",
+            "required": false,
+            "in": "query",
+            "description": "条形编码",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -2509,6 +3701,7 @@
       "get": {
         "operationId": "getProduct",
         "summary": "",
+        "description": "Find Product by id",
         "parameters": [
           {
             "name": "productId",
@@ -2543,6 +3736,7 @@
       "patch": {
         "operationId": "updateProduct",
         "summary": "",
+        "description": "Update Product",
         "parameters": [
           {
             "name": "productId",
@@ -2587,6 +3781,7 @@
       "delete": {
         "operationId": "deleteProduct",
         "summary": "",
+        "description": "Delete Product",
         "parameters": [
           {
             "name": "productId",
@@ -2616,6 +3811,7 @@
       "get": {
         "operationId": "listAboutUsContents",
         "summary": "",
+        "description": "List about us contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -2646,6 +3842,7 @@
       "get": {
         "operationId": "getAboutUsContent",
         "summary": "",
+        "description": "get website content about us page",
         "parameters": [
           {
             "name": "langCode",
@@ -2680,6 +3877,7 @@
       "put": {
         "operationId": "upsertAboutUsContent",
         "summary": "",
+        "description": "Upsert website content about us page",
         "parameters": [
           {
             "name": "langCode",
@@ -2726,6 +3924,7 @@
       "get": {
         "operationId": "listApplicationContents",
         "summary": "",
+        "description": "List application contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -2756,6 +3955,7 @@
       "get": {
         "operationId": "getApplicationContent",
         "summary": "",
+        "description": "get website content application page",
         "parameters": [
           {
             "name": "langCode",
@@ -2790,6 +3990,7 @@
       "put": {
         "operationId": "upsertApplicationContent",
         "summary": "",
+        "description": "Upsert website content application page",
         "parameters": [
           {
             "name": "langCode",
@@ -2836,6 +4037,7 @@
       "get": {
         "operationId": "listFaqContents",
         "summary": "",
+        "description": "List faq contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -2866,6 +4068,7 @@
       "get": {
         "operationId": "getFaqContent",
         "summary": "",
+        "description": "get website content faq page",
         "parameters": [
           {
             "name": "langCode",
@@ -2900,6 +4103,7 @@
       "put": {
         "operationId": "upsertFaqContent",
         "summary": "",
+        "description": "Upsert website content faq page",
         "parameters": [
           {
             "name": "langCode",
@@ -2946,6 +4150,7 @@
       "get": {
         "operationId": "listHomeContents",
         "summary": "",
+        "description": "List home contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -2976,6 +4181,7 @@
       "get": {
         "operationId": "getHomeContent",
         "summary": "",
+        "description": "get website content home page",
         "parameters": [
           {
             "name": "langCode",
@@ -3010,6 +4216,7 @@
       "put": {
         "operationId": "upsertHomeContent",
         "summary": "",
+        "description": "Upsert website content home page",
         "parameters": [
           {
             "name": "langCode",
@@ -3056,6 +4263,7 @@
       "get": {
         "operationId": "listProductDetailContents",
         "summary": "",
+        "description": "List product detail contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -3086,6 +4294,7 @@
       "get": {
         "operationId": "getProductDetailContent",
         "summary": "",
+        "description": "get website content product detail page",
         "parameters": [
           {
             "name": "langCode",
@@ -3120,6 +4329,7 @@
       "put": {
         "operationId": "upsertProductDetailContent",
         "summary": "",
+        "description": "Upsert website content product detail page",
         "parameters": [
           {
             "name": "langCode",
@@ -3166,6 +4376,7 @@
       "get": {
         "operationId": "listPrivacyPolicyContents",
         "summary": "",
+        "description": "List privacy policy contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -3196,6 +4407,7 @@
       "get": {
         "operationId": "getPrivacyPolicyContent",
         "summary": "",
+        "description": "get website content privacy policy page",
         "parameters": [
           {
             "name": "langCode",
@@ -3230,6 +4442,7 @@
       "put": {
         "operationId": "upsertPrivacyPolicyContent",
         "summary": "",
+        "description": "Upsert website content privacy policy page",
         "parameters": [
           {
             "name": "langCode",
@@ -3276,6 +4489,7 @@
       "get": {
         "operationId": "listUserAgreementContents",
         "summary": "",
+        "description": "List user agreement contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -3306,6 +4520,7 @@
       "get": {
         "operationId": "getUserAgreementContent",
         "summary": "",
+        "description": "get website content user agreement page",
         "parameters": [
           {
             "name": "langCode",
@@ -3340,6 +4555,7 @@
       "put": {
         "operationId": "upsertUserAgreementContent",
         "summary": "",
+        "description": "Upsert website content user agreement page",
         "parameters": [
           {
             "name": "langCode",
@@ -3386,6 +4602,7 @@
       "get": {
         "operationId": "listShops",
         "summary": "",
+        "description": "List shops",
         "parameters": [],
         "responses": {
           "200": {
@@ -3416,6 +4633,7 @@
       "get": {
         "operationId": "getShop",
         "summary": "",
+        "description": "get website content shop",
         "parameters": [
           {
             "name": "langCode",
@@ -3450,6 +4668,7 @@
       "put": {
         "operationId": "upsertShop",
         "summary": "",
+        "description": "Upsert website content shop",
         "parameters": [
           {
             "name": "langCode",
@@ -3496,6 +4715,7 @@
       "get": {
         "operationId": "listGiztoyApplicationContents",
         "summary": "",
+        "description": "List giztoy application contents",
         "parameters": [],
         "responses": {
           "200": {
@@ -3526,6 +4746,7 @@
       "get": {
         "operationId": "getGiztoyApplicationContent",
         "summary": "",
+        "description": "get website content giztoy application page",
         "parameters": [
           {
             "name": "langCode",
@@ -3560,6 +4781,7 @@
       "put": {
         "operationId": "upsertGiztoyApplicationContent",
         "summary": "",
+        "description": "Upsert website content giztoy application page",
         "parameters": [
           {
             "name": "langCode",
@@ -3606,6 +4828,7 @@
       "post": {
         "operationId": "createStockSnapshot",
         "summary": "",
+        "description": "create stock snapshot",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -3643,7 +4866,33 @@
       "get": {
         "operationId": "getStockStats",
         "summary": "",
-        "parameters": [],
+        "description": "Retrieve stock stats based on query parameters.",
+        "parameters": [
+          {
+            "name": "startTime",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endTime",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timezone",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Stock statistics result.",
@@ -3670,10 +4919,11 @@
       "get": {
         "operationId": "listStockHourlySnapshot",
         "summary": "",
+        "description": "Retrieves a paginated list of hourly stock snapshots.",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "enum": [
@@ -3685,6 +4935,40 @@
                 "-cutoffTime"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "cutoffTime_gte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cutoffTime_lte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -3720,8 +5004,9 @@
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -3738,11 +5023,120 @@
           },
           {
             "name": "abnormalStates",
-            "required": true,
+            "required": false,
+            "in": "query",
+            "description": "异常状态",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "NO_ABNORMAL",
+                  "REFUNDED_NO_RECEIVED",
+                  "REFUND_ONLY",
+                  "ABNORMAL_SHIPPING",
+                  "PENDING_SHIPMENT",
+                  "IN_USE_AFTER_DESTRUCTION",
+                  "ACTIVED_BEFORE_SHIPPING",
+                  "ACTIVED_AFTER_DESTRUCTION"
+                ]
+              }
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
             "in": "query",
             "schema": {
               "type": "array",
-              "items": {}
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "mfrWeek",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "stockState.status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "stockState.reseller",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "salesOrderNo",
+            "required": false,
+            "in": "query",
+            "description": "销售订单号",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -3775,6 +5169,7 @@
       "get": {
         "operationId": "getWorkSnInfo",
         "summary": "",
+        "description": "Retrieve work sn info based on given sn.",
         "parameters": [
           {
             "name": "sn",
@@ -3811,6 +5206,7 @@
       "get": {
         "operationId": "getWorkSnInfoAIot",
         "summary": "",
+        "description": "Retrieve work info by sn from aiot.",
         "parameters": [
           {
             "name": "sn",
@@ -3847,6 +5243,7 @@
       "get": {
         "operationId": "getWorkSnInfoPms",
         "summary": "",
+        "description": "Retrieve work info by sn from pms.",
         "parameters": [
           {
             "name": "sn",
@@ -3883,6 +5280,7 @@
       "get": {
         "operationId": "getWorkSnInfoPal",
         "summary": "",
+        "description": "pal system info",
         "parameters": [
           {
             "name": "sn",
@@ -3919,6 +5317,7 @@
       "get": {
         "operationId": "listWorkSnInfoPalPayments",
         "summary": "",
+        "description": "pal payments info",
         "parameters": [
           {
             "name": "sn",
@@ -3930,7 +5329,7 @@
           },
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "enum": [
@@ -3940,6 +5339,24 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -3972,6 +5389,7 @@
       "get": {
         "operationId": "listWrokSnInfoPalDeviceLogs",
         "summary": "",
+        "description": "pal device log",
         "parameters": [
           {
             "name": "sn",
@@ -3983,7 +5401,7 @@
           },
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "enum": [
@@ -3993,6 +5411,24 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -4025,6 +5461,7 @@
       "post": {
         "operationId": "createLeads",
         "summary": "",
+        "description": "Create leads",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -4060,11 +5497,13 @@
       "get": {
         "operationId": "listLeads",
         "summary": "",
+        "description": "List leadss",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -4073,6 +5512,62 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "email_like",
+            "required": false,
+            "in": "query",
+            "description": "邮箱 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "email",
+            "required": false,
+            "in": "query",
+            "description": "邮箱",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -4105,6 +5600,7 @@
       "get": {
         "operationId": "getLeads",
         "summary": "",
+        "description": "Find leads by id",
         "parameters": [
           {
             "name": "leadsId",
@@ -4139,6 +5635,7 @@
       "patch": {
         "operationId": "updateLeads",
         "summary": "",
+        "description": "Update leads",
         "parameters": [
           {
             "name": "leadsId",
@@ -4183,6 +5680,7 @@
       "delete": {
         "operationId": "deleteLeads",
         "summary": "",
+        "description": "Delete leads",
         "parameters": [
           {
             "name": "leadsId",
@@ -4212,6 +5710,7 @@
       "post": {
         "operationId": "createMarkdownContent",
         "summary": "",
+        "description": "Create markdown content",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -4247,11 +5746,13 @@
       "get": {
         "operationId": "listMarkdownContents",
         "summary": "",
+        "description": "List markdown contents",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
+            "description": "排序参数",
             "schema": {
               "enum": [
                 "createAt",
@@ -4260,6 +5761,74 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "文档名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "文档名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -4292,6 +5861,7 @@
       "get": {
         "operationId": "getMarkdownContent",
         "summary": "",
+        "description": "Find markdown content by id",
         "parameters": [
           {
             "name": "markdownContentId",
@@ -4326,6 +5896,7 @@
       "patch": {
         "operationId": "updateMarkdownContent",
         "summary": "",
+        "description": "Update markdown content",
         "parameters": [
           {
             "name": "markdownContentId",
@@ -4370,6 +5941,7 @@
       "delete": {
         "operationId": "deleteMarkdownContent",
         "summary": "",
+        "description": "Delete markdown content",
         "parameters": [
           {
             "name": "markdownContentId",
@@ -4399,6 +5971,7 @@
       "post": {
         "operationId": "createLabel",
         "summary": "",
+        "description": "Create label",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -4434,10 +6007,11 @@
       "get": {
         "operationId": "listLabel",
         "summary": "",
+        "description": "List labels",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "enum": [
@@ -4447,6 +6021,72 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "描述 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "标签名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description",
+            "required": false,
+            "in": "query",
+            "description": "标签描述",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -4479,6 +6119,7 @@
       "get": {
         "operationId": "getLabel",
         "summary": "",
+        "description": "Find label by id",
         "parameters": [
           {
             "name": "labelId",
@@ -4513,6 +6154,7 @@
       "patch": {
         "operationId": "updateLabel",
         "summary": "",
+        "description": "Update label",
         "parameters": [
           {
             "name": "labelId",
@@ -4557,6 +6199,7 @@
       "delete": {
         "operationId": "deleteLabel",
         "summary": "",
+        "description": "Delete label",
         "parameters": [
           {
             "name": "labelId",
@@ -4586,6 +6229,7 @@
       "post": {
         "operationId": "createArtAsset",
         "summary": "",
+        "description": "Create art-asset",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -4621,10 +6265,11 @@
       "get": {
         "operationId": "listArtAsset",
         "summary": "",
+        "description": "List art-assets",
         "parameters": [
           {
             "name": "_sort",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "enum": [
@@ -4634,6 +6279,84 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type_start",
+            "required": false,
+            "in": "query",
+            "description": "类型 前缀匹配",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "美术资源名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "文件类型",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -4666,6 +6389,7 @@
       "get": {
         "operationId": "getArtAsset",
         "summary": "",
+        "description": "Find art-asset by id",
         "parameters": [
           {
             "name": "artAssetId",
@@ -4700,6 +6424,7 @@
       "patch": {
         "operationId": "updateArtAsset",
         "summary": "",
+        "description": "Update art-asset",
         "parameters": [
           {
             "name": "artAssetId",
@@ -4744,6 +6469,7 @@
       "delete": {
         "operationId": "deleteArtAsset",
         "summary": "",
+        "description": "Delete art-asset",
         "parameters": [
           {
             "name": "artAssetId",
@@ -4800,7 +6526,38 @@
       },
       "CreateDeviceGenRecordDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "seriesId": {
+            "type": "string"
+          },
+          "sellerId": {
+            "type": "string"
+          },
+          "mfrId": {
+            "type": "string"
+          },
+          "mfrWeek": {
+            "type": "string",
+            "description": "生产批次"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "guaranteeDays": {
+            "type": "number",
+            "description": "保修天数"
+          }
+        },
+        "required": [
+          "mfrWeek",
+          "sku",
+          "quantity"
+        ]
       },
       "DeviceGenRecordStatus": {
         "type": "string",
@@ -4810,60 +6567,364 @@
           "ERROR"
         ]
       },
+      "DeviceMfr": {
+        "type": "object",
+        "properties": {
+          "mfrName": {
+            "type": "string",
+            "description": "生产商名称"
+          },
+          "mfrNo": {
+            "type": "number",
+            "description": "生产商编号"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "mfrName",
+          "mfrNo",
+          "id"
+        ]
+      },
+      "DeviceSeries": {
+        "type": "object",
+        "properties": {
+          "seriesName": {
+            "type": "string",
+            "description": "系列模型名称"
+          },
+          "seriesNo": {
+            "type": "number",
+            "description": "系列模型编号"
+          },
+          "bu": {
+            "type": "string",
+            "description": "商业单位（business unit）"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "seriesName",
+          "seriesNo",
+          "bu",
+          "id"
+        ]
+      },
+      "DeviceSeller": {
+        "type": "object",
+        "properties": {
+          "sellerName": {
+            "type": "string",
+            "description": "销售渠道名称"
+          },
+          "sellerNo": {
+            "type": "number",
+            "description": "销售渠道编号"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "sellerName",
+          "sellerNo",
+          "id"
+        ]
+      },
       "DeviceGenRecord": {
         "type": "object",
         "properties": {
           "status": {
             "$ref": "#/components/schemas/DeviceGenRecordStatus"
+          },
+          "mfr": {
+            "description": "生产商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeviceMfr"
+              }
+            ]
+          },
+          "series": {
+            "description": "系列",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeviceSeries"
+              }
+            ]
+          },
+          "seller": {
+            "description": "销售渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeviceSeller"
+              }
+            ]
+          },
+          "mfrWeek": {
+            "type": "string",
+            "description": "生产批次"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "genAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "生成时间"
+          },
+          "guaranteeDays": {
+            "type": "number",
+            "description": "保修天数"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
-          "status"
+          "mfr",
+          "series",
+          "seller",
+          "mfrWeek",
+          "sku",
+          "quantity",
+          "id"
         ]
       },
       "UpdateDeviceGenRecordDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "mfrWeek": {
+            "type": "string",
+            "description": "生产批次"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "guaranteeDays": {
+            "type": "number",
+            "description": "保修天数"
+          },
+          "seriesId": {
+            "type": "string"
+          },
+          "sellerId": {
+            "type": "string"
+          },
+          "mfrId": {
+            "type": "string"
+          }
+        }
       },
       "CreateDeviceSeriesDto": {
         "type": "object",
-        "properties": {}
-      },
-      "DeviceSeries": {
-        "type": "object",
-        "properties": {}
+        "properties": {
+          "seriesName": {
+            "type": "string",
+            "description": "系列模型名称"
+          },
+          "bu": {
+            "type": "string",
+            "description": "商业单位（business unit）"
+          }
+        },
+        "required": [
+          "seriesName",
+          "bu"
+        ]
       },
       "UpdateDeviceSeriesDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "seriesName": {
+            "type": "string",
+            "description": "系列模型名称"
+          },
+          "bu": {
+            "type": "string",
+            "description": "商业单位（business unit）"
+          }
+        }
       },
       "CreateDeviceSellerDto": {
         "type": "object",
-        "properties": {}
-      },
-      "DeviceSeller": {
-        "type": "object",
-        "properties": {}
+        "properties": {
+          "sellerName": {
+            "type": "string",
+            "description": "销售渠道名称"
+          }
+        },
+        "required": [
+          "sellerName"
+        ]
       },
       "UpdateDeviceSellerDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "sellerName": {
+            "type": "string",
+            "description": "销售渠道名称"
+          }
+        }
       },
       "CreateDeviceMfrDto": {
         "type": "object",
-        "properties": {}
-      },
-      "DeviceMfr": {
-        "type": "object",
-        "properties": {}
+        "properties": {
+          "mfrName": {
+            "type": "string",
+            "description": "生产商名称"
+          }
+        },
+        "required": [
+          "mfrName"
+        ]
       },
       "UpdateDeviceMfrDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "mfrName": {
+            "type": "string",
+            "description": "生产商名称"
+          }
+        }
       },
       "CreateDeviceDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "seriesId": {
+            "type": "string"
+          },
+          "sellerId": {
+            "type": "string"
+          },
+          "mfrId": {
+            "type": "string"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
+          },
+          "name": {
+            "type": "string",
+            "description": "设备名称"
+          },
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码"
+          },
+          "mfrWeek": {
+            "type": "string",
+            "description": "生产批次"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "批量生成 Id"
+          },
+          "guaranteeDays": {
+            "type": "number",
+            "description": "保修天数"
+          }
+        },
+        "required": [
+          "eid",
+          "name",
+          "sn",
+          "sku"
+        ]
       },
       "DeviceStatus": {
         "type": "string",
@@ -4888,24 +6949,6 @@
           "ACTIVED_AFTER_DESTRUCTION"
         ]
       },
-      "Device": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "$ref": "#/components/schemas/DeviceStatus"
-          },
-          "abnormalStates": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DeviceAbnormalState"
-            }
-          }
-        },
-        "required": [
-          "status",
-          "abnormalStates"
-        ]
-      },
       "DeviceStockStatus": {
         "type": "string",
         "enum": [
@@ -4920,70 +6963,9 @@
           "WHOLESALE"
         ]
       },
-      "UpdateDeviceDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "GetDeviceByEid": {
-        "type": "object",
-        "properties": {}
-      },
-      "GetDeviceBySn": {
-        "type": "object",
-        "properties": {}
-      },
-      "AggregateDeviceDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "DeviceAggregateResult": {
-        "type": "object",
-        "properties": {}
-      },
-      "OutboundDeviceDto": {
-        "type": "object",
-        "properties": {
-          "outboundType": {
-            "$ref": "#/components/schemas/StockTxnOutboundType"
-          }
-        },
-        "required": [
-          "outboundType"
-        ]
-      },
-      "InboundDeviceDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "BatchBoundDeviceDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateActivationStatusDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateLastSeenDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateStatusDto": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "$ref": "#/components/schemas/DeviceStatus"
-          }
-        },
-        "required": [
-          "status"
-        ]
-      },
-      "UpdateSalesOrderNoDto": {
-        "type": "object",
-        "properties": {}
-      },
       "StockTxnMethod": {
         "type": "string",
+        "description": "方法",
         "enum": [
           "DIRECT",
           "BATCH"
@@ -4991,6 +6973,7 @@
       },
       "StockTxnType": {
         "type": "string",
+        "description": "类型",
         "enum": [
           "INBOUND",
           "OUTBOUND"
@@ -4998,10 +6981,88 @@
       },
       "StockTxnStatus": {
         "type": "string",
+        "description": "状态",
         "enum": [
           "CREATED",
           "WORKING_INPROGRESS",
           "COMPLETED"
+        ]
+      },
+      "StockTxnFileRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "文件链接"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "文件类型"
+          }
+        },
+        "required": [
+          "url",
+          "mimeType"
+        ]
+      },
+      "StockTxnApiRequest": {
+        "type": "object",
+        "properties": {
+          "outboundType": {
+            "$ref": "#/components/schemas/StockTxnOutboundType"
+          },
+          "deviceSn": {
+            "type": "string",
+            "description": "设备SN"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "设备ID"
+          },
+          "reseller": {
+            "type": "string",
+            "description": "出库经销商"
+          }
+        },
+        "required": [
+          "deviceSn",
+          "deviceId"
+        ]
+      },
+      "StockTxnExceptionCode": {
+        "type": "string",
+        "description": "异常编码",
+        "enum": [
+          "DEVICE_SN_MISS",
+          "DEVICE_SN_NOT_FOUND",
+          "OUTBOUND_TYPE_MISS",
+          "OUTBOUND_TYPE_NOT_MATCH",
+          "RESELLER_NOT_FOUND",
+          "FILE_PARSE_ERROR",
+          "UNKNOWN_ERROR"
+        ]
+      },
+      "StockTxnException": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/StockTxnExceptionCode"
+          },
+          "rowNumber": {
+            "type": "number",
+            "description": "行数"
+          },
+          "rowData": {
+            "type": "string",
+            "description": "行数据"
+          },
+          "message": {
+            "type": "string",
+            "description": "错误信息"
+          }
+        },
+        "required": [
+          "code"
         ]
       },
       "StockTxn": {
@@ -5015,28 +7076,565 @@
           },
           "status": {
             "$ref": "#/components/schemas/StockTxnStatus"
+          },
+          "fileRequest": {
+            "description": "批量操作",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StockTxnFileRequest"
+              }
+            ]
+          },
+          "apiRequest": {
+            "description": "直接操作",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StockTxnApiRequest"
+              }
+            ]
+          },
+          "completeAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "完成时间"
+          },
+          "uid": {
+            "type": "string",
+            "description": "操作员的用户ID"
+          },
+          "operateIp": {
+            "type": "string",
+            "description": "操作IP地址"
+          },
+          "total": {
+            "type": "number",
+            "description": "本次出入库总数"
+          },
+          "success": {
+            "type": "number",
+            "description": "本次出入库成功数量"
+          },
+          "exceptions": {
+            "description": "异常信息",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StockTxnException"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
           "method",
           "type",
-          "status"
+          "status",
+          "uid",
+          "operateIp",
+          "id"
         ]
-      },
-      "CreateResellerDto": {
-        "type": "object",
-        "properties": {}
       },
       "Reseller": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "bu": {
+            "type": "string",
+            "description": "业务单元"
+          },
+          "lastOutboundTxn": {
+            "description": "最近出库记录",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StockTxn"
+              }
+            ]
+          },
+          "lastOutboundQty": {
+            "type": "number",
+            "description": "最近出库数量"
+          },
+          "lastOutboundAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最近出库时间"
+          },
+          "totalOutboundQty": {
+            "type": "number",
+            "description": "总出库数量"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "bu",
+          "id"
+        ]
+      },
+      "StockState": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DeviceStockStatus"
+          },
+          "outboundType": {
+            "$ref": "#/components/schemas/StockTxnOutboundType"
+          },
+          "lastStockTxn": {
+            "description": "最近出入库记录",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StockTxn"
+              }
+            ]
+          },
+          "reseller": {
+            "description": "经销商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Reseller"
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          }
+        },
+        "required": [
+          "status",
+          "lastStockTxn"
+        ]
+      },
+      "Device": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DeviceStatus"
+          },
+          "abnormalStates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceAbnormalState"
+            }
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
+          },
+          "name": {
+            "type": "string",
+            "description": "设备名称"
+          },
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码"
+          },
+          "mfr": {
+            "description": "生产商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeviceMfr"
+              }
+            ]
+          },
+          "mfrWeek": {
+            "type": "string",
+            "description": "生产批次"
+          },
+          "seller": {
+            "description": "销售渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeviceSeller"
+              }
+            ]
+          },
+          "series": {
+            "description": "设备系列",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeviceSeries"
+              }
+            ]
+          },
+          "statUpdDesc": {
+            "type": "string",
+            "description": "设备状态变更说明"
+          },
+          "activateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间"
+          },
+          "activateCity": {
+            "type": "string",
+            "description": "激活城市"
+          },
+          "activateIp": {
+            "type": "string",
+            "description": "激活时的 ip 地址"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间\n这部分依赖 Agent 更新"
+          },
+          "lastSeenIp": {
+            "type": "string",
+            "description": "最后活跃 IP\n这部分依赖 Agent 更新"
+          },
+          "destroyAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "销毁时间"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "批量生成 Id"
+          },
+          "guaranteeDays": {
+            "type": "number",
+            "description": "保修天数"
+          },
+          "stockState": {
+            "description": "出入库状态",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StockState"
+              }
+            ]
+          },
+          "statusUpdateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "设备（销售）状态更新时间"
+          },
+          "salesOrderNo": {
+            "type": "string",
+            "description": "销售订单号"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "status",
+          "eid",
+          "name",
+          "sn",
+          "sku",
+          "id"
+        ]
+      },
+      "UpdateDeviceDto": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户 Id"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
+          },
+          "name": {
+            "type": "string",
+            "description": "设备名称"
+          },
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码"
+          },
+          "mfrWeek": {
+            "type": "string",
+            "description": "生产批次"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "批量生成 Id"
+          },
+          "guaranteeDays": {
+            "type": "number",
+            "description": "保修天数"
+          },
+          "sellerId": {
+            "type": "string"
+          },
+          "mfrId": {
+            "type": "string"
+          }
+        }
+      },
+      "GetDeviceByEid": {
+        "type": "object",
+        "properties": {
+          "eid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eid"
+        ]
+      },
+      "GetDeviceBySn": {
+        "type": "object",
+        "properties": {
+          "sn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sn"
+        ]
+      },
+      "AggregateDeviceDto": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "The group by clause",
+            "enum": [
+              "uid"
+            ]
+          }
+        }
+      },
+      "DeviceAggregateResult": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "所属用户"
+          },
+          "count": {
+            "type": "number",
+            "description": "统计数量"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
+      "OutboundDeviceDto": {
+        "type": "object",
+        "properties": {
+          "outboundType": {
+            "$ref": "#/components/schemas/StockTxnOutboundType"
+          },
+          "resellerId": {
+            "type": "string",
+            "description": "经销商ID"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "outboundType"
+        ]
+      },
+      "InboundDeviceDto": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "BatchBoundDeviceDto": {
+        "type": "object",
+        "properties": {
+          "fileUrl": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fileUrl"
+        ]
+      },
+      "UpdateActivationStatusDto": {
+        "type": "object",
+        "properties": {
+          "activateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间"
+          },
+          "activateIp": {
+            "type": "string",
+            "description": "激活时的 ip 地址"
+          }
+        }
+      },
+      "UpdateLastSeenDto": {
+        "type": "object",
+        "properties": {
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间\n这部分依赖 Agent 更新"
+          },
+          "lastSeenIp": {
+            "type": "string",
+            "description": "最后活跃 IP\n这部分依赖 Agent 更新"
+          }
+        }
+      },
+      "UpdateStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DeviceStatus"
+          },
+          "statUpdDesc": {
+            "type": "string",
+            "description": "设备状态变更说明"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "UpdateSalesOrderNoDto": {
+        "type": "object",
+        "properties": {
+          "salesOrderNo": {
+            "type": "string",
+            "description": "销售订单号"
+          }
+        }
+      },
+      "CreateResellerDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "bu": {
+            "type": "string",
+            "description": "业务单元"
+          }
+        },
+        "required": [
+          "name",
+          "bu"
+        ]
       },
       "UpdateResellerDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "bu": {
+            "type": "string",
+            "description": "业务单元"
+          }
+        }
       },
       "MaterialType": {
         "type": "string",
+        "description": "物料分类",
         "enum": [
           "FG",
           "EC",
@@ -5051,6 +7649,7 @@
       },
       "MaterialTexture": {
         "type": "string",
+        "description": "物料材质",
         "enum": [
           "AAA",
           "ABS",
@@ -5068,6 +7667,7 @@
       },
       "MaterialColor": {
         "type": "string",
+        "description": "物料颜色",
         "enum": [
           "A",
           "B",
@@ -5098,12 +7698,79 @@
           },
           "color": {
             "$ref": "#/components/schemas/MaterialColor"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "是否归档"
+          },
+          "archiveAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "归档时间"
+          },
+          "picture": {
+            "type": "string",
+            "description": "物料图片"
+          },
+          "name": {
+            "type": "string",
+            "description": "物料名"
+          },
+          "week": {
+            "type": "number",
+            "description": "周次"
+          },
+          "description": {
+            "type": "string",
+            "description": "规格描述"
           }
         },
         "required": [
           "type",
           "texture",
-          "color"
+          "color",
+          "name",
+          "week"
+        ]
+      },
+      "MaterialResource": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "资源图片"
+          },
+          "name": {
+            "type": "string",
+            "description": "资源文件名"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "url",
+          "name",
+          "id"
         ]
       },
       "Material": {
@@ -5117,148 +7784,1337 @@
           },
           "color": {
             "$ref": "#/components/schemas/MaterialColor"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "是否归档"
+          },
+          "archiveAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "归档时间"
+          },
+          "picture": {
+            "type": "string",
+            "description": "物料图片"
+          },
+          "name": {
+            "type": "string",
+            "description": "物料名"
+          },
+          "code": {
+            "type": "string",
+            "description": "物料号"
+          },
+          "week": {
+            "type": "number",
+            "description": "周次"
+          },
+          "description": {
+            "type": "string",
+            "description": "规格描述"
+          },
+          "bom": {
+            "description": "subschema 和 nested path 区别\nhttps://mongoosejs.com/docs/subdocs.html#altsyntax",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BomItem"
+            }
+          },
+          "resources": {
+            "description": "资源",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaterialResource"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
           "type",
           "texture",
-          "color"
+          "color",
+          "name",
+          "code",
+          "week",
+          "bom",
+          "resources",
+          "id"
         ]
-      },
-      "UpsertMaterialDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateMaterialDto": {
-        "type": "object",
-        "properties": {}
       },
       "BomItem": {
         "type": "object",
         "properties": {
           "material": {
-            "$ref": "#/components/schemas/Material"
+            "description": "物料信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Material"
+              }
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "description": "物料数量"
           }
         },
         "required": [
-          "material"
+          "material",
+          "quantity"
         ]
+      },
+      "UpsertMaterialDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "物料号"
+          },
+          "name": {
+            "type": "string",
+            "description": "物料名"
+          },
+          "description": {
+            "type": "string",
+            "description": "规格描述"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ]
+      },
+      "UpdateMaterialDto": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "规格描述"
+          },
+          "name": {
+            "type": "string",
+            "description": "物料名"
+          },
+          "picture": {
+            "type": "string",
+            "description": "物料图片"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "是否归档"
+          },
+          "archiveAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "归档时间"
+          }
+        }
       },
       "AddBomDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "materialId": {
+            "type": "string",
+            "description": "物料Id"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "物料数量"
+          }
+        },
+        "required": [
+          "materialId",
+          "quantity"
+        ]
       },
       "UpdateBomDto": {
         "type": "object",
-        "properties": {}
-      },
-      "MaterialResource": {
-        "type": "object",
-        "properties": {}
+        "properties": {
+          "quantity": {
+            "type": "number",
+            "description": "物料数量"
+          }
+        }
       },
       "AddMaterialResourceDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "资源图片"
+          },
+          "name": {
+            "type": "string",
+            "description": "资源文件名"
+          }
+        },
+        "required": [
+          "url",
+          "name"
+        ]
       },
       "UpdateMaterialResourceDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "资源图片"
+          },
+          "name": {
+            "type": "string",
+            "description": "资源文件名"
+          }
+        }
       },
       "CreateProductDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "商品名"
+          },
+          "spu": {
+            "type": "string",
+            "description": "SPU"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU"
+          },
+          "code": {
+            "type": "string",
+            "description": "物料号"
+          },
+          "model": {
+            "type": "string",
+            "description": "型号"
+          },
+          "barcode": {
+            "type": "string",
+            "description": "条形编码"
+          },
+          "picture": {
+            "type": "string",
+            "description": "商品图片"
+          }
+        },
+        "required": [
+          "name",
+          "sku"
+        ]
       },
       "Product": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "商品名"
+          },
+          "spu": {
+            "type": "string",
+            "description": "SPU"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU"
+          },
+          "code": {
+            "type": "string",
+            "description": "物料号"
+          },
+          "model": {
+            "type": "string",
+            "description": "型号"
+          },
+          "barcode": {
+            "type": "string",
+            "description": "条形编码"
+          },
+          "picture": {
+            "type": "string",
+            "description": "商品图片"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "sku",
+          "id"
+        ]
       },
       "UpdateProductDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "商品名"
+          },
+          "spu": {
+            "type": "string",
+            "description": "SPU"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU"
+          },
+          "code": {
+            "type": "string",
+            "description": "物料号"
+          },
+          "model": {
+            "type": "string",
+            "description": "型号"
+          },
+          "barcode": {
+            "type": "string",
+            "description": "条形编码"
+          },
+          "picture": {
+            "type": "string",
+            "description": "商品图片"
+          }
+        }
+      },
+      "AboutUsImage": {
+        "type": "object",
+        "properties": {
+          "webUrl": {
+            "type": "string",
+            "description": "配图-图片地址-网页端"
+          },
+          "mobileUrl": {
+            "type": "string",
+            "description": "配图-图片地址-移动端"
+          }
+        }
       },
       "AboutUsPage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "image": {
+            "description": "配图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AboutUsImage"
+              }
+            ]
+          },
+          "langCode": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "id"
+        ]
       },
       "UpsertAboutUsPageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "image": {
+            "description": "配图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AboutUsImage"
+              }
+            ]
+          }
+        }
+      },
+      "ApplicationQr": {
+        "type": "object",
+        "properties": {
+          "download": {
+            "type": "string",
+            "description": "扫描二维码-图片"
+          },
+          "downloadUrl": {
+            "type": "string",
+            "description": "扫描二维码-图片地址"
+          }
+        }
+      },
+      "ApplicationDownload": {
+        "type": "object",
+        "properties": {
+          "androidUrl": {
+            "type": "string",
+            "description": "下载地址-android"
+          },
+          "iosUrl": {
+            "type": "string",
+            "description": "下载地址-ios"
+          }
+        }
+      },
+      "ApplicationMaterial": {
+        "type": "object",
+        "properties": {
+          "appImageWebUrl": {
+            "type": "string",
+            "description": "app图片素材-图片地址-网页端"
+          },
+          "appImageMobileUrl": {
+            "type": "string",
+            "description": "app图片素材-图片地址-移动端"
+          }
+        }
+      },
+      "ApplicationImage": {
+        "type": "object",
+        "properties": {
+          "progressImageWebUrl": {
+            "type": "string",
+            "description": "配图-右上图片地址-网页端"
+          },
+          "progressImageMobileUrl": {
+            "type": "string",
+            "description": "配图-右上图片地址-移动端"
+          },
+          "conversationImageWebUrl": {
+            "type": "string",
+            "description": "配图-左下图片地址-网页端"
+          },
+          "conversationImageMobileUrl": {
+            "type": "string",
+            "description": "配图-左下图片地址-网页端"
+          }
+        }
       },
       "ApplicationPage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "qr": {
+            "description": "扫描二维码",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationQr"
+              }
+            ]
+          },
+          "download": {
+            "description": "下载地址",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationDownload"
+              }
+            ]
+          },
+          "material": {
+            "description": "app图片素材",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationMaterial"
+              }
+            ]
+          },
+          "image": {
+            "description": "配图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationImage"
+              }
+            ]
+          },
+          "langCode": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "id"
+        ]
       },
       "UpsertApplicationPageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "qr": {
+            "description": "扫描二维码",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationQr"
+              }
+            ]
+          },
+          "download": {
+            "description": "下载地址",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationDownload"
+              }
+            ]
+          },
+          "material": {
+            "description": "app图片素材",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationMaterial"
+              }
+            ]
+          },
+          "image": {
+            "description": "配图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationImage"
+              }
+            ]
+          }
+        }
+      },
+      "FaqItem": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          }
+        }
+      },
+      "FaqSection": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaqItem"
+            }
+          }
+        }
       },
       "FaqPage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaqSection"
+            }
+          },
+          "langCode": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "id"
+        ]
       },
       "UpsertFaqPageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaqSection"
+            }
+          }
+        }
+      },
+      "HomeHero": {
+        "type": "object",
+        "properties": {
+          "videoUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "HomeFeature": {
+        "type": "object",
+        "properties": {
+          "imageWebUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "imageMobileUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HomeApp": {
+        "type": "object",
+        "properties": {
+          "imageWebUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "imageMobileUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HomeComment": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "imageCircle": {
+            "type": "boolean"
+          }
+        }
       },
       "HomePage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "hero": {
+            "$ref": "#/components/schemas/HomeHero"
+          },
+          "feature": {
+            "$ref": "#/components/schemas/HomeFeature"
+          },
+          "app": {
+            "$ref": "#/components/schemas/HomeApp"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeComment"
+            }
+          },
+          "langCode": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "id"
+        ]
       },
       "UpsertHomePageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "hero": {
+            "$ref": "#/components/schemas/HomeHero"
+          },
+          "feature": {
+            "$ref": "#/components/schemas/HomeFeature"
+          },
+          "app": {
+            "$ref": "#/components/schemas/HomeApp"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeComment"
+            }
+          }
+        }
+      },
+      "ProductDetail": {
+        "type": "object",
+        "properties": {
+          "videoUrl": {
+            "type": "string"
+          }
+        }
       },
       "ProductDetailPage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "hero": {
+            "$ref": "#/components/schemas/ProductDetail"
+          },
+          "langCode": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "id"
+        ]
       },
       "UpsertProductDetailPageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "hero": {
+            "$ref": "#/components/schemas/ProductDetail"
+          }
+        }
+      },
+      "MarkdownContent": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "文档名称"
+          },
+          "content": {
+            "type": "string",
+            "description": "文档内容"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "content",
+          "id"
+        ]
       },
       "PrivacyPolicyPage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "langCode": {
+            "type": "string"
+          },
+          "markdownContent": {
+            "$ref": "#/components/schemas/MarkdownContent"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "markdownContent",
+          "id"
+        ]
       },
       "UpsertPrivacyPolicyPageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "markdownContentId": {
+            "type": "string"
+          }
+        }
       },
       "UserAgreementPage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "langCode": {
+            "type": "string"
+          },
+          "markdownContent": {
+            "$ref": "#/components/schemas/MarkdownContent"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "markdownContent",
+          "id"
+        ]
       },
       "UpsertUserAgreementPageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "markdownContentId": {
+            "type": "string"
+          }
+        }
       },
       "Shop": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
+          },
+          "tmallUrl": {
+            "type": "string",
+            "description": "天猫商店链接"
+          },
+          "tmallQr": {
+            "type": "string",
+            "description": "天猫商店二维码"
+          },
+          "tikTokCommand": {
+            "type": "string",
+            "description": "抖音口令"
+          },
+          "tikTokQr": {
+            "type": "string",
+            "description": "抖音二维码"
+          },
+          "officialUrl": {
+            "type": "string",
+            "description": "官方商城链接"
+          },
+          "officialQr": {
+            "type": "string",
+            "description": "官方商城二维码"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "id"
+        ]
       },
       "UpsertShopDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "tmallUrl": {
+            "type": "string",
+            "description": "天猫商店链接"
+          },
+          "tmallQr": {
+            "type": "string",
+            "description": "天猫商店二维码"
+          },
+          "tikTokCommand": {
+            "type": "string",
+            "description": "抖音口令"
+          },
+          "tikTokQr": {
+            "type": "string",
+            "description": "抖音二维码"
+          },
+          "officialUrl": {
+            "type": "string",
+            "description": "官方商城链接"
+          },
+          "officialQr": {
+            "type": "string",
+            "description": "官方商城二维码"
+          }
+        }
       },
       "GiztoyApplicationPage": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "qr": {
+            "description": "扫描二维码",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationQr"
+              }
+            ]
+          },
+          "download": {
+            "description": "下载地址",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationDownload"
+              }
+            ]
+          },
+          "slogan": {
+            "type": "string"
+          },
+          "langCode": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "langCode",
+          "id"
+        ]
       },
       "UpsertGiztoyApplicationPageDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "qr": {
+            "description": "扫描二维码",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationQr"
+              }
+            ]
+          },
+          "download": {
+            "description": "下载地址",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicationDownload"
+              }
+            ]
+          },
+          "slogan": {
+            "type": "string"
+          }
+        }
       },
       "CreateStockHourlySnapshotDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "cutoffTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cutoffTime",
+          "availableStock",
+          "toBeDestroyed",
+          "destroyed",
+          "toBeReceived",
+          "abnormalShipped",
+          "toBeShipped",
+          "refundOnly",
+          "usedAfterDestroyed"
+        ]
       },
       "StockHourlySnapshot": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "cutoffTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "cutoffTime",
+          "availableStock",
+          "toBeDestroyed",
+          "destroyed",
+          "toBeReceived",
+          "abnormalShipped",
+          "toBeShipped",
+          "refundOnly",
+          "usedAfterDestroyed",
+          "id"
+        ]
+      },
+      "StockTotals": {
+        "type": "object",
+        "properties": {
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "availableStock",
+          "toBeDestroyed",
+          "destroyed",
+          "toBeReceived",
+          "abnormalShipped",
+          "toBeShipped",
+          "refundOnly",
+          "usedAfterDestroyed"
+        ]
+      },
+      "StockTrend": {
+        "type": "object",
+        "properties": {
+          "timePoint": {
+            "type": "string"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "timePoint",
+          "availableStock",
+          "toBeDestroyed",
+          "destroyed",
+          "toBeReceived",
+          "abnormalShipped",
+          "toBeShipped",
+          "refundOnly",
+          "usedAfterDestroyed"
+        ]
       },
       "StockStatsResult": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "total": {
+            "$ref": "#/components/schemas/StockTotals"
+          },
+          "trend": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StockTrend"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "trend"
+        ]
       },
       "StockItem": {
         "type": "object",
@@ -5271,12 +9127,70 @@
           },
           "stockOutboundType": {
             "$ref": "#/components/schemas/StockTxnOutboundType"
+          },
+          "sn": {
+            "type": "string",
+            "description": "SN 取值：device.sn"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU 取值：device.sku"
+          },
+          "sellerName": {
+            "type": "string",
+            "description": "销售渠道, 取值：device.seller.name"
+          },
+          "mfrWeek": {
+            "type": "string",
+            "description": "生产批次, 取值：device.mfrWeek"
+          },
+          "statusUpdateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "设备（销售）状态更新时间, 取值：device.statusUpdateAt"
+          },
+          "stockResellerName": {
+            "type": "string",
+            "description": "经销商, 取值 device.stockState.reseller.name"
+          },
+          "stockStatusUpdateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "出入库状态更新时间,取值 device.stockState.updateAt"
+          },
+          "activateIp": {
+            "type": "string",
+            "description": "激活 IP, 取值 device.activeIp"
+          },
+          "abnormalStates": {
+            "type": "array",
+            "description": "异常状态",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NO_ABNORMAL",
+                "REFUNDED_NO_RECEIVED",
+                "REFUND_ONLY",
+                "ABNORMAL_SHIPPING",
+                "PENDING_SHIPMENT",
+                "IN_USE_AFTER_DESTRUCTION",
+                "ACTIVED_BEFORE_SHIPPING",
+                "ACTIVED_AFTER_DESTRUCTION"
+              ]
+            }
+          },
+          "salesOrderNo": {
+            "type": "string",
+            "description": "销售订单号"
           }
         },
         "required": [
           "status",
           "stockStatus",
-          "stockOutboundType"
+          "sn",
+          "sku",
+          "sellerName",
+          "stockStatusUpdateAt"
         ]
       },
       "WorkSnInfoResult": {
@@ -5310,9 +9224,362 @@
           "week"
         ]
       },
+      "GearState": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "number",
+            "description": "更新时间: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "GearVolume": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          }
+        },
+        "required": [
+          "update_at"
+        ]
+      },
+      "GearBattery": {
+        "type": "object",
+        "properties": {
+          "percentage": {
+            "type": "number",
+            "description": "当前的百分比"
+          },
+          "is_charging": {
+            "type": "boolean",
+            "description": "是否在充电"
+          },
+          "voltage": {
+            "type": "number",
+            "description": "电压(毫伏)"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "摄氏度"
+          },
+          "original_capacity": {
+            "type": "number",
+            "description": "电池原始容量 mAh"
+          },
+          "current_capacity": {
+            "type": "number",
+            "description": "电池当前容量 mAh"
+          },
+          "cycle_count": {
+            "type": "number",
+            "description": "充电循环次数"
+          }
+        }
+      },
+      "GearWifiNetwork": {
+        "type": "object",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "IP"
+          },
+          "gateway": {
+            "type": "string",
+            "description": "gateway"
+          },
+          "dns": {
+            "description": "dns",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          },
+          "rssi": {
+            "type": "number",
+            "description": "rssi"
+          },
+          "mac": {
+            "type": "string",
+            "description": "mac"
+          }
+        }
+      },
+      "GearSystemVersion": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "description": "更新时间",
+            "format": "epoch-millis"
+          },
+          "current_build": {
+            "type": "number",
+            "description": "当前 build 版本"
+          },
+          "currenct_version": {
+            "type": "string",
+            "description": "当前版本"
+          },
+          "installing_build": {
+            "type": "number",
+            "description": "当前安装的 build 版本"
+          },
+          "installing_version": {
+            "type": "string",
+            "description": "当前安装的版本"
+          },
+          "installing_percentage": {
+            "type": "number",
+            "description": "安装进度"
+          }
+        }
+      },
+      "WifiStore": {
+        "type": "object",
+        "properties": {
+          "last_connect_at": {
+            "type": "number",
+            "description": "该 WiFi 的上次连接时间，如果存储后从未连接过（例如通过 Command 设置的），则不上传此字段，或者上传 0",
+            "format": "epoch-millis"
+          },
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          }
+        }
+      },
+      "GearWifiStore": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "list": {
+            "description": "list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WifiStore"
+            }
+          }
+        }
+      },
+      "WifiScan": {
+        "type": "object",
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "rssi": {
+            "type": "number",
+            "description": "rssi"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          }
+        }
+      },
+      "GearWifiScan": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "list": {
+            "description": "list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WifiScan"
+            }
+          }
+        }
+      },
+      "GearSystemCpu": {
+        "type": "object",
+        "properties": {
+          "load_avg": {
+            "type": "number",
+            "description": "5 分钟的平均 load"
+          },
+          "cores": {
+            "type": "number",
+            "description": "cores"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "摄氏度"
+          }
+        }
+      },
+      "GearSystemMem": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总数 KB"
+          },
+          "free": {
+            "type": "number",
+            "description": "空闲 KB"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用 KB"
+          }
+        }
+      },
+      "GearSystemDisk": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总数 KB"
+          },
+          "available": {
+            "type": "number",
+            "description": "可用 KB"
+          }
+        }
+      },
+      "GearStats": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "number",
+            "description": "更新时间: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "last_reset_at": {
+            "type": "number",
+            "description": "上次的系统重置时间戳: int64 milliseconds since Unix epoch",
+            "format": "epoch-millis"
+          },
+          "volume": {
+            "description": "音量",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearVolume"
+              }
+            ]
+          },
+          "battery": {
+            "description": "电量",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearBattery"
+              }
+            ]
+          },
+          "wifi_network": {
+            "description": "WIFI",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearWifiNetwork"
+              }
+            ]
+          },
+          "system_version": {
+            "description": "系统版本",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearSystemVersion"
+              }
+            ]
+          },
+          "wifi_store": {
+            "description": "已存储 WiFi 记录",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearWifiStore"
+              }
+            ]
+          },
+          "wifi_scan": {
+            "description": "WiFi 扫描结果",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearWifiScan"
+              }
+            ]
+          },
+          "system_cpu": {
+            "description": "系统CPU",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearSystemCpu"
+              }
+            ]
+          },
+          "system_mem": {
+            "description": "系统内存",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearSystemMem"
+              }
+            ]
+          },
+          "system_disk": {
+            "description": "闪存/硬盘",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GearSystemDisk"
+            }
+          }
+        }
+      },
       "GearStateResult": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "state": {
+            "description": "state",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearState"
+              }
+            ]
+          },
+          "stats": {
+            "description": "stats",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearStats"
+              }
+            ]
+          }
+        }
       },
       "WorkAIotInfo": {
         "type": "object",
@@ -5545,51 +9812,254 @@
       },
       "CreateLeadsDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          }
+        }
       },
       "Leads": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "id"
+        ]
       },
       "UpdateLeadsDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          }
+        }
       },
       "CreateMarkdownContentDto": {
         "type": "object",
-        "properties": {}
-      },
-      "MarkdownContent": {
-        "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "文档名称"
+          },
+          "content": {
+            "type": "string",
+            "description": "文档内容"
+          }
+        },
+        "required": [
+          "name",
+          "content"
+        ]
       },
       "UpdateMarkdownContentDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "文档名称"
+          },
+          "content": {
+            "type": "string",
+            "description": "文档内容"
+          }
+        }
       },
       "CreateLabelDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "标签名"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          }
+        },
+        "required": [
+          "name"
+        ]
       },
       "Label": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "标签名"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ]
       },
       "UpdateLabelDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "标签名"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          }
+        }
       },
       "CreateArtAssetDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "labelIds": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "美术资源名"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "type": {
+            "type": "string",
+            "description": "文件类型"
+          }
+        },
+        "required": [
+          "name"
+        ]
       },
       "ArtAsset": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "美术资源名"
+          },
+          "labels": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "type": {
+            "type": "string",
+            "description": "文件类型"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ]
       },
       "UpdateArtAssetDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "美术资源名"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "type": {
+            "type": "string",
+            "description": "文件类型"
+          },
+          "labelIds": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
     }
   }
