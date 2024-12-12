@@ -1,5 +1,5 @@
 {
-  "hash": "16b28525b592fc14cfd4989f4726292439d09e19d9c5f5a9052a7dc94f2e717f",
+  "hash": "6089ad0e93ce1dda2d8c00938c94c4844b79543eb7aa3925a164aa844d60bf5d",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -4158,7 +4158,7 @@
             }
           },
           "201": {
-            "description": "刷新认证的结果结果.",
+            "description": "刷新认证的结果",
             "content": {
               "application/json": {
                 "schema": {
@@ -6659,8 +6659,8 @@
             "required": false,
             "in": "query",
             "description": "标签颜色\n\n格式 #hexstring",
+            "example": "#ffffff",
             "schema": {
-              "example": "#ffffff",
               "type": "string"
             }
           },

@@ -6,5 +6,5 @@ module.exports = {
     tsconfigRootDir: __dirname,
     sourceType: 'module',
   },
-  ignorePatterns: ['migrate-mongo-config.js'],
+  ignorePatterns: ['migrate-mongo-config.js', 'bin/generate-swagger.js', 'openapi-ts.config.ts'],
 };

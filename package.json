@@ -34,7 +34,15 @@
   "pnpm": {
     "overrides": {
       "axios": "1.6.7",
-      "reflect-metadata": "0.1.14"
+      "@nestjs/common": "9.4.3",
+      "@nestjs/core": "9.4.3",
+      "@nestjs/microservices": "9.4.3",
+      "@nestjs/testing": "9.4.3",
+      "@nestjs/platform-express": "9.4.3",
+      "@nestjs/cli": "9.5.0",
+      "@nestjs/schematics": "9.2.0",
+      "reflect-metadata": "0.1.14",
+      "typescript": "5.5.4"
     }
   }
 }
