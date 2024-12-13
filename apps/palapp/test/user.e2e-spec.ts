@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi-platform/auth-sdk-ts';
+import { deleteUser } from '@haivivi/auth-sdk-ts';
 import {
   createMembership,
   createPayment,
@@ -9,7 +9,7 @@ import {
   deletePayment,
   deletePlan,
   deleteSubscription,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';

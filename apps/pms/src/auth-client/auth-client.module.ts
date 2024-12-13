@@ -1,4 +1,4 @@
-import { client } from '@haivivi-platform/auth-sdk-ts';
+import { client } from '@haivivi/auth-sdk-ts';
 import { Module } from '@nestjs/common';
 
 import { fetchErrorHanding } from 'src/common';

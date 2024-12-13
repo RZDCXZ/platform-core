@@ -2,7 +2,7 @@ import {
   getProject,
   getProjectGear,
   getProjectGearBySn,
-} from '@haivivi-platform/aiot-sdk-ts';
+} from '@haivivi/aiot-sdk-ts';
 import { Injectable } from '@nestjs/common';
 
 import { settings } from 'src/config';

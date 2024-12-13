@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "^8.4.1",
-    "@haivivi-platform/auth-sdk-ts": "workspace:*",
+    "@haivivi/auth-sdk-ts": "workspace:*",
     "@nestjs/common": "^9.0.0",
     "@nestjs/core": "^9.0.0",
     "@nestjs/passport": "^10.0.3",

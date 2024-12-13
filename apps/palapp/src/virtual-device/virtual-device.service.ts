@@ -1,4 +1,4 @@
-import { getGearState } from '@haivivi-platform/aiot-sdk-ts';
+import { getGearState } from '@haivivi/aiot-sdk-ts';
 import {
   acceptInvitation,
   createInvitation,
@@ -23,7 +23,7 @@ import {
   updateVdFamilyMember,
   updateVirtualDevice,
   UpdateVirtualDeviceDto,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { ForbiddenException, Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 import { intersection, uniqBy } from 'lodash';

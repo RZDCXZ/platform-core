@@ -1,5 +1,5 @@
 {
-    "name": "@haivivi-platform/pms-sdk-ts",
+    "name": "@haivivi/pms-sdk-ts",
     "version": "1.7.0",
     "description": "haivivi pms sdk ts",
     "source": "src/index.ts",

@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { createProjectGear } from '@haivivi-platform/aiot-sdk-ts';
+import { createProjectGear } from '@haivivi/aiot-sdk-ts';
 import { BullModule } from '@nestjs/bull';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';

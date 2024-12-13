@@ -1,4 +1,4 @@
-import { CharacterType } from '@haivivi-platform/pal-sdk-ts';
+import { CharacterType } from '@haivivi/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsBoolean,

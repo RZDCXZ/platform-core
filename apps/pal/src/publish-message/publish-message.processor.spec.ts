@@ -1,4 +1,4 @@
-import { createUser, getUser, listUsers } from '@haivivi-platform/auth-sdk-ts';
+import { createUser, getUser, listUsers } from '@haivivi/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model } from 'mongoose';
@@ -45,7 +45,7 @@ const mockPublishMessage = (): PublishMessage => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-publish-message-processor-service-test`;
-jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts', () => ({
   createUser: jest.fn(),
   getUser: jest.fn(),
   listUsers: jest.fn(),

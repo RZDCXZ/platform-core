@@ -1,4 +1,4 @@
-import { client } from '@haivivi-platform/pal-sdk-ts';
+import { client } from '@haivivi/pal-sdk-ts';
 import { Module } from '@nestjs/common';
 
 import { fetchErrorHanding } from 'src/common';

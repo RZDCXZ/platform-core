@@ -1,4 +1,4 @@
-import { getInvitation, Invitation } from '@haivivi-platform/pal-sdk-ts';
+import { getInvitation, Invitation } from '@haivivi/pal-sdk-ts';
 import { Injectable } from '@nestjs/common';
 
 @Injectable()

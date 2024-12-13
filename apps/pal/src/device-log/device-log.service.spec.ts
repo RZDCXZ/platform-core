@@ -1,5 +1,5 @@
-import { listProjectGears } from '@haivivi-platform/aiot-sdk-ts';
-import { getUser } from '@haivivi-platform/auth-sdk-ts';
+import { listProjectGears } from '@haivivi/aiot-sdk-ts';
+import { getUser } from '@haivivi/auth-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model, Types } from 'mongoose';
@@ -38,10 +38,10 @@ const mockDeviceLog = (): CreateDeviceLogDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-log-service-test`;
-jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts', () => ({
   getUser: jest.fn(),
 }));
-jest.mock('@haivivi-platform/aiot-sdk-ts', () => ({
+jest.mock('@haivivi/aiot-sdk-ts', () => ({
   listProjectGears: jest.fn(),
 }));
 

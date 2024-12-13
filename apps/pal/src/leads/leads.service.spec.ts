@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker/locale/af_ZA';
-import { createLeads } from '@haivivi-platform/pms-sdk-ts';
+import { createLeads } from '@haivivi/pms-sdk-ts';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { CreateLeadsDto } from './dto/create-leads.dto';
@@ -9,7 +9,7 @@ const mockLeads: CreateLeadsDto = {
   email: faker.internet.email(),
 };
 
-jest.mock('@haivivi-platform/pms-sdk-ts', () => ({
+jest.mock('@haivivi/pms-sdk-ts', () => ({
   createLeads: jest.fn(),
 }));
 

@@ -1,16 +1,16 @@
 {
-  "hash": "ffde1f14ff5b60e7c4f7cfb01761f484dfacfc9396d21a480e97714910c79412",
+  "hash": "c345403e5fffe66dacca490ef9899525da2356d2e207d46ff0ea5049e21f3db3",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "",
+        "summary": "Retrieve a hello message",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "A paged array of vehicles.",
+            "description": "Returns a simple health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {

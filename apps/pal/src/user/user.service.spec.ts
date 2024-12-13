@@ -4,7 +4,7 @@ import {
   listUsers,
   updateUser,
   deleteUser,
-} from '@haivivi-platform/auth-sdk-ts';
+} from '@haivivi/auth-sdk-ts';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { settings } from 'src/config';
@@ -20,7 +20,7 @@ const mockUser: CreatePalUserDto = {
   ns: settings.init.namespace.key,
 };
 
-jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts', () => ({
   createUser: jest.fn(),
   getUser: jest.fn(),
   listUsers: jest.fn(),

@@ -2,7 +2,7 @@ import {
   getSubscription,
   listSubscriptions,
   ListSubscriptionsData,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { ForbiddenException, Injectable } from '@nestjs/common';
 
 import { errCodes } from 'src/common';

@@ -1,4 +1,4 @@
-import { createSession, refreshSession } from '@haivivi-platform/auth-sdk-ts';
+import { createSession, refreshSession } from '@haivivi/auth-sdk-ts';
 import {
   Body,
   Controller,

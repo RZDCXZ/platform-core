@@ -6,6 +6,7 @@ import type { HelloError, HelloResponse, CreateDeviceGenRecordData, CreateDevice
 export const client = createClient(createConfig());
 
 /**
+ * Retrieve a hello message
  * health check
  */
 export const hello = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<unknown, ThrowOnError>) => {

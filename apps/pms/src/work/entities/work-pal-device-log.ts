@@ -1,4 +1,4 @@
-import { DeviceLogType } from '@haivivi-platform/pal-sdk-ts';
+import { DeviceLogType } from '@haivivi/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 

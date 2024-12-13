@@ -1,4 +1,4 @@
-import { getUser } from '@haivivi-platform/auth-sdk-ts';
+import { getUser } from '@haivivi/auth-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
@@ -39,7 +39,7 @@ const mockSubscription = (): CreateSubscriptionDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-subscription-service-test`;
-jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts', () => ({
   getUser: jest.fn(),
 }));
 

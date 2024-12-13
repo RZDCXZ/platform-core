@@ -9,8 +9,6 @@ on:
       - 'packages/aiot-sdk-ts/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
-      - 'tsconfig.json'
-      - '.github/workflows/test.yml'
       - '.github/workflows/ci-aiot.yml'
   pull_request:
     types: [opened, reopened, edited, synchronize]
@@ -22,14 +20,12 @@ on:
       - 'packages/aiot-sdk-ts/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
-      - 'tsconfig.json'
-      - '.github/workflows/test.yml'
       - '.github/workflows/ci-aiot.yml'
 
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
   PLAYBOOK: site-haivivi-platform.yaml
-  DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/haivivi-platform-aiot
+  DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/haivivi-aiot
   TAG_NAME: aiot_tag
   CLUSTER_DIR: ~/Workspace/z-ctyun-stage
   SDK: '@haivivi/aiot-sdk-ts'
@@ -60,6 +56,7 @@ jobs:
         image: redis/redis-stack-server
         ports:
           - 6379:6379
+      
       auth:
         image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-auth:main
         credentials:
@@ -73,6 +70,10 @@ jobs:
           MEMCACHED_URL: memcached:11211
           REDIS_HOST: redis
           PREFIX: auth/v1
+
+    outputs:
+      new_sdk: ${{ steps.check-new-sdk.outputs.new }}
+      sdk_version: ${{ steps.sdk-version.outputs.sdk_version }}
 
     steps:
       - name: Extract env from pr body
@@ -120,14 +121,10 @@ jobs:
         run: pnpm lint
 
       - name: Build Package
-        run:  pnpm build --filter=@haivivi-platform/*-sdk-ts --filter=@repo/* --filter=@haivivi/aiot
+        run:  pnpm build --filter=@haivivi/*-sdk-ts --filter=@repo/* --filter=@haivivi/aiot
 
       - name: Unit Test
         run:  pnpm test --filter=@haivivi/aiot
-
-      - name: Check Service Status
-        run: |
-          curl -X GET http://localhost:9527/auth/v1/hello
 
       - name: Integration Test
         run: cd apps/aiot && pnpm test:e2e
@@ -141,7 +138,7 @@ jobs:
 
       - name: Check if openapi.json match the code
         run: |
-          if git diff --name-only | grep openapi.json; then
+          if git diff --name-only | grep apps/aiot/openapi.json; then
             echo "The file openapi.json does not matches the code."
             exit 1
           else
@@ -189,58 +186,7 @@ jobs:
           else
             echo "Generated SDK code matches the committed code."
           fi
-
-      - name: Publish SDK
-        if: steps.check-new-sdk.outputs.new == 'true'
-        run: |
-          cd packages/aiot-sdk-ts
-          sed -i 's/"name": "@haivivi-platform\//"name": "@haivivi\//' package.json
-          npm version ${{ steps.sdk-version.outputs.sdk_version }}
-          npm publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Comment PR
-        if: steps.check-new-sdk.outputs.new == 'true'
-        uses: thollander/actions-comment-pull-request@v2
-        with:
-          message: |
-            sdk version ${{ steps.sdk-version.outputs.sdk_version }}
-
-            ```shell
-            pnpm add ${{ env.SDK }}@${{ steps.sdk-version.outputs.sdk_version }}
-            ```
-          reactions: eyes, rocket
-
-      - name: Feishu Robot Message
-        if: steps.check-new-sdk.outputs.new == 'true'
-        run: |
-          curl -X POST -H "Content-Type: application/json" \
-            -d '
-              {
-                "msg_type": "post",
-                "content":{
-                  "post": {
-                    "zh_cn": {
-                      "title": "${{ env.SDK }}: ${{ steps.sdk-version.outputs.sdk_version }} 已发布",
-                      "content": [
-                        [{
-                          "tag": "a",
-                          "text": "相关PR: ${{ github.event.pull_request.title }}\n",
-                          "href": "${{ github.event.pull_request.html_url }}"
-                        },{
-                          "tag": "a",
-                          "text": "前往查看",
-                          "href": "https://github.com/haivivi/platform-core/pkgs/npm/aiot-sdk-ts"
-                        }]
-                      ]
-                    }
-                  }
-                }
-              }' \
-            https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}
-
+  
   build:
     runs-on: contabo-hosted
     needs: [ test ]
@@ -282,6 +228,67 @@ jobs:
           secrets: |
             "github_token=${{ secrets.GITHUB_TOKEN }}"
 
+  gen-sdk-ts:
+    needs: [test]
+    if: github.event_name == 'pull_request' && needs.test.outputs.new_sdk == 'true'
+    runs-on: contabo-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Publish SDK
+        run: |
+          cd packages/aiot-sdk-ts
+          npm version ${{ needs.test.outputs.sdk_version }}
+          npm publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Comment PR
+        uses: thollander/actions-comment-pull-request@v2
+        with:
+          message: |
+            sdk version ${{ needs.test.outputs.sdk_version }}
+
+            ```shell
+            pnpm add ${{ env.SDK }}@${{ needs.test.outputs.sdk_version }}
+            ```
+          reactions: eyes, rocket
+
+      - name: Feishu Robot Message
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+            -d '
+              {
+                "msg_type": "post",
+                "content":{
+                  "post": {
+                    "zh_cn": {
+                      "title": "${{ env.SDK }}: ${{ needs.test.outputs.sdk_version }} 已发布",
+                      "content": [
+                        [{
+                          "tag": "a",
+                          "text": "相关PR: ${{ github.event.pull_request.title }}\n",
+                          "href": "${{ github.event.pull_request.html_url }}"
+                        },{
+                          "tag": "a",
+                          "text": "前往查看",
+                          "href": "https://github.com/haivivi/platform-core/pkgs/npm/aiot-sdk-ts"
+                        }]
+                      ]
+                    }
+                  }
+                }
+              }' \
+            https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}
+
+    
   deploy-pr:
     needs: [ build ]
     if: github.event_name == 'pull_request'

@@ -3,7 +3,7 @@ import {
   Gear,
   getProjectGearByEid,
   updateProjectGear,
-} from '@haivivi-platform/aiot-sdk-ts';
+} from '@haivivi/aiot-sdk-ts';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectModel } from '@nestjs/mongoose';

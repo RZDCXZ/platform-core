@@ -7,7 +7,7 @@ import {
   listDevices,
   ListDevicesData,
   updateDevice,
-} from '@haivivi-platform/pms-sdk-ts';
+} from '@haivivi/pms-sdk-ts';
 import { Injectable } from '@nestjs/common';
 import { plainToClass } from 'class-transformer';
 

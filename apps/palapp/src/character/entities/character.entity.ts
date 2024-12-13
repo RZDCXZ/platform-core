@@ -1,4 +1,4 @@
-import { Character, CharacterType, Gender } from '@haivivi-platform/pal-sdk-ts';
+import { Character, CharacterType, Gender } from '@haivivi/pal-sdk-ts';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {

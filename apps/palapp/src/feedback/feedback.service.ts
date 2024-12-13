@@ -3,7 +3,7 @@ import {
   CreateFeedbackDto,
   listFeedback,
   ListFeedbackData,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 

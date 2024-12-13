@@ -4,7 +4,7 @@ import {
   CreateUserDto,
   login,
   Namespace,
-} from '@haivivi-platform/auth-sdk-ts';
+} from '@haivivi/auth-sdk-ts';
 import { plainToClass } from 'class-transformer';
 
 import { PalUser } from 'src/user/entities/user.entity';

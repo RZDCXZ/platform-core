@@ -1,4 +1,4 @@
-import { getUser } from '@haivivi-platform/auth-sdk-ts';
+import { getUser } from '@haivivi/auth-sdk-ts';
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { plainToInstance } from 'class-transformer';

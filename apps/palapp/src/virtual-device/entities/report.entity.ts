@@ -2,7 +2,7 @@ import {
   DailyDurationDoc as PalDailyDurationDoc,
   Report,
   ReportStatus,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';

@@ -1,4 +1,4 @@
-import { createLeads } from '@haivivi-platform/pms-sdk-ts';
+import { createLeads } from '@haivivi/pms-sdk-ts';
 import { Injectable } from '@nestjs/common';
 import { plainToClass } from 'class-transformer';
 

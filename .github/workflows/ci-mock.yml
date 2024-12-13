@@ -9,7 +9,6 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'tsconfig.json'
-      - '.github/workflows/test.yml'
       - '.github/workflows/ci-mock.yml'
   pull_request:
     types: [opened, reopened, edited, synchronize]
@@ -21,13 +20,12 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'tsconfig.json'
-      - '.github/workflows/test.yml'
       - '.github/workflows/ci-mock.yml'
 
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
   PLAYBOOK: site-haivivi-platform.yaml
-  DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/haivivi-platform-mock
+  DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/haivivi-mock
   TAG_NAME: mock_tag
   CLUSTER_DIR: ~/Workspace/z-ctyun-stage
 

@@ -23,9 +23,9 @@
   },
   "dependencies": {
     "@faker-js/faker": "^8.3.1",
-    "@haivivi-platform/aiot-sdk-ts": "workspace:*",
-    "@haivivi-platform/pal-sdk-ts": "workspace:*",
-    "@haivivi-platform/auth-sdk-ts": "workspace:*",
+    "@haivivi/aiot-sdk-ts": "workspace:*",
+    "@haivivi/pal-sdk-ts": "workspace:*",
+    "@haivivi/auth-sdk-ts": "workspace:*",
     "@nestjs/bull": "^10.0.1",
     "@nestjs/cache-manager": "^2.1.1",
     "@nestjs/common": "^9.0.0",

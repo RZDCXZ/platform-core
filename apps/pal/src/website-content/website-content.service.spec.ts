@@ -4,14 +4,14 @@ import {
   getFaqContent,
   getHomeContent,
   getProductDetailContent,
-} from '@haivivi-platform/pms-sdk-ts';
+} from '@haivivi/pms-sdk-ts';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { WebsiteContentService } from './website-content.service';
 
 const langCode = 'chn';
 
-jest.mock('@haivivi-platform/pms-sdk-ts', () => ({
+jest.mock('@haivivi/pms-sdk-ts', () => ({
   getAboutUsContent: jest.fn(),
   getApplicationContent: jest.fn(),
   getFaqContent: jest.fn(),

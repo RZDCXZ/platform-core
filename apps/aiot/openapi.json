@@ -1,16 +1,16 @@
 {
-  "hash": "23b9587813b9377ac50a5c937b7e9d1e65b473923637623645191fe14565ed2c",
+  "hash": "31247e87aaa63e718bcbbcb611bd64bb5f93718b97ff2aba333e3d415e5e3b46",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "",
+        "summary": "Retrieve a hello message",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "A paged array of vehicles.",
+            "description": "Returns a simple health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {

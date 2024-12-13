@@ -2,7 +2,7 @@ import {
   createProjectGear,
   deleteProjectGear,
   Gear,
-} from '@haivivi-platform/aiot-sdk-ts';
+} from '@haivivi/aiot-sdk-ts';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';

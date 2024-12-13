@@ -1,4 +1,4 @@
-import { InvitationStatus } from '@haivivi-platform/pal-sdk-ts';
+import { InvitationStatus } from '@haivivi/pal-sdk-ts';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';

@@ -5,7 +5,7 @@ import {
   CreateUserDto,
   login,
   Namespace,
-} from '@haivivi-platform/auth-sdk-ts';
+} from '@haivivi/auth-sdk-ts';
 
 import { PalAppUser } from 'src/user/entities/user.entity';
 

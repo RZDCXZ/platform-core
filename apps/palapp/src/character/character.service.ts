@@ -2,7 +2,7 @@ import {
   getCharacter,
   listCharacters,
   ListCharactersData,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { Injectable } from '@nestjs/common';
 
 import { PalAppListCharacterQuery } from './dto/list-character.dto';

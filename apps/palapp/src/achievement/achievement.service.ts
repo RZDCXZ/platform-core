@@ -2,7 +2,7 @@ import {
   getAchievement,
   listAchievements,
   ListAchievementsData,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { Injectable } from '@nestjs/common';
 
 import { PalAppListAchievementQuery } from './dto/list-achievement.dto';

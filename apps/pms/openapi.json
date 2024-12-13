@@ -1,16 +1,16 @@
 {
-  "hash": "06c6ae0821239ec9fb17340d818e8ca94fb8fc930218f3560d4691385c3984b7",
+  "hash": "362feb801fac96c8cdbf638791035a5f8eee3e0674f3be3af7f01751c278eedc",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "",
+        "summary": "Retrieve a hello message",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "A paged array of vehicles.",
+            "description": "Returns a simple health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {

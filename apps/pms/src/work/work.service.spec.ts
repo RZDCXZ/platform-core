@@ -3,15 +3,15 @@ import {
   getGearState,
   getProjectGearBySn,
   countProjectGears as countProjectGearsFn,
-} from '@haivivi-platform/aiot-sdk-ts';
-import { getUser as getAuthUser } from '@haivivi-platform/auth-sdk-ts';
+} from '@haivivi/aiot-sdk-ts';
+import { getUser as getAuthUser } from '@haivivi/auth-sdk-ts';
 import {
   getMembershipByUser as getMembershipByUserFn,
   getVirtualDeviceBySn as getVirtualDeviceBySnFn,
   countVirtualDevices as countVirtualDevicesFn,
   listDeviceLogs as listDeviceLogsFn,
   listPayments as listPaymentsFn,
-} from '@haivivi-platform/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
@@ -217,15 +217,15 @@ export const listPayments = Array.from({ length: 10 }, (_, i) => {
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-work-service-test`;
-jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts', () => ({
   getUser: jest.fn(),
 }));
-jest.mock('@haivivi-platform/aiot-sdk-ts', () => ({
+jest.mock('@haivivi/aiot-sdk-ts', () => ({
   getProjectGearBySn: jest.fn(),
   getGearState: jest.fn(),
   countProjectGears: jest.fn(),
 }));
-jest.mock('@haivivi-platform/pal-sdk-ts', () => ({
+jest.mock('@haivivi/pal-sdk-ts', () => ({
   getMembershipByUser: jest.fn(),
   getVirtualDeviceBySn: jest.fn(),
   countVirtualDevices: jest.fn(),

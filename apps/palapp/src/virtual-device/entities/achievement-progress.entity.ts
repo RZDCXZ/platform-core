@@ -1,7 +1,4 @@
-import {
-  AchievementProgress,
-  ProgressStatus,
-} from '@haivivi-platform/pal-sdk-ts';
+import { AchievementProgress, ProgressStatus } from '@haivivi/pal-sdk-ts';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';

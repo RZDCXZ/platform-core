@@ -10,7 +10,6 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'tsconfig.json'
-      - '.github/workflows/test.yml'
       - '.github/workflows/ci-palapp.yml'
   pull_request:
     types: [opened, reopened, edited, synchronize]
@@ -23,13 +22,12 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'tsconfig.json'
-      - '.github/workflows/test.yml'
       - '.github/workflows/ci-palapp.yml'
 
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
   PLAYBOOK: site-haivivi-platform.yaml
-  DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/haivivi-platform-palapp
+  DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/haivivi-palapp
   TAG_NAME: palapp_tag
   CLUSTER_DIR: ~/Workspace/z-ctyun-stage
   SDK: '@haivivi/palapp-sdk-ts'
@@ -119,6 +117,10 @@ jobs:
           AUTH_ENDPOINT: 'http://auth:9527'
           AIOT_ENDPOINT: 'http://aiot:9527'
           PAL_ENDPOINT: 'http://pal:9527'
+    
+    outputs:
+      new_sdk: ${{ steps.check-new-sdk.outputs.new }}
+      sdk_version: ${{ steps.sdk-version.outputs.sdk_version }}
 
     steps:
       - name: Extract env from pr body
@@ -166,17 +168,10 @@ jobs:
         run: pnpm lint
 
       - name: Build Package
-        run:  pnpm build --filter=@haivivi-platform/*-sdk-ts --filter=@repo/* --filter=@haivivi/palapp
+        run:  pnpm build --filter=@haivivi/*-sdk-ts --filter=@repo/* --filter=@haivivi/palapp
 
       - name: Unit Test
         run:  pnpm test --filter=@haivivi/palapp
-
-      - name: Check Service Status
-        run: |
-          curl -X GET http://localhost:9527/auth/v1/hello
-          curl -X GET http://localhost:9528/aiot/v1/hello
-          curl -X GET http://localhost:9529/pal/v1/hello
-          curl -X GET http://localhost:9530/pms/v1/hello
 
       - name: Integration Test
         run: cd apps/palapp && pnpm test:e2e
@@ -193,7 +188,7 @@ jobs:
 
       - name: Check if openapi.json match the code
         run: |
-          if git diff --name-only | grep openapi.json; then
+          if git diff --name-only | grep apps/palapp/openapi.json; then
             echo "The file openapi.json does not matches the code."
             exit 1
           else
@@ -241,57 +236,6 @@ jobs:
           else
             echo "Generated SDK code matches the committed code."
           fi
-
-      - name: Publish SDK
-        if: steps.check-new-sdk.outputs.new == 'true'
-        run: |
-          cd packages/palapp-sdk-ts
-          sed -i 's/"name": "@haivivi-platform\//"name": "@haivivi\//' package.json
-          npm version ${{ steps.sdk-version.outputs.sdk_version }}
-          npm publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Comment PR
-        if: steps.check-new-sdk.outputs.new == 'true'
-        uses: thollander/actions-comment-pull-request@v2
-        with:
-          message: |
-            sdk version ${{ steps.sdk-version.outputs.sdk_version }}
-
-            ```shell
-            pnpm add ${{ env.SDK }}@${{ steps.sdk-version.outputs.sdk_version }}
-            ```
-          reactions: eyes, rocket
-
-      - name: Feishu Robot Message
-        if: steps.check-new-sdk.outputs.new == 'true'
-        run: |
-          curl -X POST -H "Content-Type: application/json" \
-            -d '
-              {
-                "msg_type": "post",
-                "content":{
-                  "post": {
-                    "zh_cn": {
-                      "title": "${{ env.SDK }}: ${{ steps.sdk-version.outputs.sdk_version }} 已发布",
-                      "content": [
-                        [{
-                          "tag": "a",
-                          "text": "相关PR: ${{ github.event.pull_request.title }}\n",
-                          "href": "${{ github.event.pull_request.html_url }}"
-                        },{
-                          "tag": "a",
-                          "text": "前往查看",
-                          "href": "https://github.com/haivivi/platform-core/pkgs/npm/palapp-sdk-ts"
-                        }]
-                      ]
-                    }
-                  }
-                }
-              }' \
-            https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}
       
   build:
     runs-on: contabo-hosted
@@ -333,6 +277,66 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           secrets: |
             "github_token=${{ secrets.GITHUB_TOKEN }}"
+
+  gen-sdk-ts:
+    needs: [test]
+    if: github.event_name == 'pull_request' && needs.test.outputs.new_sdk == 'true'
+    runs-on: contabo-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Publish SDK
+        run: |
+          cd packages/palapp-sdk-ts
+          npm version ${{ needs.test.outputs.sdk_version }}
+          npm publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Comment PR
+        uses: thollander/actions-comment-pull-request@v2
+        with:
+          message: |
+            sdk version ${{ needs.test.outputs.sdk_version }}
+
+            ```shell
+            pnpm add ${{ env.SDK }}@${{ needs.test.outputs.sdk_version }}
+            ```
+          reactions: eyes, rocket
+
+      - name: Feishu Robot Message
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+            -d '
+              {
+                "msg_type": "post",
+                "content":{
+                  "post": {
+                    "zh_cn": {
+                      "title": "${{ env.SDK }}: ${{ needs.test.outputs.sdk_version }} 已发布",
+                      "content": [
+                        [{
+                          "tag": "a",
+                          "text": "相关PR: ${{ github.event.pull_request.title }}\n",
+                          "href": "${{ github.event.pull_request.html_url }}"
+                        },{
+                          "tag": "a",
+                          "text": "前往查看",
+                          "href": "https://github.com/haivivi/platform-core/pkgs/npm/palapp-sdk-ts"
+                        }]
+                      ]
+                    }
+                  }
+                }
+              }' \
+            https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}
 
   deploy-pr:
     needs: [ build ]

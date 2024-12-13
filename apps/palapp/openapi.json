@@ -1,16 +1,16 @@
 {
-  "hash": "15378ca3c98303e9fa1ab9b4287f8c4b30a0f55fa6e7fe54cce806d8d3eb8f12",
+  "hash": "9c74f34b0b56c0446f4ed814964326d2df541ae12fbe56889e9db6b0b41d2f4d",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "",
+        "summary": "Retrieve a hello message",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "A paged array of vehicles.",
+            "description": "Returns a simple health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {

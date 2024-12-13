@@ -23,9 +23,10 @@ export class HelloController {
   /**
    * health check
    */
-  @ApiOperation({ operationId: 'hello' })
+  @ApiOperation({ operationId: 'hello', summary: 'Retrieve a hello message' })
   @ApiOkResponse({
-    description: 'A paged array of vehicles.',
+    description:
+      'Returns a simple health check result with a greeting message.',
     type: HealthCheckResult,
   })
   @Get()

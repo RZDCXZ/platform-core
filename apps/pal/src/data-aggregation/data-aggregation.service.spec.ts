@@ -1,9 +1,6 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
-import {
-  countProjectGears,
-  listProjectGears,
-} from '@haivivi-platform/aiot-sdk-ts';
-import { getUser } from '@haivivi-platform/auth-sdk-ts';
+import { countProjectGears, listProjectGears } from '@haivivi/aiot-sdk-ts';
+import { getUser } from '@haivivi/auth-sdk-ts';
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -70,10 +67,10 @@ const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-aggregation-service-test`;
-jest.mock('@haivivi-platform/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts', () => ({
   getUser: jest.fn(),
 }));
-jest.mock('@haivivi-platform/aiot-sdk-ts', () => ({
+jest.mock('@haivivi/aiot-sdk-ts', () => ({
   listProjectGears: jest.fn(),
   countProjectGears: jest.fn(),
 }));
