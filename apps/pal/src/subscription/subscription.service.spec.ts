@@ -102,7 +102,6 @@ describe('SubscriptionService', () => {
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
 
-    // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
     planModel = mongoConnection.model<Plan>(Plan.name, PlanSchema);
     subscriptionModel = mongoConnection.model<Subscription>(
       Subscription.name,

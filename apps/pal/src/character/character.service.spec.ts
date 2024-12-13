@@ -71,7 +71,6 @@ describe('CharacterService', () => {
       CharacterSchema,
     );
 
-    // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
     voiceModel = mongoConnection.model<Voice>(Voice.name, VoiceSchema);
     tunedLLMModel = mongoConnection.model<TunedLLM>(
       TunedLLM.name,

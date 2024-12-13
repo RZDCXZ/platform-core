@@ -1,9 +1,9 @@
 import { OmitType } from '@nestjs/swagger';
 import { IsMongoId, IsOptional } from 'class-validator';
 
-import { ArtAssetDoc } from '../entities/art-asset.entity';
+import { AssetDoc } from '../entities/asset.entity';
 
-export class CreateArtAssetDto extends OmitType(ArtAssetDoc, ['labels']) {
+export class CreateAssetDto extends OmitType(AssetDoc, ['labels']) {
   /**
    * 标签
    */

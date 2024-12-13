@@ -9,7 +9,7 @@ import { helper } from 'src/lib/mongoose-helper';
 import { MongoEntity } from 'src/mongo';
 
 @Schema()
-export class ArtAssetDoc {
+export class AssetDoc {
   /**
    * 美术资源名
    */
@@ -46,8 +46,8 @@ export class ArtAssetDoc {
   type?: string;
 }
 
-export const ArtAssetSchema = helper(SchemaFactory.createForClass(ArtAssetDoc));
-export class ArtAsset extends IntersectionType(ArtAssetDoc, MongoEntity) {}
-export type ArtAssetDocument = ArtAsset & Document;
+export const AssetSchema = helper(SchemaFactory.createForClass(AssetDoc));
+export class Asset extends IntersectionType(AssetDoc, MongoEntity) {}
+export type AssetDocument = Asset & Document;
 
-ArtAssetSchema.plugin(autopopulate);
+AssetSchema.plugin(autopopulate);

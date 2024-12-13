@@ -30,7 +30,6 @@ describe('SessionService', () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     sessionModel = mongoConnection.model<Session>(Session.name, SessionSchema);
 
-    // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
     userModel = mongoConnection.model<User>(User.name, UserSchema);
 
     const module: TestingModule = await Test.createTestingModule({

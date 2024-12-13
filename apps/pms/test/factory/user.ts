@@ -30,6 +30,9 @@ export const mockUser = async (
   key?: string;
 }> => {
   let namespace: Namespace;
+
+  await createNamespace({ body: createNamespaceDto });
+
   try {
     namespace = (
       await getNamespace({
@@ -39,10 +42,6 @@ export const mockUser = async (
       })
     )?.data;
   } catch (error) {}
-
-  if (!namespace) {
-    namespace = (await createNamespace({ body: createNamespaceDto }))?.data;
-  }
 
   const userCreateResp = await createUser({ body: createUserDto });
   const user = userCreateResp.data;

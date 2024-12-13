@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/pms",
-  "version": "1.7.0",
+  "version": "1.20.0",
   "description": "Haivivi service for pms",
   "author": "",
   "private": true,
@@ -19,7 +19,7 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "NODE_ENV=test jest --testTimeout=10000 --passWithNoTests --config ./test/jest-e2e.json"
+    "test:e2e": "NODE_ENV=test jest --testTimeout=30000 --passWithNoTests --config ./test/jest-e2e.json"
   },
   "dependencies": {
     "@faker-js/faker": "^8.3.1",
@@ -57,7 +57,6 @@
     "lodash": "^4.17.21",
     "memcache-pp": "^0.3.3",
     "mongodb": "6.2.0",
-    "mongodb-memory-server": "^9.5.0",
     "mongoose": "^8.0.3",
     "mongoose-autopopulate": "^1.1.0",
     "mongoose-hidden": "^1.9.1",

@@ -32,7 +32,7 @@ import { LabelService } from './label.service';
 
 @ApiTags('work')
 @ApiBearerAuth()
-@Controller('work/labels')
+@Controller('work/resources/labels')
 export class LabelController {
   constructor(private readonly labelService: LabelService) {}
 

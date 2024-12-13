@@ -1,6 +1,6 @@
 {
     "name": "@haivivi/pal-sdk-ts",
-    "version": "1.19.0",
+    "version": "1.20.0",
     "description": "haivivi pal sdk ts",
     "source": "src/index.ts",
     "main": "dist/index.js",

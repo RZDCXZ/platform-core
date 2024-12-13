@@ -35,7 +35,6 @@ describe('OrderService', () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     orderModel = mongoConnection.model<Order>(Order.name, OrderSchema);
 
-    // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
     planModel = mongoConnection.model<Plan>(Plan.name, PlanSchema);
 
     const module: TestingModule = await Test.createTestingModule({

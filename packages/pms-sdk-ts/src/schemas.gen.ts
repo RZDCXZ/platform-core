@@ -3219,7 +3219,7 @@ export const UpdateLabelDtoSchema = {
     }
 } as const;
 
-export const CreateArtAssetDtoSchema = {
+export const CreateAssetDtoSchema = {
     type: 'object',
     properties: {
         labelIds: {
@@ -3245,7 +3245,7 @@ export const CreateArtAssetDtoSchema = {
     required: ['name']
 } as const;
 
-export const ArtAssetSchema = {
+export const AssetSchema = {
     type: 'object',
     properties: {
         name: {
@@ -3293,7 +3293,7 @@ export const ArtAssetSchema = {
     required: ['name', 'id']
 } as const;
 
-export const UpdateArtAssetDtoSchema = {
+export const UpdateAssetDtoSchema = {
     type: 'object',
     properties: {
         name: {

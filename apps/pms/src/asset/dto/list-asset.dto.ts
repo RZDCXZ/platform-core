@@ -9,11 +9,11 @@ import { IsMongoId, IsOptional, IsString } from 'class-validator';
 import { QueryDto } from 'src/common';
 import { getSortParams } from 'src/lib/sort';
 
-import { UpdateArtAssetDto } from './update-art-asset.dto';
+import { UpdateAssetDto } from './update-asset.dto';
 
 const sortParams = getSortParams({});
-export class ListArtAssetQuery extends IntersectionType(
-  PickType(UpdateArtAssetDto, ['name', 'type', 'labelIds']),
+export class ListAssetQuery extends IntersectionType(
+  PickType(UpdateAssetDto, ['name', 'type', 'labelIds']),
   OmitType(QueryDto, ['_sort']),
 ) {
   /**

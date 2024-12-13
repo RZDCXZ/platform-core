@@ -1,16 +1,16 @@
 {
-  "hash": "362feb801fac96c8cdbf638791035a5f8eee3e0674f3be3af7f01751c278eedc",
+  "hash": "92d8c1c2943a20165bd0e65d5dc7633c2a1ecf332ec57a38385b13fc92d03eb8",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message",
+        "summary": "Retrieve a hello message.",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Returns a simple health check result with a greeting message.",
+            "description": "Return a simple health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5967,7 +5967,7 @@
         ]
       }
     },
-    "/pms/v1/work/labels": {
+    "/pms/v1/work/resources/labels": {
       "post": {
         "operationId": "createLabel",
         "summary": "",
@@ -6115,7 +6115,7 @@
         ]
       }
     },
-    "/pms/v1/work/labels/{labelId}": {
+    "/pms/v1/work/resources/labels/{labelId}": {
       "get": {
         "operationId": "getLabel",
         "summary": "",
@@ -6225,29 +6225,29 @@
         ]
       }
     },
-    "/pms/v1/work/art-assets": {
+    "/pms/v1/work/resources/assets": {
       "post": {
-        "operationId": "createArtAsset",
+        "operationId": "createAsset",
         "summary": "",
-        "description": "Create art-asset",
+        "description": "Create asset",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateArtAssetDto"
+                "$ref": "#/components/schemas/CreateAssetDto"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "The art-asset has been successfully created.",
+            "description": "The asset has been successfully created.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ArtAsset"
+                  "$ref": "#/components/schemas/Asset"
                 }
               }
             }
@@ -6263,9 +6263,9 @@
         ]
       },
       "get": {
-        "operationId": "listArtAsset",
+        "operationId": "listAsset",
         "summary": "",
-        "description": "List art-assets",
+        "description": "List assets",
         "parameters": [
           {
             "name": "_sort",
@@ -6362,13 +6362,13 @@
         ],
         "responses": {
           "200": {
-            "description": "A paged array of art-asset.",
+            "description": "A paged array of asset.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ArtAsset"
+                    "$ref": "#/components/schemas/Asset"
                   }
                 }
               }
@@ -6385,14 +6385,14 @@
         ]
       }
     },
-    "/pms/v1/work/art-assets/{artAssetId}": {
+    "/pms/v1/work/resources/assets/{assetId}": {
       "get": {
-        "operationId": "getArtAsset",
+        "operationId": "getAsset",
         "summary": "",
-        "description": "Find art-asset by id",
+        "description": "Find asset by id",
         "parameters": [
           {
-            "name": "artAssetId",
+            "name": "assetId",
             "required": true,
             "in": "path",
             "schema": {
@@ -6402,11 +6402,11 @@
         ],
         "responses": {
           "200": {
-            "description": "The art-asset with expected id.",
+            "description": "The asset with expected id.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ArtAsset"
+                  "$ref": "#/components/schemas/Asset"
                 }
               }
             }
@@ -6422,12 +6422,12 @@
         ]
       },
       "patch": {
-        "operationId": "updateArtAsset",
+        "operationId": "updateAsset",
         "summary": "",
-        "description": "Update art-asset",
+        "description": "Update asset",
         "parameters": [
           {
-            "name": "artAssetId",
+            "name": "assetId",
             "required": true,
             "in": "path",
             "schema": {
@@ -6440,18 +6440,18 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateArtAssetDto"
+                "$ref": "#/components/schemas/UpdateAssetDto"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "The art-asset updated.",
+            "description": "The asset updated.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ArtAsset"
+                  "$ref": "#/components/schemas/Asset"
                 }
               }
             }
@@ -6467,12 +6467,12 @@
         ]
       },
       "delete": {
-        "operationId": "deleteArtAsset",
+        "operationId": "deleteAsset",
         "summary": "",
-        "description": "Delete art-asset",
+        "description": "Delete asset",
         "parameters": [
           {
-            "name": "artAssetId",
+            "name": "assetId",
             "required": true,
             "in": "path",
             "schema": {
@@ -9960,7 +9960,7 @@
           }
         }
       },
-      "CreateArtAssetDto": {
+      "CreateAssetDto": {
         "type": "object",
         "properties": {
           "labelIds": {
@@ -9987,7 +9987,7 @@
           "name"
         ]
       },
-      "ArtAsset": {
+      "Asset": {
         "type": "object",
         "properties": {
           "name": {
@@ -10037,7 +10037,7 @@
           "id"
         ]
       },
-      "UpdateArtAssetDto": {
+      "UpdateAssetDto": {
         "type": "object",
         "properties": {
           "name": {

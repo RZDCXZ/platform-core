@@ -45,7 +45,6 @@ describe('voiceService', () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     voiceModel = mongoConnection.model<Voice>(Voice.name, VoiceSchema);
 
-    // 因为有 populate 所以需要在此处也声明 schema 供 mongodb-memory-server 使用
     ttsModelModel = mongoConnection.model<TtsModel>(
       TtsModel.name,
       TtsModelSchema,

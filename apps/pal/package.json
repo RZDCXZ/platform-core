@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/pal",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "description": "Haivivi service for pal and palapp.",
   "author": "",
   "private": true,
@@ -69,7 +69,6 @@
     "memcache-pp": "^0.3.3",
     "migrate-mongo": "^11.0.0",
     "mongodb": "6.2.0",
-    "mongodb-memory-server": "^9.5.0",
     "mongoose": "^8.0.3",
     "mongoose-autopopulate": "^1.1.0",
     "mongoose-hidden": "^1.9.1",

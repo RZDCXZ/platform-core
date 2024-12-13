@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/auth",
-  "version": "1.16.1",
+  "version": "1.20.0",
   "description": "Haivivi auth service",
   "author": "",
   "private": true,
@@ -61,7 +61,6 @@
     "memcache-pp": "^0.3.3",
     "migrate-mongo": "^11.0.0",
     "mongodb": "6.2.0",
-    "mongodb-memory-server": "^9.5.0",
     "mongoose": "^8.0.3",
     "mongoose-autopopulate": "^1.1.0",
     "mongoose-hidden": "^1.9.1",

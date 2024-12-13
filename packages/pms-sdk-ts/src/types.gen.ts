@@ -165,7 +165,7 @@ export type ApplicationQr = {
     downloadUrl?: string;
 };
 
-export type ArtAsset = {
+export type Asset = {
     /**
      * 美术资源名
      */
@@ -222,7 +222,7 @@ export type BomItem = {
 
 export type CharacterType = 'IP' | 'PRESET';
 
-export type CreateArtAssetDto = {
+export type CreateAssetDto = {
     /**
      * 标签
      */
@@ -1781,7 +1781,7 @@ export type UpdateActivationStatusDto = {
     activateIp?: string;
 };
 
-export type UpdateArtAssetDto = {
+export type UpdateAssetDto = {
     /**
      * 美术资源名
      */
@@ -3968,15 +3968,15 @@ export type DeleteLabelResponse = (void);
 
 export type DeleteLabelError = unknown;
 
-export type CreateArtAssetData = {
-    body: CreateArtAssetDto;
+export type CreateAssetData = {
+    body: CreateAssetDto;
 };
 
-export type CreateArtAssetResponse = (ArtAsset);
+export type CreateAssetResponse = (Asset);
 
-export type CreateArtAssetError = unknown;
+export type CreateAssetError = unknown;
 
-export type ListArtAssetData = {
+export type ListAssetData = {
     query?: {
         /**
          * 分页大小
@@ -4014,37 +4014,37 @@ export type ListArtAssetData = {
     };
 };
 
-export type ListArtAssetResponse = (Array<ArtAsset>);
+export type ListAssetResponse = (Array<Asset>);
 
-export type ListArtAssetError = unknown;
+export type ListAssetError = unknown;
 
-export type GetArtAssetData = {
+export type GetAssetData = {
     path: {
-        artAssetId: string;
+        assetId: string;
     };
 };
 
-export type GetArtAssetResponse = (ArtAsset);
+export type GetAssetResponse = (Asset);
 
-export type GetArtAssetError = unknown;
+export type GetAssetError = unknown;
 
-export type UpdateArtAssetData = {
-    body: UpdateArtAssetDto;
+export type UpdateAssetData = {
+    body: UpdateAssetDto;
     path: {
-        artAssetId: string;
+        assetId: string;
     };
 };
 
-export type UpdateArtAssetResponse = (ArtAsset);
+export type UpdateAssetResponse = (Asset);
 
-export type UpdateArtAssetError = unknown;
+export type UpdateAssetError = unknown;
 
-export type DeleteArtAssetData = {
+export type DeleteAssetData = {
     path: {
-        artAssetId: string;
+        assetId: string;
     };
 };
 
-export type DeleteArtAssetResponse = (void);
+export type DeleteAssetResponse = (void);
 
-export type DeleteArtAssetError = unknown;
+export type DeleteAssetError = unknown;

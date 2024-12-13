@@ -13,7 +13,7 @@ import memcachedStore from 'cache-manager-memcached-store';
 import MemCache from 'memcache-pp';
 
 import { AccessControlModule, PmsAccessControlGuard } from './access-control';
-import { ArtAssetModule } from './art-asset';
+import { AssetModule } from './asset';
 import { AuthModule, JwtAuthGuard } from './auth';
 import { AuthClientModule } from './auth-client';
 // eslint-disable-next-line import/order
@@ -83,7 +83,7 @@ import { WorkModule } from './work';
     LeadsModule,
     MarkdownContentModule,
     LabelModule,
-    ArtAssetModule,
+    AssetModule,
   ],
   controllers: [HelloController],
   providers: [
