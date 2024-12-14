@@ -1,16 +1,16 @@
 {
-  "hash": "57b2bd34e1109fc133b731976a2e7480589a3da05d0f4a6e84d3cb4aa9dc8c87",
+  "hash": "31247e87aaa63e718bcbbcb611bd64bb5f93718b97ff2aba333e3d415e5e3b46",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message.",
+        "summary": "Retrieve a hello message",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Return a simple health check result with a greeting message.",
+            "description": "Returns a simple health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {

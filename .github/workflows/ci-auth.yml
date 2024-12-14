@@ -226,6 +226,33 @@ jobs:
         with:
           node-version: 20
 
+      - uses: pnpm/action-setup@v3
+        name: Install pnpm
+        with:
+          version: 9.6.0
+          run_install: false
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        run: |
+          echo "PNPM_STORE_PATH=$($(pnpm store path) | base64)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache for github runner
+        uses: actions/cache@v4
+        with:
+          path: $(${{ steps.pnpm-cache.outputs.PNPM_STORE_PATH }} | base64 -d)
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Package
+        run:  pnpm build --filter=@haivivi/auth-sdk-ts
+
       - name: Publish SDK
         run: |
           cd packages/auth-sdk-ts

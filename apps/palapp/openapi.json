@@ -1,16 +1,16 @@
 {
-  "hash": "2787abd909d779601ffe5cc042386cdc579ba9e5f32ba9148b38b64a8f8c4f19",
+  "hash": "9c74f34b0b56c0446f4ed814964326d2df541ae12fbe56889e9db6b0b41d2f4d",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message.",
+        "summary": "Retrieve a hello message",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Return a simple health check result with a greeting message.",
+            "description": "Returns a simple health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {
