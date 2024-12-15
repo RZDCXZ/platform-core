@@ -1,4 +1,4 @@
-import { client } from '@haivivi/auth-sdk-ts';
+import { client, init } from '@haivivi/auth-sdk-ts';
 import { Injectable } from '@nestjs/common';
 import { MongoClient } from 'mongodb';
 
@@ -30,11 +30,10 @@ export class MocksService {
     await clearCollections(settings.aiot.mongo.url);
 
     await this.mock();
-
-    // await delay(5 * 1000);
   }
 
   async mock() {
     client.setConfig({ baseUrl: settings.auth.endpoint });
+    await init();
   }
 }
