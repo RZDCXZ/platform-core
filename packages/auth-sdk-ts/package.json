@@ -1,6 +1,6 @@
 {
     "name": "@haivivi/auth-sdk-ts",
-    "version": "1.20.7",
+    "version": "1.30.0",
     "description": "haivivi auth sdk for auth service",
     "source": "src/index.ts",
     "main": "dist/index.js",

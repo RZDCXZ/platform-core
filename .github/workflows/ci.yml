@@ -2,9 +2,8 @@ name: CI
 
 on:
   push:
-    branches-ignore:
-      - 'main'
-      - 'release/*'
+    branches:
+      - '*'
   pull_request:
     types: [opened, reopened, edited, synchronize]
     branches:

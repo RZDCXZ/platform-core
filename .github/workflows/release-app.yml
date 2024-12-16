@@ -19,10 +19,6 @@ on:
         description: "Docker image"
         type: string
         required: true
-      version:
-        description: "App version"
-        type: string
-        required: true
     outputs:
       sdk_name:
         description: "New app sdk name"
@@ -42,22 +38,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: get-npm-version
+        id: app-version
+        uses: martinbeentjes/npm-get-version-action@v1.3.1
+        with:
+          path: apps/${{ inputs.app_name }}
+
       - name: Docker meta
         id: meta
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.DOCKER_IMAGE }}
-          tags: ${{ inputs.version }}
+          tags: v${{ steps.app-version.outputs.current-version }}
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+
       - name: Login aliyun
         uses: aliyun/acr-login@v1
         with:
           login-server: '${{ secrets.ALI_REGISTRY }}'
           username: '${{ secrets.ALI_USERNAME }}'
           password: '${{ secrets.ALI_PASSWORD }}'
+
       - name: Build and push
         uses: docker/build-push-action@v5
         with:

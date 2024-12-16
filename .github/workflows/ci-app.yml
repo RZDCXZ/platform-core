@@ -117,7 +117,7 @@ jobs:
 
   gen-sdk-ts:
     needs: [check-sdk]
-    if: needs.check-sdk.outputs.new_sdk == 'true'
+    if: needs.check-sdk.outputs.new_sdk == 'true' && github.event_name == 'pull_request'
     runs-on: contabo-hosted
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}

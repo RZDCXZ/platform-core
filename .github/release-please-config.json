@@ -26,16 +26,6 @@
       "package-name": "@haivivi/pms",
       "component": "pms"
     },
-    "apps/mock": {
-      "release-type": "node",
-      "package-name": "@haivivi/mock-preview-data",
-      "component": "mock"
-    },
-    "apps/core": {
-      "release-type": "node",
-      "package-name": "@haivivi/core",
-      "component": "core"
-    },
     "packages/aiot-sdk-ts": {
       "release-type": "node",
       "package-name": "@haivivi/aiot-sdk-ts",
@@ -60,11 +50,6 @@
       "release-type": "node",
       "package-name": "@haivivi/pms-sdk-ts",
       "component": "pms-sdk-ts"
-    },
-    "packages/shared-module": {
-      "release-type": "node",
-      "package-name": "@repo/shared-module",
-      "component": "shared-module"
     }
   },
   "plugins": [
