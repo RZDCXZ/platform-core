@@ -1,28 +1,28 @@
 {
-    "name": "@haivivi/auth-sdk-ts",
-    "version": "1.30.0",
-    "description": "haivivi auth sdk for auth service",
-    "source": "src/index.ts",
-    "main": "dist/index.js",
-    "types": "dist/index.d.ts",
-    "files": [
-      "dist"
-    ],
-    "scripts": {
-      "build": "tsc",
-      "postinstall": "pnpm build"
-    },
-    "keywords": [],
-    "license": "MIT",
-    "publishConfig": {
-      "access": "public"
-    },
-    "dependencies": {
-      "@hey-api/client-fetch": "^0.5.3",
-      "@hey-api/openapi-ts": "^0.59.2"
-    },
-    "devDependencies": {
-      "ts-node": "^10.0.0",
-      "typescript": "~5.1.0"
-    }
+  "name": "@haivivi/auth-sdk-ts",
+  "version": "1.31.0",
+  "description": "haivivi auth sdk for auth service",
+  "source": "src/index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "postinstall": "pnpm build"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@hey-api/client-fetch": "^0.5.3",
+    "@hey-api/openapi-ts": "^0.59.2"
+  },
+  "devDependencies": {
+    "ts-node": "^10.0.0",
+    "typescript": "~5.1.0"
   }
+}

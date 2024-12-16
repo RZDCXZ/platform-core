@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.31.0](https://github.com/haivivi/platform-core/compare/palapp-v1.30.0...palapp-v1.31.0) (2024-12-16)
+
+
+### Features
+
+* release service ([9348066](https://github.com/haivivi/platform-core/commit/9348066e9192904d1f3dceb932c13d283b9b7cd6))
+
+
+### Bug Fixes
+
+* build mongoose query ([778b507](https://github.com/haivivi/platform-core/commit/778b507505734839207995b15e176c8e08620ead))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts bumped to 1.31.0
+    * @haivivi/pal-sdk-ts bumped to 1.31.0
+    * @haivivi/auth-sdk-ts bumped to 1.31.0
+    * @haivivi/pms-sdk-ts bumped to 1.31.0
+
 ## [1.20.1](https://github.com/haivivi/platform-core/compare/palapp-v1.20.0...palapp-v1.20.1) (2024-12-16)
 
 

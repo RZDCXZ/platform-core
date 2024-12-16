@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.31.0](https://github.com/haivivi/platform-core/compare/pal-v1.30.0...pal-v1.31.0) (2024-12-16)
+
+
+### Features
+
+* release service ([9348066](https://github.com/haivivi/platform-core/commit/9348066e9192904d1f3dceb932c13d283b9b7cd6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts bumped to 1.31.0
+    * @haivivi/auth-sdk-ts bumped to 1.31.0
+    * @haivivi/pms-sdk-ts bumped to 1.31.0
+
 ## [1.20.1](https://github.com/haivivi/platform-core/compare/pal-v1.20.0...pal-v1.20.1) (2024-12-16)
 
 
