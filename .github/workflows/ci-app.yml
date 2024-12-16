@@ -23,9 +23,9 @@ on:
       sdk_name:
         description: "New app sdk name"
         value: ${{ jobs.gen-sdk-ts.outputs.sdk_name }}
-      endpoint:
-        description: "New app endpoint"
-        value: ${{ jobs.deploy-pr.outputs.endpoint }}
+      docker_image_tag:
+        description: "Docker image tag"
+        value: $(echo sha-${{ github.sha }} | cut -c1-11)
     
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
@@ -82,6 +82,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Docker meta
         id: meta
         uses: docker/metadata-action@v5
@@ -94,16 +95,20 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
             type=sha
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+
       - name: Login aliyun
         uses: aliyun/acr-login@v1
         with:
           login-server: '${{ secrets.ALI_REGISTRY }}'
           username: '${{ secrets.ALI_USERNAME }}'
           password: '${{ secrets.ALI_PASSWORD }}'
+
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
@@ -170,57 +175,3 @@ jobs:
         id: sdk-name
         run: |
           echo "sdk_name=${{ inputs.sdk }}@${{ needs.check-sdk.outputs.sdk_version }}" >> $GITHUB_OUTPUT
-    
-  deploy-pr:
-    needs: [build]
-    if: github.event_name == 'pull_request'
-    runs-on: contabo-hosted
-    outputs:
-      endpoint: ${{ steps.deployed-endpoint.outputs.endpoint }}
-    steps:
-      - name: Extract env from pr body
-        id: pr-env
-        uses: 36node/action-pr-env@v1.0.0
-        with:
-          text: '${{ github.event.pull_request.body }}'
-
-      - name: Deploy
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USERNAME }}
-          key: ${{ secrets.DEPLOY_KEY }}
-          port: ${{ secrets.DEPLOY_PORT }}
-          script: |
-            cd ${{ env.CLUSTER_DIR }}
-            source .envrc
-            EXPORT_COMMANDS=$(echo '${{ toJson(steps.pr-env.outputs.env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
-            echo "$EXPORT_COMMANDS"
-            eval "$EXPORT_COMMANDS"
-            tag=$(echo sha-${{ github.sha }} | cut -c1-11)
-            echo "Deploying with tag: $tag"
-            ansible-playbook ${{ env.PLAYBOOK }} -e "${{ inputs.tag_name }}=${tag} deploy=${{ env.DEPLOY }}"
-
-      - name: Set endpoint
-        id: deployed-endpoint
-        run: |
-          echo "endpoint=https://api.${{ env.DEPLOY }}.uat.haivivi.com/${{ inputs.app_name }}/v1/openapi" >> $GITHUB_OUTPUT
-
-  deploy-uat:
-    needs: [build]
-    if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
-    runs-on: contabo-hosted
-    steps:
-      - name: Deploy
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USERNAME }}
-          key: ${{ secrets.DEPLOY_KEY }}
-          port: ${{ secrets.DEPLOY_PORT }}
-          script: |
-            cd ${{ env.CLUSTER_DIR }}
-            source .envrc
-            tag=$(echo sha-${{ github.sha }} | cut -c1-11)
-            echo "Deploying with tag: $tag"
-            ansible-playbook ${{ env.PLAYBOOK }} -e "${{ inputs.tag_name }}=${tag}"

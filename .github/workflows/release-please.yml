@@ -88,7 +88,7 @@ jobs:
 
   notify:
     needs: [aiot, auth, pal, palapp, pms, release-please]
-    if: ${{ needs.release-please.outputs.releases_created }}
+    if: ${{ always() && needs.release-please.outputs.releases_created }}
     runs-on: contabo-hosted
     steps:
       - name: Assemble Message
@@ -102,10 +102,10 @@ jobs:
 
           # 组装 AIoT 消息
           if [[ "${{ needs.aiot.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.aiot.outputs.endpoint }}" != "" && "${{ needs.aiot.outputs.endpoint }}" != "null" ]]; then
-              AIOT_MESSAGE="✅ AIoT service has been deployed successfully: ${{ needs.aiot.outputs.endpoint }}"
+            if [[ "${{ needs.aiot.outputs.docker_image_tag }}" != "" && "${{ needs.aiot.outputs.docker_image_tag }}" != "null" ]]; then
+              AIOT_MESSAGE="✅ AIoT has been released: ${{ needs.aiot.outputs.docker_image_tag }}"
             else 
-              AIOT_MESSAGE="❌ AIoT service deployment failed"
+              AIOT_MESSAGE="❌ AIoT release failed"
             fi
             if [[ "${{ needs.aiot.outputs.sdk_name }}" != "" && "${{ needs.aiot.outputs.sdk_name }}" != "null" ]]; then
               AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT SDK is available: ${{ needs.aiot.outputs.sdk_name }}"
@@ -116,10 +116,10 @@ jobs:
 
           # 组装 AUTH 消息
           if [[ "${{ needs.auth.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.auth.outputs.endpoint }}" != "" && "${{ needs.auth.outputs.endpoint }}" != "null" ]]; then
-              AUTH_MESSAGE="✅ Auth service has been deployed successfully: ${{ needs.auth.outputs.endpoint }}"
+            if [[ "${{ needs.auth.outputs.docker_image_tag }}" != "" && "${{ needs.auth.outputs.docker_image_tag }}" != "null" ]]; then
+              AUTH_MESSAGE="✅ Auth has been released: ${{ needs.auth.outputs.docker_image_tag }}"
             else
-              AUTH_MESSAGE="❌ Auth service deployment failed"
+              AUTH_MESSAGE="❌ Auth release failed"
             fi
             if [[ "${{ needs.auth.outputs.sdk_name }}" != "" && "${{ needs.auth.outputs.sdk_name }}" != "null" ]]; then
               AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth SDK is available: ${{ needs.auth.outputs.sdk_name }}"
@@ -130,10 +130,10 @@ jobs:
   
           # 组装 PAL 消息
           if [[ "${{ needs.pal.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.pal.outputs.endpoint }}" != "" && "${{ needs.pal.outputs.endpoint }}" != "null" ]]; then
-              PAL_MESSAGE="✅ Pal service has been deployed successfully: ${{ needs.pal.outputs.endpoint }}"
+            if [[ "${{ needs.pal.outputs.docker_image_tag }}" != "" && "${{ needs.pal.outputs.docker_image_tag }}" != "null" ]]; then
+              PAL_MESSAGE="✅ Pal has been released: ${{ needs.pal.outputs.docker_image_tag }}"
             else
-              PAL_MESSAGE="❌ Pal service deployment failed"
+              PAL_MESSAGE="❌ Pal release failed"
             fi
             if [[ "${{ needs.pal.outputs.sdk_name }}" != "" && "${{ needs.pal.outputs.sdk_name }}" != "null" ]]; then
               PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal SDK is available: ${{ needs.pal.outputs.sdk_name }}"
@@ -144,10 +144,10 @@ jobs:
 
           # 组装 PALAPP 消息
           if [[ "${{ needs.palapp.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.palapp.outputs.endpoint }}" != "" && "${{ needs.palapp.outputs.endpoint }}" != "null" ]]; then
-              PALAPP_MESSAGE="✅ Palapp service has been deployed successfully: ${{ needs.palapp.outputs.endpoint }}"
+            if [[ "${{ needs.palapp.outputs.docker_image_tag }}" != "" && "${{ needs.palapp.outputs.docker_image_tag }}" != "null" ]]; then
+              PALAPP_MESSAGE="✅ Palapp has been released: ${{ needs.palapp.outputs.docker_image_tag }}"
             else
-              PALAPP_MESSAGE="❌ Palapp service deployment failed"
+              PALAPP_MESSAGE="❌ Palapp release failed"
             fi
             if [[ "${{ needs.palapp.outputs.sdk_name }}" != "" && "${{ needs.palapp.outputs.sdk_name }}" != "null" ]]; then
               PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 New Palapp SDK is available: ${{ needs.palapp.outputs.sdk_name }}"
@@ -158,10 +158,10 @@ jobs:
 
           # 组装 PMS 消息
           if [[ "${{ needs.pms.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.pms.outputs.endpoint }}" != "" && "${{ needs.pms.outputs.endpoint }}" != "null" ]]; then
-              PMS_MESSAGE="✅ Pms service has been deployed successfully: ${{ needs.pms.outputs.endpoint }}"
+            if [[ "${{ needs.pms.outputs.docker_image_tag }}" != "" && "${{ needs.pms.outputs.docker_image_tag }}" != "null" ]]; then
+              PMS_MESSAGE="✅ Pms has been released: ${{ needs.pms.outputs.docker_image_tag }}"
             else
-              PMS_MESSAGE="❌ Pms service deployment failed"
+              PMS_MESSAGE="❌ Pms release failed"
             fi
             if [[ "${{ needs.pms.outputs.sdk_name }}" != "" && "${{ needs.pms.outputs.sdk_name }}" != "null" ]]; then
               PMS_MESSAGE="$PMS_MESSAGE<br>📦 New Pms SDK is available: ${{ needs.pms.outputs.sdk_name }}"

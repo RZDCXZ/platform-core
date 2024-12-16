@@ -159,6 +159,7 @@ jobs:
         run:  pnpm test --filter=@haivivi/auth
 
       - name: Integration Test (Auth)
+        if: inputs.auth_changed
         run: cd apps/auth && pnpm test:e2e
         env:
           NODE_ENV: test
