@@ -77,38 +77,6 @@ ssh-keygen -t rsa -b 2048 -m PEM -f private.key
 ssh-keygen -f private.key -e -m PKCS8 > public.key
 ```
 
-## 如何发布一个临时的 sdk 包
-
-生成 openapi.json
-
-```sh
-## 启动一下工程就会自动生成 openapi.json 文件
-NODE_ENV=development p start
-```
-
-生成 sdk
-
-```sh
-p gen:sdk
-```
-
-发布 sdk
-
-```sh
-## 进入 sdk 文件夹
-cd sdk
-
-## 安装依赖
-pnpm install
-
-## 编译
-pnpm build
-
-## 发布 一个 prerelease
-npm version prerelease
-npm publish
-```
-
 ## 关于时间戳
 
 本系统在没有特殊说明的情况下，都是指 毫秒时间戳

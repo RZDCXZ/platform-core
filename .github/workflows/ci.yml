@@ -3,7 +3,8 @@ name: CI
 on:
   push:
     branches:
-      - '*'
+      - 'main'
+      - 'milestone/*'
   pull_request:
     types: [opened, reopened, edited, synchronize]
     branches:
@@ -92,7 +93,7 @@ jobs:
 
   notify:
     needs: [aiot, auth, mock, pal, palapp, pms]
-    if: ${{ always() }}
+    if: ${{ always() && github.event_name == 'pull_request' }}
     runs-on: contabo-hosted
     steps:
       - name: Assemble Message
