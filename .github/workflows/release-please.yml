@@ -77,7 +77,7 @@ jobs:
 
   pms:
     needs: [changes-detection, release-please]
-    if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.release-please.outputs.releases_created }}
+    if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.release-please.outputs.releases_created && github.event_name == 'push' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pms_tag
