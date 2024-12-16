@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.31.1](https://github.com/haivivi/platform-core/compare/pal-v1.31.0...pal-v1.31.1) (2024-12-16)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/auth-sdk-ts bumped to 1.31.1
+
 ## [1.31.0](https://github.com/haivivi/platform-core/compare/pal-v1.30.0...pal-v1.31.0) (2024-12-16)
 
 
