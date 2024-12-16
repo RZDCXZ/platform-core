@@ -2,7 +2,6 @@ import { Feedback, FeedbackType } from '@haivivi/pal-sdk-ts';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { IsEnum, IsMongoId, IsNotEmpty, IsString } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
@@ -46,7 +45,7 @@ export class PalAppFeedback extends IntersectionType(
     palappFeedback.uid = feedback.uid;
     palappFeedback.type = feedback.type;
     palappFeedback.content = feedback.content;
-    palappFeedback.createAt = iosStringToDate(feedback.createAt);
+    palappFeedback.createAt = feedback.createAt;
 
     return removeUndefinedProperties(palappFeedback);
   }

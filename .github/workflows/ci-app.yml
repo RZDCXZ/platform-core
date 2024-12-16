@@ -1,0 +1,226 @@
+name: CI APP
+
+on:
+  workflow_call:
+    inputs:
+      app_name:
+        description: "App name"
+        type: string
+        required: true
+      tag_name:
+        description: "App Service tag"
+        type: string
+        required: true
+      sdk:
+        description: "Sdk name without version"
+        type: string
+        required: true
+      docker_image:
+        description: "Docker image"
+        type: string
+        required: true
+    outputs:
+      sdk_name:
+        description: "New app sdk name"
+        value: ${{ jobs.gen-sdk-ts.outputs.sdk_name }}
+      endpoint:
+        description: "New app endpoint"
+        value: ${{ jobs.deploy-pr.outputs.endpoint }}
+    
+env:
+  DEPLOY: platform-core-${{ github.event.pull_request.number }}
+  PLAYBOOK: site-haivivi-platform.yaml
+  CLUSTER_DIR: ~/Workspace/z-ctyun-stage
+  DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/${{ inputs.docker_image }}
+
+jobs:
+  check-sdk:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: contabo-hosted
+    outputs:
+      new_sdk: ${{ steps.check-new-sdk.outputs.new }}
+      sdk_version: ${{ steps.sdk-version.outputs.sdk_version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: '0'
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set sdk version
+        id: sdk-version
+        run: |
+          CURRENT_VERSION=$(node -p "require('./packages/${{ inputs.app_name }}-sdk-ts/package.json').version")
+          PR_NUMBER=${{ github.event.pull_request.number }}
+          OPENAPI_HASH=$(node -p "require('./apps/${{ inputs.app_name }}/openapi.json').hash")
+          SHORT_HASH=$(echo $OPENAPI_HASH | cut -c1-10)
+          SDK_VERSION="$CURRENT_VERSION-pr-$PR_NUMBER-$SHORT_HASH"
+          echo "sdk_version=$SDK_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Check if a new sdk should to be generated
+        id: check-new-sdk
+        run: |
+          if git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep 'apps/${{ inputs.app_name }}/openapi.json'; then
+            if npm view ${{inputs.sdk}}@${{ steps.sdk-version.outputs.sdk_version }} time --json; then
+              echo "new=false" >> $GITHUB_OUTPUT
+            else
+              echo "new=true" >> $GITHUB_OUTPUT
+            fi
+          else
+            echo "new=false" >> $GITHUB_OUTPUT
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  
+  build:
+    runs-on: contabo-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.DOCKER_IMAGE }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=sha
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Login aliyun
+        uses: aliyun/acr-login@v1
+        with:
+          login-server: '${{ secrets.ALI_REGISTRY }}'
+          username: '${{ secrets.ALI_USERNAME }}'
+          password: '${{ secrets.ALI_PASSWORD }}'
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          file: ./apps/${{ inputs.app_name }}/Dockerfile
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          secrets: |
+            "github_token=${{ secrets.GITHUB_TOKEN }}"
+
+  gen-sdk-ts:
+    needs: [check-sdk]
+    if: needs.check-sdk.outputs.new_sdk == 'true'
+    runs-on: contabo-hosted
+    outputs:
+      sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: pnpm/action-setup@v3
+        name: Install pnpm
+        with:
+          version: 9.6.0
+          run_install: false
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        run: |
+          echo "PNPM_STORE_PATH=$($(pnpm store path) | base64)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache for github runner
+        uses: actions/cache@v4
+        with:
+          path: $(${{ steps.pnpm-cache.outputs.PNPM_STORE_PATH }} | base64 -d)
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Package
+        run:  pnpm build --filter=@haivivi/${{ inputs.app_name }}-sdk-ts
+
+      - name: Publish SDK
+        run: |
+          cd packages/${{ inputs.app_name }}-sdk-ts
+          npm version ${{ needs.check-sdk.outputs.sdk_version }}
+          npm publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set sdk name
+        id: sdk-name
+        run: |
+          echo "sdk_name=${{ inputs.sdk }}@${{ needs.check-sdk.outputs.sdk_version }}" >> $GITHUB_OUTPUT
+    
+  deploy-pr:
+    needs: [build]
+    if: github.event_name == 'pull_request'
+    runs-on: contabo-hosted
+    outputs:
+      endpoint: ${{ steps.deployed-endpoint.outputs.endpoint }}
+    steps:
+      - name: Extract env from pr body
+        id: pr-env
+        uses: 36node/action-pr-env@v1.0.0
+        with:
+          text: '${{ github.event.pull_request.body }}'
+
+      - name: Deploy
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USERNAME }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          port: ${{ secrets.DEPLOY_PORT }}
+          script: |
+            cd ${{ env.CLUSTER_DIR }}
+            source .envrc
+            EXPORT_COMMANDS=$(echo '${{ toJson(steps.pr-env.outputs.env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
+            echo "$EXPORT_COMMANDS"
+            eval "$EXPORT_COMMANDS"
+            tag=$(echo sha-${{ github.sha }} | cut -c1-11)
+            echo "Deploying with tag: $tag"
+            ansible-playbook ${{ env.PLAYBOOK }} -e "${{ inputs.tag_name }}=${tag} deploy=${{ env.DEPLOY }}"
+
+      - name: Set endpoint
+        id: deployed-endpoint
+        run: |
+          echo "endpoint=https://api.${{ env.DEPLOY }}.uat.haivivi.com/${{ inputs.app_name }}/v1/openapi" >> $GITHUB_OUTPUT
+
+  deploy-uat:
+    needs: [build]
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+    runs-on: contabo-hosted
+    steps:
+      - name: Deploy
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USERNAME }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          port: ${{ secrets.DEPLOY_PORT }}
+          script: |
+            cd ${{ env.CLUSTER_DIR }}
+            source .envrc
+            tag=$(echo sha-${{ github.sha }} | cut -c1-11)
+            echo "Deploying with tag: $tag"
+            ansible-playbook ${{ env.PLAYBOOK }} -e "${{ inputs.tag_name }}=${tag}"

@@ -1,0 +1,15 @@
+{
+  "apps/aiot": "1.20.0",
+  "apps/auth": "1.20.0",
+  "apps/pal": "1.20.0",
+  "apps/palapp": "1.20.0",
+  "apps/pms": "1.20.0",
+  "apps/mock": "1.20.0",
+  "apps/core": "0.0.0",
+  "packages/aiot-sdk-ts": "1.20.0",
+  "packages/auth-sdk-ts": "1.20.0",
+  "packages/pal-sdk-ts": "1.20.0",
+  "packages/palapp-sdk-ts": "1.20.0",
+  "packages/pms-sdk-ts": "1.20.0",
+  "packages/shared-module": "0.0.0"
+}

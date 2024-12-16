@@ -18,13 +18,8 @@ export class AchievementService {
   async list(
     query: PalAppListAchievementQuery,
   ): Promise<ListAchievementResult> {
-    const { startAt_gte, endAt_lte, ...rest } = query;
     const res = await listAchievements({
-      query: {
-        ...rest,
-        ...(startAt_gte && { startAt_gte: startAt_gte.toISOString() }),
-        ...(endAt_lte && { endAt_lte: endAt_lte.toISOString() }),
-      },
+      query,
     } as ListAchievementsData);
     const list = res.data.map((achievement) =>
       PalAppAchievement.transToInstance(achievement),

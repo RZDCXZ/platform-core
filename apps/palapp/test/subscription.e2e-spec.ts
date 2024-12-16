@@ -79,12 +79,12 @@ describe('Subscription (e2e)', () => {
     });
     plan = PalAppPlan.transToInstance(planResp.data);
 
-    const orderAt = faker.date.anytime().toISOString();
+    const orderAt = faker.date.anytime();
     const subscriptionResp = await createSubscription({
       body: {
         uid: user.id,
         planId: plan.id,
-        nextRenewAt: dayjs(orderAt).add(1, 'month').toISOString(),
+        nextRenewAt: dayjs(orderAt).add(1, 'month').toDate(),
         channel: PlanChannelEnum[faker.helpers.arrayElement(plan.channels)],
       },
     });

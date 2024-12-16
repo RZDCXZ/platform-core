@@ -273,8 +273,8 @@ export class DataAggregationService {
         projectKeyOrId: settings.aiot.project.key,
       },
       query: {
-        firstSeenAt_gte: start.toISOString(),
-        firstSeenAt_lte: end.toISOString(),
+        firstSeenAt_gte: start.toDate(),
+        firstSeenAt_lte: end.toDate(),
       },
     });
 
@@ -407,7 +407,7 @@ export class DataAggregationService {
     const result = await this.characterModel
       .aggregate([
         {
-          $sort: { deviceNum: -1 }, // 按 deviceNum 降序排序
+          $sort: { deviceNum: -1, name: 1 }, // 按 deviceNum 和 name 排序
         },
         {
           $group: {

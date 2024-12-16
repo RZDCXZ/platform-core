@@ -20,7 +20,6 @@ import {
   Min,
 } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppVirtualDevice } from 'src/virtual-device';
@@ -75,7 +74,7 @@ class DailyDurationDoc {
   static transToInstance(dailyDuration: PalDailyDurationDoc) {
     if (!dailyDuration) return null;
     const palAppDailyDuration = new DailyDurationDoc();
-    palAppDailyDuration.date = iosStringToDate(dailyDuration.date);
+    palAppDailyDuration.date = dailyDuration.date;
     palAppDailyDuration.minutes = dailyDuration.minutes;
 
     return removeUndefinedProperties(palAppDailyDuration);
@@ -227,7 +226,7 @@ export class PalAppReport extends IntersectionType(
   static transToInstance(report: Report) {
     if (!report) return null;
     const palAppReport = new PalAppReport();
-    palAppReport.createAt = iosStringToDate(report.createAt);
+    palAppReport.createAt = report.createAt;
     palAppReport.createBy = report.createBy;
     palAppReport.dailyDuration = report.dailyDuration
       ? report.dailyDuration.map((item) =>
@@ -236,15 +235,15 @@ export class PalAppReport extends IntersectionType(
       : undefined;
     palAppReport.deviceSn = report.deviceSn;
     palAppReport.emotionStat = report.emotionStat;
-    palAppReport.endAt = iosStringToDate(report.endAt);
+    palAppReport.endAt = report.endAt;
     palAppReport.hightlightWord = report.hightlightWord;
     palAppReport.id = report.id;
-    palAppReport.startAt = iosStringToDate(report.startAt);
+    palAppReport.startAt = report.startAt;
     palAppReport.status = report.status;
     palAppReport.summary = report.summary;
     palAppReport.title = report.title;
     palAppReport.uid = report.uid;
-    palAppReport.updateAt = iosStringToDate(report.updateAt);
+    palAppReport.updateAt = report.updateAt;
     palAppReport.updateBy = report.updateBy;
     palAppReport.virtualDevice = PalAppVirtualDevice.transToInstance(
       report.virtualDevice,

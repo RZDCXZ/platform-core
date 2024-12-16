@@ -16,7 +16,6 @@ import {
 import dayjs from 'dayjs';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppPlan } from 'src/plan';
@@ -119,7 +118,7 @@ export class PalAppSubscription extends IntersectionType(
     if (!subscription) return null;
     const palappSubscription = new PalAppSubscription();
     palappSubscription.channel = subscription.channel;
-    palappSubscription.createAt = iosStringToDate(subscription.createAt);
+    palappSubscription.createAt = subscription.createAt;
     palappSubscription.createBy = subscription.createBy;
     palappSubscription.description = subscription.description;
     palappSubscription.id = subscription.id;
@@ -127,10 +126,10 @@ export class PalAppSubscription extends IntersectionType(
     palappSubscription.maximumRenewCount = subscription.maximumRenewCount;
     palappSubscription.paidTotal = subscription.paidTotal;
     palappSubscription.plan = PalAppPlan.transToInstance(subscription.plan);
-    palappSubscription.nextRenewAt = iosStringToDate(subscription.nextRenewAt);
+    palappSubscription.nextRenewAt = subscription.nextRenewAt;
     palappSubscription.status = subscription.status;
     palappSubscription.uid = subscription.uid;
-    palappSubscription.updateAt = iosStringToDate(subscription.updateAt);
+    palappSubscription.updateAt = subscription.updateAt;
     palappSubscription.updateBy = subscription.updateBy;
     palappSubscription.externalId = subscription.externalId;
     return removeUndefinedProperties(palappSubscription);

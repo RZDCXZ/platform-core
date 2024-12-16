@@ -458,7 +458,7 @@ export class ProjectController {
         uid: bindTo,
         client: gearId,
         acl,
-        expireAt: dayjs().add(spanK, unitK).toISOString(),
+        expireAt: dayjs().add(spanK, unitK).toDate(),
         tokenExpiresIn: settings.gear.tokenExpiresIn,
       },
     });

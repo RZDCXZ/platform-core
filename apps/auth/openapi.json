@@ -1,11 +1,11 @@
 {
-  "hash": "c345403e5fffe66dacca490ef9899525da2356d2e207d46ff0ea5049e21f3db3",
+  "hash": "874a496ec6dd215b86553b950b36a534915192ad393d49261c2a5f8b0b454e4e",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message",
+        "summary": "Retrieve a hello message.",
         "description": "health check",
         "parameters": [],
         "responses": {

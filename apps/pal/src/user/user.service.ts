@@ -24,12 +24,10 @@ export type ListUserResult = {
 @Injectable()
 export class UserService {
   async create(createDto: CreatePalUserDto): Promise<PalUser> {
-    const { lastSeenAt, ...rest } = createDto;
     const res = await createUser({
       body: {
-        ...rest,
+        ...createDto,
         ns: settings.init.namespace.key,
-        ...(lastSeenAt && { lastSeenAt: lastSeenAt.toISOString() }),
       },
     });
     return plainToClass(PalUser, res.data);
@@ -53,15 +51,11 @@ export class UserService {
   }
 
   async update(id: string, updateDto: UpdatePalUserDto): Promise<PalUser> {
-    const { lastSeenAt, ...rest } = updateDto;
     const res = await updateUser({
       path: {
         userId: id,
       },
-      body: {
-        ...rest,
-        ...(lastSeenAt && { lastSeenAt: lastSeenAt.toISOString() }),
-      },
+      body: updateDto,
     });
     return plainToClass(PalUser, res.data);
   }

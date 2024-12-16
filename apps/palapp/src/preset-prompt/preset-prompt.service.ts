@@ -18,12 +18,8 @@ export class PresetPromptService {
   async list(
     query: PalAppListPresetPromptQuery,
   ): Promise<ListPresetPromptResult> {
-    const { createdAt, ...rest } = query;
     const res = await listPresetPrompts({
-      query: {
-        ...rest,
-        ...(createdAt && { createdAt: createdAt.toISOString() }),
-      },
+      query,
     } as ListPresetPromptsData);
     const list = res.data.map((presetPrompt) =>
       PalAppPresetPrompt.transToInstance(presetPrompt),

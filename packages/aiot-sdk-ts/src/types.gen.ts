@@ -28,11 +28,11 @@ export type Agent = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
 };
 
 export type AgentState = {
@@ -81,7 +81,7 @@ export type CreateGearDto = {
     /**
      * 激活时间
      */
-    firstSeenAt?: string;
+    firstSeenAt?: Date;
     /**
      * 最近活跃IP
      */
@@ -89,7 +89,7 @@ export type CreateGearDto = {
     /**
      * 最近活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     userScope?: string;
 };
 
@@ -152,7 +152,7 @@ export type Gear = {
     /**
      * 激活时间
      */
-    firstSeenAt?: string;
+    firstSeenAt?: Date;
     /**
      * 最近活跃IP
      */
@@ -160,7 +160,7 @@ export type Gear = {
     /**
      * 最近活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     userScope?: string;
     /**
      * Entity id
@@ -169,11 +169,11 @@ export type Gear = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
 };
 
 export type GearBattery = {
@@ -482,11 +482,11 @@ export type Project = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -501,7 +501,7 @@ export type UpdateAgentDto = {
     /**
      * 更新时间小于改时间
      */
-    updateAt_lte?: string;
+    updateAt_lte?: Date;
     /**
      * 自定义数据
      */
@@ -532,7 +532,7 @@ export type UpdateGearDto = {
     /**
      * 激活时间
      */
-    firstSeenAt?: string;
+    firstSeenAt?: Date;
     /**
      * 最近活跃IP
      */
@@ -540,7 +540,7 @@ export type UpdateGearDto = {
     /**
      * 最近活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     userScope?: string;
 };
 
@@ -644,11 +644,11 @@ export type ListProjectsData = {
         /**
          * 创建时间大于
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * id
          */
@@ -672,11 +672,11 @@ export type ListProjectsData = {
         /**
          * 更新时间大于等于
          */
-        updateAt_gte?: string;
+        updateAt_gte?: Date;
         /**
          * 更新时间小于等于
          */
-        updateAt_lte?: string;
+        updateAt_lte?: Date;
     };
 };
 
@@ -765,11 +765,11 @@ export type ListProjectGearsData = {
         /**
          * 创建时间大于
          */
-        createAt_gte?: string;
+        createAt_gte?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * 设备 eid
          */
@@ -777,11 +777,11 @@ export type ListProjectGearsData = {
         /**
          * 激活时间大于等于
          */
-        firstSeenAt_gte?: string;
+        firstSeenAt_gte?: Date;
         /**
          * 激活时间小于等于
          */
-        firstSeenAt_lte?: string;
+        firstSeenAt_lte?: Date;
         /**
          * id
          */
@@ -793,11 +793,11 @@ export type ListProjectGearsData = {
         /**
          * 更新时间大于等于
          */
-        updateAt_gte?: string;
+        updateAt_gte?: Date;
         /**
          * 更新时间小于等于
          */
-        updateAt_lte?: string;
+        updateAt_lte?: Date;
         userScope?: string;
     };
 };
@@ -821,11 +821,11 @@ export type CountProjectGearsData = {
         /**
          * 创建时间大于
          */
-        createAt_gte?: string;
+        createAt_gte?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * 设备 eid
          */
@@ -833,11 +833,11 @@ export type CountProjectGearsData = {
         /**
          * 激活时间大于等于
          */
-        firstSeenAt_gte?: string;
+        firstSeenAt_gte?: Date;
         /**
          * 激活时间小于等于
          */
-        firstSeenAt_lte?: string;
+        firstSeenAt_lte?: Date;
         /**
          * id
          */
@@ -849,11 +849,11 @@ export type CountProjectGearsData = {
         /**
          * 更新时间大于等于
          */
-        updateAt_gte?: string;
+        updateAt_gte?: Date;
         /**
          * 更新时间小于等于
          */
-        updateAt_lte?: string;
+        updateAt_lte?: Date;
         userScope?: string;
     };
 };
@@ -877,11 +877,11 @@ export type CountProjectGearsByScopeData = {
         /**
          * 创建时间大于
          */
-        createAt_gte?: string;
+        createAt_gte?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * 设备 eid
          */
@@ -889,11 +889,11 @@ export type CountProjectGearsByScopeData = {
         /**
          * 激活时间大于等于
          */
-        firstSeenAt_gte?: string;
+        firstSeenAt_gte?: Date;
         /**
          * 激活时间小于等于
          */
-        firstSeenAt_lte?: string;
+        firstSeenAt_lte?: Date;
         /**
          * id
          */
@@ -905,11 +905,11 @@ export type CountProjectGearsByScopeData = {
         /**
          * 更新时间大于等于
          */
-        updateAt_gte?: string;
+        updateAt_gte?: Date;
         /**
          * 更新时间小于等于
          */
-        updateAt_lte?: string;
+        updateAt_lte?: Date;
         userScope?: string;
     };
 };
@@ -1061,11 +1061,11 @@ export type ListProjectAgentsData = {
         /**
          * 创建时间大于
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * 设备 id
          */
@@ -1077,11 +1077,11 @@ export type ListProjectAgentsData = {
         /**
          * 更新时间大于等于
          */
-        updateAt_gte?: string;
+        updateAt_gte?: Date;
         /**
          * 更新时间小于等于
          */
-        updateAt_lte?: string;
+        updateAt_lte?: Date;
     };
 };
 
@@ -1150,3 +1150,135 @@ export type GetProjectAgentStateData = {
 export type GetProjectAgentStateResponse = (AgentState);
 
 export type GetProjectAgentStateError = unknown;
+
+export type CreateProjectResponseTransformer = (data: any) => Promise<CreateProjectResponse>;
+
+export type ProjectModelResponseTransformer = (data: any) => Project;
+
+export const ProjectModelResponseTransformer: ProjectModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateProjectResponseTransformer: CreateProjectResponseTransformer = async (data) => {
+    ProjectModelResponseTransformer(data);
+    return data;
+};
+
+export type ListProjectsResponseTransformer = (data: any) => Promise<ListProjectsResponse>;
+
+export const ListProjectsResponseTransformer: ListProjectsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ProjectModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetProjectResponseTransformer = (data: any) => Promise<GetProjectResponse>;
+
+export const GetProjectResponseTransformer: GetProjectResponseTransformer = async (data) => {
+    ProjectModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateProjectResponseTransformer = (data: any) => Promise<UpdateProjectResponse>;
+
+export const UpdateProjectResponseTransformer: UpdateProjectResponseTransformer = async (data) => {
+    ProjectModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateProjectGearResponseTransformer = (data: any) => Promise<CreateProjectGearResponse>;
+
+export type GearModelResponseTransformer = (data: any) => Gear;
+
+export const GearModelResponseTransformer: GearModelResponseTransformer = data => {
+    if (data?.firstSeenAt) {
+        data.firstSeenAt = new Date(data.firstSeenAt);
+    }
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateProjectGearResponseTransformer: CreateProjectGearResponseTransformer = async (data) => {
+    GearModelResponseTransformer(data);
+    return data;
+};
+
+export type ListProjectGearsResponseTransformer = (data: any) => Promise<ListProjectGearsResponse>;
+
+export const ListProjectGearsResponseTransformer: ListProjectGearsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GearModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetProjectGearResponseTransformer = (data: any) => Promise<GetProjectGearResponse>;
+
+export const GetProjectGearResponseTransformer: GetProjectGearResponseTransformer = async (data) => {
+    GearModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateProjectGearResponseTransformer = (data: any) => Promise<UpdateProjectGearResponse>;
+
+export const UpdateProjectGearResponseTransformer: UpdateProjectGearResponseTransformer = async (data) => {
+    GearModelResponseTransformer(data);
+    return data;
+};
+
+export type RegisterProjectAgentResponseTransformer = (data: any) => Promise<RegisterProjectAgentResponse>;
+
+export type AgentModelResponseTransformer = (data: any) => Agent;
+
+export const AgentModelResponseTransformer: AgentModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const RegisterProjectAgentResponseTransformer: RegisterProjectAgentResponseTransformer = async (data) => {
+    AgentModelResponseTransformer(data);
+    return data;
+};
+
+export type ListProjectAgentsResponseTransformer = (data: any) => Promise<ListProjectAgentsResponse>;
+
+export const ListProjectAgentsResponseTransformer: ListProjectAgentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AgentModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetProjectAgentResponseTransformer = (data: any) => Promise<GetProjectAgentResponse>;
+
+export const GetProjectAgentResponseTransformer: GetProjectAgentResponseTransformer = async (data) => {
+    AgentModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateProjectAgentResponseTransformer = (data: any) => Promise<UpdateProjectAgentResponse>;
+
+export const UpdateProjectAgentResponseTransformer: UpdateProjectAgentResponseTransformer = async (data) => {
+    AgentModelResponseTransformer(data);
+    return data;
+};

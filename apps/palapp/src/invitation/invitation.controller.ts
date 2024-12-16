@@ -3,7 +3,6 @@ import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { Public } from 'src/auth';
 import { CharacterService, PalAppCharacter } from 'src/character';
-import { iosStringToDate } from 'src/lib/lang/time';
 import { PalAppUser, UserService } from 'src/user';
 import { VirtualDeviceService } from 'src/virtual-device';
 
@@ -49,7 +48,7 @@ export class InvitationController {
     const palappInvitation = new PalAppInvitation();
     palappInvitation.code = invitation.code;
     palappInvitation.creatorName = user?.nickname || user?.name;
-    palappInvitation.expireAt = iosStringToDate(invitation.expireAt);
+    palappInvitation.expireAt = invitation.expireAt;
     palappInvitation.id = invitation.id;
     palappInvitation.status = invitation.status;
     palappInvitation.vdAvatar = virtualDevice.avatar || character?.avatar;

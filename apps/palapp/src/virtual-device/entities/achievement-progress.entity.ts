@@ -14,7 +14,6 @@ import {
 
 import { PalAppAchievement } from 'src/achievement';
 import { PalAppAchievementType } from 'src/achievement-type';
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
@@ -91,17 +90,13 @@ export class PalAppAchievementProgress extends IntersectionType(
       PalAppAchievementType.transToInstance(
         achievementProgress.achievementType,
       );
-    palAppAchievementProgress.createAt = iosStringToDate(
-      achievementProgress.createAt,
-    );
+    palAppAchievementProgress.createAt = achievementProgress.createAt;
     palAppAchievementProgress.createBy = achievementProgress.createBy;
     palAppAchievementProgress.id = achievementProgress.id;
     palAppAchievementProgress.progress = achievementProgress.progress;
     palAppAchievementProgress.status = achievementProgress.status;
     palAppAchievementProgress.uid = achievementProgress.uid;
-    palAppAchievementProgress.updateAt = iosStringToDate(
-      achievementProgress.updateAt,
-    );
+    palAppAchievementProgress.updateAt = achievementProgress.updateAt;
     palAppAchievementProgress.updateBy = achievementProgress.updateBy;
     palAppAchievementProgress.virtualDevice =
       PalAppVirtualDevice.transToInstance(achievementProgress.virtualDevice);

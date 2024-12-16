@@ -3,7 +3,6 @@ import { IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
@@ -44,14 +43,14 @@ export class PalAppPresetPrompt extends IntersectionType(
   static transToInstance(presetPrompt: PresetPrompt) {
     if (!presetPrompt) return null;
     const palappPresetPrompt = new PalAppPresetPrompt();
-    palappPresetPrompt.createAt = iosStringToDate(presetPrompt.createAt);
+    palappPresetPrompt.createAt = presetPrompt.createAt;
     palappPresetPrompt.createBy = presetPrompt.createBy;
     palappPresetPrompt.displayOrder = presetPrompt.displayOrder;
     palappPresetPrompt.icon = presetPrompt.icon;
     palappPresetPrompt.id = presetPrompt.id;
     palappPresetPrompt.prompt = presetPrompt.prompt;
     palappPresetPrompt.title = presetPrompt.title;
-    palappPresetPrompt.updateAt = iosStringToDate(presetPrompt.updateAt);
+    palappPresetPrompt.updateAt = presetPrompt.updateAt;
     palappPresetPrompt.updateBy = presetPrompt.updateBy;
     return removeUndefinedProperties(palappPresetPrompt);
   }

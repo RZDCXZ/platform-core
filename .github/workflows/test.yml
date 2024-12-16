@@ -1,0 +1,340 @@
+name: TEST
+
+on:
+  workflow_call:
+    inputs:
+      auth_changed:
+        type: boolean
+        required: true
+        description: "Whether auth changed"
+      aiot_changed:
+        type: boolean
+        required: true
+        description: "Whether aiot changed"
+      pal_changed:
+        type: boolean
+        required: true
+        description: "Whether pal changed"
+      palapp_changed:
+        type: boolean
+        required: true
+        description: "Whether palapp changed"
+      pms_changed:
+        type: boolean
+        required: true
+        description: "Whether pms changed"
+
+jobs:
+  test:
+    runs-on: mock-env
+    services:
+      mongodb:
+        image: mongo
+        ports:
+          - 27017:27017
+      memcached:
+        image: memcached:1.6
+        ports:
+          - 11211:11211
+      emqx:
+        image: emqx/emqx:4.3.0
+        ports:
+          - 1883:1883
+          - 8083:8083
+          - 18083:18083
+      redis:
+        image: redis/redis-stack-server
+        ports:
+          - 6379:6379
+      auth:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-auth:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9527:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-test
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: auth/v1
+      aiot:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-aiot:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9528:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-test
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: /aiot/v1
+          AUTH_ENDPOINT: 'http://auth:9527'
+      pal:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-pal:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9529:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-pal-dev
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: /pal/v1
+          AUTH_ENDPOINT: 'http://auth:9527'
+          AIOT_ENDPOINT: 'http://aiot:9527'
+          PMS_ENDPOINT: 'http://pms:9527'
+      pms:
+        image: registry.cn-hongkong.aliyuncs.com/36node/haivivi-pms:main
+        credentials:
+          username: ${{ secrets.ALI_USERNAME }}
+          password: ${{ secrets.ALI_PASSWORD }}
+        ports:
+          - 9530:9527
+        env:
+          MQTT_URL: mqtt://emqx:1883
+          MONGO_URL: mongodb://mongodb:27017/haivivi-test
+          MEMCACHED_URL: memcached:11211
+          REDIS_HOST: redis
+          PREFIX: /pms/v1
+          AUTH_ENDPOINT: 'http://auth:9527'
+          AIOT_ENDPOINT: 'http://aiot:9527'
+          PAL_ENDPOINT: 'http://pal:9527'
+
+    steps:
+      - name: Extract env from pr body
+        id: pr-env
+        uses: 36node/action-pr-env@v1.0.0
+        with:
+          text: '${{ github.event.pull_request.body }}'
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: '0'
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: pnpm/action-setup@v3
+        name: Install pnpm
+        with:
+          version: 9.6.0
+          run_install: false
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        run: |
+          echo "PNPM_STORE_PATH=$($(pnpm store path) | base64)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache for github runner
+        uses: actions/cache@v4
+        with:
+          path: $(${{ steps.pnpm-cache.outputs.PNPM_STORE_PATH }} | base64 -d)
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Eslint
+        run: pnpm lint
+
+      - name: Build Package
+        run:  pnpm build --filter=@haivivi/*-sdk-ts --filter=@repo/*
+
+      - name: Unit Test (Auth)
+        if: inputs.auth_changed
+        run:  pnpm test --filter=@haivivi/auth
+
+      - name: Integration Test (Auth)
+        run: cd apps/auth && pnpm test:e2e
+        env:
+          NODE_ENV: test
+    
+      - name: Check openapi.json (Auth)
+        if: inputs.auth_changed
+        run: |
+          pnpm build --filter=@haivivi/auth
+          cd apps/auth 
+          node ./bin/generate-swagger.js
+          if git diff --name-only | grep openapi.json; then
+            echo "The file openapi.json does not match the code."
+            exit 1
+          else
+            echo "The file openapi.json matches the code."
+          fi
+  
+      - name: Check sdk (Auth) 
+        if: inputs.auth_changed
+        run: |
+          pnpm gen:sdk --filter=@haivivi/auth
+          if git diff --name-only | grep 'packages/auth-sdk-ts/'; then
+            echo "Generated SDK code does not match the committed code."
+            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
+            exit 1
+          else
+            echo "Generated SDK code matches the committed code."
+          fi
+
+      - name: Unit Test (AIot)
+        if: inputs.aiot_changed
+        run:  pnpm test --filter=@haivivi/aiot
+
+      - name: Integration Test (Aiot)
+        if: inputs.aiot_changed
+        run: cd apps/aiot && pnpm test:e2e
+        env:
+          NODE_ENV: test
+          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
+
+      - name: Check openapi.json (AIot)
+        if: inputs.aiot_changed
+        run: |
+          pnpm build --filter=@haivivi/aiot
+          cd apps/aiot 
+          node ./bin/generate-swagger.js
+          if git diff --name-only | grep openapi.json; then
+            echo "The file openapi.json does not match the code."
+            exit 1
+          else
+            echo "The file openapi.json matches the code."
+          fi
+
+      - name: Check sdk (AIot) 
+        if: inputs.aiot_changed
+        run: |
+          pnpm gen:sdk --filter=@haivivi/aiot
+          if git diff --name-only | grep 'packages/aiot-sdk-ts/'; then
+            echo "Generated SDK code does not match the committed code."
+            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
+            exit 1
+          else
+            echo "Generated SDK code matches the committed code."
+          fi
+
+      - name: Unit Test (Pms)
+        if: inputs.pms_changed
+        run:  pnpm test --filter=@haivivi/pms
+
+      - name: Integration Test (Pms)
+        if: inputs.pms_changed
+        run: cd apps/pms && pnpm test:e2e
+        env:
+          NODE_ENV: test
+          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
+          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
+          PAL_ENDPOINT: ${{ env.PAL_ENDPOINT || 'http://localhost:9529' }}
+
+      - name: Check openapi.json (Pms)
+        if: inputs.pms_changed
+        run: |
+          pnpm build --filter=@haivivi/pms
+          cd apps/pms 
+          node ./bin/generate-swagger.js
+          if git diff --name-only | grep openapi.json; then
+            echo "The file openapi.json does not match the code."
+            exit 1
+          else
+            echo "The file openapi.json matches the code."
+          fi
+  
+      - name: Check sdk (Pms) 
+        if: inputs.pms_changed
+        run: |
+          pnpm gen:sdk --filter=@haivivi/pms
+          if git diff --name-only | grep 'packages/pms-sdk-ts/'; then
+            echo "Generated SDK code does not match the committed code."
+            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
+            exit 1
+          else
+            echo "Generated SDK code matches the committed code."
+          fi
+
+      - name: Unit Test (Pal)
+        if: inputs.pal_changed
+        run:  pnpm test --filter=@haivivi/pal
+
+      - name: Integration Test (Pal)
+        if: inputs.pal_changed
+        run: cd apps/pal && pnpm test:e2e
+        env:
+          NODE_ENV: test
+          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
+          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
+          PMS_ENDPOINT: ${{ env.PMS_ENDPOINT || 'http://localhost:9530' }}
+
+      - name: Check openapi.json (Pal)
+        if: inputs.pal_changed
+        run: |
+          pnpm build --filter=@haivivi/pal
+          cd apps/pal 
+          node ./bin/generate-swagger.js
+          if git diff --name-only | grep openapi.json; then
+            echo "The file openapi.json does not match the code."
+            exit 1
+          else
+            echo "The file openapi.json matches the code."
+          fi
+  
+      - name: Check sdk (Pal) 
+        if: inputs.pal_changed
+        run: |
+          pnpm gen:sdk --filter=@haivivi/pal
+          if git diff --name-only | grep 'packages/pal-sdk-ts/'; then
+            echo "Generated SDK code does not match the committed code."
+            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
+            exit 1
+          else
+            echo "Generated SDK code matches the committed code."
+          fi
+
+      - name: Unit Test (Palapp)
+        if: inputs.palapp_changed
+        run:  pnpm test --filter=@haivivi/palapp
+
+      - name: Integration Test (Palapp)
+        if: inputs.palapp_changed
+        run: cd apps/palapp && pnpm test:e2e
+        env:
+          NODE_ENV: test
+          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
+          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
+          PAL_ENDPOINT: ${{ env.PAL_ENDPOINT || 'http://localhost:9529' }}
+          PMS_ENDPOINT: ${{ env.PMS_ENDPOINT || 'http://localhost:9530' }}
+
+      - name: Check openapi.json (Palapp)
+        if: inputs.palapp_changed
+        run: |
+          pnpm build --filter=@haivivi/palapp
+          cd apps/palapp 
+          node ./bin/generate-swagger.js
+          if git diff --name-only | grep openapi.json; then
+            echo "The file openapi.json does not match the code."
+            exit 1
+          else
+            echo "The file openapi.json matches the code."
+          fi
+  
+      - name: Check sdk (Pal) 
+        if: inputs.palapp_changed
+        run: |
+          pnpm gen:sdk --filter=@haivivi/palapp
+          if git diff --name-only | grep 'packages/palapp-sdk-ts/'; then
+            echo "Generated SDK code does not match the committed code."
+            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
+            exit 1
+          else
+            echo "Generated SDK code matches the committed code."
+          fi

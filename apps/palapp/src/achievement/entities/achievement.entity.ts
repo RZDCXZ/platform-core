@@ -10,7 +10,6 @@ import {
 } from 'class-validator';
 
 import { PalAppAchievementType } from 'src/achievement-type';
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
@@ -78,14 +77,14 @@ export class PalAppAchievement extends IntersectionType(
       : undefined;
     palappAchievement.badge = achievement.badge;
     palappAchievement.badgeInactive = achievement.badgeInactive;
-    palappAchievement.createAt = iosStringToDate(achievement.createAt);
+    palappAchievement.createAt = achievement.createAt;
     palappAchievement.createBy = achievement.createBy;
     palappAchievement.detail = achievement.detail;
     palappAchievement.displayOrder = achievement.displayOrder;
     palappAchievement.id = achievement.id;
     palappAchievement.name = achievement.name;
     palappAchievement.summary = achievement.summary;
-    palappAchievement.updateAt = iosStringToDate(achievement.updateAt);
+    palappAchievement.updateAt = achievement.updateAt;
     palappAchievement.updateBy = achievement.updateBy;
     return removeUndefinedProperties(palappAchievement);
   }

@@ -8,7 +8,6 @@ import {
   IsOptional,
 } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
@@ -152,7 +151,7 @@ export class PalAppConversation extends IntersectionType(
       deviceLog.achievementProgressIds;
     palAppConversation.achievementTypeIds = deviceLog.achievementTypeIds;
     palAppConversation.characterIds = deviceLog.characterIds;
-    palAppConversation.createAt = iosStringToDate(deviceLog.createAt);
+    palAppConversation.createAt = deviceLog.createAt;
     palAppConversation.createBy = deviceLog.createBy;
     palAppConversation.gearIds = deviceLog.gearIds;
     palAppConversation.id = deviceLog.id;
@@ -160,7 +159,7 @@ export class PalAppConversation extends IntersectionType(
     palAppConversation.reportIds = deviceLog.reportIds;
     palAppConversation.source = PalAppConversationSource[deviceLog.source];
     palAppConversation.type = PalAppConversationType[deviceLog.type];
-    palAppConversation.updateAt = iosStringToDate(deviceLog.updateAt);
+    palAppConversation.updateAt = deviceLog.updateAt;
     palAppConversation.updateBy = deviceLog.updateBy;
     palAppConversation.userId = deviceLog.userId;
     palAppConversation.userIds = deviceLog.userIds;

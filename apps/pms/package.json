@@ -26,6 +26,7 @@
     "@haivivi/aiot-sdk-ts": "workspace:*",
     "@haivivi/pal-sdk-ts": "workspace:*",
     "@haivivi/auth-sdk-ts": "workspace:*",
+    "@hey-api/client-fetch": "^0.5.3",
     "@nestjs/bull": "^10.0.1",
     "@nestjs/cache-manager": "^2.1.1",
     "@nestjs/common": "^9.0.0",
@@ -98,8 +99,7 @@
     "ts-node": "^10.0.0",
     "tsconfig-paths": "4.2.0",
     "typescript": "~5.1.0",
-    "@hey-api/client-fetch": "^0.5.0",
-    "@hey-api/openapi-ts": "^0.57.1"
+    "@hey-api/openapi-ts": "^0.59.2"
   },
   "jest": {
     "testTimeout": 20000,

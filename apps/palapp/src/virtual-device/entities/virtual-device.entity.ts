@@ -25,7 +25,6 @@ import {
 
 import { ResourceRole } from 'src/common/resource-role';
 import { IsNonPrimitiveArray } from 'src/common/validate';
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppPresetPrompt } from 'src/preset-prompt';
@@ -125,18 +124,16 @@ export class PalAppVdFamilyMember extends IntersectionType(
   static transToInstance(vdFamilyMember: VdFamilyMember) {
     if (!vdFamilyMember) return null;
     const palAppVdFamilyMember = new PalAppVdFamilyMember();
-    palAppVdFamilyMember.createAt = iosStringToDate(vdFamilyMember.createAt);
+    palAppVdFamilyMember.createAt = vdFamilyMember.createAt;
     palAppVdFamilyMember.createBy = vdFamilyMember.createBy;
     palAppVdFamilyMember.email = vdFamilyMember.email;
     palAppVdFamilyMember.id = vdFamilyMember.id;
-    palAppVdFamilyMember.joinAt = iosStringToDate(vdFamilyMember.joinAt);
-    palAppVdFamilyMember.lastVisitAt = iosStringToDate(
-      vdFamilyMember.lastVisitAt,
-    );
+    palAppVdFamilyMember.joinAt = vdFamilyMember.joinAt;
+    palAppVdFamilyMember.lastVisitAt = vdFamilyMember.lastVisitAt;
     palAppVdFamilyMember.phone = vdFamilyMember.phone;
     palAppVdFamilyMember.relationship = vdFamilyMember.relationship;
     palAppVdFamilyMember.uid = vdFamilyMember.uid;
-    palAppVdFamilyMember.updateAt = iosStringToDate(vdFamilyMember.updateAt);
+    palAppVdFamilyMember.updateAt = vdFamilyMember.updateAt;
     palAppVdFamilyMember.updateBy = vdFamilyMember.updateBy;
     return removeUndefinedProperties(palAppVdFamilyMember);
   }
@@ -196,7 +193,7 @@ export class PalAppChild {
   static transToInstance(child: Child) {
     if (!child) return null;
     const palAppChild = new PalAppChild();
-    palAppChild.birthday = iosStringToDate(child.birthday);
+    palAppChild.birthday = child.birthday;
     palAppChild.calcAge = child.calcAge;
     palAppChild.calcGender = child.calcGender;
     palAppChild.gender = child.gender;
@@ -461,14 +458,14 @@ export class PalAppVirtualDevice extends IntersectionType(
     if (!vd) return null;
     const palappVD = new PalAppVirtualDevice();
     palappVD.avatar = vd.avatar;
-    palappVD.bindAt = iosStringToDate(vd.bindAt);
+    palappVD.bindAt = vd.bindAt;
     palappVD.characterId = vd.characterId;
     palappVD.chatCount = vd.chatCount;
     palappVD.chatMilliSec = vd.chatMilliSec;
     palappVD.child = vd.child
       ? PalAppChild.transToInstance(vd.child)
       : undefined;
-    palappVD.createAt = iosStringToDate(vd.createAt);
+    palappVD.createAt = vd.createAt;
     palappVD.createBy = vd.createBy;
     palappVD.deviceSn = vd.deviceSn;
     palappVD.familyMembers = vd.familyMembers
@@ -479,7 +476,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.gearId = vd.gearId;
     palappVD.gender = vd.gender;
     palappVD.id = vd.id;
-    palappVD.lastUsedAt = iosStringToDate(vd.lastUsedAt);
+    palappVD.lastUsedAt = vd.lastUsedAt;
     palappVD.miTheory = vd.miTheory;
     palappVD.name = vd.name;
     palappVD.presetPrompts = vd.presetPrompts
@@ -490,7 +487,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.prompt = vd.prompt;
     palappVD.story = vd.story;
     palappVD.uid = vd.uid;
-    palappVD.updateAt = iosStringToDate(vd.updateAt);
+    palappVD.updateAt = vd.updateAt;
     palappVD.updateBy = vd.updateBy;
     palappVD.voiceId = vd.voiceId;
     return removeUndefinedProperties(palappVD);

@@ -225,8 +225,8 @@ export class DataAggScheduleService {
         projectKeyOrId: settings.aiot.project.key,
       },
       query: {
-        firstSeenAt_gte: start.toISOString(),
-        firstSeenAt_lte: end.toISOString(),
+        firstSeenAt_gte: start,
+        firstSeenAt_lte: end,
         _limit: 1000,
       },
     });

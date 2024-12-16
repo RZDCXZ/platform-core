@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsOptional, IsString } from 'class-validator';
+import { IsDate, IsOptional, IsString } from 'class-validator';
 
 import { GearStateResult } from './gear-state-result.entity';
 
@@ -9,9 +9,9 @@ export class WorkAIotInfo {
    * 激活时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  activateAt?: string;
+  activateAt?: Date;
 
   /**
    * 激活IP
@@ -25,9 +25,9 @@ export class WorkAIotInfo {
    * 最近活跃时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  lastSeenAt?: string;
+  lastSeenAt?: Date;
 
   /**
    * 最近活跃IP

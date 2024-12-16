@@ -60,7 +60,7 @@ describe('device gift card campaigns (e2e)', () => {
       .post('/campaigns')
       .send({
         gtmLabels: ['label1', 'label2'],
-        expireAt: dayjs().add(1, 'day').toISOString(),
+        expireAt: dayjs().add(1, 'day').toDate(),
         quantity: 100,
         planId: plan.id,
         name: 'test',
@@ -90,7 +90,7 @@ describe('device gift card campaigns (e2e)', () => {
       .post('/campaigns')
       .send({
         gtmLabels: ['special-label1', 'special-label2'],
-        expireAt: dayjs().add(1, 'day').toISOString(),
+        expireAt: dayjs().add(1, 'day').toDate(),
         quantity: 100,
         name: 'test',
         planId: plan.id,
@@ -104,7 +104,7 @@ describe('device gift card campaigns (e2e)', () => {
       .post('/campaigns')
       .send({
         gtmLabels: ['special-label3', 'special-label4'],
-        expireAt: dayjs().add(1, 'day').toISOString(),
+        expireAt: dayjs().add(1, 'day').toDate(),
         quantity: 100,
         name: 'test',
         planId: plan.id,

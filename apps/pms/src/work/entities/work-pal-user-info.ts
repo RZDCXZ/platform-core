@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import {
   IsArray,
   IsBoolean,
+  IsDate,
   IsNotEmpty,
   IsOptional,
   IsString,
@@ -12,9 +13,9 @@ export class PalInfoUser {
    * 用户注册时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  createAt?: string;
+  createAt?: Date;
 
   /**
    * 手机号
@@ -58,9 +59,9 @@ export class PalInfoUser {
    * 会员有效期
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  expireAt?: string;
+  expireAt?: Date;
 
   /**
    * 注册 IP

@@ -2,6 +2,7 @@ import { CharacterType } from '@haivivi/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsBoolean,
+  IsDate,
   IsEnum,
   IsNotEmpty,
   IsNumber,
@@ -35,25 +36,25 @@ export class PalInfoVirtualDevice {
    * 虚拟设备的设备绑定时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  bindAt?: string;
+  bindAt?: Date;
 
   /**
    * 虚拟设备的创建时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  createAt?: string;
+  createAt?: Date;
 
   /**
    * 虚拟设备的更新时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  updateAt?: string;
+  updateAt?: Date;
 
   /**
    * 是否设置儿童信息

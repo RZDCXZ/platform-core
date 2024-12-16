@@ -10,7 +10,6 @@ import {
   IsString,
 } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppSubscription } from 'src/subscription';
@@ -106,19 +105,19 @@ export class PalAppPayment extends IntersectionType(
     const palappPayment = new PalAppPayment();
     palappPayment.amount = payment.amount;
     palappPayment.channel = payment.channel;
-    palappPayment.createAt = iosStringToDate(payment.createAt);
+    palappPayment.createAt = payment.createAt;
     palappPayment.createBy = payment.createBy;
     palappPayment.externalId = payment.externalId;
     palappPayment.id = payment.id;
     palappPayment.order = PalAppOrder.transToInstance(payment.order);
-    palappPayment.purchaseAt = iosStringToDate(payment.purchaseAt);
-    palappPayment.receiptAt = iosStringToDate(payment.receiptAt);
+    palappPayment.purchaseAt = payment.purchaseAt;
+    palappPayment.receiptAt = payment.receiptAt;
     palappPayment.subscription = PalAppSubscription.transToInstance(
       payment.subscription,
     );
     palappPayment.txn = payment.txn;
     palappPayment.uid = payment.uid;
-    palappPayment.updateAt = iosStringToDate(payment.updateAt);
+    palappPayment.updateAt = payment.updateAt;
     palappPayment.updateBy = payment.updateBy;
     return removeUndefinedProperties(palappPayment);
   }

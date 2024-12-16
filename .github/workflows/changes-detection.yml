@@ -1,0 +1,76 @@
+name: Changes Detection
+
+on:
+  workflow_call:
+    outputs:
+      aiot:
+        description: "Whether aiot files changed"
+        value: ${{ jobs.changes.outputs.aiot }}
+      auth:
+        description: "Whether auth files changed"
+        value: ${{ jobs.changes.outputs.auth }}
+      mock:
+        description: "Whether mock files changed"
+        value: ${{ jobs.changes.outputs.mock }}
+      pal:
+        description: "Whether pal files changed"
+        value: ${{ jobs.changes.outputs.pal }}
+      palapp:
+        description: "Whether palapp files changed"
+        value: ${{ jobs.changes.outputs.palapp }}
+      pms:
+        description: "Whether pms files changed"
+        value: ${{ jobs.changes.outputs.pms }}
+
+jobs:
+  changes:
+    runs-on: contabo-hosted
+    outputs:
+      aiot: ${{ steps.paths-filter.outputs.aiot }}
+      auth: ${{ steps.paths-filter.outputs.auth }}
+      mock: ${{ steps.paths-filter.outputs.mock }}
+      pal: ${{ steps.paths-filter.outputs.pal }}
+      palapp: ${{ steps.paths-filter.outputs.palapp }}
+      pms: ${{ steps.paths-filter.outputs.pms }}
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: dorny/paths-filter@v2
+        id: paths-filter
+        with:
+          filters: |
+            aiot:
+              - 'apps/aiot/**'
+              - 'packages/aiot-sdk-ts/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci-aiot.yml'
+            auth:
+              - 'apps/auth/**'
+              - 'packages/auth-sdk-ts/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci-auth.yml'
+            mock:
+              - 'apps/mock/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci-mock.yml'
+            pal:
+              - 'apps/pal/**'
+              - 'packages/pal-sdk-ts/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci-pal.yml'
+            palapp:
+              - 'apps/palapp/**'
+              - 'packages/palapp-sdk-ts/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci-palapp.yml'
+            pms:
+              - 'apps/pms/**'
+              - 'packages/pms-sdk-ts/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci-pms.yml'

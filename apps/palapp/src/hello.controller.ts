@@ -23,7 +23,7 @@ export class HelloController {
   /**
    * health check
    */
-  @ApiOperation({ operationId: 'hello', summary: 'Retrieve a hello message' })
+  @ApiOperation({ operationId: 'hello', summary: 'Retrieve a hello message.' })
   @ApiOkResponse({
     description:
       'Returns a simple health check result with a greeting message.',

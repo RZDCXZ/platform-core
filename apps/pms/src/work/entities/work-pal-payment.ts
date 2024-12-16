@@ -1,6 +1,12 @@
 import { PlanType } from '@haivivi/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import {
+  IsDate,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 export const PlanTypeEnum: { [K in PlanType]: K } = {
   ONE_TIME: 'ONE_TIME',
@@ -28,9 +34,9 @@ export class WorkPalPayment {
    * 创建时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  createAt?: string;
+  createAt?: Date;
 
   /**
    * 更新后会员日期

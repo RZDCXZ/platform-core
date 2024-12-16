@@ -1,6 +1,12 @@
 import { DeviceLogType } from '@haivivi/pal-sdk-ts';
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import {
+  IsDate,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 export const DeviceLogTypeEnum: { [K in DeviceLogType]: K } = {
   VD_BINDING_CHANGED: 'VD_BINDING_CHANGED',
@@ -22,9 +28,9 @@ export class WorkPalDeviceLog {
    * 创建时间
    */
   @IsOptional()
-  @IsString()
+  @IsDate()
   @ApiProperty({ required: false })
-  createAt?: string;
+  createAt?: Date;
 
   /**
    * 类别

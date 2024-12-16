@@ -10,7 +10,7 @@ export type CaptchaByEmailResult = {
     /**
      * 过期时间
      */
-    expireAt: string;
+    expireAt: Date;
 };
 
 export type CaptchaByPhotoResult = {
@@ -30,7 +30,7 @@ export type CaptchaByPhotoResult = {
     /**
      * 过期时间
      */
-    expireAt: string;
+    expireAt: Date;
 };
 
 export type CaptchaBySmsResult = {
@@ -47,7 +47,7 @@ export type CaptchaBySmsResult = {
     /**
      * 过期时间
      */
-    expireAt: string;
+    expireAt: Date;
 };
 
 /**
@@ -151,7 +151,7 @@ export type CreateSessionDto = {
     /**
      * 会话过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * 客户端/设备
      */
@@ -210,7 +210,7 @@ export type CreateUserDto = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -335,7 +335,7 @@ export type Identity = {
     /**
      * 认证时间
      */
-    verifyAt?: string;
+    verifyAt?: Date;
     /**
      * 是否认证通过
      */
@@ -432,7 +432,7 @@ export type MyInfo = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -482,11 +482,11 @@ export type MyInfo = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -559,11 +559,11 @@ export type Namespace = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -582,7 +582,7 @@ export type OnlyToken = {
     /**
      * token 过期时间
      */
-    tokenExpireAt: string;
+    tokenExpireAt: Date;
 };
 
 export type RefreshSessionDto = {
@@ -705,7 +705,7 @@ export type Session = {
     /**
      * 会话过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * refresh token key
      */
@@ -745,11 +745,11 @@ export type Session = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -771,7 +771,7 @@ export type SessionWithToken = {
     /**
      * 会话过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * refresh token key
      */
@@ -807,11 +807,11 @@ export type SessionWithToken = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -827,7 +827,7 @@ export type SessionWithToken = {
     /**
      * token 过期时间
      */
-    tokenExpireAt: string;
+    tokenExpireAt: Date;
 };
 
 export type Sms = {
@@ -1023,7 +1023,7 @@ export type UpdateSessionDto = {
     /**
      * 会话过期时间
      */
-    expireAt?: string;
+    expireAt?: Date;
     /**
      * 客户端/设备
      */
@@ -1086,7 +1086,7 @@ export type UpdateUserDto = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -1157,7 +1157,7 @@ export type User = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -1207,11 +1207,11 @@ export type User = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1710,3 +1710,308 @@ export type VerifyIdentityError = unknown;
 export type DeleteMeResponse = (void);
 
 export type DeleteMeError = unknown;
+
+export type CreateUserResponseTransformer = (data: any) => Promise<CreateUserResponse>;
+
+export type UserModelResponseTransformer = (data: any) => User;
+
+export type IdentityModelResponseTransformer = (data: any) => Identity;
+
+export const IdentityModelResponseTransformer: IdentityModelResponseTransformer = data => {
+    if (data?.verifyAt) {
+        data.verifyAt = new Date(data.verifyAt);
+    }
+    return data;
+};
+
+export const UserModelResponseTransformer: UserModelResponseTransformer = data => {
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    if (data?.identity) {
+        IdentityModelResponseTransformer(data.identity);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateUserResponseTransformer: CreateUserResponseTransformer = async (data) => {
+    UserModelResponseTransformer(data);
+    return data;
+};
+
+export type ListUsersResponseTransformer = (data: any) => Promise<ListUsersResponse>;
+
+export const ListUsersResponseTransformer: ListUsersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(UserModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetUserResponseTransformer = (data: any) => Promise<GetUserResponse>;
+
+export const GetUserResponseTransformer: GetUserResponseTransformer = async (data) => {
+    UserModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateUserResponseTransformer = (data: any) => Promise<UpdateUserResponse>;
+
+export const UpdateUserResponseTransformer: UpdateUserResponseTransformer = async (data) => {
+    UserModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateNamespaceResponseTransformer = (data: any) => Promise<CreateNamespaceResponse>;
+
+export type NamespaceModelResponseTransformer = (data: any) => Namespace;
+
+export const NamespaceModelResponseTransformer: NamespaceModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateNamespaceResponseTransformer: CreateNamespaceResponseTransformer = async (data) => {
+    NamespaceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListNamespacesResponseTransformer = (data: any) => Promise<ListNamespacesResponse>;
+
+export const ListNamespacesResponseTransformer: ListNamespacesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(NamespaceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetNamespaceResponseTransformer = (data: any) => Promise<GetNamespaceResponse>;
+
+export const GetNamespaceResponseTransformer: GetNamespaceResponseTransformer = async (data) => {
+    NamespaceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateNamespaceResponseTransformer = (data: any) => Promise<UpdateNamespaceResponse>;
+
+export const UpdateNamespaceResponseTransformer: UpdateNamespaceResponseTransformer = async (data) => {
+    NamespaceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListScopesResponseTransformer = (data: any) => Promise<ListScopesResponse>;
+
+export const ListScopesResponseTransformer: ListScopesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(NamespaceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type CreateCaptchaBySmsResponseTransformer = (data: any) => Promise<CreateCaptchaBySmsResponse>;
+
+export type CaptchaBySmsResultModelResponseTransformer = (data: any) => CaptchaBySmsResult;
+
+export const CaptchaBySmsResultModelResponseTransformer: CaptchaBySmsResultModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    return data;
+};
+
+export const CreateCaptchaBySmsResponseTransformer: CreateCaptchaBySmsResponseTransformer = async (data) => {
+    CaptchaBySmsResultModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateCaptchaByEmailResponseTransformer = (data: any) => Promise<CreateCaptchaByEmailResponse>;
+
+export type CaptchaByEmailResultModelResponseTransformer = (data: any) => CaptchaByEmailResult;
+
+export const CaptchaByEmailResultModelResponseTransformer: CaptchaByEmailResultModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    return data;
+};
+
+export const CreateCaptchaByEmailResponseTransformer: CreateCaptchaByEmailResponseTransformer = async (data) => {
+    CaptchaByEmailResultModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateCaptchaByPhotoResponseTransformer = (data: any) => Promise<CreateCaptchaByPhotoResponse>;
+
+export type CaptchaByPhotoResultModelResponseTransformer = (data: any) => CaptchaByPhotoResult;
+
+export const CaptchaByPhotoResultModelResponseTransformer: CaptchaByPhotoResultModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    return data;
+};
+
+export const CreateCaptchaByPhotoResponseTransformer: CreateCaptchaByPhotoResponseTransformer = async (data) => {
+    CaptchaByPhotoResultModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateSessionResponseTransformer = (data: any) => Promise<CreateSessionResponse>;
+
+export type SessionModelResponseTransformer = (data: any) => Session;
+
+export const SessionModelResponseTransformer: SessionModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateSessionResponseTransformer: CreateSessionResponseTransformer = async (data) => {
+    SessionModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSessionsResponseTransformer = (data: any) => Promise<ListSessionsResponse>;
+
+export const ListSessionsResponseTransformer: ListSessionsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(SessionModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSessionResponseTransformer = (data: any) => Promise<GetSessionResponse>;
+
+export const GetSessionResponseTransformer: GetSessionResponseTransformer = async (data) => {
+    SessionModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateSessionResponseTransformer = (data: any) => Promise<UpdateSessionResponse>;
+
+export const UpdateSessionResponseTransformer: UpdateSessionResponseTransformer = async (data) => {
+    SessionModelResponseTransformer(data);
+    return data;
+};
+
+export type GetMyInfoResponseTransformer = (data: any) => Promise<GetMyInfoResponse>;
+
+export type MyInfoModelResponseTransformer = (data: any) => MyInfo;
+
+export const MyInfoModelResponseTransformer: MyInfoModelResponseTransformer = data => {
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    if (data?.identity) {
+        IdentityModelResponseTransformer(data.identity);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const GetMyInfoResponseTransformer: GetMyInfoResponseTransformer = async (data) => {
+    MyInfoModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateMyInfoResponseTransformer = (data: any) => Promise<UpdateMyInfoResponse>;
+
+export const UpdateMyInfoResponseTransformer: UpdateMyInfoResponseTransformer = async (data) => {
+    MyInfoModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateMyPasswordResponseTransformer = (data: any) => Promise<UpdateMyPasswordResponse>;
+
+export const UpdateMyPasswordResponseTransformer: UpdateMyPasswordResponseTransformer = async (data) => {
+    MyInfoModelResponseTransformer(data);
+    return data;
+};
+
+export type ResetMyPasswordResponseTransformer = (data: any) => Promise<ResetMyPasswordResponse>;
+
+export const ResetMyPasswordResponseTransformer: ResetMyPasswordResponseTransformer = async (data) => {
+    if (data) {
+        MyInfoModelResponseTransformer(data);
+    }
+    return data;
+};
+
+export type RegisterUserByPhoneResponseTransformer = (data: any) => Promise<RegisterUserByPhoneResponse>;
+
+export type SessionWithTokenModelResponseTransformer = (data: any) => SessionWithToken;
+
+export const SessionWithTokenModelResponseTransformer: SessionWithTokenModelResponseTransformer = data => {
+    if (data?.user) {
+        MyInfoModelResponseTransformer(data.user);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.tokenExpireAt) {
+        data.tokenExpireAt = new Date(data.tokenExpireAt);
+    }
+    return data;
+};
+
+export const RegisterUserByPhoneResponseTransformer: RegisterUserByPhoneResponseTransformer = async (data) => {
+    SessionWithTokenModelResponseTransformer(data);
+    return data;
+};
+
+export type RegisterUserByEmailResponseTransformer = (data: any) => Promise<RegisterUserByEmailResponse>;
+
+export const RegisterUserByEmailResponseTransformer: RegisterUserByEmailResponseTransformer = async (data) => {
+    SessionWithTokenModelResponseTransformer(data);
+    return data;
+};
+
+export type RegisterResponseTransformer = (data: any) => Promise<RegisterResponse>;
+
+export const RegisterResponseTransformer: RegisterResponseTransformer = async (data) => {
+    SessionWithTokenModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateMyEmailResponseTransformer = (data: any) => Promise<UpdateMyEmailResponse>;
+
+export const UpdateMyEmailResponseTransformer: UpdateMyEmailResponseTransformer = async (data) => {
+    MyInfoModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateMyPhoneResponseTransformer = (data: any) => Promise<UpdateMyPhoneResponse>;
+
+export const UpdateMyPhoneResponseTransformer: UpdateMyPhoneResponseTransformer = async (data) => {
+    MyInfoModelResponseTransformer(data);
+    return data;
+};

@@ -22,6 +22,7 @@ RUN turbo prune @haivivi/pal --docker
 
 # Add lockfile and package.json's of isolated subworkspace
 FROM base AS installer
+ENV CI=true
 RUN apk update
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
@@ -31,7 +32,7 @@ COPY --from=builder /app/out/json/ .
 RUN corepack enable pnpm
 RUN --mount=type=secret,id=github_token \
     GITHUB_TOKEN=$(cat /run/secrets/github_token) \
-    pnpm install
+    pnpm install --ignore-scripts
 
 # Build the project
 COPY --from=builder /app/out/full/ .

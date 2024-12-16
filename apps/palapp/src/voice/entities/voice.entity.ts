@@ -3,7 +3,6 @@ import { IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
@@ -56,14 +55,14 @@ export class PalAppVoice extends IntersectionType(PalAppVoiceDoc, MongoEntity) {
     if (!voice) return null;
     const palappVoice = new PalAppVoice();
     palappVoice.avatar = voice.avatar;
-    palappVoice.createAt = iosStringToDate(voice.createAt);
+    palappVoice.createAt = voice.createAt;
     palappVoice.createBy = voice.createBy;
     palappVoice.displayOrder = voice.displayOrder;
     palappVoice.id = voice.id;
     palappVoice.name = voice.name;
     palappVoice.showcase = voice.showcase;
     palappVoice.showcaseAudio = voice.showcaseAudio;
-    palappVoice.updateAt = iosStringToDate(voice.updateAt);
+    palappVoice.updateAt = voice.updateAt;
     palappVoice.updateBy = voice.updateBy;
     palappVoice.voicer = voice.voicer;
     return removeUndefinedProperties(palappVoice);

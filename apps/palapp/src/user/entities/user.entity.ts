@@ -3,7 +3,6 @@ import { IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsDate, IsIP, IsOptional, IsString } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
@@ -120,7 +119,7 @@ export class PalAppUser extends IntersectionType(PalAppUserDoc, MongoEntity) {
     if (!user) return null;
     const palappUser = new PalAppUser();
     palappUser.avatar = user.avatar;
-    palappUser.createAt = iosStringToDate(user.createAt);
+    palappUser.createAt = user.createAt;
     palappUser.createBy = user.createBy;
     palappUser.data = user.data;
     palappUser.email = user.email;
@@ -128,7 +127,7 @@ export class PalAppUser extends IntersectionType(PalAppUserDoc, MongoEntity) {
     palappUser.intro = user.intro;
     palappUser.language = user.language;
     palappUser.lastLoginIp = user.lastLoginIp;
-    palappUser.lastSeenAt = iosStringToDate(user.lastSeenAt);
+    palappUser.lastSeenAt = user.lastSeenAt;
     palappUser.name = user.name;
     palappUser.nickname = user.nickname;
     palappUser.phone = user.phone;
@@ -136,7 +135,7 @@ export class PalAppUser extends IntersectionType(PalAppUserDoc, MongoEntity) {
     palappUser.registerRegion = user.registerRegion;
     palappUser.roles = user.roles;
     palappUser.super = user.super;
-    palappUser.updateAt = iosStringToDate(user.updateAt);
+    palappUser.updateAt = user.updateAt;
     palappUser.updateBy = user.updateBy;
     palappUser.username = user.username;
     return removeUndefinedProperties(palappUser);

@@ -5,7 +5,6 @@ import {
   ListFeedbackData,
 } from '@haivivi/pal-sdk-ts';
 import { Injectable } from '@nestjs/common';
-import dayjs from 'dayjs';
 
 import { PalAppCreateFeedbackDto } from './dto/create-feedback.dto';
 import { PalAppFeedbackQuery } from './dto/list-feedback.dto';
@@ -22,14 +21,12 @@ export class FeedbackService {
     uid: string,
     query: PalAppFeedbackQuery,
   ): Promise<ListFeedbackResult> {
-    const { _sort, createAt_gt, createAt_lt, ...rest } = query;
+    const { _sort, ...rest } = query;
 
     const res = await listFeedback({
       query: {
         uid,
         ...(_sort && { _sort: _sort }),
-        ...(createAt_gt && { createAt_gt: dayjs(createAt_gt).toISOString() }),
-        ...(createAt_lt && { createAt_lt: dayjs(createAt_lt).toISOString() }),
         ...rest,
       },
     } as ListFeedbackData);

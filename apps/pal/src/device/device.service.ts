@@ -26,26 +26,22 @@ export type ListDeviceResult = {
 @Injectable()
 export class DeviceService {
   async create(createDto: CreatePalDeviceDto): Promise<PalDevice> {
-    const { status, activeAt, lastSeenAt, ...rest } = createDto;
+    const { status, ...rest } = createDto;
     const res = await createDevice({
       body: {
         ...rest,
         ...(status && { status: status }),
-        ...(activeAt && { activeAt: activeAt.toISOString() }),
-        ...(lastSeenAt && { lastSeenAt: lastSeenAt.toISOString() }),
       },
     });
     return plainToClass(PalDevice, res.data);
   }
 
   async list(query: ListPalDeviceQuery): Promise<ListDeviceResult> {
-    const { activeAt_gt, activeAt_lt, status, ...rest } = query;
+    const { status, ...rest } = query;
     const res = await listDevices({
       query: {
         ...rest,
         bu: settings.init.device.bu,
-        ...(activeAt_gt && { activeAt_gt: activeAt_gt.toISOString() }),
-        ...(activeAt_lt && { activeAt_lt: activeAt_lt.toISOString() }),
         ...(status && { status: status }),
       },
     } as ListDevicesData);
@@ -82,7 +78,7 @@ export class DeviceService {
   }
 
   async update(id: string, updateDto: UpdatePalDeviceDto): Promise<PalDevice> {
-    const { status, activeAt, lastSeenAt, ...rest } = updateDto;
+    const { status, ...rest } = updateDto;
     const res = await updateDevice({
       path: {
         deviceIdOrSN: id,
@@ -90,8 +86,6 @@ export class DeviceService {
       body: {
         ...rest,
         ...(status && { status: status }),
-        ...(activeAt && { activeAt: activeAt.toISOString() }),
-        ...(lastSeenAt && { lastSeenAt: lastSeenAt.toISOString() }),
       },
     });
     return plainToClass(PalDevice, res.data);

@@ -1,0 +1,247 @@
+name: CI
+
+on:
+  push:
+    branches-ignore:
+      - 'main'
+      - 'release/*'
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+    branches:
+      - 'main'
+      - 'milestone/*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes-detection:
+    uses: ./.github/workflows/changes-detection.yml
+
+  test:
+    needs: changes-detection
+    uses: ./.github/workflows/test.yml
+    with:
+      aiot_changed: ${{ needs.changes-detection.outputs.aiot == 'true' }}
+      auth_changed: ${{ needs.changes-detection.outputs.auth == 'true' }}
+      pal_changed: ${{ needs.changes-detection.outputs.pal == 'true' }}
+      palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
+      pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
+    secrets: inherit
+
+  aiot:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.aiot == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: aiot_tag
+      sdk: "@haivivi/aiot-sdk-ts"
+      docker_image: haivivi-aiot
+      app_name: aiot
+    secrets: inherit
+
+  auth:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.auth == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: auth_tag
+      sdk: "@haivivi/auth-sdk-ts"
+      docker_image: haivivi-auth
+      app_name: auth
+    secrets: inherit
+
+  mock:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.mock == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-mock.yml
+    secrets: inherit
+
+  pal:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: pal_tag
+      sdk: "@haivivi/pal-sdk-ts"
+      docker_image: haivivi-pal
+      app_name: pal
+    secrets: inherit
+
+  palapp:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.palapp == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: palapp_tag
+      sdk: "@haivivi/palapp-sdk-ts"
+      docker_image: haivivi-palapp
+      app_name: palapp
+    secrets: inherit
+
+  pms:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: pms_tag
+      sdk: "@haivivi/pms-sdk-ts"
+      docker_image: haivivi-pms
+      app_name: pms
+    secrets: inherit
+
+  notify:
+    needs: [aiot, auth, mock, pal, palapp, pms]
+    if: ${{ always() }}
+    runs-on: contabo-hosted
+    steps:
+      - name: Assemble Message
+        id: assemble_message
+        run: |
+          AIOT_MESSAGE=""
+          AUTH_MESSAGE=""
+          MOCK_MESSAGE=""
+          PAL_MESSAGE=""
+          PALAPP_MESSAGE=""
+          PMS_MESSAGE=""
+
+          # 组装 AIoT 消息
+          if [[ "${{ needs.aiot.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.aiot.outputs.endpoint }}" != "" && "${{ needs.aiot.outputs.endpoint }}" != "null" ]]; then
+              AIOT_MESSAGE="✅ AIoT service has been deployed successfully: ${{ needs.aiot.outputs.endpoint }}"
+            else 
+              AIOT_MESSAGE="❌ AIoT service deployment failed"
+            fi
+            if [[ "${{ needs.aiot.outputs.sdk_name }}" != "" && "${{ needs.aiot.outputs.sdk_name }}" != "null" ]]; then
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT SDK is available: ${{ needs.aiot.outputs.sdk_name }}"
+            else
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 No new AIoT SDK available"
+            fi
+          fi
+
+          # 组装 AUTH 消息
+          if [[ "${{ needs.auth.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.auth.outputs.endpoint }}" != "" && "${{ needs.auth.outputs.endpoint }}" != "null" ]]; then
+              AUTH_MESSAGE="✅ Auth service has been deployed successfully: ${{ needs.auth.outputs.endpoint }}"
+            else
+              AUTH_MESSAGE="❌ Auth service deployment failed"
+            fi
+            if [[ "${{ needs.auth.outputs.sdk_name }}" != "" && "${{ needs.auth.outputs.sdk_name }}" != "null" ]]; then
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth SDK is available: ${{ needs.auth.outputs.sdk_name }}"
+            else
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 No new Auth SDK available"
+            fi
+          fi
+
+
+          # 组装 MOCK 消息
+          if [[ "${{ needs.mock.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.mock.outputs.endpoint }}" != "" && "${{ needs.mock.outputs.endpoint }}" != "null" ]]; then
+              MOCK_MESSAGE="✅ Mock service has been deployed successfully: ${{ needs.mock.outputs.endpoint }}"
+            else
+              MOCK_MESSAGE="❌ Mock service deployment failed"
+            fi
+          fi
+  
+          # 组装 PAL 消息
+          if [[ "${{ needs.pal.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.pal.outputs.endpoint }}" != "" && "${{ needs.pal.outputs.endpoint }}" != "null" ]]; then
+              PAL_MESSAGE="✅ Pal service has been deployed successfully: ${{ needs.pal.outputs.endpoint }}"
+            else
+              PAL_MESSAGE="❌ Pal service deployment failed"
+            fi
+            if [[ "${{ needs.pal.outputs.sdk_name }}" != "" && "${{ needs.pal.outputs.sdk_name }}" != "null" ]]; then
+              PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal SDK is available: ${{ needs.pal.outputs.sdk_name }}"
+            else
+              PAL_MESSAGE="$PAL_MESSAGE<br>📦 No new Pal SDK available"
+            fi
+          fi
+
+          # 组装 PALAPP 消息
+          if [[ "${{ needs.palapp.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.palapp.outputs.endpoint }}" != "" && "${{ needs.palapp.outputs.endpoint }}" != "null" ]]; then
+              PALAPP_MESSAGE="✅ Palapp service has been deployed successfully: ${{ needs.palapp.outputs.endpoint }}"
+            else
+              PALAPP_MESSAGE="❌ Palapp service deployment failed"
+            fi
+            if [[ "${{ needs.palapp.outputs.sdk_name }}" != "" && "${{ needs.palapp.outputs.sdk_name }}" != "null" ]]; then
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 New Palapp SDK is available: ${{ needs.palapp.outputs.sdk_name }}"
+            else
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 No new Palapp SDK available"
+            fi
+          fi
+
+          # 组装 PMS 消息
+          if [[ "${{ needs.pms.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.pms.outputs.endpoint }}" != "" && "${{ needs.pms.outputs.endpoint }}" != "null" ]]; then
+              PMS_MESSAGE="✅ Pms service has been deployed successfully: ${{ needs.pms.outputs.endpoint }}"
+            else
+              PMS_MESSAGE="❌ Pms service deployment failed"
+            fi
+            if [[ "${{ needs.pms.outputs.sdk_name }}" != "" && "${{ needs.pms.outputs.sdk_name }}" != "null" ]]; then
+              PMS_MESSAGE="$PMS_MESSAGE<br>📦 New Pms SDK is available: ${{ needs.pms.outputs.sdk_name }}"
+            else
+              PMS_MESSAGE="$PMS_MESSAGE<br>📦 No new Pms SDK available"
+            fi
+          fi
+
+          # 输出统一消息
+          echo "aiot_message=$AIOT_MESSAGE" >> $GITHUB_OUTPUT
+          echo "auth_message=$AUTH_MESSAGE" >> $GITHUB_OUTPUT
+          echo "mock_message=$MOCK_MESSAGE" >> $GITHUB_OUTPUT
+          echo "pal_message=$PAL_MESSAGE" >> $GITHUB_OUTPUT
+          echo "palapp_message=$PALAPP_MESSAGE" >> $GITHUB_OUTPUT
+          echo "pms_message=$PMS_MESSAGE" >> $GITHUB_OUTPUT
+
+      - name: Comment PR
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: thollander/actions-comment-pull-request@v2
+        with:
+          message: |
+            ${{ steps.assemble_message.outputs.aiot_message }}
+
+            ${{ steps.assemble_message.outputs.auth_message }}
+
+            ${{ steps.assemble_message.outputs.mock_message }}
+
+            ${{ steps.assemble_message.outputs.pal_message }}
+
+            ${{ steps.assemble_message.outputs.palapp_message }}
+
+            ${{ steps.assemble_message.outputs.pms_message }}
+          reactions: eyes, rocket
+
+      - name: Feishu Robot Message
+        run: |
+          # 获取消息内容
+          AIOT_MESSAGE=$(echo "${{ steps.assemble_message.outputs.aiot_message }}" | sed 's|<br>|\\n|g')
+          AUTH_MESSAGE=$(echo "${{ steps.assemble_message.outputs.auth_message }}" | sed 's|<br>|\\n|g')
+          MOCK_MESSAGE=$(echo "${{ steps.assemble_message.outputs.mock_message }}" | sed 's|<br>|\\n|g')
+          PAL_MESSAGE=$(echo "${{ steps.assemble_message.outputs.pal_message }}" | sed 's|<br>|\\n|g')
+          PALAPP_MESSAGE=$(echo "${{ steps.assemble_message.outputs.palapp_message }}" | sed 's|<br>|\\n|g')
+          PMS_MESSAGE=$(echo "${{ steps.assemble_message.outputs.pms_message }}" | sed 's|<br>|\\n|g')
+
+          # 发送飞书消息
+          curl -X POST -H "Content-Type: application/json" \
+            -d '{
+              "msg_type": "post",
+              "content": {
+                "post": {
+                  "zh_cn": {
+                    "title": "请查阅: PR ${{ github.event.pull_request.number }} 已发布/更新",
+                    "content": [
+                      [{
+                        "tag": "a",
+                        "text": "${{ github.event.pull_request.title }}\n",
+                        "href": "${{ github.event.pull_request.html_url }}"
+                      },{
+                        "tag": "text",
+                        "text": "'"$AIOT_MESSAGE\n\n$AUTH_MESSAGE\n\n$MOCK_MESSAGE\n\n$PAL_MESSAGE\n\n$PALAPP_MESSAGE\n\n$PMS_MESSAGE"'"
+                      }]
+                    ]
+                  }
+                }
+              }
+            }' \
+            https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}

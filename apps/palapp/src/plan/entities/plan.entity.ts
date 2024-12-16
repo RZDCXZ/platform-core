@@ -11,7 +11,6 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
@@ -133,7 +132,7 @@ export class PalAppPlan extends IntersectionType(PalAppPlanDoc, MongoEntity) {
     if (!plan) return null;
     palappPlan.channelItems = plan.channelItems;
     palappPlan.channels = plan.channels;
-    palappPlan.createAt = iosStringToDate(plan.createAt);
+    palappPlan.createAt = plan.createAt;
     palappPlan.createBy = plan.createBy;
     palappPlan.discountPrice = plan.discountPrice;
     palappPlan.enableFirsttimePrice = plan.enableFirsttimePrice;
@@ -143,7 +142,7 @@ export class PalAppPlan extends IntersectionType(PalAppPlanDoc, MongoEntity) {
     palappPlan.originalPrice = plan.originalPrice;
     palappPlan.period = plan.period;
     palappPlan.type = plan.type;
-    palappPlan.updateAt = iosStringToDate(plan.updateAt);
+    palappPlan.updateAt = plan.updateAt;
     palappPlan.updateBy = plan.updateBy;
     return removeUndefinedProperties(palappPlan);
   }

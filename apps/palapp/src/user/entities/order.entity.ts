@@ -10,7 +10,6 @@ import {
   IsString,
 } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppPlan } from 'src/plan';
@@ -98,17 +97,17 @@ export class PalAppOrder extends IntersectionType(PalAppOrderDoc, MongoEntity) {
     if (!order) return null;
     const palappOrder = new PalAppOrder();
     palappOrder.channel = order.channel;
-    palappOrder.createAt = iosStringToDate(order.createAt);
+    palappOrder.createAt = order.createAt;
     palappOrder.createBy = order.createBy;
     palappOrder.description = order.description;
     palappOrder.externalId = order.externalId;
     palappOrder.id = order.id;
     palappOrder.plan = PalAppPlan.transToInstance(order.plan);
     palappOrder.planId = order.planId;
-    palappOrder.purchaseAt = iosStringToDate(order.purchaseAt);
+    palappOrder.purchaseAt = order.purchaseAt;
     palappOrder.status = order.status;
     palappOrder.uid = order.uid;
-    palappOrder.updateAt = iosStringToDate(order.updateAt);
+    palappOrder.updateAt = order.updateAt;
     palappOrder.updateBy = order.updateBy;
     return removeUndefinedProperties(palappOrder);
   }

@@ -24,11 +24,11 @@ export type AboutUsPage = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -96,11 +96,11 @@ export type Achievement = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -156,11 +156,11 @@ export type AchievementProgress = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -184,11 +184,11 @@ export type AchievementType = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -203,22 +203,22 @@ export type AggHourlyAggregationDto = {
     /**
      * 起始时间
      */
-    aggregate_gte?: string;
+    aggregate_gte?: Date;
     /**
      * 结束时间
      */
-    aggregate_lte?: string;
+    aggregate_lte?: Date;
 };
 
 export type AggHourlyCharAggDto = {
     /**
      * 起始时间
      */
-    aggregate_gte?: string;
+    aggregate_gte?: Date;
     /**
      * 结束时间
      */
-    aggregate_lte?: string;
+    aggregate_lte?: Date;
 };
 
 export type AggregateAchievementDto = {
@@ -299,11 +299,11 @@ export type ApplicationPage = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -341,7 +341,7 @@ export type Campaign = {
     /**
      * 促销过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * free plan
      */
@@ -353,11 +353,11 @@ export type Campaign = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -449,11 +449,11 @@ export type Character = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -519,7 +519,7 @@ export type Child = {
     /**
      * 生日
      */
-    birthday?: string;
+    birthday?: Date;
     /**
      * 亲子关系
      */
@@ -604,7 +604,7 @@ export type CreateCampaignDto = {
     /**
      * 促销过期时间
      */
-    expireAt: string;
+    expireAt: Date;
 };
 
 export type CreateCharacterDto = {
@@ -838,8 +838,8 @@ export type CreateFeedbackDto = {
 
 export type CreateHourlyAggregationDto = {
     type: HourlyAggregationType;
-    startTime: string;
-    endTime: string;
+    startTime: Date;
+    endTime: Date;
     characterId?: string;
     onlineDevicesCount?: number;
     onlineDevices?: Array<(string)>;
@@ -853,8 +853,8 @@ export type CreateHourlyAggregationDto = {
 
 export type CreateHourlyCharAggDto = {
     type: HourlyCharAggType;
-    startTime: string;
-    endTime: string;
+    startTime: Date;
+    endTime: Date;
     characterId?: string;
     onlineDevicesCount?: number;
     onlineDevices?: Array<(string)>;
@@ -902,7 +902,7 @@ export type CreateOrderDto = {
     /**
      * 支付时间
      */
-    purchaseAt?: string;
+    purchaseAt?: Date;
     /**
      * 外部订单编号
      */
@@ -945,7 +945,7 @@ export type CreatePalUserDto = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -1013,11 +1013,11 @@ export type CreatePaymentDto = {
     /**
      * 订单创建时间
      */
-    orderCreateAt?: string;
+    orderCreateAt?: Date;
     /**
      * 订阅创建时间
      */
-    subscriptionCreateAt?: string;
+    subscriptionCreateAt?: Date;
     /**
      * 交易流水号
      */
@@ -1029,7 +1029,7 @@ export type CreatePaymentDto = {
     /**
      * 购买时间
      */
-    purchaseAt: string;
+    purchaseAt: Date;
     /**
      * 购买金额
      */
@@ -1037,7 +1037,7 @@ export type CreatePaymentDto = {
     /**
      * 取得回执时间
      */
-    receiptAt?: string;
+    receiptAt?: Date;
 };
 
 export type CreatePlanDto = {
@@ -1127,11 +1127,11 @@ export type CreateReportDto = {
     /**
      * 开始时间
      */
-    startAt?: string;
+    startAt?: Date;
     /**
      * 结束时间
      */
-    endAt?: string;
+    endAt?: Date;
     /**
      * 设备SN
      */
@@ -1175,7 +1175,7 @@ export type CreateSubscriptionDto = {
     /**
      * 下次续订时间
      */
-    nextRenewAt?: string;
+    nextRenewAt?: Date;
     /**
      * 续订次数
      */
@@ -1338,7 +1338,7 @@ export type CreateVoiceDto = {
 };
 
 export type DailyDurationDoc = {
-    date: string;
+    date: Date;
     /**
      * 时长(分钟)
      */
@@ -1400,7 +1400,7 @@ export type DeviceGiftCard = {
     /**
      * 促销有效期
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * 标签
      */
@@ -1408,7 +1408,7 @@ export type DeviceGiftCard = {
     /**
      * 使用时间
      */
-    useAt?: string;
+    useAt?: Date;
     /**
      * 用户 ID
      */
@@ -1444,11 +1444,11 @@ export type DeviceGiftCard = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1521,11 +1521,11 @@ export type DeviceLog = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1567,11 +1567,11 @@ export type DgcGenRecord = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1626,11 +1626,11 @@ export type DiscountOrderTicket = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1658,7 +1658,7 @@ export type DOTOperationItem = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * 操作者id
      */
@@ -1701,11 +1701,11 @@ export type FaqPage = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1739,11 +1739,11 @@ export type Feedback = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1801,22 +1801,22 @@ export type GetCustomerComplaintDevice = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
 };
 
 export type GetCustomerComplaintUser = {
     /**
      * 会员有效期
      */
-    membershipExpireAt?: string;
+    membershipExpireAt?: Date;
     /**
      * Entity id
      */
@@ -1832,7 +1832,7 @@ export type GetCustomerComplaintUser = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 手机号
      */
@@ -1893,11 +1893,11 @@ export type HomePage = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1910,8 +1910,8 @@ export type HomePage = {
 
 export type HourlyAggregation = {
     type: HourlyAggregationType;
-    startTime: string;
-    endTime: string;
+    startTime: Date;
+    endTime: Date;
     characterId?: string;
     onlineDevicesCount?: number;
     onlineDevices?: Array<(string)>;
@@ -1928,11 +1928,11 @@ export type HourlyAggregation = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1947,8 +1947,8 @@ export type HourlyAggregationType = 'HOURLY_EVENT' | 'GEAR_ACTIVE';
 
 export type HourlyCharAgg = {
     type: HourlyCharAggType;
-    startTime: string;
-    endTime: string;
+    startTime: Date;
+    endTime: Date;
     characterId?: string;
     onlineDevicesCount?: number;
     onlineDevices?: Array<(string)>;
@@ -1963,11 +1963,11 @@ export type HourlyCharAgg = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2042,11 +2042,11 @@ export type InboxMessage = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2083,7 +2083,7 @@ export type Invitation = {
     /**
      * 邀请过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * Entity id
      */
@@ -2091,11 +2091,11 @@ export type Invitation = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity updated by who
      */
@@ -2119,11 +2119,11 @@ export type Leads = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2154,7 +2154,7 @@ export type ListCustomerComplaintDeviceLog = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
 };
 
 export type ListCustomerComplaintPayment = {
@@ -2176,7 +2176,7 @@ export type ListCustomerComplaintPayment = {
     /**
      * 购买时间
      */
-    purchaseAt: string;
+    purchaseAt: Date;
     /**
      * 支付额外信息
      */
@@ -2191,7 +2191,7 @@ export type Membership = {
     /**
      * 会员过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * 用户 Id
      */
@@ -2211,11 +2211,11 @@ export type Membership = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2299,7 +2299,7 @@ export type Order = {
     /**
      * 支付时间
      */
-    purchaseAt?: string;
+    purchaseAt?: Date;
     /**
      * 外部订单编号
      */
@@ -2319,11 +2319,11 @@ export type Order = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2355,11 +2355,11 @@ export type PalDeviceMfr = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2386,11 +2386,11 @@ export type PalDeviceSeller = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2434,7 +2434,7 @@ export type PalUser = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -2487,11 +2487,11 @@ export type PalUser = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2531,11 +2531,11 @@ export type Payment = {
     /**
      * 订单创建时间
      */
-    orderCreateAt?: string;
+    orderCreateAt?: Date;
     /**
      * 订阅创建时间
      */
-    subscriptionCreateAt?: string;
+    subscriptionCreateAt?: Date;
     /**
      * 交易流水号
      */
@@ -2547,7 +2547,7 @@ export type Payment = {
     /**
      * 购买时间
      */
-    purchaseAt: string;
+    purchaseAt: Date;
     /**
      * 购买金额
      */
@@ -2555,7 +2555,7 @@ export type Payment = {
     /**
      * 取得回执时间
      */
-    receiptAt?: string;
+    receiptAt?: Date;
     /**
      * Entity id
      */
@@ -2563,11 +2563,11 @@ export type Payment = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2624,11 +2624,11 @@ export type Plan = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2680,11 +2680,11 @@ export type PresetPrompt = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2709,11 +2709,11 @@ export type ProductDetailPage = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2775,11 +2775,11 @@ export type PublishMessage = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2836,11 +2836,11 @@ export type Report = {
     /**
      * 开始时间
      */
-    startAt?: string;
+    startAt?: Date;
     /**
      * 结束时间
      */
-    endAt?: string;
+    endAt?: Date;
     /**
      * 虚拟设备
      */
@@ -2884,11 +2884,11 @@ export type Report = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2933,7 +2933,7 @@ export type Subscription = {
     /**
      * 下次续订时间
      */
-    nextRenewAt?: string;
+    nextRenewAt?: Date;
     /**
      * 续订次数
      */
@@ -2961,11 +2961,11 @@ export type Subscription = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -2999,11 +2999,11 @@ export type Tag = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -3042,11 +3042,11 @@ export type TtsModel = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -3089,11 +3089,11 @@ export type TunedLLM = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -3172,7 +3172,7 @@ export type UpdateCampaignDto = {
     /**
      * 促销过期时间
      */
-    expireAt?: string;
+    expireAt?: Date;
     quantity?: number;
     planId?: string;
 };
@@ -3269,7 +3269,7 @@ export type UpdateDeviceGiftCardDto = {
     /**
      * 促销有效期
      */
-    expireAt?: string;
+    expireAt?: Date;
     /**
      * 卡号
      */
@@ -3359,7 +3359,7 @@ export type UpdateOrderDto = {
     /**
      * 支付时间
      */
-    purchaseAt?: string;
+    purchaseAt?: Date;
     /**
      * 外部订单编号
      */
@@ -3407,7 +3407,7 @@ export type UpdatePalUserDto = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -3467,11 +3467,11 @@ export type UpdatePaymentDto = {
     /**
      * 订单创建时间
      */
-    orderCreateAt?: string;
+    orderCreateAt?: Date;
     /**
      * 订阅创建时间
      */
-    subscriptionCreateAt?: string;
+    subscriptionCreateAt?: Date;
     /**
      * 交易流水号
      */
@@ -3483,7 +3483,7 @@ export type UpdatePaymentDto = {
     /**
      * 购买时间
      */
-    purchaseAt?: string;
+    purchaseAt?: Date;
     /**
      * 购买金额
      */
@@ -3491,7 +3491,7 @@ export type UpdatePaymentDto = {
     /**
      * 取得回执时间
      */
-    receiptAt?: string;
+    receiptAt?: Date;
     /**
      * 订阅Id
      */
@@ -3556,11 +3556,11 @@ export type UpdateReportDto = {
     /**
      * 开始时间
      */
-    startAt?: string;
+    startAt?: Date;
     /**
      * 结束时间
      */
-    endAt?: string;
+    endAt?: Date;
     /**
      * 设备SN
      */
@@ -3602,7 +3602,7 @@ export type UpdateSubscriptionDto = {
     /**
      * 下次续订时间
      */
-    nextRenewAt?: string;
+    nextRenewAt?: Date;
     /**
      * 续订次数
      */
@@ -3848,11 +3848,11 @@ export type VdFamilyMember = {
     /**
      * 加入时间
      */
-    joinAt: string;
+    joinAt: Date;
     /**
      * 最后访问时间
      */
-    lastVisitAt: string;
+    lastVisitAt: Date;
     /**
      * Entity id
      */
@@ -3860,11 +3860,11 @@ export type VdFamilyMember = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -3892,7 +3892,7 @@ export type VirtualDevice = {
     /**
      * 绑定物理设备的时间
      */
-    bindAt?: string;
+    bindAt?: Date;
     /**
      * 角色ID
      */
@@ -3940,7 +3940,7 @@ export type VirtualDevice = {
     /**
      * 最后一次使用时间
      */
-    lastUsedAt?: string;
+    lastUsedAt?: Date;
     /**
      * 总聊天时长
      */
@@ -3956,11 +3956,11 @@ export type VirtualDevice = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -3993,7 +3993,7 @@ export type VirtualDeviceWithChar = {
     /**
      * 绑定物理设备的时间
      */
-    bindAt?: string;
+    bindAt?: Date;
     /**
      * 角色ID
      */
@@ -4041,7 +4041,7 @@ export type VirtualDeviceWithChar = {
     /**
      * 最后一次使用时间
      */
-    lastUsedAt?: string;
+    lastUsedAt?: Date;
     /**
      * 总聊天时长
      */
@@ -4057,11 +4057,11 @@ export type VirtualDeviceWithChar = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -4113,11 +4113,11 @@ export type Voice = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -4237,7 +4237,7 @@ export type ListAchievementsData = {
         /**
          * 结束时间小于
          */
-        endAt_lte?: string;
+        endAt_lte?: Date;
         /**
          * 按id筛选
          */
@@ -4253,7 +4253,7 @@ export type ListAchievementsData = {
         /**
          * 开始时间大于
          */
-        startAt_gte?: string;
+        startAt_gte?: Date;
     };
 };
 
@@ -4318,7 +4318,7 @@ export type AggregateAchievementsData = {
         /**
          * 结束时间小于
          */
-        endAt_lte?: string;
+        endAt_lte?: Date;
         /**
          * 按id筛选
          */
@@ -4334,7 +4334,7 @@ export type AggregateAchievementsData = {
         /**
          * 开始时间大于
          */
-        startAt_gte?: string;
+        startAt_gte?: Date;
     };
 };
 
@@ -4477,11 +4477,11 @@ export type ListDeviceLogsData = {
         /**
          * 发生时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 发生时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         /**
          * series数组
          */
@@ -4815,7 +4815,7 @@ export type ListPresetPromptsData = {
          * 排序参数
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
-        createdAt?: string;
+        createdAt?: Date;
         /**
          * 排序值
          */
@@ -4909,11 +4909,11 @@ export type ListConversationsData = {
         /**
          * 发生时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 发生时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         /**
          * series数组
          */
@@ -5232,11 +5232,11 @@ export type ListOrdersData = {
         /**
          * 创建时间大于
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * 外部订单编号
          */
@@ -5252,11 +5252,11 @@ export type ListOrdersData = {
         /**
          * 支付时间大于
          */
-        purchaseAt_gt?: string;
+        purchaseAt_gt?: Date;
         /**
          * 支付时间小于等于
          */
-        purchaseAt_lte?: string;
+        purchaseAt_lte?: Date;
         /**
          * 订单状态
          */
@@ -5434,11 +5434,11 @@ export type ListInboxMessagesData = {
         /**
          * 创建时间大于
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * 通知id
          */
@@ -5618,11 +5618,11 @@ export type ListSubscriptionsData = {
         /**
          * 订阅创建时间大于
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 订阅创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * externalId 唯一
          */
@@ -5634,11 +5634,11 @@ export type ListSubscriptionsData = {
         /**
          * 支付时间大于
          */
-        nextRenewAt_gt?: string;
+        nextRenewAt_gt?: Date;
         /**
          * 支付时间小于等于
          */
-        nextRenewAt_lte?: string;
+        nextRenewAt_lte?: Date;
         /**
          * 套餐 id
          */
@@ -5726,11 +5726,11 @@ export type ListDeviceGiftCardsData = {
         /**
          * 促销有效期 大于该时间
          */
-        expireAt_gt?: string;
+        expireAt_gt?: Date;
         /**
          * 促销有效期 小于该时间
          */
-        expireAt_lt?: string;
+        expireAt_lt?: Date;
         /**
          * 批量生成 Id
          */
@@ -5758,11 +5758,11 @@ export type ListDeviceGiftCardsData = {
         /**
          * 使用时间 大于该时间
          */
-        useAt_gt?: string;
+        useAt_gt?: Date;
         /**
          * 使用时间 小于该时间
          */
-        useAt_lt?: string;
+        useAt_lt?: Date;
         /**
          * 用户 scope
          */
@@ -5834,11 +5834,11 @@ export type ListCampaignData = {
         /**
          * 创建时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         /**
          * plan id
          */
@@ -5927,11 +5927,11 @@ export type ListPaymentsData = {
         /**
          * 订单时间大于
          */
-        orderCreateAt_gt?: string;
+        orderCreateAt_gt?: Date;
         /**
          * 订单时间小于等于
          */
-        orderCreateAt_lte?: string;
+        orderCreateAt_lte?: Date;
         /**
          * 订单Id
          */
@@ -5943,19 +5943,19 @@ export type ListPaymentsData = {
         /**
          * 支付时间大于
          */
-        purchaseAt_gt?: string;
+        purchaseAt_gt?: Date;
         /**
          * 支付时间小于等于
          */
-        purchaseAt_lte?: string;
+        purchaseAt_lte?: Date;
         /**
          * 订阅时间大于
          */
-        subscriptionCreateAt_gt?: string;
+        subscriptionCreateAt_gt?: Date;
         /**
          * 订阅时间小于等于
          */
-        subscriptionCreateAt_lte?: string;
+        subscriptionCreateAt_lte?: Date;
         /**
          * 订阅Id
          */
@@ -6035,11 +6035,11 @@ export type ListPublishMessagesData = {
         /**
          * 创建时间大于
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于等于
          */
-        createAt_lte?: string;
+        createAt_lte?: Date;
         /**
          * 按id筛选
          */
@@ -6102,7 +6102,7 @@ export type ListReportsData = {
         /**
          * 结束时间小于
          */
-        endAt_lte?: string;
+        endAt_lte?: Date;
         /**
          * 按id筛选
          */
@@ -6110,7 +6110,7 @@ export type ListReportsData = {
         /**
          * 开始时间大于
          */
-        startAt_gte?: string;
+        startAt_gte?: Date;
         /**
          * 状态
          */
@@ -6541,11 +6541,11 @@ export type ListDiscountOrderTicketsData = {
         /**
          * 创建时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         /**
          * 用户ID
          */
@@ -6675,11 +6675,11 @@ export type ListCustomerComplaintDeviceLogsData = {
         /**
          * 发生时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 发生时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
     };
 };
 
@@ -6746,11 +6746,11 @@ export type ListInvitationsData = {
         /**
          * 创建时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         createBy?: string;
         /**
          * 用户 scope
@@ -6845,11 +6845,11 @@ export type ListFeedbackData = {
         /**
          * 创建时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         /**
          * 按id筛选
          */
@@ -6933,11 +6933,11 @@ export type ListDgcGenRecordsData = {
         /**
          * 创建时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         status?: DgcGenRecordStatus;
         /**
          * 标签
@@ -7228,3 +7228,1612 @@ export type GetHourlyTimelineData = {
 export type GetHourlyTimelineResponse = (Array<HourlyTimelineResult>);
 
 export type GetHourlyTimelineError = unknown;
+
+export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
+
+export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
+
+export const AchievementTypeModelResponseTransformer: AchievementTypeModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateAchievementTypeResponseTransformer: CreateAchievementTypeResponseTransformer = async (data) => {
+    AchievementTypeModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
+
+export const ListAchievementTypeResponseTransformer: ListAchievementTypeResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AchievementTypeModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAchievementTypeResponseTransformer = (data: any) => Promise<GetAchievementTypeResponse>;
+
+export const GetAchievementTypeResponseTransformer: GetAchievementTypeResponseTransformer = async (data) => {
+    AchievementTypeModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateAchievementTypeResponseTransformer = (data: any) => Promise<UpdateAchievementTypeResponse>;
+
+export const UpdateAchievementTypeResponseTransformer: UpdateAchievementTypeResponseTransformer = async (data) => {
+    AchievementTypeModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateAchievementResponseTransformer = (data: any) => Promise<CreateAchievementResponse>;
+
+export type AchievementModelResponseTransformer = (data: any) => Achievement;
+
+export const AchievementModelResponseTransformer: AchievementModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateAchievementResponseTransformer: CreateAchievementResponseTransformer = async (data) => {
+    AchievementModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAchievementsResponseTransformer = (data: any) => Promise<ListAchievementsResponse>;
+
+export const ListAchievementsResponseTransformer: ListAchievementsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AchievementModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAchievementResponseTransformer = (data: any) => Promise<GetAchievementResponse>;
+
+export const GetAchievementResponseTransformer: GetAchievementResponseTransformer = async (data) => {
+    AchievementModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateAchievementResponseTransformer = (data: any) => Promise<UpdateAchievementResponse>;
+
+export const UpdateAchievementResponseTransformer: UpdateAchievementResponseTransformer = async (data) => {
+    AchievementModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateAchievementProgressResponseTransformer = (data: any) => Promise<CreateAchievementProgressResponse>;
+
+export type AchievementProgressModelResponseTransformer = (data: any) => AchievementProgress;
+
+export const AchievementProgressModelResponseTransformer: AchievementProgressModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateAchievementProgressResponseTransformer: CreateAchievementProgressResponseTransformer = async (data) => {
+    AchievementProgressModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAchievementProgressResponseTransformer = (data: any) => Promise<ListAchievementProgressResponse>;
+
+export const ListAchievementProgressResponseTransformer: ListAchievementProgressResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AchievementProgressModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAchievementProgressResponseTransformer = (data: any) => Promise<GetAchievementProgressResponse>;
+
+export const GetAchievementProgressResponseTransformer: GetAchievementProgressResponseTransformer = async (data) => {
+    AchievementProgressModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateAchievementProgressResponseTransformer = (data: any) => Promise<UpdateAchievementProgressResponse>;
+
+export const UpdateAchievementProgressResponseTransformer: UpdateAchievementProgressResponseTransformer = async (data) => {
+    AchievementProgressModelResponseTransformer(data);
+    return data;
+};
+
+export type SealAchievementProgressResponseTransformer = (data: any) => Promise<SealAchievementProgressResponse>;
+
+export const SealAchievementProgressResponseTransformer: SealAchievementProgressResponseTransformer = async (data) => {
+    AchievementProgressModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateDeviceLogResponseTransformer = (data: any) => Promise<CreateDeviceLogResponse>;
+
+export type DeviceLogModelResponseTransformer = (data: any) => DeviceLog;
+
+export const DeviceLogModelResponseTransformer: DeviceLogModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateDeviceLogResponseTransformer: CreateDeviceLogResponseTransformer = async (data) => {
+    DeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDeviceLogsResponseTransformer = (data: any) => Promise<ListDeviceLogsResponse>;
+
+export const ListDeviceLogsResponseTransformer: ListDeviceLogsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceLogModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDeviceLogResponseTransformer = (data: any) => Promise<GetDeviceLogResponse>;
+
+export const GetDeviceLogResponseTransformer: GetDeviceLogResponseTransformer = async (data) => {
+    DeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateUserResponseTransformer = (data: any) => Promise<CreateUserResponse>;
+
+export type PalUserModelResponseTransformer = (data: any) => PalUser;
+
+export const PalUserModelResponseTransformer: PalUserModelResponseTransformer = data => {
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateUserResponseTransformer: CreateUserResponseTransformer = async (data) => {
+    PalUserModelResponseTransformer(data);
+    return data;
+};
+
+export type ListUsersResponseTransformer = (data: any) => Promise<ListUsersResponse>;
+
+export const ListUsersResponseTransformer: ListUsersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalUserModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetUserResponseTransformer = (data: any) => Promise<GetUserResponse>;
+
+export const GetUserResponseTransformer: GetUserResponseTransformer = async (data) => {
+    PalUserModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateUserResponseTransformer = (data: any) => Promise<UpdateUserResponse>;
+
+export const UpdateUserResponseTransformer: UpdateUserResponseTransformer = async (data) => {
+    PalUserModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateCharacterResponseTransformer = (data: any) => Promise<CreateCharacterResponse>;
+
+export type CharacterModelResponseTransformer = (data: any) => Character;
+
+export type TagModelResponseTransformer = (data: any) => Tag;
+
+export const TagModelResponseTransformer: TagModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CharacterModelResponseTransformer: CharacterModelResponseTransformer = data => {
+    if (Array.isArray(data?.tags)) {
+        data.tags.forEach(TagModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateCharacterResponseTransformer: CreateCharacterResponseTransformer = async (data) => {
+    CharacterModelResponseTransformer(data);
+    return data;
+};
+
+export type ListCharactersResponseTransformer = (data: any) => Promise<ListCharactersResponse>;
+
+export const ListCharactersResponseTransformer: ListCharactersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(CharacterModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetCharacterResponseTransformer = (data: any) => Promise<GetCharacterResponse>;
+
+export const GetCharacterResponseTransformer: GetCharacterResponseTransformer = async (data) => {
+    CharacterModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateCharacterResponseTransformer = (data: any) => Promise<UpdateCharacterResponse>;
+
+export const UpdateCharacterResponseTransformer: UpdateCharacterResponseTransformer = async (data) => {
+    CharacterModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePresetPromptResponseTransformer = (data: any) => Promise<CreatePresetPromptResponse>;
+
+export type PresetPromptModelResponseTransformer = (data: any) => PresetPrompt;
+
+export const PresetPromptModelResponseTransformer: PresetPromptModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreatePresetPromptResponseTransformer: CreatePresetPromptResponseTransformer = async (data) => {
+    PresetPromptModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPresetPromptsResponseTransformer = (data: any) => Promise<ListPresetPromptsResponse>;
+
+export const ListPresetPromptsResponseTransformer: ListPresetPromptsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PresetPromptModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPresetPromptResponseTransformer = (data: any) => Promise<GetPresetPromptResponse>;
+
+export const GetPresetPromptResponseTransformer: GetPresetPromptResponseTransformer = async (data) => {
+    PresetPromptModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePresetPromptResponseTransformer = (data: any) => Promise<UpdatePresetPromptResponse>;
+
+export const UpdatePresetPromptResponseTransformer: UpdatePresetPromptResponseTransformer = async (data) => {
+    PresetPromptModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateConversationResponseTransformer = (data: any) => Promise<CreateConversationResponse>;
+
+export const CreateConversationResponseTransformer: CreateConversationResponseTransformer = async (data) => {
+    DeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type ListConversationsResponseTransformer = (data: any) => Promise<ListConversationsResponse>;
+
+export const ListConversationsResponseTransformer: ListConversationsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceLogModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetConversationResponseTransformer = (data: any) => Promise<GetConversationResponse>;
+
+export const GetConversationResponseTransformer: GetConversationResponseTransformer = async (data) => {
+    DeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateVirtualDeviceResponseTransformer = (data: any) => Promise<CreateVirtualDeviceResponse>;
+
+export type VirtualDeviceModelResponseTransformer = (data: any) => VirtualDevice;
+
+export type VdFamilyMemberModelResponseTransformer = (data: any) => VdFamilyMember;
+
+export const VdFamilyMemberModelResponseTransformer: VdFamilyMemberModelResponseTransformer = data => {
+    if (data?.joinAt) {
+        data.joinAt = new Date(data.joinAt);
+    }
+    if (data?.lastVisitAt) {
+        data.lastVisitAt = new Date(data.lastVisitAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const VirtualDeviceModelResponseTransformer: VirtualDeviceModelResponseTransformer = data => {
+    if (data?.bindAt) {
+        data.bindAt = new Date(data.bindAt);
+    }
+    if (Array.isArray(data?.familyMembers)) {
+        data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
+    }
+    if (Array.isArray(data?.presetPrompts)) {
+        data.presetPrompts.forEach(PresetPromptModelResponseTransformer);
+    }
+    if (data?.lastUsedAt) {
+        data.lastUsedAt = new Date(data.lastUsedAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateVirtualDeviceResponseTransformer: CreateVirtualDeviceResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListVirtualDevicesResponseTransformer = (data: any) => Promise<ListVirtualDevicesResponse>;
+
+export const ListVirtualDevicesResponseTransformer: ListVirtualDevicesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(VirtualDeviceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetVirtualDeviceResponseTransformer = (data: any) => Promise<GetVirtualDeviceResponse>;
+
+export const GetVirtualDeviceResponseTransformer: GetVirtualDeviceResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateVirtualDeviceResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceResponse>;
+
+export const UpdateVirtualDeviceResponseTransformer: UpdateVirtualDeviceResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type GetVirtualDeviceByGearIdResponseTransformer = (data: any) => Promise<GetVirtualDeviceByGearIdResponse>;
+
+export const GetVirtualDeviceByGearIdResponseTransformer: GetVirtualDeviceByGearIdResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateVirtualDeviceMiTheoryResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceMiTheoryResponse>;
+
+export const UpdateVirtualDeviceMiTheoryResponseTransformer: UpdateVirtualDeviceMiTheoryResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListVdFamilyMembersResponseTransformer = (data: any) => Promise<ListVdFamilyMembersResponse>;
+
+export const ListVdFamilyMembersResponseTransformer: ListVdFamilyMembersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(VdFamilyMemberModelResponseTransformer);
+    }
+    return data;
+};
+
+export type UpdateVdFamilyMemberResponseTransformer = (data: any) => Promise<UpdateVdFamilyMemberResponse>;
+
+export const UpdateVdFamilyMemberResponseTransformer: UpdateVdFamilyMemberResponseTransformer = async (data) => {
+    VdFamilyMemberModelResponseTransformer(data);
+    return data;
+};
+
+export type GetVirtualDeviceBySnResponseTransformer = (data: any) => Promise<GetVirtualDeviceBySnResponse>;
+
+export type VirtualDeviceWithCharModelResponseTransformer = (data: any) => VirtualDeviceWithChar;
+
+export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCharModelResponseTransformer = data => {
+    if (data?.character) {
+        CharacterModelResponseTransformer(data.character);
+    }
+    if (data?.bindAt) {
+        data.bindAt = new Date(data.bindAt);
+    }
+    if (Array.isArray(data?.familyMembers)) {
+        data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
+    }
+    if (Array.isArray(data?.presetPrompts)) {
+        data.presetPrompts.forEach(PresetPromptModelResponseTransformer);
+    }
+    if (data?.lastUsedAt) {
+        data.lastUsedAt = new Date(data.lastUsedAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const GetVirtualDeviceBySnResponseTransformer: GetVirtualDeviceBySnResponseTransformer = async (data) => {
+    VirtualDeviceWithCharModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateOrderResponseTransformer = (data: any) => Promise<CreateOrderResponse>;
+
+export type OrderModelResponseTransformer = (data: any) => Order;
+
+export const OrderModelResponseTransformer: OrderModelResponseTransformer = data => {
+    if (data?.purchaseAt) {
+        data.purchaseAt = new Date(data.purchaseAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateOrderResponseTransformer: CreateOrderResponseTransformer = async (data) => {
+    OrderModelResponseTransformer(data);
+    return data;
+};
+
+export type ListOrdersResponseTransformer = (data: any) => Promise<ListOrdersResponse>;
+
+export const ListOrdersResponseTransformer: ListOrdersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(OrderModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetOrderResponseTransformer = (data: any) => Promise<GetOrderResponse>;
+
+export const GetOrderResponseTransformer: GetOrderResponseTransformer = async (data) => {
+    OrderModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateOrderResponseTransformer = (data: any) => Promise<UpdateOrderResponse>;
+
+export const UpdateOrderResponseTransformer: UpdateOrderResponseTransformer = async (data) => {
+    OrderModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePlanResponseTransformer = (data: any) => Promise<CreatePlanResponse>;
+
+export type PlanModelResponseTransformer = (data: any) => Plan;
+
+export const PlanModelResponseTransformer: PlanModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreatePlanResponseTransformer: CreatePlanResponseTransformer = async (data) => {
+    PlanModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPlansResponseTransformer = (data: any) => Promise<ListPlansResponse>;
+
+export const ListPlansResponseTransformer: ListPlansResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PlanModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPlanResponseTransformer = (data: any) => Promise<GetPlanResponse>;
+
+export const GetPlanResponseTransformer: GetPlanResponseTransformer = async (data) => {
+    PlanModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePlanResponseTransformer = (data: any) => Promise<UpdatePlanResponse>;
+
+export const UpdatePlanResponseTransformer: UpdatePlanResponseTransformer = async (data) => {
+    PlanModelResponseTransformer(data);
+    return data;
+};
+
+export type ListInboxMessagesResponseTransformer = (data: any) => Promise<ListInboxMessagesResponse>;
+
+export type InboxMessageModelResponseTransformer = (data: any) => InboxMessage;
+
+export type PublishMessageModelResponseTransformer = (data: any) => PublishMessage;
+
+export const PublishMessageModelResponseTransformer: PublishMessageModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const InboxMessageModelResponseTransformer: InboxMessageModelResponseTransformer = data => {
+    if (data?.publishMessage) {
+        PublishMessageModelResponseTransformer(data.publishMessage);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListInboxMessagesResponseTransformer: ListInboxMessagesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(InboxMessageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetInboxMessageResponseTransformer = (data: any) => Promise<GetInboxMessageResponse>;
+
+export const GetInboxMessageResponseTransformer: GetInboxMessageResponseTransformer = async (data) => {
+    InboxMessageModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateLeadsResponseTransformer = (data: any) => Promise<CreateLeadsResponse>;
+
+export type LeadsModelResponseTransformer = (data: any) => Leads;
+
+export const LeadsModelResponseTransformer: LeadsModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateLeadsResponseTransformer: CreateLeadsResponseTransformer = async (data) => {
+    LeadsModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateMembershipResponseTransformer = (data: any) => Promise<CreateMembershipResponse>;
+
+export type MembershipModelResponseTransformer = (data: any) => Membership;
+
+export const MembershipModelResponseTransformer: MembershipModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateMembershipResponseTransformer: CreateMembershipResponseTransformer = async (data) => {
+    MembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type ListMembershipsResponseTransformer = (data: any) => Promise<ListMembershipsResponse>;
+
+export const ListMembershipsResponseTransformer: ListMembershipsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(MembershipModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetMembershipResponseTransformer = (data: any) => Promise<GetMembershipResponse>;
+
+export const GetMembershipResponseTransformer: GetMembershipResponseTransformer = async (data) => {
+    MembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateMembershipResponseTransformer = (data: any) => Promise<UpdateMembershipResponse>;
+
+export const UpdateMembershipResponseTransformer: UpdateMembershipResponseTransformer = async (data) => {
+    MembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type GetMembershipByUserResponseTransformer = (data: any) => Promise<GetMembershipByUserResponse>;
+
+export const GetMembershipByUserResponseTransformer: GetMembershipByUserResponseTransformer = async (data) => {
+    MembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateSubscriptionResponseTransformer = (data: any) => Promise<CreateSubscriptionResponse>;
+
+export type SubscriptionModelResponseTransformer = (data: any) => Subscription;
+
+export const SubscriptionModelResponseTransformer: SubscriptionModelResponseTransformer = data => {
+    if (data?.nextRenewAt) {
+        data.nextRenewAt = new Date(data.nextRenewAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateSubscriptionResponseTransformer: CreateSubscriptionResponseTransformer = async (data) => {
+    SubscriptionModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSubscriptionsResponseTransformer = (data: any) => Promise<ListSubscriptionsResponse>;
+
+export const ListSubscriptionsResponseTransformer: ListSubscriptionsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(SubscriptionModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSubscriptionResponseTransformer = (data: any) => Promise<GetSubscriptionResponse>;
+
+export const GetSubscriptionResponseTransformer: GetSubscriptionResponseTransformer = async (data) => {
+    SubscriptionModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateSubscriptionResponseTransformer = (data: any) => Promise<UpdateSubscriptionResponse>;
+
+export const UpdateSubscriptionResponseTransformer: UpdateSubscriptionResponseTransformer = async (data) => {
+    SubscriptionModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateDeviceGiftCardResponseTransformer = (data: any) => Promise<CreateDeviceGiftCardResponse>;
+
+export type DeviceGiftCardModelResponseTransformer = (data: any) => DeviceGiftCard;
+
+export const DeviceGiftCardModelResponseTransformer: DeviceGiftCardModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.useAt) {
+        data.useAt = new Date(data.useAt);
+    }
+    if (Array.isArray(data?.orders)) {
+        data.orders.forEach(OrderModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateDeviceGiftCardResponseTransformer: CreateDeviceGiftCardResponseTransformer = async (data) => {
+    DeviceGiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDeviceGiftCardsResponseTransformer = (data: any) => Promise<ListDeviceGiftCardsResponse>;
+
+export const ListDeviceGiftCardsResponseTransformer: ListDeviceGiftCardsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceGiftCardModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDeviceGiftCardResponseTransformer = (data: any) => Promise<GetDeviceGiftCardResponse>;
+
+export const GetDeviceGiftCardResponseTransformer: GetDeviceGiftCardResponseTransformer = async (data) => {
+    DeviceGiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDeviceGiftCardResponseTransformer = (data: any) => Promise<UpdateDeviceGiftCardResponse>;
+
+export const UpdateDeviceGiftCardResponseTransformer: UpdateDeviceGiftCardResponseTransformer = async (data) => {
+    DeviceGiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateCampaignResponseTransformer = (data: any) => Promise<CreateCampaignResponse>;
+
+export type CampaignModelResponseTransformer = (data: any) => Campaign;
+
+export const CampaignModelResponseTransformer: CampaignModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateCampaignResponseTransformer: CreateCampaignResponseTransformer = async (data) => {
+    CampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type ListCampaignResponseTransformer = (data: any) => Promise<ListCampaignResponse>;
+
+export const ListCampaignResponseTransformer: ListCampaignResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(CampaignModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetCampaignResponseTransformer = (data: any) => Promise<GetCampaignResponse>;
+
+export const GetCampaignResponseTransformer: GetCampaignResponseTransformer = async (data) => {
+    CampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateCampaignResponseTransformer = (data: any) => Promise<UpdateCampaignResponse>;
+
+export const UpdateCampaignResponseTransformer: UpdateCampaignResponseTransformer = async (data) => {
+    CampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePaymentResponseTransformer = (data: any) => Promise<CreatePaymentResponse>;
+
+export type PaymentModelResponseTransformer = (data: any) => Payment;
+
+export const PaymentModelResponseTransformer: PaymentModelResponseTransformer = data => {
+    if (data?.orderCreateAt) {
+        data.orderCreateAt = new Date(data.orderCreateAt);
+    }
+    if (data?.subscriptionCreateAt) {
+        data.subscriptionCreateAt = new Date(data.subscriptionCreateAt);
+    }
+    if (data?.purchaseAt) {
+        data.purchaseAt = new Date(data.purchaseAt);
+    }
+    if (data?.receiptAt) {
+        data.receiptAt = new Date(data.receiptAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreatePaymentResponseTransformer: CreatePaymentResponseTransformer = async (data) => {
+    PaymentModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPaymentsResponseTransformer = (data: any) => Promise<ListPaymentsResponse>;
+
+export const ListPaymentsResponseTransformer: ListPaymentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PaymentModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPaymentResponseTransformer = (data: any) => Promise<GetPaymentResponse>;
+
+export const GetPaymentResponseTransformer: GetPaymentResponseTransformer = async (data) => {
+    PaymentModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePaymentResponseTransformer = (data: any) => Promise<UpdatePaymentResponse>;
+
+export const UpdatePaymentResponseTransformer: UpdatePaymentResponseTransformer = async (data) => {
+    PaymentModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePublishMessageResponseTransformer = (data: any) => Promise<CreatePublishMessageResponse>;
+
+export const CreatePublishMessageResponseTransformer: CreatePublishMessageResponseTransformer = async (data) => {
+    PublishMessageModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPublishMessagesResponseTransformer = (data: any) => Promise<ListPublishMessagesResponse>;
+
+export const ListPublishMessagesResponseTransformer: ListPublishMessagesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PublishMessageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPublishMessageResponseTransformer = (data: any) => Promise<GetPublishMessageResponse>;
+
+export const GetPublishMessageResponseTransformer: GetPublishMessageResponseTransformer = async (data) => {
+    PublishMessageModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateReportResponseTransformer = (data: any) => Promise<CreateReportResponse>;
+
+export type ReportModelResponseTransformer = (data: any) => Report;
+
+export type DailyDurationDocModelResponseTransformer = (data: any) => DailyDurationDoc;
+
+export const DailyDurationDocModelResponseTransformer: DailyDurationDocModelResponseTransformer = data => {
+    if (data?.date) {
+        data.date = new Date(data.date);
+    }
+    return data;
+};
+
+export const ReportModelResponseTransformer: ReportModelResponseTransformer = data => {
+    if (data?.startAt) {
+        data.startAt = new Date(data.startAt);
+    }
+    if (data?.endAt) {
+        data.endAt = new Date(data.endAt);
+    }
+    if (Array.isArray(data?.dailyDuration)) {
+        data.dailyDuration.forEach(DailyDurationDocModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateReportResponseTransformer: CreateReportResponseTransformer = async (data) => {
+    ReportModelResponseTransformer(data);
+    return data;
+};
+
+export type ListReportsResponseTransformer = (data: any) => Promise<ListReportsResponse>;
+
+export const ListReportsResponseTransformer: ListReportsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ReportModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetReportResponseTransformer = (data: any) => Promise<GetReportResponse>;
+
+export const GetReportResponseTransformer: GetReportResponseTransformer = async (data) => {
+    ReportModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateReportResponseTransformer = (data: any) => Promise<UpdateReportResponse>;
+
+export const UpdateReportResponseTransformer: UpdateReportResponseTransformer = async (data) => {
+    ReportModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateTagResponseTransformer = (data: any) => Promise<CreateTagResponse>;
+
+export const CreateTagResponseTransformer: CreateTagResponseTransformer = async (data) => {
+    TagModelResponseTransformer(data);
+    return data;
+};
+
+export type ListTagsResponseTransformer = (data: any) => Promise<ListTagsResponse>;
+
+export const ListTagsResponseTransformer: ListTagsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(TagModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetTagResponseTransformer = (data: any) => Promise<GetTagResponse>;
+
+export const GetTagResponseTransformer: GetTagResponseTransformer = async (data) => {
+    TagModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateTagResponseTransformer = (data: any) => Promise<UpdateTagResponse>;
+
+export const UpdateTagResponseTransformer: UpdateTagResponseTransformer = async (data) => {
+    TagModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateTtsModelResponseTransformer = (data: any) => Promise<CreateTtsModelResponse>;
+
+export type TtsModelModelResponseTransformer = (data: any) => TtsModel;
+
+export const TtsModelModelResponseTransformer: TtsModelModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateTtsModelResponseTransformer: CreateTtsModelResponseTransformer = async (data) => {
+    TtsModelModelResponseTransformer(data);
+    return data;
+};
+
+export type ListTtsModelsResponseTransformer = (data: any) => Promise<ListTtsModelsResponse>;
+
+export const ListTtsModelsResponseTransformer: ListTtsModelsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(TtsModelModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetTtsModelResponseTransformer = (data: any) => Promise<GetTtsModelResponse>;
+
+export const GetTtsModelResponseTransformer: GetTtsModelResponseTransformer = async (data) => {
+    TtsModelModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateTtsModelResponseTransformer = (data: any) => Promise<UpdateTtsModelResponse>;
+
+export const UpdateTtsModelResponseTransformer: UpdateTtsModelResponseTransformer = async (data) => {
+    TtsModelModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateTunedLlmResponseTransformer = (data: any) => Promise<CreateTunedLlmResponse>;
+
+export type TunedLLMModelResponseTransformer = (data: any) => TunedLLM;
+
+export const TunedLLMModelResponseTransformer: TunedLLMModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateTunedLlmResponseTransformer: CreateTunedLlmResponseTransformer = async (data) => {
+    TunedLLMModelResponseTransformer(data);
+    return data;
+};
+
+export type ListTunedLlmResponseTransformer = (data: any) => Promise<ListTunedLlmResponse>;
+
+export const ListTunedLlmResponseTransformer: ListTunedLlmResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(TunedLLMModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetTunedLlmResponseTransformer = (data: any) => Promise<GetTunedLlmResponse>;
+
+export const GetTunedLlmResponseTransformer: GetTunedLlmResponseTransformer = async (data) => {
+    TunedLLMModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateTunedLlmResponseTransformer = (data: any) => Promise<UpdateTunedLlmResponse>;
+
+export const UpdateTunedLlmResponseTransformer: UpdateTunedLlmResponseTransformer = async (data) => {
+    TunedLLMModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateVoiceResponseTransformer = (data: any) => Promise<CreateVoiceResponse>;
+
+export type VoiceModelResponseTransformer = (data: any) => Voice;
+
+export const VoiceModelResponseTransformer: VoiceModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateVoiceResponseTransformer: CreateVoiceResponseTransformer = async (data) => {
+    VoiceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListVoicesResponseTransformer = (data: any) => Promise<ListVoicesResponse>;
+
+export const ListVoicesResponseTransformer: ListVoicesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(VoiceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetVoiceResponseTransformer = (data: any) => Promise<GetVoiceResponse>;
+
+export const GetVoiceResponseTransformer: GetVoiceResponseTransformer = async (data) => {
+    VoiceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateVoiceResponseTransformer = (data: any) => Promise<UpdateVoiceResponse>;
+
+export const UpdateVoiceResponseTransformer: UpdateVoiceResponseTransformer = async (data) => {
+    VoiceModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateDiscountOrderTicketResponseTransformer = (data: any) => Promise<CreateDiscountOrderTicketResponse>;
+
+export type DiscountOrderTicketModelResponseTransformer = (data: any) => DiscountOrderTicket;
+
+export type DOTOperationItemModelResponseTransformer = (data: any) => DOTOperationItem;
+
+export const DOTOperationItemModelResponseTransformer: DOTOperationItemModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    return data;
+};
+
+export const DiscountOrderTicketModelResponseTransformer: DiscountOrderTicketModelResponseTransformer = data => {
+    if (Array.isArray(data?.operations)) {
+        data.operations.forEach(DOTOperationItemModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateDiscountOrderTicketResponseTransformer: CreateDiscountOrderTicketResponseTransformer = async (data) => {
+    DiscountOrderTicketModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDiscountOrderTicketsResponseTransformer = (data: any) => Promise<ListDiscountOrderTicketsResponse>;
+
+export const ListDiscountOrderTicketsResponseTransformer: ListDiscountOrderTicketsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DiscountOrderTicketModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDiscountOrderTicketResponseTransformer = (data: any) => Promise<GetDiscountOrderTicketResponse>;
+
+export const GetDiscountOrderTicketResponseTransformer: GetDiscountOrderTicketResponseTransformer = async (data) => {
+    DiscountOrderTicketModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDiscountOrderTicketResponseTransformer = (data: any) => Promise<UpdateDiscountOrderTicketResponse>;
+
+export const UpdateDiscountOrderTicketResponseTransformer: UpdateDiscountOrderTicketResponseTransformer = async (data) => {
+    DiscountOrderTicketModelResponseTransformer(data);
+    return data;
+};
+
+export type ApproveDiscountOrderTicketResponseTransformer = (data: any) => Promise<ApproveDiscountOrderTicketResponse>;
+
+export const ApproveDiscountOrderTicketResponseTransformer: ApproveDiscountOrderTicketResponseTransformer = async (data) => {
+    DiscountOrderTicketModelResponseTransformer(data);
+    return data;
+};
+
+export type RejectDiscountOrderTicketResponseTransformer = (data: any) => Promise<RejectDiscountOrderTicketResponse>;
+
+export const RejectDiscountOrderTicketResponseTransformer: RejectDiscountOrderTicketResponseTransformer = async (data) => {
+    DiscountOrderTicketModelResponseTransformer(data);
+    return data;
+};
+
+export type ReopenDiscountOrderTicketResponseTransformer = (data: any) => Promise<ReopenDiscountOrderTicketResponse>;
+
+export const ReopenDiscountOrderTicketResponseTransformer: ReopenDiscountOrderTicketResponseTransformer = async (data) => {
+    DiscountOrderTicketModelResponseTransformer(data);
+    return data;
+};
+
+export type GetCustomerComplaintDeviceResponseTransformer = (data: any) => Promise<GetCustomerComplaintDeviceResponse>;
+
+export type GetCustomerComplaintDeviceModelResponseTransformer = (data: any) => GetCustomerComplaintDevice;
+
+export const GetCustomerComplaintDeviceModelResponseTransformer: GetCustomerComplaintDeviceModelResponseTransformer = data => {
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const GetCustomerComplaintDeviceResponseTransformer: GetCustomerComplaintDeviceResponseTransformer = async (data) => {
+    GetCustomerComplaintDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListCustomerComplaintDeviceLogsResponseTransformer = (data: any) => Promise<ListCustomerComplaintDeviceLogsResponse>;
+
+export type ListCustomerComplaintDeviceLogModelResponseTransformer = (data: any) => ListCustomerComplaintDeviceLog;
+
+export const ListCustomerComplaintDeviceLogModelResponseTransformer: ListCustomerComplaintDeviceLogModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    return data;
+};
+
+export const ListCustomerComplaintDeviceLogsResponseTransformer: ListCustomerComplaintDeviceLogsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ListCustomerComplaintDeviceLogModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetCustomerComplaintUserResponseTransformer = (data: any) => Promise<GetCustomerComplaintUserResponse>;
+
+export type GetCustomerComplaintUserModelResponseTransformer = (data: any) => GetCustomerComplaintUser;
+
+export const GetCustomerComplaintUserModelResponseTransformer: GetCustomerComplaintUserModelResponseTransformer = data => {
+    if (data?.membershipExpireAt) {
+        data.membershipExpireAt = new Date(data.membershipExpireAt);
+    }
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    return data;
+};
+
+export const GetCustomerComplaintUserResponseTransformer: GetCustomerComplaintUserResponseTransformer = async (data) => {
+    GetCustomerComplaintUserModelResponseTransformer(data);
+    return data;
+};
+
+export type ListCustomerComplaintPaymentsResponseTransformer = (data: any) => Promise<ListCustomerComplaintPaymentsResponse>;
+
+export type ListCustomerComplaintPaymentModelResponseTransformer = (data: any) => ListCustomerComplaintPayment;
+
+export const ListCustomerComplaintPaymentModelResponseTransformer: ListCustomerComplaintPaymentModelResponseTransformer = data => {
+    if (data?.purchaseAt) {
+        data.purchaseAt = new Date(data.purchaseAt);
+    }
+    return data;
+};
+
+export const ListCustomerComplaintPaymentsResponseTransformer: ListCustomerComplaintPaymentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ListCustomerComplaintPaymentModelResponseTransformer);
+    }
+    return data;
+};
+
+export type CreateInvitationResponseTransformer = (data: any) => Promise<CreateInvitationResponse>;
+
+export type InvitationModelResponseTransformer = (data: any) => Invitation;
+
+export const InvitationModelResponseTransformer: InvitationModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateInvitationResponseTransformer: CreateInvitationResponseTransformer = async (data) => {
+    InvitationModelResponseTransformer(data);
+    return data;
+};
+
+export type ListInvitationsResponseTransformer = (data: any) => Promise<ListInvitationsResponse>;
+
+export const ListInvitationsResponseTransformer: ListInvitationsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(InvitationModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetInvitationResponseTransformer = (data: any) => Promise<GetInvitationResponse>;
+
+export const GetInvitationResponseTransformer: GetInvitationResponseTransformer = async (data) => {
+    InvitationModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateInvitationResponseTransformer = (data: any) => Promise<UpdateInvitationResponse>;
+
+export const UpdateInvitationResponseTransformer: UpdateInvitationResponseTransformer = async (data) => {
+    InvitationModelResponseTransformer(data);
+    return data;
+};
+
+export type AcceptInvitationResponseTransformer = (data: any) => Promise<AcceptInvitationResponse>;
+
+export const AcceptInvitationResponseTransformer: AcceptInvitationResponseTransformer = async (data) => {
+    InvitationModelResponseTransformer(data);
+    return data;
+};
+
+export type RejectInvitationResponseTransformer = (data: any) => Promise<RejectInvitationResponse>;
+
+export const RejectInvitationResponseTransformer: RejectInvitationResponseTransformer = async (data) => {
+    InvitationModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateFeedbackResponseTransformer = (data: any) => Promise<CreateFeedbackResponse>;
+
+export type FeedbackModelResponseTransformer = (data: any) => Feedback;
+
+export const FeedbackModelResponseTransformer: FeedbackModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateFeedbackResponseTransformer: CreateFeedbackResponseTransformer = async (data) => {
+    FeedbackModelResponseTransformer(data);
+    return data;
+};
+
+export type ListFeedbackResponseTransformer = (data: any) => Promise<ListFeedbackResponse>;
+
+export const ListFeedbackResponseTransformer: ListFeedbackResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(FeedbackModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetFeedbackResponseTransformer = (data: any) => Promise<GetFeedbackResponse>;
+
+export const GetFeedbackResponseTransformer: GetFeedbackResponseTransformer = async (data) => {
+    FeedbackModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateFeedbackResponseTransformer = (data: any) => Promise<UpdateFeedbackResponse>;
+
+export const UpdateFeedbackResponseTransformer: UpdateFeedbackResponseTransformer = async (data) => {
+    FeedbackModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateDgcGenRecordResponseTransformer = (data: any) => Promise<CreateDgcGenRecordResponse>;
+
+export type DgcGenRecordModelResponseTransformer = (data: any) => DgcGenRecord;
+
+export const DgcGenRecordModelResponseTransformer: DgcGenRecordModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateDgcGenRecordResponseTransformer: CreateDgcGenRecordResponseTransformer = async (data) => {
+    DgcGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDgcGenRecordsResponseTransformer = (data: any) => Promise<ListDgcGenRecordsResponse>;
+
+export const ListDgcGenRecordsResponseTransformer: ListDgcGenRecordsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DgcGenRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDgcGenRecordResponseTransformer = (data: any) => Promise<GetDgcGenRecordResponse>;
+
+export const GetDgcGenRecordResponseTransformer: GetDgcGenRecordResponseTransformer = async (data) => {
+    DgcGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDgcGenRecordResponseTransformer = (data: any) => Promise<UpdateDgcGenRecordResponse>;
+
+export const UpdateDgcGenRecordResponseTransformer: UpdateDgcGenRecordResponseTransformer = async (data) => {
+    DgcGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAboutUsContentsResponseTransformer = (data: any) => Promise<ListAboutUsContentsResponse>;
+
+export type AboutUsPageModelResponseTransformer = (data: any) => AboutUsPage;
+
+export const AboutUsPageModelResponseTransformer: AboutUsPageModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListAboutUsContentsResponseTransformer: ListAboutUsContentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AboutUsPageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAboutUsContentResponseTransformer = (data: any) => Promise<GetAboutUsContentResponse>;
+
+export const GetAboutUsContentResponseTransformer: GetAboutUsContentResponseTransformer = async (data) => {
+    AboutUsPageModelResponseTransformer(data);
+    return data;
+};
+
+export type ListApplicationContentsResponseTransformer = (data: any) => Promise<ListApplicationContentsResponse>;
+
+export type ApplicationPageModelResponseTransformer = (data: any) => ApplicationPage;
+
+export const ApplicationPageModelResponseTransformer: ApplicationPageModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListApplicationContentsResponseTransformer: ListApplicationContentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ApplicationPageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetApplicationContentResponseTransformer = (data: any) => Promise<GetApplicationContentResponse>;
+
+export const GetApplicationContentResponseTransformer: GetApplicationContentResponseTransformer = async (data) => {
+    ApplicationPageModelResponseTransformer(data);
+    return data;
+};
+
+export type ListFaqContentsResponseTransformer = (data: any) => Promise<ListFaqContentsResponse>;
+
+export type FaqPageModelResponseTransformer = (data: any) => FaqPage;
+
+export const FaqPageModelResponseTransformer: FaqPageModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListFaqContentsResponseTransformer: ListFaqContentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(FaqPageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetFaqContentResponseTransformer = (data: any) => Promise<GetFaqContentResponse>;
+
+export const GetFaqContentResponseTransformer: GetFaqContentResponseTransformer = async (data) => {
+    FaqPageModelResponseTransformer(data);
+    return data;
+};
+
+export type ListHomeContentsResponseTransformer = (data: any) => Promise<ListHomeContentsResponse>;
+
+export type HomePageModelResponseTransformer = (data: any) => HomePage;
+
+export const HomePageModelResponseTransformer: HomePageModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListHomeContentsResponseTransformer: ListHomeContentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(HomePageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetHomeContentResponseTransformer = (data: any) => Promise<GetHomeContentResponse>;
+
+export const GetHomeContentResponseTransformer: GetHomeContentResponseTransformer = async (data) => {
+    HomePageModelResponseTransformer(data);
+    return data;
+};
+
+export type ListProductDetailContentsResponseTransformer = (data: any) => Promise<ListProductDetailContentsResponse>;
+
+export type ProductDetailPageModelResponseTransformer = (data: any) => ProductDetailPage;
+
+export const ProductDetailPageModelResponseTransformer: ProductDetailPageModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListProductDetailContentsResponseTransformer: ListProductDetailContentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ProductDetailPageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetProductDetailContentResponseTransformer = (data: any) => Promise<GetProductDetailContentResponse>;
+
+export const GetProductDetailContentResponseTransformer: GetProductDetailContentResponseTransformer = async (data) => {
+    ProductDetailPageModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateHourlyCharAggResponseTransformer = (data: any) => Promise<CreateHourlyCharAggResponse>;
+
+export type HourlyCharAggModelResponseTransformer = (data: any) => HourlyCharAgg;
+
+export const HourlyCharAggModelResponseTransformer: HourlyCharAggModelResponseTransformer = data => {
+    if (data?.startTime) {
+        data.startTime = new Date(data.startTime);
+    }
+    if (data?.endTime) {
+        data.endTime = new Date(data.endTime);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateHourlyCharAggResponseTransformer: CreateHourlyCharAggResponseTransformer = async (data) => {
+    HourlyCharAggModelResponseTransformer(data);
+    return data;
+};
+
+export type ListHourlyCharAggResponseTransformer = (data: any) => Promise<ListHourlyCharAggResponse>;
+
+export const ListHourlyCharAggResponseTransformer: ListHourlyCharAggResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(HourlyCharAggModelResponseTransformer);
+    }
+    return data;
+};
+
+export type CreateHourlyAggregationResponseTransformer = (data: any) => Promise<CreateHourlyAggregationResponse>;
+
+export type HourlyAggregationModelResponseTransformer = (data: any) => HourlyAggregation;
+
+export const HourlyAggregationModelResponseTransformer: HourlyAggregationModelResponseTransformer = data => {
+    if (data?.startTime) {
+        data.startTime = new Date(data.startTime);
+    }
+    if (data?.endTime) {
+        data.endTime = new Date(data.endTime);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateHourlyAggregationResponseTransformer: CreateHourlyAggregationResponseTransformer = async (data) => {
+    HourlyAggregationModelResponseTransformer(data);
+    return data;
+};
+
+export type ListHourlyAggregationResponseTransformer = (data: any) => Promise<ListHourlyAggregationResponse>;
+
+export const ListHourlyAggregationResponseTransformer: ListHourlyAggregationResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(HourlyAggregationModelResponseTransformer);
+    }
+    return data;
+};

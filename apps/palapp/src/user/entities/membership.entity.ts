@@ -10,7 +10,6 @@ import {
   IsString,
 } from 'class-validator';
 
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
@@ -53,13 +52,13 @@ export class PalAppMembership extends IntersectionType(
     if (!membership) return null;
     const palappMembership = new PalAppMembership();
     palappMembership.active = membership.active;
-    palappMembership.createAt = iosStringToDate(membership.createAt);
+    palappMembership.createAt = membership.createAt;
     palappMembership.createBy = membership.createBy;
-    palappMembership.expireAt = iosStringToDate(membership.expireAt);
+    palappMembership.expireAt = membership.expireAt;
     palappMembership.gtmLabels = membership.gtmLabels;
     palappMembership.id = membership.id;
     palappMembership.uid = membership.uid;
-    palappMembership.updateAt = iosStringToDate(membership.updateAt);
+    palappMembership.updateAt = membership.updateAt;
     palappMembership.updateBy = membership.updateBy;
     return removeUndefinedProperties(palappMembership);
   }

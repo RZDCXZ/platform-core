@@ -57,7 +57,7 @@ export class UserService {
     const sessionRes = await createSession({
       body: {
         uid,
-        expireAt: dayjs().add(spanK, unitK).toISOString(),
+        expireAt: dayjs().add(spanK, unitK).toDate(),
       },
     });
     const session = sessionRes.data;

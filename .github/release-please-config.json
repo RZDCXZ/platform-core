@@ -1,0 +1,114 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    "apps/aiot": {
+      "release-type": "node",
+      "package-name": "@haivivi/aiot",
+      "component": "aiot"
+    },
+    "apps/auth": {
+      "release-type": "node",
+      "package-name": "@haivivi/auth",
+      "component": "auth"
+    },
+    "apps/pal": {
+      "release-type": "node",
+      "package-name": "@haivivi/pal",
+      "component": "pal"
+    },
+    "apps/palapp": {
+      "release-type": "node",
+      "package-name": "@haivivi/palapp",
+      "component": "palapp"
+    },
+    "apps/pms": {
+      "release-type": "node",
+      "package-name": "@haivivi/pms",
+      "component": "pms"
+    },
+    "apps/mock": {
+      "release-type": "node",
+      "package-name": "@haivivi/mock-preview-data",
+      "component": "mock"
+    },
+    "apps/core": {
+      "release-type": "node",
+      "package-name": "@haivivi/core",
+      "component": "core"
+    },
+    "packages/aiot-sdk-ts": {
+      "release-type": "node",
+      "package-name": "@haivivi/aiot-sdk-ts",
+      "component": "aiot-sdk-ts"
+    },
+    "packages/auth-sdk-ts": {
+      "release-type": "node",
+      "package-name": "@haivivi/auth-sdk-ts",
+      "component": "auth-sdk-ts"
+    },
+    "packages/pal-sdk-ts": {
+      "release-type": "node",
+      "package-name": "@haivivi/pal-sdk-ts",
+      "component": "pal-sdk-ts"
+    },
+    "packages/palapp-sdk-ts": {
+      "release-type": "node",
+      "package-name": "@haivivi/palapp-sdk-ts",
+      "component": "palapp-sdk-ts"
+    },
+    "packages/pms-sdk-ts": {
+      "release-type": "node",
+      "package-name": "@haivivi/pms-sdk-ts",
+      "component": "pms-sdk-ts"
+    },
+    "packages/shared-module": {
+      "release-type": "node",
+      "package-name": "@repo/shared-module",
+      "component": "shared-module"
+    }
+  },
+  "plugins": [
+    "node-workspace",
+    {
+      "type": "linked-versions",
+      "groupName": "aiot-group",
+      "components": [
+        "aiot",
+        "aiot-sdk-ts"
+      ]
+    },
+    {
+      "type": "linked-versions",
+      "groupName": "auth-group",
+      "components": [
+        "auth",
+        "auth-sdk-ts"
+      ]
+    },
+    {
+      "type": "linked-versions",
+      "groupName": "pal-group",
+      "components": [
+        "pal",
+        "pal-sdk-ts"
+      ]
+    },
+    {
+      "type": "linked-versions",
+      "groupName": "palapp-group",
+      "components": [
+        "palapp",
+        "palapp-sdk-ts"
+      ]
+    },
+    {
+      "type": "linked-versions",
+      "groupName": "pms-group",
+      "components": [
+        "pms",
+        "pms-sdk-ts"
+      ]
+    }
+  ],
+  "bootstrap-sha": "9c8f00635dd43a7199857cc21ce72c65e0f34c63"
+}

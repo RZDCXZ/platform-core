@@ -13,7 +13,6 @@ import {
 } from 'class-validator';
 
 import { Person } from 'src/common/person';
-import { iosStringToDate } from 'src/lib/lang/time';
 import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
@@ -166,7 +165,7 @@ export class PalAppCharacter extends IntersectionType(
     palappCharacter.animator = character.animator;
     palappCharacter.avatar = character.avatar;
     palappCharacter.bgColor = character.bgColor;
-    palappCharacter.createAt = iosStringToDate(character.createAt);
+    palappCharacter.createAt = character.createAt;
     palappCharacter.createBy = character.createBy;
     palappCharacter.designer = character.designer;
     palappCharacter.displayOrder = character.displayOrder;
@@ -182,7 +181,7 @@ export class PalAppCharacter extends IntersectionType(
       ? character.tags.map((tag) => PalAppTag.transToInstance(tag))
       : [];
     palappCharacter.type = character.type;
-    palappCharacter.updateAt = iosStringToDate(character.updateAt);
+    palappCharacter.updateAt = character.updateAt;
     palappCharacter.updateBy = character.updateBy;
     palappCharacter.voice = character.voice
       ? PalAppVoice.transToInstance(character.voice)

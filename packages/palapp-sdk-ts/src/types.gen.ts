@@ -13,7 +13,7 @@ export type ContentDoc = {
 };
 
 export type DailyDurationDoc = {
-    date: string;
+    date: Date;
     /**
      * 时长(分钟)
      */
@@ -116,11 +116,11 @@ export type PalAppAchievement = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -160,11 +160,11 @@ export type PalAppAchievementProgress = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -188,11 +188,11 @@ export type PalAppAchievementType = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -268,11 +268,11 @@ export type PalAppCharacter = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -297,7 +297,7 @@ export type PalAppChild = {
     /**
      * 生日
      */
-    birthday?: string;
+    birthday?: Date;
     /**
      * 亲子关系
      */
@@ -354,11 +354,11 @@ export type PalAppConversation = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -455,11 +455,11 @@ export type PalAppFeedback = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -704,7 +704,7 @@ export type PalAppInvitation = {
     /**
      * 邀请过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * 虚拟设备的id
      */
@@ -735,7 +735,7 @@ export type PalAppMembership = {
     /**
      * 会员过期时间
      */
-    expireAt: string;
+    expireAt: Date;
     /**
      * 用户 Id
      */
@@ -751,11 +751,11 @@ export type PalAppMembership = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -813,7 +813,7 @@ export type PalAppOnlyToken = {
     /**
      * token 过期时间
      */
-    tokenExpireAt: string;
+    tokenExpireAt: Date;
 };
 
 export type PalAppOrder = {
@@ -830,7 +830,7 @@ export type PalAppOrder = {
     /**
      * 支付时间
      */
-    purchaseAt?: string;
+    purchaseAt?: Date;
     /**
      * 外部订单编号
      */
@@ -850,11 +850,11 @@ export type PalAppOrder = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -890,7 +890,7 @@ export type PalAppPayment = {
     /**
      * 购买时间
      */
-    purchaseAt: string;
+    purchaseAt: Date;
     /**
      * 购买金额
      */
@@ -898,7 +898,7 @@ export type PalAppPayment = {
     /**
      * 取得回执时间
      */
-    receiptAt?: string;
+    receiptAt?: Date;
     /**
      * Entity id
      */
@@ -906,11 +906,11 @@ export type PalAppPayment = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -956,11 +956,11 @@ export type PalAppPlan = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1000,11 +1000,11 @@ export type PalAppPresetPrompt = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1046,11 +1046,11 @@ export type PalAppReport = {
     /**
      * 开始时间
      */
-    startAt?: string;
+    startAt?: Date;
     /**
      * 结束时间
      */
-    endAt?: string;
+    endAt?: Date;
     /**
      * 虚拟设备
      */
@@ -1090,11 +1090,11 @@ export type PalAppReport = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1119,7 +1119,7 @@ export type PalAppSubscription = {
     /**
      * 下次续订时间
      */
-    nextRenewAt?: string;
+    nextRenewAt?: Date;
     /**
      * 最大续订次数
      */
@@ -1147,11 +1147,11 @@ export type PalAppSubscription = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1180,11 +1180,11 @@ export type PalAppTag = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1259,7 +1259,7 @@ export type PalAppUser = {
     /**
      * 最后活跃时间
      */
-    lastSeenAt?: string;
+    lastSeenAt?: Date;
     /**
      * 最后登录 IP
      */
@@ -1303,11 +1303,11 @@ export type PalAppUser = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1335,11 +1335,11 @@ export type PalAppVdFamilyMember = {
     /**
      * 加入时间
      */
-    joinAt: string;
+    joinAt: Date;
     /**
      * 最后访问时间
      */
-    lastVisitAt: string;
+    lastVisitAt: Date;
     /**
      * Entity id
      */
@@ -1347,11 +1347,11 @@ export type PalAppVdFamilyMember = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1396,7 +1396,7 @@ export type PalAppVirtualDevice = {
     /**
      * 绑定物理设备的时间
      */
-    bindAt?: string;
+    bindAt?: Date;
     /**
      * 角色ID
      */
@@ -1444,7 +1444,7 @@ export type PalAppVirtualDevice = {
     /**
      * 最后一次使用时间
      */
-    lastUsedAt?: string;
+    lastUsedAt?: Date;
     /**
      * 总聊天时长
      */
@@ -1460,11 +1460,11 @@ export type PalAppVirtualDevice = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1504,11 +1504,11 @@ export type PalAppVoice = {
     /**
      * Entity created at when
      */
-    createAt?: string;
+    createAt?: Date;
     /**
      * Entity updated at when
      */
-    updateAt?: string;
+    updateAt?: Date;
     /**
      * Entity created by who
      */
@@ -1698,7 +1698,7 @@ export type ListAchievementsData = {
         /**
          * 结束时间小于
          */
-        endAt_lte?: string;
+        endAt_lte?: Date;
         /**
          * 成就名
          */
@@ -1710,7 +1710,7 @@ export type ListAchievementsData = {
         /**
          * 开始时间大于
          */
-        startAt_gte?: string;
+        startAt_gte?: Date;
     };
 };
 
@@ -1876,7 +1876,7 @@ export type ListPresetPromptsData = {
          * 排序参数
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
-        createdAt?: string;
+        createdAt?: Date;
         /**
          * 排序值
          */
@@ -2114,11 +2114,11 @@ export type ListConversationsData = {
         /**
          * 发生时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 发生时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
     };
 };
 
@@ -2161,11 +2161,11 @@ export type ListReportsData = {
         /**
          * 结束时间小于
          */
-        endAt_lte?: string;
+        endAt_lte?: Date;
         /**
          * 开始时间大于
          */
-        startAt_gte?: string;
+        startAt_gte?: Date;
         /**
          * 状态
          */
@@ -2382,11 +2382,11 @@ export type ListFeedbacksData = {
         /**
          * 创建时间大于该时间
          */
-        createAt_gt?: string;
+        createAt_gt?: Date;
         /**
          * 创建时间小于该时间
          */
-        createAt_lt?: string;
+        createAt_lt?: Date;
         /**
          * 类型
          */
@@ -2397,3 +2397,536 @@ export type ListFeedbacksData = {
 export type ListFeedbacksResponse = (Array<PalAppFeedback>);
 
 export type ListFeedbacksError = unknown;
+
+export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
+
+export type PalAppAchievementTypeModelResponseTransformer = (data: any) => PalAppAchievementType;
+
+export const PalAppAchievementTypeModelResponseTransformer: PalAppAchievementTypeModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListAchievementTypeResponseTransformer: ListAchievementTypeResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppAchievementTypeModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAchievementTypeResponseTransformer = (data: any) => Promise<GetAchievementTypeResponse>;
+
+export const GetAchievementTypeResponseTransformer: GetAchievementTypeResponseTransformer = async (data) => {
+    PalAppAchievementTypeModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAchievementsResponseTransformer = (data: any) => Promise<ListAchievementsResponse>;
+
+export type PalAppAchievementModelResponseTransformer = (data: any) => PalAppAchievement;
+
+export const PalAppAchievementModelResponseTransformer: PalAppAchievementModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListAchievementsResponseTransformer: ListAchievementsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppAchievementModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAchievementResponseTransformer = (data: any) => Promise<GetAchievementResponse>;
+
+export const GetAchievementResponseTransformer: GetAchievementResponseTransformer = async (data) => {
+    PalAppAchievementModelResponseTransformer(data);
+    return data;
+};
+
+export type ListCharactersResponseTransformer = (data: any) => Promise<ListCharactersResponse>;
+
+export type PalAppCharacterModelResponseTransformer = (data: any) => PalAppCharacter;
+
+export type PalAppTagModelResponseTransformer = (data: any) => PalAppTag;
+
+export const PalAppTagModelResponseTransformer: PalAppTagModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const PalAppCharacterModelResponseTransformer: PalAppCharacterModelResponseTransformer = data => {
+    if (Array.isArray(data?.tags)) {
+        data.tags.forEach(PalAppTagModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListCharactersResponseTransformer: ListCharactersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppCharacterModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetCharacterResponseTransformer = (data: any) => Promise<GetCharacterResponse>;
+
+export const GetCharacterResponseTransformer: GetCharacterResponseTransformer = async (data) => {
+    PalAppCharacterModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPlansResponseTransformer = (data: any) => Promise<ListPlansResponse>;
+
+export type PalAppPlanModelResponseTransformer = (data: any) => PalAppPlan;
+
+export const PalAppPlanModelResponseTransformer: PalAppPlanModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListPlansResponseTransformer: ListPlansResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppPlanModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPlanResponseTransformer = (data: any) => Promise<GetPlanResponse>;
+
+export const GetPlanResponseTransformer: GetPlanResponseTransformer = async (data) => {
+    PalAppPlanModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPresetPromptsResponseTransformer = (data: any) => Promise<ListPresetPromptsResponse>;
+
+export type PalAppPresetPromptModelResponseTransformer = (data: any) => PalAppPresetPrompt;
+
+export const PalAppPresetPromptModelResponseTransformer: PalAppPresetPromptModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListPresetPromptsResponseTransformer: ListPresetPromptsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppPresetPromptModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPresetPromptResponseTransformer = (data: any) => Promise<GetPresetPromptResponse>;
+
+export const GetPresetPromptResponseTransformer: GetPresetPromptResponseTransformer = async (data) => {
+    PalAppPresetPromptModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSubscriptionsResponseTransformer = (data: any) => Promise<ListSubscriptionsResponse>;
+
+export type PalAppSubscriptionModelResponseTransformer = (data: any) => PalAppSubscription;
+
+export const PalAppSubscriptionModelResponseTransformer: PalAppSubscriptionModelResponseTransformer = data => {
+    if (data?.nextRenewAt) {
+        data.nextRenewAt = new Date(data.nextRenewAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListSubscriptionsResponseTransformer: ListSubscriptionsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppSubscriptionModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSubscriptionResponseTransformer = (data: any) => Promise<GetSubscriptionResponse>;
+
+export const GetSubscriptionResponseTransformer: GetSubscriptionResponseTransformer = async (data) => {
+    PalAppSubscriptionModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateVirtualDeviceResponseTransformer = (data: any) => Promise<CreateVirtualDeviceResponse>;
+
+export type PalAppVirtualDeviceModelResponseTransformer = (data: any) => PalAppVirtualDevice;
+
+export type PalAppVdFamilyMemberModelResponseTransformer = (data: any) => PalAppVdFamilyMember;
+
+export const PalAppVdFamilyMemberModelResponseTransformer: PalAppVdFamilyMemberModelResponseTransformer = data => {
+    if (data?.joinAt) {
+        data.joinAt = new Date(data.joinAt);
+    }
+    if (data?.lastVisitAt) {
+        data.lastVisitAt = new Date(data.lastVisitAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const PalAppVirtualDeviceModelResponseTransformer: PalAppVirtualDeviceModelResponseTransformer = data => {
+    if (data?.bindAt) {
+        data.bindAt = new Date(data.bindAt);
+    }
+    if (Array.isArray(data?.familyMembers)) {
+        data.familyMembers.forEach(PalAppVdFamilyMemberModelResponseTransformer);
+    }
+    if (Array.isArray(data?.presetPrompts)) {
+        data.presetPrompts.forEach(PalAppPresetPromptModelResponseTransformer);
+    }
+    if (data?.lastUsedAt) {
+        data.lastUsedAt = new Date(data.lastUsedAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateVirtualDeviceResponseTransformer: CreateVirtualDeviceResponseTransformer = async (data) => {
+    PalAppVirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListVirtualDevicesResponseTransformer = (data: any) => Promise<ListVirtualDevicesResponse>;
+
+export const ListVirtualDevicesResponseTransformer: ListVirtualDevicesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppVirtualDeviceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetVirtualDeviceResponseTransformer = (data: any) => Promise<GetVirtualDeviceResponse>;
+
+export const GetVirtualDeviceResponseTransformer: GetVirtualDeviceResponseTransformer = async (data) => {
+    PalAppVirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateVirtualDeviceResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceResponse>;
+
+export const UpdateVirtualDeviceResponseTransformer: UpdateVirtualDeviceResponseTransformer = async (data) => {
+    PalAppVirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListVdFamilyMembersResponseTransformer = (data: any) => Promise<ListVdFamilyMembersResponse>;
+
+export const ListVdFamilyMembersResponseTransformer: ListVdFamilyMembersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppVdFamilyMemberModelResponseTransformer);
+    }
+    return data;
+};
+
+export type UpdateVdFamilyMemberResponseTransformer = (data: any) => Promise<UpdateVdFamilyMemberResponse>;
+
+export const UpdateVdFamilyMemberResponseTransformer: UpdateVdFamilyMemberResponseTransformer = async (data) => {
+    PalAppVdFamilyMemberModelResponseTransformer(data);
+    return data;
+};
+
+export type AcceptInviteVdFamilyMemberResponseTransformer = (data: any) => Promise<AcceptInviteVdFamilyMemberResponse>;
+
+export const AcceptInviteVdFamilyMemberResponseTransformer: AcceptInviteVdFamilyMemberResponseTransformer = async (data) => {
+    PalAppVdFamilyMemberModelResponseTransformer(data);
+    return data;
+};
+
+export type ListConversationsResponseTransformer = (data: any) => Promise<ListConversationsResponse>;
+
+export type PalAppConversationModelResponseTransformer = (data: any) => PalAppConversation;
+
+export const PalAppConversationModelResponseTransformer: PalAppConversationModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListConversationsResponseTransformer: ListConversationsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppConversationModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetConversationResponseTransformer = (data: any) => Promise<GetConversationResponse>;
+
+export const GetConversationResponseTransformer: GetConversationResponseTransformer = async (data) => {
+    PalAppConversationModelResponseTransformer(data);
+    return data;
+};
+
+export type ListReportsResponseTransformer = (data: any) => Promise<ListReportsResponse>;
+
+export type PalAppReportModelResponseTransformer = (data: any) => PalAppReport;
+
+export type DailyDurationDocModelResponseTransformer = (data: any) => DailyDurationDoc;
+
+export const DailyDurationDocModelResponseTransformer: DailyDurationDocModelResponseTransformer = data => {
+    if (data?.date) {
+        data.date = new Date(data.date);
+    }
+    return data;
+};
+
+export const PalAppReportModelResponseTransformer: PalAppReportModelResponseTransformer = data => {
+    if (data?.startAt) {
+        data.startAt = new Date(data.startAt);
+    }
+    if (data?.endAt) {
+        data.endAt = new Date(data.endAt);
+    }
+    if (Array.isArray(data?.dailyDuration)) {
+        data.dailyDuration.forEach(DailyDurationDocModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListReportsResponseTransformer: ListReportsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppReportModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetReportResponseTransformer = (data: any) => Promise<GetReportResponse>;
+
+export const GetReportResponseTransformer: GetReportResponseTransformer = async (data) => {
+    PalAppReportModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAchievementProgressResponseTransformer = (data: any) => Promise<ListAchievementProgressResponse>;
+
+export type PalAppAchievementProgressModelResponseTransformer = (data: any) => PalAppAchievementProgress;
+
+export const PalAppAchievementProgressModelResponseTransformer: PalAppAchievementProgressModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListAchievementProgressResponseTransformer: ListAchievementProgressResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppAchievementProgressModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAchievementProgressResponseTransformer = (data: any) => Promise<GetAchievementProgressResponse>;
+
+export const GetAchievementProgressResponseTransformer: GetAchievementProgressResponseTransformer = async (data) => {
+    PalAppAchievementProgressModelResponseTransformer(data);
+    return data;
+};
+
+export type ListVoicesResponseTransformer = (data: any) => Promise<ListVoicesResponse>;
+
+export type PalAppVoiceModelResponseTransformer = (data: any) => PalAppVoice;
+
+export const PalAppVoiceModelResponseTransformer: PalAppVoiceModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListVoicesResponseTransformer: ListVoicesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppVoiceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetVoiceResponseTransformer = (data: any) => Promise<GetVoiceResponse>;
+
+export const GetVoiceResponseTransformer: GetVoiceResponseTransformer = async (data) => {
+    PalAppVoiceModelResponseTransformer(data);
+    return data;
+};
+
+export type GetMyMembershipResponseTransformer = (data: any) => Promise<GetMyMembershipResponse>;
+
+export type PalAppMembershipModelResponseTransformer = (data: any) => PalAppMembership;
+
+export const PalAppMembershipModelResponseTransformer: PalAppMembershipModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const GetMyMembershipResponseTransformer: GetMyMembershipResponseTransformer = async (data) => {
+    PalAppMembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type GetUserProfileResponseTransformer = (data: any) => Promise<GetUserProfileResponse>;
+
+export type PalAppUserModelResponseTransformer = (data: any) => PalAppUser;
+
+export const PalAppUserModelResponseTransformer: PalAppUserModelResponseTransformer = data => {
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const GetUserProfileResponseTransformer: GetUserProfileResponseTransformer = async (data) => {
+    PalAppUserModelResponseTransformer(data);
+    return data;
+};
+
+export type ListMembershipChangesResponseTransformer = (data: any) => Promise<ListMembershipChangesResponse>;
+
+export type PalAppPaymentModelResponseTransformer = (data: any) => PalAppPayment;
+
+export const PalAppPaymentModelResponseTransformer: PalAppPaymentModelResponseTransformer = data => {
+    if (data?.purchaseAt) {
+        data.purchaseAt = new Date(data.purchaseAt);
+    }
+    if (data?.receiptAt) {
+        data.receiptAt = new Date(data.receiptAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListMembershipChangesResponseTransformer: ListMembershipChangesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppPaymentModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetMembershipChangeResponseTransformer = (data: any) => Promise<GetMembershipChangeResponse>;
+
+export const GetMembershipChangeResponseTransformer: GetMembershipChangeResponseTransformer = async (data) => {
+    PalAppPaymentModelResponseTransformer(data);
+    return data;
+};
+
+export type GetInvitationResponseTransformer = (data: any) => Promise<GetInvitationResponse>;
+
+export type PalAppInvitationModelResponseTransformer = (data: any) => PalAppInvitation;
+
+export const PalAppInvitationModelResponseTransformer: PalAppInvitationModelResponseTransformer = data => {
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    return data;
+};
+
+export const GetInvitationResponseTransformer: GetInvitationResponseTransformer = async (data) => {
+    PalAppInvitationModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateFeedbackResponseTransformer = (data: any) => Promise<CreateFeedbackResponse>;
+
+export type PalAppFeedbackModelResponseTransformer = (data: any) => PalAppFeedback;
+
+export const PalAppFeedbackModelResponseTransformer: PalAppFeedbackModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateFeedbackResponseTransformer: CreateFeedbackResponseTransformer = async (data) => {
+    PalAppFeedbackModelResponseTransformer(data);
+    return data;
+};
+
+export type ListFeedbacksResponseTransformer = (data: any) => Promise<ListFeedbacksResponse>;
+
+export const ListFeedbacksResponseTransformer: ListFeedbacksResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppFeedbackModelResponseTransformer);
+    }
+    return data;
+};

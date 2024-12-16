@@ -25,7 +25,6 @@ import {
   UpdateVirtualDeviceDto,
 } from '@haivivi/pal-sdk-ts';
 import { ForbiddenException, Injectable } from '@nestjs/common';
-import dayjs from 'dayjs';
 import { intersection, uniqBy } from 'lodash';
 
 import { errCodes } from 'src/common';
@@ -82,11 +81,7 @@ export class VirtualDeviceService {
     const { child, ...rest } = createDto;
     const body: CreateVirtualDeviceDto = { uid, ...rest };
     if (child) {
-      const { birthday, ...childRest } = child;
-      body.child = {
-        ...childRest,
-        ...(birthday && { birthday: birthday.toISOString() }),
-      };
+      body.child = child;
     }
     const res = await createVirtualDevice({
       headers: { 'x-service-run-as': uid },
@@ -158,11 +153,7 @@ export class VirtualDeviceService {
     const { child, ...rest } = updateDto;
     const body: UpdateVirtualDeviceDto = { ...rest };
     if (child) {
-      const { birthday, ...childRest } = child;
-      body.child = {
-        ...childRest,
-        ...(birthday && { birthday: birthday.toISOString() }),
-      };
+      body.child = child;
     }
     const res = await updateVirtualDevice({
       headers: { 'x-service-run-as': uid },
@@ -347,14 +338,12 @@ export class VirtualDeviceService {
     uid: string,
     query: PalAppListConversationQuery,
   ): Promise<ListConversationResult> {
-    const { _sort, createAt_gt, createAt_lt, ...rest } = query;
+    const { _sort, ...rest } = query;
     const res = await listConversations({
       query: {
         virtualDeviceIds: [virtualDeviceId],
         userId: uid,
         ...(_sort && { _sort: _sort }),
-        ...(createAt_gt && { createAt_gt: dayjs(createAt_gt).toISOString() }),
-        ...(createAt_lt && { createAt_lt: dayjs(createAt_lt).toISOString() }),
         ...rest,
       },
     } as ListConversationsData);
@@ -390,14 +379,12 @@ export class VirtualDeviceService {
     uid: string,
     query: PalAppListReportQuery,
   ): Promise<ListReportResult> {
-    const { _sort, startAt_gte, endAt_lte, ...rest } = query;
+    const { _sort, ...rest } = query;
     const res = await listReports({
       query: {
         virtualDeviceId,
         uid,
         ...(_sort && { _sort: _sort }),
-        ...(startAt_gte && { startAt_gte: dayjs(startAt_gte).toISOString() }),
-        ...(endAt_lte && { endAt_lte: dayjs(endAt_lte).toISOString() }),
         ...rest,
       },
     } as ListReportsData);
