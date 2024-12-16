@@ -98,7 +98,7 @@ jobs:
 
   deploy:
     needs: [aiot, auth, mock, pal, palapp, pms]
-    if: ${{ always() && needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.mock.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
+    if: ${{ needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.mock.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
     runs-on: contabo-hosted
     steps:
       - name: Extract env from pr body
@@ -225,7 +225,7 @@ jobs:
 
   notify-for-sdk:
     needs: [aiot, auth, pal, palapp, pms]
-    if: ${{ always() && needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
+    if: ${{ needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
     runs-on: contabo-hosted
     steps:
       - name: Assemble Message
