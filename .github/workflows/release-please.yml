@@ -26,14 +26,9 @@ jobs:
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
 
-  changes-detection:
-    needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
-    uses: ./.github/workflows/changes-detection.yml
-
   aiot:
-    needs: [changes-detection, release-please]
-    if: ${{ needs.changes-detection.outputs.aiot == 'true' && needs.release-please.outputs.releases_created }}
+    needs: [release-please]
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: aiot_tag
@@ -43,8 +38,8 @@ jobs:
     secrets: inherit
 
   auth:
-    needs: [changes-detection, release-please]
-    if: ${{ needs.changes-detection.outputs.auth == 'true' && needs.release-please.outputs.releases_created }}
+    needs: [release-please]
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: auth_tag
@@ -54,8 +49,8 @@ jobs:
     secrets: inherit
 
   pal:
-    needs: [changes-detection, release-please]
-    if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.release-please.outputs.releases_created }}
+    needs: [release-please]
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pal_tag
@@ -65,8 +60,8 @@ jobs:
     secrets: inherit
 
   palapp:
-    needs: [changes-detection, release-please]
-    if: ${{ needs.changes-detection.outputs.palapp == 'true' && needs.release-please.outputs.releases_created }}
+    needs: [release-please]
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: palapp_tag
@@ -76,8 +71,8 @@ jobs:
     secrets: inherit
 
   pms:
-    needs: [changes-detection, release-please]
-    if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.release-please.outputs.releases_created }}
+    needs: [release-please]
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pms_tag
