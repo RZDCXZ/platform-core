@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.31.2](https://github.com/haivivi/platform-core/compare/pms-v1.31.1...pms-v1.31.2) (2024-12-16)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/pal-sdk-ts bumped to 1.31.2
+    * @haivivi/auth-sdk-ts bumped to 1.31.2
+
 ## [1.31.1](https://github.com/haivivi/platform-core/compare/pms-v1.31.0...pms-v1.31.1) (2024-12-16)
 
 

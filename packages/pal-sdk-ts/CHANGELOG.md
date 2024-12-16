@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.2](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-v1.31.0...pal-sdk-ts-v1.31.2) (2024-12-16)
+
+
+### Bug Fixes
+
+* deploy ([#63](https://github.com/haivivi/platform-core/issues/63)) ([a0e195d](https://github.com/haivivi/platform-core/commit/a0e195d055e8c818c94d8d322643bd61e2ac67f2))
+
 ## [1.31.0](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-v1.30.0...pal-sdk-ts-v1.31.0) (2024-12-16)
 
 
