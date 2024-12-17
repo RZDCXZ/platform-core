@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.41.0](https://github.com/haivivi/platform-core/compare/pms-v1.40.0...pms-v1.41.0) (2024-12-17)
+
+
+### Features
+
+* axios sdk ([#71](https://github.com/haivivi/platform-core/issues/71)) ([359ae14](https://github.com/haivivi/platform-core/commit/359ae14bd343fdd0c455ca5379c3340ed21d9e49))
+* release service ([9348066](https://github.com/haivivi/platform-core/commit/9348066e9192904d1f3dceb932c13d283b9b7cd6))
+
+
+### Bug Fixes
+
+* build mongoose query ([778b507](https://github.com/haivivi/platform-core/commit/778b507505734839207995b15e176c8e08620ead))
+* new sdk ([#69](https://github.com/haivivi/platform-core/issues/69)) ([00e83e4](https://github.com/haivivi/platform-core/commit/00e83e4acc143c7c20a6ec1c09a63716401a238a))
+* **pms:** remove doc ([9a69a07](https://github.com/haivivi/platform-core/commit/9a69a07ccb1f6c65a6770c6b7dd552405053bc07))
+* readme ([bf51cd2](https://github.com/haivivi/platform-core/commit/bf51cd2a98b1c9f682fca5112a646dce1c21c8ed))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.41.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.41.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.41.0
+
 ## [1.31.7](https://github.com/haivivi/platform-core/compare/pms-v1.31.6...pms-v1.31.7) (2024-12-17)
 
 

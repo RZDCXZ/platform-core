@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.41.0](https://github.com/haivivi/platform-core/compare/auth-v1.40.0...auth-v1.41.0) (2024-12-17)
+
+
+### Features
+
+* axios sdk ([#71](https://github.com/haivivi/platform-core/issues/71)) ([359ae14](https://github.com/haivivi/platform-core/commit/359ae14bd343fdd0c455ca5379c3340ed21d9e49))
+* release service ([9348066](https://github.com/haivivi/platform-core/commit/9348066e9192904d1f3dceb932c13d283b9b7cd6))
+
+
+### Bug Fixes
+
+* **auth:** remove doc ([5e35b59](https://github.com/haivivi/platform-core/commit/5e35b59defcfaf33250cba4dd5374cf59cd2a50c))
+* deploy ([#63](https://github.com/haivivi/platform-core/issues/63)) ([a0e195d](https://github.com/haivivi/platform-core/commit/a0e195d055e8c818c94d8d322643bd61e2ac67f2))
+* release auth ([f6772bc](https://github.com/haivivi/platform-core/commit/f6772bce97a8f338efaf9a1742fbb51acef37921))
+
 ## [1.0.0](https://github.com/haivivi/platform-core/compare/auth-v1.31.3...auth-v1.0.0) (2024-12-17)
 
 

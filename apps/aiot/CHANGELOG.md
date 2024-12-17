@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.41.0](https://github.com/haivivi/platform-core/compare/aiot-v1.40.0...aiot-v1.41.0) (2024-12-17)
+
+
+### Features
+
+* axios sdk ([#71](https://github.com/haivivi/platform-core/issues/71)) ([359ae14](https://github.com/haivivi/platform-core/commit/359ae14bd343fdd0c455ca5379c3340ed21d9e49))
+* release service ([9348066](https://github.com/haivivi/platform-core/commit/9348066e9192904d1f3dceb932c13d283b9b7cd6))
+
+
+### Bug Fixes
+
+* **aiot:** remove doc ([9c469f1](https://github.com/haivivi/platform-core/commit/9c469f16f0d65dc45b840ca00ba05e8510232d80))
+* new sdk ([#69](https://github.com/haivivi/platform-core/issues/69)) ([00e83e4](https://github.com/haivivi/platform-core/commit/00e83e4acc143c7c20a6ec1c09a63716401a238a))
+* readme ([4e4dc46](https://github.com/haivivi/platform-core/commit/4e4dc46f1f656ad31dfb7d2d008ae6d3aba3b7a9))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.41.0
+
 ## [1.31.6](https://github.com/haivivi/platform-core/compare/aiot-v1.31.5...aiot-v1.31.6) (2024-12-17)
 
 

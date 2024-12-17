@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.41.0 (2024-12-17)
+
+
+### Features
+
+* axios sdk ([#71](https://github.com/haivivi/platform-core/issues/71)) ([359ae14](https://github.com/haivivi/platform-core/commit/359ae14bd343fdd0c455ca5379c3340ed21d9e49))
+* release service ([9348066](https://github.com/haivivi/platform-core/commit/9348066e9192904d1f3dceb932c13d283b9b7cd6))
+
+
+### Bug Fixes
+
+* new sdk ([#69](https://github.com/haivivi/platform-core/issues/69)) ([00e83e4](https://github.com/haivivi/platform-core/commit/00e83e4acc143c7c20a6ec1c09a63716401a238a))
+
 ## 1.31.7 (2024-12-17)
 
 
