@@ -19,6 +19,10 @@ on:
         description: "Docker image"
         type: string
         required: true
+      should_publish_sdk:
+        description: "Should publish sdk"
+        type: boolean
+        required: true
     outputs:
       sdk_name:
         description: "New app sdk name"
@@ -85,6 +89,7 @@ jobs:
 
   gen-sdk-ts:
     runs-on: contabo-hosted
+    if: ${{ inputs.should_publish_sdk }}
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
     steps:
