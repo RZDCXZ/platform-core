@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.3](https://github.com/haivivi/platform-core/compare/auth-sdk-ts-v1.31.2...auth-sdk-ts-v1.31.3) (2024-12-17)
+
+
+### Miscellaneous Chores
+
+* **auth-sdk-ts:** Synchronize auth-group versions
+
 ## [1.31.2](https://github.com/haivivi/platform-core/compare/auth-sdk-ts-v1.31.1...auth-sdk-ts-v1.31.2) (2024-12-16)
 
 

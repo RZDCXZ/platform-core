@@ -1,11 +1,11 @@
 {
-  "apps/aiot": "1.31.2",
-  "apps/auth": "1.31.2",
-  "apps/pal": "1.31.2",
-  "apps/palapp": "1.31.2",
-  "apps/pms": "1.31.2",
+  "apps/aiot": "1.31.3",
+  "apps/auth": "1.31.3",
+  "apps/pal": "1.31.3",
+  "apps/palapp": "1.31.3",
+  "apps/pms": "1.31.3",
   "packages/aiot-sdk-ts": "1.31.0",
-  "packages/auth-sdk-ts": "1.31.2",
+  "packages/auth-sdk-ts": "1.31.3",
   "packages/pal-sdk-ts": "1.31.2",
   "packages/palapp-sdk-ts": "1.31.0",
   "packages/pms-sdk-ts": "1.31.0"

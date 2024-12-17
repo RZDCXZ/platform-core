@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.3](https://github.com/haivivi/platform-core/compare/auth-v1.31.2...auth-v1.31.3) (2024-12-17)
+
+
+### Bug Fixes
+
+* **auth:** remove doc ([5e35b59](https://github.com/haivivi/platform-core/commit/5e35b59defcfaf33250cba4dd5374cf59cd2a50c))
+
 ## [1.31.2](https://github.com/haivivi/platform-core/compare/auth-v1.31.1...auth-v1.31.2) (2024-12-16)
 
 

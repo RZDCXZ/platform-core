@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.31.3](https://github.com/haivivi/platform-core/compare/aiot-v1.31.2...aiot-v1.31.3) (2024-12-17)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/auth-sdk-ts bumped to 1.31.3
+
 ## [1.31.2](https://github.com/haivivi/platform-core/compare/aiot-v1.31.1...aiot-v1.31.2) (2024-12-16)
 
 
