@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.41.1](https://github.com/haivivi/platform-core/compare/auth-sdk-ts-fetch-v1.41.0...auth-sdk-ts-fetch-v1.41.1) (2024-12-17)
+
+
+### Bug Fixes
+
+* axios/fetch sdk ([ab0e5e4](https://github.com/haivivi/platform-core/commit/ab0e5e43548338190528a20c110de89a392c8f9d))
+
 ## 1.41.0 (2024-12-17)
 
 

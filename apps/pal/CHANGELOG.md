@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.41.1](https://github.com/haivivi/platform-core/compare/pal-v1.41.0...pal-v1.41.1) (2024-12-17)
+
+
+### Bug Fixes
+
+* axios/fetch sdk ([ab0e5e4](https://github.com/haivivi/platform-core/commit/ab0e5e43548338190528a20c110de89a392c8f9d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.41.1
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.41.1
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.41.1
+
 ## [1.41.0](https://github.com/haivivi/platform-core/compare/pal-v1.40.0...pal-v1.41.0) (2024-12-17)
 
 

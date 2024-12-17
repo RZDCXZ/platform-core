@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/palapp-sdk-ts-fetch",
-  "version": "1.41.0",
+  "version": "1.41.1",
   "description": "haivivi palapp sdk ts",
   "source": "src/index.ts",
   "main": "dist/index.js",
