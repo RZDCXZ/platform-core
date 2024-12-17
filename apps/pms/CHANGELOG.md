@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.5](https://github.com/haivivi/platform-core/compare/pms-v1.31.4...pms-v1.31.5) (2024-12-17)
+
+
+### Bug Fixes
+
+* readme ([bf51cd2](https://github.com/haivivi/platform-core/commit/bf51cd2a98b1c9f682fca5112a646dce1c21c8ed))
+
 ## [1.31.4](https://github.com/haivivi/platform-core/compare/pms-v1.31.3...pms-v1.31.4) (2024-12-17)
 
 

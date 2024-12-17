@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.5](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-v1.31.4...pms-sdk-ts-v1.31.5) (2024-12-17)
+
+
+### Miscellaneous Chores
+
+* **pms-sdk-ts:** Synchronize pms-group versions
+
 ## [1.31.4](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-v1.31.0...pms-sdk-ts-v1.31.4) (2024-12-17)
 
 
