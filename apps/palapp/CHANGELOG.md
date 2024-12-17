@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.31.6](https://github.com/haivivi/platform-core/compare/palapp-v1.31.5...palapp-v1.31.6) (2024-12-17)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts bumped to 1.31.5
+
 ## [1.31.5](https://github.com/haivivi/platform-core/compare/palapp-v1.31.4...palapp-v1.31.5) (2024-12-17)
 
 
