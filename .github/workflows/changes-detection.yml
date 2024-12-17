@@ -38,25 +38,15 @@ jobs:
             aiot:
               - 'apps/aiot/**'
               - 'packages/aiot-sdk-ts/**'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
             auth:
               - 'apps/auth/**'
               - 'packages/auth-sdk-ts/**'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
             pal:
               - 'apps/pal/**'
               - 'packages/pal-sdk-ts/**'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
             palapp:
               - 'apps/palapp/**'
               - 'packages/palapp-sdk-ts/**'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
             pms:
               - 'apps/pms/**'
               - 'packages/pms-sdk-ts/**'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
