@@ -69,7 +69,7 @@ ssh-keygen -f private.key -e -m PKCS8 > public.key
 
 ## 关于时间戳
 
-本系统在没有特殊说明的情况下，都是指 毫秒时间戳
+本系统在没有特殊说明的情况下，都是指毫秒时间戳
 
 ## References
 
