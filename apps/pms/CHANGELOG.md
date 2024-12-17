@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.42.0](https://github.com/haivivi/platform-core/compare/pms-v1.41.1...pms-v1.42.0) (2024-12-17)
+
+
+### Features
+
+* **pms:** 调整艺术资源及标签的 API [#45](https://github.com/haivivi/platform-core/issues/45) ([#59](https://github.com/haivivi/platform-core/issues/59)) ([86b0cd0](https://github.com/haivivi/platform-core/commit/86b0cd0afbba9d2d9e9a27e9498f065e7cf71d0c))
+
+
+### Bug Fixes
+
+* deploy uat ([5444b66](https://github.com/haivivi/platform-core/commit/5444b66ad7ffbe25e404adcfcc66389708b4aa0b))
+
 ## [1.41.1](https://github.com/haivivi/platform-core/compare/pms-v1.41.0...pms-v1.41.1) (2024-12-17)
 
 
