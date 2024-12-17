@@ -1,11 +1,11 @@
 {
-  "hash": "36c9e75a0bf139c05136d794e34b32978366ebbd161450078dac95bed910e814",
+  "hash": "176bb28dad6a9bf403b811d3dcfe98022ac45ae695a391dec5ad79deb7fcdb3d",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a simple hello message for health check.",
+        "summary": "Retrieve a hello message for health check.",
         "description": "health check",
         "parameters": [],
         "responses": {

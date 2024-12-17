@@ -97,7 +97,7 @@ jobs:
 
   deploy:
     needs: [aiot, auth, pal, palapp, pms]
-    if: ${{ needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
+    if: ${{  github.event_name == 'pull_request' && needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
     runs-on: contabo-hosted
     steps:
       - name: Extract env from pr body
@@ -167,7 +167,6 @@ jobs:
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag_endpoint.outputs.tag }} deploy=${{ env.DEPLOY }}"
 
       - name: Comment PR
-        if: ${{ github.event_name == 'pull_request' }}
         uses: thollander/actions-comment-pull-request@v2
         with:
           message: |
@@ -175,7 +174,6 @@ jobs:
           reactions: eyes, rocket
       
       - name: Feishu Robot Message
-        if: ${{ github.event_name == 'pull_request' }}
         run: |
           MESSAGE=$(echo "${{ steps.assemble_tag_endpoint.outputs.endpoint }}" | sed 's|<br>|\\n|g')
           curl -X POST -H "Content-Type: application/json" \

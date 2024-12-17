@@ -6,7 +6,7 @@ import { type HelloError, type HelloResponse, type PingData, type PingError, typ
 export const client = createClient(createConfig());
 
 /**
- * Retrieve a simple hello message for health check.
+ * Retrieve a hello message for health check.
  * health check
  */
 export const hello = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<unknown, ThrowOnError>) => {
