@@ -57,12 +57,6 @@ jobs:
       app_name: auth
     secrets: inherit
 
-  mock:
-    needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.mock == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-mock.yml
-    secrets: inherit
-
   pal:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.test.result != 'failure' }}
@@ -97,8 +91,8 @@ jobs:
     secrets: inherit
 
   deploy:
-    needs: [aiot, auth, mock, pal, palapp, pms]
-    if: ${{ needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.mock.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
+    needs: [aiot, auth, pal, palapp, pms]
+    if: ${{ needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
     runs-on: contabo-hosted
     steps:
       - name: Extract env from pr body
@@ -145,13 +139,6 @@ jobs:
             ENDPOINT="$ENDPOINT<br>✅ Pms service has been deployed successfully: https://api.${{ env.DEPLOY }}.uat.haivivi.com/pms/v1/openapi"
             if [[ "${{ needs.pms.outputs.docker_image_tag }}" != "" && "${{ needs.pms.outputs.docker_image_tag }}" != "null" ]]; then
               TAG="$TAG pms_tag=${{ needs.pms.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          if [[ "${{ needs.mock.result }}" != "skipped" ]]; then
-            ENDPOINT="$ENDPOINT<br>✅ Mock service has been deployed successfully: https://api.${{ env.DEPLOY }}.uat.haivivi.com/mock/v1/openapi"
-            if [[ "${{ needs.mock.outputs.docker_image_tag }}" != "" && "${{ needs.mock.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG mock_tag=${{ needs.mock.outputs.docker_image_tag }}"
             fi
           fi
 
@@ -233,7 +220,6 @@ jobs:
         run: |
           AIOT_MESSAGE=""
           AUTH_MESSAGE=""
-          MOCK_MESSAGE=""
           PAL_MESSAGE=""
           PALAPP_MESSAGE=""
           PMS_MESSAGE=""
