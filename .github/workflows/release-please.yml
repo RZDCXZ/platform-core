@@ -33,8 +33,8 @@ jobs:
           echo "Paths released: ${{ steps.release.outputs.paths_released }}"
 
   aiot:
-    needs: [release-please]
-    if: ${{ needs.release-please.outputs.releases_created && github.event_name == 'push' }}
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: aiot_tag
@@ -44,8 +44,8 @@ jobs:
     secrets: inherit
 
   auth:
-    needs: [release-please]
-    if: ${{ needs.release-please.outputs.releases_created && github.event_name == 'push' }}
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: auth_tag
@@ -55,8 +55,8 @@ jobs:
     secrets: inherit
 
   pal:
-    needs: [release-please]
-    if: ${{ needs.release-please.outputs.releases_created && github.event_name == 'push' }}
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pal_tag
@@ -66,8 +66,8 @@ jobs:
     secrets: inherit
 
   palapp:
-    needs: [release-please]
-    if: ${{ needs.release-please.outputs.releases_created && github.event_name == 'push' }}
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: palapp_tag
@@ -77,8 +77,8 @@ jobs:
     secrets: inherit
 
   pms:
-    needs: [release-please]
-    if: ${{ needs.release-please.outputs.releases_created && github.event_name == 'push' }}
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pms_tag
@@ -88,7 +88,7 @@ jobs:
     secrets: inherit
 
   notify:
-    needs: [aiot, auth, pal, palapp, pms, release-please]
+    needs: [release-please, aiot, auth, pal, palapp, pms]
     if: ${{ needs.release-please.outputs.releases_created}}
     runs-on: contabo-hosted
     steps:
