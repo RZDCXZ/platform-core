@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.31.4](https://github.com/haivivi/platform-core/compare/palapp-v1.31.3...palapp-v1.31.4) (2024-12-17)
+
+
+### Bug Fixes
+
+* **palapp:** remove doc ([23ce66f](https://github.com/haivivi/platform-core/commit/23ce66ff2cd432db9d7ab708edb31aa184ea22d9))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts bumped to 1.31.4
+    * @haivivi/pms-sdk-ts bumped to 1.31.4
+
 ## [1.31.3](https://github.com/haivivi/platform-core/compare/palapp-v1.31.2...palapp-v1.31.3) (2024-12-17)
 
 

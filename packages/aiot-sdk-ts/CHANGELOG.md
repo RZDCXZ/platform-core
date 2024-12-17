@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.4](https://github.com/haivivi/platform-core/compare/aiot-sdk-ts-v1.31.0...aiot-sdk-ts-v1.31.4) (2024-12-17)
+
+
+### Miscellaneous Chores
+
+* **aiot-sdk-ts:** Synchronize aiot-group versions
+
 ## [1.31.0](https://github.com/haivivi/platform-core/compare/aiot-sdk-ts-v1.30.0...aiot-sdk-ts-v1.31.0) (2024-12-16)
 
 

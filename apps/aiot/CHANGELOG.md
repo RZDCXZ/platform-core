@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.4](https://github.com/haivivi/platform-core/compare/aiot-v1.31.3...aiot-v1.31.4) (2024-12-17)
+
+
+### Bug Fixes
+
+* **aiot:** remove doc ([9c469f1](https://github.com/haivivi/platform-core/commit/9c469f16f0d65dc45b840ca00ba05e8510232d80))
+
 ## [1.31.3](https://github.com/haivivi/platform-core/compare/aiot-v1.31.2...aiot-v1.31.3) (2024-12-17)
 
 

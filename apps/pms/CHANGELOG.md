@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.31.4](https://github.com/haivivi/platform-core/compare/pms-v1.31.3...pms-v1.31.4) (2024-12-17)
+
+
+### Bug Fixes
+
+* **pms:** remove doc ([9a69a07](https://github.com/haivivi/platform-core/commit/9a69a07ccb1f6c65a6770c6b7dd552405053bc07))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts bumped to 1.31.4
+
 ## [1.31.3](https://github.com/haivivi/platform-core/compare/pms-v1.31.2...pms-v1.31.3) (2024-12-17)
 
 
