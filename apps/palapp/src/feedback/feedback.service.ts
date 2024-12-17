@@ -3,7 +3,7 @@ import {
   CreateFeedbackDto,
   listFeedback,
   ListFeedbackData,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts-fetch';
 import { Injectable } from '@nestjs/common';
 
 import { PalAppCreateFeedbackDto } from './dto/create-feedback.dto';

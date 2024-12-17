@@ -1,4 +1,4 @@
-import { getUser } from '@haivivi/auth-sdk-ts';
+import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -22,7 +22,7 @@ const mockFeedback = (): CreateFeedbackDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-feedback-service-test`;
-jest.mock('@haivivi/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   getUser: jest.fn(),
 }));
 

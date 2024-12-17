@@ -1,4 +1,4 @@
-import { GearStateResult } from '@haivivi/aiot-sdk-ts';
+import { GearStateResult } from '@haivivi/aiot-sdk-ts-fetch';
 import { Type } from 'class-transformer';
 import { IsOptional } from 'class-validator';
 

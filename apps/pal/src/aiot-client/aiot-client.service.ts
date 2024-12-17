@@ -1,4 +1,4 @@
-import { upsertProject } from '@haivivi/aiot-sdk-ts';
+import { upsertProject } from '@haivivi/aiot-sdk-ts-fetch';
 import { Injectable } from '@nestjs/common';
 
 import { settings } from 'src/config';

@@ -1,4 +1,4 @@
-import { getUser } from '@haivivi/auth-sdk-ts';
+import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -30,7 +30,7 @@ const mockDiscountOrderTicket = (): CreateDiscountOrderTicketDto => ({
 const createtor = new ObjectId().toString();
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-discount-order-ticket-test`;
-jest.mock('@haivivi/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   getUser: jest.fn(),
 }));
 

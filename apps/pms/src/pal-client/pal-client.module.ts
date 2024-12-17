@@ -1,4 +1,4 @@
-import { client } from '@haivivi/pal-sdk-ts';
+import { client } from '@haivivi/pal-sdk-ts-fetch';
 import { Module } from '@nestjs/common';
 
 import { AuthClientModule } from 'src/auth-client';

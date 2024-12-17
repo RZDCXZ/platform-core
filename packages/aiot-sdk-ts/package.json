@@ -1,5 +1,5 @@
 {
-  "name": "@haivivi/aiot-sdk-ts",
+  "name": "@haivivi/aiot-sdk-ts-fetch",
   "version": "1.31.5",
   "description": "haivivi aiot sdk ts",
   "source": "src/index.ts",

@@ -1,5 +1,5 @@
-import { getProject } from '@haivivi/aiot-sdk-ts';
-import { createSession, restrictToken } from '@haivivi/auth-sdk-ts';
+import { getProject } from '@haivivi/aiot-sdk-ts-fetch';
+import { createSession, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
 import {
   getMembershipByUser,
   getPayment,
@@ -7,7 +7,7 @@ import {
   listPayments,
   ListPaymentsData,
   redeemMembershipByCode,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts-fetch';
 import { ForbiddenException, Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 

@@ -1,4 +1,4 @@
-import { PalUser } from '@haivivi/pal-sdk-ts';
+import { PalUser } from '@haivivi/pal-sdk-ts-fetch';
 import { IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsDate, IsIP, IsOptional, IsString } from 'class-validator';

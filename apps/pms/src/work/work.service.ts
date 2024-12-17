@@ -3,8 +3,8 @@ import {
   Gear,
   getGearState,
   getProjectGearBySn,
-} from '@haivivi/aiot-sdk-ts';
-import { getUser } from '@haivivi/auth-sdk-ts';
+} from '@haivivi/aiot-sdk-ts-fetch';
+import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import {
   countVirtualDevices,
   DeviceLog,
@@ -15,7 +15,7 @@ import {
   listPayments,
   ListPaymentsData,
   Payment,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts-fetch';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';

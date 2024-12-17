@@ -1,4 +1,4 @@
-import { getPlan, listPlans, ListPlansData } from '@haivivi/pal-sdk-ts';
+import { getPlan, listPlans, ListPlansData } from '@haivivi/pal-sdk-ts-fetch';
 import { Injectable } from '@nestjs/common';
 
 import { PalAppListPlanQuery } from './dto/list-plan.dto';

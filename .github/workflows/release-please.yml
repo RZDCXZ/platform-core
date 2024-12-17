@@ -38,7 +38,8 @@ jobs:
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: aiot_tag
-      sdk: "@haivivi/aiot-sdk-ts"
+      axios_sdk: "@haivivi/aiot-sdk-ts"
+      fetch_sdk: "@haivivi/aiot-sdk-ts-fetch"
       docker_image: haivivi-aiot
       app_name: aiot
       should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/aiot-sdk-ts') }}
@@ -50,7 +51,8 @@ jobs:
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: auth_tag
-      sdk: "@haivivi/auth-sdk-ts"
+      axios_sdk: "@haivivi/auth-sdk-ts"
+      fetch_sdk: "@haivivi/auth-sdk-ts-fetch"
       docker_image: haivivi-auth
       app_name: auth
       should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/auth-sdk-ts') }}
@@ -62,7 +64,8 @@ jobs:
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pal_tag
-      sdk: "@haivivi/pal-sdk-ts"
+      axios_sdk: "@haivivi/pal-sdk-ts"
+      fetch_sdk: "@haivivi/pal-sdk-ts-fetch"
       docker_image: haivivi-pal
       app_name: pal
       should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/pal-sdk-ts') }}
@@ -74,7 +77,8 @@ jobs:
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: palapp_tag
-      sdk: "@haivivi/palapp-sdk-ts"
+      axios_sdk: "@haivivi/palapp-sdk-ts"
+      fetch_sdk: "@haivivi/palapp-sdk-ts-fetch"
       docker_image: haivivi-palapp
       app_name: palapp
       should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/palapp-sdk-ts') }}
@@ -86,7 +90,8 @@ jobs:
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pms_tag
-      sdk: "@haivivi/pms-sdk-ts"
+      axios_sdk: "@haivivi/pms-sdk-ts"
+      fetch_sdk: "@haivivi/pms-sdk-ts-fetch"
       docker_image: haivivi-pms
       app_name: pms
       should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/pms-sdk-ts') }}
@@ -113,13 +118,21 @@ jobs:
             else 
               AIOT_MESSAGE="❌ AIoT release failed"
             fi
-            if [[ "${{ needs.aiot.outputs.sdk_name }}" != "" && "${{ needs.aiot.outputs.sdk_name }}" != "null" ]]; then
-              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT SDK is available: ${{ needs.aiot.outputs.sdk_name }}"
+
+            if [[ "${{ needs.aiot.outputs.fetch_sdk_name }}" != "" && "${{ needs.aiot.outputs.fetch_sdk_name }}" != "null" ]]; then
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT fetch SDK is available: ${{ needs.aiot.outputs.fetch_sdk_name }}"
             elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/aiot-sdk-ts') }}" == "true" ]]; then
-              AIOT_MESSAGE="$AIOT_MESSAGE<br>❌ AIoT SDK publish failed"
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>❌ AIoT fetch SDK publish failed"
             else
-              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 No new AIoT SDK available"
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 No new AIoT fetch SDK available"
             fi
+
+            if [[ "${{ needs.aiot.outputs.axios_sdk_name }}" != "" && "${{ needs.aiot.outputs.axios_sdk_name }}" != "null" ]]; then
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT axios SDK is available: ${{ needs.aiot.outputs.axios_sdk_name }}"
+            else
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 No new AIoT axios SDK available"
+            fi
+
           else
             AIOT_MESSAGE="⚠️ AIoT release skipped"
           fi
@@ -131,13 +144,20 @@ jobs:
             else
               AUTH_MESSAGE="❌ Auth release failed"
             fi
-            if [[ "${{ needs.auth.outputs.sdk_name }}" != "" && "${{ needs.auth.outputs.sdk_name }}" != "null" ]]; then
-              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth SDK is available: ${{ needs.auth.outputs.sdk_name }}"
+            if [[ "${{ needs.auth.outputs.fetch_sdk_name }}" != "" && "${{ needs.auth.outputs.fetch_sdk_name }}" != "null" ]]; then
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth fetch SDK is available: ${{ needs.auth.outputs.fetch_sdk_name }}"
             elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/auth-sdk-ts') }}" == "true" ]]; then
-              AUTH_MESSAGE="$AUTH_MESSAGE<br>❌ Auth SDK publish failed"
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>❌ Auth fetch SDK publish failed"
             else
-              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 No new Auth SDK available"
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 No new fetch Auth SDK available"
             fi
+
+            if [[ "${{ needs.auth.outputs.axios_sdk_name }}" != "" && "${{ needs.auth.outputs.axios_sdk_name }}" != "null" ]]; then
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth axios SDK is available: ${{ needs.auth.outputs.axios_sdk_name }}"
+            else
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 No new axios Auth SDK available"
+            fi
+
           else
             AUTH_MESSAGE="⚠️ Auth release skipped"
           fi
@@ -149,13 +169,23 @@ jobs:
             else
               PAL_MESSAGE="❌ Pal release failed"
             fi
-            if [[ "${{ needs.pal.outputs.sdk_name }}" != "" && "${{ needs.pal.outputs.sdk_name }}" != "null" ]]; then
-              PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal SDK is available: ${{ needs.pal.outputs.sdk_name }}"
+
+            if [[ "${{ needs.pal.outputs.fetch_sdk_name }}" != "" && "${{ needs.pal.outputs.fetch_sdk_name }}" != "null" ]]; then
+              PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal fetch SDK is available: ${{ needs.pal.outputs.fetch_sdk_name }}"
             elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/pal-sdk-ts') }}" == "true" ]]; then
-              PAL_MESSAGE="$PAL_MESSAGE<br>❌ Pal SDK publish failed"
+              PAL_MESSAGE="$PAL_MESSAGE<br>❌ Pal fetch SDK publish failed"
             else
-              PAL_MESSAGE="$PAL_MESSAGE<br>📦 No new Pal SDK available"
+              PAL_MESSAGE="$PAL_MESSAGE<br>📦 No new Pal fetch SDK available"
             fi
+
+            if [[ "${{ needs.pal.outputs.axios_sdk_name }}" != "" && "${{ needs.pal.outputs.axios_sdk_name }}" != "null" ]]; then
+              PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal axios SDK is available: ${{ needs.pal.outputs.axios_sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/pal-sdk-ts') }}" == "true" ]]; then
+              PAL_MESSAGE="$PAL_MESSAGE<br>❌ Pal axios SDK publish failed"
+            else
+              PAL_MESSAGE="$PAL_MESSAGE<br>📦 No new Pal axios SDK available"
+            fi
+
           else
             PAL_MESSAGE="⚠️ Pal release skipped"
           fi
@@ -167,13 +197,21 @@ jobs:
             else
               PALAPP_MESSAGE="❌ Palapp release failed"
             fi
-            if [[ "${{ needs.palapp.outputs.sdk_name }}" != "" && "${{ needs.palapp.outputs.sdk_name }}" != "null" ]]; then
-              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 New Palapp SDK is available: ${{ needs.palapp.outputs.sdk_name }}"
+
+            if [[ "${{ needs.palapp.outputs.fetch_sdk_name }}" != "" && "${{ needs.palapp.outputs.fetch_sdk_name }}" != "null" ]]; then
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 New Palapp fetch SDK is available: ${{ needs.palapp.outputs.fetch_sdk_name }}"
             elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/palapp-sdk-ts') }}" == "true" ]]; then
-              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>❌ Palapp SDK publish failed"
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>❌ Palapp fetch SDK publish failed"
             else
-              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 No new Palapp SDK available"
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 No new Palapp fetch SDK available"
             fi
+
+            if [[ "${{ needs.palapp.outputs.axios_sdk_name }}" != "" && "${{ needs.palapp.outputs.axios_sdk_name }}" != "null" ]]; then
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 New Palapp axios SDK is available: ${{ needs.palapp.outputs.axios_sdk_name }}"
+            else
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 No new Palapp axios SDK available"
+            fi
+
           else
             PALAPP_MESSAGE="⚠️ Palapp release skipped"
           fi
@@ -185,13 +223,21 @@ jobs:
             else
               PMS_MESSAGE="❌ Pms release failed"
             fi
-            if [[ "${{ needs.pms.outputs.sdk_name }}" != "" && "${{ needs.pms.outputs.sdk_name }}" != "null" ]]; then
-              PMS_MESSAGE="$PMS_MESSAGE<br>📦 New Pms SDK is available: ${{ needs.pms.outputs.sdk_name }}"
+
+            if [[ "${{ needs.pms.outputs.fetch_sdk_name }}" != "" && "${{ needs.pms.outputs.fetch_sdk_name }}" != "null" ]]; then
+              PMS_MESSAGE="$PMS_MESSAGE<br>📦 New Pms fetch SDK is available: ${{ needs.pms.outputs.fetch_sdk_name }}"
             elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/pms-sdk-ts') }}" == "true" ]]; then
-              PMS_MESSAGE="$PMS_MESSAGE<br>❌ Pms SDK publish failed"
+              PMS_MESSAGE="$PMS_MESSAGE<br>❌ Pms fetch SDK publish failed"
             else
-              PMS_MESSAGE="$PMS_MESSAGE<br>📦 No new Pms SDK available"
+              PMS_MESSAGE="$PMS_MESSAGE<br>📦 No new Pms fetch SDK available"
             fi
+
+            if [[ "${{ needs.pms.outputs.axios_sdk_name }}" != "" && "${{ needs.pms.outputs.axios_sdk_name }}" != "null" ]]; then
+              PMS_MESSAGE="$PMS_MESSAGE<br>📦 New Pms axios SDK is available: ${{ needs.pms.outputs.axios_sdk_name }}"
+            else
+              PMS_MESSAGE="$PMS_MESSAGE<br>📦 No new Pms axios SDK available"
+            fi
+
           else
             PMS_MESSAGE="⚠️ Pms release skipped"
           fi

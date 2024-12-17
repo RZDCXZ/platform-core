@@ -1,4 +1,9 @@
-import { Plan, PlanChannel, PlanPeriod, PlanType } from '@haivivi/pal-sdk-ts';
+import {
+  Plan,
+  PlanChannel,
+  PlanPeriod,
+  PlanType,
+} from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {

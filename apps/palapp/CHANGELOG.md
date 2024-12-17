@@ -7,7 +7,7 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/aiot-sdk-ts bumped to 1.31.5
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.31.5
 
 ## [1.31.5](https://github.com/haivivi/platform-core/compare/palapp-v1.31.4...palapp-v1.31.5) (2024-12-17)
 
@@ -16,7 +16,7 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/pms-sdk-ts bumped to 1.31.5
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.31.5
 
 ## [1.31.4](https://github.com/haivivi/platform-core/compare/palapp-v1.31.3...palapp-v1.31.4) (2024-12-17)
 
@@ -30,8 +30,8 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/aiot-sdk-ts bumped to 1.31.4
-    * @haivivi/pms-sdk-ts bumped to 1.31.4
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.31.4
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.31.4
 
 ## [1.31.3](https://github.com/haivivi/platform-core/compare/palapp-v1.31.2...palapp-v1.31.3) (2024-12-17)
 
@@ -40,7 +40,7 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/auth-sdk-ts bumped to 1.31.3
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.31.3
 
 ## [1.31.2](https://github.com/haivivi/platform-core/compare/palapp-v1.31.1...palapp-v1.31.2) (2024-12-16)
 
@@ -49,8 +49,8 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/pal-sdk-ts bumped to 1.31.2
-    * @haivivi/auth-sdk-ts bumped to 1.31.2
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.31.2
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.31.2
 
 ## [1.31.1](https://github.com/haivivi/platform-core/compare/palapp-v1.31.0...palapp-v1.31.1) (2024-12-16)
 
@@ -59,7 +59,7 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/auth-sdk-ts bumped to 1.31.1
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.31.1
 
 ## [1.31.0](https://github.com/haivivi/platform-core/compare/palapp-v1.30.0...palapp-v1.31.0) (2024-12-16)
 
@@ -78,10 +78,10 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/aiot-sdk-ts bumped to 1.31.0
-    * @haivivi/pal-sdk-ts bumped to 1.31.0
-    * @haivivi/auth-sdk-ts bumped to 1.31.0
-    * @haivivi/pms-sdk-ts bumped to 1.31.0
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.31.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.31.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.31.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.31.0
 
 ## [1.20.1](https://github.com/haivivi/platform-core/compare/palapp-v1.20.0...palapp-v1.20.1) (2024-12-16)
 
@@ -95,4 +95,4 @@
 
 * The following workspace dependencies were updated
   * dependencies
-    * @haivivi/pms-sdk-ts bumped to 1.20.1
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.20.1

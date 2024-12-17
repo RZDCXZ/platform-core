@@ -1,4 +1,4 @@
-import { Achievement } from '@haivivi/pal-sdk-ts';
+import { Achievement } from '@haivivi/pal-sdk-ts-fetch';
 import { IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {

@@ -6,7 +6,7 @@ import {
   getDeviceByEid,
   listDevices,
   updateDevice,
-} from '@haivivi/pms-sdk-ts';
+} from '@haivivi/pms-sdk-ts-fetch';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
 
@@ -27,7 +27,7 @@ const mockDevice: CreatePalDeviceDto = {
   status: PalDeviceStatus.WAITING,
 };
 
-jest.mock('@haivivi/pms-sdk-ts', () => ({
+jest.mock('@haivivi/pms-sdk-ts-fetch', () => ({
   createDevice: jest.fn(),
   listDevices: jest.fn(),
   getDevice: jest.fn(),

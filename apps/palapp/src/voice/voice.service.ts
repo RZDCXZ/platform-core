@@ -1,4 +1,8 @@
-import { getVoice, listVoices, ListVoicesData } from '@haivivi/pal-sdk-ts';
+import {
+  getVoice,
+  listVoices,
+  ListVoicesData,
+} from '@haivivi/pal-sdk-ts-fetch';
 import { Injectable } from '@nestjs/common';
 
 import { PalAppListVoiceQuery } from './dto/list-voice.dto';

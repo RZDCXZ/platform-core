@@ -1,4 +1,4 @@
-import { client } from '@haivivi/pms-sdk-ts';
+import { client } from '@haivivi/pms-sdk-ts-fetch';
 import { Module } from '@nestjs/common';
 
 import { fetchErrorHanding } from 'src/common';

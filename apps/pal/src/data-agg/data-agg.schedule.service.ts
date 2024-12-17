@@ -1,4 +1,4 @@
-import { listProjectGears } from '@haivivi/aiot-sdk-ts';
+import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
 import { InjectQueue } from '@nestjs/bull';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';

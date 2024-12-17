@@ -2,8 +2,8 @@ import {
   createGearSignToken,
   getProjectGearByEid,
   updateProjectGear,
-} from '@haivivi/aiot-sdk-ts';
-import { getUser } from '@haivivi/auth-sdk-ts';
+} from '@haivivi/aiot-sdk-ts-fetch';
+import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -51,10 +51,10 @@ const mockVirtualDevice = (): CreateVirtualDeviceDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-virtual-device-test`;
-jest.mock('@haivivi/auth-sdk-ts', () => ({
+jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   getUser: jest.fn(),
 }));
-jest.mock('@haivivi/aiot-sdk-ts', () => ({
+jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
   getProjectGearByEid: jest.fn(),
   updateProjectGear: jest.fn(),
   createGearSignToken: jest.fn(),

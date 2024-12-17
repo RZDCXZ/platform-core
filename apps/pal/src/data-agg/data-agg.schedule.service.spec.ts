@@ -2,7 +2,7 @@ import { faker } from '@faker-js/faker';
 import {
   countProjectGearsByScope,
   listProjectGears,
-} from '@haivivi/aiot-sdk-ts';
+} from '@haivivi/aiot-sdk-ts-fetch';
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -31,7 +31,7 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-agg-schedule-service-test`;
-jest.mock('@haivivi/aiot-sdk-ts', () => ({
+jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
   listProjectGears: jest.fn(),
   countProjectGearsByScope: jest.fn(),
 }));

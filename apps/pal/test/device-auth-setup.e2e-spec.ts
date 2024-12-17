@@ -4,8 +4,8 @@ import {
   deleteProjectGear,
   Gear,
   getProjectGearByEid,
-} from '@haivivi/aiot-sdk-ts';
-import { OnlyToken, restrictToken } from '@haivivi/auth-sdk-ts';
+} from '@haivivi/aiot-sdk-ts-fetch';
+import { OnlyToken, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';

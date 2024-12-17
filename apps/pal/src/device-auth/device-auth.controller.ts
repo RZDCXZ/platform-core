@@ -1,4 +1,4 @@
-import { deleteSession, refreshSession } from '@haivivi/auth-sdk-ts';
+import { deleteSession, refreshSession } from '@haivivi/auth-sdk-ts-fetch';
 import {
   Body,
   Controller,

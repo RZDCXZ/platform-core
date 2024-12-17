@@ -6,7 +6,7 @@ import {
   login,
   Namespace,
   User,
-} from '@haivivi/auth-sdk-ts';
+} from '@haivivi/auth-sdk-ts-fetch';
 
 const createNamespaceDto = {
   name: 'haivivi',

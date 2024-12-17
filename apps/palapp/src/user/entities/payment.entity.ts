@@ -1,4 +1,4 @@
-import { Payment, PlanChannel } from '@haivivi/pal-sdk-ts';
+import { Payment, PlanChannel } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {

@@ -1,4 +1,4 @@
-import { FamilyMemberRelationship } from '@haivivi/pal-sdk-ts';
+import { FamilyMemberRelationship } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsEnum,

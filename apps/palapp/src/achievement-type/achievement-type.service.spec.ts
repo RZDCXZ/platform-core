@@ -1,10 +1,13 @@
-import { getAchievementType, listAchievementType } from '@haivivi/pal-sdk-ts';
+import {
+  getAchievementType,
+  listAchievementType,
+} from '@haivivi/pal-sdk-ts-fetch';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { AchievementTypeService } from './achievement-type.service';
 import { PalAppAchievementType } from './entities/achievement-type.entity';
 
-jest.mock('@haivivi/pal-sdk-ts', () => ({
+jest.mock('@haivivi/pal-sdk-ts-fetch', () => ({
   listAchievementType: jest.fn(),
   getAchievementType: jest.fn(),
 }));

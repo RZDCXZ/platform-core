@@ -1,4 +1,4 @@
-import { deleteUser } from '@haivivi/auth-sdk-ts';
+import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';

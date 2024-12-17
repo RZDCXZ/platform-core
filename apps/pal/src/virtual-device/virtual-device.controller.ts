@@ -1,4 +1,4 @@
-import { getProjectGear, updateProjectGear } from '@haivivi/aiot-sdk-ts';
+import { getProjectGear, updateProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
 import {
   Body,
   Controller,

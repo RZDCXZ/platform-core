@@ -1,4 +1,4 @@
-import { Tag } from '@haivivi/pal-sdk-ts';
+import { Tag } from '@haivivi/pal-sdk-ts-fetch';
 import { IntersectionType } from '@nestjs/swagger';
 import { IsHexColor, IsNotEmpty, IsString } from 'class-validator';
 

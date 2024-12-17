@@ -1,11 +1,11 @@
 {
-  "hash": "ff85bd86584b959f719853f925846d48a29c862dd25e7297eada6775e16776cc",
+  "hash": "dc743ffdfd974b2d0c69c586dcf04f8b9066ec47478486a7bc735a26232237bb",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message.",
+        "summary": "Retrieve a simple hello message.",
         "description": "health check",
         "parameters": [],
         "responses": {

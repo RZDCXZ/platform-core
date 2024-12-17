@@ -1,4 +1,4 @@
-import { PlanType } from '@haivivi/pal-sdk-ts';
+import { PlanType } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsDate,

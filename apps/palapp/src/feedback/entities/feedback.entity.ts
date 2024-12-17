@@ -1,4 +1,4 @@
-import { Feedback, FeedbackType } from '@haivivi/pal-sdk-ts';
+import { Feedback, FeedbackType } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { IsEnum, IsMongoId, IsNotEmpty, IsString } from 'class-validator';
 

@@ -5,7 +5,7 @@ import {
   listUsers,
   ListUsersData,
   updateUser,
-} from '@haivivi/auth-sdk-ts';
+} from '@haivivi/auth-sdk-ts-fetch';
 import { Injectable } from '@nestjs/common';
 import { plainToClass } from 'class-transformer';
 

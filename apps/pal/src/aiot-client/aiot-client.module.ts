@@ -1,4 +1,4 @@
-import { client } from '@haivivi/aiot-sdk-ts';
+import { client } from '@haivivi/aiot-sdk-ts-fetch';
 import { Module } from '@nestjs/common';
 
 import { AuthClientModule } from 'src/auth-client';

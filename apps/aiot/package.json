@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "^8.3.1",
-    "@haivivi/auth-sdk-ts": "workspace:*",
+    "@haivivi/auth-sdk-ts-fetch": "workspace:*",
     "@hey-api/client-fetch": "^0.5.3",
     "@nestjs/bull": "^10.0.1",
     "@nestjs/cache-manager": "^2.1.1",

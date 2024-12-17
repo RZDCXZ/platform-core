@@ -2,7 +2,7 @@ import {
   getPresetPrompt,
   listPresetPrompts,
   ListPresetPromptsData,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts-fetch';
 import { Injectable } from '@nestjs/common';
 
 import { PalAppListPresetPromptQuery } from './dto/list-preset-prompt.dto';

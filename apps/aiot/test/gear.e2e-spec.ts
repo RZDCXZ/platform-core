@@ -9,7 +9,7 @@ import {
   login,
   deleteUser,
   client,
-} from '@haivivi/auth-sdk-ts/src';
+} from '@haivivi/auth-sdk-ts-fetch/src';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';

@@ -1,11 +1,11 @@
 import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi/auth-sdk-ts';
+import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
 import {
   createAchievementProgress,
   createVirtualDevice,
   deleteAchievementProgress,
   deleteVirtualDevice,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts-fetch';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';

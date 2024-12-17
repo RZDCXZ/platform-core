@@ -28,27 +28,27 @@
     },
     "packages/aiot-sdk-ts": {
       "release-type": "node",
-      "package-name": "@haivivi/aiot-sdk-ts",
+      "package-name": "@haivivi/aiot-sdk-ts-fetch",
       "component": "aiot-sdk-ts"
     },
     "packages/auth-sdk-ts": {
       "release-type": "node",
-      "package-name": "@haivivi/auth-sdk-ts",
+      "package-name": "@haivivi/auth-sdk-ts-fetch",
       "component": "auth-sdk-ts"
     },
     "packages/pal-sdk-ts": {
       "release-type": "node",
-      "package-name": "@haivivi/pal-sdk-ts",
+      "package-name": "@haivivi/pal-sdk-ts-fetch",
       "component": "pal-sdk-ts"
     },
     "packages/palapp-sdk-ts": {
       "release-type": "node",
-      "package-name": "@haivivi/palapp-sdk-ts",
+      "package-name": "@haivivi/palapp-sdk-ts-fetch",
       "component": "palapp-sdk-ts"
     },
     "packages/pms-sdk-ts": {
       "release-type": "node",
-      "package-name": "@haivivi/pms-sdk-ts",
+      "package-name": "@haivivi/pms-sdk-ts-fetch",
       "component": "pms-sdk-ts"
     }
   },

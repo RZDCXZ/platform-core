@@ -11,8 +11,12 @@ on:
         description: "App Service tag"
         type: string
         required: true
-      sdk:
-        description: "Sdk name without version"
+      axios_sdk:
+        description: "Axios SDK name without version"
+        type: string
+        required: true
+      fetch_sdk:
+        description: "Fetch SDK name without version"
         type: string
         required: true
       docker_image:
@@ -24,10 +28,12 @@ on:
         type: boolean
         required: true
     outputs:
-      sdk_name:
-        description: "New app sdk name"
-        value: ${{ jobs.gen-sdk-ts.outputs.sdk_name }}
-
+      axios_sdk_name:
+        description: "New app axios sdk name"
+        value: ${{ jobs.gen-axios-sdk-ts.outputs.sdk_name }}
+      fetch_sdk_name:
+        description: "New app fetch sdk name "
+        value: ${{ jobs.gen-fetch-sdk-ts.outputs.sdk_name }}
       docker_image_tag:
         description: "Docker image tag"
         value:  ${{ jobs.build.outputs.docker_image_tag }}
@@ -87,7 +93,7 @@ jobs:
         id: docker-image-tag
         run: echo "docker_image_tag=v${{ steps.app-version.outputs.current-version }}" >> $GITHUB_OUTPUT
 
-  gen-sdk-ts:
+  gen-fetch-sdk-ts:
     runs-on: contabo-hosted
     if: ${{ inputs.should_publish_sdk }}
     outputs:
@@ -126,7 +132,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Package
-        run:  pnpm build --filter=@haivivi/${{ inputs.app_name }}-sdk-ts
+        run:  pnpm build --filter=@haivivi/${{ inputs.app_name }}-sdk-ts-fetch
 
       - name: get-npm-version
         id: package-version
@@ -145,4 +151,39 @@ jobs:
       - name: Set sdk name
         id: sdk-name
         run: |
-          echo "sdk_name=${{ inputs.sdk }}@${{ steps.package-version.outputs.current-version }}" >> $GITHUB_OUTPUT
+          echo "sdk_name=${{ inputs.fetch_sdk }}@${{ steps.package-version.outputs.current-version }}" >> $GITHUB_OUTPUT
+
+  gen-axios-sdk-ts:
+    if: ${{ inputs.should_publish_sdk }}
+    runs-on: contabo-hosted
+    outputs:
+      sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: get-npm-version
+        id: package-version
+        uses: martinbeentjes/npm-get-version-action@v1.3.1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        id: upload-artifact
+        with:
+          name: release-please-openapi
+          path: ./apps/${{ inputs.app_name }}/openapi.json
+
+      - name: Trigger ts sdk generation workflow
+        uses: benc-uk/workflow-dispatch@v1.2.2
+        id: sdk-ts-generation
+        with:
+          workflow: generate-sdk
+          ref: refs/heads/main
+          token: ${{ secrets.DISPATCH_TOKEN }}
+          repo: haivivi/${{ inputs.app_name }}-sdk-ts
+          inputs: '{"artifactName": "release-please-openapi","runId": "${{ github.run_id }}","version": "${{ steps.package-version.outputs.current-version }}"}'
+
+      - name: Set sdk name
+        id: sdk-name
+        run: |
+          echo "sdk_name=${{ inputs.axios_sdk }}@${{ steps.package-version.outputs.current-version }}" >> $GITHUB_OUTPUT

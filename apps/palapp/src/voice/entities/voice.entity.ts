@@ -1,4 +1,4 @@
-import { Voice } from '@haivivi/pal-sdk-ts';
+import { Voice } from '@haivivi/pal-sdk-ts-fetch';
 import { IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';

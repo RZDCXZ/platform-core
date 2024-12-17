@@ -2,7 +2,7 @@ import {
   PlanChannel,
   Subscription,
   SubscriptionStatus,
-} from '@haivivi/pal-sdk-ts';
+} from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
