@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.31.7](https://github.com/haivivi/platform-core/compare/palapp-v1.31.6...palapp-v1.31.7) (2024-12-17)
+
+
+### Bug Fixes
+
+* new sdk ([#69](https://github.com/haivivi/platform-core/issues/69)) ([00e83e4](https://github.com/haivivi/platform-core/commit/00e83e4acc143c7c20a6ec1c09a63716401a238a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.31.6
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.31.7
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.0.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.31.7
+
 ## [1.31.6](https://github.com/haivivi/platform-core/compare/palapp-v1.31.5...palapp-v1.31.6) (2024-12-17)
 
 

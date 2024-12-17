@@ -1,12 +1,17 @@
 {
-  "apps/aiot": "1.31.5",
-  "apps/auth": "1.31.3",
-  "apps/pal": "1.31.6",
-  "apps/palapp": "1.31.6",
-  "apps/pms": "1.31.6",
+  "apps/aiot": "1.31.6",
+  "apps/auth": "1.0.0",
+  "apps/pal": "1.31.7",
+  "apps/palapp": "1.31.7",
+  "apps/pms": "1.31.7",
   "packages/aiot-sdk-ts-fetch": "1.31.5",
   "packages/auth-sdk-ts-fetch": "1.31.3",
   "packages/pal-sdk-ts-fetch": "1.31.2",
   "packages/palapp-sdk-ts-fetch": "1.31.4",
-  "packages/pms-sdk-ts-fetch": "1.31.5"
+  "packages/pms-sdk-ts-fetch": "1.31.5",
+  "packages/aiot-sdk-ts": "1.31.6",
+  "packages/auth-sdk-ts": "1.0.0",
+  "packages/pal-sdk-ts": "1.31.7",
+  "packages/palapp-sdk-ts": "1.31.7",
+  "packages/pms-sdk-ts": "1.31.7"
 }

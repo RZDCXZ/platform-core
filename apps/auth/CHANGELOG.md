@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/haivivi/platform-core/compare/auth-v1.31.3...auth-v1.0.0) (2024-12-17)
+
+
+### Miscellaneous Chores
+
+* **auth:** Synchronize auth-group versions
+
 ## [1.31.3](https://github.com/haivivi/platform-core/compare/auth-v1.31.2...auth-v1.31.3) (2024-12-17)
 
 
