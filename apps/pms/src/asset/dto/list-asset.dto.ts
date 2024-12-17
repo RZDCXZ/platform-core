@@ -37,6 +37,13 @@ export class ListAssetQuery extends IntersectionType(
   @IsString()
   'type_start'?: string;
 
+  /**
+   * 类型 前缀不匹配
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'type_not_start'?: string | string[];
+
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })

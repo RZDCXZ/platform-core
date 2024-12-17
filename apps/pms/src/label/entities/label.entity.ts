@@ -15,6 +15,7 @@ export class LabelDoc {
   @IsString()
   @Prop({ unique: true })
   name: string;
+
   /**
    * 标签描述
    */
@@ -22,6 +23,14 @@ export class LabelDoc {
   @IsString()
   @Prop()
   description?: string;
+
+  /**
+   * 标签key
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop({ unique: true })
+  key: string;
 }
 
 export const LabelSchema = helper(SchemaFactory.createForClass(LabelDoc));

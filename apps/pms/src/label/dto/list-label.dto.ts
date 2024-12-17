@@ -37,6 +37,13 @@ export class ListLabelQuery extends IntersectionType(
   @IsString()
   'description_like'?: string;
 
+  /**
+   * 标签key
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'key'?: string[];
+
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })

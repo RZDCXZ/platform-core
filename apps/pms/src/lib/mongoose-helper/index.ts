@@ -78,11 +78,19 @@ export function buildMongooseQuery(query) {
       isRegex = true;
     }
 
-    // `_start`
-    match = /(.+)_(start)/.exec(key);
+    // `_not_start`
+    match = /(.+)_not_start/.exec(key);
     if (match) {
       path = [match[1]];
-      val = new RegExp(`^${val}`);
+      const values = Array.isArray(val) ? val : [val];
+      val = { $not: new RegExp(`${values.map((v) => `^${v}`).join('|')}`) };
+    } else {
+      // `_start`
+      match = /(.+)_(start)/.exec(key);
+      if (match) {
+        path = [match[1]];
+        val = new RegExp(`^${val}`);
+      }
     }
 
     // `_gt`, `_lt`, `_gte` `_lte` `_ne` `_size`

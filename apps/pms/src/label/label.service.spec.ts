@@ -10,6 +10,7 @@ import { LabelService } from './label.service';
 
 const mockLabel = (name?: string): CreateLabelDto => ({
   name: name || 'Test Label name',
+  key: (name || 'test-label').toLowerCase().replace(/\s+/g, '-'),
   description: 'Test Label description',
 });
 
@@ -76,6 +77,7 @@ describe('LabelService', () => {
       const label = await labelService.create(toBeCreated);
       const updateDoc = {
         name: 'Test Label Update name',
+        key: 'test-label-update',
         description: 'Test Label Update description',
       };
       const updated = await labelService.update(label.id, updateDoc);
@@ -92,6 +94,18 @@ describe('LabelService', () => {
       const label = await labelService.list({});
       expect(label).toBeDefined();
       expect(label).toHaveLength(3);
+    });
+
+    it('should filter labels by key', async () => {
+      await labelService.create(mockLabel('Label One'));
+      await labelService.create(mockLabel('Label Two'));
+      await labelService.create(mockLabel('Other Three'));
+
+      const labelsByKey = await labelService.list({
+        key: ['label-one', 'label-two'],
+      });
+      expect(labelsByKey).toHaveLength(2);
+      expect(labelsByKey.map((l) => l.key)).toEqual(['label-one', 'label-two']);
     });
   });
 

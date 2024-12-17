@@ -76,6 +76,7 @@ describe('AssetService', () => {
 
       const label = await labelService.create({
         name: 'Test Label',
+        key: 'test-label',
         description: 'Test Label description',
       });
       toBeCreated.labelIds = [label.id];
@@ -115,6 +116,58 @@ describe('AssetService', () => {
       const asset = await assetService.list({});
       expect(asset).toBeDefined();
       expect(asset).toHaveLength(3);
+    });
+
+    it('should filter assets by name_like', async () => {
+      await assetService.create({
+        ...mockAsset(),
+        name: 'Video Asset 1',
+      });
+      await assetService.create({
+        ...mockAsset(),
+        name: 'Video Asset 2',
+      });
+      await assetService.create({
+        ...mockAsset(),
+        name: 'Image Asset 3',
+      });
+
+      const assets = await assetService.list({ name_like: 'Video' });
+      expect(assets).toHaveLength(2);
+      assets.forEach((asset) => {
+        expect(asset.name).toMatch(/Video/);
+      });
+    });
+
+    it('should filter assets by type_not_start', async () => {
+      await assetService.create({
+        ...mockAsset(),
+        type: 'video/mp4',
+      });
+      await assetService.create({
+        ...mockAsset(),
+        type: 'video/avi',
+      });
+      await assetService.create({
+        ...mockAsset(),
+        type: 'image/jpeg',
+      });
+      await assetService.create({
+        ...mockAsset(),
+        type: 'image/png',
+      });
+
+      const assets = await assetService.list({ type_not_start: ['video'] });
+      expect(assets).toHaveLength(2);
+      assets.forEach((asset) => {
+        expect(asset.type).not.toMatch(/^video/);
+      });
+
+      // Test with multiple type_not_start values
+      const assetsMultiFilter = await assetService.list({
+        type_not_start: ['video', 'image'],
+      });
+      expect(assetsMultiFilter).toHaveLength(0);
     });
   });
 

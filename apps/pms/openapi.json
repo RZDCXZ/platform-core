@@ -1,5 +1,5 @@
 {
-  "hash": "06528772692ca873da9d49e243e25439f52952f59ec37790861e86a24772414c",
+  "hash": "96108fcd9025faff2b7b0f2c8fa12a4c891654427b9cd1b84a98b7f0971daefe",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -6054,6 +6054,18 @@
             }
           },
           {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "标签key",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "name",
             "required": false,
             "in": "query",
@@ -9911,10 +9923,15 @@
           "description": {
             "type": "string",
             "description": "标签描述"
+          },
+          "key": {
+            "type": "string",
+            "description": "标签key"
           }
         },
         "required": [
-          "name"
+          "name",
+          "key"
         ]
       },
       "Label": {
@@ -9927,6 +9944,10 @@
           "description": {
             "type": "string",
             "description": "标签描述"
+          },
+          "key": {
+            "type": "string",
+            "description": "标签key"
           },
           "id": {
             "type": "string",
@@ -9953,6 +9974,7 @@
         },
         "required": [
           "name",
+          "key",
           "id"
         ]
       },
@@ -9966,6 +9988,10 @@
           "description": {
             "type": "string",
             "description": "标签描述"
+          },
+          "key": {
+            "type": "string",
+            "description": "标签key"
           }
         }
       },

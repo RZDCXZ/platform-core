@@ -331,6 +331,10 @@ export type CreateLabelDto = {
      * 标签描述
      */
     description?: string;
+    /**
+     * 标签key
+     */
+    key: string;
 };
 
 export type CreateLeadsDto = {
@@ -1087,6 +1091,10 @@ export type Label = {
      * 标签描述
      */
     description?: string;
+    /**
+     * 标签key
+     */
+    key: string;
     /**
      * Entity id
      */
@@ -1900,6 +1908,10 @@ export type UpdateLabelDto = {
      * 标签描述
      */
     description?: string;
+    /**
+     * 标签key
+     */
+    key?: string;
 };
 
 export type UpdateLastSeenDto = {
@@ -3922,6 +3934,10 @@ export type ListLabelData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 标签key
+         */
+        key?: Array<(string)>;
         /**
          * 标签名
          */

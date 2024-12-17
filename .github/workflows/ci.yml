@@ -97,7 +97,7 @@ jobs:
 
   deploy:
     needs: [aiot, auth, pal, palapp, pms]
-    if: ${{  github.event_name == 'pull_request' && needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
+    if: ${{ always() && github.event_name == 'pull_request' && (needs.aiot.result == 'success' || needs.aiot.result == 'skipped') && (needs.auth.result == 'success' || needs.auth.result == 'skipped') && (needs.pal.result == 'success' || needs.pal.result == 'skipped') && (needs.palapp.result == 'success' || needs.palapp.result == 'skipped') && (needs.pms.result == 'success' || needs.pms.result == 'skipped') }}
     runs-on: contabo-hosted
     steps:
       - name: Extract env from pr body
@@ -215,7 +215,7 @@ jobs:
 
   notify-for-sdk:
     needs: [aiot, auth, pal, palapp, pms]
-    if: ${{ github.event_name == 'pull_request' && needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
+    if: ${{ always() && github.event_name == 'pull_request' && (needs.aiot.result == 'success' || needs.aiot.result == 'skipped') && (needs.auth.result == 'success' || needs.auth.result == 'skipped') && (needs.pal.result == 'success' || needs.pal.result == 'skipped') && (needs.palapp.result == 'success' || needs.palapp.result == 'skipped') && (needs.pms.result == 'success' || needs.pms.result == 'skipped') }}
     runs-on: contabo-hosted
     steps:
       - name: Assemble Message
