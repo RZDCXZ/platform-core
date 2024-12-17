@@ -85,7 +85,7 @@ jobs:
 
       - name: Set docker image tag
         id: docker-image-tag
-        run: echo "docker_image_tag=${{ steps.meta.outputs.tags }}" >> $GITHUB_OUTPUT
+        run: echo "docker_image_tag=v${{ steps.app-version.outputs.current-version }}" >> $GITHUB_OUTPUT
 
   gen-sdk-ts:
     runs-on: contabo-hosted

@@ -115,9 +115,13 @@ jobs:
             fi
             if [[ "${{ needs.aiot.outputs.sdk_name }}" != "" && "${{ needs.aiot.outputs.sdk_name }}" != "null" ]]; then
               AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT SDK is available: ${{ needs.aiot.outputs.sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/aiot-sdk-ts') }}" == "true" ]]; then
+              AIOT_MESSAGE="$AIOT_MESSAGE<br>❌ AIoT SDK publish failed"
             else
               AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 No new AIoT SDK available"
             fi
+          else
+            AIOT_MESSAGE="⚠️ AIoT release skipped"
           fi
 
           # 组装 AUTH 消息
@@ -129,9 +133,13 @@ jobs:
             fi
             if [[ "${{ needs.auth.outputs.sdk_name }}" != "" && "${{ needs.auth.outputs.sdk_name }}" != "null" ]]; then
               AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth SDK is available: ${{ needs.auth.outputs.sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/auth-sdk-ts') }}" == "true" ]]; then
+              AUTH_MESSAGE="$AUTH_MESSAGE<br>❌ Auth SDK publish failed"
             else
               AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 No new Auth SDK available"
             fi
+          else
+            AUTH_MESSAGE="⚠️ Auth release skipped"
           fi
   
           # 组装 PAL 消息
@@ -143,9 +151,13 @@ jobs:
             fi
             if [[ "${{ needs.pal.outputs.sdk_name }}" != "" && "${{ needs.pal.outputs.sdk_name }}" != "null" ]]; then
               PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal SDK is available: ${{ needs.pal.outputs.sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/pal-sdk-ts') }}" == "true" ]]; then
+              PAL_MESSAGE="$PAL_MESSAGE<br>❌ Pal SDK publish failed"
             else
               PAL_MESSAGE="$PAL_MESSAGE<br>📦 No new Pal SDK available"
             fi
+          else
+            PAL_MESSAGE="⚠️ Pal release skipped"
           fi
 
           # 组装 PALAPP 消息
@@ -157,9 +169,13 @@ jobs:
             fi
             if [[ "${{ needs.palapp.outputs.sdk_name }}" != "" && "${{ needs.palapp.outputs.sdk_name }}" != "null" ]]; then
               PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 New Palapp SDK is available: ${{ needs.palapp.outputs.sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/palapp-sdk-ts') }}" == "true" ]]; then
+              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>❌ Palapp SDK publish failed"
             else
               PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 No new Palapp SDK available"
             fi
+          else
+            PALAPP_MESSAGE="⚠️ Palapp release skipped"
           fi
 
           # 组装 PMS 消息
@@ -171,9 +187,13 @@ jobs:
             fi
             if [[ "${{ needs.pms.outputs.sdk_name }}" != "" && "${{ needs.pms.outputs.sdk_name }}" != "null" ]]; then
               PMS_MESSAGE="$PMS_MESSAGE<br>📦 New Pms SDK is available: ${{ needs.pms.outputs.sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/pms-sdk-ts') }}" == "true" ]]; then
+              PMS_MESSAGE="$PMS_MESSAGE<br>❌ Pms SDK publish failed"
             else
               PMS_MESSAGE="$PMS_MESSAGE<br>📦 No new Pms SDK available"
             fi
+          else
+            PMS_MESSAGE="⚠️ Pms release skipped"
           fi
 
           # 输出统一消息
@@ -182,22 +202,6 @@ jobs:
           echo "pal_message=$PAL_MESSAGE" >> $GITHUB_OUTPUT
           echo "palapp_message=$PALAPP_MESSAGE" >> $GITHUB_OUTPUT
           echo "pms_message=$PMS_MESSAGE" >> $GITHUB_OUTPUT
-
-      - name: Comment PR
-        if: ${{ github.event_name == 'pull_request' }}
-        uses: thollander/actions-comment-pull-request@v2
-        with:
-          message: |
-            ${{ steps.assemble_message.outputs.aiot_message }}
-
-            ${{ steps.assemble_message.outputs.auth_message }}
-
-            ${{ steps.assemble_message.outputs.pal_message }}
-
-            ${{ steps.assemble_message.outputs.palapp_message }}
-
-            ${{ steps.assemble_message.outputs.pms_message }}
-          reactions: eyes, rocket
 
       - name: Feishu Robot Message
         run: |
