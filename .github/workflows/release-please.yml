@@ -41,7 +41,7 @@ jobs:
       sdk: "@haivivi/aiot-sdk-ts"
       docker_image: haivivi-aiot
       app_name: aiot
-      should_publish_sdk: contains(needs.release-please.outputs.paths_released, 'packages/aiot-sdk-ts')
+      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/aiot-sdk-ts') }}
     secrets: inherit
 
   auth:
@@ -53,7 +53,7 @@ jobs:
       sdk: "@haivivi/auth-sdk-ts"
       docker_image: haivivi-auth
       app_name: auth
-      should_publish_sdk: contains(needs.release-please.outputs.paths_released, 'packages/auth-sdk-ts')
+      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/auth-sdk-ts') }}
     secrets: inherit
 
   pal:
@@ -65,7 +65,7 @@ jobs:
       sdk: "@haivivi/pal-sdk-ts"
       docker_image: haivivi-pal
       app_name: pal
-      should_publish_sdk: contains(needs.release-please.outputs.paths_released, 'packages/pal-sdk-ts')
+      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/pal-sdk-ts') }}
     secrets: inherit
 
   palapp:
@@ -77,7 +77,7 @@ jobs:
       sdk: "@haivivi/palapp-sdk-ts"
       docker_image: haivivi-palapp
       app_name: palapp
-      should_publish_sdk: contains(needs.release-please.outputs.paths_released, 'packages/palapp-sdk-ts')
+      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/palapp-sdk-ts') }}
     secrets: inherit
 
   pms:
@@ -89,7 +89,7 @@ jobs:
       sdk: "@haivivi/pms-sdk-ts"
       docker_image: haivivi-pms
       app_name: pms
-      should_publish_sdk: contains(needs.release-please.outputs.paths_released, 'packages/pms-sdk-ts')
+      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/pms-sdk-ts') }}
     secrets: inherit
 
   notify:
