@@ -175,15 +175,16 @@ jobs:
           name: ${{ inputs.app_name }}-release-please-openapi
           path: ./apps/${{ inputs.app_name }}/openapi.json
 
-      - name: Trigger ts sdk generation workflow
-        uses: benc-uk/workflow-dispatch@v1.2.2
+      - name: Trigger ts sdk generation workflow and wait
+        uses: convictional/trigger-workflow-and-wait@v1.6.1
         id: sdk-ts-generation
         with:
-          workflow: generate-sdk
+          owner: haivivi
+          repo: ${{ inputs.app_name }}-sdk-ts
+          github_token: ${{ secrets.DISPATCH_TOKEN }}
+          workflow_file_name: generate-sdk.yml
           ref: refs/heads/main
-          token: ${{ secrets.DISPATCH_TOKEN }}
-          repo: haivivi/${{ inputs.app_name }}-sdk-ts
-          inputs: '{"artifactName": "${{ inputs.app_name }}-release-please-openapi","runId": "${{ github.run_id }}","version": "${{ steps.package-version.outputs.current-version }}"}'
+          client_payload: '{"artifactName": "${{ inputs.app_name }}-release-please-openapi","runId": "${{ github.run_id }}","version": "${{ steps.package-version.outputs.current-version }}"}'
 
       - name: Set sdk name
         id: sdk-name
