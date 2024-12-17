@@ -29,27 +29,27 @@
     "packages/aiot-sdk-ts": {
       "release-type": "node",
       "package-name": "@haivivi/aiot-sdk-ts-fetch",
-      "component": "aiot-sdk-ts"
+      "component": "aiot-sdk-ts-fetch"
     },
     "packages/auth-sdk-ts": {
       "release-type": "node",
       "package-name": "@haivivi/auth-sdk-ts-fetch",
-      "component": "auth-sdk-ts"
+      "component": "auth-sdk-ts-fetch"
     },
     "packages/pal-sdk-ts": {
       "release-type": "node",
       "package-name": "@haivivi/pal-sdk-ts-fetch",
-      "component": "pal-sdk-ts"
+      "component": "pal-sdk-ts-fetch"
     },
     "packages/palapp-sdk-ts": {
       "release-type": "node",
       "package-name": "@haivivi/palapp-sdk-ts-fetch",
-      "component": "palapp-sdk-ts"
+      "component": "palapp-sdk-ts-fetch"
     },
     "packages/pms-sdk-ts": {
       "release-type": "node",
       "package-name": "@haivivi/pms-sdk-ts-fetch",
-      "component": "pms-sdk-ts"
+      "component": "pms-sdk-ts-fetch"
     }
   },
   "plugins": [
@@ -59,7 +59,7 @@
       "groupName": "aiot-group",
       "components": [
         "aiot",
-        "aiot-sdk-ts"
+        "aiot-sdk-ts-fetch"
       ]
     },
     {
@@ -67,7 +67,7 @@
       "groupName": "auth-group",
       "components": [
         "auth",
-        "auth-sdk-ts"
+        "auth-sdk-ts-fetch"
       ]
     },
     {
@@ -75,7 +75,7 @@
       "groupName": "pal-group",
       "components": [
         "pal",
-        "pal-sdk-ts"
+        "pal-sdk-ts-fetch"
       ]
     },
     {
@@ -83,7 +83,7 @@
       "groupName": "palapp-group",
       "components": [
         "palapp",
-        "palapp-sdk-ts"
+        "palapp-sdk-ts-fetch"
       ]
     },
     {
@@ -91,7 +91,7 @@
       "groupName": "pms-group",
       "components": [
         "pms",
-        "pms-sdk-ts"
+        "pms-sdk-ts-fetch"
       ]
     }
   ],

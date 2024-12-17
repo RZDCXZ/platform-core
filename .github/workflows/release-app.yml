@@ -165,12 +165,14 @@ jobs:
       - name: get-npm-version
         id: package-version
         uses: martinbeentjes/npm-get-version-action@v1.3.1
+        with:
+          path: packages/${{ inputs.app_name }}-sdk-ts
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         id: upload-artifact
         with:
-          name: release-please-openapi
+          name: ${{ inputs.app_name }}-release-please-openapi
           path: ./apps/${{ inputs.app_name }}/openapi.json
 
       - name: Trigger ts sdk generation workflow
@@ -181,7 +183,7 @@ jobs:
           ref: refs/heads/main
           token: ${{ secrets.DISPATCH_TOKEN }}
           repo: haivivi/${{ inputs.app_name }}-sdk-ts
-          inputs: '{"artifactName": "release-please-openapi","runId": "${{ github.run_id }}","version": "${{ steps.package-version.outputs.current-version }}"}'
+          inputs: '{"artifactName": "${{ inputs.app_name }}-release-please-openapi","runId": "${{ github.run_id }}","version": "${{ steps.package-version.outputs.current-version }}"}'
 
       - name: Set sdk name
         id: sdk-name

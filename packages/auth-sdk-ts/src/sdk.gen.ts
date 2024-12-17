@@ -6,7 +6,7 @@ import { type HelloError, type HelloResponse, type CreateUserData, type CreateUs
 export const client = createClient(createConfig());
 
 /**
- * Retrieve a simple hello message.
+ * Retrieve a simple hello message for health check.
  * health check
  */
 export const hello = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<unknown, ThrowOnError>) => {

@@ -217,7 +217,7 @@ jobs:
 
   notify-for-sdk:
     needs: [aiot, auth, pal, palapp, pms]
-    if: ${{ needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
+    if: ${{ github.event_name == 'pull_request' && needs.aiot.result != 'failure' && needs.auth.result != 'failure' && needs.pal.result != 'failure' && needs.palapp.result != 'failure' && needs.pms.result != 'failure' }}
     runs-on: contabo-hosted
     steps:
       - name: Assemble Message
@@ -232,9 +232,9 @@ jobs:
           # 组装 AIoT 消息
           if [[ "${{ needs.aiot.result }}" != "skipped" ]]; then
             if [[ "${{ needs.aiot.outputs.axios_sdk_name }}" != "" && "${{ needs.aiot.outputs.axios_sdk_name }}" != "null" ]]; then
-              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT axios SDK is available: ${{ needs.aiot.outputs.axios_sdk_name }}"
+              AIOT_MESSAGE="$AIOT_MESSAGE📦 New AIoT axios SDK is available: ${{ needs.aiot.outputs.axios_sdk_name }}"
             else
-              AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 No new AIoT axios SDK available"
+              AIOT_MESSAGE="$AIOT_MESSAGE📦 No new AIoT axios SDK available"
             fi
             if [[ "${{ needs.aiot.outputs.fetch_sdk_name }}" != "" && "${{ needs.aiot.outputs.fetch_sdk_name }}" != "null" ]]; then
               AIOT_MESSAGE="$AIOT_MESSAGE<br>📦 New AIoT fetch SDK is available: ${{ needs.aiot.outputs.fetch_sdk_name }}"
@@ -246,9 +246,9 @@ jobs:
           # 组装 AUTH 消息
           if [[ "${{ needs.auth.result }}" != "skipped" ]]; then
             if [[ "${{ needs.auth.outputs.axios_sdk_name }}" != "" && "${{ needs.auth.outputs.axios_sdk_name }}" != "null" ]]; then
-              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth axios SDK is available: ${{ needs.auth.outputs.axios_sdk_name }}"
+              AUTH_MESSAGE="$AUTH_MESSAGE📦 New Auth axios SDK is available: ${{ needs.auth.outputs.axios_sdk_name }}"
             else
-              AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 No new Auth axios SDK available"
+              AUTH_MESSAGE="$AUTH_MESSAGE📦 No new Auth axios SDK available"
             fi
             if [[ "${{ needs.auth.outputs.fetch_sdk_name }}" != "" && "${{ needs.auth.outputs.fetch_sdk_name }}" != "null" ]]; then
               AUTH_MESSAGE="$AUTH_MESSAGE<br>📦 New Auth fetch SDK is available: ${{ needs.auth.outputs.fetch_sdk_name }}"
@@ -260,9 +260,9 @@ jobs:
           # 组装 PAL 消息
           if [[ "${{ needs.pal.result }}" != "skipped" ]]; then
             if [[ "${{ needs.pal.outputs.axios_sdk_name }}" != "" && "${{ needs.pal.outputs.axios_sdk_name }}" != "null" ]]; then
-              PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal axios SDK is available: ${{ needs.pal.outputs.axios_sdk_name }}"
+              PAL_MESSAGE="$PAL_MESSAGE📦 New Pal axios SDK is available: ${{ needs.pal.outputs.axios_sdk_name }}"
             else
-              PAL_MESSAGE="$PAL_MESSAGE<br>📦 No new Pal axios SDK available"
+              PAL_MESSAGE="$PAL_MESSAGE📦 No new Pal axios SDK available"
             fi
             if [[ "${{ needs.pal.outputs.fetch_sdk_name }}" != "" && "${{ needs.pal.outputs.fetch_sdk_name }}" != "null" ]]; then
               PAL_MESSAGE="$PAL_MESSAGE<br>📦 New Pal fetch SDK is available: ${{ needs.pal.outputs.fetch_sdk_name }}"
@@ -274,9 +274,9 @@ jobs:
           # 组装 PALAPP 消息
           if [[ "${{ needs.palapp.result }}" != "skipped" ]]; then
             if [[ "${{ needs.palapp.outputs.axios_sdk_name }}" != "" && "${{ needs.palapp.outputs.axios_sdk_name }}" != "null" ]]; then
-              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 New Palapp axios SDK is available: ${{ needs.palapp.outputs.axios_sdk_name }}"
+              PALAPP_MESSAGE="$PALAPP_MESSAGE📦 New Palapp axios SDK is available: ${{ needs.palapp.outputs.axios_sdk_name }}"
             else
-              PALAPP_MESSAGE="$PALAPP_MESSAGE<br>📦 No new Palapp axios SDK available"
+              PALAPP_MESSAGE="$PALAPP_MESSAGE📦 No new Palapp axios SDK available"
             fi
 
             if [[ "${{ needs.palapp.outputs.fetch_sdk_name }}" != "" && "${{ needs.palapp.outputs.fetch_sdk_name }}" != "null" ]]; then
@@ -289,9 +289,9 @@ jobs:
           # 组装 PMS 消息
           if [[ "${{ needs.pms.result }}" != "skipped" ]]; then
             if [[ "${{ needs.pms.outputs.axios_sdk_name }}" != "" && "${{ needs.pms.outputs.axios_sdk_name }}" != "null" ]]; then
-              PMS_MESSAGE="$PMS_MESSAGE<br>📦 New Pms axios SDK is available: ${{ needs.pms.outputs.axios_sdk_name }}"
+              PMS_MESSAGE="$PMS_MESSAGE📦 New Pms axios SDK is available: ${{ needs.pms.outputs.axios_sdk_name }}"
             else
-              PMS_MESSAGE="$PMS_MESSAGE<br>📦 No new axios Pms SDK available"
+              PMS_MESSAGE="$PMS_MESSAGE📦 No new axios Pms SDK available"
             fi
 
             if [[ "${{ needs.pms.outputs.fetch_sdk_name }}" != "" && "${{ needs.pms.outputs.fetch_sdk_name }}" != "null" ]]; then
@@ -309,7 +309,6 @@ jobs:
           echo "pms_message=$PMS_MESSAGE" >> $GITHUB_OUTPUT
 
       - name: Comment PR
-        if: ${{ github.event_name == 'pull_request' }}
         uses: thollander/actions-comment-pull-request@v2
         with:
           message: |
