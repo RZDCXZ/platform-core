@@ -34,7 +34,7 @@ jobs:
 
   aiot:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: aiot_tag
@@ -45,7 +45,7 @@ jobs:
 
   auth:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: auth_tag
@@ -56,7 +56,7 @@ jobs:
 
   pal:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pal_tag
@@ -67,7 +67,7 @@ jobs:
 
   palapp:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: palapp_tag
@@ -78,7 +78,7 @@ jobs:
 
   pms:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pms_tag
@@ -89,7 +89,7 @@ jobs:
 
   notify:
     needs: [release-please, aiot, auth, pal, palapp, pms]
-    if: ${{ needs.release-please.outputs.releases_created}}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     runs-on: contabo-hosted
     steps:
       - name: Assemble Message
