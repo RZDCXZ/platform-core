@@ -94,7 +94,7 @@ jobs:
 
   notify:
     needs: [release-please, aiot, auth, pal, palapp, pms]
-    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    if: ${{ always() && needs.release-please.outputs.releases_created == 'true' }}
     runs-on: contabo-hosted
     steps:
       - name: Assemble Message
