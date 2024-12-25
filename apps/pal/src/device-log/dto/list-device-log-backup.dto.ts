@@ -1,0 +1,81 @@
+import {
+  ApiProperty,
+  IntersectionType,
+  OmitType,
+  PartialType,
+  PickType,
+} from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  IsDate,
+  IsEnum,
+  IsMongoId,
+  IsOptional,
+  IsString,
+} from 'class-validator';
+
+import { QueryDto } from 'src/common';
+import { getSortParams } from 'src/lib/sort';
+
+import { DeviceLogBackupDoc } from '../entities/device-log-backup.entity';
+import { DeviceLogType } from '../entities/device-log.entity';
+
+const sortParams = getSortParams(DeviceLogBackupDoc);
+
+export class ListDeviceLogBackupQuery extends IntersectionType(
+  PartialType(
+    PickType(DeviceLogBackupDoc, [
+      'userId',
+      'source',
+      'userIds',
+      'virtualDeviceIds',
+      'gearIds',
+      'characterIds',
+      'reportIds',
+      'achievementIds',
+      'achievementTypeIds',
+      'achievementProgressIds',
+      'deviceSeries',
+    ] as const),
+  ),
+  OmitType(QueryDto, ['_sort']),
+  PickType(DeviceLogBackupDoc, ['userScope'] as const),
+) {
+  /**
+   * 按id筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  'id'?: string[];
+
+  /**
+   * 发生时间大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_gt'?: Date;
+
+  /**
+   * 发生时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_lt'?: Date;
+
+  /**
+   * 排序参数
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  '_sort'?: (typeof sortParams)[number];
+
+  /**
+   * 类别
+   */
+  @IsOptional()
+  @IsEnum(DeviceLogType, { each: true })
+  'type'?: string[];
+}

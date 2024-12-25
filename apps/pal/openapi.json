@@ -1,5 +1,5 @@
 {
-  "hash": "176bb28dad6a9bf403b811d3dcfe98022ac45ae695a391dec5ad79deb7fcdb3d",
+  "hash": "12757993ddde1cec4c53294d02be8fd128eb670e2684ec7d57cdd78780f55447",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1321,6 +1321,367 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-logs/backups/@generate": {
+      "post": {
+        "operationId": "generateDeviceLogBackups",
+        "summary": "",
+        "description": "generate device log backups",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateDeviceLogBackupsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-logs/backups": {
+      "get": {
+        "operationId": "listDeviceLogBackups",
+        "summary": "",
+        "description": "List device log backups",
+        "parameters": [
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "description": "来源",
+            "schema": {
+              "$ref": "#/components/schemas/DeviceLogSource"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类别",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceIds",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID 数组数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearIds",
+            "required": false,
+            "in": "query",
+            "description": "aiot 的设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "reportIds",
+            "required": false,
+            "in": "query",
+            "description": "报告 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementIds",
+            "required": false,
+            "in": "query",
+            "description": "成就 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "成就类别 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementProgressIds",
+            "required": false,
+            "in": "query",
+            "description": "成就进度 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSeries",
+            "required": false,
+            "in": "query",
+            "description": "series数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of device log backup.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceLogBackup"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-logs/backups/{deviceLogBackupId}": {
+      "get": {
+        "operationId": "getDeviceLogBackup",
+        "summary": "",
+        "description": "Find device log backup by id",
+        "parameters": [
+          {
+            "name": "deviceLogBackupId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The device log backup with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceLogBackup"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteDeviceLogBackup",
+        "summary": "",
+        "description": "Delete device log backup",
+        "parameters": [
+          {
+            "name": "deviceLogBackupId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-logs/backups/@clear": {
+      "delete": {
+        "operationId": "clearDeviceLogBackups",
+        "summary": "",
+        "description": "clear device log backup",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content."
           }
         },
         "tags": [
@@ -11443,6 +11804,175 @@
           "source",
           "type",
           "userId",
+          "id"
+        ]
+      },
+      "GenerateDeviceLogBackupsDto": {
+        "type": "object",
+        "properties": {
+          "deadline": {
+            "format": "date-time",
+            "type": "string"
+          }
+        }
+      },
+      "DeviceLogBackupStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "OPEN",
+          "CLOSE"
+        ]
+      },
+      "DateTimeRange": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "format": "date-time",
+            "type": "string",
+            "description": "起始时间"
+          },
+          "end": {
+            "format": "date-time",
+            "type": "string",
+            "description": "终止时间"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ]
+      },
+      "DeviceLogBackup": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/DeviceLogSource"
+          },
+          "type": {
+            "$ref": "#/components/schemas/DeviceLogType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeviceLogBackupStatus"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "userIds": {
+            "description": "用户ID数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "virtualDeviceIds": {
+            "description": "虚拟设备 ID 数组数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gearIds": {
+            "description": "aiot 的设备 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "characterIds": {
+            "description": "角色 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reportIds": {
+            "description": "报告 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "achievementIds": {
+            "description": "成就 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "achievementTypeIds": {
+            "description": "成就类别 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "achievementProgressIds": {
+            "description": "成就进度 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceSeries": {
+            "description": "series数组",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "key": {
+            "type": "string",
+            "description": "存储文件的key"
+          },
+          "timeRange": {
+            "description": "日志时间范围",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DateTimeRange"
+              }
+            ]
+          },
+          "size": {
+            "type": "number",
+            "description": "日志条数"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "source",
+          "type",
+          "status",
+          "userId",
+          "key",
+          "timeRange",
+          "size",
           "id"
         ]
       },

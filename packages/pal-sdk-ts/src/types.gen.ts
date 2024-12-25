@@ -1367,6 +1367,17 @@ export type DailyTimelineResult = {
     onlineRate: number;
 };
 
+export type DateTimeRange = {
+    /**
+     * 起始时间
+     */
+    start: Date;
+    /**
+     * 终止时间
+     */
+    end: Date;
+};
+
 export type DeviceAuth = {
     /**
      * 为 Token 的 sub 字段
@@ -1535,6 +1546,93 @@ export type DeviceLog = {
      */
     updateBy?: string;
 };
+
+export type DeviceLogBackup = {
+    source: DeviceLogSource;
+    type: DeviceLogType;
+    status: DeviceLogBackupStatus;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
+    /**
+     * 用户ID数组
+     */
+    userIds?: Array<(string)>;
+    /**
+     * 虚拟设备 ID 数组数组
+     */
+    virtualDeviceIds?: Array<(string)>;
+    /**
+     * aiot 的设备 ID 数组
+     */
+    gearIds?: Array<(string)>;
+    /**
+     * 角色 ID 数组
+     */
+    characterIds?: Array<(string)>;
+    /**
+     * 报告 ID 数组
+     */
+    reportIds?: Array<(string)>;
+    /**
+     * 成就 ID 数组
+     */
+    achievementIds?: Array<(string)>;
+    /**
+     * 成就类别 ID 数组
+     */
+    achievementTypeIds?: Array<(string)>;
+    /**
+     * 成就进度 ID 数组
+     */
+    achievementProgressIds?: Array<(string)>;
+    /**
+     * series数组
+     */
+    deviceSeries?: Array<(number)>;
+    /**
+     * 存储文件的key
+     */
+    key: string;
+    /**
+     * 日志时间范围
+     */
+    timeRange: (DateTimeRange);
+    /**
+     * 日志条数
+     */
+    size: number;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 状态
+ */
+export type DeviceLogBackupStatus = 'OPEN' | 'CLOSE';
 
 /**
  * 来源
@@ -1771,6 +1869,10 @@ export type FreePlanDoc = {
  * 角色性别
  */
 export type Gender = 'MALE' | 'FEMALE' | 'UNKNOWN';
+
+export type GenerateDeviceLogBackupsDto = {
+    deadline?: Date;
+};
 
 export type GetCustomerComplaintDevice = {
     /**
@@ -4536,6 +4638,123 @@ export type ListDeviceLogsData = {
 export type ListDeviceLogsResponse = (Array<DeviceLog>);
 
 export type ListDeviceLogsError = unknown;
+
+export type GenerateDeviceLogBackupsData = {
+    body: GenerateDeviceLogBackupsDto;
+};
+
+export type GenerateDeviceLogBackupsResponse = (void);
+
+export type GenerateDeviceLogBackupsError = unknown;
+
+export type ListDeviceLogBackupsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 成就 ID 数组
+         */
+        achievementIds?: Array<(string)>;
+        /**
+         * 成就进度 ID 数组
+         */
+        achievementProgressIds?: Array<(string)>;
+        /**
+         * 成就类别 ID 数组
+         */
+        achievementTypeIds?: Array<(string)>;
+        /**
+         * 角色 ID 数组
+         */
+        characterIds?: Array<(string)>;
+        /**
+         * 发生时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 发生时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * series数组
+         */
+        deviceSeries?: Array<(number)>;
+        /**
+         * aiot 的设备 ID 数组
+         */
+        gearIds?: Array<(string)>;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 报告 ID 数组
+         */
+        reportIds?: Array<(string)>;
+        /**
+         * 来源
+         */
+        source?: DeviceLogSource;
+        /**
+         * 类别
+         */
+        type?: Array<(string)>;
+        /**
+         * 用户ID
+         */
+        userId?: string;
+        /**
+         * 用户ID数组
+         */
+        userIds?: Array<(string)>;
+        /**
+         * 用户 scope
+         */
+        userScope?: string;
+        /**
+         * 虚拟设备 ID 数组数组
+         */
+        virtualDeviceIds?: Array<(string)>;
+    };
+};
+
+export type ListDeviceLogBackupsResponse = (Array<DeviceLogBackup>);
+
+export type ListDeviceLogBackupsError = unknown;
+
+export type GetDeviceLogBackupData = {
+    path: {
+        deviceLogBackupId: string;
+    };
+};
+
+export type GetDeviceLogBackupResponse = (DeviceLogBackup);
+
+export type GetDeviceLogBackupError = unknown;
+
+export type DeleteDeviceLogBackupData = {
+    path: {
+        deviceLogBackupId: string;
+    };
+};
+
+export type DeleteDeviceLogBackupResponse = (void);
+
+export type DeleteDeviceLogBackupError = unknown;
+
+export type ClearDeviceLogBackupsResponse = (void);
+
+export type ClearDeviceLogBackupsError = unknown;
 
 export type GetDeviceLogData = {
     path: {
@@ -7387,6 +7606,34 @@ export const ListDeviceLogsResponseTransformer: ListDeviceLogsResponseTransforme
     if (Array.isArray(data)) {
         data.forEach(DeviceLogModelResponseTransformer);
     }
+    return data;
+};
+
+export type ListDeviceLogBackupsResponseTransformer = (data: any) => Promise<ListDeviceLogBackupsResponse>;
+
+export type DeviceLogBackupModelResponseTransformer = (data: any) => DeviceLogBackup;
+
+export const DeviceLogBackupModelResponseTransformer: DeviceLogBackupModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListDeviceLogBackupsResponseTransformer: ListDeviceLogBackupsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceLogBackupModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDeviceLogBackupResponseTransformer = (data: any) => Promise<GetDeviceLogBackupResponse>;
+
+export const GetDeviceLogBackupResponseTransformer: GetDeviceLogBackupResponseTransformer = async (data) => {
+    DeviceLogBackupModelResponseTransformer(data);
     return data;
 };
 

@@ -1,7 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   Post,
@@ -11,25 +14,34 @@ import {
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
+  ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import dayjs from 'dayjs';
 import { Response } from 'express';
 
 import { errCodes } from 'src/common';
 
+import { DeviceLogBackupService } from './device-log-backup.service';
 import { DeviceLogService } from './device-log.service';
 import { CreateDeviceLogDto } from './dto/create-device-log.dto';
+import { GenerateDeviceLogBackupsDto } from './dto/generate-device-log-backups.dto';
+import { ListDeviceLogBackupQuery } from './dto/list-device-log-backup.dto';
 import { ListDeviceLogQuery } from './dto/list-device-log.dto';
 import { UpdateModerationDto } from './dto/update-moderation.dto';
+import { DeviceLogBackup } from './entities/device-log-backup.entity';
 import { DeviceLog } from './entities/device-log.entity';
 
 @ApiTags('device-logs')
 @ApiBearerAuth()
 @Controller('device-logs')
 export class DeviceLogController {
-  constructor(private readonly deviceLogService: DeviceLogService) {}
+  constructor(
+    private readonly deviceLogService: DeviceLogService,
+    private readonly deviceLogBackupService: DeviceLogBackupService,
+  ) {}
 
   /**
    * Create device log
@@ -61,6 +73,86 @@ export class DeviceLogController {
   }
 
   /**
+   * generate device log backups
+   */
+  @ApiOperation({ operationId: 'generateDeviceLogBackups' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post('backups/@generate')
+  generate(@Body() generateDto: GenerateDeviceLogBackupsDto) {
+    const deadline =
+      generateDto.deadline ?? dayjs().utc().startOf('day').toDate();
+    return this.deviceLogBackupService.generate(deadline);
+  }
+
+  /**
+   * List device log backups
+   */
+  @ApiOperation({ operationId: 'listDeviceLogBackups' })
+  @ApiOkResponse({
+    description: 'A paged array of device log backup.',
+    type: [DeviceLogBackup],
+  })
+  @Get('backups')
+  async listBackups(
+    @Query() query: ListDeviceLogBackupQuery,
+    @Res() res: Response,
+  ) {
+    const count = await this.deviceLogBackupService.count(query);
+    const data = await this.deviceLogBackupService.list(query);
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Find device log backup by id
+   */
+  @ApiOperation({ operationId: 'getDeviceLogBackup' })
+  @ApiOkResponse({
+    description: 'The device log backup with expected id.',
+    type: DeviceLogBackup,
+  })
+  @Get('backups/:deviceLogBackupId')
+  async getBackup(@Param('deviceLogBackupId') deviceLogBackupId: string) {
+    const DeviceLogBackup =
+      await this.deviceLogBackupService.get(deviceLogBackupId);
+    if (!DeviceLogBackup)
+      throw new NotFoundException({
+        code: errCodes.DEVICE_LOG_BACKUP_NOT_FOUND,
+        message: `device log backup ${deviceLogBackupId} not found.`,
+        details: [
+          {
+            field: 'deviceLogBackupId',
+            message: `device log ${deviceLogBackupId} not found.`,
+          },
+        ],
+      });
+    return DeviceLogBackup;
+  }
+
+  /**
+   * clear device log backup
+   */
+  @ApiOperation({ operationId: 'clearDeviceLogBackups' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete('backups/@clear')
+  async clearBackups() {
+    await this.deviceLogBackupService.clear();
+  }
+
+  /**
+   * Delete device log backup
+   */
+  @ApiOperation({ operationId: 'deleteDeviceLogBackup' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete('backups/:deviceLogBackupId')
+  async deleteBackup(@Param('deviceLogBackupId') deviceLogBackupId: string) {
+    await this.deviceLogBackupService.delete(deviceLogBackupId);
+  }
+
+  /**
    * Find device log by id
    */
   @ApiOperation({ operationId: 'getDeviceLog' })
@@ -73,7 +165,7 @@ export class DeviceLogController {
     const DeviceLog = await this.deviceLogService.get(deviceLogId);
     if (!DeviceLog)
       throw new NotFoundException({
-        code: errCodes.DEVICE_OPERATION_NOT_FOUND,
+        code: errCodes.DEVICE_LOG_NOT_FOUND,
         message: `device log ${deviceLogId} not found.`,
         details: [
           {
