@@ -28,12 +28,18 @@ on:
         description: "New app axios sdk name"
         value: ${{ jobs.gen-axios-sdk-ts.outputs.sdk_name }}
       fetch_sdk_name:
-        description: "New app fetch sdk name "
+        description: "New app fetch sdk name"
         value: ${{ jobs.gen-fetch-sdk-ts.outputs.sdk_name }}
+      new_axios_sdk:
+        description: "Whether new axios sdk should be generated"
+        value: ${{ jobs.check-sdk.outputs.new_axios_sdk }}
+      new_fetch_sdk:
+        description: "Whether new fetch sdk should be generated"
+        value: ${{ jobs.check-sdk.outputs.new_fetch_sdk }}
       docker_image_tag:
         description: "Docker image tag"
         value: $(echo sha-${{ github.sha }} | cut -c1-11)
-    
+
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
   PLAYBOOK: site-haivivi-platform.yaml
@@ -109,7 +115,7 @@ jobs:
         with:
           name: ${{ steps.artifact-name.outputs.artifact_name }}
           path: ./apps/${{ inputs.app_name }}/openapi.json
-  
+
   build:
     runs-on: contabo-hosted
     steps:
@@ -193,7 +199,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Package
-        run:  pnpm build --filter=@haivivi/${{ inputs.app_name }}-sdk-ts-fetch
+        run: pnpm build --filter=@haivivi/${{ inputs.app_name }}-sdk-ts-fetch
 
       - name: Publish SDK
         run: |
