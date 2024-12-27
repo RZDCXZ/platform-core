@@ -10,6 +10,7 @@ import memcachedStore from 'cache-manager-memcached-store';
 import MemCache from 'memcache-pp';
 
 import { AccessControlModule, PalAccessControlGuard } from './access-control';
+import { AccessPolicyModule } from './access-policy';
 import { AchievementModule } from './achievement';
 import { AchievementProgressModule } from './achievement-progress/achievement-progress.module';
 import { AchievementTypeModule } from './achievement-type';
@@ -116,6 +117,7 @@ import { WebsiteContentModule } from './website-content';
     WebsiteContentModule,
     DataAggregationModule,
     DataAggModule,
+    AccessPolicyModule,
   ],
   controllers: [HelloController],
   providers: [

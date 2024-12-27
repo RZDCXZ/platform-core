@@ -1,5 +1,5 @@
 {
-  "hash": "12757993ddde1cec4c53294d02be8fd128eb670e2684ec7d57cdd78780f55447",
+  "hash": "5789f75b07f79a1580aee669b749192a27dd87bc4922c12c7229334e33645a0e",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -10809,6 +10809,276 @@
           }
         ]
       }
+    },
+    "/pal/v1/access-policies": {
+      "post": {
+        "operationId": "createAccessPolicy",
+        "summary": "",
+        "description": "Create accessPolicy",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccessPolicyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The accessPolicy has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessPolicy"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listAccessPolicy",
+        "summary": "",
+        "description": "List accessPolicys",
+        "parameters": [
+          {
+            "name": "scopeLevel",
+            "required": false,
+            "in": "query",
+            "description": "范围层级",
+            "schema": {
+              "$ref": "#/components/schemas/ScopeLevel"
+            }
+          },
+          {
+            "name": "resourceType",
+            "required": false,
+            "in": "query",
+            "description": "资源类型",
+            "schema": {
+              "$ref": "#/components/schemas/ResourceType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "resource",
+            "required": false,
+            "in": "query",
+            "description": "资源",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "description": "范围",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of accessPolicy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccessPolicy"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/access-policies/{accessPolicyId}": {
+      "get": {
+        "operationId": "getAccessPolicy",
+        "summary": "",
+        "description": "Find accessPolicy by id",
+        "parameters": [
+          {
+            "name": "accessPolicyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The accessPolicy with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessPolicy"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateAccessPolicy",
+        "summary": "",
+        "description": "Update accessPolicy",
+        "parameters": [
+          {
+            "name": "accessPolicyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccessPolicyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The accessPolicy updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessPolicy"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteAccessPolicy",
+        "summary": "",
+        "description": "Delete accessPolicy",
+        "parameters": [
+          {
+            "name": "accessPolicyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -17251,6 +17521,190 @@
           "totalActivatedDevices",
           "onlineRate"
         ]
+      },
+      "ScopeLevel": {
+        "type": "string",
+        "description": "范围层级",
+        "enum": [
+          "NAMESPACE",
+          "USER",
+          "VIRTUAL_DEVICE",
+          "DEVICE_SERIES",
+          "DEVICE"
+        ]
+      },
+      "ResourceType": {
+        "type": "string",
+        "description": "资源类型",
+        "enum": [
+          "CHARACTER",
+          "VOICE"
+        ]
+      },
+      "CreateAccessPolicyDto": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourceType"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "filters": {
+            "type": "string",
+            "description": "筛选参数"
+          },
+          "discription": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          }
+        },
+        "required": [
+          "scopeLevel",
+          "resourceType",
+          "scope",
+          "resource",
+          "displayOrder"
+        ]
+      },
+      "AccessPolicy": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourceType"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "filters": {
+            "type": "string",
+            "description": "筛选参数"
+          },
+          "discription": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "scopeLevel",
+          "resourceType",
+          "displayName",
+          "title",
+          "scope",
+          "resource",
+          "displayOrder",
+          "id"
+        ]
+      },
+      "UpdateAccessPolicyDto": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourceType"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "filters": {
+            "type": "string",
+            "description": "筛选参数"
+          },
+          "discription": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          }
+        }
       }
     }
   }

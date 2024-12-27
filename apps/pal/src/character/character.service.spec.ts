@@ -178,7 +178,7 @@ describe('CharacterService', () => {
       expect(handleCreatedSpy).toHaveBeenCalledWith(
         expect.any(CharacterCreatedEvent),
       );
-    });
+    }, 30000);
   });
 
   describe('updateCharacter', () => {

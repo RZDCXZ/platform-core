@@ -59,6 +59,60 @@ export type AcceptInvitationDto = {
     code: string;
 };
 
+export type AccessPolicy = {
+    scopeLevel: ScopeLevel;
+    resourceType: ResourceType;
+    /**
+     * 显示名称
+     */
+    displayName: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 筛选参数
+     */
+    filters?: string;
+    /**
+     * 描述
+     */
+    discription?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type Achievement = {
     /**
      * 成就名
@@ -537,6 +591,40 @@ export type ContentDoc = {
  * 类别
  */
 export type ConversationType = 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND';
+
+export type CreateAccessPolicyDto = {
+    scopeLevel: ScopeLevel;
+    resourceType: ResourceType;
+    /**
+     * 显示名称
+     */
+    displayName?: string;
+    /**
+     * 标题
+     */
+    title?: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 筛选参数
+     */
+    filters?: string;
+    /**
+     * 描述
+     */
+    discription?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+};
 
 export type CreateAchievementDto = {
     /**
@@ -3006,6 +3094,16 @@ export type Report = {
  */
 export type ReportStatus = 'DOING' | 'DONE' | 'ERROR';
 
+/**
+ * 资源类型
+ */
+export type ResourceType = 'CHARACTER' | 'VOICE';
+
+/**
+ * 范围层级
+ */
+export type ScopeLevel = 'NAMESPACE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES' | 'DEVICE';
+
 export type SetupDeviceDto = {
     /**
      * 虚拟设备 id
@@ -3208,6 +3306,40 @@ export type TunedLLM = {
 
 export type TunedLLMSecrets = {
     secrets: string;
+};
+
+export type UpdateAccessPolicyDto = {
+    scopeLevel?: ScopeLevel;
+    resourceType?: ResourceType;
+    /**
+     * 范围
+     */
+    scope?: string;
+    /**
+     * 资源
+     */
+    resource?: string;
+    displayOrder?: number;
+    /**
+     * 筛选参数
+     */
+    filters?: string;
+    /**
+     * 描述
+     */
+    discription?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+    /**
+     * 显示名称
+     */
+    displayName?: string;
+    /**
+     * 标题
+     */
+    title?: string;
 };
 
 export type UpdateAchievementDto = {
@@ -7448,6 +7580,90 @@ export type GetHourlyTimelineResponse = (Array<HourlyTimelineResult>);
 
 export type GetHourlyTimelineError = unknown;
 
+export type CreateAccessPolicyData = {
+    body: CreateAccessPolicyDto;
+};
+
+export type CreateAccessPolicyResponse = (AccessPolicy);
+
+export type CreateAccessPolicyError = unknown;
+
+export type ListAccessPolicyData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
+        /**
+         * 排序值
+         */
+        displayOrder_gt?: number;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 资源
+         */
+        resource?: string;
+        /**
+         * 资源类型
+         */
+        resourceType?: ResourceType;
+        /**
+         * 范围
+         */
+        scope?: string;
+        /**
+         * 范围层级
+         */
+        scopeLevel?: ScopeLevel;
+    };
+};
+
+export type ListAccessPolicyResponse = (Array<AccessPolicy>);
+
+export type ListAccessPolicyError = unknown;
+
+export type GetAccessPolicyData = {
+    path: {
+        accessPolicyId: string;
+    };
+};
+
+export type GetAccessPolicyResponse = (AccessPolicy);
+
+export type GetAccessPolicyError = unknown;
+
+export type UpdateAccessPolicyData = {
+    body: UpdateAccessPolicyDto;
+    path: {
+        accessPolicyId: string;
+    };
+};
+
+export type UpdateAccessPolicyResponse = (AccessPolicy);
+
+export type UpdateAccessPolicyError = unknown;
+
+export type DeleteAccessPolicyData = {
+    path: {
+        accessPolicyId: string;
+    };
+};
+
+export type DeleteAccessPolicyResponse = (void);
+
+export type DeleteAccessPolicyError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -9082,5 +9298,47 @@ export const ListHourlyAggregationResponseTransformer: ListHourlyAggregationResp
     if (Array.isArray(data)) {
         data.forEach(HourlyAggregationModelResponseTransformer);
     }
+    return data;
+};
+
+export type CreateAccessPolicyResponseTransformer = (data: any) => Promise<CreateAccessPolicyResponse>;
+
+export type AccessPolicyModelResponseTransformer = (data: any) => AccessPolicy;
+
+export const AccessPolicyModelResponseTransformer: AccessPolicyModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateAccessPolicyResponseTransformer: CreateAccessPolicyResponseTransformer = async (data) => {
+    AccessPolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAccessPolicyResponseTransformer = (data: any) => Promise<ListAccessPolicyResponse>;
+
+export const ListAccessPolicyResponseTransformer: ListAccessPolicyResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AccessPolicyModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAccessPolicyResponseTransformer = (data: any) => Promise<GetAccessPolicyResponse>;
+
+export const GetAccessPolicyResponseTransformer: GetAccessPolicyResponseTransformer = async (data) => {
+    AccessPolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateAccessPolicyResponseTransformer = (data: any) => Promise<UpdateAccessPolicyResponse>;
+
+export const UpdateAccessPolicyResponseTransformer: UpdateAccessPolicyResponseTransformer = async (data) => {
+    AccessPolicyModelResponseTransformer(data);
     return data;
 };

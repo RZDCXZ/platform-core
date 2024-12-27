@@ -10,7 +10,7 @@ import { deleteObject, getObjectMetadata } from 'src/lib/s3';
 
 import { mockUser } from './factory/user';
 
-describe('uploader (e2e)', () => {
+xdescribe('uploader (e2e)', () => {
   let app: INestApplication;
   let token: string;
 

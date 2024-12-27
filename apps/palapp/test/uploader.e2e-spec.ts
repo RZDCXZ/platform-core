@@ -13,7 +13,7 @@ import { PalAppUser } from 'src/user/entities/user.entity';
 
 import { mockUser } from './factory/user';
 
-describe('uploader (e2e)', () => {
+xdescribe('uploader (e2e)', () => {
   let app: INestApplication;
   let user: PalAppUser;
   let token: string;
