@@ -5,6 +5,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
+import { mutiload } from 'src/lib/s3';
 import { UserService } from 'src/user';
 
 import { DeviceLogBackupService } from './device-log-backup.service';
@@ -42,6 +43,9 @@ jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
 }));
 jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
   listProjectGears: jest.fn(),
+}));
+jest.mock('src/lib/s3', () => ({
+  mutiload: jest.fn(),
 }));
 
 describe('DeviceLogBackupService', () => {
@@ -99,6 +103,9 @@ describe('DeviceLogBackupService', () => {
           sn: '4G08260002RC02J8',
         },
       ],
+    });
+    (mutiload as jest.Mock).mockResolvedValue({
+      errCode: 0,
     });
   });
 
@@ -214,6 +221,26 @@ describe('DeviceLogBackupService', () => {
       expect(afterClear).toBeDefined();
       expect(afterClear).toHaveLength(1);
       expect(afterClear[0].status).toBe(DeviceLogBackupStatus.CLOSE);
+    });
+  });
+
+  describe('saveDeviceLogBackupsToDisk', () => {
+    it('should save device log backups to disk', async () => {
+      await deviceLogService.create(mockDeviceLog());
+      await deviceLogBackupService.generate(new Date());
+
+      const backups = await deviceLogBackupService.list({});
+      const deviceLogsCountBefore = await deviceLogModel.countDocuments({});
+      expect(backups.length).toBe(1);
+      expect(deviceLogsCountBefore).toBe(1);
+
+      let backup = backups[0];
+      await deviceLogBackupService.saveToDisk(backup.id);
+
+      const deviceLogsCount = await deviceLogModel.countDocuments({});
+      backup = await deviceLogBackupModel.findById(backup.id);
+      expect(backup.status).toBe(DeviceLogBackupStatus.CLOSE);
+      expect(deviceLogsCount).toBe(0);
     });
   });
 });

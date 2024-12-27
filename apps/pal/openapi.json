@@ -1,5 +1,5 @@
 {
-  "hash": "5789f75b07f79a1580aee669b749192a27dd87bc4922c12c7229334e33645a0e",
+  "hash": "f4dd01b66caeba1ac09161ce856d89617f1c7a440c209861ebff248bb50d796f",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1682,6 +1682,43 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-logs/backups/{deviceLogBackupId}/@saveToDisk": {
+      "post": {
+        "operationId": "saveToDisk",
+        "summary": "",
+        "description": "save backup to disk",
+        "parameters": [
+          {
+            "name": "deviceLogBackupId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceLogBackup"
+                }
+              }
+            }
           }
         },
         "tags": [

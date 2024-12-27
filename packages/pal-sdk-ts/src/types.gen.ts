@@ -4888,6 +4888,16 @@ export type ClearDeviceLogBackupsResponse = (void);
 
 export type ClearDeviceLogBackupsError = unknown;
 
+export type SaveToDiskData = {
+    path: {
+        deviceLogBackupId: string;
+    };
+};
+
+export type SaveToDiskResponse = (DeviceLogBackup);
+
+export type SaveToDiskError = unknown;
+
 export type GetDeviceLogData = {
     path: {
         deviceLogId: string;
@@ -7849,6 +7859,13 @@ export const ListDeviceLogBackupsResponseTransformer: ListDeviceLogBackupsRespon
 export type GetDeviceLogBackupResponseTransformer = (data: any) => Promise<GetDeviceLogBackupResponse>;
 
 export const GetDeviceLogBackupResponseTransformer: GetDeviceLogBackupResponseTransformer = async (data) => {
+    DeviceLogBackupModelResponseTransformer(data);
+    return data;
+};
+
+export type SaveToDiskResponseTransformer = (data: any) => Promise<SaveToDiskResponse>;
+
+export const SaveToDiskResponseTransformer: SaveToDiskResponseTransformer = async (data) => {
     DeviceLogBackupModelResponseTransformer(data);
     return data;
 };

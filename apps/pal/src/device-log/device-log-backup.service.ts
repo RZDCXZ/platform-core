@@ -1,10 +1,12 @@
 import { createHash } from 'crypto';
 
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { DeleteResult, Model } from 'mongoose';
 
+import { toJsonlines } from 'src/lib/jsonlines';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { mutiload } from 'src/lib/s3';
 import { sortFilterByIndex } from 'src/lib/sort';
 
 import { ListDeviceLogBackupQuery } from './dto/list-device-log-backup.dto';
@@ -100,6 +102,101 @@ export class DeviceLogBackupService {
     return this.deviceLogBackupModel
       .deleteMany({ status: DeviceLogBackupStatus.OPEN })
       .exec();
+  }
+
+  async saveToDisk(
+    deviceLogBackupId: string,
+  ): Promise<DeviceLogBackupDocument> {
+    const deviceLogBackup =
+      await this.deviceLogBackupModel.findById(deviceLogBackupId);
+    const {
+      source,
+      type,
+      userId,
+      userScope,
+      userIds,
+      virtualDeviceIds,
+      gearIds,
+      characterIds,
+      reportIds,
+      achievementIds,
+      achievementTypeIds,
+      achievementProgressIds,
+      deviceSeries,
+      key,
+      status,
+      timeRange,
+    } = deviceLogBackup;
+
+    const deviceLogs = await this.deviceLogModel.find({
+      source,
+      type,
+      userId,
+      userScope,
+      userIds,
+      virtualDeviceIds,
+      gearIds,
+      characterIds,
+      reportIds,
+      achievementIds,
+      achievementTypeIds,
+      achievementProgressIds,
+      deviceSeries,
+      createAt: {
+        $gte: timeRange.start,
+        $lte: timeRange.end,
+      },
+    });
+
+    if (status === DeviceLogBackupStatus.CLOSE) {
+      deviceLogs.length &&
+        (await this.deviceLogModel.deleteMany({
+          _id: { $in: deviceLogs.map((v) => v._id) },
+        }));
+      return deviceLogBackup;
+    }
+
+    const jsonlData = await toJsonlines(deviceLogs);
+
+    const md5 = createHash('md5').update(jsonlData).digest('base64');
+    try {
+      const fileName = `${key}.jsonl`;
+      const objName = `device_logs/v1/${fileName}`;
+
+      const res = await mutiload({
+        objName,
+        file: jsonlData,
+        originalname: fileName,
+        md5,
+      });
+
+      if (!res.errCode) {
+        // 修改状态为CLOSED
+        const result = await this.deviceLogBackupModel.findByIdAndUpdate(
+          deviceLogBackupId,
+          {
+            status: DeviceLogBackupStatus.CLOSE,
+          },
+          { new: true },
+        );
+
+        // 删除对应的deviceLogs
+        await this.deviceLogModel.deleteMany({
+          _id: { $in: deviceLogs.map((v) => v._id) },
+        });
+        return result;
+      } else {
+        throw new BadRequestException(res.error.toString());
+      }
+    } catch (error) {
+      // @ts-expect-error 历史遗留问题，暂时忽略，不影响业务逻辑
+      if (error.response?.status === HttpStatus.BAD_REQUEST) {
+        // @ts-expect-error 历史遗留问题，暂时忽略，不影响业务逻辑
+        throw new BadRequestException(error.response.data);
+      }
+      console.error(error);
+      throw error;
+    }
   }
 }
 

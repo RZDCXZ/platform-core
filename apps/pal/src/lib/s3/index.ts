@@ -63,11 +63,13 @@ export const mutiload = async ({
   file,
   onProgress,
   originalname,
+  md5,
 }: {
   objName: string;
   file: any;
   onProgress?: any;
   originalname?: string;
+  md5?: string;
 }): Promise<MutiResult> => {
   try {
     const parallelUploads3 = new s3Upload({
@@ -81,6 +83,7 @@ export const mutiload = async ({
         Body: file,
         ContentType: setContentType(objName),
         ...(originalname && { Metadata: { originalname } }),
+        ...(md5 && { ContentMD5: md5 }),
       },
     });
 
