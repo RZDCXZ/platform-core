@@ -49,6 +49,7 @@ import { RedisModule } from './redis';
 import { ReportModule } from './report';
 import { SubscriptionModule } from './subscription';
 import { TagModule } from './tag/tag.module';
+import { TriggerModule } from './trigger/trigger.module';
 import { TtsModelModule } from './tts-model';
 import { TunedLLMModule } from './tuned-llm';
 import { UploaderModule } from './uploader';
@@ -118,6 +119,7 @@ import { WebsiteContentModule } from './website-content';
     DataAggregationModule,
     DataAggModule,
     AccessPolicyModule,
+    TriggerModule,
   ],
   controllers: [HelloController],
   providers: [

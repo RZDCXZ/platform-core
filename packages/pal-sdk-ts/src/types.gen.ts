@@ -1299,6 +1299,18 @@ export type CreateTagDto = {
     color: string;
 };
 
+export type CreateTriggerDto = {
+    type: TriggerType;
+    /**
+     * 唯一key
+     */
+    key: string;
+    /**
+     * 目标角色
+     */
+    target: string;
+};
+
 export type CreateTtsModelDto = {
     /**
      * 敏感数据
@@ -3214,6 +3226,43 @@ export type Tag = {
     updateBy?: string;
 };
 
+export type Trigger = {
+    type: TriggerType;
+    /**
+     * 唯一key
+     */
+    key: string;
+    /**
+     * 目标角色
+     */
+    target: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 类型
+ */
+export type TriggerType = 'CHARACTER_SKIN' | 'CHARACTER';
+
 export type TtsModel = {
     /**
      * 敏感数据
@@ -3874,6 +3923,18 @@ export type UpdateTagDto = {
      * 格式 #hexstring
      */
     color?: string;
+};
+
+export type UpdateTriggerDto = {
+    type?: TriggerType;
+    /**
+     * 唯一key
+     */
+    key?: string;
+    /**
+     * 目标角色
+     */
+    target?: string;
 };
 
 export type UpdateTtsModelDto = {
@@ -7674,6 +7735,78 @@ export type DeleteAccessPolicyResponse = (void);
 
 export type DeleteAccessPolicyError = unknown;
 
+export type CreateTriggerData = {
+    body: CreateTriggerDto;
+};
+
+export type CreateTriggerResponse = (Trigger);
+
+export type CreateTriggerError = unknown;
+
+export type ListTriggersData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 目标角色
+         */
+        target?: string;
+        /**
+         * 类型
+         */
+        type?: TriggerType;
+    };
+};
+
+export type ListTriggersResponse = (Array<Trigger>);
+
+export type ListTriggersError = unknown;
+
+export type GetTriggerData = {
+    path: {
+        triggerId: string;
+    };
+};
+
+export type GetTriggerResponse = (Trigger);
+
+export type GetTriggerError = unknown;
+
+export type UpdateTriggerData = {
+    body: UpdateTriggerDto;
+    path: {
+        triggerId: string;
+    };
+};
+
+export type UpdateTriggerResponse = (Trigger);
+
+export type UpdateTriggerError = unknown;
+
+export type DeleteTriggerData = {
+    path: {
+        triggerId: string;
+    };
+};
+
+export type DeleteTriggerResponse = (void);
+
+export type DeleteTriggerError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -9357,5 +9490,47 @@ export type UpdateAccessPolicyResponseTransformer = (data: any) => Promise<Updat
 
 export const UpdateAccessPolicyResponseTransformer: UpdateAccessPolicyResponseTransformer = async (data) => {
     AccessPolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateTriggerResponseTransformer = (data: any) => Promise<CreateTriggerResponse>;
+
+export type TriggerModelResponseTransformer = (data: any) => Trigger;
+
+export const TriggerModelResponseTransformer: TriggerModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateTriggerResponseTransformer: CreateTriggerResponseTransformer = async (data) => {
+    TriggerModelResponseTransformer(data);
+    return data;
+};
+
+export type ListTriggersResponseTransformer = (data: any) => Promise<ListTriggersResponse>;
+
+export const ListTriggersResponseTransformer: ListTriggersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(TriggerModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetTriggerResponseTransformer = (data: any) => Promise<GetTriggerResponse>;
+
+export const GetTriggerResponseTransformer: GetTriggerResponseTransformer = async (data) => {
+    TriggerModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateTriggerResponseTransformer = (data: any) => Promise<UpdateTriggerResponse>;
+
+export const UpdateTriggerResponseTransformer: UpdateTriggerResponseTransformer = async (data) => {
+    TriggerModelResponseTransformer(data);
     return data;
 };
