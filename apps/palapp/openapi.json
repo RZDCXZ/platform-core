@@ -1,5 +1,5 @@
 {
-  "hash": "b854cc409e2b1674180cf017cbeccc899fd88e32f1b19432ae71728186f049d1",
+  "hash": "3fd5cd89b45a2fef8d1e038a66462bffe6a65de045d28df1844636c297e3c5d1",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -323,25 +323,6 @@
             }
           },
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "deviceNum",
-                "-deviceNum",
-                "displayOrder",
-                "-displayOrder"
-              ],
-              "type": "string"
-            }
-          },
-          {
             "name": "tagIds",
             "required": false,
             "in": "query",
@@ -354,24 +335,6 @@
             }
           },
           {
-            "name": "tunedLLMId",
-            "required": false,
-            "in": "query",
-            "description": "预训练模型Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "voiceId",
-            "required": false,
-            "in": "query",
-            "description": "声音资源Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "name_like",
             "required": false,
             "in": "query",
@@ -381,12 +344,12 @@
             }
           },
           {
-            "name": "displayOrder_gt",
+            "name": "virtualDeviceId",
             "required": false,
             "in": "query",
-            "description": "排序值",
+            "description": "虚拟设备 ID",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -1984,23 +1947,6 @@
         "description": "List voices",
         "parameters": [
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "displayOrder",
-                "-displayOrder"
-              ],
-              "type": "string"
-            }
-          },
-          {
             "name": "name_like",
             "required": false,
             "in": "query",
@@ -2010,19 +1956,10 @@
             }
           },
           {
-            "name": "displayOrder_gt",
+            "name": "virtualDeviceId",
             "required": false,
             "in": "query",
-            "description": "排序值",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "声音名称",
+            "description": "虚拟设备 ID",
             "schema": {
               "type": "string"
             }

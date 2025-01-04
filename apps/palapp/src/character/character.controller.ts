@@ -1,5 +1,12 @@
 import { CacheTTL } from '@nestjs/cache-manager';
-import { Controller, Get, Param, Query, UseInterceptors } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Query,
+  Request,
+  UseInterceptors,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -7,6 +14,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 
+import { RequestWithPassport } from 'src/auth';
 import {
   ListWithTotalHeaderInterceptor,
   SetCacheInterceptor,
@@ -34,8 +42,12 @@ export class CharacterController {
   @UseInterceptors(ListWithTotalHeaderInterceptor, SetCacheInterceptor)
   @CacheTTL(settings.response.cache.ttl)
   @Get()
-  async list(@Query() query: PalAppListCharacterQuery) {
-    return await this.characterService.list(query);
+  async list(
+    @Query() query: PalAppListCharacterQuery,
+    @Request() req: RequestWithPassport,
+  ) {
+    const ns = req.user.ns;
+    return await this.characterService.list(query, ns);
   }
 
   /**

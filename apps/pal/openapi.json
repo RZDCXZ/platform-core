@@ -1,5 +1,5 @@
 {
-  "hash": "ebb41c40d6f757af33a5587bdaf7eefadacef76fc9e0bfd6d21b47bb28fef1a9",
+  "hash": "5e373b698f09dc4f8bef546de50accef690696597fd544ede384b403d1a08574",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -11023,6 +11023,27 @@
             }
           },
           {
+            "name": "filters",
+            "required": false,
+            "in": "query",
+            "description": "filters数组的过滤条件，mongodb查询语句的json字符串",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "description": "scope",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -11032,19 +11053,28 @@
             }
           },
           {
-            "name": "resource",
+            "name": "enablePopulate",
             "required": false,
             "in": "query",
-            "description": "资源",
+            "description": "是否对resource进行populate",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "标题",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "scope",
+            "name": "resource",
             "required": false,
             "in": "query",
-            "description": "范围",
+            "description": "资源",
             "schema": {
               "type": "string"
             }
@@ -11076,7 +11106,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/AccessPolicy"
+                    "$ref": "#/components/schemas/AccessPolicyListResult"
                   }
                 }
               }
@@ -17976,10 +18006,6 @@
           "displayOrder": {
             "type": "number"
           },
-          "filters": {
-            "type": "string",
-            "description": "筛选参数"
-          },
           "discription": {
             "type": "string",
             "description": "描述"
@@ -18026,8 +18052,11 @@
             "type": "number"
           },
           "filters": {
-            "type": "string",
-            "description": "筛选参数"
+            "description": "筛选参数",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "discription": {
             "type": "string",
@@ -18071,6 +18100,66 @@
           "id"
         ]
       },
+      "AccessPolicyListResult": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourceType"
+          },
+          "character": {
+            "$ref": "#/components/schemas/Character"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/Voice"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "filters": {
+            "description": "筛选参数",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "discription": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          }
+        },
+        "required": [
+          "scopeLevel",
+          "resourceType",
+          "displayName",
+          "title",
+          "scope",
+          "resource",
+          "displayOrder"
+        ]
+      },
       "UpdateAccessPolicyDto": {
         "type": "object",
         "properties": {
@@ -18090,10 +18179,6 @@
           },
           "displayOrder": {
             "type": "number"
-          },
-          "filters": {
-            "type": "string",
-            "description": "筛选参数"
           },
           "discription": {
             "type": "string",

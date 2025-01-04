@@ -1,10 +1,14 @@
+import { BullModule } from '@nestjs/bull';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { CharacterModule } from 'src/character';
+import { VirtualDeviceModule } from 'src/virtual-device';
 import { VoiceModule } from 'src/voice';
 
+import { AccessPolicySyncProcessor } from './access-policy-sync-processor';
 import { AccessPolicyController } from './access-policy.controller';
+import { AccessPolicyScheduleService } from './access-policy.schedule.service';
 import { AccessPolicyService } from './access-policy.service';
 import {
   AccessPolicy,
@@ -18,9 +22,17 @@ import {
     ]),
     VoiceModule,
     CharacterModule,
+    VirtualDeviceModule,
+    BullModule.registerQueue({
+      name: 'access-policy-sync-processor',
+    }),
   ],
   controllers: [AccessPolicyController],
-  providers: [AccessPolicyService],
+  providers: [
+    AccessPolicyService,
+    AccessPolicyScheduleService,
+    AccessPolicySyncProcessor,
+  ],
   exports: [AccessPolicyService],
 })
 export class AccessPolicyModule {}

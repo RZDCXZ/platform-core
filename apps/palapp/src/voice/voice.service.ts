@@ -1,9 +1,13 @@
 import {
+  getVirtualDevice,
   getVoice,
-  listVoices,
-  ListVoicesData,
+  listAccessPolicy,
+  ListAccessPolicyData,
 } from '@haivivi/pal-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+
+import { errCodes } from 'src/common';
+import { SerialNumber } from 'src/device';
 
 import { PalAppListVoiceQuery } from './dto/list-voice.dto';
 import { PalAppVoice } from './entities/voice.entity';
@@ -15,11 +19,58 @@ export type ListVoiceResult = {
 
 @Injectable()
 export class VoiceService {
-  async list(query: PalAppListVoiceQuery): Promise<ListVoiceResult> {
-    const res = await listVoices({
-      query: { ...query },
-    } as ListVoicesData);
-    const list = res.data.map((voice) => PalAppVoice.transToInstance(voice));
+  async list(
+    query: PalAppListVoiceQuery,
+    ns: string,
+  ): Promise<ListVoiceResult> {
+    const { name_like: title, virtualDeviceId, ...rest } = query;
+    const listQuery = {
+      title,
+      resourceType: 'VOICE',
+      enablePopulate: true,
+      ...rest,
+    };
+
+    if (virtualDeviceId) {
+      const virtualDeviceResult = await getVirtualDevice({
+        path: { virtualDeviceId },
+      });
+      if (virtualDeviceResult.response.status !== HttpStatus.OK) {
+        throw new NotFoundException({
+          code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+          message: `VirtualDevice ${virtualDeviceId} not found.`,
+          details: [
+            {
+              field: 'virtualDeviceId',
+              message: `VirtualDevice ${virtualDeviceId} not found.`,
+            },
+          ],
+        });
+      }
+      const virtualDevice = virtualDeviceResult.data;
+      const { gearId, deviceSn } = virtualDevice;
+      // 使用virtualDevice的gearId过滤
+      if (gearId) {
+        listQuery['scope'] = gearId;
+        listQuery['scopeLevel'] = 'DEVICE';
+      } else if (deviceSn) {
+        // 使用deviceSn的series过滤
+        const series = SerialNumber.decodeSn(deviceSn).model;
+        listQuery['scope'] = series;
+        listQuery['scopeLevel'] = 'DEVICE_SERIES';
+      }
+    } else {
+      // 使用当前用户的scope过滤
+      listQuery['scope'] = ns;
+      listQuery['scopeLevel'] = 'NAMESPACE';
+    }
+
+    const res = await listAccessPolicy({
+      query: listQuery,
+    } as ListAccessPolicyData);
+    const list = res.data.map(({ voice }) =>
+      PalAppVoice.transToInstance(voice),
+    );
     const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }

@@ -82,7 +82,7 @@ export type AccessPolicy = {
     /**
      * 筛选参数
      */
-    filters?: string;
+    filters?: Array<(string)>;
     /**
      * 描述
      */
@@ -111,6 +111,42 @@ export type AccessPolicy = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type AccessPolicyListResult = {
+    scopeLevel: ScopeLevel;
+    resourceType: ResourceType;
+    character?: Character;
+    voice?: Voice;
+    /**
+     * 显示名称
+     */
+    displayName: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 筛选参数
+     */
+    filters?: Array<(string)>;
+    /**
+     * 描述
+     */
+    discription?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
 };
 
 export type Achievement = {
@@ -612,10 +648,6 @@ export type CreateAccessPolicyDto = {
      */
     resource: string;
     displayOrder: number;
-    /**
-     * 筛选参数
-     */
-    filters?: string;
     /**
      * 描述
      */
@@ -3373,10 +3405,6 @@ export type UpdateAccessPolicyDto = {
      */
     resource?: string;
     displayOrder?: number;
-    /**
-     * 筛选参数
-     */
-    filters?: string;
     /**
      * 描述
      */
@@ -7708,6 +7736,14 @@ export type ListAccessPolicyData = {
          */
         displayOrder_gt?: number;
         /**
+         * 是否对resource进行populate
+         */
+        enablePopulate?: boolean;
+        /**
+         * filters数组的过滤条件，mongodb查询语句的json字符串
+         */
+        filters?: string;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -7720,17 +7756,21 @@ export type ListAccessPolicyData = {
          */
         resourceType?: ResourceType;
         /**
-         * 范围
+         * scope
          */
-        scope?: string;
+        scope?: Array<(string)>;
         /**
          * 范围层级
          */
         scopeLevel?: ScopeLevel;
+        /**
+         * 标题
+         */
+        title?: string;
     };
 };
 
-export type ListAccessPolicyResponse = (Array<AccessPolicy>);
+export type ListAccessPolicyResponse = (Array<AccessPolicyListResult>);
 
 export type ListAccessPolicyError = unknown;
 
@@ -9502,9 +9542,21 @@ export const CreateAccessPolicyResponseTransformer: CreateAccessPolicyResponseTr
 
 export type ListAccessPolicyResponseTransformer = (data: any) => Promise<ListAccessPolicyResponse>;
 
+export type AccessPolicyListResultModelResponseTransformer = (data: any) => AccessPolicyListResult;
+
+export const AccessPolicyListResultModelResponseTransformer: AccessPolicyListResultModelResponseTransformer = data => {
+    if (data?.character) {
+        CharacterModelResponseTransformer(data.character);
+    }
+    if (data?.voice) {
+        VoiceModelResponseTransformer(data.voice);
+    }
+    return data;
+};
+
 export const ListAccessPolicyResponseTransformer: ListAccessPolicyResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
-        data.forEach(AccessPolicyModelResponseTransformer);
+        data.forEach(AccessPolicyListResultModelResponseTransformer);
     }
     return data;
 };

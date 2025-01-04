@@ -1,12 +1,23 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
+import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { getDevice, listDeviceSeries } from '@haivivi/pms-sdk-ts-fetch';
+import {
+  BadRequestException,
+  HttpStatus,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { isObjectIdOrHexString, Model } from 'mongoose';
 
 import { CharacterService } from 'src/character';
 import { errCodes } from 'src/common';
+import { settings } from 'src/config';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { VirtualDeviceService } from 'src/virtual-device';
 import { VoiceService } from 'src/voice';
 
+import { AccessPolicyListResult } from './dto/access-policy-list-result.dto';
 import { CreateAccessPolicyDto } from './dto/create-access-policy.dto';
 import { ListAccessPolicyQuery } from './dto/list-access-policy.dto';
 import { UpdateAccessPolicyDto } from './dto/update-access-policy.dto';
@@ -19,6 +30,35 @@ import {
   ScopeLevelText,
 } from './entities/access-policy.entity';
 
+const buildFiltersQuery = (filters: string) => {
+  if (!filters) return {};
+  try {
+    // mongodb支持的数组查询
+    return { filters: JSON.parse(filters) };
+  } catch (e) {
+    // {filters: 'type:IP'}之类的查询
+    return { filters };
+  }
+};
+
+const changeListQueryDto = (query: ListAccessPolicyQuery) => {
+  const { enablePopulate, filters, ...restQuery } = query;
+  const {
+    limit = 10,
+    sort,
+    offset = 0,
+    filter,
+  } = buildMongooseQuery(restQuery);
+  const filtersCondition = buildFiltersQuery(filters);
+  return {
+    limit,
+    sort,
+    offset,
+    enablePopulate,
+    filter: { ...filter, ...filtersCondition },
+  };
+};
+
 @Injectable()
 export class AccessPolicyService {
   constructor(
@@ -26,12 +66,175 @@ export class AccessPolicyService {
     private readonly accessPolicyModel: Model<AccessPolicyDocument>,
     private readonly voiceService: VoiceService,
     private readonly characterService: CharacterService,
+    private readonly virtualDeviceService: VirtualDeviceService,
   ) {}
 
-  async generateTitle(
+  async checkScope(scope: string, scopeLevel: ScopeLevel) {
+    switch (scopeLevel) {
+      case ScopeLevel.NAMESPACE: {
+        // scopeLevel = namespace时，scope是namespace的key而不是id
+        if (isObjectIdOrHexString(scope)) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATE_FAILED,
+            message: 'Invalid scope data',
+            details: [
+              {
+                field: 'scope',
+                message: 'scope should not be objectId',
+              },
+            ],
+          });
+        }
+        const namespace = await getNamespace({
+          path: { namespaceIdOrNs: scope },
+        });
+        if (namespace.response.status !== HttpStatus.OK) {
+          throw new NotFoundException({
+            code: errCodes.NAMESPACE_NOT_FOUND,
+            message: `Scope ${scope} not found.`,
+            details: [
+              {
+                field: 'scope',
+                message: `Scope ${scope} not found.`,
+              },
+            ],
+          });
+        }
+        break;
+      }
+      case ScopeLevel.USER: {
+        if (!isObjectIdOrHexString(scope)) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATE_FAILED,
+            message: 'Invalid scope data',
+            details: [
+              {
+                field: 'scope',
+                message: 'scope should be objectId',
+              },
+            ],
+          });
+        }
+        const user = await getUser({
+          path: { userId: scope },
+        });
+        if (user.response.status !== HttpStatus.OK) {
+          throw new NotFoundException({
+            code: errCodes.USER_NOT_FOUND,
+            message: `Scope ${scope} not found.`,
+            details: [
+              {
+                field: 'scope',
+                message: `Scope ${scope} not found.`,
+              },
+            ],
+          });
+        }
+        break;
+      }
+      case ScopeLevel.VIRTUAL_DEVICE: {
+        if (!isObjectIdOrHexString(scope)) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATE_FAILED,
+            message: 'Invalid scope data',
+            details: [
+              {
+                field: 'scope',
+                message: 'scope should be objectId',
+              },
+            ],
+          });
+        }
+        const virtualDevice = await this.virtualDeviceService.get(scope);
+        if (!virtualDevice) {
+          throw new NotFoundException({
+            code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+            message: `Scope ${scope} not found.`,
+            details: [
+              {
+                field: 'scope',
+                message: `Scope ${scope} not found.`,
+              },
+            ],
+          });
+        }
+        break;
+      }
+      case ScopeLevel.DEVICE_SERIES: {
+        const deviceSeries = await listDeviceSeries({
+          query: { seriesNo: Number(scope) },
+        });
+        if (
+          deviceSeries.response.status !== HttpStatus.OK ||
+          deviceSeries.data.length === 0
+        ) {
+          throw new NotFoundException({
+            code: errCodes.DEVICE_SERIES_NOT_FOUND,
+            message: `Scope ${scope} not found.`,
+            details: [
+              {
+                field: 'scope',
+                message: `Scope ${scope} not found.`,
+              },
+            ],
+          });
+        }
+        break;
+      }
+      case ScopeLevel.DEVICE: {
+        if (!isObjectIdOrHexString(scope)) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATE_FAILED,
+            message: 'Invalid scope data',
+            details: [
+              {
+                field: 'scope',
+                message: 'scope should be objectId',
+              },
+            ],
+          });
+        }
+        const [device, gear] = await Promise.all([
+          getDevice({
+            path: { deviceIdOrSN: scope },
+          }),
+          getProjectGear({
+            path: {
+              projectKeyOrId: settings.aiot.project.key,
+              gearId: scope,
+            },
+          }),
+        ]);
+        if (
+          device.response.status !== HttpStatus.OK &&
+          gear.response.status !== HttpStatus.OK
+        ) {
+          throw new NotFoundException({
+            code: errCodes.DEVICE_NOT_FOUND,
+            message: `Scope ${scope} not found.`,
+            details: [
+              {
+                field: 'scope',
+                message: `Scope ${scope} not found.`,
+              },
+            ],
+          });
+        }
+        break;
+      }
+    }
+  }
+
+  /**
+   * 校验资源并返回资源名称和过滤条件
+   * @param resourceType 资源类型
+   * @param resourceId 资源id
+   * @returns 资源名称，资源的过滤条件
+   */
+  async checkResource(
     resourceType: ResourceType,
     resourceId: string,
-  ): Promise<string> {
+  ): Promise<{ resourceName: string; filters?: string[] }> {
     if (resourceType === ResourceType.CHARACTER) {
       const character = await this.characterService.get(resourceId);
       if (!character) {
@@ -40,13 +243,16 @@ export class AccessPolicyService {
           message: `Character ${resourceId} not found.`,
           details: [
             {
-              field: 'characterId',
+              field: 'resource',
               message: `Character ${resourceId} not found.`,
             },
           ],
         });
       }
-      return character.name;
+      const filters = [`type:${character.type}`].concat(
+        character.tags.map((v) => `tagId:${v.id}`),
+      );
+      return { resourceName: character.name, filters };
     } else if (resourceType === ResourceType.VOICE) {
       const voice = await this.voiceService.get(resourceId);
       if (!voice) {
@@ -55,13 +261,13 @@ export class AccessPolicyService {
           message: `Voice ${resourceId} not found.`,
           details: [
             {
-              field: 'voiceId',
+              field: 'resource',
               message: `Voice ${resourceId} not found.`,
             },
           ],
         });
       }
-      return voice.name;
+      return { resourceName: voice.name };
     }
   }
 
@@ -77,6 +283,10 @@ export class AccessPolicyService {
   }
 
   async create(createDto: CreateAccessPolicyDto) {
+    const [{ resourceName, filters }] = await Promise.all([
+      this.checkResource(createDto.resourceType, createDto.resource),
+      this.checkScope(createDto.scope, createDto.scopeLevel),
+    ]);
     // auto display name
     if (!createDto.displayName) {
       createDto.displayName = this.generateDisplayName(
@@ -89,30 +299,64 @@ export class AccessPolicyService {
 
     // auto title
     if (!createDto.title) {
-      createDto.title = await this.generateTitle(
-        createDto.resourceType,
-        createDto.resource,
-      );
+      createDto.title = resourceName;
     }
 
-    const createdAccessPolicy = new this.accessPolicyModel(createDto);
+    const createdAccessPolicy = new this.accessPolicyModel({
+      ...createDto,
+      filters,
+    });
 
     return await createdAccessPolicy.save();
   }
 
   count(query: ListAccessPolicyQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = changeListQueryDto(query);
     return this.accessPolicyModel.countDocuments(filter).exec();
   }
 
-  list(query: ListAccessPolicyQuery): Promise<AccessPolicyDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
-    return this.accessPolicyModel
+  async list(query: ListAccessPolicyQuery): Promise<AccessPolicyListResult[]> {
+    const { limit, sort, offset, filter, enablePopulate } =
+      changeListQueryDto(query);
+    const result = await this.accessPolicyModel
       .find(filter)
       .sort(sort)
       .skip(offset)
       .limit(limit)
       .exec();
+
+    if (Boolean(enablePopulate)) {
+      const voiceIds = [];
+      const characterIds = [];
+      result.forEach((v) => {
+        if (v.resourceType === ResourceType.VOICE) {
+          voiceIds.push(v.resource);
+        } else if (v.resourceType === ResourceType.CHARACTER) {
+          characterIds.push(v.resource);
+        }
+      });
+      const [voices, characters] = await Promise.all([
+        this.voiceService.list({ id: voiceIds }),
+        this.characterService.list({
+          id: characterIds,
+        }),
+      ]);
+
+      return result.map<AccessPolicyListResult>((v) => {
+        const res: AccessPolicyListResult = v.toObject();
+        if (v.resourceType === ResourceType.VOICE) {
+          res.voice = voices.find((voice) => String(voice.id) === v.resource);
+        } else if (v.resourceType === ResourceType.CHARACTER) {
+          const character = characters.find(
+            (character) => character.id === v.resource,
+          );
+
+          res.character = character;
+        }
+        return res;
+      });
+    }
+    return result;
   }
 
   get(id: string): Promise<AccessPolicyDocument> {
@@ -138,6 +382,15 @@ export class AccessPolicyService {
       });
     }
 
+    const resourceType = updateDto.resourceType || accessPolicy.resourceType;
+    const resource = updateDto.resource || accessPolicy.resource;
+    const scope = updateDto.scope || accessPolicy.scope;
+    const scopeLevel = updateDto.scopeLevel || accessPolicy.scopeLevel;
+    const [{ resourceName, filters }] = await Promise.all([
+      this.checkResource(resourceType, resource),
+      this.checkScope(scope, scopeLevel),
+    ]);
+
     // displayName 为空的时候自动生成
     if (updateDto.displayName === '') {
       const scopeLevel = updateDto.scopeLevel || accessPolicy.scopeLevel;
@@ -155,14 +408,11 @@ export class AccessPolicyService {
 
     // titile 为空的时候自动生成
     if (updateDto.title === '') {
-      const resourceType = updateDto.resourceType || accessPolicy.resourceType;
-      const resource = updateDto.resource || accessPolicy.resource;
-
-      updateDto.title = await this.generateTitle(resourceType, resource);
+      updateDto.title = resourceName;
     }
 
     return this.accessPolicyModel
-      .findByIdAndUpdate(id, updateDto, { new: true })
+      .findByIdAndUpdate(id, { ...updateDto, filters }, { new: true })
       .exec();
   }
 

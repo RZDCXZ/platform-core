@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query, Res } from '@nestjs/common';
+import { Controller, Get, Param, Query, Request, Res } from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -6,6 +6,8 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { Response } from 'express';
+
+import { RequestWithPassport } from 'src/auth';
 
 import { PalAppListVoiceQuery } from './dto/list-voice.dto';
 import { PalAppVoice } from './entities/voice.entity';
@@ -26,8 +28,13 @@ export class VoiceController {
     type: [PalAppVoice],
   })
   @Get()
-  async list(@Query() query: PalAppListVoiceQuery, @Res() res: Response) {
-    const { count, list } = await this.voiceService.list(query);
+  async list(
+    @Query() query: PalAppListVoiceQuery,
+    @Request() req: RequestWithPassport,
+    @Res() res: Response,
+  ) {
+    const ns = req.user.ns;
+    const { count, list } = await this.voiceService.list(query, ns);
     res.set({ 'X-Total-Count': count.toString() }).json(list);
     return list;
   }

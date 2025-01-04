@@ -10,6 +10,7 @@ const {
   DeviceLogBackupStatus,
   DeviceLogBackupScheduleService,
 } = require('../dist/device-log');
+const { AccessPolicyScheduleService } = require('../dist/access-policy');
 
 async function bootstrap() {
   const app = await NestFactory.createApplicationContext(AppModule, {
@@ -19,6 +20,7 @@ async function bootstrap() {
   const dataAggScheduleService = app.get(DataAggScheduleService);
   // const dataAggregationService = app.get(DataAggregationService);
   const subscriptionService = app.get(SubscriptionService);
+  const accessPolicyScheduleService = app.get(AccessPolicyScheduleService);
 
   await dataAggScheduleService.pushHourlyAggregationTasks();
 
@@ -29,6 +31,7 @@ async function bootstrap() {
   if (dayjs().hour() === 2) {
     await processDeviceLogBackups(app);
   }
+  await accessPolicyScheduleService.pushSyncTask();
 
   await app.close();
 }

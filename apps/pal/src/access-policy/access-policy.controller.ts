@@ -25,6 +25,7 @@ import { Response } from 'express';
 import { errCodes } from 'src/common';
 
 import { AccessPolicyService } from './access-policy.service';
+import { AccessPolicyListResult } from './dto/access-policy-list-result.dto';
 import { CreateAccessPolicyDto } from './dto/create-access-policy.dto';
 import { ListAccessPolicyQuery } from './dto/list-access-policy.dto';
 import { UpdateAccessPolicyDto } from './dto/update-access-policy.dto';
@@ -55,7 +56,7 @@ export class AccessPolicyController {
   @ApiOperation({ operationId: 'listAccessPolicy' })
   @ApiOkResponse({
     description: 'A paged array of accessPolicy.',
-    type: [AccessPolicy],
+    type: [AccessPolicyListResult],
   })
   @Get()
   async list(@Query() query: ListAccessPolicyQuery, @Res() res: Response) {

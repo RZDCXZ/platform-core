@@ -104,9 +104,9 @@ export class AccessPolicyDoc {
    * 筛选参数
    */
   @IsOptional()
-  @IsString()
+  @IsString({ each: true })
   @Prop()
-  filters?: string;
+  filters?: string[];
 
   /**
    * 描述

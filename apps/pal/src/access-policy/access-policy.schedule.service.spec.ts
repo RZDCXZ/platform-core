@@ -1,0 +1,262 @@
+import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
+import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { getDevice, listDeviceSeries } from '@haivivi/pms-sdk-ts-fetch';
+import { getQueueToken } from '@nestjs/bull';
+import { EventEmitterModule } from '@nestjs/event-emitter';
+import { getModelToken } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import { ObjectId } from 'mongodb';
+import { connect, Connection, Model } from 'mongoose';
+
+import {
+  Character,
+  CharacterSchema,
+  CharacterService,
+  CharacterType,
+} from 'src/character';
+import { CreateCharacterDto } from 'src/character/dto/create-character.dto';
+import { Gender } from 'src/common/person';
+import { settings } from 'src/config';
+import { Order, OrderDocument, OrderSchema, OrderService } from 'src/order';
+import { Plan, PlanSchema, PlanService } from 'src/plan';
+import { TagService, Tag, TagSchema } from 'src/tag';
+import { TunedLLMService, TunedLLM, TunedLLMSchema } from 'src/tuned-llm';
+import { UserService } from 'src/user';
+import {
+  VirtualDevice,
+  VirtualDeviceSchema,
+  VirtualDeviceService,
+} from 'src/virtual-device';
+import { VoiceService, Voice, VoiceSchema } from 'src/voice';
+
+import { AccessPolicyScheduleService } from './access-policy.schedule.service';
+import { AccessPolicyService } from './access-policy.service';
+import {
+  AccessPolicy,
+  AccessPolicySchema,
+  ResourceType,
+  ScopeLevel,
+} from './entities/access-policy.entity';
+
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-access-policy-schedule-service-test`;
+jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+  getNamespace: jest.fn(),
+  getUser: jest.fn(),
+}));
+
+jest.mock('@haivivi/pms-sdk-ts-fetch', () => ({
+  getDevice: jest.fn(),
+  listDeviceSeries: jest.fn(),
+}));
+
+jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+  getProjectGear: jest.fn(),
+}));
+
+const mockCharacter = (name: string, tagIds: string[]): CreateCharacterDto => ({
+  type: CharacterType.IP,
+  animator: { name: 'Test character animator' },
+  bgColor: '#fff',
+  designer: { name: 'Test character designer' },
+  avatar: 'https://picsum.photos/200',
+  name: name,
+  gender: Gender.FEMALE,
+  intro: 'Test character intro',
+  voiceId: new ObjectId().toString(),
+  tunedLLMId: new ObjectId().toString(),
+  prompt: 'Test preset prompts',
+  parameter: 'Test Character parameter',
+  portraitPhotoUrl: 'https://picsum.photos/200',
+  story: 'Test character story',
+  tagIds: tagIds,
+  series: [],
+});
+
+describe('AccessPolicyScheduleService', () => {
+  let accessPolicyScheduleService: AccessPolicyScheduleService;
+  let accessPolicyService: AccessPolicyService;
+  let characterService: CharacterService;
+  let tagService: TagService;
+  let mongoConnection: Connection;
+  let accessPolicyModel: Model<AccessPolicy>;
+  let characterModel: Model<Character>;
+  let voiceModel: Model<Voice>;
+  let tunedLLMModel: Model<TunedLLM>;
+  let tagModel: Model<Tag>;
+  let virtualDeviceModel: Model<VirtualDevice>;
+  let orderModel: Model<OrderDocument>;
+  let planModel: Model<Plan>;
+
+  beforeAll(async () => {
+    mongoConnection = (await connect(mongoUrl)).connection;
+    accessPolicyModel = mongoConnection.model<AccessPolicy>(
+      AccessPolicy.name,
+      AccessPolicySchema,
+    );
+    characterModel = mongoConnection.model<Character>(
+      Character.name,
+      CharacterSchema,
+    );
+    voiceModel = mongoConnection.model<Voice>(Voice.name, VoiceSchema);
+    tunedLLMModel = mongoConnection.model<TunedLLM>(
+      TunedLLM.name,
+      TunedLLMSchema,
+    );
+    tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    virtualDeviceModel = mongoConnection.model<VirtualDevice>(
+      VirtualDevice.name,
+      VirtualDeviceSchema,
+    );
+    orderModel = mongoConnection.model<OrderDocument>(Order.name, OrderSchema);
+    planModel = mongoConnection.model<Plan>(Plan.name, PlanSchema);
+
+    const module: TestingModule = await Test.createTestingModule({
+      imports: [EventEmitterModule.forRoot()],
+      providers: [
+        AccessPolicyScheduleService,
+        {
+          provide: getModelToken(AccessPolicy.name),
+          useValue: accessPolicyModel,
+        },
+        {
+          provide: getQueueToken('access-policy-sync-processor'),
+          useValue: {
+            add: jest.fn(),
+          },
+        },
+        AccessPolicyService,
+        CharacterService,
+        {
+          provide: getModelToken(Character.name),
+          useValue: characterModel,
+        },
+        VoiceService,
+        {
+          provide: getModelToken(Voice.name),
+          useValue: voiceModel,
+        },
+        TunedLLMService,
+        {
+          provide: getModelToken(TunedLLM.name),
+          useValue: tunedLLMModel,
+        },
+        TagService,
+        {
+          provide: getModelToken(Tag.name),
+          useValue: tagModel,
+        },
+        VirtualDeviceService,
+        {
+          provide: getModelToken(VirtualDevice.name),
+          useValue: virtualDeviceModel,
+        },
+        OrderService,
+        {
+          provide: getModelToken(Order.name),
+          useValue: orderModel,
+        },
+        PlanService,
+        {
+          provide: getModelToken(Plan.name),
+          useValue: planModel,
+        },
+        UserService,
+      ],
+    }).compile();
+
+    accessPolicyScheduleService = module.get<AccessPolicyScheduleService>(
+      AccessPolicyScheduleService,
+    );
+    accessPolicyService = module.get<AccessPolicyService>(AccessPolicyService);
+    characterService = module.get<CharacterService>(CharacterService);
+    tagService = module.get<TagService>(TagService);
+
+    (getNamespace as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+      response: {
+        status: 200,
+      },
+    });
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+    (getDevice as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+    (listDeviceSeries as jest.Mock).mockResolvedValue({
+      data: [{}],
+      response: {
+        status: 200,
+      },
+    });
+    (getProjectGear as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+  });
+
+  afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
+    await mongoConnection.close();
+  });
+
+  afterEach(async () => {
+    const collections = mongoConnection.collections;
+    for (const key in collections) {
+      const collection = collections[key];
+      await collection.deleteMany({});
+    }
+  });
+
+  it('should be defined', () => {
+    expect(accessPolicyModel).toBeDefined();
+  });
+
+  it('should connect to mongo', () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
+  });
+
+  describe('syncFilterData ', () => {
+    it('should sync filter data', async () => {
+      const tag1 = await tagService.create({ name: 'tag-1', color: '#ffffff' });
+      const tag2 = await tagService.create({ name: 'tag-2', color: '#ffffff' });
+      const characterTagIds = [tag1.id.toString(), tag2.id.toString()];
+
+      const character = await characterService.create(
+        mockCharacter('character-name-1', characterTagIds),
+      );
+
+      const accessPolicy = await accessPolicyService.create({
+        title: 'access-policy',
+        displayName: 'displayName',
+        scopeLevel: ScopeLevel.NAMESPACE,
+        scope: 'key',
+        resourceType: ResourceType.CHARACTER,
+        resource: character.id,
+        displayOrder: 1,
+      });
+
+      await accessPolicyScheduleService.syncFilterData();
+      const result = await accessPolicyService.get(accessPolicy.id);
+      expect(result.filters).toEqual([
+        `type:${CharacterType.IP}`,
+        `tagId:${characterTagIds[0]}`,
+        `tagId:${characterTagIds[1]}`,
+      ]);
+    });
+  });
+});

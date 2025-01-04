@@ -4,8 +4,14 @@ import {
   OmitType,
   PickType,
 } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsMongoId, IsNumber, IsOptional, IsString } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import {
+  IsBoolean,
+  IsMongoId,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 import { QueryDto } from 'src/common';
 import { getSortParams } from 'src/lib/sort';
@@ -18,9 +24,9 @@ const sortParams = getSortParams(AccessPolicyDoc);
 
 export class ListAccessPolicyQuery extends IntersectionType(
   PickType(UpdateAccessPolicyDto, [
+    'title',
     'resource',
     'resourceType',
-    'scope',
     'scopeLevel',
   ] as const),
   OmitType(QueryDto, ['_sort']),
@@ -31,6 +37,20 @@ export class ListAccessPolicyQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId({ each: true })
   id?: string[];
+
+  /**
+   * filters数组的过滤条件，mongodb查询语句的json字符串
+   */
+  @IsOptional()
+  @IsString()
+  filters?: string;
+
+  /**
+   * scope
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  scope?: string[];
 
   /**
    * 排序值
@@ -47,4 +67,12 @@ export class ListAccessPolicyQuery extends IntersectionType(
   @IsString()
   @ApiProperty({ enum: sortParams })
   _sort?: (typeof sortParams)[number];
+
+  /**
+   * 是否对resource进行populate
+   */
+  @IsOptional()
+  @Transform(({ value }) => value === 'true')
+  @IsBoolean()
+  enablePopulate?: boolean;
 }

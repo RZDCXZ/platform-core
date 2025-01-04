@@ -1739,14 +1739,6 @@ export type ListCharactersData = {
          */
         _offset?: number;
         /**
-         * 排序参数
-         */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'deviceNum' | '-deviceNum' | 'displayOrder' | '-displayOrder';
-        /**
-         * 排序值
-         */
-        displayOrder_gt?: number;
-        /**
          * 名称 模糊查询
          */
         name_like?: string;
@@ -1759,17 +1751,13 @@ export type ListCharactersData = {
          */
         tagIds?: Array<(string)>;
         /**
-         * 预训练模型Id
-         */
-        tunedLLMId?: string;
-        /**
          * 类型
          */
         type?: CharacterType;
         /**
-         * 声音资源Id
+         * 虚拟设备 ID
          */
-        voiceId?: string;
+        virtualDeviceId?: string;
     };
 };
 
@@ -2242,21 +2230,13 @@ export type ListVoicesData = {
          */
         _offset?: number;
         /**
-         * 排序参数
-         */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
-        /**
-         * 排序值
-         */
-        displayOrder_gt?: number;
-        /**
-         * 声音名称
-         */
-        name?: string;
-        /**
          * 名称 模糊查询
          */
         name_like?: string;
+        /**
+         * 虚拟设备 ID
+         */
+        virtualDeviceId?: string;
     };
 };
 

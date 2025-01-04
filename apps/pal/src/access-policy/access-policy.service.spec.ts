@@ -1,12 +1,31 @@
+import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
+import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { getDevice, listDeviceSeries } from '@haivivi/pms-sdk-ts-fetch';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
-import { Character, CharacterSchema, CharacterService } from 'src/character';
+import {
+  Character,
+  CharacterSchema,
+  CharacterService,
+  CharacterType,
+} from 'src/character';
+import { CreateCharacterDto } from 'src/character/dto/create-character.dto';
+import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
+import { Order, OrderDocument, OrderSchema, OrderService } from 'src/order';
+import { Plan, PlanSchema, PlanService } from 'src/plan';
 import { Tag, TagSchema } from 'src/tag';
+import { TunedLLM, TunedLLMSchema } from 'src/tuned-llm';
+import { UserService } from 'src/user';
+import {
+  VirtualDevice,
+  VirtualDeviceSchema,
+  VirtualDeviceService,
+} from 'src/virtual-device';
 import { Voice, VoiceSchema, VoiceService } from 'src/voice';
 
 import { AccessPolicyService } from './access-policy.service';
@@ -20,25 +39,67 @@ import {
   ScopeLevelText,
 } from './entities/access-policy.entity';
 
-const mockAccessPolicy = (): CreateAccessPolicyDto => ({
+const mockAccessPolicy = (resource: string): CreateAccessPolicyDto => ({
   title: 'access-policy',
   displayName: 'displayName',
   scopeLevel: ScopeLevel.NAMESPACE,
-  scope: new ObjectId().toString(),
+  scope: 'key',
   resourceType: ResourceType.CHARACTER,
-  resource: new ObjectId().toString(),
+  resource: resource,
   displayOrder: 2,
+});
+
+const mockCharacter = (
+  name: string,
+  type: CharacterType,
+  tagIds: string[],
+): CreateCharacterDto => ({
+  type,
+  animator: { name: 'Test character animator' },
+  bgColor: '#fff',
+  designer: { name: 'Test character designer' },
+  avatar: 'https://picsum.photos/200',
+  name: name,
+  gender: Gender.FEMALE,
+  intro: 'Test character intro',
+  voiceId: new ObjectId().toString(),
+  tunedLLMId: new ObjectId().toString(),
+  prompt: 'Test preset prompts',
+  parameter: 'Test Character parameter',
+  portraitPhotoUrl: 'https://picsum.photos/200',
+  story: 'Test character story',
+  tagIds: tagIds,
+  series: [],
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-access-policy-test`;
 
+jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+  getNamespace: jest.fn(),
+  getUser: jest.fn(),
+}));
+
+jest.mock('@haivivi/pms-sdk-ts-fetch', () => ({
+  getDevice: jest.fn(),
+  listDeviceSeries: jest.fn(),
+}));
+
+jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+  getProjectGear: jest.fn(),
+}));
+
 describe('AccessPolicyService', () => {
   let accessPolicyService: AccessPolicyService;
+  let characterService: CharacterService;
   let mongoConnection: Connection;
   let accessPolicyModel: Model<AccessPolicy>;
   let characterModel: Model<Character>;
   let voiceModel: Model<Voice>;
+  let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
+  let virtualDeviceModel: Model<VirtualDevice>;
+  let orderModel: Model<OrderDocument>;
+  let planModel: Model<Plan>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -53,7 +114,17 @@ describe('AccessPolicyService', () => {
     );
 
     voiceModel = mongoConnection.model<Voice>(Voice.name, VoiceSchema);
+    tunedLLMModel = mongoConnection.model<TunedLLM>(
+      TunedLLM.name,
+      TunedLLMSchema,
+    );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    virtualDeviceModel = mongoConnection.model<VirtualDevice>(
+      VirtualDevice.name,
+      VirtualDeviceSchema,
+    );
+    orderModel = mongoConnection.model<OrderDocument>(Order.name, OrderSchema);
+    planModel = mongoConnection.model<Plan>(Plan.name, PlanSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -68,6 +139,10 @@ describe('AccessPolicyService', () => {
           provide: getModelToken(Character.name),
           useValue: characterModel,
         },
+        {
+          provide: getModelToken(TunedLLM.name),
+          useValue: tunedLLMModel,
+        },
         VoiceService,
         {
           provide: getModelToken(Voice.name),
@@ -77,10 +152,61 @@ describe('AccessPolicyService', () => {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
         },
+        VirtualDeviceService,
+        {
+          provide: getModelToken(VirtualDevice.name),
+          useValue: virtualDeviceModel,
+        },
+        OrderService,
+        {
+          provide: getModelToken(Order.name),
+          useValue: orderModel,
+        },
+        PlanService,
+        {
+          provide: getModelToken(Plan.name),
+          useValue: planModel,
+        },
+        UserService,
       ],
     }).compile();
 
     accessPolicyService = module.get<AccessPolicyService>(AccessPolicyService);
+    characterService = module.get<CharacterService>(CharacterService);
+    (getNamespace as jest.Mock).mockResolvedValue({
+      data: {
+        id: new ObjectId().toString(),
+        ns: settings.init.namespace.key,
+        scope: 'scope',
+      },
+      response: {
+        status: 200,
+      },
+    });
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+    (getDevice as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+    (listDeviceSeries as jest.Mock).mockResolvedValue({
+      data: [{}],
+      response: {
+        status: 200,
+      },
+    });
+    (getProjectGear as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
   });
 
   afterAll(async () => {
@@ -108,7 +234,10 @@ describe('AccessPolicyService', () => {
 
   describe('createAccessPolicy', () => {
     it('should create a accessPolicy', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       const accessPolicy = await accessPolicyService.create(toBeCreated);
 
       expect(accessPolicy).toBeDefined();
@@ -117,7 +246,10 @@ describe('AccessPolicyService', () => {
     });
 
     it('should create a accessPolicy auto display name', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       delete toBeCreated.displayName;
 
       const accessPolicy = await accessPolicyService.create(toBeCreated);
@@ -129,7 +261,10 @@ describe('AccessPolicyService', () => {
     });
 
     it('should create a accessPolicy auto charactor title', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       delete toBeCreated.title;
 
       const charactor = await characterModel.create({
@@ -145,7 +280,10 @@ describe('AccessPolicyService', () => {
     });
 
     it('should create a accessPolicy auth voice title', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       delete toBeCreated.title;
 
       const voice = await voiceModel.create({
@@ -162,7 +300,10 @@ describe('AccessPolicyService', () => {
 
   describe('updateAccessPolicy', () => {
     it('should update a accessPolicy', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       const accessPolicy = await accessPolicyService.create(toBeCreated);
       const updateDoc = { title: 'title2' };
       const updated = await accessPolicyService.update(
@@ -174,7 +315,10 @@ describe('AccessPolicyService', () => {
     });
 
     it('should update a accessPolicy with empty title', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       const accessPolicy = await accessPolicyService.create(toBeCreated);
 
       const voice = await voiceModel.create({
@@ -197,11 +341,17 @@ describe('AccessPolicyService', () => {
     });
 
     it('should update a accessPolicy with empty displayName', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       const accessPolicy = await accessPolicyService.create(toBeCreated);
+      const voice = await voiceModel.create({
+        name: 'voice',
+      });
       const updateDoc = {
         displayName: '',
-        resource: new ObjectId().toString(),
+        resource: voice.id,
         resourceType: ResourceType.VOICE,
       };
 
@@ -219,20 +369,121 @@ describe('AccessPolicyService', () => {
 
   describe('listAccessPolicy', () => {
     it('should list accessPolicy', async () => {
-      await accessPolicyService.create(mockAccessPolicy());
-      await accessPolicyService.create(mockAccessPolicy());
-      await accessPolicyService.create(mockAccessPolicy());
+      const character = await characterModel.create({
+        name: 'character',
+      });
+
+      await accessPolicyService.create(mockAccessPolicy(character.id));
+      await accessPolicyService.create(mockAccessPolicy(character.id));
+      await accessPolicyService.create(mockAccessPolicy(character.id));
       const accessPolicy = await accessPolicyService.list({});
       expect(accessPolicy).toBeDefined();
       expect(accessPolicy).toHaveLength(3);
+    });
+
+    it('should list accessPolicy with filter', async () => {
+      const tag1 = await tagModel.create({ name: 'tag-1', color: '#ffffff' });
+      const tag2 = await tagModel.create({ name: 'tag-2', color: '#ffffff' });
+      const tag3 = await tagModel.create({ name: 'tag-3', color: '#ffffff' });
+
+      const character1 = await characterService.create(
+        mockCharacter('character-name-1', CharacterType.IP, [
+          tag1.id.toString(),
+          tag2.id.toString(),
+        ]),
+      );
+      const character2 = await characterService.create(
+        mockCharacter('character-name-2', CharacterType.IP, [
+          tag1.id.toString(),
+          tag3.id.toString(),
+        ]),
+      );
+
+      const character3 = await characterService.create(
+        mockCharacter('character-name-3', CharacterType.PRESET, [
+          tag2.id.toString(),
+          tag3.id.toString(),
+        ]),
+      );
+
+      await accessPolicyService.create({
+        title: 'access-policy',
+        displayName: 'displayName',
+        scopeLevel: ScopeLevel.NAMESPACE,
+        scope: 'key',
+        resourceType: ResourceType.CHARACTER,
+        resource: character1.id,
+        displayOrder: 1,
+      });
+
+      await accessPolicyService.create({
+        title: 'access-policy',
+        displayName: 'displayName',
+        scopeLevel: ScopeLevel.NAMESPACE,
+        scope: 'key',
+        resourceType: ResourceType.CHARACTER,
+        resource: character2.id,
+        displayOrder: 2,
+      });
+
+      await accessPolicyService.create({
+        title: 'access-policy',
+        displayName: 'displayName',
+        scopeLevel: ScopeLevel.NAMESPACE,
+        scope: 'key',
+        resourceType: ResourceType.CHARACTER,
+        resource: character3.id,
+        displayOrder: 3,
+      });
+
+      let result = await accessPolicyService.list({});
+
+      expect(result).toHaveLength(3);
+
+      result = await accessPolicyService.list({
+        filters: 'type:IP',
+      });
+
+      expect(result).toHaveLength(2);
+
+      result = await accessPolicyService.list({
+        filters: `tagId:${tag1.id}`,
+      });
+
+      expect(result).toHaveLength(2);
+
+      result = await accessPolicyService.list({
+        filters: JSON.stringify({ $all: ['type:IP', `tagId:${tag1.id}`] }),
+      });
+
+      expect(result).toHaveLength(2);
+
+      result = await accessPolicyService.list({
+        filters: JSON.stringify({
+          $all: ['type:IP', `tagId:${tag1.id}`, `tagId:${tag2.id}`],
+        }),
+      });
+      expect(result).toHaveLength(1);
+
+      result = await accessPolicyService.list({
+        filters: JSON.stringify({
+          $all: ['type:IP'],
+          $in: [`tagId:${tag1.id}`, `tagId:${tag2.id}`],
+        }),
+      });
+      expect(result).toHaveLength(2);
     });
   });
 
   describe('countAccessPolicy', () => {
     it('should count accessPolicy', async () => {
-      await accessPolicyService.create(mockAccessPolicy());
-      await accessPolicyService.create(mockAccessPolicy());
-      await accessPolicyService.create(mockAccessPolicy());
+      const character = await characterModel.create({
+        name: 'character',
+      });
+
+      await accessPolicyService.create(mockAccessPolicy(character.id));
+      await accessPolicyService.create(mockAccessPolicy(character.id));
+      await accessPolicyService.create(mockAccessPolicy(character.id));
       const count = await accessPolicyService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
@@ -241,7 +492,11 @@ describe('AccessPolicyService', () => {
 
   describe('getAccessPolicy', () => {
     it('should get a accessPolicy', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+
+      const toBeCreated = mockAccessPolicy(character.id);
       const accessPolicy = await accessPolicyService.create(toBeCreated);
       const found = await accessPolicyService.get(accessPolicy.id);
       expect(found).toBeDefined();
@@ -251,7 +506,10 @@ describe('AccessPolicyService', () => {
 
   describe('deleteAccessPolicy', () => {
     it('should delete a accessPolicy', async () => {
-      const toBeCreated = mockAccessPolicy();
+      const character = await characterModel.create({
+        name: 'character',
+      });
+      const toBeCreated = mockAccessPolicy(character.id);
       const accessPolicy = await accessPolicyService.create(toBeCreated);
       const deleted = await accessPolicyService.delete(accessPolicy.id);
       expect(deleted).toBeDefined();

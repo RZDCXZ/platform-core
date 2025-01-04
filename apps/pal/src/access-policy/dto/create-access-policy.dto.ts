@@ -6,6 +6,7 @@ import { AccessPolicyDoc } from '../entities/access-policy.entity';
 export class CreateAccessPolicyDto extends OmitType(AccessPolicyDoc, [
   'title',
   'displayName',
+  'filters',
 ] as const) {
   /**
    * 显示名称

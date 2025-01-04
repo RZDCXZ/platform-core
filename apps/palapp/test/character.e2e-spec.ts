@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
 import {
+  createAccessPolicy,
   createCharacter,
   createTag,
   createTtsModel,
@@ -130,6 +131,16 @@ describe('Character (e2e)', () => {
       },
     });
     character = PalAppCharacter.transToInstance(characterResp.data);
+
+    await createAccessPolicy({
+      body: {
+        scope: userMocked.namespace.key,
+        scopeLevel: 'NAMESPACE',
+        resourceType: 'CHARACTER',
+        resource: character.id,
+        displayOrder: 1,
+      },
+    });
   });
 
   afterEach(async () => {
