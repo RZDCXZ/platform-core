@@ -1708,6 +1708,10 @@ export type DeviceLogBackup = {
      */
     size: number;
     /**
+     * 备注: 主要用来记录保存磁盘时的错误信息
+     */
+    remark?: string;
+    /**
      * Entity id
      */
     id: string;
