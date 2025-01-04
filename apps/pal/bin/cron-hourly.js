@@ -26,7 +26,7 @@ async function bootstrap() {
   await subscriptionService.pullPendingRenewSubscriptions();
 
   // 凌晨两点
-  if (now.hour() === 2) {
+  if (dayjs().hour() === 2) {
     await processDeviceLogBackups(app);
   }
 
