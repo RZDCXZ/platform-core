@@ -32,11 +32,13 @@ import { CreateHourlyAggregationDto } from './dto/create-hourly-aggregation.dto'
 import { DailyTimelineQuery } from './dto/daily-timeline.dto';
 import { HourlyTimelineQuery } from './dto/hourly-timeline.dto';
 import { ListHourlyAggregation } from './dto/list-hourly-aggregation.dto';
+import { WeeklyTimelineQuery } from './dto/weekly-timeline.dto';
 import { CharRankResult } from './entities/char-rank.result.entity';
 import { CharStatsResult } from './entities/char-stats.result.entity';
 import { DailyTimelineResult } from './entities/daily-timeline.result.entity';
 import { HourlyAggregation } from './entities/hourly-aggregation.entity';
 import { HourlyTimelineResult } from './entities/hourly-timeline.result.entity';
+import { WeeklyTimelineAggResult } from './entities/weekly-timeline.result.entity';
 
 @ApiTags('data-aggregations')
 @ApiBearerAuth()
@@ -176,6 +178,25 @@ export class DataAggController {
     @Res() res: Response,
   ) {
     const list = await this.dataAggAggregationService.getHourlyTimeline(query);
+    const count = list.length;
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
+  }
+
+  /**
+   * get weekly timeline
+   */
+  @ApiOperation({ operationId: 'getWeeklyTimeline' })
+  @ApiOkResponse({
+    description: 'get weekly timeline',
+    type: [WeeklyTimelineAggResult],
+  })
+  @Get('@weeklyTimeline')
+  async getWeeklyTimeline(
+    @Query() query: WeeklyTimelineQuery,
+    @Res() res: Response,
+  ) {
+    const list = await this.dataAggAggregationService.getWeeklyTimeline(query);
     const count = list.length;
     res.set({ 'X-Total-Count': count.toString() }).json(list);
     return list;

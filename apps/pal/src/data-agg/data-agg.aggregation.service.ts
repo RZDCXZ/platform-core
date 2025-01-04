@@ -10,6 +10,7 @@ import { CharRankQuery } from './dto/char-rank.dto';
 import { CharStatsQuery } from './dto/char-stats.dto';
 import { DailyTimelineQuery } from './dto/daily-timeline.dto';
 import { HourlyTimelineQuery } from './dto/hourly-timeline.dto';
+import { WeeklyTimelineQuery } from './dto/weekly-timeline.dto';
 import { CharRankResult } from './entities/char-rank.result.entity';
 import { DailyTimelineResult } from './entities/daily-timeline.result.entity';
 import { GearAggResult } from './entities/gear-agg-result.entiry';
@@ -20,6 +21,7 @@ import {
   HourlyAggregationType,
 } from './entities/hourly-aggregation.entity';
 import { HourlyTimelineResult } from './entities/hourly-timeline.result.entity';
+import { WeeklyTimelineAggResult } from './entities/weekly-timeline.result.entity';
 
 @Injectable()
 export class DataAggAggregationService {
@@ -35,10 +37,11 @@ export class DataAggAggregationService {
    */
   buildFilter(
     dto: {
-      unit: 'd' | 'h';
+      unit: 'd' | 'h' | 'w';
     } & CharStatsQuery &
       DailyTimelineQuery &
-      HourlyTimelineQuery,
+      HourlyTimelineQuery &
+      WeeklyTimelineQuery,
   ): {
     hourlyEventMatch: Record<string, any>;
     gearActiveMatch: Record<string, any>;
@@ -58,8 +61,16 @@ export class DataAggAggregationService {
       const startTimeUTC = dayjs.tz(startTime, timezone).toDate();
       hourlyEventMatch['startTime'] = { $gte: startTimeUTC };
     }
-    if (endTime) {
+    if (endTime && unit !== 'w') {
       const endTimeUTC = dayjs.tz(endTime, timezone).endOf(unit).toDate();
+      hourlyEventMatch['endTime'] = { $lte: endTimeUTC };
+      // 每个日期分组需要获取之前的所有数据，过滤条件只过滤结束日期之前的数据
+      gearActiveMatch['endTime'] = { $lte: endTimeUTC };
+    }
+
+    // 按照周统计的话，直接用日期结束的那天
+    if (endTime && unit === 'w') {
+      const endTimeUTC = dayjs.tz(endTime, timezone).endOf('d').toDate();
       hourlyEventMatch['endTime'] = { $lte: endTimeUTC };
       // 每个日期分组需要获取之前的所有数据，过滤条件只过滤结束日期之前的数据
       gearActiveMatch['endTime'] = { $lte: endTimeUTC };
@@ -469,5 +480,88 @@ export class DataAggAggregationService {
 
     const items = this.buildTimelineResult(hourlyEventData, gearActiveData);
     return items.map(({ date, ...rest }) => ({ ...rest, cutoffTime: date }));
+  }
+
+  async getWeeklyTimeline(
+    query: HourlyTimelineQuery,
+  ): Promise<WeeklyTimelineAggResult[]> {
+    const { timezone = 'UTC', startTime, endTime } = query;
+    const { hourlyEventMatch, gearActiveMatch } = this.buildFilter({
+      ...query,
+      timezone,
+      unit: 'w',
+    });
+
+    const { hourlyEventData, gearActiveData } = await this.aggregateTimeline({
+      startTime,
+      timezone,
+      format: '%Y-%U',
+      hourlyEventMatch,
+      gearActiveMatch,
+    });
+
+    const items = this.buildTimelineResult(hourlyEventData, gearActiveData);
+
+    const result = items
+      .map(({ date, ...rest }) => {
+        // date 的格式是 %Y-%U, 转换成 Date, mongo中第一周周数为0
+        const [yearStr, weekStr] = date.split('-');
+
+        const year = Number(yearStr);
+        const week = Number(weekStr) + 1;
+
+        const weekStart = dayjs()
+          .year(year)
+          .isoWeek(week)
+          .startOf('week')
+          // dayjs中的每周第一天为周日，这里加一处理
+          .add(1, 'day');
+
+        let begin = weekStart.format('YYYY-MM-DD');
+        if (begin > endTime) return null;
+        if (startTime) {
+          begin = dayjs
+            .max(dayjs(begin), dayjs(startTime))
+            .format('YYYY-MM-DD');
+        }
+
+        let end = weekStart.add(6, 'day').format('YYYY-MM-DD');
+        if (end < startTime) return null;
+        if (endTime) {
+          end = dayjs.min(dayjs(end), dayjs(endTime)).format('YYYY-MM-DD');
+        }
+
+        return { ...rest, cutoffTime: `${begin}_${end}` };
+      })
+      .filter(Boolean);
+
+    // result 合并 cutoffTime 相同的项, 跨年的时候 mongo %U format 会将一周分为两部分，需要合并
+    const mergedResult = result.reduce((acc, cur) => {
+      const index = acc.findIndex((v) => v.cutoffTime === cur.cutoffTime);
+      if (index === -1) {
+        acc.push(cur);
+      } else {
+        acc[index] = {
+          ...acc[index],
+          onlineDevicesCount:
+            acc[index].onlineDevicesCount + cur.onlineDevicesCount,
+          humanInputWordsTotal:
+            acc[index].humanInputWordsTotal + cur.humanInputWordsTotal,
+          aiOutputWordsTotal:
+            acc[index].aiOutputWordsTotal + cur.aiOutputWordsTotal,
+          activatedDevicesCount:
+            acc[index].activatedDevicesCount + cur.activatedDevicesCount,
+          averageConversationRounds:
+            acc[index].averageConversationRounds +
+            cur.averageConversationRounds,
+          totalActivatedDevices:
+            acc[index].totalActivatedDevices + cur.totalActivatedDevices,
+          onlineRate: acc[index].onlineRate + cur.onlineRate,
+        };
+      }
+      return acc;
+    }, [] as WeeklyTimelineAggResult[]);
+
+    return mergedResult;
   }
 }

@@ -1,5 +1,5 @@
 {
-  "hash": "f1c3b845401b1eec300ae33b2d6802c20ae83437d3c20ac7e2b32605d630c200",
+  "hash": "ebb41c40d6f757af33a5587bdaf7eefadacef76fc9e0bfd6d21b47bb28fef1a9",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -10847,6 +10847,92 @@
         ]
       }
     },
+    "/pal/v1/data-aggregations/@weeklyTimeline": {
+      "get": {
+        "operationId": "getWeeklyTimeline",
+        "summary": "",
+        "description": "get weekly timeline",
+        "parameters": [
+          {
+            "name": "startTime",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endTime",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timezone",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScopes",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "series",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "get weekly timeline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeeklyTimelineAggResult"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregations"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/access-policies": {
       "post": {
         "operationId": "createAccessPolicy",
@@ -17766,6 +17852,45 @@
         ]
       },
       "HourlyTimelineResult": {
+        "type": "object",
+        "properties": {
+          "cutoffTime": {
+            "type": "string"
+          },
+          "onlineDevicesCount": {
+            "type": "number"
+          },
+          "aiOutputWordsTotal": {
+            "type": "number"
+          },
+          "humanInputWordsTotal": {
+            "type": "number"
+          },
+          "activatedDevicesCount": {
+            "type": "number"
+          },
+          "averageConversationRounds": {
+            "type": "number"
+          },
+          "totalActivatedDevices": {
+            "type": "number"
+          },
+          "onlineRate": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cutoffTime",
+          "onlineDevicesCount",
+          "aiOutputWordsTotal",
+          "humanInputWordsTotal",
+          "activatedDevicesCount",
+          "averageConversationRounds",
+          "totalActivatedDevices",
+          "onlineRate"
+        ]
+      },
+      "WeeklyTimelineAggResult": {
         "type": "object",
         "properties": {
           "cutoffTime": {

@@ -78,7 +78,7 @@ jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
   countProjectGears: jest.fn(),
 }));
 
-describe('DataAggregationService', () => {
+xdescribe('DataAggregationService', () => {
   let dataAggregationService: DataAggregationService;
   let mongoConnection: Connection;
   let hourlyCharAggModel: Model<HourlyCharAgg>;

@@ -4427,6 +4427,17 @@ export type Voice = {
     updateBy?: string;
 };
 
+export type WeeklyTimelineAggResult = {
+    cutoffTime: string;
+    onlineDevicesCount: number;
+    aiOutputWordsTotal: number;
+    humanInputWordsTotal: number;
+    activatedDevicesCount: number;
+    averageConversationRounds: number;
+    totalActivatedDevices: number;
+    onlineRate: number;
+};
+
 export type HelloResponse = (HealthCheckResult);
 
 export type HelloError = unknown;
@@ -7654,6 +7665,21 @@ export type GetHourlyTimelineData = {
 export type GetHourlyTimelineResponse = (Array<HourlyTimelineResult>);
 
 export type GetHourlyTimelineError = unknown;
+
+export type GetWeeklyTimelineData = {
+    query?: {
+        characterId?: string;
+        endTime?: string;
+        series?: Array<(number)>;
+        startTime?: string;
+        timezone?: string;
+        userScopes?: Array<(string)>;
+    };
+};
+
+export type GetWeeklyTimelineResponse = (Array<WeeklyTimelineAggResult>);
+
+export type GetWeeklyTimelineError = unknown;
 
 export type CreateAccessPolicyData = {
     body: CreateAccessPolicyDto;

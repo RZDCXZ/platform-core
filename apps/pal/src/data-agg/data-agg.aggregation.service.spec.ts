@@ -2,6 +2,8 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from 'dayjs';
+import isoWeek from 'dayjs/plugin/isoWeek';
+import minMax from 'dayjs/plugin/minMax';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { ObjectId } from 'mongodb';
@@ -27,6 +29,8 @@ import {
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
+dayjs.extend(isoWeek);
+dayjs.extend(minMax);
 
 const characterId1 = new ObjectId().toString();
 const characterId2 = new ObjectId().toString();
@@ -158,6 +162,31 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       activatedDevicesCount: 0,
       userScope: userScope2,
       series: series2,
+    },
+    {
+      characterId: characterId2,
+      type: HourlyAggregationType.HOURLY_EVENT,
+      startTime: dayjs.tz('2024-01-08 12:00:00', expectTimezone).tz().toDate(),
+      endTime: dayjs.tz('2024-01-08 12:59:59', expectTimezone).toDate(),
+      onlineDevices: [gearId1, gearId2],
+      userScope: userScope2,
+      series: series2,
+      humanInputWordsTotal: 230,
+      aiOutputWordsTotal: 140,
+      conversationCount: 40,
+    },
+
+    {
+      characterId: characterId2,
+      type: HourlyAggregationType.HOURLY_EVENT,
+      startTime: dayjs.tz('2024-01-09 12:00:00', expectTimezone).tz().toDate(),
+      endTime: dayjs.tz('2024-01-09 12:59:59', expectTimezone).toDate(),
+      onlineDevices: [gearId1, gearId2],
+      userScope: userScope2,
+      series: series2,
+      humanInputWordsTotal: 230,
+      aiOutputWordsTotal: 140,
+      conversationCount: 40,
     },
   ];
 };
@@ -458,12 +487,34 @@ describe('DataAggAggregationService', () => {
           onlineRate: 2.6,
           cutoffDate: '2024-01-03',
         },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffDate: '2024-01-08',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffDate: '2024-01-09',
+        },
       ];
 
       expect(actualResult.length).toEqual(expectedResult.length);
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
       expect(actualResult[2]).toMatchObject(expectedResult[2]);
+      expect(actualResult[3]).toMatchObject(expectedResult[3]);
+      expect(actualResult[4]).toMatchObject(expectedResult[4]);
     });
 
     it('should get daily timeline by time', async () => {
@@ -492,11 +543,33 @@ describe('DataAggAggregationService', () => {
           onlineRate: 2.6,
           cutoffDate: '2024-01-03',
         },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffDate: '2024-01-08',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffDate: '2024-01-09',
+        },
       ];
 
       expect(actualResult.length).toEqual(expectedResult.length);
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
+      expect(actualResult[2]).toMatchObject(expectedResult[2]);
+      expect(actualResult[3]).toMatchObject(expectedResult[3]);
     });
 
     it('should get daily timeline by characterId', async () => {
@@ -656,6 +729,26 @@ describe('DataAggAggregationService', () => {
           onlineRate: 2.6,
           cutoffTime: '2024-01-03 12',
         },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-08 12',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-09 12',
+        },
       ];
 
       expect(actualResult.length).toEqual(expectedResult.length);
@@ -663,6 +756,8 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
       expect(actualResult[2]).toMatchObject(expectedResult[2]);
       expect(actualResult[3]).toMatchObject(expectedResult[3]);
+      expect(actualResult[4]).toMatchObject(expectedResult[4]);
+      expect(actualResult[5]).toMatchObject(expectedResult[5]);
     });
 
     it('should get hourly timeline by time', async () => {
@@ -691,11 +786,33 @@ describe('DataAggAggregationService', () => {
           onlineRate: 2.6,
           cutoffTime: '2024-01-03 12',
         },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-08 12',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-09 12',
+        },
       ];
 
       expect(actualResult.length).toEqual(expectedResult.length);
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
+      expect(actualResult[2]).toMatchObject(expectedResult[2]);
+      expect(actualResult[3]).toMatchObject(expectedResult[3]);
     });
 
     it('should get hourly timeline by characterId', async () => {
@@ -822,12 +939,184 @@ describe('DataAggAggregationService', () => {
           onlineRate: 4.26,
           cutoffTime: '2024-01-03 12',
         },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-08 12',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-09 12',
+        },
       ];
 
       expect(actualResult.length).toEqual(expectedResult.length);
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
       expect(actualResult[2]).toMatchObject(expectedResult[2]);
+      expect(actualResult[3]).toMatchObject(expectedResult[3]);
+      expect(actualResult[4]).toMatchObject(expectedResult[4]);
+    });
+  });
+
+  describe('getWeeklyTimeline', () => {
+    it('should get weekly timeline', async () => {
+      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+        timezone: expectTimezone,
+      });
+
+      const expectResult = [
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 1410,
+          aiOutputWordsTotal: 1900,
+          activatedDevicesCount: 77,
+          averageConversationRounds: 55,
+          totalActivatedDevices: 77,
+          onlineRate: 2.6,
+          cutoffTime: '2024-01-01_2024-01-07',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 460,
+          aiOutputWordsTotal: 280,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 40,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-08_2024-01-14',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectResult.length);
+      expect(actualResult[0]).toMatchObject(expectResult[0]);
+      expect(actualResult[1]).toMatchObject(expectResult[1]);
+    });
+
+    it('should get weekly timeline by time', async () => {
+      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+        startTime: '2024-01-03',
+        endTime: '2024-01-10',
+        timezone: expectTimezone,
+      });
+
+      const expectResult = [
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 230,
+          aiOutputWordsTotal: 140,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-03_2024-01-07',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 460,
+          aiOutputWordsTotal: 280,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 40,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-08_2024-01-10',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectResult.length);
+      expect(actualResult[0]).toMatchObject(expectResult[0]);
+      expect(actualResult[1]).toMatchObject(expectResult[1]);
+    });
+
+    it('should get weekly timeline by characterId', async () => {
+      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+        characterId: characterId1,
+        timezone: expectTimezone,
+      });
+
+      const expectResult = [
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 850,
+          aiOutputWordsTotal: 1320,
+          activatedDevicesCount: 77,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 77,
+          onlineRate: 2.6,
+          cutoffTime: '2024-01-01_2024-01-07',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectResult.length);
+      expect(actualResult[0]).toMatchObject(expectResult[0]);
+    });
+
+    it('should get weekly timeline by user scope', async () => {
+      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+        userScopes: [userScope1],
+        timezone: expectTimezone,
+      });
+
+      const expectResult = [
+        {
+          onlineDevicesCount: 1,
+          humanInputWordsTotal: 650,
+          aiOutputWordsTotal: 870,
+          activatedDevicesCount: 30,
+          averageConversationRounds: 30,
+          totalActivatedDevices: 30,
+          onlineRate: 3.33,
+          cutoffTime: '2024-01-01_2024-01-07',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectResult.length);
+      expect(actualResult[0]).toMatchObject(expectResult[0]);
+    });
+
+    it('should get weekly timeline by series', async () => {
+      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+        series: [series2],
+        timezone: expectTimezone,
+      });
+
+      const expectResult = [
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 760,
+          aiOutputWordsTotal: 1030,
+          activatedDevicesCount: 47,
+          averageConversationRounds: 40,
+          totalActivatedDevices: 47,
+          onlineRate: 4.26,
+          cutoffTime: '2024-01-01_2024-01-07',
+        },
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 460,
+          aiOutputWordsTotal: 280,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 40,
+          totalActivatedDevices: 0,
+          onlineRate: 0,
+          cutoffTime: '2024-01-08_2024-01-14',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectResult.length);
+      expect(actualResult[0]).toMatchObject(expectResult[0]);
+      expect(actualResult[1]).toMatchObject(expectResult[1]);
     });
   });
 });
