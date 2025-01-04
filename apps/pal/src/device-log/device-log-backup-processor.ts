@@ -3,18 +3,20 @@ import { Job } from 'bull';
 
 import { DeviceLogBackupService } from './device-log-backup.service';
 
-export const DeviceLogBackupQueueName = 'device-log-daily-backup-processor';
+export const DeviceLogBackupQueueName = 'device-log-backup-processor';
 export const SaveToDiskActionName = 'save-to-disk-action';
 
 @Processor(DeviceLogBackupQueueName)
-export class DeviceLogDailyBackupProcessor {
+export class DeviceLogBackupProcessor {
   constructor(
     private readonly deviceLogBackupService: DeviceLogBackupService,
   ) {}
 
   @Process(SaveToDiskActionName)
   async handleSaveToDisk(job: Job) {
-    const { deviceLogBackupId } = job.data;
-    await this.deviceLogBackupService.saveToDisk(deviceLogBackupId);
+    const { deviceLogBackupIds = [] } = job.data;
+    for (const deviceLogBackupId of deviceLogBackupIds) {
+      await this.deviceLogBackupService.saveToDisk(deviceLogBackupId);
+    }
   }
 }

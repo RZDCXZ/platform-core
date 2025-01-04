@@ -197,6 +197,14 @@ export class DeviceLogBackupDoc {
   @IsNumber()
   @Prop()
   size: number;
+
+  /**
+   * 备注: 主要用来记录保存磁盘时的错误信息
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  remark?: string;
 }
 
 export const DeviceLogBackupSchema = helper(

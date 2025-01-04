@@ -1,5 +1,5 @@
 {
-  "hash": "6de22247704faa846a160656641e35fde45d0b8e5bdc78b54d31578f20c5efee",
+  "hash": "f1c3b845401b1eec300ae33b2d6802c20ae83437d3c20ac7e2b32605d630c200",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -12489,6 +12489,10 @@
           "size": {
             "type": "number",
             "description": "日志条数"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注: 主要用来记录保存磁盘时的错误信息"
           },
           "id": {
             "type": "string",

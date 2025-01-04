@@ -59,6 +59,7 @@ export class DeviceLogBackupService {
     } catch (error: any) {
       // 3. 处理重复 key 错误 (E11000)
       if (error.writeErrors) {
+        console.error('error', error);
         const duplicateCount = error.writeErrors.filter(
           (err) => err.err.code === 11000,
         ).length;
@@ -90,6 +91,20 @@ export class DeviceLogBackupService {
       .exec();
   }
 
+  /**
+   * 查询出全部记录的 ID （主要用于定时任务中推送队列）
+   */
+  listAllRecoredWithId(
+    query: Omit<ListDeviceLogBackupQuery, '_limit' | '_offset'>,
+  ): Promise<DeviceLogBackupDocument[]> {
+    const { sort, filter } = buildMongooseQuery(query);
+    return this.deviceLogBackupModel
+      .find(filter)
+      .sort(sort)
+      .select('_id')
+      .exec();
+  }
+
   get(id: string): Promise<DeviceLogBackupDocument> {
     return this.deviceLogBackupModel.findById(id).exec();
   }
@@ -104,11 +119,9 @@ export class DeviceLogBackupService {
       .exec();
   }
 
-  async saveToDisk(
-    deviceLogBackupId: string,
-  ): Promise<DeviceLogBackupDocument> {
-    const deviceLogBackup =
-      await this.deviceLogBackupModel.findById(deviceLogBackupId);
+  async findDeviceLogByBuckup(
+    buckup: DeviceLogBackup,
+  ): Promise<DeviceLogDocument[]> {
     const {
       source,
       type,
@@ -123,12 +136,10 @@ export class DeviceLogBackupService {
       achievementTypeIds,
       achievementProgressIds,
       deviceSeries,
-      key,
-      status,
       timeRange,
-    } = deviceLogBackup;
+    } = buckup;
 
-    const deviceLogs = await this.deviceLogModel.find({
+    return await this.deviceLogModel.find({
       source,
       type,
       userId,
@@ -147,6 +158,16 @@ export class DeviceLogBackupService {
         $lte: timeRange.end,
       },
     });
+  }
+
+  async saveToDisk(
+    deviceLogBackupId: string,
+  ): Promise<DeviceLogBackupDocument> {
+    const deviceLogBackup =
+      await this.deviceLogBackupModel.findById(deviceLogBackupId);
+    const { key, status } = deviceLogBackup;
+
+    const deviceLogs = await this.findDeviceLogByBuckup(deviceLogBackup);
 
     if (status === DeviceLogBackupStatus.CLOSE) {
       deviceLogs.length &&
@@ -176,6 +197,7 @@ export class DeviceLogBackupService {
           deviceLogBackupId,
           {
             status: DeviceLogBackupStatus.CLOSE,
+            remark: '',
           },
           { new: true },
         );
@@ -186,15 +208,22 @@ export class DeviceLogBackupService {
         });
         return result;
       } else {
+        console.error('Filed to save device log to disk', res.error);
+        await this.deviceLogBackupModel.findByIdAndUpdate(deviceLogBackupId, {
+          remark: JSON.stringify(res.error),
+        });
         throw new BadRequestException(res.error.toString());
       }
     } catch (error) {
+      console.error('Filed to save device log to disk', error);
+      await this.deviceLogBackupModel.findByIdAndUpdate(deviceLogBackupId, {
+        remark: JSON.stringify(error),
+      });
       // @ts-expect-error 历史遗留问题，暂时忽略，不影响业务逻辑
       if (error.response?.status === HttpStatus.BAD_REQUEST) {
         // @ts-expect-error 历史遗留问题，暂时忽略，不影响业务逻辑
         throw new BadRequestException(error.response.data);
       }
-      console.error(error);
       throw error;
     }
   }

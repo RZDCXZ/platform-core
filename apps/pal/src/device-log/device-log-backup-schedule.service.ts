@@ -5,7 +5,7 @@ import { Queue } from 'bull';
 import {
   DeviceLogBackupQueueName,
   SaveToDiskActionName,
-} from './device-log-daily-backup-processor';
+} from './device-log-backup-processor';
 
 @Injectable()
 export class DeviceLogBackupScheduleService {
@@ -14,9 +14,9 @@ export class DeviceLogBackupScheduleService {
     private readonly deviceLogBackupQueue: Queue,
   ) {}
 
-  async pushSaveToDiskTask(deviceLogBackupId: string) {
+  async pushSaveToDiskTask(deviceLogBackupIds: string[]) {
     await this.deviceLogBackupQueue.add(SaveToDiskActionName, {
-      deviceLogBackupId,
+      deviceLogBackupIds,
     });
   }
 }

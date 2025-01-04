@@ -63,6 +63,9 @@ import { WebsiteContentModule } from './website-content';
     MongooseModule.forRoot(settings.mongo.url),
     BullModule.forRoot({
       redis: settings.redis,
+      defaultJobOptions: {
+        removeOnComplete: true,
+      },
     }),
     CacheModule.register({
       isGlobal: true,

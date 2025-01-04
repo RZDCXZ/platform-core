@@ -44,29 +44,22 @@ async function processDeviceLogBackups(app) {
 
   // 推送保存硬盘任务
   const deviceLogBackupScheduleService = app.get(DeviceLogBackupScheduleService);
-  const limit = 100; // 每页请求的条数
+  const allDeviceLogBackups = await deviceLogBackupService.listAllRecoredWithId({
+    status: DeviceLogBackupStatus.OPEN
+  });
+  const limit = 100;
   let offset = 0;
-
-  while (true) {
-    // 使用 limit 和 offset 获取分页数据
-    const openDeviceLogBackups = await deviceLogBackupService.list({
-      status: DeviceLogBackupStatus.OPEN,
-      _limit: limit,
-      _offset: offset,
-    });
-    // 如果当前页没有数据，终止循环
-    if (!openDeviceLogBackups.length) break;
-
-    // 并发处理当前页的数据
-    await Promise.all(
-      openDeviceLogBackups.map((deviceLogBackup) =>
-        deviceLogBackupScheduleService.pushSaveToDiskTask(deviceLogBackup.id),
-      ),
-    );
-
-    // 更新偏移量
+  let taskCount = 0;
+  
+  while (offset < allDeviceLogBackups.length) {
+    const batch = allDeviceLogBackups.slice(offset, offset + limit);
+    deviceLogBackupScheduleService.pushSaveToDiskTask(batch.map(item => item.id));
+  
+    taskCount += batch.length;
     offset += limit;
   }
+  
+  console.log('taskCount', taskCount);
 }
 
 
