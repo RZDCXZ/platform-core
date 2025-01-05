@@ -250,87 +250,68 @@ jobs:
       - name: Assemble Message
         id: assemble_message
         run: |
-          # 组装所有消息到一个数组
+          # 公共函数：生成模块消息
+          assemble_message() {
+            local module_name=$1
+            local axios_sdk_name=$2
+            local new_axios_sdk=$3
+            local fetch_sdk_name=$4
+            local new_fetch_sdk=$5
+
+            local message=""
+            if [[ "$axios_sdk_name" != "" ]]; then
+              message="📦 New $module_name axios SDK is available: $axios_sdk_name"
+            elif [[ "$new_axios_sdk" == "true" ]]; then
+              message="❌ $module_name axios SDK publish failed"
+            fi
+
+            if [[ "$fetch_sdk_name" != "" ]]; then
+              message="${message:+$message;}📦 New $module_name fetch SDK is available: $fetch_sdk_name"
+            elif [[ "$new_fetch_sdk" == "true" ]]; then
+              message="${message:+$message;}❌ $module_name fetch SDK publish failed"
+            fi
+
+            echo "$message"
+          }
+
+          # 初始化消息数组
           MESSAGES=()
 
-          # 组装 AIoT 消息
-          if [[ "${{ needs.aiot.outputs.axios_sdk_name }}" != "" ]]; then
-            AIOT_MESSAGE="📦 New AIoT axios SDK is available: ${{ needs.aiot.outputs.axios_sdk_name }}"
-          elif [[ "${{ needs.aiot.outputs.new_axios_sdk }}" == "true" ]]; then
-            AIOT_MESSAGE="❌ AIoT axios SDK publish failed"
-          fi
-          if [[ "${{ needs.aiot.outputs.fetch_sdk_name }}" != "" ]]; then
-            AIOT_MESSAGE="${AIOT_MESSAGE:+$AIOT_MESSAGE<br>}📦 New AIoT fetch SDK is available: ${{ needs.aiot.outputs.fetch_sdk_name }}"
-          elif [[ "${{ needs.aiot.outputs.new_fetch_sdk }}" == "true" ]]; then
-            AIOT_MESSAGE="${AIOT_MESSAGE:+$AIOT_MESSAGE<br>}❌ AIoT fetch SDK publish failed"
-          fi
+          # 生成各模块消息
+          AIOT_MESSAGE=$(assemble_message "AIoT" "${{ needs.aiot.outputs.axios_sdk_name }}" "${{ needs.aiot.outputs.new_axios_sdk }}" "${{ needs.aiot.outputs.fetch_sdk_name }}" "${{ needs.aiot.outputs.new_fetch_sdk }}")
           [[ ! -z "$AIOT_MESSAGE" ]] && MESSAGES+=("$AIOT_MESSAGE")
 
-          # 组装 AUTH 消息
-          if [[ "${{ needs.auth.outputs.axios_sdk_name }}" != "" ]]; then
-            AUTH_MESSAGE="📦 New Auth axios SDK is available: ${{ needs.auth.outputs.axios_sdk_name }}"
-          elif [[ "${{ needs.auth.outputs.new_axios_sdk }}" == "true" ]]; then
-            AUTH_MESSAGE="❌ Auth axios SDK publish failed"
-          fi
-          if [[ "${{ needs.auth.outputs.fetch_sdk_name }}" != "" ]]; then
-            AUTH_MESSAGE="${AUTH_MESSAGE:+$AUTH_MESSAGE<br>}📦 New Auth fetch SDK is available: ${{ needs.auth.outputs.fetch_sdk_name }}"
-          elif [[ "${{ needs.auth.outputs.new_fetch_sdk }}" == "true" ]]; then
-            AUTH_MESSAGE="${AUTH_MESSAGE:+$AUTH_MESSAGE<br>}❌ Auth fetch SDK publish failed"
-          fi
+          AUTH_MESSAGE=$(assemble_message "Auth" "${{ needs.auth.outputs.axios_sdk_name }}" "${{ needs.auth.outputs.new_axios_sdk }}" "${{ needs.auth.outputs.fetch_sdk_name }}" "${{ needs.auth.outputs.new_fetch_sdk }}")
           [[ ! -z "$AUTH_MESSAGE" ]] && MESSAGES+=("$AUTH_MESSAGE")
 
-          # 组装 PAL 消息
-          if [[ "${{ needs.pal.outputs.axios_sdk_name }}" != "" ]]; then
-            PAL_MESSAGE="📦 New Pal axios SDK is available: ${{ needs.pal.outputs.axios_sdk_name }}"
-          elif [[ "${{ needs.pal.outputs.new_axios_sdk }}" == "true" ]]; then
-            PAL_MESSAGE="❌ Pal axios SDK publish failed"
-          fi
-          if [[ "${{ needs.pal.outputs.fetch_sdk_name }}" != "" ]]; then
-            PAL_MESSAGE="${PAL_MESSAGE:+$PAL_MESSAGE<br>}📦 New Pal fetch SDK is available: ${{ needs.pal.outputs.fetch_sdk_name }}"
-          elif [[ "${{ needs.pal.outputs.new_fetch_sdk }}" == "true" ]]; then
-            PAL_MESSAGE="${PAL_MESSAGE:+$PAL_MESSAGE<br>}❌ Pal fetch SDK publish failed"
-          fi
+          PAL_MESSAGE=$(assemble_message "Pal" "${{ needs.pal.outputs.axios_sdk_name }}" "${{ needs.pal.outputs.new_axios_sdk }}" "${{ needs.pal.outputs.fetch_sdk_name }}" "${{ needs.pal.outputs.new_fetch_sdk }}")
           [[ ! -z "$PAL_MESSAGE" ]] && MESSAGES+=("$PAL_MESSAGE")
 
-          # 组装 PALAPP 消息
-          if [[ "${{ needs.palapp.outputs.axios_sdk_name }}" != "" ]]; then
-            PALAPP_MESSAGE="📦 New Palapp axios SDK is available: ${{ needs.palapp.outputs.axios_sdk_name }}"
-          elif [[ "${{ needs.palapp.outputs.new_axios_sdk }}" == "true" ]]; then
-            PALAPP_MESSAGE="❌ Palapp axios SDK publish failed"
-          fi
-          if [[ "${{ needs.palapp.outputs.fetch_sdk_name }}" != "" ]]; then
-            PALAPP_MESSAGE="${PALAPP_MESSAGE:+$PALAPP_MESSAGE<br>}📦 New Palapp fetch SDK is available: ${{ needs.palapp.outputs.fetch_sdk_name }}"
-          elif [[ "${{ needs.palapp.outputs.new_fetch_sdk }}" == "true" ]]; then
-            PALAPP_MESSAGE="${PALAPP_MESSAGE:+$PALAPP_MESSAGE<br>}❌ Palapp fetch SDK publish failed"
-          fi
+          PALAPP_MESSAGE=$(assemble_message "Palapp" "${{ needs.palapp.outputs.axios_sdk_name }}" "${{ needs.palapp.outputs.new_axios_sdk }}" "${{ needs.palapp.outputs.fetch_sdk_name }}" "${{ needs.palapp.outputs.new_fetch_sdk }}")
           [[ ! -z "$PALAPP_MESSAGE" ]] && MESSAGES+=("$PALAPP_MESSAGE")
 
-          # 组装 PMS 消息
-          if [[ "${{ needs.pms.outputs.axios_sdk_name }}" != "" ]]; then
-            PMS_MESSAGE="📦 New Pms axios SDK is available: ${{ needs.pms.outputs.axios_sdk_name }}"
-          elif [[ "${{ needs.pms.outputs.new_axios_sdk }}" == "true" ]]; then
-            PMS_MESSAGE="❌ Pms axios SDK publish failed"
-          fi
-          if [[ "${{ needs.pms.outputs.fetch_sdk_name }}" != "" ]]; then
-            PMS_MESSAGE="${PMS_MESSAGE:+$PMS_MESSAGE<br>}📦 New Pms fetch SDK is available: ${{ needs.pms.outputs.fetch_sdk_name }}"
-          elif [[ "${{ needs.pms.outputs.new_fetch_sdk }}" == "true" ]]; then
-            PMS_MESSAGE="${PMS_MESSAGE:+$PMS_MESSAGE<br>}❌ Pms fetch SDK publish failed"
-          fi
+          PMS_MESSAGE=$(assemble_message "Pms" "${{ needs.pms.outputs.axios_sdk_name }}" "${{ needs.pms.outputs.new_axios_sdk }}" "${{ needs.pms.outputs.fetch_sdk_name }}" "${{ needs.pms.outputs.new_fetch_sdk }}")
           [[ ! -z "$PMS_MESSAGE" ]] && MESSAGES+=("$PMS_MESSAGE")
 
-          # 输出统一消息
-          FINAL_MESSAGE=$(IFS=$'\n'; echo "${MESSAGES[*]}")
+          # 组装最终消息
+          FINAL_MESSAGE=$(IFS=$';'; echo "${MESSAGES[*]}")
           echo "message=$FINAL_MESSAGE" >> $GITHUB_OUTPUT
+
+      - name: Assemble Comment
+        id: assemble_comment
+        run: |
+          COMMENT="🚀 SDK 发布成功!<br>$(echo "${{ steps.assemble_message.outputs.message }}" | sed 's|;|<br>|g')"
+          echo "comment=$COMMENT" >> $GITHUB_OUTPUT
 
       - name: Comment PR
         uses: thollander/actions-comment-pull-request@v2
         with:
-          message: ${{ steps.assemble_message.outputs.message }}
+          message: ${{ steps.assemble_comment.outputs.comment }}
           reactions: eyes, rocket
 
       - name: Feishu Robot Message
         run: |
-          MESSAGE=$(echo "${{ steps.assemble_message.outputs.message }}" | sed 's|<br>|\\n|g')
+          MESSAGE=$(echo "${{ steps.assemble_message.outputs.message }}" | sed 's|;|\\n|g')
           curl -X POST -H "Content-Type: application/json" \
             -d '{
               "msg_type": "post",
