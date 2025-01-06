@@ -27,23 +27,17 @@ jobs:
     needs: changes-detection
     uses: ./.github/workflows/test.yml
     with:
-      # aiot_changed: ${{ needs.changes-detection.outputs.aiot == 'true' }}
-      # auth_changed: ${{ needs.changes-detection.outputs.auth == 'true' }}
-      # pal_changed: ${{ needs.changes-detection.outputs.pal == 'true' }}
-      # palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
-      # pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
-      aiot_changed: ${{ 'false' == 'true' }}
-      auth_changed: ${{ 'false' == 'true' }}
-      pal_changed: ${{ 'false' == 'true' }}
-      palapp_changed: ${{ 'false' == 'true' }}
-      pms_changed: ${{ 'false' == 'true' }}
+      aiot_changed: ${{ needs.changes-detection.outputs.aiot == 'true' }}
+      auth_changed: ${{ needs.changes-detection.outputs.auth == 'true' }}
+      pal_changed: ${{ needs.changes-detection.outputs.pal == 'true' }}
+      palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
+      pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
       portal_changed: ${{ needs.changes-detection.outputs.portal == 'true' }}
     secrets: inherit
 
   aiot:
     needs: [changes-detection, test]
-    # if: ${{ needs.changes-detection.outputs.aiot == 'true' && needs.test.result != 'failure' }}
-    if: ${{ 'true' == 'false' }}
+    if: ${{ needs.changes-detection.outputs.aiot == 'true' && needs.test.result != 'failure' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: aiot_tag
@@ -55,8 +49,7 @@ jobs:
 
   auth:
     needs: [changes-detection, test]
-    # if: ${{ needs.changes-detection.outputs.auth == 'true' && needs.test.result != 'failure' }}
-    if: ${{ 'true' == 'false' }}
+    if: ${{ needs.changes-detection.outputs.auth == 'true' && needs.test.result != 'failure' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: auth_tag
@@ -68,8 +61,7 @@ jobs:
 
   pal:
     needs: [changes-detection, test]
-    # if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.test.result != 'failure' }}
-    if: ${{ 'true' == 'false' }}
+    if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.test.result != 'failure' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pal_tag
@@ -81,8 +73,7 @@ jobs:
 
   palapp:
     needs: [changes-detection, test]
-    # if: ${{ needs.changes-detection.outputs.palapp == 'true' && needs.test.result != 'failure' }}
-    if: ${{ 'true' == 'false' }}
+    if: ${{ needs.changes-detection.outputs.palapp == 'true' && needs.test.result != 'failure' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: palapp_tag
@@ -94,8 +85,7 @@ jobs:
 
   pms:
     needs: [changes-detection, test]
-    # if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.test.result != 'failure' }}
-    if: ${{ 'true' == 'false' }}
+    if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.test.result != 'failure' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pms_tag
