@@ -172,7 +172,7 @@ jobs:
           # Portal Service
           if [[ "${{ needs.portal.result }}" != "skipped" ]]; then
             if [[ "${{ needs.portal.outputs.docker_image_tag }}" != "" && "${{ needs.portal.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG pms_tag=${{ needs.portal.outputs.docker_image_tag }}"
+              TAG="$TAG portal_tag=${{ needs.portal.outputs.docker_image_tag }}"
             fi
           fi
 
