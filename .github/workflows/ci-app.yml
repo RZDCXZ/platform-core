@@ -14,7 +14,7 @@ on:
       axios_sdk:
         description: "Axios SDK name without version"
         type: string
-        required: true
+        required: false
       fetch_sdk:
         description: "Fetch SDK name without version"
         type: string
@@ -87,11 +87,16 @@ jobs:
               echo "new_fetch_sdk=true" >> $GITHUB_OUTPUT
             fi
 
-            if npm view ${{inputs.axios_sdk}}@${{ steps.sdk-version.outputs.sdk_version }} time --json; then
-              echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
+            if ${{inputs.axios_sdk}}; then
+              if npm view ${{inputs.axios_sdk}}@${{ steps.sdk-version.outputs.sdk_version }} time --json; then
+                echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
+              else
+                echo "new_axios_sdk=true" >> $GITHUB_OUTPUT
+              fi
             else
-              echo "new_axios_sdk=true" >> $GITHUB_OUTPUT
+              echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
             fi
+
           else
             echo "new_fetch_sdk=false" >> $GITHUB_OUTPUT
             echo "new_axios_sdk=false" >> $GITHUB_OUTPUT

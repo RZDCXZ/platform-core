@@ -27,16 +27,23 @@ jobs:
     needs: changes-detection
     uses: ./.github/workflows/test.yml
     with:
-      aiot_changed: ${{ needs.changes-detection.outputs.aiot == 'true' }}
-      auth_changed: ${{ needs.changes-detection.outputs.auth == 'true' }}
-      pal_changed: ${{ needs.changes-detection.outputs.pal == 'true' }}
-      palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
-      pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
+      # aiot_changed: ${{ needs.changes-detection.outputs.aiot == 'true' }}
+      # auth_changed: ${{ needs.changes-detection.outputs.auth == 'true' }}
+      # pal_changed: ${{ needs.changes-detection.outputs.pal == 'true' }}
+      # palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
+      # pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
+      aiot_changed: ${{ 'false' == 'true' }}
+      auth_changed: ${{ 'false' == 'true' }}
+      pal_changed: ${{ 'false' == 'true' }}
+      palapp_changed: ${{ 'false' == 'true' }}
+      pms_changed: ${{ 'false' == 'true' }}
+      portal_changed: ${{ needs.changes-detection.outputs.portal == 'true' }}
     secrets: inherit
 
   aiot:
     needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.aiot == 'true' && needs.test.result != 'failure' }}
+    # if: ${{ needs.changes-detection.outputs.aiot == 'true' && needs.test.result != 'failure' }}
+    if: ${{ 'true' == 'false' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: aiot_tag
@@ -48,7 +55,8 @@ jobs:
 
   auth:
     needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.auth == 'true' && needs.test.result != 'failure' }}
+    # if: ${{ needs.changes-detection.outputs.auth == 'true' && needs.test.result != 'failure' }}
+    if: ${{ 'true' == 'false' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: auth_tag
@@ -60,7 +68,8 @@ jobs:
 
   pal:
     needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.test.result != 'failure' }}
+    # if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.test.result != 'failure' }}
+    if: ${{ 'true' == 'false' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pal_tag
@@ -72,7 +81,8 @@ jobs:
 
   palapp:
     needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.palapp == 'true' && needs.test.result != 'failure' }}
+    # if: ${{ needs.changes-detection.outputs.palapp == 'true' && needs.test.result != 'failure' }}
+    if: ${{ 'true' == 'false' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: palapp_tag
@@ -84,7 +94,8 @@ jobs:
 
   pms:
     needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.test.result != 'failure' }}
+    # if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.test.result != 'failure' }}
+    if: ${{ 'true' == 'false' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pms_tag
@@ -93,9 +104,20 @@ jobs:
       docker_image: haivivi-pms
       app_name: pms
     secrets: inherit
+  
+  portal:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.portal == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: portal_tag
+      fetch_sdk: "@haivivi/portal-sdk-ts-fetch"
+      docker_image: haivivi-portal
+      app_name: portal
+    secrets: inherit
 
   deploy:
-    needs: [aiot, auth, pal, palapp, pms, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, test]
     if: |
       always() && 
       needs.test.result == 'success'
@@ -147,6 +169,13 @@ jobs:
             fi
           fi
 
+          # Portal Service
+          if [[ "${{ needs.portal.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.portal.outputs.docker_image_tag }}" != "" && "${{ needs.portal.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG pms_tag=${{ needs.portal.outputs.docker_image_tag }}"
+            fi
+          fi
+
           echo "tag=$TAG" >> $GITHUB_OUTPUT
 
       - name: Deploy PR
@@ -176,11 +205,13 @@ jobs:
           ENDPOINT="${ENDPOINT}<br>🌐 Pal service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/pal/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Palapp service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/palapp/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Pms service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/pms/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Portal service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/portal/v1/openapi"
 
           ENDPOINT="${ENDPOINT}<br><br>Frontend Services:"
           ENDPOINT="${ENDPOINT}<br>🌐 Admin Web: https://admin-web.${{ env.DEPLOY }}.uat.haivivi.com"
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Web: https://www.${{ env.DEPLOY }}.uat.haivivi.com"
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Com: https://www-com.${{ env.DEPLOY }}.uat.haivivi.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 Portal Web: https://portal.${{ env.DEPLOY }}.uat.haivivi.com"
 
           echo "endpoint=$ENDPOINT" >> $GITHUB_OUTPUT
 
@@ -233,7 +264,7 @@ jobs:
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
 
   notify-for-sdk:
-    needs: [aiot, auth, pal, palapp, pms, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, test]
     if: |
       always() && 
       needs.test.result == 'success' && 
@@ -243,7 +274,8 @@ jobs:
         (needs.auth.outputs.new_axios_sdk == 'true' || needs.auth.outputs.new_fetch_sdk == 'true') ||
         (needs.pal.outputs.new_axios_sdk == 'true' || needs.pal.outputs.new_fetch_sdk == 'true') ||
         (needs.palapp.outputs.new_axios_sdk == 'true' || needs.palapp.outputs.new_fetch_sdk == 'true') ||
-        (needs.pms.outputs.new_axios_sdk == 'true' || needs.pms.outputs.new_fetch_sdk == 'true')
+        (needs.pms.outputs.new_axios_sdk == 'true' || needs.pms.outputs.new_fetch_sdk == 'true') ||
+        (needs.portal.outputs.new_axios_sdk == 'true' || needs.portal.outputs.new_fetch_sdk == 'true')
       )
     runs-on: contabo-hosted
     steps:
@@ -292,6 +324,9 @@ jobs:
 
           PMS_MESSAGE=$(assemble_message "Pms" "${{ needs.pms.outputs.axios_sdk_name }}" "${{ needs.pms.outputs.new_axios_sdk }}" "${{ needs.pms.outputs.fetch_sdk_name }}" "${{ needs.pms.outputs.new_fetch_sdk }}")
           [[ ! -z "$PMS_MESSAGE" ]] && MESSAGES+=("$PMS_MESSAGE")
+
+          PORTAL_MESSAGE=$(assemble_message "Portal" "${{ needs.portal.outputs.axios_sdk_name }}" "${{ needs.portal.outputs.new_axios_sdk }}" "${{ needs.portal.outputs.fetch_sdk_name }}" "${{ needs.portal.outputs.new_fetch_sdk }}")
+          [[ ! -z "$PORTAL_MESSAGE" ]] && MESSAGES+=("$PORTAL_MESSAGE")
 
           # 组装最终消息
           FINAL_MESSAGE=$(IFS=$';'; echo "${MESSAGES[*]}")

@@ -18,6 +18,9 @@ on:
       pms:
         description: "Whether pms files changed"
         value: ${{ jobs.changes.outputs.pms }}
+      portal:
+        description: "Whether portal files changed"
+        value: ${{ jobs.changes.outputs.portal }}
 
 jobs:
   changes:
@@ -28,6 +31,7 @@ jobs:
       pal: ${{ steps.paths-filter.outputs.pal }}
       palapp: ${{ steps.paths-filter.outputs.palapp }}
       pms: ${{ steps.paths-filter.outputs.pms }}
+      portal: ${{ steps.paths-filter.outputs.portal }}
     steps:
       - uses: actions/checkout@v4
       
@@ -50,3 +54,6 @@ jobs:
             pms:
               - 'apps/pms/**'
               - 'packages/pms-sdk-ts/**'
+            portal:
+              - 'apps/portal/**'
+              - 'packages/portal-sdk-ts/**'
