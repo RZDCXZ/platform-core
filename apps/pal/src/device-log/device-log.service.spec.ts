@@ -1,13 +1,17 @@
 import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
 import { getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { NotFoundException, PreconditionFailedException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model, Types } from 'mongoose';
+import { createClient, RedisClientType } from 'redis';
 
+import { errCodes } from 'src/common';
 import { settings } from 'src/config';
 import { UserService } from 'src/user';
 import { VirtualDevice } from 'src/virtual-device';
 
+import { DeviceLogBackupService } from './device-log-backup.service';
 import { DeviceLogService } from './device-log.service';
 import { CreateDeviceLogAiotInputCommandDto } from './dto/create-device-aiot-input-command.dto';
 import { CreateDeviceLogAiotInputMessageDto } from './dto/create-device-aiot-input-message.dto';
@@ -22,6 +26,12 @@ import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-u
 import { CreateDeviceLogVdReportCreatedDto } from './dto/create-device-log-vd-report-created.dto';
 import { CreateDeviceLogVdUpdatedDto } from './dto/create-device-log-vd-updated.dto';
 import { CreateDeviceLogDto } from './dto/create-device-log.dto';
+import { Sort } from './dto/list-device-log-by-timeline.dto';
+import {
+  DeviceLogBackup,
+  DeviceLogBackupSchema,
+  DeviceLogBackupStatus,
+} from './entities/device-log-backup.entity';
 import {
   DeviceLog,
   DeviceLogSchema,
@@ -37,6 +47,12 @@ const mockDeviceLog = (): CreateDeviceLogDto => ({
   userId: '659602f51c6b08c9d3f4ef43',
 });
 
+const mockAnotherDeviceLog = (): CreateDeviceLogDto => ({
+  source: DeviceLogSource.SYSTEM,
+  type: DeviceLogType.VD_CREATED,
+  userId: '659602f51c6b08c9d3f4ef43',
+});
+
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-log-service-test`;
 jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   getUser: jest.fn(),
@@ -45,34 +61,55 @@ jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
   listProjectGears: jest.fn(),
 }));
 
+const { host } = settings.redis;
 describe('DeviceLogService', () => {
+  let deviceLogBackupService: DeviceLogBackupService;
   let deviceLogService: DeviceLogService;
   let mongoConnection: Connection;
   let deviceLogModel: Model<DeviceLog>;
+  let deviceLogBackupModel: Model<DeviceLogBackup>;
+  let redisClient: RedisClientType;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
+    redisClient = createClient({ database: 2, url: `redis://${host}` });
+    await redisClient.connect();
     deviceLogModel = mongoConnection.model<DeviceLog>(
       DeviceLog.name,
       DeviceLogSchema,
     );
-
+    deviceLogBackupModel = mongoConnection.model<DeviceLogBackup>(
+      DeviceLogBackup.name,
+      DeviceLogBackupSchema,
+    );
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         DeviceLogService,
+        DeviceLogBackupService,
         {
           provide: getModelToken(DeviceLog.name),
           useValue: deviceLogModel,
+        },
+        {
+          provide: getModelToken(DeviceLogBackup.name),
+          useValue: deviceLogBackupModel,
         },
         UserService,
         {
           provide: 'AIOT_CLIENT',
           useValue: {},
         },
+        {
+          provide: 'REDIS_CLIENT',
+          useValue: redisClient,
+        },
       ],
     }).compile();
 
     deviceLogService = module.get<DeviceLogService>(DeviceLogService);
+    deviceLogBackupService = module.get<DeviceLogBackupService>(
+      DeviceLogBackupService,
+    );
     (getUser as jest.Mock).mockResolvedValue({
       data: {
         id: '659602f51c6b08c9d3f4ef43',
@@ -94,9 +131,12 @@ describe('DeviceLogService', () => {
     // drop the database
     await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
+    await redisClient.disconnect();
   });
 
   afterEach(async () => {
+    await redisClient.flushDb();
+    jest.restoreAllMocks();
     const collections = mongoConnection.collections;
     for (const key in collections) {
       const collection = collections[key];
@@ -394,6 +434,42 @@ describe('DeviceLogService', () => {
     });
   });
 
+  describe('listByTimeline', () => {
+    it('should list device logs from both backup and database', async () => {
+      const deviceLog = await deviceLogService.create(mockDeviceLog());
+      await deviceLogBackupService.generate(new Date());
+      await deviceLogService.delete(deviceLog.id);
+      const backup = await deviceLogBackupService.list({});
+      const backupId = backup[0].id;
+
+      await deviceLogService.create(mockDeviceLog());
+      await deviceLogService.create(mockAnotherDeviceLog());
+
+      jest
+        .spyOn(deviceLogService, 'getJsonl')
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        .mockImplementation(async (backupId) => {
+          return JSON.stringify(deviceLog);
+        });
+
+      const deviceLogs = await deviceLogService.listByTimeline({
+        userId: mockDeviceLog().userId,
+        createAt_gt: new Date(0),
+        createAt_lt: new Date(),
+        _sort: Sort.CREATE_AT_ASC,
+        _limit: 10,
+      });
+
+      expect(deviceLogs).toBeDefined();
+      expect(deviceLogs).toHaveLength(3);
+      expect(
+        deviceLogs.filter((log) =>
+          (log.id as string).startsWith(`backups/${backupId}`),
+        ),
+      ).toHaveLength(1);
+    });
+  });
+
   describe('listDeviceLog', () => {
     it('should list device log', async () => {
       await deviceLogService.create(mockDeviceLog());
@@ -451,6 +527,148 @@ describe('DeviceLogService', () => {
         moderation: null,
       });
       expect(unset.moderation).toBeUndefined();
+    });
+  });
+
+  describe('listRecordsByBackupId', () => {
+    it('should throw error', async () => {
+      await expect(
+        deviceLogService.listRecordsByBackupId('659602f51c6b08c9d3f4ef43'),
+      ).rejects.toThrow(
+        new NotFoundException({
+          code: errCodes.DEVICE_LOG_BACKUP_NOT_FOUND,
+          message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+          details: [
+            {
+              field: 'deviceLogBackupId',
+              message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+            },
+          ],
+        }),
+      );
+
+      await deviceLogService.create(mockDeviceLog());
+      await deviceLogBackupService.generate(new Date());
+      const backup = await deviceLogBackupService.list({});
+      const id = backup[0].id;
+
+      await expect(deviceLogService.listRecordsByBackupId(id)).rejects.toThrow(
+        new PreconditionFailedException({
+          code: errCodes.BACKUP_STATUS_ERROR,
+          message: `Status of device log backup ${id} is OPEN`,
+        }),
+      );
+    });
+
+    it('should list device logs from backup', async () => {
+      const deviceLog = await deviceLogService.create(mockDeviceLog());
+      await deviceLogBackupService.generate(new Date());
+      await deviceLogService.delete(deviceLog.id);
+      const backup = await deviceLogBackupService.list({});
+      const id = backup[0].id;
+      await deviceLogBackupModel.findByIdAndUpdate(id, {
+        status: DeviceLogBackupStatus.CLOSE,
+      });
+      jest
+        .spyOn(deviceLogService, 'getJsonl')
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        .mockImplementation(async (id) => {
+          return JSON.stringify(deviceLog);
+        });
+      const deviceLogs = await deviceLogService.listRecordsByBackupId(id);
+      expect(deviceLogs).toBeDefined();
+      expect(deviceLogs).toHaveLength(1);
+      expect(
+        deviceLogs.filter((log) =>
+          (log.id as string).startsWith(`backups/${id}`),
+        ),
+      ).toHaveLength(1);
+    });
+  });
+
+  describe('getRecordByBackupId', () => {
+    it('should throw error', async () => {
+      await expect(
+        deviceLogService.getRecordByBackupId(
+          '659602f51c6b08c9d3f4ef43',
+          '659602f51c6b08c9d3f4ef43',
+        ),
+      ).rejects.toThrow(
+        new NotFoundException({
+          code: errCodes.DEVICE_LOG_BACKUP_NOT_FOUND,
+          message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+          details: [
+            {
+              field: 'deviceLogBackupId',
+              message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+            },
+          ],
+        }),
+      );
+
+      const deviceLog = await deviceLogService.create(mockDeviceLog());
+      await deviceLogBackupService.generate(new Date());
+      await deviceLogService.delete(deviceLog.id);
+      const backup = await deviceLogBackupService.list({});
+      const id = backup[0].id;
+
+      await expect(
+        deviceLogService.getRecordByBackupId(id, '659602f51c6b08c9d3f4ef43'),
+      ).rejects.toThrow(
+        new PreconditionFailedException({
+          code: errCodes.BACKUP_STATUS_ERROR,
+          message: `Status of device log backup ${id} is OPEN`,
+        }),
+      );
+      await deviceLogBackupModel.findByIdAndUpdate(id, {
+        status: DeviceLogBackupStatus.CLOSE,
+      });
+      jest
+        .spyOn(deviceLogService, 'getJsonl')
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        .mockImplementation(async (id) => {
+          return JSON.stringify(deviceLog);
+        });
+      await expect(
+        deviceLogService.getRecordByBackupId(id, '659602f51c6b08c9d3f4ef43'),
+      ).rejects.toThrow(
+        new NotFoundException({
+          code: errCodes.DEVICE_LOG_NOT_FOUND,
+          message: `Device log 659602f51c6b08c9d3f4ef43 not found in backup ${id}`,
+          details: [
+            {
+              field: 'deviceLogId',
+              message: `Device log 659602f51c6b08c9d3f4ef43 not found in backup ${id}`,
+            },
+          ],
+        }),
+      );
+    });
+
+    it('should get device logs from backup', async () => {
+      const createdLog = await deviceLogService.create(mockDeviceLog());
+      await deviceLogBackupService.generate(new Date());
+      await deviceLogService.delete(createdLog.id);
+      const backup = await deviceLogBackupService.list({});
+      const id = backup[0].id;
+      await deviceLogBackupModel.findByIdAndUpdate(id, {
+        status: DeviceLogBackupStatus.CLOSE,
+      });
+      jest
+        .spyOn(deviceLogService, 'getJsonl')
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        .mockImplementation(async (id) => {
+          return JSON.stringify(createdLog);
+        });
+
+      const deviceLogs = await deviceLogService.listRecordsByBackupId(id);
+      const deviceLogId = deviceLogs[0].id.split('device-logs/')[1];
+      const deviceLog = await deviceLogService.getRecordByBackupId(
+        id,
+        deviceLogId,
+      );
+      expect(deviceLog).toBeDefined();
+      expect(deviceLog.id).toBe(`backups/${id}/device-logs/${deviceLogId}`);
     });
   });
 });

@@ -3,6 +3,7 @@ import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model } from 'mongoose';
+import { createClient, RedisClientType } from 'redis';
 
 import { settings } from 'src/config';
 import { mutiload } from 'src/lib/s3';
@@ -38,6 +39,7 @@ const mockDeviceLog2 = (): CreateDeviceLogDto => ({
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-log-backup-service-test`;
+const { host } = settings.redis;
 jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   getUser: jest.fn(),
 }));
@@ -54,9 +56,12 @@ describe('DeviceLogBackupService', () => {
   let mongoConnection: Connection;
   let deviceLogModel: Model<DeviceLog>;
   let deviceLogBackupModel: Model<DeviceLogBackup>;
+  let redisClient: RedisClientType;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
+    redisClient = createClient({ database: 2, url: `redis://${host}` });
+    await redisClient.connect();
     deviceLogModel = mongoConnection.model<DeviceLog>(
       DeviceLog.name,
       DeviceLogSchema,
@@ -81,6 +86,10 @@ describe('DeviceLogBackupService', () => {
         {
           provide: 'AIOT_CLIENT',
           useValue: {},
+        },
+        {
+          provide: 'REDIS_CLIENT',
+          useValue: redisClient,
         },
       ],
     }).compile();
@@ -112,10 +121,12 @@ describe('DeviceLogBackupService', () => {
   afterAll(async () => {
     await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
+    await redisClient.disconnect();
   });
 
   afterEach(async () => {
     const collections = mongoConnection.collections;
+    await redisClient.flushDb();
     for (const key in collections) {
       const collection = collections[key];
       await collection.deleteMany({});

@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -29,6 +30,10 @@ import { DeviceLogService } from './device-log.service';
 import { CreateDeviceLogDto } from './dto/create-device-log.dto';
 import { GenerateDeviceLogBackupsDto } from './dto/generate-device-log-backups.dto';
 import { ListDeviceLogBackupQuery } from './dto/list-device-log-backup.dto';
+import {
+  ListDeviceLogByTimelineQuery,
+  Sort,
+} from './dto/list-device-log-by-timeline.dto';
 import { ListDeviceLogQuery } from './dto/list-device-log.dto';
 import { UpdateModerationDto } from './dto/update-moderation.dto';
 import { DeviceLogBackup } from './entities/device-log-backup.entity';
@@ -73,6 +78,38 @@ export class DeviceLogController {
   }
 
   /**
+   * List device logs by timeline
+   */
+  @ApiOperation({ operationId: 'listDeviceLogsByTimeline' })
+  @ApiOkResponse({
+    description: 'A paged array of device log in dedicate timeline.',
+    type: [DeviceLog],
+  })
+  @Get('@timeline')
+  listDeviceLogsByTimeline(@Query() query: ListDeviceLogByTimelineQuery) {
+    const { userId, virtualDeviceIds, gearIds } = query;
+    if (!userId && !virtualDeviceIds && !gearIds) {
+      throw new BadRequestException({
+        code: errCodes.MISSING_QUERY_PARAMS,
+        message:
+          'userId, virtualDeviceIds, or gearIds must be provided, at least one is required.',
+      });
+    }
+    const {
+      _sort = Sort.CREATE_AT_DESC,
+      createAt_gt = new Date(0),
+      createAt_lt = new Date(),
+      ...rest
+    } = query;
+    return this.deviceLogService.listByTimeline({
+      _sort,
+      createAt_gt,
+      createAt_lt,
+      ...rest,
+    });
+  }
+
+  /**
    * generate device log backups
    */
   @ApiOperation({ operationId: 'generateDeviceLogBackups' })
@@ -102,6 +139,38 @@ export class DeviceLogController {
     const data = await this.deviceLogBackupService.list(query);
     res.set({ 'X-Total-Count': count.toString() }).json(data);
     return data;
+  }
+
+  /**
+   * Get device log from backup
+   */
+  @ApiOperation({ operationId: 'getDeviceLogFromBackup' })
+  @ApiOkResponse({
+    description: 'The device log from backup with expected id.',
+    type: DeviceLog,
+  })
+  @Get('backups/:deviceLogBackupId/device-logs/:deviceLogId')
+  getFromBackup(
+    @Param('deviceLogBackupId') deviceLogBackupId: string,
+    @Param('deviceLogId') deviceLogId: string,
+  ) {
+    return this.deviceLogService.getRecordByBackupId(
+      deviceLogBackupId,
+      deviceLogId,
+    );
+  }
+
+  /**
+   * List device logs from backup
+   */
+  @ApiOperation({ operationId: 'listDeviceLogsFromBackup' })
+  @ApiOkResponse({
+    description: 'The device logs from backup with expected id.',
+    type: [DeviceLog],
+  })
+  @Get('backups/:deviceLogBackupId/device-logs')
+  listFromBackup(@Param('deviceLogBackupId') deviceLogBackupId: string) {
+    return this.deviceLogService.listRecordsByBackupId(deviceLogBackupId);
   }
 
   /**

@@ -41,8 +41,8 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: aiot_tag
-      axios_sdk: "@haivivi/aiot-sdk-ts"
-      fetch_sdk: "@haivivi/aiot-sdk-ts-fetch"
+      axios_sdk: '@haivivi/aiot-sdk-ts'
+      fetch_sdk: '@haivivi/aiot-sdk-ts-fetch'
       docker_image: haivivi-aiot
       app_name: aiot
     secrets: inherit
@@ -53,8 +53,8 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: auth_tag
-      axios_sdk: "@haivivi/auth-sdk-ts"
-      fetch_sdk: "@haivivi/auth-sdk-ts-fetch"
+      axios_sdk: '@haivivi/auth-sdk-ts'
+      fetch_sdk: '@haivivi/auth-sdk-ts-fetch'
       docker_image: haivivi-auth
       app_name: auth
     secrets: inherit
@@ -65,8 +65,8 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pal_tag
-      axios_sdk: "@haivivi/pal-sdk-ts"
-      fetch_sdk: "@haivivi/pal-sdk-ts-fetch"
+      axios_sdk: '@haivivi/pal-sdk-ts'
+      fetch_sdk: '@haivivi/pal-sdk-ts-fetch'
       docker_image: haivivi-pal
       app_name: pal
     secrets: inherit
@@ -77,8 +77,8 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: palapp_tag
-      axios_sdk: "@haivivi/palapp-sdk-ts"
-      fetch_sdk: "@haivivi/palapp-sdk-ts-fetch"
+      axios_sdk: '@haivivi/palapp-sdk-ts'
+      fetch_sdk: '@haivivi/palapp-sdk-ts-fetch'
       docker_image: haivivi-palapp
       app_name: palapp
     secrets: inherit
@@ -89,19 +89,19 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pms_tag
-      axios_sdk: "@haivivi/pms-sdk-ts"
-      fetch_sdk: "@haivivi/pms-sdk-ts-fetch"
+      axios_sdk: '@haivivi/pms-sdk-ts'
+      fetch_sdk: '@haivivi/pms-sdk-ts-fetch'
       docker_image: haivivi-pms
       app_name: pms
     secrets: inherit
-  
+
   portal:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.portal == 'true' && needs.test.result != 'failure' }}
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: portal_tag
-      fetch_sdk: "@haivivi/portal-sdk-ts-fetch"
+      fetch_sdk: '@haivivi/portal-sdk-ts-fetch'
       docker_image: haivivi-portal
       app_name: portal
     secrets: inherit

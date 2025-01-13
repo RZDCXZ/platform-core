@@ -1,7 +1,10 @@
+import { Readable } from 'stream';
+
 import {
   AbortMultipartUploadCommandOutput,
   CompleteMultipartUploadCommandOutput,
   DeleteObjectCommand,
+  GetObjectCommand,
   HeadObjectCommand,
   HeadObjectCommandOutput,
   S3Client,
@@ -169,5 +172,35 @@ export const getObjectMetadata = async (
     );
   } catch (err) {
     console.error('Error deleting object:', err);
+  }
+};
+
+/**
+ * 获取文件
+ * @param fileUrl 文件url
+ */
+export const getObject = async (fileUrl: string): Promise<Buffer> => {
+  const bucket = settings.oss.bucket;
+  const [, key] = fileUrl.split(bucket);
+  try {
+    const command = new GetObjectCommand({
+      Bucket: bucket,
+      Key: key,
+    });
+
+    const response = await client.send(command);
+    const stream = response.Body;
+    if (!stream) {
+      throw new Error('Response body is empty');
+    }
+
+    const chucks: Uint8Array[] = [];
+    for await (const chuck of stream as Readable) {
+      chucks.push(chuck);
+    }
+
+    return Buffer.concat(chucks);
+  } catch (err) {
+    console.error('Error get file:', err);
   }
 };

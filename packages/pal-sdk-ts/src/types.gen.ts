@@ -3163,6 +3163,8 @@ export type SetupDeviceDto = {
     eid: string;
 };
 
+export type Sort = '-createAt' | 'createAt';
+
 export type Subscription = {
     status: SubscriptionStatus;
     channel: PlanChannel;
@@ -4875,6 +4877,83 @@ export type ListDeviceLogsResponse = (Array<DeviceLog>);
 
 export type ListDeviceLogsError = unknown;
 
+export type ListDeviceLogsByTimelineData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: Sort;
+        /**
+         * 成就 ID 数组
+         */
+        achievementIds?: Array<(string)>;
+        /**
+         * 成就进度 ID 数组
+         */
+        achievementProgressIds?: Array<(string)>;
+        /**
+         * 成就类别 ID 数组
+         */
+        achievementTypeIds?: Array<(string)>;
+        /**
+         * 发生时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 发生时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * series数组
+         */
+        deviceSeries?: Array<(number)>;
+        /**
+         * aiot 的设备 ID 数组
+         */
+        gearIds?: Array<(string)>;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 内容适度 存在查询
+         */
+        moderation_exists?: boolean;
+        /**
+         * 内容适度 标志查询
+         */
+        'moderation.flagged'?: boolean;
+        /**
+         * 报告 ID 数组
+         */
+        reportIds?: Array<(string)>;
+        /**
+         * 类别
+         */
+        type?: Array<(string)>;
+        /**
+         * 用户ID
+         */
+        userId?: string;
+        /**
+         * 用户 scope
+         */
+        userScope?: string;
+        /**
+         * 虚拟设备 ID 数组数组
+         */
+        virtualDeviceIds?: Array<(string)>;
+    };
+};
+
+export type ListDeviceLogsByTimelineResponse = (Array<DeviceLog>);
+
+export type ListDeviceLogsByTimelineError = unknown;
+
 export type GenerateDeviceLogBackupsData = {
     body: GenerateDeviceLogBackupsDto;
 };
@@ -4967,6 +5046,27 @@ export type ListDeviceLogBackupsData = {
 export type ListDeviceLogBackupsResponse = (Array<DeviceLogBackup>);
 
 export type ListDeviceLogBackupsError = unknown;
+
+export type GetDeviceLogFromBackupData = {
+    path: {
+        deviceLogBackupId: string;
+        deviceLogId: string;
+    };
+};
+
+export type GetDeviceLogFromBackupResponse = (DeviceLog);
+
+export type GetDeviceLogFromBackupError = unknown;
+
+export type ListDeviceLogsFromBackupData = {
+    path: {
+        deviceLogBackupId: string;
+    };
+};
+
+export type ListDeviceLogsFromBackupResponse = (Array<DeviceLog>);
+
+export type ListDeviceLogsFromBackupError = unknown;
 
 export type GetDeviceLogBackupData = {
     path: {
@@ -8038,6 +8138,15 @@ export const ListDeviceLogsResponseTransformer: ListDeviceLogsResponseTransforme
     return data;
 };
 
+export type ListDeviceLogsByTimelineResponseTransformer = (data: any) => Promise<ListDeviceLogsByTimelineResponse>;
+
+export const ListDeviceLogsByTimelineResponseTransformer: ListDeviceLogsByTimelineResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceLogModelResponseTransformer);
+    }
+    return data;
+};
+
 export type ListDeviceLogBackupsResponseTransformer = (data: any) => Promise<ListDeviceLogBackupsResponse>;
 
 export type DeviceLogBackupModelResponseTransformer = (data: any) => DeviceLogBackup;
@@ -8055,6 +8164,22 @@ export const DeviceLogBackupModelResponseTransformer: DeviceLogBackupModelRespon
 export const ListDeviceLogBackupsResponseTransformer: ListDeviceLogBackupsResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
         data.forEach(DeviceLogBackupModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDeviceLogFromBackupResponseTransformer = (data: any) => Promise<GetDeviceLogFromBackupResponse>;
+
+export const GetDeviceLogFromBackupResponseTransformer: GetDeviceLogFromBackupResponseTransformer = async (data) => {
+    DeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDeviceLogsFromBackupResponseTransformer = (data: any) => Promise<ListDeviceLogsFromBackupResponse>;
+
+export const ListDeviceLogsFromBackupResponseTransformer: ListDeviceLogsFromBackupResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceLogModelResponseTransformer);
     }
     return data;
 };
