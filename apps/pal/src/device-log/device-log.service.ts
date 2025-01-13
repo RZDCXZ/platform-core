@@ -455,6 +455,7 @@ export class DeviceLogService {
         .find({
           ...filter,
           'timeRange.start': { $lt: createAt_lt },
+          'timeRange.end': { $lt: createAt_gt },
         })
         .sort({ 'timeRange.end': -1 })
         .cursor() as unknown as Cursor<DeviceLogBackupDocument>;
@@ -501,6 +502,7 @@ export class DeviceLogService {
         .find({
           ...filter,
           'timeRange.end': { $gt: createAt_gt },
+          'timeRange.start': { $lt: createAt_lt },
         })
         .sort({ 'timeRange.start': 1 })
         .cursor() as unknown as Cursor<DeviceLogBackupDocument>;
