@@ -473,7 +473,7 @@ export class DeviceLogService {
 
             while (
               heap.getMax() &&
-              heap.getMax().value >= backup.timeRange.end.getTime()
+              -heap.getMax().value >= backup.timeRange.end.getTime()
             ) {
               totalSize += heap.getMax().data.size;
               heap.remove();
@@ -483,7 +483,7 @@ export class DeviceLogService {
             }
             backups.push(backup);
             heap.insert({
-              value: backup.timeRange.start.getTime(),
+              value: -backup.timeRange.start.getTime(),
               data: backup,
             });
           }
