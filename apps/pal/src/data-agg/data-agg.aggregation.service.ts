@@ -495,7 +495,7 @@ export class DataAggAggregationService {
     const { hourlyEventData, gearActiveData } = await this.aggregateTimeline({
       startTime,
       timezone,
-      format: '%Y-%U',
+      format: '%Y-%V',
       hourlyEventMatch,
       gearActiveMatch,
     });
@@ -504,21 +504,16 @@ export class DataAggAggregationService {
 
     const result = items
       .map(({ date, ...rest }) => {
-        // date 的格式是 %Y-%U, 转换成 Date, mongo中第一周周数为0
+        // date 的格式是 %Y-%V, 转换成 Date
         const [yearStr, weekStr] = date.split('-');
 
         const year = Number(yearStr);
-        const week = Number(weekStr) + 1;
+        const week = Number(weekStr);
 
-        const weekStart = dayjs()
-          .year(year)
-          .isoWeek(week)
-          .startOf('week')
-          // dayjs中的每周第一天为周日，这里加一处理
-          .add(1, 'day');
+        const weekStart = dayjs().year(year).isoWeek(week).startOf('isoWeek');
 
         let begin = weekStart.format('YYYY-MM-DD');
-        if (begin > endTime) return null;
+        if (endTime && dayjs(begin).isAfter(dayjs(endTime))) return null;
         if (startTime) {
           begin = dayjs
             .max(dayjs(begin), dayjs(startTime))
@@ -526,42 +521,20 @@ export class DataAggAggregationService {
         }
 
         let end = weekStart.add(6, 'day').format('YYYY-MM-DD');
-        if (end < startTime) return null;
+        if (startTime && dayjs(end).isBefore(dayjs(startTime))) return null;
         if (endTime) {
           end = dayjs.min(dayjs(end), dayjs(endTime)).format('YYYY-MM-DD');
         }
 
         return { ...rest, cutoffTime: `${begin}_${end}` };
       })
-      .filter(Boolean);
+      .filter(Boolean)
+      .sort((a, b) => {
+        const aStart = a.cutoffTime.split('_')[0];
+        const bStart = b.cutoffTime.split('_')[0];
+        return aStart.localeCompare(bStart);
+      });
 
-    // result 合并 cutoffTime 相同的项, 跨年的时候 mongo %U format 会将一周分为两部分，需要合并
-    const mergedResult = result.reduce((acc, cur) => {
-      const index = acc.findIndex((v) => v.cutoffTime === cur.cutoffTime);
-      if (index === -1) {
-        acc.push(cur);
-      } else {
-        acc[index] = {
-          ...acc[index],
-          onlineDevicesCount:
-            acc[index].onlineDevicesCount + cur.onlineDevicesCount,
-          humanInputWordsTotal:
-            acc[index].humanInputWordsTotal + cur.humanInputWordsTotal,
-          aiOutputWordsTotal:
-            acc[index].aiOutputWordsTotal + cur.aiOutputWordsTotal,
-          activatedDevicesCount:
-            acc[index].activatedDevicesCount + cur.activatedDevicesCount,
-          averageConversationRounds:
-            acc[index].averageConversationRounds +
-            cur.averageConversationRounds,
-          totalActivatedDevices:
-            acc[index].totalActivatedDevices + cur.totalActivatedDevices,
-          onlineRate: acc[index].onlineRate + cur.onlineRate,
-        };
-      }
-      return acc;
-    }, [] as WeeklyTimelineAggResult[]);
-
-    return mergedResult;
+    return result;
   }
 }
