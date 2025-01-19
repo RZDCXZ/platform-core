@@ -495,7 +495,7 @@ export class DataAggAggregationService {
     const { hourlyEventData, gearActiveData } = await this.aggregateTimeline({
       startTime,
       timezone,
-      format: '%Y-%V',
+      format: '%G-%V',
       hourlyEventMatch,
       gearActiveMatch,
     });
@@ -504,7 +504,7 @@ export class DataAggAggregationService {
 
     const result = items
       .map(({ date, ...rest }) => {
-        // date 的格式是 %Y-%V, 转换成 Date
+        // date 的格式是 %G-%V, 转换成 Date
         const [yearStr, weekStr] = date.split('-');
 
         const year = Number(yearStr);
@@ -513,7 +513,7 @@ export class DataAggAggregationService {
         const weekStart = dayjs().year(year).isoWeek(week).startOf('isoWeek');
 
         let begin = weekStart.format('YYYY-MM-DD');
-        if (endTime && dayjs(begin).isAfter(dayjs(endTime))) return null;
+        if (begin > endTime) return null;
         if (startTime) {
           begin = dayjs
             .max(dayjs(begin), dayjs(startTime))
@@ -521,7 +521,7 @@ export class DataAggAggregationService {
         }
 
         let end = weekStart.add(6, 'day').format('YYYY-MM-DD');
-        if (startTime && dayjs(end).isBefore(dayjs(startTime))) return null;
+        if (end < startTime) return null;
         if (endTime) {
           end = dayjs.min(dayjs(end), dayjs(endTime)).format('YYYY-MM-DD');
         }
