@@ -3,7 +3,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { AiotClientModule } from 'src/aiot-client';
-import { RedisModule } from 'src/redis';
+import { RedisLruModule } from 'src/redis-lru';
 import { UserModule } from 'src/user';
 
 import {
@@ -28,7 +28,7 @@ import { DeviceLog, DeviceLogSchema } from './entities/device-log.entity';
     ]),
     UserModule,
     AiotClientModule,
-    RedisModule,
+    RedisLruModule,
     BullModule.registerQueue({
       name: DeviceLogBackupQueueName,
     }),

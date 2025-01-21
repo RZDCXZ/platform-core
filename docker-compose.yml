@@ -18,6 +18,12 @@ services:
     image: redis/redis-stack-server
     ports:
       - 6379:6379
+  redis-lru:
+    image: redis/redis-stack-server
+    ports:
+      - 6380:6379
+    environment:
+      REDIS_ARGS: "--maxmemory 1gb --maxmemory-policy allkeys-lru"
   memcached:
     image: memcached
     ports:

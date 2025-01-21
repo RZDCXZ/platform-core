@@ -68,7 +68,8 @@ export class DeviceLogService {
     private readonly userService: UserService,
     @InjectModel(DeviceLogBackup.name)
     private readonly deviceLogBackupModel: Model<DeviceLogBackupDocument>,
-    @Inject('REDIS_CLIENT') private readonly redisClient: RedisClientType,
+    @Inject('REDIS_LRU_CLIENT')
+    private readonly redisLruClient: RedisClientType,
   ) {}
 
   async getSeriesNoOfGears(gearIds: string[]) {
@@ -582,7 +583,7 @@ export class DeviceLogService {
   async getJsonl(key: string) {
     let jsonl: string;
 
-    const cache = await this.redisClient.get(getRedisKey(key));
+    const cache = await this.redisLruClient.get(getRedisKey(key));
     if (cache) {
       jsonl = cache;
     } else {
@@ -594,7 +595,7 @@ export class DeviceLogService {
       try {
         const buffer = await getObject(fileUrl);
         jsonl = buffer.toString('utf-8');
-        await this.redisClient.set(getRedisKey(fileUrl), jsonl);
+        await this.redisLruClient.set(getRedisKey(key), jsonl);
       } catch (error) {
         throw new InternalServerErrorException({
           code: errCodes.FILE_NOT_FOUND,

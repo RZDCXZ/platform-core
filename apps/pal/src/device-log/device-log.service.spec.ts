@@ -61,19 +61,19 @@ jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
   listProjectGears: jest.fn(),
 }));
 
-const { host } = settings.redis;
+const { host } = settings.redisLru;
 describe('DeviceLogService', () => {
   let deviceLogBackupService: DeviceLogBackupService;
   let deviceLogService: DeviceLogService;
   let mongoConnection: Connection;
   let deviceLogModel: Model<DeviceLog>;
   let deviceLogBackupModel: Model<DeviceLogBackup>;
-  let redisClient: RedisClientType;
+  let redisLruClient: RedisClientType;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
-    redisClient = createClient({ database: 2, url: `redis://${host}` });
-    await redisClient.connect();
+    redisLruClient = createClient({ database: 2, url: `redis://${host}` });
+    await redisLruClient.connect();
     deviceLogModel = mongoConnection.model<DeviceLog>(
       DeviceLog.name,
       DeviceLogSchema,
@@ -100,8 +100,8 @@ describe('DeviceLogService', () => {
           useValue: {},
         },
         {
-          provide: 'REDIS_CLIENT',
-          useValue: redisClient,
+          provide: 'REDIS_LRU_CLIENT',
+          useValue: redisLruClient,
         },
       ],
     }).compile();
@@ -131,11 +131,11 @@ describe('DeviceLogService', () => {
     // drop the database
     await mongoConnection.db.dropDatabase();
     await mongoConnection.close();
-    await redisClient.disconnect();
+    await redisLruClient.disconnect();
   });
 
   afterEach(async () => {
-    await redisClient.flushDb();
+    await redisLruClient.flushDb();
     jest.restoreAllMocks();
     const collections = mongoConnection.collections;
     for (const key in collections) {

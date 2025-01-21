@@ -46,6 +46,7 @@ import { PmsClientModule } from './pms-client';
 import { PresetPromptModule } from './preset-prompt/preset-prompt.module';
 import { PublishMessageModule } from './publish-message';
 import { RedisModule } from './redis';
+import { RedisLruModule } from './redis-lru';
 import { ReportModule } from './report';
 import { SubscriptionModule } from './subscription';
 import { TagModule } from './tag/tag.module';
@@ -123,6 +124,7 @@ import { WebsiteContentModule } from './website-content';
     DataAggModule,
     AccessPolicyModule,
     TriggerModule,
+    RedisLruModule,
   ],
   controllers: [HelloController],
   providers: [

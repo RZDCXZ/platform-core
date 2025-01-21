@@ -36,6 +36,9 @@ export const settings = env({
   redis: {
     host: 'localhost',
   },
+  redisLru: {
+    host: 'localhost',
+  },
   swagger: {
     username: 'admin',
     password: 'Hai12345',
