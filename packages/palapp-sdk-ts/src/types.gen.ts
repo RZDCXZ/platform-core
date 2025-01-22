@@ -1728,7 +1728,7 @@ export type GetAchievementResponse = (PalAppAchievement);
 
 export type GetAchievementError = unknown;
 
-export type ListCharactersData = {
+export type ListCharactersByPolicyData = {
     query?: {
         /**
          * 分页大小
@@ -1758,6 +1758,65 @@ export type ListCharactersData = {
          * 虚拟设备 ID
          */
         virtualDeviceId?: string;
+    };
+};
+
+export type ListCharactersByPolicyResponse = (Array<PalAppCharacter>);
+
+export type ListCharactersByPolicyError = unknown;
+
+export type GetCharacterByPolicyData = {
+    path: {
+        characterId: string;
+    };
+};
+
+export type GetCharacterByPolicyResponse = (PalAppCharacter);
+
+export type GetCharacterByPolicyError = unknown;
+
+export type ListCharactersData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'deviceNum' | '-deviceNum' | 'displayOrder' | '-displayOrder';
+        /**
+         * 排序值
+         */
+        displayOrder_gt?: number;
+        /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
+         * 系列编码列表
+         */
+        series?: Array<(number)>;
+        /**
+         * 标签
+         */
+        tagIds?: Array<(string)>;
+        /**
+         * 预训练模型Id
+         */
+        tunedLLMId?: string;
+        /**
+         * 类型
+         */
+        type?: CharacterType;
+        /**
+         * 声音资源Id
+         */
+        voiceId?: string;
     };
 };
 
@@ -2219,7 +2278,7 @@ export type UnbindDeviceResponse = (void);
 
 export type UnbindDeviceError = unknown;
 
-export type ListVoicesData = {
+export type ListVoicesByPolicyData = {
     query?: {
         /**
          * 分页大小
@@ -2237,6 +2296,49 @@ export type ListVoicesData = {
          * 虚拟设备 ID
          */
         virtualDeviceId?: string;
+    };
+};
+
+export type ListVoicesByPolicyResponse = (Array<PalAppVoice>);
+
+export type ListVoicesByPolicyError = unknown;
+
+export type GetVoiceByPolicyData = {
+    path: {
+        voiceId: string;
+    };
+};
+
+export type GetVoiceByPolicyResponse = (PalAppVoice);
+
+export type GetVoiceByPolicyError = unknown;
+
+export type ListVoicesData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
+        /**
+         * 排序值
+         */
+        displayOrder_gt?: number;
+        /**
+         * 声音名称
+         */
+        name?: string;
+        /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
     };
 };
 
@@ -2434,7 +2536,7 @@ export const GetAchievementResponseTransformer: GetAchievementResponseTransforme
     return data;
 };
 
-export type ListCharactersResponseTransformer = (data: any) => Promise<ListCharactersResponse>;
+export type ListCharactersByPolicyResponseTransformer = (data: any) => Promise<ListCharactersByPolicyResponse>;
 
 export type PalAppCharacterModelResponseTransformer = (data: any) => PalAppCharacter;
 
@@ -2462,6 +2564,22 @@ export const PalAppCharacterModelResponseTransformer: PalAppCharacterModelRespon
     }
     return data;
 };
+
+export const ListCharactersByPolicyResponseTransformer: ListCharactersByPolicyResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppCharacterModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetCharacterByPolicyResponseTransformer = (data: any) => Promise<GetCharacterByPolicyResponse>;
+
+export const GetCharacterByPolicyResponseTransformer: GetCharacterByPolicyResponseTransformer = async (data) => {
+    PalAppCharacterModelResponseTransformer(data);
+    return data;
+};
+
+export type ListCharactersResponseTransformer = (data: any) => Promise<ListCharactersResponse>;
 
 export const ListCharactersResponseTransformer: ListCharactersResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
@@ -2761,7 +2879,7 @@ export const GetAchievementProgressResponseTransformer: GetAchievementProgressRe
     return data;
 };
 
-export type ListVoicesResponseTransformer = (data: any) => Promise<ListVoicesResponse>;
+export type ListVoicesByPolicyResponseTransformer = (data: any) => Promise<ListVoicesByPolicyResponse>;
 
 export type PalAppVoiceModelResponseTransformer = (data: any) => PalAppVoice;
 
@@ -2774,6 +2892,22 @@ export const PalAppVoiceModelResponseTransformer: PalAppVoiceModelResponseTransf
     }
     return data;
 };
+
+export const ListVoicesByPolicyResponseTransformer: ListVoicesByPolicyResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppVoiceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetVoiceByPolicyResponseTransformer = (data: any) => Promise<GetVoiceByPolicyResponse>;
+
+export const GetVoiceByPolicyResponseTransformer: GetVoiceByPolicyResponseTransformer = async (data) => {
+    PalAppVoiceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListVoicesResponseTransformer = (data: any) => Promise<ListVoicesResponse>;
 
 export const ListVoicesResponseTransformer: ListVoicesResponseTransformer = async (data) => {
     if (Array.isArray(data)) {

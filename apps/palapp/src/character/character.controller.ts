@@ -22,6 +22,7 @@ import {
 import { settings } from 'src/config';
 
 import { CharacterService } from './character.service';
+import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from './dto/list-character-by-policy.dto';
 import { PalAppListCharacterQuery } from './dto/list-character.dto';
 import { PalAppCharacter } from './entities/character.entity';
 
@@ -30,6 +31,43 @@ import { PalAppCharacter } from './entities/character.entity';
 @Controller('characters')
 export class CharacterController {
   constructor(private readonly characterService: CharacterService) {}
+
+  /**
+   * List characters with policy
+   */
+  @ApiOperation({ operationId: 'listCharactersByPolicy' })
+  @ApiOkResponse({
+    description: 'A paged array of characters.',
+    type: [PalAppCharacter],
+  })
+  @UseInterceptors(ListWithTotalHeaderInterceptor, SetCacheInterceptor)
+  @CacheTTL(settings.response.cache.ttl)
+  @Get('@byPolicy')
+  async listByPolicy(
+    @Query() query: PalAppListCharacterQueryByPolicy,
+    @Request() req: RequestWithPassport,
+  ) {
+    const ns = req.user.ns;
+    return await this.characterService.listByPolicy(query, ns);
+  }
+
+  /**
+   * Find character by id with policy
+   */
+  @ApiOperation({ operationId: 'getCharacterByPolicy' })
+  @ApiOkResponse({
+    description: 'The character with expected id.',
+    type: PalAppCharacter,
+  })
+  @UseInterceptors(SetCacheInterceptor)
+  @CacheTTL(settings.response.cache.ttl)
+  @Get(':characterId/@byPolicy')
+  async getByPolicy(
+    @Param('characterId') characterId: string,
+    @Request() req: RequestWithPassport,
+  ) {
+    return await this.characterService.getByPolicy(characterId, req.user.ns);
+  }
 
   /**
    * List characters
@@ -42,12 +80,8 @@ export class CharacterController {
   @UseInterceptors(ListWithTotalHeaderInterceptor, SetCacheInterceptor)
   @CacheTTL(settings.response.cache.ttl)
   @Get()
-  async list(
-    @Query() query: PalAppListCharacterQuery,
-    @Request() req: RequestWithPassport,
-  ) {
-    const ns = req.user.ns;
-    return await this.characterService.list(query, ns);
+  async list(@Query() query: PalAppListCharacterQuery) {
+    return await this.characterService.list(query);
   }
 
   /**

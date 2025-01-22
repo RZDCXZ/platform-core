@@ -1,5 +1,5 @@
 {
-  "hash": "4122c5dba82c811922c7b21ae9536b1b3449cedb808009f8e47425087f527faf",
+  "hash": "f400ff66b9273e792001caa239b21c787149d770da54e1bf3dea62f3560d1fac",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -307,11 +307,11 @@
         ]
       }
     },
-    "/palapp/v1/characters": {
+    "/palapp/v1/characters/@byPolicy": {
       "get": {
-        "operationId": "listCharacters",
+        "operationId": "listCharactersByPolicy",
         "summary": "",
-        "description": "List characters",
+        "description": "List characters with policy",
         "parameters": [
           {
             "name": "type",
@@ -350,6 +350,181 @@
             "description": "虚拟设备 ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "series",
+            "required": false,
+            "in": "query",
+            "description": "系列编码列表",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of characters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppCharacter"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "characters"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/characters/{characterId}/@byPolicy": {
+      "get": {
+        "operationId": "getCharacterByPolicy",
+        "summary": "",
+        "description": "Find character by id with policy",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The character with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppCharacter"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "characters"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/characters": {
+      "get": {
+        "operationId": "listCharacters",
+        "summary": "",
+        "description": "List characters",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "$ref": "#/components/schemas/CharacterType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "deviceNum",
+                "-deviceNum",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "tagIds",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "tunedLLMId",
+            "required": false,
+            "in": "query",
+            "description": "预训练模型Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "voiceId",
+            "required": false,
+            "in": "query",
+            "description": "声音资源Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
             }
           },
           {
@@ -1940,11 +2115,11 @@
         ]
       }
     },
-    "/palapp/v1/voices": {
+    "/palapp/v1/voices/@byPolicy": {
       "get": {
-        "operationId": "listVoices",
+        "operationId": "listVoicesByPolicy",
         "summary": "",
-        "description": "List voices",
+        "description": "List voices with policy",
         "parameters": [
           {
             "name": "name_like",
@@ -1960,6 +2135,137 @@
             "required": false,
             "in": "query",
             "description": "虚拟设备 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of voices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppVoice"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "voices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/voices/{voiceId}/@byPolicy": {
+      "get": {
+        "operationId": "getVoiceByPolicy",
+        "summary": "",
+        "description": "Find voice by id with policy",
+        "parameters": [
+          {
+            "name": "voiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The voice with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVoice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "voices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/voices": {
+      "get": {
+        "operationId": "listVoices",
+        "summary": "",
+        "description": "List voices",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "声音名称",
             "schema": {
               "type": "string"
             }

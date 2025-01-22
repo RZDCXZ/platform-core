@@ -45,19 +45,19 @@ export const settings = env({
     },
   },
   auth: {
-    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
+    endpoint: 'https://api.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
+    endpoint: 'https://api.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
+    endpoint: 'https://api.uat.haivivi.com',
     project: {
       key: 'bubblepal',
     },
   },
   pms: {
-    endpoint: 'https://v13.uat.haivivi.com',
+    endpoint: 'https://api.uat.haivivi.com',
   },
   www: {
     endpoint: 'https://www.uat.haivivi.com',

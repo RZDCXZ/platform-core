@@ -4,12 +4,15 @@ import {
   getVirtualDevice,
   listAccessPolicy,
   ListAccessPolicyData,
+  listCharacters,
+  ListCharactersData,
 } from '@haivivi/pal-sdk-ts-fetch';
 import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 
 import { errCodes } from 'src/common';
 import { SerialNumber } from 'src/device';
 
+import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from './dto/list-character-by-policy.dto';
 import { PalAppListCharacterQuery } from './dto/list-character.dto';
 import { PalAppCharacter } from './entities/character.entity';
 
@@ -36,8 +39,8 @@ const buildFiltersQuery = (type: CharacterType, tagIds: string[]) => {
 
 @Injectable()
 export class CharacterService {
-  async list(
-    query: PalAppListCharacterQuery,
+  async listByPolicy(
+    query: PalAppListCharacterQueryByPolicy,
     ns: string,
   ): Promise<ListCharacterResult> {
     const {
@@ -99,6 +102,54 @@ export class CharacterService {
       query: listQuery,
     } as ListAccessPolicyData);
     const list = res.data.map(({ character }) =>
+      PalAppCharacter.transToInstance(character),
+    );
+    const count = Number(res.response.headers.get('x-total-count'));
+    return { list, count };
+  }
+
+  async getByPolicy(characterId: string, ns: string): Promise<PalAppCharacter> {
+    // 检查访问权限
+    const listQuery: ListAccessPolicyData = {
+      query: {
+        resourceType: 'CHARACTER',
+        enablePopulate: true,
+        resource: characterId,
+        scope: [ns],
+        scopeLevel: 'NAMESPACE',
+      },
+    };
+
+    // 检查访问权限
+    const policyResult = await listAccessPolicy(listQuery);
+
+    if (!policyResult.data.length) {
+      throw new NotFoundException({
+        code: errCodes.CHARACTER_NOT_FOUND,
+        message: `Character ${characterId} not found or no access.`,
+        details: [
+          {
+            field: 'characterId',
+            message: `Character ${characterId} not found or no access.`,
+          },
+        ],
+      });
+    }
+
+    // 使用 policy 返回的 character 数据
+    const { character } = policyResult.data[0];
+    return PalAppCharacter.transToInstance(character);
+  }
+
+  async list(query: PalAppListCharacterQuery): Promise<ListCharacterResult> {
+    const { type, ...rest } = query;
+    const res = await listCharacters({
+      query: {
+        ...rest,
+        type: type,
+      },
+    } as ListCharactersData);
+    const list = res.data.map((character) =>
       PalAppCharacter.transToInstance(character),
     );
     const count = Number(res.response.headers.get('x-total-count'));

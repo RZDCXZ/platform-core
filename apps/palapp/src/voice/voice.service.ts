@@ -3,12 +3,15 @@ import {
   getVoice,
   listAccessPolicy,
   ListAccessPolicyData,
+  listVoices,
+  ListVoicesData,
 } from '@haivivi/pal-sdk-ts-fetch';
 import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 
 import { errCodes } from 'src/common';
 import { SerialNumber } from 'src/device';
 
+import { PalAppListVoiceQuery as PalAppListVoiceQueryByPolicy } from './dto/list-voice-by-policy.dto';
 import { PalAppListVoiceQuery } from './dto/list-voice.dto';
 import { PalAppVoice } from './entities/voice.entity';
 
@@ -19,8 +22,8 @@ export type ListVoiceResult = {
 
 @Injectable()
 export class VoiceService {
-  async list(
-    query: PalAppListVoiceQuery,
+  async listByPolicy(
+    query: PalAppListVoiceQueryByPolicy,
     ns: string,
   ): Promise<ListVoiceResult> {
     const { name_like: title, virtualDeviceId, ...rest } = query;
@@ -71,6 +74,46 @@ export class VoiceService {
     const list = res.data.map(({ voice }) =>
       PalAppVoice.transToInstance(voice),
     );
+    const count = Number(res.response.headers.get('x-total-count'));
+    return { list, count };
+  }
+
+  async getByPolicy(voiceId: string, ns: string): Promise<PalAppVoice> {
+    // 检查访问权限
+    const listQuery: ListAccessPolicyData = {
+      query: {
+        resourceType: 'VOICE',
+        enablePopulate: true,
+        resource: voiceId,
+        scope: [ns],
+        scopeLevel: 'NAMESPACE',
+      },
+    };
+
+    const policyResult = await listAccessPolicy(listQuery);
+
+    if (!policyResult.data.length) {
+      throw new NotFoundException({
+        code: errCodes.VOICE_NOT_FOUND,
+        message: `Voice ${voiceId} not found or no access.`,
+        details: [
+          {
+            field: 'voiceId',
+            message: `Voice ${voiceId} not found or no access.`,
+          },
+        ],
+      });
+    }
+
+    const { voice } = policyResult.data[0];
+    return PalAppVoice.transToInstance(voice);
+  }
+
+  async list(query: PalAppListVoiceQuery): Promise<ListVoiceResult> {
+    const res = await listVoices({
+      query: { ...query },
+    } as ListVoicesData);
+    const list = res.data.map((voice) => PalAppVoice.transToInstance(voice));
     const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
