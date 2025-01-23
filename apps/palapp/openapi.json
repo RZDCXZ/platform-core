@@ -1,5 +1,5 @@
 {
-  "hash": "f400ff66b9273e792001caa239b21c787149d770da54e1bf3dea62f3560d1fac",
+  "hash": "6832ba61e8c08b08a0f908cef5f7c0e5e41ede485e87105c6133f1230a71f88e",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -393,43 +393,6 @@
                   "items": {
                     "$ref": "#/components/schemas/PalAppCharacter"
                   }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "characters"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/characters/{characterId}/@byPolicy": {
-      "get": {
-        "operationId": "getCharacterByPolicy",
-        "summary": "",
-        "description": "Find character by id with policy",
-        "parameters": [
-          {
-            "name": "characterId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The character with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppCharacter"
                 }
               }
             }
@@ -2168,43 +2131,6 @@
                   "items": {
                     "$ref": "#/components/schemas/PalAppVoice"
                   }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "voices"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/voices/{voiceId}/@byPolicy": {
-      "get": {
-        "operationId": "getVoiceByPolicy",
-        "summary": "",
-        "description": "Find voice by id with policy",
-        "parameters": [
-          {
-            "name": "voiceId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The voice with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppVoice"
                 }
               }
             }

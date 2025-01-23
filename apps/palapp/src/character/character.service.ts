@@ -108,39 +108,6 @@ export class CharacterService {
     return { list, count };
   }
 
-  async getByPolicy(characterId: string, ns: string): Promise<PalAppCharacter> {
-    // 检查访问权限
-    const listQuery: ListAccessPolicyData = {
-      query: {
-        resourceType: 'CHARACTER',
-        enablePopulate: true,
-        resource: characterId,
-        scope: [ns],
-        scopeLevel: 'NAMESPACE',
-      },
-    };
-
-    // 检查访问权限
-    const policyResult = await listAccessPolicy(listQuery);
-
-    if (!policyResult.data.length) {
-      throw new NotFoundException({
-        code: errCodes.CHARACTER_NOT_FOUND,
-        message: `Character ${characterId} not found or no access.`,
-        details: [
-          {
-            field: 'characterId',
-            message: `Character ${characterId} not found or no access.`,
-          },
-        ],
-      });
-    }
-
-    // 使用 policy 返回的 character 数据
-    const { character } = policyResult.data[0];
-    return PalAppCharacter.transToInstance(character);
-  }
-
   async list(query: PalAppListCharacterQuery): Promise<ListCharacterResult> {
     const { type, ...rest } = query;
     const res = await listCharacters({

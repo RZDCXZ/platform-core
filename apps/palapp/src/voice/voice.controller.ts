@@ -41,22 +41,6 @@ export class VoiceController {
   }
 
   /**
-   * Find voice by id with policy
-   */
-  @ApiOperation({ operationId: 'getVoiceByPolicy' })
-  @ApiOkResponse({
-    description: 'The voice with expected id.',
-    type: PalAppVoice,
-  })
-  @Get(':voiceId/@byPolicy')
-  async getByPolicy(
-    @Param('voiceId') voiceId: string,
-    @Request() req: RequestWithPassport,
-  ) {
-    return await this.voiceService.getByPolicy(voiceId, req.user.ns);
-  }
-
-  /**
    * List voices
    */
   @ApiOperation({ operationId: 'listVoices' })

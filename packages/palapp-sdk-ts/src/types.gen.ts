@@ -1765,16 +1765,6 @@ export type ListCharactersByPolicyResponse = (Array<PalAppCharacter>);
 
 export type ListCharactersByPolicyError = unknown;
 
-export type GetCharacterByPolicyData = {
-    path: {
-        characterId: string;
-    };
-};
-
-export type GetCharacterByPolicyResponse = (PalAppCharacter);
-
-export type GetCharacterByPolicyError = unknown;
-
 export type ListCharactersData = {
     query?: {
         /**
@@ -2303,16 +2293,6 @@ export type ListVoicesByPolicyResponse = (Array<PalAppVoice>);
 
 export type ListVoicesByPolicyError = unknown;
 
-export type GetVoiceByPolicyData = {
-    path: {
-        voiceId: string;
-    };
-};
-
-export type GetVoiceByPolicyResponse = (PalAppVoice);
-
-export type GetVoiceByPolicyError = unknown;
-
 export type ListVoicesData = {
     query?: {
         /**
@@ -2569,13 +2549,6 @@ export const ListCharactersByPolicyResponseTransformer: ListCharactersByPolicyRe
     if (Array.isArray(data)) {
         data.forEach(PalAppCharacterModelResponseTransformer);
     }
-    return data;
-};
-
-export type GetCharacterByPolicyResponseTransformer = (data: any) => Promise<GetCharacterByPolicyResponse>;
-
-export const GetCharacterByPolicyResponseTransformer: GetCharacterByPolicyResponseTransformer = async (data) => {
-    PalAppCharacterModelResponseTransformer(data);
     return data;
 };
 
@@ -2897,13 +2870,6 @@ export const ListVoicesByPolicyResponseTransformer: ListVoicesByPolicyResponseTr
     if (Array.isArray(data)) {
         data.forEach(PalAppVoiceModelResponseTransformer);
     }
-    return data;
-};
-
-export type GetVoiceByPolicyResponseTransformer = (data: any) => Promise<GetVoiceByPolicyResponse>;
-
-export const GetVoiceByPolicyResponseTransformer: GetVoiceByPolicyResponseTransformer = async (data) => {
-    PalAppVoiceModelResponseTransformer(data);
     return data;
 };
 

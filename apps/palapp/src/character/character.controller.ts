@@ -52,24 +52,6 @@ export class CharacterController {
   }
 
   /**
-   * Find character by id with policy
-   */
-  @ApiOperation({ operationId: 'getCharacterByPolicy' })
-  @ApiOkResponse({
-    description: 'The character with expected id.',
-    type: PalAppCharacter,
-  })
-  @UseInterceptors(SetCacheInterceptor)
-  @CacheTTL(settings.response.cache.ttl)
-  @Get(':characterId/@byPolicy')
-  async getByPolicy(
-    @Param('characterId') characterId: string,
-    @Request() req: RequestWithPassport,
-  ) {
-    return await this.characterService.getByPolicy(characterId, req.user.ns);
-  }
-
-  /**
    * List characters
    */
   @ApiOperation({ operationId: 'listCharacters' })

@@ -78,37 +78,6 @@ export class VoiceService {
     return { list, count };
   }
 
-  async getByPolicy(voiceId: string, ns: string): Promise<PalAppVoice> {
-    // 检查访问权限
-    const listQuery: ListAccessPolicyData = {
-      query: {
-        resourceType: 'VOICE',
-        enablePopulate: true,
-        resource: voiceId,
-        scope: [ns],
-        scopeLevel: 'NAMESPACE',
-      },
-    };
-
-    const policyResult = await listAccessPolicy(listQuery);
-
-    if (!policyResult.data.length) {
-      throw new NotFoundException({
-        code: errCodes.VOICE_NOT_FOUND,
-        message: `Voice ${voiceId} not found or no access.`,
-        details: [
-          {
-            field: 'voiceId',
-            message: `Voice ${voiceId} not found or no access.`,
-          },
-        ],
-      });
-    }
-
-    const { voice } = policyResult.data[0];
-    return PalAppVoice.transToInstance(voice);
-  }
-
   async list(query: PalAppListVoiceQuery): Promise<ListVoiceResult> {
     const res = await listVoices({
       query: { ...query },
