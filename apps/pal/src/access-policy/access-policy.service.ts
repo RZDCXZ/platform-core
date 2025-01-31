@@ -1,6 +1,6 @@
 import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
 import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getDevice, listDeviceSeries } from '@haivivi/pms-sdk-ts-fetch';
+import { listDeviceSeries } from '@haivivi/pms-sdk-ts-fetch';
 import {
   BadRequestException,
   HttpStatus,
@@ -194,21 +194,13 @@ export class AccessPolicyService {
             ],
           });
         }
-        const [device, gear] = await Promise.all([
-          getDevice({
-            path: { deviceIdOrSN: scope },
-          }),
-          getProjectGear({
-            path: {
-              projectKeyOrId: settings.aiot.project.key,
-              gearId: scope,
-            },
-          }),
-        ]);
-        if (
-          device.response.status !== HttpStatus.OK &&
-          gear.response.status !== HttpStatus.OK
-        ) {
+        const gear = await getProjectGear({
+          path: {
+            projectKeyOrId: settings.aiot.project.key,
+            gearId: scope,
+          },
+        });
+        if (gear.response.status !== HttpStatus.OK) {
           throw new NotFoundException({
             code: errCodes.DEVICE_NOT_FOUND,
             message: `Scope ${scope} not found.`,
