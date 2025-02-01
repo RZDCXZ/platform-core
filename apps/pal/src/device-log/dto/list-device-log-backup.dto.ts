@@ -36,6 +36,7 @@ export class ListDeviceLogBackupQuery extends IntersectionType(
       'achievementTypeIds',
       'achievementProgressIds',
       'deviceSeries',
+      'status',
     ] as const),
   ),
   OmitType(QueryDto, ['_sort']),

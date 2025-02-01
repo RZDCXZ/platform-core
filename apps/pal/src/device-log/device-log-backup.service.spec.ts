@@ -2,6 +2,7 @@ import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
 import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
+import dayjs from 'dayjs';
 import { connect, Connection, Model } from 'mongoose';
 import { createClient, RedisClientType } from 'redis';
 
@@ -148,7 +149,10 @@ describe('DeviceLogBackupService', () => {
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog2());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       const backupsBefore = await deviceLogBackupService.list({});
       expect(backupsBefore).toBeDefined();
       expect(backupsBefore.length).toEqual(2);
@@ -171,7 +175,10 @@ describe('DeviceLogBackupService', () => {
     it('should list device log backups', async () => {
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog2());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       const backups = await deviceLogBackupService.list({});
       expect(backups).toBeDefined();
       expect(backups).toHaveLength(2);
@@ -182,7 +189,10 @@ describe('DeviceLogBackupService', () => {
     it('should count device log backups', async () => {
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog2());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       const backups = await deviceLogBackupService.count({});
       expect(backups).toBeDefined();
       expect(backups).toEqual(2);
@@ -192,7 +202,10 @@ describe('DeviceLogBackupService', () => {
   describe('getDeviceLogBackups', () => {
     it('should get device log backup', async () => {
       await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       const backups = await deviceLogBackupService.list({});
       const id = backups[0].id;
       const found = await deviceLogBackupService.get(id);
@@ -204,7 +217,10 @@ describe('DeviceLogBackupService', () => {
   describe('deleteDeviceLogBackups', () => {
     it('should delete device log backup', async () => {
       await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       const backups = await deviceLogBackupService.list({});
       const id = backups[0].id;
       const deleted = await deviceLogBackupService.delete(id);
@@ -216,7 +232,10 @@ describe('DeviceLogBackupService', () => {
     it('should clear device log backups', async () => {
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog2());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       await deviceLogBackupModel.findOneAndUpdate(
         {
           type: DeviceLogType.VD_ACHIEVEMENT_UPDATED,
@@ -238,7 +257,10 @@ describe('DeviceLogBackupService', () => {
   describe('saveDeviceLogBackupsToDisk', () => {
     it('should save device log backups to disk', async () => {
       await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
 
       const backups = await deviceLogBackupService.list({});
       const deviceLogsCountBefore = await deviceLogModel.countDocuments({});

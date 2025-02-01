@@ -456,7 +456,8 @@ export class DeviceLogService {
         .find({
           ...filter,
           'timeRange.start': { $lt: createAt_lt },
-          'timeRange.end': { $lt: createAt_gt },
+          'timeRange.end': { $gt: createAt_gt },
+          status: DeviceLogBackupStatus.CLOSE,
         })
         .sort({ 'timeRange.end': -1 })
         .cursor() as unknown as Cursor<DeviceLogBackupDocument>;

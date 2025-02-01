@@ -1,5 +1,5 @@
 {
-  "hash": "22b31a2d0245c213e8d8b41f8d56159f676e4406229455ca53ff06b3ab0212e8",
+  "hash": "b7fb2731438f16ba6385096517d25e6e523de0e4d20d34d52d5522d8763c7b1a",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1591,6 +1591,15 @@
             "description": "来源",
             "schema": {
               "$ref": "#/components/schemas/DeviceLogSource"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态",
+            "schema": {
+              "$ref": "#/components/schemas/DeviceLogBackupStatus"
             }
           },
           {
@@ -12780,7 +12789,11 @@
       "GenerateDeviceLogBackupsDto": {
         "type": "object",
         "properties": {
-          "deadline": {
+          "start": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "end": {
             "format": "date-time",
             "type": "string"
           }

@@ -1,4 +1,4 @@
-import { createHash } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
@@ -30,44 +30,45 @@ export class DeviceLogBackupService {
     private readonly deviceLogBackupModel: Model<DeviceLogBackupDocument>,
   ) {}
 
-  async generate(date: Date): Promise<void> {
-    // 1. 获取聚合后的日志备份数据
-    const deviceLogs = await this.deviceLogModel.aggregate(
-      logBackupPipeline(date),
-    );
+  async generate(startDate: Date, endDate: Date): Promise<void> {
+    // 1. 获取游标
+    const cursor = this.deviceLogModel
+      .aggregate(logBackupPipeline(startDate, endDate))
+      .cursor({ batchSize: 1000 });
 
-    if (deviceLogs.length === 0) {
-      console.log(`No logs to backup for date: ${date.toISOString()}`);
+    const backups: any[] = [];
+
+    // 2. 逐条处理数据
+    for await (const log of cursor) {
+      backups.push({
+        ...log,
+        key: 'v1_' + randomBytes(8).toString('hex'),
+      });
+    }
+
+    if (backups.length === 0) {
+      console.log(
+        `No logs to backup for date: ${startDate.toISOString()} - ${endDate.toISOString()}`,
+      );
       return;
     }
 
     try {
-      // 2. 使用 insertMany 批量插入数据
-      const backups = deviceLogs.map((log) => {
-        const { objectIds, ...rest } = log;
-        const key = [
-          ...objectIds.map((id) => id.toString()),
-          rest.timeRange.start.toISOString(),
-          rest.timeRange.end.toISOString(),
-        ].join(',');
-        return { ...rest, key: createHash('sha256').update(key).digest('hex') };
-      });
+      // 3. 使用 insertMany 批量插入数据
       await this.deviceLogBackupModel.insertMany(backups, {
-        ordered: false,
+        ordered: false, // 允许跳过重复项
       });
-      console.log(`Successfully backed up ${deviceLogs.length} logs.`);
+      console.log(`Successfully backed up ${backups.length} logs.`);
     } catch (error: any) {
-      // 3. 处理重复 key 错误 (E11000)
+      // 4. 处理重复 key 错误 (E11000)
       if (error.writeErrors) {
-        console.error('error', error);
         const duplicateCount = error.writeErrors.filter(
-          (err) => err.err.code === 11000,
+          (err) => err.err?.code === 11000,
         ).length;
         console.warn(
           `Backup completed with duplicates: ${duplicateCount} duplicate keys skipped.`,
         );
       } else {
-        // 其他非预期错误直接抛出
         console.error(`Failed to backup logs: ${error.message}`);
         throw error;
       }
@@ -229,10 +230,10 @@ export class DeviceLogBackupService {
   }
 }
 
-const logBackupPipeline = (date: Date) => [
+const logBackupPipeline = (startDate: Date, endDate: Date) => [
   {
     $match: {
-      createAt: { $lt: date }, // 过滤出 createAt 小于传入日期的文档
+      createAt: { $gt: startDate, $lte: endDate },
     },
   },
   {

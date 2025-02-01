@@ -186,9 +186,9 @@ describe('AchievementProgressService', () => {
       expect(achievementProgress).toBeDefined();
       expect(achievementProgress).toMatchObject({
         ...rest,
-        achievement: achievementService.get(achievementId),
-        virtualDevice: virtualDeviceService.get(virtualDeviceId),
-        achievementType: achievementTypeService.get(achievementTypeId),
+        achievement: await achievementService.get(achievementId),
+        virtualDevice: await virtualDeviceService.get(virtualDeviceId),
+        achievementType: await achievementTypeService.get(achievementTypeId),
         userScope: (await userService.get(uid)).scope,
       });
     });
@@ -248,9 +248,9 @@ describe('AchievementProgressService', () => {
       expect(found).toBeDefined();
       expect(found).toMatchObject({
         ...rest,
-        achievement: achievementService.get(achievementId),
-        virtualDevice: virtualDeviceService.get(virtualDeviceId),
-        achievementType: achievementTypeService.get(achievementTypeId),
+        achievement: await achievementService.get(achievementId),
+        virtualDevice: await virtualDeviceService.get(virtualDeviceId),
+        achievementType: await achievementTypeService.get(achievementTypeId),
       });
     });
   });
@@ -270,9 +270,9 @@ describe('AchievementProgressService', () => {
       expect(deleted).toBeDefined();
       expect(deleted).toMatchObject({
         ...rest,
-        achievement: achievementService.get(achievementId),
-        virtualDevice: virtualDeviceService.get(virtualDeviceId),
-        achievementType: achievementTypeService.get(achievementTypeId),
+        achievement: await achievementService.get(achievementId),
+        virtualDevice: await virtualDeviceService.get(virtualDeviceId),
+        achievementType: await achievementTypeService.get(achievementTypeId),
       });
     });
   });

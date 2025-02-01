@@ -2007,7 +2007,8 @@ export type FreePlanDoc = {
 export type Gender = 'MALE' | 'FEMALE' | 'UNKNOWN';
 
 export type GenerateDeviceLogBackupsDto = {
-    deadline?: Date;
+    start?: Date;
+    end?: Date;
 };
 
 export type GetCustomerComplaintDevice = {
@@ -5020,6 +5021,10 @@ export type ListDeviceLogBackupsData = {
          * 来源
          */
         source?: DeviceLogSource;
+        /**
+         * 状态
+         */
+        status?: DeviceLogBackupStatus;
         /**
          * 类别
          */

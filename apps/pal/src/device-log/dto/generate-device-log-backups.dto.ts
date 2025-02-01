@@ -5,5 +5,10 @@ export class GenerateDeviceLogBackupsDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  deadline?: Date;
+  start?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  end?: Date;
 }

@@ -117,9 +117,9 @@ export class DeviceLogController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post('backups/@generate')
   generate(@Body() generateDto: GenerateDeviceLogBackupsDto) {
-    const deadline =
-      generateDto.deadline ?? dayjs().utc().startOf('day').toDate();
-    return this.deviceLogBackupService.generate(deadline);
+    const start = generateDto.start ?? dayjs().utc().startOf('day').toDate();
+    const end = generateDto.end ?? dayjs(start).utc().endOf('day').toDate();
+    return this.deviceLogBackupService.generate(start, end);
   }
 
   /**

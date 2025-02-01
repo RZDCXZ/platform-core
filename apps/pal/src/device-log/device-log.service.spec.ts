@@ -3,6 +3,7 @@ import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { NotFoundException, PreconditionFailedException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
+import dayjs from 'dayjs';
 import { connect, Connection, Model, Types } from 'mongoose';
 import { createClient, RedisClientType } from 'redis';
 
@@ -437,7 +438,10 @@ describe('DeviceLogService', () => {
   describe('listByTimeline', () => {
     it('should list device logs from both backup and database', async () => {
       const deviceLog = await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       await deviceLogService.delete(deviceLog.id);
       const backup = await deviceLogBackupService.list({});
       const backupId = backup[0].id;
@@ -548,7 +552,10 @@ describe('DeviceLogService', () => {
       );
 
       await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       const backup = await deviceLogBackupService.list({});
       const id = backup[0].id;
 
@@ -562,7 +569,10 @@ describe('DeviceLogService', () => {
 
     it('should list device logs from backup', async () => {
       const deviceLog = await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       await deviceLogService.delete(deviceLog.id);
       const backup = await deviceLogBackupService.list({});
       const id = backup[0].id;
@@ -607,7 +617,10 @@ describe('DeviceLogService', () => {
       );
 
       const deviceLog = await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       await deviceLogService.delete(deviceLog.id);
       const backup = await deviceLogBackupService.list({});
       const id = backup[0].id;
@@ -647,7 +660,10 @@ describe('DeviceLogService', () => {
 
     it('should get device logs from backup', async () => {
       const createdLog = await deviceLogService.create(mockDeviceLog());
-      await deviceLogBackupService.generate(new Date());
+      await deviceLogBackupService.generate(
+        dayjs().startOf('day').toDate(),
+        dayjs().endOf('day').toDate(),
+      );
       await deviceLogService.delete(createdLog.id);
       const backup = await deviceLogBackupService.list({});
       const id = backup[0].id;

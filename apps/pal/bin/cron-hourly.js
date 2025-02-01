@@ -28,10 +28,10 @@ async function bootstrap() {
   await subscriptionService.pullPendingRenewSubscriptions();
 
   // 凌晨两点
-  if (dayjs().hour() === 2) {
-    await processDeviceLogBackups(app);
-  }
-  await accessPolicyScheduleService.pushSyncTask();
+  // if (dayjs().hour() === 2) {
+  //   await processDeviceLogBackups(app);
+  // }
+  // await accessPolicyScheduleService.pushSyncTask();
 
   await app.close();
 }
@@ -42,8 +42,9 @@ async function bootstrap() {
 async function processDeviceLogBackups(app) {
   // 生成备份记录
   const deviceLogBackupService = app.get(DeviceLogBackupService);
-  const deadline = dayjs().startOf('day').toDate();
-  await deviceLogBackupService.generate(deadline);
+  const start = dayjs().subtract(1, 'week').startOf('day').toDate();
+  const end = dayjs().subtract(1, 'day').endOf('day').toDate();
+  await deviceLogBackupService.generate(start, end);
 
   // 推送保存硬盘任务
   const deviceLogBackupScheduleService = app.get(DeviceLogBackupScheduleService);
