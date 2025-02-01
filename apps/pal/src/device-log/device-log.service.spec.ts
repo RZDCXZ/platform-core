@@ -445,6 +445,9 @@ describe('DeviceLogService', () => {
       await deviceLogService.delete(deviceLog.id);
       const backup = await deviceLogBackupService.list({});
       const backupId = backup[0].id;
+      await deviceLogBackupModel.findByIdAndUpdate(backupId, {
+        status: DeviceLogBackupStatus.CLOSE,
+      });
 
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockAnotherDeviceLog());
