@@ -31,45 +31,48 @@ export class DeviceLogBackupService {
   ) {}
 
   async generate(startDate: Date, endDate: Date): Promise<void> {
-    // 1. 获取游标
     const cursor = this.deviceLogModel
       .aggregate(logBackupPipeline(startDate, endDate))
       .cursor({ batchSize: 1000 });
 
-    const backups: any[] = [];
+    const batchSize = 1000; // 每次批量插入 1000 条
+    let batch: any[] = [];
 
-    // 2. 逐条处理数据
     for await (const log of cursor) {
-      backups.push({
+      batch.push({
         ...log,
         key: 'v1_' + randomBytes(8).toString('hex'),
       });
+
+      // 批量达到 1000 条，执行 insertMany
+      if (batch.length >= batchSize) {
+        await this.insertBatch(batch);
+        batch = []; // 清空 batch，继续收集新的数据
+      }
     }
 
-    if (backups.length === 0) {
-      console.log(
-        `No logs to backup for date: ${startDate.toISOString()} - ${endDate.toISOString()}`,
-      );
-      return;
+    // 处理剩余不足 1000 条的数据
+    if (batch.length > 0) {
+      await this.insertBatch(batch);
     }
 
+    console.log(`Backup completed.`);
+  }
+
+  private async insertBatch(batch: any[]): Promise<void> {
     try {
-      // 3. 使用 insertMany 批量插入数据
-      await this.deviceLogBackupModel.insertMany(backups, {
-        ordered: false, // 允许跳过重复项
-      });
-      console.log(`Successfully backed up ${backups.length} logs.`);
+      await this.deviceLogBackupModel.insertMany(batch, { ordered: false });
+      console.log(`Inserted ${batch.length} logs.`);
     } catch (error: any) {
-      // 4. 处理重复 key 错误 (E11000)
       if (error.writeErrors) {
         const duplicateCount = error.writeErrors.filter(
           (err) => err.err?.code === 11000,
         ).length;
         console.warn(
-          `Backup completed with duplicates: ${duplicateCount} duplicate keys skipped.`,
+          `Batch completed with duplicates: ${duplicateCount} duplicate keys skipped.`,
         );
       } else {
-        console.error(`Failed to backup logs: ${error.message}`);
+        console.error(`Failed to insert batch: ${error.message}`);
         throw error;
       }
     }
