@@ -563,8 +563,8 @@ export class DeviceLogService {
     const validLogs = logs
       .filter(
         (log) =>
-          new Date(log.createAt).getTime() >= new Date(createAt_gt).getTime() &&
-          new Date(log.createAt).getTime() <= new Date(createAt_lt).getTime(),
+          new Date(log.createAt).getTime() > new Date(createAt_gt).getTime() &&
+          new Date(log.createAt).getTime() < new Date(createAt_lt).getTime(),
       )
       .sort((a, b) => {
         if (sort === Sort.CREATE_AT_DESC) {
