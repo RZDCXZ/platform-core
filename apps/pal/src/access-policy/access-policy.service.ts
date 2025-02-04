@@ -1,6 +1,5 @@
 import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
 import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { listDeviceSeries } from '@haivivi/pms-sdk-ts-fetch';
 import {
   BadRequestException,
   HttpStatus,
@@ -149,27 +148,6 @@ export class AccessPolicyService {
         if (!virtualDevice) {
           throw new NotFoundException({
             code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
-            message: `Scope ${scope} not found.`,
-            details: [
-              {
-                field: 'scope',
-                message: `Scope ${scope} not found.`,
-              },
-            ],
-          });
-        }
-        break;
-      }
-      case ScopeLevel.DEVICE_SERIES: {
-        const deviceSeries = await listDeviceSeries({
-          query: { seriesNo: Number(scope) },
-        });
-        if (
-          deviceSeries.response.status !== HttpStatus.OK ||
-          deviceSeries.data.length === 0
-        ) {
-          throw new NotFoundException({
-            code: errCodes.DEVICE_SERIES_NOT_FOUND,
             message: `Scope ${scope} not found.`,
             details: [
               {

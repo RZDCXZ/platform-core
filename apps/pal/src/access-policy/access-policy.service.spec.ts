@@ -1,6 +1,5 @@
 import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
 import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getDevice, listDeviceSeries } from '@haivivi/pms-sdk-ts-fetch';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -77,11 +76,6 @@ const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-access-policy-test`;
 jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   getNamespace: jest.fn(),
   getUser: jest.fn(),
-}));
-
-jest.mock('@haivivi/pms-sdk-ts-fetch', () => ({
-  getDevice: jest.fn(),
-  listDeviceSeries: jest.fn(),
 }));
 
 jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
@@ -185,18 +179,6 @@ describe('AccessPolicyService', () => {
     });
     (getUser as jest.Mock).mockResolvedValue({
       data: {},
-      response: {
-        status: 200,
-      },
-    });
-    (getDevice as jest.Mock).mockResolvedValue({
-      data: {},
-      response: {
-        status: 200,
-      },
-    });
-    (listDeviceSeries as jest.Mock).mockResolvedValue({
-      data: [{}],
       response: {
         status: 200,
       },
