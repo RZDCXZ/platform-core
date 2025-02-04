@@ -2174,6 +2174,18 @@ export type GetConversationResponse = (PalAppConversation);
 
 export type GetConversationError = unknown;
 
+export type GetConversationFromBackupData = {
+    path: {
+        conversationId: string;
+        deviceLogBackupId: string;
+        virtualDeviceId: string;
+    };
+};
+
+export type GetConversationFromBackupResponse = (PalAppConversation);
+
+export type GetConversationFromBackupError = unknown;
+
 export type ListReportsData = {
     path: {
         virtualDeviceId: string;
@@ -2774,6 +2786,13 @@ export const ListConversationsResponseTransformer: ListConversationsResponseTran
 export type GetConversationResponseTransformer = (data: any) => Promise<GetConversationResponse>;
 
 export const GetConversationResponseTransformer: GetConversationResponseTransformer = async (data) => {
+    PalAppConversationModelResponseTransformer(data);
+    return data;
+};
+
+export type GetConversationFromBackupResponseTransformer = (data: any) => Promise<GetConversationFromBackupResponse>;
+
+export const GetConversationFromBackupResponseTransformer: GetConversationFromBackupResponseTransformer = async (data) => {
     PalAppConversationModelResponseTransformer(data);
     return data;
 };

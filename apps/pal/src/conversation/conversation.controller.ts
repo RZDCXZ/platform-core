@@ -9,7 +9,6 @@ import {
   Param,
   Post,
   Query,
-  Res,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -19,7 +18,6 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import { Response } from 'express';
 import { get } from 'lodash';
 
 import { errCodes } from 'src/common';
@@ -42,7 +40,7 @@ import { ListConversationQuery } from './dto/list-conversation.dto';
 @Controller('conversations')
 export class ConversationController {
   constructor(
-    private readonly deviceLogServcice: DeviceLogService,
+    private readonly deviceLogService: DeviceLogService,
     private readonly virtualDeviceService: VirtualDeviceService,
   ) {}
 
@@ -56,7 +54,7 @@ export class ConversationController {
   })
   @Post()
   async create(@Body() createDto: CreateConversationDto) {
-    const deviceLog = await this.deviceLogServcice.create({
+    const deviceLog = await this.deviceLogService.create({
       ...createDto,
       source: DeviceLogSource.AIOT,
       type: DeviceLogType[createDto.type],
@@ -94,16 +92,11 @@ export class ConversationController {
     type: [DeviceLog],
   })
   @Get()
-  async list(@Query() query: ListConversationQuery, @Res() res: Response) {
-    const count = await this.deviceLogServcice.count({
+  async list(@Query() query: ListConversationQuery) {
+    const data = await this.deviceLogService.listByTimeline({
       ...query,
       source: DeviceLogSource.AIOT,
     });
-    const data = await this.deviceLogServcice.list({
-      ...query,
-      source: DeviceLogSource.AIOT,
-    });
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
     return data;
   }
 
@@ -117,7 +110,7 @@ export class ConversationController {
   })
   @Get(':conversationId')
   async get(@Param('conversationId') conversationId: string) {
-    const conversation = await this.deviceLogServcice.get(conversationId);
+    const conversation = await this.deviceLogService.get(conversationId);
     if (!conversation || conversation.source !== DeviceLogSource.AIOT)
       throw new NotFoundException({
         code: errCodes.CONVERSATION_NOT_FOUND,
@@ -133,6 +126,41 @@ export class ConversationController {
   }
 
   /**
+   * Find conversation from backup
+   */
+  @ApiOperation({ operationId: 'getConversationFromBackup' })
+  @ApiOkResponse({
+    description: 'The conversation from backup with expected id.',
+    type: DeviceLog,
+  })
+  @Get('backups/:deviceLogBackupId/device-logs/:deviceLogId')
+  async getFromBackup(
+    @Param('deviceLogBackupId') deviceLogBackupId: string,
+    @Param('deviceLogId') deviceLogId: string,
+  ) {
+    const conversation = await this.deviceLogService.getRecordByBackupId(
+      deviceLogBackupId,
+      deviceLogId,
+    );
+    if (!conversation || conversation.source !== DeviceLogSource.AIOT)
+      throw new NotFoundException({
+        code: errCodes.CONVERSATION_NOT_FOUND,
+        message: `conversation ${deviceLogId} from backups ${deviceLogBackupId} not found.`,
+        details: [
+          {
+            field: 'deviceLogBackupId',
+            message: `conversation ${deviceLogId} from backups ${deviceLogBackupId} not found.`,
+          },
+          {
+            field: 'deviceLogId',
+            message: `conversation ${deviceLogId} from backups ${deviceLogBackupId} not found.`,
+          },
+        ],
+      });
+    return conversation;
+  }
+
+  /**
    * Delete conversation
    */
   @ApiOperation({ operationId: 'deleteConversation' })
@@ -140,7 +168,7 @@ export class ConversationController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':conversationId')
   async delete(@Param('conversationId') conversationId: string) {
-    const conversation = await this.deviceLogServcice.get(conversationId);
+    const conversation = await this.deviceLogService.get(conversationId);
     if (!conversation || conversation.source !== DeviceLogSource.AIOT)
       throw new NotFoundException({
         code: errCodes.CONVERSATION_NOT_FOUND,
@@ -152,6 +180,6 @@ export class ConversationController {
           },
         ],
       });
-    await this.deviceLogServcice.delete(conversationId);
+    await this.deviceLogService.delete(conversationId);
   }
 }

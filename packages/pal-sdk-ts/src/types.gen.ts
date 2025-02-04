@@ -4901,6 +4901,10 @@ export type ListDeviceLogsByTimelineData = {
          */
         achievementTypeIds?: Array<(string)>;
         /**
+         * 角色 ID 数组
+         */
+        characterIds?: Array<(string)>;
+        /**
          * 发生时间大于该时间
          */
         createAt_gt?: Date;
@@ -4933,6 +4937,10 @@ export type ListDeviceLogsByTimelineData = {
          */
         reportIds?: Array<(string)>;
         /**
+         * 来源
+         */
+        source?: DeviceLogSource;
+        /**
          * 类别
          */
         type?: Array<(string)>;
@@ -4940,6 +4948,10 @@ export type ListDeviceLogsByTimelineData = {
          * 用户ID
          */
         userId?: string;
+        /**
+         * 用户ID数组
+         */
+        userIds?: Array<(string)>;
         /**
          * 用户 scope
          */
@@ -5453,13 +5465,9 @@ export type ListConversationsData = {
          */
         _limit?: number;
         /**
-         * 分页偏移
-         */
-        _offset?: number;
-        /**
          * 排序参数
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        _sort?: Sort;
         /**
          * 成就 ID 数组
          */
@@ -5554,6 +5562,17 @@ export type DeleteConversationData = {
 export type DeleteConversationResponse = (void);
 
 export type DeleteConversationError = unknown;
+
+export type GetConversationFromBackupData = {
+    path: {
+        deviceLogBackupId: string;
+        deviceLogId: string;
+    };
+};
+
+export type GetConversationFromBackupResponse = (DeviceLog);
+
+export type GetConversationFromBackupError = unknown;
 
 export type CreateVirtualDeviceData = {
     body: CreateVirtualDeviceDto;
@@ -8373,6 +8392,13 @@ export const ListConversationsResponseTransformer: ListConversationsResponseTran
 export type GetConversationResponseTransformer = (data: any) => Promise<GetConversationResponse>;
 
 export const GetConversationResponseTransformer: GetConversationResponseTransformer = async (data) => {
+    DeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetConversationFromBackupResponseTransformer = (data: any) => Promise<GetConversationFromBackupResponse>;
+
+export const GetConversationFromBackupResponseTransformer: GetConversationFromBackupResponseTransformer = async (data) => {
     DeviceLogModelResponseTransformer(data);
     return data;
 };

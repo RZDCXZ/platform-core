@@ -1,5 +1,5 @@
 {
-  "hash": "b7fb2731438f16ba6385096517d25e6e523de0e4d20d34d52d5522d8763c7b1a",
+  "hash": "7d2e28f713e5d5d220eb408a08a3ebc5ad27aa4b36dc9f49d67bd2b44a1365b5",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1340,6 +1340,15 @@
         "description": "List device logs by timeline",
         "parameters": [
           {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "description": "来源",
+            "schema": {
+              "$ref": "#/components/schemas/DeviceLogSource"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -1355,6 +1364,18 @@
             "description": "用户ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1374,6 +1395,18 @@
             "required": false,
             "in": "query",
             "description": "aiot 的设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
             "schema": {
               "type": "array",
               "items": {
@@ -3156,13 +3189,7 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
+              "$ref": "#/components/schemas/Sort"
             }
           },
           {
@@ -3287,15 +3314,6 @@
             "required": false,
             "in": "query",
             "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
             "schema": {
               "type": "number"
             }
@@ -3450,6 +3468,51 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "conversations"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/conversations/backups/{deviceLogBackupId}/device-logs/{deviceLogId}": {
+      "get": {
+        "operationId": "getConversationFromBackup",
+        "summary": "",
+        "description": "Find conversation from backup",
+        "parameters": [
+          {
+            "name": "deviceLogBackupId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The conversation from backup with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceLog"
+                }
+              }
+            }
           }
         },
         "tags": [

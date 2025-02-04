@@ -1,7 +1,8 @@
 import { OmitType } from '@nestjs/swagger';
 
-import { ListDeviceLogQuery } from 'src/device-log/dto/list-device-log.dto';
+import { ListDeviceLogByTimelineQuery } from 'src/device-log/dto/list-device-log-by-timeline.dto';
 
-export class ListConversationQuery extends OmitType(ListDeviceLogQuery, [
-  'source',
-]) {}
+export class ListConversationQuery extends OmitType(
+  ListDeviceLogByTimelineQuery,
+  ['source'],
+) {}

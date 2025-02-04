@@ -1,5 +1,5 @@
 {
-  "hash": "6832ba61e8c08b08a0f908cef5f7c0e5e41ede485e87105c6133f1230a71f88e",
+  "hash": "15635e43149e6627aa770e931073fcedc12f048f6ab50f882dbecdd5c5ab1eb9",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -1740,6 +1740,59 @@
         "parameters": [
           {
             "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conversationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The conversation with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppConversation"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/conversations/backups/{deviceLogBackupId}/device-logs/{conversationId}": {
+      "get": {
+        "operationId": "getConversationFromBackup",
+        "summary": "",
+        "description": "Get conversation from backup",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogBackupId",
             "required": true,
             "in": "path",
             "schema": {

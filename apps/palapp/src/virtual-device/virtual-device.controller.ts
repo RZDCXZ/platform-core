@@ -368,6 +368,53 @@ export class VirtualDeviceController {
   }
 
   /**
+   * Get conversation from backup
+   */
+  @ApiOperation({ operationId: 'getConversationFromBackup' })
+  @ApiOkResponse({
+    description: 'The conversation with expected id.',
+    type: PalAppConversation,
+  })
+  @Get(
+    ':virtualDeviceId/conversations/backups/:deviceLogBackupId/device-logs/:conversationId',
+  )
+  async getConversationFromBackup(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('deviceLogBackupId') deviceLogBackupId: string,
+    @Param('conversationId') conversationId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const conversation =
+      await this.virtualDeviceService.getConversationFromBackup(
+        deviceLogBackupId,
+        conversationId,
+      );
+    if (!conversation.virtualDeviceIds.includes(virtualDeviceId)) {
+      throw new NotFoundException({
+        code: errCodes.CONVERSATION_NOT_FOUND,
+        message: `No conversation ${conversationId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
+        details: [
+          {
+            message: `No conversation ${conversationId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'conversationId',
+          },
+          {
+            message: `No conversation ${conversationId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'virtualDeviceId',
+          },
+          {
+            message: `No conversation ${conversationId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'deviceLogBackupId',
+          },
+        ],
+      });
+    }
+    return conversation;
+  }
+
+  /**
    * List reports
    */
   @ApiOperation({ operationId: 'listReports' })

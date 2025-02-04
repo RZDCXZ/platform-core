@@ -7,7 +7,8 @@ import {
   deleteVdFamilyMember,
   deleteVirtualDevice,
   getAchievementProgress,
-  getConversation,
+  getConversation as getPalConversation,
+  getConversationFromBackup as getPalConversationFromBackup,
   getReport,
   getVirtualDevice,
   listAchievementProgress,
@@ -360,9 +361,27 @@ export class VirtualDeviceService {
    * @returns
    */
   async getConversation(id: string): Promise<PalAppConversation> {
-    const res = await getConversation({
+    const res = await getPalConversation({
       path: {
         conversationId: id,
+      },
+    });
+    return PalAppConversation.transToInstance(res.data);
+  }
+
+  /**
+   * get convertsation from backup
+   * @param id
+   * @returns
+   */
+  async getConversationFromBackup(
+    backupId: string,
+    id: string,
+  ): Promise<PalAppConversation> {
+    const res = await getPalConversationFromBackup({
+      path: {
+        deviceLogBackupId: backupId,
+        deviceLogId: id,
       },
     });
     return PalAppConversation.transToInstance(res.data);

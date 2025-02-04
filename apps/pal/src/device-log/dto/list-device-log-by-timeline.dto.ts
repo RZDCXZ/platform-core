@@ -11,9 +11,6 @@ export enum Sort {
 export class ListDeviceLogByTimelineQuery extends OmitType(ListDeviceLogQuery, [
   '_sort',
   '_offset',
-  'source',
-  'userIds',
-  'characterIds',
 ] as const) {
   /**
    * 排序参数
