@@ -27,6 +27,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from 'src/device-log';
+import { Sort } from 'src/device-log/dto/list-device-log-by-timeline.dto';
 import { VirtualDeviceService } from 'src/virtual-device';
 
 import {
@@ -93,8 +94,17 @@ export class ConversationController {
   })
   @Get()
   async list(@Query() query: ListConversationQuery) {
-    const data = await this.deviceLogService.listByTimeline({
-      ...query,
+    const {
+      _sort = Sort.CREATE_AT_DESC,
+      createAt_gt = new Date(0),
+      createAt_lt = new Date(),
+      ...rest
+    } = query;
+    const data = this.deviceLogService.listByTimeline({
+      _sort,
+      createAt_gt,
+      createAt_lt,
+      ...rest,
       source: DeviceLogSource.AIOT,
     });
     return data;

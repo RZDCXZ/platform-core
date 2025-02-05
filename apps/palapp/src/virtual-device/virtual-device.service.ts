@@ -58,7 +58,6 @@ export type ListVirtualDeviceResult = {
 
 export type ListConversationResult = {
   list: PalAppConversation[];
-  count: number;
 };
 
 export type ListReportResult = {
@@ -351,8 +350,7 @@ export class VirtualDeviceService {
     const list = res.data.map((conversation) =>
       PalAppConversation.transToInstance(conversation),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
-    return { list, count };
+    return { list };
   }
 
   /**

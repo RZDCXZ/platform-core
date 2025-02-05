@@ -317,16 +317,14 @@ export class VirtualDeviceController {
     @Request() req: RequestWithPassport,
     @Param('virtualDeviceId') virtualDeviceId: string,
     @Query() query: PalAppListConversationQuery,
-    @Res() res: Response,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
-    const { count, list } = await this.virtualDeviceService.listConversations(
+    const { list } = await this.virtualDeviceService.listConversations(
       virtualDeviceId,
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
     return list;
   }
 
