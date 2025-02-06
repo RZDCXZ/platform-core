@@ -1,5 +1,5 @@
 FROM node:20-alpine AS base
-
+RUN npm i -g corepack@0.31.0
 
 # Install dependencies only when needed
 FROM base AS builder
