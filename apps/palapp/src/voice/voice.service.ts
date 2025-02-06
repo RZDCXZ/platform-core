@@ -52,15 +52,42 @@ export class VoiceService {
       }
       const virtualDevice = virtualDeviceResult.data;
       const { gearId, deviceSn } = virtualDevice;
-      // 使用virtualDevice的gearId过滤
-      if (gearId) {
-        listQuery['scope'] = gearId;
-        listQuery['scopeLevel'] = 'DEVICE';
-      } else if (deviceSn) {
-        // 使用deviceSn的series过滤
-        const series = SerialNumber.decodeSn(deviceSn).model;
-        listQuery['scope'] = series;
-        listQuery['scopeLevel'] = 'DEVICE_SERIES';
+      let hasDevicePolicy = !!gearId && !!deviceSn;
+
+      if (hasDevicePolicy) {
+        const [gp, sp] = await Promise.all([
+          // 使用virtualDevice的gearId过滤
+          listAccessPolicy({
+            query: {
+              scope: [gearId],
+              scopeLevel: 'DEVICE',
+              _limit: 1,
+            },
+          }),
+          // 使用deviceSn的series过滤
+          listAccessPolicy({
+            query: {
+              scope: [SerialNumber.decodeSn(deviceSn).model.toString()],
+              scopeLevel: 'DEVICE_SERIES',
+              _limit: 1,
+            },
+          }),
+        ]);
+        if (gp.data.length > 0) {
+          listQuery['scope'] = gearId;
+          listQuery['scopeLevel'] = 'DEVICE';
+        } else if (sp.data.length > 0) {
+          listQuery['scope'] = SerialNumber.decodeSn(deviceSn).model.toString();
+          listQuery['scopeLevel'] = 'DEVICE_SERIES';
+        } else {
+          hasDevicePolicy = false;
+        }
+      }
+
+      if (!hasDevicePolicy) {
+        // 使用当前用户的scope过滤
+        listQuery['scope'] = ns;
+        listQuery['scopeLevel'] = 'NAMESPACE';
       }
     } else {
       // 使用当前用户的scope过滤
