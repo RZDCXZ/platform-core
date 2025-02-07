@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.42.0](https://github.com/haivivi/platform-core/compare/palapp-v1.41.2...palapp-v1.42.0) (2025-02-07)
+
+
+### Features
+
+* [重构] palapp 角色、声音接口调整 [#101](https://github.com/haivivi/platform-core/issues/101) ([#106](https://github.com/haivivi/platform-core/issues/106)) ([16363f7](https://github.com/haivivi/platform-core/commit/16363f77e9419c8c4a679ab96decccc6c8c72bab))
+* 实现日志存档记录 API ([#84](https://github.com/haivivi/platform-core/issues/84)) ([128f294](https://github.com/haivivi/platform-core/commit/128f294ac78382f3193b1b91768f93639f316230))
+* 实现访问策略 API ([#76](https://github.com/haivivi/platform-core/issues/76)) ([7e3666d](https://github.com/haivivi/platform-core/commit/7e3666d6779bb716f86d56333de63af0b7f28b65))
+* 调整 AccessPolicy 接口 ([#93](https://github.com/haivivi/platform-core/issues/93)) ([db21d0a](https://github.com/haivivi/platform-core/commit/db21d0aa67eb0ca0c56b223c7c604f005746f4cc))
+
+
+### Bug Fixes
+
+* fetch error handing ([#105](https://github.com/haivivi/platform-core/issues/105)) ([80f0142](https://github.com/haivivi/platform-core/commit/80f014249d26fe99815444a520b053e45f7ba12e))
+* get voice/character detail ([#107](https://github.com/haivivi/platform-core/issues/107)) ([75aaae7](https://github.com/haivivi/platform-core/commit/75aaae7cb67922cdd41ee2cb3521d54a0fec6d0d))
+* **pal/palapp:** conversation ([bd3bfec](https://github.com/haivivi/platform-core/commit/bd3bfec1f5d8080716505a510260329b7563f316))
+* **pal/palapp:** new sdk ([#116](https://github.com/haivivi/platform-core/issues/116)) ([aa3e3bb](https://github.com/haivivi/platform-core/commit/aa3e3bba175be141c93a49c06178d287cde35f2d))
+* **palapp:** list character by policy ([4e04852](https://github.com/haivivi/platform-core/commit/4e048526d608ee8933857b0640f2cc1f0e15fdd0))
+* **palapp:** list character by policy ([9ee833c](https://github.com/haivivi/platform-core/commit/9ee833c54a6cbb5ec8f5a07191bf4cb499eb86a6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.41.2
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.42.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.43.0
+
 ## [1.41.2](https://github.com/haivivi/platform-core/compare/palapp-v1.41.1...palapp-v1.41.2) (2024-12-17)
 
 

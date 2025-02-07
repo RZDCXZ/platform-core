@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.43.0](https://github.com/haivivi/platform-core/compare/pms-v1.42.0...pms-v1.43.0) (2025-02-07)
+
+
+### Features
+
+* 实现日志存档记录 API ([#84](https://github.com/haivivi/platform-core/issues/84)) ([128f294](https://github.com/haivivi/platform-core/commit/128f294ac78382f3193b1b91768f93639f316230))
+
+
+### Bug Fixes
+
+* fetch error handing ([#105](https://github.com/haivivi/platform-core/issues/105)) ([80f0142](https://github.com/haivivi/platform-core/commit/80f014249d26fe99815444a520b053e45f7ba12e))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.41.2
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.42.0
+
 ## [1.42.0](https://github.com/haivivi/platform-core/compare/pms-v1.41.1...pms-v1.42.0) (2024-12-17)
 
 

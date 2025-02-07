@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.42.0](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-fetch-v1.41.1...pal-sdk-ts-fetch-v1.42.0) (2025-02-07)
+
+
+### Features
+
+* 实现日志存档记录 API ([#84](https://github.com/haivivi/platform-core/issues/84)) ([128f294](https://github.com/haivivi/platform-core/commit/128f294ac78382f3193b1b91768f93639f316230))
+* 实现日志记录保存硬盘 API ([#85](https://github.com/haivivi/platform-core/issues/85)) ([85950ec](https://github.com/haivivi/platform-core/commit/85950ecb07640a1aff99a60a06c04164ee46c670))
+* 实现每周报告接口 ([#94](https://github.com/haivivi/platform-core/issues/94)) ([7c05180](https://github.com/haivivi/platform-core/commit/7c05180b2ddd3f5744055ffedb8787a21b653717))
+* 实现触发器基础 API ([#92](https://github.com/haivivi/platform-core/issues/92)) ([a6c2fb5](https://github.com/haivivi/platform-core/commit/a6c2fb54bb9a16de416be461711859fddcbdaf6b))
+* 实现访问策略 API ([#76](https://github.com/haivivi/platform-core/issues/76)) ([7e3666d](https://github.com/haivivi/platform-core/commit/7e3666d6779bb716f86d56333de63af0b7f28b65))
+* 日志联合查询接口 ([#96](https://github.com/haivivi/platform-core/issues/96)) ([26cb8a5](https://github.com/haivivi/platform-core/commit/26cb8a5115691e4f17d377cbb726ca9730c9e72f))
+* 调整 AccessPolicy 接口 ([#93](https://github.com/haivivi/platform-core/issues/93)) ([db21d0a](https://github.com/haivivi/platform-core/commit/db21d0aa67eb0ca0c56b223c7c604f005746f4cc))
+
+
+### Bug Fixes
+
+* device log back ([#115](https://github.com/haivivi/platform-core/issues/115)) ([587a9c6](https://github.com/haivivi/platform-core/commit/587a9c6dda030070d646f53d1b08eeb7c998f127))
+* **pal/palapp:** conversation ([bd3bfec](https://github.com/haivivi/platform-core/commit/bd3bfec1f5d8080716505a510260329b7563f316))
+* **pal/palapp:** new sdk ([#116](https://github.com/haivivi/platform-core/issues/116)) ([aa3e3bb](https://github.com/haivivi/platform-core/commit/aa3e3bba175be141c93a49c06178d287cde35f2d))
+* save device log to disk ([c03c429](https://github.com/haivivi/platform-core/commit/c03c42908cc5d5799005f96f0a18402f7b93c284))
+
 ## [1.41.1](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-fetch-v1.41.0...pal-sdk-ts-fetch-v1.41.1) (2024-12-17)
 
 

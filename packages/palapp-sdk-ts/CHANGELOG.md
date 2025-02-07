@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.42.0](https://github.com/haivivi/platform-core/compare/palapp-sdk-ts-fetch-v1.41.1...palapp-sdk-ts-fetch-v1.42.0) (2025-02-07)
+
+
+### Features
+
+* [重构] palapp 角色、声音接口调整 [#101](https://github.com/haivivi/platform-core/issues/101) ([#106](https://github.com/haivivi/platform-core/issues/106)) ([16363f7](https://github.com/haivivi/platform-core/commit/16363f77e9419c8c4a679ab96decccc6c8c72bab))
+* 调整 AccessPolicy 接口 ([#93](https://github.com/haivivi/platform-core/issues/93)) ([db21d0a](https://github.com/haivivi/platform-core/commit/db21d0aa67eb0ca0c56b223c7c604f005746f4cc))
+
+
+### Bug Fixes
+
+* get voice/character detail ([#107](https://github.com/haivivi/platform-core/issues/107)) ([75aaae7](https://github.com/haivivi/platform-core/commit/75aaae7cb67922cdd41ee2cb3521d54a0fec6d0d))
+* **pal/palapp:** conversation ([bd3bfec](https://github.com/haivivi/platform-core/commit/bd3bfec1f5d8080716505a510260329b7563f316))
+* **pal/palapp:** new sdk ([#116](https://github.com/haivivi/platform-core/issues/116)) ([aa3e3bb](https://github.com/haivivi/platform-core/commit/aa3e3bba175be141c93a49c06178d287cde35f2d))
+
 ## [1.41.1](https://github.com/haivivi/platform-core/compare/palapp-sdk-ts-fetch-v1.41.0...palapp-sdk-ts-fetch-v1.41.1) (2024-12-17)
 
 

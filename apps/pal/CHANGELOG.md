@@ -1,5 +1,48 @@
 # Changelog
 
+## [1.42.0](https://github.com/haivivi/platform-core/compare/pal-v1.41.2...pal-v1.42.0) (2025-02-07)
+
+
+### Features
+
+* 实现日志存档定时任务 ([#95](https://github.com/haivivi/platform-core/issues/95)) ([341e9fe](https://github.com/haivivi/platform-core/commit/341e9fe641f161faf60172950f01940232beb446))
+* 实现日志存档记录 API ([#84](https://github.com/haivivi/platform-core/issues/84)) ([128f294](https://github.com/haivivi/platform-core/commit/128f294ac78382f3193b1b91768f93639f316230))
+* 实现日志记录保存硬盘 API ([#85](https://github.com/haivivi/platform-core/issues/85)) ([85950ec](https://github.com/haivivi/platform-core/commit/85950ecb07640a1aff99a60a06c04164ee46c670))
+* 实现每周报告接口 ([#94](https://github.com/haivivi/platform-core/issues/94)) ([7c05180](https://github.com/haivivi/platform-core/commit/7c05180b2ddd3f5744055ffedb8787a21b653717))
+* 实现触发器基础 API ([#92](https://github.com/haivivi/platform-core/issues/92)) ([a6c2fb5](https://github.com/haivivi/platform-core/commit/a6c2fb54bb9a16de416be461711859fddcbdaf6b))
+* 实现访问策略 API ([#76](https://github.com/haivivi/platform-core/issues/76)) ([7e3666d](https://github.com/haivivi/platform-core/commit/7e3666d6779bb716f86d56333de63af0b7f28b65))
+* 日志联合查询接口 ([#96](https://github.com/haivivi/platform-core/issues/96)) ([26cb8a5](https://github.com/haivivi/platform-core/commit/26cb8a5115691e4f17d377cbb726ca9730c9e72f))
+* 调整 AccessPolicy 接口 ([#93](https://github.com/haivivi/platform-core/issues/93)) ([db21d0a](https://github.com/haivivi/platform-core/commit/db21d0aa67eb0ca0c56b223c7c604f005746f4cc))
+
+
+### Bug Fixes
+
+* [bug] 周报表问题修复 [#106](https://github.com/haivivi/platform-core/issues/106) ([da4bca7](https://github.com/haivivi/platform-core/commit/da4bca7591e717b1469a3e7fd710ef7b59a48366))
+* device log back ([#115](https://github.com/haivivi/platform-core/issues/115)) ([587a9c6](https://github.com/haivivi/platform-core/commit/587a9c6dda030070d646f53d1b08eeb7c998f127))
+* device log backup cron ([d411012](https://github.com/haivivi/platform-core/commit/d411012a902c3e4329baa6fba709f7e700f93c90))
+* device log timeline ([27ea0ef](https://github.com/haivivi/platform-core/commit/27ea0ef763fe15e3ecc9409e50fb9dea74d64b55))
+* device log timeline ([e4c3b3a](https://github.com/haivivi/platform-core/commit/e4c3b3add1beb9089b148bd0c39ac498c9c7ab63))
+* fetch error handing ([#105](https://github.com/haivivi/platform-core/issues/105)) ([80f0142](https://github.com/haivivi/platform-core/commit/80f014249d26fe99815444a520b053e45f7ba12e))
+* isoWeekYear ([8df141d](https://github.com/haivivi/platform-core/commit/8df141dc72d84a9e55c565009082342067358166))
+* **pal/palapp:** conversation ([bd3bfec](https://github.com/haivivi/platform-core/commit/bd3bfec1f5d8080716505a510260329b7563f316))
+* **pal/palapp:** new sdk ([#116](https://github.com/haivivi/platform-core/issues/116)) ([aa3e3bb](https://github.com/haivivi/platform-core/commit/aa3e3bba175be141c93a49c06178d287cde35f2d))
+* **pal:** access policy scope check ([cf1f6dd](https://github.com/haivivi/platform-core/commit/cf1f6ddcb354b985d39c99fbaafecd87b877c812))
+* **pal:** access policy scope validator ([a42a053](https://github.com/haivivi/platform-core/commit/a42a0534dcd9622d1cb619fc74e166e45fd40a31))
+* **pal:** device log timeline ([58e4d0b](https://github.com/haivivi/platform-core/commit/58e4d0b21eaaa09a69af6dd374fea633e4b0c081))
+* **pal:** device log timeline ([c4493f2](https://github.com/haivivi/platform-core/commit/c4493f22332660513e29065e5b97eed9dc83d36b))
+* **pal:** generate device log backup ([dddb538](https://github.com/haivivi/platform-core/commit/dddb538c85e819a0ee393a121b937b197887f859))
+* **pal:** s3 request handler ([ef2ac3a](https://github.com/haivivi/platform-core/commit/ef2ac3a3708077c2417f107035a7471b5a34d98a))
+* save device log to disk ([8e8b5a6](https://github.com/haivivi/platform-core/commit/8e8b5a616418c4c9919abcf5c42f273b3abc7f0a))
+* save device log to disk ([206504d](https://github.com/haivivi/platform-core/commit/206504db1ec544100c07d949d44bfb7a412e51ac))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.41.2
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.43.0
+
 ## [1.41.2](https://github.com/haivivi/platform-core/compare/pal-v1.41.1...pal-v1.41.2) (2024-12-17)
 
 

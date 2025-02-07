@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.41.2](https://github.com/haivivi/platform-core/compare/aiot-v1.41.1...aiot-v1.41.2) (2025-02-07)
+
+
+### Bug Fixes
+
+* fetch error handing ([#105](https://github.com/haivivi/platform-core/issues/105)) ([80f0142](https://github.com/haivivi/platform-core/commit/80f014249d26fe99815444a520b053e45f7ba12e))
+
 ## [1.41.1](https://github.com/haivivi/platform-core/compare/aiot-v1.41.0...aiot-v1.41.1) (2024-12-17)
 
 
