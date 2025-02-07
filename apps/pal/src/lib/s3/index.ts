@@ -23,6 +23,11 @@ import { settings } from 'src/config';
 const client = new S3Client({
   forcePathStyle: settings.oss.forcePathStyle,
   endpoint: settings.oss.endpoint,
+  requestHandler: {
+    requestTimeout: settings.oss.requestTimeout,
+    httpAgent: { maxSockets: settings.oss.maxSockets },
+    httpsAgent: { maxSockets: settings.oss.maxSockets },
+  },
   credentials: {
     accessKeyId: settings.oss.accessKeyId,
     secretAccessKey: settings.oss.accessKeySecret,

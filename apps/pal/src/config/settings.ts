@@ -51,6 +51,8 @@ export const settings = env({
     bucket: 'haivivi-uat',
     region: 'cn',
     forcePathStyle: true,
+    requestTimeout: 3000,
+    maxSockets: 3000,
   },
   init: {
     namespace: {
