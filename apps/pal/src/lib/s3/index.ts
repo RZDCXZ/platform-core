@@ -10,6 +10,7 @@ import {
   S3Client,
 } from '@aws-sdk/client-s3';
 import { Upload as s3Upload } from '@aws-sdk/lib-storage';
+import { trim } from 'lodash';
 
 import { settings } from 'src/config';
 
@@ -190,7 +191,7 @@ export const getObject = async (fileUrl: string): Promise<Buffer> => {
   try {
     const command = new GetObjectCommand({
       Bucket: bucket,
-      Key: key,
+      Key: trim(key, '/'),
     });
 
     const response = await client.send(command);
