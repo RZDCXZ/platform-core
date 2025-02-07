@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.42.1](https://github.com/haivivi/platform-core/compare/pal-v1.42.0...pal-v1.42.1) (2025-02-07)
+
+
+### Bug Fixes
+
+* **pal:** get object ([564ea0a](https://github.com/haivivi/platform-core/commit/564ea0a615272ab983852b941ad1f55525b58df5))
+
 ## [1.42.0](https://github.com/haivivi/platform-core/compare/pal-v1.41.2...pal-v1.42.0) (2025-02-07)
 
 
