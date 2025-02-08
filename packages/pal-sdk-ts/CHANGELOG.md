@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.42.2](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-fetch-v1.42.1...pal-sdk-ts-fetch-v1.42.2) (2025-02-08)
+
+
+### Miscellaneous Chores
+
+* **pal-sdk-ts-fetch:** Synchronize pal-group versions
+
 ## [1.42.1](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-fetch-v1.42.0...pal-sdk-ts-fetch-v1.42.1) (2025-02-07)
 
 

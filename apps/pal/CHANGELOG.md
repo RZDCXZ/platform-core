@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.42.2](https://github.com/haivivi/platform-core/compare/pal-v1.42.1...pal-v1.42.2) (2025-02-08)
+
+
+### Bug Fixes
+
+* **pal:** cron ([cf09c3f](https://github.com/haivivi/platform-core/commit/cf09c3f0cec603c523d5083e0021b4a2b13df416))
+
 ## [1.42.1](https://github.com/haivivi/platform-core/compare/pal-v1.42.0...pal-v1.42.1) (2025-02-07)
 
 
