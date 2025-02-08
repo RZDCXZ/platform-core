@@ -28,10 +28,10 @@ async function bootstrap() {
   await subscriptionService.pullPendingRenewSubscriptions();
 
   // 凌晨两点
-  // if (dayjs().hour() === 2) {
-  //   await processDeviceLogBackups(app);
-  // }
-  // await accessPolicyScheduleService.pushSyncTask();
+  if (dayjs().hour() === 2) {
+    await processDeviceLogBackups(app);
+  }
+  await accessPolicyScheduleService.pushSyncTask();
 
   await app.close();
 }
