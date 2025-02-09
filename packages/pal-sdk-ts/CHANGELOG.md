@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.42.3](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-fetch-v1.42.2...pal-sdk-ts-fetch-v1.42.3) (2025-02-09)
+
+
+### Bug Fixes
+
+* **pal:** delete device log ([ee1c9cb](https://github.com/haivivi/platform-core/commit/ee1c9cb9d4263d6a3d75132e04232b332a19080d))
+
 ## [1.42.2](https://github.com/haivivi/platform-core/compare/pal-sdk-ts-fetch-v1.42.1...pal-sdk-ts-fetch-v1.42.2) (2025-02-08)
 
 
