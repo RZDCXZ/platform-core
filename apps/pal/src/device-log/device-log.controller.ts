@@ -78,6 +78,17 @@ export class DeviceLogController {
   }
 
   /**
+   * Delete device log
+   */
+  @ApiOperation({ operationId: 'deleteDeviceLog' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(':deviceLogId')
+  async delete(@Param('deviceLogId') deviceLogId: string) {
+    await this.deviceLogService.delete(deviceLogId);
+  }
+
+  /**
    * List device logs by timeline
    */
   @ApiOperation({ operationId: 'listDeviceLogsByTimeline' })

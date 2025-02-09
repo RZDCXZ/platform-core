@@ -1,5 +1,5 @@
 {
-  "hash": "39df91022cedc9f0bc3e8f83a6102516a0df7ec39ab289ed084cf16054506e22",
+  "hash": "04cab91691585fbf69d1eda63e9b5ada62b418e786c27f4367f9310b03b6f3f0",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1333,6 +1333,71 @@
         ]
       }
     },
+    "/pal/v1/device-logs/{deviceLogId}": {
+      "delete": {
+        "operationId": "deleteDeviceLog",
+        "summary": "",
+        "description": "Delete device log",
+        "parameters": [
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getDeviceLog",
+        "summary": "",
+        "description": "Find device log by id",
+        "parameters": [
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The device log with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/device-logs/@timeline": {
       "get": {
         "operationId": "listDeviceLogsByTimeline",
@@ -2057,43 +2122,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeviceLogBackup"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "device-logs"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/device-logs/{deviceLogId}": {
-      "get": {
-        "operationId": "getDeviceLog",
-        "summary": "",
-        "description": "Find device log by id",
-        "parameters": [
-          {
-            "name": "deviceLogId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The device log with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeviceLog"
                 }
               }
             }

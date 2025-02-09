@@ -4878,6 +4878,26 @@ export type ListDeviceLogsResponse = (Array<DeviceLog>);
 
 export type ListDeviceLogsError = unknown;
 
+export type DeleteDeviceLogData = {
+    path: {
+        deviceLogId: string;
+    };
+};
+
+export type DeleteDeviceLogResponse = (void);
+
+export type DeleteDeviceLogError = unknown;
+
+export type GetDeviceLogData = {
+    path: {
+        deviceLogId: string;
+    };
+};
+
+export type GetDeviceLogResponse = (DeviceLog);
+
+export type GetDeviceLogError = unknown;
+
 export type ListDeviceLogsByTimelineData = {
     query?: {
         /**
@@ -5118,16 +5138,6 @@ export type SaveToDiskData = {
 export type SaveToDiskResponse = (DeviceLogBackup);
 
 export type SaveToDiskError = unknown;
-
-export type GetDeviceLogData = {
-    path: {
-        deviceLogId: string;
-    };
-};
-
-export type GetDeviceLogResponse = (DeviceLog);
-
-export type GetDeviceLogError = unknown;
 
 export type SetDeviceLogModerationData = {
     body: UpdateModerationDto;
@@ -8162,6 +8172,13 @@ export const ListDeviceLogsResponseTransformer: ListDeviceLogsResponseTransforme
     return data;
 };
 
+export type GetDeviceLogResponseTransformer = (data: any) => Promise<GetDeviceLogResponse>;
+
+export const GetDeviceLogResponseTransformer: GetDeviceLogResponseTransformer = async (data) => {
+    DeviceLogModelResponseTransformer(data);
+    return data;
+};
+
 export type ListDeviceLogsByTimelineResponseTransformer = (data: any) => Promise<ListDeviceLogsByTimelineResponse>;
 
 export const ListDeviceLogsByTimelineResponseTransformer: ListDeviceLogsByTimelineResponseTransformer = async (data) => {
@@ -8219,13 +8236,6 @@ export type SaveToDiskResponseTransformer = (data: any) => Promise<SaveToDiskRes
 
 export const SaveToDiskResponseTransformer: SaveToDiskResponseTransformer = async (data) => {
     DeviceLogBackupModelResponseTransformer(data);
-    return data;
-};
-
-export type GetDeviceLogResponseTransformer = (data: any) => Promise<GetDeviceLogResponse>;
-
-export const GetDeviceLogResponseTransformer: GetDeviceLogResponseTransformer = async (data) => {
-    DeviceLogModelResponseTransformer(data);
     return data;
 };
 
