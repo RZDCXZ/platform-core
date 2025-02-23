@@ -1,17 +1,29 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
+import {
+  MongooseModule,
+  getConnectionToken,
+  getModelToken,
+} from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
-import { Connection } from 'mongoose';
+import dayjs from '@repo/ts-utils/dayjs';
+import { delay } from '@repo/ts-utils/helpers';
+import { ObjectId } from 'mongodb';
+import { Connection, Model } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { settings } from 'src/config';
-import { delay } from 'src/lib/lang/time';
+import { SubscriptionCreatedRenewedEvent } from 'src/events';
 import { MembershipService } from 'src/membership';
 import { OrderService } from 'src/order';
+import { Payment, PaymentSchema, PaymentService } from 'src/payment';
 import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
-import { SubscriptionService } from 'src/subscription';
+import {
+  Subscription,
+  SubscriptionSchema,
+  SubscriptionService,
+  SubscriptionStatus,
+} from 'src/subscription';
 import { PalUser } from 'src/user/entities/user.entity';
 
 import { mockUser } from './factory/user';
@@ -24,14 +36,30 @@ describe('create or renew membership (e2e)', () => {
   let subscriptionService: SubscriptionService;
   let orderService: OrderService;
   let membershipService: MembershipService;
+  let paymentService: PaymentService;
   let user: PalUser;
   let token: string;
+  let subscriptionModel: Model<Subscription>;
+  let paymentModel: Model<Payment>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/pal-create-renew-membership-e2e`;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AppModule,
+        MongooseModule.forFeature([
+          {
+            name: Subscription.name,
+            schema: SubscriptionSchema,
+          },
+          {
+            name: Payment.name,
+            schema: PaymentSchema,
+          },
+        ]),
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -45,9 +73,17 @@ describe('create or renew membership (e2e)', () => {
       moduleFixture.get<SubscriptionService>(SubscriptionService);
     orderService = moduleFixture.get<OrderService>(OrderService);
     membershipService = moduleFixture.get<MembershipService>(MembershipService);
+    paymentService = moduleFixture.get<PaymentService>(PaymentService);
     const userMocked = await mockUser(true);
     user = userMocked.user;
     token = userMocked.token;
+
+    subscriptionModel = moduleFixture.get<Model<Subscription>>(
+      getModelToken(Subscription.name),
+    );
+    paymentModel = moduleFixture.get<Model<Payment>>(
+      getModelToken(Payment.name),
+    );
   });
 
   afterEach(async () => {
@@ -163,5 +199,59 @@ describe('create or renew membership (e2e)', () => {
     expect(
       dayjs(membership1.expireAt).diff(dayjs(membership.expireAt), 'years'),
     ).toEqual(1);
+  });
+
+  // 已有payment情况下续费
+  it(`Renew membership when payment created`, async () => {
+    const membership = await membershipService.create({
+      uid: user.id,
+    });
+    membership.expiryUnixSec = dayjs().subtract(1, 'month').unix();
+    await membership.save();
+    const plan = await planService.create({
+      name: 'test plan name',
+      channelItems: [{ channel: PlanChannel.TEST, config: 'sss' }],
+      type: PlanType.ONE_TIME,
+      period: PlanPeriod.YEAR,
+      originalPrice: '20',
+      discountPrice: '18.9',
+      firsttimePrice: '10.9',
+      enableFirsttimePrice: true,
+    });
+    const subscription = await new subscriptionModel({
+      uid: user.id,
+      nextRenewAt: dayjs().add(1, 'month').toDate(),
+      channel: PlanChannel.TEST,
+      plan,
+      status: SubscriptionStatus.VALID,
+    }).save();
+
+    // 创建payment但不发送通知
+    await new paymentModel({
+      uid: user.id,
+      subscription: subscription.id,
+      txn: new ObjectId().toString(),
+      externalId: `${subscription.id}/1`,
+      purchaseAt: new Date(),
+      amount: plan.discountPrice,
+      channel: PlanChannel.TEST,
+      subscriptionCreateAt: subscription.createAt,
+      planId: subscription.plan.id,
+      userScope: user?.scope,
+    }).save();
+
+    // 重新发起续费
+    await paymentService.createWithSubscription(
+      new SubscriptionCreatedRenewedEvent(subscription),
+    );
+
+    await delay(2000);
+    const membership1 = await membershipService.getByUId(user.id);
+    expect(
+      dayjs(membership1.expireAt).diff(dayjs(membership.expireAt), 'years'),
+    ).toEqual(1);
+
+    const newSubscription = await subscriptionService.get(subscription.id);
+    expect(newSubscription.renewCount).toEqual(1);
   });
 });

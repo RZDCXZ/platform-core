@@ -9,11 +9,11 @@ import {
   redeemMembershipByCode,
 } from '@haivivi/pal-sdk-ts-fetch';
 import { ForbiddenException, Injectable } from '@nestjs/common';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
+import { splitShortTimeSpan } from '@repo/ts-utils/helpers';
 
 import { errCodes } from 'src/common';
 import { settings, storage } from 'src/config';
-import { splitShortTimeSpan } from 'src/lib/lang/time';
 
 import { PalAppListPaymentQuery } from './dto/list-payment.dto';
 import { UpdateDgcByRedeem } from './dto/update-dgc-by-redeem.dto';

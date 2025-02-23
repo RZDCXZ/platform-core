@@ -57,6 +57,14 @@ export class ListPalDeviceQuery extends IntersectionType(
   activeCity?: string;
 
   /**
+   * 激活时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  activeAt_gte?: Date;
+
+  /**
    * 激活时间大于该时间
    */
   @IsOptional()
@@ -71,6 +79,14 @@ export class ListPalDeviceQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   activeAt_lt?: Date;
+
+  /**
+   * 激活时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  activeAt_lte?: Date;
 
   /**
    * 排序参数

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { InjectModel } from '@nestjs/mongoose';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -217,7 +217,9 @@ export class MembershipService {
         .toDate();
 
       let status = SubscriptionStatus.VALID;
-      const nextRenewCount = subscription.renewCount + 1;
+      const { externalId } = payment;
+      const renewCount = externalId.split('/')[1];
+      const nextRenewCount = +(renewCount || 0);
 
       if (
         nextRenewCount >= subscription.maximumRenewCount &&
@@ -227,17 +229,19 @@ export class MembershipService {
       }
 
       // 更新订阅
-      const ok = await this.subscriptionService.compareRenewCountAndUpdate(
-        subscription.id,
-        subscription.renewCount,
-        {
-          renewCount: nextRenewCount,
-          paidTotal: (+subscription.paidTotal + +payment.amount).toString(),
-          nextRenewAt,
+      const ok =
+        await this.subscriptionService.compareRenewCountStatusAndUpdate(
+          subscription.id,
+          subscription.renewCount,
           status,
-          channel: payment.channel,
-        },
-      );
+          {
+            renewCount: nextRenewCount,
+            paidTotal: (+subscription.paidTotal + +payment.amount).toString(),
+            nextRenewAt,
+            status,
+            channel: payment.channel,
+          },
+        );
       if (!ok) {
         return;
       }

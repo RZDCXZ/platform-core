@@ -21,7 +21,8 @@ import { AuthClientModule } from './auth-client';
 import { RouteLoggerMiddleware } from './common/route-logger.middleware';
 import { settings } from './config';
 import { HelloController } from './hello.controller';
-import { LinksModule } from './links/links.module';
+import { PartnerModule } from './partner';
+import { PortalSettingsModule } from './portal-settings';
 
 @Module({
   imports: [
@@ -50,9 +51,10 @@ import { LinksModule } from './links/links.module';
     AccessControlModule,
     AuthClientModule,
     AuthModule,
-    LinksModule,
     ScheduleModule.forRoot(),
     EventEmitterModule.forRoot(),
+    PortalSettingsModule,
+    PartnerModule,
   ],
   controllers: [HelloController],
   providers: [

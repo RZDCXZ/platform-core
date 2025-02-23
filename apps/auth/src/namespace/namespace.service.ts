@@ -8,6 +8,7 @@ import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 
 import { CreateNamespaceDto } from './dto/create-namespace.dto';
 import { ListNamespaceQuery } from './dto/list-namespace.dto';
+import { RestrictNamespaceRolesDto } from './dto/restrict-namespace-roles.dto';
 import { UpdateNamespaceDto } from './dto/update-namespace.dto';
 import { EmailStatus } from './entities/email.entity';
 import { Namespace, NamespaceDocument } from './entities/namespace.entity';
@@ -122,6 +123,31 @@ export class NamespaceService {
           },
         ],
       });
+    }
+  }
+
+  async restrictRoles(id: string, dto: RestrictNamespaceRolesDto) {
+    const ns = await this.update(id, { registerDefaultRoles: dto.roles });
+    if (ns) {
+      // 更新符合条件的文档，剔除不在 dto.roles 范围内的角色
+      await this.namespaceModel.updateMany(
+        {
+          parent: { $regex: `^${ns.ns}(?:\/.*)?$` },
+        },
+        [
+          {
+            $set: {
+              registerDefaultRoles: {
+                $filter: {
+                  input: '$registerDefaultRoles', // 当前的角色列表
+                  as: 'role',
+                  cond: { $in: ['$$role', dto.roles] }, // 保留在 dto.roles 中的角色
+                },
+              },
+            },
+          },
+        ],
+      );
     }
   }
 }

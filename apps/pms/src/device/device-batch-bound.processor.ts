@@ -1,8 +1,8 @@
 import { Process, Processor } from '@nestjs/bull';
+import dayjs from '@repo/ts-utils/dayjs';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Job } from 'bull';
-import dayjs from 'dayjs';
 import Debug from 'debug';
-import { concat } from 'lodash';
 
 import { settings } from 'src/config';
 import { DeviceService } from 'src/device/device.service';
@@ -140,7 +140,7 @@ export class DeviceBatchBoundProcessor {
           if (result.isValid) {
             validResults.push(result);
           } else {
-            exceptions = concat(exceptions, result.exceptions);
+            exceptions = lodash.concat(exceptions, result.exceptions);
           }
         });
 
@@ -155,7 +155,7 @@ export class DeviceBatchBoundProcessor {
                 stockTxn.notes,
               );
               if (inboundExceptions.length > 0) {
-                exceptions = concat(exceptions, inboundExceptions);
+                exceptions = lodash.concat(exceptions, inboundExceptions);
               } else {
                 success++;
               }
@@ -346,7 +346,7 @@ export class DeviceBatchBoundProcessor {
             if (result.isValid) {
               validResults.push(result);
             } else {
-              exceptions = concat(exceptions, result.exceptions);
+              exceptions = lodash.concat(exceptions, result.exceptions);
             }
           }),
         );
@@ -362,7 +362,7 @@ export class DeviceBatchBoundProcessor {
                 stockTxn.notes,
               );
               if (outboundExceptions.length > 0) {
-                exceptions = concat(exceptions, outboundExceptions);
+                exceptions = lodash.concat(exceptions, outboundExceptions);
               } else {
                 success++;
               }
@@ -404,7 +404,7 @@ export class DeviceBatchBoundProcessor {
                 stockTxnId,
               );
               if (resellerExceptions.length) {
-                exceptions = concat(exceptions, resellerExceptions);
+                exceptions = lodash.concat(exceptions, resellerExceptions);
               }
             } catch (error) {
               console.error(error);

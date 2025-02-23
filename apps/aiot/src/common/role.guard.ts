@@ -6,7 +6,7 @@ import {
   Injectable,
   UseGuards,
 } from '@nestjs/common';
-import { concat, intersection } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Observable } from 'rxjs';
 
 import { PassportAuth } from 'src/auth';
@@ -23,7 +23,7 @@ export enum Role {
 class RoleGuard implements CanActivate {
   constructor(private roles: Role[] = []) {
     // ADMIN 和 AUTH_MANAGER 为管理员
-    this.roles = concat(roles, [Role.ADMIN, Role.AIOT_ADMIN]);
+    this.roles = lodash.concat(roles, [Role.ADMIN, Role.AIOT_ADMIN]);
   }
 
   canActivate(
@@ -36,7 +36,7 @@ class RoleGuard implements CanActivate {
     if (userInfo.super) return true;
 
     // 匹配当前用户的角色列表和权限所需的角色列表，有共同的角色
-    if (intersection(this.roles, userInfo.roles).length > 0) {
+    if (lodash.intersection(this.roles, userInfo.roles).length > 0) {
       return true;
     }
 

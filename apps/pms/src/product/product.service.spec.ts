@@ -8,10 +8,10 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { Product, ProductSchema } from './entities/product.entity';
 import { ProductService } from './product.service';
 
-const mockProduct = (code: string): CreateProductDto => ({
+const mockProduct = (code: string, sku?: string): CreateProductDto => ({
   name: 'Test Product',
   spu: 'Test Product SPU',
-  sku: 'Test Product SKU',
+  sku: sku || 'Test Product SKU',
   code,
   model: 'Test Product Model',
   barcode: 'Test Product Barcode',
@@ -104,6 +104,13 @@ describe('ProductService', () => {
       const count = await productService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
+    });
+
+    it('should count products by sku', async () => {
+      await productService.create(mockProduct('material-code-1', 'sku-1'));
+      await productService.create(mockProduct('material-code-2', 'sku-2'));
+      await productService.create(mockProduct('material-code-3', 'sku-3'));
+      expect(await productService.count({ sku: ['sku-2', 'sku-3'] })).toBe(2);
     });
   });
 

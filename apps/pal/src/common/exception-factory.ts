@@ -3,25 +3,30 @@ import { ValidationError } from 'class-validator';
 
 import { errCodes } from './err-code';
 
-export type ValidationErrorDetail = {
+export interface ValidationErrorDetail {
   message: string;
   field: string;
-};
+  value?: any;
+  constraints?: string[];
+}
 
 const buildErrorDetail = (
   errors: ValidationError[],
   details: ValidationErrorDetail[],
   propertyBasePath = '',
-) => {
+): void => {
   errors.forEach((error) => {
     if (error.constraints) {
-      Object.values(error.constraints).forEach((message) => {
-        details.push({
-          message,
-          field: propertyBasePath + error.property,
-        });
+      const constraints = Object.values(error.constraints);
+      details.push({
+        message: constraints[0],
+        field: propertyBasePath + error.property,
+        value: error.value,
+        constraints: constraints,
       });
-    } else {
+    }
+
+    if (error.children?.length) {
       buildErrorDetail(
         error.children,
         details,

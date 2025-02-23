@@ -1,6 +1,5 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { range } from 'lodash';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -85,11 +84,9 @@ describe('DeviceSeriesService', () => {
     });
 
     it('should create a device seller with increment mfrNo', async () => {
-      await Promise.all(
-        range(30).map(async () =>
-          deviceSeriesService.create(mockDeviceSeries('series-name')),
-        ),
-      );
+      for (let i = 1; i <= 30; i++) {
+        await deviceSeriesService.create(mockDeviceSeries('series-name'));
+      }
       const deviceSeries = await deviceSeriesService.create(
         mockDeviceSeries('series-name'),
       );
@@ -130,6 +127,13 @@ describe('DeviceSeriesService', () => {
       const count = await deviceSeriesService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
+    });
+
+    it('should count device series by series no', async () => {
+      await deviceSeriesService.create(mockDeviceSeries('series-name-1'));
+      await deviceSeriesService.create(mockDeviceSeries('series-name-2'));
+      await deviceSeriesService.create(mockDeviceSeries('series-name-3'));
+      expect(await deviceSeriesService.count({ seriesNo: [1, 3] })).toBe(2);
     });
   });
 

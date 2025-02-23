@@ -35,6 +35,14 @@ export class ListStockTxnQuery extends IntersectionType(
   id?: string;
 
   /**
+   * 完成时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  completeAt_gte?: Date;
+
+  /**
    * 完成时间大于该时间
    */
   @IsOptional()
@@ -51,6 +59,22 @@ export class ListStockTxnQuery extends IntersectionType(
   completeAt_lt?: Date;
 
   /**
+   * 完成时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  completeAt_lte?: Date;
+
+  /**
+   * 创建时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_gte?: Date;
+
+  /**
    * 创建时间大于该时间
    */
   @IsOptional()
@@ -65,6 +89,14 @@ export class ListStockTxnQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   createAt_lt?: Date;
+
+  /**
+   * 创建时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_lte?: Date;
 
   /**
    * 排序参数

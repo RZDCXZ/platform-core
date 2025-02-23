@@ -19,7 +19,8 @@ import {
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
+import { maskPhoneNumber } from '@repo/ts-utils/helpers';
 import { Model } from 'mongoose';
 
 import { errCodes } from 'src/common';
@@ -31,7 +32,6 @@ import {
   DeviceStockStatus,
 } from 'src/device';
 import { SerialNumber } from 'src/device-gen-record/utilities/sn';
-import { maskPhoneNumber } from 'src/lib/lang/phone';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 import { ProductService } from 'src/product';
 

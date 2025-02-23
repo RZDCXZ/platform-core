@@ -17,6 +17,7 @@ export async function downloadAndParseExcel(fileUrl: string) {
 
   // 假设我们只解析第一个工作表
   const sheetName = workbook.SheetNames[0];
+  // @ts-expect-error -- 历史遗留问题，暂时忽略
   const worksheet = workbook.Sheets[sheetName];
 
   // 将工作表转换为JSON对象数组

@@ -32,13 +32,13 @@ export const settings = env({
     bu: 'bubblepal',
   },
   auth: {
-    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
+    endpoint: 'https://api.v16.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
+    endpoint: 'https://api.v16.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.platform-core-38.uat.haivivi.com',
+    endpoint: 'https://api.v16.uat.haivivi.com',
     project: {
       key: 'bubblepal',
     },

@@ -25,7 +25,8 @@ export class AccessControlGuard implements CanActivate {
     const { watch, file } = this.accessControlConfig;
     this.accessRouteFilePath = `${this.rootDir}/${file}`;
     this.accessRouteMapSubject = new BehaviorSubject(
-      this.accessControlService.loadAccessRouteMap(this.accessRouteFilePath),
+      this.accessControlService.loadAccessRouteMap(this.accessRouteFilePath) ||
+        {},
     );
     debug('Access route map: ', this.accessRouteMapSubject.getValue());
     if (watch) {
@@ -85,7 +86,7 @@ export class AccessControlGuard implements CanActivate {
     let pass = false;
     for (let index = 0; index < matchedRoutes.length; index++) {
       const matchedRoute = matchedRoutes[index];
-      const roleList = matchedRoute.roles;
+      const roleList = matchedRoute!.roles;
       const checkResult = this.accessControlService.checkRole(
         roleList,
         userRoles,
@@ -113,7 +114,7 @@ export class AccessControlGuard implements CanActivate {
         this.accessRouteMapSubject = new BehaviorSubject(
           this.accessControlService.loadAccessRouteMap(
             this.accessRouteFilePath,
-          ),
+          ) || {},
         );
       }
     });

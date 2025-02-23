@@ -1,117 +1,24 @@
 import { PalUser } from '@haivivi/pal-sdk-ts-fetch';
-import { IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsBoolean, IsDate, IsIP, IsOptional, IsString } from 'class-validator';
+import { IntersectionType, OmitType } from '@nestjs/swagger';
+import { UserBaseDoc } from '@repo/shared-module/user/entities/user.entity';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
+import { IsOptional, IsString } from 'class-validator';
 
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
-export class PalAppUserDoc {
-  /**
-   * 头像
-   */
-  @IsOptional()
-  @IsString()
-  avatar?: string;
-
-  /**
-   * 简介
-   */
-  @IsOptional()
-  @IsString()
-  intro?: string;
-
-  /**
-   * 额外数据
-   */
-  @IsOptional()
-  @IsString()
-  data?: string;
-
-  /**
-   * 邮箱
-   */
-  @IsOptional()
-  @IsString()
-  email?: string;
-
-  /**
-   * 使用语言
-   */
-  @IsOptional()
-  @IsString()
-  language?: string;
-
-  /**
-   * 最后活跃时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  lastSeenAt?: Date;
-
-  /**
-   * 最后登录 IP
-   */
-  @IsOptional()
-  @IsIP()
-  lastLoginIp?: string;
-
-  /**
-   * 注册地区，存地区编号
-   */
-  @IsOptional()
-  @IsString()
-  registerRegion?: string;
-
+export class PalAppUserDoc extends OmitType(UserBaseDoc, [
+  '_password',
+  'password',
+  'dialingPrefix',
+  'ns',
+  'scope',
+]) {
   /**
    * 姓名
    */
   @IsOptional()
   @IsString()
   name?: string;
-
-  /**
-   * 昵称
-   */
-  @IsOptional()
-  @IsString()
-  nickname?: string;
-
-  /**
-   * 手机号
-   */
-  @IsOptional()
-  @IsString()
-  phone?: string;
-
-  /**
-   * 注册 IP
-   */
-  @IsOptional()
-  @IsIP()
-  registerIp?: string;
-
-  /**
-   * 角色
-   */
-  @IsOptional()
-  @IsString({ each: true })
-  roles: string[];
-
-  /**
-   * 是否超级管理员
-   */
-  @IsOptional()
-  @IsBoolean()
-  super?: boolean;
-
-  /**
-   * 用户名
-   */
-  @IsOptional()
-  @IsString()
-  username?: string;
 }
 
 export class PalAppUser extends IntersectionType(PalAppUserDoc, MongoEntity) {

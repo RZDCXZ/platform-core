@@ -1,5 +1,5 @@
 import { BadRequestException, HttpStatus, Injectable } from '@nestjs/common';
-import { trim } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 
 import { getFileNameUUID, getFileSuffix, mutiload } from 'src/lib/s3';
 
@@ -16,7 +16,7 @@ export class UploaderService {
       const fileName = getFileNameUUID() + getFileSuffix(file.originalname);
       let tmpName = fileName;
       if (dir) {
-        tmpName = `${trim(dir, '/')}/${fileName}`;
+        tmpName = `${lodash.trim(dir, '/')}/${fileName}`;
       }
 
       const res = await mutiload({

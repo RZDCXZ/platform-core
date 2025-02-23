@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/portal-sdk-ts-fetch",
-  "version": "0.0.0",
+  "version": "0.0.0-21",
   "description": "haivivi portal sdk ts",
   "source": "src/index.ts",
   "main": "dist/index.js",
@@ -9,8 +9,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc",
-    "postinstall": "pnpm build"
+    "build": "tsc"
   },
   "keywords": [],
   "license": "MIT",

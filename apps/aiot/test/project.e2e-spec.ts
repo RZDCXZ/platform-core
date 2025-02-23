@@ -3,7 +3,7 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Types, Connection } from 'mongoose';
 import request from 'supertest';
 

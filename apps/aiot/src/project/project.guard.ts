@@ -6,7 +6,7 @@ import {
   Injectable,
   UseGuards,
 } from '@nestjs/common';
-import { get } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Observable } from 'rxjs';
 
 import { PassportAuth } from 'src/auth';
@@ -32,7 +32,7 @@ export class ProjectGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
 
     const userInfo: PassportAuth = request.user;
-    const project: Project = get(request, 'state.project');
+    const project: Project = lodash.get(request, 'state.project');
 
     // 超级管理员
     if (userInfo.super) return true;
@@ -45,7 +45,7 @@ export class ProjectGuard implements CanActivate {
       throw new ForbiddenException(`no permission with project ${project.id}`);
     }
 
-    const gear: Gear = get(request, 'state.gear');
+    const gear: Gear = lodash.get(request, 'state.gear');
     if (this.options?.checkGear) {
       if (project && gear && project.id !== gear.projectId) {
         throw new ForbiddenException(`no permission with gear ${gear.id}`);

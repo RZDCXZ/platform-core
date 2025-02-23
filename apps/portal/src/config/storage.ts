@@ -1,7 +1,7 @@
 import { InternalAxiosRequestConfig } from 'axios';
 
 export class Storage {
-  authentication: {
+  authentication?: {
     token: string;
   };
 }

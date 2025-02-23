@@ -1,16 +1,16 @@
 {
-  "hash": "96108fcd9025faff2b7b0f2c8fa12a4c891654427b9cd1b84a98b7f0971daefe",
+  "hash": "424565e74f2f09839beabb09d1cda56f6492ed88a31422f13ef162ba3595f42d",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message for health check.",
+        "summary": "Retrieve hello message for health check.",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Returns a simple health check result with a greeting message.",
+            "description": "Returns a health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {
@@ -362,7 +362,10 @@
             "in": "query",
             "description": "系列模型编号",
             "schema": {
-              "type": "number"
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
             }
           },
           {
@@ -412,6 +415,86 @@
                   "items": {
                     "$ref": "#/components/schemas/DeviceSeries"
                   }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/device-series/@count": {
+      "get": {
+        "operationId": "countDeviceSeries",
+        "summary": "",
+        "description": "count device series",
+        "parameters": [
+          {
+            "name": "seriesName",
+            "required": false,
+            "in": "query",
+            "description": "系列模型名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bu",
+            "required": false,
+            "in": "query",
+            "description": "商业单位（business unit）",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "seriesName_like",
+            "required": false,
+            "in": "query",
+            "description": "系列模型名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seriesNo",
+            "required": false,
+            "in": "query",
+            "description": "系列模型编号",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The total number of device series",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceSeriesCountResult"
                 }
               }
             }
@@ -1171,6 +1254,16 @@
             }
           },
           {
+            "name": "activateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "activateAt_gt",
             "required": false,
             "in": "query",
@@ -1191,10 +1284,40 @@
             }
           },
           {
+            "name": "activateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "stockState.updateAt",
             "required": false,
             "in": "query",
             "description": "最新出入库时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间大于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1211,10 +1334,10 @@
             }
           },
           {
-            "name": "stockState.updateAt_gt",
+            "name": "stockState.updateAt_lte",
             "required": false,
             "in": "query",
-            "description": "最新出入库时间大于该时间",
+            "description": "最新出入库时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1664,6 +1787,16 @@
             }
           },
           {
+            "name": "activateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "activateAt_gt",
             "required": false,
             "in": "query",
@@ -1684,10 +1817,40 @@
             }
           },
           {
+            "name": "activateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "stockState.updateAt",
             "required": false,
             "in": "query",
             "description": "最新出入库时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "stockState.updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "最新出入库时间大于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1704,10 +1867,10 @@
             }
           },
           {
-            "name": "stockState.updateAt_gt",
+            "name": "stockState.updateAt_lte",
             "required": false,
             "in": "query",
-            "description": "最新出入库时间大于该时间",
+            "description": "最新出入库时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -2373,6 +2536,16 @@
             }
           },
           {
+            "name": "completeAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "完成时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "completeAt_gt",
             "required": false,
             "in": "query",
@@ -2393,6 +2566,26 @@
             }
           },
           {
+            "name": "completeAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "完成时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -2407,6 +2600,16 @@
             "required": false,
             "in": "query",
             "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -2588,6 +2791,16 @@
             }
           },
           {
+            "name": "lastOutboundAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "最近出库时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "lastOutboundAt_gt",
             "required": false,
             "in": "query",
@@ -2602,6 +2815,16 @@
             "required": false,
             "in": "query",
             "description": "最近出库时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "lastOutboundAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "最近出库时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3591,6 +3814,18 @@
             }
           },
           {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "按 sku 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "name_like",
             "required": false,
             "in": "query",
@@ -3604,15 +3839,6 @@
             "required": false,
             "in": "query",
             "description": "商品名",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sku",
-            "required": false,
-            "in": "query",
-            "description": "SKU",
             "schema": {
               "type": "string"
             }
@@ -3682,6 +3908,113 @@
                   "items": {
                     "$ref": "#/components/schemas/Product"
                   }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "product"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/products/@count": {
+      "get": {
+        "operationId": "countProduct",
+        "summary": "",
+        "description": "count product",
+        "parameters": [
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "商品名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "spu",
+            "required": false,
+            "in": "query",
+            "description": "SPU",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "required": false,
+            "in": "query",
+            "description": "物料号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "required": false,
+            "in": "query",
+            "description": "型号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "barcode",
+            "required": false,
+            "in": "query",
+            "description": "条形编码",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "按 sku 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The total number of product",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductCountResult"
                 }
               }
             }
@@ -4946,6 +5279,22 @@
             }
           },
           {
+            "name": "cutoffTime_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cutoffTime_lt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "cutoffTime_lte",
             "required": false,
             "in": "query",
@@ -5524,6 +5873,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -5538,6 +5897,16 @@
             "required": false,
             "in": "query",
             "description": "订阅时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -5785,6 +6154,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -5799,6 +6178,16 @@
             "required": false,
             "in": "query",
             "description": "订阅时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -6833,6 +7222,17 @@
         "required": [
           "seriesName",
           "bu"
+        ]
+      },
+      "DeviceSeriesCountResult": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "count"
         ]
       },
       "UpdateDeviceSeriesDto": {
@@ -8094,6 +8494,17 @@
           "name",
           "sku",
           "id"
+        ]
+      },
+      "ProductCountResult": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "count"
         ]
       },
       "UpdateProductDto": {

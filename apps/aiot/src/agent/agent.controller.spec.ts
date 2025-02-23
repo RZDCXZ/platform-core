@@ -1,7 +1,7 @@
 import { MqttContext } from '@nestjs/microservices';
 import { Test, TestingModule } from '@nestjs/testing';
+import dayjs from '@repo/ts-utils/dayjs';
 import { plainToInstance } from 'class-transformer';
-import dayjs from 'dayjs';
 
 import { AgentController } from './agent.controller';
 import { AgentService } from './agent.service';

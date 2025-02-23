@@ -1,6 +1,7 @@
 import { AchievementProgress, ProgressStatus } from '@haivivi/pal-sdk-ts-fetch';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
   IsEnum,
@@ -14,7 +15,6 @@ import {
 
 import { PalAppAchievement } from 'src/achievement';
 import { PalAppAchievementType } from 'src/achievement-type';
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
 

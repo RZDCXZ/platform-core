@@ -22,13 +22,13 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
+import { addShortTimeSpan } from '@repo/ts-utils/helpers';
 import { Response } from 'express';
 
 import { JwtPayload } from 'src/auth';
 import { errCodes } from 'src/common';
 import { settings } from 'src/config';
-import { addShortTimeSpan } from 'src/lib/lang/time';
 
 import { CreateSessionDto } from './dto/create-session.dto';
 import { ListSessionQuery } from './dto/list-session.dto';

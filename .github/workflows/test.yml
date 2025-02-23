@@ -27,6 +27,10 @@ on:
         type: boolean
         required: true
         description: "Whether portal changed"
+      cron_changed:
+        type: boolean
+        required: false
+        description: "Whether cron changed"
 
 jobs:
   test:
@@ -102,11 +106,11 @@ jobs:
       - name: Start Local Services
         run: |
           npm install -g wait-on
-          cd apps/auth && PORT=9527 pnpm nest start & wait-on http://localhost:9527/auth/v1/hello
-          cd apps/aiot && PORT=9528 pnpm nest start & wait-on http://localhost:9528/aiot/v1/hello
-          cd apps/pal && PORT=9529 pnpm nest start & wait-on http://localhost:9529/pal/v1/hello
-          cd apps/pms && PORT=9530 pnpm nest start & wait-on http://localhost:9530/pms/v1/hello
-          cd apps/portal && PORT=9531 pnpm nest start & wait-on http://localhost:9531/portal/v1/hello
+          cd apps/auth && PORT=9527 pnpm nest start & wait-on -t 60000 http://localhost:9527/auth/v1/hello
+          cd apps/aiot && PORT=9528 pnpm nest start & wait-on -t 60000 http://localhost:9528/aiot/v1/hello
+          cd apps/pal && PORT=9529 pnpm nest start & wait-on -t 60000 http://localhost:9529/pal/v1/hello
+          cd apps/pms && PORT=9530 pnpm nest start & wait-on -t 60000 http://localhost:9530/pms/v1/hello
+          cd apps/portal && PORT=9531 pnpm nest start & wait-on -t 60000 http://localhost:9531/portal/v1/hello
         env:
           MQTT_URL: mqtt://localhost:1883
           MONGO_URL: mongodb://localhost:27017/haivivi-test
@@ -341,6 +345,10 @@ jobs:
           else
             echo "Generated SDK code matches the committed code."
           fi
+      
+      - name: Unit Test (Cron)
+        if: inputs.cron_changed
+        run:  pnpm test --filter=@haivivi/cron
 
       - name: Stop Local Services
         run: for port in 9527 9528 9529 9530; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done

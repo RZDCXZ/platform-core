@@ -2,8 +2,8 @@ import { InjectQueue } from '@nestjs/bull';
 import { Injectable, NotImplementedException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectModel } from '@nestjs/mongoose';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Queue } from 'bull';
-import dayjs from 'dayjs';
 import { Model } from 'mongoose';
 
 import { SubscriptionCreatedRenewedEvent } from 'src/events';
@@ -130,9 +130,10 @@ export class SubscriptionService {
       .exec();
   }
 
-  async compareRenewCountAndUpdate(
+  async compareRenewCountStatusAndUpdate(
     id: string,
     renewCount: number,
+    status: SubscriptionStatus,
     updateDto: UpdateSubscriptionDto,
   ): Promise<SubscriptionDocument> {
     const { planId, ...rest } = updateDto;
@@ -148,7 +149,7 @@ export class SubscriptionService {
       );
     }
     return this.subscriptionModel.findByIdAndUpdate(
-      { _id: id, renewCount },
+      { _id: id, renewCount, status },
       {
         ...rest,
         ...(planId && { plan: await this.planService.get(planId) }),

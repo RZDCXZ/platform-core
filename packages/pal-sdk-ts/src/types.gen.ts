@@ -291,11 +291,19 @@ export type AchievementType = {
 
 export type AggHourlyAggregationDto = {
     /**
-     * 起始时间
+     * 起始时间大于等于
      */
     aggregate_gte?: Date;
     /**
-     * 结束时间
+     * 起始时间大于
+     */
+    aggregate_gt?: Date;
+    /**
+     * 起始时间小于
+     */
+    aggregate_lt?: Date;
+    /**
+     * 起始时间小于等于
      */
     aggregate_lte?: Date;
 };
@@ -306,7 +314,15 @@ export type AggHourlyCharAggDto = {
      */
     aggregate_gte?: Date;
     /**
-     * 结束时间
+     * 起始时间大于
+     */
+    aggregate_gt?: Date;
+    /**
+     * 起始时间小于
+     */
+    aggregate_lt?: Date;
+    /**
+     * 起始时间小于等于
      */
     aggregate_lte?: Date;
 };
@@ -1039,9 +1055,9 @@ export type CreateOrderDto = {
 
 export type CreatePalUserDto = {
     /**
-     * 密码
+     * 所属命名空间
      */
-    password?: string;
+    ns: string;
     /**
      * 头像
      */
@@ -1071,17 +1087,13 @@ export type CreatePalUserDto = {
      */
     lastLoginIp?: string;
     /**
-     * 姓名
-     */
-    name?: string;
-    /**
      * 昵称
      */
     nickname?: string;
     /**
-     * 所属命名空间
+     * 密码
      */
-    ns: string;
+    password?: string;
     /**
      * 手机号
      */
@@ -1110,6 +1122,10 @@ export type CreatePalUserDto = {
      * 区号
      */
     dialingPrefix?: string;
+    /**
+     * 姓名
+     */
+    name?: string;
 };
 
 export type CreatePaymentDto = {
@@ -1375,6 +1391,10 @@ export type CreateTunedLLMDto = {
      * 预训练模型名称
      */
     name: string;
+    /**
+     * 预训练模型唯一 key
+     */
+    key: string;
     /**
      * 大模型
      */
@@ -2053,18 +2073,6 @@ export type GetCustomerComplaintDevice = {
 
 export type GetCustomerComplaintUser = {
     /**
-     * 会员有效期
-     */
-    membershipExpireAt?: Date;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * 昵称
-     */
-    nickname?: string;
-    /**
      * 使用语言
      */
     language?: string;
@@ -2073,9 +2081,21 @@ export type GetCustomerComplaintUser = {
      */
     lastSeenAt?: Date;
     /**
+     * 昵称
+     */
+    nickname?: string;
+    /**
      * 手机号
      */
     phone?: string;
+    /**
+     * 会员有效期
+     */
+    membershipExpireAt?: Date;
+    /**
+     * Entity id
+     */
+    id: string;
 };
 
 export type GetMembershipByUserDto = {
@@ -2646,10 +2666,11 @@ export type PalDeviceSeller = {
 export type PalDeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED';
 
 export type PalUser = {
+    scope: string;
     /**
-     * 密码
+     * 所属命名空间
      */
-    password?: string;
+    ns: string;
     /**
      * 头像
      */
@@ -2679,17 +2700,9 @@ export type PalUser = {
      */
     lastLoginIp?: string;
     /**
-     * 姓名
-     */
-    name?: string;
-    /**
      * 昵称
      */
     nickname?: string;
-    /**
-     * 所属命名空间
-     */
-    ns: string;
     /**
      * 手机号
      */
@@ -2714,11 +2727,18 @@ export type PalUser = {
      * 用户名
      */
     username?: string;
-    scope: string;
     /**
      * 区号
      */
     dialingPrefix?: string;
+    /**
+     * 密码
+     */
+    password?: string;
+    /**
+     * 姓名
+     */
+    name?: string;
     /**
      * Entity id
      */
@@ -3359,6 +3379,10 @@ export type TunedLLM = {
      */
     name: string;
     /**
+     * 预训练模型唯一 key
+     */
+    key: string;
+    /**
      * 大模型
      */
     llm: string;
@@ -3699,9 +3723,9 @@ export type status = 'CREATED' | 'UNPAID' | 'COMPLETED' | 'CANCELLED';
 
 export type UpdatePalUserDto = {
     /**
-     * 密码
+     * 所属命名空间
      */
-    password?: string;
+    ns?: string;
     /**
      * 头像
      */
@@ -3731,17 +3755,13 @@ export type UpdatePalUserDto = {
      */
     lastLoginIp?: string;
     /**
-     * 姓名
-     */
-    name?: string;
-    /**
      * 昵称
      */
     nickname?: string;
     /**
-     * 所属命名空间
+     * 密码
      */
-    ns?: string;
+    password?: string;
     /**
      * 手机号
      */
@@ -3770,6 +3790,10 @@ export type UpdatePalUserDto = {
      * 区号
      */
     dialingPrefix?: string;
+    /**
+     * 姓名
+     */
+    name?: string;
 };
 
 export type UpdatePaymentDto = {
@@ -4004,6 +4028,10 @@ export type UpdateTunedLLMDto = {
      * 预训练模型名称
      */
     name?: string;
+    /**
+     * 预训练模型唯一 key
+     */
+    key?: string;
     /**
      * 大模型
      */
@@ -4576,7 +4604,19 @@ export type ListAchievementsData = {
          */
         displayOrder_gt?: number;
         /**
+         * 结束时间大于
+         */
+        endAt_gt?: Date;
+        /**
+         * 结束时间大于等于
+         */
+        endAt_gte?: Date;
+        /**
          * 结束时间小于
+         */
+        endAt_lt?: Date;
+        /**
+         * 结束时间小于等于
          */
         endAt_lte?: Date;
         /**
@@ -4594,7 +4634,19 @@ export type ListAchievementsData = {
         /**
          * 开始时间大于
          */
+        startAt_gt?: Date;
+        /**
+         * 开始时间大于等于
+         */
         startAt_gte?: Date;
+        /**
+         * 开始时间小于
+         */
+        startAt_lt?: Date;
+        /**
+         * 开始时间小于等于
+         */
+        startAt_lte?: Date;
     };
 };
 
@@ -4657,7 +4709,19 @@ export type AggregateAchievementsData = {
          */
         displayOrder_gt?: number;
         /**
+         * 结束时间大于
+         */
+        endAt_gt?: Date;
+        /**
+         * 结束时间大于等于
+         */
+        endAt_gte?: Date;
+        /**
          * 结束时间小于
+         */
+        endAt_lt?: Date;
+        /**
+         * 结束时间小于等于
          */
         endAt_lte?: Date;
         /**
@@ -4675,7 +4739,19 @@ export type AggregateAchievementsData = {
         /**
          * 开始时间大于
          */
+        startAt_gt?: Date;
+        /**
+         * 开始时间大于等于
+         */
         startAt_gte?: Date;
+        /**
+         * 开始时间小于
+         */
+        startAt_lt?: Date;
+        /**
+         * 开始时间小于等于
+         */
+        startAt_lte?: Date;
     };
 };
 
@@ -4820,9 +4896,17 @@ export type ListDeviceLogsData = {
          */
         createAt_gt?: Date;
         /**
+         * 发生时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 发生时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 发生时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * series数组
          */
@@ -4929,9 +5013,17 @@ export type ListDeviceLogsByTimelineData = {
          */
         createAt_gt?: Date;
         /**
+         * 发生时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 发生时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 发生时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * series数组
          */
@@ -5030,9 +5122,17 @@ export type ListDeviceLogBackupsData = {
          */
         createAt_gt?: Date;
         /**
+         * 发生时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 发生时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 发生时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * series数组
          */
@@ -5407,7 +5507,22 @@ export type ListPresetPromptsData = {
          * 排序参数
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
-        createdAt?: Date;
+        /**
+         * 创建时间大于
+         */
+        createdAt_gt?: Date;
+        /**
+         * 创建时间大于等于
+         */
+        createdAt_gte?: Date;
+        /**
+         * 创建时间小于
+         */
+        createdAt_lt?: Date;
+        /**
+         * 创建时间小于等于
+         */
+        createdAt_lte?: Date;
         /**
          * 排序值
          */
@@ -5499,9 +5614,17 @@ export type ListConversationsData = {
          */
         createAt_gt?: Date;
         /**
+         * 发生时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 发生时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 发生时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * series数组
          */
@@ -5833,6 +5956,14 @@ export type ListOrdersData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于
+         */
+        createAt_lt?: Date;
+        /**
          * 创建时间小于等于
          */
         createAt_lte?: Date;
@@ -5852,6 +5983,14 @@ export type ListOrdersData = {
          * 支付时间大于
          */
         purchaseAt_gt?: Date;
+        /**
+         * 支付时间大于等于
+         */
+        purchaseAt_gte?: Date;
+        /**
+         * 支付时间小于
+         */
+        purchaseAt_lt?: Date;
         /**
          * 支付时间小于等于
          */
@@ -6035,6 +6174,14 @@ export type ListInboxMessagesData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于
+         */
+        createAt_lt?: Date;
+        /**
          * 创建时间小于等于
          */
         createAt_lte?: Date;
@@ -6122,6 +6269,14 @@ export type ListMembershipsData = {
          * 过期时间大于
          */
         expireAt_gt?: string;
+        /**
+         * 过期时间大于等于
+         */
+        expireAt_gte?: string;
+        /**
+         * 过期时间小于
+         */
+        expireAt_lt?: string;
         /**
          * 过期时间小于等于，左开右闭
          */
@@ -6219,6 +6374,14 @@ export type ListSubscriptionsData = {
          */
         createAt_gt?: Date;
         /**
+         * 订阅创建时间大于等于
+         */
+        createAt_gte?: Date;
+        /**
+         * 订阅创建时间小于
+         */
+        createAt_lt?: Date;
+        /**
          * 订阅创建时间小于等于
          */
         createAt_lte?: Date;
@@ -6234,6 +6397,14 @@ export type ListSubscriptionsData = {
          * 支付时间大于
          */
         nextRenewAt_gt?: Date;
+        /**
+         * 支付时间大于等于
+         */
+        nextRenewAt_gte?: Date;
+        /**
+         * 支付时间小于
+         */
+        nextRenewAt_lt?: Date;
         /**
          * 支付时间小于等于
          */
@@ -6327,9 +6498,17 @@ export type ListDeviceGiftCardsData = {
          */
         expireAt_gt?: Date;
         /**
+         * 促销有效期 大于等于该时间
+         */
+        expireAt_gte?: Date;
+        /**
          * 促销有效期 小于该时间
          */
         expireAt_lt?: Date;
+        /**
+         * 促销有效期 小于等于该时间
+         */
+        expireAt_lte?: Date;
         /**
          * 批量生成 Id
          */
@@ -6359,9 +6538,17 @@ export type ListDeviceGiftCardsData = {
          */
         useAt_gt?: Date;
         /**
+         * 使用时间 大于等于该时间
+         */
+        useAt_gte?: Date;
+        /**
          * 使用时间 小于该时间
          */
         useAt_lt?: Date;
+        /**
+         * 使用时间 小于等于该时间
+         */
+        useAt_lte?: Date;
         /**
          * 用户 scope
          */
@@ -6431,13 +6618,21 @@ export type ListCampaignData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'expireAt' | '-expireAt';
         /**
-         * 创建时间大于该时间
+         * 创建时间大于
          */
         createAt_gt?: Date;
         /**
-         * 创建时间小于该时间
+         * 创建时间大于等于
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于
          */
         createAt_lt?: Date;
+        /**
+         * 创建时间小于等于
+         */
+        createAt_lte?: Date;
         /**
          * plan id
          */
@@ -6528,6 +6723,14 @@ export type ListPaymentsData = {
          */
         orderCreateAt_gt?: Date;
         /**
+         * 订单时间大于等于
+         */
+        orderCreateAt_gte?: Date;
+        /**
+         * 订单时间小于
+         */
+        orderCreateAt_lt?: Date;
+        /**
          * 订单时间小于等于
          */
         orderCreateAt_lte?: Date;
@@ -6544,6 +6747,14 @@ export type ListPaymentsData = {
          */
         purchaseAt_gt?: Date;
         /**
+         * 支付时间大于等于
+         */
+        purchaseAt_gte?: Date;
+        /**
+         * 支付时间小于
+         */
+        purchaseAt_lt?: Date;
+        /**
          * 支付时间小于等于
          */
         purchaseAt_lte?: Date;
@@ -6551,6 +6762,14 @@ export type ListPaymentsData = {
          * 订阅时间大于
          */
         subscriptionCreateAt_gt?: Date;
+        /**
+         * 订阅时间大于等于
+         */
+        subscriptionCreateAt_gte?: Date;
+        /**
+         * 订阅时间小于
+         */
+        subscriptionCreateAt_lt?: Date;
         /**
          * 订阅时间小于等于
          */
@@ -6636,6 +6855,14 @@ export type ListPublishMessagesData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于
+         */
+        createAt_lt?: Date;
+        /**
          * 创建时间小于等于
          */
         createAt_lte?: Date;
@@ -6699,7 +6926,19 @@ export type ListReportsData = {
          */
         deviceSn?: string;
         /**
+         * 结束时间大于
+         */
+        endAt_gt?: Date;
+        /**
+         * 结束时间大于等于
+         */
+        endAt_gte?: Date;
+        /**
          * 结束时间小于
+         */
+        endAt_lt?: Date;
+        /**
+         * 结束时间小于等于
          */
         endAt_lte?: Date;
         /**
@@ -6709,7 +6948,19 @@ export type ListReportsData = {
         /**
          * 开始时间大于
          */
+        startAt_gt?: Date;
+        /**
+         * 开始时间大于等于
+         */
         startAt_gte?: Date;
+        /**
+         * 开始时间小于
+         */
+        startAt_lt?: Date;
+        /**
+         * 开始时间小于等于
+         */
+        startAt_lte?: Date;
         /**
          * 状态
          */
@@ -6968,7 +7219,7 @@ export type ListTunedLlmError = unknown;
 
 export type GetTunedLlmData = {
     path: {
-        tunedLLMId: string;
+        tunedLLMIdOrKey: string;
     };
 };
 
@@ -7142,9 +7393,17 @@ export type ListDiscountOrderTicketsData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 创建时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * 用户ID
          */
@@ -7276,9 +7535,17 @@ export type ListCustomerComplaintDeviceLogsData = {
          */
         createAt_gt?: Date;
         /**
+         * 发生时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 发生时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 发生时间小于等于该时间
+         */
+        createAt_lte?: Date;
     };
 };
 
@@ -7347,9 +7614,17 @@ export type ListInvitationsData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 创建时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
         createBy?: string;
         /**
          * 用户 scope
@@ -7446,9 +7721,17 @@ export type ListFeedbackData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 创建时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * 按id筛选
          */
@@ -7534,9 +7817,17 @@ export type ListDgcGenRecordsData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 创建时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
         status?: DgcGenRecordStatus;
         /**
          * 标签
@@ -7938,6 +8229,16 @@ export type DeleteAccessPolicyData = {
 export type DeleteAccessPolicyResponse = (void);
 
 export type DeleteAccessPolicyError = unknown;
+
+export type SyncAccessPolicyData = {
+    path: {
+        accessPolicyId: string;
+    };
+};
+
+export type SyncAccessPolicyResponse = (void);
+
+export type SyncAccessPolicyError = unknown;
 
 export type CreateTriggerData = {
     body: CreateTriggerDto;
@@ -9304,11 +9605,11 @@ export type GetCustomerComplaintUserResponseTransformer = (data: any) => Promise
 export type GetCustomerComplaintUserModelResponseTransformer = (data: any) => GetCustomerComplaintUser;
 
 export const GetCustomerComplaintUserModelResponseTransformer: GetCustomerComplaintUserModelResponseTransformer = data => {
-    if (data?.membershipExpireAt) {
-        data.membershipExpireAt = new Date(data.membershipExpireAt);
-    }
     if (data?.lastSeenAt) {
         data.lastSeenAt = new Date(data.lastSeenAt);
+    }
+    if (data?.membershipExpireAt) {
+        data.membershipExpireAt = new Date(data.membershipExpireAt);
     }
     return data;
 };

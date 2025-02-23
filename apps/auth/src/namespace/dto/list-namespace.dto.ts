@@ -18,6 +18,13 @@ export class ListNamespaceQuery extends IntersectionType(
   OmitType(QueryDto, ['_sort']),
 ) {
   /**
+   * ns 单个或者批量查询
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  key?: string[];
+
+  /**
    * 名称 模糊查询
    */
   @IsOptional()

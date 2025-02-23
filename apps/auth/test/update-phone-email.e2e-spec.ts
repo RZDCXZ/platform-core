@@ -5,6 +5,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
+import { AppModule } from 'src/app.module';
 import { CaptchaPurpose, CaptchaService } from 'src/captcha';
 import { Role } from 'src/common';
 import { settings } from 'src/config/settings';
@@ -12,8 +13,6 @@ import { NamespaceService } from 'src/namespace';
 import { SessionWithToken } from 'src/session';
 import { UserService } from 'src/user';
 import { UserDocument } from 'src/user/entities/user.entity';
-
-import { AppModule } from '../src/app.module';
 
 const scope = 'test3';
 const username = 'test-user3';

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { InjectModel } from '@nestjs/mongoose';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { ObjectId } from 'mongodb';
 import { Model } from 'mongoose';
 
@@ -149,6 +149,16 @@ export class PaymentService {
     const { order, gtmLabels } = payload;
 
     const { uid, id, plan, channel } = order;
+    const createdPayment = await this.paymentModel
+      .findOne({ externalId: id })
+      .exec();
+    if (createdPayment) {
+      this.events.emit(
+        MEMBERSHIP_RENEWED,
+        new MembershipRenewedEvent(createdPayment, gtmLabels),
+      );
+      return;
+    }
     await this.create(
       {
         uid,
@@ -172,11 +182,23 @@ export class PaymentService {
 
     const { plan, uid, id, renewCount, createAt, channel } = subscription;
 
+    const externalId = `${id}/${renewCount + 1}`;
+    const createdPayment = await this.paymentModel
+      .findOne({ externalId })
+      .exec();
+    if (createdPayment) {
+      this.events.emit(
+        MEMBERSHIP_RENEWED,
+        new MembershipRenewedEvent(createdPayment, gtmLabels),
+      );
+      return;
+    }
+
     await this.create(
       {
         subscriptionId: id,
         uid,
-        externalId: `${id}/${renewCount + 1}`,
+        externalId,
         txn: new ObjectId().toString(),
         subscriptionCreateAt: dayjs(createAt).toDate(),
         purchaseAt: new Date(),

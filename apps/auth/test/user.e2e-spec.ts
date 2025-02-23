@@ -6,14 +6,13 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
+import { AppModule } from 'src/app.module';
 import { JwtPayload } from 'src/auth';
 import { Role } from 'src/common';
 import { settings } from 'src/config/settings';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { NamespaceService } from 'src/namespace';
 import { UserService } from 'src/user';
-
-import { AppModule } from '../src/app.module';
 
 describe('User crud (e2e)', () => {
   let app: INestApplication;

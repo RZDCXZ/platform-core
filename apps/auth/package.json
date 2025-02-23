@@ -51,13 +51,11 @@
     "commander": "^11.1.0",
     "compression": "^1.7.4",
     "crypto-js": "^4.2.0",
-    "dayjs": "^1.11.10",
     "debug": "^4.3.4",
     "dotenv": "^16.3.1",
     "express-basic-auth": "^1.2.1",
     "js-yaml": "^4.1.0",
     "jsonwebtoken": "^9.0.2",
-    "lodash": "^4.17.21",
     "memcache-pp": "^0.3.3",
     "migrate-mongo": "^11.0.0",
     "mongodb": "6.2.0",
@@ -77,7 +75,8 @@
     "rxjs": "^7.2.0",
     "source-map-support": "^0.5.20",
     "to-data-view": "^2.0.0",
-    "@repo/shared-module": "workspace:*"
+    "@repo/shared-module": "workspace:*",
+    "@repo/ts-utils": "workspace:*"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
@@ -94,7 +93,6 @@
     "@types/crypto-js": "^4.2.2",
     "@types/express": "^4.17.13",
     "@types/jest": "29.5.1",
-    "@types/lodash": "^4.14.202",
     "@types/node": "18.16.12",
     "@types/supertest": "^2.0.11",
     "jest": "29.5.0",

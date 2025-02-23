@@ -5,20 +5,16 @@ import {
   IntersectionType,
   OmitType,
 } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { UserBaseDoc } from '@repo/shared-module/user/entities/user.entity';
 import {
   IsBoolean,
   IsDate,
-  IsEmail,
   IsEnum,
-  IsIP,
-  IsNotEmpty,
   IsOptional,
   IsString,
 } from 'class-validator';
 import { Document } from 'mongoose';
 
-import { IsUsername } from 'src/common/validate';
 import {
   aesDecrypt,
   aesEncrypt,
@@ -78,105 +74,7 @@ export class Identity {
 export type UserHiddenField = 'password';
 
 @Schema()
-export class UserDoc {
-  /**
-   * 头像
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  avatar?: string;
-
-  /**
-   * 简介
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  intro?: string;
-
-  /**
-   * 额外数据
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  data?: string;
-
-  /**
-   * 邮箱
-   */
-  @IsOptional()
-  @IsString()
-  @IsEmail()
-  @Prop()
-  email?: string;
-
-  /**
-   * 使用语言
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  language?: string;
-
-  /**
-   * 最后活跃时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  lastSeenAt?: Date;
-
-  /**
-   * 最后登录 IP
-   */
-  @IsOptional()
-  @IsIP()
-  @Prop()
-  lastLoginIp?: string;
-
-  /**
-   * 昵称
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  nickname?: string;
-
-  /**
-   * 所属命名空间
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  ns: string;
-
-  /**
-   * 真实存储密码的位置，不对外暴露
-   */
-  @IsOptional()
-  @IsString()
-  @Prop({ type: String, select: false })
-  _password?: string;
-
-  /**
-   * 密码
-   */
-  @IsOptional()
-  @IsString()
-  @ApiProperty({ type: String, writeOnly: true })
-  password?: string;
-
-  /**
-   * 手机号
-   */
-  @IsOptional()
-  @IsString()
-  @ApiProperty({ type: String })
-  phone?: string;
-
+export class UserDoc extends UserBaseDoc {
   /**
    * 加密后的手机号,不对外暴露
    */
@@ -185,62 +83,8 @@ export class UserDoc {
   @Prop({ type: String })
   phoneEncrypted?: string;
 
-  /**
-   * 注册 IP
-   */
-  @IsOptional()
-  @IsIP()
-  @Prop()
-  registerIp?: string;
-
-  /**
-   * 注册地区，存地区编号
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  registerRegion?: string;
-
-  /**
-   * 角色
-   */
-  @IsOptional()
-  @IsString({ each: true })
-  @Prop()
-  roles?: string[];
-
-  /**
-   * 是否超级管理员
-   */
-  @IsOptional()
-  @IsBoolean()
-  @Prop()
-  super?: boolean;
-
-  /**
-   * 用户名
-   */
-  @IsOptional()
-  @IsString()
-  @IsUsername()
-  @Prop()
-  username?: string;
-
   @ApiHideProperty()
   checkPassword?: CheckPassword;
-
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  scope: string;
-
-  /**
-   * 区号
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  dialingPrefix?: string;
 
   /*
    * 实名认证

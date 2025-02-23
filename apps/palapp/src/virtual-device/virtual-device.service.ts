@@ -26,7 +26,7 @@ import {
   UpdateVirtualDeviceDto,
 } from '@haivivi/pal-sdk-ts-fetch';
 import { ForbiddenException, Injectable } from '@nestjs/common';
-import { intersection, uniqBy } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 
 import { errCodes } from 'src/common';
 import { ResourceRole } from 'src/common/resource-role';
@@ -110,8 +110,9 @@ export class VirtualDeviceService {
       },
     } as ListVirtualDevicesData);
 
-    const list = uniqBy([...ownerVds.data, ...memberVds.data], 'id').map(
-      (vd) => {
+    const list = lodash
+      .uniqBy([...ownerVds.data, ...memberVds.data], 'id')
+      .map((vd) => {
         const { uid: ownerId, familyMembers } = vd;
         if (ownerId === uid) {
           return {
@@ -128,8 +129,7 @@ export class VirtualDeviceService {
           }
         }
         return PalAppVirtualDevice.transToInstance(vd);
-      },
-    );
+      });
 
     const count = list.length;
 
@@ -505,8 +505,10 @@ export class VirtualDeviceService {
   canView(userId: string, vd: PalAppVirtualDevice): PalAppVirtualDevice {
     const roles = this.getRoles(userId, vd);
     if (
-      intersection([ResourceRole.OWNER, ResourceRole.FAMILY_MEMBER], roles)
-        .length > 0
+      lodash.intersection(
+        [ResourceRole.OWNER, ResourceRole.FAMILY_MEMBER],
+        roles,
+      ).length > 0
     ) {
       return vd;
     }

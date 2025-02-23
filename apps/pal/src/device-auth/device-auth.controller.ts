@@ -21,7 +21,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Response } from 'express';
 
 import { Public, RequestWithPassport } from 'src/auth';

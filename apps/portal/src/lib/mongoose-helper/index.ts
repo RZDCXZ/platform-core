@@ -1,4 +1,4 @@
-import { get, isArray, isNil, merge, set } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import mongoose, { Schema } from 'mongoose';
 import mongooseHidden from 'mongoose-hidden';
 
@@ -18,8 +18,9 @@ export function helper(schema: Schema): Schema {
 }
 
 function wrapValue(val, isRegex) {
-  if (isArray(val)) return { $in: val.map((i) => wrapValue(i, isRegex)) };
-  if (isNil(val) || typeof val !== 'string') return val;
+  if (lodash.isArray(val))
+    return { $in: val.map((i) => wrapValue(i, isRegex)) };
+  if (lodash.isNil(val) || typeof val !== 'string') return val;
   val = val.trim();
   if (val && isRegex) {
     // eslint-disable-next-line no-useless-escape
@@ -73,21 +74,21 @@ export function buildMongooseQuery(query) {
 
     // `_like _not`
     let match = /(.+)_(like|not)/.exec(key);
-    if (match) {
+    if (match && match[1]) {
       path = [match[1]];
       isRegex = true;
     }
 
     // `_not_start`
     match = /(.+)_not_start/.exec(key);
-    if (match) {
+    if (match && match[1]) {
       path = [match[1]];
       const values = Array.isArray(val) ? val : [val];
       val = { $not: new RegExp(`${values.map((v) => `^${v}`).join('|')}`) };
     } else {
       // `_start`
       match = /(.+)_(start)/.exec(key);
-      if (match) {
+      if (match && match[1]) {
         path = [match[1]];
         val = new RegExp(`^${val}`);
       }
@@ -95,7 +96,7 @@ export function buildMongooseQuery(query) {
 
     // `_gt`, `_lt`, `_gte` `_lte` `_ne` `_size`
     match = /(.+)_(gt|lt|gte|lte|ne|size)$/.exec(key);
-    if (match) {
+    if (match && match[1]) {
       path = [match[1], `$${match[2]}`];
     }
 
@@ -104,7 +105,7 @@ export function buildMongooseQuery(query) {
       val = { $search: val };
     }
 
-    return set(acc, path, wrapValue(val, isRegex));
+    return lodash.set(acc, path, wrapValue(val, isRegex));
   }, {});
 
   return {
@@ -147,8 +148,10 @@ export const unWindGroupId = (groupId) => {
 export const genAggGroupId = (group = []) =>
   [].concat(group).reduce((acc, cur) => {
     const match = /(.+)_(hour|day|week|month|year)$/.exec(cur);
-    if (match) {
-      return merge(acc, { [match[1]]: getDateGroupId(match[1], match[2]) });
+    if (match && match[1]) {
+      return lodash.merge(acc, {
+        [match[1]]: getDateGroupId(match[1], match[2]),
+      });
     }
 
     /**
@@ -156,7 +159,9 @@ export const genAggGroupId = (group = []) =>
      *
      * `user.name` => `{ user: { name: '$user.name' } }`
      */
+    // @ts-expect-error -- 历史遗留问题，暂时忽略
     if (cur.includes('.')) {
+      // @ts-expect-error -- 历史遗留问题，暂时忽略
       const [suc, des] = cur.split('.');
       return { ...acc, [suc]: { [des]: `$${cur}` } };
     }
@@ -165,21 +170,21 @@ export const genAggGroupId = (group = []) =>
   }, {});
 
 export const transformDate = (query, path) => {
-  const val = get(query, path);
+  const val = lodash.get(query, path);
   if (val) {
-    set(query, path, new Date(val));
+    lodash.set(query, path, new Date(val));
   }
 };
 
 export const transformObjectId = (query, path) => {
-  const val = get(query, path);
+  const val = lodash.get(query, path);
   if (val) {
-    set(query, path, new mongoose.Types.ObjectId(val));
+    lodash.set(query, path, new mongoose.Types.ObjectId(val));
   }
 };
 
 export const genSort = (sort: string | string[]): Record<string, 1 | -1> => {
-  if (isArray(sort)) {
+  if (lodash.isArray(sort)) {
     return (sort as string[]).reduce((acc, cur) => {
       return { ...acc, ...genSort(cur) };
     }, {});

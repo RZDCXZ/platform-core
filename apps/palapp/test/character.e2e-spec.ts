@@ -91,6 +91,7 @@ describe('Character (e2e)', () => {
         driver: faker.person.fullName(),
         parameter: JSON.stringify({}),
         secrets: '',
+        key: faker.string.uuid(),
       },
     });
     tunedLLM = tunedLLMResp.data;

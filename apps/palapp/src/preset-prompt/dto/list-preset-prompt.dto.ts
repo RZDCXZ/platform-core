@@ -36,6 +36,42 @@ export class PalAppListPresetPromptQuery extends IntersectionType(
   createdAt?: Date;
 
   /**
+   * 创建时间大于等于
+   */
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createdAt_gte?: Date;
+
+  /**
+   * 创建时间大于
+   */
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createdAt_gt?: Date;
+
+  /**
+   * 创建时间小于
+   */
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createdAt_lt?: Date;
+
+  /**
+   * 创建时间小于等于
+   */
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createdAt_lte?: Date;
+
+  /**
    * 排序值
    */
   @IsOptional()

@@ -39,6 +39,14 @@ export class ListDeviceGiftCardQuery extends IntersectionType(
   campaignId?: string;
 
   /**
+   * 促销有效期 大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  expireAt_gte?: Date;
+
+  /**
    * 促销有效期 大于该时间
    */
   @IsOptional()
@@ -55,6 +63,22 @@ export class ListDeviceGiftCardQuery extends IntersectionType(
   expireAt_lt?: Date;
 
   /**
+   * 促销有效期 小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  expireAt_lte?: Date;
+
+  /**
+   * 使用时间 大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  useAt_gte?: Date;
+
+  /**
    * 使用时间 大于该时间
    */
   @IsOptional()
@@ -69,6 +93,14 @@ export class ListDeviceGiftCardQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   useAt_lt?: Date;
+
+  /**
+   * 使用时间 小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  useAt_lte?: Date;
 
   /**
    * 虚拟设备 ID

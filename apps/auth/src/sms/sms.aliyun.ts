@@ -1,6 +1,6 @@
 import SMSClient from '@alicloud/sms-sdk';
 import { BadRequestException } from '@nestjs/common';
-import { trimStart } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 
 import { errCodes } from 'src/common';
 import { phoneIsCN } from 'src/lib/other';
@@ -34,7 +34,7 @@ export class AliyunSmsClient extends SmsFactory {
     const sign = phoneIsCN(dialingPrefix) ? this.sms.sign : this.sms.intlSign;
 
     const ret = await client.sendSMS({
-      PhoneNumbers: trimStart(phoneNumbers, '+'),
+      PhoneNumbers: lodash.trimStart(phoneNumbers, '+'),
       SignName: sign,
       TemplateCode: templateCode,
       TemplateParam: code,

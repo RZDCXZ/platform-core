@@ -9,15 +9,11 @@ import {
   IsOptional,
   IsString,
 } from 'class-validator';
-import dayjs from 'dayjs';
-import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import { Document } from 'mongoose';
 
 import { helper } from 'src/lib/mongoose-helper';
 import { MongoEntity } from 'src/mongo';
 import { Plan, PlanChannel, PlanSchema } from 'src/plan';
-
-dayjs.extend(isSameOrAfter);
 
 export enum SubscriptionStatus {
   /**

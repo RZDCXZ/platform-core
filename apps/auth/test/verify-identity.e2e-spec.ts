@@ -5,13 +5,12 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
+import { AppModule } from 'src/app.module';
 import { JwtPayload } from 'src/auth';
 import { errCodes, Role } from 'src/common';
 import { settings } from 'src/config/settings';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { IdentityType, User, UserService } from 'src/user';
-
-import { AppModule } from '../src/app.module';
 
 describe('Verify Identity (e2e)', () => {
   let app: INestApplication;

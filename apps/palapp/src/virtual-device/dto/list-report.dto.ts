@@ -33,7 +33,7 @@ export class PalAppListReportQuery extends IntersectionType(
   title_like?: string;
 
   /**
-   * 开始时间大于
+   * 开始时间大于等于
    */
   @IsOptional()
   @IsDate()
@@ -41,7 +41,55 @@ export class PalAppListReportQuery extends IntersectionType(
   startAt_gte?: Date;
 
   /**
+   * 开始时间大于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  startAt_gt?: Date;
+
+  /**
+   * 开始时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  startAt_lt?: Date;
+
+  /**
+   * 开始时间小于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  startAt_lte?: Date;
+
+  /**
+   * 结束时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  endAt_gte?: Date;
+
+  /**
+   * 结束时间大于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  endAt_gt?: Date;
+
+  /**
    * 结束时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  endAt_lt?: Date;
+
+  /**
+   * 结束时间小于等于
    */
   @IsOptional()
   @IsDate()

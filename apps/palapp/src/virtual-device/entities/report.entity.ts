@@ -5,6 +5,7 @@ import {
 } from '@haivivi/pal-sdk-ts-fetch';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
   IsArray,
@@ -20,7 +21,6 @@ import {
   Min,
 } from 'class-validator';
 
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppVirtualDevice } from 'src/virtual-device';
 

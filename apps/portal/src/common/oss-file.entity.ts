@@ -20,5 +20,5 @@ export class OssFile {
    * `https://oss.aliyun.com/uploads/2020/01/01/xxx.jpg`
    */
   @Prop()
-  url: string;
+  url: string = '';
 }

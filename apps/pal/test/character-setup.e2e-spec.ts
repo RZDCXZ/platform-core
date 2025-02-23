@@ -6,8 +6,9 @@ import {
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
-import { map, pick } from 'lodash';
+import dayjs from '@repo/ts-utils/dayjs';
+import { delay } from '@repo/ts-utils/helpers';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
@@ -20,7 +21,6 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from 'src/device-log';
-import { delay } from 'src/lib/lang/time';
 import { TtsModel, TtsModelService } from 'src/tts-model';
 import { TunedLLM, TunedLLMService } from 'src/tuned-llm';
 import { PalUser } from 'src/user/entities/user.entity';
@@ -92,6 +92,7 @@ describe('character-setup (e2e)', () => {
       name: 'xxx',
       parameter: 'xxx',
       secrets: 'xxx',
+      key: 'tunedLLM-key',
     });
 
     const gearResp = await createProjectGear({
@@ -192,7 +193,7 @@ describe('character-setup (e2e)', () => {
       JSON.stringify({
         virtualDeviceId: virtualDevice.id,
         virtualDevice: {
-          ...pick(virtualDevice, [
+          ...lodash.pick(virtualDevice, [
             'characterId',
             'child',
             'avatar',
@@ -202,7 +203,7 @@ describe('character-setup (e2e)', () => {
             'story',
             'voidId',
           ]),
-          presetPromptIds: map(virtualDevice.presetPrompts || [], 'id'),
+          presetPromptIds: lodash.map(virtualDevice.presetPrompts || [], 'id'),
         },
       }),
     );
@@ -243,7 +244,7 @@ describe('character-setup (e2e)', () => {
         virtualDeviceId: virtualDevice.id,
         updateReq: { characterId: characterIP.id },
         virtualDevice: {
-          ...pick(virtualDevice, [
+          ...lodash.pick(virtualDevice, [
             'characterId',
             'child',
             'avatar',
@@ -253,7 +254,7 @@ describe('character-setup (e2e)', () => {
             'story',
             'voidId',
           ]),
-          presetPromptIds: map(virtualDevice.presetPrompts || [], 'id'),
+          presetPromptIds: lodash.map(virtualDevice.presetPrompts || [], 'id'),
         },
       }),
     );

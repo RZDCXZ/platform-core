@@ -81,6 +81,14 @@ ssh-keygen -f private.key -e -m PKCS8 > public.key
 NODE_ENV=development p start
 ```
 
+或者
+
+```sh
+pnpm build --filter='@haivivi/pal'
+cd apps/pal
+node ./bin/generate-openapi.js
+```
+
 生成 sdk
 
 ```sh

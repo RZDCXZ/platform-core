@@ -1,8 +1,7 @@
 import { GearStateResult } from '@haivivi/aiot-sdk-ts-fetch';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import { IsOptional } from 'class-validator';
-
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 
 import { PalAppGearState } from './gear-state.entity';
 import { PalAppGearStats } from './gear-stats.entity';

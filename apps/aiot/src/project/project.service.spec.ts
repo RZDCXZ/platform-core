@@ -1,6 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { connect, Connection, Model, Query, Types } from 'mongoose';
 
 import { settings } from 'src/config';

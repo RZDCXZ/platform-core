@@ -2,8 +2,8 @@ import { countProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
 import { InjectQueue } from '@nestjs/bull';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Queue } from 'bull';
-import dayjs from 'dayjs';
 import { Model } from 'mongoose';
 
 import {

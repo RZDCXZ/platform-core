@@ -15,7 +15,7 @@ export class Person {
   @IsNotEmpty()
   @IsString()
   @ApiProperty({ type: String, required: true })
-  name: string;
+  name: string = '';
 
   /**
    * 头像

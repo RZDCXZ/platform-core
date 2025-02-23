@@ -20,11 +20,25 @@ export class ListMembershipQuery extends IntersectionType(
   PickType(MembershipDoc, ['userScope'] as const),
 ) {
   /**
+   * 过期时间大于等于
+   */
+  @IsOptional()
+  @IsString()
+  expireAt_gte?: string;
+
+  /**
    * 过期时间大于
    */
   @IsOptional()
   @IsString()
   expireAt_gt?: string;
+
+  /**
+   * 过期时间小于
+   */
+  @IsOptional()
+  @IsString()
+  expireAt_lt?: string;
 
   /**
    * 过期时间小于等于，左开右闭

@@ -5,7 +5,7 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { get, map, pick } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Observable, map as rxjsMap, tap } from 'rxjs';
 
 import {
@@ -52,7 +52,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
       payload: {
         virtualDeviceId: responseBody.id,
         virtualDevice: {
-          ...pick(responseBody, [
+          ...lodash.pick(responseBody, [
             'characterId',
             'child',
             'avatar',
@@ -62,7 +62,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
             'story',
             'voidId',
           ]),
-          presetPromptIds: map(responseBody.presetPrompts || [], 'id'),
+          presetPromptIds: lodash.map(responseBody.presetPrompts || [], 'id'),
         },
       },
     };
@@ -85,7 +85,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
         virtualDeviceId: request.params.virtualDeviceId,
         updateReq: request.body,
         virtualDevice: {
-          ...pick(responseBody, [
+          ...lodash.pick(responseBody, [
             'characterId',
             'child',
             'avatar',
@@ -95,7 +95,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
             'story',
             'voidId',
           ]),
-          presetPromptIds: map(responseBody.presetPrompts || [], 'id'),
+          presetPromptIds: lodash.map(responseBody.presetPrompts || [], 'id'),
         },
       },
     };
@@ -377,7 +377,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const request = context.switchToHttp().getRequest();
     const runAs = request.headers['x-service-run-as'];
-    const userId = get(request, 'user.subject');
+    const userId = lodash.get(request, 'user.subject');
     const logRecordOptions = this.reflector.get<LogRecordOptions>(
       METADATA_KEY_DEVICE_LOG_TYPE,
       context.getHandler(),

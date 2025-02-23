@@ -73,17 +73,17 @@ export class TunedLLMController {
     description: 'The tunedLLM with expected id.',
     type: TunedLLM,
   })
-  @Get(':tunedLLMId')
-  async get(@Param('tunedLLMId') tunedLLMId: string) {
-    const tunedLLM = await this.tunedLLMService.get(tunedLLMId);
+  @Get(':tunedLLMIdOrKey')
+  async get(@Param('tunedLLMIdOrKey') tunedLLMIdOrKey: string) {
+    const tunedLLM = await this.tunedLLMService.getByKeyOrId(tunedLLMIdOrKey);
     if (!tunedLLM)
       throw new NotFoundException({
         code: errCodes.TUNED_LLM_NOT_FOUND,
-        message: `TunedLLM ${tunedLLMId} not found.`,
+        message: `TunedLLM ${tunedLLMIdOrKey} not found.`,
         details: [
           {
             field: 'tunedLLMId',
-            message: `TunedLLM ${tunedLLMId} not found.`,
+            message: `TunedLLM ${tunedLLMIdOrKey} not found.`,
           },
         ],
       });

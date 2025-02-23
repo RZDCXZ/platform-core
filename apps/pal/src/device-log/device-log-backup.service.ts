@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'crypto';
+import { createHash } from 'crypto';
 
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
@@ -39,9 +39,15 @@ export class DeviceLogBackupService {
     let batch: any[] = [];
 
     for await (const log of cursor) {
+      const { objectIds, ...rest } = log;
+      const key = [
+        ...objectIds.map((id) => id.toString()),
+        rest.timeRange.start.toISOString(),
+        rest.timeRange.end.toISOString(),
+      ].join(',');
       batch.push({
         ...log,
-        key: 'v1_' + randomBytes(8).toString('hex'),
+        key: 'v2_' + createHash('md5').update(key).digest('base64url'),
       });
 
       // 批量达到 1000 条，执行 insertMany

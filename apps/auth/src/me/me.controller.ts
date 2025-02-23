@@ -24,8 +24,10 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import dayjs from 'dayjs';
-import { get } from 'lodash';
+import dayjs from '@repo/ts-utils/dayjs';
+import { getScope } from '@repo/ts-utils/helpers';
+import { addShortTimeSpan } from '@repo/ts-utils/helpers';
+import { lodash } from '@repo/ts-utils/lodash';
 import { nanoid } from 'nanoid';
 
 import {
@@ -42,8 +44,6 @@ import {
 } from 'src/captcha';
 import { errCodes, Public } from 'src/common';
 import { settings } from 'src/config';
-import { getScope } from 'src/lib/lang/string';
-import { addShortTimeSpan } from 'src/lib/lang/time';
 import { Namespace, NamespaceService } from 'src/namespace';
 import {
   LoginSessionByEmailDto,
@@ -159,7 +159,10 @@ export class MeController {
   async getInfo(@Req() req: RequestWithPassport) {
     const me = await this.userService.get(req.user.subject, { password: true });
     assertUser(me);
-    return { ...me.toJSON(), hasPassword: Boolean(get(me, '_password')) };
+    return {
+      ...me.toJSON(),
+      hasPassword: Boolean(lodash.get(me, '_password')),
+    };
   }
 
   /**
@@ -178,7 +181,10 @@ export class MeController {
     await this.userService.update(req.user.subject, updateDto);
     const me = await this.userService.findByIdWithPassword(req.user.subject);
     assertUser(me);
-    return { ...me.toJSON(), hasPassword: Boolean(get(me, '_password')) };
+    return {
+      ...me.toJSON(),
+      hasPassword: Boolean(lodash.get(me, '_password')),
+    };
   }
 
   /**
@@ -199,7 +205,7 @@ export class MeController {
 
     const { oldPassword, newPassword } = updateDto;
 
-    const hasPassword = Boolean(get(me, '_password'));
+    const hasPassword = Boolean(lodash.get(me, '_password'));
 
     if (!hasPassword) {
       me.password = newPassword;
@@ -429,9 +435,9 @@ export class MeController {
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionDto, // eslint-disable-line
   ): Promise<SessionWithToken> {
-    const userId = get(req, 'user.subject');
+    const userId = lodash.get(req, 'user.subject');
 
-    const clientIp = get(req, 'user.clientIp');
+    const clientIp = lodash.get(req, 'user.clientIp');
     if (clientIp) {
       // 更新最后登录IP
       await this.userService.updateIp(userId, clientIp);
@@ -439,7 +445,7 @@ export class MeController {
 
     const user = await this.userService.findByIdWithPassword(userId);
 
-    return this.sessionForLogon(userId, Boolean(get(user, '_password')));
+    return this.sessionForLogon(userId, Boolean(lodash.get(user, '_password')));
   }
 
   /**
@@ -466,8 +472,8 @@ export class MeController {
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionByPhoneDto,
   ): Promise<SessionWithToken> {
-    let userId = get(req, 'user.subject');
-    const clientIp = get(req, 'user.clientIp');
+    let userId = lodash.get(req, 'user.subject');
+    const clientIp = lodash.get(req, 'user.clientIp');
 
     if (!userId) {
       // 需要创建用户
@@ -507,7 +513,7 @@ export class MeController {
     }
 
     const user = await this.userService.findByIdWithPassword(userId);
-    return this.sessionForLogon(userId, Boolean(get(user, '_password')));
+    return this.sessionForLogon(userId, Boolean(lodash.get(user, '_password')));
   }
 
   /**
@@ -534,8 +540,8 @@ export class MeController {
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionByEmailDto,
   ): Promise<SessionWithToken> {
-    let userId = get(req, 'user.subject');
-    const clientIp = get(req, 'user.clientIp');
+    let userId = lodash.get(req, 'user.subject');
+    const clientIp = lodash.get(req, 'user.clientIp');
 
     if (!userId) {
       // 需要创建用户
@@ -574,7 +580,7 @@ export class MeController {
     }
 
     const user = await this.userService.findByIdWithPassword(userId);
-    return this.sessionForLogon(userId, Boolean(get(user, '_password')));
+    return this.sessionForLogon(userId, Boolean(lodash.get(user, '_password')));
   }
 
   /**
@@ -597,7 +603,10 @@ export class MeController {
     await this.userService.update(req.user.subject, { email: updateDto.email });
     const me = await this.userService.findByIdWithPassword(req.user.subject);
     assertUser(me);
-    return { ...me.toJSON(), hasPassword: Boolean(get(me, '_password')) };
+    return {
+      ...me.toJSON(),
+      hasPassword: Boolean(lodash.get(me, '_password')),
+    };
   }
 
   /**
@@ -621,7 +630,10 @@ export class MeController {
     me.phone = updateDto.phone;
     await me.save();
     assertUser(me);
-    return { ...me.toJSON(), hasPassword: Boolean(get(me, '_password')) };
+    return {
+      ...me.toJSON(),
+      hasPassword: Boolean(lodash.get(me, '_password')),
+    };
   }
 
   /**
@@ -736,7 +748,7 @@ export class MeController {
       tokenExpireAt,
     };
 
-    res.user.hasPassword = Boolean(get(me, '_password'));
+    res.user.hasPassword = Boolean(lodash.get(me, '_password'));
     return res;
   }
 
@@ -767,15 +779,32 @@ export class MeController {
       });
     }
 
-    const isVerified = await this.verifyIdentityService.verify(
-      verifyIdentityDto.name,
-      verifyIdentityDto.identity,
-    );
+    try {
+      const isVerified = await this.verifyIdentityService.verify(
+        verifyIdentityDto.name,
+        verifyIdentityDto.identity,
+      );
 
-    if (!isVerified) {
+      if (!isVerified) {
+        throw new BadRequestException({
+          code: errCodes.IDENTITY_VERIFY_FAILED,
+          message: `Identity verify failed`,
+        });
+      }
+    } catch (e) {
+      if (e instanceof BadRequestException) {
+        throw e;
+      }
+
       throw new BadRequestException({
-        code: errCodes.IDENTITY_VERIFY_FAILED,
-        message: `Identity verify failed`,
+        code: errCodes.IDENTITY_VERIFY_ERROR,
+        message: JSON.stringify(e),
+        details: [
+          {
+            message: JSON.stringify(e),
+            field: 'identity',
+          },
+        ],
       });
     }
 

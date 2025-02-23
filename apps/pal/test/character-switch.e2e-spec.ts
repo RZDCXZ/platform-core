@@ -1,8 +1,8 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
-import { omit } from 'lodash';
+import dayjs from '@repo/ts-utils/dayjs';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
@@ -77,6 +77,7 @@ describe('character-switch (e2e)', () => {
       name: 'xxx',
       parameter: 'xxx',
       secrets: 'xxx',
+      key: 'tunedLLM-key',
     });
     character = await characterService.create({
       avatar: 'xxx',
@@ -133,9 +134,11 @@ describe('character-switch (e2e)', () => {
     const vdUpdated = switchCharacterResp.body;
     expect(vdUpdated).toBeDefined();
     expect(
-      JSON.stringify(omit(vdUpdated, ['updateAt', 'characterId'])),
+      JSON.stringify(lodash.omit(vdUpdated, ['updateAt', 'characterId'])),
     ).toStrictEqual(
-      JSON.stringify(omit(virtualDevice.toJSON(), ['updateAt', 'characterId'])),
+      JSON.stringify(
+        lodash.omit(virtualDevice.toJSON(), ['updateAt', 'characterId']),
+      ),
     );
 
     const characterUpdated = await request(app.getHttpServer())

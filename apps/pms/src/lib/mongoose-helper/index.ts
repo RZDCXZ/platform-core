@@ -1,4 +1,4 @@
-import { get, isArray, isNil, merge, set } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import mongoose, { Schema } from 'mongoose';
 import mongooseHidden from 'mongoose-hidden';
 
@@ -18,8 +18,9 @@ export function helper(schema: Schema): Schema {
 }
 
 function wrapValue(val, isRegex) {
-  if (isArray(val)) return { $in: val.map((i) => wrapValue(i, isRegex)) };
-  if (isNil(val) || typeof val !== 'string') return val;
+  if (lodash.isArray(val))
+    return { $in: val.map((i) => wrapValue(i, isRegex)) };
+  if (lodash.isNil(val) || typeof val !== 'string') return val;
   val = val.trim();
   if (val && isRegex) {
     // eslint-disable-next-line no-useless-escape
@@ -104,7 +105,7 @@ export function buildMongooseQuery(query) {
       val = { $search: val };
     }
 
-    return set(acc, path, wrapValue(val, isRegex));
+    return lodash.set(acc, path, wrapValue(val, isRegex));
   }, {});
 
   return {
@@ -148,7 +149,9 @@ export const genAggGroupId = (group = []) =>
   [].concat(group).reduce((acc, cur) => {
     const match = /(.+)_(hour|day|week|month|year)$/.exec(cur);
     if (match) {
-      return merge(acc, { [match[1]]: getDateGroupId(match[1], match[2]) });
+      return lodash.merge(acc, {
+        [match[1]]: getDateGroupId(match[1], match[2]),
+      });
     }
 
     /**
@@ -165,21 +168,21 @@ export const genAggGroupId = (group = []) =>
   }, {});
 
 export const transformDate = (query, path) => {
-  const val = get(query, path);
+  const val = lodash.get(query, path);
   if (val) {
-    set(query, path, new Date(val));
+    lodash.set(query, path, new Date(val));
   }
 };
 
 export const transformObjectId = (query, path) => {
-  const val = get(query, path);
+  const val = lodash.get(query, path);
   if (val) {
-    set(query, path, new mongoose.Types.ObjectId(val));
+    lodash.set(query, path, new mongoose.Types.ObjectId(val));
   }
 };
 
 export const genSort = (sort: string | string[]): Record<string, 1 | -1> => {
-  if (isArray(sort)) {
+  if (lodash.isArray(sort)) {
     return (sort as string[]).reduce((acc, cur) => {
       return { ...acc, ...genSort(cur) };
     }, {});

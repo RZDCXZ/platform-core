@@ -6,6 +6,8 @@ import { errCodes } from './err-code';
 export type ValidationErrorDetail = {
   message: string;
   field: string;
+  value?: any;
+  constraints?: string[];
 };
 
 const buildErrorDetail = (
@@ -15,14 +17,16 @@ const buildErrorDetail = (
 ) => {
   errors.forEach((error) => {
     if (error.constraints) {
-      Object.values(error.constraints).forEach((message) => {
-        details.push({
-          message,
-          field: propertyBasePath + error.property,
-        });
+      const constraints = Object.values(error.constraints);
+      details.push({
+        message: constraints[0] || '验证错误',
+        field: propertyBasePath + error.property,
+        value: error.value,
+        constraints: constraints,
       });
     } else {
       buildErrorDetail(
+        // @ts-expect-error -- 历史遗留问题，暂时忽略
         error.children,
         details,
         `${propertyBasePath}${error.property}.`,

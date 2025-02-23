@@ -3,7 +3,7 @@ import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { NotFoundException, PreconditionFailedException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { connect, Connection, Model, Types } from 'mongoose';
 import { createClient, RedisClientType } from 'redis';
 

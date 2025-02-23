@@ -1,0 +1,50 @@
+{
+  "name": "@repo/ts-utils",
+  "version": "0.0.0",
+  "scripts": {
+    "build": "tsc -b -v",
+    "postinstall": "pnpm build",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
+    "test": "jest"
+  },
+  "files": [
+    "./dist/**"
+  ],
+  "typesVersions": {
+    "*": {
+      "dayjs": [
+        "src/dayjs/index.ts"
+      ],
+      "lodash": [
+        "src/lodash/index.ts"
+      ],
+      "helpers": [
+        "src/helpers/index.ts"
+      ],
+      "*": [
+        "src/*"
+      ]
+    }
+  },
+  "exports": {
+    "./helpers": "./dist/helpers/index.js",
+    "./lodash": "./dist/lodash/index.js",
+    "./dayjs": "./dist/dayjs/index.js"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.11",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^20.3.1",
+    "ts-loader": "^9.4.3",
+    "ts-node": "^10.9.2",
+    "typescript": "5.5.4",
+    "@types/jest": "^29.5.14",
+    "@types/lodash": "^4.17.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5"
+  }
+}

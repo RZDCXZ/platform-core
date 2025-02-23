@@ -65,6 +65,21 @@ PORT=9527
 MQTT_URL=mqtt://localhost:1883
 ```
 
+## 生成 openapi.json
+
+```sh
+## 启动一下工程就会自动生成 openapi.json 文件
+NODE_ENV=development p start
+```
+
+或者
+
+```sh
+pnpm build --filter='@haivivi/auth'
+cd apps/auth
+node ./bin/generate-openapi.js
+```
+
 ## Token for development
 
 生成秘钥对的方法:

@@ -75,8 +75,8 @@ export class LabelController {
   })
   @Get(':labelId')
   async get(@Param('labelId') labelId: string) {
-    const Label = await this.labelService.get(labelId);
-    if (!Label)
+    const label = await this.labelService.get(labelId);
+    if (!label)
       throw new NotFoundException({
         code: errCodes.LABEL_NOT_FOUND,
         message: `Label ${labelId} not found.`,
@@ -87,7 +87,7 @@ export class LabelController {
           },
         ],
       });
-    return Label;
+    return label;
   }
 
   /**

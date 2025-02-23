@@ -1,16 +1,16 @@
 {
-  "hash": "4a63e8047699173489f9714044a854935c05b2d677d5a6f9aca98cd3fed3ab31",
+  "hash": "ca71669c1120f0f949139534e770c15f45ae9208016a8717bf61b5f8a7a8ac18",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message for health check.",
+        "summary": "Retrieve hello message for health check.",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Returns a simple health check result with a greeting message.",
+            "description": "Returns a  health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {
@@ -68,6 +68,15 @@
         "description": "List users\nRole required: USER_MANAGER",
         "parameters": [
           {
+            "name": "email",
+            "required": false,
+            "in": "query",
+            "description": "邮箱",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "phone",
             "required": false,
             "in": "query",
@@ -77,10 +86,19 @@
             }
           },
           {
-            "name": "ns",
+            "name": "registerRegion",
             "required": false,
             "in": "query",
-            "description": "ns",
+            "description": "注册地区，存地区编号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roles",
+            "required": false,
+            "in": "query",
+            "description": "角色",
             "schema": {
               "type": "array",
               "items": {
@@ -89,41 +107,11 @@
             }
           },
           {
-            "name": "ns_scope",
+            "name": "dialingPrefix",
             "required": false,
             "in": "query",
-            "description": "ns scope",
+            "description": "区号",
             "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "scope",
-            "required": false,
-            "in": "query",
-            "description": "scope",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
               "type": "string"
             }
           },
@@ -176,28 +164,10 @@
             }
           },
           {
-            "name": "email",
+            "name": "ns",
             "required": false,
             "in": "query",
-            "description": "邮箱",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "registerRegion",
-            "required": false,
-            "in": "query",
-            "description": "注册地区，存地区编号",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "roles",
-            "required": false,
-            "in": "query",
-            "description": "角色",
+            "description": "ns",
             "schema": {
               "type": "array",
               "items": {
@@ -206,11 +176,41 @@
             }
           },
           {
-            "name": "dialingPrefix",
+            "name": "ns_scope",
             "required": false,
             "in": "query",
-            "description": "区号",
+            "description": "ns scope",
             "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "description": "scope",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -451,6 +451,18 @@
             }
           },
           {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "ns 单个或者批量查询",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "name_like",
             "required": false,
             "in": "query",
@@ -500,6 +512,92 @@
                   "items": {
                     "$ref": "#/components/schemas/Namespace"
                   }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "namespace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/v1/namespaces/@count": {
+      "get": {
+        "operationId": "countNamespaces",
+        "summary": "",
+        "description": "count namespaces",
+        "parameters": [
+          {
+            "name": "parent",
+            "required": false,
+            "in": "query",
+            "description": "parent",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "parent_scope",
+            "required": false,
+            "in": "query",
+            "description": "parent scope",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "labels",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "ns 单个或者批量查询",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The total number of namespaces",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamespaceCountResult"
                 }
               }
             }
@@ -692,6 +790,18 @@
             }
           },
           {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "ns 单个或者批量查询",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "name_like",
             "required": false,
             "in": "query",
@@ -714,6 +824,46 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "namespace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/v1/namespaces/{namespaceId}/restrict-roles": {
+      "post": {
+        "operationId": "restrictNsUserRoles",
+        "summary": "",
+        "description": "Restrict namespace and user roles",
+        "parameters": [
+          {
+            "name": "namespaceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestrictNamespaceRolesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
           }
         },
         "tags": [
@@ -1821,14 +1971,9 @@
       "CreateUserDto": {
         "type": "object",
         "properties": {
-          "password": {
+          "ns": {
             "type": "string",
-            "description": "密码",
-            "writeOnly": true
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号"
+            "description": "所属命名空间"
           },
           "avatar": {
             "type": "string",
@@ -1863,9 +2008,14 @@
             "type": "string",
             "description": "昵称"
           },
-          "ns": {
+          "password": {
             "type": "string",
-            "description": "所属命名空间"
+            "description": "密码",
+            "writeOnly": true
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
           },
           "registerIp": {
             "type": "string",
@@ -1933,14 +2083,12 @@
       "User": {
         "type": "object",
         "properties": {
-          "password": {
-            "type": "string",
-            "description": "密码",
-            "writeOnly": true
+          "scope": {
+            "type": "string"
           },
-          "phone": {
+          "ns": {
             "type": "string",
-            "description": "手机号"
+            "description": "所属命名空间"
           },
           "avatar": {
             "type": "string",
@@ -1975,13 +2123,14 @@
             "type": "string",
             "description": "昵称"
           },
-          "ns": {
+          "password": {
             "type": "string",
-            "description": "所属命名空间"
+            "description": "密码",
+            "writeOnly": true
           },
-          "phoneEncrypted": {
+          "phone": {
             "type": "string",
-            "description": "加密后的手机号,不对外暴露"
+            "description": "手机号"
           },
           "registerIp": {
             "type": "string",
@@ -2006,12 +2155,13 @@
             "type": "string",
             "description": "用户名"
           },
-          "scope": {
-            "type": "string"
-          },
           "dialingPrefix": {
             "type": "string",
             "description": "区号"
+          },
+          "phoneEncrypted": {
+            "type": "string",
+            "description": "加密后的手机号,不对外暴露"
           },
           "identity": {
             "$ref": "#/components/schemas/Identity"
@@ -2040,22 +2190,17 @@
           }
         },
         "required": [
-          "ns",
           "scope",
+          "ns",
           "id"
         ]
       },
       "UpdateUserDto": {
         "type": "object",
         "properties": {
-          "password": {
+          "ns": {
             "type": "string",
-            "description": "密码",
-            "writeOnly": true
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号"
+            "description": "所属命名空间"
           },
           "avatar": {
             "type": "string",
@@ -2090,9 +2235,14 @@
             "type": "string",
             "description": "昵称"
           },
-          "ns": {
+          "password": {
             "type": "string",
-            "description": "所属命名空间"
+            "description": "密码",
+            "writeOnly": true
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
           },
           "registerIp": {
             "type": "string",
@@ -2547,6 +2697,17 @@
           "id"
         ]
       },
+      "NamespaceCountResult": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
       "UpdateNamespaceDto": {
         "type": "object",
         "properties": {
@@ -2597,6 +2758,20 @@
             ]
           }
         }
+      },
+      "RestrictNamespaceRolesDto": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "roles"
+        ]
       },
       "CaptchaPurpose": {
         "type": "string",
@@ -2955,14 +3130,12 @@
       "MyInfo": {
         "type": "object",
         "properties": {
-          "password": {
-            "type": "string",
-            "description": "密码",
-            "writeOnly": true
+          "scope": {
+            "type": "string"
           },
-          "phone": {
+          "ns": {
             "type": "string",
-            "description": "手机号"
+            "description": "所属命名空间"
           },
           "avatar": {
             "type": "string",
@@ -2997,13 +3170,14 @@
             "type": "string",
             "description": "昵称"
           },
-          "ns": {
+          "password": {
             "type": "string",
-            "description": "所属命名空间"
+            "description": "密码",
+            "writeOnly": true
           },
-          "phoneEncrypted": {
+          "phone": {
             "type": "string",
-            "description": "加密后的手机号,不对外暴露"
+            "description": "手机号"
           },
           "registerIp": {
             "type": "string",
@@ -3028,12 +3202,13 @@
             "type": "string",
             "description": "用户名"
           },
-          "scope": {
-            "type": "string"
-          },
           "dialingPrefix": {
             "type": "string",
             "description": "区号"
+          },
+          "phoneEncrypted": {
+            "type": "string",
+            "description": "加密后的手机号,不对外暴露"
           },
           "identity": {
             "$ref": "#/components/schemas/Identity"
@@ -3066,8 +3241,8 @@
           }
         },
         "required": [
-          "ns",
           "scope",
+          "ns",
           "id",
           "hasPassword"
         ]
@@ -3079,9 +3254,9 @@
             "type": "string",
             "description": "头像"
           },
-          "registerRegion": {
+          "intro": {
             "type": "string",
-            "description": "注册地区，存地区编号"
+            "description": "简介"
           },
           "language": {
             "type": "string",
@@ -3091,13 +3266,13 @@
             "type": "string",
             "description": "昵称"
           },
+          "registerRegion": {
+            "type": "string",
+            "description": "注册地区，存地区编号"
+          },
           "username": {
             "type": "string",
             "description": "用户名"
-          },
-          "intro": {
-            "type": "string",
-            "description": "简介"
           }
         }
       },
@@ -3120,9 +3295,17 @@
       "ResetMyPasswordDto": {
         "type": "object",
         "properties": {
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
           "phone": {
             "type": "string",
             "description": "手机号"
+          },
+          "dialingPrefix": {
+            "type": "string",
+            "description": "区号"
           },
           "scope": {
             "type": "string",
@@ -3135,14 +3318,6 @@
           "newPassword": {
             "type": "string",
             "description": "新密码"
-          },
-          "email": {
-            "type": "string",
-            "description": "邮箱"
-          },
-          "dialingPrefix": {
-            "type": "string",
-            "description": "区号"
           }
         },
         "required": [

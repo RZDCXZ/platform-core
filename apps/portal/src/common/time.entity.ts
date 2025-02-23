@@ -12,13 +12,13 @@ export class TimeRange {
    * 开始
    */
   @Prop()
-  start: string;
+  start!: string;
 
   /**
    * 结束
    */
   @Prop()
-  end: string;
+  end!: string;
 
   /**
    * 描述

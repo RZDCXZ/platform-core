@@ -25,9 +25,11 @@ import { Response } from 'express';
 import { errCodes } from 'src/common';
 
 import { DeviceSeriesService } from './device-series.service';
+import { CountVirtualDevicesDto } from './dto/count-device-series.dto';
 import { CreateDeviceSeriesDto } from './dto/create-device-series.dto';
 import { ListDeviceSeriesQuery } from './dto/list-device-series.dto';
 import { UpdateDeviceSeriesDto } from './dto/update-device-series.dto';
+import { DeviceSeriesCountResult } from './entities/device-series-count.result.entity';
 import { DeviceSeries } from './entities/device-series.entity';
 
 @ApiTags('device')
@@ -63,6 +65,20 @@ export class DeviceSeriesController {
     const data = await this.deviceSeriesService.list(query);
     res.set({ 'X-Total-Count': count.toString() }).json(data);
     return data;
+  }
+
+  /**
+   * count device series
+   */
+  @ApiOperation({ operationId: 'countDeviceSeries' })
+  @ApiOkResponse({
+    description: 'The total number of device series',
+    type: DeviceSeriesCountResult,
+  })
+  @Get('@count')
+  async countDeviceSeries(@Query() query: CountVirtualDevicesDto) {
+    const count = await this.deviceSeriesService.count(query);
+    return { count };
   }
 
   /**

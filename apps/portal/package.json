@@ -26,6 +26,7 @@
     "@haivivi/aiot-sdk-ts-fetch": "workspace:*",
     "@haivivi/auth-sdk-ts-fetch": "workspace:*",
     "@haivivi/pal-sdk-ts-fetch": "workspace:*",
+    "@haivivi/pms-sdk-ts-fetch": "workspace:*",
     "@hey-api/client-fetch": "^0.5.3",
     "@jest/globals": "^29.7.0",
     "@nestjs/bull": "^10.0.1",
@@ -41,6 +42,7 @@
     "@nestjs/schedule": "^4.0.2",
     "@nestjs/swagger": "7.3.0",
     "@repo/shared-module": "workspace:*",
+    "@repo/ts-utils": "workspace:*",
     "axios": "^1.6.7",
     "body-parser": "^1.20.2",
     "bull": "^4.12.0",
@@ -50,13 +52,11 @@
     "class-validator": "^0.14.0",
     "compression": "^1.7.4",
     "crypto-js": "^4.2.0",
-    "dayjs": "^1.11.10",
     "debug": "^4.3.4",
     "dotenv": "^16.3.1",
     "express-basic-auth": "^1.2.1",
     "js-yaml": "^4.1.0",
     "jsonwebtoken": "^9.0.2",
-    "lodash": "^4.17.21",
     "memcache-pp": "^0.3.3",
     "mongodb": "6.2.0",
     "mongoose": "^8.0.3",
@@ -67,6 +67,7 @@
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "path-to-regexp": "0.1.7",
+    "qs": "^6.14.0",
     "redis": "^4.6.12",
     "reflect-metadata": "^0.1.12",
     "rxjs": "^7.2.0",
@@ -89,8 +90,8 @@
     "@types/crypto-js": "^4.2.2",
     "@types/express": "^4.17.13",
     "@types/jest": "29.5.1",
-    "@types/lodash": "^4.14.202",
     "@types/node": "18.16.12",
+    "@types/qs": "^6.9.18",
     "@types/supertest": "^2.0.11",
     "commander": "^11.1.0",
     "jest": "29.5.0",
@@ -101,5 +102,27 @@
     "ts-node": "^10.0.0",
     "tsconfig-paths": "4.2.0",
     "typescript": "~5.1.0"
+  },
+  "jest": {
+    "testTimeout": 20000,
+    "moduleNameMapper": {
+      "src/(.*)": "<rootDir>/src/$1",
+      "test/(.*)": "<rootDir>/test/$1"
+    },
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "./",
+    "testRegex": ".*\\.(spec|test)\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s"
+    ],
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node"
   }
 }

@@ -4,9 +4,9 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
+import { lodash } from '@repo/ts-utils/lodash';
 import { validateOrReject } from 'class-validator';
 import { Request } from 'express';
-import { get } from 'lodash';
 import { Strategy } from 'passport-local';
 
 import { errCodes } from 'src/common';
@@ -36,7 +36,7 @@ export class EmailStrategy extends PassportStrategy(Strategy, 'email') {
     dto.code = code;
     dto.scope = request.body.scope;
 
-    const clientIp = get(request, 'headers.x-client-ip', '') as string;
+    const clientIp = lodash.get(request, 'headers.x-client-ip', '') as string;
 
     try {
       await validateOrReject(dto);

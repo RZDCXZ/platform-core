@@ -11,13 +11,13 @@ import {
 @SortFields(['filed2', 'filed3'])
 class SortTestDoc {
   @Prop()
-  filed1: string;
+  filed1!: string;
 
   @Prop()
-  filed2: string;
+  filed2!: string;
 
   @Prop()
-  filed3: number;
+  filed3!: number;
 }
 
 describe('getSortableFields', () => {

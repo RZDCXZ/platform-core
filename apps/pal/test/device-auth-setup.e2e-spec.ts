@@ -9,7 +9,8 @@ import { OnlyToken, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { toPlainObject } from 'lodash';
+import { delay } from '@repo/ts-utils/helpers';
+import { lodash } from '@repo/ts-utils/lodash';
 import { ObjectId } from 'mongodb';
 import { Connection } from 'mongoose';
 import request from 'supertest';
@@ -25,7 +26,6 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from 'src/device-log';
-import { delay } from 'src/lib/lang/time';
 import { TtsModelService } from 'src/tts-model';
 import { TunedLLMService } from 'src/tuned-llm';
 import { UserService } from 'src/user';
@@ -100,6 +100,7 @@ describe('device-auth-setup (e2e)', () => {
       name: 'xxx',
       parameter: 'xxx',
       secrets: 'xxx',
+      key: faker.string.uuid(),
     });
     const character = await characterService.create({
       avatar: 'xxx',
@@ -257,7 +258,7 @@ describe('device-auth-setup (e2e)', () => {
       userId: user.id,
       _sort: '-createAt',
     });
-    expect(toPlainObject(logs[0])).toMatchObject({
+    expect(lodash.toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
       gearIds: [deviceAfterUnbind.id],
@@ -390,6 +391,7 @@ describe('device-auth-setup (e2e)', () => {
       name: 'xxx',
       parameter: 'xxx',
       secrets: 'xxx',
+      key: faker.string.uuid(),
     });
     const character = await characterService.create({
       avatar: 'xxx',
@@ -540,6 +542,7 @@ describe('device-auth-setup (e2e)', () => {
       name: 'xxx',
       parameter: 'xxx',
       secrets: 'xxx',
+      key: faker.string.uuid(),
     });
     const character = await characterService.create({
       avatar: 'xxx',
@@ -666,6 +669,7 @@ describe('device-auth-setup (e2e)', () => {
       name: 'xxx',
       parameter: 'xxx',
       secrets: 'xxx',
+      key: faker.string.uuid(),
     });
     const character2 = await characterService.create({
       avatar: 'xxx',

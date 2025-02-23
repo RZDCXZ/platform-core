@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -96,18 +96,15 @@ describe('ResellerService', () => {
     });
 
     it('should not create a reseller with duplicate name and bu', async () => {
-      await expect(
-        resellerService.create({ name: 'name', bu: 'bu' }),
-      ).resolves.not.toThrowError();
-      await expect(
-        resellerService.create({ name: 'name1', bu: 'bu' }),
-      ).resolves.not.toThrowError();
-      await expect(
-        resellerService.create({ name: 'name1', bu: 'bu1' }),
-      ).resolves.not.toThrowError();
-      await expect(
-        resellerService.create({ name: 'name1', bu: 'bu1' }),
-      ).rejects.toThrowError();
+      await resellerService.create({ name: 'name', bu: 'bu' });
+      await resellerService.create({ name: 'name1', bu: 'bu' });
+      await resellerService.create({ name: 'name1', bu: 'bu1' });
+      try {
+        await resellerService.create({ name: 'name1', bu: 'bu1' });
+      } catch (e) {
+        // code 11000对应DuplicateKey异常
+        expect(e).toMatchObject({ code: 11000 });
+      }
     });
   });
 

@@ -1,16 +1,16 @@
 {
-  "hash": "05f19f5ca099a78d7ca89e27737b4f5e0935250e6b0ed8b219ca87fef5ec552b",
+  "hash": "e3d603693a27b94200ec5702df3f0da368fc967193b447da3debe4e5750eb597",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
       "get": {
         "operationId": "hello",
-        "summary": "Retrieve a hello message for health check.",
+        "summary": "Retrieve hello message for health check.",
         "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Returns a simple health check result with a greeting message.",
+            "description": "Returns a health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {
@@ -190,10 +190,30 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -214,6 +234,26 @@
             "required": false,
             "in": "query",
             "description": "更新时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -511,7 +551,27 @@
             "name": "createAt_gte",
             "required": false,
             "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -538,6 +598,26 @@
             }
           },
           {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "updateAt_lte",
             "required": false,
             "in": "query",
@@ -552,6 +632,26 @@
             "required": false,
             "in": "query",
             "description": "激活时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -683,7 +783,27 @@
             "name": "createAt_gte",
             "required": false,
             "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -710,6 +830,26 @@
             }
           },
           {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "updateAt_lte",
             "required": false,
             "in": "query",
@@ -724,6 +864,26 @@
             "required": false,
             "in": "query",
             "description": "激活时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -834,7 +994,27 @@
             "name": "createAt_gte",
             "required": false,
             "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -861,6 +1041,26 @@
             }
           },
           {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "updateAt_lte",
             "required": false,
             "in": "query",
@@ -875,6 +1075,26 @@
             "required": false,
             "in": "query",
             "description": "激活时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "激活时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1370,10 +1590,30 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1394,6 +1634,26 @@
             "required": false,
             "in": "query",
             "description": "更新时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"

@@ -4,6 +4,7 @@ import {
   SubscriptionStatus,
 } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
   IsDate,
@@ -13,10 +14,7 @@ import {
   IsOptional,
   IsString,
 } from 'class-validator';
-import dayjs from 'dayjs';
-import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppPlan } from 'src/plan';
 
@@ -35,8 +33,6 @@ export const PlanChannelEnum: { [K in PlanChannel]: K } = {
   DEVICE_GIFT_CARD: 'DEVICE_GIFT_CARD',
   DEVICE_FIRST_BIND: 'DEVICE_FIRST_BIND',
 };
-
-dayjs.extend(isSameOrAfter);
 
 export class PalAppSubscriptionDoc {
   /**

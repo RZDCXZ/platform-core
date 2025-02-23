@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 
 import { DeviceLogService } from 'src/device-log';
 import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';

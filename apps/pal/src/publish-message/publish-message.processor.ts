@@ -1,7 +1,7 @@
 import { Process, Processor } from '@nestjs/bull';
 import { forwardRef, Inject } from '@nestjs/common';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Job } from 'bull';
-import _ from 'lodash';
 
 import { AchievementProgressService } from 'src/achievement-progress';
 import { InboxMessageService } from 'src/inbox-message';
@@ -74,7 +74,7 @@ export class PublishMessageProcessor {
         uids = users.list.map((u) => u.id);
         break;
     }
-    for (const uidBatch of _.chunk(uids, 100)) {
+    for (const uidBatch of lodash.chunk(uids, 100)) {
       const payload = uidBatch.map((uid) => ({ uid, ...msgPayload }));
       await this.inboxMessageService.createMany(payload);
     }

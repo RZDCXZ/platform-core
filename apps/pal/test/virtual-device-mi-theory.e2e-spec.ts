@@ -2,7 +2,8 @@ import { faker } from '@faker-js/faker';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
+import { delay } from '@repo/ts-utils/helpers';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
@@ -14,7 +15,6 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from 'src/device-log';
-import { delay } from 'src/lib/lang/time';
 import { TtsModel, TtsModelService } from 'src/tts-model';
 import { PalUser } from 'src/user/entities/user.entity';
 import { VirtualDeviceService } from 'src/virtual-device';

@@ -4,7 +4,7 @@ export class MongoEntity {
   /**
    * Entity id
    */
-  id: string;
+  id!: string;
 
   /**
    * Entity created at when

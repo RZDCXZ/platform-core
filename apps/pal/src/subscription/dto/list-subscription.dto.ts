@@ -43,12 +43,28 @@ export class ListSubscriptionQuery extends IntersectionType(
   '_sort'?: (typeof sortParams)[number];
 
   /**
+   * 支付时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'nextRenewAt_gte'?: Date;
+
+  /**
    * 支付时间大于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   'nextRenewAt_gt'?: Date;
+
+  /**
+   * 支付时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'nextRenewAt_lt'?: Date;
 
   /**
    * 支付时间小于等于
@@ -59,12 +75,28 @@ export class ListSubscriptionQuery extends IntersectionType(
   'nextRenewAt_lte'?: Date;
 
   /**
+   * 订阅创建时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_gte'?: Date;
+
+  /**
    * 订阅创建时间大于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   'createAt_gt'?: Date;
+
+  /**
+   * 订阅创建时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_lt'?: Date;
 
   /**
    * 订阅创建时间小于等于

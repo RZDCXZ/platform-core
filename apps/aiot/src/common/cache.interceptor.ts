@@ -9,13 +9,13 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { isArray } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Observable, tap } from 'rxjs';
 
 function compileKey(keyStr: string, data: any) {
   if (!keyStr) return keyStr;
   if (!data) return keyStr;
-  if (isArray(data)) return keyStr;
+  if (lodash.isArray(data)) return keyStr;
   const keys = Object.keys(data);
   let result = keyStr;
 

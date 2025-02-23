@@ -22,7 +22,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import { Response } from 'express';
+import type { Response } from 'express';
 
 import { CharacterService } from 'src/character';
 import { errCodes } from 'src/common';

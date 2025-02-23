@@ -4,6 +4,7 @@ import {
   ApiProperty,
   IntersectionType,
 } from '@nestjs/swagger';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,
@@ -14,14 +15,10 @@ import {
   IsOptional,
   IsString,
 } from 'class-validator';
-import dayjs from 'dayjs';
-import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import { Document } from 'mongoose';
 
 import { helper } from 'src/lib/mongoose-helper';
 import { MongoEntity } from 'src/mongo';
-
-dayjs.extend(isSameOrAfter);
 
 @Schema({
   collection: 'membership',

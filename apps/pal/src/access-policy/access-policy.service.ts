@@ -389,4 +389,39 @@ export class AccessPolicyService {
   delete(id: string) {
     return this.accessPolicyModel.findByIdAndDelete(id).exec();
   }
+
+  async sync(id: string) {
+    const accessPolicy = await this.accessPolicyModel.findById(id).exec();
+
+    if (!accessPolicy) {
+      throw new NotFoundException({
+        code: errCodes.ACCESS_POLICY_NOT_FOUND,
+        message: `AccessPolicy ${id} not found.`,
+        details: [
+          {
+            field: 'accessPolicyId',
+            message: `AccessPolicy ${id} not found.`,
+          },
+        ],
+      });
+    }
+    const { resource } = accessPolicy;
+    const character = await this.characterService.get(resource);
+    if (!character) {
+      throw new NotFoundException({
+        code: errCodes.CHARACTER_NOT_FOUND,
+        message: `Character ${resource} not found.`,
+        details: [
+          {
+            message: `Character ${resource} not found.`,
+          },
+        ],
+      });
+    }
+    const { type, tags } = character;
+    const filters = [`type:${type}`].concat(tags.map((v) => `tagId:${v.id}`));
+    return this.accessPolicyModel
+      .findByIdAndUpdate(id, { $set: { filters } }, { new: true })
+      .exec();
+  }
 }

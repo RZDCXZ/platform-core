@@ -1265,14 +1265,6 @@ export type PalAppUser = {
      */
     lastLoginIp?: string;
     /**
-     * 注册地区，存地区编号
-     */
-    registerRegion?: string;
-    /**
-     * 姓名
-     */
-    name?: string;
-    /**
      * 昵称
      */
     nickname?: string;
@@ -1285,9 +1277,13 @@ export type PalAppUser = {
      */
     registerIp?: string;
     /**
+     * 注册地区，存地区编号
+     */
+    registerRegion?: string;
+    /**
      * 角色
      */
-    roles: Array<(string)>;
+    roles?: Array<(string)>;
     /**
      * 是否超级管理员
      */
@@ -1296,6 +1292,10 @@ export type PalAppUser = {
      * 用户名
      */
     username?: string;
+    /**
+     * 姓名
+     */
+    name?: string;
     /**
      * Entity id
      */
@@ -1696,7 +1696,19 @@ export type ListAchievementsData = {
          */
         displayOrder_gt?: number;
         /**
+         * 结束时间大于
+         */
+        endAt_gt?: Date;
+        /**
+         * 结束时间大于等于
+         */
+        endAt_gte?: Date;
+        /**
          * 结束时间小于
+         */
+        endAt_lt?: Date;
+        /**
+         * 结束时间小于等于
          */
         endAt_lte?: Date;
         /**
@@ -1710,7 +1722,19 @@ export type ListAchievementsData = {
         /**
          * 开始时间大于
          */
+        startAt_gt?: Date;
+        /**
+         * 开始时间大于等于
+         */
         startAt_gte?: Date;
+        /**
+         * 开始时间小于
+         */
+        startAt_lt?: Date;
+        /**
+         * 开始时间小于等于
+         */
+        startAt_lte?: Date;
     };
 };
 
@@ -1914,6 +1938,22 @@ export type ListPresetPromptsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
         createdAt?: Date;
+        /**
+         * 创建时间大于
+         */
+        createdAt_gt?: Date;
+        /**
+         * 创建时间大于等于
+         */
+        createdAt_gte?: Date;
+        /**
+         * 创建时间小于
+         */
+        createdAt_lt?: Date;
+        /**
+         * 创建时间小于等于
+         */
+        createdAt_lte?: Date;
         /**
          * 排序值
          */
@@ -2153,9 +2193,17 @@ export type ListConversationsData = {
          */
         createAt_gt?: Date;
         /**
+         * 发生时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 发生时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 发生时间小于等于该时间
+         */
+        createAt_lte?: Date;
     };
 };
 
@@ -2208,13 +2256,37 @@ export type ListReportsData = {
          */
         deviceSn?: string;
         /**
+         * 结束时间大于
+         */
+        endAt_gt?: Date;
+        /**
+         * 结束时间大于等于
+         */
+        endAt_gte?: Date;
+        /**
          * 结束时间小于
+         */
+        endAt_lt?: Date;
+        /**
+         * 结束时间小于等于
          */
         endAt_lte?: Date;
         /**
          * 开始时间大于
          */
+        startAt_gt?: Date;
+        /**
+         * 开始时间大于等于
+         */
         startAt_gte?: Date;
+        /**
+         * 开始时间小于
+         */
+        startAt_lt?: Date;
+        /**
+         * 开始时间小于等于
+         */
+        startAt_lte?: Date;
         /**
          * 状态
          */
@@ -2458,9 +2530,17 @@ export type ListFeedbacksData = {
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 创建时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * 类型
          */

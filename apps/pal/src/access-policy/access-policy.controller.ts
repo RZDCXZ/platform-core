@@ -132,4 +132,15 @@ export class AccessPolicyController {
   async delete(@Param('accessPolicyId') accessPolicyId: string) {
     await this.accessPolicyService.delete(accessPolicyId);
   }
+
+  /**
+   * Sync accessPolicy
+   */
+  @ApiOperation({ operationId: 'syncAccessPolicy' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(':accessPolicyId/@sync')
+  async sync(@Param('accessPolicyId') accessPolicyId: string) {
+    await this.accessPolicyService.sync(accessPolicyId);
+  }
 }

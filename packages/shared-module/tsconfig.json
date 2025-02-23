@@ -5,7 +5,8 @@
     "baseUrl": "src",
     "esModuleInterop": true,
     "incremental": false,
-    "outDir": "dist"
+    "outDir": "dist",
+    "strictNullChecks": true,
   },
   "include": ["src"],
   "exclude": ["node_modules", "test", "dist"]

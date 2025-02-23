@@ -69,6 +69,14 @@ export class ListDeviceQuery extends IntersectionType(
   'uid'?: string[];
 
   /**
+   * 激活时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'activateAt_gte'?: Date;
+
+  /**
    * 激活时间大于该时间
    */
   @IsOptional()
@@ -83,6 +91,14 @@ export class ListDeviceQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   'activateAt_lt'?: Date;
+
+  /**
+   * 激活时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'activateAt_lte'?: Date;
 
   /**
    * 排序参数
@@ -117,12 +133,12 @@ export class ListDeviceQuery extends IntersectionType(
   'stockState.updateAt'?: Date;
 
   /**
-   * 最新出入库时间小于该时间
+   * 最新出入库时间大于等于该时间
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'stockState.updateAt_lt'?: Date;
+  'stockState.updateAt_gte'?: Date;
 
   /**
    * 最新出入库时间大于该时间
@@ -131,6 +147,22 @@ export class ListDeviceQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   'stockState.updateAt_gt'?: Date;
+
+  /**
+   * 最新出入库时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'stockState.updateAt_lt'?: Date;
+
+  /**
+   * 最新出入库时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'stockState.updateAt_lte'?: Date;
 
   /**
    * 经销商ID

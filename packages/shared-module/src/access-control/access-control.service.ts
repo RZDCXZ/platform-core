@@ -19,7 +19,7 @@ export class AccessControlService {
    * @param filePath 文件路径
    * @returns map
    */
-  loadAccessRouteMap(filePath: string): Record<string, string> {
+  loadAccessRouteMap(filePath: string): Record<string, string> | null {
     if (!fs.existsSync(filePath)) {
       return null;
     }
@@ -36,7 +36,9 @@ export class AccessControlService {
 
   getAccessRouteObject(routeMap: Record<string, string>): AccessRouteObject[] {
     return Object.entries(routeMap).map(([key, value]) => {
-      const [method, path] = key.split(',').map((item) => item.trim());
+      const [method = '', path = ''] = key
+        .split(',')
+        .map((item) => item.trim());
       const roles = value;
       return { method, path, roles };
     });

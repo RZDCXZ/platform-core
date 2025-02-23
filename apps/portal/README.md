@@ -23,3 +23,19 @@ To learn more about NestJs, take a look at the following resources:
 - [Official Documentation](https://docs.nestjs.com) - A progressive Node.js framework for building efficient, reliable and scalable server-side applications.
 - [Official NestJS Courses](https://courses.nestjs.com) - Learn everything you need to master NestJS and tackle modern backend applications at any scale.
 - [GitHub Repo](https://github.com/nestjs/nest)
+
+
+## 生成 openapi.json
+
+```sh
+## 启动一下工程就会自动生成 openapi.json 文件
+NODE_ENV=development p start
+```
+
+或者
+
+```sh
+pnpm build --filter='@haivivi/auth'
+cd apps/auth
+node ./bin/generate-openapi.js
+```

@@ -18,7 +18,6 @@ const sortParams = getSortParams(ProductDoc);
 export class ListProductQuery extends IntersectionType(
   PickType(UpdateProductDto, [
     'name',
-    'sku',
     'spu',
     'code',
     'model',
@@ -32,6 +31,13 @@ export class ListProductQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId({ each: true })
   id?: string[];
+
+  /**
+   * 按 sku 筛选
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  sku?: string[];
 
   /**
    * 名称 模糊查询

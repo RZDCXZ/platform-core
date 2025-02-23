@@ -1,5 +1,6 @@
 import { DeviceLog } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import {
   IsEnum,
   IsJSON,
@@ -8,7 +9,6 @@ import {
   IsOptional,
 } from 'class-validator';
 
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
 export enum PalAppConversationSource {

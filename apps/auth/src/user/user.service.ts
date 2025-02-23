@@ -1,17 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { countTailZero, isNumber } from '@repo/ts-utils/helpers';
+import { getScope } from '@repo/ts-utils/helpers';
 import { isEmail } from 'class-validator';
 import Debug from 'debug';
 import { Model } from 'mongoose';
 
 import { isUserName } from 'src/common/validate';
 import { aesEncrypt } from 'src/lib/crypt';
-import { countTailZero, isNumber } from 'src/lib/lang/number';
-import { getScope } from 'src/lib/lang/string';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 
 import { CreateUserDto } from './dto/create-user.dto';
 import { ListUserQuery } from './dto/list-user.dto';
+import { RestrictUserRolesDto } from './dto/restrict-user-roles.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import {
   Identity,
@@ -230,5 +231,30 @@ export class UserService {
    */
   findByIdWithPassword(id: string): Promise<UserDocument> {
     return this.userModel.findById(id).select('+_password').exec();
+  }
+
+  async restrictRoles(
+    nsScope: string,
+    dto: RestrictUserRolesDto,
+  ): Promise<void> {
+    // 更新符合条件的文档，剔除不在 dto.roles 范围内的角色
+    await this.userModel.updateMany(
+      {
+        ns: { $regex: `^${nsScope}(?:\/.*)?$` },
+      },
+      [
+        {
+          $set: {
+            roles: {
+              $filter: {
+                input: '$roles', // 当前的角色列表
+                as: 'role',
+                cond: { $in: ['$$role', dto.roles] }, // 保留在 dto.roles 中的角色
+              },
+            },
+          },
+        },
+      ],
+    );
   }
 }

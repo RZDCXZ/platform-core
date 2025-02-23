@@ -34,6 +34,14 @@ export class ListResellerQuery extends IntersectionType(
   name_like?: string;
 
   /**
+   * 最近出库时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  lastOutboundAt_gte?: Date;
+
+  /**
    * 最近出库时间大于该时间
    */
   @IsOptional()
@@ -48,6 +56,14 @@ export class ListResellerQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   lastOutboundAt_lt?: Date;
+
+  /**
+   * 最近出库时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  lastOutboundAt_lte?: Date;
 
   /**
    * 排序参数

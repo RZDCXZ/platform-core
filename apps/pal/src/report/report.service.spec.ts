@@ -2,7 +2,7 @@ import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 

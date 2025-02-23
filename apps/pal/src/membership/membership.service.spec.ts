@@ -4,7 +4,7 @@ import { getQueueToken } from '@nestjs/bull';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
@@ -328,9 +328,13 @@ describe('MembershipService', () => {
       // should create on renew
       const membership = await membershipService.getByUId(uid);
       expect(membership).toBeDefined();
-      // expect(dayjs(membership.expireAt).startOf('days').diff(dayjs().startOf('days'), 'days')).toBe(
-      //   93
-      // );
+      // compare expiration timestamp
+      expect(
+        Math.round(
+          (membership.expiryUnixSec - new Date().getTime() / 1000) /
+            (24 * 60 * 60),
+        ),
+      ).toBe(93);
 
       // should update payment
       payment = await paymentService.get(payment.id);

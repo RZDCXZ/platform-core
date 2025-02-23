@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { startsWith } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
@@ -74,7 +74,7 @@ describe('Delete me (e2e)', () => {
     expect(userCleared.phone).toBeUndefined();
     expect(userCleared.dialingPrefix).toBeUndefined();
     expect(userCleared.roles.length).toBe(0);
-    expect(startsWith(userCleared.username, 'deleted_')).toBe(true);
+    expect(lodash.startsWith(userCleared.username, 'deleted_')).toBe(true);
     expect(userCleared.nickname).toBe('deleted_test@test.com');
 
     sessions = await sessionService.listByUser(user.id);

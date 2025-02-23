@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from '@nestjs/common';
+import { lodash } from '@repo/ts-utils/lodash';
 import { NextFunction, Request, Response } from 'express';
-import { set } from 'lodash';
 
 import { errCodes } from '../common/err-code';
 
@@ -19,7 +19,7 @@ export class LoadNamespaceMiddleware implements NestMiddleware {
     if (namespaceId) {
       try {
         namespace = await this.namespaceService.get(namespaceId);
-        set(req, 'state.namespace', namespace);
+        lodash.set(req, 'state.namespace', namespace);
       } catch (error) {
         // 处理查询用户失败的情况
         console.error('Error loading namespace:', error);
@@ -27,7 +27,7 @@ export class LoadNamespaceMiddleware implements NestMiddleware {
     } else if (namespaceIdOrNs) {
       try {
         namespace = await this.namespaceService.get(namespaceIdOrNs);
-        set(req, 'state.namespace', namespace);
+        lodash.set(req, 'state.namespace', namespace);
       } catch (error) {
         // 处理查询用户失败的情况
         console.error('Error loading namespace:', error);

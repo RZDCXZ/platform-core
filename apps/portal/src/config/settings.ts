@@ -32,13 +32,16 @@ export const settings = env({
     bu: 'bubblepal',
   },
   auth: {
-    endpoint: 'https://api.v15.uat.haivivi.com',
+    endpoint: 'https://api.v16.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.v15.uat.haivivi.com',
+    endpoint: 'https://api.v16.uat.haivivi.com',
+  },
+  pms: {
+    endpoint: 'https://api.v16.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.v15.uat.haivivi.com',
+    endpoint: 'https://api.v16.uat.haivivi.com',
     project: {
       key: 'bubblepal',
     },
@@ -55,4 +58,6 @@ export const settings = env({
   json: {
     limit: '200kb',
   },
+  roles:
+    'biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,hvv.mp:biz:user,hvv.pwc:admin,hvv.pwc:editor,hvv.pwc:viewer,hvv.pm:admin,hvv.pm:editor,hvv.pm:viewer,hvv.pp:admin,hvv.pp:editor,hvv.pp:viewer',
 });

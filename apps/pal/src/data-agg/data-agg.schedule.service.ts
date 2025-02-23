@@ -2,9 +2,9 @@ import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
 import { InjectQueue } from '@nestjs/bull';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import dayjs from '@repo/ts-utils/dayjs';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Queue } from 'bull';
-import dayjs from 'dayjs';
-import { groupBy } from 'lodash';
 import { Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -237,7 +237,7 @@ export class DataAggScheduleService {
         series: SerialNumber.decodeSn(item.sn).model,
       };
     });
-    const groupedGears = groupBy(
+    const groupedGears = lodash.groupBy(
       gears,
       (item) => `${item.userScope}_${item.series}`,
     );

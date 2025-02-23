@@ -723,6 +723,10 @@ export type DeviceSeries = {
     updateBy?: string;
 };
 
+export type DeviceSeriesCountResult = {
+    count: number;
+};
+
 export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED';
 
 export type DeviceStockStatus = 'STOCK_OUT' | 'IN_STOCK';
@@ -1393,6 +1397,10 @@ export type Product = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type ProductCountResult = {
+    count: number;
 };
 
 export type ProductDetail = {
@@ -2365,13 +2373,42 @@ export type ListDeviceSeriesData = {
         /**
          * 系列模型编号
          */
-        seriesNo?: number;
+        seriesNo?: Array<(number)>;
     };
 };
 
 export type ListDeviceSeriesResponse = (Array<DeviceSeries>);
 
 export type ListDeviceSeriesError = unknown;
+
+export type CountDeviceSeriesData = {
+    query?: {
+        /**
+         * 商业单位（business unit）
+         */
+        bu?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 系列模型名称
+         */
+        seriesName?: string;
+        /**
+         * 系列模型名称 模糊查询
+         */
+        seriesName_like?: string;
+        /**
+         * 系列模型编号
+         */
+        seriesNo?: Array<(number)>;
+    };
+};
+
+export type CountDeviceSeriesResponse = (DeviceSeriesCountResult);
+
+export type CountDeviceSeriesError = unknown;
 
 export type GetDeviceSeriesData = {
     path: {
@@ -2583,9 +2620,17 @@ export type ListDevicesData = {
          */
         activateAt_gt?: Date;
         /**
+         * 激活时间大于等于该时间
+         */
+        activateAt_gte?: Date;
+        /**
          * 激活时间小于该时间
          */
         activateAt_lt?: Date;
+        /**
+         * 激活时间小于等于该时间
+         */
+        activateAt_lte?: Date;
         /**
          * 激活城市
          */
@@ -2654,9 +2699,17 @@ export type ListDevicesData = {
          */
         'stockState.updateAt_gt'?: Date;
         /**
+         * 最新出入库时间大于等于该时间
+         */
+        'stockState.updateAt_gte'?: Date;
+        /**
          * 最新出入库时间小于该时间
          */
         'stockState.updateAt_lt'?: Date;
+        /**
+         * 最新出入库时间小于等于该时间
+         */
+        'stockState.updateAt_lte'?: Date;
         /**
          * 用户 id
          */
@@ -2739,9 +2792,17 @@ export type AggregateDevicesData = {
          */
         activateAt_gt?: Date;
         /**
+         * 激活时间大于等于该时间
+         */
+        activateAt_gte?: Date;
+        /**
          * 激活时间小于该时间
          */
         activateAt_lt?: Date;
+        /**
+         * 激活时间小于等于该时间
+         */
+        activateAt_lte?: Date;
         /**
          * 激活城市
          */
@@ -2810,9 +2871,17 @@ export type AggregateDevicesData = {
          */
         'stockState.updateAt_gt'?: Date;
         /**
+         * 最新出入库时间大于等于该时间
+         */
+        'stockState.updateAt_gte'?: Date;
+        /**
          * 最新出入库时间小于该时间
          */
         'stockState.updateAt_lt'?: Date;
+        /**
+         * 最新出入库时间小于等于该时间
+         */
+        'stockState.updateAt_lte'?: Date;
         /**
          * 用户 id
          */
@@ -2949,17 +3018,33 @@ export type ListStockTxnData = {
          */
         completeAt_gt?: Date;
         /**
+         * 完成时间大于等于该时间
+         */
+        completeAt_gte?: Date;
+        /**
          * 完成时间小于该时间
          */
         completeAt_lt?: Date;
+        /**
+         * 完成时间小于等于该时间
+         */
+        completeAt_lte?: Date;
         /**
          * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 创建时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * ID精确查询
          */
@@ -3032,9 +3117,17 @@ export type ListResellerData = {
          */
         lastOutboundAt_gt?: Date;
         /**
+         * 最近出库时间大于等于该时间
+         */
+        lastOutboundAt_gte?: Date;
+        /**
          * 最近出库时间小于该时间
          */
         lastOutboundAt_lt?: Date;
+        /**
+         * 最近出库时间小于等于该时间
+         */
+        lastOutboundAt_lte?: Date;
         /**
          * 名称
          */
@@ -3320,9 +3413,9 @@ export type ListProductsData = {
          */
         name_like?: string;
         /**
-         * SKU
+         * 按 sku 筛选
          */
-        sku?: string;
+        sku?: Array<(string)>;
         /**
          * SPU
          */
@@ -3333,6 +3426,47 @@ export type ListProductsData = {
 export type ListProductsResponse = (Array<Product>);
 
 export type ListProductsError = unknown;
+
+export type CountProductData = {
+    query?: {
+        /**
+         * 条形编码
+         */
+        barcode?: string;
+        /**
+         * 物料号
+         */
+        code?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 型号
+         */
+        model?: string;
+        /**
+         * 商品名
+         */
+        name?: string;
+        /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
+         * 按 sku 筛选
+         */
+        sku?: Array<(string)>;
+        /**
+         * SPU
+         */
+        spu?: string;
+    };
+};
+
+export type CountProductResponse = (ProductCountResult);
+
+export type CountProductError = unknown;
 
 export type GetProductData = {
     path: {
@@ -3621,7 +3755,9 @@ export type ListStockHourlySnapshotData = {
          */
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'cutoffTime' | '-cutoffTime';
+        cutoffTime_gt?: string;
         cutoffTime_gte?: string;
+        cutoffTime_lt?: string;
         cutoffTime_lte?: string;
     };
 };
@@ -3774,9 +3910,17 @@ export type ListLeadsData = {
          */
         createAt_gt?: Date;
         /**
+         * 订阅时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 订阅时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 订阅时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * 邮箱
          */
@@ -3850,9 +3994,17 @@ export type ListMarkdownContentsData = {
          */
         createAt_gt?: Date;
         /**
+         * 订阅时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
          * 订阅时间小于该时间
          */
         createAt_lt?: Date;
+        /**
+         * 订阅时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * 按id筛选
          */

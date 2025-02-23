@@ -180,13 +180,9 @@ export type CreateSessionDto = {
 
 export type CreateUserDto = {
     /**
-     * 密码
+     * 所属命名空间
      */
-    password?: string;
-    /**
-     * 手机号
-     */
-    phone?: string;
+    ns: string;
     /**
      * 头像
      */
@@ -220,9 +216,13 @@ export type CreateUserDto = {
      */
     nickname?: string;
     /**
-     * 所属命名空间
+     * 密码
      */
-    ns: string;
+    password?: string;
+    /**
+     * 手机号
+     */
+    phone?: string;
     /**
      * 注册 IP
      */
@@ -401,14 +401,11 @@ export type LogoutSessionDto = {
 };
 
 export type MyInfo = {
+    scope: string;
     /**
-     * 密码
+     * 所属命名空间
      */
-    password?: string;
-    /**
-     * 手机号
-     */
-    phone?: string;
+    ns: string;
     /**
      * 头像
      */
@@ -442,13 +439,13 @@ export type MyInfo = {
      */
     nickname?: string;
     /**
-     * 所属命名空间
+     * 密码
      */
-    ns: string;
+    password?: string;
     /**
-     * 加密后的手机号,不对外暴露
+     * 手机号
      */
-    phoneEncrypted?: string;
+    phone?: string;
     /**
      * 注册 IP
      */
@@ -469,11 +466,14 @@ export type MyInfo = {
      * 用户名
      */
     username?: string;
-    scope: string;
     /**
      * 区号
      */
     dialingPrefix?: string;
+    /**
+     * 加密后的手机号,不对外暴露
+     */
+    phoneEncrypted?: string;
     identity?: Identity;
     /**
      * Entity id
@@ -574,6 +574,10 @@ export type Namespace = {
     updateBy?: string;
 };
 
+export type NamespaceCountResult = {
+    count: number;
+};
+
 export type OnlyToken = {
     /**
      * token
@@ -635,9 +639,17 @@ export type RegisterUserByUsernameDto = {
 
 export type ResetMyPasswordDto = {
     /**
+     * 邮箱
+     */
+    email?: string;
+    /**
      * 手机号
      */
     phone?: string;
+    /**
+     * 区号
+     */
+    dialingPrefix?: string;
     /**
      * scope
      */
@@ -650,14 +662,10 @@ export type ResetMyPasswordDto = {
      * 新密码
      */
     newPassword: string;
-    /**
-     * 邮箱
-     */
-    email?: string;
-    /**
-     * 区号
-     */
-    dialingPrefix?: string;
+};
+
+export type RestrictNamespaceRolesDto = {
+    roles: Array<(string)>;
 };
 
 export type RestrictTokenDto = {
@@ -940,9 +948,9 @@ export type UpdateMyInfoDto = {
      */
     avatar?: string;
     /**
-     * 注册地区，存地区编号
+     * 简介
      */
-    registerRegion?: string;
+    intro?: string;
     /**
      * 使用语言
      */
@@ -952,13 +960,13 @@ export type UpdateMyInfoDto = {
      */
     nickname?: string;
     /**
+     * 注册地区，存地区编号
+     */
+    registerRegion?: string;
+    /**
      * 用户名
      */
     username?: string;
-    /**
-     * 简介
-     */
-    intro?: string;
 };
 
 export type UpdateMyPasswordDto = {
@@ -1056,13 +1064,9 @@ export type UpdateSessionDto = {
 
 export type UpdateUserDto = {
     /**
-     * 密码
+     * 所属命名空间
      */
-    password?: string;
-    /**
-     * 手机号
-     */
-    phone?: string;
+    ns?: string;
     /**
      * 头像
      */
@@ -1096,9 +1100,13 @@ export type UpdateUserDto = {
      */
     nickname?: string;
     /**
-     * 所属命名空间
+     * 密码
      */
-    ns?: string;
+    password?: string;
+    /**
+     * 手机号
+     */
+    phone?: string;
     /**
      * 注册 IP
      */
@@ -1126,14 +1134,11 @@ export type UpdateUserDto = {
 };
 
 export type User = {
+    scope: string;
     /**
-     * 密码
+     * 所属命名空间
      */
-    password?: string;
-    /**
-     * 手机号
-     */
-    phone?: string;
+    ns: string;
     /**
      * 头像
      */
@@ -1167,13 +1172,13 @@ export type User = {
      */
     nickname?: string;
     /**
-     * 所属命名空间
+     * 密码
      */
-    ns: string;
+    password?: string;
     /**
-     * 加密后的手机号,不对外暴露
+     * 手机号
      */
-    phoneEncrypted?: string;
+    phone?: string;
     /**
      * 注册 IP
      */
@@ -1194,11 +1199,14 @@ export type User = {
      * 用户名
      */
     username?: string;
-    scope: string;
     /**
      * 区号
      */
     dialingPrefix?: string;
+    /**
+     * 加密后的手机号,不对外暴露
+     */
+    phoneEncrypted?: string;
     identity?: Identity;
     /**
      * Entity id
@@ -1370,6 +1378,10 @@ export type ListNamespacesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * ns 单个或者批量查询
+         */
+        key?: Array<(string)>;
+        /**
          * 标签
          */
         labels?: Array<(string)>;
@@ -1391,6 +1403,35 @@ export type ListNamespacesData = {
 export type ListNamespacesResponse = (Array<Namespace>);
 
 export type ListNamespacesError = unknown;
+
+export type CountNamespacesData = {
+    query?: {
+        /**
+         * ns 单个或者批量查询
+         */
+        key?: Array<(string)>;
+        /**
+         * 标签
+         */
+        labels?: Array<(string)>;
+        /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
+         * parent
+         */
+        parent?: Array<(string)>;
+        /**
+         * parent scope
+         */
+        parent_scope?: Array<(string)>;
+    };
+};
+
+export type CountNamespacesResponse = (NamespaceCountResult);
+
+export type CountNamespacesError = unknown;
 
 export type GetNamespaceData = {
     path: {
@@ -1441,6 +1482,10 @@ export type ListScopesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * ns 单个或者批量查询
+         */
+        key?: Array<(string)>;
+        /**
          * 标签
          */
         labels?: Array<(string)>;
@@ -1458,6 +1503,17 @@ export type ListScopesData = {
 export type ListScopesResponse = (Array<Namespace>);
 
 export type ListScopesError = unknown;
+
+export type RestrictNsUserRolesData = {
+    body: RestrictNamespaceRolesDto;
+    path: {
+        namespaceId: string;
+    };
+};
+
+export type RestrictNsUserRolesResponse = (void);
+
+export type RestrictNsUserRolesError = unknown;
 
 export type CreateCaptchaBySmsData = {
     body: CreateCaptchaBySmsDto;

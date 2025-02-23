@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { connect, Connection, Model } from 'mongoose';
@@ -290,6 +291,51 @@ describe('UserService', () => {
       const encryptedPhone = (await service.get(user.id)).phoneEncrypted;
       const decryptedPhone = aesDecrypt(encryptedPhone);
       expect(decryptedPhone).toBe(phone);
+    });
+  });
+
+  describe('restrictRoles', () => {
+    it('should restrict roles', async () => {
+      const user1 = await service.create({
+        ...mockUser,
+        phone: faker.phone.number(),
+        email: faker.internet.email(),
+        username: 'user1',
+        ns: 'haivivi/a',
+        roles: ['r1', 'r3'],
+      });
+      const user2 = await service.create({
+        ...mockUser,
+        phone: faker.phone.number(),
+        email: faker.internet.email(),
+        username: 'user2',
+        ns: 'haivivi/a/b',
+        roles: ['r1', 'r3', 'r4'],
+      });
+      const user3 = await service.create({
+        ...mockUser,
+        phone: faker.phone.number(),
+        email: faker.internet.email(),
+        username: 'user3',
+        ns: 'haivivi/a/c',
+        roles: ['r1', 'r2'],
+      });
+      const user4 = await service.create({
+        ...mockUser,
+        phone: faker.phone.number(),
+        email: faker.internet.email(),
+        username: 'user4',
+        ns: 'haivivi/a/c/d',
+        roles: ['r2', 'r4'],
+      });
+      await service.restrictRoles('haivivi', {
+        roles: ['r1', 'r4', 'r5'],
+      });
+      console.log((await service.get(user1.id)).roles);
+      expect((await service.get(user1.id)).roles).toEqual(['r1']);
+      expect((await service.get(user2.id)).roles).toEqual(['r1', 'r4']);
+      expect((await service.get(user3.id)).roles).toEqual(['r1']);
+      expect((await service.get(user4.id)).roles).toEqual(['r4']);
     });
   });
 });

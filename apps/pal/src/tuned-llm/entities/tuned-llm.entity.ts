@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { IsString } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 import { Document } from 'mongoose';
 
 import { helper } from 'src/lib/mongoose-helper';
@@ -23,6 +23,14 @@ export class TunedLLMDoc {
   @IsString()
   @Prop()
   name: string;
+
+  /**
+   * 预训练模型唯一 key
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop({ unique: true })
+  key: string;
 
   /**
    * 大模型

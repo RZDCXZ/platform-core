@@ -1,6 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { range } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -167,16 +167,14 @@ describe('MaterialService', () => {
 
   describe('generateCode', () => {
     it('should generate a code', async () => {
-      await Promise.all(
-        range(30).map(async () =>
-          materialService.generateCode({
-            type: MaterialType.AA,
-            texture: MaterialTexture.AAA,
-            color: MaterialColor.A,
-            week: 1,
-          }),
-        ),
-      );
+      for (let i = 0; i < 30; i++) {
+        await materialService.generateCode({
+          type: MaterialType.AA,
+          texture: MaterialTexture.AAA,
+          color: MaterialColor.A,
+          week: 1,
+        });
+      }
       const code1 = await materialService.generateCode({
         type: MaterialType.AA,
         texture: MaterialTexture.AAA,
@@ -198,7 +196,7 @@ describe('MaterialService', () => {
 
     it('should throw exception while over weekly limit', async () => {
       await Promise.all(
-        range(999).map(async () =>
+        lodash.range(999).map(async () =>
           materialService.generateCode({
             type: MaterialType.AA,
             texture: MaterialTexture.AAA,

@@ -49,12 +49,28 @@ export class ListPublishMessageQuery extends IntersectionType(
   type?: MessageType;
 
   /**
+   * 创建时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_gte?: Date;
+
+  /**
    * 创建时间大于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   createAt_gt?: Date;
+
+  /**
+   * 创建时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_lt?: Date;
 
   /**
    * 创建时间小于等于

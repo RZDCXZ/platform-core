@@ -1,15 +1,16 @@
 {
-  "hash": "bbe618cdd923ef6fc8adedf5307fd6680ee7150a6026d44c081679108529c0b1",
+  "hash": "3792676ef4111bb4dfef9e82744f1984d99428b587b8c486962e68ee50bf4783",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
       "get": {
         "operationId": "hello",
         "summary": "Retrieve a hello message for health check.",
+        "description": "health check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Returns a simple health check result with a greeting message.",
+            "description": "Returns a health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {
@@ -24,42 +25,445 @@
         ]
       }
     },
-    "/portal/v1/links": {
-      "post": {
-        "operationId": "LinksController_create",
+    "/portal/v1/portal-settings/base-info": {
+      "get": {
+        "operationId": "getPortalBaseinfo",
+        "summary": "",
+        "description": "get portal base info",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The portal base info.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalBaseInfo"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "upsertPortalBaseinfo",
+        "summary": "",
+        "description": "Upsert portal base info",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateLinkDto"
+                "$ref": "#/components/schemas/UpsertPortalBaseInfoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The portal base info upserted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalBaseInfo"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/portal-settings/menu": {
+      "get": {
+        "operationId": "getPortalMenu",
+        "summary": "",
+        "description": "get portal menu",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The portal menu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalMenu"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "upsertPortalMenu",
+        "summary": "",
+        "description": "Upsert menu",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertPortalMenuDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The portal menu upserted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalMenu"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/portal-settings/ad": {
+      "get": {
+        "operationId": "getPortalAd",
+        "summary": "",
+        "description": "get portal ad",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The portal ad.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalAd"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "upsertPortalAd",
+        "summary": "",
+        "description": "Upsert ad",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertPortalAdDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The portal ad upserted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalAd"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/portal-settings/app-list": {
+      "get": {
+        "operationId": "getPortalAppList",
+        "summary": "",
+        "description": "get portal app list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The portal app list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalAppList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "upsertPortalAppList",
+        "summary": "",
+        "description": "Upsert  app list",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertPortalAppListDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The portal app list upserted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalAppList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "portal-settings"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/partners": {
+      "post": {
+        "operationId": "createPartner",
+        "summary": "",
+        "description": "Create partner",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePartnerDto"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "The partner has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Partner"
+                }
+              }
+            }
           }
-        }
+        },
+        "tags": [
+          "partner"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
       },
       "get": {
-        "operationId": "LinksController_findAll",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/portal/v1/links/{id}": {
-      "get": {
-        "operationId": "LinksController_findOne",
+        "operationId": "listPartner",
+        "summary": "",
+        "description": "List partners",
         "parameters": [
           {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "全名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fullName_like",
+            "required": false,
+            "in": "query",
+            "description": "描述 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contactName",
+            "required": false,
+            "in": "query",
+            "description": "企业联系人/姓名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fullName",
+            "required": false,
+            "in": "query",
+            "description": "企业全称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "loginEmailDomain",
+            "required": false,
+            "in": "query",
+            "description": "login email domain",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "loginNsKey",
+            "required": false,
+            "in": "query",
+            "description": "login ns key",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of partner.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Partner"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "partner"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/partners/{searchCriteria}": {
+      "get": {
+        "operationId": "getPartner",
+        "summary": "",
+        "description": "Find partner by id",
+        "parameters": [
+          {
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -69,15 +473,34 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "The partner with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Partner"
+                }
+              }
+            }
           }
-        }
-      },
+        },
+        "tags": [
+          "partner"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/partners/{partnerId}": {
       "patch": {
-        "operationId": "LinksController_update",
+        "operationId": "updatePartner",
+        "summary": "",
+        "description": "Update partner",
         "parameters": [
           {
-            "name": "id",
+            "name": "partnerId",
             "required": true,
             "in": "path",
             "schema": {
@@ -90,22 +513,39 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateLinkDto"
+                "$ref": "#/components/schemas/UpdatePartnerDto"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "The partner updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Partner"
+                }
+              }
+            }
           }
-        }
+        },
+        "tags": [
+          "partner"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
       },
       "delete": {
-        "operationId": "LinksController_remove",
+        "operationId": "deletePartner",
+        "summary": "",
+        "description": "Delete partner",
         "parameters": [
           {
-            "name": "id",
+            "name": "partnerId",
             "required": true,
             "in": "path",
             "schema": {
@@ -114,10 +554,18 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": ""
+          "204": {
+            "description": "No content."
           }
-        }
+        },
+        "tags": [
+          "partner"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
       }
     }
   },
@@ -149,13 +597,480 @@
           "message"
         ]
       },
-      "CreateLinkDto": {
+      "PortalBaseInfo": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "logo": {
+            "type": "string",
+            "description": "Logo"
+          },
+          "contactNum": {
+            "type": "string",
+            "description": "联系电话"
+          },
+          "welcomeMessage": {
+            "type": "string",
+            "description": "欢迎语"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "contactNum",
+          "welcomeMessage",
+          "id"
+        ]
       },
-      "UpdateLinkDto": {
+      "UpsertPortalBaseInfoDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "logo": {
+            "type": "string",
+            "description": "Logo"
+          },
+          "contactNum": {
+            "type": "string",
+            "description": "联系电话"
+          },
+          "welcomeMessage": {
+            "type": "string",
+            "description": "欢迎语"
+          }
+        },
+        "required": [
+          "contactNum",
+          "welcomeMessage"
+        ]
+      },
+      "PortalMenuItem": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalMenuItem"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "url"
+        ]
+      },
+      "PortalMenu": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalMenuItem"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "items",
+          "id"
+        ]
+      },
+      "UpsertPortalMenuDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalMenuItem"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "PortalAd": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "images",
+          "id"
+        ]
+      },
+      "UpsertPortalAdDto": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "images"
+        ]
+      },
+      "PortalApp": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "appId": {
+            "type": "string"
+          },
+          "appPermId": {
+            "type": "string"
+          },
+          "runParams": {
+            "type": "string"
+          },
+          "showInList": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "icon",
+          "name",
+          "notes",
+          "appId",
+          "appPermId",
+          "runParams",
+          "showInList"
+        ]
+      },
+      "PortalAppList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalApp"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "items",
+          "id"
+        ]
+      },
+      "UpsertPortalAppListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalApp"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "Acl": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "description": "角色范围",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceSeries": {
+            "description": "设备系列",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "namespaces": {
+            "description": "报告的用户范围",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "products": {
+            "description": "产品数据范围",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CreatePartnerDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "loginNsKey": {
+            "type": "string",
+            "description": "login ns key"
+          },
+          "loginEmailDomain": {
+            "type": "string",
+            "description": "login email domain"
+          },
+          "acl": {
+            "description": "ACL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Acl"
+              }
+            ]
+          },
+          "fullName": {
+            "type": "string",
+            "description": "企业全称"
+          },
+          "usciCode": {
+            "type": "string",
+            "description": "统一社会信用代码"
+          },
+          "contactName": {
+            "type": "string",
+            "description": "企业联系人/姓名"
+          },
+          "contactNum": {
+            "type": "string",
+            "description": "企业联系人/联系方式"
+          },
+          "licensePic": {
+            "type": "string",
+            "description": "营业执照"
+          }
+        },
+        "required": [
+          "name",
+          "loginNsKey",
+          "loginEmailDomain"
+        ]
+      },
+      "Partner": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "loginNsKey": {
+            "type": "string",
+            "description": "login ns key"
+          },
+          "loginEmailDomain": {
+            "type": "string",
+            "description": "login email domain"
+          },
+          "acl": {
+            "description": "ACL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Acl"
+              }
+            ]
+          },
+          "fullName": {
+            "type": "string",
+            "description": "企业全称"
+          },
+          "usciCode": {
+            "type": "string",
+            "description": "统一社会信用代码"
+          },
+          "contactName": {
+            "type": "string",
+            "description": "企业联系人/姓名"
+          },
+          "contactNum": {
+            "type": "string",
+            "description": "企业联系人/联系方式"
+          },
+          "licensePic": {
+            "type": "string",
+            "description": "营业执照"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "loginNsKey",
+          "loginEmailDomain",
+          "id"
+        ]
+      },
+      "UpdatePartnerDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "loginNsKey": {
+            "type": "string",
+            "description": "login ns key"
+          },
+          "loginEmailDomain": {
+            "type": "string",
+            "description": "login email domain"
+          },
+          "acl": {
+            "description": "ACL",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Acl"
+              }
+            ]
+          },
+          "fullName": {
+            "type": "string",
+            "description": "企业全称"
+          },
+          "usciCode": {
+            "type": "string",
+            "description": "统一社会信用代码"
+          },
+          "contactName": {
+            "type": "string",
+            "description": "企业联系人/姓名"
+          },
+          "contactNum": {
+            "type": "string",
+            "description": "企业联系人/联系方式"
+          },
+          "licensePic": {
+            "type": "string",
+            "description": "营业执照"
+          }
+        }
       }
     }
   }

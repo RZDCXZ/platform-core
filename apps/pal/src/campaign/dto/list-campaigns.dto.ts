@@ -21,7 +21,15 @@ export class ListCampaignQuery extends IntersectionType(
   OmitType(QueryDto, ['_sort']),
 ) {
   /**
-   * 创建时间大于该时间
+   * 创建时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_gte'?: Date;
+
+  /**
+   * 创建时间大于
    */
   @IsOptional()
   @IsDate()
@@ -29,12 +37,20 @@ export class ListCampaignQuery extends IntersectionType(
   'createAt_gt'?: Date;
 
   /**
-   * 创建时间小于该时间
+   * 创建时间小于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   'createAt_lt'?: Date;
+
+  /**
+   * 创建时间小于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_lte'?: Date;
 
   /**
    * 按id筛选

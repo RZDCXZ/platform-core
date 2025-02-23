@@ -5,14 +5,13 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
+import { AppModule } from 'src/app.module';
 import { CaptchaPurpose, CaptchaService } from 'src/captcha';
 import { settings } from 'src/config';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { NamespaceService } from 'src/namespace';
 import { SessionWithToken } from 'src/session';
 import { UserService } from 'src/user';
-
-import { AppModule } from '../src/app.module';
 
 const scope = 'test';
 const phone = '12345678910';

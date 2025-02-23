@@ -1,8 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
+import dayjs from '@repo/ts-utils/dayjs';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
@@ -15,9 +13,6 @@ import {
   HourlyAggregationSchema,
   HourlyAggregationType,
 } from './entities/hourly-aggregation.entity';
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
 
 const mockHourlyAggregation = (): CreateHourlyAggregationDto => ({
   startTime: dayjs().subtract(1, 'hour').toDate(),

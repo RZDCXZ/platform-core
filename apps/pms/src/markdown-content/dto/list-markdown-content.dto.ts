@@ -33,6 +33,14 @@ export class ListMarkdownContentQuery extends IntersectionType(
   name_like?: string;
 
   /**
+   * 订阅时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_gte?: Date;
+
+  /**
    * 订阅时间大于该时间
    */
   @IsOptional()
@@ -47,6 +55,14 @@ export class ListMarkdownContentQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   createAt_lt?: Date;
+
+  /**
+   * 订阅时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_lte?: Date;
 
   /**
    * 排序参数

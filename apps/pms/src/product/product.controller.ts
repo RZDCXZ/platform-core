@@ -24,9 +24,11 @@ import { Response } from 'express';
 
 import { errCodes } from 'src/common';
 
+import { CountProductDto } from './dto/count-product.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { ListProductQuery } from './dto/list-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { ProductCountResult } from './entities/product-count.result.entity';
 import { Product } from './entities/product.entity';
 import { ProductService } from './product.service';
 
@@ -63,6 +65,20 @@ export class ProductController {
     const data = await this.productService.list(query);
     res.set({ 'X-Total-Count': count.toString() }).json(data);
     return data;
+  }
+
+  /**
+   * count product
+   */
+  @ApiOperation({ operationId: 'countProduct' })
+  @ApiOkResponse({
+    description: 'The total number of product',
+    type: ProductCountResult,
+  })
+  @Get('@count')
+  async countProduct(@Query() query: CountProductDto) {
+    const count = await this.productService.count(query);
+    return { count };
   }
 
   /**

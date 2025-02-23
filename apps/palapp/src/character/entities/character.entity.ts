@@ -1,5 +1,6 @@
 import { Character, CharacterType, Gender } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
   IsEnum,
@@ -13,7 +14,6 @@ import {
 } from 'class-validator';
 
 import { Person } from 'src/common/person';
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
 import { PalAppVoice } from 'src/voice';

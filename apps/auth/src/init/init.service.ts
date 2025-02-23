@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 
 import { settings } from 'src/config';
 import { NamespaceDocument, NamespaceService } from 'src/namespace';

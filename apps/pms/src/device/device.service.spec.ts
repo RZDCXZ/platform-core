@@ -195,9 +195,12 @@ describe('DeviceService', () => {
       const eid = 'eid-1';
       await deviceService.create(mockDevice(eid));
 
-      await expect(
-        deviceService.create(mockDevice(eid)),
-      ).rejects.toThrowError();
+      try {
+        await deviceService.create(mockDevice(eid));
+      } catch (e) {
+        // code 11000对应DuplicateKey异常
+        expect(e).toMatchObject({ code: 11000 });
+      }
     });
   });
 

@@ -37,12 +37,28 @@ export class ListPaymentQuery extends IntersectionType(
   _sort?: (typeof sortParams)[number];
 
   /**
+   * 订单时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  orderCreateAt_gte?: Date;
+
+  /**
    * 订单时间大于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   orderCreateAt_gt?: Date;
+
+  /**
+   * 订单时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  orderCreateAt_lt?: Date;
 
   /**
    * 订单时间小于等于
@@ -53,12 +69,28 @@ export class ListPaymentQuery extends IntersectionType(
   orderCreateAt_lte?: Date;
 
   /**
+   * 订阅时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  subscriptionCreateAt_gte?: Date;
+
+  /**
    * 订阅时间大于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   subscriptionCreateAt_gt?: Date;
+
+  /**
+   * 订阅时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  subscriptionCreateAt_lt?: Date;
 
   /**
    * 订阅时间小于等于
@@ -69,12 +101,28 @@ export class ListPaymentQuery extends IntersectionType(
   subscriptionCreateAt_lte?: Date;
 
   /**
+   * 支付时间大于等于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  purchaseAt_gte?: Date;
+
+  /**
    * 支付时间大于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   purchaseAt_gt?: Date;
+
+  /**
+   * 支付时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  purchaseAt_lt?: Date;
 
   /**
    * 支付时间小于等于

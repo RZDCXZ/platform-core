@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Model } from 'mongoose';
 import { nanoid } from 'nanoid';
 

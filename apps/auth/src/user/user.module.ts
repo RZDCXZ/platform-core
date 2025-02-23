@@ -1,4 +1,5 @@
 import {
+  forwardRef,
   MiddlewareConsumer,
   Module,
   NestModule,
@@ -17,7 +18,7 @@ import { VerifyIdentityService } from './verify-identity.service';
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
-    NamespaceModule,
+    forwardRef(() => NamespaceModule),
   ],
   controllers: [UserController],
   providers: [UserService, VerifyIdentityService],

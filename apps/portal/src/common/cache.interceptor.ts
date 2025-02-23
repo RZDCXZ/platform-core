@@ -9,13 +9,13 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { isArray } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Observable, tap } from 'rxjs';
 
 function compileKey(keyStr: string, data: any) {
   if (!keyStr) return keyStr;
   if (!data) return keyStr;
-  if (isArray(data)) return keyStr;
+  if (lodash.isArray(data)) return keyStr;
   const keys = Object.keys(data);
   let result = keyStr;
 
@@ -69,6 +69,7 @@ export class UnsetCacheInterceptor implements NestInterceptor {
         cacheKey = compileKey(cacheKey, data?.toJSON ? data.toJSON() : data);
         // 清除缓存
         typeof cacheKey === 'string' && // cacheKey 可能用逗号分隔 多个 key
+          // @ts-expect-error -- 历史遗留问题，暂时忽略
           cacheKey.split(',').forEach((key) => this.cacheService.del(key));
       }),
     );

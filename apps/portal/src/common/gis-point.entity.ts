@@ -6,11 +6,11 @@ export class GisPoint {
    * Latitude 纬度
    */
   @Prop()
-  lat: number;
+  lat: number = 0;
 
   /**
    * Longitude 经度
    */
   @Prop()
-  lng: number;
+  lng: number = 0;
 }

@@ -28,8 +28,7 @@ export class HelloController {
     summary: 'Retrieve a message for health check.',
   })
   @ApiOkResponse({
-    description:
-      'Returns a simple health check result with a greeting message.',
+    description: 'Returns a health check result with a greeting message.',
     type: HealthCheckResult,
   })
   @Get()

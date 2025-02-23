@@ -1,6 +1,5 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import { range } from 'lodash';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -80,11 +79,9 @@ describe('DeviceMfrService', () => {
     });
 
     it('should create a device manufacture with increment mfrNo', async () => {
-      await Promise.all(
-        range(30).map(async () =>
-          deviceMfrService.create(mockDeviceMfr('manufacture-no')),
-        ),
-      );
+      for (let i = 1; i <= 30; i++) {
+        await deviceMfrService.create(mockDeviceMfr('manufacture-no'));
+      }
       const deviceMfr = await deviceMfrService.create(
         mockDeviceMfr('manufacture-no'),
       );

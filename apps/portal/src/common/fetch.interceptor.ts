@@ -25,6 +25,7 @@ export const fetchErrorHanding = (
 
   let throwErr = error;
   if (response) {
+    // @ts-expect-error -- 历史遗留问题，暂时忽略
     throwErr = new HttpException(error, response.status);
   }
   return Promise.reject(throwErr);

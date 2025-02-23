@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { isObjectIdOrHexString, Model } from 'mongoose';
 
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 
@@ -38,6 +38,13 @@ export class TunedLLMService {
 
   get(id: string): Promise<TunedLLMDocument> {
     return this.tunedLLMModel.findById(id).exec();
+  }
+
+  getByKeyOrId(keyOrId: string): Promise<TunedLLMDocument> {
+    if (isObjectIdOrHexString(keyOrId)) {
+      return this.tunedLLMModel.findById(keyOrId).exec();
+    }
+    return this.tunedLLMModel.findOne({ key: keyOrId }).exec();
   }
 
   getWithSecrets(id: string): Promise<TunedLLMDocument> {

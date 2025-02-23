@@ -13,6 +13,14 @@ export class ListCustomerComplaintDeviceLog extends PickType(DeviceLog, [
 
 export class ListCustomerComplaintDeviceLogQuery extends QueryDto {
   /**
+   * 发生时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_gte?: Date;
+
+  /**
    * 发生时间大于该时间
    */
   @IsOptional()
@@ -27,4 +35,12 @@ export class ListCustomerComplaintDeviceLogQuery extends QueryDto {
   @IsDate()
   @Type(() => Date)
   createAt_lt?: Date;
+
+  /**
+   * 发生时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_lte?: Date;
 }

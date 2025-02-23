@@ -11,14 +11,13 @@ import { Connection } from 'mongoose';
 import { Model, Types } from 'mongoose';
 import request from 'supertest';
 
+import { AppModule } from 'src/app.module';
 import { JwtPayload } from 'src/auth';
 import { Role } from 'src/common';
 import { settings } from 'src/config/settings';
 import { MongoErrorsInterceptor } from 'src/mongo';
 import { Namespace, NamespaceDocument, NamespaceService } from 'src/namespace';
 import { UserService } from 'src/user';
-
-import { AppModule } from '../src/app.module';
 
 describe('Namespace crud (e2e)', () => {
   let app: INestApplication;

@@ -4,6 +4,7 @@ import { BullModule } from '@nestjs/bull';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
+import { delay } from '@repo/ts-utils/helpers';
 import { ObjectId } from 'mongodb';
 import { Connection } from 'mongoose';
 import request from 'supertest';
@@ -16,7 +17,6 @@ import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
 import { DeviceService, PalDeviceStatus } from 'src/device';
 import { DeviceGiftCard, DeviceGiftCardService } from 'src/device-gift-card';
-import { delay } from 'src/lib/lang/time';
 import { RedeemByCodeDto } from 'src/membership/dto/redeem-by-code.dto';
 import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
 import { TtsModelService } from 'src/tts-model';
@@ -97,6 +97,7 @@ describe('redeem by code (e2e)', () => {
       name: 'xxx',
       parameter: 'xxx',
       secrets: 'xxx',
+      key: faker.string.uuid(),
     });
     const character = await characterService.create({
       avatar: 'xxx',

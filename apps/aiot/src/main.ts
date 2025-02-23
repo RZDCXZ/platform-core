@@ -7,9 +7,6 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { json } from 'body-parser';
 import compression from 'compression';
 import { SHA256 } from 'crypto-js';
-import dayjs from 'dayjs';
-import isoWeek from 'dayjs/plugin/isoWeek';
-import minMax from 'dayjs/plugin/minMax';
 import basicAuth from 'express-basic-auth';
 import * as sourceMapSupport from 'source-map-support';
 
@@ -21,15 +18,24 @@ import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/all-exceptions.filter';
 import { exceptionFactory } from './common/exception-factory';
 
-dayjs.extend(isoWeek);
-dayjs.extend(minMax);
-
 const openapiPath = `openapi.json`;
 
 async function bootstrap() {
   sourceMapSupport.install();
+  // 添加未捕获的 Promise 异常处理
+  process.on('unhandledRejection', (reason, promise) => {
+    console.error('未处理的 Promise 异常:', promise, '原因:', reason);
+  });
+
+  // 添加未捕获的异常处理
+  process.on('uncaughtException', (error) => {
+    console.error('未捕获的异常:', error);
+  });
+
   const app = await NestFactory.create(AppModule, {
     cors: { exposedHeaders: ['Link', 'X-Total-Count'] },
+    // 开启所有日志级别，保留原有日志配置
+    logger: ['error', 'warn', 'log', 'debug', 'verbose'],
   });
   app.setGlobalPrefix(settings.prefix);
 

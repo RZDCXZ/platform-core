@@ -6,10 +6,8 @@ import {
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
-import lodash from 'lodash';
+import dayjs from '@repo/ts-utils/dayjs';
+import { lodash } from '@repo/ts-utils/lodash';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
@@ -26,9 +24,6 @@ import {
   HourlyAggregation,
   HourlyAggregationSchema,
 } from './entities/hourly-aggregation.entity';
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-agg-schedule-service-test`;
 jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({

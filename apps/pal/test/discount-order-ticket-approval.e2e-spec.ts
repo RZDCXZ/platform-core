@@ -2,13 +2,13 @@ import { faker } from '@faker-js/faker';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
+import { delay } from '@repo/ts-utils/helpers';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
 import { AppModule } from 'src/app.module';
 import { settings } from 'src/config';
 import { DOTOperationAction, DOTStatus } from 'src/discount-order-ticket';
-import { delay } from 'src/lib/lang/time';
 import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
 import { PalUser } from 'src/user/entities/user.entity';
 

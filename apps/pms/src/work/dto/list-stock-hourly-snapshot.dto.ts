@@ -17,6 +17,14 @@ export class ListStockHourlySnapshotQuery extends OmitType(QueryDto, [
 
   @IsOptional()
   @IsDateString()
+  cutoffTime_gt?: string; // 起始日期
+
+  @IsOptional()
+  @IsDateString()
+  cutoffTime_lt?: string; // 起始日期
+
+  @IsOptional()
+  @IsDateString()
   cutoffTime_lte?: string; // 起始日期
 
   /**

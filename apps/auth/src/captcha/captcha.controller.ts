@@ -148,7 +148,23 @@ export class CaptchaController {
     });
 
     if (!captchaCfg.fake) {
-      await this.emailService.sendCaptchaEmail({ to: email, code }, namespace);
+      try {
+        await this.emailService.sendCaptchaEmail(
+          { to: email, code },
+          namespace,
+        );
+      } catch (e) {
+        throw new BadRequestException({
+          code: errCodes.EMAIL_SEND_ERROR,
+          message: JSON.stringify(e),
+          details: [
+            {
+              message: JSON.stringify(e),
+              field: 'email',
+            },
+          ],
+        });
+      }
     }
     return { ...createDto, expireAt: captcha.expireAt };
   }

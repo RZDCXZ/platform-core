@@ -1,5 +1,6 @@
 import { Achievement } from '@haivivi/pal-sdk-ts-fetch';
 import { IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
   IsMongoId,
@@ -10,7 +11,6 @@ import {
 } from 'class-validator';
 
 import { PalAppAchievementType } from 'src/achievement-type';
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
 

@@ -9,5 +9,5 @@ export interface PassportAuth {
 }
 
 export class RequestWithPassport {
-  user: PassportAuth;
+  user!: PassportAuth;
 }

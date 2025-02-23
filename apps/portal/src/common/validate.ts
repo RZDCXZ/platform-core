@@ -1,16 +1,9 @@
+import dayjs from '@repo/ts-utils/dayjs';
 import {
   registerDecorator,
   ValidationArguments,
   ValidationOptions,
 } from 'class-validator';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
-dayjs.extend(customParseFormat);
 
 export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
   return (object: any, propertyName: string) => {

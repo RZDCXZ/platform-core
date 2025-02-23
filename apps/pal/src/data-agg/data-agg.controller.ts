@@ -17,10 +17,9 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
+import { getFullHoursBetween } from '@repo/ts-utils/helpers';
 import { Response } from 'express';
-
-import { getFullHoursBetween } from 'src/lib/lang/time';
 
 import { DataAggAggregationService } from './data-agg.aggregation.service';
 import { DataAggScheduleService } from './data-agg.schedule.service';

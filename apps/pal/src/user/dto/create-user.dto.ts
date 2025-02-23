@@ -1,15 +1,14 @@
-import { OmitType } from '@nestjs/swagger';
+import { CreateUserDto } from '@repo/shared-module/user/dto/create-user.dto';
 import { IsOptional, IsString } from 'class-validator';
 
-import { PalUserDoc } from '../entities/user.entity';
+export class CreatePalUserDto extends CreateUserDto {
+  /**
+   * 姓名
+   */
+  @IsOptional()
+  @IsString()
+  name?: string;
 
-export class CreatePalUserDto extends OmitType(PalUserDoc, [
-  // 'lastSeenAt',
-  // 'lastLoginIp',
-  // 'registerIp',
-  'scope',
-  '_password',
-]) {
   /**
    * 密码
    */

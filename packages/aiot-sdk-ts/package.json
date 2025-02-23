@@ -9,8 +9,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc",
-    "postinstall": "pnpm build"
+    "build": "tsc"
   },
   "keywords": [],
   "license": "MIT",

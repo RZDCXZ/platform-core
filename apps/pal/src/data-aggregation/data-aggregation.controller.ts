@@ -17,7 +17,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import dayjs from 'dayjs';
+import dayjs from '@repo/ts-utils/dayjs';
 import { Response } from 'express';
 
 import { DataAggregationService } from './data-aggregation.service';

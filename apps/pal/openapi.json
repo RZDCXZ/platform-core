@@ -1,5 +1,5 @@
 {
-  "hash": "04cab91691585fbf69d1eda63e9b5ada62b418e786c27f4367f9310b03b6f3f0",
+  "hash": "e261f8cf4a960e8664c5eeca096891197b2b61fc5aeec02ca717ca652551e8fa",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -10,7 +10,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Returns a simple health check result with a greeting message.",
+            "description": "Returns a health check result with a greeting message.",
             "content": {
               "application/json": {
                 "schema": {
@@ -352,7 +352,67 @@
             "name": "startAt_gte",
             "required": false,
             "in": "query",
+            "description": "开始时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_gt",
+            "required": false,
+            "in": "query",
             "description": "开始时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "开始时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "开始时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "结束时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -362,7 +422,7 @@
             "name": "endAt_lte",
             "required": false,
             "in": "query",
-            "description": "结束时间小于",
+            "description": "结束时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -597,7 +657,67 @@
             "name": "startAt_gte",
             "required": false,
             "in": "query",
+            "description": "开始时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_gt",
+            "required": false,
+            "in": "query",
             "description": "开始时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "开始时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "开始时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "结束时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -607,7 +727,7 @@
             "name": "endAt_lte",
             "required": false,
             "in": "query",
-            "description": "结束时间小于",
+            "description": "结束时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1114,6 +1234,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -1128,6 +1258,16 @@
             "required": false,
             "in": "query",
             "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1570,6 +1710,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -1584,6 +1734,16 @@
             "required": false,
             "in": "query",
             "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1728,6 +1888,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -1742,6 +1912,16 @@
             "required": false,
             "in": "query",
             "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -2237,73 +2417,10 @@
         "description": "List users",
         "parameters": [
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "nickname_like",
-            "required": false,
-            "in": "query",
-            "description": "昵称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "ns_start",
-            "required": false,
-            "in": "query",
-            "description": "所属命名空间 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "email",
             "required": false,
             "in": "query",
             "description": "邮箱",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "姓名",
             "schema": {
               "type": "string"
             }
@@ -2348,6 +2465,51 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nickname_like",
+            "required": false,
+            "in": "query",
+            "description": "昵称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -2363,6 +2525,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "ns_start",
+            "required": false,
+            "in": "query",
+            "description": "所属命名空间 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "姓名",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2960,9 +3140,40 @@
             }
           },
           {
-            "name": "createdAt",
+            "name": "createdAt_gte",
             "required": false,
             "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3368,6 +3579,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -3382,6 +3603,16 @@
             "required": false,
             "in": "query",
             "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -4379,10 +4610,30 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -4399,10 +4650,30 @@
             }
           },
           {
+            "name": "purchaseAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "支付时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "purchaseAt_gt",
             "required": false,
             "in": "query",
             "description": "支付时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "purchaseAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "支付时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -5059,10 +5330,30 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -5319,10 +5610,28 @@
             }
           },
           {
+            "name": "expireAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "过期时间大于等于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "expireAt_gt",
             "required": false,
             "in": "query",
             "description": "过期时间大于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expireAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "过期时间小于",
             "schema": {
               "type": "string"
             }
@@ -5672,10 +5981,30 @@
             }
           },
           {
+            "name": "nextRenewAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "支付时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "nextRenewAt_gt",
             "required": false,
             "in": "query",
             "description": "支付时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "nextRenewAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "支付时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -5692,10 +6021,30 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "订阅创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
             "description": "订阅创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "订阅创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -5968,6 +6317,16 @@
             }
           },
           {
+            "name": "expireAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "促销有效期 大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "expireAt_gt",
             "required": false,
             "in": "query",
@@ -5988,6 +6347,26 @@
             }
           },
           {
+            "name": "expireAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "促销有效期 小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "useAt_gt",
             "required": false,
             "in": "query",
@@ -6002,6 +6381,16 @@
             "required": false,
             "in": "query",
             "description": "使用时间 小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -6305,10 +6694,20 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
-            "description": "创建时间大于该时间",
+            "description": "创建时间大于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -6318,7 +6717,17 @@
             "name": "createAt_lt",
             "required": false,
             "in": "query",
-            "description": "创建时间小于该时间",
+            "description": "创建时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -6595,10 +7004,30 @@
             }
           },
           {
+            "name": "orderCreateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "订单时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "orderCreateAt_gt",
             "required": false,
             "in": "query",
             "description": "订单时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderCreateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "订单时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -6615,10 +7044,30 @@
             }
           },
           {
+            "name": "subscriptionCreateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "subscriptionCreateAt_gt",
             "required": false,
             "in": "query",
             "description": "订阅时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscriptionCreateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "订阅时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -6635,10 +7084,30 @@
             }
           },
           {
+            "name": "purchaseAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "支付时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "purchaseAt_gt",
             "required": false,
             "in": "query",
             "description": "支付时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "purchaseAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "支付时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -6959,10 +7428,30 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
             "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -7168,7 +7657,67 @@
             "name": "startAt_gte",
             "required": false,
             "in": "query",
+            "description": "开始时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_gt",
+            "required": false,
+            "in": "query",
             "description": "开始时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "开始时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "开始时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "结束时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -7178,7 +7727,7 @@
             "name": "endAt_lte",
             "required": false,
             "in": "query",
-            "description": "结束时间小于",
+            "description": "结束时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -8024,14 +8573,14 @@
         ]
       }
     },
-    "/pal/v1/tuned-llms/{tunedLLMId}": {
+    "/pal/v1/tuned-llms/{tunedLLMIdOrKey}": {
       "get": {
         "operationId": "getTunedLLM",
         "summary": "",
         "description": "Find tunedLLM by id",
         "parameters": [
           {
-            "name": "tunedLLMId",
+            "name": "tunedLLMIdOrKey",
             "required": true,
             "in": "path",
             "schema": {
@@ -8059,7 +8608,9 @@
             "bearer": []
           }
         ]
-      },
+      }
+    },
+    "/pal/v1/tuned-llms/{tunedLLMId}": {
       "patch": {
         "operationId": "updateTunedLLM",
         "summary": "",
@@ -8594,6 +9145,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -8608,6 +9169,16 @@
             "required": false,
             "in": "query",
             "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -9035,6 +9606,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -9049,6 +9630,16 @@
             "required": false,
             "in": "query",
             "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -9277,6 +9868,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -9291,6 +9892,16 @@
             "required": false,
             "in": "query",
             "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -9629,6 +10240,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -9643,6 +10264,16 @@
             "required": false,
             "in": "query",
             "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -9898,6 +10529,16 @@
             }
           },
           {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "createAt_gt",
             "required": false,
             "in": "query",
@@ -9912,6 +10553,16 @@
             "required": false,
             "in": "query",
             "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -11632,6 +12283,36 @@
         ]
       }
     },
+    "/pal/v1/access-policies/{accessPolicyId}/@sync": {
+      "post": {
+        "operationId": "syncAccessPolicy",
+        "summary": "",
+        "description": "Sync accessPolicy",
+        "parameters": [
+          {
+            "name": "accessPolicyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/triggers": {
       "post": {
         "operationId": "createTrigger",
@@ -13070,10 +13751,9 @@
       "CreatePalUserDto": {
         "type": "object",
         "properties": {
-          "password": {
+          "ns": {
             "type": "string",
-            "description": "密码",
-            "writeOnly": true
+            "description": "所属命名空间"
           },
           "avatar": {
             "type": "string",
@@ -13104,17 +13784,14 @@
             "type": "string",
             "description": "最后登录 IP"
           },
-          "name": {
-            "type": "string",
-            "description": "姓名"
-          },
           "nickname": {
             "type": "string",
             "description": "昵称"
           },
-          "ns": {
+          "password": {
             "type": "string",
-            "description": "所属命名空间"
+            "description": "密码",
+            "writeOnly": true
           },
           "phone": {
             "type": "string",
@@ -13146,6 +13823,10 @@
           "dialingPrefix": {
             "type": "string",
             "description": "区号"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
           }
         },
         "required": [
@@ -13155,10 +13836,12 @@
       "PalUser": {
         "type": "object",
         "properties": {
-          "password": {
+          "scope": {
+            "type": "string"
+          },
+          "ns": {
             "type": "string",
-            "description": "密码",
-            "writeOnly": true
+            "description": "所属命名空间"
           },
           "avatar": {
             "type": "string",
@@ -13189,17 +13872,9 @@
             "type": "string",
             "description": "最后登录 IP"
           },
-          "name": {
-            "type": "string",
-            "description": "姓名"
-          },
           "nickname": {
             "type": "string",
             "description": "昵称"
-          },
-          "ns": {
-            "type": "string",
-            "description": "所属命名空间"
           },
           "phone": {
             "type": "string",
@@ -13228,12 +13903,18 @@
             "type": "string",
             "description": "用户名"
           },
-          "scope": {
-            "type": "string"
-          },
           "dialingPrefix": {
             "type": "string",
             "description": "区号"
+          },
+          "password": {
+            "type": "string",
+            "description": "密码",
+            "writeOnly": true
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
           },
           "id": {
             "type": "string",
@@ -13259,18 +13940,17 @@
           }
         },
         "required": [
-          "ns",
           "scope",
+          "ns",
           "id"
         ]
       },
       "UpdatePalUserDto": {
         "type": "object",
         "properties": {
-          "password": {
+          "ns": {
             "type": "string",
-            "description": "密码",
-            "writeOnly": true
+            "description": "所属命名空间"
           },
           "avatar": {
             "type": "string",
@@ -13301,17 +13981,14 @@
             "type": "string",
             "description": "最后登录 IP"
           },
-          "name": {
-            "type": "string",
-            "description": "姓名"
-          },
           "nickname": {
             "type": "string",
             "description": "昵称"
           },
-          "ns": {
+          "password": {
             "type": "string",
-            "description": "所属命名空间"
+            "description": "密码",
+            "writeOnly": true
           },
           "phone": {
             "type": "string",
@@ -13343,6 +14020,10 @@
           "dialingPrefix": {
             "type": "string",
             "description": "区号"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
           }
         }
       },
@@ -13519,6 +14200,10 @@
             "type": "string",
             "description": "预训练模型名称"
           },
+          "key": {
+            "type": "string",
+            "description": "预训练模型唯一 key"
+          },
           "llm": {
             "type": "string",
             "description": "大模型"
@@ -13557,6 +14242,7 @@
         "required": [
           "secrets",
           "name",
+          "key",
           "llm",
           "driver",
           "parameter",
@@ -16397,6 +17083,10 @@
             "type": "string",
             "description": "预训练模型名称"
           },
+          "key": {
+            "type": "string",
+            "description": "预训练模型唯一 key"
+          },
           "llm": {
             "type": "string",
             "description": "大模型"
@@ -16413,6 +17103,7 @@
         "required": [
           "secrets",
           "name",
+          "key",
           "llm",
           "driver",
           "parameter"
@@ -16429,6 +17120,10 @@
           "name": {
             "type": "string",
             "description": "预训练模型名称"
+          },
+          "key": {
+            "type": "string",
+            "description": "预训练模型唯一 key"
           },
           "llm": {
             "type": "string",
@@ -16965,19 +17660,6 @@
       "GetCustomerComplaintUser": {
         "type": "object",
         "properties": {
-          "membershipExpireAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "会员有效期"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "nickname": {
-            "type": "string",
-            "description": "昵称"
-          },
           "language": {
             "type": "string",
             "description": "使用语言"
@@ -16987,9 +17669,22 @@
             "type": "string",
             "description": "最后活跃时间"
           },
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
           "phone": {
             "type": "string",
             "description": "手机号"
+          },
+          "membershipExpireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "会员有效期"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
           }
         },
         "required": [
@@ -17896,10 +18591,20 @@
             "type": "string",
             "description": "起始时间"
           },
+          "aggregate_gt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "起始时间大于"
+          },
+          "aggregate_lt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "起始时间小于"
+          },
           "aggregate_lte": {
             "format": "date-time",
             "type": "string",
-            "description": "结束时间"
+            "description": "起始时间小于等于"
           }
         }
       },
@@ -18181,12 +18886,22 @@
           "aggregate_gte": {
             "format": "date-time",
             "type": "string",
-            "description": "起始时间"
+            "description": "起始时间大于等于"
+          },
+          "aggregate_gt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "起始时间大于"
+          },
+          "aggregate_lt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "起始时间小于"
           },
           "aggregate_lte": {
             "format": "date-time",
             "type": "string",
-            "description": "结束时间"
+            "description": "起始时间小于等于"
           }
         }
       },

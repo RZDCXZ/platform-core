@@ -7,6 +7,7 @@ import {
 } from '@haivivi/pal-sdk-ts-fetch';
 import { Prop } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
   IsDate,
@@ -25,7 +26,6 @@ import {
 
 import { ResourceRole } from 'src/common/resource-role';
 import { IsNonPrimitiveArray } from 'src/common/validate';
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppPresetPrompt } from 'src/preset-prompt';
 

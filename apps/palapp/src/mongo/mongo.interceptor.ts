@@ -7,7 +7,7 @@ import {
   InternalServerErrorException,
   NestInterceptor,
 } from '@nestjs/common';
-import lodash from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 

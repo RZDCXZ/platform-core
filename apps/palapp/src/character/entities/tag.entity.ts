@@ -1,8 +1,8 @@
 import { Tag } from '@haivivi/pal-sdk-ts-fetch';
 import { IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { IsHexColor, IsNotEmpty, IsString } from 'class-validator';
 
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 
 export class PalAppTagDoc {

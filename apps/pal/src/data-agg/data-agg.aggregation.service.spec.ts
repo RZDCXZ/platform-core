@@ -1,11 +1,7 @@
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
-import isoWeek from 'dayjs/plugin/isoWeek';
-import minMax from 'dayjs/plugin/minMax';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
+import dayjs from '@repo/ts-utils/dayjs';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
@@ -26,11 +22,6 @@ import {
   HourlyAggregationSchema,
   HourlyAggregationType,
 } from './entities/hourly-aggregation.entity';
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
-dayjs.extend(isoWeek);
-dayjs.extend(minMax);
 
 const characterId1 = new ObjectId().toString();
 const characterId2 = new ObjectId().toString();

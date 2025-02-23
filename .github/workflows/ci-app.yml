@@ -18,7 +18,7 @@ on:
       fetch_sdk:
         description: "Fetch SDK name without version"
         type: string
-        required: true
+        required: false
       docker_image:
         description: "Docker image"
         type: string
@@ -48,7 +48,7 @@ env:
 
 jobs:
   check-sdk:
-    if: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request' && (inputs.fetch_sdk || inputs.axios_sdk) }}
     runs-on: contabo-hosted
     outputs:
       new_fetch_sdk: ${{ steps.check-new-sdk.outputs.new_fetch_sdk }}
@@ -81,22 +81,25 @@ jobs:
         id: check-new-sdk
         run: |
           if git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep 'apps/${{ inputs.app_name }}/openapi.json'; then
-            if npm view ${{inputs.fetch_sdk}}@${{ steps.sdk-version.outputs.sdk_version }} time --json; then
+            if [[ -n "${{inputs.fetch_sdk}}" ]]; then
+              if npm view "${{inputs.fetch_sdk}}@${{ steps.sdk-version.outputs.sdk_version }}" time --json > /dev/null 2>&1; then
+                echo "new_fetch_sdk=false" >> $GITHUB_OUTPUT
+              else
+                echo "new_fetch_sdk=true" >> $GITHUB_OUTPUT
+              fi
+            else
               echo "new_fetch_sdk=false" >> $GITHUB_OUTPUT
-            else
-              echo "new_fetch_sdk=true" >> $GITHUB_OUTPUT
             fi
 
-          if [[ -n "${{inputs.axios_sdk}}" ]]; then
-            if npm view "${{inputs.axios_sdk}}@${{steps.sdk-version.outputs.sdk_version}}" time --json > /dev/null 2>&1; then
+            if [[ -n "${{inputs.axios_sdk}}" ]]; then
+              if npm view "${{inputs.axios_sdk}}@${{steps.sdk-version.outputs.sdk_version}}" time --json > /dev/null 2>&1; then
+                echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
+              else
+                echo "new_axios_sdk=true" >> $GITHUB_OUTPUT
+              fi
+            else
               echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
-            else
-              echo "new_axios_sdk=true" >> $GITHUB_OUTPUT
             fi
-          else
-            echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
-          fi
-
           else
             echo "new_fetch_sdk=false" >> $GITHUB_OUTPUT
             echo "new_axios_sdk=false" >> $GITHUB_OUTPUT

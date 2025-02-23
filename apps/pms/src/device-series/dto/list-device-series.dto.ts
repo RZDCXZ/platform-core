@@ -38,9 +38,9 @@ export class ListDeviceSeriesQuery extends IntersectionType(
    * 系列模型编号
    */
   @IsOptional()
-  @IsNumber()
+  @IsNumber({}, { each: true })
   @Type(() => Number)
-  seriesNo?: number;
+  seriesNo?: number[];
 
   /**
    * 排序参数

@@ -17,7 +17,7 @@ import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
 import { Order, OrderDocument, OrderSchema, OrderService } from 'src/order';
 import { Plan, PlanSchema, PlanService } from 'src/plan';
-import { Tag, TagSchema } from 'src/tag';
+import { Tag, TagSchema, TagService } from 'src/tag';
 import { TunedLLM, TunedLLMSchema } from 'src/tuned-llm';
 import { UserService } from 'src/user';
 import {
@@ -85,6 +85,7 @@ jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
 describe('AccessPolicyService', () => {
   let accessPolicyService: AccessPolicyService;
   let characterService: CharacterService;
+  let tagService: TagService;
   let mongoConnection: Connection;
   let accessPolicyModel: Model<AccessPolicy>;
   let characterModel: Model<Character>;
@@ -142,6 +143,7 @@ describe('AccessPolicyService', () => {
           provide: getModelToken(Voice.name),
           useValue: voiceModel,
         },
+        TagService,
         {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
@@ -167,6 +169,7 @@ describe('AccessPolicyService', () => {
 
     accessPolicyService = module.get<AccessPolicyService>(AccessPolicyService);
     characterService = module.get<CharacterService>(CharacterService);
+    tagService = module.get<TagService>(TagService);
     (getNamespace as jest.Mock).mockResolvedValue({
       data: {
         id: new ObjectId().toString(),
@@ -496,6 +499,41 @@ describe('AccessPolicyService', () => {
       const deleted = await accessPolicyService.delete(accessPolicy.id);
       expect(deleted).toBeDefined();
       expect(deleted).toMatchObject(toBeCreated);
+    });
+  });
+
+  describe('syncAccessPolicy', () => {
+    it('should sync accessPolicy', async () => {
+      const tag1 = await tagService.create({ name: 'tag-1', color: '#ffffff' });
+      const tag2 = await tagService.create({ name: 'tag-2', color: '#ffffff' });
+      const characterTagIds = [tag1.id.toString(), tag2.id.toString()];
+
+      const character = await characterService.create({
+        name: 'character',
+        type: CharacterType.IP,
+        tagIds: characterTagIds,
+      });
+
+      const accessPolicy = await accessPolicyService.create({
+        title: 'access-policy',
+        displayName: 'displayName',
+        scopeLevel: ScopeLevel.NAMESPACE,
+        scope: 'key',
+        resourceType: ResourceType.CHARACTER,
+        resource: character.id,
+        displayOrder: 1,
+      });
+
+      await characterService.update(character.id, {
+        tagIds: [tag1.id.toString()],
+      });
+
+      await accessPolicyService.sync(accessPolicy.id);
+      const result = await accessPolicyService.get(accessPolicy.id);
+      expect(result.filters).toEqual([
+        `type:${CharacterType.IP}`,
+        `tagId:${characterTagIds[0]}`,
+      ]);
     });
   });
 });

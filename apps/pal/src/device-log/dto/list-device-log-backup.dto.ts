@@ -50,6 +50,14 @@ export class ListDeviceLogBackupQuery extends IntersectionType(
   'id'?: string[];
 
   /**
+   * 发生时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_gte'?: Date;
+
+  /**
    * 发生时间大于该时间
    */
   @IsOptional()
@@ -64,6 +72,14 @@ export class ListDeviceLogBackupQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   'createAt_lt'?: Date;
+
+  /**
+   * 发生时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  'createAt_lte'?: Date;
 
   /**
    * 排序参数

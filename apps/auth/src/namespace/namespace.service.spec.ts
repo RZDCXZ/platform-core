@@ -135,6 +135,13 @@ describe('NamespaceService', () => {
       const count = await service.count({});
       expect(count).toBe(1);
     });
+
+    it('should count namespaces by key', async () => {
+      await service.create(mockNamespace('n-2'));
+      await service.create(mockNamespace('n-3'));
+      await service.create(mockNamespace('n-4'));
+      expect(await service.count({ key: ['n-2', 'n-3'] })).toBe(2);
+    });
   });
 
   describe('updateNamespace', () => {
@@ -240,6 +247,68 @@ describe('NamespaceService', () => {
       expect((await service.getByFullPath('c/b/a')).id).toBe(ns3.id);
 
       expect(await service.getByFullPath('a/b')).toBeNull();
+    });
+  });
+
+  describe('restrictRoles', () => {
+    it('should update self namespace roles', async () => {
+      const ns1 = await service.create({
+        name: faker.company.name(),
+        key: 'a',
+      });
+
+      await service.restrictRoles(ns1.id, { roles: ['r1', 'r3'] });
+      expect((await service.get(ns1.id)).registerDefaultRoles).toEqual([
+        'r1',
+        'r3',
+      ]);
+    });
+    it('should update child namespace roles', async () => {
+      const ns1 = await service.create({
+        name: faker.company.name(),
+        key: 'a',
+        registerDefaultRoles: ['r1', 'r2'],
+      });
+      const ns2 = await service.create({
+        name: faker.company.name(),
+        key: 'b',
+        parent: 'a',
+        registerDefaultRoles: ['r2', 'r3'],
+      });
+      const ns3 = await service.create({
+        name: faker.company.name(),
+        key: 'c',
+        parent: 'a/b',
+        registerDefaultRoles: ['r2', 'r3', 'r4'],
+      });
+      const ns4 = await service.create({
+        name: faker.company.name(),
+        key: 'd',
+        parent: 'a/b/c',
+        registerDefaultRoles: ['r1', 'r2', 'r3'],
+      });
+      const ns5 = await service.create({
+        name: faker.company.name(),
+        key: 'e',
+        parent: 'a/b/c',
+      });
+
+      await service.restrictRoles(ns1.id, { roles: ['r1', 'r3', 'r4'] });
+      expect((await service.get(ns1.id)).registerDefaultRoles).toEqual([
+        'r1',
+        'r3',
+        'r4',
+      ]);
+      expect((await service.get(ns2.id)).registerDefaultRoles).toEqual(['r3']);
+      expect((await service.get(ns3.id)).registerDefaultRoles).toEqual([
+        'r3',
+        'r4',
+      ]);
+      expect((await service.get(ns4.id)).registerDefaultRoles).toEqual([
+        'r1',
+        'r3',
+      ]);
+      expect((await service.get(ns5.id)).registerDefaultRoles).toEqual([]);
     });
   });
 });

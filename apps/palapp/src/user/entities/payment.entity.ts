@@ -1,5 +1,6 @@
 import { Payment, PlanChannel } from '@haivivi/pal-sdk-ts-fetch';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
   IsDate,
@@ -10,7 +11,6 @@ import {
   IsString,
 } from 'class-validator';
 
-import { removeUndefinedProperties } from 'src/lib/lang/tsHelpers';
 import { MongoEntity } from 'src/mongo';
 import { PalAppSubscription } from 'src/subscription';
 

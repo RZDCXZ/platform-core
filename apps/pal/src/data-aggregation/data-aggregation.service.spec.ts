@@ -7,10 +7,8 @@ import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
-import lodash from 'lodash';
+import dayjs from '@repo/ts-utils/dayjs';
+import { lodash } from '@repo/ts-utils/lodash';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
@@ -35,9 +33,6 @@ import {
   HourlyCharAggSchema,
   HourlyCharAggType,
 } from './entities/hourly-character-aggregate.entity';
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
 
 const mockHourlyCharAgg = (): CreateHourlyCharAggDto => ({
   startTime: dayjs().subtract(1, 'hour').toDate(),

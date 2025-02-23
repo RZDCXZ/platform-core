@@ -29,12 +29,28 @@ export class CountGearsQuery extends IntersectionType(
   sn?: string[];
 
   /**
-   * 创建时间大于
+   * 创建时间大于等于
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   createAt_gte?: Date;
+
+  /**
+   * 创建时间大于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_gt?: Date;
+
+  /**
+   * 创建时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  createAt_lt?: Date;
 
   /**
    * 创建时间小于等于
@@ -53,6 +69,22 @@ export class CountGearsQuery extends IntersectionType(
   updateAt_gte?: Date;
 
   /**
+   * 更新时间大于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  updateAt_gt?: Date;
+
+  /**
+   * 更新时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  updateAt_lt?: Date;
+
+  /**
    * 更新时间小于等于
    */
   @IsOptional()
@@ -67,6 +99,22 @@ export class CountGearsQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   firstSeenAt_gte?: Date;
+
+  /**
+   * 激活时间大于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  firstSeenAt_gt?: Date;
+
+  /**
+   * 激活时间小于
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  firstSeenAt_lt?: Date;
 
   /**
    * 激活时间小于等于

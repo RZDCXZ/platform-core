@@ -13,7 +13,7 @@ class HealthCheckResult {
     name: 'message',
     type: 'string',
   })
-  message: string;
+  message!: string;
 }
 
 @Public()
@@ -28,8 +28,7 @@ export class HelloController {
     summary: 'Retrieve a hello message for health check.',
   })
   @ApiOkResponse({
-    description:
-      'Returns a simple health check result with a greeting message.',
+    description: 'Returns a health check result with a greeting message.',
     type: HealthCheckResult,
   })
   @Get()

@@ -7,7 +7,7 @@ import {
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectModel } from '@nestjs/mongoose';
-import { last } from 'lodash';
+import { lodash } from '@repo/ts-utils/lodash';
 import { Model } from 'mongoose';
 
 import { errCodes } from 'src/common';
@@ -252,7 +252,7 @@ export class VirtualDeviceService {
         { new: true },
       )
       .exec();
-    return last(virtualDevice?.familyMembers);
+    return lodash.last(virtualDevice?.familyMembers);
   }
 
   /**
