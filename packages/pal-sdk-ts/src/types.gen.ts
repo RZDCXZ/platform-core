@@ -1436,6 +1436,10 @@ export type CreateVirtualDeviceDto = {
      */
     miTheory?: (MITheory);
     /**
+     * 荣格理论
+     */
+    jungTheory?: (JungTheory);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -1798,7 +1802,7 @@ export type DeviceLogSource = 'User' | 'AIOT' | 'system';
 /**
  * 类别
  */
-export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND';
+export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND';
 
 export type DgcGenRecord = {
     status?: DgcGenRecordStatus;
@@ -2365,6 +2369,18 @@ export type Invitation = {
  * 状态
  */
 export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
+
+export type JungTheory = {
+    extraThinking: number;
+    introThinking: number;
+    extraFeeling: number;
+    introFeeling: number;
+    extraSensing: number;
+    introSensing: number;
+    extraIntuition: number;
+    introIntuition: number;
+    calculationState: string;
+};
 
 export type Leads = {
     /**
@@ -4086,6 +4102,18 @@ export type UpdateVirtualDeviceDto = {
     voiceId?: string;
 };
 
+export type UpdateVirtualDeviceJungTheoryDto = {
+    extraThinking: number;
+    introThinking: number;
+    extraFeeling: number;
+    introFeeling: number;
+    extraSensing: number;
+    introSensing: number;
+    extraIntuition: number;
+    introIntuition: number;
+    calculationState: string;
+};
+
 export type UpdateVirtualDeviceMiTheoryDto = {
     /**
      * 语言智能（Linguistic Intelligence）
@@ -4268,6 +4296,10 @@ export type VirtualDevice = {
      */
     miTheory?: (MITheory);
     /**
+     * 荣格理论
+     */
+    jungTheory?: (JungTheory);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -4368,6 +4400,10 @@ export type VirtualDeviceWithChar = {
      * 多元智能理论
      */
     miTheory?: (MITheory);
+    /**
+     * 荣格理论
+     */
+    jungTheory?: (JungTheory);
     /**
      * 名称，这里指角色名称
      */
@@ -5860,6 +5896,17 @@ export type UpdateVirtualDeviceMiTheoryData = {
 export type UpdateVirtualDeviceMiTheoryResponse = (VirtualDevice);
 
 export type UpdateVirtualDeviceMiTheoryError = unknown;
+
+export type UpdateVirtualDeviceJungTheoryData = {
+    body: UpdateVirtualDeviceJungTheoryDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type UpdateVirtualDeviceJungTheoryResponse = (VirtualDevice);
+
+export type UpdateVirtualDeviceJungTheoryError = unknown;
 
 export type ListVdFamilyMembersData = {
     path: {
@@ -8796,6 +8843,13 @@ export const GetVirtualDeviceByGearIdResponseTransformer: GetVirtualDeviceByGear
 export type UpdateVirtualDeviceMiTheoryResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceMiTheoryResponse>;
 
 export const UpdateVirtualDeviceMiTheoryResponseTransformer: UpdateVirtualDeviceMiTheoryResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateVirtualDeviceJungTheoryResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceJungTheoryResponse>;
+
+export const UpdateVirtualDeviceJungTheoryResponseTransformer: UpdateVirtualDeviceJungTheoryResponseTransformer = async (data) => {
     VirtualDeviceModelResponseTransformer(data);
     return data;
 };

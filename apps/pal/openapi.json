@@ -1,5 +1,5 @@
 {
-  "hash": "e261f8cf4a960e8664c5eeca096891197b2b61fc5aeec02ca717ca652551e8fa",
+  "hash": "802b5b77c4b86ddf20081266057c0df0266a8057dd88461c0f6ddabc46e9bc53",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -4239,6 +4239,53 @@
         "responses": {
           "200": {
             "description": "The virtualDevice miTheory updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualDevice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/virtual-devices/{virtualDeviceId}/@updateJungTheory": {
+      "patch": {
+        "operationId": "updateVirtualDeviceJungTheory",
+        "summary": "",
+        "description": "Update virtualDevice JungTheory",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVirtualDeviceJungTheoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The virtualDevice jungTheory updated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13031,6 +13078,49 @@
           "existential"
         ]
       },
+      "JungTheory": {
+        "type": "object",
+        "properties": {
+          "extraThinking": {
+            "type": "number"
+          },
+          "introThinking": {
+            "type": "number"
+          },
+          "extraFeeling": {
+            "type": "number"
+          },
+          "introFeeling": {
+            "type": "number"
+          },
+          "extraSensing": {
+            "type": "number"
+          },
+          "introSensing": {
+            "type": "number"
+          },
+          "extraIntuition": {
+            "type": "number"
+          },
+          "introIntuition": {
+            "type": "number"
+          },
+          "calculationState": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "extraThinking",
+          "introThinking",
+          "extraFeeling",
+          "introFeeling",
+          "extraSensing",
+          "introSensing",
+          "extraIntuition",
+          "introIntuition",
+          "calculationState"
+        ]
+      },
       "PresetPrompt": {
         "type": "object",
         "properties": {
@@ -13125,6 +13215,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/MITheory"
+              }
+            ]
+          },
+          "jungTheory": {
+            "description": "荣格理论",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JungTheory"
               }
             ]
           },
@@ -13324,6 +13422,7 @@
           "VD_DELETED",
           "VD_REPORT_CREATED",
           "VD_MIT_UPDATED",
+          "VD_JT_UPDATED",
           "VD_ACHIEVEMENT_UPDATED",
           "AIOT_INPUT_MESSAGE",
           "AITO_OUTPUT_MESSAGE",
@@ -14798,6 +14897,14 @@
               }
             ]
           },
+          "jungTheory": {
+            "description": "荣格理论",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JungTheory"
+              }
+            ]
+          },
           "name": {
             "type": "string",
             "description": "名称，这里指角色名称"
@@ -14929,6 +15036,49 @@
           "existential"
         ]
       },
+      "UpdateVirtualDeviceJungTheoryDto": {
+        "type": "object",
+        "properties": {
+          "extraThinking": {
+            "type": "number"
+          },
+          "introThinking": {
+            "type": "number"
+          },
+          "extraFeeling": {
+            "type": "number"
+          },
+          "introFeeling": {
+            "type": "number"
+          },
+          "extraSensing": {
+            "type": "number"
+          },
+          "introSensing": {
+            "type": "number"
+          },
+          "extraIntuition": {
+            "type": "number"
+          },
+          "introIntuition": {
+            "type": "number"
+          },
+          "calculationState": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "extraThinking",
+          "introThinking",
+          "extraFeeling",
+          "introFeeling",
+          "extraSensing",
+          "introSensing",
+          "extraIntuition",
+          "introIntuition",
+          "calculationState"
+        ]
+      },
       "UpdateVdFamilyMemberDto": {
         "type": "object",
         "properties": {
@@ -15026,6 +15176,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/MITheory"
+              }
+            ]
+          },
+          "jungTheory": {
+            "description": "荣格理论",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JungTheory"
               }
             ]
           },

@@ -20,6 +20,7 @@ import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-b
 import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
 import { CreateDeviceLogVdDeletedDto } from './dto/create-device-log-vd-deleted.dto';
 import { CreateDeviceLogVdUInvitationDto } from './dto/create-device-log-vd-invitation.dto';
+import { CreateDeviceLogVdJungTheoryUpdatedDto } from './dto/create-device-log-vd-jung-theory-updated.dto';
 import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-updated.dto';
 import { CreateDeviceLogVdReportCreatedDto } from './dto/create-device-log-vd-report-created.dto';
 import { CreateDeviceLogVdUpdatedDto } from './dto/create-device-log-vd-updated.dto';
@@ -148,6 +149,22 @@ export class DeviceLogInterceptor implements NestInterceptor {
       payload: {
         virtualDeviceId: request.params.virtualDeviceId,
         mitScore: request.body,
+      },
+    };
+  }
+
+  private buildDtoForVdJungTheoryUpdated({
+    request,
+    userId,
+  }: RecordLogDto): CreateDeviceLogVdJungTheoryUpdatedDto {
+    return {
+      userId,
+      source: DeviceLogSource.SYSTEM,
+      userIds: [userId],
+      virtualDeviceIds: [request.params.virtualDeviceId],
+      payload: {
+        virtualDeviceId: request.params.virtualDeviceId,
+        jungTheoryScore: request.body,
       },
     };
   }
@@ -329,6 +346,12 @@ export class DeviceLogInterceptor implements NestInterceptor {
       case DeviceLogType.VD_MIT_UPDATED:
         buildDto = this.buildDtoForVdMitUpdated;
         createLog = this.deviceLogService.createVdMitUpdatedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case DeviceLogType.VD_JT_UPDATED:
+        buildDto = this.buildDtoForVdJungTheoryUpdated;
+        createLog = this.deviceLogService.createVdJungTheoryUpdatedLog.bind(
           this.deviceLogService,
         );
         break;

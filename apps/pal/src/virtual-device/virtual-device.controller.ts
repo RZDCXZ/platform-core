@@ -37,6 +37,7 @@ import { CountVirtualDevicesDto } from './dto/count-virtual-devices.dto';
 import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
 import { ListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
 import { UpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
+import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
 import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
 import { UpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
 import { VirtualDeviceCountResult } from './entities/virtual-device-count.result.entity';
@@ -219,6 +220,38 @@ export class VirtualDeviceController {
     @Body() updateDto: UpdateVirtualDeviceMiTheoryDto,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateMiTheory(
+      virtualDeviceId,
+      updateDto,
+    );
+    if (!virtualDevice)
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device ${virtualDeviceId} not found.`,
+        details: [
+          {
+            field: 'virtualDeviceId',
+            message: `Virtual device ${virtualDeviceId} not found.`,
+          },
+        ],
+      });
+    return virtualDevice;
+  }
+
+  /**
+   * Update virtualDevice JungTheory
+   */
+  @ApiOperation({ operationId: 'updateVirtualDeviceJungTheory' })
+  @ApiOkResponse({
+    description: 'The virtualDevice jungTheory updated.',
+    type: VirtualDevice,
+  })
+  @Patch(':virtualDeviceId/@updateJungTheory')
+  @LogRecord({ type: DeviceLogType.VD_JT_UPDATED })
+  async updateJungTheory(
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Body() updateDto: UpdateVirtualDeviceJungTheoryDto,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.updateJungTheory(
       virtualDeviceId,
       updateDto,
     );

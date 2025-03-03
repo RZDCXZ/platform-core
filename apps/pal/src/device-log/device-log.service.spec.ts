@@ -23,6 +23,7 @@ import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-b
 import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
 import { CreateDeviceLogVdDeletedDto } from './dto/create-device-log-vd-deleted.dto';
 import { CreateDeviceLogVdUInvitationDto } from './dto/create-device-log-vd-invitation.dto';
+import { CreateDeviceLogVdJungTheoryUpdatedDto } from './dto/create-device-log-vd-jung-theory-updated.dto';
 import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-updated.dto';
 import { CreateDeviceLogVdReportCreatedDto } from './dto/create-device-log-vd-report-created.dto';
 import { CreateDeviceLogVdUpdatedDto } from './dto/create-device-log-vd-updated.dto';
@@ -378,6 +379,35 @@ describe('DeviceLogService', () => {
         payload: JSON.stringify(toBeCreated.payload),
       });
       expect(deviceLog.type).toBe(DeviceLogType.VD_MIT_UPDATED);
+    });
+
+    it('should create a virtual device jung theory score updated log', async () => {
+      const toBeCreated: CreateDeviceLogVdJungTheoryUpdatedDto = {
+        source: DeviceLogSource.USER,
+        userId: new Types.ObjectId().toString(),
+        payload: {
+          virtualDeviceId: new Types.ObjectId().toString(),
+          jungTheoryScore: {
+            extraThinking: 0,
+            introThinking: 0,
+            extraFeeling: 0,
+            introFeeling: 0,
+            extraSensing: 0,
+            introSensing: 0,
+            extraIntuition: 0,
+            introIntuition: 0,
+            calculationState: 'test',
+          },
+        },
+      };
+      const deviceLog =
+        await deviceLogService.createVdJungTheoryUpdatedLog(toBeCreated);
+      expect(deviceLog).toBeDefined();
+      expect(deviceLog).toMatchObject({
+        ...toBeCreated,
+        payload: JSON.stringify(toBeCreated.payload),
+      });
+      expect(deviceLog.type).toBe(DeviceLogType.VD_JT_UPDATED);
     });
 
     it('should create a virtual device report created log', async () => {

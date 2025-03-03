@@ -62,6 +62,11 @@ export enum DeviceLogType {
    * 多元评分
    */
   VD_MIT_UPDATED = 'VD_MIT_UPDATED',
+
+  /**
+   * 荣格评分
+   */
+  VD_JT_UPDATED = 'VD_JT_UPDATED',
   /**
    * 成就更新
    */

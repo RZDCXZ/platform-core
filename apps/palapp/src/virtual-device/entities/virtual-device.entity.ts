@@ -298,6 +298,71 @@ export class PalAppMITheory {
   existential: number;
 }
 
+/**
+ * 荣格理论 Jung Theory
+ */
+export class PalAppJungTheory {
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  extraThinking: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  introThinking: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  extraFeeling: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  introFeeling: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  extraSensing: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  introSensing: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  extraIntuition: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  introIntuition: number;
+
+  @IsNotEmpty()
+  @IsString()
+  calculationState: string;
+}
+
 export class PalAppVirtualDeviceDoc {
   /**
    * 用户ID
@@ -364,6 +429,15 @@ export class PalAppVirtualDeviceDoc {
   @ValidateNested()
   @Type(() => PalAppMITheory)
   miTheory?: PalAppMITheory;
+
+  /**
+   * 荣格理论
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => PalAppJungTheory)
+  jungTheory?: PalAppJungTheory;
 
   /**
    * 名称，这里指角色名称
@@ -478,6 +552,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.id = vd.id;
     palappVD.lastUsedAt = vd.lastUsedAt;
     palappVD.miTheory = vd.miTheory;
+    palappVD.jungTheory = vd.jungTheory;
     palappVD.name = vd.name;
     palappVD.presetPrompts = vd.presetPrompts
       ? vd.presetPrompts.map((presetPrompt) =>

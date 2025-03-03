@@ -408,6 +408,10 @@ export type PalAppCreateVirtualDeviceDto = {
      */
     miTheory?: (PalAppMITheory);
     /**
+     * 荣格理论
+     */
+    jungTheory?: (PalAppJungTheory);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -725,6 +729,18 @@ export type PalAppInvitation = {
      * 邀请人姓名
      */
     creatorName: string;
+};
+
+export type PalAppJungTheory = {
+    extraThinking: number;
+    introThinking: number;
+    extraFeeling: number;
+    introFeeling: number;
+    extraSensing: number;
+    introSensing: number;
+    extraIntuition: number;
+    introIntuition: number;
+    calculationState: string;
 };
 
 export type PalAppMembership = {
@@ -1413,6 +1429,10 @@ export type PalAppVirtualDevice = {
      * 多元智能理论
      */
     miTheory?: (PalAppMITheory);
+    /**
+     * 荣格理论
+     */
+    jungTheory?: (PalAppJungTheory);
     /**
      * 名称，这里指角色名称
      */

@@ -276,6 +276,84 @@ export class MITheoryDoc {
 export const MITheorySchema = SchemaFactory.createForClass(MITheoryDoc);
 export class MITheory extends MITheoryDoc {}
 
+/**
+ * 荣格理论 Jung Theory
+ */
+@Schema({ _id: false })
+export class JungTheoryDoc {
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  extraThinking: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  introThinking: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  extraFeeling: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  introFeeling: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  extraSensing: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  introSensing: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  extraIntuition: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  @Type(() => Number)
+  @Prop()
+  introIntuition: number;
+
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  calculationState: string;
+}
+
+export const JungTheorySchema = SchemaFactory.createForClass(JungTheoryDoc);
+export class JungTheory extends JungTheoryDoc {}
+
 @Schema()
 export class VirtualDeviceDoc {
   /**
@@ -357,6 +435,16 @@ export class VirtualDeviceDoc {
   @Type(() => MITheory)
   @Prop({ type: MITheorySchema })
   miTheory?: MITheory;
+
+  /**
+   * 荣格理论
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => JungTheory)
+  @Prop({ type: JungTheorySchema })
+  jungTheory?: JungTheory;
 
   /**
    * 名称，这里指角色名称

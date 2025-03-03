@@ -30,6 +30,7 @@ import { BindVirtualDeviceDto } from './dto/bind-virtual-device.dto';
 import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
 import { ListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
 import { UpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
+import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
 import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
 import { UpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
 import {
@@ -214,6 +215,27 @@ export class VirtualDeviceService {
     return virtualDevice;
   }
 
+  async updateJungTheory(
+    id: string,
+    updateDto: UpdateVirtualDeviceJungTheoryDto,
+  ): Promise<VirtualDeviceDocument> {
+    const virtualDevice = await this.virtualDeviceModel
+      .findByIdAndUpdate(
+        id,
+        {
+          jungTheory: updateDto,
+        },
+        { new: true },
+      )
+      .exec();
+    if (virtualDevice) {
+      this.eventEmitter.emit(
+        EVENT_VIRTUAL_DEVICE_UPDATED,
+        new VirtualDeviceUpdatedEvent(virtualDevice),
+      );
+    }
+    return virtualDevice;
+  }
   async delete(id: string) {
     await this.virtualDeviceModel.findByIdAndDelete(id).exec();
     this.eventEmitter.emit(

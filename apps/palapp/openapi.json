@@ -1,5 +1,5 @@
 {
-  "hash": "69bd31c19d50ba0a9266482aaa69d471482cd1d68e95f18a43ba1ca09e2e027a",
+  "hash": "4784c03be5c7e8e314efb4113f491fc704bfee16c8a0bf361a168a4cf9aa7258",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3742,6 +3742,49 @@
           "existential"
         ]
       },
+      "PalAppJungTheory": {
+        "type": "object",
+        "properties": {
+          "extraThinking": {
+            "type": "number"
+          },
+          "introThinking": {
+            "type": "number"
+          },
+          "extraFeeling": {
+            "type": "number"
+          },
+          "introFeeling": {
+            "type": "number"
+          },
+          "extraSensing": {
+            "type": "number"
+          },
+          "introSensing": {
+            "type": "number"
+          },
+          "extraIntuition": {
+            "type": "number"
+          },
+          "introIntuition": {
+            "type": "number"
+          },
+          "calculationState": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "extraThinking",
+          "introThinking",
+          "extraFeeling",
+          "introFeeling",
+          "extraSensing",
+          "introSensing",
+          "extraIntuition",
+          "introIntuition",
+          "calculationState"
+        ]
+      },
       "PalAppCreateVirtualDeviceDto": {
         "type": "object",
         "properties": {
@@ -3782,6 +3825,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PalAppMITheory"
+              }
+            ]
+          },
+          "jungTheory": {
+            "description": "荣格理论",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppJungTheory"
               }
             ]
           },
@@ -3941,6 +3992,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PalAppMITheory"
+              }
+            ]
+          },
+          "jungTheory": {
+            "description": "荣格理论",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppJungTheory"
               }
             ]
           },

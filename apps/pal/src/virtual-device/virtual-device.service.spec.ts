@@ -29,6 +29,7 @@ import {
 import { UserService } from 'src/user';
 
 import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
+import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
 import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
 import {
   FamilyMemberRelationship,
@@ -321,6 +322,27 @@ describe('VirtualDeviceService', () => {
         miTheoryDto,
       );
       expect(updated).toMatchObject({ miTheory: miTheoryDto });
+    });
+
+    it('should update virtual device jung theory', async () => {
+      const jungTheoryDto: UpdateVirtualDeviceJungTheoryDto = {
+        extraThinking: 1,
+        introThinking: 1,
+        extraFeeling: 0,
+        introFeeling: 0,
+        extraSensing: 1,
+        introSensing: 1,
+        extraIntuition: 0,
+        introIntuition: 0,
+        calculationState: 'test',
+      };
+      const toBeUpdated =
+        await virtualDeviceService.create(mockVirtualDevice());
+      const updated = await virtualDeviceService.updateJungTheory(
+        toBeUpdated.id,
+        jungTheoryDto,
+      );
+      expect(updated).toMatchObject({ jungTheory: jungTheoryDto });
     });
   });
 

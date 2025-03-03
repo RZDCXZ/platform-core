@@ -1,0 +1,140 @@
+import { faker } from '@faker-js/faker';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import dayjs from '@repo/ts-utils/dayjs';
+import { delay } from '@repo/ts-utils/helpers';
+import { Connection } from 'mongoose';
+import request from 'supertest';
+
+import { AppModule } from 'src/app.module';
+import { Gender } from 'src/common/person';
+import { settings } from 'src/config';
+import {
+  DeviceLogService,
+  DeviceLogSource,
+  DeviceLogType,
+} from 'src/device-log';
+import { TtsModel, TtsModelService } from 'src/tts-model';
+import { PalUser } from 'src/user/entities/user.entity';
+import { VirtualDeviceService } from 'src/virtual-device';
+import { Voice, VoiceService } from 'src/voice';
+
+import { mockUser } from './factory/user';
+
+describe('virtual device jung theory (e2e)', () => {
+  let app: INestApplication;
+  let virtualDeviceService: VirtualDeviceService;
+  let deviceLogService: DeviceLogService;
+  let ttsModelService: TtsModelService;
+  let voiceService: VoiceService;
+  let user: PalUser;
+  let token: string;
+  let ttsModel: TtsModel;
+  let voice: Voice;
+
+  const mongoUrl = `${settings.mongo.testBaseUrl}/pal-virtual-device-jung-theory-e2e`;
+
+  beforeEach(async () => {
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+    }).compile();
+
+    app = moduleFixture.createNestApplication();
+    app.useGlobalPipes(
+      new ValidationPipe({ transform: true, whitelist: true }),
+    );
+    await app.init();
+
+    virtualDeviceService =
+      moduleFixture.get<VirtualDeviceService>(VirtualDeviceService);
+    deviceLogService = moduleFixture.get<DeviceLogService>(DeviceLogService);
+    ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
+    voiceService = moduleFixture.get<VoiceService>(VoiceService);
+
+    const userMocked = await mockUser(true);
+    user = userMocked.user;
+    token = userMocked.token;
+
+    ttsModel = await ttsModelService.create({
+      driver: 'xxx',
+      name: 'xxx',
+      parameter: 'xxx',
+      secrets: 'xxx',
+      vendor: 'xxx',
+    });
+    voice = await voiceService.create({
+      name: 'Test voice name',
+      voicer: 'Test voicer',
+      ttsModelId: ttsModel.id,
+      parameter: 'Test voice parameter',
+      showcase: 'Test voice showcase',
+    });
+  });
+
+  afterEach(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+    await app.close();
+  });
+
+  // 更新 荣格理论依赖的维度数值
+  it(`update values on which the jung theory depends`, async () => {
+    const virtualDevice = await virtualDeviceService.create({
+      uid: user.id,
+      name: 'character name',
+      avatar: 'character avatar',
+      gender: Gender.FEMALE,
+      voiceId: voice.id,
+      story: 'character story',
+      child: {
+        name: 'Kid name',
+        calcAge: 3,
+        birthday: dayjs('2020-03-12').toDate(),
+        gender: Gender.FEMALE,
+        calcGender: Gender.FEMALE,
+        relationship: 'Relationship with kids',
+      },
+    });
+
+    const jungTheory = {
+      extraThinking: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      introThinking: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      extraFeeling: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      introFeeling: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      extraSensing: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      introSensing: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      extraIntuition: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      introIntuition: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      calculationState: faker.string.alphanumeric(),
+    };
+    const updateResp = await request(app.getHttpServer())
+      .patch(`/virtual-devices/${virtualDevice.id}/@updateJungTheory`)
+      .send(jungTheory)
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json');
+    expect(updateResp.statusCode).toBe(200);
+    const virtualDevice1 = updateResp.body;
+    expect(virtualDevice1).toBeDefined();
+    expect(virtualDevice1.jungTheory).toStrictEqual(jungTheory);
+    await delay(1000);
+    // 校验Log
+    const logs = await deviceLogService.list({
+      source: DeviceLogSource.SYSTEM,
+      type: [DeviceLogType.VD_JT_UPDATED],
+      userId: user.id,
+      _sort: '-createAt',
+    });
+    expect(logs[0]).toMatchObject({
+      userIds: [user.id],
+      virtualDeviceIds: [virtualDevice.id],
+    });
+    expect(logs[0].payload).toBe(
+      JSON.stringify({
+        virtualDeviceId: virtualDevice.id,
+        jungTheoryScore: jungTheory,
+      }),
+    );
+  });
+});
