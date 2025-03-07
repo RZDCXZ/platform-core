@@ -326,33 +326,64 @@ export class DataAggAggregationService {
             type: HourlyAggregationType.HOURLY_EVENT,
           },
         },
+        // 分两条并行路径处理
         {
-          $group: {
-            _id: { $dateToString: { format, date: '$startTime', timezone } },
-            onlineDevices: { $push: '$onlineDevices' },
-            humanInputWordsTotal: { $sum: '$humanInputWordsTotal' },
-            aiOutputWordsTotal: { $sum: '$aiOutputWordsTotal' },
-            conversationCount: { $sum: '$conversationCount' },
+          $facet: {
+            // 计算常规聚合值
+            aggregations: [
+              {
+                $group: {
+                  _id: {
+                    $dateToString: { format, date: '$startTime', timezone },
+                  },
+                  humanInputWordsTotal: { $sum: '$humanInputWordsTotal' },
+                  aiOutputWordsTotal: { $sum: '$aiOutputWordsTotal' },
+                  conversationCount: { $sum: '$conversationCount' },
+                },
+              },
+            ],
+            // 处理唯一设备计数
+            deviceCounts: [
+              { $unwind: '$onlineDevices' },
+              // 按日期和设备ID分组去重
+              {
+                $group: {
+                  _id: {
+                    date: {
+                      $dateToString: { format, date: '$startTime', timezone },
+                    },
+                    device: '$onlineDevices',
+                  },
+                },
+              },
+              // 按日期计算唯一设备数
+              {
+                $group: {
+                  _id: '$_id.date',
+                  uniqueCount: { $sum: 1 },
+                },
+              },
+            ],
+          },
+        },
+        { $unwind: '$aggregations' },
+        { $unwind: '$deviceCounts' },
+        {
+          $match: {
+            $expr: { $eq: ['$aggregations._id', '$deviceCounts._id'] },
           },
         },
         {
           $project: {
-            startTime: '$_id',
-            onlineDevicesCount: {
-              $size: {
-                $reduce: {
-                  input: { $concatArrays: '$onlineDevices' },
-                  initialValue: [],
-                  in: { $setUnion: ['$$value', '$$this'] },
-                },
-              },
-            },
-            humanInputWordsTotal: '$humanInputWordsTotal',
-            aiOutputWordsTotal: '$aiOutputWordsTotal',
-            conversationCount: { $sum: '$conversationCount' },
+            startTime: '$aggregations._id',
+            onlineDevicesCount: '$deviceCounts.uniqueCount',
+            humanInputWordsTotal: '$aggregations.humanInputWordsTotal',
+            aiOutputWordsTotal: '$aggregations.aiOutputWordsTotal',
+            conversationCount: '$aggregations.conversationCount',
           },
         },
       ])
+      .allowDiskUse(true)
       .exec();
     return hourlyEventData;
   }
