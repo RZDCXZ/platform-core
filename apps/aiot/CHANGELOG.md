@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.42.0](https://github.com/haivivi/platform-core/compare/aiot-v1.41.2...aiot-v1.42.0) (2025-03-07)
+
+
+### Features
+
+* milestone v16 ([#112](https://github.com/haivivi/platform-core/issues/112)) ([cf48a3c](https://github.com/haivivi/platform-core/commit/cf48a3cc0c7b727f3c46139fe97560a054392d2e))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.42.0
+
 ## [1.41.2](https://github.com/haivivi/platform-core/compare/aiot-v1.41.1...aiot-v1.41.2) (2025-02-07)
 
 

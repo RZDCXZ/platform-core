@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.43.0](https://github.com/haivivi/platform-core/compare/pal-v1.42.3...pal-v1.43.0) (2025-03-07)
+
+
+### Features
+
+* milestone v16 ([#112](https://github.com/haivivi/platform-core/issues/112)) ([cf48a3c](https://github.com/haivivi/platform-core/commit/cf48a3cc0c7b727f3c46139fe97560a054392d2e))
+* pal/palapp 的 virtualDevice 增加 Jung Theory 结构 ([#162](https://github.com/haivivi/platform-core/issues/162)) ([ed222f8](https://github.com/haivivi/platform-core/commit/ed222f82434e2b06db551babf7b16b2202934faf))
+
+
+### Bug Fixes
+
+* 优化pal模块 weeklyTimeline接口 ([#168](https://github.com/haivivi/platform-core/issues/168)) ([1feeee8](https://github.com/haivivi/platform-core/commit/1feeee832da8d94dc02481a3e057b1213fbf640b))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.42.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.42.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.44.0
+
 ## [1.42.3](https://github.com/haivivi/platform-core/compare/pal-v1.42.2...pal-v1.42.3) (2025-02-09)
 
 

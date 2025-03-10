@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.44.0](https://github.com/haivivi/platform-core/compare/pms-v1.43.3...pms-v1.44.0) (2025-03-07)
+
+
+### Features
+
+* milestone v16 ([#112](https://github.com/haivivi/platform-core/issues/112)) ([cf48a3c](https://github.com/haivivi/platform-core/commit/cf48a3cc0c7b727f3c46139fe97560a054392d2e))
+* pal/palapp 的 virtualDevice 增加 Jung Theory 结构 ([#162](https://github.com/haivivi/platform-core/issues/162)) ([ed222f8](https://github.com/haivivi/platform-core/commit/ed222f82434e2b06db551babf7b16b2202934faf))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.42.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.43.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.42.0
+
 ## [1.43.3](https://github.com/haivivi/platform-core/compare/pms-v1.43.2...pms-v1.43.3) (2025-02-09)
 
 
