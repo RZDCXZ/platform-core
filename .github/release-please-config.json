@@ -26,6 +26,11 @@
       "package-name": "@haivivi/pms",
       "component": "pms"
     },
+    "apps/portal": {
+      "release-type": "node",
+      "package-name": "@haivivi/portal",
+      "component": "portal"
+    },
     "packages/aiot-sdk-ts": {
       "release-type": "node",
       "package-name": "@haivivi/aiot-sdk-ts-fetch",
@@ -50,6 +55,11 @@
       "release-type": "node",
       "package-name": "@haivivi/pms-sdk-ts-fetch",
       "component": "pms-sdk-ts-fetch"
+    },
+    "packages/portal-sdk-ts": {
+      "release-type": "node",
+      "package-name": "@haivivi/portal-sdk-ts-fetch",
+      "component": "portal-sdk-ts-fetch"
     }
   },
   "plugins": [
@@ -92,6 +102,14 @@
       "components": [
         "pms",
         "pms-sdk-ts-fetch"
+      ]
+    },
+    {
+      "type": "linked-versions",
+      "groupName": "portal-group",
+      "components": [
+        "portal",
+        "portal-sdk-ts-fetch"
       ]
     }
   ],

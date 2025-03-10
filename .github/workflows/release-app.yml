@@ -14,7 +14,7 @@ on:
       axios_sdk:
         description: "Axios SDK name without version"
         type: string
-        required: true
+        required: false
       fetch_sdk:
         description: "Fetch SDK name without version"
         type: string
@@ -154,7 +154,7 @@ jobs:
           echo "sdk_name=${{ inputs.fetch_sdk }}@${{ steps.package-version.outputs.current-version }}" >> $GITHUB_OUTPUT
 
   gen-axios-sdk-ts:
-    if: ${{ inputs.should_publish_sdk }}
+    if: ${{ inputs.should_publish_sdk && inputs.axios_sdk }}
     runs-on: contabo-hosted
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}

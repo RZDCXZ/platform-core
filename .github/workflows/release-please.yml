@@ -97,8 +97,20 @@ jobs:
       should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/pms-sdk-ts') }}
     secrets: inherit
 
+  portal:
+      needs: release-please
+      if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/portal') }}
+      uses: ./.github/workflows/release-app.yml
+      with:
+        tag_name: portal_tag
+        fetch_sdk: "@haivivi/portal-sdk-ts-fetch"
+        docker_image: haivivi-portal
+        app_name: portal
+        should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/portal-sdk-ts') }}
+      secrets: inherit
+
   notify:
-    needs: [release-please, aiot, auth, pal, palapp, pms]
+    needs: [release-please, aiot, auth, pal, palapp, pms, portal]
     if: ${{ always() && needs.release-please.outputs.releases_created == 'true' }}
     runs-on: contabo-hosted
     steps:
@@ -110,6 +122,7 @@ jobs:
           PAL_MESSAGE=""
           PALAPP_MESSAGE=""
           PMS_MESSAGE=""
+          PORTAL_MESSAGE=""
 
           # 组装 AIoT 消息
           if [[ "${{ needs.aiot.result }}" != "skipped" ]]; then
@@ -250,12 +263,35 @@ jobs:
             PMS_MESSAGE="⚠️ Pms release skipped"
           fi
 
+
+          # 组装 PMS 消息
+          if [[ "${{ needs.portal.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.portal.outputs.docker_image_tag }}" != "" && "${{ needs.portal.outputs.docker_image_tag }}" != "null" ]]; then
+              PORTAL_MESSAGE="✅ Portal has been released: ${{ needs.portal.outputs.docker_image_tag }}"
+            else
+              PORTAL_MESSAGE="❌ Portal release failed"
+            fi
+
+            if [[ "${{ needs.portal.outputs.fetch_sdk_name }}" != "" && "${{ needs.portal.outputs.fetch_sdk_name }}" != "null" ]]; then
+              PORTAL_MESSAGE="$PORTAL_MESSAGE<br>📦 New Portal fetch SDK is available: ${{ needs.portal.outputs.fetch_sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/portal-sdk-ts-fetch') }}" == "true" ]]; then
+              PORTAL_MESSAGE="$PORTAL_MESSAGE<br>❌ Portal fetch SDK publish failed"
+            else
+              PORTAL_MESSAGE="$PORTAL_MESSAGE<br>📦 No new Portal fetch SDK available"
+            fi
+
+          else
+            PORTAL_MESSAGE="⚠️ Portal release skipped"
+          fi
+
           # 输出统一消息
           echo "aiot_message=$AIOT_MESSAGE" >> $GITHUB_OUTPUT
           echo "auth_message=$AUTH_MESSAGE" >> $GITHUB_OUTPUT
           echo "pal_message=$PAL_MESSAGE" >> $GITHUB_OUTPUT
           echo "palapp_message=$PALAPP_MESSAGE" >> $GITHUB_OUTPUT
           echo "pms_message=$PMS_MESSAGE" >> $GITHUB_OUTPUT
+          echo "portal_message=$PORTAL_MESSAGE" >> $GITHUB_OUTPUT
+
 
       - name: Feishu Robot Message
         run: |
@@ -265,6 +301,7 @@ jobs:
           PAL_MESSAGE=$(echo "${{ steps.assemble_message.outputs.pal_message }}" | sed 's|<br>|\\n|g')
           PALAPP_MESSAGE=$(echo "${{ steps.assemble_message.outputs.palapp_message }}" | sed 's|<br>|\\n|g')
           PMS_MESSAGE=$(echo "${{ steps.assemble_message.outputs.pms_message }}" | sed 's|<br>|\\n|g')
+          PORTAL_MESSAGE=$(echo "${{ steps.assemble_message.outputs.portal_message }}" | sed 's|<br>|\\n|g')
 
           # 发送飞书消息
           curl -X POST -H "Content-Type: application/json" \
@@ -277,7 +314,7 @@ jobs:
                     "content": [
                       [{
                         "tag": "text",
-                        "text": "'"$AIOT_MESSAGE\n\n$AUTH_MESSAGE\n\n$PAL_MESSAGE\n\n$PALAPP_MESSAGE\n\n$PMS_MESSAGE"'"
+                        "text": "'"$AIOT_MESSAGE\n\n$AUTH_MESSAGE\n\n$PAL_MESSAGE\n\n$PALAPP_MESSAGE\n\n$PMS_MESSAGE\n\n$PORTAL_MESSAGE"'"
                       }]
                     ]
                   }
