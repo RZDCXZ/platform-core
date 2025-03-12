@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.42.1](https://github.com/haivivi/platform-core/compare/aiot-v1.42.0...aiot-v1.42.1) (2025-03-12)
+
+
+### Bug Fixes
+
+* **aiot:** updateConnectState ([733d46b](https://github.com/haivivi/platform-core/commit/733d46bdbe554265d2b74bb95132e734ae936b8b))
+
 ## [1.42.0](https://github.com/haivivi/platform-core/compare/aiot-v1.41.2...aiot-v1.42.0) (2025-03-07)
 
 

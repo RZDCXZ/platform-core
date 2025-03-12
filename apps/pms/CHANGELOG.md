@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.44.1](https://github.com/haivivi/platform-core/compare/pms-v1.44.0...pms-v1.44.1) (2025-03-12)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.42.1
+
 ## [1.44.0](https://github.com/haivivi/platform-core/compare/pms-v1.43.3...pms-v1.44.0) (2025-03-07)
 
 
