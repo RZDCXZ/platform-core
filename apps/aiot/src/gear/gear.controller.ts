@@ -6,6 +6,7 @@ import {
   Payload,
 } from '@nestjs/microservices';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { isObjectIdOrHexString } from 'mongoose';
 
 import { settings } from 'src/config';
 
@@ -41,10 +42,12 @@ export class GearController {
   @MessagePattern('$SYS/brokers/+/clients/+/connected')
   subscribeClientOnOffEvents(@Payload() payload: any) {
     const conn = payload as ClientConnectedDto;
-    return this.gearService.updateConnectState(
-      conn.username,
-      conn.ipaddress,
-      conn.ts,
-    );
+    if (isObjectIdOrHexString(conn.username)) {
+      return this.gearService.updateConnectState(
+        conn.username,
+        conn.ipaddress,
+        conn.ts,
+      );
+    }
   }
 }
