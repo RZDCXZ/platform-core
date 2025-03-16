@@ -296,10 +296,6 @@ export class PalAppMITheory {
   @Max(1)
   @Type(() => Number)
   existential: number;
-
-  @IsNotEmpty()
-  @IsString()
-  calculationState: string;
 }
 
 /**
@@ -361,10 +357,6 @@ export class PalAppJungTheory {
   @Max(1)
   @Type(() => Number)
   introIntuition: number;
-
-  @IsNotEmpty()
-  @IsString()
-  calculationState: string;
 }
 
 /**
@@ -378,10 +370,6 @@ export class PalAppEpithet {
   @IsNotEmpty()
   @IsString()
   description: string;
-
-  @IsNotEmpty()
-  @IsString()
-  calculationState: string;
 }
 
 export class PalAppVirtualDeviceDoc {
@@ -581,9 +569,37 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.gender = vd.gender;
     palappVD.id = vd.id;
     palappVD.lastUsedAt = vd.lastUsedAt;
-    palappVD.miTheory = vd.miTheory;
-    palappVD.jungTheory = vd.jungTheory;
-    palappVD.epithet = vd.epithet;
+    if (vd.miTheory) {
+      palappVD.miTheory = {
+        linguistic: vd.miTheory.linguistic,
+        logical: vd.miTheory.logical,
+        spatial: vd.miTheory.spatial,
+        kinesthetic: vd.miTheory.kinesthetic,
+        musical: vd.miTheory.musical,
+        interpersonal: vd.miTheory.interpersonal,
+        introspective: vd.miTheory.introspective,
+        naturalistic: vd.miTheory.naturalistic,
+        existential: vd.miTheory.existential,
+      };
+    }
+    if (vd.jungTheory) {
+      palappVD.jungTheory = {
+        extraThinking: vd.jungTheory.extraThinking,
+        introThinking: vd.jungTheory.introThinking,
+        extraFeeling: vd.jungTheory.extraFeeling,
+        introFeeling: vd.jungTheory.introFeeling,
+        extraSensing: vd.jungTheory.extraSensing,
+        introSensing: vd.jungTheory.introSensing,
+        extraIntuition: vd.jungTheory.extraIntuition,
+        introIntuition: vd.jungTheory.introIntuition,
+      };
+    }
+    if (vd.epithet) {
+      palappVD.epithet = {
+        title: vd.epithet.title,
+        description: vd.epithet.description,
+      };
+    }
     palappVD.name = vd.name;
     palappVD.presetPrompts = vd.presetPrompts
       ? vd.presetPrompts.map((presetPrompt) =>
