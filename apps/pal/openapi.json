@@ -1,5 +1,5 @@
 {
-  "hash": "286c8676da18c80b05a67dcf2028df524e06922a0a91d5968e9df75d8a04e5fc",
+  "hash": "ebafb56d6500ee218cae9cc9d3d721c3569ec4fc10dade164706a9fa76fbc239",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -14978,22 +14978,6 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/Child"
-              }
-            ]
-          },
-          "miTheory": {
-            "description": "多元智能理论",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MITheory"
-              }
-            ]
-          },
-          "jungTheory": {
-            "description": "荣格理论",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/JungTheory"
               }
             ]
           },

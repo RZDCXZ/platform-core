@@ -404,18 +404,6 @@ export type PalAppCreateVirtualDeviceDto = {
      */
     child?: (PalAppChild);
     /**
-     * 多元智能理论
-     */
-    miTheory?: (PalAppMITheory);
-    /**
-     * 荣格理论
-     */
-    jungTheory?: (PalAppJungTheory);
-    /**
-     * 称号
-     */
-    epithet?: (PalAppEpithet);
-    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -452,7 +440,6 @@ export type PalAppCreateVirtualDeviceDto = {
 export type PalAppEpithet = {
     title: string;
     description: string;
-    calculationState: string;
 };
 
 export type PalAppFeedback = {
@@ -750,7 +737,6 @@ export type PalAppJungTheory = {
     introSensing: number;
     extraIntuition: number;
     introIntuition: number;
-    calculationState: string;
 };
 
 export type PalAppMembership = {
@@ -829,7 +815,6 @@ export type PalAppMITheory = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
-    calculationState: string;
 };
 
 export type PalAppOnlyToken = {

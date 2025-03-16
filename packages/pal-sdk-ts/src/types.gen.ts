@@ -1432,14 +1432,6 @@ export type CreateVirtualDeviceDto = {
      */
     child?: (Child);
     /**
-     * 多元智能理论
-     */
-    miTheory?: (MITheory);
-    /**
-     * 荣格理论
-     */
-    jungTheory?: (JungTheory);
-    /**
      * 称号
      */
     epithet?: (Epithet);

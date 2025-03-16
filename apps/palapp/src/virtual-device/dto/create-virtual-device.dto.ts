@@ -5,7 +5,16 @@ import { PalAppVirtualDeviceDoc } from 'src/virtual-device/entities/virtual-devi
 
 export class PalAppCreateVirtualDeviceDto extends OmitType(
   PalAppVirtualDeviceDoc,
-  ['presetPrompts', 'uid', 'bindAt', 'familyMembers', 'lastUsedAt'] as const,
+  [
+    'presetPrompts',
+    'uid',
+    'bindAt',
+    'familyMembers',
+    'lastUsedAt',
+    'miTheory',
+    'jungTheory',
+    'epithet',
+  ] as const,
 ) {
   /**
    * 预设提示词 ID 数组

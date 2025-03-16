@@ -1,5 +1,5 @@
 {
-  "hash": "2db4bfa0471344f0818ae5149d62e92cfcfc06580b64f168a7ec3d7df9104b08",
+  "hash": "f85a54526e469b4daf21dc61609e2414ee40d9c7894d5641cf33d348febcb596",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3703,124 +3703,6 @@
           }
         }
       },
-      "PalAppMITheory": {
-        "type": "object",
-        "properties": {
-          "linguistic": {
-            "type": "number",
-            "description": "语言智能（Linguistic Intelligence）"
-          },
-          "logical": {
-            "type": "number",
-            "description": "逻辑-数学智能（Logical-Mathematical Intelligence）"
-          },
-          "spatial": {
-            "type": "number",
-            "description": "空间智能（Spatial Intelligence）"
-          },
-          "kinesthetic": {
-            "type": "number",
-            "description": "身体-动觉智能（Bodily-Kinesthetic Intelligence）"
-          },
-          "musical": {
-            "type": "number",
-            "description": "音乐智能（Musical Intelligence）"
-          },
-          "interpersonal": {
-            "type": "number",
-            "description": "人际智能（Interpersonal Intelligence）"
-          },
-          "introspective": {
-            "type": "number",
-            "description": "内省智能（Intrapersonal Intelligence）"
-          },
-          "naturalistic": {
-            "type": "number",
-            "description": "自然观察智能（Naturalistic Intelligence）"
-          },
-          "existential": {
-            "type": "number",
-            "description": "存在智能（Existential Intelligence）"
-          },
-          "calculationState": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "linguistic",
-          "logical",
-          "spatial",
-          "kinesthetic",
-          "musical",
-          "interpersonal",
-          "introspective",
-          "naturalistic",
-          "existential",
-          "calculationState"
-        ]
-      },
-      "PalAppJungTheory": {
-        "type": "object",
-        "properties": {
-          "extraThinking": {
-            "type": "number"
-          },
-          "introThinking": {
-            "type": "number"
-          },
-          "extraFeeling": {
-            "type": "number"
-          },
-          "introFeeling": {
-            "type": "number"
-          },
-          "extraSensing": {
-            "type": "number"
-          },
-          "introSensing": {
-            "type": "number"
-          },
-          "extraIntuition": {
-            "type": "number"
-          },
-          "introIntuition": {
-            "type": "number"
-          },
-          "calculationState": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "extraThinking",
-          "introThinking",
-          "extraFeeling",
-          "introFeeling",
-          "extraSensing",
-          "introSensing",
-          "extraIntuition",
-          "introIntuition",
-          "calculationState"
-        ]
-      },
-      "PalAppEpithet": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "calculationState": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "title",
-          "description",
-          "calculationState"
-        ]
-      },
       "PalAppCreateVirtualDeviceDto": {
         "type": "object",
         "properties": {
@@ -3853,30 +3735,6 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PalAppChild"
-              }
-            ]
-          },
-          "miTheory": {
-            "description": "多元智能理论",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalAppMITheory"
-              }
-            ]
-          },
-          "jungTheory": {
-            "description": "荣格理论",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalAppJungTheory"
-              }
-            ]
-          },
-          "epithet": {
-            "description": "称号",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalAppEpithet"
               }
             ]
           },
@@ -3985,6 +3843,112 @@
           "joinAt",
           "lastVisitAt",
           "id"
+        ]
+      },
+      "PalAppMITheory": {
+        "type": "object",
+        "properties": {
+          "linguistic": {
+            "type": "number",
+            "description": "语言智能（Linguistic Intelligence）"
+          },
+          "logical": {
+            "type": "number",
+            "description": "逻辑-数学智能（Logical-Mathematical Intelligence）"
+          },
+          "spatial": {
+            "type": "number",
+            "description": "空间智能（Spatial Intelligence）"
+          },
+          "kinesthetic": {
+            "type": "number",
+            "description": "身体-动觉智能（Bodily-Kinesthetic Intelligence）"
+          },
+          "musical": {
+            "type": "number",
+            "description": "音乐智能（Musical Intelligence）"
+          },
+          "interpersonal": {
+            "type": "number",
+            "description": "人际智能（Interpersonal Intelligence）"
+          },
+          "introspective": {
+            "type": "number",
+            "description": "内省智能（Intrapersonal Intelligence）"
+          },
+          "naturalistic": {
+            "type": "number",
+            "description": "自然观察智能（Naturalistic Intelligence）"
+          },
+          "existential": {
+            "type": "number",
+            "description": "存在智能（Existential Intelligence）"
+          }
+        },
+        "required": [
+          "linguistic",
+          "logical",
+          "spatial",
+          "kinesthetic",
+          "musical",
+          "interpersonal",
+          "introspective",
+          "naturalistic",
+          "existential"
+        ]
+      },
+      "PalAppJungTheory": {
+        "type": "object",
+        "properties": {
+          "extraThinking": {
+            "type": "number"
+          },
+          "introThinking": {
+            "type": "number"
+          },
+          "extraFeeling": {
+            "type": "number"
+          },
+          "introFeeling": {
+            "type": "number"
+          },
+          "extraSensing": {
+            "type": "number"
+          },
+          "introSensing": {
+            "type": "number"
+          },
+          "extraIntuition": {
+            "type": "number"
+          },
+          "introIntuition": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "extraThinking",
+          "introThinking",
+          "extraFeeling",
+          "introFeeling",
+          "extraSensing",
+          "introSensing",
+          "extraIntuition",
+          "introIntuition"
+        ]
+      },
+      "PalAppEpithet": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description"
         ]
       },
       "PalAppVirtualDevice": {

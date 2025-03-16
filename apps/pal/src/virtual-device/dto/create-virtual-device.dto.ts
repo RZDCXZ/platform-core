@@ -13,6 +13,8 @@ export class CreateVirtualDeviceDto extends OmitType(VirtualDeviceDoc, [
   'chatMilliSec',
   'chatCount',
   'userScope',
+  'miTheory',
+  'jungTheory',
 ] as const) {
   /**
    * 预设提示词 ID 数组
