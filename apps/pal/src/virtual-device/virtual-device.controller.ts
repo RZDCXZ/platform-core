@@ -36,6 +36,7 @@ import { BindDeviceDto } from './dto/bind-virtual-device.dto';
 import { CountVirtualDevicesDto } from './dto/count-virtual-devices.dto';
 import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
 import { ListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
+import { UpdateVirtualDeviceEpithetDto } from './dto/update-epithet.dto';
 import { UpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
 import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
 import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
@@ -252,6 +253,38 @@ export class VirtualDeviceController {
     @Body() updateDto: UpdateVirtualDeviceJungTheoryDto,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateJungTheory(
+      virtualDeviceId,
+      updateDto,
+    );
+    if (!virtualDevice)
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device ${virtualDeviceId} not found.`,
+        details: [
+          {
+            field: 'virtualDeviceId',
+            message: `Virtual device ${virtualDeviceId} not found.`,
+          },
+        ],
+      });
+    return virtualDevice;
+  }
+
+  /**
+   * Update virtualDevice Epithet
+   */
+  @ApiOperation({ operationId: 'updateVirtualDeviceEpithet' })
+  @ApiOkResponse({
+    description: 'The virtualDevice epithet updated.',
+    type: VirtualDevice,
+  })
+  @Patch(':virtualDeviceId/@updateEpithet')
+  @LogRecord({ type: DeviceLogType.VD_EPITHET_UPDATED })
+  async updateEpithet(
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Body() updateDto: UpdateVirtualDeviceEpithetDto,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.updateEpithet(
       virtualDeviceId,
       updateDto,
     );

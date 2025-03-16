@@ -1,5 +1,5 @@
 {
-  "hash": "4784c03be5c7e8e314efb4113f491fc704bfee16c8a0bf361a168a4cf9aa7258",
+  "hash": "2db4bfa0471344f0818ae5149d62e92cfcfc06580b64f168a7ec3d7df9104b08",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3202,6 +3202,15 @@
       "PalAppVoice": {
         "type": "object",
         "properties": {
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "avatar": {
             "type": "string",
             "description": "头像"
@@ -3224,6 +3233,10 @@
           },
           "displayOrder": {
             "type": "number"
+          },
+          "showcaseAudioDurationMilliSec": {
+            "type": "number",
+            "description": "音频的播放时长（单位 ms）"
           },
           "id": {
             "type": "string",
@@ -3728,6 +3741,9 @@
           "existential": {
             "type": "number",
             "description": "存在智能（Existential Intelligence）"
+          },
+          "calculationState": {
+            "type": "string"
           }
         },
         "required": [
@@ -3739,7 +3755,8 @@
           "interpersonal",
           "introspective",
           "naturalistic",
-          "existential"
+          "existential",
+          "calculationState"
         ]
       },
       "PalAppJungTheory": {
@@ -3782,6 +3799,25 @@
           "introSensing",
           "extraIntuition",
           "introIntuition",
+          "calculationState"
+        ]
+      },
+      "PalAppEpithet": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "calculationState": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description",
           "calculationState"
         ]
       },
@@ -3833,6 +3869,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PalAppJungTheory"
+              }
+            ]
+          },
+          "epithet": {
+            "description": "称号",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppEpithet"
               }
             ]
           },
@@ -4000,6 +4044,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PalAppJungTheory"
+              }
+            ]
+          },
+          "epithet": {
+            "description": "称号",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppEpithet"
               }
             ]
           },

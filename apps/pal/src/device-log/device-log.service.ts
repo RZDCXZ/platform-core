@@ -28,6 +28,7 @@ import { CreateDeviceLogVdAchievementUpdatedDto } from './dto/create-device-log-
 import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-binding-changed.dto';
 import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
 import { CreateDeviceLogVdDeletedDto } from './dto/create-device-log-vd-deleted.dto';
+import { CreateDeviceLogVdEpithetUpdatedDto } from './dto/create-device-log-vd-epithet-updated.dto';
 import { CreateDeviceLogVdUInvitationDto } from './dto/create-device-log-vd-invitation.dto';
 import { CreateDeviceLogVdJungTheoryUpdatedDto } from './dto/create-device-log-vd-jung-theory-updated.dto';
 import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-updated.dto';
@@ -368,6 +369,30 @@ export class DeviceLogService {
       ...rest,
       payload: JSON.stringify(payload),
       type: DeviceLogType.VD_JT_UPDATED,
+      userScope: user?.scope,
+      deviceSeries,
+    });
+    return await createdDeviceLog.save();
+  }
+
+  async createVdEpithetUpdatedLog(
+    createDto: CreateDeviceLogVdEpithetUpdatedDto,
+  ) {
+    const { payload, ...rest } = createDto;
+    let user: PalUser;
+    try {
+      user = await this.userService.get(rest.userId);
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during device log creation:',
+        error,
+      );
+    }
+    const deviceSeries = await this.getSeriesNoOfGears(createDto.gearIds);
+    const createdDeviceLog = new this.deviceLogModel({
+      ...rest,
+      payload: JSON.stringify(payload),
+      type: DeviceLogType.VD_EPITHET_UPDATED,
       userScope: user?.scope,
       deviceSeries,
     });

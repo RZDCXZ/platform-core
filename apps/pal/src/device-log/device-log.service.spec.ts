@@ -22,6 +22,7 @@ import { CreateDeviceLogVdAchievementUpdatedDto } from './dto/create-device-log-
 import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-binding-changed.dto';
 import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
 import { CreateDeviceLogVdDeletedDto } from './dto/create-device-log-vd-deleted.dto';
+import { CreateDeviceLogVdEpithetUpdatedDto } from './dto/create-device-log-vd-epithet-updated.dto';
 import { CreateDeviceLogVdUInvitationDto } from './dto/create-device-log-vd-invitation.dto';
 import { CreateDeviceLogVdJungTheoryUpdatedDto } from './dto/create-device-log-vd-jung-theory-updated.dto';
 import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-updated.dto';
@@ -368,6 +369,7 @@ describe('DeviceLogService', () => {
             introspective: 0,
             naturalistic: 0,
             existential: 0,
+            calculationState: 'test',
           },
         },
       };
@@ -408,6 +410,29 @@ describe('DeviceLogService', () => {
         payload: JSON.stringify(toBeCreated.payload),
       });
       expect(deviceLog.type).toBe(DeviceLogType.VD_JT_UPDATED);
+    });
+
+    it('should create a virtual device epithet updated log', async () => {
+      const toBeCreated: CreateDeviceLogVdEpithetUpdatedDto = {
+        source: DeviceLogSource.SYSTEM,
+        userId: new Types.ObjectId().toString(),
+        payload: {
+          virtualDeviceId: new Types.ObjectId().toString(),
+          epithet: {
+            title: 'title',
+            description: 'description',
+            calculationState: 'test',
+          },
+        },
+      };
+      const deviceLog =
+        await deviceLogService.createVdEpithetUpdatedLog(toBeCreated);
+      expect(deviceLog).toBeDefined();
+      expect(deviceLog).toMatchObject({
+        ...toBeCreated,
+        payload: JSON.stringify(toBeCreated.payload),
+      });
+      expect(deviceLog.type).toBe(DeviceLogType.VD_EPITHET_UPDATED);
     });
 
     it('should create a virtual device report created log', async () => {

@@ -107,6 +107,7 @@ describe('virtual device multiple intelligence theory (e2e)', () => {
       introspective: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
       naturalistic: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
       existential: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      calculationState: faker.string.alphanumeric(),
     };
     const updateResp = await request(app.getHttpServer())
       .patch(`/virtual-devices/${virtualDevice.id}/@updateMiTheory`)

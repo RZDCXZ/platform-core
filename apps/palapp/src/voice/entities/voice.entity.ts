@@ -1,8 +1,15 @@
 import { Voice } from '@haivivi/pal-sdk-ts-fetch';
-import { IntersectionType } from '@nestjs/swagger';
+import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
@@ -48,6 +55,25 @@ export class PalAppVoiceDoc {
   @IsNumber()
   @Type(() => Number)
   displayOrder?: number;
+
+  /**
+   * 波形采样率
+   */
+  @IsOptional()
+  @IsNumber({}, { each: true })
+  @Type(() => Number)
+  @ApiProperty({ type: [Number], minItems: 128, maxItems: 2048 })
+  @ArrayMinSize(128)
+  @ArrayMaxSize(2048)
+  showcaseAudioWaveSamples?: number[];
+
+  /**
+   * 音频的播放时长（单位 ms）
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  showcaseAudioDurationMilliSec?: number;
 }
 
 export class PalAppVoice extends IntersectionType(PalAppVoiceDoc, MongoEntity) {
@@ -65,6 +91,9 @@ export class PalAppVoice extends IntersectionType(PalAppVoiceDoc, MongoEntity) {
     palappVoice.updateAt = voice.updateAt;
     palappVoice.updateBy = voice.updateBy;
     palappVoice.voicer = voice.voicer;
+    palappVoice.showcaseAudioWaveSamples = voice.showcaseAudioWaveSamples;
+    palappVoice.showcaseAudioDurationMilliSec =
+      voice.showcaseAudioDurationMilliSec;
     return removeUndefinedProperties(palappVoice);
   }
 }

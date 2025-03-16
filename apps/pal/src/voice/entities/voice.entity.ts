@@ -1,7 +1,9 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
+import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
@@ -88,6 +90,27 @@ export class VoiceDoc {
   @IsString()
   @Prop()
   originalVoice?: string;
+
+  /**
+   * 波形采样率
+   */
+  @IsOptional()
+  @IsNumber({}, { each: true })
+  @Type(() => Number)
+  @Prop()
+  @ApiProperty({ type: [Number], minItems: 128, maxItems: 2048 })
+  @ArrayMinSize(128)
+  @ArrayMaxSize(2048)
+  showcaseAudioWaveSamples?: number[];
+
+  /**
+   * 音频的播放时长（单位 ms）
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop()
+  showcaseAudioDurationMilliSec?: number;
 }
 
 export const VoiceSchema = helper(SchemaFactory.createForClass(VoiceDoc));

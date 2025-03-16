@@ -1440,6 +1440,10 @@ export type CreateVirtualDeviceDto = {
      */
     jungTheory?: (JungTheory);
     /**
+     * 称号
+     */
+    epithet?: (Epithet);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -1458,6 +1462,10 @@ export type CreateVirtualDeviceDto = {
 };
 
 export type CreateVoiceDto = {
+    /**
+     * 波形采样率
+     */
+    showcaseAudioWaveSamples?: Array<(number)>;
     /**
      * 声音模型Id
      */
@@ -1491,6 +1499,10 @@ export type CreateVoiceDto = {
      * 原语音
      */
     originalVoice?: string;
+    /**
+     * 音频的播放时长（单位 ms）
+     */
+    showcaseAudioDurationMilliSec?: number;
 };
 
 export type DailyDurationDoc = {
@@ -1802,7 +1814,7 @@ export type DeviceLogSource = 'User' | 'AIOT' | 'system';
 /**
  * 类别
  */
-export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND';
+export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND';
 
 export type DgcGenRecord = {
     status?: DgcGenRecordStatus;
@@ -1937,6 +1949,12 @@ export type EmotionStatDoc = {
     content: string;
     percent: number;
     color: string;
+};
+
+export type Epithet = {
+    title: string;
+    description: string;
+    calculationState: string;
 };
 
 /**
@@ -2550,6 +2568,7 @@ export type MITheory = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
+    calculationState: string;
 };
 
 export type Moderation = {
@@ -4102,6 +4121,12 @@ export type UpdateVirtualDeviceDto = {
     voiceId?: string;
 };
 
+export type UpdateVirtualDeviceEpithetDto = {
+    title: string;
+    description: string;
+    calculationState: string;
+};
+
 export type UpdateVirtualDeviceJungTheoryDto = {
     extraThinking: number;
     introThinking: number;
@@ -4151,9 +4176,14 @@ export type UpdateVirtualDeviceMiTheoryDto = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
+    calculationState: string;
 };
 
 export type UpdateVoiceDto = {
+    /**
+     * 波形采样率
+     */
+    showcaseAudioWaveSamples?: Array<(number)>;
     /**
      * 头像
      */
@@ -4183,6 +4213,10 @@ export type UpdateVoiceDto = {
      * 原语音
      */
     originalVoice?: string;
+    /**
+     * 音频的播放时长（单位 ms）
+     */
+    showcaseAudioDurationMilliSec?: number;
     /**
      * 声音模型Id
      */
@@ -4300,6 +4334,10 @@ export type VirtualDevice = {
      */
     jungTheory?: (JungTheory);
     /**
+     * 称号
+     */
+    epithet?: (Epithet);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -4405,6 +4443,10 @@ export type VirtualDeviceWithChar = {
      */
     jungTheory?: (JungTheory);
     /**
+     * 称号
+     */
+    epithet?: (Epithet);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -4468,6 +4510,10 @@ export type VirtualDeviceWithChar = {
 
 export type Voice = {
     /**
+     * 波形采样率
+     */
+    showcaseAudioWaveSamples?: Array<(number)>;
+    /**
      * 头像
      */
     avatar?: string;
@@ -4500,6 +4546,10 @@ export type Voice = {
      * 原语音
      */
     originalVoice?: string;
+    /**
+     * 音频的播放时长（单位 ms）
+     */
+    showcaseAudioDurationMilliSec?: number;
     /**
      * Entity id
      */
@@ -5907,6 +5957,17 @@ export type UpdateVirtualDeviceJungTheoryData = {
 export type UpdateVirtualDeviceJungTheoryResponse = (VirtualDevice);
 
 export type UpdateVirtualDeviceJungTheoryError = unknown;
+
+export type UpdateVirtualDeviceEpithetData = {
+    body: UpdateVirtualDeviceEpithetDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type UpdateVirtualDeviceEpithetResponse = (VirtualDevice);
+
+export type UpdateVirtualDeviceEpithetError = unknown;
 
 export type ListVdFamilyMembersData = {
     path: {
@@ -8850,6 +8911,13 @@ export const UpdateVirtualDeviceMiTheoryResponseTransformer: UpdateVirtualDevice
 export type UpdateVirtualDeviceJungTheoryResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceJungTheoryResponse>;
 
 export const UpdateVirtualDeviceJungTheoryResponseTransformer: UpdateVirtualDeviceJungTheoryResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateVirtualDeviceEpithetResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceEpithetResponse>;
+
+export const UpdateVirtualDeviceEpithetResponseTransformer: UpdateVirtualDeviceEpithetResponseTransformer = async (data) => {
     VirtualDeviceModelResponseTransformer(data);
     return data;
 };

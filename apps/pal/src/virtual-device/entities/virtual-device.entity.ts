@@ -271,6 +271,11 @@ export class MITheoryDoc {
   @Max(1)
   @Prop()
   existential: number;
+
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  calculationState: string;
 }
 
 export const MITheorySchema = SchemaFactory.createForClass(MITheoryDoc);
@@ -353,6 +358,30 @@ export class JungTheoryDoc {
 
 export const JungTheorySchema = SchemaFactory.createForClass(JungTheoryDoc);
 export class JungTheory extends JungTheoryDoc {}
+
+/**
+ * 称号
+ */
+@Schema({ _id: false })
+export class EpithetDoc {
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  title: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  description: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  calculationState: string;
+}
+
+export const EpithetSchema = SchemaFactory.createForClass(EpithetDoc);
+export class Epithet extends EpithetDoc {}
 
 @Schema()
 export class VirtualDeviceDoc {
@@ -445,6 +474,16 @@ export class VirtualDeviceDoc {
   @Type(() => JungTheory)
   @Prop({ type: JungTheorySchema })
   jungTheory?: JungTheory;
+
+  /**
+   * 称号
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => Epithet)
+  @Prop({ type: EpithetSchema })
+  epithet?: Epithet;
 
   /**
    * 名称，这里指角色名称

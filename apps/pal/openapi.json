@@ -1,5 +1,5 @@
 {
-  "hash": "802b5b77c4b86ddf20081266057c0df0266a8057dd88461c0f6ddabc46e9bc53",
+  "hash": "286c8676da18c80b05a67dcf2028df524e06922a0a91d5968e9df75d8a04e5fc",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -4286,6 +4286,53 @@
         "responses": {
           "200": {
             "description": "The virtualDevice jungTheory updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualDevice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/virtual-devices/{virtualDeviceId}/@updateEpithet": {
+      "patch": {
+        "operationId": "updateVirtualDeviceEpithet",
+        "summary": "",
+        "description": "Update virtualDevice Epithet",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVirtualDeviceEpithetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The virtualDevice epithet updated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13064,6 +13111,9 @@
           "existential": {
             "type": "number",
             "description": "存在智能（Existential Intelligence）"
+          },
+          "calculationState": {
+            "type": "string"
           }
         },
         "required": [
@@ -13075,7 +13125,8 @@
           "interpersonal",
           "introspective",
           "naturalistic",
-          "existential"
+          "existential",
+          "calculationState"
         ]
       },
       "JungTheory": {
@@ -13118,6 +13169,25 @@
           "introSensing",
           "extraIntuition",
           "introIntuition",
+          "calculationState"
+        ]
+      },
+      "Epithet": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "calculationState": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description",
           "calculationState"
         ]
       },
@@ -13223,6 +13293,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/JungTheory"
+              }
+            ]
+          },
+          "epithet": {
+            "description": "称号",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Epithet"
               }
             ]
           },
@@ -13423,6 +13501,7 @@
           "VD_REPORT_CREATED",
           "VD_MIT_UPDATED",
           "VD_JT_UPDATED",
+          "VD_EPITHET_UPDATED",
           "VD_ACHIEVEMENT_UPDATED",
           "AIOT_INPUT_MESSAGE",
           "AITO_OUTPUT_MESSAGE",
@@ -14407,6 +14486,15 @@
       "Voice": {
         "type": "object",
         "properties": {
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "avatar": {
             "type": "string",
             "description": "头像"
@@ -14445,6 +14533,10 @@
           "originalVoice": {
             "type": "string",
             "description": "原语音"
+          },
+          "showcaseAudioDurationMilliSec": {
+            "type": "number",
+            "description": "音频的播放时长（单位 ms）"
           },
           "id": {
             "type": "string",
@@ -14905,6 +14997,14 @@
               }
             ]
           },
+          "epithet": {
+            "description": "称号",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Epithet"
+              }
+            ]
+          },
           "name": {
             "type": "string",
             "description": "名称，这里指角色名称"
@@ -15022,6 +15122,9 @@
           "existential": {
             "type": "number",
             "description": "存在智能（Existential Intelligence）"
+          },
+          "calculationState": {
+            "type": "string"
           }
         },
         "required": [
@@ -15033,7 +15136,8 @@
           "interpersonal",
           "introspective",
           "naturalistic",
-          "existential"
+          "existential",
+          "calculationState"
         ]
       },
       "UpdateVirtualDeviceJungTheoryDto": {
@@ -15076,6 +15180,25 @@
           "introSensing",
           "extraIntuition",
           "introIntuition",
+          "calculationState"
+        ]
+      },
+      "UpdateVirtualDeviceEpithetDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "calculationState": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description",
           "calculationState"
         ]
       },
@@ -15184,6 +15307,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/JungTheory"
+              }
+            ]
+          },
+          "epithet": {
+            "description": "称号",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Epithet"
               }
             ]
           },
@@ -17348,6 +17479,15 @@
       "CreateVoiceDto": {
         "type": "object",
         "properties": {
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "ttsModelId": {
             "type": "string",
             "description": "声音模型Id"
@@ -17382,6 +17522,10 @@
           "originalVoice": {
             "type": "string",
             "description": "原语音"
+          },
+          "showcaseAudioDurationMilliSec": {
+            "type": "number",
+            "description": "音频的播放时长（单位 ms）"
           }
         },
         "required": [
@@ -17395,6 +17539,15 @@
       "UpdateVoiceDto": {
         "type": "object",
         "properties": {
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "avatar": {
             "type": "string",
             "description": "头像"
@@ -17425,6 +17578,10 @@
           "originalVoice": {
             "type": "string",
             "description": "原语音"
+          },
+          "showcaseAudioDurationMilliSec": {
+            "type": "number",
+            "description": "音频的播放时长（单位 ms）"
           },
           "ttsModelId": {
             "type": "string",

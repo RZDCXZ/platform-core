@@ -1,5 +1,5 @@
 {
-  "hash": "b2e2c977a08d301dcf3d291d27e67e56cd11bb95fac74cf923c8d1c3eeb160fa",
+  "hash": "81214a246dac0e28c3c984fda6cefc78d0c9ae24532e5c5c0eba12bfffc77d8d",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10218,6 +10218,7 @@
           "VD_REPORT_CREATED",
           "VD_MIT_UPDATED",
           "VD_JT_UPDATED",
+          "VD_EPITHET_UPDATED",
           "VD_ACHIEVEMENT_UPDATED",
           "AIOT_INPUT_MESSAGE",
           "AITO_OUTPUT_MESSAGE",

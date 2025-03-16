@@ -29,6 +29,7 @@ import {
 import { UserService } from 'src/user';
 
 import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
+import { UpdateVirtualDeviceEpithetDto } from './dto/update-epithet.dto';
 import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
 import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
 import {
@@ -314,6 +315,7 @@ describe('VirtualDeviceService', () => {
         introspective: 7,
         naturalistic: 8,
         existential: 9,
+        calculationState: 'test',
       };
       const toBeUpdated =
         await virtualDeviceService.create(mockVirtualDevice());
@@ -343,6 +345,21 @@ describe('VirtualDeviceService', () => {
         jungTheoryDto,
       );
       expect(updated).toMatchObject({ jungTheory: jungTheoryDto });
+    });
+
+    it('should update virtual device epithet', async () => {
+      const epithetDto: UpdateVirtualDeviceEpithetDto = {
+        title: 'title',
+        description: 'description',
+        calculationState: 'test',
+      };
+      const toBeUpdated =
+        await virtualDeviceService.create(mockVirtualDevice());
+      const updated = await virtualDeviceService.updateEpithet(
+        toBeUpdated.id,
+        epithetDto,
+      );
+      expect(updated).toMatchObject({ epithet: epithetDto });
     });
   });
 

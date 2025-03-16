@@ -296,6 +296,10 @@ export class PalAppMITheory {
   @Max(1)
   @Type(() => Number)
   existential: number;
+
+  @IsNotEmpty()
+  @IsString()
+  calculationState: string;
 }
 
 /**
@@ -357,6 +361,23 @@ export class PalAppJungTheory {
   @Max(1)
   @Type(() => Number)
   introIntuition: number;
+
+  @IsNotEmpty()
+  @IsString()
+  calculationState: string;
+}
+
+/**
+ * 称号
+ */
+export class PalAppEpithet {
+  @IsNotEmpty()
+  @IsString()
+  title: string;
+
+  @IsNotEmpty()
+  @IsString()
+  description: string;
 
   @IsNotEmpty()
   @IsString()
@@ -438,6 +459,15 @@ export class PalAppVirtualDeviceDoc {
   @ValidateNested()
   @Type(() => PalAppJungTheory)
   jungTheory?: PalAppJungTheory;
+
+  /**
+   * 称号
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => PalAppEpithet)
+  epithet?: PalAppEpithet;
 
   /**
    * 名称，这里指角色名称
@@ -553,6 +583,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.lastUsedAt = vd.lastUsedAt;
     palappVD.miTheory = vd.miTheory;
     palappVD.jungTheory = vd.jungTheory;
+    palappVD.epithet = vd.epithet;
     palappVD.name = vd.name;
     palappVD.presetPrompts = vd.presetPrompts
       ? vd.presetPrompts.map((presetPrompt) =>

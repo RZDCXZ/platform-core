@@ -412,6 +412,10 @@ export type PalAppCreateVirtualDeviceDto = {
      */
     jungTheory?: (PalAppJungTheory);
     /**
+     * 称号
+     */
+    epithet?: (PalAppEpithet);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -443,6 +447,12 @@ export type PalAppCreateVirtualDeviceDto = {
      * 总聊天次数
      */
     chatCount?: number;
+};
+
+export type PalAppEpithet = {
+    title: string;
+    description: string;
+    calculationState: string;
 };
 
 export type PalAppFeedback = {
@@ -819,6 +829,7 @@ export type PalAppMITheory = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
+    calculationState: string;
 };
 
 export type PalAppOnlyToken = {
@@ -1434,6 +1445,10 @@ export type PalAppVirtualDevice = {
      */
     jungTheory?: (PalAppJungTheory);
     /**
+     * 称号
+     */
+    epithet?: (PalAppEpithet);
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
@@ -1497,6 +1512,10 @@ export type PalAppVirtualDevice = {
 
 export type PalAppVoice = {
     /**
+     * 波形采样率
+     */
+    showcaseAudioWaveSamples?: Array<(number)>;
+    /**
      * 头像
      */
     avatar?: string;
@@ -1517,6 +1536,10 @@ export type PalAppVoice = {
      */
     showcaseAudio?: string;
     displayOrder?: number;
+    /**
+     * 音频的播放时长（单位 ms）
+     */
+    showcaseAudioDurationMilliSec?: number;
     /**
      * Entity id
      */
