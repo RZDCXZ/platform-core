@@ -52,7 +52,7 @@ export class AccessPolicyScheduleService {
     const characters = await this.characterService.list({ id: characterIds });
     const ops = [];
     for (const character of characters) {
-      const { type, tags } = character;
+      const { type, tags, name } = character;
       const filters = [`type:${type}`].concat(tags.map((v) => `tagId:${v.id}`));
       ops.push({
         updateOne: {
@@ -60,7 +60,7 @@ export class AccessPolicyScheduleService {
             resource: character.id,
             resourceType: ResourceType.CHARACTER,
           },
-          update: { $set: { filters } },
+          update: { $set: { filters, title: name } },
         },
       });
     }

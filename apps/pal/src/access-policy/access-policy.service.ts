@@ -418,10 +418,10 @@ export class AccessPolicyService {
         ],
       });
     }
-    const { type, tags } = character;
+    const { type, tags, name } = character;
     const filters = [`type:${type}`].concat(tags.map((v) => `tagId:${v.id}`));
     return this.accessPolicyModel
-      .findByIdAndUpdate(id, { $set: { filters } }, { new: true })
+      .findByIdAndUpdate(id, { $set: { filters, title: name } }, { new: true })
       .exec();
   }
 }

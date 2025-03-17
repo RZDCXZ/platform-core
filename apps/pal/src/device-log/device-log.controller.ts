@@ -27,6 +27,7 @@ import { errCodes } from 'src/common';
 
 import { DeviceLogBackupService } from './device-log-backup.service';
 import { DeviceLogService } from './device-log.service';
+import { CreateDeviceLogBackupDto } from './dto/create-device-log-backups.dto';
 import { CreateDeviceLogDto } from './dto/create-device-log.dto';
 import { GenerateDeviceLogBackupsDto } from './dto/generate-device-log-backups.dto';
 import { ListDeviceLogBackupQuery } from './dto/list-device-log-backup.dto';
@@ -118,6 +119,19 @@ export class DeviceLogController {
       createAt_lt,
       ...rest,
     });
+  }
+
+  /**
+   * Create device log backup
+   */
+  @ApiOperation({ operationId: 'createDeviceLogBackup' })
+  @ApiCreatedResponse({
+    description: 'The character has been successfully created.',
+    type: DeviceLogBackup,
+  })
+  @Post('backups')
+  createBackup(@Body() createDto: CreateDeviceLogBackupDto) {
+    return this.deviceLogBackupService.create(createDto);
   }
 
   /**

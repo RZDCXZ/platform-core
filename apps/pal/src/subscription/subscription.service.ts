@@ -182,6 +182,25 @@ export class SubscriptionService {
   }
 
   /**
+   * 与pullPendingRenewSubscriptions方法一致，只不过最后直接执行相应方法而不是添加到队列
+   */
+  async batchRenewSubscription() {
+    const { filter } = buildMongooseQuery({
+      nextRenewAt_lt: dayjs().toDate(),
+      status: [SubscriptionStatus.VALID, SubscriptionStatus.CREATED],
+    });
+    const subscriptions = await this.subscriptionModel.find(filter);
+    for (const subscription of subscriptions) {
+      const { channel } = subscription;
+
+      // dgc
+      if (channel === PlanChannel.DEVICE_GIFT_CARD) {
+        await this.renewDgcSubscription(subscription);
+      }
+    }
+  }
+
+  /**
    * 处理dgc订阅
    */
   async renewDgcSubscription(subscription: Subscription) {

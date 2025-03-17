@@ -30,6 +30,7 @@ import { PalAppAcceptInviteVdFamilyMemberDto } from './dto/accept-invite-family-
 import { PalAppCreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
 import { PalAppListConversationQuery } from './dto/list-conversation.dto';
 import { PalAppListReportQuery } from './dto/list-report.dto';
+import { PalAppListVirtualDeviceLogQuery } from './dto/list-virtual-device-log.dto';
 import { PalAppListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
 import { PalAppRejectInviteVdFamilyMemberDto } from './dto/reject-invite-family-member.dto';
 import { PalAppUpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
@@ -39,6 +40,7 @@ import { PalAppConversation } from './entities/conversation.entity';
 import { PalAppGearStateResult } from './entities/gear-state/gear-state-result.entity';
 import { PalAppVdInvitationResult } from './entities/invitation.entity';
 import { PalAppReport } from './entities/report.entity';
+import { PalAppVirtualDeviceLog } from './entities/virtual-device-log.entity';
 import {
   PalAppVdFamilyMember,
   PalAppVirtualDevice,
@@ -558,5 +560,32 @@ export class VirtualDeviceController {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canUnbind(req.user.subject, virtualDevice);
     await this.virtualDeviceService.unbind(req.user.subject, virtualDeviceId);
+  }
+
+  /**
+   * Get virtualDevice logs
+   */
+  @ApiOperation({ operationId: 'listVirtualDeviceLogs' })
+  @ApiOkResponse({
+    description: 'logs of a virtual device.',
+    type: PalAppVirtualDeviceLog,
+  })
+  @Get(':virtualDeviceId/logs')
+  async listVirtualDeviceLogs(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Query() query: PalAppListVirtualDeviceLogQuery,
+    @Res() res: Response,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const { list, count } =
+      await this.virtualDeviceService.listVirtualDeviceLogs(
+        virtualDeviceId,
+        req.user.subject,
+        query,
+      );
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
   }
 }

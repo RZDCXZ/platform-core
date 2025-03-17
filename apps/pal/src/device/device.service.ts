@@ -37,12 +37,15 @@ export class DeviceService {
   }
 
   async list(query: ListPalDeviceQuery): Promise<ListDeviceResult> {
-    const { status, ...rest } = query;
+    const { sn, sku, seriesId, status, ...rest } = query;
     const res = await listDevices({
       query: {
         ...rest,
         bu: settings.init.device.bu,
-        ...(status && { status: status }),
+        ...(sn && { sn: [sn] }),
+        ...(sku && { sku: [sku] }),
+        ...(seriesId && { seriesId: [seriesId] }),
+        ...(status && { status: [status] }),
       },
     } as ListDevicesData);
     const list = res.data.map((device) => plainToClass(PalDevice, device));

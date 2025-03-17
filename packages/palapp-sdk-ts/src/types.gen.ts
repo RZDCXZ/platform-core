@@ -436,6 +436,16 @@ export type PalAppCreateVirtualDeviceDto = {
     chatCount?: number;
 };
 
+/**
+ * 来源
+ */
+export type PalAppDeviceLogSource = 'User' | 'AIOT' | 'system';
+
+/**
+ * 类别
+ */
+export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED';
+
 export type PalAppEpithet = {
     title: string;
     description: string;
@@ -990,6 +1000,55 @@ export type PalAppPlanChannelItem = {
     config: string;
 };
 
+export type PalAppPointBalanceChange = {
+    source: PalAppDeviceLogSource;
+    type: PalAppDeviceLogType;
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceId?: string;
+    /**
+     * 设备 ID
+     */
+    gearId?: string;
+    /**
+     * 角色 ID
+     */
+    characterId?: string;
+    /**
+     * 报告 ID
+     */
+    reportId?: string;
+    /**
+     * 成就 ID
+     */
+    achievementId?: string;
+    /**
+     * 日志详情
+     */
+    payload?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type PalAppPresetPrompt = {
     /**
      * 提示词标题
@@ -1331,6 +1390,50 @@ export type PalAppUser = {
     updateBy?: string;
 };
 
+export type PalAppUserCheckInRecord = {
+    type: UserCheckInRecordType;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 用户来源
+     */
+    userScope?: string;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type PalAppVdFamilyMember = {
     relationship?: FamilyMemberRelationship;
     /**
@@ -1496,6 +1599,65 @@ export type PalAppVirtualDevice = {
     updateBy?: string;
 };
 
+export type PalAppVirtualDeviceLog = {
+    source: PalAppVirtualDeviceLogSource;
+    type: PalAppVirtualDeviceLogType;
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceId?: string;
+    /**
+     * 设备 ID
+     */
+    gearId?: string;
+    /**
+     * 角色 ID
+     */
+    characterId?: string;
+    /**
+     * 报告 ID
+     */
+    reportId?: string;
+    /**
+     * 成就 ID
+     */
+    achievementId?: string;
+    /**
+     * 日志详情
+     */
+    payload?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 来源
+ */
+export type PalAppVirtualDeviceLogSource = 'User' | 'AIOT' | 'system';
+
+/**
+ * 类别
+ */
+export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED';
+
 export type PalAppVoice = {
     /**
      * 波形采样率
@@ -1658,6 +1820,11 @@ export type UploadFileDto = {
      */
     dir?: string;
 };
+
+/**
+ * 类型
+ */
+export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
 
 export type HelloResponse = (HealthCheckResult);
 
@@ -2393,6 +2560,42 @@ export type UnbindDeviceResponse = (void);
 
 export type UnbindDeviceError = unknown;
 
+export type ListVirtualDeviceLogsData = {
+    path: {
+        virtualDeviceId: string;
+    };
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 发生时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 发生时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 类别
+         */
+        type?: Array<(string)>;
+    };
+};
+
+export type ListVirtualDeviceLogsResponse = (PalAppVirtualDeviceLog);
+
+export type ListVirtualDeviceLogsError = unknown;
+
 export type ListVoicesByPolicyData = {
     query?: {
         /**
@@ -2525,6 +2728,80 @@ export type RedeemByCodeData = {
 export type RedeemByCodeResponse = (PalAppRedeemByCodeResult);
 
 export type RedeemByCodeError = unknown;
+
+export type AppCheckInResponse = (PalAppUserCheckInRecord);
+
+export type AppCheckInError = unknown;
+
+export type ListUserCheckInRecordsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'day' | '-day';
+        /**
+         * 打卡时间大于
+         */
+        day_gt?: string;
+        /**
+         * 打卡时间大于等于
+         */
+        day_gte?: string;
+        /**
+         * 打卡时间小于
+         */
+        day_lt?: string;
+        /**
+         * 打卡时间小于等于，左开右闭
+         */
+        day_lte?: string;
+        /**
+         * 类型
+         */
+        type?: UserCheckInRecordType;
+    };
+};
+
+export type ListUserCheckInRecordsResponse = (Array<PalAppUserCheckInRecord>);
+
+export type ListUserCheckInRecordsError = unknown;
+
+export type ListPointBalanceChangesData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 发生时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 发生时间小于该时间
+         */
+        createAt_lt?: Date;
+    };
+};
+
+export type ListPointBalanceChangesResponse = (Array<PalAppPointBalanceChange>);
+
+export type ListPointBalanceChangesError = unknown;
 
 export type UploadFileData = {
     body: UploadFileDto;
@@ -2992,6 +3269,25 @@ export const GetAchievementProgressResponseTransformer: GetAchievementProgressRe
     return data;
 };
 
+export type ListVirtualDeviceLogsResponseTransformer = (data: any) => Promise<ListVirtualDeviceLogsResponse>;
+
+export type PalAppVirtualDeviceLogModelResponseTransformer = (data: any) => PalAppVirtualDeviceLog;
+
+export const PalAppVirtualDeviceLogModelResponseTransformer: PalAppVirtualDeviceLogModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListVirtualDeviceLogsResponseTransformer: ListVirtualDeviceLogsResponseTransformer = async (data) => {
+    PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
 export type ListVoicesByPolicyResponseTransformer = (data: any) => Promise<ListVoicesByPolicyResponse>;
 
 export type PalAppVoiceModelResponseTransformer = (data: any) => PalAppVoice;
@@ -3104,6 +3400,58 @@ export type GetMembershipChangeResponseTransformer = (data: any) => Promise<GetM
 
 export const GetMembershipChangeResponseTransformer: GetMembershipChangeResponseTransformer = async (data) => {
     PalAppPaymentModelResponseTransformer(data);
+    return data;
+};
+
+export type AppCheckInResponseTransformer = (data: any) => Promise<AppCheckInResponse>;
+
+export type PalAppUserCheckInRecordModelResponseTransformer = (data: any) => PalAppUserCheckInRecord;
+
+export const PalAppUserCheckInRecordModelResponseTransformer: PalAppUserCheckInRecordModelResponseTransformer = data => {
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const AppCheckInResponseTransformer: AppCheckInResponseTransformer = async (data) => {
+    PalAppUserCheckInRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListUserCheckInRecordsResponseTransformer = (data: any) => Promise<ListUserCheckInRecordsResponse>;
+
+export const ListUserCheckInRecordsResponseTransformer: ListUserCheckInRecordsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppUserCheckInRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type ListPointBalanceChangesResponseTransformer = (data: any) => Promise<ListPointBalanceChangesResponse>;
+
+export type PalAppPointBalanceChangeModelResponseTransformer = (data: any) => PalAppPointBalanceChange;
+
+export const PalAppPointBalanceChangeModelResponseTransformer: PalAppPointBalanceChangeModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListPointBalanceChangesResponseTransformer: ListPointBalanceChangesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppPointBalanceChangeModelResponseTransformer);
+    }
     return data;
 };
 

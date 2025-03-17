@@ -2,12 +2,19 @@ import { faker } from '@faker-js/faker';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { lodash } from '@repo/ts-utils/lodash';
+import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
 
 import { CreatePartnerDto } from './dto/create-partner.dto';
-import { Partner, PartnerSchema } from './entities/partner.entity';
+import { UpdatePartnerDto } from './dto/update-partner.dto';
+import {
+  OutboundType,
+  Partner,
+  PartnerSchema,
+  WarehouseType,
+} from './entities/partner.entity';
 import { PartnerService } from './partner.service';
 
 const mockPartner = (name?: string): CreatePartnerDto => ({
@@ -17,9 +24,6 @@ const mockPartner = (name?: string): CreatePartnerDto => ({
   acl: {
     roles: faker.helpers.arrayElements(
       lodash.range(10).map(() => faker.internet.domainWord()),
-    ),
-    deviceSeries: faker.helpers.arrayElements(
-      lodash.range(10).map(() => faker.number.int({ min: 1, max: 100 })),
     ),
     namespaces: faker.helpers.arrayElements(
       lodash.range(10).map(() => faker.internet.domainWord()),
@@ -102,14 +106,54 @@ describe('PartnerService', () => {
           roles: faker.helpers.arrayElements(
             lodash.range(10).map(() => faker.internet.domainWord()),
           ),
-          deviceSeries: faker.helpers.arrayElements(
-            lodash.range(10).map(() => faker.number.int({ min: 1, max: 100 })),
-          ),
         },
       };
       const updated = await partnerService.update(partner.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
+    });
+
+    it('should update syncConfigWdtWeiWaiXuLie of partner', async () => {
+      const toBeCreated = mockPartner();
+      const partner = await partnerService.create(toBeCreated);
+      // 更新仓库
+      const updateWarehouse: UpdatePartnerDto = {
+        syncConfigWdtWeiWaiXuLie: {
+          warehouse: [
+            {
+              type: WarehouseType.NORMAL,
+              name: 'warehouse1',
+            },
+            {
+              type: WarehouseType.AFTER_SALE,
+              name: 'warehouse2',
+            },
+          ],
+        },
+      };
+      let updated = await partnerService.update(partner.id, updateWarehouse);
+      expect(updated).toBeDefined();
+      expect(updated).toMatchObject(updateWarehouse);
+      // 更新店铺
+      const updateStore: UpdatePartnerDto = {
+        syncConfigWdtWeiWaiXuLie: {
+          store: [
+            {
+              outboundType: OutboundType.WHOLESALE,
+              reseller: new ObjectId().toString(),
+              name: 'store1',
+            },
+            {
+              outboundType: OutboundType.RETAIL,
+              reseller: new ObjectId().toString(),
+              name: 'store2',
+            },
+          ],
+        },
+      };
+      updated = await partnerService.update(partner.id, updateStore);
+      expect(updated).toBeDefined();
+      expect(updated).toMatchObject({ ...updateWarehouse, ...updateStore });
     });
   });
 

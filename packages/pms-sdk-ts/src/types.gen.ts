@@ -431,8 +431,14 @@ export type CreateResellerDto = {
     bu: string;
 };
 
-export type CreateStockHourlySnapshotDto = {
+export type CreateStockSnapshotDto = {
     cutoffTime: Date;
+    mfrNo: number;
+    IotNo: string;
+    sellerNo: number;
+    seriesNo: number;
+    sku?: string;
+    reseller?: string;
     availableStock: number;
     toBeDestroyed: number;
     destroyed: number;
@@ -624,7 +630,7 @@ export type DeviceGenRecord = {
 
 export type DeviceGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
 
-export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND';
+export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED';
 
 export type DeviceMfr = {
     /**
@@ -1534,38 +1540,6 @@ export type Shop = {
     updateBy?: string;
 };
 
-export type StockHourlySnapshot = {
-    cutoffTime: Date;
-    availableStock: number;
-    toBeDestroyed: number;
-    destroyed: number;
-    toBeReceived: number;
-    abnormalShipped: number;
-    toBeShipped: number;
-    refundOnly: number;
-    usedAfterDestroyed: number;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-};
-
 export type StockItem = {
     status: DeviceStatus;
     stockStatus: DeviceStockStatus;
@@ -1612,6 +1586,44 @@ export type StockItem = {
     salesOrderNo?: string;
 };
 
+export type StockSnapshot = {
+    cutoffTime: Date;
+    mfrNo: number;
+    IotNo: string;
+    sellerNo: number;
+    seriesNo: number;
+    sku?: string;
+    reseller?: string;
+    availableStock: number;
+    toBeDestroyed: number;
+    destroyed: number;
+    toBeReceived: number;
+    abnormalShipped: number;
+    toBeShipped: number;
+    refundOnly: number;
+    usedAfterDestroyed: number;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type StockState = {
     status: DeviceStockStatus;
     outboundType?: StockTxnOutboundType;
@@ -1634,24 +1646,8 @@ export type StockState = {
     updateAt?: Date;
 };
 
-export type StockStatsResult = {
-    total: StockTotals;
-    trend: Array<StockTrend>;
-};
-
-export type StockTotals = {
-    availableStock: number;
-    toBeDestroyed: number;
-    destroyed: number;
-    toBeReceived: number;
-    abnormalShipped: number;
-    toBeShipped: number;
-    refundOnly: number;
-    usedAfterDestroyed: number;
-};
-
 export type StockTrend = {
-    timePoint: string;
+    cutoffTime: Date;
     availableStock: number;
     toBeDestroyed: number;
     destroyed: number;
@@ -1785,6 +1781,13 @@ export type StockTxnStatus = 'CREATED' | 'WORKING_INPROGRESS' | 'COMPLETED';
  * 类型
  */
 export type StockTxnType = 'INBOUND' | 'OUTBOUND';
+
+export type SyncErpDto = {
+    /**
+     * ERP同步记录id
+     */
+    erpSyncRecordId: string;
+};
 
 export type UpdateActivationStatusDto = {
     /**
@@ -2046,6 +2049,17 @@ export type UpdateStatusDto = {
      * 设备状态变更说明
      */
     statUpdDesc?: string;
+};
+
+export type UpdateStockSnapshotDto = {
+    availableStock?: number;
+    toBeDestroyed?: number;
+    destroyed?: number;
+    toBeReceived?: number;
+    abnormalShipped?: number;
+    toBeShipped?: number;
+    refundOnly?: number;
+    usedAfterDestroyed?: number;
 };
 
 export type UpsertAboutUsPageDto = {
@@ -2616,6 +2630,10 @@ export type ListDevicesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'lastSeeAt' | '-lastSeeAt' | 'stockState.updateAt' | '-stockState.updateAt';
         /**
+         * 异常状态
+         */
+        abnormalStates?: Array<DeviceAbnormalState>;
+        /**
          * 激活时间大于该时间
          */
         activateAt_gt?: Date;
@@ -2653,6 +2671,10 @@ export type ListDevicesData = {
         id?: Array<(string)>;
         mfrId?: string;
         /**
+         * 生产批次
+         */
+        mfrWeek?: Array<(string)>;
+        /**
          * 设备名称
          */
         name?: string;
@@ -2663,21 +2685,24 @@ export type ListDevicesData = {
         /**
          * 销售订单号
          */
-        salesOrderNo?: string;
+        salesOrderNo?: Array<(string)>;
         sellerId?: string;
-        seriesId?: string;
         /**
-         * SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码
+         * 设备系列
          */
-        sku?: string;
+        seriesId?: Array<(string)>;
         /**
-         * SN
+         * SKU
          */
-        sn?: string;
+        sku?: Array<(string)>;
         /**
-         * 设备状态
+         * 设备 SN
          */
-        status?: DeviceStatus;
+        sn?: Array<(string)>;
+        /**
+         * 销售状态
+         */
+        status?: Array<DeviceStatus>;
         /**
          * 出入库类型
          */
@@ -2685,11 +2710,11 @@ export type ListDevicesData = {
         /**
          * 经销商ID
          */
-        'stockState.reseller'?: string;
+        'stockState.reseller'?: Array<(string)>;
         /**
-         * PMS状态
+         * 库存状态
          */
-        'stockState.status'?: DeviceStockStatus;
+        'stockState.status'?: Array<DeviceStockStatus>;
         /**
          * 最新出入库时间
          */
@@ -2788,6 +2813,10 @@ export type AggregateDevicesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'lastSeeAt' | '-lastSeeAt' | 'stockState.updateAt' | '-stockState.updateAt';
         /**
+         * 异常状态
+         */
+        abnormalStates?: Array<DeviceAbnormalState>;
+        /**
          * 激活时间大于该时间
          */
         activateAt_gt?: Date;
@@ -2825,6 +2854,10 @@ export type AggregateDevicesData = {
         id?: Array<(string)>;
         mfrId?: string;
         /**
+         * 生产批次
+         */
+        mfrWeek?: Array<(string)>;
+        /**
          * 设备名称
          */
         name?: string;
@@ -2835,21 +2868,24 @@ export type AggregateDevicesData = {
         /**
          * 销售订单号
          */
-        salesOrderNo?: string;
+        salesOrderNo?: Array<(string)>;
         sellerId?: string;
-        seriesId?: string;
         /**
-         * SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码
+         * 设备系列
          */
-        sku?: string;
+        seriesId?: Array<(string)>;
         /**
-         * SN
+         * SKU
          */
-        sn?: string;
+        sku?: Array<(string)>;
         /**
-         * 设备状态
+         * 设备 SN
          */
-        status?: DeviceStatus;
+        sn?: Array<(string)>;
+        /**
+         * 销售状态
+         */
+        status?: Array<DeviceStatus>;
         /**
          * 出入库类型
          */
@@ -2857,11 +2893,11 @@ export type AggregateDevicesData = {
         /**
          * 经销商ID
          */
-        'stockState.reseller'?: string;
+        'stockState.reseller'?: Array<(string)>;
         /**
-         * PMS状态
+         * 库存状态
          */
-        'stockState.status'?: DeviceStockStatus;
+        'stockState.status'?: Array<DeviceStockStatus>;
         /**
          * 最新出入库时间
          */
@@ -2994,6 +3030,14 @@ export type UpdateDeviceSalesOrderNoResponse = (Device | {
 });
 
 export type UpdateDeviceSalesOrderNoError = unknown;
+
+export type SyncErpRecordData = {
+    body: SyncErpDto;
+};
+
+export type SyncErpRecordResponse = (void);
+
+export type SyncErpRecordError = unknown;
 
 export type ListStockTxnData = {
     query?: {
@@ -3724,48 +3768,6 @@ export type UpsertGiztoyApplicationContentResponse = (GiztoyApplicationPage);
 
 export type UpsertGiztoyApplicationContentError = unknown;
 
-export type CreateStockSnapshotData = {
-    body: CreateStockHourlySnapshotDto;
-};
-
-export type CreateStockSnapshotResponse = (StockHourlySnapshot);
-
-export type CreateStockSnapshotError = unknown;
-
-export type GetStockStatsData = {
-    query?: {
-        endTime?: string;
-        startTime?: string;
-        timezone?: string;
-    };
-};
-
-export type GetStockStatsResponse = (StockStatsResult);
-
-export type GetStockStatsError = unknown;
-
-export type ListStockHourlySnapshotData = {
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'cutoffTime' | '-cutoffTime';
-        cutoffTime_gt?: string;
-        cutoffTime_gte?: string;
-        cutoffTime_lt?: string;
-        cutoffTime_lte?: string;
-    };
-};
-
-export type ListStockHourlySnapshotResponse = (Array<StockHourlySnapshot>);
-
-export type ListStockHourlySnapshotError = unknown;
-
 export type ListStockItemData = {
     query?: {
         /**
@@ -4216,6 +4218,127 @@ export type DeleteAssetData = {
 export type DeleteAssetResponse = (void);
 
 export type DeleteAssetError = unknown;
+
+export type GetStockSnapshotDailyTimelineData = {
+    query?: {
+        endTime?: string;
+        IotNo?: Array<(string)>;
+        mfrNo?: Array<(number)>;
+        reseller?: Array<(string)>;
+        sellerNo?: Array<(number)>;
+        seriesNo?: Array<(number)>;
+        sku?: Array<(string)>;
+        startTime?: string;
+        timezone?: string;
+    };
+};
+
+export type GetStockSnapshotDailyTimelineResponse = (Array<StockTrend>);
+
+export type GetStockSnapshotDailyTimelineError = unknown;
+
+export type TakeStockSnapshotResponse = (StockTrend);
+
+export type TakeStockSnapshotError = unknown;
+
+export type PreviewStockSnapshotResponse = (StockTrend);
+
+export type PreviewStockSnapshotError = unknown;
+
+export type CreateStockSnapshotData = {
+    body: CreateStockSnapshotDto;
+};
+
+export type CreateStockSnapshotResponse = (StockSnapshot | {
+    [key: string]: unknown;
+});
+
+export type CreateStockSnapshotError = unknown;
+
+export type ListStockSnapshotData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'cutoffTime' | '-cutoffTime';
+        cutoffTime?: Date;
+        /**
+         * 截止时间大于等于该时间
+         */
+        cutoffTime_gte?: Date;
+        /**
+         * 截止时间小于等于该时间
+         */
+        cutoffTime_lte?: Date;
+        /**
+         * IoT编号
+         */
+        IotNo?: Array<(string)>;
+        /**
+         * 制造商编号
+         */
+        mfrNo?: Array<(string)>;
+        /**
+         * 经销商
+         */
+        reseller?: Array<(string)>;
+        /**
+         * 销售商编号
+         */
+        sellerNo?: Array<(string)>;
+        /**
+         * 系列编号
+         */
+        seriesNo?: Array<(string)>;
+        /**
+         * SKU
+         */
+        sku?: Array<(string)>;
+    };
+};
+
+export type ListStockSnapshotResponse = (Array<StockSnapshot>);
+
+export type ListStockSnapshotError = unknown;
+
+export type GetStockSnapshotData = {
+    path: {
+        id: string;
+    };
+};
+
+export type GetStockSnapshotResponse = (StockSnapshot);
+
+export type GetStockSnapshotError = unknown;
+
+export type UpdateStockSnapshotData = {
+    body: UpdateStockSnapshotDto;
+    path: {
+        id: string;
+    };
+};
+
+export type UpdateStockSnapshotResponse = (StockSnapshot);
+
+export type UpdateStockSnapshotError = unknown;
+
+export type DeleteSnapshotData = {
+    path: {
+        id: string;
+    };
+};
+
+export type DeleteSnapshotResponse = (void);
+
+export type DeleteSnapshotError = unknown;
 
 export type CreateDeviceGenRecordResponseTransformer = (data: any) => Promise<CreateDeviceGenRecordResponse>;
 
@@ -4987,37 +5110,6 @@ export const UpsertGiztoyApplicationContentResponseTransformer: UpsertGiztoyAppl
     return data;
 };
 
-export type CreateStockSnapshotResponseTransformer = (data: any) => Promise<CreateStockSnapshotResponse>;
-
-export type StockHourlySnapshotModelResponseTransformer = (data: any) => StockHourlySnapshot;
-
-export const StockHourlySnapshotModelResponseTransformer: StockHourlySnapshotModelResponseTransformer = data => {
-    if (data?.cutoffTime) {
-        data.cutoffTime = new Date(data.cutoffTime);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export const CreateStockSnapshotResponseTransformer: CreateStockSnapshotResponseTransformer = async (data) => {
-    StockHourlySnapshotModelResponseTransformer(data);
-    return data;
-};
-
-export type ListStockHourlySnapshotResponseTransformer = (data: any) => Promise<ListStockHourlySnapshotResponse>;
-
-export const ListStockHourlySnapshotResponseTransformer: ListStockHourlySnapshotResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(StockHourlySnapshotModelResponseTransformer);
-    }
-    return data;
-};
-
 export type ListStockItemResponseTransformer = (data: any) => Promise<ListStockItemResponse>;
 
 export type StockItemModelResponseTransformer = (data: any) => StockItem;
@@ -5296,5 +5388,68 @@ export type UpdateAssetResponseTransformer = (data: any) => Promise<UpdateAssetR
 
 export const UpdateAssetResponseTransformer: UpdateAssetResponseTransformer = async (data) => {
     AssetModelResponseTransformer(data);
+    return data;
+};
+
+export type GetStockSnapshotDailyTimelineResponseTransformer = (data: any) => Promise<GetStockSnapshotDailyTimelineResponse>;
+
+export type StockTrendModelResponseTransformer = (data: any) => StockTrend;
+
+export const StockTrendModelResponseTransformer: StockTrendModelResponseTransformer = data => {
+    if (data?.cutoffTime) {
+        data.cutoffTime = new Date(data.cutoffTime);
+    }
+    return data;
+};
+
+export const GetStockSnapshotDailyTimelineResponseTransformer: GetStockSnapshotDailyTimelineResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(StockTrendModelResponseTransformer);
+    }
+    return data;
+};
+
+export type PreviewStockSnapshotResponseTransformer = (data: any) => Promise<PreviewStockSnapshotResponse>;
+
+export const PreviewStockSnapshotResponseTransformer: PreviewStockSnapshotResponseTransformer = async (data) => {
+    StockTrendModelResponseTransformer(data);
+    return data;
+};
+
+export type ListStockSnapshotResponseTransformer = (data: any) => Promise<ListStockSnapshotResponse>;
+
+export type StockSnapshotModelResponseTransformer = (data: any) => StockSnapshot;
+
+export const StockSnapshotModelResponseTransformer: StockSnapshotModelResponseTransformer = data => {
+    if (data?.cutoffTime) {
+        data.cutoffTime = new Date(data.cutoffTime);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListStockSnapshotResponseTransformer: ListStockSnapshotResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(StockSnapshotModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetStockSnapshotResponseTransformer = (data: any) => Promise<GetStockSnapshotResponse>;
+
+export const GetStockSnapshotResponseTransformer: GetStockSnapshotResponseTransformer = async (data) => {
+    StockSnapshotModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateStockSnapshotResponseTransformer = (data: any) => Promise<UpdateStockSnapshotResponse>;
+
+export const UpdateStockSnapshotResponseTransformer: UpdateStockSnapshotResponseTransformer = async (data) => {
+    StockSnapshotModelResponseTransformer(data);
     return data;
 };

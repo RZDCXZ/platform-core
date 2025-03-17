@@ -9,4 +9,13 @@ export const settings = env({
     user: 'admin',
     password: 'Hai12345',
   },
+  auth: {
+    endpoint: 'https://api.v17.uat.haivivi.com',
+  },
+  pal: {
+    endpoint: 'https://api.v17.uat.haivivi.com',
+  },
+  authentication: {
+    key: 'root-session-key',
+  },
 });

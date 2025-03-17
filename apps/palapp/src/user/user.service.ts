@@ -1,11 +1,15 @@
 import { getProject } from '@haivivi/aiot-sdk-ts-fetch';
 import { createSession, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
 import {
+  createUserCheckInRecord,
   getMembershipByUser,
   getPayment,
   getUser,
+  listDeviceLogs,
+  ListDeviceLogsData,
   listPayments,
   ListPaymentsData,
+  listUserCheckInRecords,
   redeemMembershipByCode,
 } from '@haivivi/pal-sdk-ts-fetch';
 import { ForbiddenException, Injectable } from '@nestjs/common';
@@ -16,11 +20,19 @@ import { errCodes } from 'src/common';
 import { settings, storage } from 'src/config';
 
 import { PalAppListPaymentQuery } from './dto/list-payment.dto';
+import { PalAppListPointBalanceChangeQuery } from './dto/list-point-balance-change.dto';
+import { ListPalAppUserCheckInRecordQuery } from './dto/list-user-check-in-record.dto';
 import { UpdateDgcByRedeem } from './dto/update-dgc-by-redeem.dto';
 import { PalAppMembership } from './entities/membership.entity';
 import { PalAppOnlyToken } from './entities/only-token.entity';
 import { PalAppPayment } from './entities/payment.entity';
+import {
+  PalAppDeviceLogSource,
+  PalAppDeviceLogType,
+  PalAppPointBalanceChange,
+} from './entities/point-balance-change.entity';
 import { PalAppRedeemByCodeResult } from './entities/redeem-by-code.entity';
+import { PalAppUserCheckInRecord } from './entities/user-check-in-record.entity';
 import { PalAppUser } from './entities/user.entity';
 
 const MQTT_SCOPE = settings.mqtt.prefix;
@@ -29,6 +41,44 @@ const TOKEN_EXPIRES_IN = '1h';
 
 export type ListPaymentResult = {
   list: PalAppPayment[];
+  count: number;
+};
+
+export type ListUserCheckInRecordResult = {
+  list: PalAppUserCheckInRecord[];
+  count: number;
+};
+
+const changeListUserCheckInRecordDto = (
+  query: ListPalAppUserCheckInRecordQuery,
+) => {
+  const { day_gt, day_gte, day_lt, day_lte, _sort, ...rest } = query;
+  const q: Record<string, any> = { ...rest };
+  if (_sort) {
+    if (_sort.includes('day')) {
+      const index = _sort.indexOf('day');
+      q._sort = _sort.slice(0, index) + 'checkInAt';
+    } else {
+      q._sort = _sort;
+    }
+  }
+  if (day_gt) {
+    q.checkInAt_gt = day_gt;
+  }
+  if (day_gte) {
+    q.checkInAt_gte = day_gte;
+  }
+  if (day_lt) {
+    q.checkInAt_lt = day_lt;
+  }
+  if (day_lte) {
+    q.checkInAt_lte = day_lte;
+  }
+  return q;
+};
+
+export type ListPointBalanceChangeResult = {
+  list: PalAppPointBalanceChange[];
   count: number;
 };
 
@@ -157,5 +207,55 @@ export class UserService {
       campaigId: result.data.campaign.id,
       campaigName: result.data.campaign.name,
     };
+  }
+
+  async listUserCheckInRecords(
+    uid: string,
+    query: ListPalAppUserCheckInRecordQuery,
+  ): Promise<ListUserCheckInRecordResult> {
+    const res = await listUserCheckInRecords({
+      query: {
+        userId: uid,
+        ...changeListUserCheckInRecordDto(query),
+      },
+    });
+    const list = res.data.map((userCheckInRecord) =>
+      PalAppUserCheckInRecord.transToInstance(userCheckInRecord),
+    );
+    const count = Number(res.response.headers.get('x-total-count'));
+    return { list, count };
+  }
+
+  async appCheckIn(uid: string): Promise<PalAppUserCheckInRecord> {
+    const res = await createUserCheckInRecord({
+      body: {
+        userId: uid,
+        type: 'DAILY_APP_CHECK_IN',
+        checkInAt: dayjs().startOf('day').toDate(),
+      },
+    });
+    return PalAppUserCheckInRecord.transToInstance(res.data);
+  }
+
+  async listPointBalanceChanges(
+    uid: string,
+    query: PalAppListPointBalanceChangeQuery,
+  ): Promise<ListPointBalanceChangeResult> {
+    const res = await listDeviceLogs({
+      query: {
+        source: PalAppDeviceLogSource.SYSTEM,
+        type: [
+          PalAppDeviceLogType.USER_POINT_ADDED,
+          PalAppDeviceLogType.USER_POINT_SUBTRACTED,
+        ],
+        userId: uid,
+        ...query,
+      } as ListDeviceLogsData,
+    });
+    const list = res.data.map((deviceLog) =>
+      PalAppPointBalanceChange.transToInstance(deviceLog),
+    );
+    const count = Number(res.response.headers.get('x-total-count'));
+    return { list, count };
   }
 }

@@ -205,6 +205,14 @@ export class DeviceLogBackupDoc {
   @IsString()
   @Prop()
   remark?: string;
+
+  /**
+   * deviceLog id数组
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  @Prop()
+  logIds?: string[];
 }
 
 export const DeviceLogBackupSchema = helper(
@@ -246,3 +254,10 @@ DeviceLogBackupSchema.index({
   'timeRange.start': 1,
   'timeRange.end': 1,
 });
+DeviceLogBackupSchema.index(
+  { logIds: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { logIds: { $exists: true } },
+  },
+);

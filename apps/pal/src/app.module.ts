@@ -33,6 +33,7 @@ import { DeviceModule } from './device/device.module'; // eslint-disable-line
 import { DgcGenRecordModule } from './dgc-gen-record';
 import { DiscountOrderTicketModule } from './discount-order-ticket';
 import { FeedbackModule } from './feedback';
+import { GearCheckInRecordModule } from './gear-check-in-record/gear-check-in-record.module';
 import { HelloController } from './hello.controller';
 import { InboxMessageModule } from './inbox-message';
 import { InvitationModule } from './invitation';
@@ -55,6 +56,7 @@ import { TtsModelModule } from './tts-model';
 import { TunedLLMModule } from './tuned-llm';
 import { UploaderModule } from './uploader';
 import { UserModule } from './user/user.module';
+import { UserCheckInRecordModule } from './user-check-in-record/user-check-in-record.module';
 import { VirtualDeviceModule } from './virtual-device/virtual-device.module';
 import { VoiceModule } from './voice';
 import { WebsiteContentModule } from './website-content';
@@ -125,6 +127,8 @@ import { WebsiteContentModule } from './website-content';
     AccessPolicyModule,
     TriggerModule,
     RedisLruModule,
+    UserCheckInRecordModule,
+    GearCheckInRecordModule,
   ],
   controllers: [HelloController],
   providers: [

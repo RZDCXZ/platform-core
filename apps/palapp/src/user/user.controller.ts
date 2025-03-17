@@ -25,11 +25,15 @@ import { RequestWithPassport } from 'src/auth';
 import { UserThrottlerGuard } from 'src/common/user-throttler.guard';
 
 import { PalAppListPaymentQuery } from './dto/list-payment.dto';
+import { PalAppListPointBalanceChangeQuery } from './dto/list-point-balance-change.dto';
+import { ListPalAppUserCheckInRecordQuery } from './dto/list-user-check-in-record.dto';
 import { UpdateDgcByRedeem } from './dto/update-dgc-by-redeem.dto';
 import { PalAppMembership } from './entities/membership.entity';
 import { PalAppOnlyToken } from './entities/only-token.entity';
 import { PalAppPayment } from './entities/payment.entity';
+import { PalAppPointBalanceChange } from './entities/point-balance-change.entity';
 import { PalAppRedeemByCodeResult } from './entities/redeem-by-code.entity';
+import { PalAppUserCheckInRecord } from './entities/user-check-in-record.entity';
 import { PalAppUser } from './entities/user.entity';
 import { UserService } from './user.service';
 
@@ -152,5 +156,62 @@ export class UserController {
     @Body() body: UpdateDgcByRedeem,
   ): Promise<PalAppRedeemByCodeResult> {
     return await this.userService.redeemByCode(req.user.subject, body);
+  }
+
+  /**
+   * appCheckIn
+   */
+  @ApiOperation({ operationId: 'appCheckIn' })
+  @ApiCreatedResponse({
+    description: 'app has checked in successfully',
+    type: PalAppUserCheckInRecord,
+  })
+  @Post('app-check-in')
+  appCheckIn(@Request() req: RequestWithPassport) {
+    return this.userService.appCheckIn(req.user.subject);
+  }
+
+  /**
+   * List userCheckInRecords
+   */
+  @ApiOperation({ operationId: 'listUserCheckInRecords' })
+  @ApiOkResponse({
+    description: 'A paged array of userCheckInRecords.',
+    type: [PalAppUserCheckInRecord],
+  })
+  @Get('user-check-in-records')
+  async listUserCheckInRecords(
+    @Request() req: RequestWithPassport,
+    @Query() query: ListPalAppUserCheckInRecordQuery,
+    @Res() res: Response,
+  ) {
+    const { count, list } = await this.userService.listUserCheckInRecords(
+      req.user.subject,
+      query,
+    );
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
+  }
+
+  /**
+   * List pointBalanceChanges
+   */
+  @ApiOperation({ operationId: 'listPointBalanceChanges' })
+  @ApiOkResponse({
+    description: 'A paged array of pointBalanceChanges.',
+    type: [PalAppPointBalanceChange],
+  })
+  @Get('point-balance-changes')
+  async listPointBalanceChanges(
+    @Request() req: RequestWithPassport,
+    @Query() query: PalAppListPointBalanceChangeQuery,
+    @Res() res: Response,
+  ) {
+    const { count, list } = await this.userService.listPointBalanceChanges(
+      req.user.subject,
+      query,
+    );
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
   }
 }

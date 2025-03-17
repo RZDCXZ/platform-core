@@ -12,6 +12,22 @@ import { ListPartnerQuery } from './dto/list-partner.dto';
 import { UpdatePartnerDto } from './dto/update-partner.dto';
 import { Partner, PartnerDocument } from './entities/partner.entity';
 
+const changeUpdateDto = (dto: UpdatePartnerDto) => {
+  const { syncConfigWdtWeiWaiXuLie, ...rest } = dto;
+  const updateDto = { ...rest };
+  if (syncConfigWdtWeiWaiXuLie) {
+    if (syncConfigWdtWeiWaiXuLie.store) {
+      updateDto['syncConfigWdtWeiWaiXuLie.store'] =
+        syncConfigWdtWeiWaiXuLie.store;
+    }
+    if (syncConfigWdtWeiWaiXuLie.warehouse) {
+      updateDto['syncConfigWdtWeiWaiXuLie.warehouse'] =
+        syncConfigWdtWeiWaiXuLie.warehouse;
+    }
+  }
+  return updateDto;
+};
+
 @Injectable()
 export class PartnerService {
   constructor(
@@ -59,9 +75,13 @@ export class PartnerService {
     id: string,
     updateDto: UpdatePartnerDto,
   ): Promise<PartnerDocument | null> {
-    return this.PartnerModel.findByIdAndUpdate(id, updateDto, {
-      new: true,
-    }).exec();
+    return this.PartnerModel.findByIdAndUpdate(
+      id,
+      { $set: changeUpdateDto(updateDto) },
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   delete(id: string) {
@@ -82,7 +102,7 @@ export class PartnerService {
     return roles.every((role) =>
       settings.roles
         .split(',')
-        .filter((role) => role.startsWith('hvv'))
+        .filter((role) => role.startsWith('pt:'))
         .includes(role),
     );
   }

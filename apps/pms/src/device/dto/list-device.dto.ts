@@ -18,22 +18,22 @@ import { QueryDto } from 'src/common';
 import { getSortParams } from 'src/lib/sort';
 import { StockTxnOutboundType } from 'src/stock-txn';
 
-import { DeviceDoc, DeviceStockStatus } from '../entities/device.entity';
+import {
+  DeviceAbnormalState,
+  DeviceDoc,
+  DeviceStatus,
+  DeviceStockStatus,
+} from '../entities/device.entity';
 
 import { CreateDeviceDto } from './create-device.dto';
 
 const sortParams = getSortParams(DeviceDoc);
 export class ListDeviceQuery extends IntersectionType(
-  PartialType(
-    PickType(DeviceDoc, ['status', 'activateCity', 'guaranteeDays'] as const),
-  ),
+  PartialType(PickType(DeviceDoc, ['activateCity', 'guaranteeDays'] as const)),
   PartialType(
     PickType(CreateDeviceDto, [
       'name',
-      'sn',
-      'sku',
       'mfrId',
-      'seriesId',
       'sellerId',
       'genRecordId',
     ] as const),
@@ -109,12 +109,43 @@ export class ListDeviceQuery extends IntersectionType(
   '_sort'?: (typeof sortParams)[number];
 
   /**
-   * PMS状态
+   * 销售状态
    */
   @IsOptional()
-  @IsEnum(DeviceStockStatus)
-  @ApiProperty({ enum: DeviceStockStatus, enumName: 'DeviceStockStatus' })
-  'stockState.status'?: DeviceStockStatus;
+  @IsEnum(DeviceStatus, { each: true })
+  @ApiProperty({ enum: DeviceStatus, enumName: 'DeviceStatus', isArray: true })
+  'status'?: DeviceStatus[];
+
+  /**
+   * 异常状态
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @ApiProperty({
+    enum: DeviceAbnormalState,
+    enumName: 'DeviceAbnormalState',
+    isArray: true,
+  })
+  'abnormalStates'?: DeviceAbnormalState[];
+
+  /**
+   * 生产批次
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'mfrWeek'?: string[];
+
+  /**
+   * 库存状态
+   */
+  @IsOptional()
+  @IsEnum(DeviceStockStatus, { each: true })
+  @ApiProperty({
+    enum: DeviceStockStatus,
+    enumName: 'DeviceStockStatus',
+    isArray: true,
+  })
+  'stockState.status'?: DeviceStockStatus[];
 
   /**
    * 出入库类型
@@ -168,14 +199,35 @@ export class ListDeviceQuery extends IntersectionType(
    * 经销商ID
    */
   @IsOptional()
-  @IsString()
-  @IsMongoId()
-  'stockState.reseller'?: string;
+  @IsString({ each: true })
+  @IsMongoId({ each: true })
+  'stockState.reseller'?: string[];
+
+  /**
+   * 设备 SN
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'sn'?: string[];
+
+  /**
+   * SKU
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'sku'?: string[];
+
+  /**
+   * 设备系列
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'seriesId'?: string[];
 
   /**
    * 销售订单号
    */
   @IsOptional()
-  @IsString()
-  'salesOrderNo'?: string;
+  @IsString({ each: true })
+  'salesOrderNo'?: string[];
 }

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { DeviceGiftCardModule } from 'src/device-gift-card';
+import { DeviceLogModule } from 'src/device-log';
 import { OrderModule } from 'src/order';
 import { PaymentModule } from 'src/payment';
 import { PlanModule } from 'src/plan';
@@ -25,6 +26,7 @@ import { MembershipService } from './membership.service';
     DeviceGiftCardModule,
     PaymentModule,
     UserModule,
+    DeviceLogModule,
   ],
   controllers: [MembershipController],
   providers: [MembershipService],

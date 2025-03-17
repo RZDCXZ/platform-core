@@ -331,7 +331,6 @@ describe('UserService', () => {
       await service.restrictRoles('haivivi', {
         roles: ['r1', 'r4', 'r5'],
       });
-      console.log((await service.get(user1.id)).roles);
       expect((await service.get(user1.id)).roles).toEqual(['r1']);
       expect((await service.get(user2.id)).roles).toEqual(['r1', 'r4']);
       expect((await service.get(user3.id)).roles).toEqual(['r1']);

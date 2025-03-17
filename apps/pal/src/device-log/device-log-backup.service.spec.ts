@@ -3,6 +3,7 @@ import { getUser } from '@haivivi/auth-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from '@repo/ts-utils/dayjs';
+import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 import { createClient, RedisClientType } from 'redis';
 
@@ -12,6 +13,7 @@ import { UserService } from 'src/user';
 
 import { DeviceLogBackupService } from './device-log-backup.service';
 import { DeviceLogService } from './device-log.service';
+import { CreateDeviceLogBackupDto } from './dto/create-device-log-backups.dto';
 import { CreateDeviceLogDto } from './dto/create-device-log.dto';
 import {
   DeviceLogBackup,
@@ -145,10 +147,10 @@ describe('DeviceLogBackupService', () => {
 
   describe('generateDeviceLogBackups', () => {
     it('should generate device log backups', async () => {
-      await deviceLogService.create(mockDeviceLog());
-      await deviceLogService.create(mockDeviceLog());
-      await deviceLogService.create(mockDeviceLog());
-      await deviceLogService.create(mockDeviceLog2());
+      const deviceLog1 = await deviceLogService.create(mockDeviceLog());
+      const deviceLog2 = await deviceLogService.create(mockDeviceLog());
+      const deviceLog3 = await deviceLogService.create(mockDeviceLog());
+      const deviceLog4 = await deviceLogService.create(mockDeviceLog2());
       await deviceLogBackupService.generate(
         dayjs().startOf('day').toDate(),
         dayjs().endOf('day').toDate(),
@@ -162,12 +164,20 @@ describe('DeviceLogBackupService', () => {
       });
       expect(backup1[0].type).toBe(DeviceLogType.VD_CREATED);
       expect(backup1[0].size).toEqual(3);
+      expect(backup1[0].logIds.map((v) => v.toString())).toMatchObject([
+        deviceLog1.id.toString(),
+        deviceLog2.id.toString(),
+        deviceLog3.id.toString(),
+      ]);
 
       const backup2 = await deviceLogBackupService.list({
         userId: '659602f51c6b08c9d3f4ef44',
       });
       expect(backup2[0].type).toBe(DeviceLogType.VD_ACHIEVEMENT_UPDATED);
       expect(backup2[0].size).toEqual(1);
+      expect(backup2[0].logIds.map((v) => v.toString())).toMatchObject([
+        deviceLog4.id.toString(),
+      ]);
     });
   });
 
@@ -256,7 +266,7 @@ describe('DeviceLogBackupService', () => {
 
   describe('saveDeviceLogBackupsToDisk', () => {
     it('should save device log backups to disk', async () => {
-      await deviceLogService.create(mockDeviceLog());
+      const deviceLog = await deviceLogService.create(mockDeviceLog());
       await deviceLogBackupService.generate(
         dayjs().startOf('day').toDate(),
         dayjs().endOf('day').toDate(),
@@ -265,6 +275,8 @@ describe('DeviceLogBackupService', () => {
       const backups = await deviceLogBackupService.list({});
       const deviceLogsCountBefore = await deviceLogModel.countDocuments({});
       expect(backups.length).toBe(1);
+      expect(backups[0].logIds.length).toBe(1);
+      expect(backups[0].logIds[0].toString()).toBe(deviceLog.id.toString());
       expect(deviceLogsCountBefore).toBe(1);
 
       let backup = backups[0];
@@ -273,7 +285,58 @@ describe('DeviceLogBackupService', () => {
       const deviceLogsCount = await deviceLogModel.countDocuments({});
       backup = await deviceLogBackupModel.findById(backup.id);
       expect(backup.status).toBe(DeviceLogBackupStatus.CLOSE);
+      expect(backup.logIds.length).toBe(0);
       expect(deviceLogsCount).toBe(0);
+    });
+  });
+
+  describe('createDeviceLogBackup', () => {
+    it('should throw error while no log matched', async () => {
+      await expect(
+        deviceLogBackupService.create({
+          source: DeviceLogSource.USER,
+          type: DeviceLogType.VD_CREATED,
+          userId: '659602f51c6b08c9d3f4ef43',
+          virtualDeviceIds: '659602f51c6b08c9d3f4ef43',
+          start: dayjs().startOf('day').toDate(),
+          end: dayjs().endOf('day').toDate(),
+        }),
+      ).rejects.toThrowError('No device logs found.');
+    });
+
+    it('should create device log backup', async () => {
+      const dto: CreateDeviceLogBackupDto = {
+        source: DeviceLogSource.USER,
+        type: DeviceLogType.AIOT_INPUT_MESSAGE,
+        userId: new ObjectId().toString(),
+        virtualDeviceIds: new ObjectId().toString(),
+        start: dayjs().startOf('day').toDate(),
+        end: dayjs().endOf('day').toDate(),
+      };
+      await deviceLogService.create({
+        source: DeviceLogSource.USER,
+        type: DeviceLogType.AIOT_INPUT_MESSAGE,
+        userId: dto.userId,
+        virtualDeviceIds: [dto.virtualDeviceIds],
+        payload: 'test 1',
+      });
+      await deviceLogService.create({
+        source: DeviceLogSource.USER,
+        type: DeviceLogType.AIOT_INPUT_MESSAGE,
+        userId: dto.userId,
+        virtualDeviceIds: [dto.virtualDeviceIds],
+        payload: 'test',
+      });
+      await deviceLogService.create({
+        source: DeviceLogSource.SYSTEM,
+        type: DeviceLogType.VD_DELETED,
+        userId: dto.userId,
+        virtualDeviceIds: [dto.virtualDeviceIds],
+      });
+      const created = await deviceLogBackupService.create(dto);
+      expect(created).toBeDefined();
+      expect(created.size).toBe(2);
+      expect(created.status).toBe(DeviceLogBackupStatus.OPEN);
     });
   });
 });

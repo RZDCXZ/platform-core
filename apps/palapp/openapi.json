@@ -2342,6 +2342,108 @@
         ]
       }
     },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/logs": {
+      "get": {
+        "operationId": "listVirtualDeviceLogs",
+        "summary": "",
+        "description": "Get virtualDevice logs",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类别",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "logs of a virtual device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/palapp/v1/voices/@byPolicy": {
       "get": {
         "operationId": "listVoicesByPolicy",
@@ -2787,6 +2889,231 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PalAppRedeemByCodeResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/app-check-in": {
+      "post": {
+        "operationId": "appCheckIn",
+        "summary": "",
+        "description": "appCheckIn",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "app has checked in successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserCheckInRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-check-in-records": {
+      "get": {
+        "operationId": "listUserCheckInRecords",
+        "summary": "",
+        "description": "List userCheckInRecords",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "$ref": "#/components/schemas/UserCheckInRecordType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "day",
+                "-day"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "day_gte",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间大于等于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "day_gt",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间大于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "day_lt",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间小于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "day_lte",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间小于等于，左开右闭",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of userCheckInRecords.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppUserCheckInRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/point-balance-changes": {
+      "get": {
+        "operationId": "listPointBalanceChanges",
+        "summary": "",
+        "description": "List pointBalanceChanges",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of pointBalanceChanges.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppPointBalanceChange"
+                  }
                 }
               }
             }
@@ -4995,6 +5322,99 @@
           "id"
         ]
       },
+      "PalAppVirtualDeviceLogSource": {
+        "type": "string",
+        "description": "来源",
+        "enum": [
+          "User",
+          "AIOT",
+          "system"
+        ]
+      },
+      "PalAppVirtualDeviceLogType": {
+        "type": "string",
+        "description": "类别",
+        "enum": [
+          "VD_BINDING_CHANGED",
+          "VD_UPDATED",
+          "VD_INVITATION",
+          "VD_CREATED",
+          "VD_DELETED",
+          "VD_REPORT_CREATED",
+          "VD_MIT_UPDATED",
+          "VD_JT_UPDATED",
+          "VD_ACHIEVEMENT_UPDATED",
+          "AIOT_INPUT_MESSAGE",
+          "AITO_OUTPUT_MESSAGE",
+          "AITO_INPUT_COMMAND",
+          "AITO_OUTPUT_COMMAND",
+          "USER_POINT_ADDED",
+          "USER_POINT_SUBTRACTED",
+          "VD_EPITHET_UPDATED"
+        ]
+      },
+      "PalAppVirtualDeviceLog": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/PalAppVirtualDeviceLogSource"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PalAppVirtualDeviceLogType"
+          },
+          "virtualDeviceId": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备 ID"
+          },
+          "characterId": {
+            "type": "string",
+            "description": "角色 ID"
+          },
+          "reportId": {
+            "type": "string",
+            "description": "报告 ID"
+          },
+          "achievementId": {
+            "type": "string",
+            "description": "成就 ID"
+          },
+          "payload": {
+            "type": "string",
+            "description": "日志详情"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "source",
+          "type",
+          "id"
+        ]
+      },
       "PalAppMembership": {
         "type": "object",
         "properties": {
@@ -5347,6 +5767,163 @@
         "required": [
           "campaigId",
           "campaigName"
+        ]
+      },
+      "UserCheckInRecordType": {
+        "type": "string",
+        "description": "类型",
+        "enum": [
+          "DAILY_APP_CHECK_IN"
+        ]
+      },
+      "PalAppUserCheckInRecord": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UserCheckInRecordType"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户来源"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "type",
+          "userId",
+          "checkInAt",
+          "id"
+        ]
+      },
+      "PalAppDeviceLogSource": {
+        "type": "string",
+        "description": "来源",
+        "enum": [
+          "User",
+          "AIOT",
+          "system"
+        ]
+      },
+      "PalAppDeviceLogType": {
+        "type": "string",
+        "description": "类别",
+        "enum": [
+          "VD_BINDING_CHANGED",
+          "VD_UPDATED",
+          "VD_INVITATION",
+          "VD_CREATED",
+          "VD_DELETED",
+          "VD_REPORT_CREATED",
+          "VD_MIT_UPDATED",
+          "VD_JT_UPDATED",
+          "VD_ACHIEVEMENT_UPDATED",
+          "AIOT_INPUT_MESSAGE",
+          "AITO_OUTPUT_MESSAGE",
+          "AITO_INPUT_COMMAND",
+          "AITO_OUTPUT_COMMAND",
+          "USER_POINT_ADDED",
+          "USER_POINT_SUBTRACTED",
+          "VD_EPITHET_UPDATED"
+        ]
+      },
+      "PalAppPointBalanceChange": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/PalAppDeviceLogSource"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PalAppDeviceLogType"
+          },
+          "virtualDeviceId": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备 ID"
+          },
+          "characterId": {
+            "type": "string",
+            "description": "角色 ID"
+          },
+          "reportId": {
+            "type": "string",
+            "description": "报告 ID"
+          },
+          "achievementId": {
+            "type": "string",
+            "description": "成就 ID"
+          },
+          "payload": {
+            "type": "string",
+            "description": "日志详情"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "source",
+          "type",
+          "id"
         ]
       },
       "UploadFileDto": {

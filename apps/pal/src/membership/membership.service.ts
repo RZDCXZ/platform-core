@@ -15,6 +15,7 @@ import { SubscriptionService, SubscriptionStatus } from 'src/subscription';
 import { UserService } from 'src/user';
 import { PalUser } from 'src/user/entities/user.entity';
 
+import { AddSubtractPointDto } from './dto/add-subtract-point.dto';
 import { CreateMembershipDto } from './dto/create-membership.dto';
 import { ListMembershipQuery } from './dto/list-membership.dto';
 import { UpdateMembershipDto } from './dto/update-membership.dto';
@@ -336,5 +337,31 @@ export class MembershipService {
         expireAtAfterPurchase: membership.expireAt,
       }),
     });
+  }
+
+  async addPoint(membershipId: string, dto: AddSubtractPointDto) {
+    const { amount } = dto;
+    return this.membershipModel
+      .findByIdAndUpdate(
+        membershipId,
+        {
+          $inc: { pointBalance: amount },
+        },
+        { new: true },
+      )
+      .exec();
+  }
+
+  async subtractPoint(membershipId: string, dto: AddSubtractPointDto) {
+    const { amount } = dto;
+    return this.membershipModel
+      .findByIdAndUpdate(
+        membershipId,
+        {
+          $inc: { pointBalance: -amount },
+        },
+        { new: true },
+      )
+      .exec();
   }
 }

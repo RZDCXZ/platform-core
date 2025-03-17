@@ -9,20 +9,12 @@ import { PalClientModule } from 'src/pal-client';
 import { ProductModule } from 'src/product';
 import { Reseller, ResellerSchema } from 'src/reseller';
 
-import {
-  StockHourlySnapshot,
-  StockHourlySnapshotSchema,
-} from './entities/stock-hourly-snapshot.entity';
 import { WorkController } from './work.controller';
 import { WorkService } from './work.service';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
-      {
-        name: StockHourlySnapshot.name,
-        schema: StockHourlySnapshotSchema,
-      },
       {
         name: Device.name,
         schema: DeviceSchema,

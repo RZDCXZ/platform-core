@@ -3,6 +3,7 @@ import { BullBoardModule } from '@bull-board/nestjs';
 import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 
+import { AuthClientModule } from './auth-client';
 import { settings } from './config';
 import { CronModule } from './cron/cron.module';
 import { JobModule } from './job/job.module';
@@ -32,6 +33,7 @@ import { TaskModule } from './task/task.module';
         res.status(401).send('Authentication failed');
       },
     }),
+    AuthClientModule,
     TaskModule,
     CronModule,
     JobModule,

@@ -681,7 +681,7 @@ describe('DeviceService', () => {
       await deviceService.updateSalesOrderNo(device1.id, { salesOrderNo });
       await deviceService.create(mockDevice('eid-2'));
 
-      const result = await deviceService.list({ salesOrderNo });
+      const result = await deviceService.list({ salesOrderNo: [salesOrderNo] });
 
       expect(result).toBeDefined();
       expect(result).toHaveLength(1);

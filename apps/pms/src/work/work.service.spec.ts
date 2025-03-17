@@ -14,7 +14,6 @@ import {
 } from '@haivivi/pal-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
 import { maskPhoneNumber } from '@repo/ts-utils/helpers';
 import { ObjectId } from 'mongodb';
 import { connect, Connection, Model, Types } from 'mongoose';
@@ -37,10 +36,6 @@ import { StockTxn, StockTxnOutboundType, StockTxnSchema } from 'src/stock-txn';
 import { ListStockItemQuery } from './dto/list-stock-item.dto';
 import { GearState } from './entities/gear-state.entity';
 import { GearStats } from './entities/gear-stats.entity';
-import {
-  StockHourlySnapshot,
-  StockHourlySnapshotSchema,
-} from './entities/stock-hourly-snapshot.entity';
 import { WorkService } from './work.service';
 
 const mockGearInfo = {
@@ -229,7 +224,6 @@ jest.mock('@haivivi/pal-sdk-ts-fetch', () => ({
 describe('WorkService', () => {
   let mongoConnection: Connection;
   let deviceModel: Model<Device>;
-  let stockHourlySnapshotModel: Model<StockHourlySnapshot>;
   let workService: WorkService;
   let productService: ProductService;
   let deviceSellerModel: Model<DeviceSeller>;
@@ -242,10 +236,6 @@ describe('WorkService', () => {
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     deviceModel = mongoConnection.model<Device>(Device.name, DeviceSchema);
-    stockHourlySnapshotModel = mongoConnection.model<StockHourlySnapshot>(
-      StockHourlySnapshot.name,
-      StockHourlySnapshotSchema,
-    );
     deviceSellerModel = mongoConnection.model<DeviceSeller>(
       DeviceSeller.name,
       DeviceSellerSchema,
@@ -275,10 +265,6 @@ describe('WorkService', () => {
         {
           provide: getModelToken(Device.name),
           useValue: deviceModel,
-        },
-        {
-          provide: getModelToken(StockHourlySnapshot.name),
-          useValue: stockHourlySnapshotModel,
         },
         {
           provide: getModelToken(DeviceSeller.name),
@@ -394,222 +380,8 @@ describe('WorkService', () => {
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  const createDevices = async () => {
-    const devicesDocs = [
-      // 可销售数量：数值取自销售状态中的可销售（WAITING）+IN_STOCK
-      {
-        name: '1',
-        eid: 'eid-1',
-        sn: 'sn-1',
-        sku: 'sku-1',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.WAITING,
-        stockState: {
-          status: DeviceStockStatus.IN_STOCK,
-        },
-      },
-      //待销毁数量：数值取自销售状态中的待销毁（RETURNED）+IN_STOCK
-      {
-        name: '2',
-        eid: 'eid-2',
-        sn: 'sn-2',
-        sku: 'sku-2',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.RETURNED,
-        stockState: {
-          status: DeviceStockStatus.IN_STOCK,
-        },
-      },
-      //已经销毁数量：数值取自销售状态中的已销毁（DESTROYED）
-      {
-        name: '3',
-        eid: 'eid-3',
-        sn: 'sn-3',
-        sku: 'sku-3',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.DESTROYED,
-      },
-      // 已经销毁数量：数值取自销售状态中的已销毁（DESTROYED）
-      // 仅退款数量：数值取自销售状态中的已销毁（DESTROYED）+STOCK_OUT
-      {
-        name: '4',
-        eid: 'eid-4',
-        sn: 'sn-4',
-        sku: 'sku-4',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.DESTROYED,
-        stockState: {
-          status: DeviceStockStatus.STOCK_OUT,
-        },
-      },
-      // 仅退款数量：数值取自销售状态中的已销毁（DESTROYED）+STOCK_OUT
-      // 已经销毁数量：数值取自销售状态中的已销毁（DESTROYED）
-      //销毁后仍在使用数量：数值取自lastSeenAt>destroyAt
-      {
-        name: '5',
-        eid: 'eid-5',
-        sn: 'sn-5',
-        sku: 'sku-5',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.DESTROYED,
-        lastSeenAt: dayjs().subtract(1, 'hour').toDate(),
-        destroyAt: dayjs().subtract(2, 'hour').toDate(),
-        stockState: {
-          status: DeviceStockStatus.STOCK_OUT,
-        },
-      },
-      // 待收货数量：数值取自销售状态中的已退款（RETURNED） + STOCK_OUT
-      {
-        name: '6',
-        eid: 'eid-6',
-        sn: 'sn-6',
-        sku: 'sku-6',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.RETURNED,
-        stockState: {
-          status: DeviceStockStatus.STOCK_OUT,
-        },
-      },
-      // 异常出货数量：数值取自有“异常类型”的物理设备（WAITING）+STOCK_OUT
-      {
-        name: '7',
-        eid: 'eid-7',
-        sn: 'sn-7',
-        sku: 'sku-7',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.WAITING,
-        stockState: {
-          status: DeviceStockStatus.STOCK_OUT,
-        },
-      },
-      // 待发货数量：数值取自销售状态中的已售出（SHIPPED）+IN_STOCK
-      {
-        name: '8',
-        eid: 'eid-8',
-        sn: 'sn-8',
-        sku: 'sku-8',
-        mfrId: new ObjectId().toString(),
-        seriesId: new ObjectId().toString(),
-        sellerId: new ObjectId().toString(),
-        status: DeviceStatus.SHIPPED,
-        stockState: {
-          status: DeviceStockStatus.IN_STOCK,
-        },
-      },
-    ];
-
-    await deviceModel.insertMany(devicesDocs);
-  };
-
-  const createSnapshots = async () => {
-    const mockData = {
-      availableStock: 1,
-      toBeDestroyed: 1,
-      destroyed: 3,
-      toBeReceived: 1,
-      abnormalShipped: 1,
-      toBeShipped: 1,
-      refundOnly: 2,
-      usedAfterDestroyed: 1,
-    };
-
-    const snapshots = [
-      {
-        cutoffTime: dayjs('2024-09-24T06:00:00.000Z'),
-        ...mockData,
-      },
-      {
-        cutoffTime: dayjs('2024-09-24T07:00:00.000Z'),
-        ...mockData,
-      },
-      {
-        cutoffTime: dayjs('2024-09-25T06:00:00.000Z'),
-        ...mockData,
-      },
-      {
-        cutoffTime: dayjs('2024-09-25T07:00:00.000Z'),
-        ...mockData,
-      },
-    ];
-
-    await stockHourlySnapshotModel.insertMany(snapshots);
-  };
-
   it('should be defined', () => {
     expect(workService).toBeDefined();
-  });
-
-  it('should count snapshot', async () => {
-    await createSnapshots();
-    const ret = await workService.countStockHourlySnapshot({
-      cutoffTime_gte: dayjs('2024-09-24').startOf('day').toISOString(),
-      cutoffTime_lte: dayjs('2024-09-24').endOf('day').toISOString(),
-    });
-
-    expect(ret).toBe(2);
-  });
-
-  it('should list snapshot', async () => {
-    await createSnapshots();
-    const ret = await workService.listStockHourlySnapshot({
-      cutoffTime_gte: dayjs('2024-09-24').startOf('day').toISOString(),
-      cutoffTime_lte: dayjs('2024-09-24').endOf('day').toISOString(),
-    });
-
-    expect(ret).toHaveLength(2);
-  });
-
-  it('should get stock stats', async () => {
-    await createDevices();
-    await createSnapshots();
-
-    const ret = await workService.getStockStats({
-      startTime: dayjs('2024-09-24').startOf('day').toISOString(),
-      endTime: dayjs('2024-09-25').endOf('day').toISOString(),
-    });
-
-    expect(ret.total).toMatchObject({
-      availableStock: 1,
-      toBeDestroyed: 1,
-      destroyed: 3,
-      toBeReceived: 1,
-      abnormalShipped: 1,
-      toBeShipped: 1,
-      refundOnly: 2,
-      usedAfterDestroyed: 1,
-    });
-
-    expect(ret.trend).toHaveLength(2);
-    expect(ret.trend[0].timePoint).toBe('2024-09-24');
-    expect(ret.trend[1].timePoint).toBe('2024-09-25');
-  });
-
-  it('should generate stock agg', async () => {
-    await createDevices();
-    const result = await workService.generateStockHourlyAgg();
-
-    expect(result.availableStock).toBe(1);
-    expect(result.toBeDestroyed).toBe(1);
-    expect(result.destroyed).toBe(3);
-    expect(result.toBeReceived).toBe(1);
-    expect(result.abnormalShipped).toBe(1);
-    expect(result.toBeShipped).toBe(1);
-    expect(result.refundOnly).toBe(2);
-    expect(result.usedAfterDestroyed).toBe(1);
   });
 
   describe('show list stock items', () => {

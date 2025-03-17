@@ -1,5 +1,5 @@
 {
-  "hash": "81214a246dac0e28c3c984fda6cefc78d0c9ae24532e5c5c0eba12bfffc77d8d",
+  "hash": "14b4ba5b1dda2324683e218787a91677c58b9e76f8a24f9e2ebf24af2131b8cb",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -1163,15 +1163,6 @@
         "description": "List devices",
         "parameters": [
           {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "设备状态",
-            "schema": {
-              "$ref": "#/components/schemas/DeviceStatus"
-            }
-          },
-          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -1191,12 +1182,39 @@
             }
           },
           {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "销售状态",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DeviceStatus"
+              }
+            }
+          },
+          {
+            "name": "abnormalStates",
+            "required": false,
+            "in": "query",
+            "description": "异常状态",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DeviceAbnormalState"
+              }
+            }
+          },
+          {
             "name": "stockState.status",
             "required": false,
             "in": "query",
-            "description": "PMS状态",
+            "description": "库存状态",
             "schema": {
-              "$ref": "#/components/schemas/DeviceStockStatus"
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DeviceStockStatus"
+              }
             }
           },
           {
@@ -1294,6 +1312,18 @@
             }
           },
           {
+            "name": "mfrWeek",
+            "required": false,
+            "in": "query",
+            "description": "生产批次",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "stockState.updateAt",
             "required": false,
             "in": "query",
@@ -1349,7 +1379,46 @@
             "in": "query",
             "description": "经销商ID",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "设备 SN",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "SKU",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "seriesId",
+            "required": false,
+            "in": "query",
+            "description": "设备系列",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1358,7 +1427,10 @@
             "in": "query",
             "description": "销售订单号",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1389,33 +1461,7 @@
             }
           },
           {
-            "name": "sn",
-            "required": false,
-            "in": "query",
-            "description": "SN",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sku",
-            "required": false,
-            "in": "query",
-            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "mfrId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "seriesId",
             "required": false,
             "in": "query",
             "schema": {
@@ -1696,15 +1742,6 @@
         "description": "Aggregate devices",
         "parameters": [
           {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "设备状态",
-            "schema": {
-              "$ref": "#/components/schemas/DeviceStatus"
-            }
-          },
-          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -1724,12 +1761,39 @@
             }
           },
           {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "销售状态",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DeviceStatus"
+              }
+            }
+          },
+          {
+            "name": "abnormalStates",
+            "required": false,
+            "in": "query",
+            "description": "异常状态",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DeviceAbnormalState"
+              }
+            }
+          },
+          {
             "name": "stockState.status",
             "required": false,
             "in": "query",
-            "description": "PMS状态",
+            "description": "库存状态",
             "schema": {
-              "$ref": "#/components/schemas/DeviceStockStatus"
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DeviceStockStatus"
+              }
             }
           },
           {
@@ -1827,6 +1891,18 @@
             }
           },
           {
+            "name": "mfrWeek",
+            "required": false,
+            "in": "query",
+            "description": "生产批次",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "stockState.updateAt",
             "required": false,
             "in": "query",
@@ -1882,7 +1958,46 @@
             "in": "query",
             "description": "经销商ID",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "设备 SN",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "SKU",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "seriesId",
+            "required": false,
+            "in": "query",
+            "description": "设备系列",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1891,7 +2006,10 @@
             "in": "query",
             "description": "销售订单号",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1922,33 +2040,7 @@
             }
           },
           {
-            "name": "sn",
-            "required": false,
-            "in": "query",
-            "description": "SN",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sku",
-            "required": false,
-            "in": "query",
-            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "mfrId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "seriesId",
             "required": false,
             "in": "query",
             "schema": {
@@ -2464,6 +2556,37 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/devices/@syncErpRecord": {
+      "post": {
+        "operationId": "syncErpRecord",
+        "summary": "",
+        "description": "Sync ERP record",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncErpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "The erpSync job has been successfully add to queue."
           }
         },
         "tags": [
@@ -5157,195 +5280,6 @@
         ]
       }
     },
-    "/pms/v1/work/stock": {
-      "post": {
-        "operationId": "createStockSnapshot",
-        "summary": "",
-        "description": "create stock snapshot",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateStockHourlySnapshotDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "The device has been successfully created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StockHourlySnapshot"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "work"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pms/v1/work/stock/stats": {
-      "get": {
-        "operationId": "getStockStats",
-        "summary": "",
-        "description": "Retrieve stock stats based on query parameters.",
-        "parameters": [
-          {
-            "name": "startTime",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "endTime",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "timezone",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Stock statistics result.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StockStatsResult"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "work"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pms/v1/work/stock/hourly-snapshots": {
-      "get": {
-        "operationId": "listStockHourlySnapshot",
-        "summary": "",
-        "description": "Retrieves a paginated list of hourly stock snapshots.",
-        "parameters": [
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "cutoffTime",
-                "-cutoffTime"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "cutoffTime_gte",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "cutoffTime_gt",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "cutoffTime_lt",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "cutoffTime_lte",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paginated list of stock hourly snapshots.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/StockHourlySnapshot"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "work"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/pms/v1/work/stock/items": {
       "get": {
         "operationId": "listStockItem",
@@ -6895,6 +6829,512 @@
           }
         ]
       }
+    },
+    "/pms/v1/data-aggregation/stock-snapshots/@dailyTimeline": {
+      "get": {
+        "operationId": "getStockSnapshotDailyTimeline",
+        "summary": "",
+        "description": "Retrieve stock stats based on query parameters.",
+        "parameters": [
+          {
+            "name": "startTime",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endTime",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timezone",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mfrNo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "IotNo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sellerNo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "seriesNo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "reseller",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stock statistics result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StockTrend"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/data-aggregation/stock-snapshots/@takeSnapshot": {
+      "post": {
+        "operationId": "takeStockSnapshot",
+        "summary": "",
+        "description": "Aggregate stock hourly snapshot data.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Stock statistics result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockTrend"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockTrend"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/data-aggregation/stock-snapshots/@previewSnapshot": {
+      "get": {
+        "operationId": "previewStockSnapshot",
+        "summary": "",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Stock statistics result preview.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockTrend"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/data-aggregation/stock-snapshots": {
+      "post": {
+        "operationId": "createStockSnapshot",
+        "summary": "",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStockSnapshotDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created stock snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockSnapshot"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listStockSnapshot",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "cutoffTime",
+                "-cutoffTime"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "mfrNo",
+            "required": false,
+            "in": "query",
+            "description": "制造商编号",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "IotNo",
+            "required": false,
+            "in": "query",
+            "description": "IoT编号",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sellerNo",
+            "required": false,
+            "in": "query",
+            "description": "销售商编号",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "seriesNo",
+            "required": false,
+            "in": "query",
+            "description": "系列编号",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "in": "query",
+            "description": "SKU",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "reseller",
+            "required": false,
+            "in": "query",
+            "description": "经销商",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "cutoffTime_gte",
+            "required": false,
+            "in": "query",
+            "description": "截止时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cutoffTime_lte",
+            "required": false,
+            "in": "query",
+            "description": "截止时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cutoffTime",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List stock snapshots.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StockSnapshot"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/data-aggregation/stock-snapshots/{id}": {
+      "get": {
+        "operationId": "getStockSnapshot",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get stock snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockSnapshot"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateStockSnapshot",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStockSnapshotDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated stock snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockSnapshot"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteSnapshot",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "data-aggregation"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -8005,6 +8445,18 @@
             "description": "销售订单号"
           }
         }
+      },
+      "SyncErpDto": {
+        "type": "object",
+        "properties": {
+          "erpSyncRecordId": {
+            "type": "string",
+            "description": "ERP同步记录id"
+          }
+        },
+        "required": [
+          "erpSyncRecordId"
+        ]
       },
       "CreateResellerDto": {
         "type": "object",
@@ -9328,217 +9780,6 @@
           }
         }
       },
-      "CreateStockHourlySnapshotDto": {
-        "type": "object",
-        "properties": {
-          "cutoffTime": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "availableStock": {
-            "type": "number"
-          },
-          "toBeDestroyed": {
-            "type": "number"
-          },
-          "destroyed": {
-            "type": "number"
-          },
-          "toBeReceived": {
-            "type": "number"
-          },
-          "abnormalShipped": {
-            "type": "number"
-          },
-          "toBeShipped": {
-            "type": "number"
-          },
-          "refundOnly": {
-            "type": "number"
-          },
-          "usedAfterDestroyed": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "cutoffTime",
-          "availableStock",
-          "toBeDestroyed",
-          "destroyed",
-          "toBeReceived",
-          "abnormalShipped",
-          "toBeShipped",
-          "refundOnly",
-          "usedAfterDestroyed"
-        ]
-      },
-      "StockHourlySnapshot": {
-        "type": "object",
-        "properties": {
-          "cutoffTime": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "availableStock": {
-            "type": "number"
-          },
-          "toBeDestroyed": {
-            "type": "number"
-          },
-          "destroyed": {
-            "type": "number"
-          },
-          "toBeReceived": {
-            "type": "number"
-          },
-          "abnormalShipped": {
-            "type": "number"
-          },
-          "toBeShipped": {
-            "type": "number"
-          },
-          "refundOnly": {
-            "type": "number"
-          },
-          "usedAfterDestroyed": {
-            "type": "number"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "cutoffTime",
-          "availableStock",
-          "toBeDestroyed",
-          "destroyed",
-          "toBeReceived",
-          "abnormalShipped",
-          "toBeShipped",
-          "refundOnly",
-          "usedAfterDestroyed",
-          "id"
-        ]
-      },
-      "StockTotals": {
-        "type": "object",
-        "properties": {
-          "availableStock": {
-            "type": "number"
-          },
-          "toBeDestroyed": {
-            "type": "number"
-          },
-          "destroyed": {
-            "type": "number"
-          },
-          "toBeReceived": {
-            "type": "number"
-          },
-          "abnormalShipped": {
-            "type": "number"
-          },
-          "toBeShipped": {
-            "type": "number"
-          },
-          "refundOnly": {
-            "type": "number"
-          },
-          "usedAfterDestroyed": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "availableStock",
-          "toBeDestroyed",
-          "destroyed",
-          "toBeReceived",
-          "abnormalShipped",
-          "toBeShipped",
-          "refundOnly",
-          "usedAfterDestroyed"
-        ]
-      },
-      "StockTrend": {
-        "type": "object",
-        "properties": {
-          "timePoint": {
-            "type": "string"
-          },
-          "availableStock": {
-            "type": "number"
-          },
-          "toBeDestroyed": {
-            "type": "number"
-          },
-          "destroyed": {
-            "type": "number"
-          },
-          "toBeReceived": {
-            "type": "number"
-          },
-          "abnormalShipped": {
-            "type": "number"
-          },
-          "toBeShipped": {
-            "type": "number"
-          },
-          "refundOnly": {
-            "type": "number"
-          },
-          "usedAfterDestroyed": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "timePoint",
-          "availableStock",
-          "toBeDestroyed",
-          "destroyed",
-          "toBeReceived",
-          "abnormalShipped",
-          "toBeShipped",
-          "refundOnly",
-          "usedAfterDestroyed"
-        ]
-      },
-      "StockStatsResult": {
-        "type": "object",
-        "properties": {
-          "total": {
-            "$ref": "#/components/schemas/StockTotals"
-          },
-          "trend": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StockTrend"
-            }
-          }
-        },
-        "required": [
-          "total",
-          "trend"
-        ]
-      },
       "StockItem": {
         "type": "object",
         "properties": {
@@ -10223,7 +10464,9 @@
           "AIOT_INPUT_MESSAGE",
           "AITO_OUTPUT_MESSAGE",
           "AITO_INPUT_COMMAND",
-          "AITO_OUTPUT_COMMAND"
+          "AITO_OUTPUT_COMMAND",
+          "USER_POINT_ADDED",
+          "USER_POINT_SUBTRACTED"
         ]
       },
       "WorkPalDeviceLog": {
@@ -10506,6 +10749,234 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "StockTrend": {
+        "type": "object",
+        "properties": {
+          "cutoffTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cutoffTime",
+          "availableStock",
+          "toBeDestroyed",
+          "destroyed",
+          "toBeReceived",
+          "abnormalShipped",
+          "toBeShipped",
+          "refundOnly",
+          "usedAfterDestroyed"
+        ]
+      },
+      "CreateStockSnapshotDto": {
+        "type": "object",
+        "properties": {
+          "cutoffTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "mfrNo": {
+            "type": "number"
+          },
+          "IotNo": {
+            "type": "string"
+          },
+          "sellerNo": {
+            "type": "number"
+          },
+          "seriesNo": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "reseller": {
+            "type": "string"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cutoffTime",
+          "mfrNo",
+          "IotNo",
+          "sellerNo",
+          "seriesNo",
+          "availableStock",
+          "toBeDestroyed",
+          "destroyed",
+          "toBeReceived",
+          "abnormalShipped",
+          "toBeShipped",
+          "refundOnly",
+          "usedAfterDestroyed"
+        ]
+      },
+      "StockSnapshot": {
+        "type": "object",
+        "properties": {
+          "cutoffTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "mfrNo": {
+            "type": "number"
+          },
+          "IotNo": {
+            "type": "string"
+          },
+          "sellerNo": {
+            "type": "number"
+          },
+          "seriesNo": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "reseller": {
+            "type": "string"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "cutoffTime",
+          "mfrNo",
+          "IotNo",
+          "sellerNo",
+          "seriesNo",
+          "availableStock",
+          "toBeDestroyed",
+          "destroyed",
+          "toBeReceived",
+          "abnormalShipped",
+          "toBeShipped",
+          "refundOnly",
+          "usedAfterDestroyed",
+          "id"
+        ]
+      },
+      "UpdateStockSnapshotDto": {
+        "type": "object",
+        "properties": {
+          "availableStock": {
+            "type": "number"
+          },
+          "toBeDestroyed": {
+            "type": "number"
+          },
+          "destroyed": {
+            "type": "number"
+          },
+          "toBeReceived": {
+            "type": "number"
+          },
+          "abnormalShipped": {
+            "type": "number"
+          },
+          "toBeShipped": {
+            "type": "number"
+          },
+          "refundOnly": {
+            "type": "number"
+          },
+          "usedAfterDestroyed": {
+            "type": "number"
           }
         }
       }

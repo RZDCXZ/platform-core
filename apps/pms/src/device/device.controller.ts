@@ -49,6 +49,7 @@ import { GetDeviceBySn } from './dto/get-device-by-sn.dto';
 import { InboundDeviceDto } from './dto/inbound-device.dto';
 import { ListDeviceQuery } from './dto/list-device.dto';
 import { OutboundDeviceDto } from './dto/outbound-device.dto';
+import { SyncErpDto } from './dto/sync-erp.dto';
 import { UpdateActivationStatusDto } from './dto/update-activation-status.dto';
 import { UpdateDeviceDto } from './dto/update-device.dto';
 import { UpdateLastSeenDto } from './dto/update-last-seen.dto';
@@ -68,6 +69,8 @@ export class DeviceController {
     private readonly deviceSeriesService: DeviceSeriesService,
     @InjectQueue('device-batch-bound')
     private readonly deviceBatchBoundQueue: Queue,
+    @InjectQueue('erp-sync')
+    private readonly erpSyncQueue: Queue,
   ) {}
 
   /**
@@ -603,5 +606,19 @@ export class DeviceController {
         ],
       });
     return device;
+  }
+
+  /**
+   * Sync ERP record
+   */
+  @ApiOperation({ operationId: 'syncErpRecord' })
+  @ApiNoContentResponse({
+    description: 'The erpSync job has been successfully add to queue.',
+  })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post('@syncErpRecord')
+  async syncErpRecord(@Body() syncErpDto: SyncErpDto) {
+    const { erpSyncRecordId } = syncErpDto;
+    await this.erpSyncQueue.add('sync-erp', erpSyncRecordId);
   }
 }

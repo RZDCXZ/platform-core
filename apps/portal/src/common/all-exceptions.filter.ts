@@ -66,6 +66,7 @@ export class AllExceptionsFilter extends BaseExceptionFilter {
       method: request.method,
       body: request.body,
       query: request.query,
+      headers: request.headers,
       params: request.params,
       error: {
         ...errorResponse,

@@ -20,6 +20,7 @@ import { AuthClientModule } from './auth-client';
 import { RouteLoggerMiddleware } from './common/route-logger.middleware';
 import { settings } from './config';
 import { CounterModule } from './counter';
+import { DataAggregationModule } from './data-aggregation/data-aggregation.module';
 import { DeviceGenRecordModule } from './device-gen-record/device-gen-record.module';
 import { DeviceMfrModule } from './device-mfr/device-mfr.module';
 import { DeviceSellerModule } from './device-seller/device-seller.module';
@@ -31,6 +32,7 @@ import { LabelModule } from './label';
 import { LeadsModule } from './leads';
 import { MarkdownContentModule } from './markdown-content';
 import { MaterialModule } from './material/material.module';
+import { PortalClientModule } from './portal-client';
 import { ProductModule } from './product/product.module';
 import { RedisModule } from './redis';
 import { ResellerModule } from './reseller';
@@ -84,6 +86,8 @@ import { WorkModule } from './work';
     MarkdownContentModule,
     LabelModule,
     AssetModule,
+    DataAggregationModule,
+    PortalClientModule,
   ],
   controllers: [HelloController],
   providers: [

@@ -81,23 +81,6 @@ export class PartnerController {
       });
     }
 
-    // 检查设备系列
-    if (
-      createDto.acl?.deviceSeries &&
-      !(await this.partnerService.checkDeviceSeries(createDto.acl.deviceSeries))
-    ) {
-      throw new BadRequestException({
-        code: errCodes.DEVICE_SERIES_NOT_MATCH,
-        message: `Acl device series not match.`,
-        details: [
-          {
-            field: 'acl.deviceSeries',
-            message: `Acl device series not match.`,
-          },
-        ],
-      });
-    }
-
     // 检查产品
     if (
       createDto.acl?.products &&
@@ -217,23 +200,6 @@ export class PartnerController {
           {
             field: 'acl.roles',
             message: `Acl role not match.`,
-          },
-        ],
-      });
-    }
-
-    // 检查设备系列
-    if (
-      updateDto.acl?.deviceSeries &&
-      !(await this.partnerService.checkDeviceSeries(updateDto.acl.deviceSeries))
-    ) {
-      throw new BadRequestException({
-        code: errCodes.DEVICE_SERIES_NOT_MATCH,
-        message: `Acl device series not match.`,
-        details: [
-          {
-            field: 'acl.deviceSeries',
-            message: `Acl device series not match.`,
           },
         ],
       });

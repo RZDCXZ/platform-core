@@ -14,6 +14,8 @@ import {
   listAchievementProgress,
   listConversations,
   ListConversationsData,
+  listDeviceLogs,
+  ListDeviceLogsData,
   listReports,
   ListReportsData,
   listVdFamilyMembers,
@@ -36,6 +38,7 @@ import { PalAppAcceptInviteVdFamilyMemberDto } from './dto/accept-invite-family-
 import { PalAppCreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
 import { PalAppListConversationQuery } from './dto/list-conversation.dto';
 import { PalAppListReportQuery } from './dto/list-report.dto';
+import { PalAppListVirtualDeviceLogQuery } from './dto/list-virtual-device-log.dto';
 import { PalAppListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
 import { PalAppRejectInviteVdFamilyMemberDto } from './dto/reject-invite-family-member.dto';
 import { PalAppUpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
@@ -45,6 +48,7 @@ import { PalAppConversation } from './entities/conversation.entity';
 import { PalAppGearStateResult } from './entities/gear-state/gear-state-result.entity';
 import { PalAppVdInvitationResult } from './entities/invitation.entity';
 import { PalAppReport, ReportStatusEnum } from './entities/report.entity';
+import { PalAppVirtualDeviceLog } from './entities/virtual-device-log.entity';
 import {
   PalAppVdFamilyMember,
   PalAppVdRolePermission,
@@ -67,6 +71,11 @@ export type ListReportResult = {
 
 export type ListAchievementProgressResult = {
   list: PalAppAchievementProgress[];
+  count: number;
+};
+
+export type ListVirtualDeviceLogResult = {
+  list: PalAppVirtualDeviceLog[];
   count: number;
 };
 
@@ -706,5 +715,33 @@ export class VirtualDeviceService {
         },
       ],
     });
+  }
+
+  /**
+   * list virtual device logs
+   * @param virtualDeviceId
+   * @param uid
+   * @param query
+   * @returns
+   */
+  async listVirtualDeviceLogs(
+    virtualDeviceId: string,
+    uid: string,
+    query: PalAppListVirtualDeviceLogQuery,
+  ): Promise<ListVirtualDeviceLogResult> {
+    const { _sort, ...rest } = query;
+    const res = await listDeviceLogs({
+      query: {
+        virtualDeviceIds: [virtualDeviceId],
+        userId: uid,
+        ...(_sort && { _sort: _sort }),
+        ...rest,
+      } as ListDeviceLogsData,
+    });
+    const list = res.data.map((deviceLog) =>
+      PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, deviceLog),
+    );
+    const count = Number(res.response.headers.get('x-total-count'));
+    return { list, count };
   }
 }

@@ -9,6 +9,7 @@ import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 import { mutiload } from 'src/lib/s3';
 import { sortFilterByIndex } from 'src/lib/sort';
 
+import { CreateDeviceLogBackupDto } from './dto/create-device-log-backups.dto';
 import { ListDeviceLogBackupQuery } from './dto/list-device-log-backup.dto';
 import {
   DeviceLogBackup,
@@ -30,6 +31,78 @@ export class DeviceLogBackupService {
     private readonly deviceLogBackupModel: Model<DeviceLogBackupDocument>,
   ) {}
 
+  private generateKey(
+    objectIds: string[],
+    startTime: Date,
+    endTime: Date,
+  ): string {
+    const key = [
+      ...objectIds,
+      startTime.toISOString(),
+      endTime.toISOString(),
+    ].join(',');
+    return 'v2_' + createHash('md5').update(key).digest('base64url');
+  }
+
+  async create(
+    dto: CreateDeviceLogBackupDto,
+  ): Promise<DeviceLogBackupDocument> {
+    const deviceLogs = await this.deviceLogModel
+      .find({
+        source: dto.source,
+        type: dto.type,
+        userId: dto.userId,
+        ...(dto.userScope && { userScope: dto.userScope }),
+        ...(dto.userIds && { userIds: [dto.userIds] }),
+        ...(dto.virtualDeviceIds && {
+          virtualDeviceIds: [dto.virtualDeviceIds],
+        }),
+        ...(dto.gearIds && { gearIds: [dto.gearIds] }),
+        ...(dto.characterIds && { characterIds: [dto.characterIds] }),
+        ...(dto.reportIds && { reportIds: [dto.reportIds] }),
+        ...(dto.achievementIds && { achievementIds: [dto.achievementIds] }),
+        ...(dto.achievementTypeIds && {
+          achievementTypeIds: [dto.achievementTypeIds],
+        }),
+        ...(dto.achievementProgressIds && {
+          achievementProgressIds: [dto.achievementProgressIds],
+        }),
+        ...(dto.deviceSeries && { deviceSeries: [dto.deviceSeries] }),
+        createAt: { $gt: dto.start, $lte: dto.end },
+      })
+      .sort({ createdAt: 1 });
+    if (!deviceLogs.length) {
+      throw new BadRequestException('No device logs found.');
+    }
+    const objectIds = deviceLogs.map((log) => log._id as string);
+    const timeRange = {
+      start: deviceLogs[0].createAt,
+      end: deviceLogs[deviceLogs.length - 1].createAt,
+    };
+    const key = this.generateKey(objectIds, timeRange.start, timeRange.end);
+    const created = new this.deviceLogBackupModel({
+      source: dto.source,
+      type: dto.type,
+      userId: dto.userId,
+      userScope: dto.userScope,
+      userIds: [dto.userIds],
+      virtualDeviceIds: [dto.virtualDeviceIds],
+      gearIds: [dto.gearIds],
+      characterIds: [dto.characterIds],
+      reportIds: [dto.reportIds],
+      achievementIds: [dto.achievementIds],
+      achievementTypeIds: [dto.achievementTypeIds],
+      achievementProgressIds: [dto.achievementProgressIds],
+      deviceSeries: [dto.deviceSeries],
+      size: deviceLogs.length,
+      key,
+      timeRange,
+      status: DeviceLogBackupStatus.OPEN,
+      logIds: objectIds,
+    });
+    return created.save();
+  }
+
   async generate(startDate: Date, endDate: Date): Promise<void> {
     const cursor = this.deviceLogModel
       .aggregate(logBackupPipeline(startDate, endDate))
@@ -40,14 +113,14 @@ export class DeviceLogBackupService {
 
     for await (const log of cursor) {
       const { objectIds, ...rest } = log;
-      const key = [
-        ...objectIds.map((id) => id.toString()),
-        rest.timeRange.start.toISOString(),
-        rest.timeRange.end.toISOString(),
-      ].join(',');
       batch.push({
         ...log,
-        key: 'v2_' + createHash('md5').update(key).digest('base64url'),
+        logIds: objectIds,
+        key: this.generateKey(
+          objectIds,
+          rest.timeRange.start,
+          rest.timeRange.end,
+        ),
       });
 
       // 批量达到 1000 条，执行 insertMany
@@ -203,7 +276,7 @@ export class DeviceLogBackupService {
 
       if (!res.errCode) {
         // 修改状态为CLOSED
-        const result = await this.deviceLogBackupModel.findByIdAndUpdate(
+        let result = await this.deviceLogBackupModel.findByIdAndUpdate(
           deviceLogBackupId,
           {
             status: DeviceLogBackupStatus.CLOSE,
@@ -213,9 +286,19 @@ export class DeviceLogBackupService {
         );
 
         // 删除对应的deviceLogs
-        await this.deviceLogModel.deleteMany({
+        const { deletedCount } = await this.deviceLogModel.deleteMany({
           _id: { $in: deviceLogs.map((v) => v._id) },
         });
+        if (deletedCount !== deviceLogs.length) {
+          throw new Error('deviceLogs are not deleted completely');
+        }
+
+        // 确保deviceLogs删除之后删除logIds字段
+        result = await this.deviceLogBackupModel.findByIdAndUpdate(
+          deviceLogBackupId,
+          { $unset: { logIds: '' } },
+          { new: true },
+        );
         return result;
       } else {
         console.error('Filed to save device log to disk', res.error);

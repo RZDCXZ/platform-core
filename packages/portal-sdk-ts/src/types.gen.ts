@@ -6,10 +6,6 @@ export type Acl = {
      */
     roles?: Array<(string)>;
     /**
-     * 设备系列
-     */
-    deviceSeries?: Array<(number)>;
-    /**
      * 报告的用户范围
      */
     namespaces?: Array<(string)>;
@@ -17,6 +13,22 @@ export type Acl = {
      * 产品数据范围
      */
     products?: Array<(string)>;
+};
+
+export type CreateERPSyncRecordDto = {
+    source: SyncSource;
+    /**
+     * 合作伙伴ID
+     */
+    partnerId: string;
+    /**
+     * 同步表格
+     */
+    input: string;
+    /**
+     * 文件名
+     */
+    filename: string;
 };
 
 export type CreatePartnerDto = {
@@ -56,11 +68,106 @@ export type CreatePartnerDto = {
      * 营业执照
      */
     licensePic?: string;
+    /**
+     * 旺店通委外序列
+     */
+    syncConfigWdtWeiWaiXuLie?: (SyncConfigWdtWeiWaiXuLie);
+};
+
+export type CreateResourceDto = {
+    partnerId: string;
+    /**
+     * 资源名称
+     */
+    name: string;
+    /**
+     * 资源URL
+     */
+    url: string;
+    /**
+     * 资源类型
+     */
+    contentType?: string;
+    /**
+     * 标签key列表
+     */
+    labelKeys?: Array<(string)>;
+    /**
+     * key
+     */
+    key?: string;
+};
+
+export type CreateResourceLabelDto = {
+    partnerId: string;
+    /**
+     * key
+     */
+    key?: string;
+    /**
+     * 标签名称
+     */
+    name: string;
+    /**
+     * 标签描述
+     */
+    description?: string;
+    /**
+     * 标签颜色
+     */
+    color?: string;
+};
+
+export type ERPSyncRecord = {
+    source: SyncSource;
+    status?: SyncStatus;
+    /**
+     * 同步表格
+     */
+    input: string;
+    /**
+     * 文件名
+     */
+    filename: string;
+    /**
+     * 同步结果统计
+     */
+    result?: (SyncResultDoc);
+    /**
+     * 同步日志
+     */
+    log?: string;
+    /**
+     * 合作伙伴
+     */
+    partner: (Partner);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type HealthCheckResult = {
     message: string;
 };
+
+export type OutboundType = 'RETAIL' | 'WHOLESALE';
 
 export type Partner = {
     /**
@@ -99,6 +206,10 @@ export type Partner = {
      * 营业执照
      */
     licensePic?: string;
+    /**
+     * 旺店通委外序列
+     */
+    syncConfigWdtWeiWaiXuLie?: (SyncConfigWdtWeiWaiXuLie);
     /**
      * Entity id
      */
@@ -244,6 +355,168 @@ export type PortalMenuItem = {
     children?: Array<PortalMenuItem>;
 };
 
+export type Resource = {
+    /**
+     * 资源名称
+     */
+    name: string;
+    /**
+     * 资源URL
+     */
+    url: string;
+    /**
+     * 资源类型
+     */
+    contentType?: string;
+    /**
+     * 标签key列表
+     */
+    labelKeys?: Array<(string)>;
+    /**
+     * 标签列表
+     */
+    labels?: Array<ResourceLabel>;
+    /**
+     * 合作伙伴
+     */
+    partner: (Partner);
+    /**
+     * key
+     */
+    key?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+export type ResourceLabel = {
+    /**
+     * key
+     */
+    key?: string;
+    /**
+     * 标签名称
+     */
+    name: string;
+    /**
+     * 标签描述
+     */
+    description?: string;
+    /**
+     * 标签颜色
+     */
+    color?: string;
+    /**
+     * 资源计数
+     */
+    resourceCount: number;
+    /**
+     * 合作伙伴
+     */
+    partner: (Partner);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+export type Store = {
+    outboundType: OutboundType;
+    name: string;
+    /**
+     * 经销商
+     */
+    reseller: string;
+};
+
+export type SyncConfigWdtWeiWaiXuLie = {
+    warehouse?: Array<Warehouse>;
+    store?: Array<Store>;
+};
+
+export type SyncResultDoc = {
+    /**
+     * 总条数
+     */
+    total: number;
+    /**
+     * 成功条数
+     */
+    success: number;
+    /**
+     * 失败条数
+     */
+    failed: number;
+};
+
+/**
+ * 同步来源
+ */
+export type SyncSource = 'WDT';
+
+/**
+ * 同步状态
+ */
+export type SyncStatus = 'PENDING' | 'SYNCING' | 'SUCCESS' | 'FAILED';
+
+export type UpdateERPSyncRecordDto = {
+    source?: SyncSource;
+    status?: SyncStatus;
+    /**
+     * 合作伙伴ID
+     */
+    partnerId?: string;
+    /**
+     * 同步表格
+     */
+    input?: string;
+    /**
+     * 文件名
+     */
+    filename?: string;
+    /**
+     * 同步结果统计
+     */
+    result?: (SyncResultDoc);
+    /**
+     * 同步日志
+     */
+    log?: string;
+};
+
 export type UpdatePartnerDto = {
     /**
      * 名称
@@ -281,6 +554,54 @@ export type UpdatePartnerDto = {
      * 营业执照
      */
     licensePic?: string;
+    /**
+     * 旺店通委外序列
+     */
+    syncConfigWdtWeiWaiXuLie?: (SyncConfigWdtWeiWaiXuLie);
+};
+
+export type UpdateResourceDto = {
+    /**
+     * 资源名称
+     */
+    name?: string;
+    /**
+     * 资源URL
+     */
+    url?: string;
+    /**
+     * 资源类型
+     */
+    contentType?: string;
+    /**
+     * 标签key列表
+     */
+    labelKeys?: Array<(string)>;
+    /**
+     * key
+     */
+    key?: string;
+    partnerId?: string;
+};
+
+export type UpdateResourceLabelDto = {
+    /**
+     * key
+     */
+    key?: string;
+    /**
+     * 标签名称
+     */
+    name?: string;
+    /**
+     * 标签描述
+     */
+    description?: string;
+    /**
+     * 标签颜色
+     */
+    color?: string;
+    partnerId?: string;
 };
 
 export type UpsertPortalAdDto = {
@@ -309,6 +630,13 @@ export type UpsertPortalBaseInfoDto = {
 export type UpsertPortalMenuDto = {
     items: Array<PortalMenuItem>;
 };
+
+export type Warehouse = {
+    type: WarehouseType;
+    name: string;
+};
+
+export type WarehouseType = 'NORMAL' | 'AFTER_SALE';
 
 export type HelloResponse = (HealthCheckResult);
 
@@ -386,6 +714,10 @@ export type ListPartnerData = {
          */
         contactName?: string;
         /**
+         * 企业联系人/联系方式
+         */
+        contactNum?: string;
+        /**
          * 企业全称
          */
         fullName?: string;
@@ -450,6 +782,217 @@ export type DeletePartnerData = {
 export type DeletePartnerResponse = (void);
 
 export type DeletePartnerError = unknown;
+
+export type CreateResourceLabelData = {
+    body: CreateResourceLabelDto;
+};
+
+export type CreateResourceLabelResponse = (ResourceLabel);
+
+export type CreateResourceLabelError = unknown;
+
+export type ListResourceLabelData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * key
+         */
+        key?: string;
+        /**
+         * 标签名称
+         */
+        name?: string;
+        /**
+         * 合作伙伴id
+         */
+        partnerId?: string;
+    };
+};
+
+export type ListResourceLabelResponse = (Array<ResourceLabel>);
+
+export type ListResourceLabelError = unknown;
+
+export type GetResourceLabelData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type GetResourceLabelResponse = (ResourceLabel);
+
+export type GetResourceLabelError = unknown;
+
+export type UpdateResourceLabelData = {
+    body: UpdateResourceLabelDto;
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type UpdateResourceLabelResponse = (ResourceLabel);
+
+export type UpdateResourceLabelError = unknown;
+
+export type DeleteResourceLabelData = {
+    path: {
+        labelId: string;
+    };
+};
+
+export type DeleteResourceLabelResponse = (void);
+
+export type DeleteResourceLabelError = unknown;
+
+export type CreateResourceData = {
+    body: CreateResourceDto;
+};
+
+export type CreateResourceResponse = (Resource);
+
+export type CreateResourceError = unknown;
+
+export type ListResourceData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 资源类型
+         */
+        contentType?: string;
+        /**
+         * 内容类型 前缀匹配
+         */
+        contentType_start?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 标签key列表
+         */
+        labelKeys?: Array<(string)>;
+        /**
+         * 资源名称
+         */
+        name?: string;
+        /**
+         * 合作伙伴id
+         */
+        partnerId?: string;
+    };
+};
+
+export type ListResourceResponse = (Array<Resource>);
+
+export type ListResourceError = unknown;
+
+export type GetResourceData = {
+    path: {
+        resourceId: string;
+    };
+};
+
+export type GetResourceResponse = (Resource);
+
+export type GetResourceError = unknown;
+
+export type UpdateResourceData = {
+    body: UpdateResourceDto;
+    path: {
+        resourceId: string;
+    };
+};
+
+export type UpdateResourceResponse = (Resource);
+
+export type UpdateResourceError = unknown;
+
+export type DeleteResourceData = {
+    path: {
+        resourceId: string;
+    };
+};
+
+export type DeleteResourceResponse = (void);
+
+export type DeleteResourceError = unknown;
+
+export type CreateErpSyncRecordData = {
+    body: CreateERPSyncRecordDto;
+};
+
+export type CreateErpSyncRecordResponse = (ERPSyncRecord);
+
+export type CreateErpSyncRecordError = unknown;
+
+export type ListErpSyncRecordData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 合作伙伴id
+         */
+        partnerId?: string;
+    };
+};
+
+export type ListErpSyncRecordResponse = (Array<ERPSyncRecord>);
+
+export type ListErpSyncRecordError = unknown;
+
+export type GetErpSyncRecordData = {
+    path: {
+        recordId: string;
+    };
+};
+
+export type GetErpSyncRecordResponse = (ERPSyncRecord);
+
+export type GetErpSyncRecordError = unknown;
+
+export type UpdateErpSyncRecordData = {
+    body: UpdateERPSyncRecordDto;
+    path: {
+        recordId: string;
+    };
+};
+
+export type UpdateErpSyncRecordResponse = (ERPSyncRecord);
+
+export type UpdateErpSyncRecordError = unknown;
+
+export type DeleteErpSyncRecordData = {
+    path: {
+        recordId: string;
+    };
+};
+
+export type DeleteErpSyncRecordResponse = (void);
+
+export type DeleteErpSyncRecordError = unknown;
 
 export type GetPortalBaseinfoResponseTransformer = (data: any) => Promise<GetPortalBaseinfoResponse>;
 
@@ -606,5 +1149,134 @@ export type UpdatePartnerResponseTransformer = (data: any) => Promise<UpdatePart
 
 export const UpdatePartnerResponseTransformer: UpdatePartnerResponseTransformer = async (data) => {
     PartnerModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateResourceLabelResponseTransformer = (data: any) => Promise<CreateResourceLabelResponse>;
+
+export type ResourceLabelModelResponseTransformer = (data: any) => ResourceLabel;
+
+export const ResourceLabelModelResponseTransformer: ResourceLabelModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateResourceLabelResponseTransformer: CreateResourceLabelResponseTransformer = async (data) => {
+    ResourceLabelModelResponseTransformer(data);
+    return data;
+};
+
+export type ListResourceLabelResponseTransformer = (data: any) => Promise<ListResourceLabelResponse>;
+
+export const ListResourceLabelResponseTransformer: ListResourceLabelResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ResourceLabelModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetResourceLabelResponseTransformer = (data: any) => Promise<GetResourceLabelResponse>;
+
+export const GetResourceLabelResponseTransformer: GetResourceLabelResponseTransformer = async (data) => {
+    ResourceLabelModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateResourceLabelResponseTransformer = (data: any) => Promise<UpdateResourceLabelResponse>;
+
+export const UpdateResourceLabelResponseTransformer: UpdateResourceLabelResponseTransformer = async (data) => {
+    ResourceLabelModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateResourceResponseTransformer = (data: any) => Promise<CreateResourceResponse>;
+
+export type ResourceModelResponseTransformer = (data: any) => Resource;
+
+export const ResourceModelResponseTransformer: ResourceModelResponseTransformer = data => {
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(ResourceLabelModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateResourceResponseTransformer: CreateResourceResponseTransformer = async (data) => {
+    ResourceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListResourceResponseTransformer = (data: any) => Promise<ListResourceResponse>;
+
+export const ListResourceResponseTransformer: ListResourceResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ResourceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetResourceResponseTransformer = (data: any) => Promise<GetResourceResponse>;
+
+export const GetResourceResponseTransformer: GetResourceResponseTransformer = async (data) => {
+    ResourceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateResourceResponseTransformer = (data: any) => Promise<UpdateResourceResponse>;
+
+export const UpdateResourceResponseTransformer: UpdateResourceResponseTransformer = async (data) => {
+    ResourceModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateErpSyncRecordResponseTransformer = (data: any) => Promise<CreateErpSyncRecordResponse>;
+
+export type ERPSyncRecordModelResponseTransformer = (data: any) => ERPSyncRecord;
+
+export const ERPSyncRecordModelResponseTransformer: ERPSyncRecordModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateErpSyncRecordResponseTransformer: CreateErpSyncRecordResponseTransformer = async (data) => {
+    ERPSyncRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListErpSyncRecordResponseTransformer = (data: any) => Promise<ListErpSyncRecordResponse>;
+
+export const ListErpSyncRecordResponseTransformer: ListErpSyncRecordResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ERPSyncRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetErpSyncRecordResponseTransformer = (data: any) => Promise<GetErpSyncRecordResponse>;
+
+export const GetErpSyncRecordResponseTransformer: GetErpSyncRecordResponseTransformer = async (data) => {
+    ERPSyncRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateErpSyncRecordResponseTransformer = (data: any) => Promise<UpdateErpSyncRecordResponse>;
+
+export const UpdateErpSyncRecordResponseTransformer: UpdateErpSyncRecordResponseTransformer = async (data) => {
+    ERPSyncRecordModelResponseTransformer(data);
     return data;
 };

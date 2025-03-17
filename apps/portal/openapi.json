@@ -1,5 +1,5 @@
 {
-  "hash": "3792676ef4111bb4dfef9e82744f1984d99428b587b8c486962e68ee50bf4783",
+  "hash": "be9a7365dc19136eefd34eb65f0b2ed2d9bb748dd631c91218769e533a7b2ccf",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -413,6 +413,15 @@
             }
           },
           {
+            "name": "contactNum",
+            "required": false,
+            "in": "query",
+            "description": "企业联系人/联系方式",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -560,6 +569,734 @@
         },
         "tags": [
           "partner"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/resource-labels": {
+      "post": {
+        "operationId": "createResourceLabel",
+        "summary": "",
+        "description": "Create resource label",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateResourceLabelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource label has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceLabel"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-label"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listResourceLabel",
+        "summary": "",
+        "description": "List resource labels",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "partnerId",
+            "required": false,
+            "in": "query",
+            "description": "合作伙伴id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "key",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "标签名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of resource labels.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResourceLabel"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-label"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/resource-labels/{searchCriteria}": {
+      "get": {
+        "operationId": "getResourceLabel",
+        "summary": "",
+        "description": "Find resource label by id",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The resource label with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceLabel"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-label"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateResourceLabel",
+        "summary": "",
+        "description": "Update resource label",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateResourceLabelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The resource label updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceLabel"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-label"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/resource-labels/{labelId}": {
+      "delete": {
+        "operationId": "deleteResourceLabel",
+        "summary": "",
+        "description": "Delete resource label",
+        "parameters": [
+          {
+            "name": "labelId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "resource-label"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/resources": {
+      "post": {
+        "operationId": "createResource",
+        "summary": "",
+        "description": "Create resource",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateResourceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resource has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resource"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listResource",
+        "summary": "",
+        "description": "List resources",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "contentType_start",
+            "required": false,
+            "in": "query",
+            "description": "内容类型 前缀匹配",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "partnerId",
+            "required": false,
+            "in": "query",
+            "description": "合作伙伴id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "资源名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contentType",
+            "required": false,
+            "in": "query",
+            "description": "资源类型",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "labelKeys",
+            "required": false,
+            "in": "query",
+            "description": "标签key列表",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of resources.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Resource"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/resources/{resourceId}": {
+      "get": {
+        "operationId": "getResource",
+        "summary": "",
+        "description": "Find resource by id",
+        "parameters": [
+          {
+            "name": "resourceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The resource with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resource"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateResource",
+        "summary": "",
+        "description": "Update resource",
+        "parameters": [
+          {
+            "name": "resourceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateResourceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The resource updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resource"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteResource",
+        "summary": "",
+        "description": "Delete resource",
+        "parameters": [
+          {
+            "name": "resourceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "resource"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/erp-sync-records": {
+      "post": {
+        "operationId": "createERPSyncRecord",
+        "summary": "",
+        "description": "Create sync record",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateERPSyncRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create ERP sync record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPSyncRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "erp-sync-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listERPSyncRecord",
+        "summary": "",
+        "description": "List sync records",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "partnerId",
+            "required": false,
+            "in": "query",
+            "description": "合作伙伴id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List ERP sync records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ERPSyncRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "erp-sync-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/erp-sync-records/{recordId}": {
+      "get": {
+        "operationId": "getERPSyncRecord",
+        "summary": "",
+        "description": "Find sync record by id",
+        "parameters": [
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get ERP sync record by id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPSyncRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "erp-sync-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateERPSyncRecord",
+        "summary": "",
+        "description": "Update sync record",
+        "parameters": [
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateERPSyncRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update ERP sync record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPSyncRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "erp-sync-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteERPSyncRecord",
+        "summary": "",
+        "description": "Delete sync record",
+        "parameters": [
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "erp-sync-record"
         ],
         "security": [
           {
@@ -881,13 +1618,6 @@
               "type": "string"
             }
           },
-          "deviceSeries": {
-            "description": "设备系列",
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
           "namespaces": {
             "description": "报告的用户范围",
             "type": "array",
@@ -900,6 +1630,72 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "WarehouseType": {
+        "type": "string",
+        "enum": [
+          "NORMAL",
+          "AFTER_SALE"
+        ]
+      },
+      "Warehouse": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WarehouseType"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name"
+        ]
+      },
+      "OutboundType": {
+        "type": "string",
+        "enum": [
+          "RETAIL",
+          "WHOLESALE"
+        ]
+      },
+      "Store": {
+        "type": "object",
+        "properties": {
+          "outboundType": {
+            "$ref": "#/components/schemas/OutboundType"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reseller": {
+            "type": "string",
+            "description": "经销商"
+          }
+        },
+        "required": [
+          "outboundType",
+          "name",
+          "reseller"
+        ]
+      },
+      "SyncConfigWdtWeiWaiXuLie": {
+        "type": "object",
+        "properties": {
+          "warehouse": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Warehouse"
+            }
+          },
+          "store": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Store"
             }
           }
         }
@@ -946,6 +1742,14 @@
           "licensePic": {
             "type": "string",
             "description": "营业执照"
+          },
+          "syncConfigWdtWeiWaiXuLie": {
+            "description": "旺店通委外序列",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncConfigWdtWeiWaiXuLie"
+              }
+            ]
           }
         },
         "required": [
@@ -996,6 +1800,14 @@
           "licensePic": {
             "type": "string",
             "description": "营业执照"
+          },
+          "syncConfigWdtWeiWaiXuLie": {
+            "description": "旺店通委外序列",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncConfigWdtWeiWaiXuLie"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -1069,6 +1881,433 @@
           "licensePic": {
             "type": "string",
             "description": "营业执照"
+          },
+          "syncConfigWdtWeiWaiXuLie": {
+            "description": "旺店通委外序列",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncConfigWdtWeiWaiXuLie"
+              }
+            ]
+          }
+        }
+      },
+      "CreateResourceLabelDto": {
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "key"
+          },
+          "name": {
+            "type": "string",
+            "description": "标签名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          },
+          "color": {
+            "type": "string",
+            "description": "标签颜色"
+          }
+        },
+        "required": [
+          "partnerId",
+          "name"
+        ]
+      },
+      "ResourceLabel": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "key"
+          },
+          "name": {
+            "type": "string",
+            "description": "标签名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          },
+          "color": {
+            "type": "string",
+            "description": "标签颜色"
+          },
+          "resourceCount": {
+            "type": "number",
+            "description": "资源计数"
+          },
+          "partner": {
+            "description": "合作伙伴",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Partner"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "resourceCount",
+          "partner",
+          "id"
+        ]
+      },
+      "UpdateResourceLabelDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "key"
+          },
+          "name": {
+            "type": "string",
+            "description": "标签名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          },
+          "color": {
+            "type": "string",
+            "description": "标签颜色"
+          },
+          "partnerId": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateResourceDto": {
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "资源名称"
+          },
+          "url": {
+            "type": "string",
+            "description": "资源URL"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "资源类型"
+          },
+          "labelKeys": {
+            "description": "标签key列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "key": {
+            "type": "string",
+            "description": "key"
+          }
+        },
+        "required": [
+          "partnerId",
+          "name",
+          "url"
+        ]
+      },
+      "Resource": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "资源名称"
+          },
+          "url": {
+            "type": "string",
+            "description": "资源URL"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "资源类型"
+          },
+          "labelKeys": {
+            "description": "标签key列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "labels": {
+            "description": "标签列表",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceLabel"
+            }
+          },
+          "partner": {
+            "description": "合作伙伴",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Partner"
+              }
+            ]
+          },
+          "key": {
+            "type": "string",
+            "description": "key"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "url",
+          "partner",
+          "id"
+        ]
+      },
+      "UpdateResourceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "资源名称"
+          },
+          "url": {
+            "type": "string",
+            "description": "资源URL"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "资源类型"
+          },
+          "labelKeys": {
+            "description": "标签key列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "key": {
+            "type": "string",
+            "description": "key"
+          },
+          "partnerId": {
+            "type": "string"
+          }
+        }
+      },
+      "SyncSource": {
+        "type": "string",
+        "description": "同步来源",
+        "enum": [
+          "WDT"
+        ]
+      },
+      "CreateERPSyncRecordDto": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/SyncSource"
+          },
+          "partnerId": {
+            "type": "string",
+            "description": "合作伙伴ID"
+          },
+          "input": {
+            "type": "string",
+            "description": "同步表格"
+          },
+          "filename": {
+            "type": "string",
+            "description": "文件名"
+          }
+        },
+        "required": [
+          "source",
+          "partnerId",
+          "input",
+          "filename"
+        ]
+      },
+      "SyncStatus": {
+        "type": "string",
+        "description": "同步状态",
+        "enum": [
+          "PENDING",
+          "SYNCING",
+          "SUCCESS",
+          "FAILED"
+        ]
+      },
+      "SyncResultDoc": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总条数"
+          },
+          "success": {
+            "type": "number",
+            "description": "成功条数"
+          },
+          "failed": {
+            "type": "number",
+            "description": "失败条数"
+          }
+        },
+        "required": [
+          "total",
+          "success",
+          "failed"
+        ]
+      },
+      "ERPSyncRecord": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/SyncSource"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SyncStatus"
+          },
+          "input": {
+            "type": "string",
+            "description": "同步表格"
+          },
+          "filename": {
+            "type": "string",
+            "description": "文件名"
+          },
+          "result": {
+            "description": "同步结果统计",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncResultDoc"
+              }
+            ]
+          },
+          "log": {
+            "type": "string",
+            "description": "同步日志"
+          },
+          "partner": {
+            "description": "合作伙伴",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Partner"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "source",
+          "input",
+          "filename",
+          "partner",
+          "id"
+        ]
+      },
+      "UpdateERPSyncRecordDto": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/SyncSource"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SyncStatus"
+          },
+          "partnerId": {
+            "type": "string",
+            "description": "合作伙伴ID"
+          },
+          "input": {
+            "type": "string",
+            "description": "同步表格"
+          },
+          "filename": {
+            "type": "string",
+            "description": "文件名"
+          },
+          "result": {
+            "description": "同步结果统计",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncResultDoc"
+              }
+            ]
+          },
+          "log": {
+            "type": "string",
+            "description": "同步日志"
           }
         }
       }

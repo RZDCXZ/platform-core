@@ -1805,25 +1805,32 @@
         ]
       }
     },
-    "/pal/v1/device-logs/backups/@generate": {
+    "/pal/v1/device-logs/backups": {
       "post": {
-        "operationId": "generateDeviceLogBackups",
+        "operationId": "createDeviceLogBackup",
         "summary": "",
-        "description": "generate device log backups",
+        "description": "Create device log backup",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GenerateDeviceLogBackupsDto"
+                "$ref": "#/components/schemas/CreateDeviceLogBackupDto"
               }
             }
           }
         },
         "responses": {
-          "204": {
-            "description": "No content."
+          "201": {
+            "description": "The character has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceLogBackup"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1834,9 +1841,7 @@
             "bearer": []
           }
         ]
-      }
-    },
-    "/pal/v1/device-logs/backups": {
+      },
       "get": {
         "operationId": "listDeviceLogBackups",
         "summary": "",
@@ -2097,6 +2102,37 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "device-logs"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-logs/backups/@generate": {
+      "post": {
+        "operationId": "generateDeviceLogBackups",
+        "summary": "",
+        "description": "generate device log backups",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateDeviceLogBackupsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
           }
         },
         "tags": [
@@ -5987,6 +6023,100 @@
         ]
       }
     },
+    "/pal/v1/memberships/{membershipId}/@addPoint": {
+      "post": {
+        "operationId": "membershipAddPoint",
+        "summary": "",
+        "description": "Add points to membership",
+        "parameters": [
+          {
+            "name": "membershipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddSubtractPointDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Points has been added to membership",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "memberships"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/memberships/{membershipId}/@subtractPoint": {
+      "post": {
+        "operationId": "membershipSubtractPoint",
+        "summary": "",
+        "description": "Subtract points to membership",
+        "parameters": [
+          {
+            "name": "membershipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddSubtractPointDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Points has been subtracted from membership",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "memberships"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/subscriptions": {
       "post": {
         "operationId": "createSubscription",
@@ -6329,6 +6459,27 @@
             }
           }
         ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "subscriptions"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/subscriptions/@batchRenew": {
+      "post": {
+        "operationId": "batchRenewSubscription",
+        "summary": "",
+        "description": "renew subscription, for cron usage",
+        "parameters": [],
         "responses": {
           "204": {
             "description": "No content."
@@ -12155,6 +12306,27 @@
         ]
       }
     },
+    "/pal/v1/data-aggregations/@batchAggregate": {
+      "post": {
+        "operationId": "batchAggregateData",
+        "summary": "",
+        "description": "aggregate hourly data, for cron usage",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "data-aggregations"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/access-policies": {
       "post": {
         "operationId": "createAccessPolicy",
@@ -12485,6 +12657,27 @@
         ]
       }
     },
+    "/pal/v1/access-policies/@batchSync": {
+      "post": {
+        "operationId": "batchSyncAccessPolicy",
+        "summary": "",
+        "description": "sync filter data, for cron usage",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/triggers": {
       "post": {
         "operationId": "createTrigger",
@@ -12718,6 +12911,530 @@
         },
         "tags": [
           "triggers"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-check-in-records": {
+      "post": {
+        "operationId": "createUserCheckInRecord",
+        "summary": "",
+        "description": "Create userCheckInRecord",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserCheckInRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The userCheckInRecord has been created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCheckInRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-check-in-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listUserCheckInRecords",
+        "summary": "",
+        "description": "List userCheckInRecords",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "$ref": "#/components/schemas/UserCheckInRecordType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "checkInAt",
+                "-checkInAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "checkInAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间大于等于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkInAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间大于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkInAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间小于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkInAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间小于等于，左开右闭",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of userCheckInRecords.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserCheckInRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-check-in-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-check-in-records/{userCheckInRecordId}": {
+      "get": {
+        "operationId": "getUserCheckInRecord",
+        "summary": "",
+        "description": "Find userCheckInRecord by id",
+        "parameters": [
+          {
+            "name": "userCheckInRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get the userCheckInRecord with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCheckInRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-check-in-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteUserCheckInRecord",
+        "summary": "",
+        "description": "Delete userCheckInRecord",
+        "parameters": [
+          {
+            "name": "userCheckInRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "userCheckInRecord deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCheckInRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-check-in-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gear-check-in-records": {
+      "post": {
+        "operationId": "createGearCheckInRecord",
+        "summary": "",
+        "description": "Create gearCheckInRecord",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGearCheckInRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The gearCheckInRecord has been created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GearCheckInRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gear-check-in-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listGearCheckInRecords",
+        "summary": "",
+        "description": "List gearCheckInRecords",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "$ref": "#/components/schemas/GearCheckInType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "checkInAt",
+                "-checkInAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearId",
+            "required": false,
+            "in": "query",
+            "description": "设备ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "virtualDeviceId",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "checkInAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间大于等于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkInAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间大于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkInAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间小于",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkInAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "打卡时间小于等于，左开右闭",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of gearCheckInRecords.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GearCheckInRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gear-check-in-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gear-check-in-records/{gearCheckInRecordId}": {
+      "get": {
+        "operationId": "getGearCheckInRecord",
+        "summary": "",
+        "description": "Find gearCheckInRecord by id",
+        "parameters": [
+          {
+            "name": "gearCheckInRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get the gearCheckInRecord with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GearCheckInRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gear-check-in-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteGearCheckInRecord",
+        "summary": "",
+        "description": "Delete gearCheckInRecord",
+        "parameters": [
+          {
+            "name": "gearCheckInRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "gearCheckInRecord deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GearCheckInRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gear-check-in-records"
         ],
         "security": [
           {
@@ -13584,7 +14301,9 @@
           "AIOT_INPUT_MESSAGE",
           "AITO_OUTPUT_MESSAGE",
           "AITO_INPUT_COMMAND",
-          "AITO_OUTPUT_COMMAND"
+          "AITO_OUTPUT_COMMAND",
+          "USER_POINT_ADDED",
+          "USER_POINT_SUBTRACTED"
         ]
       },
       "CreateDeviceLogDto": {
@@ -13814,9 +14533,59 @@
           "createAt"
         ]
       },
-      "GenerateDeviceLogBackupsDto": {
+      "CreateDeviceLogBackupDto": {
         "type": "object",
         "properties": {
+          "source": {
+            "$ref": "#/components/schemas/DeviceLogSource"
+          },
+          "type": {
+            "$ref": "#/components/schemas/DeviceLogType"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "userIds": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "virtualDeviceIds": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "gearIds": {
+            "type": "string",
+            "description": "aiot 的设备 ID"
+          },
+          "characterIds": {
+            "type": "string",
+            "description": "角色 ID"
+          },
+          "reportIds": {
+            "type": "string",
+            "description": "报告 ID"
+          },
+          "achievementIds": {
+            "type": "string",
+            "description": "成就 ID"
+          },
+          "achievementTypeIds": {
+            "type": "string",
+            "description": "成就类别 ID 数组"
+          },
+          "achievementProgressIds": {
+            "type": "string",
+            "description": "成就进度 ID 数组"
+          },
+          "deviceSeries": {
+            "type": "number",
+            "description": "series数组"
+          },
           "start": {
             "format": "date-time",
             "type": "string"
@@ -13825,7 +14594,15 @@
             "format": "date-time",
             "type": "string"
           }
-        }
+        },
+        "required": [
+          "source",
+          "type",
+          "userId",
+          "virtualDeviceIds",
+          "start",
+          "end"
+        ]
       },
       "DeviceLogBackupStatus": {
         "type": "string",
@@ -13957,6 +14734,13 @@
             "type": "string",
             "description": "备注: 主要用来记录保存磁盘时的错误信息"
           },
+          "logIds": {
+            "description": "deviceLog id数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -13990,6 +14774,19 @@
           "size",
           "id"
         ]
+      },
+      "GenerateDeviceLogBackupsDto": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "end": {
+            "format": "date-time",
+            "type": "string"
+          }
+        }
       },
       "UpdateModerationDto": {
         "type": "object",
@@ -16136,6 +16933,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "pointBalance": {
+            "type": "number",
+            "description": "积分余额"
           }
         },
         "required": [
@@ -16168,6 +16969,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "pointBalance": {
+            "type": "number",
+            "description": "积分余额"
           },
           "id": {
             "type": "string",
@@ -16224,6 +17029,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "pointBalance": {
+            "type": "number",
+            "description": "积分余额"
           }
         }
       },
@@ -16330,6 +17139,18 @@
         },
         "required": [
           "campaign"
+        ]
+      },
+      "AddSubtractPointDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "积分分数"
+          }
+        },
+        "required": [
+          "amount"
         ]
       },
       "CreateSubscriptionDto": {
@@ -19794,6 +20615,205 @@
             "description": "目标角色"
           }
         }
+      },
+      "UserCheckInRecordType": {
+        "type": "string",
+        "description": "类型",
+        "enum": [
+          "DAILY_APP_CHECK_IN"
+        ]
+      },
+      "CreateUserCheckInRecordDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UserCheckInRecordType"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
+          }
+        },
+        "required": [
+          "type",
+          "userId",
+          "checkInAt"
+        ]
+      },
+      "UserCheckInRecord": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UserCheckInRecordType"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户来源"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "type",
+          "userId",
+          "checkInAt",
+          "id"
+        ]
+      },
+      "GearCheckInType": {
+        "type": "string",
+        "description": "类型",
+        "enum": [
+          "DAILY_FIRST_CHAT",
+          "DAILY_CHAT_30MIN"
+        ]
+      },
+      "CreateGearCheckInRecordDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/GearCheckInType"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备id"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
+          }
+        },
+        "required": [
+          "type",
+          "gearId",
+          "checkInAt"
+        ]
+      },
+      "GearCheckInRecord": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/GearCheckInType"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备id"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "virtualDeviceId": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户来源"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "type",
+          "gearId",
+          "checkInAt",
+          "virtualDeviceId",
+          "userId",
+          "id"
+        ]
       }
     }
   }

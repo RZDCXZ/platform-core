@@ -14,6 +14,7 @@ import { StockTxnOutboundType } from 'src/stock-txn';
 import { AggregateDeviceDto } from './dto/aggregate-device.dto';
 import { CreateDeviceDto } from './dto/create-device.dto';
 import { ListDeviceQuery } from './dto/list-device.dto';
+import { OutboundData, InBoundData } from './dto/sync-erp.dto';
 import { UpdateActivationStatusDto } from './dto/update-activation-status.dto';
 import { UpdateDeviceDto } from './dto/update-device.dto';
 import { UpdateLastSeenDto } from './dto/update-last-seen.dto';
@@ -542,5 +543,44 @@ export class DeviceService {
         },
       },
     ];
+  }
+
+  async bulkCreate(batch: (OutboundData | InBoundData)[]) {
+    const ops = [];
+    for (const data of batch) {
+      // 出库
+      if ('outboundType' in data) {
+        ops.push({
+          updateOne: {
+            filter: {
+              sn: data.sn,
+            },
+            update: {
+              status: data.status,
+              'stockState.status': data.stockStateStatus,
+              'stockState.outboundType': data.outboundType,
+              salesOrderNo: data.salesOrderNo,
+            },
+          },
+        });
+      } else {
+        ops.push({
+          updateOne: {
+            filter: {
+              sn: data.sn,
+            },
+            update: {
+              status: data.status,
+              'stockState.status': data.stockStateStatus,
+            },
+          },
+        });
+      }
+    }
+
+    const result = await this.deviceModel.bulkWrite(ops, { ordered: false });
+    return {
+      modifiedCount: result.modifiedCount,
+    };
   }
 }

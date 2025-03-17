@@ -12,6 +12,7 @@ import {
   IsInt,
   IsMongoId,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
 } from 'class-validator';
@@ -74,6 +75,15 @@ export class MembershipDoc {
   @IsString({ each: true })
   @Prop()
   gtmLabels?: string[];
+
+  /**
+   * 积分余额
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop({ default: 0 })
+  pointBalance?: number;
 }
 
 export const MembershipSchema = helper(

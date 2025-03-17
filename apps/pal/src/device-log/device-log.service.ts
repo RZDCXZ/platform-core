@@ -24,6 +24,7 @@ import { CreateDeviceLogAiotInputCommandDto } from './dto/create-device-aiot-inp
 import { CreateDeviceLogAiotInputMessageDto } from './dto/create-device-aiot-input-message.dto';
 import { CreateDeviceLogAiotOutputCommandDto } from './dto/create-device-aiot-output-command.dto';
 import { CreateDeviceLogAiotOutputMessageDto } from './dto/create-device-aiot-output-message.dto';
+import { CreateDeviceLogUserPointUpdatedDto } from './dto/create-device-log-user-point-updated.dto';
 import { CreateDeviceLogVdAchievementUpdatedDto } from './dto/create-device-log-vd-achievement-updated.dto';
 import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-binding-changed.dto';
 import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
@@ -235,6 +236,50 @@ export class DeviceLogService {
       type: DeviceLogType.VD_ACHIEVEMENT_UPDATED,
       userScope: user?.scope,
       deviceSeries,
+    });
+    return await createdDeviceLog.save();
+  }
+
+  async createVdUserPointAddedLog(
+    createDto: CreateDeviceLogUserPointUpdatedDto,
+  ) {
+    const { payload, ...rest } = createDto;
+    let user: PalUser;
+    try {
+      user = await this.userService.get(rest.userId);
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during device log creation:',
+        error,
+      );
+    }
+    const createdDeviceLog = new this.deviceLogModel({
+      ...rest,
+      payload: JSON.stringify(payload),
+      type: DeviceLogType.USER_POINT_ADDED,
+      userScope: user?.scope,
+    });
+    return await createdDeviceLog.save();
+  }
+
+  async createVdUserPointSubtractedLog(
+    createDto: CreateDeviceLogUserPointUpdatedDto,
+  ) {
+    const { payload, ...rest } = createDto;
+    let user: PalUser;
+    try {
+      user = await this.userService.get(rest.userId);
+    } catch (error) {
+      console.error(
+        'Error retrieving user scope during device log creation:',
+        error,
+      );
+    }
+    const createdDeviceLog = new this.deviceLogModel({
+      ...rest,
+      payload: JSON.stringify(payload),
+      type: DeviceLogType.USER_POINT_SUBTRACTED,
+      userScope: user?.scope,
     });
     return await createdDeviceLog.save();
   }

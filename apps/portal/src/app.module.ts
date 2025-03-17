@@ -20,9 +20,12 @@ import { AuthModule, JwtAuthGuard } from './auth';
 import { AuthClientModule } from './auth-client';
 import { RouteLoggerMiddleware } from './common/route-logger.middleware';
 import { settings } from './config';
+import { ERPSyncRecordModule } from './erp-sync-record';
 import { HelloController } from './hello.controller';
 import { PartnerModule } from './partner';
 import { PortalSettingsModule } from './portal-settings';
+import { ResourceModule } from './resource';
+import { ResourceLabelModule } from './resource-label';
 
 @Module({
   imports: [
@@ -55,6 +58,9 @@ import { PortalSettingsModule } from './portal-settings';
     EventEmitterModule.forRoot(),
     PortalSettingsModule,
     PartnerModule,
+    ResourceLabelModule,
+    ResourceModule,
+    ERPSyncRecordModule,
   ],
   controllers: [HelloController],
   providers: [

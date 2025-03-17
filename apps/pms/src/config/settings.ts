@@ -28,20 +28,34 @@ export const settings = env({
     username: 'admin',
     password: 'Hai12345',
   },
+  oss: {
+    domain: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat',
+    endpoint: 'https://minio-api.z-ctyun-stage.36node.com',
+    accessKeyId: 'X5stX43sF6CcCofpv0oa',
+    accessKeySecret: 'CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH',
+    bucket: 'haivivi-uat',
+    region: 'cn',
+    forcePathStyle: true,
+    requestTimeout: 3000,
+    maxSockets: 3000,
+  },
   init: {
     bu: 'bubblepal',
   },
   auth: {
-    endpoint: 'https://api.v16.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.v16.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.v16.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
     project: {
-      key: 'bubblepal',
+      key: 'bubblepal.haivivi.cn',
     },
+  },
+  portal: {
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   authentication: {
     key: 'root-session-key',
@@ -55,4 +69,5 @@ export const settings = env({
   json: {
     limit: '200kb',
   },
+  erpSyncTmp: 'erp-sync-tmp',
 });

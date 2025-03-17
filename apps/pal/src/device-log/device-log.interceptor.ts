@@ -15,6 +15,7 @@ import {
 } from 'src/lib/log';
 
 import { DeviceLogService } from './device-log.service';
+import { CreateDeviceLogUserPointUpdatedDto } from './dto/create-device-log-user-point-updated.dto';
 import { CreateDeviceLogVdAchievementUpdatedDto } from './dto/create-device-log-vd-achievement-updated.dto';
 import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-binding-changed.dto';
 import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
@@ -26,6 +27,7 @@ import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-u
 import { CreateDeviceLogVdReportCreatedDto } from './dto/create-device-log-vd-report-created.dto';
 import { CreateDeviceLogVdUpdatedDto } from './dto/create-device-log-vd-updated.dto';
 import { DeviceLogSource, DeviceLogType } from './entities/device-log.entity';
+import { UserPointUpdateType } from './entities/payload-user-point-updated.entity';
 import { VdInvitationType } from './entities/payload-vd-invitation.entity';
 
 type RecordLogDto = {
@@ -302,6 +304,54 @@ export class DeviceLogInterceptor implements NestInterceptor {
     };
   }
 
+  private buildDtoForUserPointAdjustUpdated({
+    responseBody,
+  }: RecordLogDto): CreateDeviceLogUserPointUpdatedDto {
+    return {
+      userId: responseBody.uid,
+      source: DeviceLogSource.SYSTEM,
+      userIds: [responseBody.uid],
+      payload: {
+        userId: responseBody.uid,
+        type: UserPointUpdateType.ADJUST,
+      },
+    };
+  }
+
+  private buildDtoForUserPointUserCheckInUpdated({
+    responseBody,
+  }: RecordLogDto): CreateDeviceLogUserPointUpdatedDto {
+    return {
+      userId: responseBody.userId,
+      source: DeviceLogSource.SYSTEM,
+      userIds: [responseBody.userId],
+      payload: {
+        userId: responseBody.userId,
+        type: UserPointUpdateType.USER_CHECK_IN,
+        userCheckInRecordId: responseBody.id,
+      },
+    };
+  }
+
+  private buildDtoForUserPointGearCheckInUpdated({
+    responseBody,
+  }: RecordLogDto): CreateDeviceLogUserPointUpdatedDto {
+    return {
+      userId: responseBody.userId,
+      source: DeviceLogSource.SYSTEM,
+      userIds: [responseBody.userId],
+      gearIds: [responseBody.gearId],
+      virtualDeviceIds: [responseBody.virtualDeviceId],
+      payload: {
+        userId: responseBody.userId,
+        type: UserPointUpdateType.GEAR_CHECK_IN,
+        gearId: responseBody.gearId,
+        virtualDeviceId: responseBody.virtualDeviceId,
+        gearCheckInRecordId: responseBody.id,
+      },
+    };
+  }
+
   private buildDtoForVdCreateReport({
     // request,
     responseBody,
@@ -410,6 +460,42 @@ export class DeviceLogInterceptor implements NestInterceptor {
       case DeviceLogType.VD_ACHIEVEMENT_UPDATED:
         buildDto = this.buildDtoForVdAchievementUpdated;
         createLog = this.deviceLogService.createVdAchievementUpdatedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.USER_POINT_ADDED}.${LogRecordAction.ADJUST}`:
+        buildDto = this.buildDtoForUserPointAdjustUpdated;
+        createLog = this.deviceLogService.createVdUserPointAddedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.USER_POINT_SUBTRACTED}.${LogRecordAction.ADJUST}`:
+        buildDto = this.buildDtoForUserPointAdjustUpdated;
+        createLog = this.deviceLogService.createVdUserPointSubtractedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.USER_POINT_ADDED}.${LogRecordAction.USER_CHECK_IN}`:
+        buildDto = this.buildDtoForUserPointUserCheckInUpdated;
+        createLog = this.deviceLogService.createVdUserPointAddedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.USER_POINT_SUBTRACTED}.${LogRecordAction.USER_CHECK_IN}`:
+        buildDto = this.buildDtoForUserPointUserCheckInUpdated;
+        createLog = this.deviceLogService.createVdUserPointSubtractedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.USER_POINT_ADDED}.${LogRecordAction.GEAR_CHECK_IN}`:
+        buildDto = this.buildDtoForUserPointGearCheckInUpdated;
+        createLog = this.deviceLogService.createVdUserPointAddedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.USER_POINT_SUBTRACTED}.${LogRecordAction.GEAR_CHECK_IN}`:
+        buildDto = this.buildDtoForUserPointGearCheckInUpdated;
+        createLog = this.deviceLogService.createVdUserPointSubtractedLog.bind(
           this.deviceLogService,
         );
         break;

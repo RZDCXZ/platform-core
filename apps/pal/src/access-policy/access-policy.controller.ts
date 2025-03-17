@@ -24,6 +24,7 @@ import { Response } from 'express';
 
 import { errCodes } from 'src/common';
 
+import { AccessPolicyScheduleService } from './access-policy.schedule.service';
 import { AccessPolicyService } from './access-policy.service';
 import { AccessPolicyListResult } from './dto/access-policy-list-result.dto';
 import { CreateAccessPolicyDto } from './dto/create-access-policy.dto';
@@ -35,7 +36,10 @@ import { AccessPolicy } from './entities/access-policy.entity';
 @ApiBearerAuth()
 @Controller('access-policies')
 export class AccessPolicyController {
-  constructor(private readonly accessPolicyService: AccessPolicyService) {}
+  constructor(
+    private readonly accessPolicyService: AccessPolicyService,
+    private readonly accessPolicyScheduleService: AccessPolicyScheduleService,
+  ) {}
 
   /**
    * Create accessPolicy
@@ -142,5 +146,16 @@ export class AccessPolicyController {
   @Post(':accessPolicyId/@sync')
   async sync(@Param('accessPolicyId') accessPolicyId: string) {
     await this.accessPolicyService.sync(accessPolicyId);
+  }
+
+  /**
+   * sync filter data, for cron usage
+   */
+  @ApiOperation({ operationId: 'batchSyncAccessPolicy' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post('@batchSync')
+  async batchSyncAccessPolicy() {
+    await this.accessPolicyScheduleService.syncFilterData();
   }
 }

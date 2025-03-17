@@ -200,4 +200,20 @@ export class DataAggController {
     res.set({ 'X-Total-Count': count.toString() }).json(list);
     return list;
   }
+
+  /**
+   * aggregate hourly data, for cron usage
+   */
+  @ApiOperation({ operationId: 'batchAggregateData' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post('@batchAggregate')
+  async batchAggregateData() {
+    // 处理最近两个整点
+    let startTime = dayjs().subtract(1, 'hour').startOf('hour').toDate();
+
+    await this.dataAggScheduleService.aggregateData(startTime);
+    startTime = dayjs().subtract(2, 'hour').startOf('hour').toDate();
+    await this.dataAggScheduleService.aggregateData(startTime);
+  }
 }

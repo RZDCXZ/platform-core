@@ -1,9 +1,11 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
+import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsDefined,
+  IsEnum,
+  IsMongoId,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
   IsString,
   ValidateNested,
@@ -27,15 +29,6 @@ class AclDoc {
   roles?: string[];
 
   /**
-   * 设备系列
-   */
-  @IsOptional()
-  @IsNumber({}, { each: true })
-  @Type(() => Number)
-  @Prop()
-  deviceSeries?: number[];
-
-  /**
    * 报告的用户范围
    */
   @IsOptional()
@@ -54,6 +47,102 @@ class AclDoc {
 
 const AclSchema = SchemaFactory.createForClass(AclDoc);
 class Acl extends AclDoc {}
+
+export enum WarehouseType {
+  /**
+   * 普通仓
+   */
+  NORMAL = 'NORMAL',
+  /**
+   * 售后仓
+   */
+  AFTER_SALE = 'AFTER_SALE',
+}
+
+/**
+ * 旺店通委外序列-仓库
+ */
+@Schema({ _id: false })
+class WarehouseDoc {
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  name!: string;
+
+  @IsNotEmpty()
+  @IsEnum(WarehouseType)
+  @ApiProperty({ enum: WarehouseType, enumName: 'WarehouseType' })
+  @Prop()
+  type!: WarehouseType;
+}
+
+const WarehouseSchema = SchemaFactory.createForClass(WarehouseDoc);
+class Warehouse extends WarehouseDoc {}
+
+export enum OutboundType {
+  /**
+   * 零售
+   */
+  RETAIL = 'RETAIL',
+
+  /**
+   * 批发
+   */
+  WHOLESALE = 'WHOLESALE',
+}
+
+/**
+ * 旺店通委外序列-店铺
+ */
+@Schema({ _id: false })
+class StoreDoc {
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  name!: string;
+
+  /**
+   * 经销商
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop()
+  reseller!: string;
+
+  @IsNotEmpty()
+  @IsEnum(OutboundType)
+  @ApiProperty({ enum: OutboundType, enumName: 'OutboundType' })
+  @Prop()
+  outboundType!: OutboundType;
+}
+
+const StoreSchema = SchemaFactory.createForClass(StoreDoc);
+class Store extends StoreDoc {}
+
+/**
+ * 旺店通委外序列
+ */
+@Schema({ _id: false })
+class SyncConfigWdtWeiWaiXuLieDoc {
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested({ each: true })
+  @Type(() => Warehouse)
+  @Prop({ type: [WarehouseSchema], default: [] })
+  warehouse?: Warehouse[];
+
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested({ each: true })
+  @Type(() => Store)
+  @Prop({ type: [StoreSchema], default: [] })
+  store?: Store[];
+}
+
+const SyncConfigWdtWeiWaiXuLieSchema = SchemaFactory.createForClass(
+  SyncConfigWdtWeiWaiXuLieDoc,
+);
+class SyncConfigWdtWeiWaiXuLie extends SyncConfigWdtWeiWaiXuLieDoc {}
 
 @Schema()
 export class PartnerDoc {
@@ -129,6 +218,15 @@ export class PartnerDoc {
   @IsString()
   @Prop()
   licensePic?: string;
+
+  /**
+   * 旺店通委外序列
+   */
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => SyncConfigWdtWeiWaiXuLie)
+  @Prop({ type: SyncConfigWdtWeiWaiXuLieSchema })
+  syncConfigWdtWeiWaiXuLie?: SyncConfigWdtWeiWaiXuLie;
 }
 
 export const PartnerSchema = helper(SchemaFactory.createForClass(PartnerDoc));

@@ -289,6 +289,13 @@ export type AchievementType = {
     updateBy?: string;
 };
 
+export type AddSubtractPointDto = {
+    /**
+     * 积分分数
+     */
+    amount: number;
+};
+
 export type AggHourlyAggregationDto = {
     /**
      * 起始时间大于等于
@@ -877,6 +884,57 @@ export type CreateDeviceGiftCardDto = {
     tags?: Array<(string)>;
 };
 
+export type CreateDeviceLogBackupDto = {
+    source: DeviceLogSource;
+    type: DeviceLogType;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
+    /**
+     * 用户 ID
+     */
+    userIds?: string;
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceIds: string;
+    /**
+     * aiot 的设备 ID
+     */
+    gearIds?: string;
+    /**
+     * 角色 ID
+     */
+    characterIds?: string;
+    /**
+     * 报告 ID
+     */
+    reportIds?: string;
+    /**
+     * 成就 ID
+     */
+    achievementIds?: string;
+    /**
+     * 成就类别 ID 数组
+     */
+    achievementTypeIds?: string;
+    /**
+     * 成就进度 ID 数组
+     */
+    achievementProgressIds?: string;
+    /**
+     * series数组
+     */
+    deviceSeries?: number;
+    start: Date;
+    end: Date;
+};
+
 export type CreateDeviceLogDto = {
     source: DeviceLogSource;
     type: DeviceLogType;
@@ -971,6 +1029,26 @@ export type CreateFeedbackDto = {
     content: string;
 };
 
+export type CreateGearCheckInRecordDto = {
+    type: GearCheckInType;
+    /**
+     * 设备id
+     */
+    gearId: string;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
+};
+
 export type CreateHourlyAggregationDto = {
     type: HourlyAggregationType;
     startTime: Date;
@@ -1026,6 +1104,10 @@ export type CreateMembershipDto = {
      * gtm 标签
      */
     gtmLabels?: Array<(string)>;
+    /**
+     * 积分余额
+     */
+    pointBalance?: number;
 };
 
 export type CreateOrderDto = {
@@ -1406,6 +1488,26 @@ export type CreateTunedLLMDto = {
     parameter: string;
 };
 
+export type CreateUserCheckInRecordDto = {
+    type: UserCheckInRecordType;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
+};
+
 export type CreateVirtualDeviceDto = {
     gender?: Gender;
     /**
@@ -1769,6 +1871,10 @@ export type DeviceLogBackup = {
      */
     remark?: string;
     /**
+     * deviceLog id数组
+     */
+    logIds?: Array<(string)>;
+    /**
      * Entity id
      */
     id: string;
@@ -1803,7 +1909,7 @@ export type DeviceLogSource = 'User' | 'AIOT' | 'system';
 /**
  * 类别
  */
-export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND';
+export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED';
 
 export type DgcGenRecord = {
     status?: DgcGenRecordStatus;
@@ -2031,6 +2137,63 @@ export type FreePlanDoc = {
      */
     quantity: number;
 };
+
+export type GearCheckInRecord = {
+    type: GearCheckInType;
+    /**
+     * 设备id
+     */
+    gearId: string;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 用户id
+     */
+    virtualDeviceId: string;
+    /**
+     * 用户id
+     */
+    userId: string;
+    /**
+     * 用户来源
+     */
+    userScope?: string;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 类型
+ */
+export type GearCheckInType = 'DAILY_FIRST_CHAT' | 'DAILY_CHAT_30MIN';
 
 /**
  * 角色性别
@@ -2486,6 +2649,10 @@ export type Membership = {
      * gtm 标签
      */
     gtmLabels?: Array<(string)>;
+    /**
+     * 积分余额
+     */
+    pointBalance?: number;
     /**
      * Entity id
      */
@@ -3705,6 +3872,10 @@ export type UpdateMembershipDto = {
      * gtm 标签
      */
     gtmLabels?: Array<(string)>;
+    /**
+     * 积分余额
+     */
+    pointBalance?: number;
 };
 
 export type UpdateModerationDto = {
@@ -4238,6 +4409,55 @@ export type UploadFileDto = {
      */
     dir?: string;
 };
+
+export type UserCheckInRecord = {
+    type: UserCheckInRecordType;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 用户来源
+     */
+    userScope?: string;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 类型
+ */
+export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
 
 export type VdFamilyMember = {
     relationship?: FamilyMemberRelationship;
@@ -5153,13 +5373,13 @@ export type ListDeviceLogsByTimelineResponse = (Array<DeviceLog>);
 
 export type ListDeviceLogsByTimelineError = unknown;
 
-export type GenerateDeviceLogBackupsData = {
-    body: GenerateDeviceLogBackupsDto;
+export type CreateDeviceLogBackupData = {
+    body: CreateDeviceLogBackupDto;
 };
 
-export type GenerateDeviceLogBackupsResponse = (void);
+export type CreateDeviceLogBackupResponse = (DeviceLogBackup);
 
-export type GenerateDeviceLogBackupsError = unknown;
+export type CreateDeviceLogBackupError = unknown;
 
 export type ListDeviceLogBackupsData = {
     query?: {
@@ -5257,6 +5477,14 @@ export type ListDeviceLogBackupsData = {
 export type ListDeviceLogBackupsResponse = (Array<DeviceLogBackup>);
 
 export type ListDeviceLogBackupsError = unknown;
+
+export type GenerateDeviceLogBackupsData = {
+    body: GenerateDeviceLogBackupsDto;
+};
+
+export type GenerateDeviceLogBackupsResponse = (void);
+
+export type GenerateDeviceLogBackupsError = unknown;
 
 export type GetDeviceLogFromBackupData = {
     path: {
@@ -6439,6 +6667,28 @@ export type RedeemMembershipByCodeResponse = (RedeemByCodeResult);
 
 export type RedeemMembershipByCodeError = unknown;
 
+export type MembershipAddPointData = {
+    body: AddSubtractPointDto;
+    path: {
+        membershipId: string;
+    };
+};
+
+export type MembershipAddPointResponse = (Membership);
+
+export type MembershipAddPointError = unknown;
+
+export type MembershipSubtractPointData = {
+    body: AddSubtractPointDto;
+    path: {
+        membershipId: string;
+    };
+};
+
+export type MembershipSubtractPointResponse = (Membership);
+
+export type MembershipSubtractPointError = unknown;
+
 export type CreateSubscriptionData = {
     body: CreateSubscriptionDto;
 };
@@ -6558,6 +6808,10 @@ export type DeleteSubscriptionData = {
 export type DeleteSubscriptionResponse = (void);
 
 export type DeleteSubscriptionError = unknown;
+
+export type BatchRenewSubscriptionResponse = (void);
+
+export type BatchRenewSubscriptionError = unknown;
 
 export type CreateDeviceGiftCardData = {
     body: CreateDeviceGiftCardDto;
@@ -8254,6 +8508,10 @@ export type GetWeeklyTimelineResponse = (Array<WeeklyTimelineAggResult>);
 
 export type GetWeeklyTimelineError = unknown;
 
+export type BatchAggregateDataResponse = (void);
+
+export type BatchAggregateDataError = unknown;
+
 export type CreateAccessPolicyData = {
     body: CreateAccessPolicyDto;
 };
@@ -8360,6 +8618,10 @@ export type SyncAccessPolicyResponse = (void);
 
 export type SyncAccessPolicyError = unknown;
 
+export type BatchSyncAccessPolicyResponse = (void);
+
+export type BatchSyncAccessPolicyError = unknown;
+
 export type CreateTriggerData = {
     body: CreateTriggerDto;
 };
@@ -8431,6 +8693,176 @@ export type DeleteTriggerData = {
 export type DeleteTriggerResponse = (void);
 
 export type DeleteTriggerError = unknown;
+
+export type CreateUserCheckInRecordData = {
+    body: CreateUserCheckInRecordDto;
+};
+
+export type CreateUserCheckInRecordResponse = (UserCheckInRecord);
+
+export type CreateUserCheckInRecordError = unknown;
+
+export type ListUserCheckInRecordsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'checkInAt' | '-checkInAt';
+        /**
+         * 打卡时间大于
+         */
+        checkInAt_gt?: string;
+        /**
+         * 打卡时间大于等于
+         */
+        checkInAt_gte?: string;
+        /**
+         * 打卡时间小于
+         */
+        checkInAt_lt?: string;
+        /**
+         * 打卡时间小于等于，左开右闭
+         */
+        checkInAt_lte?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 类型
+         */
+        type?: UserCheckInRecordType;
+        /**
+         * 用户ID
+         */
+        userId?: string;
+        /**
+         * 用户 scope
+         */
+        userScope?: Array<(string)>;
+    };
+};
+
+export type ListUserCheckInRecordsResponse = (Array<UserCheckInRecord>);
+
+export type ListUserCheckInRecordsError = unknown;
+
+export type GetUserCheckInRecordData = {
+    path: {
+        userCheckInRecordId: string;
+    };
+};
+
+export type GetUserCheckInRecordResponse = (UserCheckInRecord);
+
+export type GetUserCheckInRecordError = unknown;
+
+export type DeleteUserCheckInRecordData = {
+    path: {
+        userCheckInRecordId: string;
+    };
+};
+
+export type DeleteUserCheckInRecordResponse = (UserCheckInRecord);
+
+export type DeleteUserCheckInRecordError = unknown;
+
+export type CreateGearCheckInRecordData = {
+    body: CreateGearCheckInRecordDto;
+};
+
+export type CreateGearCheckInRecordResponse = (GearCheckInRecord);
+
+export type CreateGearCheckInRecordError = unknown;
+
+export type ListGearCheckInRecordsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'checkInAt' | '-checkInAt';
+        /**
+         * 打卡时间大于
+         */
+        checkInAt_gt?: string;
+        /**
+         * 打卡时间大于等于
+         */
+        checkInAt_gte?: string;
+        /**
+         * 打卡时间小于
+         */
+        checkInAt_lt?: string;
+        /**
+         * 打卡时间小于等于，左开右闭
+         */
+        checkInAt_lte?: string;
+        /**
+         * 设备ID
+         */
+        gearId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 类型
+         */
+        type?: GearCheckInType;
+        /**
+         * 用户ID
+         */
+        userId?: string;
+        /**
+         * 用户 scope
+         */
+        userScope?: Array<(string)>;
+        /**
+         * 虚拟设备ID
+         */
+        virtualDeviceId?: string;
+    };
+};
+
+export type ListGearCheckInRecordsResponse = (Array<GearCheckInRecord>);
+
+export type ListGearCheckInRecordsError = unknown;
+
+export type GetGearCheckInRecordData = {
+    path: {
+        gearCheckInRecordId: string;
+    };
+};
+
+export type GetGearCheckInRecordResponse = (GearCheckInRecord);
+
+export type GetGearCheckInRecordError = unknown;
+
+export type DeleteGearCheckInRecordData = {
+    path: {
+        gearCheckInRecordId: string;
+    };
+};
+
+export type DeleteGearCheckInRecordResponse = (GearCheckInRecord);
+
+export type DeleteGearCheckInRecordError = unknown;
 
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
@@ -8609,7 +9041,7 @@ export const ListDeviceLogsByTimelineResponseTransformer: ListDeviceLogsByTimeli
     return data;
 };
 
-export type ListDeviceLogBackupsResponseTransformer = (data: any) => Promise<ListDeviceLogBackupsResponse>;
+export type CreateDeviceLogBackupResponseTransformer = (data: any) => Promise<CreateDeviceLogBackupResponse>;
 
 export type DeviceLogBackupModelResponseTransformer = (data: any) => DeviceLogBackup;
 
@@ -8622,6 +9054,13 @@ export const DeviceLogBackupModelResponseTransformer: DeviceLogBackupModelRespon
     }
     return data;
 };
+
+export const CreateDeviceLogBackupResponseTransformer: CreateDeviceLogBackupResponseTransformer = async (data) => {
+    DeviceLogBackupModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDeviceLogBackupsResponseTransformer = (data: any) => Promise<ListDeviceLogBackupsResponse>;
 
 export const ListDeviceLogBackupsResponseTransformer: ListDeviceLogBackupsResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
@@ -9181,6 +9620,20 @@ export const UpdateMembershipResponseTransformer: UpdateMembershipResponseTransf
 export type GetMembershipByUserResponseTransformer = (data: any) => Promise<GetMembershipByUserResponse>;
 
 export const GetMembershipByUserResponseTransformer: GetMembershipByUserResponseTransformer = async (data) => {
+    MembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type MembershipAddPointResponseTransformer = (data: any) => Promise<MembershipAddPointResponse>;
+
+export const MembershipAddPointResponseTransformer: MembershipAddPointResponseTransformer = async (data) => {
+    MembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type MembershipSubtractPointResponseTransformer = (data: any) => Promise<MembershipSubtractPointResponse>;
+
+export const MembershipSubtractPointResponseTransformer: MembershipSubtractPointResponseTransformer = async (data) => {
     MembershipModelResponseTransformer(data);
     return data;
 };
@@ -10215,5 +10668,95 @@ export type UpdateTriggerResponseTransformer = (data: any) => Promise<UpdateTrig
 
 export const UpdateTriggerResponseTransformer: UpdateTriggerResponseTransformer = async (data) => {
     TriggerModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateUserCheckInRecordResponseTransformer = (data: any) => Promise<CreateUserCheckInRecordResponse>;
+
+export type UserCheckInRecordModelResponseTransformer = (data: any) => UserCheckInRecord;
+
+export const UserCheckInRecordModelResponseTransformer: UserCheckInRecordModelResponseTransformer = data => {
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateUserCheckInRecordResponseTransformer: CreateUserCheckInRecordResponseTransformer = async (data) => {
+    UserCheckInRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListUserCheckInRecordsResponseTransformer = (data: any) => Promise<ListUserCheckInRecordsResponse>;
+
+export const ListUserCheckInRecordsResponseTransformer: ListUserCheckInRecordsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(UserCheckInRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetUserCheckInRecordResponseTransformer = (data: any) => Promise<GetUserCheckInRecordResponse>;
+
+export const GetUserCheckInRecordResponseTransformer: GetUserCheckInRecordResponseTransformer = async (data) => {
+    UserCheckInRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type DeleteUserCheckInRecordResponseTransformer = (data: any) => Promise<DeleteUserCheckInRecordResponse>;
+
+export const DeleteUserCheckInRecordResponseTransformer: DeleteUserCheckInRecordResponseTransformer = async (data) => {
+    UserCheckInRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateGearCheckInRecordResponseTransformer = (data: any) => Promise<CreateGearCheckInRecordResponse>;
+
+export type GearCheckInRecordModelResponseTransformer = (data: any) => GearCheckInRecord;
+
+export const GearCheckInRecordModelResponseTransformer: GearCheckInRecordModelResponseTransformer = data => {
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateGearCheckInRecordResponseTransformer: CreateGearCheckInRecordResponseTransformer = async (data) => {
+    GearCheckInRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListGearCheckInRecordsResponseTransformer = (data: any) => Promise<ListGearCheckInRecordsResponse>;
+
+export const ListGearCheckInRecordsResponseTransformer: ListGearCheckInRecordsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GearCheckInRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetGearCheckInRecordResponseTransformer = (data: any) => Promise<GetGearCheckInRecordResponse>;
+
+export const GetGearCheckInRecordResponseTransformer: GetGearCheckInRecordResponseTransformer = async (data) => {
+    GearCheckInRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type DeleteGearCheckInRecordResponseTransformer = (data: any) => Promise<DeleteGearCheckInRecordResponse>;
+
+export const DeleteGearCheckInRecordResponseTransformer: DeleteGearCheckInRecordResponseTransformer = async (data) => {
+    GearCheckInRecordModelResponseTransformer(data);
     return data;
 };

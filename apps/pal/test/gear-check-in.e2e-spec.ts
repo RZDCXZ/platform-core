@@ -1,0 +1,156 @@
+import { faker } from '@faker-js/faker';
+import { createProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import { delay } from '@repo/ts-utils/helpers';
+import { Connection } from 'mongoose';
+import request from 'supertest';
+
+import { AppModule } from 'src/app.module';
+import { settings } from 'src/config';
+import {
+  DeviceLogService,
+  DeviceLogSource,
+  DeviceLogType,
+} from 'src/device-log';
+import { MembershipService } from 'src/membership';
+import { PalUser } from 'src/user/entities/user.entity';
+import { VirtualDeviceService } from 'src/virtual-device';
+
+import { generateSn } from './factory';
+import { mockUser } from './factory/user';
+
+describe('gear check in (e2e)', () => {
+  let app: INestApplication;
+  let membershipService: MembershipService;
+  let deviceLogService: DeviceLogService;
+  let virtualDeviceService: VirtualDeviceService;
+  let user: PalUser;
+  let token: string;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/gear-check-in-e2e`;
+
+  beforeEach(async () => {
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+    }).compile();
+
+    app = moduleFixture.createNestApplication();
+    app.useGlobalPipes(
+      new ValidationPipe({ transform: true, whitelist: true }),
+    );
+    await app.init();
+    membershipService = moduleFixture.get<MembershipService>(MembershipService);
+    deviceLogService = moduleFixture.get<DeviceLogService>(DeviceLogService);
+    virtualDeviceService =
+      moduleFixture.get<VirtualDeviceService>(VirtualDeviceService);
+
+    const userMocked = await mockUser(true);
+    user = userMocked.user;
+    token = userMocked.token;
+  });
+
+  afterEach(async () => {
+    const connection = app.get<Connection>(getConnectionToken()); // 获取连接
+    await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+    await app.close();
+  });
+
+  // 设备打卡
+  it(`gear check in`, async () => {
+    const membership = await membershipService.create({
+      uid: user.id,
+    });
+
+    const eid = faker.string.uuid();
+    const sn = generateSn();
+    const gearResp = await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      body: {
+        eid,
+        sn,
+      },
+    });
+    const gear = gearResp.data;
+
+    const virtualDevice = await virtualDeviceService.create({
+      uid: user.id,
+    });
+
+    await virtualDeviceService.bindDevice(virtualDevice.id, eid);
+    const createGearCheckInRecordDto = {
+      gearId: gear.id,
+      type: 'DAILY_FIRST_CHAT',
+      checkInAt: new Date('2022-01-01T00:00:00.000Z'),
+    };
+
+    const createResp = await request(app.getHttpServer())
+      .post(`/gear-check-in-records`)
+      .send(createGearCheckInRecordDto)
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json');
+    expect(createResp.statusCode).toBe(201);
+    const createResult = createResp.body;
+    expect(createResult).toBeDefined();
+
+    expect(createResult).toMatchObject({
+      ...createGearCheckInRecordDto,
+      checkInAt: createGearCheckInRecordDto.checkInAt.toISOString(),
+      virtualDeviceId: virtualDevice.id,
+      userId: user.id,
+    });
+
+    let membershipResult = await membershipService.get(membership.id);
+    expect(membershipResult.pointBalance).toStrictEqual(settings.checkInPoint);
+    await delay(1000);
+    // 校验Log
+    let logs = await deviceLogService.list({
+      source: DeviceLogSource.SYSTEM,
+      type: [DeviceLogType.USER_POINT_ADDED],
+      userId: user.id,
+      _sort: '-createAt',
+    });
+
+    expect(logs[0].payload).toBe(
+      JSON.stringify({
+        userId: user.id,
+        type: 'GEAR_CHECK_IN',
+        gearId: gear.id,
+        virtualDeviceId: virtualDevice.id,
+        gearCheckInRecordId: createResult.id,
+      }),
+    );
+
+    const deleteResp = await request(app.getHttpServer())
+      .delete(`/gear-check-in-records/${createResult.id}`)
+      .send({})
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json');
+    expect(deleteResp.statusCode).toBe(200);
+
+    membershipResult = await membershipService.get(membership.id);
+    expect(membershipResult.pointBalance).toStrictEqual(0);
+
+    await delay(1000);
+    // 校验Log
+    logs = await deviceLogService.list({
+      source: DeviceLogSource.SYSTEM,
+      type: [DeviceLogType.USER_POINT_SUBTRACTED],
+      userId: user.id,
+      _sort: '-createAt',
+    });
+    expect(logs[0].payload).toBe(
+      JSON.stringify({
+        userId: user.id,
+        type: 'GEAR_CHECK_IN',
+        gearId: gear.id,
+        virtualDeviceId: virtualDevice.id,
+        gearCheckInRecordId: createResult.id,
+      }),
+    );
+  });
+});

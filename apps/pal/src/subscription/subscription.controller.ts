@@ -131,4 +131,15 @@ export class SubscriptionController {
   async delete(@Param('subscriptionId') subscriptionId: string) {
     await this.subscriptionService.delete(subscriptionId);
   }
+
+  /**
+   * renew subscription, for cron usage
+   */
+  @ApiOperation({ operationId: 'batchRenewSubscription' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post('@batchRenew')
+  async batchRenewSubscription() {
+    await this.subscriptionService.batchRenewSubscription();
+  }
 }

@@ -32,18 +32,18 @@ export const settings = env({
     bu: 'bubblepal',
   },
   auth: {
-    endpoint: 'https://api.v16.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.v16.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   pms: {
-    endpoint: 'https://api.v16.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.v16.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
     project: {
-      key: 'bubblepal',
+      key: 'bubblepal.haivivi.cn',
     },
   },
   authentication: {
@@ -59,5 +59,5 @@ export const settings = env({
     limit: '200kb',
   },
   roles:
-    'biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,hvv.mp:biz:user,hvv.pwc:admin,hvv.pwc:editor,hvv.pwc:viewer,hvv.pm:admin,hvv.pm:editor,hvv.pm:viewer,hvv.pp:admin,hvv.pp:editor,hvv.pp:viewer',
+    'biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,biz:portal:editor,biz:portal:viewer,pt:hvv.pwc:admin,pt:hvv.pwc:editor,pt:hvv.pwc:viewer,pt:hvv.pm:admin,pt:hvv.pm:editor,pt:hvv.pm:viewer,pt:hvv.pp:admin,pt:hvv.pp:editor,pt:hvv.pp:viewer,pt:hvv.rm:admin,pt:hvv.rm:editor,pt:hvv.rm:viewer,pt:hvv.sm:admin,pt:hvv.sm:editor,pt:hvv.sm:viewer,pt:hvv.sm:erp-op,pt:hvv.sl:admin,pt:hvv.sl:editor,pt:hvv.sl:viewer,pt:hvv.sl:cs',
 });

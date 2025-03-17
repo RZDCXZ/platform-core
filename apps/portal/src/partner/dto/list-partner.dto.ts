@@ -19,6 +19,7 @@ export class ListPartnerQuery extends IntersectionType(
     'fullName',
     'loginEmailDomain',
     'loginNsKey',
+    'contactNum',
   ]),
   OmitType(QueryDto, ['_sort']),
 ) {

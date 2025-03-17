@@ -14,6 +14,9 @@ export enum LogRecordAction {
   ACCEPT = 'ACCEPT',
   REJECT = 'REJECT',
   CANCEL = 'CANCEL',
+  USER_CHECK_IN = 'USER_CHECK_IN',
+  GEAR_CHECK_IN = 'GEAR_CHECK_IN',
+  ADJUST = 'ADJUST',
 }
 
 export type LogRecordOptions = {

@@ -12,6 +12,7 @@ import {
   PreconditionFailedException,
   Query,
   Res,
+  UseInterceptors,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -28,11 +29,15 @@ import { errCodes } from 'src/common';
 import { EXTERNAL_DEVICE_GIFT_CARD } from 'src/config/constants';
 import { DeviceGiftCardService } from 'src/device-gift-card';
 import { UpdateDgcByRedeemDto } from 'src/device-gift-card/dto/update-dgc-by-redeem.dto';
+import { DeviceLogType } from 'src/device-log';
+import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
+import { LogRecord, LogRecordAction } from 'src/lib/log';
 import { OrderService } from 'src/order';
 import { PlanChannel, PlanService, PlanType } from 'src/plan';
 import { SubscriptionService } from 'src/subscription';
 import { VirtualDeviceService } from 'src/virtual-device';
 
+import { AddSubtractPointDto } from './dto/add-subtract-point.dto';
 import {
   CreateMembershipDto,
   GetMembershipByUserDto,
@@ -47,6 +52,7 @@ import { MembershipService } from './membership.service';
 @ApiTags('memberships')
 @ApiBearerAuth()
 @Controller('memberships')
+@UseInterceptors(DeviceLogInterceptor)
 export class MembershipController {
   constructor(
     private readonly membershipService: MembershipService,
@@ -337,5 +343,47 @@ export class MembershipController {
     return {
       campaign: deviceGiftCard.campaign,
     };
+  }
+
+  /**
+   * Add points to membership
+   */
+  @ApiOperation({ operationId: 'membershipAddPoint' })
+  @ApiOkResponse({
+    description: 'Points has been added to membership',
+    type: Membership,
+  })
+  @HttpCode(HttpStatus.OK)
+  @Post(':membershipId/@addPoint')
+  @LogRecord({
+    type: DeviceLogType.USER_POINT_ADDED,
+    action: LogRecordAction.ADJUST,
+  })
+  addPoint(
+    @Param('membershipId') membershipId: string,
+    @Body() dto: AddSubtractPointDto,
+  ) {
+    return this.membershipService.addPoint(membershipId, dto);
+  }
+
+  /**
+   * Subtract points to membership
+   */
+  @ApiOperation({ operationId: 'membershipSubtractPoint' })
+  @ApiOkResponse({
+    description: 'Points has been subtracted from membership',
+    type: Membership,
+  })
+  @HttpCode(HttpStatus.OK)
+  @Post(':membershipId/@subtractPoint')
+  @LogRecord({
+    type: DeviceLogType.USER_POINT_SUBTRACTED,
+    action: LogRecordAction.ADJUST,
+  })
+  subtractPoint(
+    @Param('membershipId') membershipId: string,
+    @Body() dto: AddSubtractPointDto,
+  ) {
+    return this.membershipService.subtractPoint(membershipId, dto);
   }
 }

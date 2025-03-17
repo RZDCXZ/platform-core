@@ -67,13 +67,13 @@ export const settings = env({
     triggerBufferTime: 3 * 24, // 订阅触发缓冲时间 单位：小时
   },
   auth: {
-    endpoint: 'https://api.v15.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   pms: {
-    endpoint: 'https://api.v15.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.v15.uat.haivivi.com',
+    endpoint: 'https://api.v17.uat.haivivi.com',
     project: {
       key: 'bubblepal.haivivi.cn',
     },
@@ -90,4 +90,5 @@ export const settings = env({
   json: {
     limit: '200kb',
   },
+  checkInPoint: 5,
 });

@@ -1,10 +1,12 @@
-import { Body, Controller, Get, Put } from '@nestjs/common';
+import { Body, Controller, Get, NotFoundException, Put } from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+
+import { errCodes } from 'src/common';
 
 import {
   UpsertPortalAdDto,
@@ -33,8 +35,15 @@ export class PortalSettingsController {
     type: PortalBaseInfo,
   })
   @Get('/base-info')
-  getPortalBaseInfo(): Promise<PortalBaseInfo | null> {
-    return this.portalSettingsService.getBaseInfo();
+  async getPortalBaseInfo(): Promise<PortalBaseInfo> {
+    const baseInfo = await this.portalSettingsService.getBaseInfo();
+    if (!baseInfo) {
+      throw new NotFoundException({
+        code: errCodes.PORTAL_SETTINGS_BASE_INFO_NOT_FOUND,
+        message: `Portal base info not found.`,
+      });
+    }
+    return baseInfo;
   }
 
   /**
@@ -61,8 +70,15 @@ export class PortalSettingsController {
     type: PortalMenu,
   })
   @Get('/menu')
-  getPortalMenu(): Promise<PortalMenu | null> {
-    return this.portalSettingsService.getMenu();
+  async getPortalMenu(): Promise<PortalMenu> {
+    const menu = await this.portalSettingsService.getMenu();
+    if (!menu) {
+      throw new NotFoundException({
+        code: errCodes.PORTAL_SETTINGS_MENU_NOT_FOUND,
+        message: `Portal menu not found.`,
+      });
+    }
+    return menu;
   }
 
   /**
@@ -87,8 +103,15 @@ export class PortalSettingsController {
     type: PortalAd,
   })
   @Get('/ad')
-  getPortalAd(): Promise<PortalAd | null> {
-    return this.portalSettingsService.getAd();
+  async getPortalAd(): Promise<PortalAd> {
+    const ad = await this.portalSettingsService.getAd();
+    if (!ad) {
+      throw new NotFoundException({
+        code: errCodes.PORTAL_SETTINGS_AD_NOT_FOUND,
+        message: `Portal ad not found.`,
+      });
+    }
+    return ad;
   }
 
   /**
@@ -113,8 +136,15 @@ export class PortalSettingsController {
     type: PortalAppList,
   })
   @Get('/app-list')
-  getPortalAppList(): Promise<PortalAppList | null> {
-    return this.portalSettingsService.getAppList();
+  async getPortalAppList(): Promise<PortalAppList> {
+    const appList = await this.portalSettingsService.getAppList();
+    if (!appList) {
+      throw new NotFoundException({
+        code: errCodes.PORTAL_SETTINGS_APP_LIST_NOT_FOUND,
+        message: `Portal app list not found.`,
+      });
+    }
+    return appList;
   }
 
   /**

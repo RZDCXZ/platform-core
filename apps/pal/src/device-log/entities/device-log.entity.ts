@@ -92,6 +92,14 @@ export enum DeviceLogType {
    * 输出指令
    */
   AITO_OUTPUT_COMMAND = 'AITO_OUTPUT_COMMAND',
+  /**
+   * 积分增加
+   */
+  USER_POINT_ADDED = 'USER_POINT_ADDED',
+  /**
+   * 积分减少
+   */
+  USER_POINT_SUBTRACTED = 'USER_POINT_SUBTRACTED',
 }
 
 /**
