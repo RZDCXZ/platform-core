@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.44.0](https://github.com/haivivi/platform-core/compare/palapp-v1.43.1...palapp-v1.44.0) (2025-03-16)
+
+
+### Features
+
+* pal/report 相关接口的调整 ([#180](https://github.com/haivivi/platform-core/issues/180)) ([5f25db8](https://github.com/haivivi/platform-core/commit/5f25db83c40b6a0497224f80e4bc69700d5ee989))
+
+
+### Bug Fixes
+
+* **palapp:** remove calculationState ([ac6e529](https://github.com/haivivi/platform-core/commit/ac6e529eede2018e042e454e42d301c94c9eb26f))
+* **palapp:** remove calculationState ([b678dbf](https://github.com/haivivi/platform-core/commit/b678dbf856fe69423a20eaba860b4024860b3c71))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.45.0
+
 ## [1.43.1](https://github.com/haivivi/platform-core/compare/palapp-v1.43.0...palapp-v1.43.1) (2025-03-12)
 
 

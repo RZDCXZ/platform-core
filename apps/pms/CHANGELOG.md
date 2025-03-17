@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.45.0](https://github.com/haivivi/platform-core/compare/pms-v1.44.1...pms-v1.45.0) (2025-03-16)
+
+
+### Features
+
+* pal/report 相关接口的调整 ([#180](https://github.com/haivivi/platform-core/issues/180)) ([5f25db8](https://github.com/haivivi/platform-core/commit/5f25db83c40b6a0497224f80e4bc69700d5ee989))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.44.0
+
 ## [1.44.1](https://github.com/haivivi/platform-core/compare/pms-v1.44.0...pms-v1.44.1) (2025-03-12)
 
 

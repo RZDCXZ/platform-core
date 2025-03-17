@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.45.0](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-fetch-v1.44.0...pms-sdk-ts-fetch-v1.45.0) (2025-03-16)
+
+
+### Features
+
+* pal/report 相关接口的调整 ([#180](https://github.com/haivivi/platform-core/issues/180)) ([5f25db8](https://github.com/haivivi/platform-core/commit/5f25db83c40b6a0497224f80e4bc69700d5ee989))
+
 ## [1.44.0](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-fetch-v1.43.0...pms-sdk-ts-fetch-v1.44.0) (2025-03-07)
 
 
