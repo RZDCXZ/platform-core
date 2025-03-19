@@ -10,6 +10,7 @@ import {
 } from '@haivivi/portal-sdk-ts-fetch';
 import { Process, Processor } from '@nestjs/bull';
 import { Job } from 'bull';
+import Debug from 'debug';
 
 import { settings } from 'src/config';
 import {
@@ -27,6 +28,7 @@ type ErpSyncValidateResult = {
   error?: string;
   isValid: boolean;
 };
+const debug = Debug('pms:erp-sync:processor');
 
 @Processor('erp-sync')
 export class ErpSyncProcessor {
@@ -136,7 +138,7 @@ export class ErpSyncProcessor {
       if (status === 'SUCCESS') {
         return;
       }
-      console.log('erp sync start', erpSyncRecordId);
+      debug('erp sync start', erpSyncRecordId);
       await updateErpSyncRecord({
         path: {
           recordId: erpSyncRecordId,
@@ -198,7 +200,7 @@ export class ErpSyncProcessor {
         },
       );
 
-      console.log(
+      debug(
         `erp sync end ${erpSyncRecordId}, total: ${total}, skip: ${skipCount}, process: ${processCount}, success: ${successCount}, fail: ${failCount}`,
       );
 
@@ -226,6 +228,7 @@ export class ErpSyncProcessor {
         },
       });
     } catch (error) {
+      debug('erp sync error', error);
       this.appendMultipleLines(logPath, [`同步异常：${error}`]);
       const objName = `erp_sync_logs/${erpSyncRecordId}.log`;
       const res = await mutiload({
