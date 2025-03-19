@@ -39,11 +39,11 @@ export class ErpSyncProcessor {
    * @param originRow 文件原始行数据
    * @returns ErpSyncValidateResult 校验结果
    */
-  private validateErpSyncRow(
+  private async validateErpSyncRow(
     originRow: any,
     warehouses: Warehouse[],
     stores: Store[],
-  ): ErpSyncValidateResult {
+  ): Promise<ErpSyncValidateResult> {
     const sn = originRow['SN码'];
     const warehouseName = originRow['仓库'];
     const businessType = originRow['业务类型'];
@@ -52,7 +52,11 @@ export class ErpSyncProcessor {
 
     let error = '';
     if (!sn) {
-      error = `格式错误：缺少SN码`;
+      error = `格式错误：缺少 SN 码`;
+    }
+    const device = await this.deviceService.get(sn);
+    if (!device) {
+      error = `格式错误：SN 码不存在`;
     }
     let data: OutboundData | InBoundData;
     if (businessType === '销售出库') {
@@ -177,7 +181,7 @@ export class ErpSyncProcessor {
               );
               skipCount++;
             } else {
-              const { isValid, error, data } = this.validateErpSyncRow(
+              const { isValid, error, data } = await this.validateErpSyncRow(
                 row,
                 warehouse,
                 store,
@@ -218,7 +222,7 @@ export class ErpSyncProcessor {
           recordId: erpSyncRecordId,
         },
         body: {
-          status: failCount ? 'FAILED' : 'SUCCESS',
+          status: 'SUCCESS',
           result: {
             total,
             success: successCount,

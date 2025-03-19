@@ -559,6 +559,7 @@ export class DeviceService {
               status: data.status,
               'stockState.status': data.stockStateStatus,
               'stockState.outboundType': data.outboundType,
+              'stockState.reseller': data.reseller,
               salesOrderNo: data.salesOrderNo,
             },
           },
