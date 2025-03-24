@@ -16,7 +16,7 @@ import { ResellerDoc } from '../entities/reseller.entity';
 const sortParams = getSortParams(ResellerDoc);
 
 export class ListResellerQuery extends IntersectionType(
-  PartialType(PickType(ResellerDoc, ['name', 'lastOutboundAt'] as const)),
+  PartialType(PickType(ResellerDoc, ['name', 'lastOutboundAt', 'bu'] as const)),
   OmitType(QueryDto, ['_sort']),
 ) {
   /**

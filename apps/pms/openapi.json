@@ -1,5 +1,5 @@
 {
-  "hash": "14b4ba5b1dda2324683e218787a91677c58b9e76f8a24f9e2ebf24af2131b8cb",
+  "hash": "f986eb8e886e4c28f3eee1c50bbbc883cd78a6847813c1bd7aee5ec5d7fe3f3b",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -2969,6 +2969,15 @@
             "description": "最近出库时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "bu",
+            "required": false,
+            "in": "query",
+            "description": "业务单元",
+            "schema": {
               "type": "string"
             }
           },

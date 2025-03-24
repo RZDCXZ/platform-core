@@ -3149,6 +3149,10 @@ export type ListResellerData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 业务单元
+         */
+        bu?: string;
+        /**
          * ID精确查询
          */
         id?: string;
