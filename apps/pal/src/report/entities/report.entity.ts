@@ -9,7 +9,6 @@ import {
   IsMongoId,
   IsNotEmpty,
   IsNumber,
-  IsNumberString,
   IsOptional,
   IsString,
   Min,
@@ -18,24 +17,14 @@ import { Document, SchemaTypes } from 'mongoose';
 import autopopulate from 'mongoose-autopopulate';
 
 import { helper } from 'src/lib/mongoose-helper';
+import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
 import { VirtualDevice } from 'src/virtual-device';
 
 export enum ReportStatus {
-  /**
-   * 正在生成
-   */
-  DOING = 'DOING',
-
-  /**
-   * 生成完成
-   */
-  DONE = 'DONE',
-
-  /**
-   * 生成失败
-   */
-  ERROR = 'ERROR',
+  CREATED = 'CREATED',
+  GENERATED = 'GENERATED',
+  SKIPPED = 'SKIPPED',
 }
 
 /**
@@ -57,11 +46,6 @@ class ContentDoc {
   @IsHexColor()
   @Prop()
   color: string;
-
-  @IsNotEmpty()
-  @IsNumberString()
-  @Prop()
-  score: string;
 }
 
 /**
@@ -114,10 +98,10 @@ class EmotionStatDoc {
 }
 
 /**
- * hightlight word 词表
+ * highlight word 词表
  */
 @Schema({ _id: false })
-class HightlightWordDoc {
+class HighlightWordDoc {
   @IsNotEmpty()
   @IsString()
   @Prop()
@@ -139,12 +123,15 @@ class HightlightWordDoc {
   color: string;
 
   @IsNotEmpty()
-  @IsNumberString()
+  @IsNumber()
+  @Type(() => Number)
+  @Min(0)
   @Prop()
-  score: string;
+  percent: number;
 }
 
 @Schema()
+@SortFields(['startAt'])
 export class ReportDoc {
   /**
    * 标题
@@ -185,14 +172,6 @@ export class ReportDoc {
   virtualDevice: VirtualDevice;
 
   /**
-   * 设备SN
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  deviceSn?: string;
-
-  /**
    * 所属用户
    */
   @IsOptional()
@@ -214,7 +193,7 @@ export class ReportDoc {
   @IsOptional()
   @IsEnum(ReportStatus)
   @ApiProperty({ enum: ReportStatus, enumName: 'ReportStatus' })
-  @Prop({ default: ReportStatus.DOING })
+  @Prop({ default: ReportStatus.CREATED })
   status?: string;
 
   /**
@@ -237,9 +216,9 @@ export class ReportDoc {
    * 对话时长同上周的环比数值, 百分制
    */
   @IsOptional()
-  @IsNumberString()
+  @IsNumber()
   @Prop()
-  weekDurationMetrics?: string;
+  weekOnWeekPercent?: number;
 
   /**
    * 情绪统计
@@ -250,12 +229,22 @@ export class ReportDoc {
   emotionStat?: EmotionStatDoc[];
 
   /**
-   * hightlight word 词表
+   * highlight word 词表
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [HightlightWordDoc], default: [] })
-  hightlightWord?: HightlightWordDoc[];
+  @Prop({ type: [HighlightWordDoc], default: [] })
+  highlightWord?: HighlightWordDoc[];
+
+  @IsOptional()
+  @IsNumber()
+  @Prop()
+  wordsCount?: number;
+
+  @IsOptional()
+  @IsNumber()
+  @Prop()
+  chatMinutes?: number;
 }
 
 export const ReportSchema = helper(SchemaFactory.createForClass(ReportDoc));
@@ -264,3 +253,14 @@ export type ReportDocument = ReportDoc & Document;
 
 // auto populate
 ReportSchema.plugin(autopopulate);
+
+ReportSchema.index(
+  { VirtualDevice: 1, startAt: 1, endAt: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      startAt: { $exists: true },
+      endAt: { $exists: true },
+    },
+  },
+);

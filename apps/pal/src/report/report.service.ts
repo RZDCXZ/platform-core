@@ -1,19 +1,19 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
+import { errCodes } from 'src/common';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 import { UserService } from 'src/user';
 import { PalUser } from 'src/user/entities/user.entity';
+import { VirtualDeviceService } from 'src/virtual-device';
 
 import { CreateReportDto } from './dto/create-report.dto';
 import { ListReportQuery } from './dto/list-report.dto';
 import { UpdateReportDto } from './dto/update-report.dto';
 import { Report, ReportDocument } from './entities/report.entity';
 
-const changeDto = (
-  obj: CreateReportDto | UpdateReportDto | ListReportQuery,
-) => {
+const changeDto = (obj: CreateReportDto | ListReportQuery) => {
   const { virtualDeviceId, ...rest } = obj;
   return {
     ...rest,
@@ -27,12 +27,28 @@ export class ReportService {
     @InjectModel(Report.name)
     private readonly reportModel: Model<ReportDocument>,
     private readonly userService: UserService,
+    private readonly virtualDeviceService: VirtualDeviceService,
   ) {}
 
   async create(createDto: CreateReportDto) {
+    const virtualDevice = await this.virtualDeviceService.get(
+      createDto.virtualDeviceId,
+    );
+    if (!virtualDevice) {
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device ${createDto.virtualDeviceId} not found`,
+        details: [
+          {
+            field: 'virtualDeviceId',
+            message: `Virtual device ${createDto.virtualDeviceId} not found`,
+          },
+        ],
+      });
+    }
     let user: PalUser;
     try {
-      user = await this.userService.get(createDto.uid);
+      user = await this.userService.get(virtualDevice.uid);
     } catch (error) {
       console.error(
         'Error retrieving user scope during report creation:',
@@ -41,6 +57,7 @@ export class ReportService {
     }
     const createdReport = new this.reportModel({
       ...changeDto(createDto),
+      uid: user?.id,
       userScope: user?.scope,
     });
 
@@ -75,16 +92,8 @@ export class ReportService {
     id: string,
     updateDto: UpdateReportDto,
   ): Promise<ReportDocument> {
-    try {
-      if (updateDto.uid) {
-        const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
-      }
-    } catch (error) {
-      console.error('Error retrieving user scope during report update:', error);
-    }
     return this.reportModel
-      .findByIdAndUpdate(id, changeDto(updateDto), { new: true })
+      .findByIdAndUpdate(id, updateDto, { new: true })
       .exec();
   }
 

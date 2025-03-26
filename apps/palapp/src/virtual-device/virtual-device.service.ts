@@ -44,7 +44,7 @@ import { PalAppAchievementProgress } from './entities/achievement-progress.entit
 import { PalAppConversation } from './entities/conversation.entity';
 import { PalAppGearStateResult } from './entities/gear-state/gear-state-result.entity';
 import { PalAppVdInvitationResult } from './entities/invitation.entity';
-import { PalAppReport } from './entities/report.entity';
+import { PalAppReport, ReportStatusEnum } from './entities/report.entity';
 import {
   PalAppVdFamilyMember,
   PalAppVdRolePermission,
@@ -396,12 +396,21 @@ export class VirtualDeviceService {
     uid: string,
     query: PalAppListReportQuery,
   ): Promise<ListReportResult> {
-    const { _sort, ...rest } = query;
+    const {
+      _sort = '-startAt',
+      _limit = 10,
+      startAt_lte = new Date(),
+      status = ReportStatusEnum.GENERATED,
+      ...rest
+    } = query;
     const res = await listReports({
       query: {
         virtualDeviceId,
         uid,
-        ...(_sort && { _sort: _sort }),
+        _sort,
+        _limit,
+        status,
+        startAt_lte,
         ...rest,
       },
     } as ListReportsData);

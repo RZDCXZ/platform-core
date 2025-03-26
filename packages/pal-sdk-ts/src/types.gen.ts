@@ -636,7 +636,6 @@ export type ContentDoc = {
     title: string;
     content: string;
     color: string;
-    score: string;
 };
 
 /**
@@ -1269,14 +1268,6 @@ export type CreateReportDto = {
      */
     endAt?: Date;
     /**
-     * 设备SN
-     */
-    deviceSn?: string;
-    /**
-     * 所属用户
-     */
-    uid?: string;
-    /**
      * 内容总结
      */
     summary?: Array<ContentDoc>;
@@ -1287,15 +1278,17 @@ export type CreateReportDto = {
     /**
      * 对话时长同上周的环比数值, 百分制
      */
-    weekDurationMetrics?: string;
+    weekOnWeekPercent?: number;
     /**
      * 情绪统计
      */
     emotionStat?: Array<EmotionStatDoc>;
     /**
-     * hightlight word 词表
+     * highlight word 词表
      */
-    hightlightWord?: Array<HightlightWordDoc>;
+    highlightWord?: Array<HighlightWordDoc>;
+    wordsCount?: number;
+    chatMinutes?: number;
 };
 
 export type CreateSubscriptionDto = {
@@ -2123,12 +2116,12 @@ export type HealthCheckResult = {
     message: string;
 };
 
-export type HightlightWordDoc = {
+export type HighlightWordDoc = {
     word: string;
     unicodeIcon: string;
     iconUrl: string;
     color: string;
-    score: string;
+    percent: number;
 };
 
 export type HomeApp = {
@@ -3132,10 +3125,6 @@ export type Report = {
      */
     virtualDevice: (VirtualDevice);
     /**
-     * 设备SN
-     */
-    deviceSn?: string;
-    /**
      * 所属用户
      */
     uid?: string;
@@ -3154,15 +3143,17 @@ export type Report = {
     /**
      * 对话时长同上周的环比数值, 百分制
      */
-    weekDurationMetrics?: string;
+    weekOnWeekPercent?: number;
     /**
      * 情绪统计
      */
     emotionStat?: Array<EmotionStatDoc>;
     /**
-     * hightlight word 词表
+     * highlight word 词表
      */
-    hightlightWord?: Array<HightlightWordDoc>;
+    highlightWord?: Array<HighlightWordDoc>;
+    wordsCount?: number;
+    chatMinutes?: number;
     /**
      * Entity id
      */
@@ -3188,7 +3179,7 @@ export type Report = {
 /**
  * 状态
  */
-export type ReportStatus = 'DOING' | 'DONE' | 'ERROR';
+export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED';
 
 /**
  * 资源类型
@@ -3931,14 +3922,6 @@ export type UpdateReportDto = {
      */
     endAt?: Date;
     /**
-     * 设备SN
-     */
-    deviceSn?: string;
-    /**
-     * 所属用户
-     */
-    uid?: string;
-    /**
      * 内容总结
      */
     summary?: Array<ContentDoc>;
@@ -3949,16 +3932,17 @@ export type UpdateReportDto = {
     /**
      * 对话时长同上周的环比数值, 百分制
      */
-    weekDurationMetrics?: string;
+    weekOnWeekPercent?: number;
     /**
      * 情绪统计
      */
     emotionStat?: Array<EmotionStatDoc>;
     /**
-     * hightlight word 词表
+     * highlight word 词表
      */
-    hightlightWord?: Array<HightlightWordDoc>;
-    virtualDeviceId?: string;
+    highlightWord?: Array<HighlightWordDoc>;
+    wordsCount?: number;
+    chatMinutes?: number;
 };
 
 export type UpdateSubscriptionDto = {
@@ -7020,11 +7004,7 @@ export type ListReportsData = {
         /**
          * 排序参数
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 设备SN
-         */
-        deviceSn?: string;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'startAt' | '-startAt';
         /**
          * 结束时间大于
          */

@@ -16,7 +16,10 @@ import { AuthClientService } from 'src/auth-client/auth-client.service';
 import { settings } from 'src/config';
 import { PalAppUser } from 'src/user/entities/user.entity';
 import { PalAppVirtualDevice } from 'src/virtual-device';
-import { PalAppReport } from 'src/virtual-device/entities/report.entity';
+import {
+  PalAppReport,
+  ReportStatusEnum,
+} from 'src/virtual-device/entities/report.entity';
 
 import { mockUser } from './factory/user';
 
@@ -73,8 +76,9 @@ describe('Report (e2e)', () => {
     const reportResp = await createReport({
       body: {
         virtualDeviceId: virtualDevice.id,
-        uid: user.id,
         title: 'title',
+        status: ReportStatusEnum.GENERATED,
+        startAt: new Date(),
       },
     });
     report = PalAppReport.transToInstance(reportResp.data);

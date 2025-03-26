@@ -15,19 +15,19 @@ import {
   IsMongoId,
   IsNotEmpty,
   IsNumber,
-  IsNumberString,
   IsOptional,
   IsString,
   Min,
 } from 'class-validator';
 
+import { SortFields } from 'src/lib/sort';
 import { MongoEntity } from 'src/mongo';
 import { PalAppVirtualDevice } from 'src/virtual-device';
 
 export const ReportStatusEnum: { [K in ReportStatus]: K } = {
-  DOING: 'DOING',
-  DONE: 'DONE',
-  ERROR: 'ERROR',
+  CREATED: 'CREATED',
+  GENERATED: 'GENERATED',
+  SKIPPED: 'SKIPPED',
 };
 
 /**
@@ -45,10 +45,6 @@ class ContentDoc {
   @IsNotEmpty()
   @IsHexColor()
   color: string;
-
-  @IsNotEmpty()
-  @IsNumberString()
-  score: string;
 }
 
 /**
@@ -105,9 +101,9 @@ class EmotionStatDoc {
 }
 
 /**
- * hightlight word 词表
+ * highlight word 词表
  */
-class HightlightWordDoc {
+class HighlightWordDoc {
   @IsNotEmpty()
   @IsString()
   word: string;
@@ -125,10 +121,13 @@ class HightlightWordDoc {
   color: string;
 
   @IsNotEmpty()
-  @IsNumberString()
-  score: string;
+  @IsNumber()
+  @Type(() => Number)
+  @Min(0)
+  percent: number;
 }
 
+@SortFields(['startAt'])
 export class PalAppReportDoc {
   /**
    * 标题
@@ -160,13 +159,6 @@ export class PalAppReportDoc {
   @IsMongoId()
   @Type(() => PalAppVirtualDevice)
   virtualDevice: PalAppVirtualDevice;
-
-  /**
-   * 设备SN
-   */
-  @IsOptional()
-  @IsString()
-  deviceSn?: string;
 
   /**
    * 所属用户
@@ -201,8 +193,8 @@ export class PalAppReportDoc {
    * 对话时长同上周的环比数值, 百分制
    */
   @IsOptional()
-  @IsNumberString()
-  weekDurationMetrics?: string;
+  @IsNumber()
+  weekOnWeekPercent?: number;
 
   /**
    * 情绪统计
@@ -212,11 +204,19 @@ export class PalAppReportDoc {
   emotionStat?: EmotionStatDoc[];
 
   /**
-   * hightlight word 词表
+   * highlight word 词表
    */
   @IsOptional()
   @IsArray()
-  hightlightWord?: HightlightWordDoc[];
+  highlightWord?: HighlightWordDoc[];
+
+  @IsOptional()
+  @IsNumber()
+  wordsCount?: number;
+
+  @IsOptional()
+  @IsNumber()
+  chatMinutes?: number;
 }
 
 export class PalAppReport extends IntersectionType(
@@ -233,10 +233,9 @@ export class PalAppReport extends IntersectionType(
           DailyDurationDoc.transToInstance(item),
         )
       : undefined;
-    palAppReport.deviceSn = report.deviceSn;
     palAppReport.emotionStat = report.emotionStat;
     palAppReport.endAt = report.endAt;
-    palAppReport.hightlightWord = report.hightlightWord;
+    palAppReport.highlightWord = report.highlightWord;
     palAppReport.id = report.id;
     palAppReport.startAt = report.startAt;
     palAppReport.status = report.status;
@@ -248,8 +247,9 @@ export class PalAppReport extends IntersectionType(
     palAppReport.virtualDevice = PalAppVirtualDevice.transToInstance(
       report.virtualDevice,
     );
-    palAppReport.weekDurationMetrics = report.weekDurationMetrics;
-
+    palAppReport.weekOnWeekPercent = report.weekOnWeekPercent;
+    palAppReport.wordsCount = report.wordsCount;
+    palAppReport.chatMinutes = report.chatMinutes;
     return removeUndefinedProperties(palAppReport);
   }
 }

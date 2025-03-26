@@ -15,7 +15,7 @@ import { PalAppReportDoc } from '../entities/report.entity';
 const sortParams = getSortParams(PalAppReportDoc);
 
 export class PalAppListReportQuery extends IntersectionType(
-  PickType(PalAppReportDoc, ['status', 'uid', 'deviceSn'] as const),
+  PickType(PalAppReportDoc, ['status', 'uid'] as const),
   OmitType(QueryDto, ['_sort']),
 ) {
   /**

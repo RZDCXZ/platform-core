@@ -9,7 +9,6 @@ export type ContentDoc = {
     title: string;
     content: string;
     color: string;
-    score: string;
 };
 
 export type DailyDurationDoc = {
@@ -53,12 +52,12 @@ export type HealthCheckResult = {
     message: string;
 };
 
-export type HightlightWordDoc = {
+export type HighlightWordDoc = {
     word: string;
     unicodeIcon: string;
     iconUrl: string;
     color: string;
-    score: string;
+    percent: number;
 };
 
 /**
@@ -1068,10 +1067,6 @@ export type PalAppReport = {
      */
     virtualDevice: (PalAppVirtualDevice);
     /**
-     * 设备SN
-     */
-    deviceSn?: string;
-    /**
      * 所属用户
      */
     uid?: string;
@@ -1086,15 +1081,17 @@ export type PalAppReport = {
     /**
      * 对话时长同上周的环比数值, 百分制
      */
-    weekDurationMetrics?: string;
+    weekOnWeekPercent?: number;
     /**
      * 情绪统计
      */
     emotionStat?: Array<EmotionStatDoc>;
     /**
-     * hightlight word 词表
+     * highlight word 词表
      */
-    hightlightWord?: Array<HightlightWordDoc>;
+    highlightWord?: Array<HighlightWordDoc>;
+    wordsCount?: number;
+    chatMinutes?: number;
     /**
      * Entity id
      */
@@ -1616,7 +1613,7 @@ export type ProjectSettings = {
 /**
  * 状态
  */
-export type ReportStatus = 'DOING' | 'DONE' | 'ERROR';
+export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED';
 
 /**
  * 续订状态
@@ -2278,11 +2275,7 @@ export type ListReportsData = {
         /**
          * 排序参数
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 设备SN
-         */
-        deviceSn?: string;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'startAt' | '-startAt';
         /**
          * 结束时间大于
          */

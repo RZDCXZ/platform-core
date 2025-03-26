@@ -2,6 +2,7 @@ import {
   ApiProperty,
   IntersectionType,
   OmitType,
+  PartialType,
   PickType,
 } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -12,19 +13,16 @@ import { getSortParams } from 'src/lib/sort';
 
 import { ReportDoc } from '../entities/report.entity';
 
-import { UpdateReportDto } from './update-report.dto';
+import { CreateReportDto } from './create-report.dto';
 
 const sortParams = getSortParams(ReportDoc);
 
 export class ListReportQuery extends IntersectionType(
-  PickType(UpdateReportDto, [
-    'virtualDeviceId',
-    'status',
-    'uid',
-    'deviceSn',
-  ] as const),
+  PartialType(
+    PickType(CreateReportDto, ['virtualDeviceId', 'status'] as const),
+  ),
   OmitType(QueryDto, ['_sort']),
-  PickType(ReportDoc, ['userScope'] as const),
+  PickType(ReportDoc, ['userScope', 'uid'] as const),
 ) {
   /**
    * 按id筛选

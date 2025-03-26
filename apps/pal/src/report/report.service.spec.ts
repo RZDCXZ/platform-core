@@ -11,6 +11,7 @@ import { DeviceLogService } from 'src/device-log';
 import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
 import { OrderService } from 'src/order';
 import { PlanService } from 'src/plan';
+import { PresetPrompt, PresetPromptSchema } from 'src/preset-prompt';
 import { UserService } from 'src/user';
 import {
   VirtualDevice,
@@ -22,18 +23,16 @@ import { CreateReportDto } from './dto/create-report.dto';
 import { Report, ReportSchema } from './entities/report.entity';
 import { ReportService } from './report.service';
 
-const mockReport = (): CreateReportDto => ({
+const mockReport = (virtualDeviceId?: string): CreateReportDto => ({
   title: 'report title',
-  virtualDeviceId: new ObjectId().toString(),
+  virtualDeviceId: virtualDeviceId || new ObjectId().toString(),
   startAt: dayjs().subtract(1, 'week').toDate(),
   endAt: dayjs().toDate(),
-  uid: 'uid_1',
   summary: [
     {
       title: 'title_1',
       content: 'content_1',
       color: '#ffffff',
-      score: '1.2',
     },
   ],
   dailyDuration: [
@@ -86,13 +85,13 @@ const mockReport = (): CreateReportDto => ({
       color: '#ffffff',
     },
   ],
-  hightlightWord: [
+  highlightWord: [
     {
       word: 'football',
       unicodeIcon: '⚽️',
       iconUrl: '',
       color: '#fffff',
-      score: '1.475',
+      percent: 1.475,
     },
   ],
 });
@@ -109,6 +108,7 @@ describe('ReportService', () => {
   let mongoConnection: Connection;
   let reportModel: Model<Report>;
   let virtualDeviceModel: Model<VirtualDevice>;
+  let presetPromptModel: Model<PresetPrompt>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -117,6 +117,10 @@ describe('ReportService', () => {
     virtualDeviceModel = mongoConnection.model<VirtualDevice>(
       VirtualDevice.name,
       VirtualDeviceSchema,
+    );
+    presetPromptModel = mongoConnection.model<PresetPrompt>(
+      PresetPrompt.name,
+      PresetPromptSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -153,6 +157,10 @@ describe('ReportService', () => {
           useValue: {},
         },
         UserService,
+        {
+          provide: getModelToken(PresetPrompt.name),
+          useValue: presetPromptModel,
+        },
       ],
     }).compile();
 
@@ -195,39 +203,49 @@ describe('ReportService', () => {
 
   describe('createReport', () => {
     it('should create a report', async () => {
-      const toBeCreated = mockReport();
+      const virtualDevice = await virtualDeviceService.create({
+        uid: new ObjectId().toString(),
+      });
+      const toBeCreated = mockReport(virtualDevice.id);
       const report = await reportService.create(toBeCreated);
 
       expect(report).toBeDefined();
-
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(report).toMatchObject({
         ...rest,
-        virtualDevice: await virtualDeviceService.get(virtualDeviceId),
+        virtualDevice: virtualDevice.toObject(),
       });
     });
   });
 
   describe('updateReport', () => {
     it('should update a report', async () => {
-      const toBeCreated = mockReport();
+      const virtualDevice = await virtualDeviceService.create({
+        uid: new ObjectId().toString(),
+      });
+      const toBeCreated = mockReport(virtualDevice.id);
       const report = await reportService.create(toBeCreated);
-      const updateDoc = { uid: 'uid_2' };
+      const updateDoc = { title: 'test2' };
       const updated = await reportService.update(report.id, updateDoc);
       expect(updated).toBeDefined();
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(report).toMatchObject({
         ...rest,
-        virtualDevice: await virtualDeviceService.get(virtualDeviceId),
+        virtualDevice: virtualDevice.toObject(),
       });
     });
   });
 
   describe('listReport', () => {
     it('should list reports', async () => {
-      await reportService.create(mockReport());
-      await reportService.create(mockReport());
-      await reportService.create(mockReport());
+      const virtualDevice = await virtualDeviceService.create({
+        uid: new ObjectId().toString(),
+      });
+      await reportService.create(mockReport(virtualDevice.id));
+      await reportService.create(mockReport(virtualDevice.id));
+      await reportService.create(mockReport(virtualDevice.id));
       const reports = await reportService.list({});
       expect(reports).toBeDefined();
       expect(reports).toHaveLength(3);
@@ -236,9 +254,12 @@ describe('ReportService', () => {
 
   describe('countReport', () => {
     it('should count reports', async () => {
-      await reportService.create(mockReport());
-      await reportService.create(mockReport());
-      await reportService.create(mockReport());
+      const virtualDevice = await virtualDeviceService.create({
+        uid: new ObjectId().toString(),
+      });
+      await reportService.create(mockReport(virtualDevice.id));
+      await reportService.create(mockReport(virtualDevice.id));
+      await reportService.create(mockReport(virtualDevice.id));
       const count = await reportService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
@@ -247,28 +268,36 @@ describe('ReportService', () => {
 
   describe('getReport', () => {
     it('should get a report', async () => {
-      const toBeCreated = mockReport();
+      const virtualDevice = await virtualDeviceService.create({
+        uid: new ObjectId().toString(),
+      });
+      const toBeCreated = mockReport(virtualDevice.id);
       const report = await reportService.create(toBeCreated);
       const found = await reportService.get(report.id);
       expect(found).toBeDefined();
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(found).toMatchObject({
         ...rest,
-        virtualDevice: await virtualDeviceService.get(virtualDeviceId),
+        virtualDevice: virtualDevice.toObject(),
       });
     });
   });
 
   describe('deleteReport', () => {
     it('should delete a report', async () => {
-      const toBeCreated = mockReport();
+      const virtualDevice = await virtualDeviceService.create({
+        uid: new ObjectId().toString(),
+      });
+      const toBeCreated = mockReport(virtualDevice.id);
       const report = await reportService.create(toBeCreated);
       const deleted = await reportService.delete(report.id);
       expect(deleted).toBeDefined();
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(deleted).toMatchObject({
         ...rest,
-        virtualDevice: await virtualDeviceService.get(virtualDeviceId),
+        virtualDevice: virtualDevice.toObject(),
       });
     });
   });

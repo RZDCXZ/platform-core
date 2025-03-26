@@ -102,13 +102,11 @@ describe('create-report (e2e)', () => {
       virtualDeviceId: virtualDevice.id,
       startAt: dayjs().subtract(1, 'week').toDate(),
       endAt: dayjs().toDate(),
-      uid: user.id,
       summary: [
         {
           title: 'title_1',
           content: 'content_1',
           color: '#ffffff',
-          score: '1.2',
         },
       ],
       dailyDuration: [
@@ -161,13 +159,13 @@ describe('create-report (e2e)', () => {
           color: '#ffffff',
         },
       ],
-      hightlightWord: [
+      highlightWord: [
         {
           word: 'football',
           unicodeIcon: '⚽️',
           iconUrl: '',
           color: '#fffff',
-          score: '1.475',
+          percent: 1.475,
         },
       ],
     };

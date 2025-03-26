@@ -1,5 +1,5 @@
 {
-  "hash": "f85a54526e469b4daf21dc61609e2414ee40d9c7894d5641cf33d348febcb596",
+  "hash": "2f5fda54d7a7f5c1a40509b342732a6f274a20c407489bb7a9192909e01732c3",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -1983,7 +1983,9 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt"
+                "-updateAt",
+                "startAt",
+                "-startAt"
               ],
               "type": "string"
             }
@@ -2091,15 +2093,6 @@
             "required": false,
             "in": "query",
             "description": "所属用户",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "deviceSn",
-            "required": false,
-            "in": "query",
-            "description": "设备SN",
             "schema": {
               "type": "string"
             }
@@ -4689,9 +4682,9 @@
         "type": "string",
         "description": "状态",
         "enum": [
-          "DOING",
-          "DONE",
-          "ERROR"
+          "CREATED",
+          "GENERATED",
+          "SKIPPED"
         ]
       },
       "ContentDoc": {
@@ -4705,16 +4698,12 @@
           },
           "color": {
             "type": "string"
-          },
-          "score": {
-            "type": "string"
           }
         },
         "required": [
           "title",
           "content",
-          "color",
-          "score"
+          "color"
         ]
       },
       "DailyDurationDoc": {
@@ -4757,7 +4746,7 @@
           "color"
         ]
       },
-      "HightlightWordDoc": {
+      "HighlightWordDoc": {
         "type": "object",
         "properties": {
           "word": {
@@ -4772,8 +4761,8 @@
           "color": {
             "type": "string"
           },
-          "score": {
-            "type": "string"
+          "percent": {
+            "type": "number"
           }
         },
         "required": [
@@ -4781,7 +4770,7 @@
           "unicodeIcon",
           "iconUrl",
           "color",
-          "score"
+          "percent"
         ]
       },
       "PalAppReport": {
@@ -4812,10 +4801,6 @@
               }
             ]
           },
-          "deviceSn": {
-            "type": "string",
-            "description": "设备SN"
-          },
           "uid": {
             "type": "string",
             "description": "所属用户"
@@ -4834,8 +4819,8 @@
               "$ref": "#/components/schemas/DailyDurationDoc"
             }
           },
-          "weekDurationMetrics": {
-            "type": "string",
+          "weekOnWeekPercent": {
+            "type": "number",
             "description": "对话时长同上周的环比数值, 百分制"
           },
           "emotionStat": {
@@ -4845,12 +4830,18 @@
               "$ref": "#/components/schemas/EmotionStatDoc"
             }
           },
-          "hightlightWord": {
-            "description": "hightlight word 词表",
+          "highlightWord": {
+            "description": "highlight word 词表",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HightlightWordDoc"
+              "$ref": "#/components/schemas/HighlightWordDoc"
             }
+          },
+          "wordsCount": {
+            "type": "number"
+          },
+          "chatMinutes": {
+            "type": "number"
           },
           "id": {
             "type": "string",

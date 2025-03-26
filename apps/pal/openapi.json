@@ -1,5 +1,5 @@
 {
-  "hash": "ebafb56d6500ee218cae9cc9d3d721c3569ec4fc10dade164706a9fa76fbc239",
+  "hash": "f13d078a2c91b6b6c7e7a4b9fe7843a09f36f40b4ec89c9248ab33b2d28ab4d1",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -7712,7 +7712,9 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt"
+                "-updateAt",
+                "startAt",
+                "-startAt"
               ],
               "type": "string"
             }
@@ -7836,24 +7838,6 @@
             }
           },
           {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "所属用户",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "deviceSn",
-            "required": false,
-            "in": "query",
-            "description": "设备SN",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -7876,6 +7860,15 @@
             "required": false,
             "in": "query",
             "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "所属用户",
             "schema": {
               "type": "string"
             }
@@ -16912,9 +16905,9 @@
         "type": "string",
         "description": "状态",
         "enum": [
-          "DOING",
-          "DONE",
-          "ERROR"
+          "CREATED",
+          "GENERATED",
+          "SKIPPED"
         ]
       },
       "ContentDoc": {
@@ -16928,16 +16921,12 @@
           },
           "color": {
             "type": "string"
-          },
-          "score": {
-            "type": "string"
           }
         },
         "required": [
           "title",
           "content",
-          "color",
-          "score"
+          "color"
         ]
       },
       "DailyDurationDoc": {
@@ -16980,7 +16969,7 @@
           "color"
         ]
       },
-      "HightlightWordDoc": {
+      "HighlightWordDoc": {
         "type": "object",
         "properties": {
           "word": {
@@ -16995,8 +16984,8 @@
           "color": {
             "type": "string"
           },
-          "score": {
-            "type": "string"
+          "percent": {
+            "type": "number"
           }
         },
         "required": [
@@ -17004,7 +16993,7 @@
           "unicodeIcon",
           "iconUrl",
           "color",
-          "score"
+          "percent"
         ]
       },
       "CreateReportDto": {
@@ -17030,14 +17019,6 @@
             "type": "string",
             "description": "结束时间"
           },
-          "deviceSn": {
-            "type": "string",
-            "description": "设备SN"
-          },
-          "uid": {
-            "type": "string",
-            "description": "所属用户"
-          },
           "summary": {
             "description": "内容总结",
             "type": "array",
@@ -17052,8 +17033,8 @@
               "$ref": "#/components/schemas/DailyDurationDoc"
             }
           },
-          "weekDurationMetrics": {
-            "type": "string",
+          "weekOnWeekPercent": {
+            "type": "number",
             "description": "对话时长同上周的环比数值, 百分制"
           },
           "emotionStat": {
@@ -17063,12 +17044,18 @@
               "$ref": "#/components/schemas/EmotionStatDoc"
             }
           },
-          "hightlightWord": {
-            "description": "hightlight word 词表",
+          "highlightWord": {
+            "description": "highlight word 词表",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HightlightWordDoc"
+              "$ref": "#/components/schemas/HighlightWordDoc"
             }
+          },
+          "wordsCount": {
+            "type": "number"
+          },
+          "chatMinutes": {
+            "type": "number"
           }
         },
         "required": [
@@ -17104,10 +17091,6 @@
               }
             ]
           },
-          "deviceSn": {
-            "type": "string",
-            "description": "设备SN"
-          },
           "uid": {
             "type": "string",
             "description": "所属用户"
@@ -17130,8 +17113,8 @@
               "$ref": "#/components/schemas/DailyDurationDoc"
             }
           },
-          "weekDurationMetrics": {
-            "type": "string",
+          "weekOnWeekPercent": {
+            "type": "number",
             "description": "对话时长同上周的环比数值, 百分制"
           },
           "emotionStat": {
@@ -17141,12 +17124,18 @@
               "$ref": "#/components/schemas/EmotionStatDoc"
             }
           },
-          "hightlightWord": {
-            "description": "hightlight word 词表",
+          "highlightWord": {
+            "description": "highlight word 词表",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HightlightWordDoc"
+              "$ref": "#/components/schemas/HighlightWordDoc"
             }
+          },
+          "wordsCount": {
+            "type": "number"
+          },
+          "chatMinutes": {
+            "type": "number"
           },
           "id": {
             "type": "string",
@@ -17197,14 +17186,6 @@
             "type": "string",
             "description": "结束时间"
           },
-          "deviceSn": {
-            "type": "string",
-            "description": "设备SN"
-          },
-          "uid": {
-            "type": "string",
-            "description": "所属用户"
-          },
           "summary": {
             "description": "内容总结",
             "type": "array",
@@ -17219,8 +17200,8 @@
               "$ref": "#/components/schemas/DailyDurationDoc"
             }
           },
-          "weekDurationMetrics": {
-            "type": "string",
+          "weekOnWeekPercent": {
+            "type": "number",
             "description": "对话时长同上周的环比数值, 百分制"
           },
           "emotionStat": {
@@ -17230,15 +17211,18 @@
               "$ref": "#/components/schemas/EmotionStatDoc"
             }
           },
-          "hightlightWord": {
-            "description": "hightlight word 词表",
+          "highlightWord": {
+            "description": "highlight word 词表",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HightlightWordDoc"
+              "$ref": "#/components/schemas/HighlightWordDoc"
             }
           },
-          "virtualDeviceId": {
-            "type": "string"
+          "wordsCount": {
+            "type": "number"
+          },
+          "chatMinutes": {
+            "type": "number"
           }
         }
       },
