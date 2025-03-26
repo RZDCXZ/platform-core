@@ -41,9 +41,6 @@ on:
         value: $(echo sha-${{ github.sha }} | cut -c1-11)
 
 env:
-  DEPLOY: platform-core-${{ github.event.pull_request.number }}
-  PLAYBOOK: site-haivivi-platform.yaml
-  CLUSTER_DIR: ~/Workspace/z-ctyun-stage
   DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/${{ inputs.docker_image }}
 
 jobs:

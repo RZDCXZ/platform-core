@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - 'main'
+      - 'staging'
   pull_request:
     types: [opened, reopened, edited, synchronize]
     branches:
       - 'main'
+      - 'staging'
       - 'milestone/*'
 
 concurrency:
@@ -260,7 +262,7 @@ jobs:
             https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}
 
       - name: Deploy UAT
-        if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+        if: ${{ github.ref == 'refs/heads/staging' && github.event_name == 'push' }}
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.DEPLOY_HOST }}

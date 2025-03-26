@@ -39,8 +39,6 @@ on:
         value:  ${{ jobs.build.outputs.docker_image_tag }}
     
 env:
-  PLAYBOOK: site-haivivi-platform.yaml
-  CLUSTER_DIR: ~/Workspace/z-ctyun-stage
   DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/${{ inputs.docker_image }}
 
 jobs:  
