@@ -1,5 +1,5 @@
 {
-  "hash": "2f5fda54d7a7f5c1a40509b342732a6f274a20c407489bb7a9192909e01732c3",
+  "hash": "52612d65c957fcef75a6c98885be74f0ef626ec0ab4c91c68432da8809c48470",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2004,6 +2004,24 @@
             "required": false,
             "in": "query",
             "description": "标题 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtitle",
+            "required": false,
+            "in": "query",
+            "description": "副标题 精确查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtitle_like",
+            "required": false,
+            "in": "query",
+            "description": "副标题 模糊查询",
             "schema": {
               "type": "string"
             }
@@ -4783,6 +4801,10 @@
             "type": "string",
             "description": "标题"
           },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
+          },
           "startAt": {
             "format": "date-time",
             "type": "string",
@@ -4868,6 +4890,7 @@
         },
         "required": [
           "title",
+          "subtitle",
           "virtualDevice",
           "id"
         ]

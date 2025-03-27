@@ -46,6 +46,20 @@ export class ListReportQuery extends IntersectionType(
   title_like?: string;
 
   /**
+   * 副标题 精确查询
+   */
+  @IsOptional()
+  @IsString()
+  subtitle?: string;
+
+  /**
+   * 副标题 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  subtitle_like?: string;
+
+  /**
    * 开始时间大于等于
    */
   @IsOptional()

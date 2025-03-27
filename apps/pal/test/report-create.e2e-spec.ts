@@ -99,6 +99,7 @@ describe('create-report (e2e)', () => {
 
     const mockReport: CreateReportDto = {
       title: 'report title',
+      subtitle: 'report subtitle',
       virtualDeviceId: virtualDevice.id,
       startAt: dayjs().subtract(1, 'week').toDate(),
       endAt: dayjs().toDate(),

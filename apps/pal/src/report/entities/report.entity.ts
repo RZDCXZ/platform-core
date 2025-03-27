@@ -142,6 +142,14 @@ export class ReportDoc {
   title: string;
 
   /**
+   * 副标题
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  subtitle: string;
+
+  /**
    * 开始时间
    */
   @IsOptional()

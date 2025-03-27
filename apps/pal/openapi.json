@@ -1,5 +1,5 @@
 {
-  "hash": "f13d078a2c91b6b6c7e7a4b9fe7843a09f36f40b4ec89c9248ab33b2d28ab4d1",
+  "hash": "00fe686e6ecdb505b2cd1e0b79313517462c9ebb2a504119f520b0b9626c0ae8",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -7745,6 +7745,24 @@
             "required": false,
             "in": "query",
             "description": "标题 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtitle",
+            "required": false,
+            "in": "query",
+            "description": "副标题 精确查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtitle_like",
+            "required": false,
+            "in": "query",
+            "description": "副标题 模糊查询",
             "schema": {
               "type": "string"
             }
@@ -17009,6 +17027,10 @@
             "type": "string",
             "description": "标题"
           },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
+          },
           "startAt": {
             "format": "date-time",
             "type": "string",
@@ -17060,7 +17082,8 @@
         },
         "required": [
           "virtualDeviceId",
-          "title"
+          "title",
+          "subtitle"
         ]
       },
       "Report": {
@@ -17072,6 +17095,10 @@
           "title": {
             "type": "string",
             "description": "标题"
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
           },
           "startAt": {
             "format": "date-time",
@@ -17162,6 +17189,7 @@
         },
         "required": [
           "title",
+          "subtitle",
           "virtualDevice",
           "id"
         ]
@@ -17175,6 +17203,10 @@
           "title": {
             "type": "string",
             "description": "标题"
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
           },
           "startAt": {
             "format": "date-time",

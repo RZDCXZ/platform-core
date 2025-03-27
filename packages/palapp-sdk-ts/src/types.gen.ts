@@ -1055,6 +1055,10 @@ export type PalAppReport = {
      */
     title: string;
     /**
+     * 副标题
+     */
+    subtitle: string;
+    /**
      * 开始时间
      */
     startAt?: Date;
@@ -2312,6 +2316,14 @@ export type ListReportsData = {
          * 状态
          */
         status?: ReportStatus;
+        /**
+         * 副标题 精确查询
+         */
+        subtitle?: string;
+        /**
+         * 副标题 模糊查询
+         */
+        subtitle_like?: string;
         /**
          * 标题 精确查询
          */

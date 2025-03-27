@@ -137,6 +137,14 @@ export class PalAppReportDoc {
   title: string;
 
   /**
+   * 副标题
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  subtitle: string;
+
+  /**
    * 开始时间
    */
   @IsOptional()
@@ -241,6 +249,7 @@ export class PalAppReport extends IntersectionType(
     palAppReport.status = report.status;
     palAppReport.summary = report.summary;
     palAppReport.title = report.title;
+    palAppReport.subtitle = report.subtitle;
     palAppReport.uid = report.uid;
     palAppReport.updateAt = report.updateAt;
     palAppReport.updateBy = report.updateBy;

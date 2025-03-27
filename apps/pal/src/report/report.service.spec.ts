@@ -25,6 +25,7 @@ import { ReportService } from './report.service';
 
 const mockReport = (virtualDeviceId?: string): CreateReportDto => ({
   title: 'report title',
+  subtitle: 'report subtitle',
   virtualDeviceId: virtualDeviceId || new ObjectId().toString(),
   startAt: dayjs().subtract(1, 'week').toDate(),
   endAt: dayjs().toDate(),
