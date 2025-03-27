@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.45.1](https://github.com/haivivi/platform-core/compare/palapp-v1.45.0...palapp-v1.45.1) (2025-03-27)
+
+
+### Bug Fixes
+
+* report subtitle ([3e0a43c](https://github.com/haivivi/platform-core/commit/3e0a43c55c64d1b8d1e4205ded9eb7fbf51f0a2f))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.45.1
+
 ## [1.45.0](https://github.com/haivivi/platform-core/compare/palapp-v1.44.0...palapp-v1.45.0) (2025-03-26)
 
 

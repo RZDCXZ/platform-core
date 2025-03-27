@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.45.2](https://github.com/haivivi/platform-core/compare/pms-v1.45.1...pms-v1.45.2) (2025-03-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.45.1
+
 ## [1.45.1](https://github.com/haivivi/platform-core/compare/pms-v1.45.0...pms-v1.45.1) (2025-03-26)
 
 

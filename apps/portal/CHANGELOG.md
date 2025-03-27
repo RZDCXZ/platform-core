@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.4](https://github.com/haivivi/platform-core/compare/portal-v1.0.3...portal-v1.0.4) (2025-03-27)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.45.1
+
 ## [1.0.3](https://github.com/haivivi/platform-core/compare/portal-v1.0.2...portal-v1.0.3) (2025-03-26)
 
 

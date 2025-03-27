@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.45.1](https://github.com/haivivi/platform-core/compare/pal-v1.45.0...pal-v1.45.1) (2025-03-27)
+
+
+### Bug Fixes
+
+* report subtitle ([3e0a43c](https://github.com/haivivi/platform-core/commit/3e0a43c55c64d1b8d1e4205ded9eb7fbf51f0a2f))
+
 ## [1.45.0](https://github.com/haivivi/platform-core/compare/pal-v1.44.0...pal-v1.45.0) (2025-03-26)
 
 
