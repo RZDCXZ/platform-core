@@ -1,5 +1,5 @@
 {
-  "hash": "7c0a0115129f09e494affa703c0635a06ca09dba615fb5ddc71f276a5c068691",
+  "hash": "553f29f87d3e64aa3ce56bccd008e7ffeb4a7df18620162197d8334653c2d43f",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
