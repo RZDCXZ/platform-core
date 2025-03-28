@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -11,7 +15,7 @@ import { VirtualDeviceService } from 'src/virtual-device';
 import { CreateReportDto } from './dto/create-report.dto';
 import { ListReportQuery } from './dto/list-report.dto';
 import { UpdateReportDto } from './dto/update-report.dto';
-import { Report, ReportDocument } from './entities/report.entity';
+import { Report, ReportDocument, ReportStatus } from './entities/report.entity';
 
 const changeDto = (obj: CreateReportDto | ListReportQuery) => {
   const { virtualDeviceId, ...rest } = obj;
@@ -95,6 +99,36 @@ export class ReportService {
     return this.reportModel
       .findByIdAndUpdate(id, updateDto, { new: true })
       .exec();
+  }
+
+  async release(id: string) {
+    const updated = await this.reportModel
+      .findOneAndUpdate(
+        {
+          _id: id,
+          status: { $ne: ReportStatus.RELEASED }, // Ensure it is not already released
+        },
+        {
+          status: ReportStatus.RELEASED,
+        },
+        {
+          new: true,
+        },
+      )
+      .exec();
+    if (!updated) {
+      throw new PreconditionFailedException({
+        code: errCodes.REPORT_CANNOT_RELEASE,
+        message: `Report ${id} not found or not in created status`,
+        details: [
+          {
+            field: 'reportId',
+            message: `Report ${id} not found or not in created status`,
+          },
+        ],
+      });
+    }
+    return updated; // Return the updated report document
   }
 
   delete(id: string) {

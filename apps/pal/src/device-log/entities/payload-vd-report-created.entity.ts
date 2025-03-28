@@ -7,4 +7,11 @@ export class DeviceLogPayloadVdReportCreated {
   @IsNotEmpty()
   @IsMongoId()
   virtualDeviceId: string;
+
+  /**
+   * 报告 ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  reportId: string;
 }

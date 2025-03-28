@@ -1617,7 +1617,7 @@ export type ProjectSettings = {
 /**
  * 状态
  */
-export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED';
+export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 
 /**
  * 续订状态
@@ -2281,6 +2281,10 @@ export type ListReportsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'startAt' | '-startAt';
         /**
+         * 结束时间
+         */
+        endAt?: Date;
+        /**
          * 结束时间大于
          */
         endAt_gt?: Date;
@@ -2296,6 +2300,10 @@ export type ListReportsData = {
          * 结束时间小于等于
          */
         endAt_lte?: Date;
+        /**
+         * 开始时间
+         */
+        startAt?: Date;
         /**
          * 开始时间大于
          */

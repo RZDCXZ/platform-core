@@ -25,6 +25,7 @@ export enum ReportStatus {
   CREATED = 'CREATED',
   GENERATED = 'GENERATED',
   SKIPPED = 'SKIPPED',
+  RELEASED = 'RELEASED',
 }
 
 /**
@@ -136,7 +137,7 @@ export class ReportDoc {
   /**
    * 标题
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
   title: string;
@@ -144,7 +145,7 @@ export class ReportDoc {
   /**
    * 副标题
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
   subtitle: string;
@@ -263,7 +264,7 @@ export type ReportDocument = ReportDoc & Document;
 ReportSchema.plugin(autopopulate);
 
 ReportSchema.index(
-  { VirtualDevice: 1, startAt: 1, endAt: 1 },
+  { virtualDevice: 1, startAt: 1, endAt: 1 },
   {
     unique: true,
     partialFilterExpression: {

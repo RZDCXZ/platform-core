@@ -400,7 +400,7 @@ export class VirtualDeviceService {
       _sort = '-startAt',
       _limit = 10,
       startAt_lte = new Date(),
-      status = ReportStatusEnum.GENERATED,
+      status = ReportStatusEnum.RELEASED,
       ...rest
     } = query;
     const res = await listReports({

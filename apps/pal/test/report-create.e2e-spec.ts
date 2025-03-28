@@ -180,22 +180,31 @@ describe('create-report (e2e)', () => {
       .expect(201);
     const report = createResp.body;
     expect(report).toBeDefined();
+    await request(app.getHttpServer())
+      .post(`/reports/${report.id}/@release`) // 发布报告
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
     await delay(1000);
     // 校验Log
     const logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
+      source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.VD_REPORT_CREATED],
       userId: user.id,
       _sort: 'createAt',
     });
     expect(logs).toHaveLength(1);
+    console.log(logs[0]);
     expect(logs[0]).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
+      reportIds: [report.id],
     });
     expect(logs[0].payload).toBe(
       JSON.stringify({
         virtualDeviceId: virtualDevice.id,
+        reportId: report.id,
       }),
     );
   });

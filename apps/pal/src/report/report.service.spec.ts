@@ -20,7 +20,7 @@ import {
 } from 'src/virtual-device';
 
 import { CreateReportDto } from './dto/create-report.dto';
-import { Report, ReportSchema } from './entities/report.entity';
+import { Report, ReportSchema, ReportStatus } from './entities/report.entity';
 import { ReportService } from './report.service';
 
 const mockReport = (virtualDeviceId?: string): CreateReportDto => ({
@@ -301,5 +301,40 @@ describe('ReportService', () => {
         virtualDevice: virtualDevice.toObject(),
       });
     });
+  });
+
+  describe('relaeseReport', () => {
+    it('should release a report', async () => {
+      const virtualDevice = await virtualDeviceService.create({
+        uid: new ObjectId().toString(),
+      });
+      const toBeCreated = mockReport(virtualDevice.id);
+      const report = await reportService.create(toBeCreated);
+
+      await reportService.release(report.id);
+      const releasedReport = await reportService.get(report.id);
+      expect(releasedReport.status).toBe(ReportStatus.RELEASED);
+    });
+  });
+
+  it('should not release a report whitch has been released', async () => {
+    const virtualDevice = await virtualDeviceService.create({
+      uid: new ObjectId().toString(),
+    });
+    const toBeCreated = mockReport(virtualDevice.id);
+    const report = await reportService.create({
+      ...toBeCreated,
+      status: ReportStatus.RELEASED,
+    });
+    expect(reportService.release(report.id)).rejects.toThrowError(
+      `Report ${report.id} not found or not in created status`,
+    ); // should throw an error
+  });
+
+  it('should not release a report whitch is not found', async () => {
+    const id = new ObjectId().toString(); // generate a random id
+    expect(reportService.release(id)).rejects.toThrowError(
+      `Report ${id} not found or not in created status`,
+    ); // should throw an error
   });
 });

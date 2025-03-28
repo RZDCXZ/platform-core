@@ -3187,7 +3187,7 @@ export type Report = {
 /**
  * 状态
  */
-export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED';
+export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 
 /**
  * 资源类型
@@ -7018,6 +7018,10 @@ export type ListReportsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'startAt' | '-startAt';
         /**
+         * 结束时间
+         */
+        endAt?: Date;
+        /**
          * 结束时间大于
          */
         endAt_gt?: Date;
@@ -7037,6 +7041,10 @@ export type ListReportsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 开始时间
+         */
+        startAt?: Date;
         /**
          * 开始时间大于
          */
@@ -7119,6 +7127,18 @@ export type DeleteReportData = {
 export type DeleteReportResponse = (void);
 
 export type DeleteReportError = unknown;
+
+export type ReleaseReportData = {
+    path: {
+        reportId: string;
+    };
+};
+
+export type ReleaseReportResponse = ({
+    [key: string]: unknown;
+} | Report);
+
+export type ReleaseReportError = unknown;
 
 export type CreateTagData = {
     body: CreateTagDto;

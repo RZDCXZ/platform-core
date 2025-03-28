@@ -303,21 +303,20 @@ export class DeviceLogInterceptor implements NestInterceptor {
   }
 
   private buildDtoForVdCreateReport({
-    request,
+    // request,
     responseBody,
     userId,
   }: RecordLogDto): CreateDeviceLogVdReportCreatedDto {
     return {
       userId,
-      source: DeviceLogSource.USER,
+      source: DeviceLogSource.SYSTEM,
       userIds: [userId],
       reportIds: [responseBody.id],
-      ...(request.body.virtualDeviceId && {
-        virtualDeviceIds: [request.body.virtualDeviceId],
-        payload: {
-          virtualDeviceId: request.body.virtualDeviceId,
-        },
-      }),
+      virtualDeviceIds: [responseBody.virtualDevice.id], // Assuming the responseBody contains virtualDeviceId
+      payload: {
+        virtualDeviceId: responseBody.virtualDevice.id, // This should be the virtual device ID from the response
+        reportId: responseBody.id,
+      },
     };
   }
 

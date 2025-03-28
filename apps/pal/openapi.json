@@ -1,5 +1,5 @@
 {
-  "hash": "00fe686e6ecdb505b2cd1e0b79313517462c9ebb2a504119f520b0b9626c0ae8",
+  "hash": "317796741c2e735e29bc4bd4d8d4564d3901d96eac17440557c95566ddba45ca",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -7890,6 +7890,26 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "startAt",
+            "required": false,
+            "in": "query",
+            "description": "开始时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -8015,6 +8035,53 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "reports"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/reports/{reportId}/@release": {
+      "post": {
+        "operationId": "releaseReport",
+        "summary": "",
+        "description": "Release report",
+        "parameters": [
+          {
+            "name": "reportId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "The report is released.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -16925,7 +16992,8 @@
         "enum": [
           "CREATED",
           "GENERATED",
-          "SKIPPED"
+          "SKIPPED",
+          "RELEASED"
         ]
       },
       "ContentDoc": {

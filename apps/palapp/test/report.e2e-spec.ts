@@ -78,7 +78,7 @@ describe('Report (e2e)', () => {
         virtualDeviceId: virtualDevice.id,
         title: 'title',
         subtitle: 'subtitle',
-        status: ReportStatusEnum.GENERATED,
+        status: ReportStatusEnum.RELEASED,
         startAt: new Date(),
       },
     });

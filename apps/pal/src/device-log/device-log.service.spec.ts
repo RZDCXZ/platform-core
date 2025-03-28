@@ -437,10 +437,11 @@ describe('DeviceLogService', () => {
 
     it('should create a virtual device report created log', async () => {
       const toBeCreated: CreateDeviceLogVdReportCreatedDto = {
-        source: DeviceLogSource.USER,
+        source: DeviceLogSource.SYSTEM,
         userId: new Types.ObjectId().toString(),
         payload: {
           virtualDeviceId: new Types.ObjectId().toString(),
+          reportId: new Types.ObjectId().toString(), // Report ID
         },
       };
       const deviceLog =

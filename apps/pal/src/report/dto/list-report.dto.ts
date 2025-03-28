@@ -22,7 +22,7 @@ export class ListReportQuery extends IntersectionType(
     PickType(CreateReportDto, ['virtualDeviceId', 'status'] as const),
   ),
   OmitType(QueryDto, ['_sort']),
-  PickType(ReportDoc, ['userScope', 'uid'] as const),
+  PickType(ReportDoc, ['userScope', 'uid', 'startAt', 'endAt'] as const),
 ) {
   /**
    * 按id筛选

@@ -28,6 +28,7 @@ export const ReportStatusEnum: { [K in ReportStatus]: K } = {
   CREATED: 'CREATED',
   GENERATED: 'GENERATED',
   SKIPPED: 'SKIPPED',
+  RELEASED: 'RELEASED',
 };
 
 /**
@@ -132,14 +133,14 @@ export class PalAppReportDoc {
   /**
    * 标题
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   title: string;
 
   /**
    * 副标题
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
   subtitle: string;

@@ -50,7 +50,6 @@ export class ReportController {
     type: Report,
   })
   @Post()
-  @LogRecord({ type: DeviceLogType.VD_REPORT_CREATED })
   create(@Body() createDto: CreateReportDto) {
     return this.reportService.create(createDto);
   }
@@ -133,5 +132,22 @@ export class ReportController {
   @Delete(':reportId')
   async delete(@Param('reportId') reportId: string) {
     await this.reportService.delete(reportId);
+  }
+
+  /**
+   * Release report
+   */
+  @ApiOperation({ operationId: 'releaseReport' })
+  @ApiNoContentResponse({
+    description: 'The report is released.',
+    type: Report,
+  })
+  @HttpCode(HttpStatus.OK)
+  @Post(':reportId/@release')
+  @LogRecord({ type: DeviceLogType.VD_REPORT_CREATED })
+  async release(@Param('reportId') reportId: string, @Res() res: Response) {
+    const report = await this.reportService.get(reportId);
+    res.json(report);
+    return report;
   }
 }

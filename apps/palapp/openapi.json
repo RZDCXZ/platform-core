@@ -1,5 +1,5 @@
 {
-  "hash": "52612d65c957fcef75a6c98885be74f0ef626ec0ab4c91c68432da8809c48470",
+  "hash": "579bbcfaeef2ed9ea674e8cbfa4314793ffc8a44f9659d37c798d411c2f86b3d",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2112,6 +2112,26 @@
             "in": "query",
             "description": "所属用户",
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startAt",
+            "required": false,
+            "in": "query",
+            "description": "开始时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间",
+            "schema": {
+              "format": "date-time",
               "type": "string"
             }
           },
@@ -4702,7 +4722,8 @@
         "enum": [
           "CREATED",
           "GENERATED",
-          "SKIPPED"
+          "SKIPPED",
+          "RELEASED"
         ]
       },
       "ContentDoc": {
