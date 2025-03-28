@@ -1,5 +1,5 @@
 {
-  "hash": "f986eb8e886e4c28f3eee1c50bbbc883cd78a6847813c1bd7aee5ec5d7fe3f3b",
+  "hash": "065e012e9d508d88679e2efa4ff09cbcabdf9506a2726e54ec6b55d860a770cf",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -1422,6 +1422,30 @@
             }
           },
           {
+            "name": "sellerId",
+            "required": false,
+            "in": "query",
+            "description": "销售渠道",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "mfrId",
+            "required": false,
+            "in": "query",
+            "description": "制造商",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "salesOrderNo",
             "required": false,
             "in": "query",
@@ -1456,22 +1480,6 @@
             "required": false,
             "in": "query",
             "description": "设备名称",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "mfrId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sellerId",
-            "required": false,
-            "in": "query",
             "schema": {
               "type": "string"
             }
@@ -2001,6 +2009,30 @@
             }
           },
           {
+            "name": "sellerId",
+            "required": false,
+            "in": "query",
+            "description": "销售渠道",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "mfrId",
+            "required": false,
+            "in": "query",
+            "description": "制造商",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "salesOrderNo",
             "required": false,
             "in": "query",
@@ -2035,22 +2067,6 @@
             "required": false,
             "in": "query",
             "description": "设备名称",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "mfrId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sellerId",
-            "required": false,
-            "in": "query",
             "schema": {
               "type": "string"
             }

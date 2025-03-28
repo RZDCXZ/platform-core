@@ -30,14 +30,7 @@ import { CreateDeviceDto } from './create-device.dto';
 const sortParams = getSortParams(DeviceDoc);
 export class ListDeviceQuery extends IntersectionType(
   PartialType(PickType(DeviceDoc, ['activateCity', 'guaranteeDays'] as const)),
-  PartialType(
-    PickType(CreateDeviceDto, [
-      'name',
-      'mfrId',
-      'sellerId',
-      'genRecordId',
-    ] as const),
-  ),
+  PartialType(PickType(CreateDeviceDto, ['name', 'genRecordId'] as const)),
   OmitType(QueryDto, ['_sort']),
 ) {
   /**
@@ -223,6 +216,20 @@ export class ListDeviceQuery extends IntersectionType(
   @IsOptional()
   @IsString({ each: true })
   'seriesId'?: string[];
+
+  /**
+   * 销售渠道
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'sellerId'?: string[];
+
+  /**
+   * 制造商
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'mfrId'?: string[];
 
   /**
    * 销售订单号

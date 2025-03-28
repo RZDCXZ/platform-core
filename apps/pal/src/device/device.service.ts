@@ -37,7 +37,7 @@ export class DeviceService {
   }
 
   async list(query: ListPalDeviceQuery): Promise<ListDeviceResult> {
-    const { sn, sku, seriesId, status, ...rest } = query;
+    const { sn, sku, seriesId, status, sellerId, mfrId, ...rest } = query;
     const res = await listDevices({
       query: {
         ...rest,
@@ -45,6 +45,8 @@ export class DeviceService {
         ...(sn && { sn: [sn] }),
         ...(sku && { sku: [sku] }),
         ...(seriesId && { seriesId: [seriesId] }),
+        ...(sellerId && { sellerId: [sellerId] }),
+        ...(mfrId && { mfrId: [mfrId] }),
         ...(status && { status: [status] }),
       },
     } as ListDevicesData);

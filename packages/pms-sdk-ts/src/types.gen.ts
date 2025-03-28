@@ -2669,7 +2669,10 @@ export type ListDevicesData = {
          * 按id筛选
          */
         id?: Array<(string)>;
-        mfrId?: string;
+        /**
+         * 制造商
+         */
+        mfrId?: Array<(string)>;
         /**
          * 生产批次
          */
@@ -2686,7 +2689,10 @@ export type ListDevicesData = {
          * 销售订单号
          */
         salesOrderNo?: Array<(string)>;
-        sellerId?: string;
+        /**
+         * 销售渠道
+         */
+        sellerId?: Array<(string)>;
         /**
          * 设备系列
          */
@@ -2852,7 +2858,10 @@ export type AggregateDevicesData = {
          * 按id筛选
          */
         id?: Array<(string)>;
-        mfrId?: string;
+        /**
+         * 制造商
+         */
+        mfrId?: Array<(string)>;
         /**
          * 生产批次
          */
@@ -2869,7 +2878,10 @@ export type AggregateDevicesData = {
          * 销售订单号
          */
         salesOrderNo?: Array<(string)>;
-        sellerId?: string;
+        /**
+         * 销售渠道
+         */
+        sellerId?: Array<(string)>;
         /**
          * 设备系列
          */
