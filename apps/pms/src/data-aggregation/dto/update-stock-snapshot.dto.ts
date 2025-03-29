@@ -7,7 +7,7 @@ export class UpdateStockSnapshotDto extends PartialType(
   OmitType(CreateStockSnapshotDto, [
     'cutoffTime',
     'mfrNo',
-    'IotNo',
+    'iotNo',
     'sellerNo',
     'seriesNo',
     'sku',

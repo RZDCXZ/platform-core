@@ -6897,7 +6897,7 @@
             }
           },
           {
-            "name": "IotNo",
+            "name": "iotNo",
             "required": false,
             "in": "query",
             "schema": {
@@ -7122,7 +7122,7 @@
             }
           },
           {
-            "name": "IotNo",
+            "name": "iotNo",
             "required": false,
             "in": "query",
             "description": "IoT编号",
@@ -10831,7 +10831,7 @@
           "mfrNo": {
             "type": "number"
           },
-          "IotNo": {
+          "iotNo": {
             "type": "string"
           },
           "sellerNo": {
@@ -10874,7 +10874,7 @@
         "required": [
           "cutoffTime",
           "mfrNo",
-          "IotNo",
+          "iotNo",
           "sellerNo",
           "seriesNo",
           "availableStock",
@@ -10897,7 +10897,7 @@
           "mfrNo": {
             "type": "number"
           },
-          "IotNo": {
+          "iotNo": {
             "type": "string"
           },
           "sellerNo": {
@@ -10962,7 +10962,7 @@
         "required": [
           "cutoffTime",
           "mfrNo",
-          "IotNo",
+          "iotNo",
           "sellerNo",
           "seriesNo",
           "availableStock",

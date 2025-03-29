@@ -451,7 +451,7 @@ describe('DataAggregationService', () => {
       {
         cutoffTime: dayjs.tz('2025-03-01 16:00', timezone).toDate(),
         mfrNo: 1,
-        IotNo: 'mfr-week-1',
+        iotNo: 'mfr-week-1',
         sellerNo: 1,
         seriesNo: 1,
         sku: 'sku-1',
@@ -468,7 +468,7 @@ describe('DataAggregationService', () => {
       {
         cutoffTime: dayjs.tz('2025-03-01 00:00', timezone).toDate(),
         mfrNo: 1,
-        IotNo: 'mfr-week-1',
+        iotNo: 'mfr-week-1',
         sellerNo: 1,
         seriesNo: 1,
         sku: 'sku-1',
@@ -485,7 +485,7 @@ describe('DataAggregationService', () => {
       {
         cutoffTime: dayjs.tz('2025-02-28 15:00', timezone).toDate(),
         mfrNo: 1,
-        IotNo: 'mfr-week-1',
+        iotNo: 'mfr-week-1',
         sellerNo: 1,
         seriesNo: 1,
         sku: 'sku-1',
@@ -502,7 +502,7 @@ describe('DataAggregationService', () => {
       {
         cutoffTime: dayjs.tz('2025-02-22 22:00', timezone).toDate(),
         mfrNo: 1,
-        IotNo: 'mfr-week-1',
+        iotNo: 'mfr-week-1',
         sellerNo: 1,
         seriesNo: 1,
         sku: 'sku-1',
@@ -526,7 +526,7 @@ describe('DataAggregationService', () => {
       timezone,
       mfrNo: [1],
       sellerNo: [1],
-      IotNo: ['mfr-week-1'],
+      iotNo: ['mfr-week-1'],
       seriesNo: [1],
       sku: ['sku-1'],
       reseller: ['reseller-1'],
@@ -557,7 +557,7 @@ describe('DataAggregationService', () => {
     const createDto = {
       cutoffTime: new Date(),
       mfrNo: 1,
-      IotNo: 'mfr-week-1',
+      iotNo: 'mfr-week-1',
       sellerNo: 1,
       seriesNo: 1,
       sku: 'test-sku',
@@ -586,7 +586,7 @@ describe('DataAggregationService', () => {
       {
         cutoffTime: new Date(),
         mfrNo: 1,
-        IotNo: 'mfr-week-1',
+        iotNo: 'mfr-week-1',
         sellerNo: 1,
         seriesNo: 1,
         sku: 'sku-1',
@@ -603,7 +603,7 @@ describe('DataAggregationService', () => {
       {
         cutoffTime: new Date(),
         mfrNo: 2,
-        IotNo: 'mfr-week-2',
+        iotNo: 'mfr-week-2',
         sellerNo: 2,
         seriesNo: 2,
         sku: 'sku-2',
@@ -632,7 +632,7 @@ describe('DataAggregationService', () => {
     const snapshot = await stockSnapshotModel.create({
       cutoffTime: new Date(),
       mfrNo: 1,
-      IotNo: 'mfr-week-1',
+      iotNo: 'mfr-week-1',
       sellerNo: 1,
       seriesNo: 1,
       sku: 'test-sku',
@@ -658,7 +658,7 @@ describe('DataAggregationService', () => {
     const snapshot = await stockSnapshotModel.create({
       cutoffTime: new Date(),
       mfrNo: 1,
-      IotNo: 'mfr-week-1',
+      iotNo: 'mfr-week-1',
       sellerNo: 1,
       seriesNo: 1,
       sku: 'test-sku',
@@ -693,7 +693,7 @@ describe('DataAggregationService', () => {
     const snapshot = await stockSnapshotModel.create({
       cutoffTime: new Date(),
       mfrNo: 1,
-      IotNo: 'mfr-week-1',
+      iotNo: 'mfr-week-1',
       sellerNo: 1,
       seriesNo: 1,
       sku: 'test-sku',
@@ -729,7 +729,7 @@ describe('DataAggregationService', () => {
               snapshots.push({
                 cutoffTime: baseTime.add(day, 'day').add(hour, 'hour').toDate(),
                 mfrNo: mfr,
-                IotNo: `mfr-week-${mfr}`,
+                iotNo: `mfr-week-${mfr}`,
                 sellerNo: seller,
                 seriesNo: mfr,
                 sku: `sku-${mfr}`,
