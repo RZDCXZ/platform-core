@@ -35,7 +35,7 @@ export class StockSnapshotDoc {
   @IsNotEmpty()
   @IsString()
   @Prop()
-  IotNo: string;
+  iotNo: string;
 
   // 销售渠道编号
   @IsNotEmpty()
@@ -126,7 +126,7 @@ StockSnapshotSchema.index(
   {
     cutoffTime: 1,
     mfrNo: 1,
-    IotNo: 1,
+    iotNo: 1,
     sellerNo: 1,
     seriesNo: 1,
     sku: 1,
