@@ -23,6 +23,7 @@ import { Response } from 'express';
 
 import { errCodes } from 'src/common';
 
+import { DataAggregationScheduleService } from './data-aggregation.schedule.service';
 import { DataAggregationService } from './data-aggregation.service';
 import { CreateStockSnapshotDto } from './dto/create-stock-snapshot.dto';
 import { ListStockSnapshotQuery } from './dto/list-stock-snapshot.query.dto';
@@ -40,6 +41,7 @@ import {
 export class DataAggregationController {
   constructor(
     private readonly dataAggregationService: DataAggregationService,
+    private readonly dataAggregationScheduleService: DataAggregationScheduleService,
   ) {}
 
   /**
@@ -69,7 +71,7 @@ export class DataAggregationController {
   })
   @Post('stock-snapshots/@takeSnapshot')
   async takeStockSnapshot(): Promise<StockTrend> {
-    return this.dataAggregationService.takeStockSnapshot(true, true);
+    return this.dataAggregationScheduleService.takeStockSnapshot(true, true);
   }
 
   @ApiOperation({ operationId: 'previewStockSnapshot' })
@@ -79,7 +81,7 @@ export class DataAggregationController {
   })
   @Get('stock-snapshots/@previewSnapshot')
   async previewStockSnapshot(): Promise<StockTrend> {
-    return this.dataAggregationService.takeStockSnapshot(true, false);
+    return this.dataAggregationScheduleService.takeStockSnapshot(true, false);
   }
 
   @ApiOperation({ operationId: 'createStockSnapshot' })

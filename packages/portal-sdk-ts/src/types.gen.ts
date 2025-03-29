@@ -75,6 +75,10 @@ export type CreatePartnerDto = {
 };
 
 export type CreateResourceDto = {
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
     partnerId: string;
     /**
      * 资源名称
@@ -88,10 +92,6 @@ export type CreateResourceDto = {
      * 资源类型
      */
     contentType?: string;
-    /**
-     * 标签key列表
-     */
-    labelKeys?: Array<(string)>;
     /**
      * key
      */
@@ -369,10 +369,6 @@ export type Resource = {
      */
     contentType?: string;
     /**
-     * 标签key列表
-     */
-    labelKeys?: Array<(string)>;
-    /**
      * 标签列表
      */
     labels?: Array<ResourceLabel>;
@@ -574,13 +570,13 @@ export type UpdateResourceDto = {
      */
     contentType?: string;
     /**
-     * 标签key列表
-     */
-    labelKeys?: Array<(string)>;
-    /**
      * key
      */
     key?: string;
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
     partnerId?: string;
 };
 
@@ -884,9 +880,9 @@ export type ListResourceData = {
          */
         id?: Array<(string)>;
         /**
-         * 标签key列表
+         * 标签
          */
-        labelKeys?: Array<(string)>;
+        labelIds?: Array<(string)>;
         /**
          * 资源名称
          */

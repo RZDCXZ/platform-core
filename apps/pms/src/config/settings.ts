@@ -43,19 +43,19 @@ export const settings = env({
     bu: 'bubblepal',
   },
   auth: {
-    endpoint: 'https://api.v17.uat.haivivi.com',
+    endpoint: 'https://api.v18.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.v17.uat.haivivi.com',
+    endpoint: 'https://api.v18.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.v17.uat.haivivi.com',
+    endpoint: 'https://api.v18.uat.haivivi.com',
     project: {
       key: 'bubblepal.haivivi.cn',
     },
   },
   portal: {
-    endpoint: 'https://api.v17.uat.haivivi.com',
+    endpoint: 'https://api.v18.uat.haivivi.com',
   },
   authentication: {
     key: 'root-session-key',

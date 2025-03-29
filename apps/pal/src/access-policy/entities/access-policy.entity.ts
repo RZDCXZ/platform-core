@@ -34,11 +34,13 @@ export const ScopeLevelText = {
 export enum ResourceType {
   CHARACTER = 'CHARACTER',
   VOICE = 'VOICE',
+  CHAT_TOPIC = 'CHAT_TOPIC',
 }
 
 export const ResourceTypeText = {
   [ResourceType.CHARACTER]: '角色',
   [ResourceType.VOICE]: '声音',
+  [ResourceType.CHAT_TOPIC]: '聊天主题',
 };
 
 @Schema()

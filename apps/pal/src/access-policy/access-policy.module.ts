@@ -3,10 +3,12 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { CharacterModule } from 'src/character';
+import { ChatTopicModule } from 'src/chat-topic';
+import { CRON_ACCESS_POLICY_SYNC } from 'src/config/constants';
 import { VirtualDeviceModule } from 'src/virtual-device';
 import { VoiceModule } from 'src/voice';
 
-import { AccessPolicySyncProcessor } from './access-policy-sync-processor';
+import { AccessPolicySyncProcessor } from './access-policy-sync.processor';
 import { AccessPolicyController } from './access-policy.controller';
 import { AccessPolicyScheduleService } from './access-policy.schedule.service';
 import { AccessPolicyService } from './access-policy.service';
@@ -23,8 +25,9 @@ import {
     VoiceModule,
     CharacterModule,
     VirtualDeviceModule,
+    ChatTopicModule,
     BullModule.registerQueue({
-      name: 'access-policy-sync-processor',
+      name: CRON_ACCESS_POLICY_SYNC,
     }),
   ],
   controllers: [AccessPolicyController],

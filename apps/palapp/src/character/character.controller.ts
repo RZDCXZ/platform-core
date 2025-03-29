@@ -5,6 +5,7 @@ import {
   Param,
   Query,
   Request,
+  Res,
   UseInterceptors,
 } from '@nestjs/common';
 import {
@@ -13,8 +14,10 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import { Response } from 'express';
 
 import { RequestWithPassport } from 'src/auth';
+import { PalAppChatTopic } from 'src/chat-topic';
 import {
   ListWithTotalHeaderInterceptor,
   SetCacheInterceptor,
@@ -79,5 +82,24 @@ export class CharacterController {
   @Get(':characterId')
   async get(@Param('characterId') characterId: string) {
     return await this.characterService.get(characterId);
+  }
+
+  /**
+   * Find chatTopics by characterId
+   */
+  @ApiOperation({ operationId: 'getCharacterChatTopics' })
+  @ApiOkResponse({
+    description: 'The chatTopics of character',
+    type: [PalAppChatTopic],
+  })
+  @Get(':characterId/chat-topics')
+  async getCharacterChatTopics(
+    @Param('characterId') characterId: string,
+    @Res() res: Response,
+  ) {
+    const { list, count } =
+      await this.characterService.getCharacterChatTopics(characterId);
+    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    return list;
   }
 }

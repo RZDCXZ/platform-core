@@ -10,9 +10,10 @@ import {
 } from '@haivivi/portal-sdk-ts-fetch';
 import { Process, Processor } from '@nestjs/bull';
 import { Job } from 'bull';
-import Debug from 'debug';
 
+import { JobResult } from 'src/common/job-result';
 import { settings } from 'src/config';
+import { ACTION_ERP_SYNC, JOB_ERP_SYNC } from 'src/config/constants';
 import {
   downloadFile,
   excelStreamingReader,
@@ -28,9 +29,8 @@ type ErpSyncValidateResult = {
   error?: string;
   isValid: boolean;
 };
-const debug = Debug('pms:erp-sync:processor');
 
-@Processor('erp-sync')
+@Processor(JOB_ERP_SYNC)
 export class ErpSyncProcessor {
   constructor(private readonly deviceService: DeviceService) {}
 
@@ -39,11 +39,11 @@ export class ErpSyncProcessor {
    * @param originRow 文件原始行数据
    * @returns ErpSyncValidateResult 校验结果
    */
-  private async validateErpSyncRow(
+  private validateErpSyncRow(
     originRow: any,
     warehouses: Warehouse[],
     stores: Store[],
-  ): Promise<ErpSyncValidateResult> {
+  ): ErpSyncValidateResult {
     const sn = originRow['SN码'];
     const warehouseName = originRow['仓库'];
     const businessType = originRow['业务类型'];
@@ -52,11 +52,7 @@ export class ErpSyncProcessor {
 
     let error = '';
     if (!sn) {
-      error = `格式错误：缺少 SN 码`;
-    }
-    const device = await this.deviceService.get(sn);
-    if (!device) {
-      error = `格式错误：SN 码不存在`;
+      error = `格式错误：缺少SN码`;
     }
     let data: OutboundData | InBoundData;
     if (businessType === '销售出库') {
@@ -110,9 +106,14 @@ export class ErpSyncProcessor {
     });
   }
 
-  @Process('sync-erp')
-  async handleErpSync(job: Job) {
+  @Process(ACTION_ERP_SYNC)
+  async handleErpSync(job: Job): Promise<JobResult> {
+    const result = {
+      success: true,
+      message: 'ok',
+    };
     const erpSyncRecordId = job.data;
+
     if (!fs.existsSync(settings.erpSyncTmp)) {
       fs.mkdirSync(settings.erpSyncTmp);
     }
@@ -142,7 +143,7 @@ export class ErpSyncProcessor {
       if (status === 'SUCCESS') {
         return;
       }
-      debug('erp sync start', erpSyncRecordId);
+      job.log(`job started: ${erpSyncRecordId}`);
       await updateErpSyncRecord({
         path: {
           recordId: erpSyncRecordId,
@@ -181,7 +182,7 @@ export class ErpSyncProcessor {
               );
               skipCount++;
             } else {
-              const { isValid, error, data } = await this.validateErpSyncRow(
+              const { isValid, error, data } = this.validateErpSyncRow(
                 row,
                 warehouse,
                 store,
@@ -203,8 +204,7 @@ export class ErpSyncProcessor {
           this.appendMultipleLines(logPath, logs);
         },
       );
-
-      debug(
+      job.log(
         `erp sync end ${erpSyncRecordId}, total: ${total}, skip: ${skipCount}, process: ${processCount}, success: ${successCount}, fail: ${failCount}`,
       );
 
@@ -222,7 +222,7 @@ export class ErpSyncProcessor {
           recordId: erpSyncRecordId,
         },
         body: {
-          status: 'SUCCESS',
+          status: failCount ? 'FAILED' : 'SUCCESS',
           result: {
             total,
             success: successCount,
@@ -232,7 +232,9 @@ export class ErpSyncProcessor {
         },
       });
     } catch (error) {
-      debug('erp sync error', error);
+      job.log(`erp sync error: ${error}`);
+      result.success = false;
+      result.message = (error as any).message;
       this.appendMultipleLines(logPath, [`同步异常：${error}`]);
       const objName = `erp_sync_logs/${erpSyncRecordId}.log`;
       const res = await mutiload({
@@ -260,5 +262,6 @@ export class ErpSyncProcessor {
       fs.existsSync(filePath) && fs.unlinkSync(filePath);
       fs.existsSync(logPath) && fs.unlinkSync(logPath);
     }
+    return result;
   }
 }

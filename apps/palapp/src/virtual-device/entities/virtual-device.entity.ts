@@ -403,6 +403,13 @@ export class PalAppVirtualDeviceDoc {
   characterId?: string;
 
   /**
+   * 聊天主题ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  chatTopicId?: string;
+
+  /**
    * 儿童信息
    */
   @IsOptional()
@@ -552,6 +559,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.avatar = vd.avatar;
     palappVD.bindAt = vd.bindAt;
     palappVD.characterId = vd.characterId;
+    palappVD.chatTopicId = vd.chatTopicId;
     palappVD.chatCount = vd.chatCount;
     palappVD.chatMilliSec = vd.chatMilliSec;
     palappVD.child = vd.child

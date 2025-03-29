@@ -120,6 +120,14 @@ export class DeviceLogBackupDoc {
   characterIds?: string[];
 
   /**
+   * 聊天主题 ID 数组
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  @Prop()
+  chatTopicIds?: string[];
+
+  /**
    * 报告 ID 数组
    */
   @IsOptional()

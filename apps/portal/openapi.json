@@ -1,5 +1,5 @@
 {
-  "hash": "be9a7365dc19136eefd34eb65f0b2ed2d9bb748dd631c91218769e533a7b2ccf",
+  "hash": "b5fd45ace2f02baf8636734cf72e024d74c2885704eaf8614dbf8237ed071d1d",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -921,10 +921,10 @@
             }
           },
           {
-            "name": "labelKeys",
+            "name": "labelIds",
             "required": false,
             "in": "query",
-            "description": "标签key列表",
+            "description": "标签",
             "schema": {
               "type": "array",
               "items": {
@@ -2008,6 +2008,13 @@
       "CreateResourceDto": {
         "type": "object",
         "properties": {
+          "labelIds": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "partnerId": {
             "type": "string"
           },
@@ -2022,13 +2029,6 @@
           "contentType": {
             "type": "string",
             "description": "资源类型"
-          },
-          "labelKeys": {
-            "description": "标签key列表",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "key": {
             "type": "string",
@@ -2055,13 +2055,6 @@
           "contentType": {
             "type": "string",
             "description": "资源类型"
-          },
-          "labelKeys": {
-            "description": "标签key列表",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "labels": {
             "description": "标签列表",
@@ -2127,16 +2120,16 @@
             "type": "string",
             "description": "资源类型"
           },
-          "labelKeys": {
-            "description": "标签key列表",
+          "key": {
+            "type": "string",
+            "description": "key"
+          },
+          "labelIds": {
+            "description": "标签",
             "type": "array",
             "items": {
               "type": "string"
             }
-          },
-          "key": {
-            "type": "string",
-            "description": "key"
           },
           "partnerId": {
             "type": "string"

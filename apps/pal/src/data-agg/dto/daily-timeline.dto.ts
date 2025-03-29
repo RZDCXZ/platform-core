@@ -26,6 +26,11 @@ export class DailyTimelineQuery {
   @IsMongoId()
   characterId?: string;
 
+  // 聊天主题 ID
+  @IsOptional()
+  @IsMongoId()
+  chatTopicId?: string;
+
   // 用户 scope
   @IsOptional()
   @IsString({ each: true })

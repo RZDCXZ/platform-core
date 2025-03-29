@@ -3,13 +3,18 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
 import { CharacterService } from 'src/character';
+import { ChatTopicService } from 'src/chat-topic';
 import { errCodes } from 'src/common';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 
 import { CreateTriggerDto } from './dto/create-trigger.dto';
 import { ListTriggerQuery } from './dto/list-trigger.dto';
 import { UpdateTriggerDto } from './dto/update-trigger.dto';
-import { Trigger, TriggerDocument } from './entities/trigger.entity';
+import {
+  Trigger,
+  TriggerDocument,
+  TriggerType,
+} from './entities/trigger.entity';
 
 @Injectable()
 export class TriggerService {
@@ -17,21 +22,41 @@ export class TriggerService {
     @InjectModel(Trigger.name)
     private readonly triggerModel: Model<TriggerDocument>,
     private readonly characterService: CharacterService,
+    private readonly chatTopicService: ChatTopicService,
   ) {}
 
+  async checkTarget(type: TriggerType, target: string) {
+    if (type === TriggerType.CHARACTER || type === TriggerType.CHARACTER_SKIN) {
+      const character = await this.characterService.get(target);
+      if (!character)
+        throw new NotFoundException({
+          code: errCodes.CHARACTER_NOT_FOUND,
+          message: `Character ${target} not found.`,
+          details: [
+            {
+              field: 'target',
+              message: `Character ${target} not found.`,
+            },
+          ],
+        });
+    } else if (type === TriggerType.CHAT_TOPIC) {
+      const chatTopic = await this.chatTopicService.get(target);
+      if (!chatTopic)
+        throw new NotFoundException({
+          code: errCodes.CHAT_TOPIC_NOT_FOUND,
+          message: `ChatTopic ${target} not found.`,
+          details: [
+            {
+              field: 'target',
+              message: `ChatTopic ${target} not found.`,
+            },
+          ],
+        });
+    }
+  }
+
   async create(createDto: CreateTriggerDto) {
-    const character = await this.characterService.get(createDto.target);
-    if (!character)
-      throw new NotFoundException({
-        code: errCodes.CHARACTER_NOT_FOUND,
-        message: `Character ${createDto.target} not found.`,
-        details: [
-          {
-            field: 'target',
-            message: `Character ${createDto.target} not found.`,
-          },
-        ],
-      });
+    await this.checkTarget(createDto.type, createDto.target);
     const createdTrigger = new this.triggerModel(createDto);
     return await createdTrigger.save();
   }
@@ -59,18 +84,7 @@ export class TriggerService {
     id: string,
     updateDto: UpdateTriggerDto,
   ): Promise<TriggerDocument> {
-    const character = await this.characterService.get(updateDto.target);
-    if (!character)
-      throw new NotFoundException({
-        code: errCodes.CHARACTER_NOT_FOUND,
-        message: `Character ${updateDto.target} not found.`,
-        details: [
-          {
-            field: 'target',
-            message: `Character ${updateDto.target} not found.`,
-          },
-        ],
-      });
+    await this.checkTarget(updateDto.type, updateDto.target);
     return this.triggerModel
       .findByIdAndUpdate(id, updateDto, { new: true })
       .exec();

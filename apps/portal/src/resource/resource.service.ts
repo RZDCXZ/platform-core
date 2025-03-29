@@ -15,6 +15,15 @@ import { ListResourceQuery } from './dto/list-resource.dto';
 import { UpdateResourceDto } from './dto/update-resource.dto';
 import { Resource, ResourceDocument } from './entities/resource.entity';
 
+const changeDto = (obj: ListResourceQuery) => {
+  const { partnerId, labelIds, ...rest } = obj;
+  return {
+    ...rest,
+    ...(partnerId && { partner: partnerId }),
+    ...(labelIds && { labels: labelIds }),
+  };
+};
+
 @Injectable()
 export class ResourceService {
   constructor(
@@ -25,52 +34,37 @@ export class ResourceService {
   ) {}
 
   async create(createDto: CreateResourceDto): Promise<ResourceDocument> {
-    const { partnerId, ...rest } = createDto;
-    const createdResource = new this.ResourceModel({
-      ...rest,
-      partner: partnerId,
-    });
+    const createdResource = new this.ResourceModel(changeDto(createDto));
     await createdResource.save();
 
     // 更新标签数量
-    await this.resourceLabelService.incrementResourceCount(createDto.labelKeys);
+    await this.resourceLabelService.incrementResourceCount(createDto.labelIds);
 
     // 返回带有填充标签的资源
     return this.get(createdResource.id);
   }
 
   count(query: ListResourceQuery): Promise<number> {
-    const { partnerId, ...rest } = query;
-    const { filter } = buildMongooseQuery({
-      ...rest,
-      partner: partnerId,
-    });
+    const { filter } = buildMongooseQuery(changeDto(query));
     return this.ResourceModel.countDocuments(filter).exec();
   }
 
   list(query: ListResourceQuery): Promise<ResourceDocument[]> {
-    const { partnerId, ...rest } = query;
     const {
       limit = 10,
       sort,
       offset = 0,
       filter,
-    } = buildMongooseQuery({
-      ...rest,
-      partner: partnerId,
-    });
+    } = buildMongooseQuery(changeDto(query));
     return this.ResourceModel.find(filter)
       .sort(sort)
       .skip(offset)
       .limit(limit)
-      .populate('labels')
       .exec();
   }
 
   async get(id: string): Promise<ResourceDocument> {
-    const resource = await this.ResourceModel.findById(id)
-      .populate('labels')
-      .exec();
+    const resource = await this.ResourceModel.findById(id).exec();
     if (!resource) {
       throw new NotFoundException(`Resource ${id} not found`);
     }
@@ -81,25 +75,24 @@ export class ResourceService {
     id: string,
     updateDto: UpdateResourceDto,
   ): Promise<ResourceDocument> {
-    const { partnerId, ...rest } = updateDto;
-    const updateData = partnerId ? { ...rest, partner: partnerId } : rest;
-
     // 如果更新包含标签变更
-    if (updateData.labelKeys) {
+    if (updateDto.labelIds) {
       // 获取原有资源
       const oldResource = await this.get(id);
       // 更新标签计数
       await this.resourceLabelService.updateResourceCount(
-        oldResource.labelKeys,
-        updateData.labelKeys,
+        oldResource.labels?.map((v) => v.id),
+        updateDto.labelIds,
       );
     }
 
-    const updated = await this.ResourceModel.findByIdAndUpdate(id, updateData, {
-      new: true,
-    })
-      .populate('labels')
-      .exec();
+    const updated = await this.ResourceModel.findByIdAndUpdate(
+      id,
+      changeDto(updateDto),
+      {
+        new: true,
+      },
+    ).exec();
 
     if (!updated) {
       throw new NotFoundException(`Resource ${id} not found`);
@@ -110,10 +103,10 @@ export class ResourceService {
   async delete(id: string) {
     // 获取要删除的资源
     const resource = await this.ResourceModel.findById(id);
-    if (resource?.labelKeys?.length) {
+    if (resource?.labels?.length) {
       // 更新标签数量
       await this.resourceLabelService.decrementResourceCount(
-        resource.labelKeys,
+        resource.labels.map((v) => v.id),
       );
     }
 
@@ -123,10 +116,10 @@ export class ResourceService {
   /**
    * 从资源的标签列表中移除指定标签
    */
-  async removeLabel(labelKey: string) {
+  async removeLabel(labelId: string) {
     return this.ResourceModel.updateMany(
-      { labelKeys: labelKey },
-      { $pull: { labelKeys: labelKey } },
+      { labels: labelId },
+      { $pull: { labels: labelId } },
     );
   }
 }

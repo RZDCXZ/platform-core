@@ -29,7 +29,7 @@ export class StockSnapshotDailyTimelineQuery {
   // 批次编号
   @IsString({ each: true })
   @IsOptional()
-  iotNo?: string[];
+  IotNo?: string[];
 
   // 销售渠道编号
   @IsOptional()

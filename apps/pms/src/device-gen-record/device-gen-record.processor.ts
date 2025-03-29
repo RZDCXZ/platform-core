@@ -1,8 +1,12 @@
 import { Process, Processor } from '@nestjs/bull';
 import { Job } from 'bull';
-import Debug from 'debug';
 import { nanoid } from 'nanoid';
 
+import { JobResult } from 'src/common/job-result';
+import {
+  ACTION_DEVICE_GEN_RECORD,
+  JOB_DEVICE_GEN_RECORD,
+} from 'src/config/constants';
 import { DeviceMfrService } from 'src/device-mfr';
 import { DeviceSellerService } from 'src/device-seller';
 import { DeviceSeriesService } from 'src/device-series';
@@ -13,9 +17,7 @@ import { DeviceGenRecordService } from './device-gen-record.service';
 import { DeviceGenRecordStatus } from './entities/device-gen-record.entity';
 import { BatchOptions, SerialNumber } from './utilities/sn';
 
-const debug = Debug('pms:device-gen-record:processor');
-
-@Processor('device-gen-record')
+@Processor(JOB_DEVICE_GEN_RECORD)
 export class DeviceGenRecordProcessor {
   constructor(
     private readonly deviceGenRecordService: DeviceGenRecordService,
@@ -25,12 +27,16 @@ export class DeviceGenRecordProcessor {
     private readonly deviceService: DeviceService,
   ) {}
 
-  @Process('batch-create-device')
-  async handleCreateDevice(job: Job) {
+  @Process(ACTION_DEVICE_GEN_RECORD)
+  async handleCreateDevice(job: Job): Promise<JobResult> {
+    const result = {
+      success: true,
+      message: 'ok',
+    };
     const recordId = job.data;
     const record = await this.deviceGenRecordService.get(recordId);
-    debug('device gen record start: %s', record.id);
 
+    job.log(`job started: ${record.id}`);
     try {
       const mfr = await this.deviceMfrService.get(record.mfr.id);
       const series = await this.deviceSeriesService.get(record.series.id);
@@ -68,13 +74,16 @@ export class DeviceGenRecordProcessor {
       }
 
       record.status = DeviceGenRecordStatus.DONE;
-      debug('device gen record done: %s', record.id);
+      job.log(`job finished: ${record.id}`);
     } catch (error) {
       console.error(error);
       record.status = DeviceGenRecordStatus.ERROR;
-      debug('device gen record error: %s', record.id);
+      job.log(`job failed: ${record.id}`);
+      result.success = false;
+      result.message = (error as any).message;
     } finally {
       await record.save();
     }
+    return result;
   }
 }

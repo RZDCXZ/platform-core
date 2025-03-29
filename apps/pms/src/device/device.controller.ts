@@ -30,6 +30,13 @@ import { Request as ExpressRequest, Response } from 'express';
 
 import { RequestWithPassport } from 'src/auth';
 import { errCodes } from 'src/common';
+import {
+  ACTION_DEVICE_BATCH_INBOUND,
+  ACTION_DEVICE_BATCH_OUTBOUND,
+  ACTION_ERP_SYNC,
+  JOB_DEVICE_BATCH_BOUND,
+  JOB_ERP_SYNC,
+} from 'src/config/constants';
 import { DeviceSeriesService } from 'src/device-series';
 import { ResellerService } from 'src/reseller';
 import {
@@ -67,9 +74,9 @@ export class DeviceController {
     private readonly stockTxnService: StockTxnService,
     private readonly resellerService: ResellerService,
     private readonly deviceSeriesService: DeviceSeriesService,
-    @InjectQueue('device-batch-bound')
+    @InjectQueue(JOB_DEVICE_BATCH_BOUND)
     private readonly deviceBatchBoundQueue: Queue,
-    @InjectQueue('erp-sync')
+    @InjectQueue(JOB_ERP_SYNC)
     private readonly erpSyncQueue: Queue,
   ) {}
 
@@ -426,7 +433,10 @@ export class DeviceController {
       },
       notes,
     });
-    await this.deviceBatchBoundQueue.add('batch-inbound', stockTxn.id);
+    await this.deviceBatchBoundQueue.add(
+      ACTION_DEVICE_BATCH_INBOUND,
+      stockTxn.id,
+    );
   }
 
   /**
@@ -456,7 +466,10 @@ export class DeviceController {
       },
       notes,
     });
-    await this.deviceBatchBoundQueue.add('batch-outbound', stockTxn.id);
+    await this.deviceBatchBoundQueue.add(
+      ACTION_DEVICE_BATCH_OUTBOUND,
+      stockTxn.id,
+    );
   }
 
   /**
@@ -619,6 +632,6 @@ export class DeviceController {
   @Post('@syncErpRecord')
   async syncErpRecord(@Body() syncErpDto: SyncErpDto) {
     const { erpSyncRecordId } = syncErpDto;
-    await this.erpSyncQueue.add('sync-erp', erpSyncRecordId);
+    await this.erpSyncQueue.add(ACTION_ERP_SYNC, erpSyncRecordId);
   }
 }

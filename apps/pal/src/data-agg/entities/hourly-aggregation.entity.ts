@@ -47,6 +47,12 @@ export class HourlyAggregationDoc {
   @Prop({ index: true })
   characterId?: string;
 
+  // 聊天主题 ID
+  @IsOptional()
+  @IsMongoId()
+  @Prop({ index: true })
+  chatTopicId?: string;
+
   // 当前时间区间内的在线设备总数
   @IsOptional()
   @Prop()
@@ -102,6 +108,13 @@ export class HourlyAggregation extends IntersectionType(
 export type HourlyAggregationDocument = HourlyAggregationDoc & Document;
 
 HourlyAggregationSchema.index(
-  { startTime: 1, type: 1, characterId: 1, userScope: 1, series: 1 },
+  {
+    startTime: 1,
+    type: 1,
+    characterId: 1,
+    chatTopicId: 1,
+    userScope: 1,
+    series: 1,
+  },
   { unique: true, sparse: true },
 );

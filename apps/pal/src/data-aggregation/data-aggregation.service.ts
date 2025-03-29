@@ -1,9 +1,7 @@
 import { countProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
-import { InjectQueue } from '@nestjs/bull';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import dayjs from '@repo/ts-utils/dayjs';
-import { Queue } from 'bull';
 import { Model } from 'mongoose';
 
 import {
@@ -11,12 +9,7 @@ import {
   CharacterDocument,
 } from 'src/character/entities/character.entity';
 import { settings } from 'src/config';
-import {
-  DeviceLog,
-  DeviceLogDocument,
-  DeviceLogService,
-  DeviceLogType,
-} from 'src/device-log';
+import { DeviceLog, DeviceLogDocument, DeviceLogType } from 'src/device-log';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 
 import { CharacterAggResult } from './dto/char-agg-result.dto';
@@ -44,9 +37,6 @@ export class DataAggregationService {
     private readonly characterModel: Model<CharacterDocument>,
     @InjectModel(DeviceLog.name)
     private readonly deviceLogModel: Model<DeviceLogDocument>,
-    private readonly deviceLogService: DeviceLogService,
-    @InjectQueue('hourly-char-agg-actions')
-    private readonly hourlyCharAggActionsQueue: Queue,
   ) {}
 
   countHourlyCharAgg(query: ListHourlyCharAggQuery): Promise<number> {
@@ -95,22 +85,6 @@ export class DataAggregationService {
       upsert: true,
       new: true,
     });
-  }
-
-  async pushHourlyCharAggTask(startTime: Date) {
-    await this.hourlyCharAggActionsQueue.add('agg-hourly-char-action', {
-      startTime,
-    });
-  }
-
-  // 定时任务，在 bin/cron-hourly.js 中调用
-  async pushHourlyCharAggTasks() {
-    // 处理最近两个整点
-    let startTime = dayjs().subtract(1, 'hour').startOf('hour').toDate();
-    await this.pushHourlyCharAggTask(startTime);
-
-    startTime = dayjs().subtract(2, 'hour').startOf('hour').toDate();
-    await this.pushHourlyCharAggTask(startTime);
   }
 
   // 获取小时整点, 获取startTime，和 endTime 之间的小时整点数据

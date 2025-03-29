@@ -57,35 +57,35 @@ async function executeTask(name, task) {
 }
 
 async function bootstrap() {
-  const app = await NestFactory.createApplicationContext(AppModule, {
-    logger: ['error', 'warn'], // 只记录错误和警告
-  });
+  // const app = await NestFactory.createApplicationContext(AppModule, {
+  //   logger: ['error', 'warn'], // 只记录错误和警告
+  // });
 
-  try {
-    const dataAggScheduleService = app.get(DataAggScheduleService);
-    const subscriptionService = app.get(SubscriptionService);
-    const accessPolicyScheduleService = app.get(AccessPolicyScheduleService);
+  // try {
+  //   const dataAggScheduleService = app.get(DataAggScheduleService);
+  //   const subscriptionService = app.get(SubscriptionService);
+  //   const accessPolicyScheduleService = app.get(AccessPolicyScheduleService);
 
-    // 并行执行所有任务
-    const tasks = [
-      executeTask('数据聚合', () => dataAggScheduleService.pushHourlyAggregationTasks()),
-      executeTask('订阅更新', () => subscriptionService.pullPendingRenewSubscriptions()),
-      executeTask('访问策略同步', () => accessPolicyScheduleService.pushSyncTask()),
-    ];
+  //   // 并行执行所有任务
+  //   const tasks = [
+  //     executeTask('数据聚合', () => dataAggScheduleService.pushHourlyAggregationTasks()),
+  //     executeTask('订阅更新', () => subscriptionService.pullPendingRenewSubscriptions()),
+  //     executeTask('访问策略同步', () => accessPolicyScheduleService.pushSyncTask()),
+  //   ];
 
-    // 凌晨两点执行设备日志备份
-    if (dayjs().hour() === 2) {
-      tasks.push(executeTask('设备日志备份', () => processDeviceLogBackups(app)));
-    }
+  //   // 凌晨两点执行设备日志备份
+  //   if (dayjs().hour() === 2) {
+  //     tasks.push(executeTask('设备日志备份', () => processDeviceLogBackups(app)));
+  //   }
 
-    // 等待所有任务完成
-    await Promise.all(tasks);
-    console.log('所有定时任务执行完成');
-  } catch (error) {
-    console.error('定时任务执行过程中发生错误:', error);
-  } finally {
-    await app.close();
-  }
+  //   // 等待所有任务完成
+  //   await Promise.all(tasks);
+  //   console.log('所有定时任务执行完成');
+  // } catch (error) {
+  //   console.error('定时任务执行过程中发生错误:', error);
+  // } finally {
+  //   await app.close();
+  // }
 }
 
 bootstrap();

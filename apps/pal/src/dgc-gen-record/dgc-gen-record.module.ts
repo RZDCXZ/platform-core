@@ -3,7 +3,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { CampaignModule } from 'src/campaign';
-import { DGC_GEN_RECORD_QUEUE } from 'src/config/constants';
+import { JOB_DGC_GEN_RECORD } from 'src/config/constants';
 import { DeviceGiftCardModule } from 'src/device-gift-card';
 
 import { DgcGenRecordController } from './dgc-gen-record.controller';
@@ -20,7 +20,7 @@ import {
       { name: DgcGenRecord.name, schema: DgcGenRecordSchema },
     ]),
     BullModule.registerQueue({
-      name: DGC_GEN_RECORD_QUEUE,
+      name: JOB_DGC_GEN_RECORD,
     }),
     CampaignModule,
     DeviceGiftCardModule,

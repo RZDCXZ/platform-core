@@ -1,9 +1,6 @@
-import { InjectQueue } from '@nestjs/bull';
 import { Injectable, NotImplementedException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Queue } from 'bull';
 import { Model } from 'mongoose';
 
 import { SubscriptionCreatedRenewedEvent } from 'src/events';
@@ -35,8 +32,6 @@ export class SubscriptionService {
     @InjectModel(Subscription.name)
     private readonly subscriptionModel: Model<SubscriptionDocument>,
     private readonly planService: PlanService,
-    @InjectQueue('pending-renew-subscription-actions')
-    private readonly pendingRenewSubscriptionQueue: Queue,
     private readonly events: EventEmitter2,
     private readonly userService: UserService,
   ) {}
@@ -162,42 +157,6 @@ export class SubscriptionService {
 
   delete(id: string) {
     return this.subscriptionModel.findByIdAndDelete(id).exec();
-  }
-
-  // 定时任务，在 bin/cron-hourly.js 中调用
-  async pullPendingRenewSubscriptions() {
-    const { filter } = buildMongooseQuery({
-      nextRenewAt_lt: dayjs().toDate(),
-      status: [SubscriptionStatus.VALID, SubscriptionStatus.CREATED],
-    });
-
-    const subscriptions = await this.subscriptionModel.find(filter);
-
-    for (const subscription of subscriptions) {
-      await this.pendingRenewSubscriptionQueue.add(
-        'renew-subscription-action',
-        subscription,
-      );
-    }
-  }
-
-  /**
-   * 与pullPendingRenewSubscriptions方法一致，只不过最后直接执行相应方法而不是添加到队列
-   */
-  async batchRenewSubscription() {
-    const { filter } = buildMongooseQuery({
-      nextRenewAt_lt: dayjs().toDate(),
-      status: [SubscriptionStatus.VALID, SubscriptionStatus.CREATED],
-    });
-    const subscriptions = await this.subscriptionModel.find(filter);
-    for (const subscription of subscriptions) {
-      const { channel } = subscription;
-
-      // dgc
-      if (channel === PlanChannel.DEVICE_GIFT_CARD) {
-        await this.renewDgcSubscription(subscription);
-      }
-    }
   }
 
   /**

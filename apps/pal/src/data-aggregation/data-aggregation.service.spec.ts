@@ -4,7 +4,6 @@ import {
   listProjectGears,
 } from '@haivivi/aiot-sdk-ts-fetch';
 import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import dayjs from '@repo/ts-utils/dayjs';
@@ -103,12 +102,6 @@ xdescribe('DataAggregationService', () => {
         {
           provide: getModelToken(HourlyCharAgg.name),
           useValue: hourlyCharAggModel,
-        },
-        {
-          provide: getQueueToken('hourly-char-agg-actions'),
-          useValue: {
-            add: jest.fn(),
-          },
         },
         DeviceLogService,
         {

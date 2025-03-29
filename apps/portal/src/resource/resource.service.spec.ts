@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
+import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -27,13 +28,14 @@ const mockResource = (partnerId?: string): CreateResourceDto => ({
   name: faker.commerce.productName(),
   url: faker.internet.url(),
   contentType: faker.system.mimeType(),
-  labelKeys: [faker.string.alphanumeric(8), faker.string.alphanumeric(8)],
+  labelIds: [new ObjectId().toString(), new ObjectId().toString()],
   partnerId: partnerId || faker.database.mongodbObjectId(),
 });
 
 // 模拟资源标签数据
-const mockResourceLabel = (key: string) => ({
-  key,
+const mockResourceLabel = (id: string, key?: string) => ({
+  _id: id,
+  key: key || faker.string.alphanumeric(8),
   name: faker.commerce.productName(),
   description: faker.lorem.sentence(),
   resourceCount: 0,
@@ -68,12 +70,12 @@ describe('ResourceService', () => {
       providers: [
         ResourceService,
         {
-          provide: getModelToken(Resource.name),
-          useValue: resourceModel,
-        },
-        {
           provide: getModelToken(ResourceLabel.name),
           useValue: resourceLabelModel,
+        },
+        {
+          provide: getModelToken(Resource.name),
+          useValue: resourceModel,
         },
         {
           provide: getModelToken(Partner.name),
@@ -85,7 +87,7 @@ describe('ResourceService', () => {
             incrementResourceCount: jest.fn(),
             decrementResourceCount: jest.fn(),
             updateResourceCount: jest.fn(),
-            validateLabelKeys: jest.fn(),
+            validateLabelIds: jest.fn(),
           },
         },
       ],
@@ -128,8 +130,8 @@ describe('ResourceService', () => {
       // 创建资源标签
       const toBeCreated = mockResource(partner.id);
       await Promise.all(
-        toBeCreated.labelKeys!.map((key) =>
-          resourceLabelModel.create(mockResourceLabel(key)),
+        toBeCreated.labelIds!.map((id) =>
+          resourceLabelModel.create(mockResourceLabel(id)),
         ),
       );
 
@@ -138,20 +140,20 @@ describe('ResourceService', () => {
       expect(resource).toBeDefined();
 
       // 验证资源基本信息
-      const { partnerId, ...restToBeCreated } = toBeCreated;
+      const { partnerId, labelIds, ...restToBeCreated } = toBeCreated;
       expect(resource).toMatchObject(restToBeCreated);
       expect(resource.partner.id).toBe(partnerId);
 
       // 验证标签是否被正确关联
       expect(resource.labels).toBeDefined();
-      expect(resource.labels?.length).toBe(toBeCreated.labelKeys!.length);
+      expect(resource.labels?.length).toBe(labelIds!.length);
       resource.labels?.forEach((label) => {
-        expect(toBeCreated.labelKeys).toContain(label.key);
+        expect(labelIds).toContain(label.id);
       });
 
       // 验证标签计数是否更新
       expect(resourceLabelService.incrementResourceCount).toHaveBeenCalledWith(
-        toBeCreated.labelKeys,
+        labelIds,
       );
     });
   });
@@ -161,29 +163,29 @@ describe('ResourceService', () => {
       // 创建初始资源和标签
       const toBeCreated = mockResource();
       await Promise.all(
-        toBeCreated.labelKeys!.map((key) =>
-          resourceLabelModel.create(mockResourceLabel(key)),
+        toBeCreated.labelIds!.map((id) =>
+          resourceLabelModel.create(mockResourceLabel(id)),
         ),
       );
 
       const resource = await resourceService.create(toBeCreated);
 
       // 创建新标签
-      const newLabelKey = faker.string.alphanumeric(8);
-      await resourceLabelModel.create(mockResourceLabel(newLabelKey));
+      const newLabelId = new ObjectId().toString();
+      await resourceLabelModel.create(mockResourceLabel(newLabelId));
 
       // 更新资源的标签
       const updateDto = {
-        labelKeys: [toBeCreated.labelKeys![0]!, newLabelKey],
+        labelIds: [toBeCreated.labelIds![0]!, newLabelId],
       };
       const updated = await resourceService.update(resource.id, updateDto);
       expect(updated).toBeDefined();
-      expect(updated?.labelKeys).toEqual(updateDto.labelKeys);
+      expect(updated?.labels?.map((v) => v.id)).toEqual(updateDto.labelIds);
 
       // 验证标签计数更新
       expect(resourceLabelService.updateResourceCount).toHaveBeenCalledWith(
-        resource.labelKeys,
-        updateDto.labelKeys,
+        resource.labels!.map((v) => v.id),
+        updateDto.labelIds,
       );
     });
   });
@@ -193,8 +195,8 @@ describe('ResourceService', () => {
       // 创建资源和标签
       const toBeCreated = mockResource();
       await Promise.all(
-        toBeCreated.labelKeys!.map((key) =>
-          resourceLabelModel.create(mockResourceLabel(key)),
+        toBeCreated.labelIds!.map((id) =>
+          resourceLabelModel.create(mockResourceLabel(id)),
         ),
       );
 
@@ -209,7 +211,7 @@ describe('ResourceService', () => {
 
       // 验证标签计数是否减少
       expect(resourceLabelService.decrementResourceCount).toHaveBeenCalledWith(
-        toBeCreated.labelKeys,
+        toBeCreated.labelIds,
       );
     });
   });
@@ -220,8 +222,8 @@ describe('ResourceService', () => {
       const partner = await partnerModel.create(mockPartner());
       const toBeCreated = mockResource(partner.id);
       await Promise.all(
-        toBeCreated.labelKeys!.map((key) =>
-          resourceLabelModel.create(mockResourceLabel(key)),
+        toBeCreated.labelIds!.map((id) =>
+          resourceLabelModel.create(mockResourceLabel(id)),
         ),
       );
 
@@ -237,11 +239,11 @@ describe('ResourceService', () => {
 
       // 验证标签填充
       const resourceWithLabels = resources.find(
-        (r) => r.labelKeys![0] === toBeCreated.labelKeys![0],
+        (r) => r.labels![0]!.id === toBeCreated.labelIds![0],
       );
       expect(resourceWithLabels?.labels).toBeDefined();
       expect(resourceWithLabels?.labels?.length).toBe(
-        toBeCreated.labelKeys!.length,
+        toBeCreated.labelIds!.length,
       );
     });
 
@@ -310,8 +312,8 @@ describe('ResourceService', () => {
       // 创建资源和标签
       const toBeCreated = mockResource();
       await Promise.all(
-        toBeCreated.labelKeys!.map((key) =>
-          resourceLabelModel.create(mockResourceLabel(key)),
+        toBeCreated.labelIds!.map((id) =>
+          resourceLabelModel.create(mockResourceLabel(id)),
         ),
       );
 
@@ -322,31 +324,36 @@ describe('ResourceService', () => {
       // 验证资源和标签
       expect(found).toBeDefined();
       expect(found?.labels).toBeDefined();
-      expect(found?.labels?.length).toBe(toBeCreated.labelKeys!.length);
+      expect(found?.labels?.length).toBe(toBeCreated.labelIds!.length);
     });
   });
 
   describe('removeLabel', () => {
     it('should remove label from all resources', async () => {
       // 创建测试标签
-      const labelKey = faker.string.alphanumeric(8);
+      const labelId1 = new ObjectId().toString();
+      await resourceLabelModel.create(mockResourceLabel(labelId1));
+      const labelId2 = new ObjectId().toString();
+      await resourceLabelModel.create(mockResourceLabel(labelId2));
+      const labelId3 = new ObjectId().toString();
+      await resourceLabelModel.create(mockResourceLabel(labelId3));
 
       // 创建多个使用此标签的资源
       const resource1 = await resourceService.create({
         ...mockResource(),
-        labelKeys: [labelKey],
+        labelIds: [labelId1],
       });
       const resource2 = await resourceService.create({
         ...mockResource(),
-        labelKeys: [labelKey, faker.string.alphanumeric(8)],
+        labelIds: [labelId1, labelId2],
       });
       const resource3 = await resourceService.create({
         ...mockResource(),
-        labelKeys: [faker.string.alphanumeric(8)], // 不包含要删除的标签
+        labelIds: [labelId3], // 不包含要删除的标签
       });
 
       // 移除标签
-      await resourceService.removeLabel(labelKey);
+      await resourceService.removeLabel(labelId1);
 
       // 获取更新后的资源
       const updatedResource1 = await resourceModel.findById(resource1.id);
@@ -354,37 +361,42 @@ describe('ResourceService', () => {
       const updatedResource3 = await resourceModel.findById(resource3.id);
 
       // 验证标签是否被正确移除
-      expect(updatedResource1?.labelKeys).not.toContain(labelKey);
-      expect(updatedResource2?.labelKeys).not.toContain(labelKey);
-      expect(updatedResource3?.labelKeys).toEqual(resource3.labelKeys);
+      expect(updatedResource1?.labels?.map((v) => v.id)).not.toContain(
+        labelId1,
+      );
+      expect(updatedResource2?.labels?.map((v) => v.id)).not.toContain(
+        labelId1,
+      );
+      expect(updatedResource3?.labels?.map((v) => v.id)).toEqual(
+        resource3.labels?.map((v) => v.id),
+      );
 
       // 验证其他标签是否保持不变
-      expect(updatedResource2?.labelKeys).toContain(resource2.labelKeys![1]);
+      expect(updatedResource2?.labels?.map((v) => v.id)).toContain(
+        resource2.labels![1]!.id,
+      );
     });
 
     it('should handle non-existent label', async () => {
+      const toBeCreated = mockResource();
+      await Promise.all(
+        toBeCreated.labelIds!.map((id) =>
+          resourceLabelModel.create(mockResourceLabel(id)),
+        ),
+      );
+
       // 创建测试资源
-      const resource = await resourceService.create(mockResource());
+      const resource = await resourceService.create(toBeCreated);
 
       // 尝试移除不存在的标签
-      const nonExistentLabel = faker.string.alphanumeric(8);
+      const nonExistentLabel = new ObjectId().toString();
       await resourceService.removeLabel(nonExistentLabel);
 
       // 验证资源未被修改
       const updatedResource = await resourceModel.findById(resource.id);
-      expect(updatedResource?.labelKeys).toEqual(resource.labelKeys);
-    });
-
-    it('should handle empty label key', async () => {
-      // 创建测试资源
-      const resource = await resourceService.create(mockResource());
-
-      // 尝试移除空标签
-      await resourceService.removeLabel('');
-
-      // 验证资源未被修改
-      const updatedResource = await resourceModel.findById(resource.id);
-      expect(updatedResource?.labelKeys).toEqual(resource.labelKeys);
+      expect(updatedResource?.labels?.map((v) => v.id)).toEqual(
+        resource.labels?.map((v) => v.id),
+      );
     });
   });
 });

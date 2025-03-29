@@ -85,12 +85,16 @@ export class DeviceLogInterceptor implements NestInterceptor {
       ...(request.body.characterId && {
         characterIds: [request.body.characterId],
       }),
+      ...(request.body.chatTopicId && {
+        chatTopicIds: [request.body.chatTopicId],
+      }),
       payload: {
         virtualDeviceId: request.params.virtualDeviceId,
         updateReq: request.body,
         virtualDevice: {
           ...lodash.pick(responseBody, [
             'characterId',
+            'chatTopicId',
             'child',
             'avatar',
             'gender',

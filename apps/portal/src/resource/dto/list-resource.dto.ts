@@ -14,7 +14,7 @@ import { UpdateResourceDto } from './update-resource.dto';
 const sortParams = getSortParams({});
 
 export class ListResourceQuery extends IntersectionType(
-  PickType(UpdateResourceDto, ['name', 'contentType', 'labelKeys']),
+  PickType(UpdateResourceDto, ['name', 'contentType', 'labelIds']),
   OmitType(QueryDto, ['_sort']),
 ) {
   /**

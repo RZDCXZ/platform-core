@@ -62,6 +62,7 @@ export class DataAggService {
     };
     if (dto.type === HourlyAggregationType.HOURLY_EVENT) {
       filter.characterId = dto.characterId;
+      filter.chatTopicId = dto.chatTopicId;
     }
     return this.hourlyAggregationModel.findOneAndUpdate(filter, dto, {
       upsert: true,

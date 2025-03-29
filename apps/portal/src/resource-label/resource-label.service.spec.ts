@@ -225,7 +225,7 @@ describe('ResourceLabelService', () => {
       expect(deletedLabel).toBeNull();
 
       // 验证是否调用了资源清理方法
-      expect(resourceService.removeLabel).toHaveBeenCalledWith(label.key);
+      expect(resourceService.removeLabel).toHaveBeenCalledWith(label.id);
     });
   });
 
@@ -243,12 +243,12 @@ describe('ResourceLabelService', () => {
       );
 
       // 模拟更新标签：label1 保持不变，label2 被移除，label3 被新增
-      const oldLabelKeys = [label1.key, label2.key];
-      const newLabelKeys = [label1.key, label3.key];
+      const oldLabelIds = [label1.id, label2.id];
+      const newLabelIds = [label1.id, label3.id];
 
       await resourceLabelService.updateResourceCount(
-        oldLabelKeys as string[],
-        newLabelKeys as string[],
+        oldLabelIds as string[],
+        newLabelIds as string[],
       );
 
       // 验证结果
@@ -284,8 +284,8 @@ describe('ResourceLabelService', () => {
 
       // 增加计数
       await resourceLabelService.incrementResourceCount([
-        label1.key as string,
-        label2.key as string,
+        label1.id as string,
+        label2.id as string,
       ]);
 
       // 验证结果
@@ -320,10 +320,7 @@ describe('ResourceLabelService', () => {
       });
 
       // 减少计数
-      await resourceLabelService.decrementResourceCount([
-        label1.key!,
-        label2.key!,
-      ]);
+      await resourceLabelService.decrementResourceCount([label1.id, label2.id]);
 
       // 验证结果
       const updatedLabel1 = await resourceLabelModel.findById(label1.id);
@@ -350,7 +347,7 @@ describe('ResourceLabelService', () => {
       );
 
       // 尝试减少计数
-      await resourceLabelService.decrementResourceCount([label.key!]);
+      await resourceLabelService.decrementResourceCount([label.id]);
 
       // 验证结果
       const updatedLabel = await resourceLabelModel.findById(label.id);

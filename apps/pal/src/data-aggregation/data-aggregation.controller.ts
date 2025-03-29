@@ -17,11 +17,9 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
 import { Response } from 'express';
 
 import { DataAggregationService } from './data-aggregation.service';
-import { AggHourlyCharAggDto } from './dto/agg-hourly-character-aggregate.dto';
 import { CharDailyRankAggQuery } from './dto/char-daily-rank.dto';
 import { CreateHourlyCharAggDto } from './dto/create-hourly-character-aggregate.dto';
 import { DailyTimelineAggQuery } from './dto/daily-timeline.dto';
@@ -83,29 +81,6 @@ export class DataAggregationController {
   @Delete('hourly-char-agg/@clear')
   async clearHourlyCharAgg() {
     await this.dataAggregationService.clearHourlyCharAgg();
-  }
-
-  /**
-   * aggregate hourly character aggregates
-   */
-  @ApiOperation({ operationId: 'aggregateHourlyCharacterEvent' })
-  @ApiNoContentResponse({ description: 'No content.' })
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('hourly-char-agg/@aggregate')
-  async hourlyCharAgg(@Body() params: AggHourlyCharAggDto) {
-    const startTime =
-      params.aggregate_gte ||
-      dayjs().subtract(2, 'hour').startOf('hour').toDate();
-    const endTime = params.aggregate_lte || dayjs().startOf('hour').toDate();
-
-    const starts = this.dataAggregationService.getStartOfHour(
-      startTime,
-      endTime,
-    );
-
-    for (const start of starts) {
-      await this.dataAggregationService.pushHourlyCharAggTask(start);
-    }
   }
 
   /**

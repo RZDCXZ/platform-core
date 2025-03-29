@@ -33,7 +33,6 @@ jobs:
       palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
       pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
       portal_changed: ${{ needs.changes-detection.outputs.portal == 'true' }}
-      cron_changed: ${{ needs.changes-detection.outputs.cron == 'true' }}
     secrets: inherit
 
   aiot:
@@ -106,19 +105,9 @@ jobs:
       docker_image: haivivi-portal
       app_name: portal
     secrets: inherit
-  
-  cron:
-    needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.cron == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
-    with:
-      tag_name: cron_tag
-      docker_image: haivivi-cron
-      app_name: cron
-    secrets: inherit
 
   deploy:
-    needs: [aiot, auth, pal, palapp, pms, portal, cron, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, test]
     if: |
       always() && 
       needs.test.result == 'success'
@@ -177,13 +166,6 @@ jobs:
             fi
           fi
 
-          # Cron Service
-          if [[ "${{ needs.cron.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.cron.outputs.docker_image_tag }}" != "" && "${{ needs.cron.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG cron_tag=${{ needs.cron.outputs.docker_image_tag }}"
-            fi
-          fi
-
           echo "tag=$TAG" >> $GITHUB_OUTPUT
 
       - name: Deploy PR
@@ -214,7 +196,7 @@ jobs:
           ENDPOINT="${ENDPOINT}<br>🌐 Palapp service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/palapp/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Pms service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/pms/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Portal service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/portal/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Cron service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/cron/queues"
+          ENDPOINT="${ENDPOINT}<br>🌐 Bull Board: https://bull-board.${{ env.DEPLOY }}.uat.haivivi.com"
 
           ENDPOINT="${ENDPOINT}<br><br>Frontend Services:"
           ENDPOINT="${ENDPOINT}<br>🌐 Admin Web: https://admin-web.${{ env.DEPLOY }}.uat.haivivi.com"

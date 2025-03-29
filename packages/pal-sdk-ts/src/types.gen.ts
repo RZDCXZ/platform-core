@@ -118,6 +118,10 @@ export type AccessPolicyListResult = {
     resourceType: ResourceType;
     character?: Character;
     voice?: Voice;
+    chatTopic?: ChatTopic;
+    id?: string;
+    createAt?: Date;
+    updateAt?: Date;
     /**
      * 显示名称
      */
@@ -294,44 +298,6 @@ export type AddSubtractPointDto = {
      * 积分分数
      */
     amount: number;
-};
-
-export type AggHourlyAggregationDto = {
-    /**
-     * 起始时间大于等于
-     */
-    aggregate_gte?: Date;
-    /**
-     * 起始时间大于
-     */
-    aggregate_gt?: Date;
-    /**
-     * 起始时间小于
-     */
-    aggregate_lt?: Date;
-    /**
-     * 起始时间小于等于
-     */
-    aggregate_lte?: Date;
-};
-
-export type AggHourlyCharAggDto = {
-    /**
-     * 起始时间
-     */
-    aggregate_gte?: Date;
-    /**
-     * 起始时间大于
-     */
-    aggregate_gt?: Date;
-    /**
-     * 起始时间小于
-     */
-    aggregate_lt?: Date;
-    /**
-     * 起始时间小于等于
-     */
-    aggregate_lte?: Date;
 };
 
 export type AggregateAchievementDto = {
@@ -618,6 +584,61 @@ export type CharStatsResult = {
     dailyAIWordsAgg: number;
 };
 
+export type ChatTopic = {
+    /**
+     * 聊天主题头像
+     */
+    avatarUrl?: string;
+    /**
+     * 聊天主题封面图 URL
+     */
+    coverImageUrl?: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 副标题
+     */
+    subtitle: string;
+    /**
+     * 聊天主题简介
+     */
+    description?: string;
+    /**
+     * 设置了此聊天主题的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
+     * 用于聊天主题模型的提示词
+     */
+    prompt?: string;
+    /**
+     * 聊天主题的LLM
+     */
+    tunedLLM?: (TunedLLM);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type Child = {
     gender?: Gender;
     calcGender?: Gender;
@@ -821,6 +842,41 @@ export type CreateCharacterDto = {
     keywords?: string;
 };
 
+export type CreateChatTopicDto = {
+    /**
+     * 聊天主题的LLM Id
+     */
+    tunedLLMId?: string;
+    /**
+     * 聊天主题头像
+     */
+    avatarUrl?: string;
+    /**
+     * 聊天主题封面图 URL
+     */
+    coverImageUrl?: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 副标题
+     */
+    subtitle: string;
+    /**
+     * 聊天主题简介
+     */
+    description?: string;
+    /**
+     * 设置了此聊天主题的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
+     * 用于聊天主题模型的提示词
+     */
+    prompt?: string;
+};
+
 export type CreateConversationDto = {
     type: ConversationType;
     /**
@@ -843,6 +899,10 @@ export type CreateConversationDto = {
      * 角色 ID 数组
      */
     characterIds?: Array<(string)>;
+    /**
+     * 聊天主题 ID 数组
+     */
+    chatTopicIds?: Array<(string)>;
     /**
      * 报告 ID 数组
      */
@@ -912,6 +972,10 @@ export type CreateDeviceLogBackupDto = {
      */
     characterIds?: string;
     /**
+     * 聊天主题 ID
+     */
+    chatTopicIds?: string;
+    /**
      * 报告 ID
      */
     reportIds?: string;
@@ -958,6 +1022,10 @@ export type CreateDeviceLogDto = {
      * 角色 ID 数组
      */
     characterIds?: Array<(string)>;
+    /**
+     * 聊天主题 ID 数组
+     */
+    chatTopicIds?: Array<(string)>;
     /**
      * 报告 ID 数组
      */
@@ -1054,6 +1122,7 @@ export type CreateHourlyAggregationDto = {
     startTime: Date;
     endTime: Date;
     characterId?: string;
+    chatTopicId?: string;
     onlineDevicesCount?: number;
     onlineDevices?: Array<(string)>;
     aiOutputWordsTotal?: number;
@@ -1757,6 +1826,10 @@ export type DeviceLog = {
      */
     characterIds?: Array<(string)>;
     /**
+     * 聊天主题 ID 数组
+     */
+    chatTopicIds?: Array<(string)>;
+    /**
      * 报告 ID 数组
      */
     reportIds?: Array<(string)>;
@@ -1834,6 +1907,10 @@ export type DeviceLogBackup = {
      * 角色 ID 数组
      */
     characterIds?: Array<(string)>;
+    /**
+     * 聊天主题 ID 数组
+     */
+    chatTopicIds?: Array<(string)>;
     /**
      * 报告 ID 数组
      */
@@ -2346,6 +2423,7 @@ export type HourlyAggregation = {
     startTime: Date;
     endTime: Date;
     characterId?: string;
+    chatTopicId?: string;
     onlineDevicesCount?: number;
     onlineDevices?: Array<(string)>;
     aiOutputWordsTotal?: number;
@@ -3359,7 +3437,7 @@ export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 /**
  * 资源类型
  */
-export type ResourceType = 'CHARACTER' | 'VOICE';
+export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC';
 
 /**
  * 范围层级
@@ -3513,7 +3591,7 @@ export type Trigger = {
 /**
  * 类型
  */
-export type TriggerType = 'CHARACTER_SKIN' | 'CHARACTER';
+export type TriggerType = 'CHARACTER_SKIN' | 'CHARACTER' | 'CHAT_TOPIC';
 
 export type TtsModel = {
     /**
@@ -3798,6 +3876,41 @@ export type UpdateCharacterDto = {
      * 声音资源Id
      */
     voiceId?: string;
+};
+
+export type UpdateChatTopicDto = {
+    /**
+     * 聊天主题头像
+     */
+    avatarUrl?: string;
+    /**
+     * 聊天主题封面图 URL
+     */
+    coverImageUrl?: string;
+    /**
+     * 标题
+     */
+    title?: string;
+    /**
+     * 副标题
+     */
+    subtitle?: string;
+    /**
+     * 聊天主题简介
+     */
+    description?: string;
+    /**
+     * 设置了此聊天主题的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
+     * 用于聊天主题模型的提示词
+     */
+    prompt?: string;
+    /**
+     * 聊天主题的LLM Id
+     */
+    tunedLLMId?: string;
 };
 
 export type UpdateDeviceGiftCardDto = {
@@ -4278,6 +4391,10 @@ export type UpdateVirtualDeviceDto = {
      * 角色声音ID
      */
     voiceId?: string;
+    /**
+     * 聊天主题 id
+     */
+    chatTopicId?: string;
 };
 
 export type UpdateVirtualDeviceEpithetDto = {
@@ -4586,6 +4703,10 @@ export type VirtualDevice = {
      */
     chatCount?: number;
     /**
+     * 聊天主题 id
+     */
+    chatTopicId?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -4694,6 +4815,10 @@ export type VirtualDeviceWithChar = {
      * 总聊天次数
      */
     chatCount?: number;
+    /**
+     * 聊天主题 id
+     */
+    chatTopicId?: string;
     /**
      * Entity id
      */
@@ -5186,6 +5311,10 @@ export type ListDeviceLogsData = {
          */
         characterIds?: Array<(string)>;
         /**
+         * 聊天主题 ID 数组
+         */
+        chatTopicIds?: Array<(string)>;
+        /**
          * 发生时间大于该时间
          */
         createAt_gt?: Date;
@@ -5303,6 +5432,10 @@ export type ListDeviceLogsByTimelineData = {
          */
         characterIds?: Array<(string)>;
         /**
+         * 聊天主题 ID 数组
+         */
+        chatTopicIds?: Array<(string)>;
+        /**
          * 发生时间大于该时间
          */
         createAt_gt?: Date;
@@ -5411,6 +5544,10 @@ export type ListDeviceLogBackupsData = {
          * 角色 ID 数组
          */
         characterIds?: Array<(string)>;
+        /**
+         * 聊天主题 ID 数组
+         */
+        chatTopicIds?: Array<(string)>;
         /**
          * 发生时间大于该时间
          */
@@ -5911,6 +6048,10 @@ export type ListConversationsData = {
          * 角色 ID 数组
          */
         characterIds?: Array<(string)>;
+        /**
+         * 聊天主题 ID 数组
+         */
+        chatTopicIds?: Array<(string)>;
         /**
          * 发生时间大于该时间
          */
@@ -6453,6 +6594,86 @@ export type DeletePlanResponse = (void);
 
 export type DeletePlanError = unknown;
 
+export type CreateChatTopicData = {
+    body: CreateChatTopicDto;
+};
+
+export type CreateChatTopicResponse = (ChatTopic);
+
+export type CreateChatTopicError = unknown;
+
+export type ListChatTopicsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 聊天主题简介 模糊查询
+         */
+        description_like?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 副标题 模糊查询
+         */
+        subtitle_like?: string;
+        /**
+         * 标题 模糊查询
+         */
+        title_like?: string;
+        /**
+         * 聊天主题的LLM Id
+         */
+        tunedLLMId?: string;
+    };
+};
+
+export type ListChatTopicsResponse = (Array<ChatTopic>);
+
+export type ListChatTopicsError = unknown;
+
+export type GetChatTopicData = {
+    path: {
+        chatTopicId: string;
+    };
+};
+
+export type GetChatTopicResponse = (ChatTopic);
+
+export type GetChatTopicError = unknown;
+
+export type UpdateChatTopicData = {
+    body: UpdateChatTopicDto;
+    path: {
+        chatTopicId: string;
+    };
+};
+
+export type UpdateChatTopicResponse = (ChatTopic);
+
+export type UpdateChatTopicError = unknown;
+
+export type DeleteChatTopicData = {
+    path: {
+        chatTopicId: string;
+    };
+};
+
+export type DeleteChatTopicResponse = (void);
+
+export type DeleteChatTopicError = unknown;
+
 export type SetupDeviceAuthData = {
     body: SetupDeviceDto;
 };
@@ -6808,10 +7029,6 @@ export type DeleteSubscriptionData = {
 export type DeleteSubscriptionResponse = (void);
 
 export type DeleteSubscriptionError = unknown;
-
-export type BatchRenewSubscriptionResponse = (void);
-
-export type BatchRenewSubscriptionError = unknown;
 
 export type CreateDeviceGiftCardData = {
     body: CreateDeviceGiftCardDto;
@@ -8348,14 +8565,6 @@ export type ClearHourlyCharAggResponse = (void);
 
 export type ClearHourlyCharAggError = unknown;
 
-export type AggregateHourlyCharacterEventData = {
-    body: AggHourlyCharAggDto;
-};
-
-export type AggregateHourlyCharacterEventResponse = (void);
-
-export type AggregateHourlyCharacterEventError = unknown;
-
 export type AggregateCharDailyRankData = {
     query?: {
         endTime?: string;
@@ -8430,14 +8639,6 @@ export type ClearHourlyAggregationResponse = (void);
 
 export type ClearHourlyAggregationError = unknown;
 
-export type AggregateHourlyEventData = {
-    body: AggHourlyAggregationDto;
-};
-
-export type AggregateHourlyEventResponse = (void);
-
-export type AggregateHourlyEventError = unknown;
-
 export type GetCharStatsData = {
     query?: {
         characterId?: string;
@@ -8466,6 +8667,7 @@ export type GetCharRankError = unknown;
 export type GetDailyTimelineData = {
     query?: {
         characterId?: string;
+        chatTopicId?: string;
         endTime?: string;
         series?: Array<(number)>;
         startTime?: string;
@@ -8481,6 +8683,7 @@ export type GetDailyTimelineError = unknown;
 export type GetHourlyTimelineData = {
     query?: {
         characterId?: string;
+        chatTopicId?: string;
         endTime?: string;
         series?: Array<(number)>;
         startTime?: string;
@@ -8496,6 +8699,7 @@ export type GetHourlyTimelineError = unknown;
 export type GetWeeklyTimelineData = {
     query?: {
         characterId?: string;
+        chatTopicId?: string;
         endTime?: string;
         series?: Array<(number)>;
         startTime?: string;
@@ -8507,10 +8711,6 @@ export type GetWeeklyTimelineData = {
 export type GetWeeklyTimelineResponse = (Array<WeeklyTimelineAggResult>);
 
 export type GetWeeklyTimelineError = unknown;
-
-export type BatchAggregateDataResponse = (void);
-
-export type BatchAggregateDataError = unknown;
 
 export type CreateAccessPolicyData = {
     body: CreateAccessPolicyDto;
@@ -8617,10 +8817,6 @@ export type SyncAccessPolicyData = {
 export type SyncAccessPolicyResponse = (void);
 
 export type SyncAccessPolicyError = unknown;
-
-export type BatchSyncAccessPolicyResponse = (void);
-
-export type BatchSyncAccessPolicyError = unknown;
 
 export type CreateTriggerData = {
     body: CreateTriggerDto;
@@ -9507,6 +9703,48 @@ export type UpdatePlanResponseTransformer = (data: any) => Promise<UpdatePlanRes
 
 export const UpdatePlanResponseTransformer: UpdatePlanResponseTransformer = async (data) => {
     PlanModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateChatTopicResponseTransformer = (data: any) => Promise<CreateChatTopicResponse>;
+
+export type ChatTopicModelResponseTransformer = (data: any) => ChatTopic;
+
+export const ChatTopicModelResponseTransformer: ChatTopicModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateChatTopicResponseTransformer: CreateChatTopicResponseTransformer = async (data) => {
+    ChatTopicModelResponseTransformer(data);
+    return data;
+};
+
+export type ListChatTopicsResponseTransformer = (data: any) => Promise<ListChatTopicsResponse>;
+
+export const ListChatTopicsResponseTransformer: ListChatTopicsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ChatTopicModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetChatTopicResponseTransformer = (data: any) => Promise<GetChatTopicResponse>;
+
+export const GetChatTopicResponseTransformer: GetChatTopicResponseTransformer = async (data) => {
+    ChatTopicModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateChatTopicResponseTransformer = (data: any) => Promise<UpdateChatTopicResponse>;
+
+export const UpdateChatTopicResponseTransformer: UpdateChatTopicResponseTransformer = async (data) => {
+    ChatTopicModelResponseTransformer(data);
     return data;
 };
 
@@ -10604,6 +10842,15 @@ export const AccessPolicyListResultModelResponseTransformer: AccessPolicyListRes
     }
     if (data?.voice) {
         VoiceModelResponseTransformer(data.voice);
+    }
+    if (data?.chatTopic) {
+        ChatTopicModelResponseTransformer(data.chatTopic);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };

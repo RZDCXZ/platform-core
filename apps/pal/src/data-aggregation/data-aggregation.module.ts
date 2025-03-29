@@ -1,4 +1,3 @@
-import { BullModule } from '@nestjs/bull';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
@@ -15,7 +14,6 @@ import {
   HourlyCharAgg,
   HourlyCharAggSchema,
 } from './entities/hourly-character-aggregate.entity';
-import { HourlyCharAggProcessor } from './hourly-char-agg-processor';
 
 @Module({
   imports: [
@@ -26,12 +24,9 @@ import { HourlyCharAggProcessor } from './hourly-char-agg-processor';
     ]),
     DeviceLogModule,
     AiotClientModule,
-    BullModule.registerQueue({
-      name: 'hourly-char-agg-actions',
-    }),
   ],
   controllers: [DataAggregationController],
-  providers: [DataAggregationService, HourlyCharAggProcessor],
+  providers: [DataAggregationService],
   exports: [DataAggregationService],
 })
 export class DataAggregationModule {}

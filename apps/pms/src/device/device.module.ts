@@ -2,6 +2,7 @@ import { BullModule } from '@nestjs/bull';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
+import { JOB_DEVICE_BATCH_BOUND, JOB_ERP_SYNC } from 'src/config/constants';
 import { DeviceSeriesModule } from 'src/device-series';
 import { PortalClientModule } from 'src/portal-client';
 import { ResellerModule } from 'src/reseller';
@@ -17,10 +18,10 @@ import { ErpSyncProcessor } from './erp-sync.processor';
   imports: [
     MongooseModule.forFeature([{ name: Device.name, schema: DeviceSchema }]),
     BullModule.registerQueue({
-      name: 'device-batch-bound',
+      name: JOB_DEVICE_BATCH_BOUND,
     }),
     BullModule.registerQueue({
-      name: 'erp-sync',
+      name: JOB_ERP_SYNC,
     }),
     StockTxnModule,
     ResellerModule,

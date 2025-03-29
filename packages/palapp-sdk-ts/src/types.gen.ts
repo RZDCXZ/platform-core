@@ -282,6 +282,53 @@ export type PalAppCharacter = {
     updateBy?: string;
 };
 
+export type PalAppChatTopic = {
+    /**
+     * 聊天主题头像
+     */
+    avatarUrl?: string;
+    /**
+     * 聊天主题封面图 URL
+     */
+    coverImageUrl?: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 副标题
+     */
+    subtitle: string;
+    /**
+     * 聊天主题简介
+     */
+    description?: string;
+    /**
+     * 设置了此聊天主题的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type PalAppChild = {
     gender?: Gender;
     calcGender?: Gender;
@@ -398,6 +445,10 @@ export type PalAppCreateVirtualDeviceDto = {
      * 角色ID
      */
     characterId?: string;
+    /**
+     * 聊天主题ID
+     */
+    chatTopicId?: string;
     /**
      * 儿童信息
      */
@@ -1518,6 +1569,10 @@ export type PalAppVirtualDevice = {
      */
     characterId?: string;
     /**
+     * 聊天主题ID
+     */
+    chatTopicId?: string;
+    /**
      * 儿童信息
      */
     child?: (PalAppChild);
@@ -2044,177 +2099,15 @@ export type GetCharacterResponse = (PalAppCharacter);
 
 export type GetCharacterError = unknown;
 
-export type GetProjectSettingsResponse = (ProjectSettings);
-
-export type GetProjectSettingsError = unknown;
-
-export type GetGearSettingsByIdData = {
+export type GetCharacterChatTopicsData = {
     path: {
-        gearId: string;
+        characterId: string;
     };
 };
 
-export type GetGearSettingsByIdResponse = (GearSettings);
+export type GetCharacterChatTopicsResponse = (Array<PalAppChatTopic>);
 
-export type GetGearSettingsByIdError = unknown;
-
-export type GetGearSettingsBySnData = {
-    path: {
-        sn: string;
-    };
-};
-
-export type GetGearSettingsBySnResponse = (GearSettings);
-
-export type GetGearSettingsBySnError = unknown;
-
-export type ListPlansData = {
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        /**
-         * 排序参数
-         */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 支付渠道
-         */
-        channels?: Array<(string)>;
-        /**
-         * 套餐名
-         */
-        name?: string;
-        /**
-         * 套餐名 模糊查询
-         */
-        name_like?: string;
-        /**
-         * 时长
-         */
-        period?: PlanPeriod;
-        /**
-         * 套餐属性
-         */
-        type?: PlanType;
-    };
-};
-
-export type ListPlansResponse = (Array<PalAppPlan>);
-
-export type ListPlansError = unknown;
-
-export type GetPlanData = {
-    path: {
-        planId: string;
-    };
-};
-
-export type GetPlanResponse = (PalAppPlan);
-
-export type GetPlanError = unknown;
-
-export type ListPresetPromptsData = {
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        /**
-         * 排序参数
-         */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
-        createdAt?: Date;
-        /**
-         * 创建时间大于
-         */
-        createdAt_gt?: Date;
-        /**
-         * 创建时间大于等于
-         */
-        createdAt_gte?: Date;
-        /**
-         * 创建时间小于
-         */
-        createdAt_lt?: Date;
-        /**
-         * 创建时间小于等于
-         */
-        createdAt_lte?: Date;
-        /**
-         * 排序值
-         */
-        displayOrder_gt?: number;
-        prompt_like?: string;
-        /**
-         * 提示词标题
-         */
-        title?: string;
-        title_like?: string;
-    };
-};
-
-export type ListPresetPromptsResponse = (Array<PalAppPresetPrompt>);
-
-export type ListPresetPromptsError = unknown;
-
-export type GetPresetPromptData = {
-    path: {
-        presetPromptId: string;
-    };
-};
-
-export type GetPresetPromptResponse = (PalAppPresetPrompt);
-
-export type GetPresetPromptError = unknown;
-
-export type ListSubscriptionsData = {
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        /**
-         * 排序参数
-         */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 支付渠道
-         */
-        channel?: PlanChannel;
-        /**
-         * 续订状态
-         */
-        status?: SubscriptionStatus;
-    };
-};
-
-export type ListSubscriptionsResponse = (Array<PalAppSubscription>);
-
-export type ListSubscriptionsError = unknown;
-
-export type GetSubscriptionData = {
-    path: {
-        subscriptionId: string;
-    };
-};
-
-export type GetSubscriptionResponse = (PalAppSubscription);
-
-export type GetSubscriptionError = unknown;
+export type GetCharacterChatTopicsError = unknown;
 
 export type CreateVirtualDeviceData = {
     body: PalAppCreateVirtualDeviceDto;
@@ -2595,6 +2488,188 @@ export type ListVirtualDeviceLogsData = {
 export type ListVirtualDeviceLogsResponse = (PalAppVirtualDeviceLog);
 
 export type ListVirtualDeviceLogsError = unknown;
+
+export type GetChatTopicData = {
+    path: {
+        chatTopicId: string;
+    };
+};
+
+export type GetChatTopicResponse = (PalAppChatTopic);
+
+export type GetChatTopicError = unknown;
+
+export type GetProjectSettingsResponse = (ProjectSettings);
+
+export type GetProjectSettingsError = unknown;
+
+export type GetGearSettingsByIdData = {
+    path: {
+        gearId: string;
+    };
+};
+
+export type GetGearSettingsByIdResponse = (GearSettings);
+
+export type GetGearSettingsByIdError = unknown;
+
+export type GetGearSettingsBySnData = {
+    path: {
+        sn: string;
+    };
+};
+
+export type GetGearSettingsBySnResponse = (GearSettings);
+
+export type GetGearSettingsBySnError = unknown;
+
+export type ListPlansData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 支付渠道
+         */
+        channels?: Array<(string)>;
+        /**
+         * 套餐名
+         */
+        name?: string;
+        /**
+         * 套餐名 模糊查询
+         */
+        name_like?: string;
+        /**
+         * 时长
+         */
+        period?: PlanPeriod;
+        /**
+         * 套餐属性
+         */
+        type?: PlanType;
+    };
+};
+
+export type ListPlansResponse = (Array<PalAppPlan>);
+
+export type ListPlansError = unknown;
+
+export type GetPlanData = {
+    path: {
+        planId: string;
+    };
+};
+
+export type GetPlanResponse = (PalAppPlan);
+
+export type GetPlanError = unknown;
+
+export type ListPresetPromptsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
+        createdAt?: Date;
+        /**
+         * 创建时间大于
+         */
+        createdAt_gt?: Date;
+        /**
+         * 创建时间大于等于
+         */
+        createdAt_gte?: Date;
+        /**
+         * 创建时间小于
+         */
+        createdAt_lt?: Date;
+        /**
+         * 创建时间小于等于
+         */
+        createdAt_lte?: Date;
+        /**
+         * 排序值
+         */
+        displayOrder_gt?: number;
+        prompt_like?: string;
+        /**
+         * 提示词标题
+         */
+        title?: string;
+        title_like?: string;
+    };
+};
+
+export type ListPresetPromptsResponse = (Array<PalAppPresetPrompt>);
+
+export type ListPresetPromptsError = unknown;
+
+export type GetPresetPromptData = {
+    path: {
+        presetPromptId: string;
+    };
+};
+
+export type GetPresetPromptResponse = (PalAppPresetPrompt);
+
+export type GetPresetPromptError = unknown;
+
+export type ListSubscriptionsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 支付渠道
+         */
+        channel?: PlanChannel;
+        /**
+         * 续订状态
+         */
+        status?: SubscriptionStatus;
+    };
+};
+
+export type ListSubscriptionsResponse = (Array<PalAppSubscription>);
+
+export type ListSubscriptionsError = unknown;
+
+export type GetSubscriptionData = {
+    path: {
+        subscriptionId: string;
+    };
+};
+
+export type GetSubscriptionResponse = (PalAppSubscription);
+
+export type GetSubscriptionError = unknown;
 
 export type ListVoicesByPolicyData = {
     query?: {
@@ -2978,11 +3053,11 @@ export const GetCharacterResponseTransformer: GetCharacterResponseTransformer = 
     return data;
 };
 
-export type ListPlansResponseTransformer = (data: any) => Promise<ListPlansResponse>;
+export type GetCharacterChatTopicsResponseTransformer = (data: any) => Promise<GetCharacterChatTopicsResponse>;
 
-export type PalAppPlanModelResponseTransformer = (data: any) => PalAppPlan;
+export type PalAppChatTopicModelResponseTransformer = (data: any) => PalAppChatTopic;
 
-export const PalAppPlanModelResponseTransformer: PalAppPlanModelResponseTransformer = data => {
+export const PalAppChatTopicModelResponseTransformer: PalAppChatTopicModelResponseTransformer = data => {
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -2992,76 +3067,10 @@ export const PalAppPlanModelResponseTransformer: PalAppPlanModelResponseTransfor
     return data;
 };
 
-export const ListPlansResponseTransformer: ListPlansResponseTransformer = async (data) => {
+export const GetCharacterChatTopicsResponseTransformer: GetCharacterChatTopicsResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
-        data.forEach(PalAppPlanModelResponseTransformer);
+        data.forEach(PalAppChatTopicModelResponseTransformer);
     }
-    return data;
-};
-
-export type GetPlanResponseTransformer = (data: any) => Promise<GetPlanResponse>;
-
-export const GetPlanResponseTransformer: GetPlanResponseTransformer = async (data) => {
-    PalAppPlanModelResponseTransformer(data);
-    return data;
-};
-
-export type ListPresetPromptsResponseTransformer = (data: any) => Promise<ListPresetPromptsResponse>;
-
-export type PalAppPresetPromptModelResponseTransformer = (data: any) => PalAppPresetPrompt;
-
-export const PalAppPresetPromptModelResponseTransformer: PalAppPresetPromptModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export const ListPresetPromptsResponseTransformer: ListPresetPromptsResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(PalAppPresetPromptModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetPresetPromptResponseTransformer = (data: any) => Promise<GetPresetPromptResponse>;
-
-export const GetPresetPromptResponseTransformer: GetPresetPromptResponseTransformer = async (data) => {
-    PalAppPresetPromptModelResponseTransformer(data);
-    return data;
-};
-
-export type ListSubscriptionsResponseTransformer = (data: any) => Promise<ListSubscriptionsResponse>;
-
-export type PalAppSubscriptionModelResponseTransformer = (data: any) => PalAppSubscription;
-
-export const PalAppSubscriptionModelResponseTransformer: PalAppSubscriptionModelResponseTransformer = data => {
-    if (data?.nextRenewAt) {
-        data.nextRenewAt = new Date(data.nextRenewAt);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export const ListSubscriptionsResponseTransformer: ListSubscriptionsResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(PalAppSubscriptionModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetSubscriptionResponseTransformer = (data: any) => Promise<GetSubscriptionResponse>;
-
-export const GetSubscriptionResponseTransformer: GetSubscriptionResponseTransformer = async (data) => {
-    PalAppSubscriptionModelResponseTransformer(data);
     return data;
 };
 
@@ -3078,6 +3087,18 @@ export const PalAppVdFamilyMemberModelResponseTransformer: PalAppVdFamilyMemberM
     if (data?.lastVisitAt) {
         data.lastVisitAt = new Date(data.lastVisitAt);
     }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export type PalAppPresetPromptModelResponseTransformer = (data: any) => PalAppPresetPrompt;
+
+export const PalAppPresetPromptModelResponseTransformer: PalAppPresetPromptModelResponseTransformer = data => {
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -3285,6 +3306,88 @@ export const PalAppVirtualDeviceLogModelResponseTransformer: PalAppVirtualDevice
 
 export const ListVirtualDeviceLogsResponseTransformer: ListVirtualDeviceLogsResponseTransformer = async (data) => {
     PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetChatTopicResponseTransformer = (data: any) => Promise<GetChatTopicResponse>;
+
+export const GetChatTopicResponseTransformer: GetChatTopicResponseTransformer = async (data) => {
+    PalAppChatTopicModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPlansResponseTransformer = (data: any) => Promise<ListPlansResponse>;
+
+export type PalAppPlanModelResponseTransformer = (data: any) => PalAppPlan;
+
+export const PalAppPlanModelResponseTransformer: PalAppPlanModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListPlansResponseTransformer: ListPlansResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppPlanModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPlanResponseTransformer = (data: any) => Promise<GetPlanResponse>;
+
+export const GetPlanResponseTransformer: GetPlanResponseTransformer = async (data) => {
+    PalAppPlanModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPresetPromptsResponseTransformer = (data: any) => Promise<ListPresetPromptsResponse>;
+
+export const ListPresetPromptsResponseTransformer: ListPresetPromptsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppPresetPromptModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPresetPromptResponseTransformer = (data: any) => Promise<GetPresetPromptResponse>;
+
+export const GetPresetPromptResponseTransformer: GetPresetPromptResponseTransformer = async (data) => {
+    PalAppPresetPromptModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSubscriptionsResponseTransformer = (data: any) => Promise<ListSubscriptionsResponse>;
+
+export type PalAppSubscriptionModelResponseTransformer = (data: any) => PalAppSubscription;
+
+export const PalAppSubscriptionModelResponseTransformer: PalAppSubscriptionModelResponseTransformer = data => {
+    if (data?.nextRenewAt) {
+        data.nextRenewAt = new Date(data.nextRenewAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListSubscriptionsResponseTransformer: ListSubscriptionsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppSubscriptionModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSubscriptionResponseTransformer = (data: any) => Promise<GetSubscriptionResponse>;
+
+export const GetSubscriptionResponseTransformer: GetSubscriptionResponseTransformer = async (data) => {
+    PalAppSubscriptionModelResponseTransformer(data);
     return data;
 };
 

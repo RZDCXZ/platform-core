@@ -51,10 +51,10 @@ export class ResourceController {
   })
   @Post()
   async create(@Body() createDto: CreateResourceDto) {
-    if (createDto.labelKeys) {
-      await this.resourceLabelService.validateLabelKeys(
+    if (createDto.labelIds) {
+      await this.resourceLabelService.validateLabelIds(
         createDto.partnerId,
-        createDto.labelKeys,
+        createDto.labelIds,
       );
     }
 
@@ -155,10 +155,10 @@ export class ResourceController {
         });
       }
     }
-    if (updateDto.labelKeys) {
-      await this.resourceLabelService.validateLabelKeys(
+    if (updateDto.labelIds) {
+      await this.resourceLabelService.validateLabelIds(
         updateDto.partnerId || origin.partner.id,
-        updateDto.labelKeys,
+        updateDto.labelIds,
       );
     }
 
