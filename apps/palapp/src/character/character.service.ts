@@ -174,14 +174,19 @@ export class CharacterService {
   async getCharacterChatTopics(
     id: string,
   ): Promise<ListCharacterChatTopicResult> {
-    const { list: virtualDevices } =
-      await this.virtualDeviceService.listByCharacterId(id);
-    const chatTopicsIds = virtualDevices
-      .map(({ chatTopicId }) => chatTopicId)
-      .filter((v) => v);
-    const { list, count } = await this.chatTopicService.list({
-      id: chatTopicsIds,
+    const accessPoliciesRes = await listAccessPolicy({
+      query: {
+        scope: [id],
+        scopeLevel: 'CHARACTER',
+        resourceType: 'CHAT_TOPIC',
+        enablePopulate: true,
+      },
     });
+
+    const list = accessPoliciesRes.data.map(({ chatTopic }) => chatTopic);
+    const count = Number(
+      accessPoliciesRes.response.headers.get('x-total-count'),
+    );
     return { list, count };
   }
 }

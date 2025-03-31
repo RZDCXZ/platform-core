@@ -20,6 +20,7 @@ export enum ScopeLevel {
   VIRTUAL_DEVICE = 'VIRTUAL_DEVICE',
   DEVICE_SERIES = 'DEVICE_SERIES',
   DEVICE = 'DEVICE',
+  CHARACTER = 'CHARACTER',
 }
 
 export const ScopeLevelText = {
@@ -28,6 +29,7 @@ export const ScopeLevelText = {
   [ScopeLevel.VIRTUAL_DEVICE]: '虚拟设备',
   [ScopeLevel.DEVICE]: '设备',
   [ScopeLevel.DEVICE_SERIES]: '设备系列',
+  [ScopeLevel.CHARACTER]: '角色',
 };
 
 // 角色/声音

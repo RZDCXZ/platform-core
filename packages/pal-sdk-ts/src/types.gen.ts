@@ -3442,7 +3442,7 @@ export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC';
 /**
  * 范围层级
  */
-export type ScopeLevel = 'NAMESPACE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES' | 'DEVICE';
+export type ScopeLevel = 'NAMESPACE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES' | 'DEVICE' | 'CHARACTER';
 
 export type SetupDeviceDto = {
     /**

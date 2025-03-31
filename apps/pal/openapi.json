@@ -1,5 +1,5 @@
 {
-  "hash": "ad2564206eab589ef6a523de7547839990799f5ffe5171662abdf5b35e38d5da",
+  "hash": "e923a0c1b41ed04f9263cf87a7a058bdb878ac35348d00edbfb4b31be685116c",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -20648,7 +20648,8 @@
           "USER",
           "VIRTUAL_DEVICE",
           "DEVICE_SERIES",
-          "DEVICE"
+          "DEVICE",
+          "CHARACTER"
         ]
       },
       "ResourceType": {

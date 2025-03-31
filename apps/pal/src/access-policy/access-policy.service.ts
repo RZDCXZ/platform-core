@@ -194,6 +194,34 @@ export class AccessPolicyService {
         }
         break;
       }
+      case ScopeLevel.CHARACTER: {
+        if (!isObjectIdOrHexString(scope)) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATE_FAILED,
+            message: 'Invalid scope data',
+            details: [
+              {
+                field: 'scope',
+                message: 'scope should be objectId',
+              },
+            ],
+          });
+        }
+        const character = await this.characterService.get(scope);
+        if (!character) {
+          throw new NotFoundException({
+            code: errCodes.CHARACTER_NOT_FOUND,
+            message: `Scope ${scope} not found.`,
+            details: [
+              {
+                field: 'scope',
+                message: `Scope ${scope} not found.`,
+              },
+            ],
+          });
+        }
+        break;
+      }
     }
   }
 
