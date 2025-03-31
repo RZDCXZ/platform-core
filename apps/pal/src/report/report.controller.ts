@@ -146,7 +146,7 @@ export class ReportController {
   @Post(':reportId/@release')
   @LogRecord({ type: DeviceLogType.VD_REPORT_CREATED })
   async release(@Param('reportId') reportId: string, @Res() res: Response) {
-    const report = await this.reportService.get(reportId);
+    const report = await this.reportService.release(reportId);
     res.json(report);
     return report;
   }

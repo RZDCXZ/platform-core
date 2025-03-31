@@ -1,5 +1,5 @@
 {
-  "hash": "6ff0acef186569edf9a95d765f54a3a696e4a44c8e8689ec02f31b690582aa61",
+  "hash": "13616a99c08d54e084eeab8b818daac579d92b4300ae5f1c86218b0b0a5488d4",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -14146,8 +14146,7 @@
           "interpersonal",
           "introspective",
           "naturalistic",
-          "existential",
-          "calculationState"
+          "existential"
         ]
       },
       "JungTheory": {
@@ -14189,8 +14188,7 @@
           "extraSensing",
           "introSensing",
           "extraIntuition",
-          "introIntuition",
-          "calculationState"
+          "introIntuition"
         ]
       },
       "Epithet": {
@@ -14205,12 +14203,7 @@
           "calculationState": {
             "type": "string"
           }
-        },
-        "required": [
-          "title",
-          "description",
-          "calculationState"
-        ]
+        }
       },
       "PresetPrompt": {
         "type": "object",
@@ -16261,8 +16254,7 @@
           "interpersonal",
           "introspective",
           "naturalistic",
-          "existential",
-          "calculationState"
+          "existential"
         ]
       },
       "UpdateVirtualDeviceJungTheoryDto": {
@@ -16304,8 +16296,7 @@
           "extraSensing",
           "introSensing",
           "extraIntuition",
-          "introIntuition",
-          "calculationState"
+          "introIntuition"
         ]
       },
       "UpdateVirtualDeviceEpithetDto": {
@@ -16320,12 +16311,7 @@
           "calculationState": {
             "type": "string"
           }
-        },
-        "required": [
-          "title",
-          "description",
-          "calculationState"
-        ]
+        }
       },
       "UpdateVdFamilyMemberDto": {
         "type": "object",

@@ -1,5 +1,5 @@
 {
-  "hash": "2a7ae0d66d517ffa17f571c9c758ef5f59e78635eb6c3b1faafbee44c3600527",
+  "hash": "6d776aca60e1a1581138fe805b16acdc18b2b4b811e486448d1131eb890bd063",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -6897,7 +6897,7 @@
             }
           },
           {
-            "name": "iotNo",
+            "name": "lotNo",
             "required": false,
             "in": "query",
             "schema": {
@@ -7122,7 +7122,7 @@
             }
           },
           {
-            "name": "iotNo",
+            "name": "lotNo",
             "required": false,
             "in": "query",
             "description": "IoT编号",
@@ -10831,7 +10831,7 @@
           "mfrNo": {
             "type": "number"
           },
-          "iotNo": {
+          "lotNo": {
             "type": "string"
           },
           "sellerNo": {
@@ -10874,7 +10874,7 @@
         "required": [
           "cutoffTime",
           "mfrNo",
-          "iotNo",
+          "lotNo",
           "sellerNo",
           "seriesNo",
           "availableStock",
@@ -10897,7 +10897,7 @@
           "mfrNo": {
             "type": "number"
           },
-          "iotNo": {
+          "lotNo": {
             "type": "string"
           },
           "sellerNo": {
@@ -10962,7 +10962,7 @@
         "required": [
           "cutoffTime",
           "mfrNo",
-          "iotNo",
+          "lotNo",
           "sellerNo",
           "seriesNo",
           "availableStock",

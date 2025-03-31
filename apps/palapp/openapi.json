@@ -1,5 +1,5 @@
 {
-  "hash": "a9908a3931bba716dbc80caab9380abc24828d81b52f47044c561e3871907ded",
+  "hash": "ce955403d8e253330520e767cce674cabb3f3424d3a87f70982b27d28c66927e",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4162,11 +4162,7 @@
           "description": {
             "type": "string"
           }
-        },
-        "required": [
-          "title",
-          "description"
-        ]
+        }
       },
       "PalAppPresetPrompt": {
         "type": "object",

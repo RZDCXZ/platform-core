@@ -41,7 +41,7 @@ export class ListStockSnapshotQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString({ each: true })
-  'iotNo'?: string[];
+  'lotNo'?: string[];
 
   /**
    * 销售商编号

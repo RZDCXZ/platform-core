@@ -26,13 +26,13 @@ export class DataAggregationScheduleService {
 
     if (shouldSaveDB) {
       const ops = snapshots.map((v) => {
-        const { mfrNo, iotNo, sellerNo, seriesNo, sku, reseller } = v;
+        const { mfrNo, lotNo, sellerNo, seriesNo, sku, reseller } = v;
         return {
           updateOne: {
             filter: {
               cutoffTime: now,
               mfrNo,
-              iotNo,
+              lotNo,
               sellerNo,
               seriesNo,
               sku,

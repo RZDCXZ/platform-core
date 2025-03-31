@@ -106,7 +106,7 @@ export class ReportService {
       .findOneAndUpdate(
         {
           _id: id,
-          status: { $ne: ReportStatus.RELEASED }, // Ensure it is not already released
+          status: ReportStatus.GENERATED,
         },
         {
           status: ReportStatus.RELEASED,
@@ -119,11 +119,11 @@ export class ReportService {
     if (!updated) {
       throw new PreconditionFailedException({
         code: errCodes.REPORT_CANNOT_RELEASE,
-        message: `Report ${id} not found or not in created status`,
+        message: `Report ${id} not found or not in generated status`,
         details: [
           {
             field: 'reportId',
-            message: `Report ${id} not found or not in created status`,
+            message: `Report ${id} not found or not in generated status`,
           },
         ],
       });

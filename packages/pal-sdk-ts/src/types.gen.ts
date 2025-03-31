@@ -2124,9 +2124,9 @@ export type EmotionStatDoc = {
 };
 
 export type Epithet = {
-    title: string;
-    description: string;
-    calculationState: string;
+    title?: string;
+    description?: string;
+    calculationState?: string;
 };
 
 /**
@@ -2627,7 +2627,7 @@ export type JungTheory = {
     introSensing: number;
     extraIntuition: number;
     introIntuition: number;
-    calculationState: string;
+    calculationState?: string;
 };
 
 export type Leads = {
@@ -2802,7 +2802,7 @@ export type MITheory = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
-    calculationState: string;
+    calculationState?: string;
 };
 
 export type Moderation = {
@@ -4398,9 +4398,9 @@ export type UpdateVirtualDeviceDto = {
 };
 
 export type UpdateVirtualDeviceEpithetDto = {
-    title: string;
-    description: string;
-    calculationState: string;
+    title?: string;
+    description?: string;
+    calculationState?: string;
 };
 
 export type UpdateVirtualDeviceJungTheoryDto = {
@@ -4412,7 +4412,7 @@ export type UpdateVirtualDeviceJungTheoryDto = {
     introSensing: number;
     extraIntuition: number;
     introIntuition: number;
-    calculationState: string;
+    calculationState?: string;
 };
 
 export type UpdateVirtualDeviceMiTheoryDto = {
@@ -4452,7 +4452,7 @@ export type UpdateVirtualDeviceMiTheoryDto = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
-    calculationState: string;
+    calculationState?: string;
 };
 
 export type UpdateVoiceDto = {
