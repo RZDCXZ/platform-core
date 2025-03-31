@@ -14,6 +14,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from 'src/device-log';
+import { ReportStatus } from 'src/report';
 import { CreateReportDto } from 'src/report/dto/create-report.dto';
 import { TtsModel, TtsModelService } from 'src/tts-model';
 import { PalUser } from 'src/user/entities/user.entity';
@@ -78,8 +79,7 @@ describe('create-report (e2e)', () => {
     await app.close();
   });
 
-  // 创建报告
-  it(`update values on which the MI theory depends`, async () => {
+  it(`report manage`, async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: 'character name',
@@ -171,6 +171,7 @@ describe('create-report (e2e)', () => {
       ],
     };
 
+    // 创建报告
     const createResp = await request(app.getHttpServer())
       .post(`/reports`)
       .send(mockReport)
@@ -180,12 +181,34 @@ describe('create-report (e2e)', () => {
       .expect(201);
     const report = createResp.body;
     expect(report).toBeDefined();
+
+    // 发布报告失败：状态错误
     await request(app.getHttpServer())
-      .post(`/reports/${report.id}/@release`) // 发布报告
+      .post(`/reports/${report.id}/@release`)
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(412);
+
+    // 更新报告状态
+    await request(app.getHttpServer())
+      .patch(`/reports/${report.id}`)
+      .send({
+        status: ReportStatus.GENERATED,
+      })
       .set('Authorization', `Bearer ${token}`)
       .set('Content-Type', 'application/json')
       .set('Accept', 'application/json')
       .expect(200);
+
+    // 发布报告成功
+    await request(app.getHttpServer())
+      .post(`/reports/${report.id}/@release`)
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', 'application/json')
+      .set('Accept', 'application/json')
+      .expect(200);
+
     await delay(1000);
     // 校验Log
     const logs = await deviceLogService.list({
@@ -195,7 +218,6 @@ describe('create-report (e2e)', () => {
       _sort: 'createAt',
     });
     expect(logs).toHaveLength(1);
-    console.log(logs[0]);
     expect(logs[0]).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],

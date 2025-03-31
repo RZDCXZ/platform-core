@@ -272,10 +272,10 @@ export class MITheoryDoc {
   @Prop()
   existential: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  calculationState: string;
+  calculationState?: string;
 }
 
 export const MITheorySchema = SchemaFactory.createForClass(MITheoryDoc);
@@ -350,10 +350,10 @@ export class JungTheoryDoc {
   @Prop()
   introIntuition: number;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  calculationState: string;
+  calculationState?: string;
 }
 
 export const JungTheorySchema = SchemaFactory.createForClass(JungTheoryDoc);
@@ -364,20 +364,20 @@ export class JungTheory extends JungTheoryDoc {}
  */
 @Schema({ _id: false })
 export class EpithetDoc {
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  title: string;
+  title?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  description: string;
+  description?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  calculationState: string;
+  calculationState?: string;
 }
 
 export const EpithetSchema = SchemaFactory.createForClass(EpithetDoc);

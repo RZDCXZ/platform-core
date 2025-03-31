@@ -1,5 +1,5 @@
 {
-  "hash": "5d092f88fb1e6401b5766d5eb211425309e7ed32d9e099df9f91bc662658e692",
+  "hash": "1a1ace03cf962961aceef0279a106228348850e4530e914ab982a17df0e9c07b",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4303,11 +4303,7 @@
           "description": {
             "type": "string"
           }
-        },
-        "required": [
-          "title",
-          "description"
-        ]
+        }
       },
       "PalAppVirtualDevice": {
         "type": "object",

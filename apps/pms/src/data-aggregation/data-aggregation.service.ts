@@ -51,13 +51,13 @@ export class DataAggregationService {
 
     if (shouldSaveDB) {
       const ops = snapshots.map((v) => {
-        const { mfrNo, iotNo, sellerNo, seriesNo, sku, reseller } = v;
+        const { mfrNo, lotNo, sellerNo, seriesNo, sku, reseller } = v;
         return {
           updateOne: {
             filter: {
               cutoffTime: now,
               mfrNo,
-              iotNo,
+              lotNo,
               sellerNo,
               seriesNo,
               sku,
@@ -173,7 +173,7 @@ export class DataAggregationService {
             status: '$status',
             stockStatus: '$stockStatus',
             mfrNo: '$mfrInfo.mfrNo',
-            iotNo: '$mfrWeek',
+            lotNo: '$mfrWeek',
             sellerNo: '$sellerInfo.sellerNo',
             seriesNo: '$seriesInfo.seriesNo',
             sku: '$sku',
@@ -199,7 +199,7 @@ export class DataAggregationService {
         $group: {
           _id: {
             mfrNo: '$_id.mfrNo',
-            iotNo: '$_id.iotNo',
+            lotNo: '$_id.lotNo',
             sellerNo: '$_id.sellerNo',
             seriesNo: '$_id.seriesNo',
             sku: '$_id.sku',
@@ -313,7 +313,7 @@ export class DataAggregationService {
         $project: {
           _id: 0,
           mfrNo: '$_id.mfrNo',
-          iotNo: '$_id.iotNo',
+          lotNo: '$_id.lotNo',
           sellerNo: '$_id.sellerNo',
           seriesNo: '$_id.seriesNo',
           sku: '$_id.sku',

@@ -309,7 +309,10 @@ describe('ReportService', () => {
         uid: new ObjectId().toString(),
       });
       const toBeCreated = mockReport(virtualDevice.id);
-      const report = await reportService.create(toBeCreated);
+      const report = await reportService.create({
+        ...toBeCreated,
+        status: ReportStatus.GENERATED,
+      });
 
       await reportService.release(report.id);
       const releasedReport = await reportService.get(report.id);
@@ -317,24 +320,23 @@ describe('ReportService', () => {
     });
   });
 
-  it('should not release a report whitch has been released', async () => {
+  it('should not release a report whitch not GENERATED ', async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: new ObjectId().toString(),
     });
     const toBeCreated = mockReport(virtualDevice.id);
     const report = await reportService.create({
       ...toBeCreated,
-      status: ReportStatus.RELEASED,
     });
     expect(reportService.release(report.id)).rejects.toThrowError(
-      `Report ${report.id} not found or not in created status`,
+      `Report ${report.id} not found or not in generated status`,
     ); // should throw an error
   });
 
   it('should not release a report whitch is not found', async () => {
     const id = new ObjectId().toString(); // generate a random id
     expect(reportService.release(id)).rejects.toThrowError(
-      `Report ${id} not found or not in created status`,
+      `Report ${id} not found or not in generated status`,
     ); // should throw an error
   });
 });

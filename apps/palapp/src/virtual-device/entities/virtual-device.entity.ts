@@ -363,13 +363,13 @@ export class PalAppJungTheory {
  * 称号
  */
 export class PalAppEpithet {
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  title: string;
+  title?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  description: string;
+  description?: string;
 }
 
 export class PalAppVirtualDeviceDoc {

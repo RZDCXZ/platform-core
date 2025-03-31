@@ -434,7 +434,7 @@ export type CreateResellerDto = {
 export type CreateStockSnapshotDto = {
     cutoffTime: Date;
     mfrNo: number;
-    iotNo: string;
+    lotNo: string;
     sellerNo: number;
     seriesNo: number;
     sku?: string;
@@ -1589,7 +1589,7 @@ export type StockItem = {
 export type StockSnapshot = {
     cutoffTime: Date;
     mfrNo: number;
-    iotNo: string;
+    lotNo: string;
     sellerNo: number;
     seriesNo: number;
     sku?: string;
@@ -4238,7 +4238,7 @@ export type DeleteAssetError = unknown;
 export type GetStockSnapshotDailyTimelineData = {
     query?: {
         endTime?: string;
-        iotNo?: Array<(string)>;
+        lotNo?: Array<(string)>;
         mfrNo?: Array<(number)>;
         reseller?: Array<(string)>;
         sellerNo?: Array<(number)>;
@@ -4297,7 +4297,7 @@ export type ListStockSnapshotData = {
         /**
          * IoT编号
          */
-        iotNo?: Array<(string)>;
+        lotNo?: Array<(string)>;
         /**
          * 制造商编号
          */
