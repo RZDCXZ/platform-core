@@ -6617,6 +6617,14 @@ export type ListChatTopicsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
          * 聊天主题简介 模糊查询
          */
         description_like?: string;

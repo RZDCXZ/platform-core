@@ -1,5 +1,5 @@
 {
-  "hash": "e923a0c1b41ed04f9263cf87a7a058bdb878ac35348d00edbfb4b31be685116c",
+  "hash": "6ff0acef186569edf9a95d765f54a3a696e4a44c8e8689ec02f31b690582aa61",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -5421,6 +5421,26 @@
             "in": "query",
             "description": "聊天主题简介 模糊查询",
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
               "type": "string"
             }
           },
