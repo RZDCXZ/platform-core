@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.46.0](https://github.com/haivivi/platform-core/compare/pms-v1.45.3...pms-v1.46.0) (2025-03-31)
+
+
+### Features
+
+* milestone v17 ([#154](https://github.com/haivivi/platform-core/issues/154)) ([6f53387](https://github.com/haivivi/platform-core/commit/6f533870ae6a776a8ccfb37dcbf576f37828cb3d))
+
+
+### Bug Fixes
+
+* list stock items ([#196](https://github.com/haivivi/platform-core/issues/196)) ([91dca53](https://github.com/haivivi/platform-core/commit/91dca536d70695f3951e857d236b23ed217d5126))
+* **pms:** erp sync ([3bf7500](https://github.com/haivivi/platform-core/commit/3bf75004665a3a0bcd4ff218ea26552b078ca16f))
+* **pms:** erp-sync ([1b7f801](https://github.com/haivivi/platform-core/commit/1b7f8019b53ad9501c13259380fc14bbaa5932df))
+* **pms:** list reseller by bu ([82b9e08](https://github.com/haivivi/platform-core/commit/82b9e08841aae10eed34b0bcd66bdd55f21fe660))
+* rename IotNo to iotNo ([86525ab](https://github.com/haivivi/platform-core/commit/86525ab50c6b5a00d0557d6e808f93839d41e5e6))
+* rename IotNo to iotNo ([648bfcf](https://github.com/haivivi/platform-core/commit/648bfcf837c527b2318d4421948f79fbaa144eb0))
+* report release ([#205](https://github.com/haivivi/platform-core/issues/205)) ([eae137c](https://github.com/haivivi/platform-core/commit/eae137cccaca2dc3234f6ed5a0c6690a205425cd))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.43.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.43.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.46.0
+    * @haivivi/portal-sdk-ts-fetch bumped to 1.1.0
+
 ## [1.45.3](https://github.com/haivivi/platform-core/compare/pms-v1.45.2...pms-v1.45.3) (2025-03-28)
 
 

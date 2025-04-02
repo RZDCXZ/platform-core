@@ -113,5 +113,6 @@
       ]
     }
   ],
+  "versioning": "always-bump-patch",
   "bootstrap-sha": "9c8f00635dd43a7199857cc21ce72c65e0f34c63"
 }

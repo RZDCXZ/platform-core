@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.43.0](https://github.com/haivivi/platform-core/compare/auth-sdk-ts-fetch-v1.42.0...auth-sdk-ts-fetch-v1.43.0) (2025-03-31)
+
+
+### Miscellaneous Chores
+
+* **auth-sdk-ts-fetch:** Synchronize auth-group versions
+
 ## [1.42.0](https://github.com/haivivi/platform-core/compare/auth-sdk-ts-fetch-v1.41.1...auth-sdk-ts-fetch-v1.42.0) (2025-03-07)
 
 

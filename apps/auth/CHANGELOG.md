@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.43.0](https://github.com/haivivi/platform-core/compare/auth-v1.42.0...auth-v1.43.0) (2025-03-31)
+
+
+### Features
+
+* milestone v17 ([#154](https://github.com/haivivi/platform-core/issues/154)) ([6f53387](https://github.com/haivivi/platform-core/commit/6f533870ae6a776a8ccfb37dcbf576f37828cb3d))
+
 ## [1.42.0](https://github.com/haivivi/platform-core/compare/auth-v1.41.1...auth-v1.42.0) (2025-03-07)
 
 
