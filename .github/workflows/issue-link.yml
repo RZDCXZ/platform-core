@@ -8,8 +8,6 @@ name: Issue link verify
 on:
   pull_request:
     types: [edited, synchronize, opened, reopened]
-    branches:
-      - '!milestone/*'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
