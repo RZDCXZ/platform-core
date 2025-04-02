@@ -21,9 +21,12 @@ jobs:
     if: false
     steps:
       - uses: actions/checkout@v4
+
       - name: Verify Linked Issue
-        uses: hattan/verify-linked-issue-action@v1.1.1
+        uses: 36node/verify-linked-ticket-action@v1.1.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_URL: ${{ secrets.ADVENTURER_BASE_URL }}
+          API_KEY:  ${{ secrets.ADVENTURER_API_KEY }}
         with:
-          message: '请添加issue链接！'
+          message: '请添加 ticket 链接!'
