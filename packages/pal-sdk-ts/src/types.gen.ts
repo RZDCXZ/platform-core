@@ -6177,6 +6177,10 @@ export type ListVirtualDevicesData = {
          */
         characterId?: string;
         /**
+         * 聊天主题 id
+         */
+        chatTopicId?: string;
+        /**
          * 设备sn
          */
         deviceSn?: string;
@@ -6217,6 +6221,10 @@ export type CountVirtualDevicesData = {
          * 角色ID
          */
         characterId?: string;
+        /**
+         * 聊天主题 id
+         */
+        chatTopicId?: string;
         /**
          * 设备sn
          */
@@ -8650,6 +8658,7 @@ export type ClearHourlyAggregationError = unknown;
 export type GetCharStatsData = {
     query?: {
         characterId?: string;
+        chatTopicId?: string;
         endTime?: string;
         series?: Array<(number)>;
         startTime?: string;

@@ -1,5 +1,5 @@
 {
-  "hash": "13616a99c08d54e084eeab8b818daac579d92b4300ae5f1c86218b0b0a5488d4",
+  "hash": "598483fb4ad79fb6fdf51910d9002410df7a113b7ce081ea3b81ed680f4bebcf",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3965,6 +3965,15 @@
             }
           },
           {
+            "name": "chatTopicId",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "gearId",
             "required": false,
             "in": "query",
@@ -4067,6 +4076,15 @@
             "required": false,
             "in": "query",
             "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chatTopicId",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 id",
             "schema": {
               "type": "string"
             }
@@ -12195,6 +12213,14 @@
           },
           {
             "name": "characterId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chatTopicId",
             "required": false,
             "in": "query",
             "schema": {
