@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.46.0](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-fetch-v1.45.0...pms-sdk-ts-fetch-v1.46.0) (2025-03-31)
+
+
+### Features
+
+* milestone v17 ([#154](https://github.com/haivivi/platform-core/issues/154)) ([6f53387](https://github.com/haivivi/platform-core/commit/6f533870ae6a776a8ccfb37dcbf576f37828cb3d))
+
+
+### Bug Fixes
+
+* list stock items ([#196](https://github.com/haivivi/platform-core/issues/196)) ([91dca53](https://github.com/haivivi/platform-core/commit/91dca536d70695f3951e857d236b23ed217d5126))
+* **pms:** list reseller by bu ([82b9e08](https://github.com/haivivi/platform-core/commit/82b9e08841aae10eed34b0bcd66bdd55f21fe660))
+* rename IotNo to iotNo ([648bfcf](https://github.com/haivivi/platform-core/commit/648bfcf837c527b2318d4421948f79fbaa144eb0))
+* report release ([#205](https://github.com/haivivi/platform-core/issues/205)) ([eae137c](https://github.com/haivivi/platform-core/commit/eae137cccaca2dc3234f6ed5a0c6690a205425cd))
+
 ## [1.45.0](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-fetch-v1.44.0...pms-sdk-ts-fetch-v1.45.0) (2025-03-16)
 
 

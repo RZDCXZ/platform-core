@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.46.0](https://github.com/haivivi/platform-core/compare/palapp-v1.45.2...palapp-v1.46.0) (2025-03-31)
+
+
+### Features
+
+* milestone v17 ([#154](https://github.com/haivivi/platform-core/issues/154)) ([6f53387](https://github.com/haivivi/platform-core/commit/6f533870ae6a776a8ccfb37dcbf576f37828cb3d))
+
+
+### Bug Fixes
+
+* report release ([#205](https://github.com/haivivi/platform-core/issues/205)) ([eae137c](https://github.com/haivivi/platform-core/commit/eae137cccaca2dc3234f6ed5a0c6690a205425cd))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.43.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.46.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.43.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.46.0
+
 ## [1.45.2](https://github.com/haivivi/platform-core/compare/palapp-v1.45.1...palapp-v1.45.2) (2025-03-28)
 
 
