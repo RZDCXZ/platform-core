@@ -1,20 +1,8 @@
 import fs from 'fs';
 import { Stream } from 'stream';
 
-import axios from 'axios';
 import * as exceljs from 'exceljs';
 import { CellValue } from 'exceljs';
-
-export async function downloadFile(url: string, filePath: string) {
-  const writer = fs.createWriteStream(filePath);
-  const response = await axios({
-    method: 'get',
-    url: url,
-    responseType: 'stream',
-  });
-
-  response.data.pipe(writer);
-}
 
 export async function excelStreamingReader(
   file: string | Stream,

@@ -10,6 +10,7 @@ import { StockTxnModule } from 'src/stock-txn';
 
 import { DeviceBatchBoundProcessor } from './device-batch-bound.processor';
 import { DeviceController } from './device.controller';
+import { DeviceScheduleService } from './device.schedule.service';
 import { DeviceService } from './device.service';
 import { Device, DeviceSchema } from './entities/device.entity';
 import { ErpSyncProcessor } from './erp-sync.processor';
@@ -29,7 +30,12 @@ import { ErpSyncProcessor } from './erp-sync.processor';
     PortalClientModule,
   ],
   controllers: [DeviceController],
-  providers: [DeviceService, DeviceBatchBoundProcessor, ErpSyncProcessor],
+  providers: [
+    DeviceService,
+    DeviceBatchBoundProcessor,
+    DeviceScheduleService,
+    ErpSyncProcessor,
+  ],
   exports: [DeviceService],
 })
 export class DeviceModule {}

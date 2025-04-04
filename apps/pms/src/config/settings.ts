@@ -70,4 +70,5 @@ export const settings = env({
     limit: '200kb',
   },
   erpSyncTmp: 'erp-sync-tmp',
+  erpSyncRecordLogDir: 'portal',
 });
