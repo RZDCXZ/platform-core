@@ -1,5 +1,5 @@
 {
-  "hash": "ca71669c1120f0f949139534e770c15f45ae9208016a8717bf61b5f8a7a8ac18",
+  "hash": "9c38ba733a575226278492889bc372d0e787fc47ad1de641f9949da2e5d9e480",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
@@ -2763,6 +2763,12 @@
         "type": "object",
         "properties": {
           "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retainRoleRegexes": {
             "type": "array",
             "items": {
               "type": "string"

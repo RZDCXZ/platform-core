@@ -237,7 +237,23 @@ export class UserService {
     nsScope: string,
     dto: RestrictUserRolesDto,
   ): Promise<void> {
-    // 更新符合条件的文档，剔除不在 dto.roles 范围内的角色
+    // 准备过滤条件
+    let filterCondition: any = { $in: ['$$role', dto.roles] };
+
+    // 如果提供了保留角色的正则表达式
+    if (dto.retainRoleRegexes && dto.retainRoleRegexes.length > 0) {
+      // 创建一个OR条件，满足任一正则或在dto.roles中的角色都会被保留
+      filterCondition = {
+        $or: [
+          filterCondition,
+          ...dto.retainRoleRegexes.map((regex) => ({
+            $regexMatch: { input: '$$role', regex },
+          })),
+        ],
+      };
+    }
+
+    // 更新符合条件的文档，保留符合条件的角色
     await this.userModel.updateMany(
       {
         ns: { $regex: `^${nsScope}(?:\/.*)?$` },
@@ -249,7 +265,7 @@ export class UserService {
               $filter: {
                 input: '$roles', // 当前的角色列表
                 as: 'role',
-                cond: { $in: ['$$role', dto.roles] }, // 保留在 dto.roles 中的角色
+                cond: filterCondition, // 保留在 dto.roles 中或匹配正则的角色
               },
             },
           },

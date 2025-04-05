@@ -127,9 +127,61 @@ export class NamespaceService {
   }
 
   async restrictRoles(id: string, dto: RestrictNamespaceRolesDto) {
-    const ns = await this.update(id, { registerDefaultRoles: dto.roles });
+    // 准备过滤条件
+    let filterCondition: any = { $in: ['$$role', dto.roles] };
+
+    // 如果提供了保留角色的正则表达式
+    if (dto.retainRoleRegexes && dto.retainRoleRegexes.length > 0) {
+      // 创建一个OR条件，满足任一正则或在dto.roles中的角色都会被保留
+      filterCondition = {
+        $or: [
+          filterCondition,
+          ...dto.retainRoleRegexes.map((regex) => ({
+            $regexMatch: { input: '$$role', regex },
+          })),
+        ],
+      };
+    }
+
+    // 更新父命名空间
+    const ns = await this.namespaceModel.findByIdAndUpdate(
+      id,
+      [
+        {
+          $set: {
+            registerDefaultRoles: {
+              $filter: {
+                input: '$registerDefaultRoles',
+                as: 'role',
+                cond: filterCondition,
+              },
+            },
+          },
+        },
+        {
+          $set: {
+            registerDefaultRoles: {
+              $concatArrays: [
+                '$registerDefaultRoles',
+                {
+                  $filter: {
+                    input: dto.roles,
+                    as: 'role',
+                    cond: {
+                      $not: { $in: ['$$role', '$registerDefaultRoles'] },
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        },
+      ],
+      { new: true },
+    );
+
     if (ns) {
-      // 更新符合条件的文档，剔除不在 dto.roles 范围内的角色
+      // 更新子命名空间
       await this.namespaceModel.updateMany(
         {
           parent: { $regex: `^${ns.ns}(?:\/.*)?$` },
@@ -139,9 +191,16 @@ export class NamespaceService {
             $set: {
               registerDefaultRoles: {
                 $filter: {
-                  input: '$registerDefaultRoles', // 当前的角色列表
+                  input: '$registerDefaultRoles',
                   as: 'role',
-                  cond: { $in: ['$$role', dto.roles] }, // 保留在 dto.roles 中的角色
+                  cond: {
+                    $or: [
+                      { $in: ['$$role', dto.roles] },
+                      ...(dto.retainRoleRegexes?.map((regex) => ({
+                        $regexMatch: { input: '$$role', regex },
+                      })) || []),
+                    ],
+                  },
                 },
               },
             },

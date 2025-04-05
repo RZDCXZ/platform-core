@@ -336,5 +336,34 @@ describe('UserService', () => {
       expect((await service.get(user3.id)).roles).toEqual(['r1']);
       expect((await service.get(user4.id)).roles).toEqual(['r4']);
     });
+
+    it('should retain roles matching regex patterns', async () => {
+      const user1 = await service.create({
+        ...mockUser,
+        phone: faker.phone.number(),
+        email: faker.internet.email(),
+        username: 'user1',
+        ns: 'haivivi/a',
+        roles: ['admin', 'super_admin', 'user', 'guest'],
+      });
+      const user2 = await service.create({
+        ...mockUser,
+        phone: faker.phone.number(),
+        email: faker.internet.email(),
+        username: 'user2',
+        ns: 'haivivi/a/b',
+        roles: ['admin', 'super_admin', 'manager'],
+      });
+      await service.restrictRoles('haivivi', {
+        roles: ['user'],
+        retainRoleRegexes: ['^.*admin.*$'],
+      });
+      expect((await service.get(user1.id)).roles.sort()).toEqual(
+        ['admin', 'super_admin', 'user'].sort(),
+      );
+      expect((await service.get(user2.id)).roles.sort()).toEqual(
+        ['admin', 'super_admin'].sort(),
+      );
+    });
   });
 });
