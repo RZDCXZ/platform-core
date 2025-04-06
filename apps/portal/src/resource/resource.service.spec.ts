@@ -289,11 +289,11 @@ describe('ResourceService', () => {
 
       // 测试前缀匹配
       const resources = await resourceService.list({
-        contentType_start: ['image/'],
+        contentType_start: ['image/', 'video/'],
       });
-      expect(resources).toHaveLength(2);
+      expect(resources).toHaveLength(3);
       resources.forEach((resource) => {
-        expect(resource.contentType).toMatch(/^image\//);
+        expect(resource.contentType).toMatch(/^image|video\//);
       });
 
       // 测试前缀不匹配
@@ -302,8 +302,7 @@ describe('ResourceService', () => {
       });
       expect(_resources).toHaveLength(1);
       _resources.forEach((resource) => {
-        expect(resource.contentType).not.toMatch(/^image\//);
-        expect(resource.contentType).not.toMatch(/^video\//);
+        expect(resource.contentType).not.toMatch(/^image|video\//);
       });
     });
   });

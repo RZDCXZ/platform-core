@@ -88,9 +88,10 @@ export function buildMongooseQuery(query) {
     } else {
       // `_start`
       match = /(.+)_(start)/.exec(key);
-      if (match) {
+      if (match && match[1]) {
         path = [match[1]];
-        val = new RegExp(`^${val}`);
+        const values = Array.isArray(val) ? val : [val];
+        val = new RegExp(`^(${values.join('|')})`);
       }
     }
 
