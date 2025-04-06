@@ -1,5 +1,5 @@
 {
-  "hash": "d99d440d890c65ba9d0f08dd2e6f4d3853a9de7afed07e38f0a0e2948c4ce17a",
+  "hash": "236f56fff1d67d29d0783f86f810b62ffa6d376745fc742daa4e96065ee9c1b2",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -916,6 +916,15 @@
             "required": false,
             "in": "query",
             "description": "合作伙伴id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称模糊搜索",
             "schema": {
               "type": "string"
             }

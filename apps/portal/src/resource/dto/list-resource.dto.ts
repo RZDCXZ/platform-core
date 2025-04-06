@@ -45,6 +45,13 @@ export class ListResourceQuery extends IntersectionType(
   @IsMongoId()
   'partnerId'?: string;
 
+  /**
+   * 名称模糊搜索
+   */
+  @IsOptional()
+  @IsString()
+  'name_like'?: string;
+
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })

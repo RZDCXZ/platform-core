@@ -892,6 +892,10 @@ export type ListResourceData = {
          */
         name?: string;
         /**
+         * 名称模糊搜索
+         */
+        name_like?: string;
+        /**
          * 合作伙伴id
          */
         partnerId?: string;
