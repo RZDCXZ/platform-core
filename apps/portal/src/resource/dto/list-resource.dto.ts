@@ -32,6 +32,13 @@ export class ListResourceQuery extends IntersectionType(
   'contentType_start'?: string;
 
   /**
+   * 内容类型 前缀不匹配
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'contentType_not_start'?: string | string[];
+
+  /**
    * 合作伙伴id
    */
   @IsOptional()
