@@ -799,9 +799,9 @@ export type ListResourceLabelData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * key
+         * 标签 key
          */
-        key?: string;
+        key?: Array<(string)>;
         /**
          * 标签名称
          */

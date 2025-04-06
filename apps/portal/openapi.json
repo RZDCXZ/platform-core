@@ -1,5 +1,5 @@
 {
-  "hash": "b5fd45ace2f02baf8636734cf72e024d74c2885704eaf8614dbf8237ed071d1d",
+  "hash": "cffca9ccc3c526bac67ac955e38dfdd5ba5d4bd9f08d3b2f9262d81803c3c044",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -646,9 +646,12 @@
             "name": "key",
             "required": false,
             "in": "query",
-            "description": "key",
+            "description": "标签 key",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
