@@ -29,14 +29,14 @@ export class ListResourceQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString()
-  'contentType_start'?: string;
+  'contentType_start'?: string[];
 
   /**
    * 内容类型 前缀不匹配
    */
   @IsOptional()
   @IsString({ each: true })
-  'contentType_not_start'?: string | string[];
+  'contentType_not_start'?: string[];
 
   /**
    * 合作伙伴id

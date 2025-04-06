@@ -282,13 +282,29 @@ describe('ResourceService', () => {
         contentType: 'video/mp4',
       });
 
+      await resourceService.create({
+        ...mockResource(),
+        contentType: 'custom/type',
+      });
+
       // 测试前缀匹配
       const resources = await resourceService.list({
-        contentType_start: 'image/',
+        contentType_start: ['image/'],
       });
       expect(resources).toHaveLength(2);
       resources.forEach((resource) => {
         expect(resource.contentType).toMatch(/^image\//);
+      });
+
+      // 测试前缀不匹配
+      const _resources = await resourceService.list({
+        contentType_not_start: ['image/', 'video/'],
+      });
+      console.log(_resources);
+      expect(_resources).toHaveLength(1);
+      _resources.forEach((resource) => {
+        expect(resource.contentType).not.toMatch(/^image\//);
+        expect(resource.contentType).not.toMatch(/^video\//);
       });
     });
   });
