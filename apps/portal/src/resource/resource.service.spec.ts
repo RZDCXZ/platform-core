@@ -300,7 +300,6 @@ describe('ResourceService', () => {
       const _resources = await resourceService.list({
         contentType_not_start: ['image/', 'video/'],
       });
-      console.log(_resources);
       expect(_resources).toHaveLength(1);
       _resources.forEach((resource) => {
         expect(resource.contentType).not.toMatch(/^image\//);

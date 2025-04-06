@@ -872,9 +872,13 @@ export type ListResourceData = {
          */
         contentType?: string;
         /**
+         * 内容类型 前缀不匹配
+         */
+        contentType_not_start?: Array<(string)>;
+        /**
          * 内容类型 前缀匹配
          */
-        contentType_start?: string;
+        contentType_start?: Array<(string)>;
         /**
          * 按id筛选
          */
