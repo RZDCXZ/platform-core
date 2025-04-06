@@ -28,7 +28,7 @@ export class ListResourceQuery extends IntersectionType(
    * 内容类型 前缀匹配
    */
   @IsOptional()
-  @IsString()
+  @IsString({ each: true })
   'contentType_start'?: string[];
 
   /**

@@ -28,7 +28,7 @@ export class ListResourceLabelQuery extends IntersectionType(
    * 标签 key
    */
   @IsOptional()
-  @IsString()
+  @IsString({ each: true })
   'key'?: string[];
 
   @IsOptional()
