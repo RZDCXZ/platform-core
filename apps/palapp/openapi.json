@@ -1,5 +1,5 @@
 {
-  "hash": "1a1ace03cf962961aceef0279a106228348850e4530e914ab982a17df0e9c07b",
+  "hash": "ce955403d8e253330520e767cce674cabb3f3424d3a87f70982b27d28c66927e",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -643,37 +643,14 @@
         ]
       }
     },
-    "/palapp/v1/settings": {
+    "/palapp/v1/characters/{characterId}/chat-topics": {
       "get": {
-        "operationId": "getProjectSettings",
+        "operationId": "getCharacterChatTopics",
         "summary": "",
-        "description": "Get project settings",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "project settings.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProjectSettings"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "settings"
-        ]
-      }
-    },
-    "/palapp/v1/settings/{gearId}": {
-      "get": {
-        "operationId": "getGearSettingsById",
-        "summary": "",
-        "description": "Get gear settings by gear id",
+        "description": "Find chatTopics by characterId",
         "parameters": [
           {
-            "name": "gearId",
+            "name": "characterId",
             "required": true,
             "in": "path",
             "schema": {
@@ -683,150 +660,13 @@
         ],
         "responses": {
           "200": {
-            "description": "gear settings.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GearSettings"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "settings"
-        ]
-      }
-    },
-    "/palapp/v1/settings/@byDeviceSn/{sn}": {
-      "get": {
-        "operationId": "getGearSettingsBySn",
-        "summary": "",
-        "description": "Get gear settings by gear sn",
-        "parameters": [
-          {
-            "name": "sn",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "gear settings.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GearSettings"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "settings"
-        ]
-      }
-    },
-    "/palapp/v1/plans": {
-      "get": {
-        "operationId": "listPlans",
-        "summary": "",
-        "description": "List Plans",
-        "parameters": [
-          {
-            "name": "type",
-            "required": false,
-            "in": "query",
-            "description": "套餐属性",
-            "schema": {
-              "$ref": "#/components/schemas/PlanType"
-            }
-          },
-          {
-            "name": "period",
-            "required": false,
-            "in": "query",
-            "description": "时长",
-            "schema": {
-              "$ref": "#/components/schemas/PlanPeriod"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "套餐名 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "channels",
-            "required": false,
-            "in": "query",
-            "description": "支付渠道",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "套餐名",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of plans.",
+            "description": "The chatTopics of character",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/PalAppPlan"
+                    "$ref": "#/components/schemas/PalAppChatTopic"
                   }
                 }
               }
@@ -834,351 +674,7 @@
           }
         },
         "tags": [
-          "plans"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/plans/{planId}": {
-      "get": {
-        "operationId": "getPlan",
-        "summary": "",
-        "description": "Find Plan by id",
-        "parameters": [
-          {
-            "name": "planId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The plan with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppPlan"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "plans"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/preset-prompts": {
-      "get": {
-        "operationId": "listPresetPrompts",
-        "summary": "",
-        "description": "List preset prompts",
-        "parameters": [
-          {
-            "name": "title_like",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "prompt_like",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdAt",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于等于",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "displayOrder",
-                "-displayOrder"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "displayOrder_gt",
-            "required": false,
-            "in": "query",
-            "description": "排序值",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "提示词标题",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of preset prompts.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PalAppPresetPrompt"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "preset-prompts"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/preset-prompts/{presetPromptId}": {
-      "get": {
-        "operationId": "getPresetPrompt",
-        "summary": "",
-        "description": "Get preset prompt",
-        "parameters": [
-          {
-            "name": "presetPromptId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The preset prompt with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppPresetPrompt"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "preset-prompts"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/subscriptions": {
-      "get": {
-        "operationId": "listSubscriptions",
-        "summary": "",
-        "description": "List Subscriptions",
-        "parameters": [
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "续订状态",
-            "schema": {
-              "$ref": "#/components/schemas/SubscriptionStatus"
-            }
-          },
-          {
-            "name": "channel",
-            "required": false,
-            "in": "query",
-            "description": "支付渠道",
-            "schema": {
-              "$ref": "#/components/schemas/PlanChannel"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of subscription.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PalAppSubscription"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "subscriptions"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/subscriptions/{subscriptionId}": {
-      "get": {
-        "operationId": "getSubscription",
-        "summary": "",
-        "description": "Find Subscription by id",
-        "parameters": [
-          {
-            "name": "subscriptionId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The subscription with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppSubscription"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "subscriptions"
+          "characters"
         ],
         "security": [
           {
@@ -2436,6 +1932,587 @@
         },
         "tags": [
           "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/chat-topics/{chatTopicId}": {
+      "get": {
+        "operationId": "getChatTopic",
+        "summary": "",
+        "description": "Find chatTopic by id",
+        "parameters": [
+          {
+            "name": "chatTopicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The chatTopic with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppChatTopic"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "chat-topics"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/settings": {
+      "get": {
+        "operationId": "getProjectSettings",
+        "summary": "",
+        "description": "Get project settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "project settings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSettings"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/palapp/v1/settings/{gearId}": {
+      "get": {
+        "operationId": "getGearSettingsById",
+        "summary": "",
+        "description": "Get gear settings by gear id",
+        "parameters": [
+          {
+            "name": "gearId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "gear settings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GearSettings"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/palapp/v1/settings/@byDeviceSn/{sn}": {
+      "get": {
+        "operationId": "getGearSettingsBySn",
+        "summary": "",
+        "description": "Get gear settings by gear sn",
+        "parameters": [
+          {
+            "name": "sn",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "gear settings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GearSettings"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/palapp/v1/plans": {
+      "get": {
+        "operationId": "listPlans",
+        "summary": "",
+        "description": "List Plans",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "套餐属性",
+            "schema": {
+              "$ref": "#/components/schemas/PlanType"
+            }
+          },
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "description": "时长",
+            "schema": {
+              "$ref": "#/components/schemas/PlanPeriod"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "套餐名 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channels",
+            "required": false,
+            "in": "query",
+            "description": "支付渠道",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "套餐名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of plans.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppPlan"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "plans"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/plans/{planId}": {
+      "get": {
+        "operationId": "getPlan",
+        "summary": "",
+        "description": "Find Plan by id",
+        "parameters": [
+          {
+            "name": "planId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The plan with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPlan"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "plans"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/preset-prompts": {
+      "get": {
+        "operationId": "listPresetPrompts",
+        "summary": "",
+        "description": "List preset prompts",
+        "parameters": [
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prompt_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "提示词标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of preset prompts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppPresetPrompt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "preset-prompts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/preset-prompts/{presetPromptId}": {
+      "get": {
+        "operationId": "getPresetPrompt",
+        "summary": "",
+        "description": "Get preset prompt",
+        "parameters": [
+          {
+            "name": "presetPromptId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The preset prompt with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPresetPrompt"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "preset-prompts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/subscriptions": {
+      "get": {
+        "operationId": "listSubscriptions",
+        "summary": "",
+        "description": "List Subscriptions",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "续订状态",
+            "schema": {
+              "$ref": "#/components/schemas/SubscriptionStatus"
+            }
+          },
+          {
+            "name": "channel",
+            "required": false,
+            "in": "query",
+            "description": "支付渠道",
+            "schema": {
+              "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of subscription.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppSubscription"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "subscriptions"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/subscriptions/{subscriptionId}": {
+      "get": {
+        "operationId": "getSubscription",
+        "summary": "",
+        "description": "Find Subscription by id",
+        "parameters": [
+          {
+            "name": "subscriptionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The subscription with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppSubscription"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "subscriptions"
         ],
         "security": [
           {
@@ -3746,168 +3823,32 @@
           "id"
         ]
       },
-      "ProjectSettings": {
+      "PalAppChatTopic": {
         "type": "object",
         "properties": {
-          "data": {
+          "avatarUrl": {
             "type": "string",
-            "description": "Project settings"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "GearSettings": {
-        "type": "object",
-        "properties": {
-          "data": {
+            "description": "聊天主题头像"
+          },
+          "coverImageUrl": {
             "type": "string",
-            "description": "Gear settings"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "PlanType": {
-        "type": "string",
-        "description": "套餐属性",
-        "enum": [
-          "ONE_TIME",
-          "SUBSCRIPTION"
-        ]
-      },
-      "PlanPeriod": {
-        "type": "string",
-        "description": "时长",
-        "enum": [
-          "MONTH",
-          "QUARTER",
-          "YEAR"
-        ]
-      },
-      "PlanChannel": {
-        "type": "string",
-        "description": "支付渠道",
-        "enum": [
-          "APP_STORE",
-          "WECHAT",
-          "ALIPAY",
-          "TEST",
-          "DISCOUNT_ORDER_TICKET",
-          "DEVICE_GIFT_CARD",
-          "DEVICE_FIRST_BIND"
-        ]
-      },
-      "PalAppPlanChannelItem": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
+            "description": "聊天主题封面图 URL"
           },
-          "config": {
-            "type": "string",
-            "description": "应用信息"
-          }
-        },
-        "required": [
-          "channel",
-          "config"
-        ]
-      },
-      "PalAppPlan": {
-        "type": "object",
-        "properties": {
-          "channels": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlanChannel"
-            }
-          },
-          "type": {
-            "$ref": "#/components/schemas/PlanType"
-          },
-          "period": {
-            "$ref": "#/components/schemas/PlanPeriod"
-          },
-          "name": {
-            "type": "string",
-            "description": "套餐名"
-          },
-          "channelItems": {
-            "description": "支付渠道配置",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PalAppPlanChannelItem"
-            }
-          },
-          "originalPrice": {
-            "type": "string",
-            "description": "原价"
-          },
-          "discountPrice": {
-            "type": "string",
-            "description": "优惠价"
-          },
-          "firsttimePrice": {
-            "type": "string",
-            "description": "首购优惠价"
-          },
-          "enableFirsttimePrice": {
-            "type": "boolean",
-            "description": "启用首购优惠"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "channels",
-          "type",
-          "period",
-          "name",
-          "channelItems",
-          "discountPrice",
-          "id"
-        ]
-      },
-      "PalAppPresetPrompt": {
-        "type": "object",
-        "properties": {
           "title": {
             "type": "string",
-            "description": "提示词标题"
+            "description": "标题"
           },
-          "prompt": {
+          "subtitle": {
             "type": "string",
-            "description": "提示词内容"
+            "description": "副标题"
           },
-          "icon": {
+          "description": {
             "type": "string",
-            "description": "提示词图标"
+            "description": "聊天主题简介"
           },
-          "displayOrder": {
-            "type": "number"
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "设置了此聊天主题的虚拟设备数量"
           },
           "id": {
             "type": "string",
@@ -3934,93 +3875,7 @@
         },
         "required": [
           "title",
-          "prompt",
-          "id"
-        ]
-      },
-      "SubscriptionStatus": {
-        "type": "string",
-        "description": "续订状态",
-        "enum": [
-          "CREATED",
-          "VALID",
-          "CANCELLED"
-        ]
-      },
-      "PalAppSubscription": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "$ref": "#/components/schemas/SubscriptionStatus"
-          },
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "uid": {
-            "type": "string",
-            "description": "用户id"
-          },
-          "plan": {
-            "description": "套餐",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalAppPlan"
-              }
-            ]
-          },
-          "nextRenewAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "下次续订时间"
-          },
-          "maximumRenewCount": {
-            "type": "number",
-            "description": "最大续订次数"
-          },
-          "renewCount": {
-            "type": "number",
-            "description": "续订次数"
-          },
-          "paidTotal": {
-            "type": "string",
-            "description": "累计支付金额"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "externalId"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "status",
-          "channel",
-          "uid",
-          "plan",
+          "subtitle",
           "id"
         ]
       },
@@ -4087,6 +3942,10 @@
           "characterId": {
             "type": "string",
             "description": "角色ID"
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题ID"
           },
           "child": {
             "description": "儿童信息",
@@ -4305,6 +4164,53 @@
           }
         }
       },
+      "PalAppPresetPrompt": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "提示词标题"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "提示词图标"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
+          "prompt",
+          "id"
+        ]
+      },
       "PalAppVirtualDevice": {
         "type": "object",
         "properties": {
@@ -4333,6 +4239,10 @@
           "characterId": {
             "type": "string",
             "description": "角色ID"
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题ID"
           },
           "child": {
             "description": "儿童信息",
@@ -5408,6 +5318,237 @@
         "required": [
           "source",
           "type",
+          "id"
+        ]
+      },
+      "ProjectSettings": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Project settings"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "GearSettings": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Gear settings"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "PlanType": {
+        "type": "string",
+        "description": "套餐属性",
+        "enum": [
+          "ONE_TIME",
+          "SUBSCRIPTION"
+        ]
+      },
+      "PlanPeriod": {
+        "type": "string",
+        "description": "时长",
+        "enum": [
+          "MONTH",
+          "QUARTER",
+          "YEAR"
+        ]
+      },
+      "PlanChannel": {
+        "type": "string",
+        "description": "支付渠道",
+        "enum": [
+          "APP_STORE",
+          "WECHAT",
+          "ALIPAY",
+          "TEST",
+          "DISCOUNT_ORDER_TICKET",
+          "DEVICE_GIFT_CARD",
+          "DEVICE_FIRST_BIND"
+        ]
+      },
+      "PalAppPlanChannelItem": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "config": {
+            "type": "string",
+            "description": "应用信息"
+          }
+        },
+        "required": [
+          "channel",
+          "config"
+        ]
+      },
+      "PalAppPlan": {
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          "type": {
+            "$ref": "#/components/schemas/PlanType"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PlanPeriod"
+          },
+          "name": {
+            "type": "string",
+            "description": "套餐名"
+          },
+          "channelItems": {
+            "description": "支付渠道配置",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppPlanChannelItem"
+            }
+          },
+          "originalPrice": {
+            "type": "string",
+            "description": "原价"
+          },
+          "discountPrice": {
+            "type": "string",
+            "description": "优惠价"
+          },
+          "firsttimePrice": {
+            "type": "string",
+            "description": "首购优惠价"
+          },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "channels",
+          "type",
+          "period",
+          "name",
+          "channelItems",
+          "discountPrice",
+          "id"
+        ]
+      },
+      "SubscriptionStatus": {
+        "type": "string",
+        "description": "续订状态",
+        "enum": [
+          "CREATED",
+          "VALID",
+          "CANCELLED"
+        ]
+      },
+      "PalAppSubscription": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SubscriptionStatus"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "plan": {
+            "description": "套餐",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPlan"
+              }
+            ]
+          },
+          "nextRenewAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "下次续订时间"
+          },
+          "maximumRenewCount": {
+            "type": "number",
+            "description": "最大续订次数"
+          },
+          "renewCount": {
+            "type": "number",
+            "description": "续订次数"
+          },
+          "paidTotal": {
+            "type": "string",
+            "description": "累计支付金额"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "externalId"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "status",
+          "channel",
+          "uid",
+          "plan",
           "id"
         ]
       },

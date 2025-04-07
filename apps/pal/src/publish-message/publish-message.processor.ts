@@ -4,6 +4,11 @@ import { lodash } from '@repo/ts-utils/lodash';
 import { Job } from 'bull';
 
 import { AchievementProgressService } from 'src/achievement-progress';
+import { JobResult } from 'src/common/job-result';
+import {
+  ACTION_PUBLISH_MSG_FOLLOW_UP,
+  JOB_PUBLISH_MSG_FOLLOW_UP,
+} from 'src/config/constants';
 import { InboxMessageService } from 'src/inbox-message';
 import { ReportService } from 'src/report';
 import { UserService } from 'src/user';
@@ -16,7 +21,7 @@ import {
 } from './entities/publish-message.entity';
 import { PublishMessageService } from './publish-message.service';
 
-@Processor('publish-msg-follow-up-actions')
+@Processor(JOB_PUBLISH_MSG_FOLLOW_UP)
 export class PublishMessageProcessor {
   constructor(
     private readonly publishMessageService: PublishMessageService,
@@ -27,19 +32,33 @@ export class PublishMessageProcessor {
     private readonly userService: UserService,
   ) {}
 
-  @Process('create-new-publish-msg-action')
-  async createNewPublishMsgFollowUpAction(job: Job<unknown>) {
-    const publishMessage = job.data as PublishMessage;
-    await this.publishMessageService.updateStatus(
-      publishMessage.id,
-      PublishMessageStatus.DELIVERING,
-    );
-    await this.handleCreateInboxMessage(publishMessage);
-    await this.publishMessageService.updateStatus(
-      publishMessage.id,
-      PublishMessageStatus.DELIVERED,
-    );
-    await job.moveToCompleted('done');
+  @Process(ACTION_PUBLISH_MSG_FOLLOW_UP)
+  async createNewPublishMsgFollowUpAction(
+    job: Job<unknown>,
+  ): Promise<JobResult> {
+    const result: JobResult = {
+      success: true,
+      message: 'ok',
+    };
+    try {
+      job.log('job started');
+      const publishMessage = job.data as PublishMessage;
+      await this.publishMessageService.updateStatus(
+        publishMessage.id,
+        PublishMessageStatus.DELIVERING,
+      );
+      await this.handleCreateInboxMessage(publishMessage);
+      await this.publishMessageService.updateStatus(
+        publishMessage.id,
+        PublishMessageStatus.DELIVERED,
+      );
+      job.log('job finished');
+    } catch (e) {
+      job.log(`job failed: ${e}`);
+      result.success = false;
+      result.message = (e as any).message;
+    }
+    return result;
   }
 
   async handleCreateInboxMessage(publishMessage: PublishMessage) {

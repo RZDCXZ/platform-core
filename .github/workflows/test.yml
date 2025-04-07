@@ -27,10 +27,6 @@ on:
         type: boolean
         required: true
         description: "Whether portal changed"
-      cron_changed:
-        type: boolean
-        required: false
-        description: "Whether cron changed"
 
 jobs:
   test:
@@ -345,10 +341,6 @@ jobs:
           else
             echo "Generated SDK code matches the committed code."
           fi
-      
-      - name: Unit Test (Cron)
-        if: inputs.cron_changed
-        run:  pnpm test --filter=@haivivi/cron
 
       - name: Stop Local Services
         run: for port in 9527 9528 9529 9530; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done

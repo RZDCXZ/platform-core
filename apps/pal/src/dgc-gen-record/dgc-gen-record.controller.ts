@@ -25,8 +25,8 @@ import { Response } from 'express';
 
 import { errCodes } from 'src/common';
 import {
-  DGC_GEN_RECORD_QUEUE,
-  DGC_GEN_RECORD_QUEUE_BATCH_CREATE,
+  JOB_DGC_GEN_RECORD,
+  ACTION_DGC_GEN_RECORD,
 } from 'src/config/constants';
 
 import { DgcGenRecordService } from './dgc-gen-record.service';
@@ -41,7 +41,7 @@ import { DgcGenRecord } from './entities/dgc-gen-record.entity';
 export class DgcGenRecordController {
   constructor(
     private readonly dgcGenRecordService: DgcGenRecordService,
-    @InjectQueue(DGC_GEN_RECORD_QUEUE)
+    @InjectQueue(JOB_DGC_GEN_RECORD)
     private readonly dgcGenRecordQueue: Queue,
   ) {}
 
@@ -57,10 +57,7 @@ export class DgcGenRecordController {
   async create(@Body() createDto: CreateDgcGenRecordDto) {
     const dgcGenRecord = await this.dgcGenRecordService.create(createDto);
 
-    await this.dgcGenRecordQueue.add(
-      DGC_GEN_RECORD_QUEUE_BATCH_CREATE,
-      dgcGenRecord.id,
-    );
+    await this.dgcGenRecordQueue.add(ACTION_DGC_GEN_RECORD, dgcGenRecord.id);
 
     return dgcGenRecord;
   }

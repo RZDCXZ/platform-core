@@ -2,9 +2,10 @@ import { Process, Processor } from '@nestjs/bull';
 import { Job } from 'bull';
 
 import { CampaignService } from 'src/campaign';
+import { JobResult } from 'src/common/job-result';
 import {
-  DGC_GEN_RECORD_QUEUE,
-  DGC_GEN_RECORD_QUEUE_BATCH_CREATE,
+  JOB_DGC_GEN_RECORD,
+  ACTION_DGC_GEN_RECORD,
 } from 'src/config/constants';
 import { DeviceGiftCardService } from 'src/device-gift-card';
 
@@ -31,7 +32,7 @@ const generateCode = (length = 12, timeLength = 4) => {
   return code;
 };
 
-@Processor(DGC_GEN_RECORD_QUEUE)
+@Processor(JOB_DGC_GEN_RECORD)
 export class DgcGenRecordProcessor {
   constructor(
     private readonly dgcGenRecordService: DgcGenRecordService,
@@ -39,15 +40,21 @@ export class DgcGenRecordProcessor {
     private readonly deviceGiftCardService: DeviceGiftCardService,
   ) {}
 
-  @Process(DGC_GEN_RECORD_QUEUE_BATCH_CREATE)
-  async handleCreateDgc(job: Job) {
+  @Process(ACTION_DGC_GEN_RECORD)
+  async handleCreateDgc(job: Job): Promise<JobResult> {
+    const result: JobResult = {
+      success: true,
+      message: 'ok',
+    };
     const recordId = job.data;
     const record = await this.dgcGenRecordService.get(recordId);
 
     try {
+      job.log('job started');
       const campaign = await this.campaignService.get(record.campaign?.id);
 
       if (!campaign) {
+        job.log(`campaign not found: ${record.campaign?.id}`);
         record.status = DgcGenRecordStatus.ERROR;
         await record.save();
         return;
@@ -66,16 +73,21 @@ export class DgcGenRecordProcessor {
           });
           count--;
         } catch (error) {
+          job.log(`createByGen error: ${error}`);
           console.error(error);
         }
       }
 
       record.status = DgcGenRecordStatus.DONE;
+      job.log('job finished');
     } catch (error) {
+      result.success = false;
+      result.message = (error as any).message;
       console.error(error);
       record.status = DgcGenRecordStatus.ERROR;
     } finally {
       await record.save();
     }
+    return result;
   }
 }

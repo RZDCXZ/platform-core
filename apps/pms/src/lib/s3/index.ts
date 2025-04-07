@@ -210,3 +210,39 @@ export const getObject = async (fileUrl: string): Promise<Buffer> => {
     console.error('Error get file:', err);
   }
 };
+
+export const headObject = async (
+  fileUrl: string,
+): Promise<HeadObjectCommandOutput | null> => {
+  const bucket = settings.oss.bucket;
+  const [, key] = fileUrl.split(bucket);
+  try {
+    const command = new HeadObjectCommand({
+      Bucket: bucket,
+      Key: lodash.trim(key, '/'),
+    });
+
+    const response = await client.send(command);
+    return response;
+  } catch (err) {
+    console.error('Error head file:', err);
+    return null;
+  }
+};
+
+/**
+ * 获取文件流
+ * @param fileUrl 文件地址
+ * @returns
+ */
+export const getObjectStream = async (fileUrl: string) => {
+  const bucket = settings.oss.bucket;
+  const [, key] = fileUrl.split(bucket);
+  const command = new GetObjectCommand({
+    Bucket: bucket,
+    Key: lodash.trim(key, '/'),
+  });
+
+  const response = await client.send(command);
+  return response.Body;
+};

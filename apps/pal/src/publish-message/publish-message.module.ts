@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { AchievementProgressModule } from 'src/achievement-progress';
+import { JOB_PUBLISH_MSG_FOLLOW_UP } from 'src/config/constants';
 import { InboxMessageModule } from 'src/inbox-message';
 import { ReportModule } from 'src/report';
 import { UserModule } from 'src/user';
@@ -21,7 +22,7 @@ import { PublishMessageService } from './publish-message.service';
       { name: PublishMessage.name, schema: PublishMessageSchema },
     ]),
     BullModule.registerQueue({
-      name: 'publish-msg-follow-up-actions',
+      name: JOB_PUBLISH_MSG_FOLLOW_UP,
     }),
     ReportModule,
     AchievementProgressModule,

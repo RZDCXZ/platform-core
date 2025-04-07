@@ -147,6 +147,9 @@ describe('DataAggScheduleService', () => {
       const characters = Array.from({
         length: faker.number.int({ min: 100, max: 200 }),
       }).map(() => new ObjectId().toString());
+      const chatTopics = Array.from({
+        length: faker.number.int({ min: 100, max: 200 }),
+      }).map(() => new ObjectId().toString());
       const gears = Array.from({
         length: faker.number.int({ min: 100, max: 200 }),
       }).map(() => new ObjectId().toString());
@@ -165,13 +168,17 @@ describe('DataAggScheduleService', () => {
           characters,
           faker.number.int({ min: 2, max: 5 }),
         ),
+        chatTopicIds: faker.helpers.arrayElements(
+          chatTopics,
+          faker.number.int({ min: 2, max: 5 }),
+        ),
         gearIds: faker.helpers.arrayElements(
           gears,
           faker.number.int({ min: 2, max: 5 }),
         ),
         deviceSeries: faker.helpers.arrayElements(
           [1, 2, 3, 4, 5],
-          faker.number.int({ min: 0, max: 2 }),
+          faker.number.int({ min: 1, max: 2 }),
         ),
         payload: JSON.stringify({
           text: faker.string.alphanumeric({ length: { min: 10, max: 100 } }),
@@ -196,9 +203,13 @@ describe('DataAggScheduleService', () => {
         )
         .flatMap((v) => v.characterIds.map((c) => ({ ...v, characterIds: c })))
         .flatMap((v) => v.deviceSeries.map((c) => ({ ...v, deviceSeries: c })))
-        .groupBy((v) => `${v.userScope}:${v.characterIds}:${v.deviceSeries}`)
+        .flatMap((v) => v.chatTopicIds.map((c) => ({ ...v, chatTopicIds: c })))
+        .groupBy(
+          (v) =>
+            `${v.userScope}:${v.characterIds}:${v.deviceSeries}:${v.chatTopicIds}`,
+        )
         .mapValues((v, k) => {
-          const [userScope, characterId, series] = k.split(':');
+          const [userScope, characterId, series, chatTopicId] = k.split(':');
           const onlineDevices = new Set();
           let aiOutputWordsTotal = 0;
           let humanInputWordsTotal = 0;
@@ -222,6 +233,7 @@ describe('DataAggScheduleService', () => {
           return {
             userScope,
             characterId,
+            chatTopicId,
             series: +series,
             onlineDevices: [...onlineDevices],
             onlineDevicesCount: onlineDevices.size,
@@ -246,7 +258,7 @@ describe('DataAggScheduleService', () => {
       const result = await hourlyAggregationModel
         .find({})
         .select(
-          '-_id userScope characterId series onlineDevices onlineDevicesCount aiOutputWordsTotal humanInputWordsTotal conversationCount',
+          '-_id userScope characterId chatTopicId series onlineDevices onlineDevicesCount aiOutputWordsTotal humanInputWordsTotal conversationCount',
         )
         .lean();
       const deviceLogs = await deviceLogModel
@@ -259,7 +271,7 @@ describe('DataAggScheduleService', () => {
         end.toDate(),
       );
       result.forEach((v) => {
-        const key = `${v.userScope}:${v.characterId}:${v.series}`;
+        const key = `${v.userScope}:${v.characterId}:${v.series}:${v.chatTopicId}`;
         const expected = received[key];
         expect(expected).toBeDefined();
         expect({ ...v, onlineDevices: v.onlineDevices.sort() }).toEqual({

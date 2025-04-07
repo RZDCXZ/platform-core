@@ -25,6 +25,7 @@ import {
 import type { Response } from 'express';
 
 import { CharacterService } from 'src/character';
+import { ChatTopicService } from 'src/chat-topic';
 import { errCodes } from 'src/common';
 import { settings } from 'src/config';
 import { DeviceAuth } from 'src/device-auth/entities/device-auth.entity';
@@ -57,6 +58,7 @@ export class VirtualDeviceController {
   constructor(
     private virtualDeviceService: VirtualDeviceService,
     private characterService: CharacterService,
+    private chatTopicService: ChatTopicService,
   ) {}
 
   /**
@@ -201,6 +203,30 @@ export class VirtualDeviceController {
     ) {
       // 新角色的 deviceNum 加 1
       await this.characterService.updateDeviceNum(vdUpdated.characterId, 1);
+    }
+
+    // 检查 virtualDevice 是否已经绑定了聊天主题
+    if (
+      vdOrigin.chatTopicId &&
+      vdOrigin.chatTopicId !== vdUpdated.chatTopicId
+    ) {
+      // 原聊天主题的 virtualDeviceCount 减 1
+      await this.chatTopicService.updateVirtualDeviceCount(
+        vdOrigin.chatTopicId,
+        -1,
+      );
+    }
+
+    // 检查是否有新的 chatTopicId 绑定
+    if (
+      vdUpdated.chatTopicId &&
+      vdOrigin.chatTopicId !== vdUpdated.chatTopicId
+    ) {
+      // 新聊天主题的 virtualDeviceCount 加 1
+      await this.chatTopicService.updateVirtualDeviceCount(
+        vdUpdated.chatTopicId,
+        1,
+      );
     }
 
     return vdUpdated;

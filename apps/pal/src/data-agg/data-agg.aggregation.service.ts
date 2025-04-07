@@ -52,6 +52,7 @@ export class DataAggAggregationService {
       endTime,
       timezone,
       characterId,
+      chatTopicId,
       series,
       userScopes,
     } = dto;
@@ -78,6 +79,10 @@ export class DataAggAggregationService {
 
     if (characterId) {
       hourlyEventMatch['characterId'] = characterId;
+    }
+
+    if (chatTopicId) {
+      hourlyEventMatch['chatTopicId'] = chatTopicId;
     }
 
     if (userScopes) {
@@ -367,10 +372,20 @@ export class DataAggAggregationService {
           },
         },
         { $unwind: '$aggregations' },
-        { $unwind: '$deviceCounts' },
+        {
+          $unwind: { path: '$deviceCounts', preserveNullAndEmptyArrays: true },
+        },
         {
           $match: {
-            $expr: { $eq: ['$aggregations._id', '$deviceCounts._id'] },
+            $or: [
+              // 处理没有设备数据的情况
+              { deviceCounts: { $exists: false } },
+              {
+                $expr: {
+                  $eq: ['$aggregations._id', '$deviceCounts._id'],
+                },
+              },
+            ],
           },
         },
         {

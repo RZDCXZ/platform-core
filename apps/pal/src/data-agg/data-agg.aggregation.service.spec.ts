@@ -32,18 +32,20 @@ const userScope2 = 'user scope 2';
 const series1 = 1;
 const series2 = 2;
 const expectTimezone = 'Asia/Shanghai';
+const chatTopicId1 = new ObjectId().toString();
+const chatTopicId2 = new ObjectId().toString();
 
-const mockCharactersData = (): Character[] => {
+const mockCharactersData = () => {
   return [
     {
-      id: characterId1,
+      _id: characterId1,
       type: CharacterType.IP,
       name: 'Test Character 1',
       series: [series1],
       deviceNum: 5,
     },
     {
-      id: characterId2,
+      _id: characterId2,
       type: CharacterType.PRESET,
       name: 'Test Character 2',
       series: [series1, series2],
@@ -62,6 +64,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       onlineDevices: [gearId1],
       userScope: userScope1,
       series: series1,
+      chatTopicId: chatTopicId1,
       humanInputWordsTotal: 350,
       aiOutputWordsTotal: 450,
       conversationCount: 20,
@@ -82,6 +85,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       onlineDevices: [gearId2],
       userScope: userScope2,
       series: series2,
+      chatTopicId: chatTopicId1,
       humanInputWordsTotal: 200,
       aiOutputWordsTotal: 450,
       conversationCount: 10,
@@ -102,6 +106,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       onlineDevices: [gearId1],
       userScope: userScope1,
       series: series1,
+      chatTopicId: chatTopicId1,
       humanInputWordsTotal: 300,
       aiOutputWordsTotal: 420,
       conversationCount: 10,
@@ -122,6 +127,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
+      chatTopicId: chatTopicId2,
       humanInputWordsTotal: 330,
       aiOutputWordsTotal: 440,
       conversationCount: 30,
@@ -142,6 +148,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
+      chatTopicId: chatTopicId2,
       humanInputWordsTotal: 230,
       aiOutputWordsTotal: 140,
       conversationCount: 40,
@@ -162,6 +169,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
+      chatTopicId: chatTopicId2,
       humanInputWordsTotal: 230,
       aiOutputWordsTotal: 140,
       conversationCount: 40,
@@ -175,6 +183,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
+      chatTopicId: chatTopicId2,
       humanInputWordsTotal: 230,
       aiOutputWordsTotal: 140,
       conversationCount: 40,
@@ -607,6 +616,50 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[2]).toMatchObject(expectedResult[2]);
     });
 
+    it('should get daily timeline by chatTopicId', async () => {
+      const actualResult = await dataAggAggregationService.getDailyTimeline({
+        chatTopicId: chatTopicId1,
+        timezone: expectTimezone,
+      });
+      const expectedResult = [
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 550,
+          aiOutputWordsTotal: 900,
+          activatedDevicesCount: 23,
+          averageConversationRounds: 15,
+          totalActivatedDevices: 23,
+          onlineRate: 8.7,
+          cutoffDate: '2024-01-01',
+        },
+        {
+          onlineDevicesCount: 1,
+          humanInputWordsTotal: 300,
+          aiOutputWordsTotal: 420,
+          activatedDevicesCount: 54,
+          averageConversationRounds: 10,
+          totalActivatedDevices: 77,
+          onlineRate: 1.3,
+          cutoffDate: '2024-01-02',
+        },
+        {
+          onlineDevicesCount: 0,
+          humanInputWordsTotal: 0,
+          aiOutputWordsTotal: 0,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 0,
+          totalActivatedDevices: 77,
+          onlineRate: 0,
+          cutoffDate: '2024-01-03',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectedResult.length);
+      expect(actualResult[0]).toMatchObject(expectedResult[0]);
+      expect(actualResult[1]).toMatchObject(expectedResult[1]);
+      expect(actualResult[2]).toMatchObject(expectedResult[2]);
+    });
+
     it('should get daily timeline by user scope', async () => {
       const actualResult = await dataAggAggregationService.getDailyTimeline({
         userScopes: [userScope1],
@@ -861,6 +914,61 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[3]).toMatchObject(expectedResult[3]);
     });
 
+    it('should get hourly timeline by chatTopicId', async () => {
+      const actualResult = await dataAggAggregationService.getHourlyTimeline({
+        chatTopicId: chatTopicId1,
+        timezone: expectTimezone,
+      });
+      const expectedResult = [
+        {
+          onlineDevicesCount: 1,
+          humanInputWordsTotal: 350,
+          aiOutputWordsTotal: 450,
+          activatedDevicesCount: 10,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 10,
+          onlineRate: 10,
+          cutoffTime: '2024-01-01 12',
+        },
+        {
+          onlineDevicesCount: 1,
+          humanInputWordsTotal: 200,
+          aiOutputWordsTotal: 450,
+          activatedDevicesCount: 13,
+          averageConversationRounds: 10,
+          totalActivatedDevices: 23,
+          onlineRate: 4.35,
+          cutoffTime: '2024-01-01 14',
+        },
+        {
+          onlineDevicesCount: 1,
+          humanInputWordsTotal: 300,
+          aiOutputWordsTotal: 420,
+          activatedDevicesCount: 54,
+          averageConversationRounds: 10,
+          totalActivatedDevices: 77,
+          onlineRate: 1.3,
+          cutoffTime: '2024-01-02 12',
+        },
+        {
+          onlineDevicesCount: 0,
+          humanInputWordsTotal: 0,
+          aiOutputWordsTotal: 0,
+          activatedDevicesCount: 0,
+          averageConversationRounds: 0,
+          totalActivatedDevices: 77,
+          onlineRate: 0,
+          cutoffTime: '2024-01-03 12',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectedResult.length);
+      expect(actualResult[0]).toMatchObject(expectedResult[0]);
+      expect(actualResult[1]).toMatchObject(expectedResult[1]);
+      expect(actualResult[2]).toMatchObject(expectedResult[2]);
+      expect(actualResult[3]).toMatchObject(expectedResult[3]);
+    });
+
     it('should get hourly timeline by user scope', async () => {
       const actualResult = await dataAggAggregationService.getHourlyTimeline({
         userScopes: [userScope1],
@@ -1033,6 +1141,29 @@ describe('DataAggAggregationService', () => {
     it('should get weekly timeline by characterId', async () => {
       const actualResult = await dataAggAggregationService.getWeeklyTimeline({
         characterId: characterId1,
+        timezone: expectTimezone,
+      });
+
+      const expectResult = [
+        {
+          onlineDevicesCount: 2,
+          humanInputWordsTotal: 850,
+          aiOutputWordsTotal: 1320,
+          activatedDevicesCount: 77,
+          averageConversationRounds: 20,
+          totalActivatedDevices: 77,
+          onlineRate: 2.6,
+          cutoffTime: '2024-01-01_2024-01-07',
+        },
+      ];
+
+      expect(actualResult.length).toEqual(expectResult.length);
+      expect(actualResult[0]).toMatchObject(expectResult[0]);
+    });
+
+    it('should get weekly timeline by chatTopicId', async () => {
+      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+        chatTopicId: chatTopicId1,
         timezone: expectTimezone,
       });
 

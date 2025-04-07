@@ -19,6 +19,7 @@ import { AuthModule, JwtAuthGuard } from './auth';
 import { AuthClientModule } from './auth-client';
 import { CampaignModule } from './campaign';
 import { CharacterModule } from './character/character.module';
+import { ChatTopicModule } from './chat-topic';
 import { RouteLoggerMiddleware } from './common/route-logger.middleware';
 import { settings } from './config';
 import { ConversationModule } from './conversation';
@@ -27,9 +28,9 @@ import { DataAggModule } from './data-agg';
 import { DataAggregationModule } from './data-aggregation';
 import { DeviceAuthModule } from './device-auth/device-auth.module';
 import { DeviceGiftCardModule } from './device-gift-card';
-import { DeviceLogModule } from './device-log';
 import { DeviceModule } from './device/device.module'; // eslint-disable-line
 
+import { DeviceLogModule } from './device-log';
 import { DgcGenRecordModule } from './dgc-gen-record';
 import { DiscountOrderTicketModule } from './discount-order-ticket';
 import { FeedbackModule } from './feedback';
@@ -66,9 +67,6 @@ import { WebsiteContentModule } from './website-content';
     MongooseModule.forRoot(settings.mongo.url),
     BullModule.forRoot({
       redis: settings.redis,
-      defaultJobOptions: {
-        removeOnComplete: true,
-      },
     }),
     CacheModule.register({
       isGlobal: true,
@@ -129,6 +127,7 @@ import { WebsiteContentModule } from './website-content';
     RedisLruModule,
     UserCheckInRecordModule,
     GearCheckInRecordModule,
+    ChatTopicModule,
   ],
   controllers: [HelloController],
   providers: [

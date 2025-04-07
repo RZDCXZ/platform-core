@@ -24,6 +24,10 @@ import { Queue } from 'bull';
 import { Response } from 'express';
 
 import { errCodes } from 'src/common';
+import {
+  ACTION_DEVICE_GEN_RECORD,
+  JOB_DEVICE_GEN_RECORD,
+} from 'src/config/constants';
 
 import { DeviceGenRecordService } from './device-gen-record.service';
 import { CreateDeviceGenRecordDto } from './dto/create-device-gen-record.dto';
@@ -37,7 +41,7 @@ import { DeviceGenRecord } from './entities/device-gen-record.entity';
 export class DeviceGenRecordController {
   constructor(
     private readonly deviceGenRecordService: DeviceGenRecordService,
-    @InjectQueue('device-gen-record')
+    @InjectQueue(JOB_DEVICE_GEN_RECORD)
     private readonly deviceGenRecordQueue: Queue,
   ) {}
 
@@ -54,7 +58,7 @@ export class DeviceGenRecordController {
     const deviceGenRecord = await this.deviceGenRecordService.create(createDto);
 
     await this.deviceGenRecordQueue.add(
-      'batch-create-device',
+      ACTION_DEVICE_GEN_RECORD,
       deviceGenRecord.id,
     );
 

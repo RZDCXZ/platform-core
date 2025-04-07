@@ -574,6 +574,14 @@ export class VirtualDeviceDoc {
   @Type(() => Number)
   @Prop({ default: 0 })
   chatCount?: number;
+
+  /**
+   * 聊天主题 id
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop()
+  chatTopicId?: string;
 }
 
 export const VirtualDeviceSchema = helper(

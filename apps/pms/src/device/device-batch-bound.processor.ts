@@ -2,9 +2,14 @@ import { Process, Processor } from '@nestjs/bull';
 import dayjs from '@repo/ts-utils/dayjs';
 import { lodash } from '@repo/ts-utils/lodash';
 import { Job } from 'bull';
-import Debug from 'debug';
 
+import { JobResult } from 'src/common/job-result';
 import { settings } from 'src/config';
+import {
+  ACTION_DEVICE_BATCH_INBOUND,
+  ACTION_DEVICE_BATCH_OUTBOUND,
+  JOB_DEVICE_BATCH_BOUND,
+} from 'src/config/constants';
 import { DeviceService } from 'src/device/device.service';
 import { downloadAndParseExcel } from 'src/lib/excel';
 import { ResellerService } from 'src/reseller';
@@ -17,8 +22,6 @@ import {
 
 import { OutboundDeviceDto } from './dto/outbound-device.dto';
 import { toOutboundTypeValue } from './utilities/outbound-type';
-
-const debug = Debug('pms:device-batch-bound:processor');
 
 type OutboundValidRow = OutboundDeviceDto & {
   sn: string;
@@ -45,7 +48,7 @@ type InboundValidateResult = {
   isValid: boolean;
 };
 
-@Processor('device-batch-bound')
+@Processor(JOB_DEVICE_BATCH_BOUND)
 export class DeviceBatchBoundProcessor {
   constructor(
     private readonly stockTxnService: StockTxnService,
@@ -112,10 +115,14 @@ export class DeviceBatchBoundProcessor {
     return exceptions;
   }
 
-  @Process('batch-inbound')
-  async handleInboundBatch(job: Job) {
+  @Process(ACTION_DEVICE_BATCH_INBOUND)
+  async handleInboundBatch(job: Job): Promise<JobResult> {
+    const result: JobResult = {
+      success: true,
+      message: 'ok',
+    };
     const stockTxnId = job.data;
-    debug('device batch inbound start: %s', stockTxnId);
+    job.log(`job started: ${stockTxnId}`);
     const stockTxn = await this.stockTxnService.update(stockTxnId, {
       status: StockTxnStatus.WORKING_INPROGRESS,
     });
@@ -133,7 +140,7 @@ export class DeviceBatchBoundProcessor {
         });
       } else {
         // 校验文件内容
-        debug('validate rows...');
+        job.log('validate rows...');
         const validResults: InboundValidateResult[] = [];
         rows.map((row, index) => {
           const result = this.validateInboundRow(row, index + 2);
@@ -147,7 +154,7 @@ export class DeviceBatchBoundProcessor {
         // 更新设备入库状态
         await Promise.all(
           validResults.map(async (result) => {
-            console.log('validResults', validResults);
+            job.log(`result: ${JSON.stringify(result)} `);
             try {
               const inboundExceptions = await this.handleDeviceInbound(
                 result,
@@ -171,14 +178,16 @@ export class DeviceBatchBoundProcessor {
           }),
         );
       }
-      debug('device batch inbound done: %s', stockTxn.id);
+      job.log(`job finished: ${stockTxn.id}`);
     } catch (error) {
+      result.success = false;
+      result.message = (error as any).message;
+      job.log(`device batch inbound error: ${stockTxn.id}`);
       console.error(error);
       exceptions.push({
         code: StockTxnExceptionCode.UNKNOWN_ERROR,
         message: JSON.stringify(error),
       });
-      debug('device batch inbound error: %s', stockTxn.id);
     } finally {
       await this.stockTxnService.update(stockTxn.id, {
         total,
@@ -188,6 +197,7 @@ export class DeviceBatchBoundProcessor {
         status: StockTxnStatus.COMPLETED,
       });
     }
+    return result;
   }
 
   /**
@@ -317,10 +327,14 @@ export class DeviceBatchBoundProcessor {
     };
   }
 
-  @Process('batch-outbound')
-  async handleOutboundBatch(job: Job) {
+  @Process(ACTION_DEVICE_BATCH_OUTBOUND)
+  async handleOutboundBatch(job: Job): Promise<JobResult> {
+    const result: JobResult = {
+      success: true,
+      message: 'ok',
+    };
     const stockTxnId = job.data;
-    debug('device batch outbound start: %s', stockTxnId);
+    job.log(`job started: ${stockTxnId}`);
     const stockTxn = await this.stockTxnService.update(stockTxnId, {
       status: StockTxnStatus.WORKING_INPROGRESS,
     });
@@ -338,7 +352,7 @@ export class DeviceBatchBoundProcessor {
       } else {
         total = rows.length;
         // 校验文件内容
-        debug('validate rows...');
+        job.log('validate rows...');
         const validResults: OutboundValidateResult[] = [];
         await Promise.all(
           rows.map(async (row, index) => {
@@ -352,7 +366,7 @@ export class DeviceBatchBoundProcessor {
         );
 
         // 更新设备的最近出库状态
-        debug('update devices...');
+        job.log('update devices...');
         await Promise.all(
           validResults.map(async (result) => {
             try {
@@ -394,7 +408,7 @@ export class DeviceBatchBoundProcessor {
         );
 
         // 更新经销商
-        debug('update resellers...');
+        job.log('update resellers...');
         await Promise.all(
           resellerOutboundList.map(async ({ resellerId, lastOutboundQty }) => {
             try {
@@ -416,14 +430,16 @@ export class DeviceBatchBoundProcessor {
           }),
         );
       }
-      debug('device batch outbound done: %s', stockTxn.id);
+      job.log(`job finished: ${stockTxnId}`);
     } catch (error) {
       console.error(error);
       exceptions.push({
         code: StockTxnExceptionCode.UNKNOWN_ERROR,
         message: JSON.stringify(error),
       });
-      debug('device batch outbound error: %s', stockTxn.id);
+      result.success = false;
+      result.message = (error as any).message;
+      job.log(`job error: ${stockTxnId}`);
     } finally {
       await this.stockTxnService.update(stockTxn.id, {
         total,
@@ -433,5 +449,6 @@ export class DeviceBatchBoundProcessor {
         status: StockTxnStatus.COMPLETED,
       });
     }
+    return result;
   }
 }

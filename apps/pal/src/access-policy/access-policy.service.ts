@@ -10,6 +10,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { isObjectIdOrHexString, Model } from 'mongoose';
 
 import { CharacterService } from 'src/character';
+import { ChatTopicService } from 'src/chat-topic';
 import { errCodes } from 'src/common';
 import { settings } from 'src/config';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
@@ -66,6 +67,7 @@ export class AccessPolicyService {
     private readonly voiceService: VoiceService,
     private readonly characterService: CharacterService,
     private readonly virtualDeviceService: VirtualDeviceService,
+    private readonly chatTopicService: ChatTopicService,
   ) {}
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
@@ -192,6 +194,34 @@ export class AccessPolicyService {
         }
         break;
       }
+      case ScopeLevel.CHARACTER: {
+        if (!isObjectIdOrHexString(scope)) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATE_FAILED,
+            message: 'Invalid scope data',
+            details: [
+              {
+                field: 'scope',
+                message: 'scope should be objectId',
+              },
+            ],
+          });
+        }
+        const character = await this.characterService.get(scope);
+        if (!character) {
+          throw new NotFoundException({
+            code: errCodes.CHARACTER_NOT_FOUND,
+            message: `Scope ${scope} not found.`,
+            details: [
+              {
+                field: 'scope',
+                message: `Scope ${scope} not found.`,
+              },
+            ],
+          });
+        }
+        break;
+      }
     }
   }
 
@@ -238,6 +268,21 @@ export class AccessPolicyService {
         });
       }
       return { resourceName: voice.name };
+    } else if (resourceType === ResourceType.CHAT_TOPIC) {
+      const chatTopic = await this.chatTopicService.get(resourceId);
+      if (!chatTopic) {
+        throw new NotFoundException({
+          code: errCodes.CHAT_TOPIC_NOT_FOUND,
+          message: `ChatTopic ${resourceId} not found.`,
+          details: [
+            {
+              field: 'resource',
+              message: `ChatTopic ${resourceId} not found.`,
+            },
+          ],
+        });
+      }
+      return { resourceName: chatTopic.title };
     }
   }
 
@@ -298,18 +343,22 @@ export class AccessPolicyService {
     if (Boolean(enablePopulate)) {
       const voiceIds = [];
       const characterIds = [];
+      const chatTopicIds = [];
       result.forEach((v) => {
         if (v.resourceType === ResourceType.VOICE) {
           voiceIds.push(v.resource);
         } else if (v.resourceType === ResourceType.CHARACTER) {
           characterIds.push(v.resource);
+        } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
+          chatTopicIds.push(v.resource);
         }
       });
-      const [voices, characters] = await Promise.all([
+      const [voices, characters, chatTopics] = await Promise.all([
         this.voiceService.list({ id: voiceIds }),
         this.characterService.list({
           id: characterIds,
         }),
+        this.chatTopicService.list({ id: chatTopicIds }),
       ]);
 
       return result.map<AccessPolicyListResult>((v) => {
@@ -322,6 +371,12 @@ export class AccessPolicyService {
           );
 
           res.character = character;
+        } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
+          const chatTopic = chatTopics.find(
+            (chatTopic) => chatTopic.id === v.resource,
+          );
+
+          res.chatTopic = chatTopic;
         }
         return res;
       });

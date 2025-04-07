@@ -18,6 +18,7 @@ import { AiotClientModule } from './aiot-client';
 import { AuthModule, JwtAuthGuard } from './auth';
 import { AuthClientModule } from './auth-client';
 import { CharacterModule } from './character';
+import { ChatTopicModule } from './chat-topic';
 import { FieldNullMiddleware } from './common/field-null.middleware';
 import { RouteLoggerMiddleware } from './common/route-logger.middleware';
 import { settings } from './config';
@@ -82,6 +83,7 @@ import { VoiceModule } from './voice';
     UploaderModule,
     InvitationModule,
     FeedbackModule,
+    ChatTopicModule,
   ],
   controllers: [HelloController],
   providers: [

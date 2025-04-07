@@ -13,7 +13,29 @@ export const EVENT_CHARACTER_CREATED = 'character.created';
 export const EVENT_CHARACTER_UPDATED = 'character.updated';
 export const EVENT_CHARACTER_DELETED = 'character.deleted';
 
+export const EVENT_CHAT_TOPIC_CREATED = 'chatTopic.created';
+export const EVENT_CHAT_TOPIC_UPDATED = 'chatTopic.updated';
+export const EVENT_CHAT_TOPIC_DELETED = 'chatTopic.deleted';
+
 export const EXTERNAL_TEST = 'TEST';
 export const EXTERNAL_DISCOUNT_ORDER_TICKET = 'DISCOUNT_ORDER_TICKET';
 export const EXTERNAL_DEVICE_FIRST_BIND = 'DEVICE_FIRST_BIND';
 export const EXTERNAL_DEVICE_GIFT_CARD = 'DEVICE_GIFT_CARD';
+
+export const CRON_ACCESS_POLICY_SYNC = 'pal-cron-access-policy-sync';
+export const ACTION_ACCESS_POLICY_SYNC = 'action-access-policy-sync';
+
+export const CRON_DEVICE_LOG_BACKUP = 'pal-cron-device-log-backup';
+export const ACTION_DEVICE_LOG_BACKUP = 'action-device-log-backup';
+
+export const CRON_AGGREGATE_HOURLY = 'pal-cron-aggregate-hourly';
+export const ACTION_AGGREGATE_HOURLY = 'action-aggregate-hourly';
+
+export const CRON_RENEW_SUBSCRIPTION = 'pal-cron-renew-subscription';
+export const ACTION_RENEW_SUBSCRIPTION = 'action-renew-subscription';
+
+export const JOB_PUBLISH_MSG_FOLLOW_UP = 'pal-job-publish-msg-follow-up';
+export const ACTION_PUBLISH_MSG_FOLLOW_UP = 'action-publish-msg-follow-up';
+
+export const JOB_DGC_GEN_RECORD = 'pal-job-dgc-gen-record';
+export const ACTION_DGC_GEN_RECORD = 'action-dgc-gen-record';

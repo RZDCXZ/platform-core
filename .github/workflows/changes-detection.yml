@@ -21,9 +21,6 @@ on:
       portal:
         description: "Whether portal files changed"
         value: ${{ jobs.changes.outputs.portal }}
-      cron:
-        description: "Whether cron files changed"
-        value: ${{ jobs.changes.outputs.cron }}
 
 jobs:
   changes:
@@ -35,7 +32,6 @@ jobs:
       palapp: ${{ steps.paths-filter.outputs.palapp }}
       pms: ${{ steps.paths-filter.outputs.pms }}
       portal: ${{ steps.paths-filter.outputs.portal }}
-      cron: ${{ steps.paths-filter.outputs.cron }}
     steps:
       - uses: actions/checkout@v4
       
@@ -61,5 +57,3 @@ jobs:
             portal:
               - 'apps/portal/**'
               - 'packages/portal-sdk-ts/**'
-            cron:
-              - 'apps/cron/**'

@@ -666,6 +666,7 @@ export type ResetMyPasswordDto = {
 
 export type RestrictNamespaceRolesDto = {
     roles: Array<(string)>;
+    retainRoleRegexes?: Array<(string)>;
 };
 
 export type RestrictTokenDto = {

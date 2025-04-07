@@ -16,7 +16,11 @@ import { UpdateVirtualDeviceDto } from './update-virtual-device.dto';
 
 const sortParams = getSortParams(VirtualDeviceDoc);
 export class ListVirtualDeviceQuery extends IntersectionType(
-  PickType(UpdateVirtualDeviceDto, ['presetPromptIds', 'characterId'] as const),
+  PickType(UpdateVirtualDeviceDto, [
+    'presetPromptIds',
+    'characterId',
+    'chatTopicId',
+  ] as const),
   PartialType(
     PickType(VirtualDeviceDoc, [
       'gearId',

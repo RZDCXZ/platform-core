@@ -1,5 +1,5 @@
 {
-  "hash": "be9a7365dc19136eefd34eb65f0b2ed2d9bb748dd631c91218769e533a7b2ccf",
+  "hash": "236f56fff1d67d29d0783f86f810b62ffa6d376745fc742daa4e96065ee9c1b2",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -646,9 +646,12 @@
             "name": "key",
             "required": false,
             "in": "query",
-            "description": "key",
+            "description": "标签 key",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -890,7 +893,22 @@
             "in": "query",
             "description": "内容类型 前缀匹配",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "contentType_not_start",
+            "required": false,
+            "in": "query",
+            "description": "内容类型 前缀不匹配",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -898,6 +916,15 @@
             "required": false,
             "in": "query",
             "description": "合作伙伴id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称模糊搜索",
             "schema": {
               "type": "string"
             }
@@ -921,10 +948,10 @@
             }
           },
           {
-            "name": "labelKeys",
+            "name": "labelIds",
             "required": false,
             "in": "query",
-            "description": "标签key列表",
+            "description": "标签",
             "schema": {
               "type": "array",
               "items": {
@@ -2008,6 +2035,13 @@
       "CreateResourceDto": {
         "type": "object",
         "properties": {
+          "labelIds": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "partnerId": {
             "type": "string"
           },
@@ -2022,13 +2056,6 @@
           "contentType": {
             "type": "string",
             "description": "资源类型"
-          },
-          "labelKeys": {
-            "description": "标签key列表",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "key": {
             "type": "string",
@@ -2055,13 +2082,6 @@
           "contentType": {
             "type": "string",
             "description": "资源类型"
-          },
-          "labelKeys": {
-            "description": "标签key列表",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "labels": {
             "description": "标签列表",
@@ -2127,16 +2147,16 @@
             "type": "string",
             "description": "资源类型"
           },
-          "labelKeys": {
-            "description": "标签key列表",
+          "key": {
+            "type": "string",
+            "description": "key"
+          },
+          "labelIds": {
+            "description": "标签",
             "type": "array",
             "items": {
               "type": "string"
             }
-          },
-          "key": {
-            "type": "string",
-            "description": "key"
           },
           "partnerId": {
             "type": "string"

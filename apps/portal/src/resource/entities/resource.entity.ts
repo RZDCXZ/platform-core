@@ -9,12 +9,7 @@ import { MongoEntity } from 'src/mongo';
 import { Partner } from 'src/partner';
 import { ResourceLabel } from 'src/resource-label';
 
-// 将接口改为导出
-export interface ResourceVirtuals {
-  labels: ResourceLabel[];
-}
-
-@Schema({ toJSON: { virtuals: true }, toObject: { virtuals: true } })
+@Schema()
 export class ResourceDoc {
   /**
    * 资源名称
@@ -41,17 +36,19 @@ export class ResourceDoc {
   contentType?: string;
 
   /**
-   * 标签key列表
-   */
-  @IsOptional()
-  @IsString({ each: true })
-  @Prop()
-  labelKeys?: string[];
-
-  /**
    * 标签列表
    */
   @IsOptional()
+  @IsString({ each: true })
+  @Prop({
+    type: [
+      {
+        type: SchemaTypes.ObjectId,
+        ref: 'ResourceLabel',
+        autopopulate: true,
+      },
+    ],
+  })
   labels?: ResourceLabel[];
 
   /**
@@ -72,12 +69,6 @@ export class ResourceDoc {
 
 export const ResourceSchema = helper(SchemaFactory.createForClass(ResourceDoc));
 
-// 配置虚拟字段 labels
-ResourceSchema.virtual('labels', {
-  ref: 'ResourceLabel',
-  localField: 'labelKeys',
-  foreignField: 'key',
-});
 ResourceSchema.index(
   { partner: 1, key: 1 },
   {
@@ -88,4 +79,4 @@ ResourceSchema.index(
 ResourceSchema.plugin(autopopulate);
 
 export class Resource extends IntersectionType(ResourceDoc, MongoEntity) {}
-export type ResourceDocument = Resource & Document & ResourceVirtuals;
+export type ResourceDocument = Resource & Document;

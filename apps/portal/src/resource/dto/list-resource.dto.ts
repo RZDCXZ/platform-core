@@ -14,7 +14,7 @@ import { UpdateResourceDto } from './update-resource.dto';
 const sortParams = getSortParams({});
 
 export class ListResourceQuery extends IntersectionType(
-  PickType(UpdateResourceDto, ['name', 'contentType', 'labelKeys']),
+  PickType(UpdateResourceDto, ['name', 'contentType', 'labelIds']),
   OmitType(QueryDto, ['_sort']),
 ) {
   /**
@@ -28,8 +28,15 @@ export class ListResourceQuery extends IntersectionType(
    * 内容类型 前缀匹配
    */
   @IsOptional()
-  @IsString()
-  'contentType_start'?: string;
+  @IsString({ each: true })
+  'contentType_start'?: string[];
+
+  /**
+   * 内容类型 前缀不匹配
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'contentType_not_start'?: string[];
 
   /**
    * 合作伙伴id
@@ -37,6 +44,13 @@ export class ListResourceQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId()
   'partnerId'?: string;
+
+  /**
+   * 名称模糊搜索
+   */
+  @IsOptional()
+  @IsString()
+  'name_like'?: string;
 
   @IsOptional()
   @IsString()

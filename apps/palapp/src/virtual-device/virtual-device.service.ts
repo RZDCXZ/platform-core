@@ -744,4 +744,17 @@ export class VirtualDeviceService {
     const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
   }
+
+  async listByCharacterId(
+    characterId: string,
+  ): Promise<ListVirtualDeviceResult> {
+    const res = await listVirtualDevices({
+      query: {
+        characterId,
+      },
+    });
+    const list = res.data.map((v) => PalAppVirtualDevice.transToInstance(v));
+    const count = Number(res.response.headers.get('x-total-count'));
+    return { list, count };
+  }
 }

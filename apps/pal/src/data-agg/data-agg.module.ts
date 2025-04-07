@@ -7,6 +7,7 @@ import {
   Character,
   CharacterSchema,
 } from 'src/character/entities/character.entity';
+import { CRON_AGGREGATE_HOURLY } from 'src/config/constants';
 import { DeviceLog, DeviceLogModule, DeviceLogSchema } from 'src/device-log';
 
 import { DataAggAggregationService } from './data-agg.aggregation.service';
@@ -17,7 +18,7 @@ import {
   HourlyAggregation,
   HourlyAggregationSchema,
 } from './entities/hourly-aggregation.entity';
-import { HourlyAggregationProcessor } from './hourly-aggregation-processor';
+import { HourlyAggregationProcessor } from './hourly-aggregation.processor';
 
 @Module({
   imports: [
@@ -29,7 +30,7 @@ import { HourlyAggregationProcessor } from './hourly-aggregation-processor';
     DeviceLogModule,
     AiotClientModule,
     BullModule.registerQueue({
-      name: 'hourly-aggregation-processor',
+      name: CRON_AGGREGATE_HOURLY,
     }),
   ],
   controllers: [DataAggController],

@@ -3,14 +3,12 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { AiotClientModule } from 'src/aiot-client';
+import { CRON_DEVICE_LOG_BACKUP } from 'src/config/constants';
 import { RedisLruModule } from 'src/redis-lru';
 import { UserModule } from 'src/user';
 
-import {
-  DeviceLogBackupProcessor,
-  DeviceLogBackupQueueName,
-} from './device-log-backup-processor';
-import { DeviceLogBackupScheduleService } from './device-log-backup-schedule.service';
+import { DeviceLogBackupProcessor } from './device-log-backup.processor';
+import { DeviceLogBackupScheduleService } from './device-log-backup.schedule.service';
 import { DeviceLogBackupService } from './device-log-backup.service';
 import { DeviceLogController } from './device-log.controller';
 import { DeviceLogService } from './device-log.service';
@@ -30,7 +28,7 @@ import { DeviceLog, DeviceLogSchema } from './entities/device-log.entity';
     AiotClientModule,
     RedisLruModule,
     BullModule.registerQueue({
-      name: DeviceLogBackupQueueName,
+      name: CRON_DEVICE_LOG_BACKUP,
     }),
   ],
   controllers: [DeviceLogController],

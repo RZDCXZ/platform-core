@@ -1,0 +1,48 @@
+import { InjectQueue, Process, Processor } from '@nestjs/bull';
+import { Injectable, OnModuleInit } from '@nestjs/common';
+import { Job, Queue } from 'bull';
+
+import { JobResult } from 'src/common/job-result';
+import {
+  ACTION_DEVICE_LOG_BACKUP,
+  CRON_DEVICE_LOG_BACKUP,
+} from 'src/config/constants';
+
+import { DeviceLogBackupScheduleService } from './device-log-backup.schedule.service';
+
+@Processor(CRON_DEVICE_LOG_BACKUP)
+@Injectable()
+export class DeviceLogBackupProcessor implements OnModuleInit {
+  constructor(
+    private readonly deviceLogBackupScheduleService: DeviceLogBackupScheduleService,
+    @InjectQueue(CRON_DEVICE_LOG_BACKUP) private readonly queue: Queue,
+  ) {}
+
+  async onModuleInit() {
+    console.log(`Scheduling job at 2 am: ${ACTION_DEVICE_LOG_BACKUP}`);
+    // 凌晨两点执行
+    await this.queue.add(
+      ACTION_DEVICE_LOG_BACKUP,
+      {},
+      { repeat: { cron: '0 2 * * *' } },
+    );
+  }
+
+  @Process(ACTION_DEVICE_LOG_BACKUP)
+  async handleDeviceLogBackup(job: Job) {
+    const result: JobResult = {
+      success: true,
+      message: 'ok',
+    };
+    try {
+      job.log('job started');
+      await this.deviceLogBackupScheduleService.generateAndSaveToDisk();
+      job.log('generateAndSaveToDisk executed');
+      job.log('job finished');
+    } catch (e) {
+      result.success = false;
+      result.message = (e as any).message;
+    }
+    return result;
+  }
+}

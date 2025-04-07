@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Cron, CronExpression } from '@nestjs/schedule';
 import dayjs from '@repo/ts-utils/dayjs';
 import { Model } from 'mongoose';
 
@@ -39,74 +38,6 @@ export class DataAggregationService {
     @InjectModel(DeviceSeries.name)
     private readonly deviceSeriesModel: Model<DeviceSeries>,
   ) {}
-
-  // 定时任务，每小时生成并保存库存状态快照数据
-  @Cron(CronExpression.EVERY_HOUR)
-  async takeStockSnapshot(
-    shouldAggregate = true,
-    shouldSaveDB = true,
-  ): Promise<StockTrend> {
-    const now = dayjs(new Date()).startOf('hour').toDate();
-    const snapshots = await this.generateStockAgg();
-
-    if (shouldSaveDB) {
-      const ops = snapshots.map((v) => {
-        const { mfrNo, lotNo, sellerNo, seriesNo, sku, reseller } = v;
-        return {
-          updateOne: {
-            filter: {
-              cutoffTime: now,
-              mfrNo,
-              lotNo,
-              sellerNo,
-              seriesNo,
-              sku,
-              reseller,
-            },
-            update: {
-              $set: {
-                cutoffTime: now,
-                ...v,
-              },
-            },
-            upsert: true,
-          },
-        };
-      });
-      ops.length && (await this.stockSnapshotModel.bulkWrite(ops));
-    }
-
-    if (shouldAggregate) {
-      // 聚合所有快照数据
-      const aggregated = snapshots.reduce(
-        (acc, curr) => ({
-          cutoffTime: now,
-          availableStock: acc.availableStock + curr.availableStock,
-          toBeDestroyed: acc.toBeDestroyed + curr.toBeDestroyed,
-          destroyed: acc.destroyed + curr.destroyed,
-          toBeReceived: acc.toBeReceived + curr.toBeReceived,
-          abnormalShipped: acc.abnormalShipped + curr.abnormalShipped,
-          toBeShipped: acc.toBeShipped + curr.toBeShipped,
-          refundOnly: acc.refundOnly + curr.refundOnly,
-          usedAfterDestroyed: acc.usedAfterDestroyed + curr.usedAfterDestroyed,
-        }),
-        {
-          cutoffTime: now,
-          availableStock: 0,
-          toBeDestroyed: 0,
-          destroyed: 0,
-          toBeReceived: 0,
-          abnormalShipped: 0,
-          toBeShipped: 0,
-          refundOnly: 0,
-          usedAfterDestroyed: 0,
-        },
-      );
-
-      return aggregated;
-    }
-  }
-
   /**
    * 统计库存
    * @param end 结束时间

@@ -2,6 +2,7 @@ import { BullModule } from '@nestjs/bull';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
+import { JOB_DEVICE_GEN_RECORD } from 'src/config/constants';
 import { DeviceMfrModule } from 'src/device-mfr';
 import { DeviceSellerModule } from 'src/device-seller';
 import { DeviceSeriesModule } from 'src/device-series';
@@ -22,7 +23,7 @@ import {
       { name: DeviceGenRecord.name, schema: DeviceGenRecordSchema },
     ]),
     BullModule.registerQueue({
-      name: 'device-gen-record',
+      name: JOB_DEVICE_GEN_RECORD,
     }),
     DeviceSeriesModule,
     DeviceSellerModule,

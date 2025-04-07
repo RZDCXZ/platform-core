@@ -1,10 +1,8 @@
 import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
-import { InjectQueue } from '@nestjs/bull';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import dayjs from '@repo/ts-utils/dayjs';
 import { lodash } from '@repo/ts-utils/lodash';
-import { Queue } from 'bull';
 import { Model } from 'mongoose';
 
 import { settings } from 'src/config';
@@ -24,26 +22,15 @@ export class DataAggScheduleService {
     private readonly hourlyAggregationModel: Model<HourlyAggregationDocument>,
     @InjectModel(DeviceLog.name)
     private readonly deviceLogModel: Model<DeviceLogDocument>,
-    @InjectQueue('hourly-aggregation-processor')
-    private readonly hourlyAggregationActionsQueue: Queue,
   ) {}
 
-  // 推送统计任务
-  async pushHourlyAggregationTask(startTime: Date) {
-    await this.hourlyAggregationActionsQueue.add('aggregate-hourly-action', {
-      startTime,
-    });
-  }
-
-  // 定时统计数据
-  // 定时任务，在 bin/cron-hourly.js 中调用
-  async pushHourlyAggregationTasks() {
+  async hourlyAggregation() {
     // 处理最近两个整点
     let startTime = dayjs().subtract(1, 'hour').startOf('hour').toDate();
-    await this.pushHourlyAggregationTask(startTime);
+    await this.aggregateData(startTime);
 
     startTime = dayjs().subtract(2, 'hour').startOf('hour').toDate();
-    await this.pushHourlyAggregationTask(startTime);
+    await this.aggregateData(startTime);
   }
 
   // 生成统计数据
@@ -61,7 +48,7 @@ export class DataAggScheduleService {
     const deviceLogResult = await this.deviceLogModel
       .aggregate([
         {
-          // 1. 过滤日期范围
+          // 过滤日期范围
           $match: {
             createAt: {
               $gte: start,
@@ -70,7 +57,7 @@ export class DataAggScheduleService {
           },
         },
         {
-          // 2. 确保 deviceSeries 始终是一个数组，如果为空则赋值为 []
+          // 确保 deviceSeries 始终是一个数组，如果为空则赋值为 []
           $addFields: {
             deviceSeries: {
               $cond: {
@@ -82,20 +69,25 @@ export class DataAggScheduleService {
           },
         },
         {
-          // 3. 展开 characterIds 数组，将每个元素分成单独的文档
-          $unwind: '$characterIds',
+          // 展开 characterIds 数组，将每个元素分成单独的文档
+          $unwind: { path: '$characterIds', preserveNullAndEmptyArrays: true },
         },
         {
-          // 4. 展开 deviceSeries 数组，将每个元素分成单独的文档
-          $unwind: '$deviceSeries',
+          // 展开 deviceSeries 数组，将每个元素分成单独的文档
+          $unwind: { path: '$deviceSeries', preserveNullAndEmptyArrays: true },
         },
         {
-          // 5. 按 userScope、characterId 和 deviceSeries 进行分组，并聚合相关信息
+          // 展开 chatTopicIds 数组，将每个元素分成单独的文档
+          $unwind: { path: '$chatTopicIds', preserveNullAndEmptyArrays: true },
+        },
+        {
+          // 按 userScope、characterId、chatTopicId 和 deviceSeries 进行分组，并聚合相关信息
           $group: {
             _id: {
               userScope: '$userScope',
               characterId: '$characterIds',
               deviceSeries: '$deviceSeries',
+              chatTopicId: '$chatTopicIds',
             },
             onlineDevices: { $push: '$gearIds' },
             deviceSeriesList: { $push: '$deviceSeries' },
@@ -155,10 +147,11 @@ export class DataAggScheduleService {
           },
         },
         {
-          // 6. 通过 $project 处理最终结果，合并在线设备和设备系列列表并去重
+          // 通过 $project 处理最终结果，合并在线设备和设备系列列表并去重
           $project: {
             userScope: '$_id.userScope',
             characterId: '$_id.characterId',
+            chatTopicId: '$_id.chatTopicId',
             series: '$_id.deviceSeries',
             onlineDevices: {
               $reduce: {
@@ -180,6 +173,7 @@ export class DataAggScheduleService {
       const {
         userScope,
         characterId,
+        chatTopicId,
         onlineDevices,
         aiOutputWordsTotal,
         humanInputWordsTotal,
@@ -191,6 +185,7 @@ export class DataAggScheduleService {
           filter: {
             userScope,
             characterId,
+            chatTopicId,
             series,
             startTime: start,
             type: HourlyAggregationType.HOURLY_EVENT,
@@ -198,6 +193,7 @@ export class DataAggScheduleService {
           update: {
             userScope,
             characterId,
+            chatTopicId,
             startTime: start,
             endTime: end,
             onlineDevicesCount: onlineDevices.length,

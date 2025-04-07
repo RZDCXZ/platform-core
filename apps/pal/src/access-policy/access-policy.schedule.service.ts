@@ -1,7 +1,5 @@
-import { InjectQueue } from '@nestjs/bull';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Queue } from 'bull';
 import { Model } from 'mongoose';
 
 import { CharacterService } from 'src/character';
@@ -15,20 +13,12 @@ import {
 @Injectable()
 export class AccessPolicyScheduleService {
   constructor(
-    @InjectQueue('access-policy-sync-processor')
-    private readonly accessPolicySyncActionsQueue: Queue,
     @InjectModel(AccessPolicy.name)
     private readonly accessPolicyModel: Model<AccessPolicyDocument>,
     private readonly characterService: CharacterService,
   ) {}
 
-  // 定时同步filter数据
-  // 定时任务，在 bin/cron-hourly.js 中调用
-  async pushSyncTask() {
-    await this.accessPolicySyncActionsQueue.add('access-policy-sync-action');
-  }
-
-  async syncFilterData() {
+  async syncAccessPolicyData() {
     const batchSize = 1000;
     const cursor = this.accessPolicyModel
       .find({ resourceType: ResourceType.CHARACTER })

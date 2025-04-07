@@ -14,7 +14,7 @@ import { UpdateResourceLabelDto } from './update-resource-label.dto';
 const sortParams = getSortParams({});
 
 export class ListResourceLabelQuery extends IntersectionType(
-  PickType(UpdateResourceLabelDto, ['key', 'name']),
+  PickType(UpdateResourceLabelDto, ['name']),
   OmitType(QueryDto, ['_sort']),
 ) {
   /**
@@ -23,6 +23,13 @@ export class ListResourceLabelQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId()
   'partnerId'?: string;
+
+  /**
+   * 标签 key
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  'key'?: string[];
 
   @IsOptional()
   @IsString()

@@ -75,6 +75,10 @@ export type CreatePartnerDto = {
 };
 
 export type CreateResourceDto = {
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
     partnerId: string;
     /**
      * 资源名称
@@ -88,10 +92,6 @@ export type CreateResourceDto = {
      * 资源类型
      */
     contentType?: string;
-    /**
-     * 标签key列表
-     */
-    labelKeys?: Array<(string)>;
     /**
      * key
      */
@@ -369,10 +369,6 @@ export type Resource = {
      */
     contentType?: string;
     /**
-     * 标签key列表
-     */
-    labelKeys?: Array<(string)>;
-    /**
      * 标签列表
      */
     labels?: Array<ResourceLabel>;
@@ -574,13 +570,13 @@ export type UpdateResourceDto = {
      */
     contentType?: string;
     /**
-     * 标签key列表
-     */
-    labelKeys?: Array<(string)>;
-    /**
      * key
      */
     key?: string;
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
     partnerId?: string;
 };
 
@@ -803,9 +799,9 @@ export type ListResourceLabelData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * key
+         * 标签 key
          */
-        key?: string;
+        key?: Array<(string)>;
         /**
          * 标签名称
          */
@@ -876,21 +872,29 @@ export type ListResourceData = {
          */
         contentType?: string;
         /**
+         * 内容类型 前缀不匹配
+         */
+        contentType_not_start?: Array<(string)>;
+        /**
          * 内容类型 前缀匹配
          */
-        contentType_start?: string;
+        contentType_start?: Array<(string)>;
         /**
          * 按id筛选
          */
         id?: Array<(string)>;
         /**
-         * 标签key列表
+         * 标签
          */
-        labelKeys?: Array<(string)>;
+        labelIds?: Array<(string)>;
         /**
          * 资源名称
          */
         name?: string;
+        /**
+         * 名称模糊搜索
+         */
+        name_like?: string;
         /**
          * 合作伙伴id
          */

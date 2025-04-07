@@ -3,6 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { AiotClientModule } from 'src/aiot-client';
 import { CharacterModule } from 'src/character';
+import { ChatTopicModule } from 'src/chat-topic';
 import { DeviceModule } from 'src/device';
 import { DeviceLogModule } from 'src/device-log';
 import { MqttModule } from 'src/mqtt';
@@ -31,6 +32,7 @@ import { VirtualDeviceService } from './virtual-device.service';
     PlanModule,
     UserModule,
     MqttModule,
+    ChatTopicModule,
   ],
   controllers: [VirtualDeviceController],
   providers: [VirtualDeviceService, VirtualDeviceListener],

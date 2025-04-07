@@ -9,8 +9,10 @@ import {
 } from '@haivivi/pal-sdk-ts-fetch';
 import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 
+import { ChatTopicService, PalAppChatTopic } from 'src/chat-topic';
 import { errCodes } from 'src/common';
 import { SerialNumber } from 'src/device';
+import { VirtualDeviceService } from 'src/virtual-device';
 
 import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from './dto/list-character-by-policy.dto';
 import { PalAppListCharacterQuery } from './dto/list-character.dto';
@@ -18,6 +20,11 @@ import { PalAppCharacter } from './entities/character.entity';
 
 export type ListCharacterResult = {
   list: PalAppCharacter[];
+  count: number;
+};
+
+export type ListCharacterChatTopicResult = {
+  list: PalAppChatTopic[];
   count: number;
 };
 
@@ -39,6 +46,10 @@ const buildFiltersQuery = (type: CharacterType, tagIds: string[]) => {
 
 @Injectable()
 export class CharacterService {
+  constructor(
+    private readonly virtualDeviceService: VirtualDeviceService,
+    private readonly chatTopicService: ChatTopicService,
+  ) {}
   async listByPolicy(
     query: PalAppListCharacterQueryByPolicy,
     ns: string,
@@ -158,5 +169,24 @@ export class CharacterService {
       },
     });
     return PalAppCharacter.transToInstance(res.data);
+  }
+
+  async getCharacterChatTopics(
+    id: string,
+  ): Promise<ListCharacterChatTopicResult> {
+    const accessPoliciesRes = await listAccessPolicy({
+      query: {
+        scope: [id],
+        scopeLevel: 'CHARACTER',
+        resourceType: 'CHAT_TOPIC',
+        enablePopulate: true,
+      },
+    });
+
+    const list = accessPoliciesRes.data.map(({ chatTopic }) => chatTopic);
+    const count = Number(
+      accessPoliciesRes.response.headers.get('x-total-count'),
+    );
+    return { list, count };
   }
 }

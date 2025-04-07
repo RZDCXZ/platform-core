@@ -20,6 +20,10 @@ import { Queue } from 'bull';
 import { Response } from 'express';
 
 import { RequestWithPassport } from 'src/auth';
+import {
+  ACTION_PUBLISH_MSG_FOLLOW_UP,
+  JOB_PUBLISH_MSG_FOLLOW_UP,
+} from 'src/config/constants';
 
 import { CreatePublishMessageDto } from './dto/create-publish-message.dto';
 import { ListPublishMessageQuery } from './dto/list-publish-message.dto';
@@ -32,7 +36,7 @@ import { PublishMessageService } from './publish-message.service';
 export class PublishMessageController {
   constructor(
     private readonly publishMessageService: PublishMessageService,
-    @InjectQueue('publish-msg-follow-up-actions')
+    @InjectQueue(JOB_PUBLISH_MSG_FOLLOW_UP)
     private readonly publishMsgFollowUpActionsQueue: Queue,
   ) {}
 
@@ -55,7 +59,7 @@ export class PublishMessageController {
       uid,
     );
     await this.publishMsgFollowUpActionsQueue.add(
-      'create-new-publish-msg-action',
+      ACTION_PUBLISH_MSG_FOLLOW_UP,
       publishMessage,
     );
     return publishMessage;

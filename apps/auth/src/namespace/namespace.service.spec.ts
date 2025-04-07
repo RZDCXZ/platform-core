@@ -310,5 +310,47 @@ describe('NamespaceService', () => {
       ]);
       expect((await service.get(ns5.id)).registerDefaultRoles).toEqual([]);
     });
+
+    it('should retain roles matching regex patterns', async () => {
+      const ns1 = await service.create({
+        name: faker.company.name(),
+        key: 'a',
+        registerDefaultRoles: [
+          'admin',
+          'user',
+          'manager',
+          'super_admin',
+          'guest',
+        ],
+      });
+      const ns2 = await service.create({
+        name: faker.company.name(),
+        key: 'b',
+        parent: 'a',
+        registerDefaultRoles: [
+          'admin',
+          'user',
+          'manager',
+          'super_admin',
+          'guest',
+        ],
+      });
+
+      // 使用正则表达式保留所有包含 'admin' 的角色
+      await service.restrictRoles(ns1.id, {
+        roles: ['user', 'guest'],
+        retainRoleRegexes: ['^.*admin.*$'],
+      });
+
+      // 父命名空间应该保留匹配正则的角色和指定的角色
+      expect((await service.get(ns1.id)).registerDefaultRoles.sort()).toEqual(
+        ['admin', 'guest', 'super_admin', 'user'].sort(),
+      );
+
+      // 子命名空间也应该保留匹配正则的角色和指定的角色
+      expect((await service.get(ns2.id)).registerDefaultRoles.sort()).toEqual(
+        ['admin', 'guest', 'super_admin', 'user'].sort(),
+      );
+    });
   });
 });

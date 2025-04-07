@@ -17,14 +17,10 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
-import { getFullHoursBetween } from '@repo/ts-utils/helpers';
 import { Response } from 'express';
 
 import { DataAggAggregationService } from './data-agg.aggregation.service';
-import { DataAggScheduleService } from './data-agg.schedule.service';
 import { DataAggService } from './data-agg.service';
-import { AggHourlyAggregationDto } from './dto/agg-hourly-aggregation.dto';
 import { CharRankQuery } from './dto/char-rank.dto';
 import { CharStatsQuery } from './dto/char-stats.dto';
 import { CreateHourlyAggregationDto } from './dto/create-hourly-aggregation.dto';
@@ -45,7 +41,6 @@ import { WeeklyTimelineAggResult } from './entities/weekly-timeline.result.entit
 export class DataAggController {
   constructor(
     private readonly dataAggService: DataAggService,
-    private readonly dataAggScheduleService: DataAggScheduleService,
     private readonly dataAggAggregationService: DataAggAggregationService,
   ) {}
 
@@ -90,26 +85,6 @@ export class DataAggController {
   @Delete('hourly/@clear')
   async clearHourlyAggregation() {
     await this.dataAggService.clearHourlyAggregation();
-  }
-
-  /**
-   * aggregate hourly aggregates
-   */
-  @ApiOperation({ operationId: 'aggregateHourlyEvent' })
-  @ApiNoContentResponse({ description: 'No content.' })
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('hourly/@aggregate')
-  async hourlyAggregation(@Body() params: AggHourlyAggregationDto) {
-    const startTime =
-      params.aggregate_gte ||
-      dayjs().subtract(2, 'hour').startOf('hour').toDate();
-    const endTime = params.aggregate_lte || dayjs().startOf('hour').toDate();
-
-    const starts = getFullHoursBetween(startTime, endTime);
-
-    for (const start of starts) {
-      await this.dataAggScheduleService.pushHourlyAggregationTask(start);
-    }
   }
 
   /**
@@ -199,21 +174,5 @@ export class DataAggController {
     const count = list.length;
     res.set({ 'X-Total-Count': count.toString() }).json(list);
     return list;
-  }
-
-  /**
-   * aggregate hourly data, for cron usage
-   */
-  @ApiOperation({ operationId: 'batchAggregateData' })
-  @ApiNoContentResponse({ description: 'No content.' })
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('@batchAggregate')
-  async batchAggregateData() {
-    // 处理最近两个整点
-    let startTime = dayjs().subtract(1, 'hour').startOf('hour').toDate();
-
-    await this.dataAggScheduleService.aggregateData(startTime);
-    startTime = dayjs().subtract(2, 'hour').startOf('hour').toDate();
-    await this.dataAggScheduleService.aggregateData(startTime);
   }
 }

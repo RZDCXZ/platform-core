@@ -16,6 +16,7 @@ import { DeviceSeries, DeviceSeriesSchema } from 'src/device-series';
 import { Reseller, ResellerSchema } from 'src/reseller';
 import { StockTxn, StockTxnSchema } from 'src/stock-txn';
 
+import { DataAggregationScheduleService } from './data-aggregation.schedule.service';
 import { DataAggregationService } from './data-aggregation.service';
 import {
   StockSnapshot,
@@ -26,6 +27,7 @@ const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-stock-hourly-snapsho
 describe('DataAggregationService', () => {
   let mongoConnection: Connection;
   let dataAggregationService: DataAggregationService;
+  let dataAggregationScheduleService: DataAggregationScheduleService;
   let deviceModel: Model<Device>;
   let stockSnapshotModel: Model<StockSnapshot>;
   let deviceSellerModel: Model<DeviceSeller>;
@@ -65,6 +67,7 @@ describe('DataAggregationService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         DataAggregationService,
+        DataAggregationScheduleService,
         {
           provide: getModelToken(Device.name),
           useValue: deviceModel,
@@ -106,6 +109,9 @@ describe('DataAggregationService', () => {
 
     dataAggregationService = module.get<DataAggregationService>(
       DataAggregationService,
+    );
+    dataAggregationScheduleService = module.get<DataAggregationScheduleService>(
+      DataAggregationScheduleService,
     );
   });
 
@@ -305,126 +311,10 @@ describe('DataAggregationService', () => {
     await deviceModel.insertMany(devicesDocs);
   };
 
-  it('should generate stock snapshot data', async () => {
-    await createDevices();
-
-    const hourlySnapshot = await dataAggregationService.takeStockSnapshot(
-      true,
-      false,
-    );
-
-    // 验证返回的聚合数据
-    expect(hourlySnapshot).toMatchObject({
-      availableStock: 1,
-      toBeDestroyed: 1,
-      destroyed: 3,
-      toBeReceived: 1,
-      abnormalShipped: 1,
-      toBeShipped: 1,
-      refundOnly: 2,
-      usedAfterDestroyed: 1,
-    });
-
-    // 验证没有存储快照数据
-    const stockSnapshots = await stockSnapshotModel.find().sort({ sku: 1 });
-    expect(stockSnapshots).toHaveLength(0);
-
-    await dataAggregationService.takeStockSnapshot(false, true);
-
-    // 验证存储的快照数据
-    const stockHourlySnapshots = await stockSnapshotModel
-      .find()
-      .sort({ sku: 1 });
-
-    expect(stockHourlySnapshots).toHaveLength(8);
-    expect(stockHourlySnapshots).toMatchObject([
-      {
-        availableStock: 1,
-        toBeDestroyed: 0,
-        destroyed: 0,
-        toBeReceived: 0,
-        abnormalShipped: 0,
-        toBeShipped: 0,
-        refundOnly: 0,
-        usedAfterDestroyed: 0,
-      },
-      {
-        availableStock: 0,
-        toBeDestroyed: 1,
-        destroyed: 0,
-        toBeReceived: 0,
-        abnormalShipped: 0,
-        toBeShipped: 0,
-        refundOnly: 0,
-        usedAfterDestroyed: 0,
-      },
-      {
-        availableStock: 0,
-        toBeDestroyed: 0,
-        destroyed: 1,
-        toBeReceived: 0,
-        abnormalShipped: 0,
-        toBeShipped: 0,
-        refundOnly: 0,
-        usedAfterDestroyed: 0,
-      },
-      {
-        availableStock: 0,
-        toBeDestroyed: 0,
-        destroyed: 1,
-        toBeReceived: 0,
-        abnormalShipped: 0,
-        toBeShipped: 0,
-        refundOnly: 1,
-        usedAfterDestroyed: 0,
-      },
-      {
-        availableStock: 0,
-        toBeDestroyed: 0,
-        destroyed: 1,
-        toBeReceived: 0,
-        abnormalShipped: 0,
-        toBeShipped: 0,
-        refundOnly: 1,
-        usedAfterDestroyed: 1,
-      },
-      {
-        availableStock: 0,
-        toBeDestroyed: 0,
-        destroyed: 0,
-        toBeReceived: 1,
-        abnormalShipped: 0,
-        toBeShipped: 0,
-        refundOnly: 0,
-        usedAfterDestroyed: 0,
-      },
-      {
-        availableStock: 0,
-        toBeDestroyed: 0,
-        destroyed: 0,
-        toBeReceived: 0,
-        abnormalShipped: 1,
-        toBeShipped: 0,
-        refundOnly: 0,
-        usedAfterDestroyed: 0,
-      },
-      {
-        availableStock: 0,
-        toBeDestroyed: 0,
-        destroyed: 0,
-        toBeReceived: 0,
-        abnormalShipped: 0,
-        toBeShipped: 1,
-        refundOnly: 0,
-        usedAfterDestroyed: 0,
-      },
-    ]);
-  });
-
   it('should get stock stats', async () => {
     await createDevices();
 
-    await dataAggregationService.takeStockSnapshot();
+    await dataAggregationScheduleService.takeStockSnapshot();
 
     const stockStats =
       await dataAggregationService.getStockSnapshotDailyTimeline({});

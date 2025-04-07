@@ -14,6 +14,7 @@ import {
   CharacterType,
 } from 'src/character';
 import { CreateCharacterDto } from 'src/character/dto/create-character.dto';
+import { ChatTopic, ChatTopicSchema, ChatTopicService } from 'src/chat-topic';
 import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
 import { Order, OrderDocument, OrderSchema, OrderService } from 'src/order';
@@ -80,6 +81,7 @@ describe('AccessPolicyScheduleService', () => {
   let virtualDeviceModel: Model<VirtualDevice>;
   let orderModel: Model<OrderDocument>;
   let planModel: Model<Plan>;
+  let chatTopicModel: Model<ChatTopic>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -103,6 +105,10 @@ describe('AccessPolicyScheduleService', () => {
     );
     orderModel = mongoConnection.model<OrderDocument>(Order.name, OrderSchema);
     planModel = mongoConnection.model<Plan>(Plan.name, PlanSchema);
+    chatTopicModel = mongoConnection.model<ChatTopic>(
+      ChatTopic.name,
+      ChatTopicSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -155,6 +161,11 @@ describe('AccessPolicyScheduleService', () => {
           useValue: planModel,
         },
         UserService,
+        ChatTopicService,
+        {
+          provide: getModelToken(ChatTopic.name),
+          useValue: chatTopicModel,
+        },
       ],
     }).compile();
 
@@ -232,7 +243,7 @@ describe('AccessPolicyScheduleService', () => {
         displayOrder: 1,
       });
 
-      await accessPolicyScheduleService.syncFilterData();
+      await accessPolicyScheduleService.syncAccessPolicyData();
       const result = await accessPolicyService.get(accessPolicy.id);
       expect(result.filters).toEqual([
         `type:${CharacterType.IP}`,

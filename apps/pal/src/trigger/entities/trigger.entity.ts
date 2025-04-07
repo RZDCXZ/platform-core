@@ -9,6 +9,7 @@ import { MongoEntity } from 'src/mongo';
 export enum TriggerType {
   CHARACTER_SKIN = 'CHARACTER_SKIN',
   CHARACTER = 'CHARACTER',
+  CHAT_TOPIC = 'CHAT_TOPIC',
 }
 
 @Schema()
