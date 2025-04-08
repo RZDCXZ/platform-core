@@ -71,13 +71,13 @@ export const settings = env({
     triggerBufferTime: 3 * 24, // 订阅触发缓冲时间 单位：小时
   },
   auth: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: 'https://api.v19.uat.haivivi.com',
   },
   pms: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: 'https://api.v19.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: 'https://api.v19.uat.haivivi.com',
     project: {
       key: 'bubblepal.haivivi.cn',
     },

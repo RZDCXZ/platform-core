@@ -404,6 +404,21 @@ export type ApplicationQr = {
     downloadUrl?: string;
 };
 
+export type Asset = {
+    /**
+     * 类型
+     */
+    mimeType?: string;
+    /**
+     * 地址
+     */
+    url?: string;
+    /**
+     * 配置
+     */
+    settings?: string;
+};
+
 export type BindDeviceDto = {
     /**
      * gear eid
@@ -522,6 +537,10 @@ export type Character = {
      */
     keywords?: string;
     /**
+     * 媒体资源
+     */
+    mediaAssets?: (CharacterMediaAssets);
+    /**
      * Entity id
      */
     id: string;
@@ -541,6 +560,25 @@ export type Character = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type CharacterMediaAssets = {
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
+     * 广告头像
+     */
+    advertiseAvatar?: (MediaAssets);
+    /**
+     * 肖像
+     */
+    portrait?: (MediaAssets);
+    /**
+     * 背景
+     */
+    background?: (MediaAssets);
 };
 
 /**
@@ -618,6 +656,14 @@ export type ChatTopic = {
      */
     tunedLLM?: (TunedLLM);
     /**
+     * 媒体资源
+     */
+    mediaAssets?: (ChatTopicMediaAssets);
+    /**
+     * 主题颜色
+     */
+    themeColor?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -637,6 +683,21 @@ export type ChatTopic = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type ChatTopicMediaAssets = {
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
+     * 广告头像
+     */
+    advertiseAvatar?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
 };
 
 export type Child = {
@@ -840,6 +901,10 @@ export type CreateCharacterDto = {
      * 关键词
      */
     keywords?: string;
+    /**
+     * 媒体资源
+     */
+    mediaAssets?: (CharacterMediaAssets);
 };
 
 export type CreateChatTopicDto = {
@@ -875,6 +940,14 @@ export type CreateChatTopicDto = {
      * 用于聊天主题模型的提示词
      */
     prompt?: string;
+    /**
+     * 媒体资源
+     */
+    mediaAssets?: (ChatTopicMediaAssets);
+    /**
+     * 主题颜色
+     */
+    themeColor?: string;
 };
 
 export type CreateConversationDto = {
@@ -2706,6 +2779,25 @@ export type ListCustomerComplaintPayment = {
     data?: string;
 };
 
+export type MediaAssets = {
+    /**
+     * 图片
+     */
+    image?: (Asset);
+    /**
+     * mp4
+     */
+    mp4?: (Asset);
+    /**
+     * riv
+     */
+    riv?: (Asset);
+    /**
+     * gif
+     */
+    gif?: (Asset);
+};
+
 export type Membership = {
     /**
      * 激活状态
@@ -3865,6 +3957,10 @@ export type UpdateCharacterDto = {
      */
     keywords?: string;
     /**
+     * 媒体资源
+     */
+    mediaAssets?: (CharacterMediaAssets);
+    /**
      * 标签
      */
     tagIds?: Array<(string)>;
@@ -3907,6 +4003,14 @@ export type UpdateChatTopicDto = {
      * 用于聊天主题模型的提示词
      */
     prompt?: string;
+    /**
+     * 媒体资源
+     */
+    mediaAssets?: (ChatTopicMediaAssets);
+    /**
+     * 主题颜色
+     */
+    themeColor?: string;
     /**
      * 聊天主题的LLM Id
      */

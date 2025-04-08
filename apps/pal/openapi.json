@@ -1,5 +1,5 @@
 {
-  "hash": "598483fb4ad79fb6fdf51910d9002410df7a113b7ce081ea3b81ed680f4bebcf",
+  "hash": "095ae67d9311cdfc7a36360212a59d03888d6615d43f9f819b30998e2f674aff",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15377,6 +15377,97 @@
           "avatar"
         ]
       },
+      "Asset": {
+        "type": "object",
+        "properties": {
+          "mimeType": {
+            "type": "string",
+            "description": "类型"
+          },
+          "url": {
+            "type": "string",
+            "description": "地址"
+          },
+          "settings": {
+            "type": "string",
+            "description": "配置"
+          }
+        }
+      },
+      "MediaAssets": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "description": "图片",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "mp4": {
+            "description": "mp4",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "riv": {
+            "description": "riv",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "gif": {
+            "description": "gif",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          }
+        }
+      },
+      "CharacterMediaAssets": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "advertiseAvatar": {
+            "description": "广告头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "portrait": {
+            "description": "肖像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "background": {
+            "description": "背景",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
       "CreateCharacterDto": {
         "type": "object",
         "properties": {
@@ -15467,6 +15558,14 @@
           "keywords": {
             "type": "string",
             "description": "关键词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
           }
         },
         "required": [
@@ -15822,6 +15921,14 @@
             "type": "string",
             "description": "关键词"
           },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -15942,6 +16049,14 @@
           "keywords": {
             "type": "string",
             "description": "关键词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
           },
           "tagIds": {
             "description": "标签",
@@ -16892,6 +17007,35 @@
           }
         }
       },
+      "ChatTopicMediaAssets": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "advertiseAvatar": {
+            "description": "广告头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
       "CreateChatTopicDto": {
         "type": "object",
         "properties": {
@@ -16926,6 +17070,18 @@
           "prompt": {
             "type": "string",
             "description": "用于聊天主题模型的提示词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
           }
         },
         "required": [
@@ -16971,6 +17127,18 @@
                 "$ref": "#/components/schemas/TunedLLM"
               }
             ]
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
           },
           "id": {
             "type": "string",
@@ -17031,6 +17199,18 @@
           "prompt": {
             "type": "string",
             "description": "用于聊天主题模型的提示词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
           },
           "tunedLLMId": {
             "type": "string",

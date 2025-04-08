@@ -34,6 +34,43 @@ const mockChatTopic = (
   description: 'description',
   prompt: 'Test chatTopic prompt',
   tunedLLMId: tunedLLMId || new ObjectId().toString(),
+  themeColor: '#00ff00',
+  mediaAssets: {
+    avatar: {
+      image: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      mp4: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      gif: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+    },
+    cover: {
+      image: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      mp4: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      gif: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+    },
+  },
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-chat-topic-test`;

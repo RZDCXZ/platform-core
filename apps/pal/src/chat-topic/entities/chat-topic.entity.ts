@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
+import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import {
+  IsHexColor,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
@@ -10,9 +11,33 @@ import {
 import { Document } from 'mongoose';
 import autopopulate from 'mongoose-autopopulate';
 
+import { MediaAssets } from 'src/common/media-assets.entity';
 import { helper } from 'src/lib/mongoose-helper';
 import { MongoEntity } from 'src/mongo';
 import { TunedLLM } from 'src/tuned-llm';
+
+export class ChatTopicMediaAssets {
+  /**
+   * 头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  avatar?: MediaAssets;
+
+  /**
+   * 广告头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  advertiseAvatar?: MediaAssets;
+
+  /**
+   * 封面
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  cover?: MediaAssets;
+}
 
 @Schema()
 export class ChatTopicDoc {
@@ -79,6 +104,21 @@ export class ChatTopicDoc {
   @IsMongoId()
   @Prop({ type: String, ref: TunedLLM.name, autopopulate: true })
   tunedLLM?: TunedLLM;
+
+  /**
+   * 媒体资源
+   */
+  @IsOptional()
+  @Prop({ type: ChatTopicMediaAssets })
+  mediaAssets?: ChatTopicMediaAssets;
+
+  /**
+   * 主题颜色
+   */
+  @IsOptional()
+  @IsHexColor()
+  @Prop()
+  themeColor?: string;
 }
 
 export const ChatTopicSchema = helper(

@@ -47,6 +47,59 @@ const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   story: 'Test character story',
   tagIds: [],
   series: series,
+  mediaAssets: {
+    avatar: {
+      image: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      mp4: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      gif: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+    },
+    background: {
+      image: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      mp4: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      gif: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+    },
+    portrait: {
+      image: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      mp4: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+      gif: {
+        mimeType: 'mime_type',
+        url: 'http://localhost',
+        settings: 'settings',
+      },
+    },
+  },
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-character-test`;

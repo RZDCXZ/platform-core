@@ -15,6 +15,7 @@ import {
 import { Document, SchemaTypes } from 'mongoose';
 import autopopulate from 'mongoose-autopopulate';
 
+import { MediaAssets } from 'src/common/media-assets.entity';
 import { Gender, Person } from 'src/common/person';
 import { helper } from 'src/lib/mongoose-helper';
 import { SortFields } from 'src/lib/sort';
@@ -26,6 +27,36 @@ import { Voice } from 'src/voice';
 export enum CharacterType {
   IP = 'IP',
   PRESET = 'PRESET',
+}
+
+export class CharacterMediaAssets {
+  /**
+   * 头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  avatar?: MediaAssets;
+
+  /**
+   * 广告头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  advertiseAvatar?: MediaAssets;
+
+  /**
+   * 肖像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  portrait?: MediaAssets;
+
+  /**
+   * 背景
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  background?: MediaAssets;
 }
 
 @Schema()
@@ -198,6 +229,13 @@ export class CharacterDoc {
   @IsString()
   @Prop()
   keywords?: string;
+
+  /**
+   * 媒体资源
+   */
+  @IsOptional()
+  @Prop({ type: CharacterMediaAssets })
+  mediaAssets?: CharacterMediaAssets;
 }
 
 export const CharacterSchema = helper(
