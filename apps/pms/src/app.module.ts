@@ -13,7 +13,6 @@ import memcachedStore from 'cache-manager-memcached-store';
 import MemCache from 'memcache-pp';
 
 import { AccessControlModule, PmsAccessControlGuard } from './access-control';
-import { AssetModule } from './asset';
 import { AuthModule, JwtAuthGuard } from './auth';
 import { AuthClientModule } from './auth-client';
 // eslint-disable-next-line import/order
@@ -28,7 +27,6 @@ import { DeviceSeriesModule } from './device-series/device-series.module';
 import { DeviceModule } from './device/device.module'; // eslint-disable-line
 
 import { HelloController } from './hello.controller';
-import { LabelModule } from './label';
 import { LeadsModule } from './leads';
 import { MarkdownContentModule } from './markdown-content';
 import { MaterialModule } from './material/material.module';
@@ -38,7 +36,6 @@ import { RedisModule } from './redis';
 import { ResellerModule } from './reseller';
 import { StockTxnModule } from './stock-txn';
 import { WebsiteContentModule } from './website-content';
-import { WorkModule } from './work';
 
 @Module({
   imports: [
@@ -81,11 +78,8 @@ import { WorkModule } from './work';
     StockTxnModule,
     ScheduleModule.forRoot(),
     WebsiteContentModule,
-    WorkModule,
     LeadsModule,
     MarkdownContentModule,
-    LabelModule,
-    AssetModule,
     DataAggregationModule,
     PortalClientModule,
   ],

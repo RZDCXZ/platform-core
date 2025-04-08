@@ -5,7 +5,6 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { delay } from '@repo/ts-utils/helpers';
-import { ObjectId } from 'mongodb';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
@@ -15,7 +14,6 @@ import { CharacterService, CharacterType } from 'src/character';
 import { errCodes } from 'src/common';
 import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
-import { DeviceService, PalDeviceStatus } from 'src/device';
 import { DeviceGiftCard, DeviceGiftCardService } from 'src/device-gift-card';
 import { RedeemByCodeDto } from 'src/membership/dto/redeem-by-code.dto';
 import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
@@ -29,7 +27,6 @@ import { generateSn, mockUser } from './factory';
 describe('redeem by code (e2e)', () => {
   let app: INestApplication;
   let uid: string;
-  let deviceService: DeviceService;
   let token: string;
   let virtualDeviceService: VirtualDeviceService;
   let planService: PlanService;
@@ -142,7 +139,6 @@ describe('redeem by code (e2e)', () => {
 
     planService = moduleFixture.get<PlanService>(PlanService);
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
-    deviceService = moduleFixture.get<DeviceService>(DeviceService);
     ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
     tunedLLMService = moduleFixture.get<TunedLLMService>(TunedLLMService);
     campaignService = moduleFixture.get<CampaignService>(CampaignService);
@@ -261,16 +257,10 @@ describe('redeem by code (e2e)', () => {
 
   it('Redeemable virtual device not found (All virtual devices has been redeemed).', async () => {
     const virtualDevice = await mockVirtualDevice();
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -317,16 +307,10 @@ describe('redeem by code (e2e)', () => {
 
   it('Successfully redeem by code', async () => {
     const virtualDevice = await mockVirtualDevice();
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,

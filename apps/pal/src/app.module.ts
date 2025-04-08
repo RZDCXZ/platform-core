@@ -23,13 +23,10 @@ import { ChatTopicModule } from './chat-topic';
 import { RouteLoggerMiddleware } from './common/route-logger.middleware';
 import { settings } from './config';
 import { ConversationModule } from './conversation';
-import { CustomerComplaintModule } from './customer-complaint/customer-complaint.module';
 import { DataAggModule } from './data-agg';
 import { DataAggregationModule } from './data-aggregation';
 import { DeviceAuthModule } from './device-auth/device-auth.module';
 import { DeviceGiftCardModule } from './device-gift-card';
-import { DeviceModule } from './device/device.module'; // eslint-disable-line
-
 import { DeviceLogModule } from './device-log';
 import { DgcGenRecordModule } from './dgc-gen-record';
 import { DiscountOrderTicketModule } from './discount-order-ticket';
@@ -38,13 +35,11 @@ import { GearCheckInRecordModule } from './gear-check-in-record/gear-check-in-re
 import { HelloController } from './hello.controller';
 import { InboxMessageModule } from './inbox-message';
 import { InvitationModule } from './invitation';
-import { LeadsModule } from './leads';
 import { MembershipModule } from './membership';
 import { MqttModule } from './mqtt';
 import { OrderModule } from './order';
 import { PaymentModule } from './payment';
 import { PlanModule } from './plan';
-import { PmsClientModule } from './pms-client';
 import { PresetPromptModule } from './preset-prompt/preset-prompt.module';
 import { PublishMessageModule } from './publish-message';
 import { RedisModule } from './redis';
@@ -60,7 +55,6 @@ import { UserModule } from './user/user.module';
 import { UserCheckInRecordModule } from './user-check-in-record/user-check-in-record.module';
 import { VirtualDeviceModule } from './virtual-device/virtual-device.module';
 import { VoiceModule } from './voice';
-import { WebsiteContentModule } from './website-content';
 
 @Module({
   imports: [
@@ -89,16 +83,13 @@ import { WebsiteContentModule } from './website-content';
     PresetPromptModule,
     ConversationModule,
     DeviceAuthModule,
-    DeviceModule,
     DeviceLogModule,
     EventEmitterModule.forRoot(),
     InboxMessageModule,
-    LeadsModule,
     MembershipModule,
     OrderModule,
     PaymentModule,
     PlanModule,
-    PmsClientModule,
     PublishMessageModule,
     RedisModule,
     ReportModule,
@@ -113,13 +104,11 @@ import { WebsiteContentModule } from './website-content';
     VirtualDeviceModule,
     VoiceModule,
     DiscountOrderTicketModule,
-    CustomerComplaintModule,
     InvitationModule,
     FeedbackModule,
     CampaignModule,
     DeviceGiftCardModule,
     DgcGenRecordModule,
-    WebsiteContentModule,
     DataAggregationModule,
     DataAggModule,
     AccessPolicyModule,

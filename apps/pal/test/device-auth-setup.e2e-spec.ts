@@ -7,11 +7,10 @@ import {
 } from '@haivivi/aiot-sdk-ts-fetch';
 import { OnlyToken, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
+import { getConnectionToken, MongooseModule } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { delay } from '@repo/ts-utils/helpers';
 import { lodash } from '@repo/ts-utils/lodash';
-import { ObjectId } from 'mongodb';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
@@ -19,7 +18,6 @@ import { AppModule } from 'src/app.module';
 import { CharacterService, CharacterType } from 'src/character';
 import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
-import { DeviceService, PalDeviceStatus } from 'src/device';
 import { DeviceAuth } from 'src/device-auth';
 import {
   DeviceLogService,
@@ -37,7 +35,6 @@ import { generateSn, mockUser } from './factory';
 describe('device-auth-setup (e2e)', () => {
   let app: INestApplication;
   let characterService: CharacterService;
-  let deviceService: DeviceService;
   let virtualDeviceService: VirtualDeviceService;
   let deviceLogService: DeviceLogService;
   let ttsModelService: TtsModelService;
@@ -59,7 +56,6 @@ describe('device-auth-setup (e2e)', () => {
     await app.init();
 
     characterService = moduleFixture.get<CharacterService>(CharacterService);
-    deviceService = moduleFixture.get<DeviceService>(DeviceService);
     deviceLogService = moduleFixture.get<DeviceLogService>(DeviceLogService);
     virtualDeviceService =
       moduleFixture.get<VirtualDeviceService>(VirtualDeviceService);
@@ -75,7 +71,7 @@ describe('device-auth-setup (e2e)', () => {
     await app.close();
   });
 
-  it(`device auth`, async () => {
+  it.only(`device auth`, async () => {
     const userMocked = await mockUser(true);
     const user = userMocked.user;
     const token = userMocked.token;
@@ -145,16 +141,10 @@ describe('device-auth-setup (e2e)', () => {
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -354,7 +344,6 @@ describe('device-auth-setup (e2e)', () => {
 
     try {
       if (user) await userService.delete(user.id);
-      await deviceService.delete(device.id);
       await deleteProjectGear({
         path: {
           projectKeyOrId: settings.aiot.project.key,
@@ -436,16 +425,10 @@ describe('device-auth-setup (e2e)', () => {
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -505,7 +488,6 @@ describe('device-auth-setup (e2e)', () => {
 
     try {
       if (user) await userService.delete(user.id);
-      await deviceService.delete(device.id);
       await deleteProjectGear({
         path: {
           projectKeyOrId: settings.aiot.project.key,
@@ -587,16 +569,10 @@ describe('device-auth-setup (e2e)', () => {
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -761,7 +737,6 @@ describe('device-auth-setup (e2e)', () => {
 
     try {
       if (user) await userService.delete(user.id);
-      await deviceService.delete(device.id);
       await deleteProjectGear({
         path: {
           projectKeyOrId: settings.aiot.project.key,

@@ -5,7 +5,6 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { delay } from '@repo/ts-utils/helpers';
-import { ObjectId } from 'mongodb';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 
@@ -13,7 +12,6 @@ import { AppModule } from 'src/app.module';
 import { CharacterService, CharacterType } from 'src/character';
 import { Gender } from 'src/common/person';
 import { settings } from 'src/config';
-import { DeviceService, PalDeviceStatus } from 'src/device';
 import { OrderService } from 'src/order';
 import { PaymentService } from 'src/payment';
 import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
@@ -27,7 +25,6 @@ import { generateSn, mockUser } from './factory';
 describe('device-first-bind (e2e)', () => {
   let app: INestApplication;
   let characterService: CharacterService;
-  let deviceService: DeviceService;
   let virtualDeviceService: VirtualDeviceService;
   let ttsModelService: TtsModelService;
   let tunedLLMService: TunedLLMService;
@@ -50,7 +47,6 @@ describe('device-first-bind (e2e)', () => {
     await app.init();
 
     characterService = moduleFixture.get<CharacterService>(CharacterService);
-    deviceService = moduleFixture.get<DeviceService>(DeviceService);
     virtualDeviceService =
       moduleFixture.get<VirtualDeviceService>(VirtualDeviceService);
     ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
@@ -148,16 +144,10 @@ describe('device-first-bind (e2e)', () => {
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,

@@ -165,45 +165,6 @@ export type ApplicationQr = {
     downloadUrl?: string;
 };
 
-export type Asset = {
-    /**
-     * 美术资源名
-     */
-    name: string;
-    /**
-     * 标签
-     */
-    labels?: Array<Label>;
-    /**
-     * 内容
-     */
-    content?: string;
-    /**
-     * 文件类型
-     */
-    type?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-};
-
 export type BatchBoundDeviceDto = {
     fileUrl: string;
     notes?: string;
@@ -218,27 +179,6 @@ export type BomItem = {
      * 物料数量
      */
     quantity: number;
-};
-
-export type CharacterType = 'IP' | 'PRESET';
-
-export type CreateAssetDto = {
-    /**
-     * 标签
-     */
-    labelIds?: Array<(string)>;
-    /**
-     * 美术资源名
-     */
-    name: string;
-    /**
-     * 内容
-     */
-    content?: string;
-    /**
-     * 文件类型
-     */
-    type?: string;
 };
 
 export type CreateDeviceDto = {
@@ -320,21 +260,6 @@ export type CreateDeviceSeriesDto = {
      * 商业单位（business unit）
      */
     bu: string;
-};
-
-export type CreateLabelDto = {
-    /**
-     * 标签名
-     */
-    name: string;
-    /**
-     * 标签描述
-     */
-    description?: string;
-    /**
-     * 标签key
-     */
-    key: string;
 };
 
 export type CreateLeadsDto = {
@@ -630,8 +555,6 @@ export type DeviceGenRecord = {
 
 export type DeviceGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
 
-export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED';
-
 export type DeviceMfr = {
     /**
      * 生产商名称
@@ -733,8 +656,14 @@ export type DeviceSeriesCountResult = {
     count: number;
 };
 
+/**
+ * 设备状态
+ */
 export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED';
 
+/**
+ * PMS状态
+ */
 export type DeviceStockStatus = 'STOCK_OUT' | 'IN_STOCK';
 
 export type FaqItem = {
@@ -770,227 +699,6 @@ export type FaqPage = {
 export type FaqSection = {
     title?: string;
     items?: Array<FaqItem>;
-};
-
-export type GearBattery = {
-    /**
-     * 当前的百分比
-     */
-    percentage?: number;
-    /**
-     * 是否在充电
-     */
-    is_charging?: boolean;
-    /**
-     * 电压(毫伏)
-     */
-    voltage?: number;
-    /**
-     * 摄氏度
-     */
-    temperature?: number;
-    /**
-     * 电池原始容量 mAh
-     */
-    original_capacity?: number;
-    /**
-     * 电池当前容量 mAh
-     */
-    current_capacity?: number;
-    /**
-     * 充电循环次数
-     */
-    cycle_count?: number;
-};
-
-export type GearState = {
-    /**
-     * 更新时间: int64 milliseconds since Unix epoch
-     */
-    time?: number;
-    update_at?: number;
-    state?: string;
-};
-
-export type GearStateResult = {
-    /**
-     * state
-     */
-    state?: (GearState);
-    /**
-     * stats
-     */
-    stats?: (GearStats);
-};
-
-export type GearStats = {
-    /**
-     * 更新时间: int64 milliseconds since Unix epoch
-     */
-    time?: number;
-    /**
-     * 上次的系统重置时间戳: int64 milliseconds since Unix epoch
-     */
-    last_reset_at?: number;
-    /**
-     * 音量
-     */
-    volume?: (GearVolume);
-    /**
-     * 电量
-     */
-    battery?: (GearBattery);
-    /**
-     * WIFI
-     */
-    wifi_network?: (GearWifiNetwork);
-    /**
-     * 系统版本
-     */
-    system_version?: (GearSystemVersion);
-    /**
-     * 已存储 WiFi 记录
-     */
-    wifi_store?: (GearWifiStore);
-    /**
-     * WiFi 扫描结果
-     */
-    wifi_scan?: (GearWifiScan);
-    /**
-     * 系统CPU
-     */
-    system_cpu?: (GearSystemCpu);
-    /**
-     * 系统内存
-     */
-    system_mem?: (GearSystemMem);
-    /**
-     * 闪存/硬盘
-     */
-    system_disk?: Array<GearSystemDisk>;
-};
-
-export type GearSystemCpu = {
-    /**
-     * 5 分钟的平均 load
-     */
-    load_avg?: number;
-    /**
-     * cores
-     */
-    cores?: number;
-    /**
-     * 摄氏度
-     */
-    temperature?: number;
-};
-
-export type GearSystemDisk = {
-    /**
-     * 总数 KB
-     */
-    total?: number;
-    /**
-     * 可用 KB
-     */
-    available?: number;
-};
-
-export type GearSystemMem = {
-    /**
-     * 总数 KB
-     */
-    total?: number;
-    /**
-     * 空闲 KB
-     */
-    free?: number;
-    /**
-     * 已使用 KB
-     */
-    used?: number;
-};
-
-export type GearSystemVersion = {
-    /**
-     * 更新时间
-     */
-    update_at?: number;
-    /**
-     * 当前 build 版本
-     */
-    current_build?: number;
-    /**
-     * 当前版本
-     */
-    currenct_version?: string;
-    /**
-     * 当前安装的 build 版本
-     */
-    installing_build?: number;
-    /**
-     * 当前安装的版本
-     */
-    installing_version?: string;
-    /**
-     * 安装进度
-     */
-    installing_percentage?: number;
-};
-
-export type GearVolume = {
-    update_at: number;
-};
-
-export type GearWifiNetwork = {
-    /**
-     * IP
-     */
-    ip?: string;
-    /**
-     * gateway
-     */
-    gateway?: string;
-    /**
-     * dns
-     */
-    dns?: Array<(string)>;
-    /**
-     * ssid
-     */
-    ssid?: string;
-    /**
-     * bssid
-     */
-    bssid?: string;
-    /**
-     * security
-     */
-    security?: string;
-    /**
-     * rssi
-     */
-    rssi?: number;
-    /**
-     * mac
-     */
-    mac?: string;
-};
-
-export type GearWifiScan = {
-    update_at?: number;
-    /**
-     * list
-     */
-    list?: Array<WifiScan>;
-};
-
-export type GearWifiStore = {
-    update_at?: number;
-    /**
-     * list
-     */
-    list?: Array<WifiStore>;
 };
 
 export type GetDeviceByEid = {
@@ -1090,41 +798,6 @@ export type HomePage = {
 
 export type InboundDeviceDto = {
     notes?: string;
-};
-
-export type Label = {
-    /**
-     * 标签名
-     */
-    name: string;
-    /**
-     * 标签描述
-     */
-    description?: string;
-    /**
-     * 标签key
-     */
-    key: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type Leads = {
@@ -1302,32 +975,6 @@ export type OutboundDeviceDto = {
     resellerId?: string;
     notes?: string;
 };
-
-export type PalInfoUser = {
-    createAt?: Date;
-    phone?: string;
-    dialingPrefix?: string;
-    vdTtl: number;
-    deviceTtl: number;
-    gtmLabels: Array<(string)>;
-    expireAt?: Date;
-    registerIp?: string;
-    idVerified?: boolean;
-};
-
-export type PalInfoVirtualDevice = {
-    characterType: CharacterType;
-    characterName: string;
-    bindAt?: Date;
-    createAt?: Date;
-    updateAt?: Date;
-    hasKidInfo: boolean;
-    voicer: string;
-    presetPromptsNum: number;
-    hasPrompt: boolean;
-};
-
-export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
 
 export type PrivacyPolicyPage = {
     langCode: string;
@@ -1540,52 +1187,6 @@ export type Shop = {
     updateBy?: string;
 };
 
-export type StockItem = {
-    status: DeviceStatus;
-    stockStatus: DeviceStockStatus;
-    stockOutboundType?: StockTxnOutboundType;
-    /**
-     * SN 取值：device.sn
-     */
-    sn: string;
-    /**
-     * SKU 取值：device.sku
-     */
-    sku: string;
-    /**
-     * 销售渠道, 取值：device.seller.name
-     */
-    sellerName: string;
-    /**
-     * 生产批次, 取值：device.mfrWeek
-     */
-    mfrWeek?: string;
-    /**
-     * 设备（销售）状态更新时间, 取值：device.statusUpdateAt
-     */
-    statusUpdateAt?: Date;
-    /**
-     * 经销商, 取值 device.stockState.reseller.name
-     */
-    stockResellerName?: string;
-    /**
-     * 出入库状态更新时间,取值 device.stockState.updateAt
-     */
-    stockStatusUpdateAt: Date;
-    /**
-     * 激活 IP, 取值 device.activeIp
-     */
-    activateIp?: string;
-    /**
-     * 异常状态
-     */
-    abnormalStates?: Array<('NO_ABNORMAL' | 'REFUNDED_NO_RECEIVED' | 'REFUND_ONLY' | 'ABNORMAL_SHIPPING' | 'PENDING_SHIPMENT' | 'IN_USE_AFTER_DESTRUCTION' | 'ACTIVED_BEFORE_SHIPPING' | 'ACTIVED_AFTER_DESTRUCTION')>;
-    /**
-     * 销售订单号
-     */
-    salesOrderNo?: string;
-};
-
 export type StockSnapshot = {
     cutoffTime: Date;
     mfrNo: number;
@@ -1770,6 +1371,9 @@ export type StockTxnFileRequest = {
  */
 export type StockTxnMethod = 'DIRECT' | 'BATCH';
 
+/**
+ * 出库类型
+ */
 export type StockTxnOutboundType = 'RETAIL' | 'WHOLESALE';
 
 /**
@@ -1798,25 +1402,6 @@ export type UpdateActivationStatusDto = {
      * 激活时的 ip 地址
      */
     activateIp?: string;
-};
-
-export type UpdateAssetDto = {
-    /**
-     * 美术资源名
-     */
-    name?: string;
-    /**
-     * 内容
-     */
-    content?: string;
-    /**
-     * 文件类型
-     */
-    type?: string;
-    /**
-     * 标签
-     */
-    labelIds?: Array<(string)>;
 };
 
 export type UpdateBomDto = {
@@ -1908,21 +1493,6 @@ export type UpdateDeviceSeriesDto = {
      * 商业单位（business unit）
      */
     bu?: string;
-};
-
-export type UpdateLabelDto = {
-    /**
-     * 标签名
-     */
-    name?: string;
-    /**
-     * 标签描述
-     */
-    description?: string;
-    /**
-     * 标签key
-     */
-    key?: string;
 };
 
 export type UpdateLastSeenDto = {
@@ -2188,87 +1758,6 @@ export type UserAgreementPage = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type WifiScan = {
-    /**
-     * ssid
-     */
-    ssid?: string;
-    /**
-     * rssi
-     */
-    rssi?: number;
-    /**
-     * security
-     */
-    security?: string;
-    /**
-     * bssid
-     */
-    bssid?: string;
-};
-
-export type WifiStore = {
-    /**
-     * 该 WiFi 的上次连接时间，如果存储后从未连接过（例如通过 Command 设置的），则不上传此字段，或者上传 0
-     */
-    last_connect_at?: number;
-    /**
-     * ssid
-     */
-    ssid?: string;
-    /**
-     * security
-     */
-    security?: string;
-};
-
-export type WorkAIotInfo = {
-    activateAt?: Date;
-    activateIp?: string;
-    lastSeenAt?: Date;
-    lastSeenIp?: string;
-    state: GearStateResult;
-};
-
-export type WorkPalDeviceLog = {
-    createAt?: Date;
-    type: DeviceLogType;
-    payload?: string;
-};
-
-export type WorkPalInfo = {
-    virtualDevice: PalInfoVirtualDevice;
-    user: PalInfoUser;
-};
-
-export type WorkPalPayment = {
-    planType: PlanType;
-    planName: string;
-    createAt?: Date;
-    expireAtAfterPurchase?: string;
-};
-
-export type WorkPmsInfo = {
-    sku: string;
-    productPicture?: string;
-    seriesName: string;
-    mfrName: string;
-    sellerName: string;
-    status: DeviceStatus;
-    stockStatus?: DeviceStockStatus;
-    outboundType?: StockTxnOutboundType;
-    abnormalStates?: Array<DeviceAbnormalState>;
-};
-
-export type WorkSnInfoResult = {
-    sn: string;
-    seriesNo: number;
-    mfrNo: number;
-    sellerNo: number;
-    year: number;
-    week: number;
 };
 
 export type HelloResponse = (HealthCheckResult);
@@ -3784,123 +3273,6 @@ export type UpsertGiztoyApplicationContentResponse = (GiztoyApplicationPage);
 
 export type UpsertGiztoyApplicationContentError = unknown;
 
-export type ListStockItemData = {
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        /**
-         * 排序参数
-         */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'statusUpdateAt' | '-statusUpdateAt' | 'stockState.updateAt' | '-stockState.updateAt';
-        /**
-         * 异常状态
-         */
-        abnormalStates?: Array<('NO_ABNORMAL' | 'REFUNDED_NO_RECEIVED' | 'REFUND_ONLY' | 'ABNORMAL_SHIPPING' | 'PENDING_SHIPMENT' | 'IN_USE_AFTER_DESTRUCTION' | 'ACTIVED_BEFORE_SHIPPING' | 'ACTIVED_AFTER_DESTRUCTION')>;
-        mfrWeek?: Array<(string)>;
-        /**
-         * 销售订单号
-         */
-        salesOrderNo?: Array<(string)>;
-        sku?: Array<(string)>;
-        sn?: Array<(string)>;
-        status?: Array<(string)>;
-        'stockState.reseller'?: Array<(string)>;
-        'stockState.status'?: Array<(string)>;
-    };
-};
-
-export type ListStockItemResponse = (Array<StockItem>);
-
-export type ListStockItemError = unknown;
-
-export type GetWorkSnInfoData = {
-    path: {
-        sn: string;
-    };
-};
-
-export type GetWorkSnInfoResponse = (WorkSnInfoResult);
-
-export type GetWorkSnInfoError = unknown;
-
-export type GetWorkSnInfoAIotData = {
-    path: {
-        sn: string;
-    };
-};
-
-export type GetWorkSnInfoAIotResponse = (WorkAIotInfo);
-
-export type GetWorkSnInfoAIotError = unknown;
-
-export type GetWorkSnInfoPmsData = {
-    path: {
-        sn: string;
-    };
-};
-
-export type GetWorkSnInfoPmsResponse = (WorkPmsInfo);
-
-export type GetWorkSnInfoPmsError = unknown;
-
-export type GetWorkSnInfoPalData = {
-    path: {
-        sn: string;
-    };
-};
-
-export type GetWorkSnInfoPalResponse = (WorkPalInfo);
-
-export type GetWorkSnInfoPalError = unknown;
-
-export type ListWorkSnInfoPalPaymentsData = {
-    path: {
-        sn: string;
-    };
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-    };
-};
-
-export type ListWorkSnInfoPalPaymentsResponse = (Array<WorkPalPayment>);
-
-export type ListWorkSnInfoPalPaymentsError = unknown;
-
-export type ListWrokSnInfoPalDeviceLogsData = {
-    path: {
-        sn: string;
-    };
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-    };
-};
-
-export type ListWrokSnInfoPalDeviceLogsResponse = (Array<WorkPalDeviceLog>);
-
-export type ListWrokSnInfoPalDeviceLogsError = unknown;
-
 export type CreateLeadsData = {
     body: CreateLeadsDto;
 };
@@ -4072,168 +3444,6 @@ export type DeleteMarkdownContentData = {
 export type DeleteMarkdownContentResponse = (void);
 
 export type DeleteMarkdownContentError = unknown;
-
-export type CreateLabelData = {
-    body: CreateLabelDto;
-};
-
-export type CreateLabelResponse = (Label);
-
-export type CreateLabelError = unknown;
-
-export type ListLabelData = {
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 标签描述
-         */
-        description?: string;
-        /**
-         * 描述 模糊查询
-         */
-        description_like?: string;
-        /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
-        /**
-         * 标签key
-         */
-        key?: Array<(string)>;
-        /**
-         * 标签名
-         */
-        name?: string;
-        /**
-         * 名称 模糊查询
-         */
-        name_like?: string;
-    };
-};
-
-export type ListLabelResponse = (Array<Label>);
-
-export type ListLabelError = unknown;
-
-export type GetLabelData = {
-    path: {
-        labelId: string;
-    };
-};
-
-export type GetLabelResponse = (Label);
-
-export type GetLabelError = unknown;
-
-export type UpdateLabelData = {
-    body: UpdateLabelDto;
-    path: {
-        labelId: string;
-    };
-};
-
-export type UpdateLabelResponse = (Label);
-
-export type UpdateLabelError = unknown;
-
-export type DeleteLabelData = {
-    path: {
-        labelId: string;
-    };
-};
-
-export type DeleteLabelResponse = (void);
-
-export type DeleteLabelError = unknown;
-
-export type CreateAssetData = {
-    body: CreateAssetDto;
-};
-
-export type CreateAssetResponse = (Asset);
-
-export type CreateAssetError = unknown;
-
-export type ListAssetData = {
-    query?: {
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
-        /**
-         * 标签
-         */
-        labelIds?: Array<(string)>;
-        /**
-         * 美术资源名
-         */
-        name?: string;
-        /**
-         * 名称 模糊查询
-         */
-        name_like?: string;
-        /**
-         * 文件类型
-         */
-        type?: string;
-        /**
-         * 类型 前缀匹配
-         */
-        type_start?: string;
-    };
-};
-
-export type ListAssetResponse = (Array<Asset>);
-
-export type ListAssetError = unknown;
-
-export type GetAssetData = {
-    path: {
-        assetId: string;
-    };
-};
-
-export type GetAssetResponse = (Asset);
-
-export type GetAssetError = unknown;
-
-export type UpdateAssetData = {
-    body: UpdateAssetDto;
-    path: {
-        assetId: string;
-    };
-};
-
-export type UpdateAssetResponse = (Asset);
-
-export type UpdateAssetError = unknown;
-
-export type DeleteAssetData = {
-    path: {
-        assetId: string;
-    };
-};
-
-export type DeleteAssetResponse = (void);
-
-export type DeleteAssetError = unknown;
 
 export type GetStockSnapshotDailyTimelineData = {
     query?: {
@@ -5126,128 +4336,6 @@ export const UpsertGiztoyApplicationContentResponseTransformer: UpsertGiztoyAppl
     return data;
 };
 
-export type ListStockItemResponseTransformer = (data: any) => Promise<ListStockItemResponse>;
-
-export type StockItemModelResponseTransformer = (data: any) => StockItem;
-
-export const StockItemModelResponseTransformer: StockItemModelResponseTransformer = data => {
-    if (data?.statusUpdateAt) {
-        data.statusUpdateAt = new Date(data.statusUpdateAt);
-    }
-    if (data?.stockStatusUpdateAt) {
-        data.stockStatusUpdateAt = new Date(data.stockStatusUpdateAt);
-    }
-    return data;
-};
-
-export const ListStockItemResponseTransformer: ListStockItemResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(StockItemModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetWorkSnInfoAIotResponseTransformer = (data: any) => Promise<GetWorkSnInfoAIotResponse>;
-
-export type WorkAIotInfoModelResponseTransformer = (data: any) => WorkAIotInfo;
-
-export const WorkAIotInfoModelResponseTransformer: WorkAIotInfoModelResponseTransformer = data => {
-    if (data?.activateAt) {
-        data.activateAt = new Date(data.activateAt);
-    }
-    if (data?.lastSeenAt) {
-        data.lastSeenAt = new Date(data.lastSeenAt);
-    }
-    return data;
-};
-
-export const GetWorkSnInfoAIotResponseTransformer: GetWorkSnInfoAIotResponseTransformer = async (data) => {
-    WorkAIotInfoModelResponseTransformer(data);
-    return data;
-};
-
-export type GetWorkSnInfoPalResponseTransformer = (data: any) => Promise<GetWorkSnInfoPalResponse>;
-
-export type WorkPalInfoModelResponseTransformer = (data: any) => WorkPalInfo;
-
-export type PalInfoVirtualDeviceModelResponseTransformer = (data: any) => PalInfoVirtualDevice;
-
-export const PalInfoVirtualDeviceModelResponseTransformer: PalInfoVirtualDeviceModelResponseTransformer = data => {
-    if (data?.bindAt) {
-        data.bindAt = new Date(data.bindAt);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export type PalInfoUserModelResponseTransformer = (data: any) => PalInfoUser;
-
-export const PalInfoUserModelResponseTransformer: PalInfoUserModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.expireAt) {
-        data.expireAt = new Date(data.expireAt);
-    }
-    return data;
-};
-
-export const WorkPalInfoModelResponseTransformer: WorkPalInfoModelResponseTransformer = data => {
-    if (data?.virtualDevice) {
-        PalInfoVirtualDeviceModelResponseTransformer(data.virtualDevice);
-    }
-    if (data?.user) {
-        PalInfoUserModelResponseTransformer(data.user);
-    }
-    return data;
-};
-
-export const GetWorkSnInfoPalResponseTransformer: GetWorkSnInfoPalResponseTransformer = async (data) => {
-    WorkPalInfoModelResponseTransformer(data);
-    return data;
-};
-
-export type ListWorkSnInfoPalPaymentsResponseTransformer = (data: any) => Promise<ListWorkSnInfoPalPaymentsResponse>;
-
-export type WorkPalPaymentModelResponseTransformer = (data: any) => WorkPalPayment;
-
-export const WorkPalPaymentModelResponseTransformer: WorkPalPaymentModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    return data;
-};
-
-export const ListWorkSnInfoPalPaymentsResponseTransformer: ListWorkSnInfoPalPaymentsResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(WorkPalPaymentModelResponseTransformer);
-    }
-    return data;
-};
-
-export type ListWrokSnInfoPalDeviceLogsResponseTransformer = (data: any) => Promise<ListWrokSnInfoPalDeviceLogsResponse>;
-
-export type WorkPalDeviceLogModelResponseTransformer = (data: any) => WorkPalDeviceLog;
-
-export const WorkPalDeviceLogModelResponseTransformer: WorkPalDeviceLogModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    return data;
-};
-
-export const ListWrokSnInfoPalDeviceLogsResponseTransformer: ListWrokSnInfoPalDeviceLogsResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(WorkPalDeviceLogModelResponseTransformer);
-    }
-    return data;
-};
-
 export type CreateLeadsResponseTransformer = (data: any) => Promise<CreateLeadsResponse>;
 
 export type LeadsModelResponseTransformer = (data: any) => Leads;
@@ -5317,93 +4405,6 @@ export type UpdateMarkdownContentResponseTransformer = (data: any) => Promise<Up
 
 export const UpdateMarkdownContentResponseTransformer: UpdateMarkdownContentResponseTransformer = async (data) => {
     MarkdownContentModelResponseTransformer(data);
-    return data;
-};
-
-export type CreateLabelResponseTransformer = (data: any) => Promise<CreateLabelResponse>;
-
-export type LabelModelResponseTransformer = (data: any) => Label;
-
-export const LabelModelResponseTransformer: LabelModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export const CreateLabelResponseTransformer: CreateLabelResponseTransformer = async (data) => {
-    LabelModelResponseTransformer(data);
-    return data;
-};
-
-export type ListLabelResponseTransformer = (data: any) => Promise<ListLabelResponse>;
-
-export const ListLabelResponseTransformer: ListLabelResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(LabelModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetLabelResponseTransformer = (data: any) => Promise<GetLabelResponse>;
-
-export const GetLabelResponseTransformer: GetLabelResponseTransformer = async (data) => {
-    LabelModelResponseTransformer(data);
-    return data;
-};
-
-export type UpdateLabelResponseTransformer = (data: any) => Promise<UpdateLabelResponse>;
-
-export const UpdateLabelResponseTransformer: UpdateLabelResponseTransformer = async (data) => {
-    LabelModelResponseTransformer(data);
-    return data;
-};
-
-export type CreateAssetResponseTransformer = (data: any) => Promise<CreateAssetResponse>;
-
-export type AssetModelResponseTransformer = (data: any) => Asset;
-
-export const AssetModelResponseTransformer: AssetModelResponseTransformer = data => {
-    if (Array.isArray(data?.labels)) {
-        data.labels.forEach(LabelModelResponseTransformer);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export const CreateAssetResponseTransformer: CreateAssetResponseTransformer = async (data) => {
-    AssetModelResponseTransformer(data);
-    return data;
-};
-
-export type ListAssetResponseTransformer = (data: any) => Promise<ListAssetResponse>;
-
-export const ListAssetResponseTransformer: ListAssetResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(AssetModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetAssetResponseTransformer = (data: any) => Promise<GetAssetResponse>;
-
-export const GetAssetResponseTransformer: GetAssetResponseTransformer = async (data) => {
-    AssetModelResponseTransformer(data);
-    return data;
-};
-
-export type UpdateAssetResponseTransformer = (data: any) => Promise<UpdateAssetResponse>;
-
-export const UpdateAssetResponseTransformer: UpdateAssetResponseTransformer = async (data) => {
-    AssetModelResponseTransformer(data);
     return data;
 };
 

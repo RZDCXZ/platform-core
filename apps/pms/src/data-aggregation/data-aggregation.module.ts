@@ -9,7 +9,6 @@ import { Device, DeviceSchema } from 'src/device';
 import { DeviceMfr, DeviceMfrSchema } from 'src/device-mfr';
 import { DeviceSeller, DeviceSellerSchema } from 'src/device-seller';
 import { DeviceSeries, DeviceSeriesSchema } from 'src/device-series';
-import { PalClientModule } from 'src/pal-client';
 import { Reseller, ResellerSchema } from 'src/reseller';
 
 import { DataAggregationController } from './data-aggregation.controller';
@@ -50,7 +49,6 @@ import { TakeStockSnapshotProcessor } from './take-stock-snapshot.processor';
       name: CRON_TAKE_STOCK_SNAPSHOT,
     }),
     AiotClientModule,
-    PalClientModule,
     AuthClientModule,
   ],
   controllers: [DataAggregationController],

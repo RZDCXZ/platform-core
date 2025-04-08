@@ -16,7 +16,6 @@ import {
   EVENT_VIRTUAL_DEVICE_DELETED,
   EVENT_VIRTUAL_DEVICE_UPDATED,
 } from 'src/config/constants';
-import { DeviceService } from 'src/device';
 import { DeviceLogService } from 'src/device-log';
 import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
 import { OrderService } from 'src/order';
@@ -108,10 +107,6 @@ describe('VirtualDeviceService', () => {
         },
         {
           provide: CharacterService,
-          useValue: {},
-        },
-        {
-          provide: DeviceService,
           useValue: {},
         },
         {

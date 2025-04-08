@@ -4,7 +4,6 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AiotClientModule } from 'src/aiot-client';
 import { CharacterModule } from 'src/character';
 import { ChatTopicModule } from 'src/chat-topic';
-import { DeviceModule } from 'src/device';
 import { DeviceLogModule } from 'src/device-log';
 import { MqttModule } from 'src/mqtt';
 import { OrderModule } from 'src/order';
@@ -26,7 +25,6 @@ import { VirtualDeviceService } from './virtual-device.service';
       { name: VirtualDevice.name, schema: VirtualDeviceSchema },
     ]),
     CharacterModule,
-    DeviceModule,
     AiotClientModule,
     OrderModule,
     PlanModule,
