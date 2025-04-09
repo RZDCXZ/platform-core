@@ -115,8 +115,20 @@ jobs:
         should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/portal-sdk-ts') }}
       secrets: inherit
 
+  push:
+      needs: release-please
+      if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/push') }}
+      uses: ./.github/workflows/release-app.yml
+      with:
+        tag_name: push_tag
+        fetch_sdk: "@haivivi/push-sdk-ts-fetch"
+        docker_image: haivivi-push
+        app_name: push
+        should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/push-sdk-ts') }}
+      secrets: inherit  
+
   notify:
-    needs: [release-please, aiot, auth, pal, palapp, pms, portal]
+    needs: [release-please, aiot, auth, pal, palapp, pms, portal, push]
     if: ${{ always() && needs.release-please.outputs.releases_created == 'true' }}
     runs-on: contabo-hosted
     steps:
@@ -129,6 +141,7 @@ jobs:
           PALAPP_MESSAGE=""
           PMS_MESSAGE=""
           PORTAL_MESSAGE=""
+          PUSH_MESSAGE=""
 
           # 组装 AIoT 消息
           if [[ "${{ needs.aiot.result }}" != "skipped" ]]; then
@@ -270,7 +283,7 @@ jobs:
           fi
 
 
-          # 组装 PMS 消息
+          # 组装 PORTAL 消息
           if [[ "${{ needs.portal.result }}" != "skipped" ]]; then
             if [[ "${{ needs.portal.outputs.docker_image_tag }}" != "" && "${{ needs.portal.outputs.docker_image_tag }}" != "null" ]]; then
               PORTAL_MESSAGE="✅ Portal has been released: ${{ needs.portal.outputs.docker_image_tag }}"
@@ -290,6 +303,26 @@ jobs:
             PORTAL_MESSAGE="⚠️ Portal release skipped"
           fi
 
+          # 组装 PUSH 消息
+          if [[ "${{ needs.push.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.push.outputs.docker_image_tag }}" != "" && "${{ needs.push.outputs.docker_image_tag }}" != "null" ]]; then
+              PUSH_MESSAGE="✅ Push has been released: ${{ needs.push.outputs.docker_image_tag }}"
+            else
+              PUSH_MESSAGE="❌ Push release failed"
+            fi
+
+            if [[ "${{ needs.push.outputs.fetch_sdk_name }}" != "" && "${{ needs.push.outputs.fetch_sdk_name }}" != "null" ]]; then
+              PUSH_MESSAGE="$PUSH_MESSAGE<br>📦 New Push fetch SDK is available: ${{ needs.push.outputs.fetch_sdk_name }}"
+            elif [[ "${{ contains(needs.release-please.outputs.paths_released, 'packages/push-sdk-ts-fetch') }}" == "true" ]]; then
+              PUSH_MESSAGE="$PUSH_MESSAGE<br>❌ Push fetch SDK publish failed"
+            else
+              PUSH_MESSAGE="$PUSH_MESSAGE<br>📦 No new Push fetch SDK available"
+            fi
+
+          else
+            PUSH_MESSAGE="⚠️ Push release skipped"
+          fi
+
           # 输出统一消息
           echo "aiot_message=$AIOT_MESSAGE" >> $GITHUB_OUTPUT
           echo "auth_message=$AUTH_MESSAGE" >> $GITHUB_OUTPUT
@@ -297,6 +330,7 @@ jobs:
           echo "palapp_message=$PALAPP_MESSAGE" >> $GITHUB_OUTPUT
           echo "pms_message=$PMS_MESSAGE" >> $GITHUB_OUTPUT
           echo "portal_message=$PORTAL_MESSAGE" >> $GITHUB_OUTPUT
+          echo "push_message=$PUSH_MESSAGE" >> $GITHUB_OUTPUT
 
 
       - name: Feishu Robot Message
@@ -308,6 +342,7 @@ jobs:
           PALAPP_MESSAGE=$(echo "${{ steps.assemble_message.outputs.palapp_message }}" | sed 's|<br>|\\n|g')
           PMS_MESSAGE=$(echo "${{ steps.assemble_message.outputs.pms_message }}" | sed 's|<br>|\\n|g')
           PORTAL_MESSAGE=$(echo "${{ steps.assemble_message.outputs.portal_message }}" | sed 's|<br>|\\n|g')
+          PUSH_MESSAGE=$(echo "${{ steps.assemble_message.outputs.push_message }}" | sed 's|<br>|\\n|g')
 
           # 发送飞书消息
           curl -X POST -H "Content-Type: application/json" \
@@ -320,7 +355,7 @@ jobs:
                     "content": [
                       [{
                         "tag": "text",
-                        "text": "'"$AIOT_MESSAGE\n\n$AUTH_MESSAGE\n\n$PAL_MESSAGE\n\n$PALAPP_MESSAGE\n\n$PMS_MESSAGE\n\n$PORTAL_MESSAGE"'"
+                        "text": "'"$AIOT_MESSAGE\n\n$AUTH_MESSAGE\n\n$PAL_MESSAGE\n\n$PALAPP_MESSAGE\n\n$PMS_MESSAGE\n\n$PORTAL_MESSAGE\n\n$PUSH_MESSAGE"'"
                       }]
                     ]
                   }

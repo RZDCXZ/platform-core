@@ -27,6 +27,10 @@ on:
         type: boolean
         required: true
         description: "Whether portal changed"
+      push_changed:
+        type: boolean
+        required: true
+        description: "Whether push changed"
 
 jobs:
   test:
@@ -107,6 +111,7 @@ jobs:
           cd apps/pal && PORT=9529 pnpm nest start & wait-on -t 60000 http://localhost:9529/pal/v1/hello
           cd apps/pms && PORT=9530 pnpm nest start & wait-on -t 60000 http://localhost:9530/pms/v1/hello
           cd apps/portal && PORT=9531 pnpm nest start & wait-on -t 60000 http://localhost:9531/portal/v1/hello
+          cd apps/push && PORT=9532 pnpm nest start & wait-on -t 60000 http://localhost:9532/push/v1/hello
         env:
           MQTT_URL: mqtt://localhost:1883
           MONGO_URL: mongodb://localhost:27017/haivivi-test
@@ -117,6 +122,7 @@ jobs:
           PAL_ENDPOINT: http://localhost:9529
           PMS_ENDPOINT: http://localhost:9530
           PORTAL_ENDPOINT: http://localhost:9531
+          PUSH_ENDPOINT: http://localhost:9532
 
       - name: Unit Test (Pal)
         if: inputs.pal_changed
@@ -342,5 +348,45 @@ jobs:
             echo "Generated SDK code matches the committed code."
           fi
 
+          - name: Unit Test (Portal)
+          if: inputs.portal_changed
+          run:  pnpm test --filter=@haivivi/portal
+
+      - name: Unit Test (Push)
+        if: inputs.push_changed
+        run:  pnpm test --filter=@haivivi/push
+
+      - name: Integration Test (Push)
+        if: inputs.push_changed
+        run: cd apps/push && pnpm test:e2e
+        env:
+          NODE_ENV: test
+          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
+
+      - name: Check openapi.json (Push)
+        if: inputs.push_changed
+        run: |
+          pnpm build --filter=@haivivi/push
+          cd apps/push 
+          node ./bin/generate-swagger.js
+          if git diff --name-only | grep openapi.json; then
+            echo "The file openapi.json does not match the code."
+            exit 1
+          else
+            echo "The file openapi.json matches the code."
+          fi
+
+      - name: Check sdk (Push) 
+        if: inputs.push_changed
+        run: |
+          pnpm gen:sdk --filter=@haivivi/push
+          if git diff --name-only | grep 'packages/push-sdk-ts/'; then
+            echo "Generated SDK code does not match the committed code."
+            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
+            exit 1
+          else
+            echo "Generated SDK code matches the committed code."
+          fi
+
       - name: Stop Local Services
-        run: for port in 9527 9528 9529 9530; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done
+        run: for port in 9527 9528 9529 9530 9531 9532; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done
