@@ -4,7 +4,24 @@
     ".": {
       "release-type": "node",
       "package-name": "@haivivi/platform-core",
-      "component": "platform-core"
+      "component": "platform-core",
+      "extra-files": [
+        "package.json",
+        "apps/aiot/package.json",
+        "apps/auth/package.json",
+        "apps/pal/package.json",
+        "apps/palapp/package.json",
+        "apps/pms/package.json",
+        "apps/portal/package.json",
+        "apps/push/package.json",
+        "packages/aiot-sdk-ts/package.json",
+        "packages/auth-sdk-ts/package.json",
+        "packages/pal-sdk-ts/package.json",
+        "packages/palapp-sdk-ts/package.json",
+        "packages/pms-sdk-ts/package.json",
+        "packages/portal-sdk-ts/package.json",
+        "packages/push-sdk-ts/package.json"
+      ]
     }
   },
   "bootstrap-sha": "9c8f00635dd43a7199857cc21ce72c65e0f34c63"

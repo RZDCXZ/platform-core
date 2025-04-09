@@ -1,5 +1,6 @@
 {
   "name": "@haivivi/pal",
+  "version": "1.50.0",
   "description": "Haivivi service for pal and palapp.",
   "author": "",
   "private": true,

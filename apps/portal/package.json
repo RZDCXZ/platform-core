@@ -1,5 +1,6 @@
 {
   "name": "@haivivi/portal",
+  "version": "1.50.0",
   "description": "Haivivi service for portal",
   "author": "",
   "private": true,
