@@ -31,11 +31,10 @@ jobs:
 
       - name: Debug
         run: |
+          echo "Current branch: ${{ github.ref_name }}"
           echo "Releases created: ${{ steps.release.outputs.releases_created }}"
           echo "Paths released: ${{ steps.release.outputs.paths_released }}"
-          echo "Current branch: ${{ github.ref_name }}"
-          echo "Last 5 commits:"
-          git log -n 5 --pretty=format:"%h %s" | cat
+
 
 
   aiot:
