@@ -348,9 +348,9 @@ jobs:
             echo "Generated SDK code matches the committed code."
           fi
 
-          - name: Unit Test (Portal)
-          if: inputs.portal_changed
-          run:  pnpm test --filter=@haivivi/portal
+      - name: Unit Test (Portal)
+        if: inputs.portal_changed
+        run:  pnpm test --filter=@haivivi/portal
 
       - name: Unit Test (Push)
         if: inputs.push_changed
