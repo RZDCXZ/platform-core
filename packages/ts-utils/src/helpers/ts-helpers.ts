@@ -183,3 +183,15 @@ export function kindOf(val: any): string {
 
   return typeOfVal;
 }
+
+export function removeUndefinedProperties(obj: any): any {
+  const newObj: any = {};
+
+  for (const [key, value] of Object.entries(obj)) {
+    if (value !== undefined) {
+      newObj[key] = value;
+    }
+  }
+
+  return newObj;
+}
