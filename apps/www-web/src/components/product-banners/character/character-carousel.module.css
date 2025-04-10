@@ -1,0 +1,30 @@
+.carousel {
+  display: flex;
+  width: max-content;
+}
+
+.scrollLeft {
+  animation: scrollLeft 5s linear infinite;
+}
+
+.scrollRight {
+  animation: scrollRight 5s linear infinite;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}

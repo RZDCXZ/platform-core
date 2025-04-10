@@ -1,6 +1,9 @@
 export * from './array';
 export * from './assert';
 export * from './boolean';
+export * from './copy-to-clipboard';
+export * from './currency';
+export * from './date';
 export * from './http';
 export * from './json';
 export * from './number';
@@ -8,4 +11,4 @@ export * from './object';
 export * from './phone';
 export * from './string';
 export * from './time';
-export * from './tsHelpers';
+export * from './ts-helpers';

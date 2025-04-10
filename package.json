@@ -43,6 +43,34 @@
       "@nestjs/schematics": "9.2.0",
       "reflect-metadata": "0.1.14",
       "typescript": "5.5.4"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {},
+      "ignoreMissing": [
+        "@babel/*",
+        "@eslint/*",
+        "react-is",
+        "react-refresh",
+        "require-from-string"
+      ]
     }
+  },
+  "lingui": {
+    "locales": [
+      "en",
+      "zh"
+    ],
+    "sourceLocale": "zh",
+    "catalogs": [
+      {
+        "path": "<rootDir>/packages/i18n/locales/{locale}/messages",
+        "include": [
+          "<rootDir>"
+        ],
+        "exclude": [
+          "**/node_modules/**"
+        ]
+      }
+    ]
   }
 }

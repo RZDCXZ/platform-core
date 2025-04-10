@@ -1,0 +1,26 @@
+.embla__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.embla__dot {
+  width: 0.4em;
+  height: 0.4em;
+  display: inline-block;
+  margin-right: 0.2em;
+  border-radius: 50%;
+  background-color: rgb(222, 222, 222);
+}
+
+/* 选中状态下的点 */
+.embla__dot--selected {
+  width: 0.8em; /* 设置宽度，使其变为矩形 */
+  border-radius: 25%; /* 可调整圆角半径，使其更像矩形 */
+  background-color: #2cade4;
+}
+
+.embla__dot:last-child {
+  margin-right: 0;
+}

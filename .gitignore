@@ -62,4 +62,6 @@ pnpm-debug.log*
 .DS_Store
 *.pem
 
-
+# ui
+dist/
+storybook-static

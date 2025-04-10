@@ -24,6 +24,12 @@ on:
       push:
         description: "Whether push files changed"
         value: ${{ jobs.changes.outputs.push }}
+      www_com:
+        description: "Whether www-com files changed"
+        value: ${{ jobs.changes.outputs.www_com }}
+      www_web:
+        description: "Whether www-web files changed"
+        value: ${{ jobs.changes.outputs.www_web }}
 
 jobs:
   changes:
@@ -36,6 +42,8 @@ jobs:
       pms: ${{ steps.paths-filter.outputs.pms }}
       portal: ${{ steps.paths-filter.outputs.portal }}
       push: ${{ steps.paths-filter.outputs.push }}
+      www_com: ${{ steps.paths-filter.outputs.www_com }}
+      www_web: ${{ steps.paths-filter.outputs.www_web }}
     steps:
       - uses: actions/checkout@v4
       
@@ -64,3 +72,11 @@ jobs:
             push:
               - 'apps/push/**'
               - 'packages/push-sdk-ts/**'
+            www_com:
+              - 'apps/www-com/**'
+              - 'packages/i18n/**'
+              - 'packages/ui/**'
+            www_web:
+              - 'apps/www-web/**'
+              - 'packages/i18n/**'
+              - 'packages/ui/**'

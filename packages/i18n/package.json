@@ -1,0 +1,19 @@
+{
+  "name": "@repo/i18n",
+  "version": "0.0.1",
+  "description": "i18n support",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "@lingui/core": "4.8.0",
+    "@lingui/react": "4.8.0",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "^18.2.61"
+  }
+}

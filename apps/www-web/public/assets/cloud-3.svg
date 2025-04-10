@@ -1,0 +1,20 @@
+<svg width="430" height="518" viewBox="0 0 430 518" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g filter="url(#filter0_f_4391_13177)">
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M-5.70967 196.158C-4.78933 215.754 1.52425 233.947 11.8843 249.631C-21.9953 272.197 -42.3904 303.036 -40.8364 336.124C-37.8623 399.451 44.3844 447.039 142.867 442.414C211.92 439.171 270.62 411.119 298.511 372.813C353.144 404.872 425.587 410.629 473.681 383.655C521.257 356.972 529.932 306.716 499.125 262.321C509.932 246.608 515.596 229.255 514.75 211.234C511.776 147.907 429.529 100.319 331.047 104.944C293.285 106.718 258.619 115.91 230.394 130.142C207.178 95.4921 164.13 73.2639 115.957 75.5263C45.7882 78.8217 -8.68379 132.83 -5.70967 196.158Z"
+      fill="url(#paint0_linear_4391_13177)" />
+  </g>
+  <defs>
+    <filter id="filter0_f_4391_13177" x="-115.938" y="0.350845" width="708.144" height="517.392"
+      filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur stdDeviation="37.5091" result="effect1_foregroundBlur_4391_13177" />
+    </filter>
+    <linearGradient id="paint0_linear_4391_13177" x1="3.09509" y1="150.68" x2="367.988" y2="725.635"
+      gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ECF9FF" />
+      <stop offset="1" stop-color="#79C8EB" />
+    </linearGradient>
+  </defs>
+</svg>

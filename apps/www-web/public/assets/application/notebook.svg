@@ -1,0 +1,18 @@
+<svg width="84" height="82" viewBox="0 0 84 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="24.5869" y="4.46875" width="58.4877" height="57.2692" rx="12.9358" transform="rotate(20 24.5869 4.46875)"
+    fill="#FFB801" />
+  <mask id="mask0_3206_6788" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="6" y="6" width="72" height="71">
+    <rect width="61.2577" height="54.9532" rx="6.89908"
+      transform="matrix(0.928289 0.359247 -0.32178 0.942852 22.6826 4.46826)" fill="#FFB801" />
+  </mask>
+  <g mask="url(#mask0_3206_6788)">
+    <rect width="61.0634" height="48.231" rx="12.9358"
+      transform="matrix(0.928323 0.359115 -0.321888 0.942801 24.8369 -0.962402)" fill="#FFE55E" />
+  </g>
+  <rect x="42.6299" y="8.24023" width="21.4634" height="10.5081" rx="5.25406" transform="rotate(20 42.6299 8.24023)"
+    fill="#5BD4A3" />
+  <rect x="32.127" y="30.0674" width="26.8069" height="4.77243" rx="2.38622" transform="rotate(20 32.127 30.0674)"
+    fill="#FFB801" />
+  <rect x="28.8623" y="39.0361" width="26.8069" height="4.77243" rx="2.38622" transform="rotate(20 28.8623 39.0361)"
+    fill="#FFB801" />
+</svg>

@@ -118,8 +118,28 @@ jobs:
       app_name: push
     secrets: inherit 
 
+  www-web:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.www_web == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-web.yml
+    with:
+      tag_name: www_tag
+      docker_image: haivivi-www
+      app_name: www-web
+    secrets: inherit
+
+  www-com:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.www_com == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-web.yml
+    with:
+      tag_name: www_com_tag
+      docker_image: haivivi-www-com
+      app_name: www-com
+    secrets: inherit
+
   deploy:
-    needs: [aiot, auth, pal, palapp, pms, portal, push, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, push, www-web, www-com, test]
     if: |
       always() && 
       needs.test.result == 'success'
@@ -182,6 +202,20 @@ jobs:
           if [[ "${{ needs.push.result }}" != "skipped" ]]; then
             if [[ "${{ needs.push.outputs.docker_image_tag }}" != "" && "${{ needs.push.outputs.docker_image_tag }}" != "null" ]]; then
               TAG="$TAG push_tag=${{ needs.push.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # WWW Web Service
+          if [[ "${{ needs.www-web.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.www-web.outputs.docker_image_tag }}" != "" && "${{ needs.www-web.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG www_tag=${{ needs.www-web.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # WWW Com Service
+          if [[ "${{ needs.www-com.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.www-com.outputs.docker_image_tag }}" != "" && "${{ needs.www-com.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG www_com_tag=${{ needs.www-com.outputs.docker_image_tag }}"
             fi
           fi
 
@@ -275,7 +309,7 @@ jobs:
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
 
   notify-for-sdk:
-    needs: [aiot, auth, pal, palapp, pms, portal, push, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, push, www-web, www-com, test]
     if: |
       always() && 
       needs.test.result == 'success' && 

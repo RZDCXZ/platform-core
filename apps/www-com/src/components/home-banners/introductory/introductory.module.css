@@ -1,0 +1,18 @@
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 应用闪烁动画到某个元素 */
+.blinking {
+  animation: blink 2s infinite ease-in-out;
+}

@@ -97,11 +97,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Build Package
+        run:  pnpm build --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/*
+
       - name: Eslint
         run: pnpm lint
 
-      - name: Build Package
-        run:  pnpm build --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/*
+      - name: Unit Test (Repo)
+        run: pnpm test --filter=@repo/*
 
       - name: Start Local Services
         run: |

@@ -1,0 +1,25 @@
+import React from "react";
+
+import { getDictionary } from "src/dictionaries";
+import { getRegionsData } from "src/features/auth";
+
+import DeleteAccount from "./delete-account";
+
+interface ComponentProps {
+  params: {
+    lang: string;
+  };
+}
+
+export default async function DeleteAccountPage({
+  params: { lang },
+}: ComponentProps) {
+  const dict = await getDictionary(lang);
+  const regions = await getRegionsData();
+
+  return (
+    <div id="delete-account-page">
+      <DeleteAccount dict={dict} lang={lang} regions={regions} />
+    </div>
+  );
+}

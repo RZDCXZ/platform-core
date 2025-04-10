@@ -1,0 +1,13 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <mask id="mask0_4399_13853" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="56" height="56">
+    <rect width="56" height="56" fill="#D9D9D9" />
+  </mask>
+  <g mask="url(#mask0_4399_13853)">
+    <circle cx="27.9977" cy="27.9977" r="25.1996" fill="#FCF3C8" stroke="#F8E892" stroke-width="5.59922" />
+    <circle cx="28.1953" cy="28.0762" r="17.9082" fill="white" />
+    <ellipse cx="24.0432" cy="30.051" rx="7.61777" ry="10.2364" transform="rotate(-10 24.0432 30.051)" fill="#EC655C" />
+    <ellipse cx="32.1347" cy="30.0521" rx="7.61777" ry="10.2364" transform="rotate(10 32.1347 30.0521)"
+      fill="#EC655C" />
+    <ellipse cx="29.759" cy="19.1291" rx="2.05316" ry="4.536" transform="rotate(50 29.759 19.1291)" fill="#05CD99" />
+  </g>
+</svg>

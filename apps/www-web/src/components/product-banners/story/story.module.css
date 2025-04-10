@@ -1,0 +1,101 @@
+@keyframes grow {
+  0% {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    opacity: 1;
+    box-sizing: border-box;
+  }
+  100% {
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    opacity: 0;
+    box-sizing: border-box;
+  }
+}
+
+@keyframes tap {
+  0% {
+    width: 100%;
+    height: 100%;
+  }
+  25% {
+    width: 80%;
+    height: 80%;
+  }
+  75% {
+    width: 80%;
+    height: 80%;
+  }
+  100% {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpHigher {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-220px);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOutAfterMove {
+  0% {
+    opacity: 1;
+    transform: translateY(-220px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-220px);
+  }
+}
+
+.grow {
+  position: absolute;
+  animation: grow 1.5s ease-out infinite;
+}
+
+.tap {
+  animation: tap 1.5s linear infinite;
+}
+
+.slideUp {
+  animation: slideUp 0.3s ease-out forwards;
+}
+.slideUpHigher {
+  animation: slideUpHigher 0.2s ease-out forwards;
+}
+
+.fadeOut {
+  animation: fadeOut 0.3s ease-in forwards;
+}
+
+.fadeOutAfterMove {
+  animation: fadeOutAfterMove 0.3s ease-in forwards;
+}
