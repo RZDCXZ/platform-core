@@ -12,6 +12,7 @@
     "gen:sdk": "openapi-ts && pnpm fix:heyapi",
     "fix:heyapi": "find ../../packages/palapp-sdk-ts/src -type f | xargs perl -pi -e 's/ThrowOnError extends boolean = false/ThrowOnError extends boolean = true/'",
     "mock": "node bin/mock.js",
+    "predev": "node ../../scripts/startup-dependency.js palapp",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",

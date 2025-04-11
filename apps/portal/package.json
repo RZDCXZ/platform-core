@@ -11,6 +11,7 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "gen:sdk": "openapi-ts && pnpm fix:heyapi",
     "fix:heyapi": "find ../../packages/portal-sdk-ts/src -type f | xargs perl -pi -e 's/ThrowOnError extends boolean = false/ThrowOnError extends boolean = true/'",
+    "predev": "node ../../scripts/startup-dependency.js portal",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
