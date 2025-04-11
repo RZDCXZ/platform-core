@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model } from 'mongoose';
 
+import { BaseDeleteDto } from 'src/common/base-delete.dto';
 import { buildMongooseQuery } from 'src/lib/mongoose-helper';
 
 import { CreateProjectDto } from './dto/create-project.dto';
@@ -24,11 +25,8 @@ export class ProjectService {
     private readonly ProjectModel: Model<ProjectDocument>,
   ) {}
 
-  create(
-    createBy: string,
-    createDto: CreateProjectDto,
-  ): Promise<ProjectDocument> {
-    const createdRecord = new this.ProjectModel({ ...createDto, createBy });
+  create(createDto: CreateProjectDto): Promise<ProjectDocument> {
+    const createdRecord = new this.ProjectModel(createDto);
     return createdRecord.save();
   }
 
@@ -70,21 +68,14 @@ export class ProjectService {
 
   update(
     id: string,
-    updateBy: string,
     updateDto: UpdateProjectDto,
   ): Promise<ProjectDocument | null> {
-    return this.ProjectModel.findByIdAndUpdate(
-      id,
-      { ...updateDto, updateBy },
-      {
-        new: true,
-      },
-    ).exec();
+    return this.ProjectModel.findByIdAndUpdate(id, updateDto, {
+      new: true,
+    }).exec();
   }
 
-  delete(id: string) {
-    return this.ProjectModel.findByIdAndUpdate(id, {
-      deleteAt: Date.now(),
-    }).exec();
+  delete(id: string, deleteDto: BaseDeleteDto) {
+    return this.ProjectModel.findByIdAndUpdate(id, deleteDto).exec();
   }
 }

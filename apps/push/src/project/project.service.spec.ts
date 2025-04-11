@@ -20,6 +20,7 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
   status: ProjectStatus.ENABLED,
+  createBy: new ObjectId().toString(),
 });
 
 describe('ProjectService', () => {
@@ -73,10 +74,7 @@ describe('ProjectService', () => {
   describe('createProject', () => {
     it('should create a project', async () => {
       const toBeCreated = mockProject('project1');
-      const project = await projectService.create(
-        new ObjectId().toString(),
-        toBeCreated,
-      );
+      const project = await projectService.create(toBeCreated);
 
       expect(project).toBeDefined();
       expect(project).toMatchObject(toBeCreated);
@@ -85,18 +83,12 @@ describe('ProjectService', () => {
 
   describe('updateProject', () => {
     it('should update a project', async () => {
-      const project = await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project1'),
-      );
+      const project = await projectService.create(mockProject('project1'));
       const updateDto = {
         status: ProjectStatus.DISABLED,
+        updateBy: new ObjectId().toString(),
       };
-      const updated = await projectService.update(
-        project.id,
-        new ObjectId().toString(),
-        updateDto,
-      );
+      const updated = await projectService.update(project.id, updateDto);
 
       expect(updated).toBeDefined();
       expect(updated?.status).toBe(updateDto.status);
@@ -105,18 +97,9 @@ describe('ProjectService', () => {
 
   describe('listProject', () => {
     it('should list project', async () => {
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project1'),
-      );
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project2'),
-      );
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project3'),
-      );
+      await projectService.create(mockProject('project1'));
+      await projectService.create(mockProject('project2'));
+      await projectService.create(mockProject('project3'));
 
       const projects = await projectService.list({});
       expect(projects).toBeDefined();
@@ -124,24 +107,18 @@ describe('ProjectService', () => {
     });
 
     it('should list project include deleted', async () => {
-      const project1 = await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project1'),
-      );
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project2'),
-      );
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project3'),
-      );
+      const project1 = await projectService.create(mockProject('project1'));
+      await projectService.create(mockProject('project2'));
+      await projectService.create(mockProject('project3'));
 
       let projects = await projectService.list({});
       expect(projects).toBeDefined();
       expect(projects).toHaveLength(3);
 
-      await projectService.delete(project1.id);
+      await projectService.delete(project1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
       projects = await projectService.list({});
       expect(projects).toHaveLength(2);
 
@@ -152,18 +129,9 @@ describe('ProjectService', () => {
 
   describe('countProject', () => {
     it('should count project', async () => {
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project1'),
-      );
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project2'),
-      );
-      await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project3'),
-      );
+      await projectService.create(mockProject('project1'));
+      await projectService.create(mockProject('project2'));
+      await projectService.create(mockProject('project3'));
 
       const count = await projectService.count({});
       expect(count).toBeDefined();
@@ -173,10 +141,7 @@ describe('ProjectService', () => {
 
   describe('getProject', () => {
     it('should get a project', async () => {
-      const created = await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project1'),
-      );
+      const created = await projectService.create(mockProject('project1'));
       const found = await projectService.get(created.id);
 
       expect(found).toBeDefined();
@@ -191,14 +156,14 @@ describe('ProjectService', () => {
 
   describe('deleteProject', () => {
     it('should delete a project', async () => {
-      const project = await projectService.create(
-        new ObjectId().toString(),
-        mockProject('project1'),
-      );
-      await projectService.delete(project.id);
+      const project = await projectService.create(mockProject('project1'));
+      await projectService.delete(project.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
 
       const deleted = await projectModel.findById(project.id);
-      expect(deleted?.createAt).toBeDefined();
+      expect(deleted?.deleteAt).toBeDefined();
     });
   });
 });

@@ -10,7 +10,6 @@ import {
   Patch,
   Post,
   Query,
-  Req,
   Res,
 } from '@nestjs/common';
 import {
@@ -21,10 +20,10 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import { lodash } from '@repo/ts-utils/lodash';
 import { Response } from 'express';
 
 import { errCodes } from 'src/common';
+import { BaseDeleteDto } from 'src/common/base-delete.dto';
 
 import { CreateProjectDto } from './dto/create-project.dto';
 import { ListProjectQuery } from './dto/list-project.dto';
@@ -47,9 +46,8 @@ export class ProjectController {
     type: Project,
   })
   @Post()
-  async create(@Req() req: Request, @Body() createDto: CreateProjectDto) {
-    const createBy = lodash.get(req, 'user.subject');
-    const project = await this.projectService.create(createBy!, createDto);
+  async create(@Body() createDto: CreateProjectDto) {
+    const project = await this.projectService.create(createDto);
     return project;
   }
 
@@ -104,16 +102,10 @@ export class ProjectController {
   })
   @Patch(':projectId')
   async update(
-    @Req() req: Request,
     @Param('projectId') projectId: string,
     @Body() updateDto: UpdateProjectDto,
   ) {
-    const updateBy = lodash.get(req, 'user.subject');
-    const project = await this.projectService.update(
-      projectId,
-      updateBy!,
-      updateDto,
-    );
+    const project = await this.projectService.update(projectId, updateDto);
     if (!project)
       throw new NotFoundException({
         code: errCodes.PROJECT_NOT_FOUND,
@@ -135,7 +127,10 @@ export class ProjectController {
   @ApiNoContentResponse({ description: 'No content.' })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':projectId')
-  async delete(@Param('projectId') projectId: string) {
-    await this.projectService.delete(projectId);
+  async delete(
+    @Param('projectId') projectId: string,
+    @Body() deleteDto: BaseDeleteDto,
+  ) {
+    await this.projectService.delete(projectId, deleteDto);
   }
 }

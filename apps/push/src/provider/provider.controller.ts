@@ -1,0 +1,136 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Res,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+import { Response } from 'express';
+
+import { errCodes } from 'src/common';
+import { BaseDeleteDto } from 'src/common/base-delete.dto';
+
+import { CreateProviderDto } from './dto/create-provider.dto';
+import { ListProviderQuery } from './dto/list-provider.dto';
+import { UpdateProviderDto } from './dto/update-provider.dto';
+import { Provider } from './entities/provider.entity';
+import { ProviderService } from './provider.service';
+
+@ApiTags('provider')
+@ApiBearerAuth()
+@Controller('providers')
+export class ProviderController {
+  constructor(private readonly providerService: ProviderService) {}
+
+  /**
+   * Create provider
+   */
+  @ApiOperation({ operationId: 'createProvider' })
+  @ApiCreatedResponse({
+    description: 'Create provider.',
+    type: Provider,
+  })
+  @Post()
+  async create(@Body() createDto: CreateProviderDto) {
+    const provider = await this.providerService.create(createDto);
+    return provider;
+  }
+
+  /**
+   * List providers
+   */
+  @ApiOperation({ operationId: 'listProviders' })
+  @ApiOkResponse({
+    description: 'List providers.',
+    type: [Provider],
+  })
+  @Get()
+  async list(@Query() query: ListProviderQuery, @Res() res: Response) {
+    const count = await this.providerService.count(query);
+    const data = await this.providerService.list(query);
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Find provider by id
+   */
+  @ApiOperation({ operationId: 'getProvider' })
+  @ApiOkResponse({
+    description: 'Get provider by provider.',
+    type: Provider,
+  })
+  @Get(':providerId')
+  async get(@Param('providerId') providerId: string) {
+    const provider = await this.providerService.get(providerId);
+    if (!provider)
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `provider ${providerId} not found.`,
+        details: [
+          {
+            field: 'providerId',
+            message: `provider ${providerId} not found.`,
+          },
+        ],
+      });
+    return provider;
+  }
+
+  /**
+   * Update provider
+   */
+  @ApiOperation({ operationId: 'updateProvider' })
+  @ApiOkResponse({
+    description: 'Update provider.',
+    type: Provider,
+  })
+  @Patch(':providerId')
+  async update(
+    @Param('providerId') providerId: string,
+    @Body() updateDto: UpdateProviderDto,
+  ) {
+    const provider = await this.providerService.update(providerId, updateDto);
+    if (!provider)
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `provider ${providerId} not found.`,
+        details: [
+          {
+            field: 'providerId',
+            message: `provider ${providerId} not found.`,
+          },
+        ],
+      });
+    return provider;
+  }
+
+  /**
+   * Delete provider
+   */
+  @ApiOperation({ operationId: 'deleteProvider' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(':providerId')
+  async delete(
+    @Param('providerId') providerId: string,
+    @Body() deleteDto: BaseDeleteDto,
+  ) {
+    await this.providerService.delete(providerId, deleteDto);
+  }
+}

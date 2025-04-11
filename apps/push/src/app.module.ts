@@ -12,10 +12,13 @@ import MemCache from 'memcache-pp';
 import { AccessControlModule, PushAccessControlGuard } from './access-control';
 import { AuthModule, JwtAuthGuard } from './auth';
 import { AuthClientModule } from './auth-client';
+import { ChannelModule } from './channel/channel.module';
 import { RouteLoggerMiddleware } from './common/route-logger.middleware';
 import { settings } from './config';
 import { HelloController } from './hello.controller';
 import { ProjectModule } from './project/project.module';
+import { ProviderModule } from './provider/provider.module';
+import { SMSTemplateModule } from './sms-template/sms-template.module';
 
 @Module({
   imports: [
@@ -42,6 +45,9 @@ import { ProjectModule } from './project/project.module';
     AuthClientModule,
     AuthModule,
     ProjectModule,
+    SMSTemplateModule,
+    ProviderModule,
+    ChannelModule,
   ],
   controllers: [HelloController],
   providers: [
