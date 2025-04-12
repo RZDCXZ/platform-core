@@ -1,5 +1,6 @@
 import fs from 'fs';
 
+import { BullModule } from '@nestjs/bull';
 import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
 import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_GUARD, Reflector } from '@nestjs/core';
@@ -18,11 +19,15 @@ import { settings } from './config';
 import { HelloController } from './hello.controller';
 import { ProjectModule } from './project/project.module';
 import { ProviderModule } from './provider/provider.module';
+import { RecipientModule } from './recipient/recipient.module';
 import { SMSTemplateModule } from './sms-template/sms-template.module';
 
 @Module({
   imports: [
     MongooseModule.forRoot(settings.mongo.url),
+    BullModule.forRoot({
+      redis: settings.redis,
+    }),
     CacheModule.register({
       isGlobal: true,
       store: memcachedStore,
@@ -48,6 +53,7 @@ import { SMSTemplateModule } from './sms-template/sms-template.module';
     SMSTemplateModule,
     ProviderModule,
     ChannelModule,
+    RecipientModule,
   ],
   controllers: [HelloController],
   providers: [

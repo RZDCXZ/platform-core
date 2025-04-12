@@ -251,6 +251,45 @@ export type CreateProviderDto = {
     quotas?: (ProviderQuotas);
 };
 
+export type CreateRecipientDto = {
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 项目ID
+     */
+    projectId: string;
+    /**
+     * 电子邮箱
+     */
+    email?: string;
+    /**
+     * 手机号码
+     */
+    phone?: string;
+    /**
+     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
+     */
+    language: Array<(string)>;
+    /**
+     * 设备令牌数组
+     */
+    deviceTokens?: Array<(string)>;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 偏好设置
+     */
+    preferences: (UserPreference);
+};
+
 export type CreateSMSTemplateDto = {
     /**
      * 项目ID
@@ -405,6 +444,25 @@ export type IOSPushConfig = {
  * 渠道类型
  */
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKT_SMS' | 'MKT_EMAIL';
+
+/**
+ * 屏蔽的通知类型
+ */
+export type MessageType = 'SYS_NOTICE' | 'SYS_ANNOUNCE' | 'SYS_MAINTENANCE' | 'SYS_ALERT' | 'ACC_LOGIN' | 'ACC_SECURITY' | 'ACC_VERIFY' | 'BIZ_TASK' | 'BIZ_WORKFLOW' | 'BIZ_APPROVAL' | 'MKT_CAMPAIGN' | 'MKT_PROMOTION' | 'RMD_TASK' | 'RMD_SCHEDULE' | 'RMD_DEADLINE' | 'SMS_VERIFICATION' | 'SMS_NOTIFICATION' | 'SMS_MARKETING';
+
+export type Notification = {
+    allowedNotificationTypes: Array<MessageType>;
+    blockedNotificationTypes: Array<MessageType>;
+    /**
+     * 勿扰开始时间
+     */
+    doNotDisturbStart?: Date;
+    /**
+     * 勿扰结束时间
+     */
+    doNotDisturbEnd?: Date;
+    doNotDisturbTimeZone?: string;
+};
 
 export type Project = {
     status?: ProjectStatus;
@@ -622,6 +680,73 @@ export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN';
  */
 export type QuotaReset = 'DAILY' | 'MONTHLY' | 'NEVER';
 
+export type Recipient = {
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 项目ID
+     */
+    projectId: string;
+    /**
+     * 电子邮箱
+     */
+    email?: string;
+    /**
+     * 手机号码
+     */
+    phone?: string;
+    /**
+     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
+     */
+    language: Array<(string)>;
+    /**
+     * 设备令牌数组
+     */
+    deviceTokens?: Array<(string)>;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 偏好设置
+     */
+    preferences: (UserPreference);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+};
+
 export type SMSChannelConfig = {
     /**
      * 是否启用
@@ -804,6 +929,45 @@ export type UpdateProviderDto = {
     quotas?: (ProviderQuotas);
 };
 
+export type UpdateRecipientDto = {
+    /**
+     * 用户ID
+     */
+    userId?: string;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
+     * 电子邮箱
+     */
+    email?: string;
+    /**
+     * 手机号码
+     */
+    phone?: string;
+    /**
+     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
+     */
+    language?: Array<(string)>;
+    /**
+     * 设备令牌数组
+     */
+    deviceTokens?: Array<(string)>;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 偏好设置
+     */
+    preferences?: (UserPreference);
+};
+
 export type UpdateSMSTemplateDto = {
     /**
      * 项目ID
@@ -825,6 +989,10 @@ export type UpdateSMSTemplateDto = {
      * 模板描述
      */
     description?: string;
+};
+
+export type UserPreference = {
+    notification: Notification;
 };
 
 export type VendorChannelConfig = {
@@ -1220,6 +1388,116 @@ export type DeleteChannelResponse = (void);
 
 export type DeleteChannelError = unknown;
 
+export type CreateRecipientData = {
+    body: CreateRecipientDto;
+};
+
+export type CreateRecipientResponse = (Recipient);
+
+export type CreateRecipientError = unknown;
+
+export type ListRecipientsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 设备令牌数组
+         */
+        deviceTokens?: Array<(string)>;
+        /**
+         * 电子邮箱
+         */
+        email?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
+         */
+        language?: Array<(string)>;
+        /**
+         * 最后活跃时间
+         */
+        lastActiveTime?: Date;
+        /**
+         * 手机号码
+         */
+        phone?: string;
+        /**
+         * 项目ID
+         */
+        projectId?: string;
+        /**
+         * 标签
+         */
+        tags?: Array<(string)>;
+        /**
+         * 用户ID
+         */
+        userId?: string;
+        /**
+         * 是否包含已删除的接收人
+         */
+        withDeleted?: boolean;
+    };
+};
+
+export type ListRecipientsResponse = (Array<Recipient>);
+
+export type ListRecipientsError = unknown;
+
+export type GetRecipientData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type GetRecipientResponse = (Recipient);
+
+export type GetRecipientError = unknown;
+
+export type UpdateRecipientData = {
+    body: UpdateRecipientDto;
+    path: {
+        recipientId: string;
+    };
+};
+
+export type UpdateRecipientResponse = (Recipient);
+
+export type UpdateRecipientError = unknown;
+
+export type DeleteRecipientData = {
+    body: BaseDeleteDto;
+    path: {
+        recipientId: string;
+    };
+};
+
+export type DeleteRecipientResponse = (void);
+
+export type DeleteRecipientError = unknown;
+
+export type SyncRecipientData = {
+    path: {
+        userId: string;
+    };
+};
+
+export type SyncRecipientResponse = (Recipient | {
+    [key: string]: unknown;
+});
+
+export type SyncRecipientError = unknown;
+
 export type CreateProjectResponseTransformer = (data: any) => Promise<CreateProjectResponse>;
 
 export type ProjectModelResponseTransformer = (data: any) => Project;
@@ -1400,5 +1678,53 @@ export type UpdateChannelResponseTransformer = (data: any) => Promise<UpdateChan
 
 export const UpdateChannelResponseTransformer: UpdateChannelResponseTransformer = async (data) => {
     ChannelModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateRecipientResponseTransformer = (data: any) => Promise<CreateRecipientResponse>;
+
+export type RecipientModelResponseTransformer = (data: any) => Recipient;
+
+export const RecipientModelResponseTransformer: RecipientModelResponseTransformer = data => {
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
+    return data;
+};
+
+export const CreateRecipientResponseTransformer: CreateRecipientResponseTransformer = async (data) => {
+    RecipientModelResponseTransformer(data);
+    return data;
+};
+
+export type ListRecipientsResponseTransformer = (data: any) => Promise<ListRecipientsResponse>;
+
+export const ListRecipientsResponseTransformer: ListRecipientsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(RecipientModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetRecipientResponseTransformer = (data: any) => Promise<GetRecipientResponse>;
+
+export const GetRecipientResponseTransformer: GetRecipientResponseTransformer = async (data) => {
+    RecipientModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateRecipientResponseTransformer = (data: any) => Promise<UpdateRecipientResponse>;
+
+export const UpdateRecipientResponseTransformer: UpdateRecipientResponseTransformer = async (data) => {
+    RecipientModelResponseTransformer(data);
     return data;
 };

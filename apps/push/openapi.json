@@ -1,5 +1,5 @@
 {
-  "hash": "59c803f94680f1cbf37a7d41882eb73deffd7da0d1dd1ad6dce85b5d9eb07f32",
+  "hash": "021bfc1322842ad6ebaf292c1a90f1fd4395fe1f40b917940d6bdd5b37a71c32",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -1163,6 +1163,378 @@
         },
         "tags": [
           "channel"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients": {
+      "post": {
+        "operationId": "createRecipient",
+        "summary": "",
+        "description": "Create recipient",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRecipientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create recipient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listRecipients",
+        "summary": "",
+        "description": "List recipients",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的接收人",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "email",
+            "required": false,
+            "in": "query",
+            "description": "电子邮箱",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "phone",
+            "required": false,
+            "in": "query",
+            "description": "手机号码",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "required": false,
+            "in": "query",
+            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceTokens",
+            "required": false,
+            "in": "query",
+            "description": "设备令牌数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "lastActiveTime",
+            "required": false,
+            "in": "query",
+            "description": "最后活跃时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List recipients.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Recipient"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients/{searchCriteria}": {
+      "get": {
+        "operationId": "getRecipient",
+        "summary": "",
+        "description": "Find recipient by searchCriteria",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get recipient by searchCriteria.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients/{recipientId}": {
+      "patch": {
+        "operationId": "updateRecipient",
+        "summary": "",
+        "description": "Update recipient",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRecipientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update recipient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteRecipient",
+        "summary": "",
+        "description": "Delete recipient",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients/users/{userId}/sync": {
+      "post": {
+        "operationId": "syncRecipient",
+        "summary": "",
+        "description": "Sync recipient",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sync recipient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
         ],
         "security": [
           {
@@ -2469,6 +2841,284 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "MessageType": {
+        "type": "string",
+        "description": "屏蔽的通知类型",
+        "enum": [
+          "SYS_NOTICE",
+          "SYS_ANNOUNCE",
+          "SYS_MAINTENANCE",
+          "SYS_ALERT",
+          "ACC_LOGIN",
+          "ACC_SECURITY",
+          "ACC_VERIFY",
+          "BIZ_TASK",
+          "BIZ_WORKFLOW",
+          "BIZ_APPROVAL",
+          "MKT_CAMPAIGN",
+          "MKT_PROMOTION",
+          "RMD_TASK",
+          "RMD_SCHEDULE",
+          "RMD_DEADLINE",
+          "SMS_VERIFICATION",
+          "SMS_NOTIFICATION",
+          "SMS_MARKETING"
+        ]
+      },
+      "Notification": {
+        "type": "object",
+        "properties": {
+          "allowedNotificationTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageType"
+            }
+          },
+          "blockedNotificationTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageType"
+            }
+          },
+          "doNotDisturbStart": {
+            "format": "date-time",
+            "type": "string",
+            "description": "勿扰开始时间"
+          },
+          "doNotDisturbEnd": {
+            "format": "date-time",
+            "type": "string",
+            "description": "勿扰结束时间"
+          },
+          "doNotDisturbTimeZone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "allowedNotificationTypes",
+          "blockedNotificationTypes"
+        ]
+      },
+      "UserPreference": {
+        "type": "object",
+        "properties": {
+          "notification": {
+            "$ref": "#/components/schemas/Notification"
+          }
+        },
+        "required": [
+          "notification"
+        ]
+      },
+      "CreateRecipientDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "email": {
+            "type": "string",
+            "description": "电子邮箱"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号码"
+          },
+          "language": {
+            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceTokens": {
+            "description": "设备令牌数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preferences": {
+            "description": "偏好设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserPreference"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "projectId",
+          "language",
+          "preferences"
+        ]
+      },
+      "Recipient": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "email": {
+            "type": "string",
+            "description": "电子邮箱"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号码"
+          },
+          "language": {
+            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceTokens": {
+            "description": "设备令牌数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preferences": {
+            "description": "偏好设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserPreference"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "userId",
+          "projectId",
+          "language",
+          "preferences",
+          "id"
+        ]
+      },
+      "UpdateRecipientDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "email": {
+            "type": "string",
+            "description": "电子邮箱"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号码"
+          },
+          "language": {
+            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceTokens": {
+            "description": "设备令牌数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preferences": {
+            "description": "偏好设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserPreference"
+              }
+            ]
           }
         }
       }

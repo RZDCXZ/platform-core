@@ -8,3 +8,4 @@ export * from './err-code';
 export * from './axios.interceptor';
 export * from './metadata';
 export * from './fetch.interceptor';
+export * from './job-result';
