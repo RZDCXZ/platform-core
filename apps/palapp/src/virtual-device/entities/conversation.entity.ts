@@ -104,6 +104,13 @@ export class PalAppConversationDoc {
   characterIds?: string[];
 
   /**
+   * 聊天主题 ID 数组
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  chatTopicIds?: string[];
+
+  /**
    * 报告 ID 数组
    */
   @IsOptional()
@@ -151,6 +158,7 @@ export class PalAppConversation extends IntersectionType(
       deviceLog.achievementProgressIds;
     palAppConversation.achievementTypeIds = deviceLog.achievementTypeIds;
     palAppConversation.characterIds = deviceLog.characterIds;
+    palAppConversation.chatTopicIds = deviceLog.chatTopicIds;
     palAppConversation.createAt = deviceLog.createAt;
     palAppConversation.createBy = deviceLog.createBy;
     palAppConversation.gearIds = deviceLog.gearIds;

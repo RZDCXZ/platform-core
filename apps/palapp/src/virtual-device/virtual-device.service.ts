@@ -14,8 +14,8 @@ import {
   listAchievementProgress,
   listConversations,
   ListConversationsData,
-  listDeviceLogs,
-  ListDeviceLogsData,
+  listDeviceLogsByTimeline,
+  ListDeviceLogsByTimelineData,
   listReports,
   ListReportsData,
   listVdFamilyMembers,
@@ -730,13 +730,13 @@ export class VirtualDeviceService {
     query: PalAppListVirtualDeviceLogQuery,
   ): Promise<ListVirtualDeviceLogResult> {
     const { _sort, ...rest } = query;
-    const res = await listDeviceLogs({
+    const res = await listDeviceLogsByTimeline({
       query: {
         virtualDeviceIds: [virtualDeviceId],
         userId: uid,
         ...(_sort && { _sort: _sort }),
         ...rest,
-      } as ListDeviceLogsData,
+      } as ListDeviceLogsByTimelineData,
     });
     const list = res.data.map((deviceLog) =>
       PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, deviceLog),

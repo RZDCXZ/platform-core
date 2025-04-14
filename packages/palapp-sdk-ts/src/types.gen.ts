@@ -374,6 +374,10 @@ export type PalAppConversation = {
      */
     characterIds?: Array<(string)>;
     /**
+     * 聊天主题 ID 数组
+     */
+    chatTopicIds?: Array<(string)>;
+    /**
      * 报告 ID 数组
      */
     reportIds?: Array<(string)>;
@@ -1669,6 +1673,10 @@ export type PalAppVirtualDeviceLog = {
      * 角色 ID
      */
     characterId?: string;
+    /**
+     * 聊天主题 ID
+     */
+    chatTopicId?: string;
     /**
      * 报告 ID
      */

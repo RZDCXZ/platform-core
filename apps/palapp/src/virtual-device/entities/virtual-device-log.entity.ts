@@ -94,6 +94,13 @@ export class PalAppVirtualDeviceLogDoc {
   characterId?: string;
 
   /**
+   * 聊天主题 ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  chatTopicId?: string;
+
+  /**
    * 报告 ID
    */
   @IsOptional()
@@ -122,6 +129,7 @@ export class PalAppVirtualDeviceLog extends IntersectionType(
   static transToInstance(virtualDeviceId: string, deviceLog: DeviceLog) {
     if (!deviceLog) return null;
     const palAppVirtualDeviceLog = new PalAppVirtualDeviceLog();
+    palAppVirtualDeviceLog.id = deviceLog.id;
     palAppVirtualDeviceLog.source = deviceLog.source;
     palAppVirtualDeviceLog.type = deviceLog.type;
     palAppVirtualDeviceLog.virtualDeviceId = virtualDeviceId;
@@ -136,6 +144,9 @@ export class PalAppVirtualDeviceLog extends IntersectionType(
     }
     if (deviceLog.achievementIds?.length) {
       palAppVirtualDeviceLog.achievementId = deviceLog.achievementIds[0];
+    }
+    if (deviceLog.chatTopicIds?.length) {
+      palAppVirtualDeviceLog.chatTopicId = deviceLog.chatTopicIds[0];
     }
     palAppVirtualDeviceLog.payload = deviceLog.payload;
     palAppVirtualDeviceLog.createAt = deviceLog.createAt;
