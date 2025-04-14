@@ -51,6 +51,12 @@ export const PalAppVirtualDeviceLogType: { [K in DeviceLogType]: K } = {
 
 export class PalAppVirtualDeviceLogDoc {
   /**
+   * ID
+   */
+  @IsNotEmpty()
+  id: string;
+
+  /**
    * 来源
    */
   @IsNotEmpty()
@@ -122,6 +128,7 @@ export class PalAppVirtualDeviceLog extends IntersectionType(
   static transToInstance(virtualDeviceId: string, deviceLog: DeviceLog) {
     if (!deviceLog) return null;
     const palAppVirtualDeviceLog = new PalAppVirtualDeviceLog();
+    palAppVirtualDeviceLog.id = deviceLog.id;
     palAppVirtualDeviceLog.source = deviceLog.source;
     palAppVirtualDeviceLog.type = deviceLog.type;
     palAppVirtualDeviceLog.virtualDeviceId = virtualDeviceId;
