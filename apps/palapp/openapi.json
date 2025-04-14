@@ -1,5 +1,5 @@
 {
-  "hash": "ce955403d8e253330520e767cce674cabb3f3424d3a87f70982b27d28c66927e",
+  "hash": "eff6bcef9babadf421cdbec951528afe7e4bbd6585dcef1ecbc5776eb04eed04",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4887,6 +4887,13 @@
               "type": "string"
             }
           },
+          "chatTopicIds": {
+            "description": "聊天主题 ID 数组",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "reportIds": {
             "description": "报告 ID 数组",
             "type": "array",
@@ -5279,6 +5286,10 @@
           "characterId": {
             "type": "string",
             "description": "角色 ID"
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题 ID"
           },
           "reportId": {
             "type": "string",

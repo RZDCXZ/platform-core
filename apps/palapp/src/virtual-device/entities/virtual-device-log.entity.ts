@@ -51,12 +51,6 @@ export const PalAppVirtualDeviceLogType: { [K in DeviceLogType]: K } = {
 
 export class PalAppVirtualDeviceLogDoc {
   /**
-   * ID
-   */
-  @IsNotEmpty()
-  id: string;
-
-  /**
    * 来源
    */
   @IsNotEmpty()
@@ -98,6 +92,13 @@ export class PalAppVirtualDeviceLogDoc {
   @IsOptional()
   @IsMongoId()
   characterId?: string;
+
+  /**
+   * 聊天主题 ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  chatTopicId?: string;
 
   /**
    * 报告 ID
@@ -143,6 +144,9 @@ export class PalAppVirtualDeviceLog extends IntersectionType(
     }
     if (deviceLog.achievementIds?.length) {
       palAppVirtualDeviceLog.achievementId = deviceLog.achievementIds[0];
+    }
+    if (deviceLog.chatTopicIds?.length) {
+      palAppVirtualDeviceLog.chatTopicId = deviceLog.chatTopicIds[0];
     }
     palAppVirtualDeviceLog.payload = deviceLog.payload;
     palAppVirtualDeviceLog.createAt = deviceLog.createAt;
