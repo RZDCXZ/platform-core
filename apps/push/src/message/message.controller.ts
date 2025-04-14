@@ -1,0 +1,136 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Res,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+import { Response } from 'express';
+
+import { errCodes } from 'src/common';
+import { BaseDeleteDto } from 'src/common/base-delete.dto';
+
+import { CreateMessageDto } from './dto/create-message.dto';
+import { ListMessageQuery } from './dto/list-message.dto';
+import { UpdateMessageDto } from './dto/update-message.dto';
+import { Message } from './entities/message.entity';
+import { MessageService } from './message.service';
+
+@ApiTags('message')
+@ApiBearerAuth()
+@Controller('messages')
+export class MessageController {
+  constructor(private readonly messageService: MessageService) {}
+
+  /**
+   * Create message
+   */
+  @ApiOperation({ operationId: 'createMessage' })
+  @ApiCreatedResponse({
+    description: 'Create message.',
+    type: Message,
+  })
+  @Post()
+  async create(@Body() createDto: CreateMessageDto) {
+    const message = await this.messageService.create(createDto);
+    return message;
+  }
+
+  /**
+   * List messages
+   */
+  @ApiOperation({ operationId: 'listMessages' })
+  @ApiOkResponse({
+    description: 'List messages.',
+    type: [Message],
+  })
+  @Get()
+  async list(@Query() query: ListMessageQuery, @Res() res: Response) {
+    const count = await this.messageService.count(query);
+    const data = await this.messageService.list(query);
+    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    return data;
+  }
+
+  /**
+   * Find message by id
+   */
+  @ApiOperation({ operationId: 'getMessage' })
+  @ApiOkResponse({
+    description: 'Get message by id.',
+    type: Message,
+  })
+  @Get(':messageId')
+  async get(@Param('messageId') messageId: string) {
+    const message = await this.messageService.get(messageId);
+    if (!message)
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `message ${messageId} not found.`,
+        details: [
+          {
+            field: 'messageId',
+            message: `message ${messageId} not found.`,
+          },
+        ],
+      });
+    return message;
+  }
+
+  /**
+   * Update message
+   */
+  @ApiOperation({ operationId: 'updateMessage' })
+  @ApiOkResponse({
+    description: 'Update message.',
+    type: Message,
+  })
+  @Patch(':messageId')
+  async update(
+    @Param('messageId') messageId: string,
+    @Body() updateDto: UpdateMessageDto,
+  ) {
+    const message = await this.messageService.update(messageId, updateDto);
+    if (!message)
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `message ${messageId} not found.`,
+        details: [
+          {
+            field: 'messageId',
+            message: `message ${messageId} not found.`,
+          },
+        ],
+      });
+    return message;
+  }
+
+  /**
+   * Delete message
+   */
+  @ApiOperation({ operationId: 'deleteMessage' })
+  @ApiNoContentResponse({ description: 'No content.' })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(':messageId')
+  async delete(
+    @Param('messageId') messageId: string,
+    @Body() deleteDto: BaseDeleteDto,
+  ) {
+    await this.messageService.delete(messageId, deleteDto);
+  }
+}

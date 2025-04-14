@@ -24,6 +24,7 @@
   "dependencies": {
     "@faker-js/faker": "^8.3.1",
     "@haivivi/auth-sdk-ts-fetch": "workspace:*",
+    "@haivivi/aiot-sdk-ts-fetch": "workspace:*",
     "@jest/globals": "^29.7.0",
     "@nestjs/bull": "^10.0.1",
     "@nestjs/cache-manager": "^2.1.1",
