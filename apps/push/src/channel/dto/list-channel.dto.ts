@@ -36,18 +36,25 @@ export class ListChannelQuery extends IntersectionType(
   id?: string[];
 
   /**
-   * 项目名称 模糊查询
+   * 渠道名称 模糊查询
    */
   @IsOptional()
   @IsString()
   'name_like'?: string;
 
   /**
-   * 是否包含已删除的项目
+   * 是否包含已删除的渠道
    */
   @IsOptional()
   @IsBooleanString()
   withDeleted?: boolean;
+
+  /**
+   * 是否只包含已删除的渠道
+   */
+  @IsOptional()
+  @IsBooleanString()
+  onlyDeleted?: boolean;
 
   @IsOptional()
   @IsString()

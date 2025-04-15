@@ -1,6 +1,11 @@
 import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
 import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  HttpStatus,
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -21,10 +26,11 @@ import {
 } from './entities/delivery-record.entity';
 
 const changeDto = (dto: ListDeliveryRecordQuery) => {
-  const { withDeleted, ...rest } = dto;
+  const { withDeleted, onlyDeleted, ...rest } = dto;
   return {
     ...rest,
     ...(!withDeleted && { deleteAt: { $exists: false } }),
+    ...(onlyDeleted && { deleteAt: { $exists: true } }),
   };
 };
 
@@ -167,5 +173,41 @@ export class DeliveryRecordService {
 
   delete(id: string, deleteDto: BaseDeleteDto) {
     return this.DeliveryRecordModel.findByIdAndUpdate(id, deleteDto).exec();
+  }
+
+  async restore(deliveryRecordId: string) {
+    const deliveryRecord =
+      await this.DeliveryRecordModel.findById(deliveryRecordId);
+    if (!deliveryRecord) {
+      throw new NotFoundException({
+        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        message: `DeliveryRecord ${deliveryRecordId} not found.`,
+        details: [
+          {
+            field: 'deliveryRecordId',
+            message: `DeliveryRecord ${deliveryRecordId} not found.`,
+          },
+        ],
+      });
+    }
+    if (!deliveryRecord?.deleteBy || !deliveryRecord?.deleteAt) {
+      throw new PreconditionFailedException({
+        code: errCodes.DELIVERY_RECORD_CANNOT_RESTORE,
+        message: `DeliveryRecord ${deliveryRecordId} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: 'deliveryRecordId',
+            message: `DeliveryRecord ${deliveryRecordId} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    return this.DeliveryRecordModel.findByIdAndUpdate(
+      deliveryRecordId,
+      {
+        $unset: { deleteBy: 1, deleteAt: 1 },
+      },
+      { new: true },
+    ).exec();
   }
 }

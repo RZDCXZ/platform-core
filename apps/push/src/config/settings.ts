@@ -35,6 +35,9 @@ export const settings = env({
       key: 'bubblepal.haivivi.cn',
     },
   },
+  portal: {
+    endpoint: 'https://api.v18.uat.haivivi.com',
+  },
   authentication: {
     key: 'root-session-key',
   },

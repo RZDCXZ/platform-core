@@ -136,4 +136,17 @@ export class SMSTemplateController {
   ) {
     await this.smsTemplateService.delete(smsTemplateId, deleteDto);
   }
+
+  /**
+   * restore smsTemplate
+   */
+  @ApiOperation({ operationId: 'restoreSMSTemplate' })
+  @ApiOkResponse({
+    description: 'Restore smsTemplate.',
+    type: SMSTemplate,
+  })
+  @Post(':smsTemplateId/restore')
+  async restore(@Param('smsTemplateId') smsTemplateId: string) {
+    return this.smsTemplateService.restore(smsTemplateId);
+  }
 }

@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -22,6 +23,7 @@ import { RecipientService } from './recipient.service';
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
+  partner: 'haivivi.cn',
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -57,6 +59,10 @@ const language = 'zh-CN';
 jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   getNamespace: jest.fn(),
   getUser: jest.fn(),
+}));
+
+jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+  getPartner: jest.fn(),
 }));
 
 describe('RecipientService', () => {
@@ -104,6 +110,12 @@ describe('RecipientService', () => {
         email,
         language,
       },
+      response: {
+        status: 200,
+      },
+    });
+    (getPartner as jest.Mock).mockResolvedValue({
+      data: {},
       response: {
         status: 200,
       },
@@ -189,6 +201,29 @@ describe('RecipientService', () => {
       recipients = await recipientService.list({ withDeleted: true });
       expect(recipients).toHaveLength(3);
     });
+
+    it('should list recipient only deleted', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const recipient1 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      await recipientService.create(mockRecipient(project.id));
+      await recipientService.create(mockRecipient(project.id));
+
+      let recipients = await recipientService.list({});
+      expect(recipients).toBeDefined();
+      expect(recipients).toHaveLength(3);
+
+      await recipientService.delete(recipient1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      recipients = await recipientService.list({});
+      expect(recipients).toHaveLength(2);
+
+      recipients = await recipientService.list({ onlyDeleted: true });
+      expect(recipients).toHaveLength(1);
+    });
   });
 
   describe('countRecipient', () => {
@@ -235,6 +270,28 @@ describe('RecipientService', () => {
 
       const deleted = await recipientModel.findById(recipient.id);
       expect(deleted?.deleteAt).toBeDefined();
+    });
+  });
+
+  describe('restoreRecipient', () => {
+    it('should restore a recipient', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      await recipientService.delete(recipient.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const deleted = await recipientModel.findById(recipient.id);
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBeDefined();
+
+      const restored = await recipientService.restore(recipient.id);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
     });
   });
 

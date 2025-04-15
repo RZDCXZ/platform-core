@@ -160,4 +160,17 @@ export class RecipientController {
       });
     return recipient;
   }
+
+  /**
+   * restore recipient
+   */
+  @ApiOperation({ operationId: 'restoreRecipient' })
+  @ApiOkResponse({
+    description: 'Restore recipient.',
+    type: Recipient,
+  })
+  @Post(':recipientId/restore')
+  async restore(@Param('recipientId') recipientId: string) {
+    return this.recipientService.restore(recipientId);
+  }
 }

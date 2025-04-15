@@ -1,5 +1,10 @@
 import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  HttpStatus,
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model } from 'mongoose';
 
@@ -14,10 +19,11 @@ import { UpdateRecipientDto } from './dto/update-recipient.dto';
 import { Recipient, RecipientDocument } from './entities/recipient.entity';
 
 const changeDto = (dto: ListRecipientQuery) => {
-  const { withDeleted, ...rest } = dto;
+  const { withDeleted, onlyDeleted, ...rest } = dto;
   return {
     ...rest,
     ...(!withDeleted && { deleteAt: { $exists: false } }),
+    ...(onlyDeleted && { deleteAt: { $exists: true } }),
   };
 };
 
@@ -119,6 +125,41 @@ export class RecipientService {
 
   delete(id: string, deleteDto: BaseDeleteDto) {
     return this.RecipientModel.findByIdAndUpdate(id, deleteDto).exec();
+  }
+
+  async restore(recipientId: string) {
+    const recipient = await this.RecipientModel.findById(recipientId);
+    if (!recipient) {
+      throw new NotFoundException({
+        code: errCodes.RECIPIENT_NOT_FOUND,
+        message: `Recipient ${recipientId} not found.`,
+        details: [
+          {
+            field: 'recipientId',
+            message: `Recipient ${recipientId} not found.`,
+          },
+        ],
+      });
+    }
+    if (!recipient?.deleteBy || !recipient?.deleteAt) {
+      throw new PreconditionFailedException({
+        code: errCodes.RECIPIENT_CANNOT_RESTORE,
+        message: `Recipient ${recipientId} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: 'recipientId',
+            message: `Recipient ${recipientId} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    return this.RecipientModel.findByIdAndUpdate(
+      recipientId,
+      {
+        $unset: { deleteBy: 1, deleteAt: 1 },
+      },
+      { new: true },
+    ).exec();
   }
 
   async syncUser(userId: string) {

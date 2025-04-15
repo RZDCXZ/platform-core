@@ -133,4 +133,17 @@ export class ChannelController {
   ) {
     await this.channelService.delete(channelId, deleteDto);
   }
+
+  /**
+   * restore channel
+   */
+  @ApiOperation({ operationId: 'restoreChannel' })
+  @ApiOkResponse({
+    description: 'Restore channel.',
+    type: Channel,
+  })
+  @Post(':channelId/restore')
+  async restore(@Param('channelId') channelId: string) {
+    return this.channelService.restore(channelId);
+  }
 }

@@ -1,5 +1,10 @@
-import { PartialType } from '@nestjs/swagger';
+import { IntersectionType, PartialType, PickType } from '@nestjs/swagger';
+
+import { RecipientDoc } from '../entities/recipient.entity';
 
 import { CreateRecipientDto } from './create-recipient.dto';
 
-export class UpdateRecipientDto extends PartialType(CreateRecipientDto) {}
+export class UpdateRecipientDto extends IntersectionType(
+  PartialType(CreateRecipientDto),
+  PickType(RecipientDoc, ['updateBy']),
+) {}

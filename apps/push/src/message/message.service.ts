@@ -1,5 +1,10 @@
 import { listUsers } from '@haivivi/auth-sdk-ts-fetch';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -14,10 +19,11 @@ import { UpdateMessageDto } from './dto/update-message.dto';
 import { Message, MessageDocument } from './entities/message.entity';
 
 const changeDto = (dto: ListMessageQuery) => {
-  const { withDeleted, ...rest } = dto;
+  const { withDeleted, onlyDeleted, ...rest } = dto;
   return {
     ...rest,
     ...(!withDeleted && { deleteAt: { $exists: false } }),
+    ...(onlyDeleted && { deleteAt: { $exists: true } }),
   };
 };
 
@@ -106,5 +112,40 @@ export class MessageService {
 
   delete(id: string, deleteDto: BaseDeleteDto) {
     return this.MessageModel.findByIdAndUpdate(id, deleteDto).exec();
+  }
+
+  async restore(messageId: string) {
+    const message = await this.MessageModel.findById(messageId);
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message ${messageId} not found.`,
+        details: [
+          {
+            field: 'messageId',
+            message: `Message ${messageId} not found.`,
+          },
+        ],
+      });
+    }
+    if (!message?.deleteBy || !message?.deleteAt) {
+      throw new PreconditionFailedException({
+        code: errCodes.MESSAGE_CANNOT_RESTORE,
+        message: `Message ${messageId} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: 'messageId',
+            message: `Message ${messageId} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    return this.MessageModel.findByIdAndUpdate(
+      messageId,
+      {
+        $unset: { deleteBy: 1, deleteAt: 1 },
+      },
+      { new: true },
+    ).exec();
   }
 }

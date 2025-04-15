@@ -1488,6 +1488,9 @@ importers:
       '@haivivi/auth-sdk-ts-fetch':
         specifier: workspace:*
         version: link:../../packages/auth-sdk-ts
+      '@haivivi/portal-sdk-ts-fetch':
+        specifier: workspace:*
+        version: link:../../packages/portal-sdk-ts
       '@jest/globals':
         specifier: ^29.7.0
         version: 29.7.0

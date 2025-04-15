@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
 import { getUser, listUsers } from '@haivivi/auth-sdk-ts-fetch';
+import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -44,6 +45,7 @@ import {
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
+  partner: 'haivivi.cn',
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -135,6 +137,10 @@ jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
   getProjectGear: jest.fn(),
 }));
 
+jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+  getPartner: jest.fn(),
+}));
+
 describe('DeliveryRecordService', () => {
   let deliveryRecordService: DeliveryRecordService;
   let projectService: ProjectService;
@@ -209,6 +215,12 @@ describe('DeliveryRecordService', () => {
     });
     (listUsers as jest.Mock).mockResolvedValue({
       data: mockUsers,
+      response: {
+        status: 200,
+      },
+    });
+    (getPartner as jest.Mock).mockResolvedValue({
+      data: {},
       response: {
         status: 200,
       },
@@ -322,6 +334,35 @@ describe('DeliveryRecordService', () => {
       deliveryRecords = await deliveryRecordService.list({ withDeleted: true });
       expect(deliveryRecords).toHaveLength(3);
     });
+
+    it('should list delivery record only deleted', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const provider = await providerService.create(mockProvider(project.id));
+      const message = await messageService.create(mockMessage(project.id));
+      const deliveryRecord1 = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+
+      let deliveryRecords = await deliveryRecordService.list({});
+      expect(deliveryRecords).toBeDefined();
+      expect(deliveryRecords).toHaveLength(3);
+
+      await deliveryRecordService.delete(deliveryRecord1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      deliveryRecords = await deliveryRecordService.list({});
+      expect(deliveryRecords).toHaveLength(2);
+
+      deliveryRecords = await deliveryRecordService.list({ onlyDeleted: true });
+      expect(deliveryRecords).toHaveLength(1);
+    });
   });
 
   describe('countDeliveryRecord', () => {
@@ -382,6 +423,30 @@ describe('DeliveryRecordService', () => {
 
       const deleted = await deliveryRecordModel.findById(deliveryRecord.id);
       expect(deleted?.deleteAt).toBeDefined();
+    });
+  });
+
+  describe('restoreDeliveryRecord', () => {
+    it('should restore a delivery record', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const provider = await providerService.create(mockProvider(project.id));
+      const message = await messageService.create(mockMessage(project.id));
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+      await deliveryRecordService.delete(deliveryRecord.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const deleted = await deliveryRecordModel.findById(deliveryRecord.id);
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBeDefined();
+
+      const restored = await deliveryRecordService.restore(deliveryRecord.id);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
     });
   });
 });

@@ -45,6 +45,13 @@ export class ListRecipientQuery extends IntersectionType(
   @IsBooleanString()
   withDeleted?: boolean;
 
+  /**
+   * 是否只包含已删除的接收人
+   */
+  @IsOptional()
+  @IsBooleanString()
+  onlyDeleted?: boolean;
+
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })

@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -16,12 +17,17 @@ import { ProjectService } from './project.service';
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
+  partner: 'haivivi.cn',
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
   status: ProjectStatus.ENABLED,
   createBy: new ObjectId().toString(),
 });
+
+jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+  getPartner: jest.fn(),
+}));
 
 describe('ProjectService', () => {
   let projectService: ProjectService;
@@ -48,6 +54,12 @@ describe('ProjectService', () => {
     }).compile();
 
     projectService = module.get<ProjectService>(ProjectService);
+    (getPartner as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
   });
 
   // 所有测试完成后清理数据库连接
@@ -125,6 +137,26 @@ describe('ProjectService', () => {
       projects = await projectService.list({ withDeleted: true });
       expect(projects).toHaveLength(3);
     });
+
+    it('should list project only deleted', async () => {
+      const project1 = await projectService.create(mockProject('project1'));
+      await projectService.create(mockProject('project2'));
+      await projectService.create(mockProject('project3'));
+
+      let projects = await projectService.list({});
+      expect(projects).toBeDefined();
+      expect(projects).toHaveLength(3);
+
+      await projectService.delete(project1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      projects = await projectService.list({});
+      expect(projects).toHaveLength(2);
+
+      projects = await projectService.list({ onlyDeleted: true });
+      expect(projects).toHaveLength(1);
+    });
   });
 
   describe('countProject', () => {
@@ -164,6 +196,25 @@ describe('ProjectService', () => {
 
       const deleted = await projectModel.findById(project.id);
       expect(deleted?.deleteAt).toBeDefined();
+    });
+  });
+
+  describe('restoreProject', () => {
+    it('should restore a project', async () => {
+      const project = await projectService.create(mockProject('project1'));
+      await projectService.delete(project.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const deleted = await projectModel.findById(project.id);
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBeDefined();
+
+      const restored = await projectService.restore(project.id);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
     });
   });
 });

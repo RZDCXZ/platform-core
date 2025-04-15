@@ -6,6 +6,7 @@ import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_GUARD, Reflector } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
+import { ScheduleModule } from '@nestjs/schedule';
 import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
 import memcachedStore from 'cache-manager-memcached-store';
 import MemCache from 'memcache-pp';
@@ -20,6 +21,7 @@ import { settings } from './config';
 import { DeliveryRecordModule } from './delivery-record/delivery-record.module';
 import { HelloController } from './hello.controller';
 import { MessageModule } from './message/message.module';
+import { PortalClientModule } from './portal-client';
 import { ProjectModule } from './project/project.module';
 import { ProviderModule } from './provider/provider.module';
 import { RecipientModule } from './recipient/recipient.module';
@@ -52,6 +54,7 @@ import { SMSTemplateModule } from './sms-template/sms-template.module';
     AccessControlModule,
     AuthClientModule,
     AuthModule,
+    ScheduleModule.forRoot(),
     ProjectModule,
     AiotClientModule,
     SMSTemplateModule,
@@ -60,6 +63,7 @@ import { SMSTemplateModule } from './sms-template/sms-template.module';
     RecipientModule,
     MessageModule,
     DeliveryRecordModule,
+    PortalClientModule,
   ],
   controllers: [HelloController],
   providers: [

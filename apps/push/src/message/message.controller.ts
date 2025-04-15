@@ -133,4 +133,17 @@ export class MessageController {
   ) {
     await this.messageService.delete(messageId, deleteDto);
   }
+
+  /**
+   * restore message
+   */
+  @ApiOperation({ operationId: 'restoreMessage' })
+  @ApiOkResponse({
+    description: 'Restore message.',
+    type: Message,
+  })
+  @Post(':messageId/restore')
+  async restore(@Param('messageId') messageId: string) {
+    return this.messageService.restore(messageId);
+  }
 }

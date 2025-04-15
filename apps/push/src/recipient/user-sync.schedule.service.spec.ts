@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { getUser, listUsers } from '@haivivi/auth-sdk-ts-fetch';
+import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
 import { getQueueToken } from '@nestjs/bull';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -30,6 +31,7 @@ jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
+  partner: 'haivivi.cn',
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -82,6 +84,10 @@ const mockUsers = [
   },
 ];
 
+jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+  getPartner: jest.fn(),
+}));
+
 describe('UserSyncScheduleService', () => {
   let userSyncScheduleService: UserSyncScheduleService;
   let recipientService: RecipientService;
@@ -133,6 +139,12 @@ describe('UserSyncScheduleService', () => {
       },
     });
     (getUser as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+    (getPartner as jest.Mock).mockResolvedValue({
       data: {},
       response: {
         status: 200,

@@ -54,7 +54,7 @@ export class ChannelConfigDoc {
   @Type(() => AppPushChannelConfig)
   @Prop({ type: AppPushChannelConfigSchema })
   @ValidateNested()
-  APP_PUSH?: AppPushChannelConfig;
+  appPush?: AppPushChannelConfig;
 
   /**
    * SMS 短信发送通道配置
@@ -63,7 +63,7 @@ export class ChannelConfigDoc {
   @Type(() => SMSChannelConfig)
   @Prop({ type: SMSChannelConfigSchema })
   @ValidateNested()
-  SMS?: SMSChannelConfig;
+  sms?: SMSChannelConfig;
 
   /**
    * EMAIL 邮件发送通道配置
@@ -72,7 +72,7 @@ export class ChannelConfigDoc {
   @Type(() => EmailChannelConfig)
   @Prop({ type: EmailChannelConfigSchema })
   @ValidateNested()
-  EMAIL?: EmailChannelConfig;
+  email?: EmailChannelConfig;
 
   /**
    * INBOX 收件箱通道配置
@@ -81,7 +81,7 @@ export class ChannelConfigDoc {
   @Type(() => InboxChannelConfig)
   @Prop({ type: InboxChannelConfigSchema })
   @ValidateNested()
-  INBOX?: InboxChannelConfig;
+  inbox?: InboxChannelConfig;
 }
 export const ChannelConfigSchema =
   SchemaFactory.createForClass(ChannelConfigDoc);
@@ -181,37 +181,37 @@ export class ProviderQuotasDoc {
   @Type(() => ProviderQuota)
   @Prop({ type: ProviderQuotaSchema })
   @ValidateNested()
-  APP_PUSH?: ProviderQuota;
+  appPush?: ProviderQuota;
 
   @IsOptional()
   @Type(() => ProviderQuota)
   @Prop({ type: ProviderQuotaSchema })
   @ValidateNested()
-  SMS?: ProviderQuota;
+  sms?: ProviderQuota;
 
   @IsOptional()
   @Type(() => ProviderQuota)
   @Prop({ type: ProviderQuotaSchema })
   @ValidateNested()
-  EMAIL?: ProviderQuota;
+  email?: ProviderQuota;
 
   @IsOptional()
   @Type(() => ProviderQuota)
   @Prop({ type: ProviderQuotaSchema })
   @ValidateNested()
-  INBOX?: ProviderQuota;
+  inbox?: ProviderQuota;
 
   @IsOptional()
   @Type(() => ProviderQuota)
   @Prop({ type: ProviderQuotaSchema })
   @ValidateNested()
-  MKT_SMS?: ProviderQuota;
+  mktSMS?: ProviderQuota;
 
   @IsOptional()
   @Type(() => ProviderQuota)
   @Prop({ type: ProviderQuotaSchema })
   @ValidateNested()
-  MKT_EMAIL?: ProviderQuota;
+  mktEmail?: ProviderQuota;
 }
 export const ProviderQuotasSchema =
   SchemaFactory.createForClass(ProviderQuotasDoc);

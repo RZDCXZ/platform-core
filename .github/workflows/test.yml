@@ -366,6 +366,7 @@ jobs:
           NODE_ENV: test
           AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
           AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
+          PORTAL_ENDPOINT: ${{ env.PORTAL_ENDPOINT || 'http://localhost:9531'}}
 
       - name: Check openapi.json (Push)
         if: inputs.push_changed

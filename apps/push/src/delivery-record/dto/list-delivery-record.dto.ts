@@ -45,11 +45,18 @@ export class ListDeliveryRecordQuery extends IntersectionType(
   id?: string[];
 
   /**
-   * 是否包含已删除的项目
+   * 是否包含已删除的投递记录
    */
   @IsOptional()
   @IsBooleanString()
   withDeleted?: boolean;
+
+  /**
+   * 是否只包含已删除的投递记录
+   */
+  @IsOptional()
+  @IsBooleanString()
+  onlyDeleted?: boolean;
 
   @IsOptional()
   @IsString()

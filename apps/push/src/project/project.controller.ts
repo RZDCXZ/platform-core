@@ -133,4 +133,17 @@ export class ProjectController {
   ) {
     await this.projectService.delete(projectId, deleteDto);
   }
+
+  /**
+   * restore project
+   */
+  @ApiOperation({ operationId: 'restoreProject' })
+  @ApiOkResponse({
+    description: 'Restore project.',
+    type: Project,
+  })
+  @Post(':projectId/restore')
+  async restore(@Param('projectId') projectId: string) {
+    return this.projectService.restore(projectId);
+  }
 }

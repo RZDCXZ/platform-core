@@ -137,4 +137,17 @@ export class DeliveryRecordController {
   ) {
     await this.deliveryRecordService.delete(deliveryRecordId, deleteDto);
   }
+
+  /**
+   * restore deliveryRecord
+   */
+  @ApiOperation({ operationId: 'restoreDeliveryRecord' })
+  @ApiOkResponse({
+    description: 'Restore deliveryRecord.',
+    type: DeliveryRecord,
+  })
+  @Post(':deliveryRecordId/restore')
+  async restore(@Param('deliveryRecordId') deliveryRecordId: string) {
+    return this.deliveryRecordService.restore(deliveryRecordId);
+  }
 }

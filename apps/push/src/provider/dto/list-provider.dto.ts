@@ -43,6 +43,13 @@ export class ListProviderQuery extends IntersectionType(
   @IsBooleanString()
   withDeleted?: boolean;
 
+  /**
+   * 是否只包含已删除的提供商
+   */
+  @IsOptional()
+  @IsBooleanString()
+  onlyDeleted?: boolean;
+
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })

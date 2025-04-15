@@ -133,4 +133,17 @@ export class ProviderController {
   ) {
     await this.providerService.delete(providerId, deleteDto);
   }
+
+  /**
+   * restore provider
+   */
+  @ApiOperation({ operationId: 'restoreProvider' })
+  @ApiOkResponse({
+    description: 'Restore provider.',
+    type: Provider,
+  })
+  @Post(':providerId/restore')
+  async restore(@Param('providerId') providerId: string) {
+    return this.providerService.restore(providerId);
+  }
 }

@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -17,10 +22,11 @@ import {
 } from './entities/sms-template.entity';
 
 const changeDto = (dto: ListSMSTemplateQuery) => {
-  const { withDeleted, ...rest } = dto;
+  const { withDeleted, onlyDeleted, ...rest } = dto;
   return {
     ...rest,
     ...(!withDeleted && { deleteAt: { $exists: false } }),
+    ...(onlyDeleted && { deleteAt: { $exists: true } }),
   };
 };
 
@@ -108,5 +114,40 @@ export class SMSTemplateService {
 
   delete(id: string, deleteDto: BaseDeleteDto) {
     return this.SMSTemplateModel.findByIdAndUpdate(id, deleteDto).exec();
+  }
+
+  async restore(smsTemplateId: string) {
+    const smsTemplate = await this.SMSTemplateModel.findById(smsTemplateId);
+    if (!smsTemplate) {
+      throw new NotFoundException({
+        code: errCodes.SMS_TEMPLATE_NOT_FOUND,
+        message: `SMSTemplate ${smsTemplateId} not found.`,
+        details: [
+          {
+            field: 'smsTemplateId',
+            message: `SMSTemplate ${smsTemplateId} not found.`,
+          },
+        ],
+      });
+    }
+    if (!smsTemplate?.deleteBy || !smsTemplate?.deleteAt) {
+      throw new PreconditionFailedException({
+        code: errCodes.SMS_TEMPLATE_CANNOT_RESTORE,
+        message: `SMSTemplate ${smsTemplateId} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: 'smsTemplateId',
+            message: `SMSTemplate ${smsTemplateId} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    return this.SMSTemplateModel.findByIdAndUpdate(
+      smsTemplateId,
+      {
+        $unset: { deleteBy: 1, deleteAt: 1 },
+      },
+      { new: true },
+    ).exec();
   }
 }

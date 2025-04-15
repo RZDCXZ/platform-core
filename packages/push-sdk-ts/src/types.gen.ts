@@ -197,19 +197,19 @@ export type ChannelConfig = {
     /**
      * APP_PUSH 推送通道配置
      */
-    APP_PUSH?: (AppPushChannelConfig);
+    appPush?: (AppPushChannelConfig);
     /**
      * SMS 短信发送通道配置
      */
-    SMS?: (SMSChannelConfig);
+    sms?: (SMSChannelConfig);
     /**
      * EMAIL 邮件发送通道配置
      */
-    EMAIL?: (EmailChannelConfig);
+    email?: (EmailChannelConfig);
     /**
      * INBOX 收件箱通道配置
      */
-    INBOX?: (InboxChannelConfig);
+    inbox?: (InboxChannelConfig);
 };
 
 /**
@@ -346,6 +346,10 @@ export type CreateProjectDto = {
      * 项目名称
      */
     name: string;
+    /**
+     * 合作伙伴 loginNsKey
+     */
+    partner: string;
     /**
      * 项目描述
      */
@@ -938,6 +942,10 @@ export type Project = {
      */
     name: string;
     /**
+     * 合作伙伴 loginNsKey
+     */
+    partner: string;
+    /**
      * 项目描述
      */
     description?: string;
@@ -978,7 +986,7 @@ export type Project = {
 /**
  * 项目状态
  */
-export type ProjectStatus = 'ENABLED' | 'DISABLED' | 'DELETED' | 'EXPIRED';
+export type ProjectStatus = 'ENABLED' | 'DISABLED';
 
 export type Provider = {
     type: ProviderType;
@@ -1120,12 +1128,12 @@ export type ProviderQuota = {
 };
 
 export type ProviderQuotas = {
-    APP_PUSH?: ProviderQuota;
-    SMS?: ProviderQuota;
-    EMAIL?: ProviderQuota;
-    INBOX?: ProviderQuota;
-    MKT_SMS?: ProviderQuota;
-    MKT_EMAIL?: ProviderQuota;
+    appPush?: ProviderQuota;
+    sms?: ProviderQuota;
+    email?: ProviderQuota;
+    inbox?: ProviderQuota;
+    mktSMS?: ProviderQuota;
+    mktEmail?: ProviderQuota;
 };
 
 /**
@@ -1478,6 +1486,10 @@ export type UpdateProjectDto = {
      */
     name?: string;
     /**
+     * 合作伙伴 loginNsKey
+     */
+    partner?: string;
+    /**
      * 项目描述
      */
     description?: string;
@@ -1659,6 +1671,38 @@ export type ListProjectsData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 项目描述
          */
         description?: string;
@@ -1667,9 +1711,21 @@ export type ListProjectsData = {
          */
         icon?: string;
         /**
+         * ID
+         */
+        id?: Array<(string)>;
+        /**
          * 项目名称 模糊查询
          */
         name_like?: string;
+        /**
+         * 是否只包含已删除的项目
+         */
+        onlyDeleted?: boolean;
+        /**
+         * 合作伙伴 loginNsKey
+         */
+        partner?: string;
         /**
          * 对外的项目唯一标识
          */
@@ -1677,7 +1733,23 @@ export type ListProjectsData = {
         /**
          * 项目状态
          */
-        status?: ProjectStatus;
+        status?: Array<ProjectStatus>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
         /**
          * 是否包含已删除的项目
          */
@@ -1721,6 +1793,18 @@ export type DeleteProjectResponse = (void);
 
 export type DeleteProjectError = unknown;
 
+export type RestoreProjectData = {
+    path: {
+        projectId: string;
+    };
+};
+
+export type RestoreProjectResponse = (Project | {
+    [key: string]: unknown;
+});
+
+export type RestoreProjectError = unknown;
+
 export type CreateSmsTemplateData = {
     body: CreateSMSTemplateDto;
 };
@@ -1741,6 +1825,38 @@ export type ListSmsTemplatesData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 模板描述
          */
         description?: string;
@@ -1753,6 +1869,10 @@ export type ListSmsTemplatesData = {
          */
         name_like?: string;
         /**
+         * 是否只包含已删除的模板
+         */
+        onlyDeleted?: boolean;
+        /**
          * 项目ID
          */
         projectId?: string;
@@ -1764,6 +1884,22 @@ export type ListSmsTemplatesData = {
          * 提供商侧的模板ID
          */
         providerTemplateId?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
         /**
          * 是否包含已删除的模板
          */
@@ -1807,6 +1943,18 @@ export type DeleteSmsTemplateResponse = (void);
 
 export type DeleteSmsTemplateError = unknown;
 
+export type RestoreSmsTemplateData = {
+    path: {
+        smsTemplateId: string;
+    };
+};
+
+export type RestoreSmsTemplateResponse = (SMSTemplate | {
+    [key: string]: unknown;
+});
+
+export type RestoreSmsTemplateError = unknown;
+
 export type CreateProviderData = {
     body: CreateProviderDto;
 };
@@ -1831,6 +1979,38 @@ export type ListProvidersData = {
          */
         code?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -1838,6 +2018,10 @@ export type ListProvidersData = {
          * 模板名称 模糊查询
          */
         name_like?: string;
+        /**
+         * 是否只包含已删除的提供商
+         */
+        onlyDeleted?: boolean;
         /**
          * 项目ID
          */
@@ -1850,6 +2034,22 @@ export type ListProvidersData = {
          * 提供商类型
          */
         type?: ProviderType;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
         /**
          * 是否包含已删除的提供商
          */
@@ -1893,6 +2093,18 @@ export type DeleteProviderResponse = (void);
 
 export type DeleteProviderError = unknown;
 
+export type RestoreProviderData = {
+    path: {
+        providerId: string;
+    };
+};
+
+export type RestoreProviderResponse = (Provider | {
+    [key: string]: unknown;
+});
+
+export type RestoreProviderError = unknown;
+
 export type CreateChannelData = {
     body: CreateChannelDto;
 };
@@ -1913,13 +2125,49 @@ export type ListChannelsData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
         /**
-         * 项目名称 模糊查询
+         * 渠道名称 模糊查询
          */
         name_like?: string;
+        /**
+         * 是否只包含已删除的渠道
+         */
+        onlyDeleted?: boolean;
         /**
          * 项目ID
          */
@@ -1941,7 +2189,23 @@ export type ListChannelsData = {
          */
         type?: MessageChannel;
         /**
-         * 是否包含已删除的项目
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 是否包含已删除的渠道
          */
         withDeleted?: boolean;
     };
@@ -1983,6 +2247,18 @@ export type DeleteChannelResponse = (void);
 
 export type DeleteChannelError = unknown;
 
+export type RestoreChannelData = {
+    path: {
+        channelId: string;
+    };
+};
+
+export type RestoreChannelResponse = (Channel | {
+    [key: string]: unknown;
+});
+
+export type RestoreChannelError = unknown;
+
 export type CreateRecipientData = {
     body: CreateRecipientDto;
 };
@@ -2002,6 +2278,38 @@ export type ListRecipientsData = {
          */
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
         /**
          * 设备令牌数组
          */
@@ -2023,6 +2331,10 @@ export type ListRecipientsData = {
          */
         lastActiveTime?: Date;
         /**
+         * 是否只包含已删除的接收人
+         */
+        onlyDeleted?: boolean;
+        /**
          * 手机号码
          */
         phone?: string;
@@ -2034,6 +2346,22 @@ export type ListRecipientsData = {
          * 标签
          */
         tags?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
         /**
          * 用户ID
          */
@@ -2093,6 +2421,18 @@ export type SyncRecipientResponse = (Recipient | {
 
 export type SyncRecipientError = unknown;
 
+export type RestoreRecipientData = {
+    path: {
+        recipientId: string;
+    };
+};
+
+export type RestoreRecipientResponse = (Recipient | {
+    [key: string]: unknown;
+});
+
+export type RestoreRecipientError = unknown;
+
 export type CreateMessageData = {
     body: CreateMessageDto;
 };
@@ -2113,6 +2453,38 @@ export type ListMessagesData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 消息过期时间
          */
         expiresAt?: Date;
@@ -2120,6 +2492,10 @@ export type ListMessagesData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 是否只包含已删除的消息
+         */
+        onlyDeleted?: boolean;
         /**
          * 所属项目的ID
          */
@@ -2137,7 +2513,23 @@ export type ListMessagesData = {
          */
         type?: MessageType;
         /**
-         * 是否包含已删除的项目
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 是否包含已删除的消息
          */
         withDeleted?: boolean;
     };
@@ -2179,6 +2571,18 @@ export type DeleteMessageResponse = (void);
 
 export type DeleteMessageError = unknown;
 
+export type RestoreMessageData = {
+    path: {
+        messageId: string;
+    };
+};
+
+export type RestoreMessageResponse = (Message | {
+    [key: string]: unknown;
+});
+
+export type RestoreMessageError = unknown;
+
 export type CreateDeliveryRecordData = {
     body: CreateDeliveryRecordDto;
 };
@@ -2203,6 +2607,38 @@ export type ListDeliveryRecordsData = {
          */
         channel?: MessageChannel;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 送达时间
          */
         deliveredAt?: Date;
@@ -2222,6 +2658,10 @@ export type ListDeliveryRecordsData = {
          * 消息ID
          */
         messageId?: string;
+        /**
+         * 是否只包含已删除的投递记录
+         */
+        onlyDeleted?: boolean;
         /**
          * 平台
          */
@@ -2252,11 +2692,27 @@ export type ListDeliveryRecordsData = {
         sendAt?: Date;
         status?: DeliveryStatus;
         /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
          * 用户ID
          */
         userId?: string;
         /**
-         * 是否包含已删除的项目
+         * 是否包含已删除的投递记录
          */
         withDeleted?: boolean;
     };
@@ -2297,6 +2753,18 @@ export type DeleteDeliveryRecordData = {
 export type DeleteDeliveryRecordResponse = (void);
 
 export type DeleteDeliveryRecordError = unknown;
+
+export type RestoreDeliveryRecordData = {
+    path: {
+        deliveryRecordId: string;
+    };
+};
+
+export type RestoreDeliveryRecordResponse = (DeliveryRecord | {
+    [key: string]: unknown;
+});
+
+export type RestoreDeliveryRecordError = unknown;
 
 export type CreateProjectResponseTransformer = (data: any) => Promise<CreateProjectResponse>;
 

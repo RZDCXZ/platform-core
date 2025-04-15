@@ -37,11 +37,18 @@ export class ListMessageQuery extends IntersectionType(
   'title_like'?: string;
 
   /**
-   * 是否包含已删除的项目
+   * 是否包含已删除的消息
    */
   @IsOptional()
   @IsBooleanString()
   withDeleted?: boolean;
+
+  /**
+   * 是否只包含已删除的消息
+   */
+  @IsOptional()
+  @IsBooleanString()
+  onlyDeleted?: boolean;
 
   @IsOptional()
   @IsString()

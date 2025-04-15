@@ -8,8 +8,6 @@ import { MongoBaseDoc, MongoEntity } from 'src/mongo';
 export enum ProjectStatus {
   ENABLED = 'ENABLED', // 启用状态
   DISABLED = 'DISABLED', // 禁用状态
-  DELETED = 'DELETED', // 已删除状态
-  EXPIRED = 'EXPIRED', // 已过期状态
 }
 
 @Schema({ collection: 'push_projects' })
@@ -29,6 +27,14 @@ export class ProjectDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   name!: string;
+
+  /**
+   * 合作伙伴 loginNsKey
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  partner!: string;
 
   /**
    * 项目描述

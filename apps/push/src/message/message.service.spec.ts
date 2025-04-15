@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { listUsers } from '@haivivi/auth-sdk-ts-fetch';
+import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -27,6 +28,7 @@ import { MessageService } from './message.service';
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
+  partner: 'haivivi.cn',
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -75,6 +77,10 @@ jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   listUsers: jest.fn(),
 }));
 
+jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+  getPartner: jest.fn(),
+}));
+
 describe('MessageService', () => {
   let messageService: MessageService;
   let projectService: ProjectService;
@@ -112,6 +118,13 @@ describe('MessageService', () => {
 
     (listUsers as jest.Mock).mockResolvedValue({
       data: mockUsers,
+      response: {
+        status: 200,
+      },
+    });
+
+    (getPartner as jest.Mock).mockResolvedValue({
+      data: {},
       response: {
         status: 200,
       },
@@ -197,6 +210,27 @@ describe('MessageService', () => {
       messages = await messageService.list({ withDeleted: true });
       expect(messages).toHaveLength(3);
     });
+
+    it('should list message only deleted', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const message1 = await messageService.create(mockMessage(project.id));
+      await messageService.create(mockMessage(project.id));
+      await messageService.create(mockMessage(project.id));
+
+      let messages = await messageService.list({});
+      expect(messages).toBeDefined();
+      expect(messages).toHaveLength(3);
+
+      await messageService.delete(message1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      messages = await messageService.list({});
+      expect(messages).toHaveLength(2);
+
+      messages = await messageService.list({ onlyDeleted: true });
+      expect(messages).toHaveLength(1);
+    });
   });
 
   describe('countMessage', () => {
@@ -239,6 +273,26 @@ describe('MessageService', () => {
 
       const deleted = await messageModel.findById(message.id);
       expect(deleted?.deleteAt).toBeDefined();
+    });
+  });
+
+  describe('restoreMessage', () => {
+    it('should restore message', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const message = await messageService.create(mockMessage(project.id));
+      await messageService.delete(message.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const deleted = await messageModel.findById(message.id);
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBeDefined();
+
+      const restored = await messageService.restore(message.id);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
     });
   });
 });

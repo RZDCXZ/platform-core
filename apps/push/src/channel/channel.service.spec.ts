@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ObjectId } from 'mongodb';
@@ -32,6 +33,7 @@ import {
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
+  partner: 'haivivi.cn',
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -71,6 +73,10 @@ const mockChannel = (
   name: faker.string.alphanumeric(),
   createBy: new ObjectId().toString(),
 });
+
+jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+  getPartner: jest.fn(),
+}));
 
 describe('ChannelService', () => {
   let channelService: ChannelService;
@@ -118,6 +124,13 @@ describe('ChannelService', () => {
     channelService = module.get<ChannelService>(ChannelService);
     projectService = module.get<ProjectService>(ProjectService);
     providerService = module.get<ProviderService>(ProviderService);
+
+    (getPartner as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
   });
 
   // 所有测试完成后清理数据库连接
@@ -213,6 +226,30 @@ describe('ChannelService', () => {
       channels = await channelService.list({ withDeleted: true });
       expect(channels).toHaveLength(3);
     });
+
+    it('should list channel only deleted', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const provider = await providerService.create(mockProvider(project.id));
+      const channel1 = await channelService.create(
+        mockChannel(project.id, [provider.id]),
+      );
+      await channelService.create(mockChannel(project.id, [provider.id]));
+      await channelService.create(mockChannel(project.id, [provider.id]));
+
+      let channels = await channelService.list({});
+      expect(channels).toBeDefined();
+      expect(channels).toHaveLength(3);
+
+      await channelService.delete(channel1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      channels = await channelService.list({});
+      expect(channels).toHaveLength(2);
+
+      channels = await channelService.list({ onlyDeleted: true });
+      expect(channels).toHaveLength(1);
+    });
   });
 
   describe('countChannel', () => {
@@ -262,6 +299,29 @@ describe('ChannelService', () => {
 
       const deleted = await channelModel.findById(channel.id);
       expect(deleted?.deleteAt).toBeDefined();
+    });
+  });
+
+  describe('restoreChannel', () => {
+    it('should restore a channel', async () => {
+      const project = await projectService.create(mockProject('key'));
+      const provider = await providerService.create(mockProvider(project.id));
+      const channel = await channelService.create(
+        mockChannel(project.id, [provider.id]),
+      );
+      await channelService.delete(channel.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const deleted = await channelModel.findById(channel.id);
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBeDefined();
+
+      const restored = await channelService.restore(channel.id);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
     });
   });
 });

@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -13,10 +18,11 @@ import { UpdateProviderDto } from './dto/update-provider.dto';
 import { Provider, ProviderDocument } from './entities/provider.entity';
 
 const changeDto = (dto: ListProviderQuery) => {
-  const { withDeleted, ...rest } = dto;
+  const { withDeleted, onlyDeleted, ...rest } = dto;
   return {
     ...rest,
     ...(!withDeleted && { deleteAt: { $exists: false } }),
+    ...(onlyDeleted && { deleteAt: { $exists: true } }),
   };
 };
 
@@ -87,5 +93,40 @@ export class ProviderService {
 
   delete(id: string, deleteDto: BaseDeleteDto) {
     return this.ProviderModel.findByIdAndUpdate(id, deleteDto).exec();
+  }
+
+  async restore(providerId: string) {
+    const provider = await this.ProviderModel.findById(providerId);
+    if (!provider) {
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `Provider ${providerId} not found.`,
+        details: [
+          {
+            field: 'providerId',
+            message: `Provider ${providerId} not found.`,
+          },
+        ],
+      });
+    }
+    if (!provider?.deleteBy || !provider?.deleteAt) {
+      throw new PreconditionFailedException({
+        code: errCodes.PROVIDER_CANNOT_RESTORE,
+        message: `Provider ${providerId} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: 'providerId',
+            message: `Provider ${providerId} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    return this.ProviderModel.findByIdAndUpdate(
+      providerId,
+      {
+        $unset: { deleteBy: 1, deleteAt: 1 },
+      },
+      { new: true },
+    ).exec();
   }
 }
