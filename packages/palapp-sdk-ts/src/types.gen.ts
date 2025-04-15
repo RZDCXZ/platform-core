@@ -2497,6 +2497,29 @@ export type ListVirtualDeviceLogsResponse = (PalAppVirtualDeviceLog);
 
 export type ListVirtualDeviceLogsError = unknown;
 
+export type GetVirtualDeviceLogData = {
+    path: {
+        deviceLogId: string;
+        virtualDeviceId: string;
+    };
+};
+
+export type GetVirtualDeviceLogResponse = (PalAppVirtualDeviceLog);
+
+export type GetVirtualDeviceLogError = unknown;
+
+export type GetVirtualDeviceLogFromBackupData = {
+    path: {
+        deviceLogBackupId: string;
+        deviceLogId: string;
+        virtualDeviceId: string;
+    };
+};
+
+export type GetVirtualDeviceLogFromBackupResponse = (PalAppVirtualDeviceLog);
+
+export type GetVirtualDeviceLogFromBackupError = unknown;
+
 export type GetChatTopicData = {
     path: {
         chatTopicId: string;
@@ -3313,6 +3336,20 @@ export const PalAppVirtualDeviceLogModelResponseTransformer: PalAppVirtualDevice
 };
 
 export const ListVirtualDeviceLogsResponseTransformer: ListVirtualDeviceLogsResponseTransformer = async (data) => {
+    PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetVirtualDeviceLogResponseTransformer = (data: any) => Promise<GetVirtualDeviceLogResponse>;
+
+export const GetVirtualDeviceLogResponseTransformer: GetVirtualDeviceLogResponseTransformer = async (data) => {
+    PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetVirtualDeviceLogFromBackupResponseTransformer = (data: any) => Promise<GetVirtualDeviceLogFromBackupResponse>;
+
+export const GetVirtualDeviceLogFromBackupResponseTransformer: GetVirtualDeviceLogFromBackupResponseTransformer = async (data) => {
     PalAppVirtualDeviceLogModelResponseTransformer(data);
     return data;
 };

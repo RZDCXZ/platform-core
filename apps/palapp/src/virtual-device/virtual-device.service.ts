@@ -9,6 +9,8 @@ import {
   getAchievementProgress,
   getConversation as getPalConversation,
   getConversationFromBackup as getPalConversationFromBackup,
+  getDeviceLog as getPalDeviceLog,
+  getDeviceLogFromBackup as getPalDeviceLogFromBackup,
   getReport,
   getVirtualDevice,
   listAchievementProgress,
@@ -27,7 +29,11 @@ import {
   updateVirtualDevice,
   UpdateVirtualDeviceDto,
 } from '@haivivi/pal-sdk-ts-fetch';
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { lodash } from '@repo/ts-utils/lodash';
 
 import { errCodes } from 'src/common';
@@ -756,5 +762,82 @@ export class VirtualDeviceService {
     const list = res.data.map((v) => PalAppVirtualDevice.transToInstance(v));
     const count = Number(res.response.headers.get('x-total-count'));
     return { list, count };
+  }
+
+  /**
+   * get device log
+   * @param virtualDeviceId
+   * @param deviceLogId
+   * @returns
+   */
+  async getVirtualDeviceLog(
+    virtualDeviceId: string,
+    deviceLogId: string,
+  ): Promise<PalAppVirtualDeviceLog> {
+    const res = await getPalDeviceLog({
+      path: {
+        deviceLogId,
+      },
+    });
+    const log = res.data;
+    if (!log.virtualDeviceIds.includes(virtualDeviceId)) {
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_LOG_NOT_FOUND,
+        message: `No virtualDevice log ${deviceLogId} matching the virtual device ${virtualDeviceId} was found`,
+        details: [
+          {
+            message: `No virtualDevice log ${deviceLogId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'deviceLogId',
+          },
+          {
+            message: `No virtualDevice log ${deviceLogId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'virtualDeviceId',
+          },
+        ],
+      });
+    }
+    return PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, res.data);
+  }
+
+  /**
+   * get device log from backup
+   * @param virtualDeviceId
+   * @param deviceLogBackupId
+   * @param deviceLogId
+   * @returns
+   */
+  async getVirtualDeviceLogFromBackup(
+    virtualDeviceId: string,
+    deviceLogBackupId: string,
+    deviceLogId: string,
+  ): Promise<PalAppVirtualDeviceLog> {
+    const res = await getPalDeviceLogFromBackup({
+      path: {
+        deviceLogBackupId,
+        deviceLogId,
+      },
+    });
+    const log = res.data;
+    if (!log.virtualDeviceIds.includes(virtualDeviceId)) {
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_LOG_NOT_FOUND,
+        message: `No virtualDevice log ${deviceLogId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
+        details: [
+          {
+            message: `No virtualDevice log ${deviceLogId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'deviceLogBackupId',
+          },
+          {
+            message: `No virtualDevice log ${deviceLogId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'deviceLogId',
+          },
+          {
+            message: `No virtualDevice log ${deviceLogId} matching the virtual device ${virtualDeviceId} was found`,
+            field: 'virtualDeviceId',
+          },
+        ],
+      });
+    }
+    return PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, res.data);
   }
 }

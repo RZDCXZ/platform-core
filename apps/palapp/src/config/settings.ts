@@ -45,22 +45,22 @@ export const settings = env({
     },
   },
   auth: {
-    endpoint: 'https://api.v18.haivivi.com',
+    endpoint: 'https://api.v19.uat.haivivi.com',
   },
   pal: {
-    endpoint: 'https://api.v18.haivivi.com',
+    endpoint: 'https://api.v19.uat.haivivi.com',
   },
   aiot: {
-    endpoint: 'https://api.v18.haivivi.com',
+    endpoint: 'https://api.v19.uat.haivivi.com',
     project: {
       key: 'bubblepal.haivivi.cn',
     },
   },
   pms: {
-    endpoint: 'https://api.v18.haivivi.com',
+    endpoint: 'https://api.v19.uat.haivivi.com',
   },
   www: {
-    endpoint: 'https://www.v18.haivivi.com',
+    endpoint: 'https://www.v19.uat.haivivi.com',
   },
   authentication: {
     key: 'root-session-key',

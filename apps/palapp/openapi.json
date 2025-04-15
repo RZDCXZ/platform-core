@@ -1,5 +1,5 @@
 {
-  "hash": "eff6bcef9babadf421cdbec951528afe7e4bbd6585dcef1ecbc5776eb04eed04",
+  "hash": "9ee084a6ea4ba5546b9dec537ede6da3845671ea1e42579885bc4e885560fc0a",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -1921,6 +1921,104 @@
         "responses": {
           "200": {
             "description": "logs of a virtual device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/logs/{deviceLogId}": {
+      "get": {
+        "operationId": "getVirtualDeviceLog",
+        "summary": "",
+        "description": "Get virtualDevice log",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The virtualDevice log with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/logs/backups/{deviceLogBackupId}/logs/{deviceLogId}": {
+      "get": {
+        "operationId": "getVirtualDeviceLogFromBackup",
+        "summary": "",
+        "description": "Get virtualDevice log from backup",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogBackupId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The virtualDevice log with expected id.",
             "content": {
               "application/json": {
                 "schema": {

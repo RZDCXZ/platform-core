@@ -588,4 +588,54 @@ export class VirtualDeviceController {
     res.set({ 'X-Total-Count': count.toString() }).json(list);
     return list;
   }
+
+  /**
+   * Get virtualDevice log
+   */
+  @ApiOperation({ operationId: 'getVirtualDeviceLog' })
+  @ApiOkResponse({
+    description: 'The virtualDevice log with expected id.',
+    type: PalAppVirtualDeviceLog,
+  })
+  @Get(':virtualDeviceId/logs/:deviceLogId')
+  async getVirtualDeviceLog(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('deviceLogId') deviceLogId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const deviceLog = await this.virtualDeviceService.getVirtualDeviceLog(
+      virtualDeviceId,
+      deviceLogId,
+    );
+    return deviceLog;
+  }
+
+  /**
+   * Get virtualDevice log from backup
+   */
+  @ApiOperation({ operationId: 'getVirtualDeviceLogFromBackup' })
+  @ApiOkResponse({
+    description: 'The virtualDevice log with expected id.',
+    type: PalAppVirtualDeviceLog,
+  })
+  @Get(':virtualDeviceId/logs/backups/:deviceLogBackupId/logs/:deviceLogId')
+  async getVirtualDeviceLogFromBackup(
+    @Request() req: RequestWithPassport,
+    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param('deviceLogBackupId') deviceLogBackupId: string,
+    @Param('deviceLogId') deviceLogId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    const deviceLog =
+      await this.virtualDeviceService.getVirtualDeviceLogFromBackup(
+        virtualDeviceId,
+        deviceLogBackupId,
+        deviceLogId,
+      );
+
+    return deviceLog;
+  }
 }
