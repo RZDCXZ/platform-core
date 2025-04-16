@@ -79,6 +79,7 @@ describe('membership adjust user point (e2e)', () => {
       JSON.stringify({
         userId: user.id,
         type: 'ADJUST',
+        amount: 100,
       }),
     );
 
@@ -105,6 +106,7 @@ describe('membership adjust user point (e2e)', () => {
       JSON.stringify({
         userId: user.id,
         type: 'ADJUST',
+        amount: 50,
       }),
     );
   });

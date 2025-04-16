@@ -208,7 +208,6 @@ export type PalAppCharacter = {
      * 动画师
      */
     animator: (Person);
-    gender?: Gender;
     /**
      * 标签
      */
@@ -231,6 +230,10 @@ export type PalAppCharacter = {
      * 设计师
      */
     designer: (Person);
+    /**
+     * 角色性别
+     */
+    gender?: string;
     /**
      * 角色介绍
      */
@@ -261,6 +264,18 @@ export type PalAppCharacter = {
      */
     series?: Array<(number)>;
     /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -280,6 +295,49 @@ export type PalAppCharacter = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type PalAppChatSettings = {
+    /**
+     * ISO639 code
+     */
+    replyLanguage?: string;
+    /**
+     * 回复速度系数
+     */
+    replySpeedFactor?: number;
+    /**
+     * 自动搜索网络
+     */
+    automaticSearchInternet?: boolean;
+    /**
+     * 语音点播音频
+     */
+    voicePlayAudio?: boolean;
+    /**
+     * 语音切换角色
+     */
+    voiceSwitchCharacter?: boolean;
+    /**
+     * 语音点播专辑
+     */
+    voicePlayAlbum?: boolean;
+    /**
+     * 语音切换聊天主题
+     */
+    voiceSwitchChatTopic?: boolean;
+    /**
+     * 语音控制设备
+     */
+    voiceControlDevice?: boolean;
+    /**
+     * 自动修改回复参数
+     */
+    autoChangeReplyParams?: boolean;
+    /**
+     * 自动更新使用者信息
+     */
+    autoUpdateSpeakerInfo?: boolean;
 };
 
 export type PalAppChatTopic = {
@@ -348,6 +406,10 @@ export type PalAppChild = {
      * 亲子关系
      */
     relationship?: string;
+    /**
+     * 头像地址
+     */
+    avatarUrl?: string;
 };
 
 export type PalAppConversation = {
@@ -446,6 +508,10 @@ export type PalAppCreateVirtualDeviceDto = {
      */
     avatar?: string;
     /**
+     * 解绑物理设备的时间
+     */
+    unbindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -489,6 +555,14 @@ export type PalAppCreateVirtualDeviceDto = {
      * 总聊天次数
      */
     chatCount?: number;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (PalAppChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PalAppPrivacySettings);
 };
 
 /**
@@ -1140,6 +1214,25 @@ export type PalAppPresetPrompt = {
     updateBy?: string;
 };
 
+export type PalAppPrivacySettings = {
+    /**
+     * 不生产周报
+     */
+    notGenerateWeeklyReport?: boolean;
+    /**
+     * 不长期保存聊天记录
+     */
+    notLongTermSaveChatHistory?: boolean;
+    /**
+     * 不生成称号
+     */
+    notGenerateEpithet?: boolean;
+    /**
+     * 不计算评分
+     */
+    notCalculateScores?: boolean;
+};
+
 export type PalAppRedeemByCodeResult = {
     /**
      * 促销 ID
@@ -1360,6 +1453,14 @@ export type PalAppUpdateVirtualDeviceDto = {
      * 角色声音ID
      */
     voiceId?: string;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (PalAppChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PalAppPrivacySettings);
 };
 
 export type PalAppUser = {
@@ -1569,6 +1670,10 @@ export type PalAppVirtualDevice = {
      */
     bindAt?: Date;
     /**
+     * 解绑物理设备的时间
+     */
+    unbindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -1636,6 +1741,14 @@ export type PalAppVirtualDevice = {
      * 总聊天次数
      */
     chatCount?: number;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (PalAppChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PalAppPrivacySettings);
     /**
      * Entity id
      */
@@ -3119,6 +3232,9 @@ export const PalAppPresetPromptModelResponseTransformer: PalAppPresetPromptModel
 export const PalAppVirtualDeviceModelResponseTransformer: PalAppVirtualDeviceModelResponseTransformer = data => {
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
+    }
+    if (data?.unbindAt) {
+        data.unbindAt = new Date(data.unbindAt);
     }
     if (Array.isArray(data?.familyMembers)) {
         data.familyMembers.forEach(PalAppVdFamilyMemberModelResponseTransformer);

@@ -13,5 +13,7 @@ export class PalAppUpdateVirtualDeviceDto extends PartialType(
     'prompt',
     'story',
     'voiceId',
+    'chatSettings',
+    'privacySettings',
   ] as const),
 ) {}

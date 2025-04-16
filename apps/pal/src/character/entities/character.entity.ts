@@ -8,6 +8,7 @@ import {
   IsMongoId,
   IsNotEmpty,
   IsNumber,
+  IsNumberString,
   IsOptional,
   IsString,
   Min,
@@ -198,6 +199,30 @@ export class CharacterDoc {
   @IsString()
   @Prop()
   keywords?: string;
+
+  /**
+   * 布局
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  layout?: string;
+
+  /**
+   * 年龄 字符串
+   */
+  @IsOptional()
+  @IsNumberString()
+  @Prop()
+  ageString?: string;
+
+  /**
+   * 性别 字符串
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  genderString?: string;
 }
 
 export const CharacterSchema = helper(

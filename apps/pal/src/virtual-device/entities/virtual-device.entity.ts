@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsDate,
   IsDefined,
   isDefined,
@@ -163,6 +164,14 @@ export class ChildDoc {
   @IsString()
   @Prop()
   relationship?: string;
+
+  /**
+   * 头像地址
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  avatarUrl?: string;
 }
 
 export const ChildSchema = SchemaFactory.createForClass(ChildDoc);
@@ -383,6 +392,136 @@ export class EpithetDoc {
 export const EpithetSchema = SchemaFactory.createForClass(EpithetDoc);
 export class Epithet extends EpithetDoc {}
 
+/**
+ * 隐私设置
+ */
+@Schema({ _id: false })
+export class PrivacySettingsDoc {
+  /**
+   * 不生产周报
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  notGenerateWeeklyReport?: boolean;
+
+  /**
+   * 不长期保存聊天记录
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  notLongTermSaveChatHistory?: boolean;
+
+  /**
+   * 不生成称号
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  notGenerateEpithet?: boolean;
+
+  /**
+   * 不计算评分
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  notCalculateScores?: boolean;
+}
+export const PrivacySettingsSchema =
+  SchemaFactory.createForClass(PrivacySettingsDoc);
+export class PrivacySettings extends PrivacySettingsDoc {}
+
+/**
+ * 对话设置
+ */
+@Schema({ _id: false })
+export class ChatSettingsDoc {
+  /**
+   * ISO639 code
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  replyLanguage?: string;
+
+  /**
+   * 回复速度系数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop()
+  replySpeedFactor?: number;
+
+  /**
+   * 自动搜索网络
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  automaticSearchInternet?: boolean;
+
+  /**
+   * 语音点播音频
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  voicePlayAudio?: boolean;
+
+  /**
+   * 语音切换角色
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  voiceSwitchCharacter?: boolean;
+
+  /**
+   * 语音点播专辑
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  voicePlayAlbum?: boolean;
+
+  /**
+   * 语音切换聊天主题
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  voiceSwitchChatTopic?: boolean;
+
+  /**
+   * 语音控制设备
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  voiceControlDevice?: boolean;
+
+  /**
+   * 自动修改回复参数
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  autoChangeReplyParams?: boolean;
+
+  /**
+   * 自动更新使用者信息
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  autoUpdateSpeakerInfo?: boolean;
+}
+export const ChatSettingsSchema = SchemaFactory.createForClass(ChatSettingsDoc);
+export class ChatSettings extends ChatSettingsDoc {}
+
 @Schema()
 export class VirtualDeviceDoc {
   /**
@@ -417,6 +556,15 @@ export class VirtualDeviceDoc {
   @Prop()
   @IsDate()
   bindAt?: Date;
+
+  /**
+   * 解绑物理设备的时间
+   */
+  @IsOptional()
+  @Type(() => Date)
+  @Prop()
+  @IsDate()
+  unbindAt?: Date;
 
   /**
    * 角色ID
@@ -582,6 +730,26 @@ export class VirtualDeviceDoc {
   @IsMongoId()
   @Prop()
   chatTopicId?: string;
+
+  /**
+   * 对话设置
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => ChatSettings)
+  @Prop({ type: ChatSettingsSchema })
+  chatSettings?: ChatSettings;
+
+  /**
+   * 隐私设置
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => PrivacySettings)
+  @Prop({ type: PrivacySettingsSchema })
+  privacySettings?: PrivacySettings;
 }
 
 export const VirtualDeviceSchema = helper(

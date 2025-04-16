@@ -1,5 +1,5 @@
 {
-  "hash": "eff6bcef9babadf421cdbec951528afe7e4bbd6585dcef1ecbc5776eb04eed04",
+  "hash": "681def202a746d7fb96f404f89a330cc7cc3c815152c75eccba7b92c18acd4b0",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3584,15 +3584,6 @@
           "avatar"
         ]
       },
-      "Gender": {
-        "type": "string",
-        "description": "角色性别",
-        "enum": [
-          "MALE",
-          "FEMALE",
-          "UNKNOWN"
-        ]
-      },
       "PalAppTag": {
         "type": "object",
         "properties": {
@@ -3717,9 +3708,6 @@
               }
             ]
           },
-          "gender": {
-            "$ref": "#/components/schemas/Gender"
-          },
           "tags": {
             "description": "标签",
             "type": "array",
@@ -3747,6 +3735,10 @@
                 "$ref": "#/components/schemas/Person"
               }
             ]
+          },
+          "gender": {
+            "type": "string",
+            "description": "角色性别"
           },
           "intro": {
             "type": "string",
@@ -3785,6 +3777,18 @@
             "items": {
               "type": "number"
             }
+          },
+          "layout": {
+            "type": "string",
+            "description": "布局"
+          },
+          "ageString": {
+            "type": "string",
+            "description": "年龄 字符串"
+          },
+          "genderString": {
+            "type": "string",
+            "description": "性别 字符串"
           },
           "id": {
             "type": "string",
@@ -3879,6 +3883,15 @@
           "id"
         ]
       },
+      "Gender": {
+        "type": "string",
+        "description": "角色性别",
+        "enum": [
+          "MALE",
+          "FEMALE",
+          "UNKNOWN"
+        ]
+      },
       "PalAppVdPermissionType": {
         "type": "string",
         "description": "用户权限",
@@ -3913,6 +3926,76 @@
           "relationship": {
             "type": "string",
             "description": "亲子关系"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "头像地址"
+          }
+        }
+      },
+      "PalAppChatSettings": {
+        "type": "object",
+        "properties": {
+          "replyLanguage": {
+            "type": "string",
+            "description": "ISO639 code"
+          },
+          "replySpeedFactor": {
+            "type": "number",
+            "description": "回复速度系数"
+          },
+          "automaticSearchInternet": {
+            "type": "boolean",
+            "description": "自动搜索网络"
+          },
+          "voicePlayAudio": {
+            "type": "boolean",
+            "description": "语音点播音频"
+          },
+          "voiceSwitchCharacter": {
+            "type": "boolean",
+            "description": "语音切换角色"
+          },
+          "voicePlayAlbum": {
+            "type": "boolean",
+            "description": "语音点播专辑"
+          },
+          "voiceSwitchChatTopic": {
+            "type": "boolean",
+            "description": "语音切换聊天主题"
+          },
+          "voiceControlDevice": {
+            "type": "boolean",
+            "description": "语音控制设备"
+          },
+          "autoChangeReplyParams": {
+            "type": "boolean",
+            "description": "自动修改回复参数"
+          },
+          "autoUpdateSpeakerInfo": {
+            "type": "boolean",
+            "description": "自动更新使用者信息"
+          }
+        }
+      },
+      "PalAppPrivacySettings": {
+        "type": "object",
+        "properties": {
+          "notGenerateWeeklyReport": {
+            "type": "boolean",
+            "description": "不生产周报"
+          },
+          "notLongTermSaveChatHistory": {
+            "type": "boolean",
+            "description": "不长期保存聊天记录"
+          },
+          "notGenerateEpithet": {
+            "type": "boolean",
+            "description": "不生成称号"
+          },
+          "notCalculateScores": {
+            "type": "boolean",
+            "description": "不计算评分"
           }
         }
       },
@@ -3938,6 +4021,11 @@
           "avatar": {
             "type": "string",
             "description": "角色头像"
+          },
+          "unbindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "解绑物理设备的时间"
           },
           "characterId": {
             "type": "string",
@@ -3986,6 +4074,22 @@
           "chatCount": {
             "type": "number",
             "description": "总聊天次数"
+          },
+          "chatSettings": {
+            "description": "对话设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppChatSettings"
+              }
+            ]
+          },
+          "privacySettings": {
+            "description": "隐私设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPrivacySettings"
+              }
+            ]
           }
         }
       },
@@ -4236,6 +4340,11 @@
             "type": "string",
             "description": "绑定物理设备的时间"
           },
+          "unbindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "解绑物理设备的时间"
+          },
           "characterId": {
             "type": "string",
             "description": "角色ID"
@@ -4327,6 +4436,22 @@
             "type": "number",
             "description": "总聊天次数"
           },
+          "chatSettings": {
+            "description": "对话设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppChatSettings"
+              }
+            ]
+          },
+          "privacySettings": {
+            "description": "隐私设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPrivacySettings"
+              }
+            ]
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -4400,6 +4525,22 @@
           "voiceId": {
             "type": "string",
             "description": "角色声音ID"
+          },
+          "chatSettings": {
+            "description": "对话设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppChatSettings"
+              }
+            ]
+          },
+          "privacySettings": {
+            "description": "隐私设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPrivacySettings"
+              }
+            ]
           }
         }
       },

@@ -86,9 +86,8 @@ export class PalAppCharacterDoc {
    * 角色性别
    */
   @IsOptional()
-  @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
-  gender?: Gender;
+  @IsString()
+  gender?: string;
 
   /**
    * 角色介绍
@@ -152,6 +151,27 @@ export class PalAppCharacterDoc {
   @IsNumber({}, { each: true })
   @Type(() => Number)
   series?: number[];
+
+  /**
+   * 布局
+   */
+  @IsOptional()
+  @IsString()
+  layout?: string;
+
+  /**
+   * 年龄 字符串
+   */
+  @IsOptional()
+  @IsString()
+  ageString?: string;
+
+  /**
+   * 性别 字符串
+   */
+  @IsOptional()
+  @IsString()
+  genderString?: string;
 }
 
 export class PalAppCharacter extends IntersectionType(
@@ -161,7 +181,9 @@ export class PalAppCharacter extends IntersectionType(
   static transToInstance(character: Character) {
     if (!character) return null;
     const palappCharacter = new PalAppCharacter();
-    palappCharacter.age = character.age;
+    palappCharacter.age = character.ageString
+      ? +character.ageString
+      : character.age;
     palappCharacter.animator = character.animator;
     palappCharacter.avatar = character.avatar;
     palappCharacter.bgColor = character.bgColor;
@@ -169,7 +191,8 @@ export class PalAppCharacter extends IntersectionType(
     palappCharacter.createBy = character.createBy;
     palappCharacter.designer = character.designer;
     palappCharacter.displayOrder = character.displayOrder;
-    palappCharacter.gender = character.gender;
+    palappCharacter.gender =
+      character.genderString || character.gender.toString();
     palappCharacter.id = character.id;
     palappCharacter.intro = character.intro;
     palappCharacter.name = character.name;
@@ -186,6 +209,7 @@ export class PalAppCharacter extends IntersectionType(
     palappCharacter.voice = character.voice
       ? PalAppVoice.transToInstance(character.voice)
       : undefined;
+    palappCharacter.layout = character.layout;
     return removeUndefinedProperties(palappCharacter);
   }
 }

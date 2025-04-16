@@ -522,6 +522,18 @@ export type Character = {
      */
     keywords?: string;
     /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -582,6 +594,49 @@ export type CharStatsResult = {
     dailySessionsPerDeviceAgg: number;
     dailyHumanWordsAgg: number;
     dailyAIWordsAgg: number;
+};
+
+export type ChatSettings = {
+    /**
+     * ISO639 code
+     */
+    replyLanguage?: string;
+    /**
+     * 回复速度系数
+     */
+    replySpeedFactor?: number;
+    /**
+     * 自动搜索网络
+     */
+    automaticSearchInternet?: boolean;
+    /**
+     * 语音点播音频
+     */
+    voicePlayAudio?: boolean;
+    /**
+     * 语音切换角色
+     */
+    voiceSwitchCharacter?: boolean;
+    /**
+     * 语音点播专辑
+     */
+    voicePlayAlbum?: boolean;
+    /**
+     * 语音切换聊天主题
+     */
+    voiceSwitchChatTopic?: boolean;
+    /**
+     * 语音控制设备
+     */
+    voiceControlDevice?: boolean;
+    /**
+     * 自动修改回复参数
+     */
+    autoChangeReplyParams?: boolean;
+    /**
+     * 自动更新使用者信息
+     */
+    autoUpdateSpeakerInfo?: boolean;
 };
 
 export type ChatTopic = {
@@ -658,6 +713,10 @@ export type Child = {
      * 亲子关系
      */
     relationship?: string;
+    /**
+     * 头像地址
+     */
+    avatarUrl?: string;
 };
 
 export type ContentDoc = {
@@ -840,6 +899,18 @@ export type CreateCharacterDto = {
      * 关键词
      */
     keywords?: string;
+    /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
 };
 
 export type CreateChatTopicDto = {
@@ -1619,6 +1690,14 @@ export type CreateVirtualDeviceDto = {
      * 角色声音ID
      */
     voiceId?: string;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
 };
 
 export type CreateVoiceDto = {
@@ -3223,6 +3302,25 @@ export type PresetPrompt = {
     updateBy?: string;
 };
 
+export type PrivacySettings = {
+    /**
+     * 不生产周报
+     */
+    notGenerateWeeklyReport?: boolean;
+    /**
+     * 不长期保存聊天记录
+     */
+    notLongTermSaveChatHistory?: boolean;
+    /**
+     * 不生成称号
+     */
+    notGenerateEpithet?: boolean;
+    /**
+     * 不计算评分
+     */
+    notCalculateScores?: boolean;
+};
+
 export type ProductDetail = {
     videoUrl?: string;
 };
@@ -3865,6 +3963,18 @@ export type UpdateCharacterDto = {
      */
     keywords?: string;
     /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
+    /**
      * 标签
      */
     tagIds?: Array<(string)>;
@@ -4392,6 +4502,14 @@ export type UpdateVirtualDeviceDto = {
      */
     voiceId?: string;
     /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
+    /**
      * 聊天主题 id
      */
     chatTopicId?: string;
@@ -4639,6 +4757,10 @@ export type VirtualDevice = {
      */
     bindAt?: Date;
     /**
+     * 解绑物理设备的时间
+     */
+    unbindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -4706,6 +4828,14 @@ export type VirtualDevice = {
      * 聊天主题 id
      */
     chatTopicId?: string;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
     /**
      * Entity id
      */
@@ -4752,6 +4882,10 @@ export type VirtualDeviceWithChar = {
      */
     bindAt?: Date;
     /**
+     * 解绑物理设备的时间
+     */
+    unbindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -4819,6 +4953,14 @@ export type VirtualDeviceWithChar = {
      * 聊天主题 id
      */
     chatTopicId?: string;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
     /**
      * Entity id
      */
@@ -9512,6 +9654,9 @@ export const VirtualDeviceModelResponseTransformer: VirtualDeviceModelResponseTr
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
     }
+    if (data?.unbindAt) {
+        data.unbindAt = new Date(data.unbindAt);
+    }
     if (Array.isArray(data?.familyMembers)) {
         data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
     }
@@ -9612,6 +9757,9 @@ export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCha
     }
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
+    }
+    if (data?.unbindAt) {
+        data.unbindAt = new Date(data.unbindAt);
     }
     if (Array.isArray(data?.familyMembers)) {
         data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);

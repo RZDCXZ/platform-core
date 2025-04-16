@@ -1,5 +1,5 @@
 {
-  "hash": "598483fb4ad79fb6fdf51910d9002410df7a113b7ce081ea3b81ed680f4bebcf",
+  "hash": "db72e73f4dde19cbd076ecc380b03107766908c16c2df9657e5ab702e5a09fd0",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -14044,6 +14044,10 @@
           "relationship": {
             "type": "string",
             "description": "亲子关系"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "头像地址"
           }
         }
       },
@@ -14278,6 +14282,72 @@
           "id"
         ]
       },
+      "ChatSettings": {
+        "type": "object",
+        "properties": {
+          "replyLanguage": {
+            "type": "string",
+            "description": "ISO639 code"
+          },
+          "replySpeedFactor": {
+            "type": "number",
+            "description": "回复速度系数"
+          },
+          "automaticSearchInternet": {
+            "type": "boolean",
+            "description": "自动搜索网络"
+          },
+          "voicePlayAudio": {
+            "type": "boolean",
+            "description": "语音点播音频"
+          },
+          "voiceSwitchCharacter": {
+            "type": "boolean",
+            "description": "语音切换角色"
+          },
+          "voicePlayAlbum": {
+            "type": "boolean",
+            "description": "语音点播专辑"
+          },
+          "voiceSwitchChatTopic": {
+            "type": "boolean",
+            "description": "语音切换聊天主题"
+          },
+          "voiceControlDevice": {
+            "type": "boolean",
+            "description": "语音控制设备"
+          },
+          "autoChangeReplyParams": {
+            "type": "boolean",
+            "description": "自动修改回复参数"
+          },
+          "autoUpdateSpeakerInfo": {
+            "type": "boolean",
+            "description": "自动更新使用者信息"
+          }
+        }
+      },
+      "PrivacySettings": {
+        "type": "object",
+        "properties": {
+          "notGenerateWeeklyReport": {
+            "type": "boolean",
+            "description": "不生产周报"
+          },
+          "notLongTermSaveChatHistory": {
+            "type": "boolean",
+            "description": "不长期保存聊天记录"
+          },
+          "notGenerateEpithet": {
+            "type": "boolean",
+            "description": "不生成称号"
+          },
+          "notCalculateScores": {
+            "type": "boolean",
+            "description": "不计算评分"
+          }
+        }
+      },
       "VirtualDevice": {
         "type": "object",
         "properties": {
@@ -14300,6 +14370,11 @@
             "format": "date-time",
             "type": "string",
             "description": "绑定物理设备的时间"
+          },
+          "unbindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "解绑物理设备的时间"
           },
           "characterId": {
             "type": "string",
@@ -14391,6 +14466,22 @@
           "chatTopicId": {
             "type": "string",
             "description": "聊天主题 id"
+          },
+          "chatSettings": {
+            "description": "对话设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatSettings"
+              }
+            ]
+          },
+          "privacySettings": {
+            "description": "隐私设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PrivacySettings"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -15467,6 +15558,18 @@
           "keywords": {
             "type": "string",
             "description": "关键词"
+          },
+          "layout": {
+            "type": "string",
+            "description": "布局"
+          },
+          "ageString": {
+            "type": "string",
+            "description": "年龄 字符串"
+          },
+          "genderString": {
+            "type": "string",
+            "description": "性别 字符串"
           }
         },
         "required": [
@@ -15822,6 +15925,18 @@
             "type": "string",
             "description": "关键词"
           },
+          "layout": {
+            "type": "string",
+            "description": "布局"
+          },
+          "ageString": {
+            "type": "string",
+            "description": "年龄 字符串"
+          },
+          "genderString": {
+            "type": "string",
+            "description": "性别 字符串"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -15942,6 +16057,18 @@
           "keywords": {
             "type": "string",
             "description": "关键词"
+          },
+          "layout": {
+            "type": "string",
+            "description": "布局"
+          },
+          "ageString": {
+            "type": "string",
+            "description": "年龄 字符串"
+          },
+          "genderString": {
+            "type": "string",
+            "description": "性别 字符串"
           },
           "tagIds": {
             "description": "标签",
@@ -16160,6 +16287,22 @@
           "voiceId": {
             "type": "string",
             "description": "角色声音ID"
+          },
+          "chatSettings": {
+            "description": "对话设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatSettings"
+              }
+            ]
+          },
+          "privacySettings": {
+            "description": "隐私设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PrivacySettings"
+              }
+            ]
           }
         },
         "required": [
@@ -16221,6 +16364,22 @@
           "voiceId": {
             "type": "string",
             "description": "角色声音ID"
+          },
+          "chatSettings": {
+            "description": "对话设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatSettings"
+              }
+            ]
+          },
+          "privacySettings": {
+            "description": "隐私设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PrivacySettings"
+              }
+            ]
           },
           "chatTopicId": {
             "type": "string",
@@ -16412,6 +16571,11 @@
             "type": "string",
             "description": "绑定物理设备的时间"
           },
+          "unbindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "解绑物理设备的时间"
+          },
           "characterId": {
             "type": "string",
             "description": "角色ID"
@@ -16502,6 +16666,22 @@
           "chatTopicId": {
             "type": "string",
             "description": "聊天主题 id"
+          },
+          "chatSettings": {
+            "description": "对话设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatSettings"
+              }
+            ]
+          },
+          "privacySettings": {
+            "description": "隐私设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PrivacySettings"
+              }
+            ]
           },
           "id": {
             "type": "string",
