@@ -10,6 +10,7 @@ import { ApiProperty, IntersectionType } from '@nestjs/swagger';
 import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
 import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsDate,
   IsDefined,
   IsEnum,
@@ -190,6 +191,13 @@ export class PalAppChild {
   @IsString()
   relationship?: string;
 
+  /**
+   * 头像地址
+   */
+  @IsOptional()
+  @IsString()
+  avatarUrl?: string;
+
   static transToInstance(child: Child) {
     if (!child) return null;
     const palAppChild = new PalAppChild();
@@ -199,6 +207,7 @@ export class PalAppChild {
     palAppChild.gender = child.gender;
     palAppChild.name = child.name;
     palAppChild.relationship = child.relationship;
+    palAppChild.avatarUrl = child.avatarUrl;
     return removeUndefinedProperties(palAppChild);
   }
 }
@@ -372,6 +381,116 @@ export class PalAppEpithet {
   description?: string;
 }
 
+/**
+ * 隐私设置
+ */
+export class PalAppPrivacySettings {
+  /**
+   * 不生产周报
+   */
+  @IsOptional()
+  @IsBoolean()
+  notGenerateWeeklyReport?: boolean;
+
+  /**
+   * 不长期保存聊天记录
+   */
+  @IsOptional()
+  @IsBoolean()
+  notLongTermSaveChatHistory?: boolean;
+
+  /**
+   * 不生成称号
+   */
+  @IsOptional()
+  @IsBoolean()
+  notGenerateEpithet?: boolean;
+
+  /**
+   * 不计算评分
+   */
+  @IsOptional()
+  @IsBoolean()
+  notCalculateScores?: boolean;
+}
+
+/**
+ * 对话设置
+ */
+
+export class PalAppChatSettings {
+  /**
+   * ISO639 code
+   */
+  @IsOptional()
+  @IsString()
+  replyLanguage?: string;
+
+  /**
+   * 回复速度系数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  replySpeedFactor?: number;
+
+  /**
+   * 自动搜索网络
+   */
+  @IsOptional()
+  @IsBoolean()
+  automaticSearchInternet?: boolean;
+
+  /**
+   * 语音点播音频
+   */
+  @IsOptional()
+  @IsBoolean()
+  voicePlayAudio?: boolean;
+
+  /**
+   * 语音切换角色
+   */
+  @IsOptional()
+  @IsBoolean()
+  voiceSwitchCharacter?: boolean;
+
+  /**
+   * 语音点播专辑
+   */
+  @IsOptional()
+  @IsBoolean()
+  voicePlayAlbum?: boolean;
+
+  /**
+   * 语音切换聊天主题
+   */
+  @IsOptional()
+  @IsBoolean()
+  voiceSwitchChatTopic?: boolean;
+
+  /**
+   * 语音控制设备
+   */
+  @IsOptional()
+  @IsBoolean()
+  voiceControlDevice?: boolean;
+
+  /**
+   * 自动修改回复参数
+   */
+  @IsOptional()
+  @IsBoolean()
+  autoChangeReplyParams?: boolean;
+
+  /**
+   * 自动更新使用者信息
+   */
+  @IsOptional()
+  @IsBoolean()
+  autoUpdateSpeakerInfo?: boolean;
+}
+
 export class PalAppVirtualDeviceDoc {
   /**
    * 用户ID
@@ -394,6 +513,14 @@ export class PalAppVirtualDeviceDoc {
   @Type(() => Date)
   @IsDate()
   bindAt?: Date;
+
+  /**
+   * 解绑物理设备的时间
+   */
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  unbindAt?: Date;
 
   /**
    * 角色ID
@@ -547,6 +674,24 @@ export class PalAppVirtualDeviceDoc {
   @IsNumber()
   @Type(() => Number)
   chatCount?: number;
+
+  /**
+   * 对话设置
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => PalAppChatSettings)
+  chatSettings?: PalAppChatSettings;
+
+  /**
+   * 隐私设置
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => PalAppPrivacySettings)
+  privacySettings?: PalAppPrivacySettings;
 }
 
 export class PalAppVirtualDevice extends IntersectionType(
@@ -558,6 +703,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     const palappVD = new PalAppVirtualDevice();
     palappVD.avatar = vd.avatar;
     palappVD.bindAt = vd.bindAt;
+    palappVD.unbindAt = vd.unbindAt;
     palappVD.characterId = vd.characterId;
     palappVD.chatTopicId = vd.chatTopicId;
     palappVD.chatCount = vd.chatCount;
@@ -620,6 +766,29 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.updateAt = vd.updateAt;
     palappVD.updateBy = vd.updateBy;
     palappVD.voiceId = vd.voiceId;
+    if (vd.chatSettings) {
+      palappVD.chatSettings = {
+        replyLanguage: vd.chatSettings.replyLanguage,
+        replySpeedFactor: vd.chatSettings.replySpeedFactor,
+        automaticSearchInternet: vd.chatSettings.automaticSearchInternet,
+        voicePlayAudio: vd.chatSettings.voicePlayAudio,
+        voiceSwitchCharacter: vd.chatSettings.voiceSwitchCharacter,
+        voicePlayAlbum: vd.chatSettings.voicePlayAlbum,
+        voiceSwitchChatTopic: vd.chatSettings.voiceSwitchChatTopic,
+        voiceControlDevice: vd.chatSettings.voiceControlDevice,
+        autoChangeReplyParams: vd.chatSettings.autoChangeReplyParams,
+        autoUpdateSpeakerInfo: vd.chatSettings.autoUpdateSpeakerInfo,
+      };
+    }
+    if (vd.privacySettings) {
+      palappVD.privacySettings = {
+        notGenerateWeeklyReport: vd.privacySettings.notGenerateWeeklyReport,
+        notLongTermSaveChatHistory:
+          vd.privacySettings.notLongTermSaveChatHistory,
+        notGenerateEpithet: vd.privacySettings.notGenerateEpithet,
+        notCalculateScores: vd.privacySettings.notCalculateScores,
+      };
+    }
     return removeUndefinedProperties(palappVD);
   }
 }

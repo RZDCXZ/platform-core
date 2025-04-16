@@ -1,5 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsMongoId, IsEnum, IsOptional } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsMongoId,
+  IsEnum,
+  IsOptional,
+  IsNumber,
+} from 'class-validator';
 
 export enum UserPointUpdateType {
   USER_CHECK_IN = 'USER_CHECK_IN',
@@ -50,4 +56,11 @@ export class DeviceLogPayloadUserPointUpdated {
   @IsOptional()
   @IsMongoId()
   gearCheckInRecordId?: string;
+
+  /**
+   * 积分变动
+   */
+  @IsOptional()
+  @IsNumber()
+  amount?: number;
 }

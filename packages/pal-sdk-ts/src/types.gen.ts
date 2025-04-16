@@ -491,6 +491,49 @@ export type CharStatsResult = {
     dailyAIWordsAgg: number;
 };
 
+export type ChatSettings = {
+    /**
+     * ISO639 code
+     */
+    replyLanguage?: string;
+    /**
+     * 回复速度系数
+     */
+    replySpeedFactor?: number;
+    /**
+     * 自动搜索网络
+     */
+    automaticSearchInternet?: boolean;
+    /**
+     * 语音点播音频
+     */
+    voicePlayAudio?: boolean;
+    /**
+     * 语音切换角色
+     */
+    voiceSwitchCharacter?: boolean;
+    /**
+     * 语音点播专辑
+     */
+    voicePlayAlbum?: boolean;
+    /**
+     * 语音切换聊天主题
+     */
+    voiceSwitchChatTopic?: boolean;
+    /**
+     * 语音控制设备
+     */
+    voiceControlDevice?: boolean;
+    /**
+     * 自动修改回复参数
+     */
+    autoChangeReplyParams?: boolean;
+    /**
+     * 自动更新使用者信息
+     */
+    autoUpdateSpeakerInfo?: boolean;
+};
+
 export type ChatTopic = {
     /**
      * 聊天主题头像
@@ -588,6 +631,10 @@ export type Child = {
      * 亲子关系
      */
     relationship?: string;
+    /**
+     * 头像地址
+     */
+    avatarUrl?: string;
 };
 
 export type ContentDoc = {
@@ -1554,6 +1601,14 @@ export type CreateVirtualDeviceDto = {
      * 角色声音ID
      */
     voiceId?: string;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
 };
 
 export type CreateVoiceDto = {
@@ -4037,6 +4092,14 @@ export type UpdateVirtualDeviceDto = {
      */
     voiceId?: string;
     /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
+    /**
      * 聊天主题 id
      */
     chatTopicId?: string;
@@ -4284,6 +4347,10 @@ export type VirtualDevice = {
      */
     bindAt?: Date;
     /**
+     * 解绑物理设备的时间
+     */
+    unbindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -4351,6 +4418,14 @@ export type VirtualDevice = {
      * 聊天主题 id
      */
     chatTopicId?: string;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
     /**
      * Entity id
      */
@@ -4397,6 +4472,10 @@ export type VirtualDeviceWithChar = {
      */
     bindAt?: Date;
     /**
+     * 解绑物理设备的时间
+     */
+    unbindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -4464,6 +4543,14 @@ export type VirtualDeviceWithChar = {
      * 聊天主题 id
      */
     chatTopicId?: string;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
     /**
      * Entity id
      */
@@ -8985,6 +9072,9 @@ export const VirtualDeviceModelResponseTransformer: VirtualDeviceModelResponseTr
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
     }
+    if (data?.unbindAt) {
+        data.unbindAt = new Date(data.unbindAt);
+    }
     if (Array.isArray(data?.familyMembers)) {
         data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
     }
@@ -9085,6 +9175,9 @@ export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCha
     }
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
+    }
+    if (data?.unbindAt) {
+        data.unbindAt = new Date(data.unbindAt);
     }
     if (Array.isArray(data?.familyMembers)) {
         data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);

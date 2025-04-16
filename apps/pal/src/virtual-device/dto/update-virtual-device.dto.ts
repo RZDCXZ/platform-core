@@ -16,6 +16,8 @@ export class UpdateVirtualDeviceDto extends IntersectionType(
       'prompt',
       'story',
       'voiceId',
+      'chatSettings',
+      'privacySettings',
     ] as const),
   ),
   PartialType(PickType(VirtualDevice, ['chatTopicId'] as const)),

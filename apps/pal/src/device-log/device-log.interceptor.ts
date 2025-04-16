@@ -65,6 +65,8 @@ export class DeviceLogInterceptor implements NestInterceptor {
             'prompt',
             'story',
             'voidId',
+            'chatSettings',
+            'privacySettings',
           ]),
           presetPromptIds: lodash.map(responseBody.presetPrompts || [], 'id'),
         },
@@ -102,6 +104,8 @@ export class DeviceLogInterceptor implements NestInterceptor {
             'prompt',
             'story',
             'voidId',
+            'chatSettings',
+            'privacySettings',
           ]),
           presetPromptIds: lodash.map(responseBody.presetPrompts || [], 'id'),
         },
@@ -309,6 +313,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
   }
 
   private buildDtoForUserPointAdjustUpdated({
+    request,
     responseBody,
   }: RecordLogDto): CreateDeviceLogUserPointUpdatedDto {
     return {
@@ -318,6 +323,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
       payload: {
         userId: responseBody.uid,
         type: UserPointUpdateType.ADJUST,
+        amount: request.body.amount,
       },
     };
   }

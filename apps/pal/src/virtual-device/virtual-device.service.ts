@@ -146,7 +146,7 @@ export class VirtualDeviceService {
     await this.virtualDeviceModel
       .updateMany(
         { gearId: bindDto.gearId },
-        { gearId: '', deviceSn: '', bindAt: null },
+        { gearId: '', deviceSn: '', bindAt: null, unbindAt: new Date() },
       )
       .exec();
 
@@ -171,6 +171,7 @@ export class VirtualDeviceService {
           gearId: null,
           deviceSn: null,
           bindAt: null,
+          unbindAt: new Date(),
         },
         { new: true },
       )
