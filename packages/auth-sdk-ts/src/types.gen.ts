@@ -135,6 +135,10 @@ export type CreateNamespaceDto = {
      * 邮箱相关配置
      */
     email?: (Email);
+    /**
+     * 一键登录相关配置
+     */
+    phoneQuickAuth?: (PhoneQuickAuth);
 };
 
 export type CreateSessionDto = {
@@ -553,6 +557,10 @@ export type Namespace = {
      */
     email?: (Email);
     /**
+     * 一键登录相关配置
+     */
+    phoneQuickAuth?: (PhoneQuickAuth);
+    /**
      * Entity id
      */
     id: string;
@@ -588,6 +596,44 @@ export type OnlyToken = {
      */
     tokenExpireAt: Date;
 };
+
+export type PhoneQuickAuth = {
+    status?: PhoneQuickAuthStatus;
+    transporter?: PhoneQuickAuthTransporter;
+    /**
+     * 极光一键登录配置
+     */
+    jiGuang?: (PhoneQuickAuthJiGuang);
+};
+
+export type PhoneQuickAuthJiGuang = {
+    /**
+     * appKey
+     */
+    appKey: string;
+    /**
+     * masterSecret
+     */
+    masterSecret: string;
+    /**
+     * 公钥
+     */
+    publicKey: string;
+    /**
+     * 私钥
+     */
+    privateKey: string;
+};
+
+/**
+ * 一键登录配置状态
+ */
+export type PhoneQuickAuthStatus = 'OPEN' | 'PAUSE' | 'CLOSED';
+
+/**
+ * 一键登录渠道
+ */
+export type PhoneQuickAuthTransporter = 'JIGUANG';
 
 export type RefreshSessionDto = {
     key: string;
@@ -1020,6 +1066,10 @@ export type UpdateNamespaceDto = {
      * 邮箱相关配置
      */
     email?: (Email);
+    /**
+     * 一键登录相关配置
+     */
+    phoneQuickAuth?: (PhoneQuickAuth);
 };
 
 export type UpdateSessionDto = {

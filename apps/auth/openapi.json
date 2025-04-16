@@ -1,5 +1,5 @@
 {
-  "hash": "9c38ba733a575226278492889bc372d0e787fc47ad1de641f9949da2e5d9e480",
+  "hash": "52e2533941ea1732faf7f313319adcb8cf66463567c70c3c509930b9948808bc",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
@@ -2538,6 +2538,68 @@
           }
         }
       },
+      "PhoneQuickAuthStatus": {
+        "type": "string",
+        "description": "一键登录配置状态",
+        "enum": [
+          "OPEN",
+          "PAUSE",
+          "CLOSED"
+        ]
+      },
+      "PhoneQuickAuthTransporter": {
+        "type": "string",
+        "description": "一键登录渠道",
+        "enum": [
+          "JIGUANG"
+        ]
+      },
+      "PhoneQuickAuthJiGuang": {
+        "type": "object",
+        "properties": {
+          "appKey": {
+            "type": "string",
+            "description": "appKey"
+          },
+          "masterSecret": {
+            "type": "string",
+            "description": "masterSecret"
+          },
+          "publicKey": {
+            "type": "string",
+            "description": "公钥"
+          },
+          "privateKey": {
+            "type": "string",
+            "description": "私钥"
+          }
+        },
+        "required": [
+          "appKey",
+          "masterSecret",
+          "publicKey",
+          "privateKey"
+        ]
+      },
+      "PhoneQuickAuth": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/PhoneQuickAuthStatus"
+          },
+          "transporter": {
+            "$ref": "#/components/schemas/PhoneQuickAuthTransporter"
+          },
+          "jiGuang": {
+            "description": "极光一键登录配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuthJiGuang"
+              }
+            ]
+          }
+        }
+      },
       "CreateNamespaceDto": {
         "type": "object",
         "properties": {
@@ -2592,6 +2654,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/Email"
+              }
+            ]
+          },
+          "phoneQuickAuth": {
+            "description": "一键登录相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuth"
               }
             ]
           }
@@ -2663,6 +2733,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/Email"
+              }
+            ]
+          },
+          "phoneQuickAuth": {
+            "description": "一键登录相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuth"
               }
             ]
           },
@@ -2754,6 +2832,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/Email"
+              }
+            ]
+          },
+          "phoneQuickAuth": {
+            "description": "一键登录相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuth"
               }
             ]
           }

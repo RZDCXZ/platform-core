@@ -12,6 +12,7 @@ import { RestrictNamespaceRolesDto } from './dto/restrict-namespace-roles.dto';
 import { UpdateNamespaceDto } from './dto/update-namespace.dto';
 import { EmailStatus } from './entities/email.entity';
 import { Namespace, NamespaceDocument } from './entities/namespace.entity';
+import { PhoneQuickAuthStatus } from './entities/phone-quick-auth.entity';
 import { SmsStatus } from './entities/sms.entity';
 
 const changeUpdateDto = (updateDto: UpdateNamespaceDto) => {
@@ -29,6 +30,12 @@ const changeUpdateDto = (updateDto: UpdateNamespaceDto) => {
     unsetFields['sms.transporter'] = '';
     unsetFields['sms.aliyun'] = '';
     unsetFields['sms.volc'] = '';
+  }
+  if (updateDto?.phoneQuickAuth?.status === PhoneQuickAuthStatus.CLOSED) {
+    updateDto.phoneQuickAuth = undefined;
+    updateDto['phoneQuickAuth.status'] = SmsStatus.CLOSED;
+    unsetFields['phoneQuickAuth.transporter'] = '';
+    unsetFields['phoneQuickAuth.jiGuang'] = '';
   }
   return { $set: updateDto, $unset: unsetFields };
 };

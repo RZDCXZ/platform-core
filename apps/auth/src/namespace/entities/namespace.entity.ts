@@ -15,6 +15,10 @@ import { helper } from 'src/lib/mongoose-helper';
 import { MongoEntity } from 'src/mongo';
 
 import { Email, EmailSchema } from './email.entity';
+import {
+  PhoneQuickAuth,
+  PhoneQuickAuthSchema,
+} from './phone-quick-auth.entity';
 import { Sms, SmsSchema } from './sms.entity';
 
 @Schema()
@@ -119,6 +123,15 @@ export class NamespaceDoc {
   @Type(() => Email)
   @Prop({ type: EmailSchema })
   email?: Email;
+
+  /**
+   * 一键登录相关配置
+   */
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => PhoneQuickAuth)
+  @Prop({ type: PhoneQuickAuthSchema })
+  phoneQuickAuth?: PhoneQuickAuth;
 }
 
 export const NamespaceSchema = helper(
