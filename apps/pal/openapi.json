@@ -1,5 +1,5 @@
 {
-  "hash": "7c08afc7b745287ac5c4caa97f3076d696c5faef9ed64439a438e92d26cd7a14",
+  "hash": "c703f35acea1d5b0aba951a365f9700a330833ecf42a13de03753c5da4762893",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -14991,6 +14991,18 @@
                 "$ref": "#/components/schemas/CharacterMediaAssets"
               }
             ]
+          },
+          "layout": {
+            "type": "string",
+            "description": "布局"
+          },
+          "ageString": {
+            "type": "string",
+            "description": "年龄 字符串"
+          },
+          "genderString": {
+            "type": "string",
+            "description": "性别 字符串"
           }
         },
         "required": [
@@ -15354,6 +15366,18 @@
               }
             ]
           },
+          "layout": {
+            "type": "string",
+            "description": "布局"
+          },
+          "ageString": {
+            "type": "string",
+            "description": "年龄 字符串"
+          },
+          "genderString": {
+            "type": "string",
+            "description": "性别 字符串"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -15482,6 +15506,18 @@
                 "$ref": "#/components/schemas/CharacterMediaAssets"
               }
             ]
+          },
+          "layout": {
+            "type": "string",
+            "description": "布局"
+          },
+          "ageString": {
+            "type": "string",
+            "description": "年龄 字符串"
+          },
+          "genderString": {
+            "type": "string",
+            "description": "性别 字符串"
           },
           "tagIds": {
             "description": "标签",

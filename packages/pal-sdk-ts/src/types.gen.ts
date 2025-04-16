@@ -410,6 +410,18 @@ export type Character = {
      */
     mediaAssets?: (CharacterMediaAssets);
     /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -821,6 +833,18 @@ export type CreateCharacterDto = {
      * 媒体资源
      */
     mediaAssets?: (CharacterMediaAssets);
+    /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
 };
 
 export type CreateChatTopicDto = {
@@ -2940,6 +2964,25 @@ export type PresetPrompt = {
     updateBy?: string;
 };
 
+export type PrivacySettings = {
+    /**
+     * 不生产周报
+     */
+    notGenerateWeeklyReport?: boolean;
+    /**
+     * 不长期保存聊天记录
+     */
+    notLongTermSaveChatHistory?: boolean;
+    /**
+     * 不生成称号
+     */
+    notGenerateEpithet?: boolean;
+    /**
+     * 不计算评分
+     */
+    notCalculateScores?: boolean;
+};
+
 /**
  * 状态
  */
@@ -3556,6 +3599,18 @@ export type UpdateCharacterDto = {
      * 媒体资源
      */
     mediaAssets?: (CharacterMediaAssets);
+    /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
     /**
      * 标签
      */
