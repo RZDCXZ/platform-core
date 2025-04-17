@@ -338,6 +338,10 @@ export type PalAppChatSettings = {
      * 自动更新使用者信息
      */
     autoUpdateSpeakerInfo?: boolean;
+    /**
+     * 咿呀学语模式
+     */
+    babblingMode?: boolean;
 };
 
 export type PalAppChatTopic = {

@@ -1,5 +1,5 @@
 {
-  "hash": "681def202a746d7fb96f404f89a330cc7cc3c815152c75eccba7b92c18acd4b0",
+  "hash": "4d1b4802805ed2a2f6ac1db67566a74bccd0a70a1add69fc287bc1ae4996ec21",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3975,6 +3975,10 @@
           "autoUpdateSpeakerInfo": {
             "type": "boolean",
             "description": "自动更新使用者信息"
+          },
+          "babblingMode": {
+            "type": "boolean",
+            "description": "咿呀学语模式"
           }
         }
       },

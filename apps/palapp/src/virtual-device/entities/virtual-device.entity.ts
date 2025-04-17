@@ -489,6 +489,14 @@ export class PalAppChatSettings {
   @IsOptional()
   @IsBoolean()
   autoUpdateSpeakerInfo?: boolean;
+
+  /**
+   * 咿呀学语模式
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  babblingMode?: boolean;
 }
 
 export class PalAppVirtualDeviceDoc {
@@ -778,6 +786,7 @@ export class PalAppVirtualDevice extends IntersectionType(
         voiceControlDevice: vd.chatSettings.voiceControlDevice,
         autoChangeReplyParams: vd.chatSettings.autoChangeReplyParams,
         autoUpdateSpeakerInfo: vd.chatSettings.autoUpdateSpeakerInfo,
+        babblingMode: vd.chatSettings.babblingMode,
       };
     }
     if (vd.privacySettings) {

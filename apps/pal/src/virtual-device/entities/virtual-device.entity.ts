@@ -518,6 +518,14 @@ export class ChatSettingsDoc {
   @IsBoolean()
   @Prop()
   autoUpdateSpeakerInfo?: boolean;
+
+  /**
+   * 咿呀学语模式
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  babblingMode?: boolean;
 }
 export const ChatSettingsSchema = SchemaFactory.createForClass(ChatSettingsDoc);
 export class ChatSettings extends ChatSettingsDoc {}
