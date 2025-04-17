@@ -379,7 +379,10 @@ export class MeController {
   })
   @Public()
   @Post('@register')
-  async register(@Body() dto: RegisterUserByUsernameDto) {
+  async register(
+    @Body() dto: RegisterUserByUsernameDto,
+    @Request() req: RequestWithPassport,
+  ) {
     const { scope, username, password } = dto;
     const createBody: CreateUserDto = { username, ns: scope };
     if (scope) {
@@ -409,9 +412,19 @@ export class MeController {
       }
     }
 
+    // 获取客户端IP
+    const clientIp = lodash.get(req, 'user.clientIp');
+
+    // 添加用户登录信息
+    if (clientIp) {
+      createBody.lastLoginIp = clientIp;
+      createBody.lastSeenAt = new Date();
+      createBody.registerIp = clientIp;
+    }
+
     const user = await this.userService.create(createBody);
     user.password = password;
-    user.save();
+    await user.save();
     return this.sessionForLogon(user.id, true);
   }
 
@@ -693,6 +706,7 @@ export class MeController {
   @HttpCode(200)
   async refresh(
     @Body() refreshSessionDto: RefreshSessionDto,
+    @Request() req: RequestWithPassport,
   ): Promise<SessionWithToken> {
     let session = await this.sessionService.findByKey(refreshSessionDto.key);
     if (!session) {
@@ -712,6 +726,12 @@ export class MeController {
         code: errCodes.SESSION_EXPIRED,
         message: 'Session has expired.',
       });
+    }
+
+    // 获取客户端IP并更新用户登录信息
+    const clientIp = lodash.get(req, 'user.clientIp');
+    if (clientIp) {
+      await this.userService.updateIp(session.user.id, clientIp);
     }
 
     if (session.shouldRotate()) {
