@@ -1,5 +1,5 @@
 {
-  "hash": "4d1b4802805ed2a2f6ac1db67566a74bccd0a70a1add69fc287bc1ae4996ec21",
+  "hash": "efe63b7b15be4a9b7ad643535fac53e0c70eefe3706b6443da392badef5c4b20",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3584,6 +3584,15 @@
           "avatar"
         ]
       },
+      "Gender": {
+        "type": "string",
+        "description": "角色性别",
+        "enum": [
+          "MALE",
+          "FEMALE",
+          "UNKNOWN"
+        ]
+      },
       "PalAppTag": {
         "type": "object",
         "properties": {
@@ -3708,6 +3717,9 @@
               }
             ]
           },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
           "tags": {
             "description": "标签",
             "type": "array",
@@ -3735,10 +3747,6 @@
                 "$ref": "#/components/schemas/Person"
               }
             ]
-          },
-          "gender": {
-            "type": "string",
-            "description": "角色性别"
           },
           "intro": {
             "type": "string",
@@ -3881,15 +3889,6 @@
           "title",
           "subtitle",
           "id"
-        ]
-      },
-      "Gender": {
-        "type": "string",
-        "description": "角色性别",
-        "enum": [
-          "MALE",
-          "FEMALE",
-          "UNKNOWN"
         ]
       },
       "PalAppVdPermissionType": {
