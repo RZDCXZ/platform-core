@@ -8,7 +8,6 @@ import {
   IsMongoId,
   IsNotEmpty,
   IsNumber,
-  IsNumberString,
   IsOptional,
   IsString,
   Min,
@@ -212,7 +211,7 @@ export class CharacterDoc {
    * 年龄 字符串
    */
   @IsOptional()
-  @IsNumberString()
+  @IsString()
   @Prop()
   ageString?: string;
 
