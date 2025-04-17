@@ -142,7 +142,7 @@ export class ChannelController {
     description: 'Restore channel.',
     type: Channel,
   })
-  @Post(':channelId/restore')
+  @Post(':channelId/@restore')
   async restore(@Param('channelId') channelId: string) {
     return this.channelService.restore(channelId);
   }

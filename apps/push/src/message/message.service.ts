@@ -18,15 +18,6 @@ import { ListMessageQuery } from './dto/list-message.dto';
 import { UpdateMessageDto } from './dto/update-message.dto';
 import { Message, MessageDocument } from './entities/message.entity';
 
-const changeDto = (dto: ListMessageQuery) => {
-  const { withDeleted, onlyDeleted, ...rest } = dto;
-  return {
-    ...rest,
-    ...(!withDeleted && { deleteAt: { $exists: false } }),
-    ...(onlyDeleted && { deleteAt: { $exists: true } }),
-  };
-};
-
 @Injectable()
 export class MessageService {
   constructor(
@@ -78,17 +69,12 @@ export class MessageService {
   }
 
   count(query: ListMessageQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.MessageModel.countDocuments(filter).exec();
   }
 
   list(query: ListMessageQuery): Promise<MessageDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.MessageModel.find(filter)
       .sort(sort)
       .skip(offset)

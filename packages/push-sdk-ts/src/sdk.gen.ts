@@ -44,7 +44,7 @@ export const listProjects = <ThrowOnError extends boolean = true>(options?: Opti
 export const getProject = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetProjectData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetProjectResponse, GetProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/projects/{searchCriteria}',
+        url: '/push/v1/projects/{projectId}',
         responseTransformer: GetProjectResponseTransformer
     });
 };
@@ -76,7 +76,7 @@ export const deleteProject = <ThrowOnError extends boolean = true>(options: Opti
 export const restoreProject = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreProjectData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreProjectResponse, RestoreProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/projects/{projectId}/restore'
+        url: '/push/v1/projects/{projectId}/@restore'
     });
 };
 
@@ -140,7 +140,7 @@ export const deleteSmsTemplate = <ThrowOnError extends boolean = true>(options: 
 export const restoreSmsTemplate = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreSmsTemplateData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreSmsTemplateResponse, RestoreSmsTemplateError, ThrowOnError>({
         ...options,
-        url: '/push/v1/sms-templates/{smsTemplateId}/restore'
+        url: '/push/v1/sms-templates/{smsTemplateId}/@restore'
     });
 };
 
@@ -204,7 +204,7 @@ export const deleteProvider = <ThrowOnError extends boolean = true>(options: Opt
 export const restoreProvider = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreProviderData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreProviderResponse, RestoreProviderError, ThrowOnError>({
         ...options,
-        url: '/push/v1/providers/{providerId}/restore'
+        url: '/push/v1/providers/{providerId}/@restore'
     });
 };
 
@@ -268,7 +268,7 @@ export const deleteChannel = <ThrowOnError extends boolean = true>(options: Opti
 export const restoreChannel = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreChannelData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreChannelResponse, RestoreChannelError, ThrowOnError>({
         ...options,
-        url: '/push/v1/channels/{channelId}/restore'
+        url: '/push/v1/channels/{channelId}/@restore'
     });
 };
 
@@ -342,7 +342,7 @@ export const syncRecipient = <ThrowOnError extends boolean = true>(options: Opti
 export const restoreRecipient = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreRecipientData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreRecipientResponse, RestoreRecipientError, ThrowOnError>({
         ...options,
-        url: '/push/v1/recipients/{recipientId}/restore'
+        url: '/push/v1/recipients/{recipientId}/@restore'
     });
 };
 
@@ -406,7 +406,7 @@ export const deleteMessage = <ThrowOnError extends boolean = true>(options: Opti
 export const restoreMessage = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreMessageData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreMessageResponse, RestoreMessageError, ThrowOnError>({
         ...options,
-        url: '/push/v1/messages/{messageId}/restore'
+        url: '/push/v1/messages/{messageId}/@restore'
     });
 };
 
@@ -470,6 +470,6 @@ export const deleteDeliveryRecord = <ThrowOnError extends boolean = true>(option
 export const restoreDeliveryRecord = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreDeliveryRecordData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreDeliveryRecordResponse, RestoreDeliveryRecordError, ThrowOnError>({
         ...options,
-        url: '/push/v1/delivery-records/{deliveryRecordId}/restore'
+        url: '/push/v1/delivery-records/{deliveryRecordId}/@restore'
     });
 };

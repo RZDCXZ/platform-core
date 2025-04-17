@@ -39,14 +39,14 @@ export class QueryDto {
   _sort?: string;
 
   /**
-   * 是否包含已删除的消息
+   * 是否包含已删除的数据
    */
   @IsOptional()
   @IsBooleanString()
   withDeleted?: boolean;
 
   /**
-   * 是否只包含已删除的消息
+   * 是否只包含已删除的数据
    */
   @IsOptional()
   @IsBooleanString()

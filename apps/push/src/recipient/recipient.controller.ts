@@ -169,7 +169,7 @@ export class RecipientController {
     description: 'Restore recipient.',
     type: Recipient,
   })
-  @Post(':recipientId/restore')
+  @Post(':recipientId/@restore')
   async restore(@Param('recipientId') recipientId: string) {
     return this.recipientService.restore(recipientId);
   }

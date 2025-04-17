@@ -82,4 +82,12 @@ export const ChannelSchema = helper(SchemaFactory.createForClass(ChannelDoc));
 export class Channel extends IntersectionType(ChannelDoc, MongoEntity) {}
 export type ChannelDocument = Channel & Document;
 
+ChannelSchema.index(
+  {
+    projectId: 1,
+    name: 1,
+  },
+  { unique: true },
+);
+
 ChannelSchema.plugin(autopopulate);

@@ -28,15 +28,6 @@ const changeDto = (
   };
 };
 
-const changeQueryDto = (dto: ListChannelQuery) => {
-  const { withDeleted, onlyDeleted, ...rest } = dto;
-  return {
-    ...changeDto(rest),
-    ...(!withDeleted && { deleteAt: { $exists: false } }),
-    ...(onlyDeleted && { deleteAt: { $exists: true } }),
-  };
-};
-
 @Injectable()
 export class ChannelService {
   constructor(
@@ -92,17 +83,12 @@ export class ChannelService {
   }
 
   count(query: ListChannelQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeQueryDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.ChannelModel.countDocuments(filter).exec();
   }
 
   list(query: ListChannelQuery): Promise<ChannelDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeQueryDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.ChannelModel.find(filter)
       .sort(sort)
       .skip(offset)

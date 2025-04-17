@@ -142,7 +142,7 @@ export class ProviderController {
     description: 'Restore provider.',
     type: Provider,
   })
-  @Post(':providerId/restore')
+  @Post(':providerId/@restore')
   async restore(@Param('providerId') providerId: string) {
     return this.providerService.restore(providerId);
   }

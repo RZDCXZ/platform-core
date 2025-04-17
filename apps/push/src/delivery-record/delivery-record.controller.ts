@@ -146,7 +146,7 @@ export class DeliveryRecordController {
     description: 'Restore deliveryRecord.',
     type: DeliveryRecord,
   })
-  @Post(':deliveryRecordId/restore')
+  @Post(':deliveryRecordId/@restore')
   async restore(@Param('deliveryRecordId') deliveryRecordId: string) {
     return this.deliveryRecordService.restore(deliveryRecordId);
   }

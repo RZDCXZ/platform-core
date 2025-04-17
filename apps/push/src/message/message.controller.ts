@@ -142,7 +142,7 @@ export class MessageController {
     description: 'Restore message.',
     type: Message,
   })
-  @Post(':messageId/restore')
+  @Post(':messageId/@restore')
   async restore(@Param('messageId') messageId: string) {
     return this.messageService.restore(messageId);
   }

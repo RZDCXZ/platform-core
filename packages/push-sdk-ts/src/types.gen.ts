@@ -1719,7 +1719,7 @@ export type ListProjectsData = {
          */
         name_like?: string;
         /**
-         * 是否只包含已删除的项目
+         * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
@@ -1751,7 +1751,7 @@ export type ListProjectsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 是否包含已删除的项目
+         * 是否包含已删除的数据
          */
         withDeleted?: boolean;
     };
@@ -1763,7 +1763,7 @@ export type ListProjectsError = unknown;
 
 export type GetProjectData = {
     path: {
-        searchCriteria: string;
+        projectId: string;
     };
 };
 
@@ -1869,7 +1869,7 @@ export type ListSmsTemplatesData = {
          */
         name_like?: string;
         /**
-         * 是否只包含已删除的模板
+         * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
@@ -1901,7 +1901,7 @@ export type ListSmsTemplatesData = {
          */
         updateAt_lte?: Date;
         /**
-         * 是否包含已删除的模板
+         * 是否包含已删除的数据
          */
         withDeleted?: boolean;
     };
@@ -2019,7 +2019,7 @@ export type ListProvidersData = {
          */
         name_like?: string;
         /**
-         * 是否只包含已删除的提供商
+         * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
@@ -2051,7 +2051,7 @@ export type ListProvidersData = {
          */
         updateAt_lte?: Date;
         /**
-         * 是否包含已删除的提供商
+         * 是否包含已删除的数据
          */
         withDeleted?: boolean;
     };
@@ -2165,7 +2165,7 @@ export type ListChannelsData = {
          */
         name_like?: string;
         /**
-         * 是否只包含已删除的渠道
+         * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
@@ -2205,7 +2205,7 @@ export type ListChannelsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 是否包含已删除的渠道
+         * 是否包含已删除的数据
          */
         withDeleted?: boolean;
     };
@@ -2331,7 +2331,7 @@ export type ListRecipientsData = {
          */
         lastActiveTime?: Date;
         /**
-         * 是否只包含已删除的接收人
+         * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
@@ -2367,7 +2367,7 @@ export type ListRecipientsData = {
          */
         userId?: string;
         /**
-         * 是否包含已删除的接收人
+         * 是否包含已删除的数据
          */
         withDeleted?: boolean;
     };
@@ -2493,7 +2493,7 @@ export type ListMessagesData = {
          */
         id?: Array<(string)>;
         /**
-         * 是否只包含已删除的消息
+         * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
@@ -2529,7 +2529,7 @@ export type ListMessagesData = {
          */
         updateAt_lte?: Date;
         /**
-         * 是否包含已删除的消息
+         * 是否包含已删除的数据
          */
         withDeleted?: boolean;
     };
@@ -2659,7 +2659,7 @@ export type ListDeliveryRecordsData = {
          */
         messageId?: string;
         /**
-         * 是否只包含已删除的投递记录
+         * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
@@ -2712,7 +2712,7 @@ export type ListDeliveryRecordsData = {
          */
         userId?: string;
         /**
-         * 是否包含已删除的投递记录
+         * 是否包含已删除的数据
          */
         withDeleted?: boolean;
     };

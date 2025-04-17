@@ -106,8 +106,35 @@ export function buildMongooseQuery(query) {
       val = { $search: val };
     }
 
+    // withDeleted=undefined或'false' 统一在最后处理
+    if (key === 'withDeleted') {
+      return acc;
+    }
+
+    // onlyDeleted
+    if (key === 'onlyDeleted') {
+      if (!val) {
+        return acc;
+      }
+      path = 'deleteAt';
+      val = { $exists: true };
+    }
+
     return lodash.set(acc, path, wrapValue(val, isRegex));
   }, {});
+
+  /**
+   * 统一在最后处理withDeleted为undefined或false的情况
+   * withDeleted=undefined或'false'设置会被onlyDeleted='true'覆盖
+   */
+  const withDeleted = lodash.get(raw, 'withDeleted');
+  const onlyDeleted = lodash.get(raw, 'onlyDeleted');
+  if (
+    (withDeleted === undefined || withDeleted === 'false') &&
+    (onlyDeleted === undefined || onlyDeleted === 'false')
+  ) {
+    lodash.set(filter, 'deleteAt', { $exists: false });
+  }
 
   return {
     limit: limit ? Number(limit) : limit,

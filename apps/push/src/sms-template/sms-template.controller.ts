@@ -145,7 +145,7 @@ export class SMSTemplateController {
     description: 'Restore smsTemplate.',
     type: SMSTemplate,
   })
-  @Post(':smsTemplateId/restore')
+  @Post(':smsTemplateId/@restore')
   async restore(@Param('smsTemplateId') smsTemplateId: string) {
     return this.smsTemplateService.restore(smsTemplateId);
   }

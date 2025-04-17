@@ -4,12 +4,7 @@ import {
   OmitType,
   PickType,
 } from '@nestjs/swagger';
-import {
-  IsBooleanString,
-  IsMongoId,
-  IsOptional,
-  IsString,
-} from 'class-validator';
+import { IsMongoId, IsOptional, IsString } from 'class-validator';
 
 import { QueryDto } from 'src/common';
 import { getSortParams } from 'src/lib/sort';
@@ -35,20 +30,6 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   'title_like'?: string;
-
-  /**
-   * 是否包含已删除的消息
-   */
-  @IsOptional()
-  @IsBooleanString()
-  withDeleted?: boolean;
-
-  /**
-   * 是否只包含已删除的消息
-   */
-  @IsOptional()
-  @IsBooleanString()
-  onlyDeleted?: boolean;
 
   @IsOptional()
   @IsString()

@@ -75,17 +75,17 @@ export class ProjectController {
     description: 'Get project by id.',
     type: Project,
   })
-  @Get(':searchCriteria')
-  async get(@Param('searchCriteria') searchCriteria: string) {
-    const project = await this.projectService.get(searchCriteria);
+  @Get(':projectId')
+  async get(@Param('projectId') projectId: string) {
+    const project = await this.projectService.get(projectId);
     if (!project)
       throw new NotFoundException({
         code: errCodes.PROJECT_NOT_FOUND,
-        message: `project ${searchCriteria} not found.`,
+        message: `project ${projectId} not found.`,
         details: [
           {
             field: 'searchCriteria',
-            message: `project ${searchCriteria} not found.`,
+            message: `project ${projectId} not found.`,
           },
         ],
       });
@@ -142,7 +142,7 @@ export class ProjectController {
     description: 'Restore project.',
     type: Project,
   })
-  @Post(':projectId/restore')
+  @Post(':projectId/@restore')
   async restore(@Param('projectId') projectId: string) {
     return this.projectService.restore(projectId);
   }

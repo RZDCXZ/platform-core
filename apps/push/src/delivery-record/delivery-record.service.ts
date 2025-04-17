@@ -25,15 +25,6 @@ import {
   DeliveryRecordDocument,
 } from './entities/delivery-record.entity';
 
-const changeDto = (dto: ListDeliveryRecordQuery) => {
-  const { withDeleted, onlyDeleted, ...rest } = dto;
-  return {
-    ...rest,
-    ...(!withDeleted && { deleteAt: { $exists: false } }),
-    ...(onlyDeleted && { deleteAt: { $exists: true } }),
-  };
-};
-
 @Injectable()
 export class DeliveryRecordService {
   constructor(
@@ -139,17 +130,12 @@ export class DeliveryRecordService {
   }
 
   count(query: ListDeliveryRecordQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.countDocuments(filter).exec();
   }
 
   list(query: ListDeliveryRecordQuery): Promise<DeliveryRecordDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.find(filter)
       .sort(sort)
       .skip(offset)

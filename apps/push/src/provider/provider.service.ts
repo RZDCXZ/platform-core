@@ -17,15 +17,6 @@ import { ListProviderQuery } from './dto/list-provider.dto';
 import { UpdateProviderDto } from './dto/update-provider.dto';
 import { Provider, ProviderDocument } from './entities/provider.entity';
 
-const changeDto = (dto: ListProviderQuery) => {
-  const { withDeleted, onlyDeleted, ...rest } = dto;
-  return {
-    ...rest,
-    ...(!withDeleted && { deleteAt: { $exists: false } }),
-    ...(onlyDeleted && { deleteAt: { $exists: true } }),
-  };
-};
-
 @Injectable()
 export class ProviderService {
   constructor(
@@ -57,17 +48,12 @@ export class ProviderService {
   }
 
   count(query: ListProviderQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.ProviderModel.countDocuments(filter).exec();
   }
 
   list(query: ListProviderQuery): Promise<ProviderDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.ProviderModel.find(filter)
       .sort(sort)
       .skip(offset)

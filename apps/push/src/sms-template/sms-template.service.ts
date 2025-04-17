@@ -21,15 +21,6 @@ import {
   SMSTemplateDocument,
 } from './entities/sms-template.entity';
 
-const changeDto = (dto: ListSMSTemplateQuery) => {
-  const { withDeleted, onlyDeleted, ...rest } = dto;
-  return {
-    ...rest,
-    ...(!withDeleted && { deleteAt: { $exists: false } }),
-    ...(onlyDeleted && { deleteAt: { $exists: true } }),
-  };
-};
-
 @Injectable()
 export class SMSTemplateService {
   constructor(
@@ -80,17 +71,12 @@ export class SMSTemplateService {
   }
 
   count(query: ListSMSTemplateQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.SMSTemplateModel.countDocuments(filter).exec();
   }
 
   list(query: ListSMSTemplateQuery): Promise<SMSTemplateDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.SMSTemplateModel.find(filter)
       .sort(sort)
       .skip(offset)

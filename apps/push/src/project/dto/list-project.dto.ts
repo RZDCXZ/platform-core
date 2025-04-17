@@ -4,7 +4,7 @@ import {
   OmitType,
   PickType,
 } from '@nestjs/swagger';
-import { IsBooleanString, IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsEnum, IsOptional, IsString } from 'class-validator';
 
 import { QueryDto } from 'src/common';
 import { getSortParams } from 'src/lib/sort';
@@ -25,20 +25,6 @@ export class ListProjectQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   'name_like'?: string;
-
-  /**
-   * 是否包含已删除的项目
-   */
-  @IsOptional()
-  @IsBooleanString()
-  withDeleted?: boolean;
-
-  /**
-   * 是否只包含已删除的项目
-   */
-  @IsOptional()
-  @IsBooleanString()
-  onlyDeleted?: boolean;
 
   /**
    * 项目状态

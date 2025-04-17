@@ -17,7 +17,7 @@ export class ProjectDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsString()
-  @Prop({ unique: true })
+  @Prop()
   projectKey!: string;
 
   /**
@@ -66,3 +66,5 @@ export const ProjectSchema = helper(SchemaFactory.createForClass(ProjectDoc));
 
 export class Project extends IntersectionType(ProjectDoc, MongoEntity) {}
 export type ProjectDocument = Project & Document;
+
+ProjectSchema.index({ projectKey: 1, partner: 1 }, { unique: true });

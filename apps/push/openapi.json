@@ -1,5 +1,5 @@
 {
-  "hash": "8bbe85b16592aa7e736a30e7a42fa9b4d8e1071b01a30616d336847a5fa09172",
+  "hash": "069d19b116ef08f1e0ba52c7051837c1117dd9b03288518f232bfc0276b82d0f",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -103,24 +103,6 @@
             }
           },
           {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的项目",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的项目",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "projectKey",
             "required": false,
             "in": "query",
@@ -184,6 +166,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -332,14 +332,14 @@
         ]
       }
     },
-    "/push/v1/projects/{searchCriteria}": {
+    "/push/v1/projects/{projectId}": {
       "get": {
         "operationId": "getProject",
         "summary": "",
         "description": "Find project by id",
         "parameters": [
           {
-            "name": "searchCriteria",
+            "name": "projectId",
             "required": true,
             "in": "path",
             "schema": {
@@ -367,9 +367,7 @@
             "bearer": []
           }
         ]
-      }
-    },
-    "/push/v1/projects/{projectId}": {
+      },
       "patch": {
         "operationId": "updateProject",
         "summary": "",
@@ -454,7 +452,7 @@
         ]
       }
     },
-    "/push/v1/projects/{projectId}/restore": {
+    "/push/v1/projects/{projectId}/@restore": {
       "post": {
         "operationId": "restoreProject",
         "summary": "",
@@ -579,24 +577,6 @@
             }
           },
           {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的模板",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的模板",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "description",
             "required": false,
             "in": "query",
@@ -648,6 +628,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -916,7 +914,7 @@
         ]
       }
     },
-    "/push/v1/sms-templates/{smsTemplateId}/restore": {
+    "/push/v1/sms-templates/{smsTemplateId}/@restore": {
       "post": {
         "operationId": "restoreSMSTemplate",
         "summary": "",
@@ -1059,24 +1057,6 @@
             }
           },
           {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的提供商",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的提供商",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "projectId",
             "required": false,
             "in": "query",
@@ -1110,6 +1090,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -1378,7 +1376,7 @@
         ]
       }
     },
-    "/push/v1/providers/{providerId}/restore": {
+    "/push/v1/providers/{providerId}/@restore": {
       "post": {
         "operationId": "restoreProvider",
         "summary": "",
@@ -1521,24 +1519,6 @@
             }
           },
           {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的渠道",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的渠道",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "projectId",
             "required": false,
             "in": "query",
@@ -1584,6 +1564,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -1852,7 +1850,7 @@
         ]
       }
     },
-    "/push/v1/channels/{channelId}/restore": {
+    "/push/v1/channels/{channelId}/@restore": {
       "post": {
         "operationId": "restoreChannel",
         "summary": "",
@@ -1968,24 +1966,6 @@
             }
           },
           {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的接收人",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的接收人",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "userId",
             "required": false,
             "in": "query",
@@ -2083,6 +2063,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -2400,7 +2398,7 @@
         ]
       }
     },
-    "/push/v1/recipients/{recipientId}/restore": {
+    "/push/v1/recipients/{recipientId}/@restore": {
       "post": {
         "operationId": "restoreRecipient",
         "summary": "",
@@ -2534,24 +2532,6 @@
             }
           },
           {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的消息",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的消息",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "projectId",
             "required": false,
             "in": "query",
@@ -2596,6 +2576,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -2864,7 +2862,7 @@
         ]
       }
     },
-    "/push/v1/messages/{messageId}/restore": {
+    "/push/v1/messages/{messageId}/@restore": {
       "post": {
         "operationId": "restoreMessage",
         "summary": "",
@@ -2997,24 +2995,6 @@
             }
           },
           {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的投递记录",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的投递记录",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "projectId",
             "required": false,
             "in": "query",
@@ -3142,6 +3122,24 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -3410,7 +3408,7 @@
         ]
       }
     },
-    "/push/v1/delivery-records/{deliveryRecordId}/restore": {
+    "/push/v1/delivery-records/{deliveryRecordId}/@restore": {
       "post": {
         "operationId": "restoreDeliveryRecord",
         "summary": "",

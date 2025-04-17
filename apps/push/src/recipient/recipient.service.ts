@@ -18,15 +18,6 @@ import { ListRecipientQuery } from './dto/list-recipient.dto';
 import { UpdateRecipientDto } from './dto/update-recipient.dto';
 import { Recipient, RecipientDocument } from './entities/recipient.entity';
 
-const changeDto = (dto: ListRecipientQuery) => {
-  const { withDeleted, onlyDeleted, ...rest } = dto;
-  return {
-    ...rest,
-    ...(!withDeleted && { deleteAt: { $exists: false } }),
-    ...(onlyDeleted && { deleteAt: { $exists: true } }),
-  };
-};
-
 @Injectable()
 export class RecipientService {
   constructor(
@@ -76,17 +67,12 @@ export class RecipientService {
   }
 
   count(query: ListRecipientQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.RecipientModel.countDocuments(filter).exec();
   }
 
   list(query: ListRecipientQuery): Promise<RecipientDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.RecipientModel.find(filter)
       .sort(sort)
       .skip(offset)
