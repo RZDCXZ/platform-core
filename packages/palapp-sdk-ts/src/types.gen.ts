@@ -208,6 +208,7 @@ export type PalAppCharacter = {
      * 动画师
      */
     animator: (Person);
+    gender?: Gender;
     /**
      * 标签
      */
@@ -230,10 +231,6 @@ export type PalAppCharacter = {
      * 设计师
      */
     designer: (Person);
-    /**
-     * 角色性别
-     */
-    gender?: string;
     /**
      * 角色介绍
      */
