@@ -1,5 +1,5 @@
 {
-  "hash": "08df93cef685945c08faa99a8ddd9edf2fbf0cd266777fbe9bf1950872b4479f",
+  "hash": "bcacee6858409bad3b12968536bfe88e7309564d9fb2aeffdca2e38b326e872e",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3682,6 +3682,15 @@
           "avatar"
         ]
       },
+      "Gender": {
+        "type": "string",
+        "description": "角色性别",
+        "enum": [
+          "MALE",
+          "FEMALE",
+          "UNKNOWN"
+        ]
+      },
       "PalAppTag": {
         "type": "object",
         "properties": {
@@ -3806,6 +3815,9 @@
               }
             ]
           },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
           "tags": {
             "description": "标签",
             "type": "array",
@@ -3833,10 +3845,6 @@
                 "$ref": "#/components/schemas/Person"
               }
             ]
-          },
-          "gender": {
-            "type": "string",
-            "description": "角色性别"
           },
           "intro": {
             "type": "string",
@@ -3981,15 +3989,6 @@
           "id"
         ]
       },
-      "Gender": {
-        "type": "string",
-        "description": "角色性别",
-        "enum": [
-          "MALE",
-          "FEMALE",
-          "UNKNOWN"
-        ]
-      },
       "PalAppVdPermissionType": {
         "type": "string",
         "description": "用户权限",
@@ -4073,6 +4072,10 @@
           "autoUpdateSpeakerInfo": {
             "type": "boolean",
             "description": "自动更新使用者信息"
+          },
+          "babblingMode": {
+            "type": "boolean",
+            "description": "咿呀学语模式"
           }
         }
       },

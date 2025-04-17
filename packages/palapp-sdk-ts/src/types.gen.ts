@@ -208,6 +208,7 @@ export type PalAppCharacter = {
      * 动画师
      */
     animator: (Person);
+    gender?: Gender;
     /**
      * 标签
      */
@@ -230,10 +231,6 @@ export type PalAppCharacter = {
      * 设计师
      */
     designer: (Person);
-    /**
-     * 角色性别
-     */
-    gender?: string;
     /**
      * 角色介绍
      */
@@ -338,6 +335,10 @@ export type PalAppChatSettings = {
      * 自动更新使用者信息
      */
     autoUpdateSpeakerInfo?: boolean;
+    /**
+     * 咿呀学语模式
+     */
+    babblingMode?: boolean;
 };
 
 export type PalAppChatTopic = {
