@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.2.0](https://github.com/haivivi/platform-core/compare/portal-v1.1.0...portal-v1.2.0) (2025-04-17)
+
+
+### Features
+
+* list resource by name_like ([03a6582](https://github.com/haivivi/platform-core/commit/03a6582d88ad06253b717d811769fa2a5932dbf2))
+* list resource by not match type ([d9e9f77](https://github.com/haivivi/platform-core/commit/d9e9f77a6a213d410c92b4714d036d1ea178c337))
+* list resource by not match type ([0f5b61e](https://github.com/haivivi/platform-core/commit/0f5b61e53da02abcceecb9505e34a93fb5726952))
+* list resource by not match type ([0dee1d7](https://github.com/haivivi/platform-core/commit/0dee1d70dd1baf09e94688cfef1594e1327cca46))
+* list resource by not match type ([b264f8d](https://github.com/haivivi/platform-core/commit/b264f8d1b0f3b7e0608747f9eeb2842e525efc31))
+* list resource by not match type ([4485894](https://github.com/haivivi/platform-core/commit/44858944ea755971c6b15aff995fd357e8c70e9d))
+* list resource label by mutiple key ([7863636](https://github.com/haivivi/platform-core/commit/786363619dcf06e336366bffc68bb732f9f1e905))
+* milestone v18 ([cdab6ef](https://github.com/haivivi/platform-core/commit/cdab6ef3f587cf24c11dd6ff2b7a5be6864d8fd1))
+
+
+### Bug Fixes
+
+* role env ([3b7aab1](https://github.com/haivivi/platform-core/commit/3b7aab19c28d4a507dc6ef7ceb4cd5e93dae3895))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.47.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.47.0
+
 ## [1.1.0](https://github.com/haivivi/platform-core/compare/portal-v1.0.5...portal-v1.1.0) (2025-03-31)
 
 

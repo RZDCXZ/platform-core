@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.47.0](https://github.com/haivivi/platform-core/compare/pal-v1.46.0...pal-v1.47.0) (2025-04-17)
+
+
+### Features
+
+* [platform-core] pal 调整 character/virtualDevice 数据结构 ([#227](https://github.com/haivivi/platform-core/issues/227)) ([373b2eb](https://github.com/haivivi/platform-core/commit/373b2ebb132131803a0ec8f19b3be7722b2614bb))
+* milestone v18 ([cdab6ef](https://github.com/haivivi/platform-core/commit/cdab6ef3f587cf24c11dd6ff2b7a5be6864d8fd1))
+* vd.chatSettigns ([#231](https://github.com/haivivi/platform-core/issues/231)) ([63dce45](https://github.com/haivivi/platform-core/commit/63dce45b9dc4dadd975c11a1f9d1dbb0874ddc1b))
+
+
+### Bug Fixes
+
+* **pal:** ageString validate ([f4ca387](https://github.com/haivivi/platform-core/commit/f4ca387e8bf553fd4ed02281986c5aeacc91f697))
+* virtualDevice chatTopicId filter ([#207](https://github.com/haivivi/platform-core/issues/207)) ([84a8c61](https://github.com/haivivi/platform-core/commit/84a8c6132a4e6fa488e49016df12060a34eab61e))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.47.0
+
 ## [1.46.0](https://github.com/haivivi/platform-core/compare/pal-v1.45.2...pal-v1.46.0) (2025-03-31)
 
 
