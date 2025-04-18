@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.44.1](https://github.com/haivivi/platform-core/compare/aiot-sdk-ts-fetch-v1.44.0...aiot-sdk-ts-fetch-v1.44.1) (2025-04-18)
+
+
+### Miscellaneous Chores
+
+* **aiot-sdk-ts-fetch:** Synchronize aiot-group versions
+
 ## [1.44.0](https://github.com/haivivi/platform-core/compare/aiot-sdk-ts-fetch-v1.43.0...aiot-sdk-ts-fetch-v1.44.0) (2025-04-17)
 
 
