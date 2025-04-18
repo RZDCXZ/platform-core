@@ -1,11 +1,9 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { IntersectionType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
-  IsArray,
   IsDate,
   IsEmail,
-  IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
@@ -14,7 +12,6 @@ import {
 } from 'class-validator';
 
 import { helper } from 'src/lib/mongoose-helper';
-import { MessageType } from 'src/message/entities/message.entity';
 import { MongoBaseDoc, MongoEntity } from 'src/mongo';
 
 @Schema({ _id: false })
@@ -46,31 +43,19 @@ export class NotificationDoc {
   doNotDisturbTimeZone?: string; // 勿扰时区
 
   /**
-   * 允许的通知类型
+   * 允许的通知tag
    */
-  @IsNotEmpty()
-  @IsArray()
-  @IsEnum(MessageType, { each: true })
-  @ApiProperty({
-    enum: MessageType,
-    enumName: 'MessageType',
-    isArray: true,
-  })
+  @IsOptional()
+  @IsString({ each: true })
   @Prop()
-  allowedNotificationTypes!: MessageType[];
+  allowedNotificationTags?: string[];
   /**
-   * 屏蔽的通知类型
+   * 屏蔽的通知tag
    */
-  @IsNotEmpty()
-  @IsArray()
-  @IsEnum(MessageType, { each: true })
-  @ApiProperty({
-    enum: MessageType,
-    enumName: 'MessageType',
-    isArray: true,
-  })
+  @IsOptional()
+  @IsString({ each: true })
   @Prop()
-  blockedNotificationTypes!: MessageType[];
+  blockedNotificationTags?: string[];
 }
 export const NotificationSchema = SchemaFactory.createForClass(NotificationDoc);
 export class Notification extends NotificationDoc {}
@@ -128,23 +113,6 @@ export class RecipientDoc extends MongoBaseDoc {
   @IsString({ each: true })
   @Prop({ type: [String] })
   language!: string[];
-
-  /**
-   * 设备令牌数组
-   */
-  @IsOptional()
-  @IsString({ each: true })
-  @Prop({ type: [String] })
-  deviceTokens?: string[];
-
-  /**
-   * 最后活跃时间
-   */
-  @IsOptional()
-  @Type(() => Date)
-  @Prop()
-  @IsDate()
-  lastActiveTime?: Date;
 
   /**
    * 标签

@@ -16,6 +16,7 @@ import {
 } from 'class-validator';
 
 import { helper } from 'src/lib/mongoose-helper';
+import { SortFields } from 'src/lib/sort';
 import { MongoBaseDoc, MongoEntity } from 'src/mongo';
 
 // 消息渠道枚举
@@ -28,33 +29,6 @@ export enum MessageChannel {
   MKT_EMAIL = 'MKT_EMAIL', // 营销邮件（营销类邮件需要大批量推送，与送达率和费用有关）
 }
 
-// 消息类型枚举
-export enum MessageType {
-  SYS_NOTICE = 'SYS_NOTICE', // 系统通知
-  SYS_ANNOUNCE = 'SYS_ANNOUNCE', // 系统公告
-  SYS_MAINTENANCE = 'SYS_MAINTENANCE', // 系统维护通知
-  SYS_ALERT = 'SYS_ALERT', // 系统警告
-
-  ACC_LOGIN = 'ACC_LOGIN', // 登录通知
-  ACC_SECURITY = 'ACC_SECURITY', // 账户安全
-  ACC_VERIFY = 'ACC_VERIFY', // 验证通知
-
-  BIZ_TASK = 'BIZ_TASK', // 任务相关
-  BIZ_WORKFLOW = 'BIZ_WORKFLOW', // 工作流程
-  BIZ_APPROVAL = 'BIZ_APPROVAL', // 审批相关
-
-  MKT_CAMPAIGN = 'MKT_CAMPAIGN', // 营销活动
-  MKT_PROMOTION = 'MKT_PROMOTION', // 促销信息
-
-  RMD_TASK = 'RMD_TASK', // 任务提醒
-  RMD_SCHEDULE = 'RMD_SCHEDULE', // 日程提醒
-  RMD_DEADLINE = 'RMD_DEADLINE', // 截止提醒
-
-  SMS_VERIFICATION = 'SMS_VERIFICATION', // 短信验证码
-  SMS_NOTIFICATION = 'SMS_NOTIFICATION', // 短信通知
-  SMS_MARKETING = 'SMS_MARKETING', // 营销短信
-}
-
 // 消息状态枚举
 export enum MessageStatus {
   DRAFT = 'DRAFT', // 草稿
@@ -64,7 +38,6 @@ export enum MessageStatus {
   FAILED = 'FAILED', // 发送失败
   RECALLED = 'RECALLED', // 已撤回
   EXPIRED = 'EXPIRED', // 已过期
-  DELETED = 'DELETED', // 已删除
 }
 
 export enum MessagePushActionEnum {
@@ -142,18 +115,18 @@ export class AppPushContentDoc {
   /**
    * 展示样式类型
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  displayType!: string;
+  displayType?: string;
 
   /**
    * 展示样式
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  displayStyle!: string;
+  displayStyle?: string;
 
   /**
    * 额外数据
@@ -279,26 +252,26 @@ export class EmailContentDoc {
   /**
    * 邮件主题
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
   @Prop()
-  subject?: string;
+  subject!: string;
 
   /**
    * 纯文本内容
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
   @Prop()
-  textBody?: string;
+  textBody!: string;
 
   /**
    * HTML内容
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
   @Prop()
-  htmlBody?: string;
+  htmlBody!: string;
 
   /**
    * 附件
@@ -342,18 +315,18 @@ export class InboxContentDoc {
   /**
    * 标题
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
   @Prop()
-  title?: string;
+  title!: string;
 
   /**
    * 内容
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  content!: string;
+  content?: string;
   /**
    * HTML内容
    */
@@ -570,6 +543,7 @@ export const MessageRecipientsSchema =
 export class MessageRecipients extends MessageRecipientsDoc {}
 
 @Schema({ collection: 'push_messages' })
+@SortFields(['scheduledAt', 'expiresAt'])
 export class MessageDoc extends MongoBaseDoc {
   /**
    * 所属项目的ID
@@ -578,15 +552,6 @@ export class MessageDoc extends MongoBaseDoc {
   @IsMongoId()
   @Prop()
   projectId!: string;
-
-  /**
-   * 消息类型
-   */
-  @IsNotEmpty()
-  @IsEnum(MessageType)
-  @ApiProperty({ enum: MessageType, enumName: 'MessageType' })
-  @Prop()
-  type!: MessageType;
 
   /**
    * 消息标题
@@ -604,6 +569,14 @@ export class MessageDoc extends MongoBaseDoc {
   @Prop({ type: MessageContentSchema })
   @ValidateNested()
   contents?: MessageContent;
+
+  /**
+   * 标签
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop({ type: [String] })
+  tags?: string[];
 
   /**
    * 发送状态
@@ -638,7 +611,6 @@ export class MessageDoc extends MongoBaseDoc {
   @Prop()
   expiresAt?: Date;
 
-  // 用户选择条件，
   /**
    * 用户选择条件，默认所有人
    * 如果不传recipients或者当recipients={}和null时为查询所有人

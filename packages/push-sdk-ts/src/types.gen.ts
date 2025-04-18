@@ -113,11 +113,11 @@ export type AppPushContent = {
     /**
      * 展示样式类型
      */
-    displayType: string;
+    displayType?: string;
     /**
      * 展示样式
      */
-    displayStyle: string;
+    displayStyle?: string;
     /**
      * 额外数据
      */
@@ -309,7 +309,6 @@ export type CreateDeliveryRecordDto = {
 };
 
 export type CreateMessageDto = {
-    type: MessageType;
     status: MessageStatus;
     /**
      * 所属项目的ID
@@ -323,6 +322,10 @@ export type CreateMessageDto = {
      * 渠道特定内容
      */
     contents?: (MessageContent);
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
     statusSummary?: MessageStatusSummary;
     /**
      * 计划发送时间
@@ -332,7 +335,12 @@ export type CreateMessageDto = {
      * 消息过期时间
      */
     expiresAt?: Date;
-    recipients?: MessageRecipients;
+    /**
+     * 用户选择条件，默认所有人
+     * 如果不传recipients或者当recipients={}和null时为查询所有人
+     * 如果传了内部字段则按照筛选结果计算
+     */
+    recipients?: (MessageRecipients);
     extras?: string;
 };
 
@@ -418,14 +426,6 @@ export type CreateRecipientDto = {
      * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
      */
     language: Array<(string)>;
-    /**
-     * 设备令牌数组
-     */
-    deviceTokens?: Array<(string)>;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
     /**
      * 标签
      */
@@ -663,15 +663,15 @@ export type EmailContent = {
     /**
      * 邮件主题
      */
-    subject?: string;
+    subject: string;
     /**
      * 纯文本内容
      */
-    textBody?: string;
+    textBody: string;
     /**
      * HTML内容
      */
-    htmlBody?: string;
+    htmlBody: string;
     /**
      * 附件
      */
@@ -745,11 +745,11 @@ export type InboxContent = {
     /**
      * 标题
      */
-    title?: string;
+    title: string;
     /**
      * 内容
      */
-    content: string;
+    content?: string;
     /**
      * HTML内容
      */
@@ -794,7 +794,6 @@ export type LastActiveTime = {
 };
 
 export type Message = {
-    type: MessageType;
     status: MessageStatus;
     /**
      * 所属项目的ID
@@ -808,6 +807,10 @@ export type Message = {
      * 渠道特定内容
      */
     contents?: (MessageContent);
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
     statusSummary?: MessageStatusSummary;
     /**
      * 计划发送时间
@@ -817,7 +820,12 @@ export type Message = {
      * 消息过期时间
      */
     expiresAt?: Date;
-    recipients?: MessageRecipients;
+    /**
+     * 用户选择条件，默认所有人
+     * 如果不传recipients或者当recipients={}和null时为查询所有人
+     * 如果传了内部字段则按照筛选结果计算
+     */
+    recipients?: (MessageRecipients);
     extras?: string;
     /**
      * Entity id
@@ -887,7 +895,7 @@ export type MessageRecipients = {
 /**
  * 发送状态
  */
-export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED' | 'DELETED';
+export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED';
 
 export type MessageStatusSummary = {
     /**
@@ -912,14 +920,7 @@ export type MessageStatusSummary = {
     failed: number;
 };
 
-/**
- * 消息类型
- */
-export type MessageType = 'SYS_NOTICE' | 'SYS_ANNOUNCE' | 'SYS_MAINTENANCE' | 'SYS_ALERT' | 'ACC_LOGIN' | 'ACC_SECURITY' | 'ACC_VERIFY' | 'BIZ_TASK' | 'BIZ_WORKFLOW' | 'BIZ_APPROVAL' | 'MKT_CAMPAIGN' | 'MKT_PROMOTION' | 'RMD_TASK' | 'RMD_SCHEDULE' | 'RMD_DEADLINE' | 'SMS_VERIFICATION' | 'SMS_NOTIFICATION' | 'SMS_MARKETING';
-
 export type Notification = {
-    allowedNotificationTypes: Array<MessageType>;
-    blockedNotificationTypes: Array<MessageType>;
     /**
      * 勿扰开始时间
      */
@@ -929,6 +930,11 @@ export type Notification = {
      */
     doNotDisturbEnd?: Date;
     doNotDisturbTimeZone?: string;
+    allowedNotificationTags?: Array<(string)>;
+    /**
+     * 屏蔽的通知tag
+     */
+    blockedNotificationTags?: Array<(string)>;
 };
 
 export type Project = {
@@ -1172,14 +1178,6 @@ export type Recipient = {
      * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
      */
     language: Array<(string)>;
-    /**
-     * 设备令牌数组
-     */
-    deviceTokens?: Array<(string)>;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
     /**
      * 标签
      */
@@ -1448,7 +1446,6 @@ export type UpdateDeliveryRecordDto = {
 };
 
 export type UpdateMessageDto = {
-    type?: MessageType;
     status?: MessageStatus;
     /**
      * 所属项目的ID
@@ -1462,6 +1459,10 @@ export type UpdateMessageDto = {
      * 渠道特定内容
      */
     contents?: (MessageContent);
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
     statusSummary?: MessageStatusSummary;
     /**
      * 计划发送时间
@@ -1471,7 +1472,12 @@ export type UpdateMessageDto = {
      * 消息过期时间
      */
     expiresAt?: Date;
-    recipients?: MessageRecipients;
+    /**
+     * 用户选择条件，默认所有人
+     * 如果不传recipients或者当recipients={}和null时为查询所有人
+     * 如果传了内部字段则按照筛选结果计算
+     */
+    recipients?: (MessageRecipients);
     extras?: string;
 };
 
@@ -1557,14 +1563,6 @@ export type UpdateRecipientDto = {
      * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
      */
     language?: Array<(string)>;
-    /**
-     * 设备令牌数组
-     */
-    deviceTokens?: Array<(string)>;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
     /**
      * 标签
      */
@@ -2311,10 +2309,6 @@ export type ListRecipientsData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 设备令牌数组
-         */
-        deviceTokens?: Array<(string)>;
-        /**
          * 电子邮箱
          */
         email?: string;
@@ -2326,10 +2320,6 @@ export type ListRecipientsData = {
          * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
          */
         language?: Array<(string)>;
-        /**
-         * 最后活跃时间
-         */
-        lastActiveTime?: Date;
         /**
          * 是否只包含已删除的数据
          */
@@ -2451,7 +2441,7 @@ export type ListMessagesData = {
          * 分页偏移
          */
         _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'scheduledAt' | '-scheduledAt' | 'expiresAt' | '-expiresAt';
         /**
          * 创建时间大于该时间
          */
@@ -2485,9 +2475,21 @@ export type ListMessagesData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 消息过期时间
+         * 消息过期时间大于该时间
          */
-        expiresAt?: Date;
+        expiresAt_gt?: Date;
+        /**
+         * 消息过期时间大于等于该时间
+         */
+        expiresAt_gte?: Date;
+        /**
+         * 消息过期时间小于该时间
+         */
+        expiresAt_lt?: Date;
+        /**
+         * 消息过期时间小于等于该时间
+         */
+        expiresAt_lte?: Date;
         /**
          * 按id筛选
          */
@@ -2501,17 +2503,33 @@ export type ListMessagesData = {
          */
         projectId?: string;
         /**
-         * 计划发送时间
+         * 计划发送时间大于该时间
          */
-        scheduledAt?: Date;
+        scheduledAt_gt?: Date;
+        /**
+         * 计划发送时间大于等于该时间
+         */
+        scheduledAt_gte?: Date;
+        /**
+         * 计划发送时间小于该时间
+         */
+        scheduledAt_lt?: Date;
+        /**
+         * 计划发送时间小于等于该时间
+         */
+        scheduledAt_lte?: Date;
+        /**
+         * 消息状态
+         */
+        status?: Array<MessageStatus>;
+        /**
+         * 标签
+         */
+        tags?: Array<(string)>;
         /**
          * 名称 模糊查询
          */
         title_like?: string;
-        /**
-         * 消息类型
-         */
-        type?: MessageType;
         /**
          * 更新时间大于该时间
          */
@@ -2954,9 +2972,6 @@ export type CreateRecipientResponseTransformer = (data: any) => Promise<CreateRe
 export type RecipientModelResponseTransformer = (data: any) => Recipient;
 
 export const RecipientModelResponseTransformer: RecipientModelResponseTransformer = data => {
-    if (data?.lastActiveTime) {
-        data.lastActiveTime = new Date(data.lastActiveTime);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }

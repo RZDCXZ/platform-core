@@ -12,7 +12,6 @@ import {
   MessagePushActionEnum,
   MessageSchema,
   MessageStatus,
-  MessageType,
 } from 'src/message/entities/message.entity';
 import { CreateProjectDto } from 'src/project/dto/create-project.dto';
 import {
@@ -39,7 +38,6 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
 const mockMessage = (projectId: string): CreateMessageDto => ({
   projectId,
   status: MessageStatus.DRAFT,
-  type: MessageType.ACC_LOGIN,
   title: faker.string.alphanumeric(),
   contents: {
     appPush: [

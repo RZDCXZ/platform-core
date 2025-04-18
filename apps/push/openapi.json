@@ -1,5 +1,5 @@
 {
-  "hash": "069d19b116ef08f1e0ba52c7051837c1117dd9b03288518f232bfc0276b82d0f",
+  "hash": "e71bdfa062442cc1c2853273e9da702277bbcb70435a6cfbf24855c5fdfb80f0",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2014,28 +2014,6 @@
             }
           },
           {
-            "name": "deviceTokens",
-            "required": false,
-            "in": "query",
-            "description": "设备令牌数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "lastActiveTime",
-            "required": false,
-            "in": "query",
-            "description": "最后活跃时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
             "name": "tags",
             "required": false,
             "in": "query",
@@ -2488,12 +2466,15 @@
         "description": "List messages",
         "parameters": [
           {
-            "name": "type",
+            "name": "status",
             "required": false,
             "in": "query",
-            "description": "消息类型",
+            "description": "消息状态",
             "schema": {
-              "$ref": "#/components/schemas/MessageType"
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/MessageStatus"
+              }
             }
           },
           {
@@ -2505,7 +2486,11 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt"
+                "-updateAt",
+                "scheduledAt",
+                "-scheduledAt",
+                "expiresAt",
+                "-expiresAt"
               ],
               "type": "string"
             }
@@ -2532,6 +2517,86 @@
             }
           },
           {
+            "name": "scheduledAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "消息过期时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "消息过期时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "消息过期时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "消息过期时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "projectId",
             "required": false,
             "in": "query",
@@ -2541,23 +2606,15 @@
             }
           },
           {
-            "name": "scheduledAt",
+            "name": "tags",
             "required": false,
             "in": "query",
-            "description": "计划发送时间",
+            "description": "标签",
             "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "expiresAt",
-            "required": false,
-            "in": "query",
-            "description": "消息过期时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -4768,45 +4825,9 @@
           }
         }
       },
-      "MessageType": {
-        "type": "string",
-        "description": "消息类型",
-        "enum": [
-          "SYS_NOTICE",
-          "SYS_ANNOUNCE",
-          "SYS_MAINTENANCE",
-          "SYS_ALERT",
-          "ACC_LOGIN",
-          "ACC_SECURITY",
-          "ACC_VERIFY",
-          "BIZ_TASK",
-          "BIZ_WORKFLOW",
-          "BIZ_APPROVAL",
-          "MKT_CAMPAIGN",
-          "MKT_PROMOTION",
-          "RMD_TASK",
-          "RMD_SCHEDULE",
-          "RMD_DEADLINE",
-          "SMS_VERIFICATION",
-          "SMS_NOTIFICATION",
-          "SMS_MARKETING"
-        ]
-      },
       "Notification": {
         "type": "object",
         "properties": {
-          "allowedNotificationTypes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MessageType"
-            }
-          },
-          "blockedNotificationTypes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MessageType"
-            }
-          },
           "doNotDisturbStart": {
             "format": "date-time",
             "type": "string",
@@ -4819,12 +4840,21 @@
           },
           "doNotDisturbTimeZone": {
             "type": "string"
+          },
+          "allowedNotificationTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blockedNotificationTags": {
+            "description": "屏蔽的通知tag",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
-        },
-        "required": [
-          "allowedNotificationTypes",
-          "blockedNotificationTypes"
-        ]
+        }
       },
       "UserPreference": {
         "type": "object",
@@ -4862,18 +4892,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "deviceTokens": {
-            "description": "设备令牌数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "lastActiveTime": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
           },
           "tags": {
             "description": "标签",
@@ -4923,18 +4941,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "deviceTokens": {
-            "description": "设备令牌数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "lastActiveTime": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
           },
           "tags": {
             "description": "标签",
@@ -5017,18 +5023,6 @@
               "type": "string"
             }
           },
-          "deviceTokens": {
-            "description": "设备令牌数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "lastActiveTime": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
-          },
           "tags": {
             "description": "标签",
             "type": "array",
@@ -5056,8 +5050,7 @@
           "SENT",
           "FAILED",
           "RECALLED",
-          "EXPIRED",
-          "DELETED"
+          "EXPIRED"
         ]
       },
       "MessagePushActionEnum": {
@@ -5116,9 +5109,7 @@
         },
         "required": [
           "languageCode",
-          "body",
-          "displayType",
-          "displayStyle"
+          "body"
         ]
       },
       "InboxContent": {
@@ -5162,7 +5153,7 @@
         },
         "required": [
           "languageCode",
-          "content"
+          "title"
         ]
       },
       "SMSContent": {
@@ -5273,7 +5264,10 @@
           }
         },
         "required": [
-          "languageCode"
+          "languageCode",
+          "subject",
+          "textBody",
+          "htmlBody"
         ]
       },
       "MessageContent": {
@@ -5419,9 +5413,6 @@
       "CreateMessageDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/MessageType"
-          },
           "status": {
             "$ref": "#/components/schemas/MessageStatus"
           },
@@ -5441,6 +5432,13 @@
               }
             ]
           },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "statusSummary": {
             "$ref": "#/components/schemas/MessageStatusSummary"
           },
@@ -5455,14 +5453,18 @@
             "description": "消息过期时间"
           },
           "recipients": {
-            "$ref": "#/components/schemas/MessageRecipients"
+            "description": "用户选择条件，默认所有人\n如果不传recipients或者当recipients={}和null时为查询所有人\n如果传了内部字段则按照筛选结果计算",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageRecipients"
+              }
+            ]
           },
           "extras": {
             "type": "string"
           }
         },
         "required": [
-          "type",
           "status",
           "projectId",
           "title"
@@ -5471,9 +5473,6 @@
       "Message": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/MessageType"
-          },
           "status": {
             "$ref": "#/components/schemas/MessageStatus"
           },
@@ -5493,6 +5492,13 @@
               }
             ]
           },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "statusSummary": {
             "$ref": "#/components/schemas/MessageStatusSummary"
           },
@@ -5507,7 +5513,12 @@
             "description": "消息过期时间"
           },
           "recipients": {
-            "$ref": "#/components/schemas/MessageRecipients"
+            "description": "用户选择条件，默认所有人\n如果不传recipients或者当recipients={}和null时为查询所有人\n如果传了内部字段则按照筛选结果计算",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageRecipients"
+              }
+            ]
           },
           "extras": {
             "type": "string"
@@ -5545,7 +5556,6 @@
           }
         },
         "required": [
-          "type",
           "status",
           "projectId",
           "title",
@@ -5555,9 +5565,6 @@
       "UpdateMessageDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/MessageType"
-          },
           "status": {
             "$ref": "#/components/schemas/MessageStatus"
           },
@@ -5577,6 +5584,13 @@
               }
             ]
           },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "statusSummary": {
             "$ref": "#/components/schemas/MessageStatusSummary"
           },
@@ -5591,7 +5605,12 @@
             "description": "消息过期时间"
           },
           "recipients": {
-            "$ref": "#/components/schemas/MessageRecipients"
+            "description": "用户选择条件，默认所有人\n如果不传recipients或者当recipients={}和null时为查询所有人\n如果传了内部字段则按照筛选结果计算",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageRecipients"
+              }
+            ]
           },
           "extras": {
             "type": "string"

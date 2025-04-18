@@ -20,8 +20,6 @@ export class ListRecipientQuery extends IntersectionType(
     'email',
     'phone',
     'language',
-    'deviceTokens',
-    'lastActiveTime',
     'tags',
   ]),
   OmitType(QueryDto, ['_sort']),

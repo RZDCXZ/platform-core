@@ -7,7 +7,6 @@ import { ObjectId } from 'mongodb';
 import { connect, Connection, Model } from 'mongoose';
 
 import { settings } from 'src/config';
-import { MessageType } from 'src/message/entities/message.entity';
 import { CreateProjectDto } from 'src/project/dto/create-project.dto';
 import {
   Project,
@@ -37,13 +36,11 @@ const mockRecipient = (projectId: string): CreateRecipientDto => ({
   email: faker.internet.email(),
   phone: faker.phone.number(),
   language: [],
-  deviceTokens: [faker.string.alphanumeric()],
-  lastActiveTime: faker.date.past(),
   tags: [faker.string.alphanumeric()],
   preferences: {
     notification: {
-      allowedNotificationTypes: [MessageType.ACC_LOGIN],
-      blockedNotificationTypes: [MessageType.ACC_SECURITY],
+      allowedNotificationTags: ['a'],
+      blockedNotificationTags: ['b'],
       doNotDisturbStart: faker.date.past(),
       doNotDisturbEnd: faker.date.future(),
       doNotDisturbTimeZone: 'Asia/Shanghai',

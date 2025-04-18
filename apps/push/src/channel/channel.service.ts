@@ -52,6 +52,19 @@ export class ChannelService {
           ],
         });
       }
+
+      if (project.deleteAt) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_DELETED,
+          message: `Project ${dto.projectId} is deleted`,
+          details: [
+            {
+              field: 'projectId',
+              message: `Project ${dto.projectId} is deleted`,
+            },
+          ],
+        });
+      }
     }
 
     if (dto.providerIds) {
@@ -104,10 +117,8 @@ export class ChannelService {
     id: string,
     updateDto: UpdateChannelDto,
   ): Promise<ChannelDocument | null> {
-    if (updateDto.projectId) {
-      await this.checkParams(updateDto);
-    }
-    return this.ChannelModel.findByIdAndUpdate(id, updateDto, {
+    await this.checkParams(updateDto);
+    return this.ChannelModel.findByIdAndUpdate(id, changeDto(updateDto), {
       new: true,
     }).exec();
   }
