@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.44.1](https://github.com/haivivi/platform-core/compare/aiot-v1.44.0...aiot-v1.44.1) (2025-04-18)
+
+
+### Bug Fixes
+
+* **aiot:** gear stats ([066d22f](https://github.com/haivivi/platform-core/commit/066d22f38e534334c4886de09efb622660da7d82))
+* **aiot:** gear stats ([a5c7873](https://github.com/haivivi/platform-core/commit/a5c7873b44b011c6367fbbf22cb380ad99081892))
+
+## [1.44.0](https://github.com/haivivi/platform-core/compare/aiot-v1.43.0...aiot-v1.44.0) (2025-04-17)
+
+
+### Features
+
+* milestone v18 ([cdab6ef](https://github.com/haivivi/platform-core/commit/cdab6ef3f587cf24c11dd6ff2b7a5be6864d8fd1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.44.0
+
 ## [1.43.0](https://github.com/haivivi/platform-core/compare/aiot-v1.42.1...aiot-v1.43.0) (2025-03-31)
 
 

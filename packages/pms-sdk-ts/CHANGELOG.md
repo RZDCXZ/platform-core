@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.47.0](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-fetch-v1.46.0...pms-sdk-ts-fetch-v1.47.0) (2025-04-17)
+
+
+### Miscellaneous Chores
+
+* **pms-sdk-ts-fetch:** Synchronize pms-group versions
+
 ## [1.46.0](https://github.com/haivivi/platform-core/compare/pms-sdk-ts-fetch-v1.45.0...pms-sdk-ts-fetch-v1.46.0) (2025-03-31)
 
 

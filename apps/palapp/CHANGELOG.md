@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.47.1](https://github.com/haivivi/platform-core/compare/palapp-v1.47.0...palapp-v1.47.1) (2025-04-18)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.1
+
+## [1.47.0](https://github.com/haivivi/platform-core/compare/palapp-v1.46.0...palapp-v1.47.0) (2025-04-17)
+
+
+### Features
+
+* [platform-core] pal 调整 character/virtualDevice 数据结构 ([#227](https://github.com/haivivi/platform-core/issues/227)) ([373b2eb](https://github.com/haivivi/platform-core/commit/373b2ebb132131803a0ec8f19b3be7722b2614bb))
+* milestone v18 ([cdab6ef](https://github.com/haivivi/platform-core/commit/cdab6ef3f587cf24c11dd6ff2b7a5be6864d8fd1))
+* vd.chatSettigns ([#231](https://github.com/haivivi/platform-core/issues/231)) ([63dce45](https://github.com/haivivi/platform-core/commit/63dce45b9dc4dadd975c11a1f9d1dbb0874ddc1b))
+
+
+### Bug Fixes
+
+* ageString and genderString ([aae1a0e](https://github.com/haivivi/platform-core/commit/aae1a0ea6ee2d8c2ae562007754c8b38e66da1a5))
+* **palapp:** list virtual device logs ([9f8a2c4](https://github.com/haivivi/platform-core/commit/9f8a2c4e8dfdc2fa72bed3a97c51f59c8059ad7b))
+* **palapp:** list virtual device logs ([c25bcde](https://github.com/haivivi/platform-core/commit/c25bcde0b5c83a1efa9115fbe582cfdb805ace9d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.47.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/pms-sdk-ts-fetch bumped to 1.47.0
+
 ## [1.46.0](https://github.com/haivivi/platform-core/compare/palapp-v1.45.2...palapp-v1.46.0) (2025-03-31)
 
 

@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.47.1](https://github.com/haivivi/platform-core/compare/pms-v1.47.0...pms-v1.47.1) (2025-04-18)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.1
+
+## [1.47.0](https://github.com/haivivi/platform-core/compare/pms-v1.46.0...pms-v1.47.0) (2025-04-17)
+
+
+### Features
+
+* [platform-core] pms 同步 ERP 任务异常结果记录 ([#209](https://github.com/haivivi/platform-core/issues/209)) ([fdc8b94](https://github.com/haivivi/platform-core/commit/fdc8b9498f8c24ce730ab13199032cd8cbd25873))
+* list resource by not match type ([d9e9f77](https://github.com/haivivi/platform-core/commit/d9e9f77a6a213d410c92b4714d036d1ea178c337))
+* milestone v18 ([cdab6ef](https://github.com/haivivi/platform-core/commit/cdab6ef3f587cf24c11dd6ff2b7a5be6864d8fd1))
+
+
+### Bug Fixes
+
+* file upload dir ([a7f806a](https://github.com/haivivi/platform-core/commit/a7f806aa98d7dd12163a8b188ab5f24c52bb8c02))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/auth-sdk-ts-fetch bumped to 1.44.0
+    * @haivivi/pal-sdk-ts-fetch bumped to 1.47.0
+    * @haivivi/portal-sdk-ts-fetch bumped to 1.2.0
+
 ## [1.46.0](https://github.com/haivivi/platform-core/compare/pms-v1.45.3...pms-v1.46.0) (2025-03-31)
 
 

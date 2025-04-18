@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.47.0](https://github.com/haivivi/platform-core/compare/palapp-sdk-ts-fetch-v1.46.0...palapp-sdk-ts-fetch-v1.47.0) (2025-04-17)
+
+
+### Features
+
+* [platform-core] pal 调整 character/virtualDevice 数据结构 ([#227](https://github.com/haivivi/platform-core/issues/227)) ([373b2eb](https://github.com/haivivi/platform-core/commit/373b2ebb132131803a0ec8f19b3be7722b2614bb))
+* milestone v18 ([cdab6ef](https://github.com/haivivi/platform-core/commit/cdab6ef3f587cf24c11dd6ff2b7a5be6864d8fd1))
+* vd.chatSettigns ([#231](https://github.com/haivivi/platform-core/issues/231)) ([63dce45](https://github.com/haivivi/platform-core/commit/63dce45b9dc4dadd975c11a1f9d1dbb0874ddc1b))
+
+
+### Bug Fixes
+
+* ageString and genderString ([240f5a3](https://github.com/haivivi/platform-core/commit/240f5a373b03c9e082b6446621e6208c82b26513))
+* **palapp:** list virtual device logs ([9f8a2c4](https://github.com/haivivi/platform-core/commit/9f8a2c4e8dfdc2fa72bed3a97c51f59c8059ad7b))
+
 ## [1.46.0](https://github.com/haivivi/platform-core/compare/palapp-sdk-ts-fetch-v1.45.2...palapp-sdk-ts-fetch-v1.46.0) (2025-03-31)
 
 

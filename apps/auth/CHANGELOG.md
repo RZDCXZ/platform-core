@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.44.0](https://github.com/haivivi/platform-core/compare/auth-v1.43.0...auth-v1.44.0) (2025-04-17)
+
+
+### Features
+
+* [platform-core] partner 更新 ns 及 user 角色时仅剔除 portal 相关角色 ([#210](https://github.com/haivivi/platform-core/issues/210)) ([f350125](https://github.com/haivivi/platform-core/commit/f350125ac37deba85a974dcbf5ceb482c326122c))
+* milestone v18 ([cdab6ef](https://github.com/haivivi/platform-core/commit/cdab6ef3f587cf24c11dd6ff2b7a5be6864d8fd1))
+
 ## [1.43.0](https://github.com/haivivi/platform-core/compare/auth-v1.42.0...auth-v1.43.0) (2025-03-31)
 
 
