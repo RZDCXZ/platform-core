@@ -1,0 +1,120 @@
+/**
+ * init dotenv
+ *
+ * .env: Default.
+ * .env.local: Local overrides. This file is loaded for all environments except test.
+ * .env.development, .env.test, .env.production: Environment-specific settings.
+ * .env.development.local, .env.test.local, .env.production.local: Local overrides of environment-specific settings.
+ *
+ * Available settings from baseimage
+ *
+ * REACT_APP_TITLE='React App'
+ */
+
+/**
+ *
+ * @param {string} name envrionment name
+ * @param {string} init default value
+ * @returns {string} value
+ */
+function env(name: string, init: string): string {
+  const key = `REACT_APP_${name.toUpperCase()}`;
+  const buildtimeValue = process.env?.[key];
+
+  //@ts-ignore
+  const runtimeValue = window._runtime_?.[key];
+  const value = runtimeValue || buildtimeValue || init;
+
+  if (value === undefined) {
+    throw new Error(`environment ${name} is missing`);
+  }
+
+  return value;
+}
+
+/**
+ * app
+ */
+export const VERSION = env('VERSION', '3.0.0');
+export const BUILD = env('BUILD', '20231017-000000');
+export const COPYRIGHT = env('COPYRIGHT', '36node 出品');
+export const TITLE = env('TITLE', 'HAIVIVI管理工作台');
+
+/**
+ * debug
+ */
+export const DEBUG_ENABLED = env('DEBUG_ENABLED', 'true') === 'true';
+
+/**
+ * api
+ */
+export const ROOT_NS = env('ROOT_NS', 'haivivi.cn');
+export const BUBBLEPAL_NS = env('BUBBLEPAL_NS', 'bubblepal.haivivi.cn');
+export const CORP_NS = env('CORP_NS', 'haivivi.cn/corp');
+export const PAL_ENDPOINT = env('PAL_ENDPOINT', 'https://api.v19.uat.haivivi.com');
+export const PMS_ENDPOINT = env('PMS_ENDPOINT', 'https://api.v19.uat.haivivi.com');
+export const AIOT_ENDPOINT = env('AIOT_ENDPOINT', 'https://api.v19.uat.haivivi.com');
+export const AUTH_ENDPOINT = env('AUTH_ENDPOINT', 'https://api.v19.uat.haivivi.com');
+export const MOCK_ENDPOINT = env('MOCK_ENDPOINT', 'https://api.v19.uat.haivivi.com');
+export const PORTAL_ENDPOINT = env('PORTAL_ENDPOINT', 'https://api.v19.uat.haivivi.com');
+export const PUSH_ENDPOINT = env('PUSH_ENDPOINT', 'https://api.v19.uat.haivivi.com');
+export const AUTH_PROVIDER = env('AUTH_PROVIDER', '6214dd09a1896600127d9541');
+export const PAL_BU = env('PAL_BU', 'bubblepal');
+export const PAL_PROJECT_KEY = env('PAL_PROJECT_KEY', 'bubblepal.haivivi.cn');
+export const DEFAULT_LABEL_KEYS = env(
+  'DEFAULT_LABEL_KEYS',
+  'character_avatar, character_image, author_avatar, original_voice'
+);
+/*
+ * login
+ */
+// 登录失败后锁定的时间，单位为秒
+export const LOGIN_FAIL_LOCK_SECONDS = parseInt(env('LOGIN_FAIL_LOCK_SECONDS', `${5 * 60}`), 10);
+
+/**
+ * user role
+ */
+export const ROLES = env(
+  'ROLES',
+  'biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,biz:portal:editor,biz:portal:viewer,pt:hvv.pwc:admin,pt:hvv.pwc:editor,pt:hvv.pwc:viewer,pt:hvv.pm:admin,pt:hvv.pm:editor,pt:hvv.pm:viewer,pt:hvv.pp:admin,pt:hvv.pp:editor,pt:hvv.pp:viewer,pt:hvv.rm:admin,pt:hvv.rm:editor,pt:hvv.rm:viewer,pt:hvv.sm:admin,pt:hvv.sm:editor,pt:hvv.sm:viewer,pt:hvv.sm:erp-op,pt:hvv.sl:admin,pt:hvv.sl:editor,pt:hvv.sl:viewer,pt:hvv.sl:cs,pt:hvv.dcpam:admin,pt:hvv.dcpam:editor,pt:hvv.dcpam:viewer,pt:hvv.dcps:admin,pt:hvv.dcps:editor,pt:hvv.dcps:viewer,pt:hvv.dce:admin,pt:hvv.dce:editor,pt:hvv.dce:viewer,pt:hvv.cdcc:admin,pt:hvv.cdcc:editor,pt:hvv.cdcc:viewer'
+)
+  .replace(/\s/g, '')
+  .split(',');
+
+/**
+ * user scope
+ */
+export const PAL_USER_SCOPES = env('PAL_USER_SCOPES', 'bubblepal.haivivi.cn,giztoy.haivivi.cn');
+
+/**
+ * mqtt
+ */
+export const MQTT_URL = env('MQTT_URL', 'wss://emqx.z-ctyun-stage.36node.com:8084/mqtt');
+
+/**
+ * oss
+ * 示例 后面 key 和 secret 动态获取
+ * 这里使用 minio
+ * OSS_FORCE_PATH_STYLE false会将bucket放到endpoint前拼接，然后发起请求，目前阿里云支持拼接，minio禁止拼接，天翼云均支持
+ */
+export const OSS_FORCE_PATH_STYLE = env('OSS_FORCE_PATH_STYLE', 'on') === 'on';
+export const OSS_DOMAIN = env('OSS_DOMAIN', 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat');
+export const OSS_ENDPOINT = env('OSS_ENDPOINT', 'https://minio-api.z-ctyun-stage.36node.com');
+export const ASSCESS_KEY_ID = env('ASSCESS_KEY_ID', 'X5stX43sF6CcCofpv0oa');
+export const ASSCESS_KEY_SECRET = env('ASSCESS_KEY_SECRET', 'CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH');
+export const FILE_BUCKET = env('FILE_BUCKET', 'haivivi-uat');
+export const OSS_REGION = env('OSS_REGION', 'cn');
+
+// request expiration milliseconds
+export const REQUEST_EXPIRATION = env('REQUEST_EXPIRATION', `60`);
+
+export const MAX_TABLE_RECORDS = env('MAX_TABLE_RECORDS', `50000`);
+export const MAX_BATCH_REMOVE_RECORDS = env('MAX_BATCH_REMOVE_RECORDS', `2000`);
+
+/** eslint-disabled */
+console.log('TITLE', TITLE);
+console.log('ROOT_NS', ROOT_NS);
+console.log('AUTH_ENDPOINT', AUTH_ENDPOINT);
+console.log('AUTH_PROVIDER', AUTH_PROVIDER);
+console.log('PAL_ENDPOINT', PAL_ENDPOINT);
+/** eslint-disabled */

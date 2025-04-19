@@ -1,0 +1,73 @@
+import { message, Spin } from 'antd';
+import { useEffect, useState } from 'react';
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+
+import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
+import { deleteMessage, getMessage, Message } from 'src/features/push/message';
+import { ymdhms } from 'src/lib/lang/time';
+import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+
+type MessageDetailLayoutProps = {
+  entities: Entry[];
+};
+
+const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) => {
+  const matches = useMatches() as UIMatch<any, RouteHandle>[];
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState<boolean>(true);
+
+  const [data, setData] = useState<Message>();
+  const getMessagesDetail = async () => {
+    const res = await getMessage(id);
+    setData(res);
+    setLoading(false);
+  };
+  useEffect(() => {
+    getMessagesDetail();
+  }, []);
+  // 找到match的pathname中包含id的第一个match
+  const findMatch = matches.find((match) => match.pathname.includes(id));
+  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+
+  // 请求未结束
+  if (loading) return <Spin />;
+  const handleAction = async (id: string) => {
+    await deleteMessage(id);
+    message.success('删除成功');
+    navigate('/push/messages');
+  };
+  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'PENDING'].includes(data?.status ?? '');
+  const operators: OperatorProps[] = [
+    {
+      url: `/push/messages/edit/${id}`,
+      label: '编辑',
+      disabled: data.status !== 'DRAFT' || !!data.deleteAt,
+    },
+    {
+      customOp: <DeleteOperator func={() => handleAction(id)} disabled={!isStatusValidForDelete || !!data.deleteAt} />,
+      disabled: !isStatusValidForDelete || !!data.deleteAt,
+    },
+  ];
+
+  return (
+    <>
+      <DetailLayout
+        menuItems={menuItems}
+        title={{
+          content: data.title,
+        }}
+        time={{
+          createAt: data.createAt && ymdhms(data.createAt),
+          updateAt: data.updateAt && ymdhms(data.updateAt),
+          deleteAt: data.deleteAt && ymdhms(data.deleteAt),
+        }}
+        operators={operators}
+      />
+      <div style={{ marginTop: 24 }} />
+      <Outlet context={{ message: data }} />
+    </>
+  );
+};
+
+export default MessageDetailLayout;

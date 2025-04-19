@@ -138,8 +138,18 @@ jobs:
       app_name: www-com
     secrets: inherit
 
+  admin-web:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.admin_web == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-web.yml
+    with:
+      tag_name: admin_web_tag
+      docker_image: haivivi-admin-web
+      app_name: admin-web
+    secrets: inherit
+
   deploy:
-    needs: [aiot, auth, pal, palapp, pms, portal, push, www-web, www-com, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, push, www-web, www-com, admin-web, test]
     if: |
       always() && 
       needs.test.result == 'success'
@@ -216,6 +226,13 @@ jobs:
           if [[ "${{ needs.www-com.result }}" != "skipped" ]]; then
             if [[ "${{ needs.www-com.outputs.docker_image_tag }}" != "" && "${{ needs.www-com.outputs.docker_image_tag }}" != "null" ]]; then
               TAG="$TAG www_com_tag=${{ needs.www-com.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # Admin Web Service
+          if [[ "${{ needs.admin-web.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.admin-web.outputs.docker_image_tag }}" != "" && "${{ needs.admin-web.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG admin_web_tag=${{ needs.admin-web.outputs.docker_image_tag }}"
             fi
           fi
 
@@ -309,7 +326,7 @@ jobs:
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
 
   notify-for-sdk:
-    needs: [aiot, auth, pal, palapp, pms, portal, push, www-web, www-com, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, push, test]
     if: |
       always() && 
       needs.test.result == 'success' && 

@@ -1,0 +1,50 @@
+import { ListTriggersRequest, TriggerType } from '@haivivi/pal-sdk-ts';
+
+import { useQuery } from 'src/lib/react-api';
+import { pal } from 'src/services';
+
+/**
+ * 获取触发器规则列表
+ * @param req 触发器规则列表请求参数
+ * @returns [state, listTriggers]
+ */
+export const useTriggerList = (req: ListTriggersRequest) => {
+  const [state, listTriggers] = useQuery(pal.listTriggers, req);
+  return [state, listTriggers] as const;
+};
+/**
+ * 获取触发器规则详情
+ * @param triggerId 触发器规则id
+ * @returns [state, getTrigger]
+ */
+export const useTrigger = (triggerId: string) => {
+  const [state, getTrigger] = useQuery(pal.getTrigger, { triggerId });
+  return [state, getTrigger] as const;
+};
+
+/**
+ * 类型
+ */
+export const triggerUiList = [
+  { value: TriggerType.CHARACTER_SKIN, text: '毛绒角色' },
+  { value: TriggerType.CHARACTER, text: '角色' },
+  { value: TriggerType.CHAT_TOPIC, text: '聊天主题' },
+];
+export const toTriggerText = (source) => triggerUiList.find((item) => item.value === source)?.text;
+/**
+ * Api Error
+ */
+export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
+  VALIDATE_FAILED: {
+    target: '目标 ID 不能为空',
+  },
+  CHARACTER_NOT_FOUND: {
+    target: '目标角色不存在',
+  },
+  CHAT_TOPIC_NOT_FOUND: {
+    target: '目标聊天主题不存在',
+  },
+  DUPLICATE: {
+    key: '唯一 KEY 已存在',
+  },
+};

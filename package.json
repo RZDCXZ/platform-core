@@ -57,6 +57,9 @@
       ]
     }
   },
+  "patchedDependencies": {
+    "@testboxlab/react-bubble-chart-d3@2.2.1": "apps/admin-web/patches/@testboxlab__react-bubble-chart-d3@2.2.1.patch"
+  },
   "lingui": {
     "locales": [
       "en",

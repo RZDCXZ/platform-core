@@ -1,0 +1,160 @@
+import { Device, ListDevicesRequest } from '@haivivi/pms-sdk-ts';
+import { Button } from 'antd';
+import { AxiosError } from 'axios';
+import dayjs from 'dayjs';
+import { isArray, last } from 'lodash';
+
+import { AdTable } from 'src/components/antd/ad-table';
+import { SearchForm } from 'src/components/antd/search-form';
+import { ExportModal } from 'src/components/xlsx-export-modal';
+import { ImportModal } from 'src/components/xlsx-import-modal';
+import { deviceApiErrorMap, useDevicesList } from 'src/features/pms-device';
+import { useSearch } from 'src/hook/search';
+import { useSlice } from 'src/lib/react-slice';
+import { ApiError, passPmsApiErrors, pms } from 'src/services';
+
+import { getDevicesColumns } from './device.column';
+import { deviceSearchItems } from './device.search';
+
+type SearchValues = {
+  activateAt?: any;
+  activateAt_gt?: any;
+  activateAt_lt?: any;
+} & ListDevicesRequest;
+type SearchFormProps = {
+  onSearch: (values: SearchValues) => void;
+  initialValues?: SearchValues;
+};
+
+const defaultQuery: ListDevicesRequest = { _limit: 10, _offset: 0, _sort: ListDevicesRequest.Sort.CREATE_AT_DESC };
+
+type State = {
+  importVisible: boolean;
+  exportVisible: boolean;
+  editDevice?: Device;
+};
+
+const initState: State = {
+  importVisible: false,
+  exportVisible: false,
+};
+
+const reducers = {
+  openImport(state: State) {
+    state.importVisible = true;
+  },
+  closeImport(state: State) {
+    state.importVisible = false;
+  },
+  openExport(state: State) {
+    state.exportVisible = true;
+  },
+  closeExport(state: State) {
+    state.exportVisible = false;
+  },
+};
+
+const toQuery = (props: SearchValues): ListDevicesRequest => {
+  const { activateAt, activateCity, ...rest } = props;
+  if (activateAt && isArray(activateAt) && activateAt[0] && activateAt[1]) {
+    rest.activateAt_gt = dayjs(props.activateAt[0].toISOString()).startOf('minute').toISOString();
+    rest.activateAt_lt = dayjs(props.activateAt[1].toISOString()).endOf('minute').toISOString();
+  } else if (props.activateAt === null) {
+    rest.activateAt_gt = undefined;
+    rest.activateAt_lt = undefined;
+  }
+
+  let finalCity = undefined;
+  if (activateCity && isArray(activateCity)) {
+    finalCity = last(activateCity).toString();
+  } else if (activateCity && !isArray(activateCity)) {
+    finalCity = activateCity.toString();
+  }
+
+  return { ...defaultQuery, ...rest, activateCity: finalCity };
+};
+
+const DeviceListPage: React.FC = () => {
+  const [search, setSearch] = useSearch<SearchValues>();
+  const [listDevicesState, listDevices] = useDevicesList(toQuery(search));
+  const { _limit: limit = 10, _offset: offset = 0 } = listDevicesState.request || {};
+  const [{ exportVisible, importVisible }, dispatch] = useSlice(reducers, initState);
+
+  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+    setSearch({
+      ...search, // 上一次留存的查询条件
+      _offset: 0, // 重置页码
+      ...values, // 本次输入的查询条件，取消的条件用 undefined 覆盖上一次的查询条件
+    });
+  };
+  const handleRefresh = () => listDevices(listDevicesState.request);
+  const devicesColumns = getDevicesColumns();
+
+  const upload = async (doc: Device) =>
+    pms
+      .updateDevice({
+        deviceIdOrSN: doc.id,
+        body: { sku: doc.sku },
+      })
+      .catch((err: AxiosError<ApiError>) => {
+        throw passPmsApiErrors(err.response.data, deviceApiErrorMap);
+      });
+
+  return (
+    <>
+      <SearchForm
+        initialValues={search}
+        searchItems={deviceSearchItems}
+        onSearch={handleSearch}
+        loading={listDevicesState.loading}
+      />
+      <AdTable
+        columns={devicesColumns}
+        title="设备管理"
+        loading={listDevicesState.loading}
+        extraTools={
+          <>
+            <Button type="primary" onClick={() => dispatch.openImport()}>
+              导入
+            </Button>
+          </>
+        }
+        scroll={{ x: 'max-content' }}
+        dataSource={listDevicesState.result}
+        onChange={handleSearch}
+        onRefresh={handleRefresh}
+        onExport={dispatch.openExport}
+        pagination={{
+          total: listDevicesState.total,
+          current: offset / limit + 1,
+          pageSize: limit,
+        }}
+      />
+      {exportVisible && (
+        <ExportModal
+          api={pms.listDevices}
+          args={listDevicesState.request}
+          columns={devicesColumns}
+          filename={`BubblePal设备列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          onClose={dispatch.closeExport}
+          title="BubblePal设备列表导出"
+          total={listDevicesState.total}
+        />
+      )}
+      {importVisible && (
+        <ImportModal
+          api={upload}
+          isSupportConcurrency
+          concurrentNumber={5}
+          columns={devicesColumns}
+          template="设备信息导入表格模版.xlsx"
+          onClose={dispatch.closeImport}
+          onFinish={handleRefresh}
+          title="设备导入"
+        />
+      )}
+    </>
+  );
+};
+
+export default DeviceListPage;
