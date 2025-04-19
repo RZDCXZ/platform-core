@@ -59,4 +59,3 @@ export * from "./tooltip";
 export * from "./tree";
 export * from "./window-mockup";
 export * from "./description";
-export * from "./editable-table";

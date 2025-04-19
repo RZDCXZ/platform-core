@@ -1,0 +1,60 @@
+'use client';
+
+import { useRef, useState } from 'react';
+
+import {
+  EditableCellUpload,
+  type EditableCellUploadProps,
+} from '@repo/ui/data-table';
+import { Package } from '@repo/ui/icons';
+
+import type { ResourceSelectType } from './resource-select-modal';
+import { ResourceSelectModal } from './resource-select-modal';
+
+interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
+  allowedResourceTypes?: ResourceSelectType[];
+}
+
+export function EditableCellUploadWithResource({
+  allowedResourceTypes,
+  ...rest
+}: EditableCellUploadWithResourceProps) {
+  const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
+  const [showResourceSelectModal, setShowResourceSelectModal] =
+    useState<boolean>(false);
+  return (
+    <>
+      <EditableCellUpload
+        {...rest}
+        editorProps={{
+          ...rest.editorProps,
+          uploadMediaCustomActions: [
+            {
+              label: '资源库',
+              icon: <Package size={18} />,
+              onClick: (appendToList) => {
+                setShowResourceSelectModal(true);
+                // ✅ 设置 ref 值，不受重新渲染影响
+                onSelectedRef.current = (url: string) => {
+                  appendToList?.([url]);
+                };
+              },
+            },
+          ],
+        }}
+      />
+      {showResourceSelectModal ? (
+        <ResourceSelectModal
+          allowedTypes={allowedResourceTypes}
+          onClose={() => {
+            setShowResourceSelectModal(false);
+          }}
+          onSelcted={(url) => {
+            onSelectedRef.current?.(url);
+          }}
+          open={showResourceSelectModal}
+        />
+      ) : null}
+    </>
+  );
+}

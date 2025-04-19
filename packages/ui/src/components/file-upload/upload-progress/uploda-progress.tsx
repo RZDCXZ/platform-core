@@ -35,7 +35,8 @@ export function UploadProgress({
   setUploads,
   listType = "file",
   uploadItemClassName,
-  uploadMediaCustomActions
+  uploadMediaCustomActions,
+  onUploadDone,
 }: UploadProgressProps) {
   const { replaceFileId, setReplaceFileId } = useFileUpload();
   // 添加新文件（上传前展示）
@@ -84,8 +85,13 @@ export function UploadProgress({
     setUploads((prevUploads) => {
       const id = replaceFileId || progressData.id;
       const upload = prevUploads[id];
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- upload 可能为 undefined
-      if (!upload || upload.state === FILE_STATES.FINISHED || upload.state === FILE_STATES.ERROR) return prevUploads;
+      if (
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- upload 可能为 undefined
+        !upload ||
+        upload.state === FILE_STATES.FINISHED ||
+        upload.state === FILE_STATES.ERROR
+      )
+        return prevUploads;
       return {
         ...prevUploads,
         [id]: {
@@ -103,21 +109,47 @@ export function UploadProgress({
     const uploadResponse = item.uploadResponse?.data as
       | UploadResponse
       | undefined;
+
     const id = replaceFileId || item.id;
-    setUploads((prevUploads) => ({
-      ...prevUploads,
-      [id]: {
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- prevUploads[item.id] 可能为 undefined
-        ...(prevUploads[id] || {
-          name: item.file.name || "未知文件",
-          progress: [100],
-        }),
-        state: item.state,
-        success: uploadResponse?.success,
-        url: uploadResponse?.data?.url,
-        error: uploadResponse?.error,
-      },
-    }));
+    setUploads((prevUploads) => {
+      const updatedUploads = {
+        ...prevUploads,
+        [id]: {
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- prevUploads[item.id] 可能为 undefined
+          ...(prevUploads[id] || {
+            name: item.file.name || "未知文件",
+            progress: [100],
+          }),
+          state: item.state,
+          success: uploadResponse?.success,
+          url: uploadResponse?.data?.url,
+          error: uploadResponse?.error,
+        },
+      };
+
+      // ✅ 检查是否全部上传完成
+      const allDone = Object.values(updatedUploads).every((file) => {
+        return file.state === FILE_STATES.FINISHED;
+      });
+
+      if (allDone) {
+        const values = Object.values(updatedUploads);
+        const successFiles: UploadFile[] = values
+          .filter((_item) => _item.success && _item.url)
+          .map((_item) => ({
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- item.url 经过处理一定有值
+            url: _item.url!,
+            name: _item.name,
+            mimeType: _item.mimeType,
+            extension: _item.extension,
+            size: _item.size,
+            nameWithoutExtension: _item.nameWithoutExtension,
+          }));
+        onUploadDone?.(successFiles);
+      }
+
+      return updatedUploads;
+    });
     if (replaceFileId) {
       setReplaceFileId("");
     }

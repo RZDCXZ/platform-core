@@ -1,11 +1,10 @@
 "use client";
 
 import type { HTMLAttributes } from "react";
-import React, { forwardRef, useEffect, useState } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 
 import type { UploadyProps } from "@rpldy/uploady";
 import { FILE_STATES, Uploady } from "@rpldy/uploady";
-import { nanoid } from "nanoid";
 
 import { cn } from "../../helpers";
 import type { IComponentBaseProps } from "../types";
@@ -64,31 +63,32 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
     },
     ref,
   ) => {
-    const [uploads, setUploads] = useState<UploadsState>(() => {
+    const [uploads, setUploads] = useState<UploadsState>({});
+    const initializedRef = useRef(false);
+    
+    useEffect(() => {
+      if (initializedRef.current) return;
+    
       const initial: UploadsState = {};
-
+    
       for (const file of defaultFiles) {
-        const id = nanoid();
-        // 判断文件是 URL 还是文件对象
         if (typeof file === "string") {
-          // 如果是 URL 字符串
           const name = file.split("/").pop() || "未知文件";
-
+          const id = file;
           initial[id] = {
             name,
             url: file,
             progress: [100],
             success: true,
             state: FILE_STATES.FINISHED,
-            mimeType: "", // 根据实际情况修改，URL 无法推断 mimeType
+            mimeType: "",
             extension: file.split(".").pop() || "",
-            size: 0, // URL 没有实际大小，或者根据需要修改
+            size: 0,
             nameWithoutExtension: name.split(".").slice(0, -1).join("."),
           };
         } else {
-          // 如果是文件对象
           const name = file.name || file.url.split("/").pop() || "未知文件";
-
+          const id = file.name || file.url;
           initial[id] = {
             name,
             url: file.url,
@@ -104,36 +104,13 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
           };
         }
       }
-
-      return initial;
-    });
+    
+      setUploads(initial);
+      initializedRef.current = true;
+    }, [defaultFiles]);
 
     // 是否隐藏上传按钮
     const hideUpload = Object.keys(uploads).length >= maxFiles;
-
-    useEffect(() => {
-      const values = Object.values(uploads);
-
-      if (onUploadDone) {
-        const hasUploading = values.some(
-          (item) => item.state !== FILE_STATES.FINISHED,
-        );
-        if (!hasUploading) {
-          const successFiles: UploadFile[] = values
-            .filter((item) => item.success && item.url)
-            .map((item) => ({
-              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- item.url 经过处理一定有值
-              url: item.url!,
-              name: item.name,
-              mimeType: item.mimeType,
-              extension: item.extension,
-              size: item.size,
-              nameWithoutExtension: item.nameWithoutExtension,
-            }));
-          onUploadDone(successFiles);
-        }
-      }
-    }, [uploads, onUploadDone]);
 
     return (
       <FileUploadProvider>
@@ -167,6 +144,7 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
             )}
             <UploadProgress
               listType={listType}
+              onUploadDone={onUploadDone}
               setUploads={setUploads}
               uploadItemClassName={uploadItemClassName}
               uploadMediaCustomActions={uploadMediaCustomActions}

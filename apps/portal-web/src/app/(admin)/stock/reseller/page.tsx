@@ -1,0 +1,74 @@
+import { lodash } from '@repo/ts-utils/lodash';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+
+import { getPartnerByCurrentUser } from '@/app/(admin)/action';
+import { PageContainer } from '@/components/page-container';
+import type { ListResellerQuery } from '@/features/reseller';
+import { parsePaginationParams } from '@/helpers/search';
+import type { SearchParamsType } from '@/types/search';
+
+import { listResellerByPartner } from './action';
+import { ResellerTable } from './reseller-table';
+import ResellerSearchBar from './reseller.search';
+import { ResellerProvider } from './use-reseller';
+
+export const metadata: Metadata = {
+  title: '经销商 - Reseller',
+};
+
+const toQuery = (
+  searchParams: SearchParamsType,
+  bu: string,
+): ListResellerQuery => {
+  const { limit, offset } = parsePaginationParams(searchParams);
+  return {
+    offset,
+    limit,
+    ...searchParams,
+    bu,
+  };
+};
+
+async function ResellerListPage({
+  searchParams,
+}: {
+  searchParams: SearchParamsType;
+}) {
+  const { data: partner } = await getPartnerByCurrentUser();
+  if (!partner) {
+    return notFound();
+  }
+
+  const resellersResp = await listResellerByPartner(
+    toQuery(searchParams, partner.loginNsKey),
+  );
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: '库存管理', active: true },
+        { label: '经销商管理', active: true },
+      ]}
+      title="经销商管理"
+    >
+      <ResellerProvider
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        resellers={resellersResp.data?.result || []}
+        sorting={
+          lodash.isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
+        }
+        total={resellersResp.data?.total || 0}
+      >
+        <div className="space-y-6 pt-4">
+          <ResellerSearchBar />
+          <ResellerTable />
+        </div>
+      </ResellerProvider>
+    </PageContainer>
+  );
+}
+
+export default ResellerListPage;

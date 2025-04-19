@@ -27,7 +27,7 @@ export function mergeObject<T extends (object | null | undefined)[]>(
 }
 
 // 递归移除所有值为null的字段
-export const removeNullValue = (obj: object) => {
+export const removeNullValue = (obj: Record<string, any>) => {
   if (typeof obj === 'object') {
     Object.keys(obj).forEach((key) => {
       if (obj[key] === null) {

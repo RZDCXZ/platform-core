@@ -1,0 +1,36 @@
+import type { VirtualDeviceWithChar as BaseVirtualDeviceWithChar } from '@haivivi/pal-sdk-ts-fetch';
+
+import type { VirtualDeviceWithChar } from './type';
+
+export function toVirtualDeviceWithChar(
+  virtualDeviceWithChar: BaseVirtualDeviceWithChar,
+): VirtualDeviceWithChar {
+  return {
+    gender: virtualDeviceWithChar.gender,
+    character: virtualDeviceWithChar.character,
+    uid: virtualDeviceWithChar.uid,
+    userScope: virtualDeviceWithChar.userScope,
+    avatar: virtualDeviceWithChar.avatar,
+    bindAt: virtualDeviceWithChar.bindAt,
+    characterId: virtualDeviceWithChar.characterId,
+    child: virtualDeviceWithChar.child,
+    familyMembers: virtualDeviceWithChar.familyMembers,
+    miTheory: virtualDeviceWithChar.miTheory,
+    jungTheory: virtualDeviceWithChar.jungTheory,
+    name: virtualDeviceWithChar.name,
+    presetPrompts: virtualDeviceWithChar.presetPrompts,
+    prompt: virtualDeviceWithChar.prompt,
+    story: virtualDeviceWithChar.story,
+    voiceId: virtualDeviceWithChar.voiceId,
+    gearId: virtualDeviceWithChar.gearId,
+    deviceSn: virtualDeviceWithChar.deviceSn,
+    lastUsedAt: virtualDeviceWithChar.lastUsedAt,
+    chatMilliSec: virtualDeviceWithChar.chatMilliSec,
+    chatCount: virtualDeviceWithChar.chatCount,
+    id: virtualDeviceWithChar.id,
+    createAt: virtualDeviceWithChar.createAt,
+    updateAt: virtualDeviceWithChar.updateAt,
+    createBy: virtualDeviceWithChar.createBy,
+    updateBy: virtualDeviceWithChar.updateBy,
+  };
+}

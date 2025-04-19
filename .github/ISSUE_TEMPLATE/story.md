@@ -1,9 +1,9 @@
 ---
 name: story
 about: 用户故事
-title: "[subject] user can do what"
-labels: "story"
-assignees: ""
+title: '[subject] user can do what'
+labels: 'story'
+assignees: ''
 ---
 
 <!--

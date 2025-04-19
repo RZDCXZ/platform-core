@@ -171,7 +171,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 className="!ui-shadow-none"
                 color={currentColor}
                 disableAlpha={!showAlpha || defaultFormat === "hex"}
-                onChange={handleColorChange}
+                onChangeComplete={handleColorChange}
               />
             </div>
           </div>

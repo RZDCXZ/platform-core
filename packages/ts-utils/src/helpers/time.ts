@@ -1,4 +1,4 @@
-import dayjs, { ManipulateType } from 'dayjs';
+import dayjs, { Dayjs, ManipulateType } from 'dayjs';
 
 import { lodash } from '../lodash';
 
@@ -9,6 +9,8 @@ export const enum Duration {
   MINUTE = 60 * SECOND,
   HOUR = 60 * MINUTE,
 }
+
+type DateLike = string | Date | number;
 
 /**
  * A delay promise
@@ -85,4 +87,56 @@ export const getFullHoursBetween = (startTime: Date, endTime: Date): Date[] => {
 export function addShortTimeSpan(timeSpan: string, date?: Date): Date {
   const [span, unit] = splitShortTimeSpan(timeSpan);
   return dayjs(date).add(span, unit).toDate();
+}
+
+export const DateFormat = {
+  DATETIME: 'YYYY-MM-DD HH:mm:ss',
+  DATE: 'YYYY-MM-DD',
+  MONTH: 'YYYY-MM',
+} as const;
+
+/**
+ * Validates if a value can be parsed as a valid date
+ * Returns either the dayjs object or null for invalid dates
+ */
+function validateDate(date: DateLike): Dayjs | null {
+  if (lodash.isNil(date)) return null;
+  if (typeof date === 'string' && isNaN(Date.parse(date))) return null;
+  return dayjs(date);
+}
+
+type TimeUnit =
+  | 'day'
+  | 'week'
+  | 'month'
+  | 'quarter'
+  | 'year'
+  | 'hour'
+  | 'minute'
+  | 'second'
+  | 'millisecond';
+
+// 将时间转换为友好格式 例如：1分钟前、1小时前、1天前、1周前、1个月前、1年前
+export function toFriendlyTimeFormat(
+  time: DateLike,
+  limit?: { unit: TimeUnit; length: number },
+): string {
+  const validated = validateDate(time);
+  if (!validated) return String(time);
+
+  const now = dayjs();
+  if (limit) {
+    const diff = now.diff(validated, limit.unit);
+    if (Math.abs(diff) > limit.length) {
+      return validated.format(DateFormat.DATETIME);
+    }
+  }
+  return validated.fromNow();
+}
+
+// 将时间转换为指定格式
+export function formatTime(time: DateLike, format: string): string {
+  const validated = validateDate(time);
+  if (!validated) return String(time);
+  return validated.format(format);
 }

@@ -1,0 +1,49 @@
+import { PencilLineIcon } from '@repo/ui/icons';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+import { getMenu } from '@/app/(admin)/portal-website-config/action';
+import { PageContainer } from '@/components/page-container';
+import { PermissionGuard } from '@/components/permission-guard';
+import { routes } from '@/lib/routes';
+
+import { PortalMenuCard } from './menu-card';
+
+export const metadata: Metadata = {
+  title: '菜单 - Portal 设置',
+};
+
+async function PortalMenuPage() {
+  const { data: menu } = await getMenu();
+
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        {
+          label: 'Portal 设置',
+          path: routes.apps.portalWebsiteConfig.index.path,
+        },
+        { label: '菜单', active: true },
+      ]}
+      title={
+        <div className="flex items-center justify-start gap-2">
+          <div>菜单</div>
+          <PermissionGuard
+            requiredRoles={routes.apps.portalWebsiteConfig.menu.edit.permission}
+          >
+            <Link href={routes.apps.portalWebsiteConfig.menu.edit.path}>
+              <PencilLineIcon
+                className="text-2xl text-[#1677FF]"
+                data-cy="menu-edit-button"
+              />
+            </Link>
+          </PermissionGuard>
+        </div>
+      }
+    >
+      <PortalMenuCard menuItems={menu?.items || []} />
+    </PageContainer>
+  );
+}
+
+export default PortalMenuPage;

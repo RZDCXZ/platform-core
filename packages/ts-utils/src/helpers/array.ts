@@ -9,3 +9,10 @@ export function contain<T>(srcArr: Array<T>, sub: Array<T> | T): boolean {
   if (Array.isArray(sub)) return sub.every((el) => srcArr.includes(el));
   else return srcArr.includes(sub);
 }
+
+export const toggleItem = <T>(array: T[], item: T): T[] => {
+  if (array.includes(item)) {
+    return array.filter((arr) => arr !== item);
+  }
+  return [...array, item];
+};

@@ -1,0 +1,274 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+import { lodash } from '@repo/ts-utils/lodash';
+import { Badge } from '@repo/ui/badge';
+import { Button } from '@repo/ui/button';
+import { Divider } from '@repo/ui/divider';
+import { FilePreview } from '@repo/ui/file-preview';
+import { X } from '@repo/ui/icons';
+import { Input } from '@repo/ui/input';
+import { LoadingOverlay } from '@repo/ui/loading';
+import { Modal, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Tooltip } from '@repo/ui/tooltip';
+
+import {
+  listPresetResourceLabelByPartner,
+  listResourceByPartner,
+} from '@/app/(admin)/action';
+import type { Resource } from '@/features/resource';
+import type { ResourceLabel } from '@/features/resource-label';
+
+export type ResourceSelectType =
+  | 'image/'
+  | 'video/'
+  | 'audio/'
+  | 'text/'
+  | 'other'
+  | 'application/'
+  | 'riv/';
+
+const resourceTypes: { label: string; value: ResourceSelectType }[] = [
+  {
+    label: '图片',
+    value: 'image/',
+  },
+  {
+    label: '视频',
+    value: 'video/',
+  },
+  {
+    label: '音频',
+    value: 'audio/',
+  },
+  {
+    label: '文本',
+    value: 'application/',
+  },
+  {
+    label: '其他',
+    value: 'other',
+  },
+  {
+    label: '动画',
+    value: 'riv/',
+  },
+];
+
+export function ResourceSelectModal({
+  open,
+  onSelcted,
+  onClose,
+  allowedTypes,
+}: {
+  open: boolean;
+  onClose?: () => void;
+  onSelcted: ((url: string) => void) | undefined;
+  allowedTypes?: ResourceSelectType[]; // ✅ 使用约束类型
+}) {
+  const modalRef = useRef<HTMLDialogElement | null>(null);
+  const [labels, setLabels] = useState<ResourceLabel[]>([]);
+  const [selectedLabelIds, setSelectedLabelIds] = useState<string[]>([]);
+  const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
+  const [keywords, setKeywords] = useState<string>('');
+  const [resources, setResources] = useState<Resource[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [previewingId, setPreviewingId] = useState<string | null>(null);
+  const availableTypes = useMemo(() => {
+    return allowedTypes
+      ? resourceTypes.filter((t) => allowedTypes.includes(t.value))
+      : resourceTypes;
+  }, [allowedTypes]);
+
+  useEffect(() => {
+    setLoading(true);
+    listPresetResourceLabelByPartner()
+      .then((res) => {
+        setLabels(res.data ?? []);
+      })
+      .catch((err) => {
+        // eslint-disable-next-line no-console -- 错误日志
+        console.error(err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      modalRef.current?.showModal();
+    } else {
+      modalRef.current?.close();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    setLoading(true);
+    const [contentNotStartTypes, contentStartTypes] = lodash.partition(
+      selectedTypes.length > 0
+        ? selectedTypes
+        : availableTypes.map((item) => item.value),
+      (item) => item === 'other',
+    );
+    listResourceByPartner({
+      limit: 1000,
+      labelIds: selectedLabelIds,
+      contentTypeNotStart: contentNotStartTypes.length
+        ? availableTypes
+            .filter((item) => item.value !== 'other')
+            .map((item) => item.value)
+        : undefined,
+      contentTypeStart: contentStartTypes.length
+        ? contentStartTypes
+        : undefined,
+      nameLike: keywords ? keywords : undefined,
+    })
+      .then((res) => {
+        setResources(res.data ?? []);
+      })
+      .catch((err) => {
+        // eslint-disable-next-line no-console -- 错误日志
+        console.error(err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [selectedLabelIds, selectedTypes, keywords, availableTypes]);
+
+  return (
+    <Modal className="!w-2/3 !max-w-3xl" onClose={onClose} ref={modalRef}>
+      <form method="dialog">
+        <Button
+          aria-label="Close modal"
+          className="ui-absolute ui-right-2 ui-top-2"
+          color="ghost"
+          shape="circle"
+          size="sm"
+        >
+          <X className="ui-h-4" />
+        </Button>
+      </form>
+      <ModalHeader className="!ui-text-base -ui-mt-2">请选择资源</ModalHeader>
+      <ModalBody>
+        <LoadingOverlay
+          className="w-full"
+          isLoading={loading}
+          overlayClassName="!bg-white/50"
+        >
+          <div className="flex justify-start items-start overflow-x-auto">
+            <div className="space-y-8 w-1/4 flex-shrink-0">
+              <div className="font-bold">筛选</div>
+              <div>
+                <div className="mb-2 border-l-2 border-l-primary pl-2">
+                  按文件类型筛选
+                </div>
+                <div className="flex gap-2 flex-wrap">
+                  {availableTypes.map(({ label, value }) => (
+                    <Badge
+                      className="cursor-pointer"
+                      color={
+                        selectedTypes.includes(value) ? 'primary' : undefined
+                      }
+                      key={label}
+                      onClick={() => {
+                        if (selectedTypes.includes(value)) {
+                          setSelectedTypes((prev) =>
+                            prev.filter((item) => item !== value),
+                          );
+                        } else {
+                          setSelectedTypes((prev) => [...prev, value]);
+                        }
+                      }}
+                    >
+                      {label}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="mb-2 border-l-2 border-l-primary pl-2">
+                  常用标签
+                </div>
+                <div className="flex gap-2 flex-wrap">
+                  {labels.map(({ id, name }) => (
+                    <Badge
+                      className="cursor-pointer"
+                      color={
+                        selectedLabelIds.includes(id) ? 'primary' : undefined
+                      }
+                      key={id}
+                      onClick={() => {
+                        if (selectedLabelIds.includes(id)) {
+                          setSelectedLabelIds((prev) =>
+                            prev.filter((item) => item !== id),
+                          );
+                        } else {
+                          setSelectedLabelIds((prev) => [...prev, id]);
+                        }
+                      }}
+                    >
+                      {name}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="mb-2 border-l-2 border-l-primary pl-2">
+                  文本筛选
+                </div>
+                <div>
+                  <Input
+                    className="w-full focus:!outline-0"
+                    onClear={() => {
+                      setKeywords('');
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        setKeywords(e.currentTarget.value);
+                      }
+                    }}
+                    placeholder="请输入资源名称"
+                    showClear
+                    size="sm"
+                  />
+                </div>
+              </div>
+            </div>
+            <Divider className="flex-shrink-0 mx-0" horizontal />
+            <div className="flex-grow">
+              <div className="flex justify-start items-end gap-2 mb-8">
+                <div className="font-bold">资源</div>
+                <div className="text-sm text-gray-500">单击预览，双击确认</div>
+              </div>
+              <div className="flex gap-2 flex-wrap">
+                {resources.map((item) => (
+                  <Tooltip key={item.id} message={item.name}>
+                    <FilePreview
+                      className="!w-16 !h-16 hover:!border hover:!border-primary cursor-pointer"
+                      controllPreview
+                      file={item.url || ''}
+                      onClick={() => {
+                        setPreviewingId(item.id);
+                      }}
+                      onClosePreview={() => {
+                        setPreviewingId(null);
+                      }}
+                      onDoubleClick={() => {
+                        modalRef.current?.close();
+                        onSelcted?.(item.url || '');
+                      }}
+                      showPreview={previewingId === item.id}
+                      thumbnailClassName="w-full h-full object-cover"
+                    />
+                  </Tooltip>
+                ))}
+              </div>
+            </div>
+          </div>
+        </LoadingOverlay>
+      </ModalBody>
+    </Modal>
+  );
+}

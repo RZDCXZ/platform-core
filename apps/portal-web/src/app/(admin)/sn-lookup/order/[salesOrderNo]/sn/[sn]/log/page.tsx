@@ -1,0 +1,65 @@
+import { Tab, Tabs } from '@repo/ui/tabs';
+import type { Metadata } from 'next';
+
+import { getGearIdBySn, listLogsAction } from '@/app/(admin)/sn-lookup/action';
+import { LogFilter } from '@/app/(admin)/sn-lookup/components/log-filter';
+import { LogTable } from '@/app/(admin)/sn-lookup/components/log-table';
+import { toLogQuery } from '@/app/(admin)/sn-lookup/helper';
+import { LogProvider } from '@/app/(admin)/sn-lookup/use-log';
+import { PageContainer } from '@/components/page-container';
+import { settings } from '@/config';
+import { routes } from '@/lib/routes';
+import type { SearchParamsType } from '@/types/search';
+
+export const metadata: Metadata = {
+  title: 'SN 检索 - Portal',
+};
+
+async function SnBaseInfoPage({
+  params,
+  searchParams,
+}: {
+  params: { salesOrderNo: string; sn: string };
+  searchParams: SearchParamsType;
+}) {
+  const { data: gearId } = await getGearIdBySn(params.sn);
+  const { data: { logsWithContent, localDateTime } = { logsWithContent: [] } } =
+    await listLogsAction(toLogQuery(searchParams, gearId));
+
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: 'SN 检索', path: routes.apps.snLookup.sn.index.path },
+        { label: `设备 ${params.sn.slice(-6)}`, active: true },
+        { label: '日志', active: true },
+      ]}
+      contentClassName="bg-[#F2F5F8] !p-0"
+      title={`设备 SN: ${params.sn}`}
+    >
+      <div className="space-y-6">
+        <Tabs className="w-fit !bg-white !p-0" variant="boxed">
+          <Tab
+            href={routes.apps.snLookup.order.sn.baseInfo.path(
+              params.salesOrderNo,
+              params.sn,
+            )}
+          >
+            基本信息
+          </Tab>
+          <Tab active>日志</Tab>
+        </Tabs>
+        <LogProvider
+          adminWebEndpoint={settings.adminWeb.endpoint}
+          gearId={gearId}
+          localDateTime={localDateTime}
+          logsWithContent={logsWithContent}
+        >
+          <LogFilter />
+          <LogTable />
+        </LogProvider>
+      </div>
+    </PageContainer>
+  );
+}
+
+export default SnBaseInfoPage;

@@ -1,0 +1,20 @@
+export interface Membership {
+  active: boolean;
+  expireAt: Date;
+  uid: string;
+  userScope?: string;
+  gtmLabels?: string[];
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+}
+
+export interface GetMembershipByUserDto {
+  uid: string;
+}
+
+export interface GetMembershipByUserData {
+  body: GetMembershipByUserDto;
+}

@@ -1,0 +1,45 @@
+'use client';
+import React from 'react';
+
+import { Card, CardBody } from '@repo/ui/cards';
+import {
+  Description,
+  DescriptionContent,
+  DescriptionItem,
+} from '@repo/ui/description';
+import { FilePreview } from '@repo/ui/file-preview';
+
+import logoImg from '@/assets/images/logo/logo.svg';
+import type { PortalBaseInfo } from '@/features/portal-website-config';
+
+interface IPortalBaseInfoProps {
+  baseInfo?: PortalBaseInfo;
+}
+
+export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- safe to assume
+  const logoUrl = baseInfo?.logo || (logoImg.src as string);
+  return (
+    <Card>
+      <CardBody>
+        <Description>
+          <DescriptionContent className="lg:grid-cols-2">
+            <DescriptionItem key="1" label="logo:">
+              <FilePreview file={logoUrl} thumbnailFit="contain" />
+            </DescriptionItem>
+            <DescriptionItem key="2" label="联系电话:">
+              <p className="mt-2 text-gray-500" data-cy="base-info-contact">
+                {baseInfo?.contactNum || '--'}
+              </p>
+            </DescriptionItem>
+            <DescriptionItem key="3" label="欢迎语:">
+              <p className="mt-2 text-gray-500" data-cy="base-info-welcome">
+                {baseInfo?.welcomeMessage || '--'}
+              </p>
+            </DescriptionItem>
+          </DescriptionContent>
+        </Description>
+      </CardBody>
+    </Card>
+  );
+}

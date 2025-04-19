@@ -38,7 +38,6 @@
     "./divider": "./src/components/divider/index.tsx",
     "./drawer": "./src/components/drawer/index.ts",
     "./dropdown": "./src/components/dropdown/index.tsx",
-    "./editable-table": "./src/components/editable-table/index.ts",
     "./file-input": "./src/components/file-input/index.tsx",
     "./file-preview": "./src/components/file-preview/index.ts",
     "./file-upload": "./src/components/file-upload/index.ts",
@@ -81,7 +80,8 @@
     "./window-mockup": "./src/components/window-mockup/index.ts",
     "./charts/line": "./src/components/charts/line/index.ts",
     "./date-picker": "./src/components/date-picker/date-picker.tsx",
-    "./modal-form-editor": "./src/components/modal-form-editor/index.ts"
+    "./modal-form-editor": "./src/components/modal-form-editor/index.ts",
+    "./text-truncate": "./src/components/text-truncate/index.ts"
   },
   "files": [
     "dist"
@@ -103,6 +103,7 @@
     "@headlessui/react": "^1.7.18",
     "@hookform/resolvers": "^3.6.0",
     "@repo/ts-utils": "workspace:*",
+    "@rive-app/react-canvas": "^4.18.7",
     "@rpldy/upload-button": "^1.9.1",
     "@rpldy/upload-drop-zone": "^1.9.1",
     "@rpldy/upload-url-input": "^1.9.1",

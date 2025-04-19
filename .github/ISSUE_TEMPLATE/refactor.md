@@ -1,9 +1,9 @@
 ---
 name: refactor
 about: 代码重构
-title: "[subject] refactor somthing"
-labels: "refactor"
-assignees: ""
+title: '[subject] refactor somthing'
+labels: 'refactor'
+assignees: ''
 ---
 
 <!--

@@ -48,7 +48,7 @@ export function VideoThumbnail({ file }: { file: string | Blob }): ReactElement 
     return (
       <img 
         alt="video-thumbnail" 
-        className="ui-w-full ui-h-full ui-object-contain" 
+        className="ui-w-full ui-h-full ui-object-cover" 
         src={thumbnailUrl} 
       />
     );

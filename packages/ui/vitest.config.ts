@@ -1,18 +1,18 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { storybookTest } from "@storybook/experimental-addon-test/vitest-plugin";
-import { defineConfig } from "vitest/config";
+import { storybookTest } from '@storybook/experimental-addon-test/vitest-plugin';
+import { defineConfig } from 'vitest/config';
 
 const dirname =
-  typeof __dirname !== "undefined"
+  typeof __dirname !== 'undefined'
     ? __dirname
     : path.dirname(fileURLToPath(import.meta.url));
 
 // More info at: https://storybook.js.org/docs/writing-tests/test-addon
 export default defineConfig({
   test: {
-    environment: "jsdom",
+    environment: 'jsdom',
     globals: true,
     workspace: [
       {
@@ -21,18 +21,18 @@ export default defineConfig({
           // The plugin will run tests for the stories defined in your Storybook config
           // See options at: https://storybook.js.org/docs/writing-tests/test-addon#storybooktest
           storybookTest({
-            configDir: path.join(dirname, ".storybook"),
+            configDir: path.join(dirname, '.storybook'),
           }),
         ],
         test: {
-          name: "storybook",
+          name: 'storybook',
           browser: {
             enabled: true,
             headless: true,
-            name: "chromium",
-            provider: "playwright",
+            name: 'chromium',
+            provider: 'playwright',
           },
-          setupFiles: [".storybook/vitest.setup.ts"],
+          setupFiles: ['.storybook/vitest.setup.ts'],
         },
       },
     ],
@@ -40,7 +40,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // 添加路径别名解析
-      src: path.resolve(dirname, "src"),
+      src: path.resolve(dirname, 'src'),
     },
   },
 });

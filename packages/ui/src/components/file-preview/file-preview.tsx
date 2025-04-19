@@ -16,6 +16,7 @@ import FileThumbnail from "./file-thumbnail"; // 之前的 FileThumbnail 组件
 import { getFileTypeFromFile, getThumbnailUrl } from "./helpers.ts";
 import { MediaPreview } from "./media-preview";
 import { PdfPreview } from "./pdf-preview";
+import { RivePreview } from "./rive-preview";
 import { FileTypes } from "./types.ts";
 
 
@@ -39,6 +40,8 @@ const getFilePreview = (file: string | Blob, fileType?: FileTypes) => {
       return <MediaPreview file={file} />;
     case FileTypes.PDF:
       return <PdfPreview file={file} />;
+    case FileTypes.RIVE:
+      return <RivePreview file={file} />;
     default:
       return <div>不支持的文件类型</div>;
   }
@@ -52,6 +55,7 @@ export type FilePreviewProps = HTMLAttributes<HTMLDivElement> &
     controllPreview?: boolean; // 是否控制预览
     showPreview?: boolean; // 是否显示预览
     onClosePreview?: () => void; // 关闭预览的回调函数
+    thumbnailFit?: 'contain' | 'cover'; // 适应方式
   };
 
 const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
@@ -64,6 +68,7 @@ const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
       controllPreview = false,
       showPreview = false,
       onClosePreview,
+      thumbnailFit,
       ...props
     },
     ref,
@@ -102,6 +107,7 @@ const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
           className={cn("ui-w-full ui-h-full", thumbnailClassName)}
           file={file}
           fileType={fileType}
+          fit={thumbnailFit}
         />
 
         {/* 遮罩操作栏（hover 显示） */}
@@ -118,7 +124,7 @@ const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
         )}
 
         {/* 弹窗显示文件预览 */}
-        <Modal backdrop onClose={handleCloseModal} ref={modalRef}>
+        <Modal backdrop className={cn("", { "ui-overflow-visible": (fileType || getFileTypeFromFile(file)) === FileTypes.AUDIO })} onClose={handleCloseModal} ref={modalRef}>
           <form method="dialog">
             <Button
               aria-label="Close modal"
@@ -143,4 +149,3 @@ const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
 FilePreview.displayName = "FilePreview";
 
 export default FilePreview;
-

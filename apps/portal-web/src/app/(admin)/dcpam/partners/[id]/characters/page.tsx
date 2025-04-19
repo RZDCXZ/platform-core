@@ -1,0 +1,81 @@
+import { lodash } from '@repo/ts-utils/lodash';
+import type { Metadata } from 'next';
+
+import {
+  getPartnerScope,
+  listAllCharactersWithPolicy,
+  listAllTags,
+  listAllTunedLlm,
+} from '@/app/(admin)/dcpam/partners/[id]/characters/action';
+import { CharacterTable } from '@/app/(admin)/dcpam/partners/[id]/characters/character-table';
+import CharactersSearchBar from '@/app/(admin)/dcpam/partners/[id]/characters/characters.search';
+import { CharactersProvider } from '@/app/(admin)/dcpam/partners/[id]/characters/use-characters';
+import { PageContainer } from '@/components/page-container';
+import type { ListCharacterWithAccessPolicyQuery } from '@/features/character';
+import { parsePaginationParams } from '@/helpers/search';
+import { routes } from '@/lib/routes';
+import type { SearchParamsType } from '@/types/search';
+
+export const metadata: Metadata = {
+  title: '角色管理 - Portal',
+};
+const toQuery = (
+  scope: string[],
+  searchParams: SearchParamsType,
+): ListCharacterWithAccessPolicyQuery => {
+  const { limit, offset } = parsePaginationParams(searchParams);
+  return {
+    offset,
+    limit,
+    ...searchParams,
+    scope,
+  };
+};
+
+const CharacterListPage = async ({
+  params,
+  searchParams,
+}: {
+  params: Record<string, string>;
+  searchParams: SearchParamsType;
+}) => {
+  const { data: scope = '' } = await getPartnerScope(params.id);
+  const charactersResp = await listAllCharactersWithPolicy(
+    toQuery([scope], searchParams),
+  );
+  const { data: tunedLlm = [] } = await listAllTunedLlm({});
+  const { data: tags = [] } = await listAllTags({});
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: '数字内容企业访问权限管理', active: true },
+        { label: '企业列表', path: routes.apps.dcpam.index.path },
+        { label: '角色上下架', active: true },
+      ]}
+      title="角色上下架"
+    >
+      <CharactersProvider
+        characters={charactersResp.data?.result || []}
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        partnerId={params.id}
+        scope={scope}
+        sorting={
+          lodash.isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
+        }
+        tags={tags}
+        total={charactersResp.data?.total || 0}
+        tunedLlm={tunedLlm}
+      >
+        <div className="space-y-6 pt-4">
+          <CharactersSearchBar />
+          <CharacterTable />
+        </div>
+      </CharactersProvider>
+    </PageContainer>
+  );
+};
+
+export default CharacterListPage;

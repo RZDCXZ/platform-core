@@ -1,0 +1,186 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import type { SortingState, UpdateFieldDto } from '@repo/ui/data-table';
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+
+import { checkPermission } from '@/components/permission-guard';
+import { useAuthContext } from '@/contexts/auth';
+import type { TtsModel, Voice } from '@/features/voice';
+import { generateQueryString, sortingStateToString } from '@/helpers/search';
+import { createHookedContext } from '@/hooks/create-hooked-context';
+import { useToast } from '@/hooks/use-toast';
+import { permissions } from '@/lib/routes';
+
+import {
+  createVoiceWithBaseInfo,
+  deleteVoiceById,
+  updateVoiceAction,
+} from './action';
+import type { VoiceCreateSchemaType } from './schema';
+import { createVoiceSchema } from './schema';
+
+interface HookProp {
+  voices: Voice[];
+  total: number;
+  pageSize: number;
+  pageIndex: number;
+  sorting?: string;
+  ttsModels: TtsModel[];
+}
+
+const useHook = ({
+  voices,
+  pageSize,
+  pageIndex,
+  sorting,
+  total,
+  ttsModels,
+}: HookProp) => {
+  const router = useRouter();
+  const toaster = useToast();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const createRef = useRef<HTMLDialogElement>(null);
+  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [toBeDelete, setToBeDelete] = useState<Voice>();
+  const [canDelete, setCanDelete] = useState<boolean>(false);
+  const ttsModelOptions = useMemo(
+    () => ttsModels.map((item) => ({ label: item.name, value: item.id })),
+    [ttsModels],
+  );
+
+  const {
+    state: { user },
+  } = useAuthContext();
+
+  useEffect(() => {
+    const deletePermission = checkPermission({
+      requiredRoles: permissions.dce.delete,
+      userRoles: user?.roles || [],
+    });
+    setCanDelete(deletePermission);
+  }, [user?.roles]);
+
+  const handlePageChange = (index: number, size: number) => {
+    const queryString = generateQueryString({
+      pageIndex: index,
+      pageSize: size,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  };
+
+  const handleSortChange = (sortingState: SortingState) => {
+    const queryString = generateQueryString({
+      pageIndex: 0,
+      pageSize,
+      sort: sortingStateToString(sortingState),
+    });
+    router.push(`?${queryString}`);
+  };
+
+  const handleUpdateVoice = async ({
+    rowIndex,
+    columnId,
+    value,
+  }: UpdateFieldDto) => {
+    setIsLoading(true);
+    const voice = voices[rowIndex];
+    try {
+      const response = await updateVoiceAction(voice.id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success('声音列表已更新');
+      } else {
+        toaster.error(response.message || '声音列表更新失败');
+      }
+    } catch (error) {
+      toaster.error('更新失败，请重试');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const showDeleteConfirm = (id: Voice['id']) => {
+    deleteConfirmRef.current?.showModal();
+    setToBeDelete(voices.find(({ id: cid }) => cid === id));
+  };
+
+  const handleDelete = async () => {
+    if (toBeDelete) {
+      try {
+        const response = await deleteVoiceById(toBeDelete.id);
+        if (response.success) {
+          toaster.success('声音删除成功');
+        } else {
+          toaster.error(response.message || '声音删除失败');
+        }
+      } catch (error) {
+        toaster.error('删除失败，请重试');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+  };
+
+  const { control, handleSubmit, setError, reset } =
+    useForm<VoiceCreateSchemaType>({
+      resolver: zodResolver(createVoiceSchema),
+      defaultValues: {
+        name: '',
+        voicer: '',
+        parameter: '',
+        showcase: '',
+        ttsModelId: '',
+      },
+    });
+
+  const setErrors = (errors: Record<string, string>) => {
+    Object.entries(errors).forEach(([key, value]) => {
+      setError(key as keyof VoiceCreateSchemaType, { message: value });
+    });
+  };
+
+  const handleCreateVoice = handleSubmit(async (data) => {
+    setIsLoading(true);
+    const response = await createVoiceWithBaseInfo(data);
+    if (response.success) {
+      toaster.success('声音创建成功');
+      reset();
+      createRef.current?.close();
+    } else if (response.errors) {
+      setErrors(response.errors);
+    } else {
+      toaster.error(response.message || '声音创建失败');
+    }
+    setIsLoading(false);
+  });
+
+  return {
+    voices,
+    handlePageChange,
+    handleSortChange,
+    total,
+    pageIndex,
+    pageSize,
+    sorting,
+    handleUpdateVoice,
+    isLoading,
+    ttsModelOptions,
+    createRef,
+    deleteConfirmRef,
+    showDeleteConfirm,
+    handleDelete,
+    canDelete,
+    toBeDelete,
+    handleCreateVoice,
+    control,
+  };
+};
+
+const [useVoice, VoiceProvider] = createHookedContext(useHook);
+export { useVoice, VoiceProvider };

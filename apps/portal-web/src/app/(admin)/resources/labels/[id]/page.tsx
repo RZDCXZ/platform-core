@@ -1,0 +1,80 @@
+import { Search, PencilLine, Upload } from '@repo/ui/icons';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import { getResourceLabelById } from '@/app/(admin)/resources/labels/action';
+import { PageTitle } from '@/components/page-title/page-title';
+import { PermissionGuard } from '@/components/permission-guard';
+import { routes } from '@/lib/routes';
+
+import { ResourceLabelDetail } from './resource-label-detail';
+
+export const metadata: Metadata = {
+  title: '标签详情 - Portal',
+};
+
+export default async function ResourceLabelPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const rResourceLabel = await getResourceLabelById(params.id);
+
+  if (!rResourceLabel.success || !rResourceLabel.data) {
+    notFound();
+  }
+
+  const resourceLabel = rResourceLabel.data;
+
+  return (
+    <>
+      <PageTitle
+        breadCrumbItems={[
+          { label: '资源管理', path: routes.apps.resource.index.path },
+          { label: '标签', active: true },
+          { label: resourceLabel.name, active: true },
+        ]}
+        title={
+          <div className="flex items-center justify-start gap-4">
+            <div>标签: {resourceLabel.name}</div>
+            <div className="flex items-center gap-2">
+              <PermissionGuard
+                requiredRoles={routes.apps.resourceLabels.edit.permission}
+              >
+                <Link href={routes.apps.resourceLabels.edit.path(params.id)}>
+                  <PencilLine className="text-2xl text-[#1677FF]" />
+                </Link>
+              </PermissionGuard>
+              <PermissionGuard
+                requiredRoles={routes.apps.resourceLabels.show.permission}
+              >
+                <Link
+                  href={`${routes.apps.resource.index.path}?labelIds=${resourceLabel.id}`}
+                >
+                  <Search className="text-2xl text-[#1677FF]" />
+                </Link>
+              </PermissionGuard>
+              <PermissionGuard
+                requiredRoles={
+                  routes.apps.resourceLabels.bulkCreateResource.permission
+                }
+              >
+                <Link
+                  href={routes.apps.resourceLabels.bulkCreateResource.path(
+                    params.id,
+                  )}
+                >
+                  <Upload className="text-2xl text-[#1677FF]" />
+                </Link>
+              </PermissionGuard>
+            </div>
+          </div>
+        }
+      />
+      <div className="mt-5">
+        <ResourceLabelDetail resourceLabel={resourceLabel} />
+      </div>
+    </>
+  );
+}

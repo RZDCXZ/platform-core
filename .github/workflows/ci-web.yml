@@ -1,12 +1,8 @@
-name: CI WEB
+name: CI APP
 
 on:
   workflow_call:
     inputs:
-      app_name:
-        description: "App name"
-        type: string
-        required: true
       tag_name:
         description: "App Service tag"
         type: string
@@ -15,11 +11,15 @@ on:
         description: "Docker image"
         type: string
         required: true
+      dockerfile_path:
+        description: "Dockerfile path"
+        type: string
+        required: true
     outputs:
       docker_image_tag:
         description: "Docker image tag"
         value: $(echo sha-${{ github.sha }} | cut -c1-11)
-
+    
 env:
   DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/${{ inputs.docker_image }}
 
@@ -59,7 +59,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
-          file: ./apps/${{ inputs.app_name }}/Dockerfile
+          file: ${{ inputs.dockerfile_path }}
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}

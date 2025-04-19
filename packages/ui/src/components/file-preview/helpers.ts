@@ -22,6 +22,12 @@ export const getFileTypeFromFile = (file: string | Blob): FileTypes => {
       return FileTypes.PDF;
     } else if (file.type.startsWith("audio/")) {
       return FileTypes.AUDIO;
+    } else if (
+      file.type === "application/octet-stream" &&
+      (file as File).name &&
+      (file as File).name.endsWith(".riv")
+    ) {
+      return FileTypes.RIVE;
     }
     return FileTypes.OTHER;
   } else if (typeof file === "string") {
@@ -30,11 +36,13 @@ export const getFileTypeFromFile = (file: string | Blob): FileTypes => {
     const isVideo = /\.(?:mp4|avi|mov|wmv)$/i.test(file);
     const isPdf = /\.pdf$/i.test(file);
     const isAudio = /\.(?:mp3|wav|ogg|flac)$/i.test(file);
+    const isRive = /\.riv$/i.test(file);
 
     if (isImage) return FileTypes.IMAGE;
     if (isVideo) return FileTypes.VIDEO;
     if (isPdf) return FileTypes.PDF;
     if (isAudio) return FileTypes.AUDIO;
+    if (isRive) return FileTypes.RIVE;
     return FileTypes.OTHER;
   }
   return FileTypes.OTHER;
@@ -65,19 +73,22 @@ const getDefaultMimeType = (file: string | Blob): string => {
 };
 
 // 视频缩略图提取函数
-export const extractVideoThumbnail = (videoFile: string | Blob): Promise<string> => {
+export const extractVideoThumbnail = (
+  videoFile: string | Blob,
+): Promise<string> => {
   return new Promise((resolve, reject) => {
     try {
-      const video = document.createElement('video');
-      video.preload = 'metadata';
+      const video = document.createElement("video");
+      video.preload = "metadata";
       video.muted = true;
       video.playsInline = true;
       video.crossOrigin = "anonymous";
 
       // 创建视频URL
-      const videoUrl = typeof videoFile === 'string'
-        ? videoFile
-        : URL.createObjectURL(videoFile);
+      const videoUrl =
+        typeof videoFile === "string"
+          ? videoFile
+          : URL.createObjectURL(videoFile);
 
       video.src = videoUrl;
 
@@ -89,13 +100,13 @@ export const extractVideoThumbnail = (videoFile: string | Blob): Promise<string>
 
       // 当视频定位到指定时间点后触发
       video.onseeked = () => {
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
 
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         if (!ctx) {
-          reject(new Error('Failed to get canvas context'));
+          reject(new Error("Failed to get canvas context"));
           return;
         }
 
@@ -103,31 +114,28 @@ export const extractVideoThumbnail = (videoFile: string | Blob): Promise<string>
           // 绘制视频帧到canvas
           ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
           // 转换为图片URL
-          const thumbnailUrl = canvas.toDataURL('image/jpeg');
+          const thumbnailUrl = canvas.toDataURL("image/jpeg");
           resolve(thumbnailUrl);
         } catch (e) {
           // 如果仍然失败，返回一个错误
-          reject(new Error('Failed to generate thumbnail'));
+          reject(new Error("Failed to generate thumbnail"));
         }
 
         // 如果是Blob，释放URL
-        if (typeof videoFile !== 'string') {
+        if (typeof videoFile !== "string") {
           URL.revokeObjectURL(videoUrl);
         }
       };
 
       // 处理错误
       video.onerror = () => {
-        if (typeof videoFile !== 'string') {
+        if (typeof videoFile !== "string") {
           URL.revokeObjectURL(videoUrl);
         }
-        reject(new Error('Failed to load video'));
+        reject(new Error("Failed to load video"));
       };
-
-    } catch (err) {
-      const error = err as Error;
-      reject(error);
+    } catch (error) {
+      reject(new Error("Failed to load video"));
     }
   });
 };
-

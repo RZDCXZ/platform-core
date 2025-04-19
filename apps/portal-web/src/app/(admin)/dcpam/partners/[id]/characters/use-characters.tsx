@@ -1,0 +1,239 @@
+'use client';
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import type { SortingState } from '@repo/ui/data-table';
+import { useRouter, useSearchParams } from 'next/navigation';
+import type { TableInstaceProps } from 'node_modules/@repo/ui/src/components/data-table/data-table';
+import { useForm } from 'react-hook-form';
+
+import {
+  setAccessPolicy,
+  setAllAccessPolicies,
+} from '@/app/(admin)/dcpam/partners/[id]/characters/action';
+import { useAuthContext } from '@/contexts/auth';
+import type {
+  CharacterWithAccessPolicy,
+  Tag,
+  TunedLLM,
+} from '@/features/character';
+import {
+  generateQueryString,
+  parseAndSetFormValues,
+  sortingStateToString,
+} from '@/helpers/search';
+import { createHookedContext } from '@/hooks/create-hooked-context';
+import { permissions } from '@/lib/routes';
+
+import {
+  searchCharacterSchema,
+  type SearchCharacterSchemaType,
+} from './schema';
+
+interface HookProp {
+  characters: CharacterWithAccessPolicy[];
+  tunedLlm: TunedLLM[];
+  tags: Tag[];
+  scope: string;
+  partnerId: string;
+  total: number;
+  pageSize: number;
+  pageIndex: number;
+  sorting?: string;
+}
+
+const useHook = ({
+  characters,
+  tunedLlm,
+  tags,
+  scope,
+  partnerId,
+  pageSize,
+  pageIndex,
+  sorting,
+  total,
+}: HookProp) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const [characterInfo, setCharacterInfo] =
+    useState<CharacterWithAccessPolicy>();
+  const characterInfoRef = useRef<HTMLDialogElement>(null);
+  const accessPolicyOperationRef = useRef<HTMLDialogElement>(null);
+  const allAccessPolicyOperationRef = useRef<HTMLDialogElement>(null);
+  const [amount, setAmount] = useState(0);
+  const [isAllListed, setIsAllListed] = useState<boolean>(false);
+  const [isAllUnlisted, setIsAllUnlisted] = useState<boolean>(false);
+
+  const [isDisabled, setIsDisabled] = useState<boolean>(false);
+  useEffect(() => {
+    const listedCount = characters.filter((char) => char.accessPolicy).length;
+    const unlistedCount = characters.filter(
+      (char) => !char.accessPolicy,
+    ).length;
+
+    setIsAllListed(listedCount === characters.length || !characters.length);
+    setIsAllUnlisted(unlistedCount === characters.length || !characters.length);
+  }, [characters]);
+  const {
+    state: { user },
+  } = useAuthContext();
+  useEffect(() => {
+    const requiredRoles = permissions.dcpam.edit;
+    const userRoles = user?.roles ?? [];
+    const hasPermission = requiredRoles.some((role) =>
+      userRoles.includes(role),
+    );
+    setIsDisabled(!hasPermission);
+  }, [user]);
+  const tableInstance =
+    useRef<TableInstaceProps<CharacterWithAccessPolicy>>(null);
+
+  const [batchOperationType, setBatchOperationType] = useState<
+    'put' | 'remove' | undefined
+  >(undefined);
+
+  const tunedLlmOptions = useMemo(
+    () => tunedLlm.map((llm) => ({ label: llm.name, value: llm.id })),
+    [tunedLlm],
+  );
+
+  const tagsOptions = useMemo(
+    () => tags.map((tag) => ({ label: tag.name, value: tag.id })),
+    [tags],
+  );
+
+  const showCharacterInfo = (character: CharacterWithAccessPolicy) => {
+    characterInfoRef.current?.showModal();
+    setCharacterInfo(character);
+  };
+
+  const showAccessPolicyOperation = (character: CharacterWithAccessPolicy) => {
+    if (isDisabled) {
+      return;
+    }
+    accessPolicyOperationRef.current?.showModal();
+    setCharacterInfo(character);
+  };
+
+  const showAllAccessPolicyOperation = (operation: 'put' | 'remove') => {
+    setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
+    setBatchOperationType(operation);
+    allAccessPolicyOperationRef.current?.showModal();
+  };
+
+  const handleSetPolicy = async () => {
+    if (!characterInfo) {
+      return;
+    }
+    await setAccessPolicy(characterInfo, scope, partnerId);
+  };
+
+  const handleSetAllPolicies = async () => {
+    const currentPageData = tableInstance.current
+      ? tableInstance.current.table
+          .getRowModel()
+          .rows.map((row) => row.original)
+      : [];
+    if (currentPageData.length && batchOperationType) {
+      await setAllAccessPolicies(
+        { characters: currentPageData, scope, partnerId },
+        batchOperationType,
+      );
+    }
+    setBatchOperationType(undefined);
+  };
+
+  const statusOptions = [
+    { label: '已上架', value: 'put' },
+    { label: '已下架', value: 'remove' },
+  ];
+
+  const {
+    control: filterControl,
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+  } = useForm<SearchCharacterSchemaType>({
+    resolver: zodResolver(searchCharacterSchema),
+    defaultValues: {
+      id: '',
+      name_like: '',
+      tagIds: [],
+      tunedLLMId: '',
+      status: undefined,
+    },
+  });
+
+  useEffect(() => {
+    parseAndSetFormValues<SearchCharacterSchemaType>(
+      searchParams,
+      setValue,
+      watch,
+    );
+  }, [searchParams, setValue, watch]);
+
+  const handleSearch = handleSubmit((data) => {
+    const queryString = generateQueryString({
+      ...data,
+      pageIndex: 0,
+      pageSize,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  });
+  const handlePageChange = (index: number, size: number) => {
+    const queryString = generateQueryString({
+      ...watch(),
+      pageIndex: index,
+      pageSize: size,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  };
+
+  const handleSortChange = (sortingState: SortingState) => {
+    const queryString = generateQueryString({
+      ...watch(),
+      pageIndex: 0,
+      pageSize,
+      sort: sortingStateToString(sortingState),
+    });
+    router.push(`?${queryString}`);
+  };
+  return {
+    scope,
+    characters,
+    tunedLlmOptions,
+    tagsOptions,
+    filterControl,
+    statusOptions,
+    reset,
+    handleSearch,
+    handlePageChange,
+    handleSortChange,
+    total,
+    pageIndex,
+    pageSize,
+    sorting,
+    characterInfoRef,
+    showCharacterInfo,
+    characterInfo,
+    accessPolicyOperationRef,
+    showAccessPolicyOperation,
+    handleSetPolicy,
+    handleSetAllPolicies,
+    showAllAccessPolicyOperation,
+    allAccessPolicyOperationRef,
+    batchOperationType,
+    tableInstance,
+    amount,
+    isAllListed,
+    isAllUnlisted,
+    isDisabled,
+  };
+};
+
+const [useCharacters, CharactersProvider] = createHookedContext(useHook);
+export { CharactersProvider, useCharacters };

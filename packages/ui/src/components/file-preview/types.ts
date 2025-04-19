@@ -3,5 +3,6 @@ export enum FileTypes {
   VIDEO = "VIDEO",
   PDF = "PDF",
   AUDIO = "AUDIO",
+  RIVE = "RIVE",
   OTHER = "OTHER",
 }

@@ -9,7 +9,8 @@ const meta: Meta<FilePreviewProps> = {
   parameters: {
     docs: {
       description: {
-        component: "FilePreview 组件用于预览不同类型的文件，支持图片、视频、PDF和音频等文件格式。",
+        component:
+          "FilePreview 组件用于预览不同类型的文件，支持图片、视频、PDF和音频等文件格式。",
       },
     },
   },
@@ -80,7 +81,9 @@ export const Default: Story = {
       });
 
       // 关闭模态框
-      const closeButton = document.querySelector("button[aria-label='Close modal']");
+      const closeButton = document.querySelector(
+        "button[aria-label='Close modal']",
+      );
       if (closeButton) {
         await userEvent.click(closeButton);
       }
@@ -116,7 +119,10 @@ export const ImagePreview: Story = {
       await waitFor(() => {
         const previewImage = document.querySelector("img[alt='file preview']");
         expect(previewImage).toBeInTheDocument();
-        expect(previewImage).toHaveAttribute("src", "https://picsum.photos/800/600");
+        expect(previewImage).toHaveAttribute(
+          "src",
+          "https://picsum.photos/800/600",
+        );
       });
     });
   },
@@ -143,7 +149,10 @@ export const VideoPreview: Story = {
 
         const sourceElement = document.querySelector("video source");
         expect(sourceElement).toBeInTheDocument();
-        expect(sourceElement).toHaveAttribute("src", "https://www.w3schools.com/html/mov_bbb.mp4");
+        expect(sourceElement).toHaveAttribute(
+          "src",
+          "https://www.w3schools.com/html/mov_bbb.mp4",
+        );
       });
     });
   },
@@ -196,7 +205,10 @@ export const AudioPreview: Story = {
 
         const audioElement = document.querySelector("audio");
         expect(audioElement).toBeInTheDocument();
-        expect(audioElement).toHaveAttribute("src", "https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3");
+        expect(audioElement).toHaveAttribute(
+          "src",
+          "https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3",
+        );
       });
     });
   },
@@ -206,13 +218,16 @@ export const CustomThumbnailStyle: Story = {
   args: {
     file: "https://picsum.photos/300/300",
     fileType: FileTypes.IMAGE,
-    thumbnailClassName: "ui-w-16 ui-h-16 ui-rounded-full ui-overflow-hidden ui-border ui-border-gray-300",
+    thumbnailClassName:
+      "ui-w-16 ui-h-16 ui-rounded-full ui-overflow-hidden ui-border ui-border-gray-300",
   },
   render: (args) => <FilePreview {...args} />,
   play: async ({ canvasElement, step }) => {
     await step("验证自定义缩略图样式", async () => {
       // 查找FileThumbnail组件
-      const thumbnail = canvasElement.querySelector(".ui-w-16.ui-h-16.ui-rounded-full");
+      const thumbnail = canvasElement.querySelector(
+        ".ui-w-16.ui-h-16.ui-rounded-full",
+      );
       expect(thumbnail).toBeInTheDocument();
     });
   },
@@ -236,7 +251,7 @@ export const UnsupportedFileType: Story = {
       await waitFor(() => {
         const unsupportedMessage = document.querySelector("div");
         const foundMessage = Array.from(document.querySelectorAll("div")).find(
-          el => el.textContent === "不支持的文件类型"
+          (el) => el.textContent === "不支持的文件类型",
         );
         expect(foundMessage).toBeInTheDocument();
       });
@@ -265,4 +280,27 @@ export const WithDifferentSizes: Story = {
       </div>
     </div>
   ),
+};
+
+export const RivePreview: Story = {
+  args: {
+    file: "https://cdn.rive.app/animations/vehicles.riv",
+    fileType: FileTypes.RIVE,
+  },
+  render: (args) => <FilePreview {...args} />,
+  play: async ({ canvasElement, step }) => {
+    await step("验证Rive动画渲染", async () => {
+      // 点击缩略图打开模态框
+      const thumbnailContainer = canvasElement.querySelector(".cursor-pointer");
+      if (thumbnailContainer) {
+        await userEvent.click(thumbnailContainer);
+      }
+
+      // 验证Rive预览已加载
+      await waitFor(() => {
+        const riveCanvas = document.querySelector("canvas");
+        expect(riveCanvas).toBeInTheDocument();
+      });
+    });
+  },
 };

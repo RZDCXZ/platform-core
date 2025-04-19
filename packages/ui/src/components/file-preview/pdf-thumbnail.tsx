@@ -66,7 +66,7 @@ export function PDFThumbnail({ src }: { src: string }): ReactElement {
 
   return <img
     alt="PDF thumbnail"
-    className="ui-w-full ui-h-full ui-object-contain"
+    className="ui-w-full ui-h-full ui-object-cover"
     src={thumbnail}
   />;
 }

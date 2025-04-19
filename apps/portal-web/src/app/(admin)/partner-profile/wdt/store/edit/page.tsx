@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+
+import { getwdt } from '@/app/(admin)/partner-profile/user-mgt/action';
+import { listAllResellers } from '@/app/(admin)/partner-profile/wdt/action';
+import { getLoginUserInfo } from '@/app/action';
+import { PageTitle } from '@/components/page-title';
+import type { User } from '@/features/user';
+import { routes } from '@/lib/routes';
+
+import { EditPortalStoreList } from './edit-store';
+import type { ListStore } from './use-edit-store';
+import { EditPortalStoreListProvider } from './use-edit-store';
+
+export const metadata: Metadata = {
+  title: '编辑店铺管理 - Portal',
+};
+
+async function EditPortalStorelicationPage() {
+  const { data: user = {} as User } = await getLoginUserInfo();
+  const { data: result } = await getwdt(user.scope);
+  const storeList: ListStore[] = (
+    result?.syncConfigWdtWeiWaiXuLie?.store || []
+  ).map((item, index) => ({
+    ...item,
+    id: `${index}`,
+  }));
+  const id = result?.id || '';
+  // 经销商
+  const { data: resultData = [] } = await listAllResellers();
+  const resellers = resultData.map((item) => ({
+    value: item.id,
+    label: item.name,
+  }));
+
+  return (
+    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+      <PageTitle
+        breadCrumbItems={[
+          { label: '我的企业', active: true },
+          {
+            label: '旺店通委外序列',
+            path: routes.apps.partnerProfile.wdt.store.index.path,
+          },
+          { label: '编辑', active: true },
+        ]}
+        title="编辑店铺管理"
+      />
+
+      <EditPortalStoreListProvider
+        id={id}
+        resellers={resellers}
+        storeList={storeList}
+      >
+        <EditPortalStoreList />
+      </EditPortalStoreListProvider>
+    </div>
+  );
+}
+
+export default EditPortalStorelicationPage;

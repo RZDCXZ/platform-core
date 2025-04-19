@@ -1,0 +1,49 @@
+import { PencilLineIcon } from '@repo/ui/icons';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+import { getAppList } from '@/app/(admin)/portal-website-config/action';
+import { PageContainer } from '@/components/page-container';
+import { PermissionGuard } from '@/components/permission-guard';
+import { routes } from '@/lib/routes';
+
+import { PortalAppListTable } from './app-table';
+
+export const metadata: Metadata = {
+  title: 'APP 列表 - Portal 设置',
+};
+
+async function PortalApplicationPage() {
+  const { data: appList } = await getAppList();
+
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        {
+          label: 'Portal 设置',
+          path: routes.apps.portalWebsiteConfig.index.path,
+        },
+        { label: 'APP 列表', active: true },
+      ]}
+      title={
+        <div className="flex items-center justify-start gap-2">
+          <div>APP 列表</div>
+          <PermissionGuard
+            requiredRoles={routes.apps.portalWebsiteConfig.app.edit.permission}
+          >
+            <Link href={routes.apps.portalWebsiteConfig.app.edit.path}>
+              <PencilLineIcon
+                className="text-2xl text-[#1677FF]"
+                data-cy="app-edit-button"
+              />
+            </Link>
+          </PermissionGuard>
+        </div>
+      }
+    >
+      <PortalAppListTable appList={appList || []} />
+    </PageContainer>
+  );
+}
+
+export default PortalApplicationPage;

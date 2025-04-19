@@ -1,0 +1,77 @@
+'use client';
+
+import { convertToCurrency, currencyHelper } from '@repo/ts-utils/helpers';
+import { Card, CardBody } from '@repo/ui/cards';
+import { Tab, Tabs } from '@repo/ui/tabs';
+import dynamic from 'next/dynamic';
+
+import { useEcommerceDashboard } from '@/app/(admin)/dashboard/use-ecommerce-dashboard';
+import { LoadingEffect } from '@/components/loading-effect';
+
+const Chart = dynamic(
+  () => import('./revenue-chart').then((d) => d.DashboardRevenueChart),
+  {
+    ssr: false,
+    loading: () => <LoadingEffect className="mx-4 mb-4" height={280} />,
+  },
+);
+
+function DashboardRevenueStatistic() {
+  const { setOverviewDuration, overviewDuration, overviewStat } =
+    useEcommerceDashboard();
+
+  return (
+    <Card className="bg-base-100">
+      <CardBody className="px-0 pb-0">
+        <div className="px-6">
+          <div className="flex items-center justify-between">
+            <span className="font-medium">Revenue Statistics</span>
+            <Tabs size="sm" variant="boxed">
+              <Tab
+                active={overviewDuration === 'day'}
+                onClick={() => {
+                  setOverviewDuration('day');
+                }}
+              >
+                Day
+              </Tab>
+              <Tab
+                active={overviewDuration === 'month'}
+                onClick={() => {
+                  setOverviewDuration('month');
+                }}
+              >
+                Month
+              </Tab>
+              <Tab
+                active={overviewDuration === 'year'}
+                onClick={() => {
+                  setOverviewDuration('year');
+                }}
+              >
+                Year
+              </Tab>
+            </Tabs>
+          </div>
+          <div className="mt-2 flex items-center gap-3">
+            <span className="text-4xl/none font-semibold">
+              {currencyHelper.sign}
+              {convertToCurrency(overviewStat.amount)}K
+            </span>
+            <span className="text-sm font-medium text-success">
+              +{overviewStat.percent}%
+            </span>
+          </div>
+          <span className="text-sm text-base-content/70">
+            Total income in this {overviewDuration}
+          </span>
+        </div>
+        <div className="overflow-hidden rounded-xl">
+          <Chart />
+        </div>
+      </CardBody>
+    </Card>
+  );
+}
+
+export { DashboardRevenueStatistic };

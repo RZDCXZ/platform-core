@@ -34,12 +34,13 @@ export type ControlledDataTableProps<TData, TValue> = TableProps & {
   data: TData[];
   loading?: boolean;
   showPagination?: boolean;
-  total: number;
-  pageSize: number;
-  pageIndex: number;
-  onPageChange: (pageIndex: number, pageSize: number) => void;
+  total?: number;
+  pageSize?: number;
+  pageIndex?: number;
+  onPageChange?: (pageIndex: number, pageSize: number) => void;
   onSortChange?: (sorting: SortingState) => void;
-  sorting: SortingState;
+  sorting?: SortingState;
+  tableScroll?: boolean; // 这是一个临时解决方案，处理可编辑表格的滚动问题
 };
 
 export interface TableInstaceProps<TData> {
@@ -60,6 +61,7 @@ const ControlledDataTable = forwardRef(
       onSortChange,
       sorting,
       showPagination = true,
+      tableScroll = true,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
     }: ControlledDataTableProps<any, any>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
@@ -72,6 +74,7 @@ const ControlledDataTable = forwardRef(
       defaultColumn: {
         enableSorting: false,
         sortUndefined: "last",
+        size: undefined, // 去掉默认的150px列宽
       },
       getCoreRowModel: getCoreRowModel(),
       getSortedRowModel: getSortedRowModel(),
@@ -83,7 +86,7 @@ const ControlledDataTable = forwardRef(
       state: { sorting },
       onSortingChange: (updater) => {
         const newSorting =
-          typeof updater === "function" ? updater(sorting) : updater;
+          typeof updater === "function" ? updater(sorting ?? []) : updater;
         onSortChange?.(newSorting);
       },
     });
@@ -91,14 +94,21 @@ const ControlledDataTable = forwardRef(
     useImperativeHandle(ref, () => ({ table }));
 
     return (
-      <div className={cn("", className)} data-cy="data-table">
+      <div
+        className={cn("ui-flex ui-flex-col ui-h-full", className)}
+        data-cy="data-table"
+      >
         <LoadingOverlay
-          className="ui-w-full"
+          className="ui-w-full ui-flex-1 ui-overflow-auto"
           isLoading={loading}
           overlayClassName="!ui-bg-white/50"
           overlayText="加载中..."
         >
-          <div className="ui-overflow-x-auto">
+          <div
+            className={cn("", {
+              "ui-overflow-x-auto": tableScroll,
+            })}
+          >
             <Table className="ui-rounded-box">
               <TableHeader className="ui-bg-black/5">
                 {table.getHeaderGroups().map((headerGroup) => (
@@ -153,14 +163,28 @@ const ControlledDataTable = forwardRef(
                     className="ui-cursor-pointer hover:ui-bg-base-200/40"
                     key={row.id}
                   >
-                    {row.getVisibleCells().map((cell) => (
-                      <div className="ui-whitespace-nowrap" key={cell.id}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )}
-                      </div>
-                    ))}
+                    {row.getVisibleCells().map((cell) => {
+                      const cellWidth = cell.column.columnDef.size
+                        ? `${cell.column.columnDef.size}px`
+                        : undefined;
+
+                      return (
+                        <div
+                          className="ui-whitespace-nowrap"
+                          key={cell.id}
+                          style={{
+                            width: cellWidth,
+                            maxWidth: cellWidth,
+                            minWidth: cellWidth,
+                          }}
+                        >
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext(),
+                          )}
+                        </div>
+                      );
+                    })}
                   </TableRow>
                 ))}
               </TableBody>
