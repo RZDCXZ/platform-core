@@ -29,11 +29,11 @@ const toQuery = (
   };
 };
 
-const ErpSyncPage = async ({
+async function ErpSyncPage({
   searchParams,
 }: {
   searchParams: SearchParamsType;
-}) => {
+}) {
   const { data: partner } = await getPartnerByCurrentUser();
   if (!partner) {
     return notFound();
@@ -67,6 +67,6 @@ const ErpSyncPage = async ({
       </PageContainer>
     </ErpSyncProvider>
   );
-};
+}
 
 export default ErpSyncPage;

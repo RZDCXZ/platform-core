@@ -32,13 +32,13 @@ const toQuery = (
   };
 };
 
-const CharacterListPage = async ({
+async function CharacterListPage({
   params,
   searchParams,
 }: {
   params: Record<string, string>;
   searchParams: SearchParamsType;
-}) => {
+}) {
   const { data: scope = "" } = await getPartnerScope(params.id);
   const charactersResp = await listAllCharactersWithPolicy(
     toQuery([scope], searchParams),
@@ -76,6 +76,6 @@ const CharacterListPage = async ({
       </CharactersProvider>
     </PageContainer>
   );
-};
+}
 
 export default CharacterListPage;

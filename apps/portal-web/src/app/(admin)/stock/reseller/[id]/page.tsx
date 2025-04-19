@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "资源详情 - Portal",
 };
 
-const ResellerDetailPage = async ({ params }: { params: { id: string } }) => {
+async function ResellerDetailPage({ params }: { params: { id: string } }) {
   let reseller: Reseller | null = null;
   const rReseller = await getResellerById(params.id);
 
@@ -51,6 +51,6 @@ const ResellerDetailPage = async ({ params }: { params: { id: string } }) => {
       </div>
     </>
   );
-};
+}
 
 export default ResellerDetailPage;

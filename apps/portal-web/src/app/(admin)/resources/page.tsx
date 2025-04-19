@@ -34,11 +34,12 @@ const toQuery = (
       : "-createAt",
   };
 };
-const ResourceListPage = async ({
+
+async function ResourceListPage({
   searchParams,
 }: {
   searchParams: SearchParamsType;
-}) => {
+}) {
   const { data: resultData } = await getPartnerByCurrentUser();
   if (!resultData) {
     return notFound();
@@ -81,6 +82,6 @@ const ResourceListPage = async ({
       </ResourceProvider>
     </PageContainer>
   );
-};
+}
 
 export default ResourceListPage;

@@ -1,5 +1,5 @@
 import type { Dayjs } from "dayjs";
-import dayjs, { extend } from "dayjs";
+import dayjs, { extend, locale } from "dayjs";
 import duration from "dayjs/plugin/duration";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
@@ -19,7 +19,7 @@ extend(timezone);
 extend(localizedFormat);
 
 dayjs.tz.setDefault("Asia/Shanghai");
-dayjs.locale("zh-cn");
+locale("zh-cn");
 
 // eslint-disable-next-line import/no-default-export -- ignore this
 export default dayjs;

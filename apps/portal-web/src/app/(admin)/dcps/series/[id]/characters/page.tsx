@@ -43,13 +43,13 @@ const toQuery = (
   };
 };
 
-const CharacterListPage = async ({
+async function CharacterListPage({
   params,
   searchParams,
 }: {
   params: Record<string, string>;
   searchParams: SearchParamsType;
-}) => {
+}) {
   const charactersResp = await listAllCharacterInSeries(
     toQuery([params.id], searchParams),
   );
@@ -90,6 +90,6 @@ const CharacterListPage = async ({
       </CharactersInSeriesProvider>
     </PageContainer>
   );
-};
+}
 
 export default CharacterListPage;

@@ -32,13 +32,13 @@ const toQuery = (
   };
 };
 
-const ChatTopicListPage = async ({
+async function ChatTopicListPage({
   params,
   searchParams,
 }: {
   params: Record<string, string>;
   searchParams: SearchParamsType;
-}) => {
+}) {
   const chatTopicResp = await listAllChatTopicWithPolicy(
     toQuery([params.id], searchParams),
   );
@@ -80,6 +80,6 @@ const ChatTopicListPage = async ({
       </ChatTopicProvider>
     </PageContainer>
   );
-};
+}
 
 export default ChatTopicListPage;

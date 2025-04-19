@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "新建 - 资源管理",
 };
 
-const CreateResourcePage = async () => {
+async function CreateResourcePage() {
   const { data: result } = await getPartnerByCurrentUser();
   if (!result) {
     return notFound();
@@ -36,6 +36,6 @@ const CreateResourcePage = async () => {
       </CreateResourceProvider>
     </PageContainer>
   );
-};
+}
 
 export default CreateResourcePage;

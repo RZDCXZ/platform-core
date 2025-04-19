@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "资源详情 - Portal",
 };
 
-const ResourceDetailPage = async ({ params }: { params: { id: string } }) => {
+async function ResourceDetailPage({ params }: { params: { id: string } }) {
   let resource: Resource | null = null;
   const rResource = await getResourceById(params.id);
 
@@ -51,6 +51,6 @@ const ResourceDetailPage = async ({ params }: { params: { id: string } }) => {
       </div>
     </>
   );
-};
+}
 
 export default ResourceDetailPage;

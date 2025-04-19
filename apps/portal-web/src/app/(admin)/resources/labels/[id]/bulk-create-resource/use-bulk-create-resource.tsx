@@ -63,7 +63,7 @@ const useHook = ({ label, id }: HookProp) => {
 
       if (!uploadResp.ok) {
         updateState(index, ResourceCreationState.FAILED);
-        return Promise.reject();
+        return Promise.reject(new Error("文件上传失败"));
       }
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- The response is parsed from JSON and assigned to a variable
       const uploadData = await uploadResp.json();
@@ -87,14 +87,14 @@ const useHook = ({ label, id }: HookProp) => {
           errors[errorKey] = errMessage;
         });
         updateState(index, ResourceCreationState.FAILED, errors);
-        return Promise.reject();
+        return Promise.reject(new Error("创建失败"));
       } else {
         updateState(index, ResourceCreationState.FAILED);
-        return Promise.reject();
+        return Promise.reject(new Error("创建失败"));
       }
     } catch (error) {
       updateState(index, ResourceCreationState.FAILED);
-      return Promise.reject();
+      return Promise.reject(new Error("创建失败"));
     }
   };
 
