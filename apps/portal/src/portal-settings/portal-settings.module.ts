@@ -1,20 +1,20 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { PortalAd, PortalAdSchema } from './entities/ad.entity';
-import { PortalAppLisSchema, PortalAppList } from './entities/app.entity';
+import { PortalAd, PortalAdSchema } from "./entities/ad.entity";
+import { PortalAppLisSchema, PortalAppList } from "./entities/app.entity";
 import {
   PortalBaseInfo,
   PortalBaseInfoSchema,
-} from './entities/base-info.entity';
-import { PortalMenu, PortalMenuSchema } from './entities/menu.entity';
+} from "./entities/base-info.entity";
+import { PortalMenu, PortalMenuSchema } from "./entities/menu.entity";
 import {
   PortalSettings,
   PortalSettingsKey,
   PortalSettingsSchema,
-} from './entities/portal-settings.entity';
-import { PortalSettingsController } from './portal-settings.controller';
-import { PortalSettingsService } from './portal-settings.service';
+} from "./entities/portal-settings.entity";
+import { PortalSettingsController } from "./portal-settings.controller";
+import { PortalSettingsService } from "./portal-settings.service";
 
 @Module({
   imports: [

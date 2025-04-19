@@ -1,25 +1,25 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
+import { AppModule } from "src/app.module";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-imports
-import { Character, CharacterService, CharacterType } from 'src/character';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
-import { TtsModel, TtsModelService } from 'src/tts-model';
-import { TunedLLM, TunedLLMService } from 'src/tuned-llm';
-import { PalUser } from 'src/user/entities/user.entity';
-import { VirtualDeviceService } from 'src/virtual-device';
-import { Voice, VoiceService } from 'src/voice';
+import { Character, CharacterService, CharacterType } from "src/character";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
+import { TtsModel, TtsModelService } from "src/tts-model";
+import { TunedLLM, TunedLLMService } from "src/tuned-llm";
+import { PalUser } from "src/user/entities/user.entity";
+import { VirtualDeviceService } from "src/virtual-device";
+import { Voice, VoiceService } from "src/voice";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('character-switch (e2e)', () => {
+describe("character-switch (e2e)", () => {
   let app: INestApplication;
   let characterService: CharacterService;
   let virtualDeviceService: VirtualDeviceService;
@@ -58,38 +58,38 @@ describe('character-switch (e2e)', () => {
     token = userMocked.token;
 
     ttsModel = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     voice = await voiceService.create({
-      name: 'Test voice name',
-      voicer: 'Test voicer',
+      name: "Test voice name",
+      voicer: "Test voicer",
       ttsModelId: ttsModel.id,
-      parameter: 'Test voice parameter',
-      showcase: 'Test voice showcase',
+      parameter: "Test voice parameter",
+      showcase: "Test voice showcase",
     });
     tunedLLM = await tunedLLMService.create({
-      driver: 'xxx',
-      llm: 'sss',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      key: 'tunedLLM-key',
+      driver: "xxx",
+      llm: "sss",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      key: "tunedLLM-key",
     });
     character = await characterService.create({
-      avatar: 'xxx',
-      designer: { name: 'xxx' },
-      animator: { name: 'xxx' },
-      bgColor: 'xxx',
-      portraitPhotoUrl: 'xxx',
-      story: 'xxx',
+      avatar: "xxx",
+      designer: { name: "xxx" },
+      animator: { name: "xxx" },
+      bgColor: "xxx",
+      portraitPhotoUrl: "xxx",
+      story: "xxx",
       gender: Gender.FEMALE,
-      intro: 'xxx',
-      name: 'xxx',
-      prompt: 'aaaaaaaaaaaa',
+      intro: "xxx",
+      name: "xxx",
+      prompt: "aaaaaaaaaaaa",
       type: CharacterType.IP,
       tagIds: [],
       voiceId: voice.id,
@@ -108,18 +108,18 @@ describe('character-switch (e2e)', () => {
   it(`Switch character`, async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
-      name: 'character name',
-      avatar: 'character avatar',
+      name: "character name",
+      avatar: "character avatar",
       gender: Gender.FEMALE,
       voiceId: voice.id,
-      story: 'character story',
+      story: "character story",
       child: {
-        name: 'Kid name',
+        name: "Kid name",
         calcAge: 3,
-        birthday: dayjs('2020-03-12').toDate(),
+        birthday: dayjs("2020-03-12").toDate(),
         gender: Gender.FEMALE,
         calcGender: Gender.FEMALE,
-        relationship: 'Relationship with kids',
+        relationship: "Relationship with kids",
       },
     });
     const switchCharacterResp = await request(app.getHttpServer())
@@ -127,25 +127,25 @@ describe('character-switch (e2e)', () => {
       .send({
         characterId: character.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(switchCharacterResp.statusCode).toBe(200);
     const vdUpdated = switchCharacterResp.body;
     expect(vdUpdated).toBeDefined();
     expect(
-      JSON.stringify(lodash.omit(vdUpdated, ['updateAt', 'characterId'])),
+      JSON.stringify(lodash.omit(vdUpdated, ["updateAt", "characterId"])),
     ).toStrictEqual(
       JSON.stringify(
-        lodash.omit(virtualDevice.toJSON(), ['updateAt', 'characterId']),
+        lodash.omit(virtualDevice.toJSON(), ["updateAt", "characterId"]),
       ),
     );
 
     const characterUpdated = await request(app.getHttpServer())
       .get(`/characters/${character.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(characterUpdated.statusCode).toBe(200);
     const characterUpdatedBody = characterUpdated.body;
     expect(characterUpdatedBody).toBeDefined();

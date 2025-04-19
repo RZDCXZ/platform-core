@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { currencyHelper } from '@repo/ts-utils/helpers';
-import { Badge } from '@repo/ui/badge';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ArrowDown, ArrowUp } from '@repo/ui/icons';
+import { currencyHelper } from "@repo/ts-utils/helpers";
+import { Badge } from "@repo/ui/badge";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ArrowDown, ArrowUp } from "@repo/ui/icons";
 
-import type { IEcommerceDashboardCounter } from '@/app/(admin)/dashboard/ecommerce-types';
-import { useEcommerceDashboard } from '@/app/(admin)/dashboard/use-ecommerce-dashboard';
+import type { IEcommerceDashboardCounter } from "@/app/(admin)/dashboard/ecommerce-types";
+import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 
 function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
   const {
@@ -54,8 +54,8 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
         </div>
 
         <p className="text-sm font-medium">
-          <span className={changes > 0 ? 'text-success' : 'text-error'}>
-            {changes > 0 ? '+' : '-'}
+          <span className={changes > 0 ? "text-success" : "text-error"}>
+            {changes > 0 ? "+" : "-"}
             {inMoney ? currencyHelper.sign : null}
             {Math.abs(changesAmount)}
           </span>

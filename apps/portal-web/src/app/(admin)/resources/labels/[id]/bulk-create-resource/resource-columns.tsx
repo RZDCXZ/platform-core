@@ -1,31 +1,31 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
-import { createColumnHelper, EditableCellInput } from '@repo/ui/data-table';
-import { FileThumbnail } from '@repo/ui/file-preview';
-import { RotateCw, Trash } from '@repo/ui/icons';
+import { Button } from "@repo/ui/button";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
+import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
+import { FileThumbnail } from "@repo/ui/file-preview";
+import { RotateCw, Trash } from "@repo/ui/icons";
 
-import { importResourceItemSchema } from './schema';
-import type { ResourceWithCreationState } from './types';
-import { ResourceCreationState } from './types';
+import { importResourceItemSchema } from "./schema";
+import type { ResourceWithCreationState } from "./types";
+import { ResourceCreationState } from "./types";
 
 export const ResourceCreationMap = {
   [ResourceCreationState.WAITING]: {
     // icon: <Loader2 className="animate-spin text-gray-400" size={16} />,
-    text: '等待中',
+    text: "等待中",
   },
   [ResourceCreationState.PROCESSING]: {
     // icon: <RefreshCw className="animate-spin text-blue-500" size={16} />,
-    text: '导入中',
+    text: "导入中",
   },
   [ResourceCreationState.SUCCESS]: {
     // icon: <CheckCircle className="text-success" size={16} />,
-    text: '成功',
+    text: "成功",
   },
   [ResourceCreationState.FAILED]: {
     // icon: <XCircle className="!text-error/70" size={16} />,
-    text: '失败',
+    text: "失败",
   },
 };
 
@@ -42,8 +42,8 @@ export const getResourceCreationColumns = ({
   loading: boolean;
 }) => {
   return [
-    columnHelper.accessor('file', {
-      header: '资源',
+    columnHelper.accessor("file", {
+      header: "资源",
       cell: ({ getValue, row }) => (
         <div>
           <FileThumbnail file={getValue()} />
@@ -55,8 +55,8 @@ export const getResourceCreationColumns = ({
         </div>
       ),
     }),
-    columnHelper.accessor('name', {
-      header: '资源名',
+    columnHelper.accessor("name", {
+      header: "资源名",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="name"
@@ -68,8 +68,8 @@ export const getResourceCreationColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('key', {
-      header: '资源 KEY',
+    columnHelper.accessor("key", {
+      header: "资源 KEY",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="key"
@@ -81,8 +81,8 @@ export const getResourceCreationColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('contentType', {
-      header: '文件类型',
+    columnHelper.accessor("contentType", {
+      header: "文件类型",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="contentType"
@@ -94,8 +94,8 @@ export const getResourceCreationColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('state', {
-      header: '进度',
+    columnHelper.accessor("state", {
+      header: "进度",
       cell: ({ getValue }) => (
         <div className="flex items-center gap-1">
           {/* {ResourceCreationMap[value].icon} */}
@@ -104,8 +104,8 @@ export const getResourceCreationColumns = ({
       ),
     }),
     columnHelper.display({
-      id: 'actions',
-      header: '操作',
+      id: "actions",
+      header: "操作",
       cell: ({ row }) => (
         <div className="inline-flex w-fit space-x-2">
           {row.original.state === ResourceCreationState.WAITING ? (

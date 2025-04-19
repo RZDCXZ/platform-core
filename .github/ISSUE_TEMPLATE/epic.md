@@ -1,9 +1,9 @@
 ---
 name: epic
 about: 史诗故事
-title: '[subject] need some function'
-labels: 'epic'
-assignees: ''
+title: "[subject] need some function"
+labels: "epic"
+assignees: ""
 ---
 
 <!--

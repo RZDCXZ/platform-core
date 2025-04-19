@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   useCallback,
@@ -6,27 +6,27 @@ import {
   useRef,
   useState,
   type HTMLAttributes,
-} from 'react';
+} from "react";
 
 // eslint-disable-next-line import/order -- ignore this line
 import {
   attachClosestEdge,
   extractClosestEdge,
   type Edge,
-} from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
+} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
+import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import {
   draggable,
   dropTargetForElements,
-} from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import type { AccessPolicyListResult } from '@haivivi/pal-sdk-ts-fetch';
-import { ArrowDownToLine, ArrowUpToLine, GripVertical } from '@repo/ui/icons';
-import Image from 'next/image';
-import invariant from 'tiny-invariant';
+} from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
+import { ArrowDownToLine, ArrowUpToLine, GripVertical } from "@repo/ui/icons";
+import Image from "next/image";
+import invariant from "tiny-invariant";
 
-import { DropIndicator } from '@/app/(admin)/portal-website-config/ad/edit/drop-indicator';
+import { DropIndicator } from "@/app/(admin)/portal-website-config/ad/edit/drop-indicator";
 
-import type { ItemPosition } from './sort-list';
+import type { ItemPosition } from "./sort-list";
 
 interface SortListItemProps {
   index: number;
@@ -42,33 +42,33 @@ interface SortListItemProps {
 
 type ItemState =
   | {
-      type: 'idle';
+      type: "idle";
     }
   | {
-      type: 'preview';
+      type: "preview";
       container: HTMLElement;
     }
   | {
-      type: 'is-dragging';
+      type: "is-dragging";
     }
   | {
-      type: 'is-dragging-over';
+      type: "is-dragging-over";
       closestEdge: Edge | null;
     };
 
 const stateStyles: {
-  [Key in ItemState['type']]?: HTMLAttributes<HTMLDivElement>['className'];
+  [Key in ItemState["type"]]?: HTMLAttributes<HTMLDivElement>["className"];
 } = {
-  'is-dragging': 'opacity-40',
+  "is-dragging": "opacity-40",
 };
 
-const idle: ItemState = { type: 'idle' };
+const idle: ItemState = { type: "idle" };
 
-const itemDataKey = Symbol('item');
+const itemDataKey = Symbol("item");
 
 export interface TItemData extends Record<string | symbol, unknown> {
   [itemDataKey]: true;
-  itemId: AccessPolicyListResult['id'];
+  itemId: AccessPolicyListResult["id"];
 }
 
 export function getItemData(data: AccessPolicyListResult): TItemData {
@@ -96,8 +96,8 @@ function MoveIndicators({
     closestEdgeOfTarget: Edge | null;
   }) => void;
 }) {
-  const isMoveTopDisabled = position === 'first' || position === 'only';
-  const isMoveBottomDisabled = position === 'last' || position === 'only';
+  const isMoveTopDisabled = position === "first" || position === "only";
+  const isMoveBottomDisabled = position === "last" || position === "only";
 
   const moveTop = useCallback(() => {
     reorderItem({
@@ -153,7 +153,7 @@ export function SortListItem({
         },
 
         onDragStart() {
-          setState({ type: 'is-dragging' });
+          setState({ type: "is-dragging" });
         },
         onDrop() {
           setState(idle);
@@ -173,7 +173,7 @@ export function SortListItem({
           return attachClosestEdge(data, {
             element,
             input,
-            allowedEdges: ['top', 'bottom'],
+            allowedEdges: ["top", "bottom"],
           });
         },
         getIsSticky() {
@@ -181,7 +181,7 @@ export function SortListItem({
         },
         onDragEnter({ self }) {
           const closestEdge = extractClosestEdge(self.data);
-          setState({ type: 'is-dragging-over', closestEdge });
+          setState({ type: "is-dragging-over", closestEdge });
         },
         onDrag({ self }) {
           const closestEdge = extractClosestEdge(self.data);
@@ -190,12 +190,12 @@ export function SortListItem({
           // Prevents re-rendering.
           setState((current) => {
             if (
-              current.type === 'is-dragging-over' &&
+              current.type === "is-dragging-over" &&
               current.closestEdge === closestEdge
             ) {
               return current;
             }
-            return { type: 'is-dragging-over', closestEdge };
+            return { type: "is-dragging-over", closestEdge };
           });
         },
         onDragLeave() {
@@ -212,7 +212,7 @@ export function SortListItem({
     <div className="relative w-full">
       <div
         className={`w-full flex justify-between items-center gap-6 group p-2 hover:bg-black/10 rounded-md ${
-          stateStyles[state.type] ?? ''
+          stateStyles[state.type] ?? ""
         }`}
         ref={ref}
       >
@@ -224,7 +224,7 @@ export function SortListItem({
             <Image
               alt="avatar"
               height={24}
-              src={item.character?.avatar ?? ''}
+              src={item.character?.avatar ?? ""}
               width={24}
             />
             <span className="text-[14px] leading-6">
@@ -239,7 +239,7 @@ export function SortListItem({
           />
         </div>
       </div>
-      {state.type === 'is-dragging-over' && state.closestEdge ? (
+      {state.type === "is-dragging-over" && state.closestEdge ? (
         <DropIndicator edge={state.closestEdge} gap="2px" />
       ) : null}
     </div>

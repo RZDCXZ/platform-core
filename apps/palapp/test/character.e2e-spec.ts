@@ -1,5 +1,5 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
+import { faker } from "@faker-js/faker";
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createAccessPolicy,
   createCharacter,
@@ -16,22 +16,22 @@ import {
   TtsModel,
   TunedLLM,
   Voice,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { CharacterTypeEnum, GenderEnum, PalAppCharacter } from 'src/character';
-import { settings } from 'src/config';
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { CharacterTypeEnum, GenderEnum, PalAppCharacter } from "src/character";
+import { settings } from "src/config";
+import { PalAppUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('Character (e2e)', () => {
+describe("Character (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let ttsModel: TtsModel;
@@ -67,7 +67,7 @@ describe('Character (e2e)', () => {
         vendor: faker.person.fullName(),
         driver: faker.person.fullName(),
         parameter: JSON.stringify({}),
-        secrets: '',
+        secrets: "",
       },
     });
     ttsModel = ttsModelResp.data;
@@ -78,7 +78,7 @@ describe('Character (e2e)', () => {
         ttsModelId: ttsModel.id,
         avatar: faker.image.avatar(),
         voicer: faker.person.fullName(),
-        parameter: '{}',
+        parameter: "{}",
         showcase: faker.string.sample(),
       },
     });
@@ -90,7 +90,7 @@ describe('Character (e2e)', () => {
         llm: faker.person.fullName(),
         driver: faker.person.fullName(),
         parameter: JSON.stringify({}),
-        secrets: '',
+        secrets: "",
         key: faker.string.uuid(),
       },
     });
@@ -114,7 +114,7 @@ describe('Character (e2e)', () => {
           avatar: faker.image.avatar(),
         },
         avatar: faker.image.avatar(),
-        bgColor: '#FFFFE0',
+        bgColor: "#FFFFE0",
         designer: {
           name: faker.person.fullName(),
           avatar: faker.image.avatar(),
@@ -122,7 +122,7 @@ describe('Character (e2e)', () => {
         gender: GenderEnum.MALE,
         intro: faker.person.fullName(),
         name: faker.person.fullName(),
-        parameter: '',
+        parameter: "",
         portraitPhotoUrl: faker.image.url(),
         prompt: faker.lorem.sentence(),
         story: faker.lorem.sentence(),
@@ -136,8 +136,8 @@ describe('Character (e2e)', () => {
     await createAccessPolicy({
       body: {
         scope: userMocked.namespace.key,
-        scopeLevel: 'NAMESPACE',
-        resourceType: 'CHARACTER',
+        scopeLevel: "NAMESPACE",
+        resourceType: "CHARACTER",
         resource: character.id,
         displayOrder: 1,
       },
@@ -167,9 +167,9 @@ describe('Character (e2e)', () => {
     // 获取声音列表
     const listCharacterResp = await request(app.getHttpServer())
       .get(`/characters`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const characterList1 = listCharacterResp.body;
     expect(characterList1).toBeDefined();
@@ -180,9 +180,9 @@ describe('Character (e2e)', () => {
     // 获取声音(成功)
     const characterResp = await request(app.getHttpServer())
       .get(`/characters/${character.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const characterFounded = characterResp.body;
     expect(characterFounded).toBeDefined();

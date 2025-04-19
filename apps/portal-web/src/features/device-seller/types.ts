@@ -9,7 +9,7 @@ export interface DeviceSeller {
 export interface ListDeviceSellerQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   id?: string[];
   sellerName?: string;
   sellerName_like?: string;

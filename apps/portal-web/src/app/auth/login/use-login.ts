@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
-import { getPartnerByScope } from '@/app/action';
-import { useAuthContext } from '@/contexts/auth';
-import { useToast } from '@/hooks/use-toast';
+import { getPartnerByScope } from "@/app/action";
+import { useAuthContext } from "@/contexts/auth";
+import { useToast } from "@/hooks/use-toast";
 
 const useLogin = () => {
   const { login, logout, getLoginNsKeyByEmailDomain } = useAuthContext();
@@ -18,9 +18,9 @@ const useLogin = () => {
   const [partnerNotFound, setPartnerNotFound] = useState(false);
 
   const loginSchema = z.object({
-    email: z.string().min(1, '请输入邮箱地址').email('邮箱地址格式不正确'),
-    password: z.string().min(1, '请输入密码'),
-    scope: z.string().min(1, '请输入 scope'),
+    email: z.string().min(1, "请输入邮箱地址").email("邮箱地址格式不正确"),
+    password: z.string().min(1, "请输入密码"),
+    scope: z.string().min(1, "请输入 scope"),
   });
 
   type LoginSchemaType = z.infer<typeof loginSchema>;
@@ -28,9 +28,9 @@ const useLogin = () => {
   const methods = useForm<LoginSchemaType>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
-      scope: '',
+      email: "",
+      password: "",
+      scope: "",
     },
   });
 
@@ -57,7 +57,7 @@ const useLogin = () => {
         if (loginResponse.errors) {
           setErrors(loginResponse.errors);
         } else {
-          toaster.error(loginResponse.message || '登录失败');
+          toaster.error(loginResponse.message || "登录失败");
           setLoginFailed(true);
         }
         return;
@@ -74,7 +74,7 @@ const useLogin = () => {
       }
 
       // 所有验证都通过
-      toaster.success('登录成功，正在跳转页面');
+      toaster.success("登录成功，正在跳转页面");
       // Handle redirection in redirect-if-authed wrapper
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The error type from the catch block is unknown, so we use 'any' to handle it.

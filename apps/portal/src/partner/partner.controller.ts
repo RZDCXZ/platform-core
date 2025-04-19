@@ -12,7 +12,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -20,29 +20,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreatePartnerDto } from './dto/create-partner.dto';
-import { ListPartnerQuery } from './dto/list-partner.dto';
-import { UpdatePartnerDto } from './dto/update-partner.dto';
-import { Partner } from './entities/partner.entity';
-import { PartnerService } from './partner.service';
+import { CreatePartnerDto } from "./dto/create-partner.dto";
+import { ListPartnerQuery } from "./dto/list-partner.dto";
+import { UpdatePartnerDto } from "./dto/update-partner.dto";
+import { Partner } from "./entities/partner.entity";
+import { PartnerService } from "./partner.service";
 
-@ApiTags('partner')
+@ApiTags("partner")
 @ApiBearerAuth()
-@Controller('partners')
+@Controller("partners")
 export class PartnerController {
   constructor(private readonly partnerService: PartnerService) {}
 
   /**
    * Create partner
    */
-  @ApiOperation({ operationId: 'createPartner' })
+  @ApiOperation({ operationId: "createPartner" })
   @ApiCreatedResponse({
-    description: 'The partner has been successfully created.',
+    description: "The partner has been successfully created.",
     type: Partner,
   })
   @Post()
@@ -57,7 +57,7 @@ export class PartnerController {
         message: `Login ns key ${createDto.loginNsKey} not found.`,
         details: [
           {
-            field: 'loginNsKey',
+            field: "loginNsKey",
             message: `Login ns key ${createDto.loginNsKey} not found.`,
           },
         ],
@@ -74,7 +74,7 @@ export class PartnerController {
         message: `Acl roles not match.`,
         details: [
           {
-            field: 'acl.roles',
+            field: "acl.roles",
             message: `Acl roles not match.`,
           },
         ],
@@ -91,7 +91,7 @@ export class PartnerController {
         message: `Acl products not match.`,
         details: [
           {
-            field: 'acl.products',
+            field: "acl.products",
             message: `Acl products not match.`,
           },
         ],
@@ -108,7 +108,7 @@ export class PartnerController {
         message: `Acl namespaces not match.`,
         details: [
           {
-            field: 'acl.namespaces',
+            field: "acl.namespaces",
             message: `Acl namespaces not match.`,
           },
         ],
@@ -120,29 +120,29 @@ export class PartnerController {
   /**
    * List partners
    */
-  @ApiOperation({ operationId: 'listPartner' })
+  @ApiOperation({ operationId: "listPartner" })
   @ApiOkResponse({
-    description: 'A paged array of partner.',
+    description: "A paged array of partner.",
     type: [Partner],
   })
   @Get()
   async list(@Query() query: ListPartnerQuery, @Res() res: Response) {
     const count = await this.partnerService.count(query);
     const data = await this.partnerService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find partner by id
    */
-  @ApiOperation({ operationId: 'getPartner' })
+  @ApiOperation({ operationId: "getPartner" })
   @ApiOkResponse({
-    description: 'The partner with expected id.',
+    description: "The partner with expected id.",
     type: Partner,
   })
-  @Get(':searchCriteria')
-  async get(@Param('searchCriteria') searchCriteria: string) {
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
     const partner = await this.partnerService.get(searchCriteria);
     if (!partner)
       throw new NotFoundException({
@@ -150,7 +150,7 @@ export class PartnerController {
         message: `Partner ${searchCriteria} not found.`,
         details: [
           {
-            field: 'searchCriteria',
+            field: "searchCriteria",
             message: `Partner ${searchCriteria} not found.`,
           },
         ],
@@ -161,14 +161,14 @@ export class PartnerController {
   /**
    * Update partner
    */
-  @ApiOperation({ operationId: 'updatePartner' })
+  @ApiOperation({ operationId: "updatePartner" })
   @ApiOkResponse({
-    description: 'The partner updated.',
+    description: "The partner updated.",
     type: Partner,
   })
-  @Patch(':partnerId')
+  @Patch(":partnerId")
   async update(
-    @Param('partnerId') partnerId: string,
+    @Param("partnerId") partnerId: string,
     @Body() updateDto: UpdatePartnerDto,
   ) {
     // 检查 scope
@@ -181,7 +181,7 @@ export class PartnerController {
         message: `Login ns key ${updateDto.loginNsKey} not found.`,
         details: [
           {
-            field: 'loginNsKey',
+            field: "loginNsKey",
             message: `Login ns key ${updateDto.loginNsKey} not found.`,
           },
         ],
@@ -198,7 +198,7 @@ export class PartnerController {
         message: `Acl roles not match.`,
         details: [
           {
-            field: 'acl.roles',
+            field: "acl.roles",
             message: `Acl role not match.`,
           },
         ],
@@ -215,7 +215,7 @@ export class PartnerController {
         message: `Acl products not match.`,
         details: [
           {
-            field: 'acl.products',
+            field: "acl.products",
             message: `Acl products not match.`,
           },
         ],
@@ -231,7 +231,7 @@ export class PartnerController {
         message: `Acl namespaces not match.`,
         details: [
           {
-            field: 'acl.namespaces',
+            field: "acl.namespaces",
             message: `Acl namespaces not match.`,
           },
         ],
@@ -244,7 +244,7 @@ export class PartnerController {
         message: `Partner ${partnerId} not found.`,
         details: [
           {
-            field: 'partnerId',
+            field: "partnerId",
             message: `Partner ${partnerId} not found.`,
           },
         ],
@@ -255,11 +255,11 @@ export class PartnerController {
   /**
    * Delete partner
    */
-  @ApiOperation({ operationId: 'deletePartner' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deletePartner" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':partnerId')
-  async delete(@Param('partnerId') partnerId: string) {
+  @Delete(":partnerId")
+  async delete(@Param("partnerId") partnerId: string) {
     await this.partnerService.delete(partnerId);
   }
 }

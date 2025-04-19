@@ -1,17 +1,17 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
-import { Plan, PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
+import { Plan, PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('device gift card campaigns (e2e)', () => {
+describe("device gift card campaigns (e2e)", () => {
   let app: INestApplication;
   let planService: PlanService;
   let token: string;
@@ -36,13 +36,13 @@ describe('device gift card campaigns (e2e)', () => {
     token = userMocked.token;
 
     plan = await planService.create({
-      name: 'test plan name',
-      channelItems: [{ channel: PlanChannel.DEVICE_GIFT_CARD, config: 'sss' }],
+      name: "test plan name",
+      channelItems: [{ channel: PlanChannel.DEVICE_GIFT_CARD, config: "sss" }],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
-      originalPrice: '20',
-      discountPrice: '18.9',
-      firsttimePrice: '10.9',
+      originalPrice: "20",
+      discountPrice: "18.9",
+      firsttimePrice: "10.9",
       enableFirsttimePrice: true,
     });
   });
@@ -55,81 +55,81 @@ describe('device gift card campaigns (e2e)', () => {
     await app.close();
   });
 
-  it('should create a device gift card campaign', async () => {
+  it("should create a device gift card campaign", async () => {
     const resp = await request(app.getHttpServer())
-      .post('/campaigns')
+      .post("/campaigns")
       .send({
-        gtmLabels: ['label1', 'label2'],
-        expireAt: dayjs().add(1, 'day').toDate(),
+        gtmLabels: ["label1", "label2"],
+        expireAt: dayjs().add(1, "day").toDate(),
         quantity: 100,
         planId: plan.id,
-        name: 'test',
+        name: "test",
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
-    expect(resp.body.gtmLabels).toEqual(['label1', 'label2']);
+    expect(resp.body.gtmLabels).toEqual(["label1", "label2"]);
     expect(resp.body.expireAt).not.toBeNull();
     expect(resp.body.freePlan).toBeDefined();
 
     // should list by freePlan.id
     const listResp = await request(app.getHttpServer())
-      .get('/campaigns')
-      .query({ 'freePlan.id': plan.id })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .get("/campaigns")
+      .query({ "freePlan.id": plan.id })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(listResp.body.length).toBe(1);
   });
 
-  it('should list device gift card campaigns by gtmLabels', async () => {
+  it("should list device gift card campaigns by gtmLabels", async () => {
     await request(app.getHttpServer())
-      .post('/campaigns')
+      .post("/campaigns")
       .send({
-        gtmLabels: ['special-label1', 'special-label2'],
-        expireAt: dayjs().add(1, 'day').toDate(),
+        gtmLabels: ["special-label1", "special-label2"],
+        expireAt: dayjs().add(1, "day").toDate(),
         quantity: 100,
-        name: 'test',
+        name: "test",
         planId: plan.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     await request(app.getHttpServer())
-      .post('/campaigns')
+      .post("/campaigns")
       .send({
-        gtmLabels: ['special-label3', 'special-label4'],
-        expireAt: dayjs().add(1, 'day').toDate(),
+        gtmLabels: ["special-label3", "special-label4"],
+        expireAt: dayjs().add(1, "day").toDate(),
         quantity: 100,
-        name: 'test',
+        name: "test",
         planId: plan.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     // find one with special-label1 and special-label2
     let resp = await request(app.getHttpServer())
-      .get('/campaigns')
-      .query({ gtmLabels: ['special-label1', 'special-label2'] })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .get("/campaigns")
+      .query({ gtmLabels: ["special-label1", "special-label2"] })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(resp.body.length).toBe(1);
 
     resp = await request(app.getHttpServer())
-      .get('/campaigns')
-      .query({ gtmLabels: ['special-label2', 'special-label3'] })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .get("/campaigns")
+      .query({ gtmLabels: ["special-label2", "special-label3"] })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(resp.body.length).toBe(2);
   });

@@ -1,17 +1,17 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { lodash } from '@repo/ts-utils/lodash';
+import { lodash } from "@repo/ts-utils/lodash";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
-import type { SnInfo } from '@/features/sn';
-import { formatBatchDate } from '@/lib/date';
+import type { SnInfo } from "@/features/sn";
+import { formatBatchDate } from "@/lib/date";
 
-import { ContentCard } from './content.card';
+import { ContentCard } from "./content.card";
 
 function SnCard({ snInfo }: { snInfo?: SnInfo }) {
   const batchDays = useMemo(() => {
@@ -29,15 +29,15 @@ function SnCard({ snInfo }: { snInfo?: SnInfo }) {
         {snInfo ? (
           <DescriptionContent>
             <DescriptionItem label="制造商">
-              {snInfo.mfrNo || '-'}
+              {snInfo.mfrNo || "-"}
             </DescriptionItem>
             <DescriptionItem label="销售渠道">
-              {snInfo.sellerNo || '-'}
+              {snInfo.sellerNo || "-"}
             </DescriptionItem>
             <DescriptionItem label="系列/模型">
-              {snInfo.seriesNo || '-'}
+              {snInfo.seriesNo || "-"}
             </DescriptionItem>
-            <DescriptionItem label="批次">{`${snInfo.year}${lodash.padStart(snInfo.week.toString(), 2, '0')} (${batchDays[0] || ''}-${batchDays[1] || '-'})`}</DescriptionItem>
+            <DescriptionItem label="批次">{`${snInfo.year}${lodash.padStart(snInfo.week.toString(), 2, "0")} (${batchDays[0] || ""}-${batchDays[1] || "-"})`}</DescriptionItem>
           </DescriptionContent>
         ) : (
           <div className="flex justify-center items-center min-h-40">

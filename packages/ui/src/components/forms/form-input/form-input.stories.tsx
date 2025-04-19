@@ -138,6 +138,13 @@ export const NumberInput: Story = {
   },
   render: (args) => {
     const { control } = useForm<FieldValues>({});
-    return <FormInput {...args} control={control} className="ui-w-full" showClear={false} />;
+    return (
+      <FormInput
+        {...args}
+        control={control}
+        className="ui-w-full"
+        showClear={false}
+      />
+    );
   },
 };

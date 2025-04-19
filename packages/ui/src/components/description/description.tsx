@@ -1,8 +1,7 @@
 import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
-
-export type DescriptionProps = HTMLAttributes<HTMLDivElement>
+export type DescriptionProps = HTMLAttributes<HTMLDivElement>;
 
 const Description = forwardRef<HTMLDivElement, DescriptionProps>(
   ({ className, children, ...props }, ref): ReactElement => {
@@ -11,7 +10,7 @@ const Description = forwardRef<HTMLDivElement, DescriptionProps>(
         {children}
       </div>
     );
-  }
+  },
 );
 
 Description.displayName = "Description";

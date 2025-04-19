@@ -55,15 +55,11 @@ export const Default: Story = {
       ))}
     </AvatarGroup>
   ),
-  play: async ({ canvasElement,step }) => {
-
+  play: async ({ canvasElement, step }) => {
     await step("验证验证头像数量", async () => {
       const canvas = within(canvasElement);
       const avatars = canvas.getAllByRole("img");
       await expect(avatars.length).toBe(images.length);
     });
-
-
-
   },
 };

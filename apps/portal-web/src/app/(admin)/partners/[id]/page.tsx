@@ -1,18 +1,18 @@
-import { PencilLine } from '@repo/ui/icons';
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { PencilLine } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
-import { getPartnerById } from '@/app/(admin)/partners/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Partner } from '@/features/partner';
-import { routes } from '@/lib/routes';
+import { getPartnerById } from "@/app/(admin)/partners/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Partner } from "@/features/partner";
+import { routes } from "@/lib/routes";
 
-import { PartnerDetail } from './partner-detail';
+import { PartnerDetail } from "./partner-detail";
 
 export const metadata: Metadata = {
-  title: '合作伙伴详情 - Portal',
+  title: "合作伙伴详情 - Portal",
 };
 
 async function PartnerDetailPage({ params }: { params: { id: string } }) {
@@ -29,8 +29,8 @@ async function PartnerDetailPage({ params }: { params: { id: string } }) {
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: '合作伙伴管理', path: routes.apps.partner.index.path },
-          { label: '详情', active: true },
+          { label: "合作伙伴管理", path: routes.apps.partner.index.path },
+          { label: "详情", active: true },
         ]}
         title={
           <div className="flex items-center justify-start gap-2">

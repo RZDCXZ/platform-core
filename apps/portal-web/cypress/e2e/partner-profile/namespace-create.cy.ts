@@ -1,12 +1,12 @@
 /// <reference types="cypress" />
 
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import type { UserAndNamespace } from 'cypress/support/commands';
-import { mockTestUser, Permissions } from 'cypress/support/helpers';
-import { updateNamespace } from 'cypress/support/seed';
+import type { UserAndNamespace } from "cypress/support/commands";
+import { mockTestUser, Permissions } from "cypress/support/helpers";
+import { updateNamespace } from "cypress/support/seed";
 
-describe('Namespace Create Page', () => {
+describe("Namespace Create Page", () => {
   let seedViewerResult: UserAndNamespace;
   let seedEditorResult: UserAndNamespace;
   let seedAdminResult: UserAndNamespace;
@@ -15,7 +15,7 @@ describe('Namespace Create Page', () => {
   const editor = mockTestUser([Permissions.PARTNER_PROFILE_EDITOR]);
   const admin = mockTestUser([Permissions.PARTNER_PROFILE_ADMIN]);
 
-  const fakerName = faker.string.alpha({ length: 8, casing: 'lower' });
+  const fakerName = faker.string.alpha({ length: 8, casing: "lower" });
   const createNamespace = {
     name: fakerName,
     key: fakerName,
@@ -51,50 +51,50 @@ describe('Namespace Create Page', () => {
     });
   });
 
-  context('Test Create Permission', () => {
+  context("Test Create Permission", () => {
     // viewer 权限用户没有创建企业的权限 创建按钮不可见
-    it('should hide create button for user with viewer permission', () => {
+    it("should hide create button for user with viewer permission", () => {
       cy.loginViaUi(viewer.email, viewer.password, viewer.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="tree-create-button"]').should('not.exist');
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="tree-create-button"]').should("not.exist");
     });
 
     // editor 权限用户没有创建企业的权限 创建按钮不可见
-    it('should hide create button for user with editor permission', () => {
+    it("should hide create button for user with editor permission", () => {
       cy.loginViaUi(editor.email, editor.password, editor.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="tree-create-button"]').should('not.exist');
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="tree-create-button"]').should("not.exist");
     });
 
     // admin 权限用户有创建企业的权限 创建按钮可见
-    it('should display create button for user with admin permission', () => {
+    it("should display create button for user with admin permission", () => {
       cy.loginViaUi(admin.email, admin.password, admin.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="ns-create-button"]').should('exist');
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="ns-create-button"]').should("exist");
     });
   });
 
-  context('Test Create Namespace', () => {
+  context("Test Create Namespace", () => {
     beforeEach(() => {
       cy.loginViaUi(admin.email, admin.password, admin.ns);
-      cy.visit('/partner-profile/user-mgt');
+      cy.visit("/partner-profile/user-mgt");
       cy.get('[data-cy="ns-create-button"]').click();
     });
 
     // 验证表单各项的提示报错
-    it('should display form error', () => {
-      cy.location('pathname', { timeout: 10000 }).should(
-        'contain',
-        '/partner-profile/user-mgt/namespaces/create',
+    it("should display form error", () => {
+      cy.location("pathname", { timeout: 10000 }).should(
+        "contain",
+        "/partner-profile/user-mgt/namespaces/create",
       );
-      cy.get('button').contains('保存').should('be.visible').click();
-      cy.contains('名称不能为空').should('exist');
-      cy.contains('ID 不能为空').should('exist');
+      cy.get("button").contains("保存").should("be.visible").click();
+      cy.contains("名称不能为空").should("exist");
+      cy.contains("ID 不能为空").should("exist");
     });
 
-    it('should create success', () => {
-      cy.get('#key').type(createNamespace.key);
-      cy.get('#name').type(createNamespace.name);
+    it("should create success", () => {
+      cy.get("#key").type(createNamespace.key);
+      cy.get("#name").type(createNamespace.name);
 
       // cy.get(
       //   "div.react-select__indicator.react-select__dropdown-indicator",
@@ -119,13 +119,13 @@ describe('Namespace Create Page', () => {
       // cy.contains(Permissions.PARTNER_PROFILE_EDITOR).should("be.visible");
       // cy.contains(Permissions.PARTNER_PROFILE_ADMIN).should("be.visible");
 
-      cy.get('button').contains('保存').click();
-      cy.location('pathname', { timeout: 10000 }).should(
-        'contain',
-        '/partner-profile/user-mgt',
+      cy.get("button").contains("保存").click();
+      cy.location("pathname", { timeout: 10000 }).should(
+        "contain",
+        "/partner-profile/user-mgt",
       );
       cy.get('[data-cy="namespace-tree"]').should(
-        'contain',
+        "contain",
         createNamespace.name,
       );
     });

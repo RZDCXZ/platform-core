@@ -1,7 +1,7 @@
-import { Character, CharacterType, Gender } from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+import { Character, CharacterType, Gender } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsHexColor,
@@ -11,34 +11,34 @@ import {
   IsOptional,
   IsString,
   Min,
-} from 'class-validator';
+} from "class-validator";
 
-import { Person } from 'src/common/person';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
-import { PalAppVoice } from 'src/voice';
+import { Person } from "src/common/person";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
+import { PalAppVoice } from "src/voice";
 
-import { PalAppTag } from './tag.entity';
+import { PalAppTag } from "./tag.entity";
 
 export const CharacterTypeEnum: { [K in CharacterType]: K } = {
-  IP: 'IP',
-  PRESET: 'PRESET',
+  IP: "IP",
+  PRESET: "PRESET",
 };
 
 export const GenderEnum: { [K in Gender]: K } = {
-  MALE: 'MALE',
-  FEMALE: 'FEMALE',
-  UNKNOWN: 'UNKNOWN',
+  MALE: "MALE",
+  FEMALE: "FEMALE",
+  UNKNOWN: "UNKNOWN",
 };
 
-@SortFields(['deviceNum', 'displayOrder'])
+@SortFields(["deviceNum", "displayOrder"])
 export class PalAppCharacterDoc {
   /**
    * 类型
    */
   @IsNotEmpty()
   @IsEnum(CharacterTypeEnum)
-  @ApiProperty({ enum: CharacterTypeEnum, enumName: 'CharacterType' })
+  @ApiProperty({ enum: CharacterTypeEnum, enumName: "CharacterType" })
   type: CharacterType;
 
   /**
@@ -87,7 +87,7 @@ export class PalAppCharacterDoc {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
+  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
   gender?: Gender;
 
   /**

@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { CounterService } from 'src/counter';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { CounterService } from "src/counter";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateDeviceMfrDto } from './dto/create-device-mfr.dto';
-import { ListDeviceMfrQuery } from './dto/list-device-mfr.dto';
-import { UpdateDeviceMfrDto } from './dto/update-device-mfr.dto';
-import { DeviceMfr, DeviceMfrDocument } from './entities/device-mfr.entity';
+import { CreateDeviceMfrDto } from "./dto/create-device-mfr.dto";
+import { ListDeviceMfrQuery } from "./dto/list-device-mfr.dto";
+import { UpdateDeviceMfrDto } from "./dto/update-device-mfr.dto";
+import { DeviceMfr, DeviceMfrDocument } from "./entities/device-mfr.entity";
 
 @Injectable()
 export class DeviceMfrService {

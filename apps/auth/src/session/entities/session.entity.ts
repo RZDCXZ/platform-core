@@ -1,19 +1,19 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType, OmitType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { Document } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType, OmitType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { Document } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { Acl } from 'src/auth';
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MyInfo } from 'src/me/entities/my-info.entity';
-import { MongoEntity } from 'src/mongo';
-import { User } from 'src/user/entities/user.entity';
+import { Acl } from "src/auth";
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MyInfo } from "src/me/entities/my-info.entity";
+import { MongoEntity } from "src/mongo";
+import { User } from "src/user/entities/user.entity";
 
 @Schema()
-@SortFields(['expireAt'])
+@SortFields(["expireAt"])
 export class SessionDoc {
   /**
    * 访问控制列表
@@ -28,7 +28,7 @@ export class SessionDoc {
   @IsNotEmpty()
   @IsDate()
   @Type(() => Date)
-  @Prop({ expires: '10s' })
+  @Prop({ expires: "10s" })
   expireAt: Date;
 
   /**
@@ -121,7 +121,7 @@ export class OnlyToken {
 
 export class SessionWithToken extends OmitType(
   IntersectionType(Session, OnlyToken),
-  ['user'] as const,
+  ["user"] as const,
 ) {
   @IsNotEmpty()
   user: MyInfo;

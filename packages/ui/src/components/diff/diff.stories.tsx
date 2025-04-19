@@ -58,28 +58,28 @@ export const Text: Story = {
     await step("应正确渲染 Diff 组件", async () => {
       // 获取组件元素
       const diffContainer = canvasElement.querySelector(".ui-diff");
-      
+
       // 验证主容器存在
       await expect(diffContainer).toBeTruthy();
-      
+
       // 验证两个内容项存在
       const firstItem = canvasElement.querySelector(".ui-diff-item-1");
       const secondItem = canvasElement.querySelector(".ui-diff-item-2");
       await expect(firstItem).toBeTruthy();
       await expect(secondItem).toBeTruthy();
-      
+
       // 验证分割线存在
       const resizer = canvasElement.querySelector(".ui-diff-resizer");
       await expect(resizer).toBeTruthy();
-      
+
       // 验证文本内容
       await expect(firstItem?.textContent?.trim()).toBe("DAISY");
       await expect(secondItem?.textContent?.trim()).toBe("DAISY");
     });
-    
+
     await step("验证分割线位置", async () => {
       const resizer = canvasElement.querySelector(".ui-diff-resizer");
-      
+
       if (!resizer) {
         throw new Error("分割线元素不存在");
       }
@@ -93,7 +93,7 @@ export const Text: Story = {
       // 验证分割线位置
       const resizerRect = resizer.getBoundingClientRect();
       const containerRect = diffContainer.getBoundingClientRect();
-      
+
       await expect(resizerRect.right).toBeGreaterThan(containerRect.left);
       await expect(resizerRect.right).toBeLessThan(containerRect.right);
     });
@@ -126,27 +126,31 @@ export const Image: Story = {
       // 验证主容器存在
       const diffContainer = canvasElement.querySelector(".ui-diff");
       await expect(diffContainer).toBeTruthy();
-      
+
       // 验证两个图片项存在
       const firstItem = canvasElement.querySelector(".ui-diff-item-1");
       const secondItem = canvasElement.querySelector(".ui-diff-item-2");
       await expect(firstItem).toBeTruthy();
       await expect(secondItem).toBeTruthy();
-      
+
       // 验证图片元素存在
       const images = canvasElement.querySelectorAll("img");
       await expect(images.length).toBe(2);
       await expect(images[0].getAttribute("alt")).toBe("daisy");
       await expect(images[1].getAttribute("alt")).toBe("daisy");
-      
+
       // 验证图片源
-      await expect(images[0].getAttribute("src")).toContain("photo-1560717789-0ac7c58ac90a.webp");
-      await expect(images[1].getAttribute("src")).toContain("photo-1560717789-0ac7c58ac90a-blur.webp");
+      await expect(images[0].getAttribute("src")).toContain(
+        "photo-1560717789-0ac7c58ac90a.webp",
+      );
+      await expect(images[1].getAttribute("src")).toContain(
+        "photo-1560717789-0ac7c58ac90a-blur.webp",
+      );
     });
-    
+
     await step("验证分割线位置", async () => {
       const resizer = canvasElement.querySelector(".ui-diff-resizer");
-      
+
       if (!resizer) {
         throw new Error("分割线元素不存在");
       }
@@ -160,7 +164,7 @@ export const Image: Story = {
       // 验证分割线位置
       const resizerRect = resizer.getBoundingClientRect();
       const containerRect = diffContainer.getBoundingClientRect();
-      
+
       await expect(resizerRect.right).toBeGreaterThan(containerRect.left);
       await expect(resizerRect.right).toBeLessThan(containerRect.right);
     });

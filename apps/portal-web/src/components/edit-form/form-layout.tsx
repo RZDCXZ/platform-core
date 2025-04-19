@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import React, { Children, isValidElement, type ReactNode } from 'react';
+import React, { Children, isValidElement, type ReactNode } from "react";
 
-import { cn } from '@repo/ui/helpers';
+import { cn } from "@repo/ui/helpers";
 
-import { FormAction } from './form-action';
+import { FormAction } from "./form-action";
 
 export interface FormLayoutProps {
   children: ReactNode;
   className?: string;
   /** 布局方式，默认为vertical */
-  layout?: 'vertical' | 'horizontal';
+  layout?: "vertical" | "horizontal";
   /** 组间距，默认为5 */
   groupGap?: number;
 }
@@ -18,7 +18,7 @@ export interface FormLayoutProps {
 export function FormLayout({
   children,
   className,
-  layout = 'vertical',
+  layout = "vertical",
   groupGap = 5,
 }: FormLayoutProps) {
   // 分离表单内容和按钮组
@@ -39,11 +39,11 @@ export function FormLayout({
     <div>
       <div
         className={cn(
-          'grid',
+          "grid",
           {
-            'grid-cols-1': layout === 'vertical',
-            'grid-cols-1 md:grid-cols-2 md:items-stretch':
-              layout === 'horizontal',
+            "grid-cols-1": layout === "vertical",
+            "grid-cols-1 md:grid-cols-2 md:items-stretch":
+              layout === "horizontal",
           },
           `gap-${groupGap}`,
           className,

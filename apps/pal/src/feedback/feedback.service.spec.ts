@@ -1,32 +1,32 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { UserService } from 'src/user';
+import { settings } from "src/config";
+import { UserService } from "src/user";
 
-import { CreateFeedbackDto } from './dto/create-feedback.dto';
+import { CreateFeedbackDto } from "./dto/create-feedback.dto";
 import {
   Feedback,
   FeedbackSchema,
   FeedbackType,
-} from './entities/feedback.entity';
-import { FeedbackService } from './feedback.service';
+} from "./entities/feedback.entity";
+import { FeedbackService } from "./feedback.service";
 
 const mockFeedback = (): CreateFeedbackDto => ({
   type: FeedbackType.APP_WISH_LIST,
   uid: new ObjectId().toString(),
-  content: 'content',
+  content: "content",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-feedback-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('FeedbackService', () => {
+describe("FeedbackService", () => {
   let feedbackService: FeedbackService;
   let mongoConnection: Connection;
   let feedbackModel: Model<Feedback>;
@@ -54,7 +54,7 @@ describe('FeedbackService', () => {
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -73,17 +73,17 @@ describe('FeedbackService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(feedbackModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createFeedback', () => {
-    it('should create a feedback', async () => {
+  describe("createFeedback", () => {
+    it("should create a feedback", async () => {
       const toBeCreated = mockFeedback();
       const feedback = await feedbackService.create(toBeCreated);
 
@@ -92,19 +92,19 @@ describe('FeedbackService', () => {
     });
   });
 
-  describe('updateFeedback', () => {
-    it('should update a feedback', async () => {
+  describe("updateFeedback", () => {
+    it("should update a feedback", async () => {
       const toBeCreated = mockFeedback();
       const feedback = await feedbackService.create(toBeCreated);
-      const updateDoc = { content: 'content2' };
+      const updateDoc = { content: "content2" };
       const updated = await feedbackService.update(feedback.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('listFeedback', () => {
-    it('should list feedback', async () => {
+  describe("listFeedback", () => {
+    it("should list feedback", async () => {
       await feedbackService.create(mockFeedback());
       await feedbackService.create(mockFeedback());
       await feedbackService.create(mockFeedback());
@@ -114,8 +114,8 @@ describe('FeedbackService', () => {
     });
   });
 
-  describe('countFeedback', () => {
-    it('should count feedback', async () => {
+  describe("countFeedback", () => {
+    it("should count feedback", async () => {
       await feedbackService.create(mockFeedback());
       await feedbackService.create(mockFeedback());
       await feedbackService.create(mockFeedback());
@@ -125,8 +125,8 @@ describe('FeedbackService', () => {
     });
   });
 
-  describe('getFeedback', () => {
-    it('should get a feedback', async () => {
+  describe("getFeedback", () => {
+    it("should get a feedback", async () => {
       const toBeCreated = mockFeedback();
       const feedback = await feedbackService.create(toBeCreated);
       const found = await feedbackService.get(feedback.id);
@@ -135,8 +135,8 @@ describe('FeedbackService', () => {
     });
   });
 
-  describe('deleteFeedback', () => {
-    it('should delete a feedback', async () => {
+  describe("deleteFeedback", () => {
+    it("should delete a feedback", async () => {
       const toBeCreated = mockFeedback();
       const feedback = await feedbackService.create(toBeCreated);
       const deleted = await feedbackService.delete(feedback.id);

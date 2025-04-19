@@ -1,9 +1,9 @@
 /// <reference types="cypress" />
 
-import type { UserAndNamespace } from 'cypress/support/commands';
-import { mockTestUser, Permissions } from 'cypress/support/helpers';
+import type { UserAndNamespace } from "cypress/support/commands";
+import { mockTestUser, Permissions } from "cypress/support/helpers";
 
-describe('User Delete Modal', () => {
+describe("User Delete Modal", () => {
   let seedViewerResult: UserAndNamespace;
   let seedEditorResult: UserAndNamespace;
   let seedAdminResult: UserAndNamespace;
@@ -35,54 +35,54 @@ describe('User Delete Modal', () => {
     cy.seedUser(user);
   });
 
-  context('Test Delete Permission', () => {
+  context("Test Delete Permission", () => {
     // viewer 权限用户不具有删除用户的权限 删除按钮不可见
-    it('should hide delete button for user with viewer permission', () => {
+    it("should hide delete button for user with viewer permission", () => {
       cy.loginViaUi(viewer.email, viewer.password, viewer.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="user-delete"]').should('not.exist');
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="user-delete"]').should("not.exist");
     });
 
     // editor 权限用户不具有删除用户的权限 删除按钮不可见
-    it('should hide delete button for user with viewer permission', () => {
+    it("should hide delete button for user with viewer permission", () => {
       cy.loginViaUi(editor.email, editor.password, editor.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="user-delete"]').should('not.exist');
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="user-delete"]').should("not.exist");
     });
 
     // admin 权限用户具有删除用户的权限 删除按钮可见
-    it('should display delete button for user with admin permission', () => {
+    it("should display delete button for user with admin permission", () => {
       cy.loginViaUi(admin.email, admin.password, admin.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="user-delete"]').should('exist');
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="user-delete"]').should("exist");
     });
   });
 
-  context('Test Delete User', () => {
+  context("Test Delete User", () => {
     beforeEach(() => {
       cy.loginViaUi(admin.email, admin.password, admin.ns);
-      cy.visit('/partner-profile/user-mgt');
+      cy.visit("/partner-profile/user-mgt");
     });
 
-    it('should change nothing', () => {
-      cy.contains('tr', admin.nickname).within(() => {
+    it("should change nothing", () => {
+      cy.contains("tr", admin.nickname).within(() => {
         cy.get('[data-cy="user-delete"]').click();
       });
-      cy.get('[data-cy="dialog-box"]').should('be.visible'); // 弹窗出现
+      cy.get('[data-cy="dialog-box"]').should("be.visible"); // 弹窗出现
 
       // 验证点击取消按钮 用户并未被删除
       cy.get('[data-cy="delete-user-cancel"]').click();
-      cy.contains('tr', admin.nickname).should('exist');
+      cy.contains("tr", admin.nickname).should("exist");
     });
 
-    it('should delete user', () => {
-      cy.contains('tr', user.nickname).within(() => {
+    it("should delete user", () => {
+      cy.contains("tr", user.nickname).within(() => {
         cy.get('[data-cy="user-delete"]').click();
       });
 
       cy.get('[data-cy="delete-user-confirm"]').click();
-      cy.contains('用户删除成功').should('exist');
-      cy.get('table', { timeout: 10000 }).should('not.contain', user.nickname);
+      cy.contains("用户删除成功").should("exist");
+      cy.get("table", { timeout: 10000 }).should("not.contain", user.nickname);
     });
   });
 

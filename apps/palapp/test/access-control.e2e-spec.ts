@@ -1,16 +1,16 @@
-import { faker } from '@faker-js/faker';
-import { INestApplication } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import { Types, Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { INestApplication } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { Types, Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
 
-describe('Access control (e2e)', () => {
+describe("Access control (e2e)", () => {
   let app: INestApplication;
   let jwtService: JwtService;
 
@@ -25,11 +25,11 @@ describe('Access control (e2e)', () => {
         factory: () => {
           const accessControlService = new AccessControlService();
           jest
-            .spyOn(accessControlService, 'loadAccessRouteMap')
+            .spyOn(accessControlService, "loadAccessRouteMap")
             .mockReturnValue({
-              '*, *': 'sys:root,sys:service,palapp:admin',
-              'GET, /virtual-devices/*': 'palapp:test',
-              'GET|POST, /virtual-devices': '!palapp:user',
+              "*, *": "sys:root,sys:service,palapp:admin",
+              "GET, /virtual-devices/*": "palapp:test",
+              "GET|POST, /virtual-devices": "!palapp:user",
             });
           return accessControlService;
         },
@@ -52,9 +52,9 @@ describe('Access control (e2e)', () => {
 
   it(`access control for public api`, async () => {
     await request(app.getHttpServer())
-      .get('/settings')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/settings")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
   });
 
@@ -66,31 +66,31 @@ describe('Access control (e2e)', () => {
         uid: subject,
       })
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ super: true }, { expiresIn: '10s', subject })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ super: true }, { expiresIn: "10s", subject })}`,
       )
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const virtualDevice = createResp.body;
 
     // 认证失败
     await request(app.getHttpServer())
-      .get('/virtual-devices')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/virtual-devices")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(401);
 
     // super 用户
     await request(app.getHttpServer())
-      .get('/virtual-devices')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/virtual-devices")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
+        "Authorization",
         `Bearer ${jwtService.sign(
           { super: true },
-          { expiresIn: '10s', subject: new Types.ObjectId().toString() },
+          { expiresIn: "10s", subject: new Types.ObjectId().toString() },
         )}`,
       )
       .expect(200);
@@ -101,43 +101,43 @@ describe('Access control (e2e)', () => {
       .send({
         name: faker.person.firstName(),
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['palapp:test'] }, { expiresIn: '10s', subject })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["palapp:test"] }, { expiresIn: "10s", subject })}`,
       )
       .expect(403);
 
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['palapp:test'] }, { expiresIn: '10s', subject })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["palapp:test"] }, { expiresIn: "10s", subject })}`,
       )
       .expect(200);
 
     // 无权限 (正向)
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['user'] }, { expiresIn: '10s', subject })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "10s", subject })}`,
       )
       .expect(403);
 
     // 无权限 (反向)
     await request(app.getHttpServer())
       .get(`/virtual-devices`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['palapp:user'] }, { expiresIn: '10s', subject })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["palapp:user"] }, { expiresIn: "10s", subject })}`,
       )
       .expect(403);
   });

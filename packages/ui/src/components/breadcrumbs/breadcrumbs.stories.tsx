@@ -151,11 +151,10 @@ export const Default: Story = {
       </Breadcrumbs>
     );
   },
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证默认面包屑导航", async () => {
       const breadcrumbItem = canvasElement.querySelector(".ui-breadcrumbs");
       await expect(breadcrumbItem).toBeInTheDocument();
-
     });
   },
 };
@@ -178,7 +177,7 @@ export const WithIcons: Story = {
       </BreadcrumbsItem>
     </Breadcrumbs>
   ),
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证带图标的面包屑导航", async () => {
       const canvas = within(canvasElement);
 
@@ -239,7 +238,7 @@ export const WithDropdown: Story = {
       </BreadcrumbsItem>
     </Breadcrumbs>
   ),
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证带下拉菜单的面包屑导航", async () => {
       const disabledItem = canvasElement.querySelector(".ui-dropdown");
       await expect(disabledItem).toBeInTheDocument();

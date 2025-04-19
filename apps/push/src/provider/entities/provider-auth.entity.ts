@@ -1,5 +1,5 @@
-import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
+import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
 import {
   IsNotEmpty,
   IsString,
@@ -7,11 +7,11 @@ import {
   IsEnum,
   IsJSON,
   IsArray,
-} from 'class-validator';
+} from "class-validator";
 
 export enum Environment {
-  DEVELOPMENT = 'DEVELOPMENT',
-  PRODUCTION = 'PRODUCTION',
+  DEVELOPMENT = "DEVELOPMENT",
+  PRODUCTION = "PRODUCTION",
 }
 
 @Schema({ _id: false })
@@ -44,7 +44,7 @@ export class CertificateDoc {
   @IsEnum(Environment)
   @ApiProperty({
     enum: Environment,
-    enumName: 'Environment',
+    enumName: "Environment",
   })
   @Prop()
   environment?: Environment;

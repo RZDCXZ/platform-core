@@ -1,8 +1,8 @@
-import type { NextRequest, NextMiddleware } from 'next/server';
-import { NextResponse } from 'next/server';
+import type { NextRequest, NextMiddleware } from "next/server";
+import { NextResponse } from "next/server";
 
-import { getAuthCookie } from '@/lib/cookie/auth';
-import { routes } from '@/lib/routes/route';
+import { getAuthCookie } from "@/lib/cookie/auth";
+import { routes } from "@/lib/routes/route";
 
 export const middleware: NextMiddleware = async (request: NextRequest) => {
   // 检查用户是否已登录
@@ -26,6 +26,6 @@ export const config = {
      * 3. /_next/image (图片文件)
      * 4. /favicon.ico (浏览器图标)
      */
-    '/((?!auth|_next/static|_next/image|favicon-light.svg|favicon-dark.svg).*)',
+    "/((?!auth|_next/static|_next/image|favicon-light.svg|favicon-dark.svg).*)",
   ],
 };

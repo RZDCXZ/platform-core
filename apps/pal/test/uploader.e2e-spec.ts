@@ -1,16 +1,16 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
-import { deleteObject, getObjectMetadata } from 'src/lib/s3';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
+import { deleteObject, getObjectMetadata } from "src/lib/s3";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-xdescribe('uploader (e2e)', () => {
+xdescribe("uploader (e2e)", () => {
   let app: INestApplication;
   let token: string;
 
@@ -41,43 +41,43 @@ xdescribe('uploader (e2e)', () => {
   it(`save file to root dir`, async () => {
     const uploadResp = await request(app.getHttpServer())
       .post(`/upload-file`)
-      .attach('file', Buffer.from('fake file content'), 'test.jpg')
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'multipart/form-data')
-      .set('Accept', 'application/json')
+      .attach("file", Buffer.from("fake file content"), "test.jpg")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "multipart/form-data")
+      .set("Accept", "application/json")
       .expect(201);
     const fileUploaded = uploadResp.body;
     expect(fileUploaded).toBeDefined();
     expect(fileUploaded.name).toBeDefined();
     expect(fileUploaded.url).toBeDefined();
-    expect(fileUploaded.name).toBe('test.jpg');
+    expect(fileUploaded.name).toBe("test.jpg");
 
     const metaData = await getObjectMetadata(fileUploaded.url);
-    expect(metaData.Metadata.originalname).toBe('test.jpg');
+    expect(metaData.Metadata.originalname).toBe("test.jpg");
 
     await deleteObject(fileUploaded.url);
   });
 
   // 上传文件至指定目录
   it(`save file to specified dir`, async () => {
-    const dir = 'specified-dir/sub-dir';
+    const dir = "specified-dir/sub-dir";
     const uploadResp = await request(app.getHttpServer())
       .post(`/upload-file`)
-      .field('dir', dir)
-      .attach('file', Buffer.from('fake file content'), 'test.jpg')
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'multipart/form-data')
-      .set('Accept', 'application/json')
+      .field("dir", dir)
+      .attach("file", Buffer.from("fake file content"), "test.jpg")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "multipart/form-data")
+      .set("Accept", "application/json")
       .expect(201);
     const fileUploaded = uploadResp.body;
     expect(fileUploaded).toBeDefined();
     expect(fileUploaded.name).toBeDefined();
     expect(fileUploaded.url).toBeDefined();
     expect(fileUploaded.url).toContain(dir);
-    expect(fileUploaded.name).toBe('test.jpg');
+    expect(fileUploaded.name).toBe("test.jpg");
 
     const metaData = await getObjectMetadata(fileUploaded.url);
-    expect(metaData.Metadata.originalname).toBe('test.jpg');
+    expect(metaData.Metadata.originalname).toBe("test.jpg");
     await deleteObject(fileUploaded.url);
   });
 });

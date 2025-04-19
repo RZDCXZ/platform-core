@@ -59,20 +59,17 @@ export const Default: Story = {
   args: {
     current: 0,
     pageSize: 10,
-    total: 10
+    total: 10,
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("检查分页组件是否正确渲染", async () => {
       const canvas = within(canvasElement);
       const buttons = canvas.getAllByRole("button");
-      
+
       // 验证按钮数量
       await expect(buttons.length).toBe(3);
-      
+
       // 验证第二个按钮是否处于激活状态
       await expect(buttons[0]).toBeDisabled();
       await expect(buttons[1]).toHaveClass("ui-btn-active");
@@ -87,20 +84,17 @@ export const WithDisabled: Story = {
     current: 0,
     pageSize: 10,
     total: 10,
-    disabled: true
+    disabled: true,
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("检查禁用按钮是否正确显示", async () => {
       const canvas = within(canvasElement);
       const buttons = canvas.getAllByRole("button");
-      
+
       // 验证按钮数量
       await expect(buttons.length).toBe(3);
-      
+
       // 验证第二个按钮是否被禁用
       await expect(buttons[1]).toBeDisabled();
       await expect(buttons[1]).toHaveTextContent("1");
@@ -108,23 +102,17 @@ export const WithDisabled: Story = {
   },
 };
 
-
 export const WithShowTotal: Story = {
   args: {
     current: 0,
     pageSize: 10,
     total: 10,
-    showTotal: true
+    showTotal: true,
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("检查数据总数是否正确显示", async () => {
-      const div = canvasElement.querySelectorAll(
-        ".ui-whitespace-nowrap",
-      )[0] ;
+      const div = canvasElement.querySelectorAll(".ui-whitespace-nowrap")[0];
       await expect(div).toHaveTextContent("共 10 条");
     });
   },
@@ -136,20 +124,17 @@ export const WithLessData: Story = {
     pageSize: 10,
     total: 70,
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("测试少量数据分页组件是否正确渲染", async () => {
       const canvas = within(canvasElement);
       const buttons = canvas.getAllByRole("button");
-      
+
       // 验证按钮数量和内容
       await expect(buttons.length).toBe(9);
       await expect(buttons[1]).toHaveTextContent("1");
       await expect(buttons[7]).toHaveTextContent("7");
-      
+
       // 验证激活状态
       await expect(buttons[1]).toHaveClass("ui-btn-active");
     });
@@ -162,22 +147,19 @@ export const WithMoreDataHead: Story = {
     pageSize: 10,
     total: 100,
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("测试大量数据分页组件开始页码是否正确渲染", async () => {
       const canvas = within(canvasElement);
       const buttons = canvas.getAllByRole("button");
-      
+
       // 验证按钮数量和内容
       await expect(buttons.length).toBe(10);
       await expect(buttons[1]).toHaveTextContent("1");
       await expect(buttons[6]).toHaveTextContent("6");
       await expect(buttons[7]).toHaveTextContent("...");
       await expect(buttons[8]).toHaveTextContent("10");
-      
+
       // 验证激活状态
       await expect(buttons[3]).toHaveClass("ui-btn-active");
       await expect(buttons[7]).toHaveClass("ui-btn-disabled");
@@ -191,15 +173,12 @@ export const WithMoreDataMiddle: Story = {
     pageSize: 10,
     total: 100,
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("测试大量数据分页组件中间页码是否正确渲染", async () => {
       const canvas = within(canvasElement);
       const buttons = canvas.getAllByRole("button");
-      
+
       // 验证按钮数量和内容
       await expect(buttons.length).toBe(11);
       await expect(buttons[1]).toHaveTextContent("1");
@@ -207,7 +186,7 @@ export const WithMoreDataMiddle: Story = {
       await expect(buttons[5]).toHaveTextContent("6");
       await expect(buttons[8]).toHaveTextContent("...");
       await expect(buttons[9]).toHaveTextContent("10");
-      
+
       // 验证激活状态
       await expect(buttons[2]).toHaveClass("ui-btn-disabled");
       await expect(buttons[5]).toHaveClass("ui-btn-active");
@@ -222,15 +201,12 @@ export const WithMoreDataTail: Story = {
     pageSize: 10,
     total: 100,
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("测试大量数据分页组件尾部页码是否正确渲染", async () => {
       const canvas = within(canvasElement);
       const buttons = canvas.getAllByRole("button");
-      
+
       // 验证按钮数量和内容
       await expect(buttons.length).toBe(10);
       await expect(buttons[1]).toHaveTextContent("1");
@@ -238,7 +214,7 @@ export const WithMoreDataTail: Story = {
       await expect(buttons[3]).toHaveTextContent("5");
       await expect(buttons[6]).toHaveTextContent("8");
       await expect(buttons[8]).toHaveTextContent("10");
-      
+
       // 验证激活状态
       await expect(buttons[2]).toHaveClass("ui-btn-disabled");
       await expect(buttons[6]).toHaveClass("ui-btn-active");
@@ -252,17 +228,14 @@ export const WithPageSizeChange: Story = {
     pageSize: 10,
     total: 100,
     showSizeChanger: true,
-    pageSizeOptions: [5, 10, 20]
+    pageSizeOptions: [5, 10, 20],
   },
-  render: (args) => (
-    <Pagination {...args}>
-    </Pagination>
-  ),
+  render: (args) => <Pagination {...args}></Pagination>,
   play: async ({ canvasElement, step }) => {
     await step("测试每页显示数据下拉框是否正确渲染", async () => {
       const canvas = within(canvasElement);
       const options = canvas.getAllByRole("option");
-      
+
       // 验证按钮数量和内容
       await expect(options.length).toBe(3);
       await expect(options[0]).toHaveTextContent("5");

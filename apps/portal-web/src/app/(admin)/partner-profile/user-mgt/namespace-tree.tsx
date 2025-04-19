@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { lodash } from '@repo/ts-utils/lodash';
-import { Checkbox } from '@repo/ui/checkbox';
-import { cn } from '@repo/ui/helpers';
-import { CirclePlus } from '@repo/ui/icons';
-import { Tooltip } from '@repo/ui/tooltip';
-import { Tree } from '@repo/ui/tree';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import { Checkbox } from "@repo/ui/checkbox";
+import { cn } from "@repo/ui/helpers";
+import { CirclePlus } from "@repo/ui/icons";
+import { Tooltip } from "@repo/ui/tooltip";
+import { Tree } from "@repo/ui/tree";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Namespace } from '@/features/namespace';
-import { buildTree } from '@/features/namespace/helper';
-import { routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Namespace } from "@/features/namespace";
+import { buildTree } from "@/features/namespace/helper";
+import { routes } from "@/lib/routes";
 
-import { usePartnerProfile } from './use-partner-profile';
+import { usePartnerProfile } from "./use-partner-profile";
 
 interface NamespaceTreeProps {
   className?: string;
@@ -45,15 +45,15 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
-    const ns = searchParams.get('ns') || searchParams.get('nsScope');
+    const ns = searchParams.get("ns") || searchParams.get("nsScope");
     if (isCheck) {
-      params.set('nsScope', ns ?? myScope);
-      params.delete('ns');
-      params.set('showSub', 'true');
+      params.set("nsScope", ns ?? myScope);
+      params.delete("ns");
+      params.set("showSub", "true");
     } else {
-      params.set('ns', ns ?? myScope);
-      params.delete('nsScope');
-      params.set('showSub', 'false');
+      params.set("ns", ns ?? myScope);
+      params.delete("nsScope");
+      params.set("showSub", "false");
     }
     router.push(`${pathname}?${params.toString()}`);
   }, [isCheck, myScope, pathname, router, searchParams]);
@@ -66,7 +66,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
   };
 
   return (
-    <div className={cn('pt-5 space-y-2', className)} data-cy="namespace-tree">
+    <div className={cn("pt-5 space-y-2", className)} data-cy="namespace-tree">
       <div className="font-semibold text-[24px] leading-6 w-[200px] h-6 absolute top-10 left-5">
         <Tooltip className="w-full h-full" message={myScope} position="top">
           <div

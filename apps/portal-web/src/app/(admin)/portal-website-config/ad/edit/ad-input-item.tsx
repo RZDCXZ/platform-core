@@ -1,33 +1,33 @@
-'use client';
+"use client";
 
-import type { HTMLAttributes } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import type { HTMLAttributes } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
+import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import {
   draggable,
   dropTargetForElements,
-} from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+} from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import {
   attachClosestEdge,
   type Edge,
   extractClosestEdge,
-} from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import { Button } from '@repo/ui/button';
-import { FormUpload } from '@repo/ui/forms';
-import { Grid, X } from '@repo/ui/icons';
-import type { Control, UseFieldArrayRemove } from 'react-hook-form';
-import invariant from 'tiny-invariant';
-import type { z } from 'zod';
+} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
+import { Button } from "@repo/ui/button";
+import { FormUpload } from "@repo/ui/forms";
+import { Grid, X } from "@repo/ui/icons";
+import type { Control, UseFieldArrayRemove } from "react-hook-form";
+import invariant from "tiny-invariant";
+import type { z } from "zod";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { permissions } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/routes";
 
-import { DropIndicator } from './drop-indicator';
-import type { formSchema } from './schema';
+import { DropIndicator } from "./drop-indicator";
+import type { formSchema } from "./schema";
 
 // 直接推断 ImageField 类型
-type ImageField = z.infer<typeof formSchema>['items'][number] & { id: string };
+type ImageField = z.infer<typeof formSchema>["items"][number] & { id: string };
 
 export interface AdInputItemProps {
   index: number;
@@ -38,33 +38,33 @@ export interface AdInputItemProps {
 
 type ItemState =
   | {
-      type: 'idle';
+      type: "idle";
     }
   | {
-      type: 'preview';
+      type: "preview";
       container: HTMLElement;
     }
   | {
-      type: 'is-dragging';
+      type: "is-dragging";
     }
   | {
-      type: 'is-dragging-over';
+      type: "is-dragging-over";
       closestEdge: Edge | null;
     };
 
 const stateStyles: {
-  [Key in ItemState['type']]?: HTMLAttributes<HTMLDivElement>['className'];
+  [Key in ItemState["type"]]?: HTMLAttributes<HTMLDivElement>["className"];
 } = {
-  'is-dragging': 'opacity-40',
+  "is-dragging": "opacity-40",
 };
 
-const idle: ItemState = { type: 'idle' };
+const idle: ItemState = { type: "idle" };
 
-const fileDataKey = Symbol('field');
+const fileDataKey = Symbol("field");
 
 export interface TFieldData extends Record<string | symbol, unknown> {
   [fileDataKey]: true;
-  fieldId: ImageField['id'];
+  fieldId: ImageField["id"];
 }
 
 export function getFieldData(field: ImageField): TFieldData {
@@ -96,7 +96,7 @@ export function AdInputItem({
         },
 
         onDragStart() {
-          setState({ type: 'is-dragging' });
+          setState({ type: "is-dragging" });
         },
         onDrop() {
           setState(idle);
@@ -116,7 +116,7 @@ export function AdInputItem({
           return attachClosestEdge(data, {
             element,
             input,
-            allowedEdges: ['top', 'bottom'],
+            allowedEdges: ["top", "bottom"],
           });
         },
         getIsSticky() {
@@ -124,7 +124,7 @@ export function AdInputItem({
         },
         onDragEnter({ self }) {
           const closestEdge = extractClosestEdge(self.data);
-          setState({ type: 'is-dragging-over', closestEdge });
+          setState({ type: "is-dragging-over", closestEdge });
         },
         onDrag({ self }) {
           const closestEdge = extractClosestEdge(self.data);
@@ -133,12 +133,12 @@ export function AdInputItem({
           // Prevents re-rendering.
           setState((current) => {
             if (
-              current.type === 'is-dragging-over' &&
+              current.type === "is-dragging-over" &&
               current.closestEdge === closestEdge
             ) {
               return current;
             }
-            return { type: 'is-dragging-over', closestEdge };
+            return { type: "is-dragging-over", closestEdge };
           });
         },
         onDragLeave() {
@@ -156,7 +156,7 @@ export function AdInputItem({
       <div
         // Adding data-attribute as a way to query for this for our post drop flash
         className={`lg:w-1/3 flex items-center justify-start gap-3 relative hover:bg-slate-100 hover:cursor-grab ${
-          stateStyles[state.type] ?? ''
+          stateStyles[state.type] ?? ""
         }`}
         data-field-id={field.id}
         ref={ref}
@@ -199,7 +199,7 @@ export function AdInputItem({
           </Button>
         </PermissionGuard>
       </div>
-      {state.type === 'is-dragging-over' && state.closestEdge ? (
+      {state.type === "is-dragging-over" && state.closestEdge ? (
         <DropIndicator edge={state.closestEdge} gap="8px" />
       ) : null}
     </div>

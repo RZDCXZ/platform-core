@@ -1,8 +1,8 @@
-import { refreshSession } from '@haivivi/auth-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { refreshSession } from "@haivivi/auth-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
+import { Cron, CronExpression } from "@nestjs/schedule";
 
-import { settings, storage } from 'src/config';
+import { settings, storage } from "src/config";
 
 @Injectable()
 export class AuthClientService {

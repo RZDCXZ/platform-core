@@ -1,6 +1,6 @@
-import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsNotEmpty,
   IsString,
@@ -10,17 +10,17 @@ import {
   IsEnum,
   ValidateNested,
   IsJSON,
-} from 'class-validator';
+} from "class-validator";
 
 export enum Environment {
-  DEVELOPMENT = 'DEVELOPMENT',
-  PRODUCTION = 'PRODUCTION',
+  DEVELOPMENT = "DEVELOPMENT",
+  PRODUCTION = "PRODUCTION",
 }
 
 export enum VendorChannelConfigStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  ERROR = 'ERROR',
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
+  ERROR = "ERROR",
 }
 
 /**
@@ -100,7 +100,7 @@ export class VendorChannelConfigDoc {
   @IsEnum(VendorChannelConfigStatus)
   @ApiProperty({
     enum: VendorChannelConfigStatus,
-    enumName: 'VendorChannelConfigStatus',
+    enumName: "VendorChannelConfigStatus",
   })
   @Prop()
   status?: VendorChannelConfigStatus;
@@ -254,7 +254,7 @@ export class IOSPushConfigDoc {
   @IsEnum(Environment)
   @ApiProperty({
     enum: Environment,
-    enumName: 'Environment',
+    enumName: "Environment",
   })
   @Prop()
   environment!: Environment;

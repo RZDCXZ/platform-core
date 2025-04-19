@@ -15,10 +15,9 @@ import { EditableCellInput } from "./editable-cells/editable-cell-input";
 import { EditableCellSelect } from "./editable-cells/editable-cell-select";
 import { EditableCellTextarea } from "./editable-cells/editable-cell-textarea";
 import { EditableCellUpload } from "./editable-cells/editable-cell-upload";
-import type {EditableCellUploadProps} from "./editable-cells/editable-cell-upload";
-import { useFieldValidator } from './editable-cells/use-field-validator'
+import type { EditableCellUploadProps } from "./editable-cells/editable-cell-upload";
+import { useFieldValidator } from "./editable-cells/use-field-validator";
 import type { UpdateFieldDto, EditableCellProps } from "./types";
-
 
 export {
   DataTable,

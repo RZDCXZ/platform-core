@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 
-import { CreateSMSTemplateDto } from './dto/create-sms-template.dto';
-import { ListSMSTemplateQuery } from './dto/list-sms-template.dto';
-import { UpdateSMSTemplateDto } from './dto/update-sms-template.dto';
-import { SMSTemplate } from './entities/sms-template.entity';
-import { SMSTemplateService } from './sms-template.service';
+import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
+import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
+import { UpdateSMSTemplateDto } from "./dto/update-sms-template.dto";
+import { SMSTemplate } from "./entities/sms-template.entity";
+import { SMSTemplateService } from "./sms-template.service";
 
-@ApiTags('sms-template')
+@ApiTags("sms-template")
 @ApiBearerAuth()
-@Controller('sms-templates')
+@Controller("sms-templates")
 export class SMSTemplateController {
   constructor(private readonly smsTemplateService: SMSTemplateService) {}
 
   /**
    * Create smsTemplate
    */
-  @ApiOperation({ operationId: 'createSMSTemplate' })
+  @ApiOperation({ operationId: "createSMSTemplate" })
   @ApiCreatedResponse({
-    description: 'Create smsTemplate.',
+    description: "Create smsTemplate.",
     type: SMSTemplate,
   })
   @Post()
@@ -54,29 +54,29 @@ export class SMSTemplateController {
   /**
    * List smsTemplates
    */
-  @ApiOperation({ operationId: 'listSMSTemplates' })
+  @ApiOperation({ operationId: "listSMSTemplates" })
   @ApiOkResponse({
-    description: 'List smsTemplates.',
+    description: "List smsTemplates.",
     type: [SMSTemplate],
   })
   @Get()
   async list(@Query() query: ListSMSTemplateQuery, @Res() res: Response) {
     const count = await this.smsTemplateService.count(query);
     const data = await this.smsTemplateService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find smsTemplate by id
    */
-  @ApiOperation({ operationId: 'getSMSTemplate' })
+  @ApiOperation({ operationId: "getSMSTemplate" })
   @ApiOkResponse({
-    description: 'Get smsTemplate by id.',
+    description: "Get smsTemplate by id.",
     type: SMSTemplate,
   })
-  @Get(':smsTemplateId')
-  async get(@Param('smsTemplateId') smsTemplateId: string) {
+  @Get(":smsTemplateId")
+  async get(@Param("smsTemplateId") smsTemplateId: string) {
     const smsTemplate = await this.smsTemplateService.get(smsTemplateId);
     if (!smsTemplate)
       throw new NotFoundException({
@@ -84,7 +84,7 @@ export class SMSTemplateController {
         message: `smsTemplate ${smsTemplateId} not found.`,
         details: [
           {
-            field: 'smsTemplateId',
+            field: "smsTemplateId",
             message: `smsTemplate ${smsTemplateId} not found.`,
           },
         ],
@@ -95,14 +95,14 @@ export class SMSTemplateController {
   /**
    * Update smsTemplate
    */
-  @ApiOperation({ operationId: 'updateSMSTemplate' })
+  @ApiOperation({ operationId: "updateSMSTemplate" })
   @ApiOkResponse({
-    description: 'Update smsTemplate.',
+    description: "Update smsTemplate.",
     type: SMSTemplate,
   })
-  @Patch(':smsTemplateId')
+  @Patch(":smsTemplateId")
   async update(
-    @Param('smsTemplateId') smsTemplateId: string,
+    @Param("smsTemplateId") smsTemplateId: string,
     @Body() updateDto: UpdateSMSTemplateDto,
   ) {
     const smsTemplate = await this.smsTemplateService.update(
@@ -115,7 +115,7 @@ export class SMSTemplateController {
         message: `smsTemplate ${smsTemplateId} not found.`,
         details: [
           {
-            field: 'smsTemplateId',
+            field: "smsTemplateId",
             message: `smsTemplate ${smsTemplateId} not found.`,
           },
         ],
@@ -126,12 +126,12 @@ export class SMSTemplateController {
   /**
    * Delete smsTemplate
    */
-  @ApiOperation({ operationId: 'deleteSMSTemplate' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteSMSTemplate" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':smsTemplateId')
+  @Delete(":smsTemplateId")
   async delete(
-    @Param('smsTemplateId') smsTemplateId: string,
+    @Param("smsTemplateId") smsTemplateId: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.smsTemplateService.delete(smsTemplateId, deleteDto);
@@ -140,13 +140,13 @@ export class SMSTemplateController {
   /**
    * restore smsTemplate
    */
-  @ApiOperation({ operationId: 'restoreSMSTemplate' })
+  @ApiOperation({ operationId: "restoreSMSTemplate" })
   @ApiOkResponse({
-    description: 'Restore smsTemplate.',
+    description: "Restore smsTemplate.",
     type: SMSTemplate,
   })
-  @Post(':smsTemplateId/@restore')
-  async restore(@Param('smsTemplateId') smsTemplateId: string) {
+  @Post(":smsTemplateId/@restore")
+  async restore(@Param("smsTemplateId") smsTemplateId: string) {
     return this.smsTemplateService.restore(smsTemplateId);
   }
 }

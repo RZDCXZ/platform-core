@@ -1,9 +1,9 @@
-import { DashboardCounterWidget } from './components/counter-widget';
-import { DashboardQuickChat } from './components/quick-chat';
-import { DashboardRecentOrder } from './components/recent-order';
-import { DashboardRevenueStatistic } from './components/revenue-statistic';
-import { DashboardTopCountry } from './components/top-country';
-import { DashboardVisitorWidget } from './components/visitor-widget';
+import { DashboardCounterWidget } from "./components/counter-widget";
+import { DashboardQuickChat } from "./components/quick-chat";
+import { DashboardRecentOrder } from "./components/recent-order";
+import { DashboardRevenueStatistic } from "./components/revenue-statistic";
+import { DashboardTopCountry } from "./components/top-country";
+import { DashboardVisitorWidget } from "./components/visitor-widget";
 
 function EcommerceDashboard() {
   return (

@@ -1,25 +1,25 @@
-import { faker } from '@faker-js/faker';
-import { INestApplication } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { INestApplication } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { CaptchaPurpose, CaptchaService } from 'src/captcha';
-import { Role } from 'src/common';
-import { settings } from 'src/config/settings';
-import { NamespaceService } from 'src/namespace';
-import { SessionWithToken } from 'src/session';
-import { UserService } from 'src/user';
-import { UserDocument } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { CaptchaPurpose, CaptchaService } from "src/captcha";
+import { Role } from "src/common";
+import { settings } from "src/config/settings";
+import { NamespaceService } from "src/namespace";
+import { SessionWithToken } from "src/session";
+import { UserService } from "src/user";
+import { UserDocument } from "src/user/entities/user.entity";
 
-const scope = 'test3';
-const username = 'test-user3';
-const phone = '12345678910';
-const email = 'test@test.com';
+const scope = "test3";
+const username = "test-user3";
+const phone = "12345678910";
+const email = "test@test.com";
 
-describe('update phone and email (e2e)', () => {
+describe("update phone and email (e2e)", () => {
   let app: INestApplication;
   let userService: UserService;
   let captchaService: CaptchaService;
@@ -45,7 +45,7 @@ describe('update phone and email (e2e)', () => {
       ns: scope,
       roles: [Role.AUTH_MANAGER],
     });
-    user.password = 'test123';
+    user.password = "test123";
 
     await user.save();
   });
@@ -58,14 +58,14 @@ describe('update phone and email (e2e)', () => {
   it(`update phone and email`, async () => {
     // 登录成功
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
         scope: scope,
         login: user.username,
-        password: 'test123',
+        password: "test123",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     const session: SessionWithToken = sessionResp.body;
     expect(sessionResp.statusCode).toBe(200);
@@ -78,53 +78,53 @@ describe('update phone and email (e2e)', () => {
 
     // 获取手机验证码
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.UPDATE_PHONE,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.UPDATE_PHONE,
     });
-    expect(captcha.key).toBe('+55' + phone);
+    expect(captcha.key).toBe("+55" + phone);
     expect(captcha.purpose).toBe(CaptchaPurpose.UPDATE_PHONE);
 
     // 通过手机号、验证码更新手机号
     const updatedPhone = await request(app.getHttpServer())
-      .patch('/me/phone')
-      .send({ code: captcha.code, phone, dialingPrefix: '+55', scope })
-      .set('Authorization', `Bearer ${session.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .patch("/me/phone")
+      .send({ code: captcha.code, phone, dialingPrefix: "+55", scope })
+      .set("Authorization", `Bearer ${session.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(updatedPhone.statusCode).toBe(200);
     expect(updatedPhone.body.phone).toBe(phone);
 
     // 通过更新后的手机号重新登录
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.LOGIN,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha2 = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha2 = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.LOGIN,
     });
 
     const loginByPhoneResp = await request(app.getHttpServer())
-      .post('/me/@loginByPhone')
-      .send({ code: captcha2.code, phone, scope, dialingPrefix: '+55' })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .post("/me/@loginByPhone")
+      .send({ code: captcha2.code, phone, scope, dialingPrefix: "+55" })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(loginByPhoneResp.statusCode).toBe(200);
     expect(loginByPhoneResp).toBeDefined();
@@ -132,10 +132,10 @@ describe('update phone and email (e2e)', () => {
     // 获取email验证码
     const loginByPhone = loginByPhoneResp.body;
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaByEmail')
+      .post("/captchas/@createCaptchaByEmail")
       .send({ email, purpose: CaptchaPurpose.UPDATE_EMAIL, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const captcha3 = await captchaService.getByKey(email, scope, {
       purpose: CaptchaPurpose.UPDATE_EMAIL,
@@ -145,29 +145,29 @@ describe('update phone and email (e2e)', () => {
 
     // 通过email、验证码更新手机号
     const updatedEmail = await request(app.getHttpServer())
-      .patch('/me/email')
+      .patch("/me/email")
       .send({ code: captcha3.code, email, scope })
-      .set('Authorization', `Bearer ${loginByPhone.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${loginByPhone.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(updatedEmail.statusCode).toBe(200);
     expect(updatedEmail.body.email).toBe(email);
 
     // 通过更新后的email重新登录
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaByEmail')
+      .post("/captchas/@createCaptchaByEmail")
       .send({ email, purpose: CaptchaPurpose.LOGIN, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const captcha4 = await captchaService.getByKey(email, scope, {
       purpose: CaptchaPurpose.LOGIN,
     });
     const loginByEmailResp = await request(app.getHttpServer())
-      .post('/me/@loginByEmail')
+      .post("/me/@loginByEmail")
       .send({ code: captcha4.code, email, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(loginByEmailResp.statusCode).toBe(200);
     expect(loginByEmailResp).toBeDefined();
 
@@ -176,8 +176,8 @@ describe('update phone and email (e2e)', () => {
     await request(app.getHttpServer())
       .post(`/me/@logout`)
       .send({ key: loginByEmail.subject })
-      .set('Authorization', `Bearer ${loginByEmail.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${loginByEmail.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
   });
 });

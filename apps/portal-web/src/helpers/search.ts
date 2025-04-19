@@ -1,8 +1,8 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { SortingState } from '@repo/ui/data-table';
-import { parse, stringify } from 'qs';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { SortingState } from "@repo/ui/data-table";
+import { parse, stringify } from "qs";
 
-import type { SearchParamsType } from '@/types/search';
+import type { SearchParamsType } from "@/types/search";
 
 /**
  * 解析 URL 参数并填充表单
@@ -29,8 +29,8 @@ export function parseAndSetFormValues<TSchema>(
     let newValue: string[] | undefined;
 
     if (Array.isArray(value)) {
-      newValue = value.filter((v): v is string => typeof v === 'string');
-    } else if (typeof value === 'string') {
+      newValue = value.filter((v): v is string => typeof v === "string");
+    } else if (typeof value === "string") {
       newValue = [value];
     } else {
       newValue = undefined;
@@ -65,14 +65,14 @@ export function generateQueryString<TData extends Record<string, any>>(
       if (lodash.isArray(value)) {
         return value.length > 0; // 只保留非空数组
       }
-      if (typeof value === 'string') {
-        return value.trim() !== ''; // 对字符串类型，去除空字符串
+      if (typeof value === "string") {
+        return value.trim() !== ""; // 对字符串类型，去除空字符串
       }
-      if (typeof value === 'object' && value !== null) {
+      if (typeof value === "object" && value !== null) {
         // 处理嵌套对象参数
         const nestedValues = Object.values(value as Record<string, unknown>);
         return nestedValues.some((v) =>
-          typeof v === 'string' ? v.trim() !== '' : Boolean(v),
+          typeof v === "string" ? v.trim() !== "" : Boolean(v),
         );
       }
       return Boolean(value); // 其他类型使用 Boolean 转换
@@ -82,7 +82,7 @@ export function generateQueryString<TData extends Record<string, any>>(
   // 使用 qs.stringify 生成查询字符串，跳过 null 值，并采用 "repeat" 数组格式
   return stringify(filteredData, {
     skipNulls: true, // 跳过值为 null 的字段
-    arrayFormat: 'repeat', // 对数组采用重复格式，例如 key=val1&key=val2
+    arrayFormat: "repeat", // 对数组采用重复格式，例如 key=val1&key=val2
     allowDots: true, // 允许使用点号表示嵌套对象
   });
 }
@@ -139,8 +139,8 @@ export function parsePaginationParams(searchParams: SearchParamsType): {
  */
 export function sortingStateToString(sortingState: SortingState): string {
   return sortingState
-    .map(({ id, desc }) => `${desc ? '-' : ''}${id}`)
-    .join(', ');
+    .map(({ id, desc }) => `${desc ? "-" : ""}${id}`)
+    .join(", ");
 }
 
 /**
@@ -150,10 +150,10 @@ export function sortingStateToString(sortingState: SortingState): string {
  */
 export function stringToSortingState(sortingStr: string): SortingState {
   return sortingStr
-    .split(', ')
+    .split(", ")
     .filter(Boolean) // 移除空字符串
     .map((part) => {
-      const desc = part.startsWith('-');
+      const desc = part.startsWith("-");
       const id = desc ? part.slice(1) : part; // 如果是降序，去掉 "-"
       return { id, desc };
     });

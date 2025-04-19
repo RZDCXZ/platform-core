@@ -72,15 +72,15 @@ export const Default: Story = {
     await step("应当渲染为链接元素", async () => {
       const canvas = within(canvasElement);
       const link = canvas.getByRole("link");
-      
+
       await expect(link).toBeInTheDocument();
       await expect(link.tagName).toBe("A");
       await expect(link).toHaveAttribute("href", "#");
     });
-    
+
     await step("应当有默认样式", async () => {
       const link = within(canvasElement).getByRole("link");
-      
+
       await expect(link).toHaveClass("ui-link");
       await expect(link).toHaveClass("ui-link-neutral");
     });
@@ -123,14 +123,14 @@ export const Colors: Story = {
     await step("应当渲染所有颜色链接", async () => {
       const canvas = within(canvasElement);
       const links = canvas.getAllByRole("link");
-      
+
       await expect(links.length).toBe(8);
     });
-    
+
     await step("应当应用正确的颜色类", async () => {
       const canvas = within(canvasElement);
       const links = canvas.getAllByRole("link");
-      
+
       await expect(links[0]).toHaveClass("ui-link-neutral");
       await expect(links[1]).toHaveClass("ui-link-primary");
       await expect(links[2]).toHaveClass("ui-link-secondary");
@@ -150,7 +150,7 @@ export const Hover: Story = {
     await step("应当有悬停效果类", async () => {
       const canvas = within(canvasElement);
       const link = canvas.getByRole("link");
-      
+
       await expect(link).toHaveClass("ui-link-hover");
     });
   },

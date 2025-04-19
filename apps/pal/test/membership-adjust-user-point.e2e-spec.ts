@@ -1,23 +1,23 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { delay } from '@repo/ts-utils/helpers';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { delay } from "@repo/ts-utils/helpers";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
 import {
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
-import { MembershipService } from 'src/membership';
-import { PalUser } from 'src/user/entities/user.entity';
+} from "src/device-log";
+import { MembershipService } from "src/membership";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('membership adjust user point (e2e)', () => {
+describe("membership adjust user point (e2e)", () => {
   let app: INestApplication;
   let membershipService: MembershipService;
   let deviceLogService: DeviceLogService;
@@ -60,9 +60,9 @@ describe('membership adjust user point (e2e)', () => {
     const addResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@addPoint`)
       .send(addPointDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(addResp.statusCode).toBe(200);
     const addResult = addResp.body;
     expect(addResult).toBeDefined();
@@ -73,12 +73,12 @@ describe('membership adjust user point (e2e)', () => {
       source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_ADDED],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(logs[0].payload).toBe(
       JSON.stringify({
         userId: user.id,
-        type: 'ADJUST',
+        type: "ADJUST",
         amount: 100,
       }),
     );
@@ -87,9 +87,9 @@ describe('membership adjust user point (e2e)', () => {
     const subtractResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@subtractPoint`)
       .send(subtractPointDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(subtractResp.statusCode).toBe(200);
     const subtractResult = subtractResp.body;
     expect(subtractResult).toBeDefined();
@@ -100,12 +100,12 @@ describe('membership adjust user point (e2e)', () => {
       source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_SUBTRACTED],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(logs[0].payload).toBe(
       JSON.stringify({
         userId: user.id,
-        type: 'ADJUST',
+        type: "ADJUST",
         amount: 50,
       }),
     );

@@ -68,12 +68,14 @@ export const Default: Story = {
   play: async ({ canvasElement, step }) => {
     await step("检查默认进度条属性", async () => {
       const canvas = within(canvasElement);
-      const progressBar = canvas.getByRole("progressbar") as HTMLProgressElement;
-      
+      const progressBar = canvas.getByRole(
+        "progressbar",
+      ) as HTMLProgressElement;
+
       // 验证进度条的值和最大值
       await expect(progressBar.value).toBe(50);
       await expect(progressBar.max).toBe(100);
-      
+
       // 验证CSS类
       await expect(progressBar).toHaveClass("ui-progress", "ui-w-56");
     });
@@ -93,11 +95,13 @@ export const Indeterminate: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证不确定状态进度条", async () => {
       const canvas = within(canvasElement);
-      const progressBar = canvas.getByRole("progressbar") as HTMLProgressElement;
-      
+      const progressBar = canvas.getByRole(
+        "progressbar",
+      ) as HTMLProgressElement;
+
       // 不确定状态的进度条没有value属性
       await expect(progressBar.hasAttribute("value")).toBe(false);
-      
+
       // 验证颜色类
       await expect(progressBar).toHaveClass("ui-progress-primary", "ui-w-56");
     });
@@ -162,12 +166,12 @@ export const Colors: Story = {
     await step("验证所有颜色变体的进度条", async () => {
       const canvas = within(canvasElement);
       const progressBars = canvas.getAllByRole("progressbar");
-      
+
       // 验证控制器进度条
       const controlProgress = progressBars[0] as HTMLProgressElement;
       await expect(controlProgress.value).toBe(50);
       await expect(controlProgress.max).toBe(100);
-      
+
       // 验证各种颜色的进度条
       const colorVariants = [
         { color: "accent", value: 10 },
@@ -177,13 +181,13 @@ export const Colors: Story = {
         { color: "primary", value: 50 },
         { color: "secondary", value: 60 },
         { color: "success", value: 70 },
-        { color: "warning", value: 80 }
+        { color: "warning", value: 80 },
       ];
-      
+
       for (let i = 0; i < colorVariants.length; i++) {
         const { color, value } = colorVariants[i];
         const progressBar = progressBars[i + 1] as HTMLProgressElement;
-        
+
         await expect(progressBar).toHaveClass(`ui-progress-${color}`);
         await expect(progressBar.value).toBe(value);
         await expect(progressBar.max).toBe(100);

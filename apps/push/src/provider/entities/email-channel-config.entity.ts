@@ -1,5 +1,5 @@
-import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { Type } from 'class-transformer';
+import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
+import { Type } from "class-transformer";
 import {
   IsNotEmpty,
   IsString,
@@ -8,7 +8,7 @@ import {
   IsOptional,
   ValidateNested,
   IsJSON,
-} from 'class-validator';
+} from "class-validator";
 
 @Schema({ _id: false })
 export class EmailChannelSmtpDoc {

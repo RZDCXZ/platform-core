@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { Button } from '@repo/ui/button';
-import { Input } from '@repo/ui/input';
+import { Button } from "@repo/ui/button";
+import { Input } from "@repo/ui/input";
 
-import { useSnLookup } from '@/app/(admin)/sn-lookup/use-sn-lookup';
+import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
 
 function SnSearch() {
-  const [sn, setSn] = useState<string>('');
+  const [sn, setSn] = useState<string>("");
   const { handleHistoricalSearchSn } = useSnLookup();
   const [isError, setIsError] = useState(false);
   return (

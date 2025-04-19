@@ -17,8 +17,10 @@ const TextTruncate = forwardRef<HTMLDivElement, TextTruncateProps>(
     { text, maxLength = 15, suffix = "...", className, ...props },
     ref,
   ): ReactElement => {
-    const truncated = text &&
-      text.length > maxLength ? text.slice(0, maxLength) + suffix : text;
+    const truncated =
+      text && text.length > maxLength
+        ? text.slice(0, maxLength) + suffix
+        : text;
     return (
       <Tooltip message={text} position="top">
         <div {...props} className={cn("", className)} ref={ref}>

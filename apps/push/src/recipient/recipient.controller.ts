@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 
-import { CreateRecipientDto } from './dto/create-recipient.dto';
-import { ListRecipientQuery } from './dto/list-recipient.dto';
-import { UpdateRecipientDto } from './dto/update-recipient.dto';
-import { Recipient } from './entities/recipient.entity';
-import { RecipientService } from './recipient.service';
+import { CreateRecipientDto } from "./dto/create-recipient.dto";
+import { ListRecipientQuery } from "./dto/list-recipient.dto";
+import { UpdateRecipientDto } from "./dto/update-recipient.dto";
+import { Recipient } from "./entities/recipient.entity";
+import { RecipientService } from "./recipient.service";
 
-@ApiTags('recipient')
+@ApiTags("recipient")
 @ApiBearerAuth()
-@Controller('recipients')
+@Controller("recipients")
 export class RecipientController {
   constructor(private readonly recipientService: RecipientService) {}
 
   /**
    * Create recipient
    */
-  @ApiOperation({ operationId: 'createRecipient' })
+  @ApiOperation({ operationId: "createRecipient" })
   @ApiCreatedResponse({
-    description: 'Create recipient.',
+    description: "Create recipient.",
     type: Recipient,
   })
   @Post()
@@ -54,29 +54,29 @@ export class RecipientController {
   /**
    * List recipients
    */
-  @ApiOperation({ operationId: 'listRecipients' })
+  @ApiOperation({ operationId: "listRecipients" })
   @ApiOkResponse({
-    description: 'List recipients.',
+    description: "List recipients.",
     type: [Recipient],
   })
   @Get()
   async list(@Query() query: ListRecipientQuery, @Res() res: Response) {
     const count = await this.recipientService.count(query);
     const data = await this.recipientService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find recipient by searchCriteria
    */
-  @ApiOperation({ operationId: 'getRecipient' })
+  @ApiOperation({ operationId: "getRecipient" })
   @ApiOkResponse({
-    description: 'Get recipient by searchCriteria.',
+    description: "Get recipient by searchCriteria.",
     type: Recipient,
   })
-  @Get(':searchCriteria')
-  async get(@Param('searchCriteria') searchCriteria: string) {
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
     const recipient = await this.recipientService.get(searchCriteria);
     if (!recipient)
       throw new NotFoundException({
@@ -84,7 +84,7 @@ export class RecipientController {
         message: `recipient ${searchCriteria} not found.`,
         details: [
           {
-            field: 'searchCriteria',
+            field: "searchCriteria",
             message: `recipient ${searchCriteria} not found.`,
           },
         ],
@@ -94,14 +94,14 @@ export class RecipientController {
   /**
    * Update recipient
    */
-  @ApiOperation({ operationId: 'updateRecipient' })
+  @ApiOperation({ operationId: "updateRecipient" })
   @ApiOkResponse({
-    description: 'Update recipient.',
+    description: "Update recipient.",
     type: Recipient,
   })
-  @Patch(':recipientId')
+  @Patch(":recipientId")
   async update(
-    @Param('recipientId') recipientId: string,
+    @Param("recipientId") recipientId: string,
     @Body() updateDto: UpdateRecipientDto,
   ) {
     const recipient = await this.recipientService.update(
@@ -114,7 +114,7 @@ export class RecipientController {
         message: `recipient ${recipientId} not found.`,
         details: [
           {
-            field: 'recipientId',
+            field: "recipientId",
             message: `recipient ${recipientId} not found.`,
           },
         ],
@@ -125,12 +125,12 @@ export class RecipientController {
   /**
    * Delete recipient
    */
-  @ApiOperation({ operationId: 'deleteRecipient' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteRecipient" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':recipientId')
+  @Delete(":recipientId")
   async delete(
-    @Param('recipientId') recipientId: string,
+    @Param("recipientId") recipientId: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.recipientService.delete(recipientId, deleteDto);
@@ -139,13 +139,13 @@ export class RecipientController {
   /**
    * Sync recipient
    */
-  @ApiOperation({ operationId: 'syncRecipient' })
+  @ApiOperation({ operationId: "syncRecipient" })
   @ApiOkResponse({
-    description: 'Sync recipient.',
+    description: "Sync recipient.",
     type: Recipient,
   })
-  @Post('users/:userId/sync')
-  async syncUser(@Param('userId') userId: string) {
+  @Post("users/:userId/sync")
+  async syncUser(@Param("userId") userId: string) {
     const recipient = await this.recipientService.syncUser(userId);
     if (!recipient)
       throw new NotFoundException({
@@ -153,7 +153,7 @@ export class RecipientController {
         message: `recipient with userId ${userId} not found.`,
         details: [
           {
-            field: 'userId',
+            field: "userId",
             message: `recipient with userId ${userId} not found.`,
           },
         ],
@@ -164,13 +164,13 @@ export class RecipientController {
   /**
    * restore recipient
    */
-  @ApiOperation({ operationId: 'restoreRecipient' })
+  @ApiOperation({ operationId: "restoreRecipient" })
   @ApiOkResponse({
-    description: 'Restore recipient.',
+    description: "Restore recipient.",
     type: Recipient,
   })
-  @Post(':recipientId/@restore')
-  async restore(@Param('recipientId') recipientId: string) {
+  @Post(":recipientId/@restore")
+  async restore(@Param("recipientId") recipientId: string) {
     return this.recipientService.restore(recipientId);
   }
 }

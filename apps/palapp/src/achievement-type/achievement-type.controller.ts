@@ -1,19 +1,19 @@
-import { Controller, Get, Param, Query, Res } from '@nestjs/common';
+import { Controller, Get, Param, Query, Res } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { AchievementTypeService } from './achievement-type.service';
-import { PalAppListAchievementTypeQuery } from './dto/list-achievement-type.dto';
-import { PalAppAchievementType } from './entities/achievement-type.entity';
+import { AchievementTypeService } from "./achievement-type.service";
+import { PalAppListAchievementTypeQuery } from "./dto/list-achievement-type.dto";
+import { PalAppAchievementType } from "./entities/achievement-type.entity";
 
-@ApiTags('achievement-types')
+@ApiTags("achievement-types")
 @ApiBearerAuth()
-@Controller('achievement-types')
+@Controller("achievement-types")
 export class AchievementTypeController {
   constructor(
     private readonly achievementTypeService: AchievementTypeService,
@@ -22,9 +22,9 @@ export class AchievementTypeController {
   /**
    * List achievementTypes
    */
-  @ApiOperation({ operationId: 'listAchievementType' })
+  @ApiOperation({ operationId: "listAchievementType" })
   @ApiOkResponse({
-    description: 'A paged array of achievementType.',
+    description: "A paged array of achievementType.",
     type: [PalAppAchievementType],
   })
   @Get()
@@ -33,20 +33,20 @@ export class AchievementTypeController {
     @Res() res: Response,
   ) {
     const { count, list } = await this.achievementTypeService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 
   /**
    * Find achievementType by id
    */
-  @ApiOperation({ operationId: 'getAchievementType' })
+  @ApiOperation({ operationId: "getAchievementType" })
   @ApiOkResponse({
-    description: 'The achievementType with expected id.',
+    description: "The achievementType with expected id.",
     type: PalAppAchievementType,
   })
-  @Get(':achievementTypeId')
-  async get(@Param('achievementTypeId') achievementTypeId: string) {
+  @Get(":achievementTypeId")
+  async get(@Param("achievementTypeId") achievementTypeId: string) {
     return await this.achievementTypeService.get(achievementTypeId);
   }
 }

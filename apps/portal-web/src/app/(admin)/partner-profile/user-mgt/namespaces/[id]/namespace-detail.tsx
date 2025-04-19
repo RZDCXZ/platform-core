@@ -1,13 +1,13 @@
-import { Badge } from '@repo/ui/badge';
-import { Card, CardBody } from '@repo/ui/cards';
+import { Badge } from "@repo/ui/badge";
+import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
-import type { Namespace } from '@/features/namespace';
-import { getRoleText } from '@/features/role';
+import type { Namespace } from "@/features/namespace";
+import { getRoleText } from "@/features/role";
 
 function NamesapceDetail({ namespace }: { namespace: Namespace }) {
   return (
@@ -16,7 +16,7 @@ function NamesapceDetail({ namespace }: { namespace: Namespace }) {
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem key="1" label="ID:">
-              {namespace.key || '--'}
+              {namespace.key || "--"}
             </DescriptionItem>
             <DescriptionItem key="2" label="默认角色:">
               {namespace.registerDefaultRoles?.length
@@ -28,7 +28,7 @@ function NamesapceDetail({ namespace }: { namespace: Namespace }) {
                       {getRoleText(role)}
                     </Badge>
                   ))
-                : '--'}
+                : "--"}
             </DescriptionItem>
           </DescriptionContent>
         </Description>

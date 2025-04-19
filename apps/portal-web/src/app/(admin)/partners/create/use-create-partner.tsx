@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { createPartnerWithBaseInfo } from '@/app/(admin)/partners/action';
-import type { CreatePartnerSchemaType } from '@/app/(admin)/partners/schema';
-import { createPartnerSchema } from '@/app/(admin)/partners/schema';
-import type { Namespace } from '@/features/namespace';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { createPartnerWithBaseInfo } from "@/app/(admin)/partners/action";
+import type { CreatePartnerSchemaType } from "@/app/(admin)/partners/schema";
+import { createPartnerSchema } from "@/app/(admin)/partners/schema";
+import type { Namespace } from "@/features/namespace";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   scopes: Namespace[];
@@ -31,9 +31,9 @@ const useHook = ({ scopes }: HookProp) => {
   const { control, handleSubmit, setError } = useForm<CreatePartnerSchemaType>({
     resolver: zodResolver(createPartnerSchema),
     defaultValues: {
-      name: '',
-      loginEmailDomain: '',
-      loginNsKey: '',
+      name: "",
+      loginEmailDomain: "",
+      loginNsKey: "",
     },
   });
 
@@ -49,12 +49,12 @@ const useHook = ({ scopes }: HookProp) => {
     setIsLoading(true);
     const response = await createPartnerWithBaseInfo(data);
     if (response.success) {
-      toaster.success('合作伙伴创建成功');
+      toaster.success("合作伙伴创建成功");
       router.push(routes.apps.partner.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '合作伙伴创建失败');
+      toaster.error(response.message || "合作伙伴创建失败");
     }
     setIsLoading(false);
   });

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { Children, type ReactNode, isValidElement } from 'react';
+import React, { Children, type ReactNode, isValidElement } from "react";
 
-import { cn } from '@repo/ui/helpers';
+import { cn } from "@repo/ui/helpers";
 
-import { FormItem } from './form-item';
+import { FormItem } from "./form-item";
 
 export interface FormContainerProps {
   title?: string;
@@ -37,7 +37,7 @@ export function FormContainer({
           {title}
         </div>
       ) : null}
-      <div className={cn('grid grid-cols-1 gap-6', className)}>
+      <div className={cn("grid grid-cols-1 gap-6", className)}>
         {Children.map(children, (child) => {
           if (!child) {
             return null;

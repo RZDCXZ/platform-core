@@ -210,7 +210,7 @@ export function MediaCardList({
   uploads,
   onDelete,
   uploadItemClassName,
-  customActions
+  customActions,
 }: {
   uploads: UploadsState;
   onDelete: (id: string) => void;

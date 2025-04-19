@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { Project, ProjectSchema } from './entities/project.entity';
-import { ProjectController } from './project.controller';
-import { ProjectService } from './project.service';
+import { Project, ProjectSchema } from "./entities/project.entity";
+import { ProjectController } from "./project.controller";
+import { ProjectService } from "./project.service";
 
 @Module({
   imports: [

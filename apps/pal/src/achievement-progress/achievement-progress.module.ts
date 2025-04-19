@@ -1,15 +1,15 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { DeviceLogModule } from 'src/device-log';
-import { UserModule } from 'src/user';
+import { DeviceLogModule } from "src/device-log";
+import { UserModule } from "src/user";
 
-import { AchievementProgressController } from './achievement-progress.controller';
-import { AchievementProgressService } from './achievement-progress.service';
+import { AchievementProgressController } from "./achievement-progress.controller";
+import { AchievementProgressService } from "./achievement-progress.service";
 import {
   AchievementProgress,
   AchievementProgressSchema,
-} from './entities/achievement-progress.entity';
+} from "./entities/achievement-progress.entity";
 
 @Module({
   imports: [

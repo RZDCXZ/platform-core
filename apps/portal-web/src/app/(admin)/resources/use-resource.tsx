@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { type Resource } from '@/features/resource/types';
-import type { ResourceLabel } from '@/features/resource-label';
+import { type Resource } from "@/features/resource/types";
+import type { ResourceLabel } from "@/features/resource-label";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
-import { deleteResourceById } from './action';
-import type { SearchResourceSchemaType } from './schema';
-import { searchResourceSchema } from './schema';
+import { deleteResourceById } from "./action";
+import type { SearchResourceSchemaType } from "./schema";
+import { searchResourceSchema } from "./schema";
 
 interface HookProp {
   resource: Resource[];
@@ -64,10 +64,10 @@ const useHook = ({
   } = useForm<SearchResourceSchemaType>({
     resolver: zodResolver(searchResourceSchema),
     defaultValues: {
-      id: '',
-      name: '',
+      id: "",
+      name: "",
       labelIds: [],
-      contentTypeStart: '',
+      contentTypeStart: "",
     },
   });
 
@@ -108,7 +108,7 @@ const useHook = ({
     router.push(`?${queryString}`);
   };
   // 资源删除
-  const showDeleteResourceConfirmation = (id: Resource['id']) => {
+  const showDeleteResourceConfirmation = (id: Resource["id"]) => {
     resourceDeleteConfirmationRef.current?.showModal();
     setResourceToBeDelete(resource.find(({ id: cId }) => cId === id));
   };
@@ -117,7 +117,7 @@ const useHook = ({
       const response = await deleteResourceById(resourceToBeDelete.id);
       if (response.success) {
         setResourceToBeDelete(undefined);
-        toaster.success('资源删除成功');
+        toaster.success("资源删除成功");
       }
     }
   };

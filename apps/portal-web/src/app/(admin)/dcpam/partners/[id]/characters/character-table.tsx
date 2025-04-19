@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { getCharacterColumns } from '@/app/(admin)/dcpam/partners/[id]/characters/character-columns';
-import { useCharacters } from '@/app/(admin)/dcpam/partners/[id]/characters/use-characters';
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { permissions } from '@/lib/routes';
+import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
+import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { permissions } from "@/lib/routes";
 
-import { CharacterInfo } from './character-info';
+import { CharacterInfo } from "./character-info";
 
 function CharacterTable() {
   const {
@@ -60,7 +60,7 @@ function CharacterTable() {
                   color="primary"
                   disabled={isAllListed}
                   onClick={() => {
-                    showAllAccessPolicyOperation('put');
+                    showAllAccessPolicyOperation("put");
                   }}
                   size="sm"
                 >
@@ -71,7 +71,7 @@ function CharacterTable() {
                   color="primary"
                   disabled={isAllUnlisted}
                   onClick={() => {
-                    showAllAccessPolicyOperation('remove');
+                    showAllAccessPolicyOperation("remove");
                   }}
                   size="sm"
                 >
@@ -129,7 +129,7 @@ function CharacterTable() {
           </Button>
         </form>
         <ModalHeader className="font-bold">
-          {characterInfo?.accessPolicy ? '角色下架确认' : '角色上架确认'}
+          {characterInfo?.accessPolicy ? "角色下架确认" : "角色上架确认"}
         </ModalHeader>
         <ModalBody>
           {characterInfo?.accessPolicy
@@ -167,10 +167,10 @@ function CharacterTable() {
           </Button>
         </form>
         <ModalHeader className="font-bold">
-          {batchOperationType === 'remove' ? '角色下架确认' : '角色上架确认'}
+          {batchOperationType === "remove" ? "角色下架确认" : "角色上架确认"}
         </ModalHeader>
         <ModalBody>
-          {batchOperationType === 'remove'
+          {batchOperationType === "remove"
             ? `确认将这 ${amount} 个角色从企业 ${scope} 下架吗?`
             : `确认将这 ${amount} 个角色上架至企业 ${scope} 吗?`}
         </ModalBody>

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from "react";
 
-import { read, utils } from 'xlsx-js-style';
+import { read, utils } from "xlsx-js-style";
 
 import {
   updateDeviceStatusAction,
   updateDeviceSalesOrder,
   outboundDeviceAction,
-} from '@/app/(admin)/stock/action';
-import type { StatusItem, SyncStatus } from '@/components/batch-action-modal';
+} from "@/app/(admin)/stock/action";
+import type { StatusItem, SyncStatus } from "@/components/batch-action-modal";
 
 // 定义订单数据结构
 export interface OrderData {
@@ -50,7 +50,7 @@ export function useOrderSyncDrawer({
     setSelectedFile(null);
     setUploadError(undefined);
     if (fileInputRef.current) {
-      fileInputRef.current.value = '';
+      fileInputRef.current.value = "";
     }
   }, []);
 
@@ -70,7 +70,7 @@ export function useOrderSyncDrawer({
       setUploadError(undefined);
 
       if (file.size === 0) {
-        setUploadError('上传的文件为空');
+        setUploadError("上传的文件为空");
         return false;
       }
 
@@ -78,10 +78,10 @@ export function useOrderSyncDrawer({
       reader.onload = (event) => {
         try {
           const data = event.target?.result;
-          const workbook = read(data, { type: 'array' });
+          const workbook = read(data, { type: "array" });
 
           if (!workbook.SheetNames.length) {
-            throw new Error('Excel 文件格式错误：未找到工作表');
+            throw new Error("Excel 文件格式错误：未找到工作表");
           }
 
           const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
@@ -90,13 +90,13 @@ export function useOrderSyncDrawer({
           });
 
           if (jsonData.length <= 1) {
-            throw new Error('Excel 文件内容为空');
+            throw new Error("Excel 文件内容为空");
           }
 
           // 检查列数是否为2
           const headerRow = jsonData[0] as string[];
           if (headerRow.length !== 2) {
-            throw new Error('文件格式错误');
+            throw new Error("文件格式错误");
           }
 
           const rows = jsonData.slice(1) as string[][];
@@ -127,14 +127,14 @@ export function useOrderSyncDrawer({
 
           setParsedData(retailData);
         } catch (error) {
-          setUploadError(error instanceof Error ? error.message : '未知错误');
+          setUploadError(error instanceof Error ? error.message : "未知错误");
           setParsedData([]);
           return false;
         }
       };
 
       reader.onerror = () => {
-        setUploadError('文件读取失败');
+        setUploadError("文件读取失败");
         setParsedData([]);
       };
 
@@ -142,12 +142,12 @@ export function useOrderSyncDrawer({
 
       // 重置input，允许上传相同文件
       if (fileInputRef.current) {
-        fileInputRef.current.value = '';
+        fileInputRef.current.value = "";
       }
 
       return false;
     } catch (error) {
-      setUploadError(error instanceof Error ? error.message : '未知错误');
+      setUploadError(error instanceof Error ? error.message : "未知错误");
       setParsedData([]);
       return false;
     }
@@ -161,41 +161,41 @@ export function useOrderSyncDrawer({
     async (item) => {
       const results = await Promise.allSettled([
         // 更新设备状态
-        updateDeviceStatusAction(item.sn, 'SHIPPED'),
+        updateDeviceStatusAction(item.sn, "SHIPPED"),
         // 出库
-        outboundDeviceAction(item.sn, 'RETAIL'),
+        outboundDeviceAction(item.sn, "RETAIL"),
         // 更新设备销售单号
         updateDeviceSalesOrder(item.sn, item.salesOrderNo),
       ]);
 
       const salesStatus = {
-        status: (results[0].status === 'fulfilled' && results[0].value.success
-          ? 'success'
-          : 'danger') as SyncStatus,
+        status: (results[0].status === "fulfilled" && results[0].value.success
+          ? "success"
+          : "danger") as SyncStatus,
         errorMsg:
-          results[0].status === 'fulfilled'
-            ? results[0].value.message || ''
-            : '请求失败',
+          results[0].status === "fulfilled"
+            ? results[0].value.message || ""
+            : "请求失败",
       };
 
       const stockStatus = {
-        status: (results[1].status === 'fulfilled' && results[1].value.success
-          ? 'success'
-          : 'danger') as SyncStatus,
+        status: (results[1].status === "fulfilled" && results[1].value.success
+          ? "success"
+          : "danger") as SyncStatus,
         errorMsg:
-          results[1].status === 'fulfilled'
-            ? results[1].value.message || ''
-            : '请求失败',
+          results[1].status === "fulfilled"
+            ? results[1].value.message || ""
+            : "请求失败",
       };
 
       const orderStatus = {
-        status: (results[2].status === 'fulfilled' && results[2].value.success
-          ? 'success'
-          : 'danger') as SyncStatus,
+        status: (results[2].status === "fulfilled" && results[2].value.success
+          ? "success"
+          : "danger") as SyncStatus,
         errorMsg:
-          results[2].status === 'fulfilled'
-            ? results[2].value.message || ''
-            : '请求失败',
+          results[2].status === "fulfilled"
+            ? results[2].value.message || ""
+            : "请求失败",
       };
 
       return {

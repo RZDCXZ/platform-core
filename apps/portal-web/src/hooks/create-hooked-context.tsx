@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import type { ReactNode } from 'react';
-import { createContext, useContext } from 'react';
+import type { ReactNode } from "react";
+import { createContext, useContext } from "react";
 
 const createHookedContext = <T, E>(fn: (props: E) => T) => {
   type HookReturnType = ReturnType<typeof fn>;

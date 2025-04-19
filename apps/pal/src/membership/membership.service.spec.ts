@@ -1,23 +1,23 @@
-import { faker } from '@faker-js/faker';
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getQueueToken } from '@nestjs/bull';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getQueueToken } from "@nestjs/bull";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
-import { settings } from 'src/config';
+import { Campaign, CampaignSchema, CampaignService } from "src/campaign";
+import { settings } from "src/config";
 import {
   DeviceGiftCard,
   DeviceGiftCardSchema,
   DeviceGiftCardService,
-} from 'src/device-gift-card';
-import { MembershipRenewedEvent } from 'src/events';
-import { Order, OrderSchema, OrderService, OrderStatus } from 'src/order';
-import { Payment, PaymentSchema, PaymentService } from 'src/payment';
+} from "src/device-gift-card";
+import { MembershipRenewedEvent } from "src/events";
+import { Order, OrderSchema, OrderService, OrderStatus } from "src/order";
+import { Payment, PaymentSchema, PaymentService } from "src/payment";
 import {
   Plan,
   PlanChannel,
@@ -25,19 +25,19 @@ import {
   PlanSchema,
   PlanService,
   PlanType,
-} from 'src/plan';
+} from "src/plan";
 import {
   Subscription,
   SubscriptionSchema,
   SubscriptionService,
   SubscriptionStatus,
-} from 'src/subscription';
-import { UserService } from 'src/user';
+} from "src/subscription";
+import { UserService } from "src/user";
 
-import { AddSubtractPointDto } from './dto/add-subtract-point.dto';
-import { CreateMembershipDto } from './dto/create-membership.dto';
-import { Membership, MembershipSchema } from './entities/membership.entity';
-import { MembershipService } from './membership.service';
+import { AddSubtractPointDto } from "./dto/add-subtract-point.dto";
+import { CreateMembershipDto } from "./dto/create-membership.dto";
+import { Membership, MembershipSchema } from "./entities/membership.entity";
+import { MembershipService } from "./membership.service";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-membership-test`;
 
@@ -46,14 +46,14 @@ const mockMembership = (
   uid?: string,
 ): CreateMembershipDto => ({
   gtmLabels: gtmLabels || [],
-  uid: uid || '6711f5e3e7868fc9830285f5',
+  uid: uid || "6711f5e3e7868fc9830285f5",
 });
 
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('MembershipService', () => {
+describe("MembershipService", () => {
   let membershipService: MembershipService;
   let orderService: OrderService;
   let paymentService: PaymentService;
@@ -119,7 +119,7 @@ describe('MembershipService', () => {
           useValue: subscriptionModel,
         },
         {
-          provide: getQueueToken('pending-renew-subscription-actions'),
+          provide: getQueueToken("pending-renew-subscription-actions"),
           useValue: {
             add: jest.fn(),
           },
@@ -146,9 +146,9 @@ describe('MembershipService', () => {
     planService = module.get<PlanService>(PlanService);
     (getUser as jest.Mock).mockResolvedValue({
       data: {
-        id: '6711f5e3e7868fc9830285f5',
+        id: "6711f5e3e7868fc9830285f5",
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -167,27 +167,27 @@ describe('MembershipService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(membershipService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createMembership', () => {
-    it('should create a membership', async () => {
+  describe("createMembership", () => {
+    it("should create a membership", async () => {
       const toBeCreated = mockMembership();
       const membership = await membershipService.create(toBeCreated);
       expect(membership).toBeDefined();
-      expect(membership.userScope).toBe('scope');
+      expect(membership.userScope).toBe("scope");
       expect(membership).toMatchObject(toBeCreated);
     });
   });
 
-  describe('updateMembership', () => {
-    it('should update a membership', async () => {
+  describe("updateMembership", () => {
+    it("should update a membership", async () => {
       const toBeCreated = mockMembership();
       const membership = await membershipService.create(toBeCreated);
       const updateDoc = {
@@ -195,35 +195,35 @@ describe('MembershipService', () => {
       };
       const updated = await membershipService.update(membership.id, updateDoc);
       expect(updated).toBeDefined();
-      expect(updated.userScope).toBe('scope');
+      expect(updated.userScope).toBe("scope");
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('listMembership', () => {
-    it('should list membership', async () => {
-      await membershipService.create(mockMembership(undefined, 'id_1'));
-      await membershipService.create(mockMembership(undefined, 'id_2'));
-      await membershipService.create(mockMembership(undefined, 'id_3'));
+  describe("listMembership", () => {
+    it("should list membership", async () => {
+      await membershipService.create(mockMembership(undefined, "id_1"));
+      await membershipService.create(mockMembership(undefined, "id_2"));
+      await membershipService.create(mockMembership(undefined, "id_3"));
       const memberships = await membershipService.list({});
       expect(memberships).toBeDefined();
       expect(memberships).toHaveLength(3);
     });
   });
 
-  describe('countMembership', () => {
-    it('should count membership', async () => {
-      await membershipService.create(mockMembership(undefined, 'id_1'));
-      await membershipService.create(mockMembership(undefined, 'id_2'));
-      await membershipService.create(mockMembership(undefined, 'id_3'));
+  describe("countMembership", () => {
+    it("should count membership", async () => {
+      await membershipService.create(mockMembership(undefined, "id_1"));
+      await membershipService.create(mockMembership(undefined, "id_2"));
+      await membershipService.create(mockMembership(undefined, "id_3"));
       const count = await membershipService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getMembership', () => {
-    it('should get a membership', async () => {
+  describe("getMembership", () => {
+    it("should get a membership", async () => {
       const toBeCreated = mockMembership();
       const membership = await membershipService.create(toBeCreated);
       const found = await membershipService.get(membership.id);
@@ -232,8 +232,8 @@ describe('MembershipService', () => {
     });
   });
 
-  describe('deleteMembership', () => {
-    it('should delete a membership', async () => {
+  describe("deleteMembership", () => {
+    it("should delete a membership", async () => {
       const toBeCreated = mockMembership();
       const membership = await membershipService.create(toBeCreated);
       const deleted = await membershipService.delete(membership.id);
@@ -242,8 +242,8 @@ describe('MembershipService', () => {
     });
   });
 
-  describe('getOrCreate', () => {
-    it('should get or create a membership by uid', async () => {
+  describe("getOrCreate", () => {
+    it("should get or create a membership by uid", async () => {
       const uid = mockMembership().uid;
 
       // only upsert with uid
@@ -253,18 +253,18 @@ describe('MembershipService', () => {
         },
         {
           uid,
-          expiryUnixSec: dayjs().subtract(1, 'day').unix(),
+          expiryUnixSec: dayjs().subtract(1, "day").unix(),
         },
       );
 
       expect(membership).toBeDefined();
       expect(membership.uid).toBe(uid);
-      expect(membership.userScope).toBe('scope');
+      expect(membership.userScope).toBe("scope");
       expect(membership.expireAt).toBeDefined();
       expect(
         dayjs(membership.expireAt)
-          .startOf('day')
-          .diff(dayjs().startOf('day'), 'days'),
+          .startOf("day")
+          .diff(dayjs().startOf("day"), "days"),
       ).toBe(-1);
 
       // 第二次调用，修改字段，但是无效
@@ -274,8 +274,8 @@ describe('MembershipService', () => {
         },
         {
           uid,
-          expireAt: dayjs().add(1, 'day').toDate(),
-          gtmLabels: ['label1', 'label2'],
+          expireAt: dayjs().add(1, "day").toDate(),
+          gtmLabels: ["label1", "label2"],
         },
       );
 
@@ -284,29 +284,29 @@ describe('MembershipService', () => {
       expect(membership.expireAt).toBeDefined();
       expect(
         dayjs(membership.expireAt)
-          .startOf('day')
-          .diff(dayjs().startOf('day'), 'days'),
+          .startOf("day")
+          .diff(dayjs().startOf("day"), "days"),
       ).toBe(-1);
       expect(membership.gtmLabels.length).toBe(0);
     });
   });
 
-  describe('renewMembership', () => {
-    it('should renew a membership success with order', async () => {
+  describe("renewMembership", () => {
+    it("should renew a membership success with order", async () => {
       const uid = new ObjectId().toString();
       const channel = PlanChannel.DEVICE_GIFT_CARD;
 
       const mPlan = {
-        name: 'test',
+        name: "test",
         channelItems: [
           {
             channel,
-            config: 'sss',
+            config: "sss",
           },
         ],
         type: PlanType.ONE_TIME,
         period: PlanPeriod.QUARTER,
-        discountPrice: '20',
+        discountPrice: "20",
       };
 
       const plan = await planService.create(mPlan);
@@ -352,7 +352,7 @@ describe('MembershipService', () => {
       expect(
         dayjs(paymentData.expireAtAfterPurchase).diff(
           membership.expireAt,
-          'days',
+          "days",
         ),
       ).toBe(0);
 
@@ -364,21 +364,21 @@ describe('MembershipService', () => {
       expect(newOrder.channel).toBe(payment.channel);
     });
 
-    it('should renew a membership success with subscription', async () => {
+    it("should renew a membership success with subscription", async () => {
       const uid = new ObjectId().toString();
       const channel = PlanChannel.DEVICE_GIFT_CARD;
 
       const mPlan = {
-        name: 'test',
+        name: "test",
         channelItems: [
           {
             channel,
-            config: 'sss',
+            config: "sss",
           },
         ],
         type: PlanType.SUBSCRIPTION,
         period: PlanPeriod.MONTH,
-        discountPrice: '20',
+        discountPrice: "20",
       };
 
       const plan = await planService.create(mPlan);
@@ -386,7 +386,7 @@ describe('MembershipService', () => {
       const mSubscription = {
         uid,
         planId: plan.id,
-        nextRenewAt: dayjs().add(1, 'day').toDate(),
+        nextRenewAt: dayjs().add(1, "day").toDate(),
         channel,
       };
 
@@ -413,7 +413,7 @@ describe('MembershipService', () => {
       // should update subscription
       const newSubscription = await subscriptionService.get(subscription.id);
       // 今天加上订阅周期天数再减若干小时，由于相差数毫秒，计算时会减去 1 小时
-      expect(dayjs(newSubscription.nextRenewAt).diff(dayjs(), 'h')).toBe(
+      expect(dayjs(newSubscription.nextRenewAt).diff(dayjs(), "h")).toBe(
         31 * 24 - settings.subscription.triggerBufferTime - 1,
       );
       expect(newSubscription.renewCount).toBe(1);
@@ -427,26 +427,26 @@ describe('MembershipService', () => {
       expect(
         dayjs(paymentData.expireAtAfterPurchase).diff(
           membership.expireAt,
-          'days',
+          "days",
         ),
       ).toBe(0);
     });
 
-    it('renewCount + 1 >= maximumRenewCount, should cancel subscription after renew', async () => {
+    it("renewCount + 1 >= maximumRenewCount, should cancel subscription after renew", async () => {
       const uid = new ObjectId().toString();
       const channel = PlanChannel.DEVICE_GIFT_CARD;
 
       const mPlan = {
-        name: 'test',
+        name: "test",
         channelItems: [
           {
             channel,
-            config: 'sss',
+            config: "sss",
           },
         ],
         type: PlanType.SUBSCRIPTION,
         period: PlanPeriod.MONTH,
-        discountPrice: '20',
+        discountPrice: "20",
       };
 
       const plan = await planService.create(mPlan);
@@ -454,7 +454,7 @@ describe('MembershipService', () => {
       const mSubscription = {
         uid,
         planId: plan.id,
-        nextRenewAt: dayjs().add(1, 'day').toDate(),
+        nextRenewAt: dayjs().add(1, "day").toDate(),
         channel,
         maximumRenewCount: 1,
       };
@@ -480,10 +480,10 @@ describe('MembershipService', () => {
     });
   });
 
-  describe('pointBalance', () => {
-    it('should add and subtract point for membership', async () => {
+  describe("pointBalance", () => {
+    it("should add and subtract point for membership", async () => {
       const membership = await membershipService.create(
-        mockMembership(undefined, 'id_1'),
+        mockMembership(undefined, "id_1"),
       );
       const addDto: AddSubtractPointDto = {
         amount: 100,

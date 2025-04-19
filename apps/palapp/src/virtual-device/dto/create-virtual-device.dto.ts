@@ -1,19 +1,19 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional } from "class-validator";
 
-import { PalAppVirtualDeviceDoc } from 'src/virtual-device/entities/virtual-device.entity';
+import { PalAppVirtualDeviceDoc } from "src/virtual-device/entities/virtual-device.entity";
 
 export class PalAppCreateVirtualDeviceDto extends OmitType(
   PalAppVirtualDeviceDoc,
   [
-    'presetPrompts',
-    'uid',
-    'bindAt',
-    'familyMembers',
-    'lastUsedAt',
-    'miTheory',
-    'jungTheory',
-    'epithet',
+    "presetPrompts",
+    "uid",
+    "bindAt",
+    "familyMembers",
+    "lastUsedAt",
+    "miTheory",
+    "jungTheory",
+    "epithet",
   ] as const,
 ) {
   /**

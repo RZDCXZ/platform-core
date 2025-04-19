@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
+import { useForm } from "react-hook-form";
 
-import { updateWarehouseById } from '@/app/(admin)/partner-profile/user-mgt/action';
-import type { Warehouse } from '@/features/partner';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
+import { updateWarehouseById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { Warehouse } from "@/features/partner";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
-import type { WdtWarehouseEditSchemaType } from './schema';
-import { wdtWarehouseEditSchema } from './schema';
+import type { WdtWarehouseEditSchemaType } from "./schema";
+import { wdtWarehouseEditSchema } from "./schema";
 
 export interface ListWarehouse extends Warehouse {
   id: string;
@@ -32,8 +32,8 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     useForm<WdtWarehouseEditSchemaType>({
       resolver: zodResolver(wdtWarehouseEditSchema),
       defaultValues: {
-        type: '',
-        name: '',
+        type: "",
+        name: "",
       },
     });
 
@@ -52,13 +52,13 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     };
     const response = await updateWarehouseById(id, transformedData);
     if (response.success) {
-      toaster.success('仓库管理列表创建成功');
+      toaster.success("仓库管理列表创建成功");
       createRef.current?.close();
       reset();
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '仓库管理列表创建失败');
+      toaster.error(response.message || "仓库管理列表创建失败");
     }
     setIsLoading(false);
   });
@@ -88,18 +88,18 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     try {
       const response = await updateWarehouseById(id, transformedData);
       if (response.success) {
-        toaster.success('仓库管理列表已更新');
+        toaster.success("仓库管理列表已更新");
       } else {
-        toaster.error(response.message || '仓库管理列表更新失败');
+        toaster.error(response.message || "仓库管理列表更新失败");
       }
     } catch (error) {
-      toaster.error('更新失败，请重试');
+      toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const showDeleteConfirmation = (warehouseId: ListWarehouse['id']) => {
+  const showDeleteConfirmation = (warehouseId: ListWarehouse["id"]) => {
     deleteConfirmationRef.current?.showModal();
     setToBeDelete(warehouseList.find(({ id: cid }) => cid === warehouseId));
   };
@@ -116,12 +116,12 @@ const useHook = ({ warehouseList, id }: HookProp) => {
       try {
         const response = await updateWarehouseById(id, transformedData);
         if (response.success) {
-          toaster.success('仓库管理列表删除成功');
+          toaster.success("仓库管理列表删除成功");
         } else {
-          toaster.error(response.message || '仓库管理列表删除失败');
+          toaster.error(response.message || "仓库管理列表删除失败");
         }
       } catch (error) {
-        toaster.error('删除失败，请重试');
+        toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
       }

@@ -1,11 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { IsOptional } from "class-validator";
 
-import { Character } from 'src/character';
-import { ChatTopic } from 'src/chat-topic';
-import { Voice } from 'src/voice';
+import { Character } from "src/character";
+import { ChatTopic } from "src/chat-topic";
+import { Voice } from "src/voice";
 
-import { AccessPolicyDoc } from '../entities/access-policy.entity';
+import { AccessPolicyDoc } from "../entities/access-policy.entity";
 
 export class AccessPolicyListResult extends AccessPolicyDoc {
   @IsOptional()

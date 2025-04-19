@@ -1,19 +1,19 @@
-import type { Gender, Person } from '@haivivi/pal-sdk-ts-fetch';
+import type { Gender, Person } from "@haivivi/pal-sdk-ts-fetch";
 
-import type { AccessPolicy } from 'src/features/access-policy';
-import type { Voice } from 'src/features/voice';
+import type { AccessPolicy } from "src/features/access-policy";
+import type { Voice } from "src/features/voice";
 
-type CharacterType = 'IP' | 'PRESET';
+type CharacterType = "IP" | "PRESET";
 
 type ScopeLevel =
-  | 'NAMESPACE'
-  | 'USER'
-  | 'VIRTUAL_DEVICE'
-  | 'DEVICE_SERIES'
-  | 'DEVICE'
-  | 'CHARACTER';
+  | "NAMESPACE"
+  | "USER"
+  | "VIRTUAL_DEVICE"
+  | "DEVICE_SERIES"
+  | "DEVICE"
+  | "CHARACTER";
 
-type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC';
+type ResourceType = "CHARACTER" | "VOICE" | "CHAT_TOPIC";
 
 interface Tag {
   name: string;
@@ -40,23 +40,23 @@ interface TunedLLM {
 }
 
 enum CharacterTypeEnum {
-  IP = 'IP',
-  PRESET = 'PRESET',
+  IP = "IP",
+  PRESET = "PRESET",
 }
 
 enum ScopeLevelEnum {
-  NAMESPACE = 'NAMESPACE',
-  USER = 'USER',
-  VIRTUAL_DEVICE = 'VIRTUAL_DEVICE',
-  DEVICE_SERIES = 'DEVICE_SERIES',
-  DEVICE = 'DEVICE',
-  CHARACTER = 'CHARACTER',
+  NAMESPACE = "NAMESPACE",
+  USER = "USER",
+  VIRTUAL_DEVICE = "VIRTUAL_DEVICE",
+  DEVICE_SERIES = "DEVICE_SERIES",
+  DEVICE = "DEVICE",
+  CHARACTER = "CHARACTER",
 }
 
 enum ResourceTypeEnum {
-  CHARACTER = 'CHARACTER',
-  VOICE = 'VOICE',
-  CHAT_TOPIC = 'CHAT_TOPIC',
+  CHARACTER = "CHARACTER",
+  VOICE = "VOICE",
+  CHAT_TOPIC = "CHAT_TOPIC",
 }
 
 export interface Asset {
@@ -112,21 +112,21 @@ interface ListCharactersQuery {
   type?: CharacterType;
   gender?: Gender;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'deviceNum'
-    | '-deviceNum'
-    | 'displayOrder'
-    | '-displayOrder';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "deviceNum"
+    | "-deviceNum"
+    | "displayOrder"
+    | "-displayOrder";
   id?: string[];
   name_like?: string;
   keywords_like?: string;
   displayOrder_gt?: number;
   displayOrder_lt?: number;
-  'designer.name'?: string;
-  'animator.name'?: string;
+  "designer.name"?: string;
+  "animator.name"?: string;
   series_nin?: number[];
   tagIds_nin?: string[];
   tunedLLMId_ne?: string;
@@ -144,7 +144,7 @@ interface ListCharactersQuery {
 interface CreateCharacterDto
   extends Pick<
     ListCharactersQuery,
-    'gender' | 'tagIds' | 'tunedLLMId' | 'voiceId' | 'series' | 'keywords'
+    "gender" | "tagIds" | "tunedLLMId" | "voiceId" | "series" | "keywords"
   > {
   type: CharacterType;
   name: string;
@@ -161,11 +161,11 @@ interface CreateCharacterDto
   displayOrder?: number;
 }
 
-interface UpdateCharacterDto extends Omit<CreateCharacterDto, 'type' | 'name'> {
-  'designer.name'?: string;
-  'designer.avatar'?: string;
-  'animator.name'?: string;
-  'animator.avatar'?: string;
+interface UpdateCharacterDto extends Omit<CreateCharacterDto, "type" | "name"> {
+  "designer.name"?: string;
+  "designer.avatar"?: string;
+  "animator.name"?: string;
+  "animator.avatar"?: string;
   type?: CharacterType;
   name?: string;
 }
@@ -176,7 +176,7 @@ interface ListTagsQuery {
   color?: string;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 
 interface ListTunedLlmQuery {
@@ -185,18 +185,18 @@ interface ListTunedLlmQuery {
   llm?: string;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 interface ListVoiceQuery {
   limit?: number;
   offset?: number;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'displayOrder'
-    | '-displayOrder';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "displayOrder"
+    | "-displayOrder";
   displayOrder_gt?: number;
   displayOrder_lt?: number;
   id?: string[];
@@ -226,12 +226,12 @@ interface ListCharacterByPolicyQuery {
   limit?: number;
   offset?: number;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'displayOrder'
-    | '-displayOrder';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "displayOrder"
+    | "-displayOrder";
 }
 
 export type {

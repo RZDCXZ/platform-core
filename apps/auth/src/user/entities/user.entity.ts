@@ -1,28 +1,28 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import {
   ApiHideProperty,
   ApiProperty,
   IntersectionType,
   OmitType,
-} from '@nestjs/swagger';
-import { UserBaseDoc } from '@repo/shared-module/user/entities/user.entity';
+} from "@nestjs/swagger";
+import { UserBaseDoc } from "@repo/shared-module/user/entities/user.entity";
 import {
   IsBoolean,
   IsDate,
   IsEnum,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
 import {
   aesDecrypt,
   aesEncrypt,
   createHash,
   validateHash,
-} from 'src/lib/crypt';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+} from "src/lib/crypt";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 type CheckPassword = (pwd: string) => Promise<boolean>;
 
@@ -33,7 +33,7 @@ export enum IdentityType {
   /**
    * ID
    */
-  ID = 'ID',
+  ID = "ID",
 }
 
 @Schema({ _id: false })
@@ -51,7 +51,7 @@ export class Identity {
    */
   @IsOptional()
   @IsEnum(IdentityType)
-  @ApiProperty({ enum: IdentityType, enumName: 'IdentityType' })
+  @ApiProperty({ enum: IdentityType, enumName: "IdentityType" })
   @Prop()
   type?: IdentityType;
 
@@ -71,7 +71,7 @@ export class Identity {
   verified: boolean;
 }
 
-export type UserHiddenField = 'password';
+export type UserHiddenField = "password";
 
 @Schema()
 export class UserDoc extends UserBaseDoc {
@@ -96,11 +96,11 @@ export class UserDoc extends UserBaseDoc {
 
 export const UserSchema = helper(SchemaFactory.createForClass(UserDoc));
 export class User extends OmitType(IntersectionType(UserDoc, MongoEntity), [
-  '_password',
+  "_password",
 ] as const) {}
 export type UserDocument = User & Document;
 
-UserSchema.virtual('password').set(function (pwd: string) {
+UserSchema.virtual("password").set(function (pwd: string) {
   this._password = createHash(pwd);
   this.hasPassword = true;
 });
@@ -121,26 +121,26 @@ UserSchema.methods.toJSON = function () {
 
 UserSchema.index(
   { scope: 1, username: 1 },
-  { unique: true, partialFilterExpression: { username: { $type: 'string' } } },
+  { unique: true, partialFilterExpression: { username: { $type: "string" } } },
 );
 UserSchema.index(
   { scope: 1, phoneEncrypted: 1, dialingPrefix: 1 },
   {
     unique: true,
-    partialFilterExpression: { phoneEncrypted: { $type: 'string' } },
+    partialFilterExpression: { phoneEncrypted: { $type: "string" } },
   },
 );
 UserSchema.index(
   { scope: 1, email: 1 },
-  { unique: true, partialFilterExpression: { email: { $type: 'string' } } },
+  { unique: true, partialFilterExpression: { email: { $type: "string" } } },
 );
 
-UserSchema.virtual('phone').set(function (phone: string) {
+UserSchema.virtual("phone").set(function (phone: string) {
   this.phoneEncrypted = phone ? aesEncrypt(phone) : undefined;
   return phone;
 });
 
-UserSchema.virtual('phone').get(function () {
+UserSchema.virtual("phone").get(function () {
   if (this.phoneEncrypted) {
     return aesDecrypt(this.phoneEncrypted as string);
   }

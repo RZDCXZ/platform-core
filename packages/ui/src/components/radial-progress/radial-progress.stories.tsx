@@ -61,15 +61,15 @@ export const Default: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证进度值正确显示", async () => {
       const radialProgress = within(canvasElement).getByRole("progressbar");
-      
+
       // 验证aria属性值
       await expect(radialProgress).toHaveAttribute("aria-valuenow", "70");
       await expect(radialProgress).toHaveAttribute("aria-valuemin", "0");
       await expect(radialProgress).toHaveAttribute("aria-valuemax", "100");
-      
+
       // 验证CSS变量
       await expect(radialProgress).toHaveStyle("--value: 70");
-      
+
       // 验证内容显示
       const content = radialProgress.textContent;
       await expect(content).toBe("70%");
@@ -91,13 +91,13 @@ export const WithBackgroundAndBorder: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证自定义样式类正确应用", async () => {
       const radialProgress = within(canvasElement).getByRole("progressbar");
-      
+
       // 验证类名
       await expect(radialProgress).toHaveClass("ui-bg-primary");
       await expect(radialProgress).toHaveClass("ui-text-primary-content");
       await expect(radialProgress).toHaveClass("ui-border-primary");
       await expect(radialProgress).toHaveClass("ui-border-4");
-      
+
       // 验证进度值
       await expect(radialProgress).toHaveAttribute("aria-valuenow", "70");
     });
@@ -170,40 +170,40 @@ export const Colors: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证不同颜色的进度条正确显示", async () => {
       const progressBars = within(canvasElement).getAllByRole("progressbar");
-      
+
       // 第一个是控制进度条
       await expect(progressBars[0]).toHaveAttribute("aria-valuenow", "70");
-      
+
       // 验证primary颜色
       await expect(progressBars[1]).toHaveAttribute("aria-valuenow", "20");
       await expect(progressBars[1]).toHaveClass("ui-text-primary");
       await expect(progressBars[1].textContent).toBe("20%");
-      
+
       // 验证secondary颜色
       await expect(progressBars[2]).toHaveAttribute("aria-valuenow", "30");
       await expect(progressBars[2]).toHaveClass("ui-text-secondary");
       await expect(progressBars[2].textContent).toBe("30%");
-      
+
       // 验证accent颜色
       await expect(progressBars[3]).toHaveAttribute("aria-valuenow", "40");
       await expect(progressBars[3]).toHaveClass("ui-text-accent");
       await expect(progressBars[3].textContent).toBe("40%");
-      
+
       // 验证info颜色
       await expect(progressBars[4]).toHaveAttribute("aria-valuenow", "50");
       await expect(progressBars[4]).toHaveClass("ui-text-info");
       await expect(progressBars[4].textContent).toBe("50%");
-      
+
       // 验证success颜色
       await expect(progressBars[5]).toHaveAttribute("aria-valuenow", "60");
       await expect(progressBars[5]).toHaveClass("ui-text-success");
       await expect(progressBars[5].textContent).toBe("60%");
-      
+
       // 验证warning颜色
       await expect(progressBars[6]).toHaveAttribute("aria-valuenow", "70");
       await expect(progressBars[6]).toHaveClass("ui-text-warning");
       await expect(progressBars[6].textContent).toBe("70%");
-      
+
       // 验证error颜色
       await expect(progressBars[7]).toHaveAttribute("aria-valuenow", "80");
       await expect(progressBars[7]).toHaveClass("ui-text-error");

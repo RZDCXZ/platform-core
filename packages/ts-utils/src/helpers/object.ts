@@ -1,4 +1,4 @@
-import { lodash } from '../lodash';
+import { lodash } from "../lodash";
 
 type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
   k: infer I,
@@ -28,11 +28,11 @@ export function mergeObject<T extends (object | null | undefined)[]>(
 
 // 递归移除所有值为null的字段
 export const removeNullValue = (obj: Record<string, any>) => {
-  if (typeof obj === 'object') {
+  if (typeof obj === "object") {
     Object.keys(obj).forEach((key) => {
       if (obj[key] === null) {
         delete obj[key];
-      } else if (typeof obj[key] === 'object') {
+      } else if (typeof obj[key] === "object") {
         removeNullValue(obj[key]);
       }
     });

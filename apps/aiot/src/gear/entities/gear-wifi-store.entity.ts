@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsOptional } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsOptional } from "class-validator";
 
 export class WifiStore {
   /**
@@ -20,9 +20,9 @@ export class WifiStore {
    */
   @IsOptional()
   @ApiProperty({
-    name: 'last_connect_at',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "last_connect_at",
+    type: "number",
+    format: "epoch-millis",
   })
   last_connect_at?: number;
 }
@@ -37,9 +37,9 @@ export class GearWifiStore {
 
   @IsOptional()
   @ApiProperty({
-    name: 'update_at',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "update_at",
+    type: "number",
+    format: "epoch-millis",
   })
   update_at?: number;
 }

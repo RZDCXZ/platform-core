@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsDate,
@@ -18,25 +18,25 @@ import {
   NotEquals,
   ValidateIf,
   ValidateNested,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { Gender } from 'src/common/person';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { PresetPrompt } from 'src/preset-prompt';
+import { Gender } from "src/common/person";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { PresetPrompt } from "src/preset-prompt";
 
 export enum FamilyMemberRelationship {
-  MOM = 'MOM',
-  DAD = 'DAD',
-  GRANDMA = 'GRANDMA',
-  GRANDPA = 'GRANDPA',
-  UNCLE = 'UNCLE',
-  AUNTIE = 'AUNTIE',
-  SISTER = 'SISTER',
-  BROTHER = 'BROTHER',
-  OTHER = 'OTHER',
+  MOM = "MOM",
+  DAD = "DAD",
+  GRANDMA = "GRANDMA",
+  GRANDPA = "GRANDPA",
+  UNCLE = "UNCLE",
+  AUNTIE = "AUNTIE",
+  SISTER = "SISTER",
+  BROTHER = "BROTHER",
+  OTHER = "OTHER",
 }
 
 /**
@@ -67,7 +67,7 @@ export class VdFamilyMemberDoc {
   @IsEnum(FamilyMemberRelationship)
   @ApiProperty({
     enum: FamilyMemberRelationship,
-    enumName: 'FamilyMemberRelationship',
+    enumName: "FamilyMemberRelationship",
   })
   @Prop()
   relationship?: FamilyMemberRelationship;
@@ -144,7 +144,7 @@ export class ChildDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
+  @ApiProperty({ enum: Gender, enumName: "Gender" })
   @Prop()
   gender?: Gender;
 
@@ -153,7 +153,7 @@ export class ChildDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
+  @ApiProperty({ enum: Gender, enumName: "Gender" })
   @Prop()
   calcGender?: Gender;
 
@@ -597,7 +597,7 @@ export class VirtualDeviceDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
+  @ApiProperty({ enum: Gender, enumName: "Gender" })
   @Prop()
   gender?: Gender;
 

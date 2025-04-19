@@ -1,15 +1,15 @@
-import { client } from '@haivivi/portal-sdk-ts-fetch';
-import { Module } from '@nestjs/common';
+import { client } from "@haivivi/portal-sdk-ts-fetch";
+import { Module } from "@nestjs/common";
 
-import { AuthClientModule } from 'src/auth-client';
-import { fetchErrorHanding } from 'src/common';
-import { injectFetchToken, settings } from 'src/config';
+import { AuthClientModule } from "src/auth-client";
+import { fetchErrorHanding } from "src/common";
+import { injectFetchToken, settings } from "src/config";
 
 @Module({
   imports: [AuthClientModule],
   providers: [
     {
-      provide: 'PORTAL_CLIENT',
+      provide: "PORTAL_CLIENT",
       useFactory: async () => {
         client.setConfig({ baseUrl: settings.portal.endpoint });
         client.interceptors.request.use(injectFetchToken());
@@ -18,6 +18,6 @@ import { injectFetchToken, settings } from 'src/config';
       },
     },
   ],
-  exports: ['PORTAL_CLIENT'],
+  exports: ["PORTAL_CLIENT"],
 })
 export class PortalClientModule {}

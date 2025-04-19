@@ -3,23 +3,23 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { FeedbackDoc } from '../entities/feedback.entity';
+import { FeedbackDoc } from "../entities/feedback.entity";
 
-import { UpdateFeedbackDto } from './update-feedback.dto';
+import { UpdateFeedbackDto } from "./update-feedback.dto";
 
 const sortParams = getSortParams(FeedbackDoc);
 
 export class ListFeedbackQuery extends IntersectionType(
-  PickType(UpdateFeedbackDto, ['uid', 'type'] as const),
-  OmitType(QueryDto, ['_sort']),
-  PickType(FeedbackDoc, ['userScope'] as const),
+  PickType(UpdateFeedbackDto, ["uid", "type"] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(FeedbackDoc, ["userScope"] as const),
 ) {
   /**
    * 创建时间大于等于该时间

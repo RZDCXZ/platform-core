@@ -1,18 +1,18 @@
-import { INestApplication } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import { Connection, Types } from 'mongoose';
-import request from 'supertest';
+import { INestApplication } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { Connection, Types } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
-import { InvitationService } from 'src/invitation';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
+import { InvitationService } from "src/invitation";
 
-import { mockUser } from './factory';
+import { mockUser } from "./factory";
 
-describe('Access control (e2e)', () => {
+describe("Access control (e2e)", () => {
   let app: INestApplication;
   let jwtService: JwtService;
   let invitationService: InvitationService;
@@ -28,11 +28,11 @@ describe('Access control (e2e)', () => {
         factory: () => {
           const accessControlService = new AccessControlService();
           jest
-            .spyOn(accessControlService, 'loadAccessRouteMap')
+            .spyOn(accessControlService, "loadAccessRouteMap")
             .mockReturnValue({
-              '*, *': 'sys:root,sys:service,pal:admin',
-              'GET, /invitations/*': 'pal:user',
-              'GET, /invitations': '!pal:user',
+              "*, *": "sys:root,sys:service,pal:admin",
+              "GET, /invitations/*": "pal:user",
+              "GET, /invitations": "!pal:user",
             });
           return accessControlService;
         },
@@ -56,9 +56,9 @@ describe('Access control (e2e)', () => {
 
   it(`access control for public api`, async () => {
     await request(app.getHttpServer())
-      .get('/hello')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/hello")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
   });
 
@@ -73,21 +73,21 @@ describe('Access control (e2e)', () => {
 
     // 认证失败
     await request(app.getHttpServer())
-      .get('/invitations')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/invitations")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(401);
 
     // super 用户
     await request(app.getHttpServer())
-      .get('/invitations')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/invitations")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
+        "Authorization",
         `Bearer ${jwtService.sign(
           { super: true },
-          { expiresIn: '5m', subject: new Types.ObjectId().toString() },
+          { expiresIn: "5m", subject: new Types.ObjectId().toString() },
         )}`,
       )
       .expect(200);
@@ -98,43 +98,43 @@ describe('Access control (e2e)', () => {
       .send({
         createBy: new Types.ObjectId().toString(),
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['pal:user'] }, { expiresIn: '5m', subject: 'xxxx' })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["pal:user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
       )
       .expect(403);
 
     await request(app.getHttpServer())
       .get(`/invitations/${invitation.id}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['pal:user'] }, { expiresIn: '5m', subject: 'xxxx' })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["pal:user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
       )
       .expect(200);
 
     // 无权限 (正向)
     await request(app.getHttpServer())
-      .get('/invitations')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/invitations")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['user'] }, { expiresIn: '5m', subject: 'xxxx' })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
       )
       .expect(403);
 
     // 无权限 (反向)
     await request(app.getHttpServer())
-      .get('/invitations')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/invitations")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['pal:user'] }, { expiresIn: '5m', subject: 'xxxx' })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["pal:user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
       )
       .expect(403);
   });

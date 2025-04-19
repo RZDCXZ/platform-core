@@ -1,6 +1,6 @@
-import type { Namespace as BaseNamespace } from '@haivivi/auth-sdk-ts-fetch';
+import type { Namespace as BaseNamespace } from "@haivivi/auth-sdk-ts-fetch";
 
-import type { Namespace } from './types';
+import type { Namespace } from "./types";
 
 /**
  * 转换 namesapce
@@ -18,7 +18,7 @@ export function toNamespace(namespace: BaseNamespace): Namespace {
     isScope: namespace.isScope,
     ns: namespace.ns,
     registerDefaultRoles: namespace.registerDefaultRoles?.filter((role) =>
-      role.startsWith('pt:'),
+      role.startsWith("pt:"),
     ),
     passwordRegExp: namespace.passwordRegExp,
     id: namespace.id,

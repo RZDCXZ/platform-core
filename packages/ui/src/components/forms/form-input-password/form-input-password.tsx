@@ -5,7 +5,6 @@ import { useState } from "react";
 
 import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
-
 import { Button } from "../../button/index";
 import { Eye, EyeOff } from "../../icons";
 import { type InputProps } from "../../input/index";

@@ -1,1 +1,1 @@
-export * from './dynamic-colors';
+export * from "./dynamic-colors";

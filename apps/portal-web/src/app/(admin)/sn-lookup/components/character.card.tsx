@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { toFriendlyTimeFormat } from '@repo/ts-utils/helpers';
+import { toFriendlyTimeFormat } from "@repo/ts-utils/helpers";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
-import type { VirtualDeviceWithChar } from '@/features/virtual-devices';
+import type { VirtualDeviceWithChar } from "@/features/virtual-devices";
 
-import { ContentCard } from './content.card';
+import { ContentCard } from "./content.card";
 
 function CharacterCard({
   virtualDeviceWithChar,
@@ -24,35 +24,35 @@ function CharacterCard({
         {virtualDeviceWithChar ? (
           <DescriptionContent>
             <DescriptionItem label="角色">
-              {virtualDeviceWithChar.character?.name || '--'}
+              {virtualDeviceWithChar.character?.name || "--"}
             </DescriptionItem>
             <DescriptionItem label="绑定时间">
               {virtualDeviceWithChar.bindAt
                 ? toFriendlyTimeFormat(virtualDeviceWithChar.bindAt)
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="创建时间">
               {virtualDeviceWithChar.createAt
                 ? toFriendlyTimeFormat(virtualDeviceWithChar.createAt)
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="上次修改时间">
               {virtualDeviceWithChar.updateAt
                 ? toFriendlyTimeFormat(virtualDeviceWithChar.updateAt)
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="儿童信息">
-              {virtualDeviceWithChar.child?.name ? '有' : '--'}
+              {virtualDeviceWithChar.child?.name ? "有" : "--"}
             </DescriptionItem>
             <DescriptionItem label="声音">
-              {virtualDeviceWithChar.character?.voice?.voicer || '--'}
+              {virtualDeviceWithChar.character?.voice?.voicer || "--"}
             </DescriptionItem>
             <DescriptionItem label="预设提示词">
               {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- virtualDeviceWithChar 可能为空对象 */}
-              {virtualDeviceWithChar?.presetPrompts?.length > 0 ? '有' : '--'}
+              {virtualDeviceWithChar?.presetPrompts?.length > 0 ? "有" : "--"}
             </DescriptionItem>
             <DescriptionItem label="自定义提示词">
-              {virtualDeviceWithChar.prompt ? '有' : '--'}
+              {virtualDeviceWithChar.prompt ? "有" : "--"}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

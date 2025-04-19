@@ -1,4 +1,4 @@
-import { getProjectGear, updateProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
+import { getProjectGear, updateProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import {
   Body,
   Controller,
@@ -13,7 +13,7 @@ import {
   Query,
   Res,
   UseInterceptors,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -21,38 +21,38 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import type { Response } from 'express';
+} from "@nestjs/swagger";
+import type { Response } from "express";
 
-import { CharacterService } from 'src/character';
-import { ChatTopicService } from 'src/chat-topic';
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { DeviceAuth } from 'src/device-auth/entities/device-auth.entity';
-import { DeviceLogType } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { LogRecord, LogRecordAction } from 'src/lib/log';
+import { CharacterService } from "src/character";
+import { ChatTopicService } from "src/chat-topic";
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { DeviceAuth } from "src/device-auth/entities/device-auth.entity";
+import { DeviceLogType } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { LogRecord, LogRecordAction } from "src/lib/log";
 
-import { BindDeviceDto } from './dto/bind-virtual-device.dto';
-import { CountVirtualDevicesDto } from './dto/count-virtual-devices.dto';
-import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
-import { ListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
-import { UpdateVirtualDeviceEpithetDto } from './dto/update-epithet.dto';
-import { UpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
-import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
-import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
-import { UpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
-import { VirtualDeviceCountResult } from './entities/virtual-device-count.result.entity';
-import { VirtualDeviceWithChar } from './entities/virtual-device-with-char.entity';
+import { BindDeviceDto } from "./dto/bind-virtual-device.dto";
+import { CountVirtualDevicesDto } from "./dto/count-virtual-devices.dto";
+import { CreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
+import { ListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
+import { UpdateVirtualDeviceEpithetDto } from "./dto/update-epithet.dto";
+import { UpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
+import { UpdateVirtualDeviceJungTheoryDto } from "./dto/update-jung-theory.dto";
+import { UpdateVirtualDeviceMiTheoryDto } from "./dto/update-mi-theory.dto";
+import { UpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
+import { VirtualDeviceCountResult } from "./entities/virtual-device-count.result.entity";
+import { VirtualDeviceWithChar } from "./entities/virtual-device-with-char.entity";
 import {
   VdFamilyMember,
   VirtualDevice,
-} from './entities/virtual-device.entity';
-import { VirtualDeviceService } from './virtual-device.service';
+} from "./entities/virtual-device.entity";
+import { VirtualDeviceService } from "./virtual-device.service";
 
-@ApiTags('virtual-devices')
+@ApiTags("virtual-devices")
 @ApiBearerAuth()
-@Controller('virtual-devices')
+@Controller("virtual-devices")
 @UseInterceptors(DeviceLogInterceptor)
 export class VirtualDeviceController {
   constructor(
@@ -64,9 +64,9 @@ export class VirtualDeviceController {
   /**
    * Create virtualDevice
    */
-  @ApiOperation({ operationId: 'createVirtualDevice' })
+  @ApiOperation({ operationId: "createVirtualDevice" })
   @ApiCreatedResponse({
-    description: 'The virtualDevice has been successfully created.',
+    description: "The virtualDevice has been successfully created.",
     type: VirtualDevice,
   })
   @Post()
@@ -78,28 +78,28 @@ export class VirtualDeviceController {
   /**
    * List virtualDevices
    */
-  @ApiOperation({ operationId: 'listVirtualDevices' })
+  @ApiOperation({ operationId: "listVirtualDevices" })
   @ApiOkResponse({
-    description: 'A paged array of virtualDevices.',
+    description: "A paged array of virtualDevices.",
     type: [VirtualDevice],
   })
   @Get()
   async list(@Query() query: ListVirtualDeviceQuery, @Res() res: Response) {
     const count = await this.virtualDeviceService.count(query);
     const data = await this.virtualDeviceService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * count virtual devices
    */
-  @ApiOperation({ operationId: 'countVirtualDevices' })
+  @ApiOperation({ operationId: "countVirtualDevices" })
   @ApiOkResponse({
-    description: 'The total number of virtual devices',
+    description: "The total number of virtual devices",
     type: VirtualDeviceCountResult,
   })
-  @Get('@count')
+  @Get("@count")
   async countVirtualDevices(@Query() query: CountVirtualDevicesDto) {
     const count = await this.virtualDeviceService.count(query);
     return { count };
@@ -108,13 +108,13 @@ export class VirtualDeviceController {
   /**
    * Find virtualDevice by id
    */
-  @ApiOperation({ operationId: 'getVirtualDevice' })
+  @ApiOperation({ operationId: "getVirtualDevice" })
   @ApiOkResponse({
-    description: 'The virtualDevice with expected id.',
+    description: "The virtualDevice with expected id.",
     type: VirtualDevice,
   })
-  @Get(':virtualDeviceId')
-  async get(@Param('virtualDeviceId') virtualDeviceId: string) {
+  @Get(":virtualDeviceId")
+  async get(@Param("virtualDeviceId") virtualDeviceId: string) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     if (!virtualDevice)
       throw new NotFoundException({
@@ -122,7 +122,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -133,13 +133,13 @@ export class VirtualDeviceController {
   /**
    * Find virtualDevice by device id
    */
-  @ApiOperation({ operationId: 'getVirtualDeviceByGearId' })
+  @ApiOperation({ operationId: "getVirtualDeviceByGearId" })
   @ApiOkResponse({
-    description: 'The virtualDevice with expected device id.',
+    description: "The virtualDevice with expected device id.",
     type: VirtualDevice,
   })
-  @Get('@byGearId/:gearId')
-  async getByGearId(@Param('gearId') gearId: string) {
+  @Get("@byGearId/:gearId")
+  async getByGearId(@Param("gearId") gearId: string) {
     const virtualDevice = await this.virtualDeviceService.getByGearId(gearId);
     if (!virtualDevice)
       throw new NotFoundException({
@@ -147,7 +147,7 @@ export class VirtualDeviceController {
         message: `Virtual device not found with gear id ${gearId}.`,
         details: [
           {
-            field: 'gearId',
+            field: "gearId",
             message: `Virtual device not found with gear id ${gearId}.`,
           },
         ],
@@ -158,15 +158,15 @@ export class VirtualDeviceController {
   /**
    * Update virtualDevice
    */
-  @ApiOperation({ operationId: 'updateVirtualDevice' })
+  @ApiOperation({ operationId: "updateVirtualDevice" })
   @ApiOkResponse({
-    description: 'The virtualDevice updated.',
+    description: "The virtualDevice updated.",
     type: VirtualDevice,
   })
-  @Patch(':virtualDeviceId')
+  @Patch(":virtualDeviceId")
   @LogRecord({ type: DeviceLogType.VD_UPDATED })
   async update(
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceDto,
   ) {
     const vdOrigin = await this.virtualDeviceService.get(virtualDeviceId);
@@ -176,7 +176,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -235,15 +235,15 @@ export class VirtualDeviceController {
   /**
    * Update virtualDevice MiTheory
    */
-  @ApiOperation({ operationId: 'updateVirtualDeviceMiTheory' })
+  @ApiOperation({ operationId: "updateVirtualDeviceMiTheory" })
   @ApiOkResponse({
-    description: 'The virtualDevice miTheory updated.',
+    description: "The virtualDevice miTheory updated.",
     type: VirtualDevice,
   })
-  @Patch(':virtualDeviceId/@updateMiTheory')
+  @Patch(":virtualDeviceId/@updateMiTheory")
   @LogRecord({ type: DeviceLogType.VD_MIT_UPDATED })
   async updateMiTheory(
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceMiTheoryDto,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateMiTheory(
@@ -256,7 +256,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -267,15 +267,15 @@ export class VirtualDeviceController {
   /**
    * Update virtualDevice JungTheory
    */
-  @ApiOperation({ operationId: 'updateVirtualDeviceJungTheory' })
+  @ApiOperation({ operationId: "updateVirtualDeviceJungTheory" })
   @ApiOkResponse({
-    description: 'The virtualDevice jungTheory updated.',
+    description: "The virtualDevice jungTheory updated.",
     type: VirtualDevice,
   })
-  @Patch(':virtualDeviceId/@updateJungTheory')
+  @Patch(":virtualDeviceId/@updateJungTheory")
   @LogRecord({ type: DeviceLogType.VD_JT_UPDATED })
   async updateJungTheory(
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceJungTheoryDto,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateJungTheory(
@@ -288,7 +288,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -299,15 +299,15 @@ export class VirtualDeviceController {
   /**
    * Update virtualDevice Epithet
    */
-  @ApiOperation({ operationId: 'updateVirtualDeviceEpithet' })
+  @ApiOperation({ operationId: "updateVirtualDeviceEpithet" })
   @ApiOkResponse({
-    description: 'The virtualDevice epithet updated.',
+    description: "The virtualDevice epithet updated.",
     type: VirtualDevice,
   })
-  @Patch(':virtualDeviceId/@updateEpithet')
+  @Patch(":virtualDeviceId/@updateEpithet")
   @LogRecord({ type: DeviceLogType.VD_EPITHET_UPDATED })
   async updateEpithet(
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceEpithetDto,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateEpithet(
@@ -320,7 +320,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -331,26 +331,26 @@ export class VirtualDeviceController {
   /**
    * Delete virtualDevice
    */
-  @ApiOperation({ operationId: 'deleteVirtualDevice' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteVirtualDevice" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':virtualDeviceId')
+  @Delete(":virtualDeviceId")
   @LogRecord({ type: DeviceLogType.VD_DELETED })
-  async delete(@Param('virtualDeviceId') virtualDeviceId: string) {
+  async delete(@Param("virtualDeviceId") virtualDeviceId: string) {
     await this.virtualDeviceService.delete(virtualDeviceId);
   }
 
   /**
    * List family member
    */
-  @ApiOperation({ operationId: 'listVdFamilyMembers' })
+  @ApiOperation({ operationId: "listVdFamilyMembers" })
   @ApiOkResponse({
-    description: 'A array of virtual device family member.',
+    description: "A array of virtual device family member.",
     type: [VdFamilyMember],
   })
-  @Get(':virtualDeviceId/family-members')
+  @Get(":virtualDeviceId/family-members")
   async listFamilyMembers(
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
   ): Promise<VdFamilyMember[]> {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     if (!virtualDevice)
@@ -359,7 +359,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -370,15 +370,15 @@ export class VirtualDeviceController {
   /**
    * Update family member
    */
-  @ApiOperation({ operationId: 'updateVdFamilyMember' })
+  @ApiOperation({ operationId: "updateVdFamilyMember" })
   @ApiOkResponse({
-    description: 'The family member has been updated.',
+    description: "The family member has been updated.",
     type: VdFamilyMember,
   })
-  @Patch(':virtualDeviceId/family-members/:familyMemberId')
+  @Patch(":virtualDeviceId/family-members/:familyMemberId")
   async updateFamilyMember(
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('familyMemberId') familyMemberId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("familyMemberId") familyMemberId: string,
     @Body() updateDto: UpdateVdFamilyMemberDto,
   ): Promise<VdFamilyMember> {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
@@ -388,7 +388,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -404,7 +404,7 @@ export class VirtualDeviceController {
         message: `Virtual device family member with id ${familyMemberId} not found.`,
         details: [
           {
-            field: 'familyMemberId',
+            field: "familyMemberId",
             message: `Virtual device family member with id ${familyMemberId} not found.`,
           },
         ],
@@ -415,13 +415,13 @@ export class VirtualDeviceController {
   /**
    * Delete family member
    */
-  @ApiOperation({ operationId: 'deleteVdFamilyMember' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteVdFamilyMember" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':virtualDeviceId/family-members/:familyMemberId')
+  @Delete(":virtualDeviceId/family-members/:familyMemberId")
   async deleteFamilyMember(
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('familyMemberId') familyMemberId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("familyMemberId") familyMemberId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     if (!virtualDevice)
@@ -430,7 +430,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -448,19 +448,19 @@ export class VirtualDeviceController {
    * @returns
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'bindDevice' })
+  @ApiOperation({ operationId: "bindDevice" })
   @ApiCreatedResponse({
-    description: '认证结果',
+    description: "认证结果",
     type: DeviceAuth,
   })
   @HttpCode(HttpStatus.OK)
-  @Post(':virtualDeviceId/@bind')
+  @Post(":virtualDeviceId/@bind")
   @LogRecord({
     type: DeviceLogType.VD_BINDING_CHANGED,
     action: LogRecordAction.BIND,
   })
   async bind(
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() bindDto: BindDeviceDto,
     @Res() res: Response,
   ) {
@@ -470,7 +470,7 @@ export class VirtualDeviceController {
       throw new NotFoundException({
         code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
         message: `Virtual device ${virtualDeviceId} not found`,
-        keyPattern: 'virtualDeviceId',
+        keyPattern: "virtualDeviceId",
         keyValue: { virtualDeviceId },
       });
     }
@@ -479,7 +479,7 @@ export class VirtualDeviceController {
       virtualDeviceId,
       bindDto.eid,
     );
-    res.set({ 'after-gear-id': data.keyId }).json(data);
+    res.set({ "after-gear-id": data.keyId }).json(data);
 
     return data;
   }
@@ -491,16 +491,16 @@ export class VirtualDeviceController {
    * @returns
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'unbindDevice' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "unbindDevice" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post(':virtualDeviceId/@unbind')
+  @Post(":virtualDeviceId/@unbind")
   @LogRecord({
     type: DeviceLogType.VD_BINDING_CHANGED,
     action: LogRecordAction.UNBIND,
   })
   async unbind(
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Res() res: Response,
   ) {
     // 检查绑定
@@ -511,7 +511,7 @@ export class VirtualDeviceController {
         message: `Virtual device ${virtualDeviceId} not found`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found`,
           },
         ],
@@ -530,7 +530,7 @@ export class VirtualDeviceController {
         message: `Gear ${virtualDevice.gearId} not found which bind to the virtual device ${virtualDeviceId}`,
         details: [
           {
-            field: 'virtualDeviceId, gearId',
+            field: "virtualDeviceId, gearId",
             message: `Gear ${virtualDevice.gearId} not found which bind to the virtual device ${virtualDeviceId}`,
           },
         ],
@@ -551,19 +551,19 @@ export class VirtualDeviceController {
     // 在虚拟设备中移除设备信息
     await this.virtualDeviceService.unbind(virtualDevice.id);
 
-    res.set({ 'pre-gear-id': gear.id }).json();
+    res.set({ "pre-gear-id": gear.id }).json();
   }
 
   /**
    * Find virtualDevice with character by device sn
    */
-  @ApiOperation({ operationId: 'getVirtualDeviceBySn' })
+  @ApiOperation({ operationId: "getVirtualDeviceBySn" })
   @ApiOkResponse({
-    description: 'The virtualDevice with expected device sn',
+    description: "The virtualDevice with expected device sn",
     type: VirtualDeviceWithChar,
   })
-  @Get('@bySn/:sn')
-  async getVirtualDeviceBySn(@Param('sn') sn: string) {
+  @Get("@bySn/:sn")
+  async getVirtualDeviceBySn(@Param("sn") sn: string) {
     const virtualDevice = await this.virtualDeviceService.getByDeviceSn(sn);
     if (!virtualDevice) {
       throw new NotFoundException({
@@ -571,7 +571,7 @@ export class VirtualDeviceController {
         message: `Virtual device with device sn ${sn} not found`,
         details: [
           {
-            field: 'sn',
+            field: "sn",
             message: `Virtual device with device sn ${sn} not found`,
           },
         ],

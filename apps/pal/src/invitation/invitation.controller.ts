@@ -14,7 +14,7 @@ import {
   Request,
   Res,
   UseInterceptors,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -22,29 +22,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
-import { errCodes } from 'src/common';
-import { DeviceLogType } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { LogRecord, LogRecordAction } from 'src/lib/log';
-import { VirtualDeviceService } from 'src/virtual-device';
+import { RequestWithPassport } from "src/auth";
+import { errCodes } from "src/common";
+import { DeviceLogType } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { LogRecord, LogRecordAction } from "src/lib/log";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { CreateInvitationDto } from './dto/create-invitation.dto';
-import { ListInvitationQuery } from './dto/list-invitation.dto';
+import { CreateInvitationDto } from "./dto/create-invitation.dto";
+import { ListInvitationQuery } from "./dto/list-invitation.dto";
 import {
   AcceptInvitationDto,
   RejectInvitationDto,
-} from './dto/operate-invitation.dto';
-import { UpdateInvitationDto } from './dto/update-invitation.dto';
-import { Invitation } from './entities/invitation.entity';
-import { InvitationService } from './invitation.service';
+} from "./dto/operate-invitation.dto";
+import { UpdateInvitationDto } from "./dto/update-invitation.dto";
+import { Invitation } from "./entities/invitation.entity";
+import { InvitationService } from "./invitation.service";
 
-@ApiTags('invitations')
+@ApiTags("invitations")
 @ApiBearerAuth()
-@Controller('invitations')
+@Controller("invitations")
 @UseInterceptors(DeviceLogInterceptor)
 export class InvitationController {
   constructor(
@@ -55,9 +55,9 @@ export class InvitationController {
   /**
    * Create invitation
    */
-  @ApiOperation({ operationId: 'createInvitation' })
+  @ApiOperation({ operationId: "createInvitation" })
   @ApiCreatedResponse({
-    description: 'The invitation has been successfully created.',
+    description: "The invitation has been successfully created.",
     type: Invitation,
   })
   @Post()
@@ -79,7 +79,7 @@ export class InvitationController {
         message: `Virtual device ${virtualDeviceId} not found.`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${virtualDeviceId} not found.`,
           },
         ],
@@ -92,29 +92,29 @@ export class InvitationController {
   /**
    * List invitations
    */
-  @ApiOperation({ operationId: 'listInvitations' })
+  @ApiOperation({ operationId: "listInvitations" })
   @ApiOkResponse({
-    description: 'A paged array of invitations.',
+    description: "A paged array of invitations.",
     type: [Invitation],
   })
   @Get()
   async list(@Query() query: ListInvitationQuery, @Res() res: Response) {
     const count = await this.invitationService.count(query);
     const data = await this.invitationService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find invitation by id
    */
-  @ApiOperation({ operationId: 'getInvitation' })
+  @ApiOperation({ operationId: "getInvitation" })
   @ApiOkResponse({
-    description: 'The invitation with expected id.',
+    description: "The invitation with expected id.",
     type: Invitation,
   })
-  @Get(':invitationId')
-  async get(@Param('invitationId') invitationId: string) {
+  @Get(":invitationId")
+  async get(@Param("invitationId") invitationId: string) {
     const invitation = await this.invitationService.get(invitationId);
     if (!invitation)
       throw new NotFoundException({
@@ -122,7 +122,7 @@ export class InvitationController {
         message: `Invitation ${invitationId} not found.`,
         details: [
           {
-            field: 'invitationId',
+            field: "invitationId",
             message: `Invitation ${invitationId} not found.`,
           },
         ],
@@ -133,14 +133,14 @@ export class InvitationController {
   /**
    * Update invitation
    */
-  @ApiOperation({ operationId: 'updateInvitation' })
+  @ApiOperation({ operationId: "updateInvitation" })
   @ApiOkResponse({
-    description: 'The invitation updated.',
+    description: "The invitation updated.",
     type: Invitation,
   })
-  @Patch(':invitationId')
+  @Patch(":invitationId")
   async update(
-    @Param('invitationId') invitationId: string,
+    @Param("invitationId") invitationId: string,
     @Body() updateDto: UpdateInvitationDto,
   ) {
     const invitation = await this.invitationService.update(
@@ -153,7 +153,7 @@ export class InvitationController {
         message: `Invitation ${invitationId} not found.`,
         details: [
           {
-            field: 'invitationId',
+            field: "invitationId",
             message: `Invitation ${invitationId} not found.`,
           },
         ],
@@ -164,38 +164,38 @@ export class InvitationController {
   /**
    * Delete invitation
    */
-  @ApiOperation({ operationId: 'deleteInvitation' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteInvitation" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':invitationId')
+  @Delete(":invitationId")
   @LogRecord({
     type: DeviceLogType.VD_INVITATION,
     action: LogRecordAction.CANCEL,
   })
   async delete(
-    @Param('invitationId') invitationId: string,
+    @Param("invitationId") invitationId: string,
     @Res() res: Response,
   ) {
     const invitation = await this.invitationService.delete(invitationId);
-    res.set({ 'virtual-device-id': invitation.virtualDeviceId }).send();
+    res.set({ "virtual-device-id": invitation.virtualDeviceId }).send();
   }
 
   /**
    * accept invitation request
    */
-  @ApiOperation({ operationId: 'acceptInvitation' })
+  @ApiOperation({ operationId: "acceptInvitation" })
   @ApiOkResponse({
-    description: 'The invitation request approved.',
+    description: "The invitation request approved.",
     type: Invitation,
   })
-  @Post(':invitationId/@accept')
+  @Post(":invitationId/@accept")
   @HttpCode(HttpStatus.OK)
   @LogRecord({
     type: DeviceLogType.VD_INVITATION,
     action: LogRecordAction.ACCEPT,
   })
   async acceptInvitationRequest(
-    @Param('invitationId') invitationId: string,
+    @Param("invitationId") invitationId: string,
     @Body() operationDto: AcceptInvitationDto,
     @Res() res: Response,
   ) {
@@ -207,7 +207,7 @@ export class InvitationController {
         message: `Invitation ${invitationId} not found.`,
         details: [
           {
-            field: 'invitationId',
+            field: "invitationId",
             message: `Invitation ${invitationId} not found.`,
           },
         ],
@@ -220,7 +220,7 @@ export class InvitationController {
         message: `Invitation ${invitationId} code not match`,
         details: [
           {
-            field: 'invitationId',
+            field: "invitationId",
             message: `Invitation ${invitationId} code not match`,
           },
         ],
@@ -234,7 +234,7 @@ export class InvitationController {
         message: `Invitation ${invitationId} expired`,
         details: [
           {
-            field: 'invitationId',
+            field: "invitationId",
             message: `Invitation ${invitationId} expired`,
           },
         ],
@@ -254,7 +254,7 @@ export class InvitationController {
       },
     );
 
-    res.set({ 'family-member-id': familyMember.id }).json(accept);
+    res.set({ "family-member-id": familyMember.id }).json(accept);
 
     return accept;
   }
@@ -262,19 +262,19 @@ export class InvitationController {
   /**
    * reject invitation
    */
-  @ApiOperation({ operationId: 'rejectInvitation' })
+  @ApiOperation({ operationId: "rejectInvitation" })
   @ApiOkResponse({
-    description: 'The invitation rejected.',
+    description: "The invitation rejected.",
     type: Invitation,
   })
-  @Post(':invitationId/@reject')
+  @Post(":invitationId/@reject")
   @HttpCode(HttpStatus.OK)
   @LogRecord({
     type: DeviceLogType.VD_INVITATION,
     action: LogRecordAction.REJECT,
   })
   async rejectInvitationRequest(
-    @Param('invitationId') invitationId: string,
+    @Param("invitationId") invitationId: string,
     @Body() operationDto: RejectInvitationDto,
   ) {
     const invitation = await this.invitationService.get(invitationId);
@@ -285,7 +285,7 @@ export class InvitationController {
         message: `Invitation ${invitationId} not found.`,
         details: [
           {
-            field: 'invitationId',
+            field: "invitationId",
             message: `Invitation ${invitationId} not found.`,
           },
         ],
@@ -298,7 +298,7 @@ export class InvitationController {
         message: `Invitation ${invitationId} code not match`,
         details: [
           {
-            field: 'invitationId',
+            field: "invitationId",
             message: `Invitation ${invitationId} code not match`,
           },
         ],

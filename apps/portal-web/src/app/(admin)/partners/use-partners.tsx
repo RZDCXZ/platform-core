@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter } from 'next/navigation';
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter } from "next/navigation";
 
-import { type Partner } from '@/features/partner';
-import { generateQueryString, sortingStateToString } from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
+import { type Partner } from "@/features/partner";
+import { generateQueryString, sortingStateToString } from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
-import { deletePartnerById } from './action';
+import { deletePartnerById } from "./action";
 
 interface HookProp {
   partners: Partner[];
@@ -49,7 +49,7 @@ const useHook = ({
     });
     router.push(`?${queryString}`);
   };
-  const showDeletePartnerConfirmation = (id: Partner['id']) => {
+  const showDeletePartnerConfirmation = (id: Partner["id"]) => {
     partnerDeleteConfirmationRef.current?.showModal();
     setPartnerToBeDelete(partners.find(({ id: cId }) => cId === id));
   };
@@ -59,7 +59,7 @@ const useHook = ({
       const response = await deletePartnerById(partnerToBeDelete.id);
       if (response.success) {
         setPartnerToBeDelete(undefined);
-        toaster.success('合作伙伴删除成功');
+        toaster.success("合作伙伴删除成功");
       }
     }
   };

@@ -1,11 +1,11 @@
-'use server';
+"use server";
 
-import type { IResponsePaginated } from '@/types/actions';
+import type { IResponsePaginated } from "@/types/actions";
 
-import { pms } from 'src/lib/sdk';
+import { pms } from "src/lib/sdk";
 
-import { toDeviceSeries } from './dto';
-import type { DeviceSeries, ListDeviceSeriesQuery } from './types';
+import { toDeviceSeries } from "./dto";
+import type { DeviceSeries, ListDeviceSeriesQuery } from "./types";
 
 /**
  * 列出 deviceSeries
@@ -24,7 +24,7 @@ export async function listDeviceSeries(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toDeviceSeries),
     total: _total !== null ? Number(_total) : 0,

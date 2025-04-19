@@ -91,7 +91,7 @@ export const Default: Story = {
       await userEvent.type(textarea, "测试文本输入");
       await expect(textarea).toHaveValue("测试文本输入");
     });
-  }
+  },
 };
 
 export const WithoutBorder: Story = {
@@ -108,12 +108,13 @@ export const WithoutBorder: Story = {
   },
   play: async ({ canvasElement, step }) => {
     await step("无边框测试", async () => {
-      const textarea = within(canvasElement).getByPlaceholderText("没有边框的输入框");
+      const textarea =
+        within(canvasElement).getByPlaceholderText("没有边框的输入框");
       await expect(textarea).toBeInTheDocument();
       await expect(textarea).toHaveClass("ui-textarea");
       await expect(textarea).not.toHaveClass("ui-textarea-bordered");
     });
-  }
+  },
 };
 
 export const Colors: Story = {
@@ -135,16 +136,24 @@ export const Colors: Story = {
   play: async ({ canvasElement, step }) => {
     await step("颜色类测试", async () => {
       const colorTests = [
-        "Primary", "Secondary", "Accent", "Info",
-        "Success", "Warning", "Error", "Ghost"
+        "Primary",
+        "Secondary",
+        "Accent",
+        "Info",
+        "Success",
+        "Warning",
+        "Error",
+        "Ghost",
       ];
-      
+
       for (const color of colorTests) {
         const textarea = within(canvasElement).getByPlaceholderText(color);
-        await expect(textarea).toHaveClass(`ui-textarea-${color.toLowerCase()}`);
+        await expect(textarea).toHaveClass(
+          `ui-textarea-${color.toLowerCase()}`,
+        );
       }
     });
-  }
+  },
 };
 
 export const Sizes: Story = {
@@ -162,18 +171,19 @@ export const Sizes: Story = {
   play: async ({ canvasElement, step }) => {
     await step("尺寸类测试", async () => {
       const sizeMap = {
-        "Large": "lg",
-        "Medium": "md",
-        "Small": "sm",
-        "Tiny": "xs"
+        Large: "lg",
+        Medium: "md",
+        Small: "sm",
+        Tiny: "xs",
       };
-      
+
       for (const [placeholder, size] of Object.entries(sizeMap)) {
-        const textarea = within(canvasElement).getByPlaceholderText(placeholder);
+        const textarea =
+          within(canvasElement).getByPlaceholderText(placeholder);
         await expect(textarea).toHaveClass(`ui-textarea-${size}`);
       }
     });
-  }
+  },
 };
 
 export const Disabled: Story = {
@@ -185,9 +195,9 @@ export const Disabled: Story = {
     await step("禁用状态测试", async () => {
       const textarea = within(canvasElement).getByPlaceholderText("请输入内容");
       await expect(textarea).toBeDisabled();
-      
+
       await userEvent.type(textarea, "测试文本输入");
       await expect(textarea).toHaveValue("");
     });
-  }
+  },
 };

@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
+import { Button } from "@repo/ui/button";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
   EditableCellSelect,
   EditableCellTextarea,
-} from '@repo/ui/data-table';
-import { Trash } from '@repo/ui/icons';
+} from "@repo/ui/data-table";
+import { Trash } from "@repo/ui/icons";
 
-import { EditableCellUploadWithResource } from '@/components/upload-with-resource/editable-cell-upload';
-import { MediaAssetsEditCell } from '@/components/upload-with-resource/media-assets-edit-cell';
-import type { Character } from '@/features/character';
+import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
+import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import type { Character } from "@/features/character";
 
-import { AuthorInfoEditCell } from './author-edit-cell';
+import { AuthorInfoEditCell } from "./author-edit-cell";
 import {
   editCharacterBaseInfoSchema,
   editCharacterTechInfoSchema,
   editCharacterMediaAssetsSchema,
-} from './schema';
-import { genderOptions } from './type';
+} from "./schema";
+import { genderOptions } from "./type";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -38,8 +38,8 @@ export const getBaseInfoColumns = ({
   seriesOptions: { label: string; value: number }[];
   tagOptions: { label: string; value: string }[];
 }) => [
-  columnHelper.accessor('name', {
-    header: '角色名称',
+  columnHelper.accessor("name", {
+    header: "角色名称",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"
@@ -50,18 +50,18 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('avatar', {
-    header: '角色头像',
+  columnHelper.accessor("avatar", {
+    header: "角色头像",
     cell: ({ row }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={['image/']}
+        allowedResourceTypes={["image/"]}
         columnId="avatar"
         editorProps={{
-          accept: 'image/*',
+          accept: "image/*",
           defaultFiles: row.original.avatar ? [row.original.avatar] : [],
           multiple: false,
           maxFiles: 1,
-          dir: 'portal/character',
+          dir: "portal/character",
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.avatar}
@@ -69,20 +69,20 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('portraitPhotoUrl', {
-    header: '肖像图',
+  columnHelper.accessor("portraitPhotoUrl", {
+    header: "肖像图",
     cell: ({ row }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={['image/']}
+        allowedResourceTypes={["image/"]}
         columnId="portraitPhotoUrl"
         editorProps={{
-          accept: 'image/*',
+          accept: "image/*",
           defaultFiles: row.original.portraitPhotoUrl
             ? [row.original.portraitPhotoUrl]
             : [],
           multiple: false,
           maxFiles: 1,
-          dir: 'portal/character',
+          dir: "portal/character",
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.portraitPhotoUrl}
@@ -90,18 +90,18 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('series', {
-    header: '系列',
+  columnHelper.accessor("series", {
+    header: "系列",
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="series"
         editorProps={{
           options: seriesOptions,
-          className: 'w-full !min-w-24',
+          className: "w-full !min-w-24",
           isMulti: true,
-          menuPosition: 'fixed',
+          menuPosition: "fixed",
           onlyNumbers: true,
-          placeholder: '请选择系列',
+          placeholder: "请选择系列",
         }}
         renderType="text"
         rowIndex={row.index}
@@ -111,15 +111,15 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('gender', {
-    header: '角色性别',
+  columnHelper.accessor("gender", {
+    header: "角色性别",
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="gender"
         editorProps={{
           options: genderOptions,
-          className: 'w-full !min-w-24',
-          placeholder: '请选择角色性别',
+          className: "w-full !min-w-24",
+          placeholder: "请选择角色性别",
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.gender}
@@ -128,44 +128,44 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('age', {
-    header: '角色年龄',
+  columnHelper.accessor("age", {
+    header: "角色年龄",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="age"
         editorProps={{
-          className: 'w-full !min-w-24',
+          className: "w-full !min-w-24",
         }}
         onlyNumber
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.age}
         updateField={handleUpdate}
-        value={cell.getValue() || ''}
+        value={cell.getValue() || ""}
       />
     ),
   }),
-  columnHelper.accessor('keywords', {
-    header: '搜索关键字',
+  columnHelper.accessor("keywords", {
+    header: "搜索关键字",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="keywords"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.keywords}
         updateField={handleUpdate}
-        value={cell.getValue() || ''}
+        value={cell.getValue() || ""}
       />
     ),
   }),
-  columnHelper.accessor('tags', {
-    header: '角色标签',
+  columnHelper.accessor("tags", {
+    header: "角色标签",
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="tagIds"
         editorProps={{
           options: tagOptions,
-          className: 'w-full !min-w-24',
+          className: "w-full !min-w-24",
           isMulti: true,
-          placeholder: '请选择标签',
+          placeholder: "请选择标签",
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.tagIds}
@@ -174,20 +174,20 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('bgColor', {
-    header: '背景色',
+  columnHelper.accessor("bgColor", {
+    header: "背景色",
     cell: ({ row, getValue }) => (
       <EditableCellColorPicker
         columnId="bgColor"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.bgColor}
         updateField={handleUpdate}
-        value={getValue() || ''}
+        value={getValue() || ""}
       />
     ),
   }),
-  columnHelper.accessor('intro', {
-    header: '角色介绍',
+  columnHelper.accessor("intro", {
+    header: "角色介绍",
     cell: ({ row, getValue }) => (
       <EditableCellTextarea
         columnId="intro"
@@ -199,8 +199,8 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('story', {
-    header: '角色故事',
+  columnHelper.accessor("story", {
+    header: "角色故事",
     cell: ({ row, getValue }) => (
       <EditableCellTextarea
         columnId="story"
@@ -212,8 +212,8 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('animator', {
-    header: '作者信息',
+  columnHelper.accessor("animator", {
+    header: "作者信息",
     cell: ({ row }) => (
       <AuthorInfoEditCell
         animator={row.original.animator}
@@ -222,15 +222,15 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('mediaAssets', {
-    header: '多媒体资源',
+  columnHelper.accessor("mediaAssets", {
+    header: "多媒体资源",
     cell: ({ row }) => {
       // 定义媒体资源字段(展示的行)
       const mediaAssetFields = [
-        { type: '头像', field: 'avatar' },
-        { type: '广告头像', field: 'advertiseAvatar' },
-        { type: '肖像图', field: 'portrait' },
-        { type: '背景', field: 'background' },
+        { type: "头像", field: "avatar" },
+        { type: "广告头像", field: "advertiseAvatar" },
+        { type: "肖像图", field: "portrait" },
+        { type: "背景", field: "background" },
       ];
 
       return (
@@ -242,7 +242,7 @@ export const getBaseInfoColumns = ({
           onUpdate={(data) => {
             handleUpdate({
               rowIndex: row.index,
-              columnId: 'mediaAssets',
+              columnId: "mediaAssets",
               value: data.mediaAssets,
             });
           }}
@@ -254,8 +254,8 @@ export const getBaseInfoColumns = ({
   ...(canDelete
     ? [
         columnHelper.display({
-          id: 'actions',
-          header: '操作',
+          id: "actions",
+          header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button
@@ -292,8 +292,8 @@ export const getTechInfoColumns = ({
   tunedLlmOptions: { label: string; value: string }[];
   voiceOptions: { label: string; value: string }[];
 }) => [
-  columnHelper.accessor('name', {
-    header: '角色名称',
+  columnHelper.accessor("name", {
+    header: "角色名称",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"
@@ -304,15 +304,15 @@ export const getTechInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('voice', {
-    header: '声音资源',
+  columnHelper.accessor("voice", {
+    header: "声音资源",
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="voiceId"
         editorProps={{
           options: voiceOptions,
-          className: 'w-full !min-w-24',
-          placeholder: '请选择声音',
+          className: "w-full !min-w-24",
+          placeholder: "请选择声音",
         }}
         rowIndex={row.index}
         schema={editCharacterTechInfoSchema.shape.voiceId}
@@ -321,8 +321,8 @@ export const getTechInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('prompt', {
-    header: '提示词',
+  columnHelper.accessor("prompt", {
+    header: "提示词",
     cell: ({ row, getValue }) => (
       <EditableCellTextarea
         columnId="prompt"
@@ -334,15 +334,15 @@ export const getTechInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('tunedLLM', {
-    header: '预训练大模型',
+  columnHelper.accessor("tunedLLM", {
+    header: "预训练大模型",
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="tunedLLMId"
         editorProps={{
           options: tunedLlmOptions,
-          className: 'w-full !min-w-24',
-          placeholder: '请选择预训练大模型',
+          className: "w-full !min-w-24",
+          placeholder: "请选择预训练大模型",
         }}
         rowIndex={row.index}
         schema={editCharacterTechInfoSchema.shape.tunedLLMId}
@@ -354,8 +354,8 @@ export const getTechInfoColumns = ({
   ...(canDelete
     ? [
         columnHelper.display({
-          id: 'actions',
-          header: '操作',
+          id: "actions",
+          header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

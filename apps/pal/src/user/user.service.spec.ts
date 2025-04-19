@@ -4,23 +4,23 @@ import {
   listUsers,
   updateUser,
   deleteUser,
-} from '@haivivi/auth-sdk-ts-fetch';
-import { Test, TestingModule } from '@nestjs/testing';
+} from "@haivivi/auth-sdk-ts-fetch";
+import { Test, TestingModule } from "@nestjs/testing";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreatePalUserDto } from './dto/create-user.dto';
-import { UserService } from './user.service';
+import { CreatePalUserDto } from "./dto/create-user.dto";
+import { UserService } from "./user.service";
 
 const mockUser: CreatePalUserDto = {
-  email: 'aaa@aa.com',
-  name: 'kitty',
-  password: '123456',
-  username: 'kitty',
+  email: "aaa@aa.com",
+  name: "kitty",
+  password: "123456",
+  username: "kitty",
   ns: settings.init.namespace.key,
 };
 
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   createUser: jest.fn(),
   getUser: jest.fn(),
   listUsers: jest.fn(),
@@ -28,7 +28,7 @@ jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
   deleteUser: jest.fn(),
 }));
 
-describe('UserService', () => {
+describe("UserService", () => {
   let service: UserService;
 
   beforeAll(async () => {
@@ -40,39 +40,39 @@ describe('UserService', () => {
 
     (createUser as jest.Mock).mockResolvedValue({
       data: {
-        id: 'xxxx',
+        id: "xxxx",
         ns: settings.init.namespace.key,
         ...mockUser,
       },
     });
     (getUser as jest.Mock).mockResolvedValue({
       data: {
-        id: 'xxxx',
+        id: "xxxx",
         ns: settings.init.namespace.key,
         ...mockUser,
       },
     });
     const headers = new Headers();
-    headers.set('x-total-count', '3');
+    headers.set("x-total-count", "3");
     (listUsers as jest.Mock).mockResolvedValue({
-      data: [{ id: 'xxxx', ns: settings.init.namespace.key, ...mockUser }],
+      data: [{ id: "xxxx", ns: settings.init.namespace.key, ...mockUser }],
       response: {
         headers,
       } as unknown as Response,
     });
     (updateUser as jest.Mock).mockResolvedValue({
       data: {
-        id: 'xxxx',
+        id: "xxxx",
         ns: settings.init.namespace.key,
         ...mockUser,
-        name: 'updated name',
+        name: "updated name",
       },
     });
     (deleteUser as jest.Mock).mockResolvedValue({});
   });
 
-  describe('createUser', () => {
-    it('should create a user', async () => {
+  describe("createUser", () => {
+    it("should create a user", async () => {
       const user = await service.create(mockUser);
       expect(user).toBeDefined();
       expect(user).toMatchObject({
@@ -82,8 +82,8 @@ describe('UserService', () => {
     });
   });
 
-  describe('listUser', () => {
-    it('should list users', async () => {
+  describe("listUser", () => {
+    it("should list users", async () => {
       await service.create(mockUser);
       const usersResult = await service.list({});
       expect(usersResult).toBeDefined();
@@ -92,25 +92,25 @@ describe('UserService', () => {
     });
   });
 
-  describe('updateUser', () => {
-    it('should update a user', async () => {
+  describe("updateUser", () => {
+    it("should update a user", async () => {
       const user = await service.create(mockUser);
-      const updateDoc = { name: 'updated name' };
+      const updateDoc = { name: "updated name" };
       const updated = await service.update(user.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('deleteUser', () => {
-    it('should delete a user', async () => {
+  describe("deleteUser", () => {
+    it("should delete a user", async () => {
       const user = await service.create(mockUser);
       expect(async () => await service.delete(user.id)).not.toThrow();
     });
   });
 
-  describe('getUser', () => {
-    it('should get a user', async () => {
+  describe("getUser", () => {
+    it("should get a user", async () => {
       const user = await service.create(mockUser);
       const found = await service.get(user.id);
       expect(found).toBeDefined();

@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { updateResellerById } from '@/app/(admin)/stock/reseller/action';
-import type { EditResellerSchemaType } from '@/app/(admin)/stock/reseller/schema';
-import { editResellerSchema } from '@/app/(admin)/stock/reseller/schema';
-import type { Reseller } from '@/features/reseller';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { updateResellerById } from "@/app/(admin)/stock/reseller/action";
+import type { EditResellerSchemaType } from "@/app/(admin)/stock/reseller/schema";
+import { editResellerSchema } from "@/app/(admin)/stock/reseller/schema";
+import type { Reseller } from "@/features/reseller";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   reseller: Reseller;
@@ -40,12 +40,12 @@ const useHook = ({ reseller }: HookProp) => {
     setIsLoading(true);
     const response = await updateResellerById(reseller.id, data);
     if (response.success) {
-      toaster.success('经销商已更新');
+      toaster.success("经销商已更新");
       router.push(routes.apps.stock.reseller.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '经销商更新失败');
+      toaster.error(response.message || "经销商更新失败");
     }
     setIsLoading(false);
   });

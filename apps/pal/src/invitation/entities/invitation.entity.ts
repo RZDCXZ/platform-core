@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -8,16 +8,16 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum InvitationStatus {
-  PENDING = 'PENDING',
-  ACCEPTED = 'ACCEPTED',
-  REJECTED = 'REJECTED',
+  PENDING = "PENDING",
+  ACCEPTED = "ACCEPTED",
+  REJECTED = "REJECTED",
 }
 
 @Schema()
@@ -59,7 +59,7 @@ export class InvitationDoc {
    */
   @IsOptional()
   @IsEnum(InvitationStatus)
-  @ApiProperty({ enum: InvitationStatus, enumName: 'InvitationStatus' })
+  @ApiProperty({ enum: InvitationStatus, enumName: "InvitationStatus" })
   @Prop({ default: InvitationStatus.PENDING })
   status?: InvitationStatus;
 

@@ -3,28 +3,28 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsMongoId,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PresetPromptDoc } from '../entities/preset-prompt.entity';
+import { PresetPromptDoc } from "../entities/preset-prompt.entity";
 
-import { UpdatePresetPromptDto } from './update-preset-prompt.dto';
+import { UpdatePresetPromptDto } from "./update-preset-prompt.dto";
 
 const sortParams = getSortParams(PresetPromptDoc);
 
 export class ListPresetPromptQuery extends IntersectionType(
-  PickType(UpdatePresetPromptDto, ['title'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdatePresetPromptDto, ["title"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

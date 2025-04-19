@@ -3,21 +3,21 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { TriggerDoc } from '../entities/trigger.entity';
+import { TriggerDoc } from "../entities/trigger.entity";
 
-import { UpdateTriggerDto } from './update-trigger.dto';
+import { UpdateTriggerDto } from "./update-trigger.dto";
 
 const sortParams = getSortParams(TriggerDoc);
 
 export class ListTriggerQuery extends IntersectionType(
-  PickType(UpdateTriggerDto, ['type', 'target'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateTriggerDto, ["type", "target"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

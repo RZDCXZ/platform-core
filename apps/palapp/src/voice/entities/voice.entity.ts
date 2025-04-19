@@ -1,7 +1,7 @@
-import { Voice } from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+import { Voice } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -9,12 +9,12 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
-@SortFields(['displayOrder'])
+@SortFields(["displayOrder"])
 export class PalAppVoiceDoc {
   /**
    * 头像

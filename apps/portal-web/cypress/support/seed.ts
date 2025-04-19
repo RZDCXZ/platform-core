@@ -1,18 +1,18 @@
-import { auth, portal } from '@/lib/sdk';
+import { auth, portal } from "@/lib/sdk";
 
-const cachedToken = { token: '', expiration: 0 };
+const cachedToken = { token: "", expiration: 0 };
 
 async function getTokenFromServer(): Promise<string> {
   if (cachedToken.expiration > Date.now()) {
     return cachedToken.token;
   }
 
-  const endpoint = Cypress.env('AUTH_ENDPOINT') as string;
-  const key = Cypress.env('AUTHENTICATION_KEY') as string;
+  const endpoint = Cypress.env("AUTH_ENDPOINT") as string;
+  const key = Cypress.env("AUTHENTICATION_KEY") as string;
   const res = await fetch(`${endpoint}/auth/v1/me/@refresh`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       key,
@@ -24,7 +24,7 @@ async function getTokenFromServer(): Promise<string> {
     cachedToken.token = data.token;
     cachedToken.expiration = new Date(data.tokenExpireAt).getTime() - 600000;
   } else {
-    throw new Error('Failed to get token from server');
+    throw new Error("Failed to get token from server");
   }
 
   return cachedToken.token;
@@ -32,18 +32,18 @@ async function getTokenFromServer(): Promise<string> {
 
 const injectCypressFetchToken = () => async (request: Request) => {
   const token = await getTokenFromServer();
-  if (token && !request.headers.has('Authorization')) {
-    request.headers.set('Authorization', `Bearer ${token}`);
+  if (token && !request.headers.has("Authorization")) {
+    request.headers.set("Authorization", `Bearer ${token}`);
   }
   return request;
 };
 
 auth.client.setConfig({
-  baseUrl: Cypress.env('AUTH_ENDPOINT') as string,
+  baseUrl: Cypress.env("AUTH_ENDPOINT") as string,
 });
 
 portal.client.setConfig({
-  baseUrl: Cypress.env('PORTAL_ENDPOINT') as string,
+  baseUrl: Cypress.env("PORTAL_ENDPOINT") as string,
 });
 
 try {
@@ -68,14 +68,14 @@ export {
   upsertPortalAppList,
   upsertPortalBaseInfo,
   upsertPortalMenu,
-} from '@/features/portal-website-config';
+} from "@/features/portal-website-config";
 
-export { createPartner } from '@/features/partner';
+export { createPartner } from "@/features/partner";
 
 export {
   createNamespace,
   deleteNamespace,
   getNamespace,
   updateNamespace,
-} from '@/features/namespace';
-export { createUser, deleteUser, updateUser } from '@/features/user';
+} from "@/features/namespace";
+export { createUser, deleteUser, updateUser } from "@/features/user";

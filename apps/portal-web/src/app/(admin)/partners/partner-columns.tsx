@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { Eye, Pencil, Trash } from '@repo/ui/icons';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Partner } from '@/features/partner';
-import { permissions, routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Partner } from "@/features/partner";
+import { permissions, routes } from "@/lib/routes";
 
 const columnHelper = createColumnHelper<Partner>();
 export const getPartnerColumns = ({
@@ -15,18 +15,18 @@ export const getPartnerColumns = ({
 }: {
   onDelete: (id: string) => void;
 }) => [
-  columnHelper.accessor('name', {
-    header: '名称',
+  columnHelper.accessor("name", {
+    header: "名称",
   }),
-  columnHelper.accessor('loginNsKey', {
-    header: 'Login Ns Key',
+  columnHelper.accessor("loginNsKey", {
+    header: "Login Ns Key",
   }),
-  columnHelper.accessor('loginEmailDomain', {
-    header: 'Login Email Domain',
+  columnHelper.accessor("loginEmailDomain", {
+    header: "Login Email Domain",
   }),
   columnHelper.display({
-    id: 'actions',
-    header: '操作',
+    id: "actions",
+    header: "操作",
     cell: ({ row }) => (
       <PartnerTableAction id={row.original.id} onDelete={onDelete} />
     ),

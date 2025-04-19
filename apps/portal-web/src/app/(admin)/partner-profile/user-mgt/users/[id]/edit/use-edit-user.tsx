@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { updqateUserById } from '@/app/(admin)/partner-profile/user-mgt/action';
-import type { UpdateUserSchemaType } from '@/app/(admin)/partner-profile/user-mgt/schema';
-import { updateUserSchema } from '@/app/(admin)/partner-profile/user-mgt/schema';
-import { getRoleText } from '@/features/role';
-import type { User } from '@/features/user';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { updqateUserById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { UpdateUserSchemaType } from "@/app/(admin)/partner-profile/user-mgt/schema";
+import { updateUserSchema } from "@/app/(admin)/partner-profile/user-mgt/schema";
+import { getRoleText } from "@/features/role";
+import type { User } from "@/features/user";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   user: User;
@@ -33,9 +33,9 @@ const useHook = ({ user, roles }: HookProp) => {
     useForm<UpdateUserSchemaType>({
       resolver: zodResolver(updateUserSchema),
       defaultValues: {
-        nickname: user.nickname || '',
+        nickname: user.nickname || "",
         roles: user.roles || [],
-        email: user.email || '',
+        email: user.email || "",
       },
     });
 
@@ -51,12 +51,12 @@ const useHook = ({ user, roles }: HookProp) => {
     setIsLoading(true);
     const response = await updqateUserById(user.id, data);
     if (response.success) {
-      toaster.success('用户已更新');
+      toaster.success("用户已更新");
       router.push(routes.apps.partnerProfile.user.show.path(user.id));
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '用户更新失败');
+      toaster.error(response.message || "用户更新失败");
     }
     setIsLoading(false);
   });

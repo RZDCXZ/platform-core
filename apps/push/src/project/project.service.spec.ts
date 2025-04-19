@@ -1,23 +1,23 @@
-import { faker } from '@faker-js/faker';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreateProjectDto } from './dto/create-project.dto';
+import { CreateProjectDto } from "./dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from './entities/project.entity';
-import { ProjectService } from './project.service';
+} from "./entities/project.entity";
+import { ProjectService } from "./project.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -25,11 +25,11 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('ProjectService', () => {
+describe("ProjectService", () => {
   let projectService: ProjectService;
   let mongoConnection: Connection;
   let projectModel: Model<Project>;
@@ -78,14 +78,14 @@ describe('ProjectService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(projectModel).toBeDefined();
     expect(projectService).toBeDefined();
   });
 
-  describe('createProject', () => {
-    it('should create a project', async () => {
-      const toBeCreated = mockProject('project1');
+  describe("createProject", () => {
+    it("should create a project", async () => {
+      const toBeCreated = mockProject("project1");
       const project = await projectService.create(toBeCreated);
 
       expect(project).toBeDefined();
@@ -93,9 +93,9 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('updateProject', () => {
-    it('should update a project', async () => {
-      const project = await projectService.create(mockProject('project1'));
+  describe("updateProject", () => {
+    it("should update a project", async () => {
+      const project = await projectService.create(mockProject("project1"));
       const updateDto = {
         status: ProjectStatus.DISABLED,
         updateBy: new ObjectId().toString(),
@@ -107,21 +107,21 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('listProject', () => {
-    it('should list project', async () => {
-      await projectService.create(mockProject('project1'));
-      await projectService.create(mockProject('project2'));
-      await projectService.create(mockProject('project3'));
+  describe("listProject", () => {
+    it("should list project", async () => {
+      await projectService.create(mockProject("project1"));
+      await projectService.create(mockProject("project2"));
+      await projectService.create(mockProject("project3"));
 
       const projects = await projectService.list({});
       expect(projects).toBeDefined();
       expect(projects).toHaveLength(3);
     });
 
-    it('should list project include deleted', async () => {
-      const project1 = await projectService.create(mockProject('project1'));
-      await projectService.create(mockProject('project2'));
-      await projectService.create(mockProject('project3'));
+    it("should list project include deleted", async () => {
+      const project1 = await projectService.create(mockProject("project1"));
+      await projectService.create(mockProject("project2"));
+      await projectService.create(mockProject("project3"));
 
       let projects = await projectService.list({});
       expect(projects).toBeDefined();
@@ -138,10 +138,10 @@ describe('ProjectService', () => {
       expect(projects).toHaveLength(3);
     });
 
-    it('should list project only deleted', async () => {
-      const project1 = await projectService.create(mockProject('project1'));
-      await projectService.create(mockProject('project2'));
-      await projectService.create(mockProject('project3'));
+    it("should list project only deleted", async () => {
+      const project1 = await projectService.create(mockProject("project1"));
+      await projectService.create(mockProject("project2"));
+      await projectService.create(mockProject("project3"));
 
       let projects = await projectService.list({});
       expect(projects).toBeDefined();
@@ -159,11 +159,11 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('countProject', () => {
-    it('should count project', async () => {
-      await projectService.create(mockProject('project1'));
-      await projectService.create(mockProject('project2'));
-      await projectService.create(mockProject('project3'));
+  describe("countProject", () => {
+    it("should count project", async () => {
+      await projectService.create(mockProject("project1"));
+      await projectService.create(mockProject("project2"));
+      await projectService.create(mockProject("project3"));
 
       const count = await projectService.count({});
       expect(count).toBeDefined();
@@ -171,24 +171,24 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('getProject', () => {
-    it('should get a project', async () => {
-      const created = await projectService.create(mockProject('project1'));
+  describe("getProject", () => {
+    it("should get a project", async () => {
+      const created = await projectService.create(mockProject("project1"));
       const found = await projectService.get(created.id);
 
       expect(found).toBeDefined();
       expect(found?.id).toBe(created.id);
     });
 
-    it('should return null for non-existent project', async () => {
+    it("should return null for non-existent project", async () => {
       const found = await projectService.get(faker.database.mongodbObjectId());
       expect(found).toBeNull();
     });
   });
 
-  describe('deleteProject', () => {
-    it('should delete a project', async () => {
-      const project = await projectService.create(mockProject('project1'));
+  describe("deleteProject", () => {
+    it("should delete a project", async () => {
+      const project = await projectService.create(mockProject("project1"));
       await projectService.delete(project.id, {
         deleteAt: new Date(),
         deleteBy: new ObjectId().toString(),
@@ -199,9 +199,9 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('restoreProject', () => {
-    it('should restore a project', async () => {
-      const project = await projectService.create(mockProject('project1'));
+  describe("restoreProject", () => {
+    it("should restore a project", async () => {
+      const project = await projectService.create(mockProject("project1"));
       await projectService.delete(project.id, {
         deleteAt: new Date(),
         deleteBy: new ObjectId().toString(),

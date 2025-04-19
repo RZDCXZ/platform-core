@@ -1,17 +1,17 @@
-import type { Reseller } from '@/features/reseller';
-import type { StockTxn, StockTxnOutboundType } from '@/features/stock';
+import type { Reseller } from "@/features/reseller";
+import type { StockTxn, StockTxnOutboundType } from "@/features/stock";
 
-export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED';
+export type DeviceStatus = "WAITING" | "SHIPPED" | "RETURNED" | "DESTROYED";
 export type DeviceAbnormalState =
-  | 'NO_ABNORMAL'
-  | 'REFUNDED_NO_RECEIVED'
-  | 'REFUND_ONLY'
-  | 'ABNORMAL_SHIPPING'
-  | 'PENDING_SHIPMENT'
-  | 'IN_USE_AFTER_DESTRUCTION'
-  | 'ACTIVED_BEFORE_SHIPPING'
-  | 'ACTIVED_AFTER_DESTRUCTION';
-export type DeviceStockStatus = 'STOCK_OUT' | 'IN_STOCK';
+  | "NO_ABNORMAL"
+  | "REFUNDED_NO_RECEIVED"
+  | "REFUND_ONLY"
+  | "ABNORMAL_SHIPPING"
+  | "PENDING_SHIPMENT"
+  | "IN_USE_AFTER_DESTRUCTION"
+  | "ACTIVED_BEFORE_SHIPPING"
+  | "ACTIVED_AFTER_DESTRUCTION";
+export type DeviceStockStatus = "STOCK_OUT" | "IN_STOCK";
 export interface DeviceMfr {
   mfrName: string;
   mfrNo: number;
@@ -82,14 +82,14 @@ export interface ListDeviceQuery {
   limit?: number;
   offset?: number;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'lastSeeAt'
-    | '-lastSeeAt'
-    | 'stockState.updateAt'
-    | '-stockState.updateAt';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "lastSeeAt"
+    | "-lastSeeAt"
+    | "stockState.updateAt"
+    | "-stockState.updateAt";
   activateAt_gt?: Date;
   activateAt_gte?: Date;
   activateAt_lt?: Date;
@@ -110,20 +110,20 @@ export interface ListDeviceQuery {
   sku?: string[];
   sn?: string[];
   status?: DeviceStatus[];
-  'stockState.outboundType'?: StockTxnOutboundType;
-  'stockState.reseller'?: string[];
-  'stockState.status'?: DeviceStockStatus[];
-  'stockState.updateAt'?: Date;
-  'stockState.updateAt_gt'?: Date;
-  'stockState.updateAt_gte'?: Date;
-  'stockState.updateAt_lt'?: Date;
-  'stockState.updateAt_lte'?: Date;
+  "stockState.outboundType"?: StockTxnOutboundType;
+  "stockState.reseller"?: string[];
+  "stockState.status"?: DeviceStockStatus[];
+  "stockState.updateAt"?: Date;
+  "stockState.updateAt_gt"?: Date;
+  "stockState.updateAt_gte"?: Date;
+  "stockState.updateAt_lt"?: Date;
+  "stockState.updateAt_lte"?: Date;
   uid?: string[];
 }
 
 export interface DeviceAbnormalStateItem {
   color: string;
-  uiType: 'tag' | 'text';
+  uiType: "tag" | "text";
   value: DeviceAbnormalState;
   text: string;
 }

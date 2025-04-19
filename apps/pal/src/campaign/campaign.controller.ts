@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,21 +19,21 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { PlanService } from 'src/plan';
+import { errCodes } from "src/common";
+import { PlanService } from "src/plan";
 
-import { CampaignService } from './campaign.service';
-import { CreateCampaignDto } from './dto/create-campaign.dto';
-import { ListCampaignQuery } from './dto/list-campaigns.dto';
-import { UpdateCampaignDto } from './dto/update-campaign.dto';
-import { Campaign } from './entities/campaign.entity';
+import { CampaignService } from "./campaign.service";
+import { CreateCampaignDto } from "./dto/create-campaign.dto";
+import { ListCampaignQuery } from "./dto/list-campaigns.dto";
+import { UpdateCampaignDto } from "./dto/update-campaign.dto";
+import { Campaign } from "./entities/campaign.entity";
 
-@ApiTags('campaigns')
+@ApiTags("campaigns")
 @ApiBearerAuth()
-@Controller('campaigns')
+@Controller("campaigns")
 export class CampaignController {
   constructor(
     private readonly campaignService: CampaignService,
@@ -43,9 +43,9 @@ export class CampaignController {
   /**
    * Create campaign
    */
-  @ApiOperation({ operationId: 'createCampaign' })
+  @ApiOperation({ operationId: "createCampaign" })
   @ApiCreatedResponse({
-    description: 'The campaign has been successfully created.',
+    description: "The campaign has been successfully created.",
     type: Campaign,
   })
   @Post()
@@ -65,29 +65,29 @@ export class CampaignController {
   /**
    * List campaigns
    */
-  @ApiOperation({ operationId: 'listCampaign' })
+  @ApiOperation({ operationId: "listCampaign" })
   @ApiOkResponse({
-    description: 'A paged array of campaign.',
+    description: "A paged array of campaign.",
     type: [Campaign],
   })
   @Get()
   async list(@Query() query: ListCampaignQuery, @Res() res: Response) {
     const count = await this.campaignService.count(query);
     const data = await this.campaignService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find campaign by id
    */
-  @ApiOperation({ operationId: 'getCampaign' })
+  @ApiOperation({ operationId: "getCampaign" })
   @ApiOkResponse({
-    description: 'The campaign with expected id.',
+    description: "The campaign with expected id.",
     type: Campaign,
   })
-  @Get(':campaignId')
-  async get(@Param('campaignId') campaignId: string) {
+  @Get(":campaignId")
+  async get(@Param("campaignId") campaignId: string) {
     const campaign = await this.campaignService.get(campaignId);
     if (!campaign)
       throw new NotFoundException({
@@ -95,7 +95,7 @@ export class CampaignController {
         message: `Campaign ${campaignId} not found.`,
         details: [
           {
-            field: 'campaignId',
+            field: "campaignId",
             message: `Campaign ${campaignId} not found.`,
           },
         ],
@@ -106,14 +106,14 @@ export class CampaignController {
   /**
    * Update campaign
    */
-  @ApiOperation({ operationId: 'updateCampaign' })
+  @ApiOperation({ operationId: "updateCampaign" })
   @ApiOkResponse({
-    description: 'The campaign updated.',
+    description: "The campaign updated.",
     type: Campaign,
   })
-  @Patch(':campaignId')
+  @Patch(":campaignId")
   async update(
-    @Param('campaignId') campaignId: string,
+    @Param("campaignId") campaignId: string,
     @Body() updateDto: UpdateCampaignDto,
   ) {
     const campaign = await this.campaignService.update(campaignId, updateDto);
@@ -123,7 +123,7 @@ export class CampaignController {
         message: `Campaign ${campaignId} not found.`,
         details: [
           {
-            field: 'campaignId',
+            field: "campaignId",
             message: `Campaign ${campaignId} not found.`,
           },
         ],
@@ -134,11 +134,11 @@ export class CampaignController {
   /**
    * Delete campaign
    */
-  @ApiOperation({ operationId: 'deleteCampaign' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteCampaign" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':campaignId')
-  async delete(@Param('campaignId') campaignId: string) {
+  @Delete(":campaignId")
+  async delete(@Param("campaignId") campaignId: string) {
     await this.campaignService.delete(campaignId);
   }
 }

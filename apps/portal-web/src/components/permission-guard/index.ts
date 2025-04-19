@@ -1,2 +1,2 @@
-export * from './permission-guard';
-export * from './helper';
+export * from "./permission-guard";
+export * from "./helper";

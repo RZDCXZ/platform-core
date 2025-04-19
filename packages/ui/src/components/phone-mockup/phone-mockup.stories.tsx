@@ -67,19 +67,19 @@ export const Default: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证基本结构元素", async () => {
       const canvas = within(canvasElement);
-      
+
       // 使用 getByLabelText 查找手机模型元素
       const mockup = canvas.getByLabelText("Phone mockup");
       await expect(mockup).toBeInTheDocument();
-      
+
       // 验证摄像头元素存在
       const camera = mockup.querySelector(".ui-camera");
       await expect(camera).toBeInTheDocument();
-      
+
       // 验证显示区域存在
       const display = mockup.querySelector(".ui-display");
       await expect(display).toBeInTheDocument();
-      
+
       // 验证内容区域存在并显示正确
       const artboard = mockup.querySelector(".ui-artboard");
       await expect(artboard).toBeInTheDocument();
@@ -99,18 +99,18 @@ export const WithColor: Story = {
       const mockup = canvasElement.querySelector(".ui-mockup-phone");
       await expect(mockup).toHaveClass("ui-border-primary");
     });
-    
+
     await step("验证基本结构保持完整", async () => {
       const canvas = within(canvasElement);
-      
+
       // 使用 getByLabelText 查找手机模型元素
       const mockup = canvas.getByLabelText("Phone mockup");
       await expect(mockup).toBeInTheDocument();
-      
+
       const camera = mockup.querySelector(".ui-camera");
       const display = mockup.querySelector(".ui-display");
       const artboard = mockup.querySelector(".ui-artboard");
-      
+
       await expect(camera).toBeInTheDocument();
       await expect(display).toBeInTheDocument();
       await expect(artboard).toBeInTheDocument();

@@ -1,22 +1,22 @@
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { Eye } from '@repo/ui/icons';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { Eye } from "@repo/ui/icons";
 import {
   Table,
   TableBody,
   TableHead,
   TableHeader,
   TableRow,
-} from '@repo/ui/table';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+} from "@repo/ui/table";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { PageContainer } from '@/components/page-container';
-import { listDevice } from '@/features/device';
-import { routes } from '@/lib/routes';
+import { PageContainer } from "@/components/page-container";
+import { listDevice } from "@/features/device";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: 'SN 检索 - Portal',
+  title: "SN 检索 - Portal",
 };
 
 async function SnListPage({ params }: { params: { salesOrderNo: string } }) {
@@ -24,7 +24,7 @@ async function SnListPage({ params }: { params: { salesOrderNo: string } }) {
   const snList = result.map((device) => device.sn);
   return (
     <PageContainer
-      breadCrumbItems={[{ label: 'SN 检索', active: true }]}
+      breadCrumbItems={[{ label: "SN 检索", active: true }]}
       title="订单号检索"
     >
       <Card>

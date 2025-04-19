@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { FormInput, FormSelect } from '@repo/ui/forms';
+import { FormInput, FormSelect } from "@repo/ui/forms";
 
-import { useCharacters } from '@/app/(admin)/dcpam/partners/[id]/characters/use-characters';
-import { SearchForm } from '@/components/search-form';
+import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
+import { SearchForm } from "@/components/search-form";
 
 function CharactersSearchBar() {
   const {
@@ -17,8 +17,8 @@ function CharactersSearchBar() {
 
   const searchColumns = [
     {
-      label: '角色 ID',
-      name: 'id',
+      label: "角色 ID",
+      name: "id",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -32,8 +32,8 @@ function CharactersSearchBar() {
       ),
     },
     {
-      label: '角色名称',
-      name: 'name_like',
+      label: "角色名称",
+      name: "name_like",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -47,8 +47,8 @@ function CharactersSearchBar() {
       ),
     },
     {
-      label: '标签',
-      name: 'tagIds',
+      label: "标签",
+      name: "tagIds",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -65,8 +65,8 @@ function CharactersSearchBar() {
       ),
     },
     {
-      label: '大模型',
-      name: 'tunedLLMId',
+      label: "大模型",
+      name: "tunedLLMId",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -81,8 +81,8 @@ function CharactersSearchBar() {
       ),
     },
     {
-      label: '上下架状态',
-      name: 'status',
+      label: "上下架状态",
+      name: "status",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"

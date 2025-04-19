@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput } from '@repo/ui/forms';
-import { Plus, X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput } from "@repo/ui/forms";
+import { Plus, X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { useChatTopic } from '@/app/(admin)/dce/chat-topic/[type]/use-chat-topic';
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { permissions } from '@/lib/routes';
+import { useChatTopic } from "@/app/(admin)/dce/chat-topic/[type]/use-chat-topic";
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { permissions } from "@/lib/routes";
 
-import { getBaseInfoColumns, getTechInfoColumns } from './chat-topic-columns';
-import ChatTopicTab from './chat-topic-tab';
-import { DceChatTopicPage } from './type';
+import { getBaseInfoColumns, getTechInfoColumns } from "./chat-topic-columns";
+import ChatTopicTab from "./chat-topic-tab";
+import { DceChatTopicPage } from "./type";
 
 export function ChatTopicTable() {
   const {

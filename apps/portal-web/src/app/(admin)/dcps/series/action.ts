@@ -1,9 +1,9 @@
-'use server';
+"use server";
 
-import type { ListDeviceSeriesQuery } from '@/features/device-series';
-import { listDeviceSeries } from '@/features/device-series';
-import { makeAction } from '@/lib/action';
-import { permissions } from '@/lib/routes';
+import type { ListDeviceSeriesQuery } from "@/features/device-series";
+import { listDeviceSeries } from "@/features/device-series";
+import { makeAction } from "@/lib/action";
+import { permissions } from "@/lib/routes";
 
 export const listDeviceSeriesByPartner = makeAction(
   async (query: ListDeviceSeriesQuery) => {

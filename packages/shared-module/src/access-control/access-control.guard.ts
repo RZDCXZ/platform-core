@@ -1,14 +1,14 @@
-import fs from 'fs';
+import fs from "fs";
 
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import Debug from 'debug';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import Debug from "debug";
+import { BehaviorSubject, Observable } from "rxjs";
 
-import { AccessControlService } from './access-control.service';
-import { PassportAuth } from './dto/passport-auth.dto';
+import { AccessControlService } from "./access-control.service";
+import { PassportAuth } from "./dto/passport-auth.dto";
 
-const debug = Debug('access-control:guard');
+const debug = Debug("access-control:guard");
 
 @Injectable()
 export class AccessControlGuard implements CanActivate {
@@ -28,7 +28,7 @@ export class AccessControlGuard implements CanActivate {
       this.accessControlService.loadAccessRouteMap(this.accessRouteFilePath) ||
         {},
     );
-    debug('Access route map: ', this.accessRouteMapSubject.getValue());
+    debug("Access route map: ", this.accessRouteMapSubject.getValue());
     if (watch) {
       this.watchAccessRouteFileChanges();
     }
@@ -69,8 +69,8 @@ export class AccessControlGuard implements CanActivate {
 
     const route = request.path;
     const method = request.method;
-    debug('route: ', route);
-    debug('method: ', method);
+    debug("route: ", route);
+    debug("method: ", method);
 
     // 查找匹配的路由, 找不到则放行
     const matchedRoutes = this.accessControlService.findMatchedRoutes(
@@ -91,10 +91,10 @@ export class AccessControlGuard implements CanActivate {
         roleList,
         userRoles,
       );
-      debug('Matched Route rule: ', matchedRoute);
-      debug('Role List: ', roleList);
-      debug('User Roles: ', userRoles);
-      debug('Check Result: ', checkResult);
+      debug("Matched Route rule: ", matchedRoute);
+      debug("Role List: ", roleList);
+      debug("User Roles: ", userRoles);
+      debug("Check Result: ", checkResult);
       if (checkResult != null) {
         pass = checkResult;
         break;
@@ -109,7 +109,7 @@ export class AccessControlGuard implements CanActivate {
 
   private watchAccessRouteFileChanges() {
     fs.watch(this.accessRouteFilePath, (event, filename) => {
-      if (event === 'change') {
+      if (event === "change") {
         console.log(`${filename} has been changed. Reloading access map...`);
         this.accessRouteMapSubject = new BehaviorSubject(
           this.accessControlService.loadAccessRouteMap(

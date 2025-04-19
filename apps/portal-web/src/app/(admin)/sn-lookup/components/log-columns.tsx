@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useRef } from 'react';
+import { useRef } from "react";
 
-import { ymdhms } from '@repo/ts-utils/helpers';
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { X } from '@repo/ui/icons';
-import { Modal, ModalBody } from '@repo/ui/modal';
+import { ymdhms } from "@repo/ts-utils/helpers";
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { X } from "@repo/ui/icons";
+import { Modal, ModalBody } from "@repo/ui/modal";
 
-import { type DeviceLogWithContent } from '@/app/(admin)/sn-lookup/use-log';
+import { type DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
 import {
   toDeviceLogsModerationText,
   toDeviceLogSourceText,
   toDeviceLogTypeText,
-} from '@/features/device-logs';
+} from "@/features/device-logs";
 
-import { UserInfoDrawer } from './user-info-drawer';
+import { UserInfoDrawer } from "./user-info-drawer";
 
 interface PayloadViewerProps {
   log: DeviceLogWithContent;
@@ -59,7 +59,7 @@ function PayloadViewer({ log }: PayloadViewerProps) {
         </form>
         <ModalBody>
           <pre className="bg-gray-100 p-4 rounded-lg overflow-auto max-h-[60vh] text-sm">
-            {log.payload ? formatJSON(log.payload) : ''}
+            {log.payload ? formatJSON(log.payload) : ""}
           </pre>
         </ModalBody>
       </Modal>
@@ -71,37 +71,37 @@ const columnHelper = createColumnHelper<DeviceLogWithContent>();
 
 export const getLogColumns = () => {
   return [
-    columnHelper.accessor('id', {
-      header: '日志 ID',
+    columnHelper.accessor("id", {
+      header: "日志 ID",
       cell: ({ row }) => row.original.id.slice(-6),
     }),
-    columnHelper.accessor('createAt', {
-      header: '发生时间',
+    columnHelper.accessor("createAt", {
+      header: "发生时间",
       enableSorting: true,
-      cell: ({ row }) => ymdhms(row.original.createAt ?? '--'),
+      cell: ({ row }) => ymdhms(row.original.createAt ?? "--"),
     }),
-    columnHelper.accessor('type', {
-      header: '类别',
+    columnHelper.accessor("type", {
+      header: "类别",
       cell: ({ row }) =>
         toDeviceLogTypeText(row.original.type) || row.original.type,
     }),
-    columnHelper.accessor('userId', {
-      header: '所属用户',
+    columnHelper.accessor("userId", {
+      header: "所属用户",
       cell: ({ row }) => {
         return <UserInfoDrawer userId={row.original.userIds?.[0]} />;
       },
     }),
-    columnHelper.accessor('source', {
-      header: '来源',
+    columnHelper.accessor("source", {
+      header: "来源",
       cell: ({ row }) =>
         toDeviceLogSourceText(row.original.source) || row.original.source,
     }),
-    columnHelper.accessor('moderation', {
-      header: '是否敏感',
+    columnHelper.accessor("moderation", {
+      header: "是否敏感",
       cell: ({ row }) => toDeviceLogsModerationText(row.original),
     }),
-    columnHelper.accessor('content', {
-      header: '操作内容',
+    columnHelper.accessor("content", {
+      header: "操作内容",
       cell: ({ row }) => {
         const log = row.original;
         if (log.content) {

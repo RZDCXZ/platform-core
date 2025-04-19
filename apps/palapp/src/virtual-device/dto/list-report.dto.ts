@@ -3,20 +3,20 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppReportDoc } from '../entities/report.entity';
+import { PalAppReportDoc } from "../entities/report.entity";
 
 const sortParams = getSortParams(PalAppReportDoc);
 
 export class PalAppListReportQuery extends IntersectionType(
-  PickType(PalAppReportDoc, ['status', 'uid', 'startAt', 'endAt'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(PalAppReportDoc, ["status", "uid", "startAt", "endAt"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 标题 精确查询

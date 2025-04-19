@@ -1,24 +1,24 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
+import { faker } from "@faker-js/faker";
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createPresetPrompt,
   deletePresetPrompt,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
-import { PalAppPresetPrompt } from 'src/preset-prompt';
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
+import { PalAppPresetPrompt } from "src/preset-prompt";
+import { PalAppUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('Preset prompt (e2e)', () => {
+describe("Preset prompt (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let presetPrompt: PalAppPresetPrompt;
@@ -72,9 +72,9 @@ describe('Preset prompt (e2e)', () => {
     // 获取声音预设提示词列表
     const listPresetPromptResp = await request(app.getHttpServer())
       .get(`/preset-prompts`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const presetPromptList1 = listPresetPromptResp.body;
     expect(presetPromptList1).toBeDefined();
@@ -85,9 +85,9 @@ describe('Preset prompt (e2e)', () => {
     // 获取声音预设提示词(成功)
     const presetPromptResp = await request(app.getHttpServer())
       .get(`/preset-prompts/${presetPrompt.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const presetPromptFounded = presetPromptResp.body;
     expect(presetPromptFounded).toBeDefined();

@@ -1,4 +1,4 @@
-import { CACHE_MANAGER, CacheInterceptor } from '@nestjs/cache-manager';
+import { CACHE_MANAGER, CacheInterceptor } from "@nestjs/cache-manager";
 import {
   CACHE_KEY_METADATA,
   CacheStore,
@@ -7,10 +7,10 @@ import {
   Inject,
   Injectable,
   NestInterceptor,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Observable, tap } from 'rxjs';
+} from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Observable, tap } from "rxjs";
 
 function compileKey(keyStr: string, data: any) {
   if (!keyStr) return keyStr;
@@ -42,7 +42,7 @@ export class UnsetCacheInterceptor implements NestInterceptor {
     );
 
     // cacheKey 不存在时，用 url 作为 key
-    if (context.getType() === 'http') {
+    if (context.getType() === "http") {
       const request = context.switchToHttp().getRequest();
       const { query, body, params, url } = request;
       if (!cacheKey) cacheKey = url;
@@ -57,7 +57,7 @@ export class UnsetCacheInterceptor implements NestInterceptor {
         });
     }
 
-    if (context.getType() === 'rpc') {
+    if (context.getType() === "rpc") {
       const ctx = context.switchToRpc();
       const payload = ctx.getData();
       cacheKey = compileKey(cacheKey, { payload, ...payload });
@@ -68,8 +68,8 @@ export class UnsetCacheInterceptor implements NestInterceptor {
         // 从返回结果构造 key
         cacheKey = compileKey(cacheKey, data?.toJSON ? data.toJSON() : data);
         // 清除缓存
-        typeof cacheKey === 'string' && // cacheKey 可能用逗号分隔 多个 key
-          cacheKey.split(',').forEach((key) => this.cacheService.del(key));
+        typeof cacheKey === "string" && // cacheKey 可能用逗号分隔 多个 key
+          cacheKey.split(",").forEach((key) => this.cacheService.del(key));
       }),
     );
   }
@@ -83,7 +83,7 @@ export class SetCacheInterceptor extends CacheInterceptor {
       [context.getHandler(), context.getClass()],
     );
 
-    if (context.getType() === 'http') {
+    if (context.getType() === "http") {
       const request = context.switchToHttp().getRequest();
       const { body, params, url, query } = request;
 
@@ -105,7 +105,7 @@ export class SetCacheInterceptor extends CacheInterceptor {
         });
     }
 
-    if (context.getType() === 'rpc') {
+    if (context.getType() === "rpc") {
       const ctx = context.switchToRpc();
       const payload = ctx.getData();
 

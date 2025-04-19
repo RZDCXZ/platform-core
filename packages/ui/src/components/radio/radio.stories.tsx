@@ -242,7 +242,9 @@ export const Sizes: Story = {
       for (let i = 0; i < sizeVariants.length; i++) {
         const size = sizeVariants[i];
         const radioButtonChecked = radioButtons[i * 2 + 2] as HTMLInputElement;
-        const radioButtonUnchecked = radioButtons[i * 2 + 3] as HTMLInputElement;
+        const radioButtonUnchecked = radioButtons[
+          i * 2 + 3
+        ] as HTMLInputElement;
 
         await expect(radioButtonChecked).toHaveClass(`ui-radio-${size}`);
         await expect(radioButtonChecked.checked).toBe(true);

@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -8,12 +8,12 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { Plan, PlanChannel, PlanSchema } from 'src/plan';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { Plan, PlanChannel, PlanSchema } from "src/plan";
 
 /**
  * 订单状态
@@ -22,19 +22,19 @@ export enum OrderStatus {
   /**
    * 已创建
    */
-  CREATED = 'CREATED',
+  CREATED = "CREATED",
   /**
    * 未支付
    */
-  UNPAID = 'UNPAID',
+  UNPAID = "UNPAID",
   /**
    * 已支付
    */
-  COMPLETED = 'COMPLETED',
+  COMPLETED = "COMPLETED",
   /**
    * 已取消
    */
-  CANCELLED = 'CANCELLED',
+  CANCELLED = "CANCELLED",
 }
 
 @Schema()
@@ -67,7 +67,7 @@ export class OrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel' })
+  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
   @Prop()
   channel: PlanChannel;
 
@@ -76,7 +76,7 @@ export class OrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(OrderStatus)
-  @ApiProperty({ enum: OrderStatus, enumName: 'OrderStatus' })
+  @ApiProperty({ enum: OrderStatus, enumName: "OrderStatus" })
   @Prop({ default: OrderStatus.CREATED })
   status: OrderStatus;
 

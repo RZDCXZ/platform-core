@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-import { FormUpload, type FormUploadProps } from '@repo/ui/forms';
-import { Package } from '@repo/ui/icons';
-import type { FieldPath, FieldValues } from 'react-hook-form';
+import { FormUpload, type FormUploadProps } from "@repo/ui/forms";
+import { Package } from "@repo/ui/icons";
+import type { FieldPath, FieldValues } from "react-hook-form";
 
-import { ResourceSelectModal } from './resource-select-modal';
-import type { ResourceSelectType } from './resource-select-modal';
+import { ResourceSelectModal } from "./resource-select-modal";
+import type { ResourceSelectType } from "./resource-select-modal";
 
 type FormUploadWithResourceProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> = Omit<FormUploadProps<TFieldValues, TName>, 'uploadMediaCustomActions'> & {
+> = Omit<FormUploadProps<TFieldValues, TName>, "uploadMediaCustomActions"> & {
   allowedResourceTypes?: ResourceSelectType[];
 };
 
@@ -33,7 +33,7 @@ export function FormUploadWithResource<
         {...rest}
         uploadMediaCustomActions={[
           {
-            label: '资源库',
+            label: "资源库",
             icon: <Package size={18} />,
             onClick: (appendToList) => {
               setShowResourceSelectModal(true);

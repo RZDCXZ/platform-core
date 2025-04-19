@@ -1,43 +1,43 @@
-'use client';
+"use client";
 
-import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { FilePreview } from '@repo/ui/file-preview';
-import { DiscAlbum, MessageCircleHeart } from '@repo/ui/icons';
-import { TextTruncate } from '@repo/ui/text-truncate';
-import { Tooltip } from '@repo/ui/tooltip';
-import Link from 'next/link';
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { FilePreview } from "@repo/ui/file-preview";
+import { DiscAlbum, MessageCircleHeart } from "@repo/ui/icons";
+import { TextTruncate } from "@repo/ui/text-truncate";
+import { Tooltip } from "@repo/ui/tooltip";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import type { CharacterWithAccessPolicy } from '@/features/character';
-import { toGenderName } from '@/features/character/dto';
-import type { ChatTopicWithAccessPolicy } from '@/features/chat-topics';
-import { permissions, routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import type { CharacterWithAccessPolicy } from "@/features/character";
+import { toGenderName } from "@/features/character/dto";
+import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
+import { permissions, routes } from "@/lib/routes";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
 export const characterColumns = () => [
-  columnHelper.accessor('name', {
-    header: '角色名称',
+  columnHelper.accessor("name", {
+    header: "角色名称",
   }),
-  columnHelper.accessor('id', {
-    header: '角色 ID',
+  columnHelper.accessor("id", {
+    header: "角色 ID",
   }),
-  columnHelper.accessor('avatar', {
-    header: '角色头像',
+  columnHelper.accessor("avatar", {
+    header: "角色头像",
     cell: ({ row }) =>
       row.original.avatar ? <FilePreview file={row.original.avatar} /> : null,
   }),
-  columnHelper.accessor('series', {
-    header: '角色系列',
+  columnHelper.accessor("series", {
+    header: "角色系列",
   }),
-  columnHelper.accessor('gender', {
-    header: '角色性别',
+  columnHelper.accessor("gender", {
+    header: "角色性别",
     cell: ({ row }) =>
-      row.original.gender ? toGenderName(row.original.gender) : '--',
+      row.original.gender ? toGenderName(row.original.gender) : "--",
   }),
-  columnHelper.accessor('tags', {
-    header: '角色标签',
+  columnHelper.accessor("tags", {
+    header: "角色标签",
     cell: ({ row }) =>
       row.original.tags ? (
         <div className="flex flex-wrap items-center gap-1 max-w-96">
@@ -47,16 +47,16 @@ export const characterColumns = () => [
         </div>
       ) : null,
   }),
-  columnHelper.accessor('designer.name', {
-    header: '创作者名称',
+  columnHelper.accessor("designer.name", {
+    header: "创作者名称",
     cell: ({ getValue }) => <TextTruncate maxLength={15} text={getValue()} />,
   }),
-  columnHelper.accessor('animator.name', {
-    header: '动画作者名称',
+  columnHelper.accessor("animator.name", {
+    header: "动画作者名称",
     cell: ({ getValue }) => <TextTruncate maxLength={15} text={getValue()} />,
   }),
-  columnHelper.accessor('accessPolicy', {
-    header: '已配置聊天主题',
+  columnHelper.accessor("accessPolicy", {
+    header: "已配置聊天主题",
     cell: ({ row }) => {
       if (Array.isArray(row.original.accessPolicy)) {
         return (
@@ -75,8 +75,8 @@ export const characterColumns = () => [
     },
   }),
   columnHelper.display({
-    id: 'actions',
-    header: '操作',
+    id: "actions",
+    header: "操作",
     cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
   }),
 ];

@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { currencyHelper, formatted } from '@repo/ts-utils/helpers';
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { Checkbox } from '@repo/ui/checkbox';
-import { cn } from '@repo/ui/helpers';
-import { Download, Eye, Trash } from '@repo/ui/icons';
-import { maskClassesFn } from '@repo/ui/mask';
-import { Table, TableBody, TableHead, TableRow } from '@repo/ui/table';
-import Image from 'next/image';
+import { currencyHelper, formatted } from "@repo/ts-utils/helpers";
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { Checkbox } from "@repo/ui/checkbox";
+import { cn } from "@repo/ui/helpers";
+import { Download, Eye, Trash } from "@repo/ui/icons";
+import { maskClassesFn } from "@repo/ui/mask";
+import { Table, TableBody, TableHead, TableRow } from "@repo/ui/table";
+import Image from "next/image";
 
-import type { IEcommerceDashboardOrder } from '@/app/(admin)/dashboard/ecommerce-types';
-import { useEcommerceDashboard } from '@/app/(admin)/dashboard/use-ecommerce-dashboard';
+import type { IEcommerceDashboardOrder } from "@/app/(admin)/dashboard/ecommerce-types";
+import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 
 function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
   const { orderTableSelected, onOrderTableSelection } = useEcommerceDashboard();
@@ -42,8 +42,8 @@ function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
         <Image
           alt="order image"
           className={cn(
-            'size-8 bg-base-content/10',
-            maskClassesFn({ variant: 'squircle' }),
+            "size-8 bg-base-content/10",
+            maskClassesFn({ variant: "squircle" }),
           )}
           height={32}
           src={order.image}
@@ -89,22 +89,22 @@ function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
 function StatusWidget({
   status,
 }: {
-  status: IEcommerceDashboardOrder['status'];
+  status: IEcommerceDashboardOrder["status"];
 }) {
-  if (status === 'delivered') {
+  if (status === "delivered") {
     return (
       <div className="inline rounded-badge border border-success/50 bg-success/5 px-3 py-1 text-xs font-medium text-success">
         Delivered
       </div>
     );
-  } else if (status === 'cancelled') {
+  } else if (status === "cancelled") {
     return (
       <div className="inline rounded-badge border border-error/50 bg-error/5 px-3 py-1 text-xs font-medium text-error">
         Cancelled
       </div>
     );
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 模板遗留问题，暂时忽略
-  } else if (status === 'on_going') {
+  } else if (status === "on_going") {
     return (
       <div className="inline rounded-badge border border-info/50 bg-info/5 px-3 py-1 text-xs font-medium text-info">
         On Going
@@ -141,8 +141,8 @@ function DashboardRecentOrder() {
             <TableHead>
               <Checkbox
                 aria-label="checked-all-order"
-                checked={orderTableSelectionState === 'all'}
-                indeterminate={orderTableSelectionState === 'indeterminate'}
+                checked={orderTableSelectionState === "all"}
+                indeterminate={orderTableSelectionState === "indeterminate"}
                 onChange={() => {
                   onOrderTableAllSelection();
                 }}

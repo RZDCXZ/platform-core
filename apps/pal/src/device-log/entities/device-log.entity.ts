@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsEnum,
@@ -10,96 +10,96 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
-export const DEVICE_LOG_INDEX = ['source', 'type', 'userId', 'createAt'];
+export const DEVICE_LOG_INDEX = ["source", "type", "userId", "createAt"];
 
 export enum DeviceLogSource {
   /**
    * 用户
    */
-  USER = 'User',
+  USER = "User",
   /**
    * AIOT
    */
-  AIOT = 'AIOT',
+  AIOT = "AIOT",
   /**
    * 系统
    */
-  SYSTEM = 'system',
+  SYSTEM = "system",
 }
 
 export enum DeviceLogType {
   /**
    * 物理设备绑定
    */
-  VD_BINDING_CHANGED = 'VD_BINDING_CHANGED',
+  VD_BINDING_CHANGED = "VD_BINDING_CHANGED",
   /**
    * 修改虚拟设备
    */
-  VD_UPDATED = 'VD_UPDATED',
+  VD_UPDATED = "VD_UPDATED",
   /**
    * 邀请家庭成员
    */
-  VD_INVITATION = 'VD_INVITATION',
+  VD_INVITATION = "VD_INVITATION",
   /**
    * 新建虚拟设备
    */
-  VD_CREATED = 'VD_CREATED',
+  VD_CREATED = "VD_CREATED",
   /**
    * 删除虚拟设备
    */
-  VD_DELETED = 'VD_DELETED',
+  VD_DELETED = "VD_DELETED",
   /**
    * 报告生成
    */
-  VD_REPORT_CREATED = 'VD_REPORT_CREATED',
+  VD_REPORT_CREATED = "VD_REPORT_CREATED",
   /**
    * 多元评分
    */
-  VD_MIT_UPDATED = 'VD_MIT_UPDATED',
+  VD_MIT_UPDATED = "VD_MIT_UPDATED",
 
   /**
    * 荣格评分
    */
-  VD_JT_UPDATED = 'VD_JT_UPDATED',
+  VD_JT_UPDATED = "VD_JT_UPDATED",
 
   /**
    * 称号
    */
-  VD_EPITHET_UPDATED = 'VD_EPITHET_UPDATED',
+  VD_EPITHET_UPDATED = "VD_EPITHET_UPDATED",
   /**
    * 成就更新
    */
-  VD_ACHIEVEMENT_UPDATED = 'VD_ACHIEVEMENT_UPDATED',
+  VD_ACHIEVEMENT_UPDATED = "VD_ACHIEVEMENT_UPDATED",
   /**
    * 输入消息
    */
-  AIOT_INPUT_MESSAGE = 'AIOT_INPUT_MESSAGE',
+  AIOT_INPUT_MESSAGE = "AIOT_INPUT_MESSAGE",
   /**
    * 输出消息
    */
-  AITO_OUTPUT_MESSAGE = 'AITO_OUTPUT_MESSAGE',
+  AITO_OUTPUT_MESSAGE = "AITO_OUTPUT_MESSAGE",
   /**
    * 输入指令
    */
-  AITO_INPUT_COMMAND = 'AITO_INPUT_COMMAND',
+  AITO_INPUT_COMMAND = "AITO_INPUT_COMMAND",
   /**
    * 输出指令
    */
-  AITO_OUTPUT_COMMAND = 'AITO_OUTPUT_COMMAND',
+  AITO_OUTPUT_COMMAND = "AITO_OUTPUT_COMMAND",
   /**
    * 积分增加
    */
-  USER_POINT_ADDED = 'USER_POINT_ADDED',
+  USER_POINT_ADDED = "USER_POINT_ADDED",
   /**
    * 积分减少
    */
-  USER_POINT_SUBTRACTED = 'USER_POINT_SUBTRACTED',
+  USER_POINT_SUBTRACTED = "USER_POINT_SUBTRACTED",
 }
 
 /**
@@ -122,7 +122,7 @@ export class DeviceLogDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogSource)
-  @ApiProperty({ enum: DeviceLogSource, enumName: 'DeviceLogSource' })
+  @ApiProperty({ enum: DeviceLogSource, enumName: "DeviceLogSource" })
   @Prop({ index: true })
   source: DeviceLogSource;
 
@@ -131,7 +131,7 @@ export class DeviceLogDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogType)
-  @ApiProperty({ enum: DeviceLogType, enumName: 'DeviceLogType' })
+  @ApiProperty({ enum: DeviceLogType, enumName: "DeviceLogType" })
   @Prop({ index: true })
   type: DeviceLogType;
 

@@ -1,19 +1,19 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
-import { PageContainer } from '@/components/page-container';
-import type { ListErpSyncRecordQuery } from '@/features/erp-sync';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
+import { PageContainer } from "@/components/page-container";
+import type { ListErpSyncRecordQuery } from "@/features/erp-sync";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { listErpSyncRecordByPartner } from './action';
-import { ErpSyncTable } from './erp-sync-table';
-import { ErpSyncProvider } from './use-erp-sync';
+import { listErpSyncRecordByPartner } from "./action";
+import { ErpSyncTable } from "./erp-sync-table";
+import { ErpSyncProvider } from "./use-erp-sync";
 
 export const metadata: Metadata = {
-  title: '同步ERP数据 - ERP Sync',
+  title: "同步ERP数据 - ERP Sync",
 };
 
 const toQuery = (
@@ -58,8 +58,8 @@ const ErpSyncPage = async ({
     >
       <PageContainer
         breadCrumbItems={[
-          { label: '库存管理', active: true },
-          { label: '同步 ERP 数据', active: true },
+          { label: "库存管理", active: true },
+          { label: "同步 ERP 数据", active: true },
         ]}
         title="同步 ERP 数据"
       >

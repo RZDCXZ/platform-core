@@ -1,7 +1,7 @@
-import { Type } from 'class-transformer';
-import { IsNotEmpty, IsNumber } from 'class-validator';
+import { Type } from "class-transformer";
+import { IsNotEmpty, IsNumber } from "class-validator";
 
-import { GearStats } from '../entities/gear-stats.entity';
+import { GearStats } from "../entities/gear-stats.entity";
 
 export class GearStatsDto extends GearStats {
   /**

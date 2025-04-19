@@ -1,23 +1,23 @@
-import { Controller, Get, Param } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Controller, Get, Param } from "@nestjs/common";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
-import { Public } from 'src/auth';
+import { Public } from "src/auth";
 
-import { GearSettings } from './entities/gear-settings.entity';
-import { ProjectSettings } from './entities/project-settings.entity';
-import { SettingsService } from './settings.service';
+import { GearSettings } from "./entities/gear-settings.entity";
+import { ProjectSettings } from "./entities/project-settings.entity";
+import { SettingsService } from "./settings.service";
 
-@ApiTags('settings')
-@Controller('settings')
+@ApiTags("settings")
+@Controller("settings")
 export class SettingsController {
   constructor(private readonly settingsService: SettingsService) {}
 
   /**
    * Get project settings
    */
-  @ApiOperation({ operationId: 'getProjectSettings' })
+  @ApiOperation({ operationId: "getProjectSettings" })
   @ApiOkResponse({
-    description: 'project settings.',
+    description: "project settings.",
     type: ProjectSettings,
   })
   @Public()
@@ -29,28 +29,28 @@ export class SettingsController {
   /**
    * Get gear settings by gear id
    */
-  @ApiOperation({ operationId: 'getGearSettingsById' })
+  @ApiOperation({ operationId: "getGearSettingsById" })
   @ApiOkResponse({
-    description: 'gear settings.',
+    description: "gear settings.",
     type: GearSettings,
   })
   @Public()
-  @Get(':gearId')
-  getGearSettingsById(@Param('gearId') gearId: string) {
+  @Get(":gearId")
+  getGearSettingsById(@Param("gearId") gearId: string) {
     return this.settingsService.getGearSettingsById(gearId);
   }
 
   /**
    * Get gear settings by gear sn
    */
-  @ApiOperation({ operationId: 'getGearSettingsBySn' })
+  @ApiOperation({ operationId: "getGearSettingsBySn" })
   @ApiOkResponse({
-    description: 'gear settings.',
+    description: "gear settings.",
     type: GearSettings,
   })
   @Public()
-  @Get('@byDeviceSn/:sn')
-  getGearSettingsBySn(@Param('sn') sn: string) {
+  @Get("@byDeviceSn/:sn")
+  getGearSettingsBySn(@Param("sn") sn: string) {
     return this.settingsService.getGearSettingsBySn(sn);
   }
 }

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const stockItemSearchSchema = z.object({
   sn: z.array(z.string()).optional(),

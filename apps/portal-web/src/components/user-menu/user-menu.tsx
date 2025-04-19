@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { Avatar } from '@repo/ui/avatar';
-import { Divider } from '@repo/ui/divider';
+import { Avatar } from "@repo/ui/avatar";
+import { Divider } from "@repo/ui/divider";
 import {
   Dropdown,
   DropdownItem,
   DropdownMenu,
   DropdownToggle,
-} from '@repo/ui/dropdown';
-import { cn } from '@repo/ui/helpers';
-import { Building2, ChevronRight } from '@repo/ui/icons';
-import { useRouter } from 'next/navigation';
+} from "@repo/ui/dropdown";
+import { cn } from "@repo/ui/helpers";
+import { Building2, ChevronRight } from "@repo/ui/icons";
+import { useRouter } from "next/navigation";
 
-import { useAuthContext } from '@/contexts/auth';
-import { routes } from '@/lib/routes';
+import { useAuthContext } from "@/contexts/auth";
+import { routes } from "@/lib/routes";
 
 interface UserMenuProps {
   className?: string;
@@ -33,7 +33,7 @@ export function UserMenu({ className, avatar, name, scope }: UserMenuProps) {
 
   return (
     <Dropdown
-      className={cn('', className)}
+      className={cn("", className)}
       data-cy="user-menu"
       end
       vertical="bottom"

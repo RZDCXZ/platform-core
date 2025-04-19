@@ -1,9 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsNotEmpty, IsString } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { IsEnum, IsNotEmpty, IsString } from "class-validator";
 
-import { IsIdentity, IsRealName } from 'src/common/validate';
+import { IsIdentity, IsRealName } from "src/common/validate";
 
-import { IdentityType } from '../../user/entities/user.entity';
+import { IdentityType } from "../../user/entities/user.entity";
 
 export class VerifyIdentityDto {
   @IsNotEmpty()
@@ -18,6 +18,6 @@ export class VerifyIdentityDto {
 
   @IsNotEmpty()
   @IsEnum(IdentityType)
-  @ApiProperty({ enum: IdentityType, enumName: 'IdentityType' })
+  @ApiProperty({ enum: IdentityType, enumName: "IdentityType" })
   type: IdentityType;
 }

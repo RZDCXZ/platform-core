@@ -3,17 +3,17 @@ import {
   Injectable,
   forwardRef,
   NotFoundException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { ResourceLabelService } from 'src/resource-label';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ResourceLabelService } from "src/resource-label";
 
-import { CreateResourceDto } from './dto/create-resource.dto';
-import { ListResourceQuery } from './dto/list-resource.dto';
-import { UpdateResourceDto } from './dto/update-resource.dto';
-import { Resource, ResourceDocument } from './entities/resource.entity';
+import { CreateResourceDto } from "./dto/create-resource.dto";
+import { ListResourceQuery } from "./dto/list-resource.dto";
+import { UpdateResourceDto } from "./dto/update-resource.dto";
+import { Resource, ResourceDocument } from "./entities/resource.entity";
 
 const changeDto = (obj: ListResourceQuery) => {
   const { partnerId, labelIds, ...rest } = obj;

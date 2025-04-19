@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-import { Breadcrumbs, BreadcrumbsItem } from '@repo/ui/breadcrumbs';
+import { Breadcrumbs, BreadcrumbsItem } from "@repo/ui/breadcrumbs";
 
 export interface IBreadcrumbItem {
   label: string;

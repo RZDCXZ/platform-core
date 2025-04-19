@@ -1,8 +1,8 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { CounterService } from './counter.service';
-import { Counter, CounterSchema } from './entities/counter.entity';
+import { CounterService } from "./counter.service";
+import { Counter, CounterSchema } from "./entities/counter.entity";
 
 @Module({
   imports: [

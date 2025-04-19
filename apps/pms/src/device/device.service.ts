@@ -1,35 +1,35 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import Debug from 'debug';
-import { isObjectIdOrHexString, Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import Debug from "debug";
+import { isObjectIdOrHexString, Model } from "mongoose";
 
 import {
   buildMongooseQuery,
   genAggGroupId,
   genSort,
   unWindGroupId,
-} from 'src/lib/mongoose-helper';
-import { StockTxnOutboundType } from 'src/stock-txn';
+} from "src/lib/mongoose-helper";
+import { StockTxnOutboundType } from "src/stock-txn";
 
-import { AggregateDeviceDto } from './dto/aggregate-device.dto';
-import { CreateDeviceDto } from './dto/create-device.dto';
-import { ListDeviceQuery } from './dto/list-device.dto';
-import { OutboundData, InBoundData } from './dto/sync-erp.dto';
-import { UpdateActivationStatusDto } from './dto/update-activation-status.dto';
-import { UpdateDeviceDto } from './dto/update-device.dto';
-import { UpdateLastSeenDto } from './dto/update-last-seen.dto';
-import { UpdateSalesOrderNoDto } from './dto/update-sales-order-no.dto';
-import { UpdateStatusDto } from './dto/update-status.dto';
-import { DeviceAggregateResult } from './entities/device.aggregate.entity';
+import { AggregateDeviceDto } from "./dto/aggregate-device.dto";
+import { CreateDeviceDto } from "./dto/create-device.dto";
+import { ListDeviceQuery } from "./dto/list-device.dto";
+import { OutboundData, InBoundData } from "./dto/sync-erp.dto";
+import { UpdateActivationStatusDto } from "./dto/update-activation-status.dto";
+import { UpdateDeviceDto } from "./dto/update-device.dto";
+import { UpdateLastSeenDto } from "./dto/update-last-seen.dto";
+import { UpdateSalesOrderNoDto } from "./dto/update-sales-order-no.dto";
+import { UpdateStatusDto } from "./dto/update-status.dto";
+import { DeviceAggregateResult } from "./entities/device.aggregate.entity";
 import {
   Device,
   DeviceAbnormalState,
   DeviceDocument,
   DeviceStatus,
   DeviceStockStatus,
-} from './entities/device.entity';
+} from "./entities/device.entity";
 
-const debug = Debug('pms:device:service');
+const debug = Debug("pms:device:service");
 
 const changeDto = (dto: CreateDeviceDto | ListDeviceQuery) => {
   const { seriesId, sellerId, mfrId, ...rest } = dto;
@@ -166,7 +166,7 @@ export class DeviceService {
       },
     ].filter(Boolean);
 
-    debug('aggregate device pipeline: %o', pipeline);
+    debug("aggregate device pipeline: %o", pipeline);
     return this.deviceModel.aggregate(pipeline);
   }
 
@@ -180,22 +180,22 @@ export class DeviceService {
   async inbound({
     keyValue,
     stockTxnId,
-    key = 'id',
+    key = "id",
     notes,
   }: {
-    key: 'id' | 'sn';
+    key: "id" | "sn";
     keyValue: string;
     stockTxnId: string;
     notes?: string;
   }): Promise<DeviceDocument> {
     return this.deviceModel
       .findOneAndUpdate(
-        key === 'id' ? { _id: keyValue } : { sn: keyValue },
+        key === "id" ? { _id: keyValue } : { sn: keyValue },
         this.buildAbStatesUpdatePipeline({
-          'stockState.status': DeviceStockStatus.IN_STOCK,
-          'stockState.lastStockTxn': stockTxnId,
-          'stockState.notes': notes,
-          'stockState.updateAt': new Date(),
+          "stockState.status": DeviceStockStatus.IN_STOCK,
+          "stockState.lastStockTxn": stockTxnId,
+          "stockState.notes": notes,
+          "stockState.updateAt": new Date(),
         }),
         { new: true },
       )
@@ -216,10 +216,10 @@ export class DeviceService {
     stockTxnId,
     outboundType,
     resellerId,
-    key = 'id',
+    key = "id",
     notes,
   }: {
-    key: 'id' | 'sn';
+    key: "id" | "sn";
     keyValue: string;
     stockTxnId: string;
     outboundType: StockTxnOutboundType;
@@ -228,14 +228,14 @@ export class DeviceService {
   }): Promise<DeviceDocument> {
     return this.deviceModel
       .findOneAndUpdate(
-        key === 'id' ? { _id: keyValue } : { sn: keyValue },
+        key === "id" ? { _id: keyValue } : { sn: keyValue },
         this.buildAbStatesUpdatePipeline({
-          'stockState.status': DeviceStockStatus.STOCK_OUT,
-          'stockState.outboundType': outboundType,
-          'stockState.reseller': resellerId ? resellerId : null,
-          'stockState.lastStockTxn': stockTxnId,
-          'stockState.notes': notes,
-          'stockState.updateAt': new Date(),
+          "stockState.status": DeviceStockStatus.STOCK_OUT,
+          "stockState.outboundType": outboundType,
+          "stockState.reseller": resellerId ? resellerId : null,
+          "stockState.lastStockTxn": stockTxnId,
+          "stockState.notes": notes,
+          "stockState.updateAt": new Date(),
         }),
         { new: true },
       )
@@ -353,7 +353,7 @@ export class DeviceService {
   private buildAbStatesUpdatePipeline(updateDto?: any): any[] {
     const {
       status: statusFromDto,
-      'stockState.status': stockStatusFromDto,
+      "stockState.status": stockStatusFromDto,
       lastSeenAt: lastSeenAtFromDto,
       destroyAt: destroyAtFromDto,
       activateAt: activateAtFromDto,
@@ -371,14 +371,14 @@ export class DeviceService {
                     $and: [
                       {
                         $eq: [
-                          statusFromDto || { $ifNull: ['$status', null] },
+                          statusFromDto || { $ifNull: ["$status", null] },
                           DeviceStatus.RETURNED,
                         ],
                       },
                       {
                         $eq: [
                           stockStatusFromDto || {
-                            $ifNull: ['$stockState.status', null],
+                            $ifNull: ["$stockState.status", null],
                           },
                           DeviceStockStatus.STOCK_OUT,
                         ],
@@ -392,14 +392,14 @@ export class DeviceService {
                     $and: [
                       {
                         $eq: [
-                          statusFromDto || { $ifNull: ['$status', null] },
+                          statusFromDto || { $ifNull: ["$status", null] },
                           DeviceStatus.DESTROYED,
                         ],
                       },
                       {
                         $eq: [
                           stockStatusFromDto || {
-                            $ifNull: ['$stockState.status', null],
+                            $ifNull: ["$stockState.status", null],
                           },
                           DeviceStockStatus.STOCK_OUT,
                         ],
@@ -413,14 +413,14 @@ export class DeviceService {
                     $and: [
                       {
                         $eq: [
-                          statusFromDto || { $ifNull: ['$status', null] },
+                          statusFromDto || { $ifNull: ["$status", null] },
                           DeviceStatus.WAITING,
                         ],
                       },
                       {
                         $eq: [
                           stockStatusFromDto || {
-                            $ifNull: ['$stockState.status', null],
+                            $ifNull: ["$stockState.status", null],
                           },
                           DeviceStockStatus.STOCK_OUT,
                         ],
@@ -434,14 +434,14 @@ export class DeviceService {
                     $and: [
                       {
                         $eq: [
-                          statusFromDto || { $ifNull: ['$status', null] },
+                          statusFromDto || { $ifNull: ["$status", null] },
                           DeviceStatus.SHIPPED,
                         ],
                       },
                       {
                         $eq: [
                           stockStatusFromDto || {
-                            $ifNull: ['$stockState.status', null],
+                            $ifNull: ["$stockState.status", null],
                           },
                           DeviceStockStatus.IN_STOCK,
                         ],
@@ -456,16 +456,16 @@ export class DeviceService {
                       {
                         $gt: [
                           lastSeenAtFromDto || {
-                            $ifNull: ['$lastSeenAt', new Date(0)],
+                            $ifNull: ["$lastSeenAt", new Date(0)],
                           },
                           destroyAtFromDto || {
-                            $ifNull: ['$destroyAt', new Date(0)],
+                            $ifNull: ["$destroyAt", new Date(0)],
                           },
                         ],
                       },
                       {
                         $ne: [
-                          destroyAtFromDto || { $ifNull: ['$destroyAt', null] },
+                          destroyAtFromDto || { $ifNull: ["$destroyAt", null] },
                           null,
                         ],
                       },
@@ -479,14 +479,14 @@ export class DeviceService {
                       {
                         $ne: [
                           activateAtFromDto || {
-                            $ifNull: ['$activateAt', null],
+                            $ifNull: ["$activateAt", null],
                           },
                           null,
                         ],
                       },
                       {
                         $eq: [
-                          statusFromDto || { $ifNull: ['$status', null] },
+                          statusFromDto || { $ifNull: ["$status", null] },
                           DeviceStatus.WAITING,
                         ],
                       },
@@ -499,18 +499,18 @@ export class DeviceService {
                     $and: [
                       {
                         $ne: [
-                          destroyAtFromDto || { $ifNull: ['$destroyAt', null] },
+                          destroyAtFromDto || { $ifNull: ["$destroyAt", null] },
                           null,
                         ],
                       },
-                      { $ne: ['$destroyAt', null] },
+                      { $ne: ["$destroyAt", null] },
                       {
                         $gt: [
                           activateAtFromDto || {
-                            $ifNull: ['$activateAt', new Date(0)],
+                            $ifNull: ["$activateAt", new Date(0)],
                           },
                           destroyAtFromDto || {
-                            $ifNull: ['$destroyAt', new Date(0)],
+                            $ifNull: ["$destroyAt", new Date(0)],
                           },
                         ],
                       },
@@ -522,9 +522,9 @@ export class DeviceService {
               initialValue: [],
               in: {
                 $cond: {
-                  if: '$$this.case',
-                  then: { $concatArrays: ['$$value', ['$$this.state']] },
-                  else: '$$value',
+                  if: "$$this.case",
+                  then: { $concatArrays: ["$$value", ["$$this.state"]] },
+                  else: "$$value",
                 },
               },
             },
@@ -535,9 +535,9 @@ export class DeviceService {
         $set: {
           abnormalStates: {
             $cond: {
-              if: { $eq: [{ $size: '$abnormalStates' }, 0] },
+              if: { $eq: [{ $size: "$abnormalStates" }, 0] },
               then: [DeviceAbnormalState.NO_ABNORMAL],
-              else: '$abnormalStates',
+              else: "$abnormalStates",
             },
           },
         },
@@ -549,7 +549,7 @@ export class DeviceService {
     const ops = [];
     for (const data of batch) {
       // 出库
-      if ('outboundType' in data) {
+      if ("outboundType" in data) {
         ops.push({
           updateOne: {
             filter: {
@@ -557,9 +557,9 @@ export class DeviceService {
             },
             update: {
               status: data.status,
-              'stockState.status': data.stockStateStatus,
-              'stockState.outboundType': data.outboundType,
-              'stockState.reseller': data.reseller,
+              "stockState.status": data.stockStateStatus,
+              "stockState.outboundType": data.outboundType,
+              "stockState.reseller": data.reseller,
               salesOrderNo: data.salesOrderNo,
             },
           },
@@ -572,7 +572,7 @@ export class DeviceService {
             },
             update: {
               status: data.status,
-              'stockState.status': data.stockStateStatus,
+              "stockState.status": data.stockStateStatus,
             },
           },
         });

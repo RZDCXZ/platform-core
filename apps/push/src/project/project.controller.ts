@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 
-import { CreateProjectDto } from './dto/create-project.dto';
-import { ListProjectQuery } from './dto/list-project.dto';
-import { UpdateProjectDto } from './dto/update-project.dto';
-import { Project } from './entities/project.entity';
-import { ProjectService } from './project.service';
+import { CreateProjectDto } from "./dto/create-project.dto";
+import { ListProjectQuery } from "./dto/list-project.dto";
+import { UpdateProjectDto } from "./dto/update-project.dto";
+import { Project } from "./entities/project.entity";
+import { ProjectService } from "./project.service";
 
-@ApiTags('project')
+@ApiTags("project")
 @ApiBearerAuth()
-@Controller('projects')
+@Controller("projects")
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
 
   /**
    * Create project
    */
-  @ApiOperation({ operationId: 'createProject' })
+  @ApiOperation({ operationId: "createProject" })
   @ApiCreatedResponse({
-    description: 'Create project.',
+    description: "Create project.",
     type: Project,
   })
   @Post()
@@ -54,29 +54,29 @@ export class ProjectController {
   /**
    * List projects
    */
-  @ApiOperation({ operationId: 'listProjects' })
+  @ApiOperation({ operationId: "listProjects" })
   @ApiOkResponse({
-    description: 'List projects.',
+    description: "List projects.",
     type: [Project],
   })
   @Get()
   async list(@Query() query: ListProjectQuery, @Res() res: Response) {
     const count = await this.projectService.count(query);
     const data = await this.projectService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find project by id
    */
-  @ApiOperation({ operationId: 'getProject' })
+  @ApiOperation({ operationId: "getProject" })
   @ApiOkResponse({
-    description: 'Get project by id.',
+    description: "Get project by id.",
     type: Project,
   })
-  @Get(':projectId')
-  async get(@Param('projectId') projectId: string) {
+  @Get(":projectId")
+  async get(@Param("projectId") projectId: string) {
     const project = await this.projectService.get(projectId);
     if (!project)
       throw new NotFoundException({
@@ -84,7 +84,7 @@ export class ProjectController {
         message: `project ${projectId} not found.`,
         details: [
           {
-            field: 'searchCriteria',
+            field: "searchCriteria",
             message: `project ${projectId} not found.`,
           },
         ],
@@ -95,14 +95,14 @@ export class ProjectController {
   /**
    * Update project
    */
-  @ApiOperation({ operationId: 'updateProject' })
+  @ApiOperation({ operationId: "updateProject" })
   @ApiOkResponse({
-    description: 'Update project.',
+    description: "Update project.",
     type: Project,
   })
-  @Patch(':projectId')
+  @Patch(":projectId")
   async update(
-    @Param('projectId') projectId: string,
+    @Param("projectId") projectId: string,
     @Body() updateDto: UpdateProjectDto,
   ) {
     const project = await this.projectService.update(projectId, updateDto);
@@ -112,7 +112,7 @@ export class ProjectController {
         message: `project ${projectId} not found.`,
         details: [
           {
-            field: 'projectId',
+            field: "projectId",
             message: `project ${projectId} not found.`,
           },
         ],
@@ -123,12 +123,12 @@ export class ProjectController {
   /**
    * Delete project
    */
-  @ApiOperation({ operationId: 'deleteProject' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteProject" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':projectId')
+  @Delete(":projectId")
   async delete(
-    @Param('projectId') projectId: string,
+    @Param("projectId") projectId: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.projectService.delete(projectId, deleteDto);
@@ -137,13 +137,13 @@ export class ProjectController {
   /**
    * restore project
    */
-  @ApiOperation({ operationId: 'restoreProject' })
+  @ApiOperation({ operationId: "restoreProject" })
   @ApiOkResponse({
-    description: 'Restore project.',
+    description: "Restore project.",
     type: Project,
   })
-  @Post(':projectId/@restore')
-  async restore(@Param('projectId') projectId: string) {
+  @Post(":projectId/@restore")
+  async restore(@Param("projectId") projectId: string) {
     return this.projectService.restore(projectId);
   }
 }

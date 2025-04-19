@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter } from "next/navigation";
 
-import { useAuthContext } from '@/contexts/auth';
-import type { Partner } from '@/features/partner';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { useAuthContext } from "@/contexts/auth";
+import type { Partner } from "@/features/partner";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface IApplicationContextProps {
   children: React.ReactNode;
@@ -29,9 +29,9 @@ const useHook = ({
   darkLogo,
   lightLogo,
   partner,
-}: Omit<IApplicationContextProps, 'children'>) => {
+}: Omit<IApplicationContextProps, "children">) => {
   const pathname = usePathname();
-  const appKey = pathname.split('/')[1];
+  const appKey = pathname.split("/")[1];
   const { logout } = useAuthContext();
   const router = useRouter();
   const toaster = useToast();
@@ -41,8 +41,8 @@ const useHook = ({
     const handleLogout = async () => {
       await logout();
       router.push(routes.pages.auth.login);
-      toaster.error('您所属的企业还不是该portal系统的合作伙伴，请联系管理员', {
-        id: 'partner-not-found', // 避免重复toast
+      toaster.error("您所属的企业还不是该portal系统的合作伙伴，请联系管理员", {
+        id: "partner-not-found", // 避免重复toast
       });
     };
 

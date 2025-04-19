@@ -1,3 +1,3 @@
-import { StockTxnDoc } from '../entities/stock-txn.entity';
+import { StockTxnDoc } from "../entities/stock-txn.entity";
 
 export class CreateStockTxnDto extends StockTxnDoc {}

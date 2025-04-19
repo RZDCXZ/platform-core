@@ -1,11 +1,11 @@
-import * as pal from '@haivivi/pal-sdk-ts-fetch';
+import * as pal from "@haivivi/pal-sdk-ts-fetch";
 
-import { settings } from 'src/config';
-import { errorHanding } from './helper';
-import { injectFetchToken } from './server-token';
+import { settings } from "src/config";
+import { errorHanding } from "./helper";
+import { injectFetchToken } from "./server-token";
 
 pal.client.setConfig({
-  baseUrl: settings.pal.endpoint.replace(/\/+$/, ''),
+  baseUrl: settings.pal.endpoint.replace(/\/+$/, ""),
   throwOnError: true,
 });
 

@@ -1,12 +1,12 @@
-import { ymdhms } from '@repo/ts-utils/helpers';
+import { ymdhms } from "@repo/ts-utils/helpers";
 
-import dayjs from '@/dayjs-config';
+import dayjs from "@/dayjs-config";
 import type {
   DeviceLogType,
   ListDeviceLogsByTimelineQuery,
-} from '@/features/device-logs';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+} from "@/features/device-logs";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
 export const convertToLocalDateTime = (value: Date | string) => {
   return ymdhms(dayjs(value).toDate());
@@ -17,7 +17,7 @@ export const toLogQuery = (
   gearId?: string,
 ): {
   gearIds?: string[];
-  sort?: ListDeviceLogsByTimelineQuery['sort'];
+  sort?: ListDeviceLogsByTimelineQuery["sort"];
   type?: DeviceLogType[];
   datetime?: Date;
   limit?: number;

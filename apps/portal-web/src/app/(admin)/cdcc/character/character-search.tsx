@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { FormInput, FormSelect } from '@repo/ui/forms';
+import { FormInput, FormSelect } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { useCharacters } from './use-character';
+import { useCharacters } from "./use-character";
 
 function CharacterSearchBar() {
   const { reset, handleSearch, filterControl, tagsOptions, chatTopicOptions } =
@@ -12,8 +12,8 @@ function CharacterSearchBar() {
 
   const searchColumns = [
     {
-      label: '角色名称',
-      name: 'name_like',
+      label: "角色名称",
+      name: "name_like",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -27,8 +27,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '角色 ID',
-      name: 'id',
+      label: "角色 ID",
+      name: "id",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -42,8 +42,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '角色系列',
-      name: 'series',
+      label: "角色系列",
+      name: "series",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -57,8 +57,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '角色性别',
-      name: 'gender',
+      label: "角色性别",
+      name: "gender",
       renderComponent: (
         <FormSelect
           className="w-full !border-0 focus:!outline-0"
@@ -66,9 +66,9 @@ function CharacterSearchBar() {
           id="gender"
           name="gender"
           options={[
-            { label: 'Boy', value: 'MALE' },
-            { label: 'Girl', value: 'FEMALE' },
-            { label: 'Unknown', value: 'UNKNOWN' },
+            { label: "Boy", value: "MALE" },
+            { label: "Girl", value: "FEMALE" },
+            { label: "Unknown", value: "UNKNOWN" },
           ]}
           placeholder="角色性别"
           showClear
@@ -77,8 +77,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '角色标签',
-      name: 'tags',
+      label: "角色标签",
+      name: "tags",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -95,8 +95,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '创作者名称',
-      name: 'designer.name',
+      label: "创作者名称",
+      name: "designer.name",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -110,8 +110,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '动画作者名称',
-      name: 'animator.name',
+      label: "动画作者名称",
+      name: "animator.name",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -125,8 +125,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '已配置聊天主题',
-      name: 'chatTopicTitle',
+      label: "已配置聊天主题",
+      name: "chatTopicTitle",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"

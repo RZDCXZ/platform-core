@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput } from '@repo/ui/forms';
-import { Check } from '@repo/ui/icons';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput } from "@repo/ui/forms";
+import { Check } from "@repo/ui/icons";
 
 import {
   FormContainer,
   FormLayout,
   FormItem,
   FormAction,
-} from '@/components/edit-form';
+} from "@/components/edit-form";
 
-import { useCreateReseller } from './use-create-reseller';
+import { useCreateReseller } from "./use-create-reseller";
 
 function CreateReseller() {
   const { control, onSubmit, isLoading } = useCreateReseller();

@@ -1,5 +1,5 @@
-import { PickType } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { PickType } from "@nestjs/swagger";
+import { IsEmail, IsNotEmpty, IsString } from "class-validator";
 
 export class SendEmailDto {
   @IsNotEmpty()
@@ -20,7 +20,7 @@ export class SendEmailDto {
 }
 
 export class SendCaptchaEmailDto extends PickType(SendEmailDto, [
-  'to',
+  "to",
 ] as const) {
   @IsNotEmpty()
   @IsString()

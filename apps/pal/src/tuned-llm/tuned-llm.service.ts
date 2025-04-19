@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { isObjectIdOrHexString, Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { isObjectIdOrHexString, Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateTunedLLMDto } from './dto/create-tuned-llm.dto';
-import { ListTunedLLMQuery } from './dto/list-tuned-llm.dto';
-import { UpdateTunedLLMDto } from './dto/update-tuned-llm.dto';
-import { TunedLLM, TunedLLMDocument } from './entities/tuned-llm.entity';
+import { CreateTunedLLMDto } from "./dto/create-tuned-llm.dto";
+import { ListTunedLLMQuery } from "./dto/list-tuned-llm.dto";
+import { UpdateTunedLLMDto } from "./dto/update-tuned-llm.dto";
+import { TunedLLM, TunedLLMDocument } from "./entities/tuned-llm.entity";
 
 @Injectable()
 export class TunedLLMService {
@@ -48,7 +48,7 @@ export class TunedLLMService {
   }
 
   getWithSecrets(id: string): Promise<TunedLLMDocument> {
-    return this.tunedLLMModel.findById(id).select('+secrets').exec();
+    return this.tunedLLMModel.findById(id).select("+secrets").exec();
   }
 
   update(id: string, updateDto: UpdateTunedLLMDto): Promise<TunedLLMDocument> {

@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 
-import { DeviceLogModule } from 'src/device-log';
-import { VirtualDeviceModule } from 'src/virtual-device';
+import { DeviceLogModule } from "src/device-log";
+import { VirtualDeviceModule } from "src/virtual-device";
 
-import { ConversationController } from './conversation.controller';
+import { ConversationController } from "./conversation.controller";
 
 @Module({
   imports: [DeviceLogModule, VirtualDeviceModule],

@@ -4,7 +4,7 @@ export interface Identity {
   verifyAt?: Date;
   verified?: boolean;
 }
-export type IdentityType = 'ID';
+export type IdentityType = "ID";
 
 export interface User {
   password?: string;
@@ -37,7 +37,7 @@ export interface User {
 export interface ListUsersQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   dialingPrefix?: string;
   email?: string;
   id?: string[];

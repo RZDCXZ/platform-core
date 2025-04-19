@@ -1,5 +1,5 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import {
   IsHexColor,
   IsMongoId,
@@ -7,14 +7,14 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { MediaAssets } from 'src/common/media-assets.entity';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { TunedLLM } from 'src/tuned-llm';
+import { MediaAssets } from "src/common/media-assets.entity";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { TunedLLM } from "src/tuned-llm";
 
 export class ChatTopicMediaAssets {
   /**

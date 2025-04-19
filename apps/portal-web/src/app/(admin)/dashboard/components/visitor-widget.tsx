@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import { ArrowDown, ArrowUp } from '@repo/ui/icons';
-import dynamic from 'next/dynamic';
+import { Card, CardBody } from "@repo/ui/cards";
+import { ArrowDown, ArrowUp } from "@repo/ui/icons";
+import dynamic from "next/dynamic";
 
-import type { IEcommerceDashboardUserInteraction } from '@/app/(admin)/dashboard/ecommerce-types';
-import { useEcommerceDashboard } from '@/app/(admin)/dashboard/use-ecommerce-dashboard';
-import { LoadingEffect } from '@/components/loading-effect';
+import type { IEcommerceDashboardUserInteraction } from "@/app/(admin)/dashboard/ecommerce-types";
+import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
+import { LoadingEffect } from "@/components/loading-effect";
 
 const VisitorChart = dynamic(
-  () => import('./visitor-chart').then((d) => d.DashboardVisitorChart),
+  () => import("./visitor-chart").then((d) => d.DashboardVisitorChart),
   {
     ssr: false,
     loading: () => <LoadingEffect height={216} />,
@@ -27,7 +27,7 @@ function CustomerInteraction({
       <p className="text-base font-medium">{title}</p>
       <p className="mt-1 text-2xl font-semibold">{amount}</p>
       <div
-        className={`mt-1 inline-flex items-center gap-1 ${percent > 0 ? 'text-success' : 'text-error'}`}
+        className={`mt-1 inline-flex items-center gap-1 ${percent > 0 ? "text-success" : "text-error"}`}
       >
         {percent >= 0 && <ArrowUp size={16} />}
         {percent < 0 && <ArrowDown size={16} />}

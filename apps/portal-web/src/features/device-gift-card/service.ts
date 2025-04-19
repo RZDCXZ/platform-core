@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { pal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { pal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toDeviceGiftCard } from './dto';
-import type { ListDeviceGiftCardsQuery, DeviceGiftCard } from './type';
+import { toDeviceGiftCard } from "./dto";
+import type { ListDeviceGiftCardsQuery, DeviceGiftCard } from "./type";
 
 export async function listDeviceGiftCards(
   query: ListDeviceGiftCardsQuery = {},
@@ -13,7 +13,7 @@ export async function listDeviceGiftCards(
   const res = await pal.listDeviceGiftCards({
     query: { _limit, _offset, _sort, ...filter },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toDeviceGiftCard),
     total: _total !== null ? Number(_total) : 0,

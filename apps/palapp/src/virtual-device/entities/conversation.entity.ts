@@ -1,48 +1,48 @@
-import { DeviceLog } from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
+import { DeviceLog } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import {
   IsEnum,
   IsJSON,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
-} from 'class-validator';
+} from "class-validator";
 
-import { MongoEntity } from 'src/mongo';
+import { MongoEntity } from "src/mongo";
 
 export enum PalAppConversationSource {
   /**
    * 用户
    */
-  USER = 'User',
+  USER = "User",
   /**
    * AIOT
    */
-  AIOT = 'AIOT',
+  AIOT = "AIOT",
   /**
    * 系统
    */
-  SYSTEM = 'system',
+  SYSTEM = "system",
 }
 
 export enum PalAppConversationType {
   /**
    * 输入消息
    */
-  AIOT_INPUT_MESSAGE = 'AIOT_INPUT_MESSAGE',
+  AIOT_INPUT_MESSAGE = "AIOT_INPUT_MESSAGE",
   /**
    * 输出消息
    */
-  AITO_OUTPUT_MESSAGE = 'AITO_OUTPUT_MESSAGE',
+  AITO_OUTPUT_MESSAGE = "AITO_OUTPUT_MESSAGE",
   /**
    * 输入指令
    */
-  AITO_INPUT_COMMAND = 'AITO_INPUT_COMMAND',
+  AITO_INPUT_COMMAND = "AITO_INPUT_COMMAND",
   /**
    * 输出指令
    */
-  AITO_OUTPUT_COMMAND = 'AITO_OUTPUT_COMMAND',
+  AITO_OUTPUT_COMMAND = "AITO_OUTPUT_COMMAND",
 }
 
 export class PalAppConversationDoc {
@@ -53,7 +53,7 @@ export class PalAppConversationDoc {
   @IsEnum(PalAppConversationSource)
   @ApiProperty({
     enum: PalAppConversationSource,
-    enumName: 'PalAppConversationSource',
+    enumName: "PalAppConversationSource",
   })
   source: PalAppConversationSource;
 
@@ -64,7 +64,7 @@ export class PalAppConversationDoc {
   @IsEnum(PalAppConversationType)
   @ApiProperty({
     enum: PalAppConversationType,
-    enumName: 'PalAppConversationType',
+    enumName: "PalAppConversationType",
   })
   type: PalAppConversationType;
 

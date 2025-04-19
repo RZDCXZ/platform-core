@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDefined,
   IsEnum,
@@ -9,31 +9,31 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { Plan } from 'src/plan';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { Plan } from "src/plan";
 
 export enum DOTStatus {
-  PENDING = 'PENDING',
-  APPROVED = 'APPROVED',
-  REJECTED = 'REJECTED',
+  PENDING = "PENDING",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
 }
 
 export enum DOTOperationAction {
-  SUBMIT = 'SUBMIT',
-  APPROVE = 'APPROVE',
-  REJECT = 'REJECT',
-  REOPEN = 'REOPEN',
+  SUBMIT = "SUBMIT",
+  APPROVE = "APPROVE",
+  REJECT = "REJECT",
+  REOPEN = "REOPEN",
 }
 
 @Schema({
   _id: false,
   timestamps: {
-    createdAt: 'createAt',
+    createdAt: "createAt",
     updatedAt: false,
   },
 })
@@ -43,7 +43,7 @@ export class DOTOperationItemDoc {
    */
   @IsNotEmpty()
   @IsEnum(DOTOperationAction)
-  @ApiProperty({ enum: DOTOperationAction, enumName: 'DOTOperationAction' })
+  @ApiProperty({ enum: DOTOperationAction, enumName: "DOTOperationAction" })
   @Prop()
   action: DOTOperationAction;
 
@@ -133,7 +133,7 @@ export class DiscountOrderTicketDoc {
    */
   @IsOptional()
   @IsEnum(DOTStatus)
-  @ApiProperty({ enum: DOTStatus, enumName: 'DOTStatus' })
+  @ApiProperty({ enum: DOTStatus, enumName: "DOTStatus" })
   @Prop({ default: DOTStatus.PENDING })
   status?: DOTStatus;
 

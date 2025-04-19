@@ -1,25 +1,25 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { BadRequestException, Inject, Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { plainToInstance } from 'class-transformer';
-import { Model } from 'mongoose';
-import { RedisClientType } from 'redis';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { BadRequestException, Inject, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { plainToInstance } from "class-transformer";
+import { Model } from "mongoose";
+import { RedisClientType } from "redis";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CountGearsQuery } from './dto/count-gears.dto';
-import { CreateGearDto } from './dto/create-gear.dto';
-import { GearStateDto } from './dto/gear-state.dto';
-import { GearStatsDto } from './dto/gear-stats.dto';
-import { ListGearsQuery } from './dto/list-gears.dto';
-import { UpdateGearDto } from './dto/update-gear.dto';
-import { GearCountByScopeResult } from './entities/gear-count-by-scope-result.entity';
-import { GearStateResult } from './entities/gear-state-result.entity';
-import { GearState } from './entities/gear-state.entity';
-import { GearStats } from './entities/gear-stats.entity';
-import { Gear, GearDocument } from './entities/gear.entity';
+import { CountGearsQuery } from "./dto/count-gears.dto";
+import { CreateGearDto } from "./dto/create-gear.dto";
+import { GearStateDto } from "./dto/gear-state.dto";
+import { GearStatsDto } from "./dto/gear-stats.dto";
+import { ListGearsQuery } from "./dto/list-gears.dto";
+import { UpdateGearDto } from "./dto/update-gear.dto";
+import { GearCountByScopeResult } from "./entities/gear-count-by-scope-result.entity";
+import { GearStateResult } from "./entities/gear-state-result.entity";
+import { GearState } from "./entities/gear-state.entity";
+import { GearStats } from "./entities/gear-stats.entity";
+import { Gear, GearDocument } from "./entities/gear.entity";
 
 function wrapFilter(projectId: string, filter: any) {
   return {
@@ -45,9 +45,9 @@ export function mergeState(dst: GearState, src: GearStateDto): GearState {
   if (!((src.ut ?? 0) > (dst.update_at ?? 0))) {
     return dst;
   }
-  dst['state'] = src['s'] || undefined;
-  dst['time'] = src['t'] || undefined;
-  dst['update_at'] = src['ut'] || undefined;
+  dst["state"] = src["s"] || undefined;
+  dst["time"] = src["t"] || undefined;
+  dst["update_at"] = src["ut"] || undefined;
   return dst;
 }
 
@@ -61,21 +61,21 @@ export function mergeStats(dst: GearStats, src: GearStatsDto): GearStats {
   }
   dst.time = src.time;
   for (const key in src) {
-    if (key == 'version') {
+    if (key == "version") {
       continue;
     }
     if (!(key in dst)) {
       dst[key] = src[key];
       continue;
     }
-    if (key == 'last_reset_at') {
+    if (key == "last_reset_at") {
       if ((src[key] ?? 0) > (dst[key] ?? 0)) {
         dst[key] = src[key];
       }
       continue;
     }
     if (!dst[key] || !dst[key].update_at) {
-      console.log('Invalid gear stats', key, dst, src);
+      console.log("Invalid gear stats", key, dst, src);
     }
     const shouldUpdate =
       (src[key]?.update_at ?? 0) >= (dst[key]?.update_at ?? 0);
@@ -93,7 +93,7 @@ const mqttScope = settings.mqtt.prefix;
 export class GearService {
   constructor(
     @InjectModel(Gear.name) private readonly gearModel: Model<GearDocument>,
-    @Inject('REDIS_CLIENT') private readonly redisClient: RedisClientType,
+    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType,
   ) {}
 
   async create(projectId: string, createBy: string, createDto: CreateGearDto) {
@@ -141,13 +141,13 @@ export class GearService {
       { $match: matchFilter },
       {
         $group: {
-          _id: '$userScope',
+          _id: "$userScope",
           count: { $sum: 1 },
         },
       },
       {
         $project: {
-          userScope: '$_id',
+          userScope: "$_id",
           count: 1,
           _id: 0,
         },
@@ -215,8 +215,8 @@ export class GearService {
       } catch (e) {
         console.error(`Fail to get user ${updateDto.bindTo}`, e);
       }
-    } else if (Object.keys(updateDto).includes('bindTo')) {
-      updateOperations.$unset = { userScope: '' };
+    } else if (Object.keys(updateDto).includes("bindTo")) {
+      updateOperations.$unset = { userScope: "" };
     }
 
     if (Object.keys(fieldsToSet).length > 0) {
@@ -257,7 +257,7 @@ export class GearService {
         details: [
           {
             message: `Version ${dto.v} not match.`,
-            field: 'v',
+            field: "v",
           },
         ],
       });
@@ -281,7 +281,7 @@ export class GearService {
         details: [
           {
             message: `Version ${dto.version} not match.`,
-            field: 'version',
+            field: "version",
           },
         ],
       });
@@ -319,10 +319,10 @@ export class GearService {
       {
         $set: {
           firstSeenIp: {
-            $ifNull: ['$firstSeenIp', ip],
+            $ifNull: ["$firstSeenIp", ip],
           },
           firstSeenAt: {
-            $ifNull: ['$firstSeenAt', date],
+            $ifNull: ["$firstSeenAt", date],
           },
           lastSeenIp: ip,
           lastSeenAt: date,

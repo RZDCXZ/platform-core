@@ -2,11 +2,11 @@ import {
   getChatTopic,
   listChatTopics,
   ListChatTopicsData,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
 
-import { PalAppListChatTopicQuery } from './dto/list-chat-topic.dto';
-import { PalAppChatTopic } from './entities/chat-topic.entity';
+import { PalAppListChatTopicQuery } from "./dto/list-chat-topic.dto";
+import { PalAppChatTopic } from "./entities/chat-topic.entity";
 
 @Injectable()
 export class ChatTopicService {
@@ -17,7 +17,7 @@ export class ChatTopicService {
     const list = res.data.map((chatTopic) =>
       PalAppChatTopic.transToInstance(chatTopic),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 

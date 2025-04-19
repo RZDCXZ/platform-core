@@ -1,13 +1,13 @@
-'use server';
+"use server";
 
-import { pal } from '@/lib/sdk';
+import { pal } from "@/lib/sdk";
 
-import type { ListDeviceLogsByTimelineQuery } from './dto';
+import type { ListDeviceLogsByTimelineQuery } from "./dto";
 
 export async function listDeviceLogsByTimeline(
   query: ListDeviceLogsByTimelineQuery,
 ) {
-  const { limit = 10, sort = '-createAt', ...filter } = query;
+  const { limit = 10, sort = "-createAt", ...filter } = query;
   const res = await pal.listDeviceLogsByTimeline({
     query: {
       _limit: limit,

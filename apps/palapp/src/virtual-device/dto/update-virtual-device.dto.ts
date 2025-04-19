@@ -1,19 +1,19 @@
-import { PartialType, PickType } from '@nestjs/swagger';
+import { PartialType, PickType } from "@nestjs/swagger";
 
-import { PalAppCreateVirtualDeviceDto } from './create-virtual-device.dto';
+import { PalAppCreateVirtualDeviceDto } from "./create-virtual-device.dto";
 
 export class PalAppUpdateVirtualDeviceDto extends PartialType(
   PickType(PalAppCreateVirtualDeviceDto, [
-    'characterId',
-    'child',
-    'avatar',
-    'gender',
-    'name',
-    'presetPromptIds',
-    'prompt',
-    'story',
-    'voiceId',
-    'chatSettings',
-    'privacySettings',
+    "characterId",
+    "child",
+    "avatar",
+    "gender",
+    "name",
+    "presetPromptIds",
+    "prompt",
+    "story",
+    "voiceId",
+    "chatSettings",
+    "privacySettings",
   ] as const),
 ) {}

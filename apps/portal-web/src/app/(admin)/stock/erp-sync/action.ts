@@ -1,19 +1,19 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
 import {
   createErpSyncRecord,
   deleteErpSyncRecord,
   listErpSyncRecord,
-} from '@/features/erp-sync';
+} from "@/features/erp-sync";
 import type {
   CreateERPSyncRecordDto,
   ListErpSyncRecordQuery,
-} from '@/features/erp-sync';
-import { getPartner } from '@/features/partner';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/erp-sync";
+import { getPartner } from "@/features/partner";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const getPartnerId = makeAction(
   async (scope: string) => {

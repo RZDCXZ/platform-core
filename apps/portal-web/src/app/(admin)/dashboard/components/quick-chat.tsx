@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { formatted } from '@repo/ts-utils/helpers';
-import { Card, CardBody } from '@repo/ui/cards';
-import { cn } from '@repo/ui/helpers';
-import { MessagesSquare } from '@repo/ui/icons';
-import { maskClassesFn } from '@repo/ui/mask';
-import Image from 'next/image';
+import { formatted } from "@repo/ts-utils/helpers";
+import { Card, CardBody } from "@repo/ui/cards";
+import { cn } from "@repo/ui/helpers";
+import { MessagesSquare } from "@repo/ui/icons";
+import { maskClassesFn } from "@repo/ui/mask";
+import Image from "next/image";
 
-import { useEcommerceDashboard } from '@/app/(admin)/dashboard/use-ecommerce-dashboard';
+import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 
 function DashboardQuickChat() {
   const { recentMessages } = useEcommerceDashboard();
@@ -28,8 +28,8 @@ function DashboardQuickChat() {
               <Image
                 alt="chat image"
                 className={cn(
-                  'size-10 bg-base-content/10 p-0.5',
-                  maskClassesFn({ variant: 'squircle' }),
+                  "size-10 bg-base-content/10 p-0.5",
+                  maskClassesFn({ variant: "squircle" }),
                 )}
                 height={40}
                 src={chat.image}
@@ -40,7 +40,7 @@ function DashboardQuickChat() {
                 <div className="flex">
                   <p className="grow font-medium">{chat.name}</p>
                   <span className="text-xs text-base-content/60">
-                    {formatted(chat.date, { format: 'hh:mm A' })}
+                    {formatted(chat.date, { format: "hh:mm A" })}
                   </span>
                 </div>
                 <p className="line-clamp-1 text-ellipsis text-sm/none text-base-content/80">

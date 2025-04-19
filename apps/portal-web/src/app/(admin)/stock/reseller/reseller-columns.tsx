@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { ymdhms } from '@repo/ts-utils/helpers';
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { Eye, Pencil, Trash } from '@repo/ui/icons';
-import Link from 'next/link';
+import { ymdhms } from "@repo/ts-utils/helpers";
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Reseller } from '@/features/reseller';
-import { permissions, routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Reseller } from "@/features/reseller";
+import { permissions, routes } from "@/lib/routes";
 
 const columnHelper = createColumnHelper<Reseller>();
 
@@ -17,29 +17,29 @@ export const getResellerColumns = ({
 }: {
   onDelete: (id: string) => void;
 }) => [
-  columnHelper.accessor('id', {
-    header: '经销商 ID',
+  columnHelper.accessor("id", {
+    header: "经销商 ID",
   }),
-  columnHelper.accessor('name', {
-    header: '经销商名',
+  columnHelper.accessor("name", {
+    header: "经销商名",
   }),
-  columnHelper.accessor('lastOutboundQty', {
-    header: '最近出库数量',
+  columnHelper.accessor("lastOutboundQty", {
+    header: "最近出库数量",
   }),
   columnHelper.accessor(
-    (row) => (row.lastOutboundAt ? ymdhms(row.lastOutboundAt) : '--'),
+    (row) => (row.lastOutboundAt ? ymdhms(row.lastOutboundAt) : "--"),
     {
-      id: 'lastOutboundAt',
-      header: '最近出库时间',
+      id: "lastOutboundAt",
+      header: "最近出库时间",
       enableSorting: true,
     },
   ),
-  columnHelper.accessor('totalOutboundQty', {
-    header: '总出库量',
+  columnHelper.accessor("totalOutboundQty", {
+    header: "总出库量",
   }),
   columnHelper.display({
-    id: 'actions',
-    header: '操作',
+    id: "actions",
+    header: "操作",
     cell: ({ row }) => (
       <ResellerTableAction id={row.original.id} onDelete={onDelete} />
     ),

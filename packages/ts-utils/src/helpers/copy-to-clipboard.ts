@@ -1,4 +1,4 @@
-import { copy } from '../copy';
+import { copy } from "../copy";
 
 /**
  * 复制到剪贴板

@@ -18,4 +18,4 @@ export type {
   DeviceLog,
   DeviceLogSource,
   DeviceLogType,
-} from '@haivivi/pal-sdk-ts-fetch';
+} from "@haivivi/pal-sdk-ts-fetch";

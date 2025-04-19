@@ -1,11 +1,11 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { ProjectModule } from 'src/project/project.module';
+import { ProjectModule } from "src/project/project.module";
 
-import { Provider, ProviderSchema } from './entities/provider.entity';
-import { ProviderController } from './provider.controller';
-import { ProviderService } from './provider.service';
+import { Provider, ProviderSchema } from "./entities/provider.entity";
+import { ProviderController } from "./provider.controller";
+import { ProviderService } from "./provider.service";
 
 @Module({
   imports: [

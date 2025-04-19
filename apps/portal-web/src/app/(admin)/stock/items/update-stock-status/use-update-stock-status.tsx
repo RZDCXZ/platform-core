@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
 import {
   inboundDeviceAction,
   outboundDeviceAction,
-} from '@/app/(admin)/stock/action';
+} from "@/app/(admin)/stock/action";
 import type {
   ProcessableItem,
   SyncStatus,
-} from '@/components/batch-action-modal';
-import type { DeviceStockStatusUiItem } from '@/features/device';
-import type { StockTxnOutboundType } from '@/features/stock';
+} from "@/components/batch-action-modal";
+import type { DeviceStockStatusUiItem } from "@/features/device";
+import type { StockTxnOutboundType } from "@/features/stock";
 
-import type { UpdateStockStatusSchemaType } from './schema';
-import { updateStockStatusSchema } from './schema';
+import type { UpdateStockStatusSchemaType } from "./schema";
+import { updateStockStatusSchema } from "./schema";
 
 export interface UpdateStockStatusDto extends ProcessableItem {
   sn: string;
@@ -46,8 +46,8 @@ const useUpdateStockStatus = () => {
     resolver: zodResolver(updateStockStatusSchema),
     defaultValues: {
       snList: [],
-      outboundType: 'WHOLESALE',
-      resellerId: '',
+      outboundType: "WHOLESALE",
+      resellerId: "",
     },
   });
 
@@ -57,12 +57,12 @@ const useUpdateStockStatus = () => {
         sn,
         key: index,
         outboundType:
-          statusToUpdate?.value === 'STOCK_OUT'
+          statusToUpdate?.value === "STOCK_OUT"
             ? // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 前置操作，必然有值
               data.outboundType!
             : undefined,
         resellerId:
-          statusToUpdate?.value === 'STOCK_OUT' ? data.resellerId : undefined,
+          statusToUpdate?.value === "STOCK_OUT" ? data.resellerId : undefined,
       }),
     );
     setUpdateDtos(dtos);
@@ -73,11 +73,11 @@ const useUpdateStockStatus = () => {
     (dto: UpdateStockStatusDto) => Promise<UpdateStockStatusDto>
   >(
     async (dto) => {
-      if (statusToUpdate?.value === 'IN_STOCK') {
+      if (statusToUpdate?.value === "IN_STOCK") {
         const result = await inboundDeviceAction(dto.sn);
         const salesStatus = {
-          status: (result.success ? 'success' : 'danger') as SyncStatus,
-          errorMsg: result.errors ? result.message || '请求失败' : '',
+          status: (result.success ? "success" : "danger") as SyncStatus,
+          errorMsg: result.errors ? result.message || "请求失败" : "",
         };
         return {
           ...dto,
@@ -95,8 +95,8 @@ const useUpdateStockStatus = () => {
         dto.resellerId,
       );
       const salesStatus = {
-        status: (result.success ? 'success' : 'danger') as SyncStatus,
-        errorMsg: result.errors ? result.message || '请求失败' : '',
+        status: (result.success ? "success" : "danger") as SyncStatus,
+        errorMsg: result.errors ? result.message || "请求失败" : "",
       };
       return {
         ...dto,

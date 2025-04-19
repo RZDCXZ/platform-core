@@ -1,2 +1,2 @@
-export * from './settings';
-export * from './constant';
+export * from "./settings";
+export * from "./constant";

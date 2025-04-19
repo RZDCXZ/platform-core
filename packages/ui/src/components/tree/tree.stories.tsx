@@ -4,8 +4,19 @@ import { TreeData } from "./types";
 import { userEvent, within, expect, waitFor } from "@storybook/test";
 
 const sampleData: TreeData[] = [
-  { id: "1", name: "Node 1", children: [{ id: "1-1", name: "Child Node 1-1" }, { id: "1-2", name: "Child Node 1-2" }] },
-  { id: "2", name: "Node 2", children: [{ id: "2-1", name: "Child Node 2-1" }] },
+  {
+    id: "1",
+    name: "Node 1",
+    children: [
+      { id: "1-1", name: "Child Node 1-1" },
+      { id: "1-2", name: "Child Node 1-2" },
+    ],
+  },
+  {
+    id: "2",
+    name: "Node 2",
+    children: [{ id: "2-1", name: "Child Node 2-1" }],
+  },
 ];
 
 const meta: Meta<TreeProps> = {
@@ -14,7 +25,8 @@ const meta: Meta<TreeProps> = {
   parameters: {
     docs: {
       description: {
-        component: "Tree 组件用于展示树形结构的数据，支持节点选择、查看、删除和创建子节点。",
+        component:
+          "Tree 组件用于展示树形结构的数据，支持节点选择、查看、删除和创建子节点。",
       },
     },
   },
@@ -78,42 +90,50 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("应正确渲染树结构", async () => {
       // 等待渲染完成
-      await waitFor(async () => {
-        // 验证根节点渲染
-        const rootNodes = canvas.getAllByText(/^Node \d$/);
-        await expect(rootNodes.length).toBe(2);
-        await expect(rootNodes[0]).toHaveTextContent("Node 1");
-        await expect(rootNodes[1]).toHaveTextContent("Node 2");
-        
-        // 验证折叠图标的数量
-        const collapseIcons = canvasElement.querySelectorAll(".lucide-chevron-up");
-        await expect(collapseIcons.length).toBe(2);
+      await waitFor(
+        async () => {
+          // 验证根节点渲染
+          const rootNodes = canvas.getAllByText(/^Node \d$/);
+          await expect(rootNodes.length).toBe(2);
+          await expect(rootNodes[0]).toHaveTextContent("Node 1");
+          await expect(rootNodes[1]).toHaveTextContent("Node 2");
 
-        // 验证子节点初始可见
-        const childNodes = canvas.getAllByText(/Child Node/);
-        await expect(childNodes.length).toBe(3); // 总共3个子节点应该可见
-      }, { timeout: 5000 });
+          // 验证折叠图标的数量
+          const collapseIcons =
+            canvasElement.querySelectorAll(".lucide-chevron-up");
+          await expect(collapseIcons.length).toBe(2);
+
+          // 验证子节点初始可见
+          const childNodes = canvas.getAllByText(/Child Node/);
+          await expect(childNodes.length).toBe(3); // 总共3个子节点应该可见
+        },
+        { timeout: 5000 },
+      );
     });
-    
-    await step("点击节点进行折叠", async () => {
-      await waitFor(async () => {
-        // 获取第一个节点的展开图标并点击
-        const firstNodeCollapseIcon = canvasElement.querySelector(".lucide-chevron-up");
-        if (!firstNodeCollapseIcon) {
-          throw new Error("折叠图标未找到");
-        }
-        await userEvent.click(firstNodeCollapseIcon);
 
-        // 通过图标变化验证折叠状态
-        await waitFor(async () => {      
-          // 验证子节点是否隐藏
-          const childNodes = canvas.queryAllByText(/Child Node 1-/);
-          await expect(childNodes.length).toBe(0);
-        });
-      }, { timeout: 5000 });
+    await step("点击节点进行折叠", async () => {
+      await waitFor(
+        async () => {
+          // 获取第一个节点的展开图标并点击
+          const firstNodeCollapseIcon =
+            canvasElement.querySelector(".lucide-chevron-up");
+          if (!firstNodeCollapseIcon) {
+            throw new Error("折叠图标未找到");
+          }
+          await userEvent.click(firstNodeCollapseIcon);
+
+          // 通过图标变化验证折叠状态
+          await waitFor(async () => {
+            // 验证子节点是否隐藏
+            const childNodes = canvas.queryAllByText(/Child Node 1-/);
+            await expect(childNodes.length).toBe(0);
+          });
+        },
+        { timeout: 5000 },
+      );
     });
   },
 };
@@ -130,35 +150,41 @@ export const WithSelection: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("验证初始节点被选中", async () => {
       // 等待渲染完成
-      await waitFor(async () => {
-        // 查找背景色改变的选中节点
-        const selectedNode = canvasElement.querySelector(".ui-bg-base-200");
-        await expect(selectedNode).not.toBeNull();
-        
-        // 验证选中的是 Node 1
-        await expect(selectedNode?.textContent).toContain("Node 1");
-      }, { timeout: 5000 });
-    });
-    
-    await step("验证点击其他节点可以改变选中状态", async () => {
-      await waitFor(async () => {
-        const node2 = canvas.getByText("Node 2");
-        await userEvent.click(node2);
-        
-        await waitFor(async () => {
+      await waitFor(
+        async () => {
           // 查找背景色改变的选中节点
           const selectedNode = canvasElement.querySelector(".ui-bg-base-200");
           await expect(selectedNode).not.toBeNull();
-          
+
           // 验证选中的是 Node 1
-          await expect(selectedNode?.textContent).toContain("Node 2");
-        });
-      }, { timeout: 5000 });
+          await expect(selectedNode?.textContent).toContain("Node 1");
+        },
+        { timeout: 5000 },
+      );
     });
-  }
+
+    await step("验证点击其他节点可以改变选中状态", async () => {
+      await waitFor(
+        async () => {
+          const node2 = canvas.getByText("Node 2");
+          await userEvent.click(node2);
+
+          await waitFor(async () => {
+            // 查找背景色改变的选中节点
+            const selectedNode = canvasElement.querySelector(".ui-bg-base-200");
+            await expect(selectedNode).not.toBeNull();
+
+            // 验证选中的是 Node 1
+            await expect(selectedNode?.textContent).toContain("Node 2");
+          });
+        },
+        { timeout: 5000 },
+      );
+    });
+  },
 };
 
 export const WithMultiSelection: Story = {
@@ -173,39 +199,43 @@ export const WithMultiSelection: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
-    await step("测试多选功能", async () => {
-      await waitFor(async () => {
-        const user = userEvent.setup();
-        // 选中第一个节点
-        const firstNode = canvas.getByText("Child Node 1-1");
-        await expect(firstNode).toBeInTheDocument();
-        await user.click(firstNode);
-        
-        // 等待选中效果
-        await waitFor(async () => {
-          const selectedNode = canvasElement.querySelector(".ui-bg-base-200");
-          await expect(selectedNode).not.toBeNull();
-          await expect(selectedNode?.textContent).toContain("Child Node 1-1");
 
-          // 选中第二个节点
-          const secondNode = canvas.getByText("Child Node 1-2");
-          // 按住Shift键
-          await user.keyboard('[ShiftLeft>]');
-          // 点击第二个节点
-          await user.click(secondNode);
-          // 释放Shift键
-          await user.keyboard('[/ShiftLeft]');
-          
-          // 验证两个节点都被选中
+    await step("测试多选功能", async () => {
+      await waitFor(
+        async () => {
+          const user = userEvent.setup();
+          // 选中第一个节点
+          const firstNode = canvas.getByText("Child Node 1-1");
+          await expect(firstNode).toBeInTheDocument();
+          await user.click(firstNode);
+
+          // 等待选中效果
           await waitFor(async () => {
-            const selectedNodes = canvasElement.querySelectorAll(".ui-bg-base-200");
-            await expect(selectedNodes.length).toBe(2);
+            const selectedNode = canvasElement.querySelector(".ui-bg-base-200");
+            await expect(selectedNode).not.toBeNull();
+            await expect(selectedNode?.textContent).toContain("Child Node 1-1");
+
+            // 选中第二个节点
+            const secondNode = canvas.getByText("Child Node 1-2");
+            // 按住Shift键
+            await user.keyboard("[ShiftLeft>]");
+            // 点击第二个节点
+            await user.click(secondNode);
+            // 释放Shift键
+            await user.keyboard("[/ShiftLeft]");
+
+            // 验证两个节点都被选中
+            await waitFor(async () => {
+              const selectedNodes =
+                canvasElement.querySelectorAll(".ui-bg-base-200");
+              await expect(selectedNodes.length).toBe(2);
+            });
           });
-        });
-      }, { timeout: 5000 });
+        },
+        { timeout: 5000 },
+      );
     });
-  }
+  },
 };
 
 export const WithDragAndDrop: Story = {
@@ -221,11 +251,12 @@ export const WithDragAndDrop: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("验证拖拽功能已启用", async () => {
       // 检查所有节点都有 draggable 属性
-      const draggableNodes = canvasElement.querySelectorAll('[draggable="true"]');
+      const draggableNodes =
+        canvasElement.querySelectorAll('[draggable="true"]');
       await expect(draggableNodes.length).toBeGreaterThan(0);
     });
-  }
+  },
 };

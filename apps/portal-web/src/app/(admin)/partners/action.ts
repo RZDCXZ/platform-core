@@ -1,29 +1,29 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-import { partnerErrCodes } from '@/constants';
+import { partnerErrCodes } from "@/constants";
 import {
   getNamespace,
   listNamespaces,
   listScopes,
   restrictNsUserRoles,
-} from '@/features/namespace';
+} from "@/features/namespace";
 import type {
   CreatePartnerDto,
   ListPartnerQuery,
   UpdatePartnerDto,
-} from '@/features/partner';
+} from "@/features/partner";
 import {
   listPartners,
   createPartner,
   updatePartner,
   getPartner,
   deletePartner,
-} from '@/features/partner';
-import { listProducts } from '@/features/product';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/partner";
+import { listProducts } from "@/features/product";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const listAllPartners = makeAction(
   async (query: ListPartnerQuery) => {
@@ -39,7 +39,7 @@ export const listAllPartners = makeAction(
 
 export const createPartnerWithBaseInfo = makeAction(
   async (
-    dto: Pick<CreatePartnerDto, 'name' | 'loginEmailDomain' | 'loginNsKey'>,
+    dto: Pick<CreatePartnerDto, "name" | "loginEmailDomain" | "loginNsKey">,
   ) => {
     const created = await createPartner(dto);
     revalidatePath(routes.apps.partner.index.path);
@@ -68,7 +68,7 @@ export const deletePartnerById = makeAction(
 
 export const updqatePartnerById = makeAction(
   async (id: string, dto: UpdatePartnerDto) => {
-    const retainRoleRegexes: string[] = ['^biz:.*', '^sys:.*'];
+    const retainRoleRegexes: string[] = ["^biz:.*", "^sys:.*"];
     const updated = await updatePartner(id, dto);
 
     if (updated?.loginNsKey) {

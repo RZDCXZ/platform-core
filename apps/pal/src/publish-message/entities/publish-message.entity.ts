@@ -1,5 +1,5 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import {
   IsArray,
   IsEnum,
@@ -7,97 +7,97 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum PublishMessageStatus {
   /**
    * 待发送
    */
-  CREATED = 'CREATED',
+  CREATED = "CREATED",
 
   /**
    * 发送中
    */
-  DELIVERING = 'DELIVERING',
+  DELIVERING = "DELIVERING",
 
   /**
    * 已发送
    */
-  DELIVERED = 'DELIVERED',
+  DELIVERED = "DELIVERED",
 }
 
 export enum MessageType {
   /**
    * 报告生成
    */
-  VD_REPORT_CREATED = 'VD_REPORT_CREATED',
+  VD_REPORT_CREATED = "VD_REPORT_CREATED",
 
   /**
    * 成就获得
    */
-  VD_ACHIEVEMENT_CREATED = 'VD_ACHIEVEMENT_CREATED',
+  VD_ACHIEVEMENT_CREATED = "VD_ACHIEVEMENT_CREATED",
 
   /**
    * 系统消息
    */
-  SYSTEM_MESSAGE = 'SYSTEM_MESSAGE',
+  SYSTEM_MESSAGE = "SYSTEM_MESSAGE",
 
   /**
    * 新角色
    */
-  NEW_CHARACTER = 'NEW_CHARACTER',
+  NEW_CHARACTER = "NEW_CHARACTER",
 
   /**
    * 新声音
    */
-  NEW_VOICE = 'NEW_VOICE',
+  NEW_VOICE = "NEW_VOICE",
 
   /**
    * 新版本APP
    */
-  NEW_APP_VERSION = 'NEW_APP_VERSION',
+  NEW_APP_VERSION = "NEW_APP_VERSION",
 
   /**
    * 新版本设备
    */
-  NEW_DEVICE_VERSION = 'NEW_DEVICE_VERSION',
+  NEW_DEVICE_VERSION = "NEW_DEVICE_VERSION",
 }
 
 export enum MessageResourceType {
   /**
    * 报告
    */
-  REPORT = 'REPORT',
+  REPORT = "REPORT",
 
   /**
    * 成就
    */
-  ACHIEVEMENT = 'ACHIEVEMENT',
+  ACHIEVEMENT = "ACHIEVEMENT",
 
   /**
    * 角色
    */
-  CHARACTER = 'CHARACTER',
+  CHARACTER = "CHARACTER",
 
   /**
    * 声音
    */
-  VOICE = 'VOICE',
+  VOICE = "VOICE",
 
   /**
    * 设备
    */
-  DEVICE = 'DEVICE',
+  DEVICE = "DEVICE",
 }
 
 export class MessageResource {
   @IsNotEmpty()
   @IsEnum(MessageResourceType)
-  @ApiProperty({ enum: MessageResourceType, enumName: 'MessageResourceType' })
+  @ApiProperty({ enum: MessageResourceType, enumName: "MessageResourceType" })
   type: MessageResourceType;
 
   @IsNotEmpty()
@@ -120,7 +120,7 @@ export class PublishMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageType)
-  @ApiProperty({ enum: MessageType, enumName: 'MessageType' })
+  @ApiProperty({ enum: MessageType, enumName: "MessageType" })
   @Prop()
   type: MessageType;
 
@@ -129,7 +129,7 @@ export class PublishMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(PublishMessageStatus)
-  @ApiProperty({ enum: PublishMessageStatus, enumName: 'PublishMessageStatus' })
+  @ApiProperty({ enum: PublishMessageStatus, enumName: "PublishMessageStatus" })
   @Prop({ default: PublishMessageStatus.CREATED })
   status: PublishMessageStatus;
 

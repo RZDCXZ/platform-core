@@ -1,20 +1,20 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
-import { PageContainer } from '@/components/page-container';
-import type { ListResellerQuery } from '@/features/reseller';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
+import { PageContainer } from "@/components/page-container";
+import type { ListResellerQuery } from "@/features/reseller";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { listResellerByPartner } from './action';
-import { ResellerTable } from './reseller-table';
-import ResellerSearchBar from './reseller.search';
-import { ResellerProvider } from './use-reseller';
+import { listResellerByPartner } from "./action";
+import { ResellerTable } from "./reseller-table";
+import ResellerSearchBar from "./reseller.search";
+import { ResellerProvider } from "./use-reseller";
 
 export const metadata: Metadata = {
-  title: '经销商 - Reseller',
+  title: "经销商 - Reseller",
 };
 
 const toQuery = (
@@ -46,8 +46,8 @@ async function ResellerListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '库存管理', active: true },
-        { label: '经销商管理', active: true },
+        { label: "库存管理", active: true },
+        { label: "经销商管理", active: true },
       ]}
       title="经销商管理"
     >

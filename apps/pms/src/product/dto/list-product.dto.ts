@@ -3,27 +3,27 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { ProductDoc } from '../entities/product.entity';
+import { ProductDoc } from "../entities/product.entity";
 
-import { UpdateProductDto } from './update-product.dto';
+import { UpdateProductDto } from "./update-product.dto";
 
 const sortParams = getSortParams(ProductDoc);
 
 export class ListProductQuery extends IntersectionType(
   PickType(UpdateProductDto, [
-    'name',
-    'spu',
-    'code',
-    'model',
-    'barcode',
+    "name",
+    "spu",
+    "code",
+    "model",
+    "barcode",
   ] as const),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

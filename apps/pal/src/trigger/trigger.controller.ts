@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreateTriggerDto } from './dto/create-trigger.dto';
-import { ListTriggerQuery } from './dto/list-trigger.dto';
-import { UpdateTriggerDto } from './dto/update-trigger.dto';
-import { Trigger } from './entities/trigger.entity';
-import { TriggerService } from './trigger.service';
+import { CreateTriggerDto } from "./dto/create-trigger.dto";
+import { ListTriggerQuery } from "./dto/list-trigger.dto";
+import { UpdateTriggerDto } from "./dto/update-trigger.dto";
+import { Trigger } from "./entities/trigger.entity";
+import { TriggerService } from "./trigger.service";
 
-@ApiTags('triggers')
+@ApiTags("triggers")
 @ApiBearerAuth()
-@Controller('triggers')
+@Controller("triggers")
 export class TriggerController {
   constructor(private readonly triggerService: TriggerService) {}
 
   /**
    * Create trigger
    */
-  @ApiOperation({ operationId: 'createTrigger' })
+  @ApiOperation({ operationId: "createTrigger" })
   @ApiCreatedResponse({
-    description: 'The trigger has been successfully created.',
+    description: "The trigger has been successfully created.",
     type: Trigger,
   })
   @Post()
@@ -52,29 +52,29 @@ export class TriggerController {
   /**
    * List triggers
    */
-  @ApiOperation({ operationId: 'listTriggers' })
+  @ApiOperation({ operationId: "listTriggers" })
   @ApiOkResponse({
-    description: 'A paged array of trigger.',
+    description: "A paged array of trigger.",
     type: [Trigger],
   })
   @Get()
   async list(@Query() query: ListTriggerQuery, @Res() res: Response) {
     const count = await this.triggerService.count(query);
     const data = await this.triggerService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find trigger by id
    */
-  @ApiOperation({ operationId: 'getTrigger' })
+  @ApiOperation({ operationId: "getTrigger" })
   @ApiOkResponse({
-    description: 'The trigger with expected id.',
+    description: "The trigger with expected id.",
     type: Trigger,
   })
-  @Get(':triggerId')
-  async get(@Param('triggerId') triggerId: string) {
+  @Get(":triggerId")
+  async get(@Param("triggerId") triggerId: string) {
     const trigger = await this.triggerService.get(triggerId);
     if (!trigger)
       throw new NotFoundException({
@@ -82,7 +82,7 @@ export class TriggerController {
         message: `Trigger ${triggerId} not found.`,
         details: [
           {
-            field: 'triggerId',
+            field: "triggerId",
             message: `Trigger ${triggerId} not found.`,
           },
         ],
@@ -93,14 +93,14 @@ export class TriggerController {
   /**
    * Update trigger
    */
-  @ApiOperation({ operationId: 'updateTrigger' })
+  @ApiOperation({ operationId: "updateTrigger" })
   @ApiOkResponse({
-    description: 'The trigger updated.',
+    description: "The trigger updated.",
     type: Trigger,
   })
-  @Patch(':triggerId')
+  @Patch(":triggerId")
   async update(
-    @Param('triggerId') triggerId: string,
+    @Param("triggerId") triggerId: string,
     @Body() updateDto: UpdateTriggerDto,
   ) {
     const trigger = await this.triggerService.update(triggerId, updateDto);
@@ -110,7 +110,7 @@ export class TriggerController {
         message: `trigger ${triggerId} not found.`,
         details: [
           {
-            field: 'triggerId',
+            field: "triggerId",
             message: `Trigger ${triggerId} not found.`,
           },
         ],
@@ -121,11 +121,11 @@ export class TriggerController {
   /**
    * Delete trigger
    */
-  @ApiOperation({ operationId: 'deleteTrigger' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteTrigger" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':triggerId')
-  async delete(@Param('triggerId') triggerId: string) {
+  @Delete(":triggerId")
+  async delete(@Param("triggerId") triggerId: string) {
     await this.triggerService.delete(triggerId);
   }
 }

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const updateStatusSchema = z.object({
   snList: z.array(z.string()).min(1),

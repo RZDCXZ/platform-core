@@ -1,36 +1,36 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
 import {
   MongooseModule,
   getConnectionToken,
   getModelToken,
-} from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { delay } from '@repo/ts-utils/helpers';
-import { ObjectId } from 'mongodb';
-import { Connection, Model } from 'mongoose';
-import request from 'supertest';
+} from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { delay } from "@repo/ts-utils/helpers";
+import { ObjectId } from "mongodb";
+import { Connection, Model } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
-import { SubscriptionCreatedRenewedEvent } from 'src/events';
-import { MembershipService } from 'src/membership';
-import { OrderService } from 'src/order';
-import { Payment, PaymentSchema, PaymentService } from 'src/payment';
-import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
+import { SubscriptionCreatedRenewedEvent } from "src/events";
+import { MembershipService } from "src/membership";
+import { OrderService } from "src/order";
+import { Payment, PaymentSchema, PaymentService } from "src/payment";
+import { PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
 import {
   Subscription,
   SubscriptionSchema,
   SubscriptionService,
   SubscriptionStatus,
-} from 'src/subscription';
-import { PalUser } from 'src/user/entities/user.entity';
+} from "src/subscription";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
 const randomString = () => Math.random().toString(36).substring(7);
 
-describe('create or renew membership (e2e)', () => {
+describe("create or renew membership (e2e)", () => {
   let app: INestApplication;
   let planService: PlanService;
   let subscriptionService: SubscriptionService;
@@ -95,13 +95,13 @@ describe('create or renew membership (e2e)', () => {
   // 开通会员
   it(`Create membership`, async () => {
     const plan = await planService.create({
-      name: 'test plan name',
-      channelItems: [{ channel: PlanChannel.TEST, config: 'sss' }],
+      name: "test plan name",
+      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
-      originalPrice: '20',
-      discountPrice: '18.9',
-      firsttimePrice: '10.9',
+      originalPrice: "20",
+      discountPrice: "18.9",
+      firsttimePrice: "10.9",
       enableFirsttimePrice: true,
     });
     await orderService.create({
@@ -115,20 +115,20 @@ describe('create or renew membership (e2e)', () => {
     await delay(2000);
     const membership = await membershipService.getByUId(user.id);
     expect(
-      dayjs(membership.expireAt).diff(dayjs().startOf('days'), 'months'),
+      dayjs(membership.expireAt).diff(dayjs().startOf("days"), "months"),
     ).toEqual(1);
   });
 
   // // 使用uid 开通会员
-  it('create membership by uid', async () => {
+  it("create membership by uid", async () => {
     const resp = await request(app.getHttpServer())
-      .post('/memberships/@getByUser')
+      .post("/memberships/@getByUser")
       .send({
         uid: user.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     expect(resp.body).toBeDefined();
     expect(resp.body.uid).toEqual(user.id);
@@ -140,16 +140,16 @@ describe('create or renew membership (e2e)', () => {
     const validMembership = await membershipService.create({
       uid: user.id,
     });
-    validMembership.expiryUnixSec = dayjs().add(1, 'month').unix();
+    validMembership.expiryUnixSec = dayjs().add(1, "month").unix();
     await validMembership.save();
     const plan = await planService.create({
-      name: 'test plan name',
-      channelItems: [{ channel: PlanChannel.TEST, config: 'sss' }],
+      name: "test plan name",
+      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.QUARTER,
-      originalPrice: '20',
-      discountPrice: '18.9',
-      firsttimePrice: '10.9',
+      originalPrice: "20",
+      discountPrice: "18.9",
+      firsttimePrice: "10.9",
       enableFirsttimePrice: true,
     });
     await orderService.create({
@@ -164,7 +164,7 @@ describe('create or renew membership (e2e)', () => {
     expect(
       dayjs(membership.expireAt).diff(
         dayjs(validMembership.expireAt),
-        'months',
+        "months",
       ),
     ).toEqual(3);
   });
@@ -174,22 +174,22 @@ describe('create or renew membership (e2e)', () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
-    membership.expiryUnixSec = dayjs().subtract(1, 'month').unix();
+    membership.expiryUnixSec = dayjs().subtract(1, "month").unix();
     await membership.save();
     const plan = await planService.create({
-      name: 'test plan name',
-      channelItems: [{ channel: PlanChannel.TEST, config: 'sss' }],
+      name: "test plan name",
+      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.YEAR,
-      originalPrice: '20',
-      discountPrice: '18.9',
-      firsttimePrice: '10.9',
+      originalPrice: "20",
+      discountPrice: "18.9",
+      firsttimePrice: "10.9",
       enableFirsttimePrice: true,
     });
     await subscriptionService.create({
       uid: user.id,
       planId: plan.id,
-      nextRenewAt: dayjs().add(1, 'month').toDate(),
+      nextRenewAt: dayjs().add(1, "month").toDate(),
       channel: PlanChannel.TEST,
     });
 
@@ -197,7 +197,7 @@ describe('create or renew membership (e2e)', () => {
     await delay(2000);
     const membership1 = await membershipService.getByUId(user.id);
     expect(
-      dayjs(membership1.expireAt).diff(dayjs(membership.expireAt), 'years'),
+      dayjs(membership1.expireAt).diff(dayjs(membership.expireAt), "years"),
     ).toEqual(1);
   });
 
@@ -206,21 +206,21 @@ describe('create or renew membership (e2e)', () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
-    membership.expiryUnixSec = dayjs().subtract(1, 'month').unix();
+    membership.expiryUnixSec = dayjs().subtract(1, "month").unix();
     await membership.save();
     const plan = await planService.create({
-      name: 'test plan name',
-      channelItems: [{ channel: PlanChannel.TEST, config: 'sss' }],
+      name: "test plan name",
+      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.YEAR,
-      originalPrice: '20',
-      discountPrice: '18.9',
-      firsttimePrice: '10.9',
+      originalPrice: "20",
+      discountPrice: "18.9",
+      firsttimePrice: "10.9",
       enableFirsttimePrice: true,
     });
     const subscription = await new subscriptionModel({
       uid: user.id,
-      nextRenewAt: dayjs().add(1, 'month').toDate(),
+      nextRenewAt: dayjs().add(1, "month").toDate(),
       channel: PlanChannel.TEST,
       plan,
       status: SubscriptionStatus.VALID,
@@ -248,7 +248,7 @@ describe('create or renew membership (e2e)', () => {
     await delay(2000);
     const membership1 = await membershipService.getByUId(user.id);
     expect(
-      dayjs(membership1.expireAt).diff(dayjs(membership.expireAt), 'years'),
+      dayjs(membership1.expireAt).diff(dayjs(membership.expireAt), "years"),
     ).toEqual(1);
 
     const newSubscription = await subscriptionService.get(subscription.id);

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const searchSeriesSchema = z.object({
   seriesName: z.string().optional(),

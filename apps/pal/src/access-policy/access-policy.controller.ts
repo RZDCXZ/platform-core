@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { AccessPolicyService } from './access-policy.service';
-import { AccessPolicyListResult } from './dto/access-policy-list-result.dto';
-import { CreateAccessPolicyDto } from './dto/create-access-policy.dto';
-import { ListAccessPolicyQuery } from './dto/list-access-policy.dto';
-import { UpdateAccessPolicyDto } from './dto/update-access-policy.dto';
-import { AccessPolicy } from './entities/access-policy.entity';
+import { AccessPolicyService } from "./access-policy.service";
+import { AccessPolicyListResult } from "./dto/access-policy-list-result.dto";
+import { CreateAccessPolicyDto } from "./dto/create-access-policy.dto";
+import { ListAccessPolicyQuery } from "./dto/list-access-policy.dto";
+import { UpdateAccessPolicyDto } from "./dto/update-access-policy.dto";
+import { AccessPolicy } from "./entities/access-policy.entity";
 
-@ApiTags('access-policies')
+@ApiTags("access-policies")
 @ApiBearerAuth()
-@Controller('access-policies')
+@Controller("access-policies")
 export class AccessPolicyController {
   constructor(private readonly accessPolicyService: AccessPolicyService) {}
 
   /**
    * Create accessPolicy
    */
-  @ApiOperation({ operationId: 'createAccessPolicy' })
+  @ApiOperation({ operationId: "createAccessPolicy" })
   @ApiCreatedResponse({
-    description: 'The accessPolicy has been successfully created.',
+    description: "The accessPolicy has been successfully created.",
     type: AccessPolicy,
   })
   @Post()
@@ -53,29 +53,29 @@ export class AccessPolicyController {
   /**
    * List accessPolicys
    */
-  @ApiOperation({ operationId: 'listAccessPolicy' })
+  @ApiOperation({ operationId: "listAccessPolicy" })
   @ApiOkResponse({
-    description: 'A paged array of accessPolicy.',
+    description: "A paged array of accessPolicy.",
     type: [AccessPolicyListResult],
   })
   @Get()
   async list(@Query() query: ListAccessPolicyQuery, @Res() res: Response) {
     const count = await this.accessPolicyService.count(query);
     const data = await this.accessPolicyService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find accessPolicy by id
    */
-  @ApiOperation({ operationId: 'getAccessPolicy' })
+  @ApiOperation({ operationId: "getAccessPolicy" })
   @ApiOkResponse({
-    description: 'The accessPolicy with expected id.',
+    description: "The accessPolicy with expected id.",
     type: AccessPolicy,
   })
-  @Get(':accessPolicyId')
-  async get(@Param('accessPolicyId') accessPolicyId: string) {
+  @Get(":accessPolicyId")
+  async get(@Param("accessPolicyId") accessPolicyId: string) {
     const accessPolicy = await this.accessPolicyService.get(accessPolicyId);
     if (!accessPolicy)
       throw new NotFoundException({
@@ -83,7 +83,7 @@ export class AccessPolicyController {
         message: `AccessPolicy ${accessPolicyId} not found.`,
         details: [
           {
-            field: 'accessPolicyId',
+            field: "accessPolicyId",
             message: `AccessPolicy ${accessPolicyId} not found.`,
           },
         ],
@@ -94,14 +94,14 @@ export class AccessPolicyController {
   /**
    * Update accessPolicy
    */
-  @ApiOperation({ operationId: 'updateAccessPolicy' })
+  @ApiOperation({ operationId: "updateAccessPolicy" })
   @ApiOkResponse({
-    description: 'The accessPolicy updated.',
+    description: "The accessPolicy updated.",
     type: AccessPolicy,
   })
-  @Patch(':accessPolicyId')
+  @Patch(":accessPolicyId")
   async update(
-    @Param('accessPolicyId') accessPolicyId: string,
+    @Param("accessPolicyId") accessPolicyId: string,
     @Body() updateDto: UpdateAccessPolicyDto,
   ) {
     const accessPolicy = await this.accessPolicyService.update(
@@ -114,7 +114,7 @@ export class AccessPolicyController {
         message: `AccessPolicy ${accessPolicyId} not found.`,
         details: [
           {
-            field: 'accessPolicyId',
+            field: "accessPolicyId",
             message: `AccessPolicy ${accessPolicyId} not found.`,
           },
         ],
@@ -125,22 +125,22 @@ export class AccessPolicyController {
   /**
    * Delete accessPolicy
    */
-  @ApiOperation({ operationId: 'deleteAccessPolicy' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteAccessPolicy" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':accessPolicyId')
-  async delete(@Param('accessPolicyId') accessPolicyId: string) {
+  @Delete(":accessPolicyId")
+  async delete(@Param("accessPolicyId") accessPolicyId: string) {
     await this.accessPolicyService.delete(accessPolicyId);
   }
 
   /**
    * Sync accessPolicy
    */
-  @ApiOperation({ operationId: 'syncAccessPolicy' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "syncAccessPolicy" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post(':accessPolicyId/@sync')
-  async sync(@Param('accessPolicyId') accessPolicyId: string) {
+  @Post(":accessPolicyId/@sync")
+  async sync(@Param("accessPolicyId") accessPolicyId: string) {
     await this.accessPolicyService.sync(accessPolicyId);
   }
 }

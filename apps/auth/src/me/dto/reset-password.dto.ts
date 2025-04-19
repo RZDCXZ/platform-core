@@ -1,12 +1,12 @@
-import { PickType } from '@nestjs/swagger';
-import { IsNotEmpty, IsString } from 'class-validator';
+import { PickType } from "@nestjs/swagger";
+import { IsNotEmpty, IsString } from "class-validator";
 
-import { UserDoc } from 'src/user';
+import { UserDoc } from "src/user";
 
 export class ResetMyPasswordDto extends PickType(UserDoc, [
-  'email',
-  'phone',
-  'dialingPrefix',
+  "email",
+  "phone",
+  "dialingPrefix",
 ]) {
   /**
    * scope

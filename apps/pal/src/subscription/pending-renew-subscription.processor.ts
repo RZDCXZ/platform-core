@@ -1,14 +1,14 @@
-import { InjectQueue, Process, Processor } from '@nestjs/bull';
-import { Injectable, OnModuleInit } from '@nestjs/common';
-import { Job, Queue } from 'bull';
+import { InjectQueue, Process, Processor } from "@nestjs/bull";
+import { Injectable, OnModuleInit } from "@nestjs/common";
+import { Job, Queue } from "bull";
 
-import { JobResult } from 'src/common/job-result';
+import { JobResult } from "src/common/job-result";
 import {
   ACTION_RENEW_SUBSCRIPTION,
   CRON_RENEW_SUBSCRIPTION,
-} from 'src/config/constants';
+} from "src/config/constants";
 
-import { SubscriptionScheduleService } from './subscription.schedule.service';
+import { SubscriptionScheduleService } from "./subscription.schedule.service";
 
 @Processor(CRON_RENEW_SUBSCRIPTION)
 @Injectable()
@@ -25,7 +25,7 @@ export class PendingRenewSubscriptionProcessor implements OnModuleInit {
     await this.queue.add(
       ACTION_RENEW_SUBSCRIPTION,
       {},
-      { repeat: { cron: '0 * * * *' } },
+      { repeat: { cron: "0 * * * *" } },
     );
   }
 
@@ -33,13 +33,13 @@ export class PendingRenewSubscriptionProcessor implements OnModuleInit {
   async renewSubscriptionAction(job: Job): Promise<JobResult> {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     try {
-      job.log('job started');
+      job.log("job started");
       await this.subscriptionScheduleService.renewSubscription();
-      job.log('renewSubscription executed');
-      job.log('job finished');
+      job.log("renewSubscription executed");
+      job.log("job finished");
     } catch (e) {
       result.success = false;
       result.message = (e as any).message;

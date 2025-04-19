@@ -1,4 +1,4 @@
-import { syncErpRecord } from '@haivivi/pms-sdk-ts-fetch';
+import { syncErpRecord } from "@haivivi/pms-sdk-ts-fetch";
 import {
   Body,
   Controller,
@@ -12,7 +12,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -20,21 +20,21 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { PartnerService } from 'src/partner';
+import { errCodes } from "src/common";
+import { PartnerService } from "src/partner";
 
-import { CreateERPSyncRecordDto } from './dto/create-erp-sync-record.dto';
-import { ListERPSyncRecordQuery } from './dto/list-erp-sync-record.dto';
-import { UpdateERPSyncRecordDto } from './dto/update-erp-sync-record.dto';
-import { ERPSyncRecord } from './entities/erp-sync-record.entity';
-import { ERPSyncRecordService } from './erp-sync-record.service';
+import { CreateERPSyncRecordDto } from "./dto/create-erp-sync-record.dto";
+import { ListERPSyncRecordQuery } from "./dto/list-erp-sync-record.dto";
+import { UpdateERPSyncRecordDto } from "./dto/update-erp-sync-record.dto";
+import { ERPSyncRecord } from "./entities/erp-sync-record.entity";
+import { ERPSyncRecordService } from "./erp-sync-record.service";
 
-@ApiTags('erp-sync-record')
+@ApiTags("erp-sync-record")
 @ApiBearerAuth()
-@Controller('erp-sync-records')
+@Controller("erp-sync-records")
 export class ERPSyncRecordController {
   constructor(
     private readonly erpSyncRecordService: ERPSyncRecordService,
@@ -44,9 +44,9 @@ export class ERPSyncRecordController {
   /**
    * Create sync record
    */
-  @ApiOperation({ operationId: 'createERPSyncRecord' })
+  @ApiOperation({ operationId: "createERPSyncRecord" })
   @ApiCreatedResponse({
-    description: 'Create ERP sync record.',
+    description: "Create ERP sync record.",
     type: ERPSyncRecord,
   })
   @Post()
@@ -58,7 +58,7 @@ export class ERPSyncRecordController {
         message: `Partner ${createDto.partnerId} not found.`,
         details: [
           {
-            field: 'partnerId',
+            field: "partnerId",
             message: `Partner ${createDto.partnerId} not found.`,
           },
         ],
@@ -72,29 +72,29 @@ export class ERPSyncRecordController {
   /**
    * List sync records
    */
-  @ApiOperation({ operationId: 'listERPSyncRecord' })
+  @ApiOperation({ operationId: "listERPSyncRecord" })
   @ApiOkResponse({
-    description: 'List ERP sync records.',
+    description: "List ERP sync records.",
     type: [ERPSyncRecord],
   })
   @Get()
   async list(@Query() query: ListERPSyncRecordQuery, @Res() res: Response) {
     const count = await this.erpSyncRecordService.count(query);
     const data = await this.erpSyncRecordService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find sync record by id
    */
-  @ApiOperation({ operationId: 'getERPSyncRecord' })
+  @ApiOperation({ operationId: "getERPSyncRecord" })
   @ApiOkResponse({
-    description: 'Get ERP sync record by id.',
+    description: "Get ERP sync record by id.",
     type: ERPSyncRecord,
   })
-  @Get(':recordId')
-  async get(@Param('recordId') recordId: string) {
+  @Get(":recordId")
+  async get(@Param("recordId") recordId: string) {
     const record = await this.erpSyncRecordService.get(recordId);
     if (!record)
       throw new NotFoundException({
@@ -102,7 +102,7 @@ export class ERPSyncRecordController {
         message: `ERPSyncRecord ${recordId} not found.`,
         details: [
           {
-            field: 'recordId',
+            field: "recordId",
             message: `ERPSyncRecord ${recordId} not found.`,
           },
         ],
@@ -113,14 +113,14 @@ export class ERPSyncRecordController {
   /**
    * Update sync record
    */
-  @ApiOperation({ operationId: 'updateERPSyncRecord' })
+  @ApiOperation({ operationId: "updateERPSyncRecord" })
   @ApiOkResponse({
-    description: 'Update ERP sync record.',
+    description: "Update ERP sync record.",
     type: ERPSyncRecord,
   })
-  @Patch(':recordId')
+  @Patch(":recordId")
   async update(
-    @Param('recordId') recordId: string,
+    @Param("recordId") recordId: string,
     @Body() updateDto: UpdateERPSyncRecordDto,
   ) {
     if (updateDto.partnerId) {
@@ -131,7 +131,7 @@ export class ERPSyncRecordController {
           message: `Partner ${updateDto.partnerId} not found.`,
           details: [
             {
-              field: 'partnerId',
+              field: "partnerId",
               message: `Partner ${updateDto.partnerId} not found.`,
             },
           ],
@@ -146,7 +146,7 @@ export class ERPSyncRecordController {
         message: `ERPSyncRecord ${recordId} not found.`,
         details: [
           {
-            field: 'recordId',
+            field: "recordId",
             message: `ERPSyncRecord ${recordId} not found.`,
           },
         ],
@@ -157,11 +157,11 @@ export class ERPSyncRecordController {
   /**
    * Delete sync record
    */
-  @ApiOperation({ operationId: 'deleteERPSyncRecord' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteERPSyncRecord" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':recordId')
-  async delete(@Param('recordId') recordId: string) {
+  @Delete(":recordId")
+  async delete(@Param("recordId") recordId: string) {
     await this.erpSyncRecordService.delete(recordId);
   }
 }

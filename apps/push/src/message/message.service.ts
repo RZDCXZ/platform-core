@@ -1,22 +1,22 @@
-import { listUsers } from '@haivivi/auth-sdk-ts-fetch';
+import { listUsers } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { ProjectService } from 'src/project/project.service';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ProjectService } from "src/project/project.service";
 
-import { CreateMessageDto } from './dto/create-message.dto';
-import { ListMessageQuery } from './dto/list-message.dto';
-import { UpdateMessageDto } from './dto/update-message.dto';
-import { Message, MessageDocument } from './entities/message.entity';
+import { CreateMessageDto } from "./dto/create-message.dto";
+import { ListMessageQuery } from "./dto/list-message.dto";
+import { UpdateMessageDto } from "./dto/update-message.dto";
+import { Message, MessageDocument } from "./entities/message.entity";
 
 @Injectable()
 export class MessageService {
@@ -35,7 +35,7 @@ export class MessageService {
           message: `Project ${dto.projectId} not found.`,
           details: [
             {
-              field: 'projectId',
+              field: "projectId",
               message: `Project ${dto.projectId} not found.`,
             },
           ],
@@ -50,11 +50,11 @@ export class MessageService {
       if (notFountUsers.length > 0) {
         throw new BadRequestException({
           code: errCodes.USER_NOT_FOUND,
-          message: `User ${notFountUsers.join(',')} not found.`,
+          message: `User ${notFountUsers.join(",")} not found.`,
           details: [
             {
-              field: 'recipients.userIds',
-              message: `User ${notFountUsers.join(',')} not found.`,
+              field: "recipients.userIds",
+              message: `User ${notFountUsers.join(",")} not found.`,
             },
           ],
         });
@@ -108,7 +108,7 @@ export class MessageService {
         message: `Message ${messageId} not found.`,
         details: [
           {
-            field: 'messageId',
+            field: "messageId",
             message: `Message ${messageId} not found.`,
           },
         ],
@@ -120,7 +120,7 @@ export class MessageService {
         message: `Message ${messageId} is not deleted and cannot be restored.`,
         details: [
           {
-            field: 'messageId',
+            field: "messageId",
             message: `Message ${messageId} is not in a deleted state.`,
           },
         ],

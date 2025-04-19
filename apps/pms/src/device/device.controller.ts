@@ -1,4 +1,4 @@
-import { InjectQueue } from '@nestjs/bull';
+import { InjectQueue } from "@nestjs/bull";
 import {
   Body,
   Controller,
@@ -15,7 +15,7 @@ import {
   Req,
   Request,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -23,51 +23,51 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Queue } from 'bull';
-import { Request as ExpressRequest, Response } from 'express';
+} from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Queue } from "bull";
+import { Request as ExpressRequest, Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
-import { errCodes } from 'src/common';
+import { RequestWithPassport } from "src/auth";
+import { errCodes } from "src/common";
 import {
   ACTION_DEVICE_BATCH_INBOUND,
   ACTION_DEVICE_BATCH_OUTBOUND,
   ACTION_ERP_SYNC,
   JOB_DEVICE_BATCH_BOUND,
   JOB_ERP_SYNC,
-} from 'src/config/constants';
-import { DeviceSeriesService } from 'src/device-series';
-import { ResellerService } from 'src/reseller';
+} from "src/config/constants";
+import { DeviceSeriesService } from "src/device-series";
+import { ResellerService } from "src/reseller";
 import {
   StockTxnExceptionCode,
   StockTxnMethod,
   StockTxnService,
   StockTxnStatus,
   StockTxnType,
-} from 'src/stock-txn';
+} from "src/stock-txn";
 
-import { DeviceService } from './device.service';
-import { AggregateDeviceDto } from './dto/aggregate-device.dto';
-import { BatchBoundDeviceDto } from './dto/batch-bound-device.dto';
-import { CreateDeviceDto } from './dto/create-device.dto';
-import { GetDeviceByEid } from './dto/get-device-by-eid.dto';
-import { GetDeviceBySn } from './dto/get-device-by-sn.dto';
-import { InboundDeviceDto } from './dto/inbound-device.dto';
-import { ListDeviceQuery } from './dto/list-device.dto';
-import { OutboundDeviceDto } from './dto/outbound-device.dto';
-import { SyncErpDto } from './dto/sync-erp.dto';
-import { UpdateActivationStatusDto } from './dto/update-activation-status.dto';
-import { UpdateDeviceDto } from './dto/update-device.dto';
-import { UpdateLastSeenDto } from './dto/update-last-seen.dto';
-import { UpdateSalesOrderNoDto } from './dto/update-sales-order-no.dto';
-import { UpdateStatusDto } from './dto/update-status.dto';
-import { DeviceAggregateResult } from './entities/device.aggregate.entity';
-import { Device } from './entities/device.entity';
+import { DeviceService } from "./device.service";
+import { AggregateDeviceDto } from "./dto/aggregate-device.dto";
+import { BatchBoundDeviceDto } from "./dto/batch-bound-device.dto";
+import { CreateDeviceDto } from "./dto/create-device.dto";
+import { GetDeviceByEid } from "./dto/get-device-by-eid.dto";
+import { GetDeviceBySn } from "./dto/get-device-by-sn.dto";
+import { InboundDeviceDto } from "./dto/inbound-device.dto";
+import { ListDeviceQuery } from "./dto/list-device.dto";
+import { OutboundDeviceDto } from "./dto/outbound-device.dto";
+import { SyncErpDto } from "./dto/sync-erp.dto";
+import { UpdateActivationStatusDto } from "./dto/update-activation-status.dto";
+import { UpdateDeviceDto } from "./dto/update-device.dto";
+import { UpdateLastSeenDto } from "./dto/update-last-seen.dto";
+import { UpdateSalesOrderNoDto } from "./dto/update-sales-order-no.dto";
+import { UpdateStatusDto } from "./dto/update-status.dto";
+import { DeviceAggregateResult } from "./entities/device.aggregate.entity";
+import { Device } from "./entities/device.entity";
 
-@ApiTags('device')
+@ApiTags("device")
 @ApiBearerAuth()
-@Controller('devices')
+@Controller("devices")
 export class DeviceController {
   constructor(
     private readonly deviceService: DeviceService,
@@ -83,9 +83,9 @@ export class DeviceController {
   /**
    * Create device
    */
-  @ApiOperation({ operationId: 'createDevice' })
+  @ApiOperation({ operationId: "createDevice" })
   @ApiCreatedResponse({
-    description: 'The device has been successfully created.',
+    description: "The device has been successfully created.",
     type: Device,
   })
   @Post()
@@ -96,9 +96,9 @@ export class DeviceController {
   /**
    * List devices
    */
-  @ApiOperation({ operationId: 'listDevices' })
+  @ApiOperation({ operationId: "listDevices" })
   @ApiOkResponse({
-    description: 'A paged array of devices.',
+    description: "A paged array of devices.",
     type: [Device],
   })
   @Get()
@@ -106,20 +106,20 @@ export class DeviceController {
     const count = await this.deviceService.count(query);
     const data = await this.deviceService.list(query);
 
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find device by id
    */
-  @ApiOperation({ operationId: 'getDevice' })
+  @ApiOperation({ operationId: "getDevice" })
   @ApiOkResponse({
-    description: 'The device with expected deviceIdOrSN.',
+    description: "The device with expected deviceIdOrSN.",
     type: Device,
   })
-  @Get(':deviceIdOrSN')
-  async get(@Param('deviceIdOrSN') deviceIdOrSN: string) {
+  @Get(":deviceIdOrSN")
+  async get(@Param("deviceIdOrSN") deviceIdOrSN: string) {
     const device = await this.deviceService.get(deviceIdOrSN);
     if (!device)
       throw new NotFoundException({
@@ -128,7 +128,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -138,14 +138,14 @@ export class DeviceController {
   /**
    * Update device
    */
-  @ApiOperation({ operationId: 'updateDevice' })
+  @ApiOperation({ operationId: "updateDevice" })
   @ApiOkResponse({
-    description: 'The device updated.',
+    description: "The device updated.",
     type: Device,
   })
-  @Patch(':deviceIdOrSN')
+  @Patch(":deviceIdOrSN")
   async update(
-    @Param('deviceIdOrSN') deviceIdOrSN: string,
+    @Param("deviceIdOrSN") deviceIdOrSN: string,
     @Body() updateDto: UpdateDeviceDto,
   ) {
     const device = await this.deviceService.update(deviceIdOrSN, updateDto);
@@ -156,7 +156,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -166,23 +166,23 @@ export class DeviceController {
   /**
    * Delete device
    */
-  @ApiOperation({ operationId: 'deleteDevice' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDevice" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':deviceIdOrSN')
-  async delete(@Param('deviceIdOrSN') deviceIdOrSN: string) {
+  @Delete(":deviceIdOrSN")
+  async delete(@Param("deviceIdOrSN") deviceIdOrSN: string) {
     await this.deviceService.delete(deviceIdOrSN);
   }
 
   /**
    * Find device by eid
    */
-  @ApiOperation({ operationId: 'getDeviceByEid' })
+  @ApiOperation({ operationId: "getDeviceByEid" })
   @ApiOkResponse({
-    description: 'The device with expected eid.',
+    description: "The device with expected eid.",
     type: Device,
   })
-  @Post('@getByEid')
+  @Post("@getByEid")
   async getDeviceByEid(@Req() req: Request, @Body() body: GetDeviceByEid) {
     const device = await this.deviceService.getByEid(body.eid);
     if (!device) {
@@ -192,7 +192,7 @@ export class DeviceController {
         details: [
           {
             message: `Device by eid ${body.eid} not found.`,
-            field: 'eid',
+            field: "eid",
           },
         ],
       });
@@ -204,12 +204,12 @@ export class DeviceController {
   /**
    * Find device by sn
    */
-  @ApiOperation({ operationId: 'getDeviceBySn' })
+  @ApiOperation({ operationId: "getDeviceBySn" })
   @ApiOkResponse({
-    description: 'The device with expected sn.',
+    description: "The device with expected sn.",
     type: Device,
   })
-  @Post('@getBySn')
+  @Post("@getBySn")
   async getDeviceBySn(@Req() req: Request, @Body() body: GetDeviceBySn) {
     const device = await this.deviceService.get(body.sn);
     if (!device) {
@@ -219,7 +219,7 @@ export class DeviceController {
         details: [
           {
             message: `Device by sn ${body.sn} not found.`,
-            field: 'sn',
+            field: "sn",
           },
         ],
       });
@@ -231,12 +231,12 @@ export class DeviceController {
   /**
    * Aggregate devices
    */
-  @ApiOperation({ operationId: 'aggregateDevices' })
+  @ApiOperation({ operationId: "aggregateDevices" })
   @ApiOkResponse({
-    description: 'A paged array of device aggregate results.',
+    description: "A paged array of device aggregate results.",
     type: [DeviceAggregateResult],
   })
-  @Post('@aggregate')
+  @Post("@aggregate")
   async aggregate(
     @Query() query: ListDeviceQuery,
     @Body() body: AggregateDeviceDto,
@@ -247,16 +247,16 @@ export class DeviceController {
   /**
    * Outbound Device
    */
-  @ApiOperation({ operationId: 'outboundDevice' })
+  @ApiOperation({ operationId: "outboundDevice" })
   @ApiOkResponse({
-    description: 'The device has been successfully outbounded.',
+    description: "The device has been successfully outbounded.",
     type: [Device],
   })
   @HttpCode(HttpStatus.OK)
-  @Post(':deviceIdOrSN/@outbound')
+  @Post(":deviceIdOrSN/@outbound")
   async outbound(
     @Request() req: RequestWithPassport,
-    @Param('deviceIdOrSN') deviceIdOrSN: string,
+    @Param("deviceIdOrSN") deviceIdOrSN: string,
     @Body() outboundDto: OutboundDeviceDto,
     @Req() request: ExpressRequest,
   ) {
@@ -268,7 +268,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -292,7 +292,7 @@ export class DeviceController {
 
     try {
       await this.deviceService.outbound({
-        key: 'id',
+        key: "id",
         keyValue: device.id,
         outboundType: outboundDto.outboundType,
         resellerId: outboundDto.resellerId,
@@ -333,16 +333,16 @@ export class DeviceController {
   /**
    * Inbound Device
    */
-  @ApiOperation({ operationId: 'inboundDevice' })
+  @ApiOperation({ operationId: "inboundDevice" })
   @ApiOkResponse({
-    description: 'The device has been successfully inbounded.',
+    description: "The device has been successfully inbounded.",
     type: [Device],
   })
   @HttpCode(HttpStatus.OK)
-  @Post(':deviceIdOrSN/@inbound')
+  @Post(":deviceIdOrSN/@inbound")
   async inbound(
     @Request() req: RequestWithPassport,
-    @Param('deviceIdOrSN') deviceIdOrSN: string,
+    @Param("deviceIdOrSN") deviceIdOrSN: string,
     @Body() inboundDto: InboundDeviceDto,
     @Req() request: ExpressRequest,
   ) {
@@ -354,7 +354,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -376,7 +376,7 @@ export class DeviceController {
 
     try {
       await this.deviceService.inbound({
-        key: 'id',
+        key: "id",
         keyValue: device.id,
         stockTxnId: stockTxn.id,
         notes: inboundDto.notes,
@@ -408,12 +408,12 @@ export class DeviceController {
   /**
    * Batch inbound Device
    */
-  @ApiOperation({ operationId: 'inboundDeviceBatch' })
+  @ApiOperation({ operationId: "inboundDeviceBatch" })
   @ApiNoContentResponse({
-    description: 'The inbound job has been successfully add to queue.',
+    description: "The inbound job has been successfully add to queue.",
   })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('@inboundDeviceBatch')
+  @Post("@inboundDeviceBatch")
   async inboundDeviceBatch(
     @Request() req: RequestWithPassport,
     @Body() batchBoundDto: BatchBoundDeviceDto,
@@ -429,7 +429,7 @@ export class DeviceController {
       status: StockTxnStatus.CREATED,
       fileRequest: {
         url: fileUrl,
-        mimeType: 'excel',
+        mimeType: "excel",
       },
       notes,
     });
@@ -442,12 +442,12 @@ export class DeviceController {
   /**
    * Batch outbound Device
    */
-  @ApiOperation({ operationId: 'outboundDeviceBatch' })
+  @ApiOperation({ operationId: "outboundDeviceBatch" })
   @ApiNoContentResponse({
-    description: 'The outbound job has been successfully add to queue.',
+    description: "The outbound job has been successfully add to queue.",
   })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('@outboundDeviceBatch')
+  @Post("@outboundDeviceBatch")
   async outboundDeviceBatch(
     @Request() req: RequestWithPassport,
     @Body() batchBoundDto: BatchBoundDeviceDto,
@@ -462,7 +462,7 @@ export class DeviceController {
       status: StockTxnStatus.CREATED,
       fileRequest: {
         url: fileUrl,
-        mimeType: 'excel',
+        mimeType: "excel",
       },
       notes,
     });
@@ -475,14 +475,14 @@ export class DeviceController {
   /**
    * Update activation status
    */
-  @ApiOperation({ operationId: 'updateDeviceActivationStatus' })
+  @ApiOperation({ operationId: "updateDeviceActivationStatus" })
   @ApiOkResponse({
-    description: 'The device activate status is updated',
+    description: "The device activate status is updated",
     type: Device,
   })
-  @Post(':deviceIdOrSN/@updateActivationStatus')
+  @Post(":deviceIdOrSN/@updateActivationStatus")
   async updateActivationStatus(
-    @Param('deviceIdOrSN') deviceIdOrSN: string,
+    @Param("deviceIdOrSN") deviceIdOrSN: string,
     @Body() updateDto: UpdateActivationStatusDto,
   ) {
     const device = await this.deviceService.updateActivationStatus(
@@ -496,7 +496,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -506,14 +506,14 @@ export class DeviceController {
   /**
    * Update last seen
    */
-  @ApiOperation({ operationId: 'updateDeviceLastSeen' })
+  @ApiOperation({ operationId: "updateDeviceLastSeen" })
   @ApiOkResponse({
-    description: 'The device last seen is updated',
+    description: "The device last seen is updated",
     type: Device,
   })
-  @Post(':deviceIdOrSN/@updateLastSeen')
+  @Post(":deviceIdOrSN/@updateLastSeen")
   async updateLastSeen(
-    @Param('deviceIdOrSN') deviceIdOrSN: string,
+    @Param("deviceIdOrSN") deviceIdOrSN: string,
     @Body() updateDto: UpdateLastSeenDto,
   ) {
     const device = await this.deviceService.updateLastSeen(
@@ -527,7 +527,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -537,14 +537,14 @@ export class DeviceController {
   /**
    * Update status
    */
-  @ApiOperation({ operationId: 'updateDeviceStatus' })
+  @ApiOperation({ operationId: "updateDeviceStatus" })
   @ApiOkResponse({
-    description: 'The device status is updated',
+    description: "The device status is updated",
     type: Device,
   })
-  @Post(':deviceIdOrSN/@updateStatus')
+  @Post(":deviceIdOrSN/@updateStatus")
   async updateStatus(
-    @Param('deviceIdOrSN') deviceIdOrSN: string,
+    @Param("deviceIdOrSN") deviceIdOrSN: string,
     @Body() updateDto: UpdateStatusDto,
   ) {
     const device = await this.deviceService.updateStatus(
@@ -558,7 +558,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -568,13 +568,13 @@ export class DeviceController {
   /**
    * Update abnormal states
    */
-  @ApiOperation({ operationId: 'calcDeviceAbnormalStates' })
+  @ApiOperation({ operationId: "calcDeviceAbnormalStates" })
   @ApiOkResponse({
-    description: 'The device abnormal states has been updated.',
+    description: "The device abnormal states has been updated.",
     type: Device,
   })
-  @Post(':deviceIdOrSN/@calcAbnormalStates')
-  async calcAbnormalStates(@Param('deviceIdOrSN') deviceIdOrSN: string) {
+  @Post(":deviceIdOrSN/@calcAbnormalStates")
+  async calcAbnormalStates(@Param("deviceIdOrSN") deviceIdOrSN: string) {
     const device = await this.deviceService.calcAbnormalStates(deviceIdOrSN);
     if (!device)
       throw new NotFoundException({
@@ -583,7 +583,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -593,14 +593,14 @@ export class DeviceController {
   /**
    * Update salesOrderNo
    */
-  @ApiOperation({ operationId: 'updateDeviceSalesOrderNo' })
+  @ApiOperation({ operationId: "updateDeviceSalesOrderNo" })
   @ApiOkResponse({
-    description: 'The device salesOrderNo is updated',
+    description: "The device salesOrderNo is updated",
     type: Device,
   })
-  @Post(':deviceIdOrSN/@updateSalesOrderNo')
+  @Post(":deviceIdOrSN/@updateSalesOrderNo")
   async updateSalesOrderNo(
-    @Param('deviceIdOrSN') deviceIdOrSN: string,
+    @Param("deviceIdOrSN") deviceIdOrSN: string,
     @Body() updateDto: UpdateSalesOrderNoDto,
   ) {
     const device = await this.deviceService.updateSalesOrderNo(
@@ -614,7 +614,7 @@ export class DeviceController {
         details: [
           {
             message: `Device ${deviceIdOrSN} not found.`,
-            field: 'deviceId',
+            field: "deviceId",
           },
         ],
       });
@@ -624,12 +624,12 @@ export class DeviceController {
   /**
    * Sync ERP record
    */
-  @ApiOperation({ operationId: 'syncErpRecord' })
+  @ApiOperation({ operationId: "syncErpRecord" })
   @ApiNoContentResponse({
-    description: 'The erpSync job has been successfully add to queue.',
+    description: "The erpSync job has been successfully add to queue.",
   })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('@syncErpRecord')
+  @Post("@syncErpRecord")
   async syncErpRecord(@Body() syncErpDto: SyncErpDto) {
     const { erpSyncRecordId } = syncErpDto;
     await this.erpSyncQueue.add(ACTION_ERP_SYNC, erpSyncRecordId);

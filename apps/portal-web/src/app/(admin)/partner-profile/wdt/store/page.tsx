@@ -1,19 +1,19 @@
-import { PencilLineIcon } from '@repo/ui/icons';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { PencilLineIcon } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { getwdt } from '@/app/(admin)/partner-profile/user-mgt/action';
-import { listAllResellers } from '@/app/(admin)/partner-profile/wdt/action';
-import { getLoginUserInfo } from '@/app/action';
-import { PageContainer } from '@/components/page-container';
-import { PermissionGuard } from '@/components/permission-guard';
-import type { User } from '@/features/user';
-import { routes } from '@/lib/routes';
+import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
+import { listAllResellers } from "@/app/(admin)/partner-profile/wdt/action";
+import { getLoginUserInfo } from "@/app/action";
+import { PageContainer } from "@/components/page-container";
+import { PermissionGuard } from "@/components/permission-guard";
+import type { User } from "@/features/user";
+import { routes } from "@/lib/routes";
 
-import { PortalStoreListTable } from './store-table';
+import { PortalStoreListTable } from "./store-table";
 
 export const metadata: Metadata = {
-  title: '店铺管理 - Portal',
+  title: "店铺管理 - Portal",
 };
 
 async function PortalStorelicationPage() {
@@ -25,9 +25,9 @@ async function PortalStorelicationPage() {
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '我的企业', active: true },
-        { label: '旺店通委外序列', active: true },
-        { label: '店铺管理', active: true },
+        { label: "我的企业", active: true },
+        { label: "旺店通委外序列", active: true },
+        { label: "店铺管理", active: true },
       ]}
       title={
         <div className="flex items-center justify-start gap-2">

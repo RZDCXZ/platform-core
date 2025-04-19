@@ -3,16 +3,16 @@ import {
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
 import {
   type Device,
   toDeviceStatusText,
   toDeviceStockStatusText,
-} from '@/features/device';
-import { toStockTxnOutboundTypeText } from '@/features/stock';
+} from "@/features/device";
+import { toStockTxnOutboundTypeText } from "@/features/stock";
 
-import { ContentCard } from './content.card';
+import { ContentCard } from "./content.card";
 
 function DeviceCard({ deviceInfo }: { deviceInfo: Device | undefined }) {
   const salesStatusText = deviceInfo?.status
@@ -31,13 +31,13 @@ function DeviceCard({ deviceInfo }: { deviceInfo: Device | undefined }) {
         {deviceInfo ? (
           <DescriptionContent>
             <DescriptionItem label="销售状态">
-              {salesStatusText || '--'}
+              {salesStatusText || "--"}
             </DescriptionItem>
             <DescriptionItem label="库存状态">
-              {stockStatusText || '--'}
+              {stockStatusText || "--"}
             </DescriptionItem>
             <DescriptionItem label="出库类型">
-              {outboundTypeText || '--'}
+              {outboundTypeText || "--"}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

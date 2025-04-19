@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation';
+import { redirect } from "next/navigation";
 
 export const errorHanding = (
   error: unknown,
@@ -6,7 +6,7 @@ export const errorHanding = (
   request: Request,
 ) => {
   if (response && response.status === 401) {
-    redirect('/auth/login');
+    redirect("/auth/login");
   }
   return Promise.reject(error);
 };

@@ -101,27 +101,27 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始主题应为 light", async () => {
       const themeContainer = canvas.getByText("当前主题: light");
       await expect(themeContainer).toBeInTheDocument();
     });
-    
+
     await step("点击 Toggle 切换到 dark 主题", async () => {
       const toggleSwitch = canvas.getByRole("checkbox");
       await userEvent.click(toggleSwitch);
-      
+
       await waitFor(() => {
         const themeText = canvas.getByText("当前主题: dark");
         expect(themeText).toBeInTheDocument();
       });
       await expect(toggleSwitch).toBeChecked();
     });
-    
+
     await step("再次点击 Toggle 切换回 light 主题", async () => {
       const toggleSwitch = canvas.getByRole("checkbox");
       await userEvent.click(toggleSwitch);
-      
+
       await waitFor(() => {
         const themeText = canvas.getByText("当前主题: light");
         expect(themeText).toBeInTheDocument();
@@ -164,27 +164,27 @@ export const Checkbox: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始主题应为 light", async () => {
       const themeContainer = canvas.getByText("当前主题: light");
       await expect(themeContainer).toBeInTheDocument();
     });
-    
+
     await step("点击 Checkbox 切换到 dark 主题", async () => {
       const checkbox = canvas.getByRole("checkbox");
       await userEvent.click(checkbox);
-      
+
       await waitFor(() => {
         const themeText = canvas.getByText("当前主题: dark");
         expect(themeText).toBeInTheDocument();
       });
       await expect(checkbox).toBeChecked();
     });
-    
+
     await step("再次点击 Checkbox 切换回 light 主题", async () => {
       const checkbox = canvas.getByRole("checkbox");
       await userEvent.click(checkbox);
-      
+
       await waitFor(() => {
         const themeText = canvas.getByText("当前主题: light");
         expect(themeText).toBeInTheDocument();
@@ -243,38 +243,42 @@ export const SwapRotate: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始主题应为 light", async () => {
       const themeContainer = canvas.getByText("当前主题: light");
       await expect(themeContainer).toBeInTheDocument();
-      
-      const sunIcon = canvas.getByRole("checkbox").parentElement!.querySelector(".js-sun-icon");
+
+      const sunIcon = canvas
+        .getByRole("checkbox")
+        .parentElement!.querySelector(".js-sun-icon");
       await expect(sunIcon).toBeVisible();
     });
-    
+
     await step("点击图标切换到 dark 主题", async () => {
       const themeSwitch = canvas.getByRole("checkbox");
       await userEvent.click(themeSwitch);
-      
+
       await waitFor(() => {
         const themeText = canvas.getByText("当前主题: dark");
         expect(themeText).toBeInTheDocument();
-      
-        const moonIcon = themeSwitch.parentElement!.querySelector(".js-moon-icon");
+
+        const moonIcon =
+          themeSwitch.parentElement!.querySelector(".js-moon-icon");
         expect(moonIcon).toBeVisible();
         expect(themeSwitch).toBeChecked();
       });
     });
-    
+
     await step("再次点击图标切换回 light 主题", async () => {
       const themeSwitch = canvas.getByRole("checkbox");
       await userEvent.click(themeSwitch);
-      
+
       await waitFor(() => {
         const themeText = canvas.getByText("当前主题: light");
         expect(themeText).toBeInTheDocument();
-      
-        const sunIcon = themeSwitch.parentElement!.querySelector(".js-sun-icon");
+
+        const sunIcon =
+          themeSwitch.parentElement!.querySelector(".js-sun-icon");
         expect(sunIcon).toBeVisible();
         expect(themeSwitch).not.toBeChecked();
       });

@@ -1,18 +1,18 @@
-import { PencilLine } from '@repo/ui/icons';
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { PencilLine } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
-import { getResourceById } from '@/app/(admin)/resources/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Resource } from '@/features/resource';
-import { routes } from '@/lib/routes';
+import { getResourceById } from "@/app/(admin)/resources/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Resource } from "@/features/resource";
+import { routes } from "@/lib/routes";
 
-import { ResourceDetail } from './resource-detail';
+import { ResourceDetail } from "./resource-detail";
 
 export const metadata: Metadata = {
-  title: '资源详情 - Portal',
+  title: "资源详情 - Portal",
 };
 
 const ResourceDetailPage = async ({ params }: { params: { id: string } }) => {
@@ -29,8 +29,8 @@ const ResourceDetailPage = async ({ params }: { params: { id: string } }) => {
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: '资源管理', path: routes.apps.resource.index.path },
-          { label: '所有资源', active: true },
+          { label: "资源管理", path: routes.apps.resource.index.path },
+          { label: "所有资源", active: true },
           { label: resource.id.slice(-6), active: true },
         ]}
         title={

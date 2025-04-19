@@ -1,40 +1,40 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
 import {
   AboutUsPage,
   AboutUsPageSchema,
-} from './entities/about-us-page.entity';
+} from "./entities/about-us-page.entity";
 import {
   ApplicationPage,
   ApplicationPageSchema,
-} from './entities/application-page.entity';
-import { FaqPage, FaqPageSchema } from './entities/faq-page.entity';
+} from "./entities/application-page.entity";
+import { FaqPage, FaqPageSchema } from "./entities/faq-page.entity";
 import {
   GiztoyApplicationPage,
   GiztoyApplicationPageSchema,
-} from './entities/giztoy-application-page.entity';
-import { HomePage, HomePageSchema } from './entities/home-page.entity';
+} from "./entities/giztoy-application-page.entity";
+import { HomePage, HomePageSchema } from "./entities/home-page.entity";
 import {
   PrivacyPolicyPage,
   PrivacyPolicyPageSchema,
-} from './entities/privacy-policy-page.entity';
+} from "./entities/privacy-policy-page.entity";
 import {
   ProductDetailPage,
   ProductDetailPageSchema,
-} from './entities/product-detail-page.entity';
-import { Shop, ShopSchema } from './entities/shop.entity';
+} from "./entities/product-detail-page.entity";
+import { Shop, ShopSchema } from "./entities/shop.entity";
 import {
   UserAgreementPage,
   UserAgreementPageSchema,
-} from './entities/user-agreement-page.entity';
+} from "./entities/user-agreement-page.entity";
 import {
   WebsiteContent,
   WebsiteContentKey,
   WebsiteContentSchema,
-} from './entities/website-content.entity';
-import { WebsiteContentController } from './website-content.controller';
-import { WebsiteContentService } from './website-content.service';
+} from "./entities/website-content.entity";
+import { WebsiteContentController } from "./website-content.controller";
+import { WebsiteContentService } from "./website-content.service";
 
 @Module({
   imports: [

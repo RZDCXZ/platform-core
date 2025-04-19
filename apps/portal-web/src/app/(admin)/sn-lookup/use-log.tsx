@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from "react";
 
-import type { Dayjs } from '@repo/ts-utils/dayjs';
-import { lodash } from '@repo/ts-utils/lodash';
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { parse } from 'qs';
-import { useForm } from 'react-hook-form';
+import type { Dayjs } from "@repo/ts-utils/dayjs";
+import { lodash } from "@repo/ts-utils/lodash";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { parse } from "qs";
+import { useForm } from "react-hook-form";
 
 import {
   PAGE_SIZE,
   SORTING_ASC,
   SORTING_DESC,
-} from '@/app/(admin)/sn-lookup/constants';
-import dayjs from '@/dayjs-config';
-import type { DeviceLog, DeviceLogType } from '@/features/device-logs';
+} from "@/app/(admin)/sn-lookup/constants";
+import dayjs from "@/dayjs-config";
+import type { DeviceLog, DeviceLogType } from "@/features/device-logs";
 import {
   generateQueryString,
   sortingStateToString,
   stringToSortingState,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
 
 export type DeviceLogWithContent = DeviceLog & {
   content: string;
@@ -185,8 +185,8 @@ const useHook = ({
 
     const prevDatetime = datetimeStack[datetimeStack.length - 1];
     const datetime = sorting[0].desc
-      ? prevDatetime.add(1, 'millisecond')
-      : prevDatetime.subtract(1, 'millisecond');
+      ? prevDatetime.add(1, "millisecond")
+      : prevDatetime.subtract(1, "millisecond");
 
     setDatetimeStack((prev) => prev.slice(0, -1));
 
@@ -200,7 +200,7 @@ const useHook = ({
   };
 
   const generateLogUrl = () => {
-    const baseUrl = `${lodash.trim(adminWebEndpoint, '/')}/pal/logs/device-log-timeline`;
+    const baseUrl = `${lodash.trim(adminWebEndpoint, "/")}/pal/logs/device-log-timeline`;
     const params: Record<string, string | string[]> = {};
 
     // 添加排序参数

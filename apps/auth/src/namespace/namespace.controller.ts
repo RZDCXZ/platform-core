@@ -14,7 +14,7 @@ import {
   Query,
   Req,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -23,24 +23,24 @@ import {
   ApiOperation,
   ApiParam,
   ApiTags,
-} from '@nestjs/swagger';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Request, Response } from 'express';
+} from "@nestjs/swagger";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Request, Response } from "express";
 
-import { errCodes } from 'src/common';
-import { UserService } from 'src/user';
+import { errCodes } from "src/common";
+import { UserService } from "src/user";
 
-import { CountNamespaceDto } from './dto/count-namespace.dto';
-import { CreateNamespaceDto } from './dto/create-namespace.dto';
-import { ListNamespaceQuery } from './dto/list-namespace.dto';
-import { ListScopeQuery } from './dto/list-scope.dto';
-import { RestrictNamespaceRolesDto } from './dto/restrict-namespace-roles.dto';
-import { UpdateNamespaceDto } from './dto/update-namespace.dto';
-import { NamespaceCountResult } from './entities/namespace-count.result.entity';
-import { Namespace } from './entities/namespace.entity';
-import { NamespaceService } from './namespace.service';
+import { CountNamespaceDto } from "./dto/count-namespace.dto";
+import { CreateNamespaceDto } from "./dto/create-namespace.dto";
+import { ListNamespaceQuery } from "./dto/list-namespace.dto";
+import { ListScopeQuery } from "./dto/list-scope.dto";
+import { RestrictNamespaceRolesDto } from "./dto/restrict-namespace-roles.dto";
+import { UpdateNamespaceDto } from "./dto/update-namespace.dto";
+import { NamespaceCountResult } from "./entities/namespace-count.result.entity";
+import { Namespace } from "./entities/namespace.entity";
+import { NamespaceService } from "./namespace.service";
 
-@ApiTags('namespace')
+@ApiTags("namespace")
 @ApiBearerAuth()
 @Controller()
 export class NamespaceController {
@@ -54,12 +54,12 @@ export class NamespaceController {
    * Create namespace
    * Role required: NS_MANAGER
    */
-  @ApiOperation({ operationId: 'createNamespace' })
+  @ApiOperation({ operationId: "createNamespace" })
   @ApiCreatedResponse({
-    description: 'The namespace has been successfully created.',
+    description: "The namespace has been successfully created.",
     type: Namespace,
   })
-  @Post('namespaces')
+  @Post("namespaces")
   async create(@Body() createDto: CreateNamespaceDto) {
     const { parent } = createDto;
     if (parent) {
@@ -71,7 +71,7 @@ export class NamespaceController {
           details: [
             {
               message: `Namespace ${parent} not found.`,
-              field: 'parent',
+              field: "parent",
             },
           ],
         });
@@ -84,12 +84,12 @@ export class NamespaceController {
    * List namespaces
    * Role required: NS_MANAGER
    */
-  @ApiOperation({ operationId: 'listNamespaces' })
+  @ApiOperation({ operationId: "listNamespaces" })
   @ApiOkResponse({
-    description: 'A paged array of namespaces.',
+    description: "A paged array of namespaces.",
     type: [Namespace],
   })
-  @Get('namespaces')
+  @Get("namespaces")
   async list(
     @Req() req: Request,
     @Query() query: ListNamespaceQuery,
@@ -97,19 +97,19 @@ export class NamespaceController {
   ) {
     const count = await this.namespaceService.count(query);
     const data = await this.namespaceService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * count namespaces
    */
-  @ApiOperation({ operationId: 'countNamespaces' })
+  @ApiOperation({ operationId: "countNamespaces" })
   @ApiOkResponse({
-    description: 'The total number of namespaces',
+    description: "The total number of namespaces",
     type: NamespaceCountResult,
   })
-  @Get('namespaces/@count')
+  @Get("namespaces/@count")
   async countNamespaces(@Query() query: CountNamespaceDto) {
     const count = await this.namespaceService.count(query);
     return { count };
@@ -119,33 +119,33 @@ export class NamespaceController {
    * Find namespace by
    * Role required: NS_MANAGER
    */
-  @ApiOperation({ operationId: 'getNamespace' })
+  @ApiOperation({ operationId: "getNamespace" })
   @ApiOkResponse({
-    description: 'The namespace with expected id or ns.',
+    description: "The namespace with expected id or ns.",
     type: Namespace,
   })
   @ApiParam({
-    name: 'namespaceIdOrNs',
-    type: 'string',
-    description: 'Namespace id or ns, should encodeURIComponent',
+    name: "namespaceIdOrNs",
+    type: "string",
+    description: "Namespace id or ns, should encodeURIComponent",
   })
-  @Get('namespaces/:namespaceIdOrNs')
+  @Get("namespaces/:namespaceIdOrNs")
   async get(@Req() request: Request) {
-    return lodash.get(request, 'state.namespace');
+    return lodash.get(request, "state.namespace");
   }
 
   /**
    * Update namespace
    * Role required: NS_MANAGER
    */
-  @ApiOperation({ operationId: 'updateNamespace' })
+  @ApiOperation({ operationId: "updateNamespace" })
   @ApiOkResponse({
-    description: 'The namespace updated.',
+    description: "The namespace updated.",
     type: Namespace,
   })
-  @Patch('namespaces/:namespaceId')
+  @Patch("namespaces/:namespaceId")
   async update(
-    @Param('namespaceId') namespaceId: string,
+    @Param("namespaceId") namespaceId: string,
     @Body() updateDto: UpdateNamespaceDto,
   ) {
     return await this.namespaceService.update(namespaceId, updateDto);
@@ -155,11 +155,11 @@ export class NamespaceController {
    * Delete namespace
    * Role required: NS_MANAGER
    */
-  @ApiOperation({ operationId: 'deleteNamespace' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteNamespace" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete('namespaces/:namespaceId')
-  async delete(@Param('namespaceId') namespaceId: string) {
+  @Delete("namespaces/:namespaceId")
+  async delete(@Param("namespaceId") namespaceId: string) {
     await this.namespaceService.delete(namespaceId);
   }
 
@@ -167,28 +167,28 @@ export class NamespaceController {
    * List namespaces scopes
    * Role required: AUTH_MANAGER
    */
-  @ApiOperation({ operationId: 'listScopes' })
+  @ApiOperation({ operationId: "listScopes" })
   @ApiOkResponse({
-    description: 'A paged array of namespace scopes.',
+    description: "A paged array of namespace scopes.",
     type: [Namespace],
   })
-  @Get('scopes')
+  @Get("scopes")
   async listScopes(@Query() query: ListScopeQuery, @Res() res: Response) {
     const count = await this.namespaceService.count({ ...query, parent: null });
     const data = await this.namespaceService.list({ ...query, parent: null });
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Restrict namespace and user roles
    */
-  @ApiOperation({ operationId: 'restrictNsUserRoles' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "restrictNsUserRoles" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('namespaces/:namespaceId/restrict-roles')
+  @Post("namespaces/:namespaceId/restrict-roles")
   async restrictRoles(
-    @Param('namespaceId') namespaceId: string,
+    @Param("namespaceId") namespaceId: string,
     @Body() dto: RestrictNamespaceRolesDto,
   ) {
     const ns = await this.namespaceService.get(namespaceId);
@@ -199,7 +199,7 @@ export class NamespaceController {
         details: [
           {
             message: `Namespace ${namespaceId} not found.`,
-            field: 'namespaceId',
+            field: "namespaceId",
           },
         ],
       });

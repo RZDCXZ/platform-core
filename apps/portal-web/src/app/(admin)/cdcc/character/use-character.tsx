@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState } from '@repo/ui/data-table';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useSearchParams, useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import type { Tag, Character } from '@/features/character';
-import type { ChatTopic } from '@/features/chat-topics';
+import type { Tag, Character } from "@/features/character";
+import type { ChatTopic } from "@/features/chat-topics";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { SearchCharacterSchemaType } from './schema';
-import { searchCharacterSchema } from './schema';
+import type { SearchCharacterSchemaType } from "./schema";
+import { searchCharacterSchema } from "./schema";
 
 interface HookProp {
   tags: Tag[];
@@ -61,16 +61,16 @@ const useHook = ({
   } = useForm({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
-      name_like: '',
-      id: '',
-      series: '',
-      gender: '',
+      name_like: "",
+      id: "",
+      series: "",
+      gender: "",
       tagIds: [],
       designer: {
-        name: '',
+        name: "",
       },
       animator: {
-        name: '',
+        name: "",
       },
       albumIds: [],
       chatThemeIds: [],

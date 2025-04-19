@@ -1,21 +1,21 @@
-import { Tab, Tabs } from '@repo/ui/tabs';
-import type { Metadata } from 'next';
+import { Tab, Tabs } from "@repo/ui/tabs";
+import type { Metadata } from "next";
 
-import { getAllCardInfo } from '@/app/(admin)/sn-lookup/action';
-import { AIoTStateCard } from '@/app/(admin)/sn-lookup/components/aiot-state.card';
-import { AIoTCard } from '@/app/(admin)/sn-lookup/components/aiot.card';
-import { CharacterCard } from '@/app/(admin)/sn-lookup/components/character.card';
-import { DeviceGiftCard } from '@/app/(admin)/sn-lookup/components/device-gift-card';
-import { DeviceCard } from '@/app/(admin)/sn-lookup/components/device.card';
-import { PaymentCard } from '@/app/(admin)/sn-lookup/components/payment.card';
-import { ProductCard } from '@/app/(admin)/sn-lookup/components/product.card';
-import { SnCard } from '@/app/(admin)/sn-lookup/components/sn.card';
-import { UserCard } from '@/app/(admin)/sn-lookup/components/user.card';
-import { PageContainer } from '@/components/page-container';
-import { routes } from '@/lib/routes';
+import { getAllCardInfo } from "@/app/(admin)/sn-lookup/action";
+import { AIoTStateCard } from "@/app/(admin)/sn-lookup/components/aiot-state.card";
+import { AIoTCard } from "@/app/(admin)/sn-lookup/components/aiot.card";
+import { CharacterCard } from "@/app/(admin)/sn-lookup/components/character.card";
+import { DeviceGiftCard } from "@/app/(admin)/sn-lookup/components/device-gift-card";
+import { DeviceCard } from "@/app/(admin)/sn-lookup/components/device.card";
+import { PaymentCard } from "@/app/(admin)/sn-lookup/components/payment.card";
+import { ProductCard } from "@/app/(admin)/sn-lookup/components/product.card";
+import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
+import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
+import { PageContainer } from "@/components/page-container";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: 'SN 检索 - Portal',
+  title: "SN 检索 - Portal",
 };
 
 async function SnBaseInfoPage({
@@ -40,9 +40,9 @@ async function SnBaseInfoPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: 'SN 检索', path: routes.apps.snLookup.sn.index.path },
+        { label: "SN 检索", path: routes.apps.snLookup.sn.index.path },
         { label: `设备 ${params.sn.slice(-6)}`, active: true },
-        { label: '基本信息', active: true },
+        { label: "基本信息", active: true },
       ]}
       contentClassName="bg-[#F2F5F8] !p-0"
       title={`设备 SN: ${params.sn}`}

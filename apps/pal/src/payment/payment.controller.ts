@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreatePaymentDto } from './dto/create-payment.dto';
-import { ListPaymentQuery } from './dto/list-payment.dto';
-import { UpdatePaymentDto } from './dto/update-payment.dto';
-import { Payment } from './entities/payment.entity';
-import { PaymentService } from './payment.service';
+import { CreatePaymentDto } from "./dto/create-payment.dto";
+import { ListPaymentQuery } from "./dto/list-payment.dto";
+import { UpdatePaymentDto } from "./dto/update-payment.dto";
+import { Payment } from "./entities/payment.entity";
+import { PaymentService } from "./payment.service";
 
-@ApiTags('payments')
+@ApiTags("payments")
 @ApiBearerAuth()
-@Controller('payments')
+@Controller("payments")
 export class PaymentController {
   constructor(private readonly paymentService: PaymentService) {}
 
   /**
    * Create Payment
    */
-  @ApiOperation({ operationId: 'createPayment' })
+  @ApiOperation({ operationId: "createPayment" })
   @ApiCreatedResponse({
-    description: 'The payment has been successfully created.',
+    description: "The payment has been successfully created.",
     type: Payment,
   })
   @Post()
@@ -53,29 +53,29 @@ export class PaymentController {
   /**
    * List Payments
    */
-  @ApiOperation({ operationId: 'listPayments' })
+  @ApiOperation({ operationId: "listPayments" })
   @ApiOkResponse({
-    description: 'A paged array of payment.',
+    description: "A paged array of payment.",
     type: [Payment],
   })
   @Get()
   async list(@Query() query: ListPaymentQuery, @Res() res: Response) {
     const count = await this.paymentService.count(query);
     const data = await this.paymentService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find Payment by id
    */
-  @ApiOperation({ operationId: 'getPayment' })
+  @ApiOperation({ operationId: "getPayment" })
   @ApiOkResponse({
-    description: 'The payment with expected id.',
+    description: "The payment with expected id.",
     type: Payment,
   })
-  @Get(':paymentId')
-  async get(@Param('paymentId') paymentId: string) {
+  @Get(":paymentId")
+  async get(@Param("paymentId") paymentId: string) {
     const payment = await this.paymentService.get(paymentId);
     if (!payment)
       throw new NotFoundException({
@@ -83,7 +83,7 @@ export class PaymentController {
         message: `Payment ${paymentId} not found.`,
         details: [
           {
-            field: 'paymentId',
+            field: "paymentId",
             message: `Payment ${paymentId} not found.`,
           },
         ],
@@ -94,14 +94,14 @@ export class PaymentController {
   /**
    * Update Payment
    */
-  @ApiOperation({ operationId: 'updatePayment' })
+  @ApiOperation({ operationId: "updatePayment" })
   @ApiOkResponse({
-    description: 'The payment updated.',
+    description: "The payment updated.",
     type: Payment,
   })
-  @Patch(':paymentId')
+  @Patch(":paymentId")
   async update(
-    @Param('paymentId') paymentId: string,
+    @Param("paymentId") paymentId: string,
     @Body() updateDto: UpdatePaymentDto,
   ) {
     const payment = await this.paymentService.update(paymentId, updateDto);
@@ -111,7 +111,7 @@ export class PaymentController {
         message: `Payment ${paymentId} not found.`,
         details: [
           {
-            field: 'paymentId',
+            field: "paymentId",
             message: `Payment ${paymentId} not found.`,
           },
         ],
@@ -122,11 +122,11 @@ export class PaymentController {
   /**
    * Delete Payment
    */
-  @ApiOperation({ operationId: 'deletePayment' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deletePayment" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':paymentId')
-  async delete(@Param('paymentId') paymentId: string) {
+  @Delete(":paymentId")
+  async delete(@Param("paymentId") paymentId: string) {
     await this.paymentService.delete(paymentId);
   }
 }

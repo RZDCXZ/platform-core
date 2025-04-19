@@ -1,6 +1,6 @@
-import type { VirtualDeviceWithChar as BaseVirtualDeviceWithChar } from '@haivivi/pal-sdk-ts-fetch';
+import type { VirtualDeviceWithChar as BaseVirtualDeviceWithChar } from "@haivivi/pal-sdk-ts-fetch";
 
-import type { VirtualDeviceWithChar } from './type';
+import type { VirtualDeviceWithChar } from "./type";
 
 export function toVirtualDeviceWithChar(
   virtualDeviceWithChar: BaseVirtualDeviceWithChar,

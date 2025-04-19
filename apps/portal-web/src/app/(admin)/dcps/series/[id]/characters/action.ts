@@ -1,28 +1,28 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
-import dayjs from '@/dayjs-config';
-import type { AccessPolicy } from '@/features/access-policy';
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
+import dayjs from "@/dayjs-config";
+import type { AccessPolicy } from "@/features/access-policy";
 import {
   createAccessPolicy,
   deleteAccessPolicy,
   listAccessPolicies,
   updateAccessPolicy,
-} from '@/features/access-policy';
+} from "@/features/access-policy";
 import type {
   CharacterWithAccessPolicy,
   ListCharacterByPolicyQuery,
-} from '@/features/character';
+} from "@/features/character";
 import {
   listCharacterByPolicy,
   ResourceTypeEnum,
   ScopeLevelEnum,
-} from '@/features/character';
-import { getDeviceSeries } from '@/features/device-series';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/character";
+import { getDeviceSeries } from "@/features/device-series";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const listAllCharacterInSeries = makeAction(
   async (query: ListCharacterByPolicyQuery & { status?: string }) => {
@@ -68,7 +68,7 @@ export const listAllCharacterInSeries = makeAction(
       // 根据状态筛选角色
       const filteredCharacters = characters
         .filter((char) =>
-          status === 'put' ? policyMap.has(char.id) : !policyMap.has(char.id),
+          status === "put" ? policyMap.has(char.id) : !policyMap.has(char.id),
         )
         .map((char) => ({
           ...char,
@@ -111,9 +111,9 @@ export const setAllAccessPoliciesInSeries = makeAction(
       characters: CharacterWithAccessPolicy[];
       seriesId: string;
     },
-    operation: 'put' | 'remove',
+    operation: "put" | "remove",
   ) => {
-    if (operation === 'put') {
+    if (operation === "put") {
       const characters = input.filter((character) => !character.accessPolicy);
       await Promise.all(
         characters.map(async (character) =>
@@ -164,7 +164,7 @@ export const listAccessPoliciesWithCharacter = makeAction(
       resourceType: ResourceTypeEnum.CHARACTER,
       limit: 1000,
       enablePopulate: true,
-      sort: 'displayOrder',
+      sort: "displayOrder",
     });
 
     return policies;

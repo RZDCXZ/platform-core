@@ -1,8 +1,8 @@
-import { lodash } from '@repo/ts-utils/lodash';
+import { lodash } from "@repo/ts-utils/lodash";
 
-import defaultAvatar from '@/assets/images/avatars/default-avatar.png';
-import darkLogo from '@/assets/images/logo/logo-blue.png';
-import lightLogo from '@/assets/images/logo/logo.svg';
+import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
+import darkLogo from "@/assets/images/logo/logo-blue.png";
+import lightLogo from "@/assets/images/logo/logo.svg";
 
 import {
   getAd,
@@ -10,13 +10,13 @@ import {
   getBaseInfo,
   getLoginUserInfo,
   getMenu,
-} from './action';
-import { AdCard, AppListCard, Topbar, UserInfoCard } from './components';
+} from "./action";
+import { AdCard, AppListCard, Topbar, UserInfoCard } from "./components";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: '首页 - Portal',
+  title: "首页 - Portal",
 };
 
 export default async function LandingPage() {
@@ -43,8 +43,8 @@ export default async function LandingPage() {
         darkLogo={baseInfo?.logo || darkLogo.src}
         lightLogo={baseInfo?.logo || (lightLogo as string)}
         menuItems={menu?.items || []}
-        name={myInfo?.nickname || ''}
-        scope={myInfo?.scope || ''}
+        name={myInfo?.nickname || ""}
+        scope={myInfo?.scope || ""}
       />
       <div className="container py-20 gap-6 grid grid-cols-1">
         <div className="gap-6 grid grid-cols-1 lg:grid-cols-12">
@@ -52,9 +52,9 @@ export default async function LandingPage() {
             avatar={myInfo?.avatar || defaultAvatar.src}
             canEdit
             className="lg:col-span-5 h-full"
-            name={myInfo?.nickname || ''}
-            scope={myInfo?.scope || ''}
-            welcome={baseInfo?.welcomeMessage || '您好，欢迎使用 portal'}
+            name={myInfo?.nickname || ""}
+            scope={myInfo?.scope || ""}
+            welcome={baseInfo?.welcomeMessage || "您好，欢迎使用 portal"}
           />
           {ad?.images.length ? (
             <AdCard className="lg:col-span-7 h-[200px]" images={ad.images} />

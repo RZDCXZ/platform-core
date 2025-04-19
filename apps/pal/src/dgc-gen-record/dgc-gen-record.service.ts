@@ -1,16 +1,16 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateDgcGenRecordDto } from './dto/create-dgc-gen-record.dto';
-import { ListDgcGenRecordQuery } from './dto/list-dgc-gen-record.dto';
-import { UpdateDgcGenRecordDto } from './dto/update-dgc-gen-record.dto';
+import { CreateDgcGenRecordDto } from "./dto/create-dgc-gen-record.dto";
+import { ListDgcGenRecordQuery } from "./dto/list-dgc-gen-record.dto";
+import { UpdateDgcGenRecordDto } from "./dto/update-dgc-gen-record.dto";
 import {
   DgcGenRecord,
   DgcGenRecordDocument,
-} from './entities/dgc-gen-record.entity';
+} from "./entities/dgc-gen-record.entity";
 
 const changeDto = (
   dto: CreateDgcGenRecordDto | UpdateDgcGenRecordDto | ListDgcGenRecordQuery,

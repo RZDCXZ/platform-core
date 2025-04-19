@@ -1,3 +1,3 @@
-import TextTruncate from './text-truncate';
+import TextTruncate from "./text-truncate";
 
 export { TextTruncate };

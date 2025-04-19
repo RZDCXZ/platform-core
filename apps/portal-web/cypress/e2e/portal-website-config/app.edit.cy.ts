@@ -1,13 +1,13 @@
 /// <reference types="cypress" />
 
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import type { UserAndNamespace } from 'cypress/support/commands';
-import { upsertPortalAppList } from 'cypress/support/seed';
+import type { UserAndNamespace } from "cypress/support/commands";
+import { upsertPortalAppList } from "cypress/support/seed";
 
-describe('Portal App List Edit', () => {
+describe("Portal App List Edit", () => {
   const testEmail = faker.internet.email();
-  const [nickname, ns] = testEmail.split('@');
+  const [nickname, ns] = testEmail.split("@");
 
   // 测试用户
   let userWithoutPermission: UserAndNamespace;
@@ -18,7 +18,7 @@ describe('Portal App List Edit', () => {
   const testUserWithoutPermission = {
     nickname: `${nickname}-no-perm`,
     email: `${nickname}-no-perm@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-no-perm.${ns}`,
     roles: [],
   };
@@ -26,17 +26,17 @@ describe('Portal App List Edit', () => {
   const testUserWithViewPermission = {
     nickname: `${nickname}-view`,
     email: `${nickname}-view@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-view.${ns}`,
-    roles: ['pt:hvv.pwc:view', 'pt:hvv.pwc:admin'],
+    roles: ["pt:hvv.pwc:view", "pt:hvv.pwc:admin"],
   };
 
   const testUserWithEditPermission = {
     nickname: `${nickname}-edit`,
     email: `${nickname}-edit@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-edit.${ns}`,
-    roles: ['pt:hvv.pwc:view', 'pt:hvv.pwc:edit', 'pt:hvv.pwc:admin'],
+    roles: ["pt:hvv.pwc:view", "pt:hvv.pwc:edit", "pt:hvv.pwc:admin"],
   };
 
   // 初始应用数据
@@ -44,11 +44,11 @@ describe('Portal App List Edit', () => {
     items: [
       {
         icon: faker.image.avatarGitHub(),
-        name: '初始应用',
-        notes: '预置测试数据',
-        appId: 'test-app-001',
-        runParams: '/test-app',
-        appPermId: 'hvv.testapp',
+        name: "初始应用",
+        notes: "预置测试数据",
+        appId: "test-app-001",
+        runParams: "/test-app",
+        appPermId: "hvv.testapp",
         showInList: true,
       },
     ],
@@ -70,62 +70,62 @@ describe('Portal App List Edit', () => {
     cy.wrap(upsertPortalAppList(initialAppData));
   });
 
-  context('权限验证', () => {
-    it('无权限用户应重定向到403页面', () => {
+  context("权限验证", () => {
+    it("无权限用户应重定向到403页面", () => {
       cy.loginViaUi(
         testUserWithoutPermission.email,
         testUserWithoutPermission.password,
         testUserWithoutPermission.ns,
       );
-      cy.visit('/portal-website-config/app/edit');
-      cy.url().should('include', '/403');
+      cy.visit("/portal-website-config/app/edit");
+      cy.url().should("include", "/403");
     });
   });
 
-  context('编辑功能', () => {
+  context("编辑功能", () => {
     beforeEach(() => {
       cy.loginViaUi(
         testUserWithEditPermission.email,
         testUserWithEditPermission.password,
         testUserWithEditPermission.ns,
       );
-      cy.visit('/portal-website-config/app/edit');
+      cy.visit("/portal-website-config/app/edit");
     });
 
-    it('应正确加载初始数据', () => {
+    it("应正确加载初始数据", () => {
       cy.get('[data-cy="app-name-input"]').should(
-        'have.value',
+        "have.value",
         initialAppData.items[0].name,
       );
       cy.get('[data-cy="app-id-input"]').should(
-        'have.value',
+        "have.value",
         initialAppData.items[0].appId,
       );
     });
 
-    it('应验证必填字段', () => {
+    it("应验证必填字段", () => {
       // 清空名称字段
       cy.get('[data-cy="app-name-input"]').clear();
       cy.get('[data-cy="save-button"]').click();
 
       cy.get('[data-cy="error-message"]')
-        .should('be.visible')
-        .and('contain', '名称不能为空');
+        .should("be.visible")
+        .and("contain", "名称不能为空");
     });
 
-    it('应支持添加新应用', () => {
+    it("应支持添加新应用", () => {
       cy.get('[data-cy="add-button"]').click();
-      cy.get('[data-cy="table-body"]').children().should('have.length', 2);
+      cy.get('[data-cy="table-body"]').children().should("have.length", 2);
     });
 
-    it('应成功提交更新', () => {
-      const newAppName = '更新后的应用名称';
+    it("应成功提交更新", () => {
+      const newAppName = "更新后的应用名称";
 
       // 修改应用名称
       cy.get('[data-cy="app-name-input"]').clear().type(newAppName);
 
       cy.get('[data-cy="save-button"]').click();
-      cy.url().should('include', '/portal-website-config/app');
+      cy.url().should("include", "/portal-website-config/app");
 
       // 验证更新是否成功
       // cy.get('[data-cy="app-name-input"]').should("have.value", newAppName);
@@ -133,7 +133,7 @@ describe('Portal App List Edit', () => {
         .children()
         .first()
         .within(() => {
-          cy.get('[data-cy="app-name"]').should('contain', newAppName);
+          cy.get('[data-cy="app-name"]').should("contain", newAppName);
         });
     });
   });

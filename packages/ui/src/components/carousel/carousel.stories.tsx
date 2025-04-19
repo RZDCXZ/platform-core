@@ -131,13 +131,15 @@ export const Default: Story = {
       await expect(carousel).toBeInTheDocument();
     });
     await step("点击圆点切换下一张", async () => {
-      const carousel = canvasElement.querySelector(".slick-dots") as HTMLElement;
-        const dotButtons = within(carousel).queryAllByRole("button");
-          await userEvent.click(dotButtons[0]);
-          await waitFor(() => {
-            const currentSlide = canvasElement.querySelectorAll(".slick-slide");
-            expect(currentSlide[0]).toHaveClass("slick-slide slick-cloned");
-          });
+      const carousel = canvasElement.querySelector(
+        ".slick-dots",
+      ) as HTMLElement;
+      const dotButtons = within(carousel).queryAllByRole("button");
+      await userEvent.click(dotButtons[0]);
+      await waitFor(() => {
+        const currentSlide = canvasElement.querySelectorAll(".slick-slide");
+        expect(currentSlide[0]).toHaveClass("slick-slide slick-cloned");
+      });
     });
   },
 };

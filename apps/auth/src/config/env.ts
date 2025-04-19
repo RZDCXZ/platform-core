@@ -1,16 +1,16 @@
-import fs from 'fs';
-import path from 'path';
+import fs from "fs";
+import path from "path";
 
-import { isBoolean, toBoolean } from '@repo/ts-utils/helpers';
-import { isNumber } from '@repo/ts-utils/helpers';
-import { toUpperSnakeCase } from '@repo/ts-utils/helpers';
-import { lodash } from '@repo/ts-utils/lodash';
-import dotenv from 'dotenv';
+import { isBoolean, toBoolean } from "@repo/ts-utils/helpers";
+import { isNumber } from "@repo/ts-utils/helpers";
+import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
+import { lodash } from "@repo/ts-utils/lodash";
+import dotenv from "dotenv";
 
 // 先构造出.env*文件的绝对路径
 const appDirectory = fs.realpathSync(process.cwd());
 const resolveApp = (relativePath) => path.resolve(appDirectory, relativePath);
-const pathsDotenv = resolveApp('.env');
+const pathsDotenv = resolveApp(".env");
 
 dotenv.config({ path: `${pathsDotenv}.${process.env.NODE_ENV}` });
 dotenv.config({ path: `${pathsDotenv}` });
@@ -20,13 +20,13 @@ dotenv.config({ path: `${pathsDotenv}` });
  * @param settings
  * @param base
  */
-export function env<T = Record<string, any>>(settings: T, base = ''): T {
+export function env<T = Record<string, any>>(settings: T, base = ""): T {
   const result: any = lodash.isArray(settings) ? [] : {};
   for (const key in settings) {
     const envKey = base + toUpperSnakeCase(key);
     result[key] = settings[key];
 
-    if (typeof settings[key] === 'object') {
+    if (typeof settings[key] === "object") {
       result[key] = env(settings[key], `${envKey}_`);
       continue;
     }

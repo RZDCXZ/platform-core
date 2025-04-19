@@ -1,18 +1,18 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreatePublishMessageDto } from './dto/create-publish-message.dto';
-import { ListPublishMessageQuery } from './dto/list-publish-message.dto';
+import { CreatePublishMessageDto } from "./dto/create-publish-message.dto";
+import { ListPublishMessageQuery } from "./dto/list-publish-message.dto";
 import {
   PublishMessage,
   PublishMessageDocument,
   PublishMessageStatus,
-} from './entities/publish-message.entity';
+} from "./entities/publish-message.entity";
 
 @Injectable()
 export class PublishMessageService {
@@ -28,7 +28,7 @@ export class PublishMessageService {
       user = await this.userService.get(uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during publish message creation:',
+        "Error retrieving user scope during publish message creation:",
         error,
       );
     }

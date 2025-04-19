@@ -68,7 +68,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("默认情况下模态框应该是关闭的", async () => {
       const initialModal = canvas.getByRole("dialog");
       expect(initialModal).not.toHaveAttribute("open");
@@ -78,7 +78,7 @@ export const Default: Story = {
       // 点击打开按钮
       const openButton = canvas.getByText("Open Modal");
       await userEvent.click(openButton);
-      
+
       // 等待模态框打开
       await waitFor(() => {
         const modal = canvas.getByRole("dialog");
@@ -87,12 +87,12 @@ export const Default: Story = {
         expect(modalHeader).toBeVisible();
       });
     });
-    
+
     await step("点击关闭按钮关闭模态框", async () => {
       // 找到并点击关闭按钮
       const closeButton = canvas.getByText("Close");
       await userEvent.click(closeButton);
-      
+
       // 验证模态框是否已关闭
       await waitFor(() => {
         const modal = canvas.getByRole("dialog");
@@ -131,23 +131,23 @@ export const CloseButton: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("点击按钮打开模态框", async () => {
       const openButton = canvas.getByText("Open Modal");
       await userEvent.click(openButton);
-      
+
       // 等待模态框打开
       await waitFor(() => {
         const modal = canvas.getByRole("dialog");
         expect(modal).toHaveAttribute("open");
       });
     });
-    
+
     await step("点击X按钮关闭模态框", async () => {
       // 找到并点击X按钮
       const closeButton = canvas.getByLabelText("Close modal");
       await userEvent.click(closeButton);
-      
+
       // 验证模态框是否已关闭
       await waitFor(() => {
         const modal = canvas.getByRole("dialog");
@@ -186,29 +186,31 @@ export const ClickOutside: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("点击按钮打开模态框", async () => {
       const openButton = canvas.getByText("Open Modal");
       await userEvent.click(openButton);
-      
+
       // 等待模态框打开
       await waitFor(() => {
         const modal = canvas.getByRole("dialog");
         expect(modal).toHaveAttribute("open");
       });
     });
-    
+
     await step("验证backdrop存在", async () => {
       // 检查backdrop是否存在
       const backdrop = document.querySelector(".ui-modal-backdrop");
       expect(backdrop).toBeInTheDocument();
     });
-    
+
     await step("点击backdrop关闭模态框", async () => {
       // 点击backdrop
-      const backdrop = document.querySelector(".ui-modal-backdrop button") as HTMLElement;
+      const backdrop = document.querySelector(
+        ".ui-modal-backdrop button",
+      ) as HTMLElement;
       await userEvent.click(backdrop);
-      
+
       // 验证模态框是否已关闭
       await waitFor(() => {
         const modal = canvas.getByRole("dialog");
@@ -254,18 +256,18 @@ export const CustomWidth: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("点击按钮打开模态框", async () => {
       const openButton = canvas.getByText("Open Modal");
       await userEvent.click(openButton);
-      
+
       // 等待模态框打开
       await waitFor(() => {
         const modal = canvas.getByRole("dialog");
         expect(modal).toHaveAttribute("open");
       });
     });
-    
+
     await step("验证自定义宽度类名已应用", async () => {
       // 检查modal-box是否应用了自定义宽度类
       const modalBox = document.querySelector(".ui-modal-box");

@@ -1,2 +1,2 @@
-export * from './permission';
-export * from './route';
+export * from "./permission";
+export * from "./route";

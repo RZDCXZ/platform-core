@@ -1,30 +1,30 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
+import { faker } from "@faker-js/faker";
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createAchievementProgress,
   createVirtualDevice,
   deleteAchievementProgress,
   deleteVirtualDevice,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Types, Connection } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Types, Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
+import { PalAppUser } from "src/user/entities/user.entity";
 import {
   PalAppAchievementProgress,
   PalAppVirtualDevice,
   ProgressStatusEnum,
-} from 'src/virtual-device';
+} from "src/virtual-device";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('Achievement progress (e2e)', () => {
+describe("Achievement progress (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let otheruser: PalAppUser;
@@ -123,9 +123,9 @@ describe('Achievement progress (e2e)', () => {
     // 获取成就进度列表(无数据)
     const listAchievementProgressResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice1.id}/achievements`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const AchievementProgressList = listAchievementProgressResp.body;
     expect(AchievementProgressList).toBeDefined();
@@ -134,9 +134,9 @@ describe('Achievement progress (e2e)', () => {
     // 获取成就进度列表
     const listAchievementProgressResp1 = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/achievements`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const AchievementProgressList1 = listAchievementProgressResp1.body;
     expect(AchievementProgressList1).toBeDefined();
@@ -148,9 +148,9 @@ describe('Achievement progress (e2e)', () => {
     // 获取成就进度列表失败（无权限）
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/achievements`)
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
   });
 
@@ -160,9 +160,9 @@ describe('Achievement progress (e2e)', () => {
       .get(
         `/virtual-devices/${virtualDevice.id}/achievements/${achievementProgress.id}`,
       )
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const achievementProgressFounded = achievementProgressResp.body;
     expect(achievementProgressFounded).toBeDefined();
@@ -175,9 +175,9 @@ describe('Achievement progress (e2e)', () => {
       .get(
         `/virtual-devices/${virtualDevice1.id}/achievements/${achievementProgress.id}`,
       )
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(404);
 
     // 获取成就进度(无权限)
@@ -185,9 +185,9 @@ describe('Achievement progress (e2e)', () => {
       .get(
         `/virtual-devices/${virtualDevice.id}/reports/${achievementProgress.id}`,
       )
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
   });
 });

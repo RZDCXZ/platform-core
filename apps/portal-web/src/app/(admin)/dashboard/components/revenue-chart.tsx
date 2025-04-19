@@ -1,16 +1,16 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
 import {
   convertToFixed,
   currencyHelper,
   formatted,
-} from '@repo/ts-utils/helpers';
-import type { ApexOptions } from 'apexcharts';
+} from "@repo/ts-utils/helpers";
+import type { ApexOptions } from "apexcharts";
 // eslint-disable-next-line import/default -- 模板遗留问题，暂时忽略
-import ApexChart from 'react-apexcharts';
+import ApexChart from "react-apexcharts";
 
-import { useEcommerceDashboard } from '@/app/(admin)/dashboard/use-ecommerce-dashboard';
-import { useGlobalContext } from '@/contexts/global';
+import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
+import { useGlobalContext } from "@/contexts/global";
 
 function DashboardRevenueChart() {
   const { state } = useGlobalContext();
@@ -23,9 +23,9 @@ function DashboardRevenueChart() {
       },
       chart: {
         height: 380,
-        type: 'bar',
+        type: "bar",
         stacked: true,
-        background: 'transparent',
+        background: "transparent",
         toolbar: {
           show: false,
         },
@@ -34,33 +34,33 @@ function DashboardRevenueChart() {
       plotOptions: {
         bar: {
           borderRadius: 8,
-          borderRadiusApplication: 'end',
-          borderRadiusWhenStacked: 'last',
+          borderRadiusApplication: "end",
+          borderRadiusWhenStacked: "last",
           colors: {
-            backgroundBarColors: ['rgba(127,127,127,0.06)'],
+            backgroundBarColors: ["rgba(127,127,127,0.06)"],
             backgroundBarRadius: 4,
           },
-          columnWidth: '50%',
-          barHeight: '100%',
+          columnWidth: "50%",
+          barHeight: "100%",
         },
       },
       dataLabels: {
         enabled: false,
       },
-      colors: ['#3e60d5', '#3ed5b9'],
+      colors: ["#3e60d5", "#3ed5b9"],
       legend: {
         show: true,
-        horizontalAlign: 'center',
+        horizontalAlign: "center",
         offsetX: 0,
         offsetY: 6,
       },
       series: [
         {
-          name: 'Orders',
+          name: "Orders",
           data: overviewStat.series.map((r) => r.orders),
         },
         {
-          name: 'Revenue',
+          name: "Revenue",
           data: overviewStat.series.map((r) => r.revenues),
         },
       ],
@@ -77,11 +77,11 @@ function DashboardRevenueChart() {
             return formatted(new Date(val), {
               format:
                 // eslint-disable-next-line no-nested-ternary -- 模板遗留问题，暂时忽略
-                overviewDuration === 'day'
-                  ? 'DD MMM'
-                  : overviewDuration === 'month'
-                    ? 'MMM YY'
-                    : 'YYYY',
+                overviewDuration === "day"
+                  ? "DD MMM"
+                  : overviewDuration === "month"
+                    ? "MMM YY"
+                    : "YYYY",
             });
           },
         },

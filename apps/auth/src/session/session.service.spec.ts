@@ -1,25 +1,25 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model } from "mongoose";
 
-import { Role } from 'src/common/role.guard';
-import { settings } from 'src/config';
-import { UserService } from 'src/user';
-import { User, UserSchema } from 'src/user/entities/user.entity';
+import { Role } from "src/common/role.guard";
+import { settings } from "src/config";
+import { UserService } from "src/user";
+import { User, UserSchema } from "src/user/entities/user.entity";
 
-import { CreateSessionDto } from './dto/create-session.dto';
-import { Session, SessionSchema } from './entities/session.entity';
-import { SessionService } from './session.service';
+import { CreateSessionDto } from "./dto/create-session.dto";
+import { Session, SessionSchema } from "./entities/session.entity";
+import { SessionService } from "./session.service";
 
 const mockSession = (uid: string): CreateSessionDto => ({
-  expireAt: dayjs().add(7, 'day').toDate(),
+  expireAt: dayjs().add(7, "day").toDate(),
   uid,
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-auth-session-test`;
 
-describe('SessionService', () => {
+describe("SessionService", () => {
   let sessionService: SessionService;
   let userService: UserService;
   let mongoConnection: Connection;
@@ -53,11 +53,11 @@ describe('SessionService', () => {
     await sessionModel.syncIndexes();
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(sessionService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
@@ -76,10 +76,10 @@ describe('SessionService', () => {
     }
   });
 
-  describe('createSession', () => {
-    it('should create a session', async () => {
+  describe("createSession", () => {
+    it("should create a session", async () => {
       const user = await userService.create({
-        ns: '1234',
+        ns: "1234",
         roles: [Role.ADMIN],
       });
       const toBeCreated = mockSession(user.id);
@@ -89,10 +89,10 @@ describe('SessionService', () => {
     });
   });
 
-  describe('getSession', () => {
-    it('should get a session', async () => {
+  describe("getSession", () => {
+    it("should get a session", async () => {
       const user = await userService.create({
-        ns: '1234',
+        ns: "1234",
         roles: [Role.ADMIN],
       });
       const toBeCreated = mockSession(user.id);
@@ -105,10 +105,10 @@ describe('SessionService', () => {
     });
   });
 
-  describe('deleteSession', () => {
-    it('should delete a session', async () => {
+  describe("deleteSession", () => {
+    it("should delete a session", async () => {
       const user = await userService.create({
-        ns: '1234',
+        ns: "1234",
         roles: [Role.ADMIN],
       });
       const toBeCreated = mockSession(user.id);
@@ -121,10 +121,10 @@ describe('SessionService', () => {
     });
   });
 
-  describe('listSession', () => {
-    it('should list sessions', async () => {
+  describe("listSession", () => {
+    it("should list sessions", async () => {
       const user = await userService.create({
-        ns: '1234',
+        ns: "1234",
         roles: [Role.ADMIN],
       });
       const toBeCreated1 = mockSession(user.id);
@@ -139,10 +139,10 @@ describe('SessionService', () => {
     });
   });
 
-  describe('countSession', () => {
-    it('should count sessions', async () => {
+  describe("countSession", () => {
+    it("should count sessions", async () => {
       const user = await userService.create({
-        ns: '1234',
+        ns: "1234",
         roles: [Role.ADMIN],
       });
       const toBeCreated1 = mockSession(user.id);
@@ -157,27 +157,27 @@ describe('SessionService', () => {
     });
   });
 
-  describe('updateSession', () => {
-    it('should update a session', async () => {
+  describe("updateSession", () => {
+    it("should update a session", async () => {
       const user = await userService.create({
-        ns: '1234',
+        ns: "1234",
         roles: [Role.ADMIN],
       });
       const toBeCreated = mockSession(user.id);
       const session = await sessionService.create(toBeCreated);
       expect(session).toBeDefined();
 
-      const updateDoc = { expireAt: dayjs().add(1, 'day').toDate() };
+      const updateDoc = { expireAt: dayjs().add(1, "day").toDate() };
       const updated = await sessionService.update(session.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated.expireAt).toEqual(updateDoc.expireAt);
     });
   });
 
-  describe('findByKey', () => {
-    it('should find a session by key', async () => {
+  describe("findByKey", () => {
+    it("should find a session by key", async () => {
       const user = await userService.create({
-        ns: '1234',
+        ns: "1234",
         roles: [Role.ADMIN],
       });
       const toBeCreated = mockSession(user.id);

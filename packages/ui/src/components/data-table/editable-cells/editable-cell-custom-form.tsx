@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode} from "react";
+import type { ReactNode } from "react";
 import { useRef } from "react";
 
 import { X } from "lucide-react";
@@ -21,7 +21,7 @@ export function EditableCellCustomForm({
   onSubmit,
   onEdit,
   renderView,
-  renderEdit
+  renderEdit,
 }: EditableCellCustomFormProps) {
   const detailModelRef = useRef<HTMLDialogElement>(null);
   const editModalRef = useRef<HTMLDialogElement>(null);
@@ -29,23 +29,23 @@ export function EditableCellCustomForm({
   return (
     <>
       <div className="ui-w-full ui-h-full">
-      <div className="ui-flex ui-items-center ui-justify-start ui-gap-1">
-            <Button
-              onClick={() => detailModelRef.current?.showModal()}
-              variant="link"
-            >
-              查看
-            </Button>
-            <Button
-              onClick={() => {
-                onEdit?.();
-                editModalRef.current?.showModal();
-              }}
-              variant="link"
-            >
-              编辑
-            </Button>
-          </div>
+        <div className="ui-flex ui-items-center ui-justify-start ui-gap-1">
+          <Button
+            onClick={() => detailModelRef.current?.showModal()}
+            variant="link"
+          >
+            查看
+          </Button>
+          <Button
+            onClick={() => {
+              onEdit?.();
+              editModalRef.current?.showModal();
+            }}
+            variant="link"
+          >
+            编辑
+          </Button>
+        </div>
       </div>
       <Modal
         backdrop
@@ -83,8 +83,7 @@ export function EditableCellCustomForm({
           </Button>
         </form>
         <ModalHeader className="ui-font-bold">编辑{title}</ModalHeader>
-        <ModalBody>{renderEdit()}
-        </ModalBody>
+        <ModalBody>{renderEdit()}</ModalBody>
         <ModalActions>
           <form method="dialog">
             <Button
@@ -98,12 +97,12 @@ export function EditableCellCustomForm({
           <Button
             color="primary"
             data-cy="delete-confirmation"
-            onClick={async () => { 
+            onClick={async () => {
               const shouldClose = await onSubmit();
               if (shouldClose) {
                 editModalRef.current?.close();
               }
-             }}
+            }}
             size="sm"
           >
             确定

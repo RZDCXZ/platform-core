@@ -1,4 +1,4 @@
-import type { Partner } from '@/features/partner';
+import type { Partner } from "@/features/partner";
 
 export interface ResourceLabel {
   /**
@@ -42,7 +42,7 @@ export interface ListResourceLabelQuery {
   limit?: number;
   offset?: number;
   partnerId?: string;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 
 export interface CreateResourceLabelDto {

@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsDefined,
@@ -11,24 +11,24 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
-import { DeviceLogSource, DeviceLogType } from './device-log.entity';
+import { DeviceLogSource, DeviceLogType } from "./device-log.entity";
 
 export enum DeviceLogBackupStatus {
   /**
    * 未存入
    */
-  OPEN = 'OPEN',
+  OPEN = "OPEN",
 
   /**
    * 已存入
    */
-  CLOSE = 'CLOSE',
+  CLOSE = "CLOSE",
 }
 
 @Schema({ _id: false })
@@ -58,7 +58,7 @@ export class DeviceLogBackupDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogSource)
-  @ApiProperty({ enum: DeviceLogSource, enumName: 'DeviceLogSource' })
+  @ApiProperty({ enum: DeviceLogSource, enumName: "DeviceLogSource" })
   @Prop({ index: true })
   source: DeviceLogSource;
 
@@ -67,7 +67,7 @@ export class DeviceLogBackupDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogType)
-  @ApiProperty({ enum: DeviceLogType, enumName: 'DeviceLogType' })
+  @ApiProperty({ enum: DeviceLogType, enumName: "DeviceLogType" })
   @Prop({ index: true })
   type: DeviceLogType;
 
@@ -183,7 +183,7 @@ export class DeviceLogBackupDoc {
   @IsEnum(DeviceLogBackupStatus)
   @ApiProperty({
     enum: DeviceLogBackupStatus,
-    enumName: 'DeviceLogBackupStatus',
+    enumName: "DeviceLogBackupStatus",
   })
   @Prop({ index: true })
   status: DeviceLogBackupStatus;
@@ -249,18 +249,18 @@ DeviceLogBackupSchema.index({
 
 DeviceLogBackupSchema.index({
   userId: 1,
-  'timeRange.start': 1,
-  'timeRange.end': 1,
+  "timeRange.start": 1,
+  "timeRange.end": 1,
 });
 DeviceLogBackupSchema.index({
   virtualDeviceIds: 1,
-  'timeRange.start': 1,
-  'timeRange.end': 1,
+  "timeRange.start": 1,
+  "timeRange.end": 1,
 });
 DeviceLogBackupSchema.index({
   gearIds: 1,
-  'timeRange.start': 1,
-  'timeRange.end': 1,
+  "timeRange.start": 1,
+  "timeRange.end": 1,
 });
 DeviceLogBackupSchema.index(
   { logIds: 1 },

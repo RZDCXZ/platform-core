@@ -1,28 +1,28 @@
-import { countNamespaces, getNamespace } from '@haivivi/auth-sdk-ts-fetch';
-import { countDeviceSeries, countProduct } from '@haivivi/pms-sdk-ts-fetch';
-import { HttpStatus, Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { lodash } from '@repo/ts-utils/lodash';
-import { isValidObjectId, Model } from 'mongoose';
+import { countNamespaces, getNamespace } from "@haivivi/auth-sdk-ts-fetch";
+import { countDeviceSeries, countProduct } from "@haivivi/pms-sdk-ts-fetch";
+import { HttpStatus, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { lodash } from "@repo/ts-utils/lodash";
+import { isValidObjectId, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreatePartnerDto } from './dto/create-partner.dto';
-import { ListPartnerQuery } from './dto/list-partner.dto';
-import { UpdatePartnerDto } from './dto/update-partner.dto';
-import { Partner, PartnerDocument } from './entities/partner.entity';
+import { CreatePartnerDto } from "./dto/create-partner.dto";
+import { ListPartnerQuery } from "./dto/list-partner.dto";
+import { UpdatePartnerDto } from "./dto/update-partner.dto";
+import { Partner, PartnerDocument } from "./entities/partner.entity";
 
 const changeUpdateDto = (dto: UpdatePartnerDto) => {
   const { syncConfigWdtWeiWaiXuLie, ...rest } = dto;
   const updateDto = { ...rest };
   if (syncConfigWdtWeiWaiXuLie) {
     if (syncConfigWdtWeiWaiXuLie.store) {
-      updateDto['syncConfigWdtWeiWaiXuLie.store'] =
+      updateDto["syncConfigWdtWeiWaiXuLie.store"] =
         syncConfigWdtWeiWaiXuLie.store;
     }
     if (syncConfigWdtWeiWaiXuLie.warehouse) {
-      updateDto['syncConfigWdtWeiWaiXuLie.warehouse'] =
+      updateDto["syncConfigWdtWeiWaiXuLie.warehouse"] =
         syncConfigWdtWeiWaiXuLie.warehouse;
     }
   }
@@ -61,7 +61,7 @@ export class PartnerService {
       return this.PartnerModel.findById(searchCriteria).exec();
     } else {
       // 检查是否符合 prop:value 格式
-      const parts = searchCriteria.split(':');
+      const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value }; // 构造查询条件
@@ -102,9 +102,9 @@ export class PartnerService {
   checkRoles(roles: string[]): boolean {
     return roles.every((role) =>
       settings.roles
-        .split(',')
+        .split(",")
         .filter(
-          (role) => role.startsWith('pt:') || lodash.trim(role) === 'biz:user',
+          (role) => role.startsWith("pt:") || lodash.trim(role) === "biz:user",
         )
         .includes(role),
     );

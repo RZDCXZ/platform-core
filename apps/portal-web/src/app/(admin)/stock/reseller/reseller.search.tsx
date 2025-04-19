@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { FormInput } from '@repo/ui/forms';
+import { FormInput } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { useReseller } from './use-reseller';
+import { useReseller } from "./use-reseller";
 
 function ResellerSearchBar() {
   const { reset, handleSearch, filterControl } = useReseller();
 
   const searchColumns = [
     {
-      label: '经销商名',
-      name: 'name_like',
+      label: "经销商名",
+      name: "name_like",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"

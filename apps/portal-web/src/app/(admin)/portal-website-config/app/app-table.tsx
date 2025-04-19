@@ -1,9 +1,9 @@
-import { Card, CardBody } from '@repo/ui/cards';
-import { DataTable } from '@repo/ui/data-table';
+import { Card, CardBody } from "@repo/ui/cards";
+import { DataTable } from "@repo/ui/data-table";
 
-import type { PortalApp } from '@/features/portal-website-config';
+import type { PortalApp } from "@/features/portal-website-config";
 
-import { portalAppListColumns } from './app-columns';
+import { portalAppListColumns } from "./app-columns";
 
 interface PartnerTableProps {
   appList: PortalApp[];

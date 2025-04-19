@@ -1,11 +1,11 @@
-import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
+import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
 import {
   IsNotEmpty,
   IsBoolean,
   IsOptional,
   IsString,
   IsNumber,
-} from 'class-validator';
+} from "class-validator";
 
 @Schema({ _id: false })
 export class InboxChannelConfigDoc {

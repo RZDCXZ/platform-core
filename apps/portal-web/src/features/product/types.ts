@@ -14,7 +14,7 @@ export interface Product {
 export interface ListProductQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   barcode?: string;
   code?: string;
   id?: string[];

@@ -65,12 +65,12 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
   ) => {
     const [uploads, setUploads] = useState<UploadsState>({});
     const initializedRef = useRef(false);
-    
+
     useEffect(() => {
       if (initializedRef.current) return;
-    
+
       const initial: UploadsState = {};
-    
+
       for (const file of defaultFiles) {
         if (typeof file === "string") {
           const name = file.split("/").pop() || "未知文件";
@@ -104,7 +104,7 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
           };
         }
       }
-    
+
       setUploads(initial);
       initializedRef.current = true;
     }, [defaultFiles]);

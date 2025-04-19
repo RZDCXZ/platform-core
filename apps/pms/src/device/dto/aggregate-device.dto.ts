@@ -1,6 +1,6 @@
-import { IsEnum, IsOptional } from 'class-validator';
+import { IsEnum, IsOptional } from "class-validator";
 
-import { DeviceGroupField } from '../entities/device.aggregate.entity';
+import { DeviceGroupField } from "../entities/device.aggregate.entity";
 
 export class AggregateDeviceDto {
   /**

@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useMemo, useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useMemo, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
-import { Loading } from '@repo/ui/loading';
-import { usePathname } from 'next/navigation';
+import { Loading } from "@repo/ui/loading";
+import { usePathname } from "next/navigation";
 
-import Page403 from '@/app/403/page';
-import { useAuthContext } from '@/contexts/auth';
-import { findPermissionForPath } from '@/lib/routes/route';
+import Page403 from "@/app/403/page";
+import { useAuthContext } from "@/contexts/auth";
+import { findPermissionForPath } from "@/lib/routes/route";
 
 export function AccessControl({ children }: { children: ReactNode }) {
   const pathname = usePathname();

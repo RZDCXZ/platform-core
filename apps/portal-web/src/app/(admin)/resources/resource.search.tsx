@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { FormInput, FormSelect } from '@repo/ui/forms';
+import { FormInput, FormSelect } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { useResource } from './use-resource';
+import { useResource } from "./use-resource";
 
 function ResourceSearchBar() {
   const { reset, handleSearch, resourceLabelOptions, filterControl } =
@@ -14,8 +14,8 @@ function ResourceSearchBar() {
 
   const searchColumns = [
     {
-      label: '资源 ID',
-      name: 'id',
+      label: "资源 ID",
+      name: "id",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -29,8 +29,8 @@ function ResourceSearchBar() {
       ),
     },
     {
-      label: '资源名',
-      name: 'name',
+      label: "资源名",
+      name: "name",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -44,8 +44,8 @@ function ResourceSearchBar() {
       ),
     },
     {
-      label: '标签',
-      name: 'labelIds',
+      label: "标签",
+      name: "labelIds",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -62,8 +62,8 @@ function ResourceSearchBar() {
       ),
     },
     {
-      label: '文件类型',
-      name: 'contentTypeStart',
+      label: "文件类型",
+      name: "contentTypeStart",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"

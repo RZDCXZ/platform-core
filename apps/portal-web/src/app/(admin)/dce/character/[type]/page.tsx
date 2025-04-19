@@ -1,6 +1,6 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import {
   listAllCharacters,
@@ -8,25 +8,25 @@ import {
   listAllTags,
   listAllTunedLlm,
   listAllVoices,
-} from '@/app/(admin)/dce/character/[type]/action';
-import { CharacterTable } from '@/app/(admin)/dce/character/[type]/character-table';
-import CharacterSearchBar from '@/app/(admin)/dce/character/[type]/character.search';
-import { CharacterProvider } from '@/app/(admin)/dce/character/[type]/use-character';
-import { PageTitle } from '@/components/page-title';
+} from "@/app/(admin)/dce/character/[type]/action";
+import { CharacterTable } from "@/app/(admin)/dce/character/[type]/character-table";
+import CharacterSearchBar from "@/app/(admin)/dce/character/[type]/character.search";
+import { CharacterProvider } from "@/app/(admin)/dce/character/[type]/use-character";
+import { PageTitle } from "@/components/page-title";
 import {
   CharacterTypeEnum,
   type ListCharactersQuery,
   type Tag,
   type TunedLLM,
-} from '@/features/character';
-import type { Voice } from '@/features/voice';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+} from "@/features/character";
+import type { Voice } from "@/features/voice";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { DceCharacterPage } from './type';
+import { DceCharacterPage } from "./type";
 
 export const metadata: Metadata = {
-  title: '数字内容编辑 - Portal',
+  title: "数字内容编辑 - Portal",
 };
 
 const toQuery = (searchParams: SearchParamsType): ListCharactersQuery => {
@@ -36,7 +36,7 @@ const toQuery = (searchParams: SearchParamsType): ListCharactersQuery => {
     ...searchParams,
     offset,
     limit,
-    sort: '-createAt',
+    sort: "-createAt",
     type: CharacterTypeEnum.IP,
     ...(tagIds && { tagIds: lodash.isArray(tagIds) ? tagIds : [tagIds] }),
   };
@@ -68,8 +68,8 @@ export default async function InfoPage({
     <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
       <PageTitle
         breadCrumbItems={[
-          { label: '数字内容编辑', active: true },
-          { label: '角色编辑', active: true },
+          { label: "数字内容编辑", active: true },
+          { label: "角色编辑", active: true },
         ]}
         title="角色编辑"
       />

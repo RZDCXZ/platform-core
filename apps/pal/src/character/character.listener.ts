@@ -1,23 +1,23 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
-import { ClientProxy } from '@nestjs/microservices';
+import { Inject, Injectable } from "@nestjs/common";
+import { OnEvent } from "@nestjs/event-emitter";
+import { ClientProxy } from "@nestjs/microservices";
 
 import {
   EVENT_CHARACTER_CREATED,
   EVENT_CHARACTER_DELETED,
   EVENT_CHARACTER_UPDATED,
-} from 'src/config/constants';
-import { settings } from 'src/config/settings';
+} from "src/config/constants";
+import { settings } from "src/config/settings";
 
 import {
   CharacterCreatedEvent,
   CharacterDeletedEvent,
   CharacterUpdatedEvent,
-} from './character.events';
+} from "./character.events";
 
 @Injectable()
 export class CharacterListener {
-  constructor(@Inject('MQTT_CLIENT') private readonly client: ClientProxy) {}
+  constructor(@Inject("MQTT_CLIENT") private readonly client: ClientProxy) {}
 
   private readonly enabled = settings.mqtt.characterModified.enabled;
   private readonly topic = settings.mqtt.characterModified.topic;

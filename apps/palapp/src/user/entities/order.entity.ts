@@ -1,7 +1,7 @@
-import { Order, OrderStatus, PlanChannel } from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+import { Order, OrderStatus, PlanChannel } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -9,26 +9,26 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { MongoEntity } from 'src/mongo';
-import { PalAppPlan } from 'src/plan';
+import { MongoEntity } from "src/mongo";
+import { PalAppPlan } from "src/plan";
 
 export const OrderStatusEnum: { [K in OrderStatus]: K } = {
-  CREATED: 'CREATED',
-  UNPAID: 'UNPAID',
-  COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED',
+  CREATED: "CREATED",
+  UNPAID: "UNPAID",
+  COMPLETED: "COMPLETED",
+  CANCELLED: "CANCELLED",
 };
 
 export const PlanChannelEnum: { [K in PlanChannel]: K } = {
-  APP_STORE: 'APP_STORE',
-  WECHAT: 'WECHAT',
-  ALIPAY: 'ALIPAY',
-  TEST: 'TEST',
-  DISCOUNT_ORDER_TICKET: 'DISCOUNT_ORDER_TICKET',
-  DEVICE_GIFT_CARD: 'DEVICE_GIFT_CARD',
-  DEVICE_FIRST_BIND: 'DEVICE_FIRST_BIND',
+  APP_STORE: "APP_STORE",
+  WECHAT: "WECHAT",
+  ALIPAY: "ALIPAY",
+  TEST: "TEST",
+  DISCOUNT_ORDER_TICKET: "DISCOUNT_ORDER_TICKET",
+  DEVICE_GIFT_CARD: "DEVICE_GIFT_CARD",
+  DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
 };
 
 export class PalAppOrderDoc {
@@ -51,7 +51,7 @@ export class PalAppOrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannelEnum)
-  @ApiProperty({ enum: PlanChannelEnum, enumName: 'PlanChannel' })
+  @ApiProperty({ enum: PlanChannelEnum, enumName: "PlanChannel" })
   channel: PlanChannel;
 
   /**
@@ -59,7 +59,7 @@ export class PalAppOrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(OrderStatusEnum)
-  @ApiProperty({ enum: OrderStatusEnum, enumName: 'OrderStatus' })
+  @ApiProperty({ enum: OrderStatusEnum, enumName: "OrderStatus" })
   status: OrderStatus;
 
   /**

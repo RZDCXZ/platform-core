@@ -1,27 +1,27 @@
-import { Process, Processor } from '@nestjs/bull';
-import dayjs from '@repo/ts-utils/dayjs';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Job } from 'bull';
+import { Process, Processor } from "@nestjs/bull";
+import dayjs from "@repo/ts-utils/dayjs";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Job } from "bull";
 
-import { JobResult } from 'src/common/job-result';
-import { settings } from 'src/config';
+import { JobResult } from "src/common/job-result";
+import { settings } from "src/config";
 import {
   ACTION_DEVICE_BATCH_INBOUND,
   ACTION_DEVICE_BATCH_OUTBOUND,
   JOB_DEVICE_BATCH_BOUND,
-} from 'src/config/constants';
-import { DeviceService } from 'src/device/device.service';
-import { downloadAndParseExcel } from 'src/lib/excel';
-import { ResellerService } from 'src/reseller';
+} from "src/config/constants";
+import { DeviceService } from "src/device/device.service";
+import { downloadAndParseExcel } from "src/lib/excel";
+import { ResellerService } from "src/reseller";
 import {
   StockTxnException,
   StockTxnExceptionCode,
   StockTxnService,
   StockTxnStatus,
-} from 'src/stock-txn';
+} from "src/stock-txn";
 
-import { OutboundDeviceDto } from './dto/outbound-device.dto';
-import { toOutboundTypeValue } from './utilities/outbound-type';
+import { OutboundDeviceDto } from "./dto/outbound-device.dto";
+import { toOutboundTypeValue } from "./utilities/outbound-type";
 
 type OutboundValidRow = OutboundDeviceDto & {
   sn: string;
@@ -67,7 +67,7 @@ export class DeviceBatchBoundProcessor {
     rowNumber: number,
   ): InboundValidateResult {
     const exceptions: StockTxnException[] = [];
-    const sn = originRow['设备sn'];
+    const sn = originRow["设备sn"];
     if (!sn) {
       exceptions.push({
         code: StockTxnExceptionCode.DEVICE_SN_MISS,
@@ -99,7 +99,7 @@ export class DeviceBatchBoundProcessor {
     const { row, rowNumber, originRow } = validResult;
     const exceptions: StockTxnException[] = [];
     const deviceUpdated = await this.deviceService.inbound({
-      key: 'sn',
+      key: "sn",
       keyValue: row.sn,
       stockTxnId,
       notes: notes,
@@ -119,7 +119,7 @@ export class DeviceBatchBoundProcessor {
   async handleInboundBatch(job: Job): Promise<JobResult> {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     const stockTxnId = job.data;
     job.log(`job started: ${stockTxnId}`);
@@ -140,7 +140,7 @@ export class DeviceBatchBoundProcessor {
         });
       } else {
         // 校验文件内容
-        job.log('validate rows...');
+        job.log("validate rows...");
         const validResults: InboundValidateResult[] = [];
         rows.map((row, index) => {
           const result = this.validateInboundRow(row, index + 2);
@@ -243,7 +243,7 @@ export class DeviceBatchBoundProcessor {
     const { row, rowNumber, originRow } = validResult;
     const exceptions: StockTxnException[] = [];
     const deviceUpdated = await this.deviceService.outbound({
-      key: 'sn',
+      key: "sn",
       keyValue: row.sn,
       resellerId: row.resellerId || null,
       stockTxnId,
@@ -272,16 +272,16 @@ export class DeviceBatchBoundProcessor {
     rowNumber: number,
   ): Promise<OutboundValidateResult> {
     const exceptions: StockTxnException[] = [];
-    const sn = originRow['设备sn'];
-    const outboundTypeText = originRow['类型'];
+    const sn = originRow["设备sn"];
+    const outboundTypeText = originRow["类型"];
     const outboundType = toOutboundTypeValue(outboundTypeText);
-    const resellerName = originRow['经销商'];
+    const resellerName = originRow["经销商"];
     const reseller = resellerName
       ? await this.resellerService.getByNameAndBu(
           resellerName,
           settings.init.bu,
         )
-      : '';
+      : "";
     if (!sn) {
       exceptions.push({
         code: StockTxnExceptionCode.DEVICE_SN_MISS,
@@ -320,7 +320,7 @@ export class DeviceBatchBoundProcessor {
       row: isValid
         ? {
             sn,
-            resellerId: reseller ? reseller.id : '',
+            resellerId: reseller ? reseller.id : "",
             outboundType,
           }
         : undefined,
@@ -331,7 +331,7 @@ export class DeviceBatchBoundProcessor {
   async handleOutboundBatch(job: Job): Promise<JobResult> {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     const stockTxnId = job.data;
     job.log(`job started: ${stockTxnId}`);
@@ -352,7 +352,7 @@ export class DeviceBatchBoundProcessor {
       } else {
         total = rows.length;
         // 校验文件内容
-        job.log('validate rows...');
+        job.log("validate rows...");
         const validResults: OutboundValidateResult[] = [];
         await Promise.all(
           rows.map(async (row, index) => {
@@ -366,7 +366,7 @@ export class DeviceBatchBoundProcessor {
         );
 
         // 更新设备的最近出库状态
-        job.log('update devices...');
+        job.log("update devices...");
         await Promise.all(
           validResults.map(async (result) => {
             try {
@@ -408,7 +408,7 @@ export class DeviceBatchBoundProcessor {
         );
 
         // 更新经销商
-        job.log('update resellers...');
+        job.log("update resellers...");
         await Promise.all(
           resellerOutboundList.map(async ({ resellerId, lastOutboundQty }) => {
             try {

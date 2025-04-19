@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
 import {
   UpsertAboutUsPageDto,
@@ -12,39 +12,39 @@ import {
   UpsertProductDetailPageDto,
   UpsertShopDto,
   UpsertUserAgreementPageDto,
-} from './dto/upsert.dto';
+} from "./dto/upsert.dto";
 import {
   AboutUsPage,
   AboutUsPageDocument,
-} from './entities/about-us-page.entity';
+} from "./entities/about-us-page.entity";
 import {
   ApplicationPage,
   ApplicationPageDocument,
-} from './entities/application-page.entity';
-import { FaqPage, FaqPageDocument } from './entities/faq-page.entity';
+} from "./entities/application-page.entity";
+import { FaqPage, FaqPageDocument } from "./entities/faq-page.entity";
 import {
   GiztoyApplicationPage,
   GiztoyApplicationPageDocument,
-} from './entities/giztoy-application-page.entity';
-import { HomePage, HomePageDocument } from './entities/home-page.entity';
+} from "./entities/giztoy-application-page.entity";
+import { HomePage, HomePageDocument } from "./entities/home-page.entity";
 import {
   PrivacyPolicyPage,
   PrivacyPolicyPageDocument,
-} from './entities/privacy-policy-page.entity';
+} from "./entities/privacy-policy-page.entity";
 import {
   ProductDetailPage,
   ProductDetailPageDocument,
-} from './entities/product-detail-page.entity';
-import { Shop, ShopDocument } from './entities/shop.entity';
+} from "./entities/product-detail-page.entity";
+import { Shop, ShopDocument } from "./entities/shop.entity";
 import {
   UserAgreementPage,
   UserAgreementPageDocument,
-} from './entities/user-agreement-page.entity';
+} from "./entities/user-agreement-page.entity";
 import {
   WebsiteContent,
   WebsiteContentDocument,
   WebsiteContentKey,
-} from './entities/website-content.entity';
+} from "./entities/website-content.entity";
 
 @Injectable()
 export class WebsiteContentService {

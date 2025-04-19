@@ -1,34 +1,34 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-import { namespaceErrCodes, userErrCodes } from '@/constants';
+import { namespaceErrCodes, userErrCodes } from "@/constants";
 import type {
   CreateNamespaceDto,
   UpdateNamespaceDto,
-} from '@/features/namespace';
+} from "@/features/namespace";
 import {
   createNamespace,
   deleteNamespace,
   getNamespace,
   listNamespaces,
   updateNamespace,
-} from '@/features/namespace';
-import { getPartner, updatePartner } from '@/features/partner';
+} from "@/features/namespace";
+import { getPartner, updatePartner } from "@/features/partner";
 import type {
   CreateUserDto,
   UpdateUserDto,
   ListUsersQuery,
-} from '@/features/user';
+} from "@/features/user";
 import {
   createUser,
   deleteUser,
   getUser,
   listUsers,
   updateUser,
-} from '@/features/user';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/user";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const listAllUsers = makeAction(
   async (query: ListUsersQuery) => {
@@ -46,7 +46,7 @@ export const createUserWithBaseInfo = makeAction(
   async (
     dto: Pick<
       CreateUserDto,
-      'nickname' | 'password' | 'email' | 'roles' | 'ns'
+      "nickname" | "password" | "email" | "roles" | "ns"
     >,
   ) => {
     const created = await createUser(dto);
@@ -77,7 +77,7 @@ export const deleteUserById = makeAction(
 export const updqateUserById = makeAction(
   async (
     id: string,
-    dto: Pick<UpdateUserDto, 'nickname' | 'password' | 'email' | 'roles'>,
+    dto: Pick<UpdateUserDto, "nickname" | "password" | "email" | "roles">,
   ) => {
     const updated = await updateUser(id, dto);
     revalidatePath(routes.apps.partnerProfile.index.path);
@@ -133,7 +133,7 @@ export const deleteNamespaceById = makeAction(
 export const updqateNamespaceById = makeAction(
   async (
     id: string,
-    dto: Pick<UpdateNamespaceDto, 'name' | 'registerDefaultRoles'>,
+    dto: Pick<UpdateNamespaceDto, "name" | "registerDefaultRoles">,
   ) => {
     const updated = await updateNamespace(id, dto);
     revalidatePath(routes.apps.partnerProfile.namespace.show.path(id));
@@ -151,7 +151,7 @@ export const crerateNamespaceWithParent = makeAction(
   async (
     dto: Pick<
       CreateNamespaceDto,
-      'name' | 'registerDefaultRoles' | 'key' | 'parent'
+      "name" | "registerDefaultRoles" | "key" | "parent"
     >,
   ) => {
     const updated = await createNamespace(dto);

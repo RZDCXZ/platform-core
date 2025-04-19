@@ -1,7 +1,7 @@
-'use server';
+"use server";
 
-import { dummyEcommerceDashboardData } from '@/app/(admin)/dashboard/ecommerce';
-import { makeAction } from '@/lib/action';
+import { dummyEcommerceDashboardData } from "@/app/(admin)/dashboard/ecommerce";
+import { makeAction } from "@/lib/action";
 
 export const getEcommerceDashboardData = makeAction(() => {
   return {

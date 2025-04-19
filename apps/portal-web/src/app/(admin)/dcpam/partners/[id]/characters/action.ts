@@ -1,30 +1,30 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-import dayjs from '@/dayjs-config';
-import type { AccessPolicy } from '@/features/access-policy';
+import dayjs from "@/dayjs-config";
+import type { AccessPolicy } from "@/features/access-policy";
 import {
   createAccessPolicy,
   deleteAccessPolicy,
   listAccessPolicies,
-} from '@/features/access-policy';
+} from "@/features/access-policy";
 import type {
   CharacterWithAccessPolicy,
   ListCharacterWithAccessPolicyQuery,
   ListTagsQuery,
   ListTunedLlmQuery,
-} from '@/features/character';
+} from "@/features/character";
 import {
   listCharacters,
   listTags,
   listTunedLlm,
   ResourceTypeEnum,
   ScopeLevelEnum,
-} from '@/features/character';
-import { getPartner } from '@/features/partner';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/character";
+import { getPartner } from "@/features/partner";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const listAllCharactersWithPolicy = makeAction(
   async (query: ListCharacterWithAccessPolicyQuery) => {
@@ -59,7 +59,7 @@ export const listAllCharactersWithPolicy = makeAction(
     // 根据状态筛选角色
     const filteredCharacters = charactersRes.result
       .filter((char) =>
-        status === 'put' ? policyMap.has(char.id) : !policyMap.has(char.id),
+        status === "put" ? policyMap.has(char.id) : !policyMap.has(char.id),
       )
       .map((char) => ({
         ...char,
@@ -121,9 +121,9 @@ export const setAllAccessPolicies = makeAction(
       scope: string;
       partnerId: string;
     },
-    operation: 'put' | 'remove',
+    operation: "put" | "remove",
   ) => {
-    if (operation === 'put') {
+    if (operation === "put") {
       const characters = input.filter((character) => !character.accessPolicy);
       await Promise.all(
         characters.map(async (character) =>
@@ -152,5 +152,5 @@ export const setAllAccessPolicies = makeAction(
 
 export const getPartnerScope = makeAction(async (partnerId: string) => {
   const partner = await getPartner(partnerId);
-  return partner?.loginNsKey ?? '';
+  return partner?.loginNsKey ?? "";
 });

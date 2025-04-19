@@ -1,4 +1,4 @@
-import type { StockTxn } from '@/features/stock';
+import type { StockTxn } from "@/features/stock";
 
 export interface Reseller {
   name: string;
@@ -18,7 +18,7 @@ export interface Reseller {
 export interface ListResellerQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   id?: string;
   lastOutboundAt?: Date;
   lastOutboundAt_gt?: Date;

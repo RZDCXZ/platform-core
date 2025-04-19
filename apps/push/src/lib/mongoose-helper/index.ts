@@ -1,13 +1,13 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import mongoose, { Schema } from 'mongoose';
-import mongooseHidden from 'mongoose-hidden';
+import { lodash } from "@repo/ts-utils/lodash";
+import mongoose, { Schema } from "mongoose";
+import mongooseHidden from "mongoose-hidden";
 
 export function helper(schema: Schema): Schema {
-  schema.set('toJSON', { virtuals: true });
-  schema.set('toObject', { virtuals: true });
-  schema.set('timestamps', {
-    createdAt: 'createAt',
-    updatedAt: 'updateAt',
+  schema.set("toJSON", { virtuals: true });
+  schema.set("toObject", { virtuals: true });
+  schema.set("timestamps", {
+    createdAt: "createAt",
+    updatedAt: "updateAt",
   });
   schema.plugin(
     mongooseHidden({
@@ -20,18 +20,18 @@ export function helper(schema: Schema): Schema {
 function wrapValue(val, isRegex) {
   if (lodash.isArray(val))
     return { $in: val.map((i) => wrapValue(i, isRegex)) };
-  if (lodash.isNil(val) || typeof val !== 'string') return val;
+  if (lodash.isNil(val) || typeof val !== "string") return val;
   val = val.trim();
   if (val && isRegex) {
     // eslint-disable-next-line no-useless-escape
-    return new RegExp(val.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'i');
+    return new RegExp(val.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"), "i");
   }
 
   switch (val.toLowerCase()) {
-    case '*':
+    case "*":
       val = { $ne: [] };
       break;
-    case 'none':
+    case "none":
       val = { $eq: [] };
       break;
     default:
@@ -61,15 +61,15 @@ export function buildMongooseQuery(query) {
     if (val === undefined) return acc;
 
     // 处理一下布尔值
-    if (val === 'false') val = false;
-    if (val === 'true') val = true;
+    if (val === "false") val = false;
+    if (val === "true") val = true;
 
-    let path = key === 'id' ? '_id' : [key];
+    let path = key === "id" ? "_id" : [key];
     let isRegex = false;
 
     // `_exists`
-    if (key.endsWith('_exists')) {
-      path = [key.slice(0, -7), '$exists'];
+    if (key.endsWith("_exists")) {
+      path = [key.slice(0, -7), "$exists"];
     }
 
     // `_like _not`
@@ -84,14 +84,14 @@ export function buildMongooseQuery(query) {
     if (match && match[1]) {
       path = [match[1]];
       const values = Array.isArray(val) ? val : [val];
-      val = { $not: new RegExp(`${values.map((v) => `^${v}`).join('|')}`) };
+      val = { $not: new RegExp(`${values.map((v) => `^${v}`).join("|")}`) };
     } else {
       // `_start`
       match = /(.+)_(start)/.exec(key);
       if (match && match[1]) {
         path = [match[1]];
         const values = Array.isArray(val) ? val : [val];
-        val = new RegExp(`^(${values.join('|')})`);
+        val = new RegExp(`^(${values.join("|")})`);
       }
     }
 
@@ -101,22 +101,22 @@ export function buildMongooseQuery(query) {
       path = [match[1], `$${match[2]}`];
     }
 
-    if (key === 'q') {
-      path = '$text';
+    if (key === "q") {
+      path = "$text";
       val = { $search: val };
     }
 
     // withDeleted=undefined或'false' 统一在最后处理
-    if (key === 'withDeleted') {
+    if (key === "withDeleted") {
       return acc;
     }
 
     // onlyDeleted
-    if (key === 'onlyDeleted') {
+    if (key === "onlyDeleted") {
       if (!val) {
         return acc;
       }
-      path = 'deleteAt';
+      path = "deleteAt";
       val = { $exists: true };
     }
 
@@ -127,13 +127,13 @@ export function buildMongooseQuery(query) {
    * 统一在最后处理withDeleted为undefined或false的情况
    * withDeleted=undefined或'false'设置会被onlyDeleted='true'覆盖
    */
-  const withDeleted = lodash.get(raw, 'withDeleted');
-  const onlyDeleted = lodash.get(raw, 'onlyDeleted');
+  const withDeleted = lodash.get(raw, "withDeleted");
+  const onlyDeleted = lodash.get(raw, "onlyDeleted");
   if (
-    (withDeleted === undefined || withDeleted === 'false') &&
-    (onlyDeleted === undefined || onlyDeleted === 'false')
+    (withDeleted === undefined || withDeleted === "false") &&
+    (onlyDeleted === undefined || onlyDeleted === "false")
   ) {
-    lodash.set(filter, 'deleteAt', { $exists: false });
+    lodash.set(filter, "deleteAt", { $exists: false });
   }
 
   return {
@@ -150,18 +150,18 @@ export function buildMongooseQuery(query) {
 
 const getDateGroupId = (field, scope) => {
   switch (scope) {
-    case 'year':
-      return { year: { $year: { date: `$${field}`, timezone: '+08:00' } } };
-    case 'month':
-      return { month: { $month: { date: `$${field}`, timezone: '+08:00' } } };
-    case 'week':
-      return { week: { $week: { date: `$${field}`, timezone: '+08:00' } } };
-    case 'day':
+    case "year":
+      return { year: { $year: { date: `$${field}`, timezone: "+08:00" } } };
+    case "month":
+      return { month: { $month: { date: `$${field}`, timezone: "+08:00" } } };
+    case "week":
+      return { week: { $week: { date: `$${field}`, timezone: "+08:00" } } };
+    case "day":
       return {
-        day: { $dayOfMonth: { date: `$${field}`, timezone: '+08:00' } },
+        day: { $dayOfMonth: { date: `$${field}`, timezone: "+08:00" } },
       };
-    case 'hour':
-      return { hour: { $hour: { date: `$${field}`, timezone: '+08:00' } } };
+    case "hour":
+      return { hour: { $hour: { date: `$${field}`, timezone: "+08:00" } } };
   }
 };
 
@@ -188,9 +188,9 @@ export const genAggGroupId = (group = []) =>
      * `user.name` => `{ user: { name: '$user.name' } }`
      */
     // @ts-expect-error -- 历史遗留问题，暂时忽略
-    if (cur.includes('.')) {
+    if (cur.includes(".")) {
       // @ts-expect-error -- 历史遗留问题，暂时忽略
-      const [suc, des] = cur.split('.');
+      const [suc, des] = cur.split(".");
       return { ...acc, [suc]: { [des]: `$${cur}` } };
     }
 
@@ -219,7 +219,7 @@ export const genSort = (sort: string | string[]): Record<string, 1 | -1> => {
   }
 
   const sortStr = sort as string;
-  if (sortStr.startsWith('-')) {
+  if (sortStr.startsWith("-")) {
     return { [sortStr.slice(1)]: -1 };
   }
   return { [sortStr]: 1 };

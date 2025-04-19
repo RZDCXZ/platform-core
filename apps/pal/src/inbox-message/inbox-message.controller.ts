@@ -1,61 +1,61 @@
-import { Controller, Get, Param, Post, Query, Res } from '@nestjs/common';
+import { Controller, Get, Param, Post, Query, Res } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { ListInboxMessageQuery } from './dto/list-inbox-message.dto';
-import { InboxMessage } from './entities/inbox-message.entity';
-import { InboxMessageService } from './inbox-message.service';
+import { ListInboxMessageQuery } from "./dto/list-inbox-message.dto";
+import { InboxMessage } from "./entities/inbox-message.entity";
+import { InboxMessageService } from "./inbox-message.service";
 
-@ApiTags('inbox-messages')
+@ApiTags("inbox-messages")
 @ApiBearerAuth()
-@Controller('inbox-messages')
+@Controller("inbox-messages")
 export class InboxMessageController {
   constructor(private readonly inboxMessageService: InboxMessageService) {}
 
   /**
    * List inbox messages
    */
-  @ApiOperation({ operationId: 'listInboxMessages' })
+  @ApiOperation({ operationId: "listInboxMessages" })
   @ApiOkResponse({
-    description: 'A paged array of inbox messages.',
+    description: "A paged array of inbox messages.",
     type: [InboxMessage],
   })
   @Get()
   async list(@Query() query: ListInboxMessageQuery, @Res() res: Response) {
     const count = await this.inboxMessageService.count(query);
     const data = await this.inboxMessageService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find inbox message by id
    */
-  @ApiOperation({ operationId: 'getInboxMessage' })
+  @ApiOperation({ operationId: "getInboxMessage" })
   @ApiOkResponse({
-    description: 'The inbox message with expected id.',
+    description: "The inbox message with expected id.",
     type: InboxMessage,
   })
-  @Get(':inboxMessageId')
-  async get(@Param('inboxMessageId') inboxMessageId: string) {
+  @Get(":inboxMessageId")
+  async get(@Param("inboxMessageId") inboxMessageId: string) {
     return this.inboxMessageService.get(inboxMessageId);
   }
 
   /**
    * Read inbox message by id
    */
-  @ApiOperation({ operationId: 'readInboxMessage' })
+  @ApiOperation({ operationId: "readInboxMessage" })
   @ApiOkResponse({
-    description: 'Read the inbox message with expected id.',
+    description: "Read the inbox message with expected id.",
     type: InboxMessage,
   })
-  @Post(':inboxMessageId/@read')
-  async read(@Param('inboxMessageId') inboxMessageId: string) {
+  @Post(":inboxMessageId/@read")
+  async read(@Param("inboxMessageId") inboxMessageId: string) {
     return this.inboxMessageService.read(inboxMessageId);
   }
 }

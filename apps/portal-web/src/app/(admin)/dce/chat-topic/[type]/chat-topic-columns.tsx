@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
+import { Button } from "@repo/ui/button";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   EditableCellTextarea,
-} from '@repo/ui/data-table';
-import { Trash } from '@repo/ui/icons';
+} from "@repo/ui/data-table";
+import { Trash } from "@repo/ui/icons";
 
-import { EditableCellUploadWithResource } from '@/components/upload-with-resource/editable-cell-upload';
-import { MediaAssetsEditCell } from '@/components/upload-with-resource/media-assets-edit-cell';
-import type { ChatTopic } from '@/features/chat-topics';
+import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
+import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import type { ChatTopic } from "@/features/chat-topics";
 
 import {
   editChatTopicBaseInfoSchema,
   editChatTopicTechInfoSchema,
   editChatTopicMediaAssetsSchema,
-} from './schema';
+} from "./schema";
 
 const columnHelper = createColumnHelper<ChatTopic>();
 
@@ -31,8 +31,8 @@ export const getBaseInfoColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
 }) => [
-  columnHelper.accessor('title', {
-    header: '标题',
+  columnHelper.accessor("title", {
+    header: "标题",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="title"
@@ -43,8 +43,8 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('subtitle', {
-    header: '副标题',
+  columnHelper.accessor("subtitle", {
+    header: "副标题",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="subtitle"
@@ -55,18 +55,18 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('avatarUrl', {
-    header: '聊天主题头像',
+  columnHelper.accessor("avatarUrl", {
+    header: "聊天主题头像",
     cell: ({ row }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={['image/']}
+        allowedResourceTypes={["image/"]}
         columnId="avatarUrl"
         editorProps={{
-          accept: 'image/*',
+          accept: "image/*",
           defaultFiles: row.original.avatarUrl ? [row.original.avatarUrl] : [],
           multiple: false,
           maxFiles: 1,
-          dir: 'portal/chat-topic',
+          dir: "portal/chat-topic",
         }}
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.avatarUrl}
@@ -74,20 +74,20 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('coverImageUrl', {
-    header: '聊天主题封面图',
+  columnHelper.accessor("coverImageUrl", {
+    header: "聊天主题封面图",
     cell: ({ row }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={['image/']}
+        allowedResourceTypes={["image/"]}
         columnId="coverImageUrl"
         editorProps={{
-          accept: 'image/*',
+          accept: "image/*",
           defaultFiles: row.original.coverImageUrl
             ? [row.original.coverImageUrl]
             : [],
           multiple: false,
           maxFiles: 1,
-          dir: 'portal/chat-topic',
+          dir: "portal/chat-topic",
         }}
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.coverImageUrl}
@@ -95,8 +95,8 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('description', {
-    header: '聊天主题简介',
+  columnHelper.accessor("description", {
+    header: "聊天主题简介",
     cell: ({ row, getValue }) => (
       <EditableCellTextarea
         columnId="description"
@@ -108,14 +108,14 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('mediaAssets', {
-    header: '多媒体资源',
+  columnHelper.accessor("mediaAssets", {
+    header: "多媒体资源",
     cell: ({ row }) => {
       // 定义媒体资源字段(展示的行)
       const mediaAssetFields = [
-        { type: '头像', field: 'avatar' },
-        { type: '广告头像', field: 'advertiseAvatar' },
-        { type: '封面图', field: 'cover' },
+        { type: "头像", field: "avatar" },
+        { type: "广告头像", field: "advertiseAvatar" },
+        { type: "封面图", field: "cover" },
       ];
 
       return (
@@ -127,7 +127,7 @@ export const getBaseInfoColumns = ({
           onUpdate={(data) => {
             handleUpdate({
               rowIndex: row.index,
-              columnId: 'mediaAssets',
+              columnId: "mediaAssets",
               value: data.mediaAssets,
             });
           }}
@@ -139,8 +139,8 @@ export const getBaseInfoColumns = ({
   ...(canDelete
     ? [
         columnHelper.display({
-          id: 'actions',
-          header: '操作',
+          id: "actions",
+          header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button
@@ -175,8 +175,8 @@ export const getTechInfoColumns = ({
   canDelete: boolean;
   tunedLlmOptions: { label: string; value: string }[];
 }) => [
-  columnHelper.accessor('title', {
-    header: '标题',
+  columnHelper.accessor("title", {
+    header: "标题",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="title"
@@ -187,8 +187,8 @@ export const getTechInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('prompt', {
-    header: '提示词',
+  columnHelper.accessor("prompt", {
+    header: "提示词",
     cell: ({ row, getValue }) => (
       <EditableCellTextarea
         columnId="prompt"
@@ -200,28 +200,28 @@ export const getTechInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('tunedLLM', {
-    header: '预训练大模型',
+  columnHelper.accessor("tunedLLM", {
+    header: "预训练大模型",
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="tunedLLMId"
         editorProps={{
           options: tunedLlmOptions,
-          className: 'w-full !min-w-24',
-          placeholder: '请选择预训练大模型',
+          className: "w-full !min-w-24",
+          placeholder: "请选择预训练大模型",
         }}
         rowIndex={row.index}
         schema={editChatTopicTechInfoSchema.shape.tunedLLMId}
         updateField={handleUpdate}
-        value={row.original.tunedLLM?.id || '--'}
+        value={row.original.tunedLLM?.id || "--"}
       />
     ),
   }),
   ...(canDelete
     ? [
         columnHelper.display({
-          id: 'actions',
-          header: '操作',
+          id: "actions",
+          header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

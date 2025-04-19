@@ -4,18 +4,18 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppUserCheckInRecordDoc } from '../entities/user-check-in-record.entity';
+import { PalAppUserCheckInRecordDoc } from "../entities/user-check-in-record.entity";
 
 const sortParams = getSortParams(PalAppUserCheckInRecordDoc);
 export class ListPalAppUserCheckInRecordQuery extends IntersectionType(
-  PartialType(PickType(PalAppUserCheckInRecordDoc, ['type'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(PalAppUserCheckInRecordDoc, ["type"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 打卡时间大于等于

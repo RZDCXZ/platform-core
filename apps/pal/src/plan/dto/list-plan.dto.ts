@@ -3,20 +3,20 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PlanDoc } from '../entities/plan.entity';
+import { PlanDoc } from "../entities/plan.entity";
 
-import { UpdatePlanDto } from './update-plan.dto';
+import { UpdatePlanDto } from "./update-plan.dto";
 
 const sortParams = getSortParams(PlanDoc);
 export class ListPlanQuery extends IntersectionType(
-  PickType(UpdatePlanDto, ['name', 'type', 'period'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdatePlanDto, ["name", "type", "period"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

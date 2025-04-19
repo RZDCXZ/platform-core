@@ -1,19 +1,19 @@
-import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Model } from 'mongoose';
+import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { DeviceLog, DeviceLogDocument, DeviceLogType } from 'src/device-log';
-import { SerialNumber } from 'src/device-log/utilities/sn';
+import { settings } from "src/config";
+import { DeviceLog, DeviceLogDocument, DeviceLogType } from "src/device-log";
+import { SerialNumber } from "src/device-log/utilities/sn";
 
 import {
   HourlyAggregation,
   HourlyAggregationDocument,
   HourlyAggregationType,
-} from './entities/hourly-aggregation.entity';
+} from "./entities/hourly-aggregation.entity";
 
 @Injectable()
 export class DataAggScheduleService {
@@ -26,17 +26,17 @@ export class DataAggScheduleService {
 
   async hourlyAggregation() {
     // 处理最近两个整点
-    let startTime = dayjs().subtract(1, 'hour').startOf('hour').toDate();
+    let startTime = dayjs().subtract(1, "hour").startOf("hour").toDate();
     await this.aggregateData(startTime);
 
-    startTime = dayjs().subtract(2, 'hour').startOf('hour').toDate();
+    startTime = dayjs().subtract(2, "hour").startOf("hour").toDate();
     await this.aggregateData(startTime);
   }
 
   // 生成统计数据
   async aggregateData(startTime: Date) {
-    const start = dayjs(startTime).startOf('hour');
-    const end = dayjs(startTime).endOf('hour');
+    const start = dayjs(startTime).startOf("hour");
+    const end = dayjs(startTime).endOf("hour");
 
     await this.aggregateDataFromDeviceLog(start.toDate(), end.toDate());
 
@@ -61,36 +61,36 @@ export class DataAggScheduleService {
           $addFields: {
             deviceSeries: {
               $cond: {
-                if: { $not: ['$deviceSeries'] },
+                if: { $not: ["$deviceSeries"] },
                 then: [], // 设置默认值为空数组
-                else: '$deviceSeries',
+                else: "$deviceSeries",
               },
             },
           },
         },
         {
           // 展开 characterIds 数组，将每个元素分成单独的文档
-          $unwind: { path: '$characterIds', preserveNullAndEmptyArrays: true },
+          $unwind: { path: "$characterIds", preserveNullAndEmptyArrays: true },
         },
         {
           // 展开 deviceSeries 数组，将每个元素分成单独的文档
-          $unwind: { path: '$deviceSeries', preserveNullAndEmptyArrays: true },
+          $unwind: { path: "$deviceSeries", preserveNullAndEmptyArrays: true },
         },
         {
           // 展开 chatTopicIds 数组，将每个元素分成单独的文档
-          $unwind: { path: '$chatTopicIds', preserveNullAndEmptyArrays: true },
+          $unwind: { path: "$chatTopicIds", preserveNullAndEmptyArrays: true },
         },
         {
           // 按 userScope、characterId、chatTopicId 和 deviceSeries 进行分组，并聚合相关信息
           $group: {
             _id: {
-              userScope: '$userScope',
-              characterId: '$characterIds',
-              deviceSeries: '$deviceSeries',
-              chatTopicId: '$chatTopicIds',
+              userScope: "$userScope",
+              characterId: "$characterIds",
+              deviceSeries: "$deviceSeries",
+              chatTopicId: "$chatTopicIds",
             },
-            onlineDevices: { $push: '$gearIds' },
-            deviceSeriesList: { $push: '$deviceSeries' },
+            onlineDevices: { $push: "$gearIds" },
+            deviceSeriesList: { $push: "$deviceSeries" },
             aiOutputWordsTotal: {
               $sum: {
                 $function: {
@@ -101,8 +101,8 @@ export class DataAggScheduleService {
                 const parsed = JSON.parse(str);
                 return ((parsed && parsed.text) || '').length;
               }`,
-                  args: ['$payload', '$type'],
-                  lang: 'js',
+                  args: ["$payload", "$type"],
+                  lang: "js",
                 },
               },
             },
@@ -116,8 +116,8 @@ export class DataAggScheduleService {
                 const parsed = JSON.parse(str);
                 return ((parsed && parsed.text) || '').length;
               }`,
-                  args: ['$payload', '$type'],
-                  lang: 'js',
+                  args: ["$payload", "$type"],
+                  lang: "js",
                 },
               },
             },
@@ -126,11 +126,11 @@ export class DataAggScheduleService {
                 $cond: [
                   {
                     $and: [
-                      { $ne: ['$payload', null] },
-                      { $ne: ['$payload', ''] },
+                      { $ne: ["$payload", null] },
+                      { $ne: ["$payload", ""] },
                       {
                         $in: [
-                          '$type',
+                          "$type",
                           [
                             DeviceLogType.AIOT_INPUT_MESSAGE,
                             DeviceLogType.AITO_OUTPUT_MESSAGE,
@@ -149,15 +149,15 @@ export class DataAggScheduleService {
         {
           // 通过 $project 处理最终结果，合并在线设备和设备系列列表并去重
           $project: {
-            userScope: '$_id.userScope',
-            characterId: '$_id.characterId',
-            chatTopicId: '$_id.chatTopicId',
-            series: '$_id.deviceSeries',
+            userScope: "$_id.userScope",
+            characterId: "$_id.characterId",
+            chatTopicId: "$_id.chatTopicId",
+            series: "$_id.deviceSeries",
             onlineDevices: {
               $reduce: {
-                input: { $concatArrays: '$onlineDevices' },
+                input: { $concatArrays: "$onlineDevices" },
                 initialValue: [],
-                in: { $setUnion: ['$$value', '$$this'] },
+                in: { $setUnion: ["$$value", "$$this"] },
               },
             },
             aiOutputWordsTotal: 1,
@@ -241,7 +241,7 @@ export class DataAggScheduleService {
     const gearActiveBulkOps = [];
     for (const key in groupedGears) {
       if (groupedGears.hasOwnProperty(key)) {
-        const [userScope, series] = key.split('_');
+        const [userScope, series] = key.split("_");
         const activatedDevicesCount = groupedGears[key].length;
         gearActiveBulkOps.push({
           updateOne: {

@@ -1,27 +1,27 @@
-import { faker } from '@faker-js/faker';
-import { createProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { delay } from '@repo/ts-utils/helpers';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { delay } from "@repo/ts-utils/helpers";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
 import {
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
-import { MembershipService } from 'src/membership';
-import { PalUser } from 'src/user/entities/user.entity';
-import { VirtualDeviceService } from 'src/virtual-device';
+} from "src/device-log";
+import { MembershipService } from "src/membership";
+import { PalUser } from "src/user/entities/user.entity";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { generateSn } from './factory';
-import { mockUser } from './factory/user';
+import { generateSn } from "./factory";
+import { mockUser } from "./factory/user";
 
-describe('gear check in (e2e)', () => {
+describe("gear check in (e2e)", () => {
   let app: INestApplication;
   let membershipService: MembershipService;
   let deviceLogService: DeviceLogService;
@@ -82,16 +82,16 @@ describe('gear check in (e2e)', () => {
     await virtualDeviceService.bindDevice(virtualDevice.id, eid);
     const createGearCheckInRecordDto = {
       gearId: gear.id,
-      type: 'DAILY_FIRST_CHAT',
-      checkInAt: new Date('2022-01-01T00:00:00.000Z'),
+      type: "DAILY_FIRST_CHAT",
+      checkInAt: new Date("2022-01-01T00:00:00.000Z"),
     };
 
     const createResp = await request(app.getHttpServer())
       .post(`/gear-check-in-records`)
       .send(createGearCheckInRecordDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(createResp.statusCode).toBe(201);
     const createResult = createResp.body;
     expect(createResult).toBeDefined();
@@ -111,13 +111,13 @@ describe('gear check in (e2e)', () => {
       source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_ADDED],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
 
     expect(logs[0].payload).toBe(
       JSON.stringify({
         userId: user.id,
-        type: 'GEAR_CHECK_IN',
+        type: "GEAR_CHECK_IN",
         gearId: gear.id,
         virtualDeviceId: virtualDevice.id,
         gearCheckInRecordId: createResult.id,
@@ -127,9 +127,9 @@ describe('gear check in (e2e)', () => {
     const deleteResp = await request(app.getHttpServer())
       .delete(`/gear-check-in-records/${createResult.id}`)
       .send({})
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(deleteResp.statusCode).toBe(200);
 
     membershipResult = await membershipService.get(membership.id);
@@ -141,12 +141,12 @@ describe('gear check in (e2e)', () => {
       source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_SUBTRACTED],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(logs[0].payload).toBe(
       JSON.stringify({
         userId: user.id,
-        type: 'GEAR_CHECK_IN',
+        type: "GEAR_CHECK_IN",
         gearId: gear.id,
         virtualDeviceId: virtualDevice.id,
         gearCheckInRecordId: createResult.id,

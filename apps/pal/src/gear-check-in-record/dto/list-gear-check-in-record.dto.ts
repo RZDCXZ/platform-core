@@ -1,17 +1,17 @@
-import { ApiProperty, IntersectionType, OmitType } from '@nestjs/swagger';
-import { IsEnum, IsMongoId, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { IsEnum, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
 import {
   GearCheckInRecordDoc,
   GearCheckInType,
-} from '../entities/gear-check-in-record.entity';
+} from "../entities/gear-check-in-record.entity";
 
 const sortParams = getSortParams(GearCheckInRecordDoc);
 export class ListGearCheckInRecordQuery extends IntersectionType(
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -41,7 +41,7 @@ export class ListGearCheckInRecordQuery extends IntersectionType(
   @IsEnum(GearCheckInType)
   @ApiProperty({
     enum: GearCheckInType,
-    enumName: 'GearCheckInType',
+    enumName: "GearCheckInType",
   })
   type?: string;
 

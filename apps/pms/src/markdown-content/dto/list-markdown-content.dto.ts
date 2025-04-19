@@ -3,20 +3,20 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { LeadsDoc } from 'src/leads';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { LeadsDoc } from "src/leads";
+import { getSortParams } from "src/lib/sort";
 
-import { UpdateMarkdownContentDto } from './update-markdown-content.dto';
+import { UpdateMarkdownContentDto } from "./update-markdown-content.dto";
 
 const sortParams = getSortParams(LeadsDoc);
 export class ListMarkdownContentQuery extends IntersectionType(
-  PickType(UpdateMarkdownContentDto, ['name'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateMarkdownContentDto, ["name"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

@@ -1,9 +1,9 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsInt, IsMongoId, IsNotEmpty, Min } from 'class-validator';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsInt, IsMongoId, IsNotEmpty, Min } from "class-validator";
 
-import { Material } from './material.entity';
+import { Material } from "./material.entity";
 
 @Schema({ _id: false })
 export class BomItemDoc {
@@ -12,7 +12,7 @@ export class BomItemDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: 'Material', autopopulate: true })
+  @Prop({ type: String, ref: "Material", autopopulate: true })
   @ApiProperty({ type: () => Material })
   material: Material;
 

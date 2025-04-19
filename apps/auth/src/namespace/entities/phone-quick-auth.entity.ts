@@ -1,22 +1,22 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
 export enum PhoneQuickAuthStatus {
-  OPEN = 'OPEN',
-  PAUSE = 'PAUSE',
-  CLOSED = 'CLOSED',
+  OPEN = "OPEN",
+  PAUSE = "PAUSE",
+  CLOSED = "CLOSED",
 }
 
 export enum PhoneQuickAuthTransporter {
-  JIGUANG = 'JIGUANG',
+  JIGUANG = "JIGUANG",
 }
 
 @Schema({ _id: false })
@@ -65,7 +65,7 @@ export class PhoneQuickAuthDoc {
    */
   @IsOptional()
   @IsEnum(PhoneQuickAuthStatus)
-  @ApiProperty({ enum: PhoneQuickAuthStatus, enumName: 'PhoneQuickAuthStatus' })
+  @ApiProperty({ enum: PhoneQuickAuthStatus, enumName: "PhoneQuickAuthStatus" })
   @Prop({ default: PhoneQuickAuthStatus.CLOSED })
   status?: PhoneQuickAuthStatus;
 
@@ -76,7 +76,7 @@ export class PhoneQuickAuthDoc {
   @IsEnum(PhoneQuickAuthTransporter)
   @ApiProperty({
     enum: PhoneQuickAuthTransporter,
-    enumName: 'PhoneQuickAuthTransporter',
+    enumName: "PhoneQuickAuthTransporter",
   })
   @Prop()
   transporter?: PhoneQuickAuthTransporter;

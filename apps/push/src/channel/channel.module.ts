@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { ProjectModule } from 'src/project/project.module';
-import { ProviderModule } from 'src/provider/provider.module';
+import { ProjectModule } from "src/project/project.module";
+import { ProviderModule } from "src/provider/provider.module";
 
-import { ChannelController } from './channel.controller';
-import { ChannelService } from './channel.service';
-import { Channel, ChannelSchema } from './entities/channel.entity';
+import { ChannelController } from "./channel.controller";
+import { ChannelService } from "./channel.service";
+import { Channel, ChannelSchema } from "./entities/channel.entity";
 
 @Module({
   imports: [

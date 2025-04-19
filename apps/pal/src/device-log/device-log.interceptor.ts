@@ -3,32 +3,32 @@ import {
   ExecutionContext,
   Injectable,
   NestInterceptor,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Observable, map as rxjsMap, tap } from 'rxjs';
+} from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Observable, map as rxjsMap, tap } from "rxjs";
 
 import {
   LogRecordAction,
   LogRecordOptions,
   METADATA_KEY_DEVICE_LOG_TYPE,
-} from 'src/lib/log';
+} from "src/lib/log";
 
-import { DeviceLogService } from './device-log.service';
-import { CreateDeviceLogUserPointUpdatedDto } from './dto/create-device-log-user-point-updated.dto';
-import { CreateDeviceLogVdAchievementUpdatedDto } from './dto/create-device-log-vd-achievement-updated.dto';
-import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-binding-changed.dto';
-import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
-import { CreateDeviceLogVdDeletedDto } from './dto/create-device-log-vd-deleted.dto';
-import { CreateDeviceLogVdEpithetUpdatedDto } from './dto/create-device-log-vd-epithet-updated.dto';
-import { CreateDeviceLogVdUInvitationDto } from './dto/create-device-log-vd-invitation.dto';
-import { CreateDeviceLogVdJungTheoryUpdatedDto } from './dto/create-device-log-vd-jung-theory-updated.dto';
-import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-updated.dto';
-import { CreateDeviceLogVdReportCreatedDto } from './dto/create-device-log-vd-report-created.dto';
-import { CreateDeviceLogVdUpdatedDto } from './dto/create-device-log-vd-updated.dto';
-import { DeviceLogSource, DeviceLogType } from './entities/device-log.entity';
-import { UserPointUpdateType } from './entities/payload-user-point-updated.entity';
-import { VdInvitationType } from './entities/payload-vd-invitation.entity';
+import { DeviceLogService } from "./device-log.service";
+import { CreateDeviceLogUserPointUpdatedDto } from "./dto/create-device-log-user-point-updated.dto";
+import { CreateDeviceLogVdAchievementUpdatedDto } from "./dto/create-device-log-vd-achievement-updated.dto";
+import { CreateDeviceLogVdBindingChangedDto } from "./dto/create-device-log-vd-binding-changed.dto";
+import { CreateDeviceLogVdCreatedDto } from "./dto/create-device-log-vd-created.dto";
+import { CreateDeviceLogVdDeletedDto } from "./dto/create-device-log-vd-deleted.dto";
+import { CreateDeviceLogVdEpithetUpdatedDto } from "./dto/create-device-log-vd-epithet-updated.dto";
+import { CreateDeviceLogVdUInvitationDto } from "./dto/create-device-log-vd-invitation.dto";
+import { CreateDeviceLogVdJungTheoryUpdatedDto } from "./dto/create-device-log-vd-jung-theory-updated.dto";
+import { CreateDeviceLogVdMitUpdatedDto } from "./dto/create-device-log-vd-mit-updated.dto";
+import { CreateDeviceLogVdReportCreatedDto } from "./dto/create-device-log-vd-report-created.dto";
+import { CreateDeviceLogVdUpdatedDto } from "./dto/create-device-log-vd-updated.dto";
+import { DeviceLogSource, DeviceLogType } from "./entities/device-log.entity";
+import { UserPointUpdateType } from "./entities/payload-user-point-updated.entity";
+import { VdInvitationType } from "./entities/payload-vd-invitation.entity";
 
 type RecordLogDto = {
   request: any;
@@ -57,18 +57,18 @@ export class DeviceLogInterceptor implements NestInterceptor {
         virtualDeviceId: responseBody.id,
         virtualDevice: {
           ...lodash.pick(responseBody, [
-            'characterId',
-            'child',
-            'avatar',
-            'gender',
-            'name',
-            'prompt',
-            'story',
-            'voidId',
-            'chatSettings',
-            'privacySettings',
+            "characterId",
+            "child",
+            "avatar",
+            "gender",
+            "name",
+            "prompt",
+            "story",
+            "voidId",
+            "chatSettings",
+            "privacySettings",
           ]),
-          presetPromptIds: lodash.map(responseBody.presetPrompts || [], 'id'),
+          presetPromptIds: lodash.map(responseBody.presetPrompts || [], "id"),
         },
       },
     };
@@ -95,19 +95,19 @@ export class DeviceLogInterceptor implements NestInterceptor {
         updateReq: request.body,
         virtualDevice: {
           ...lodash.pick(responseBody, [
-            'characterId',
-            'chatTopicId',
-            'child',
-            'avatar',
-            'gender',
-            'name',
-            'prompt',
-            'story',
-            'voidId',
-            'chatSettings',
-            'privacySettings',
+            "characterId",
+            "chatTopicId",
+            "child",
+            "avatar",
+            "gender",
+            "name",
+            "prompt",
+            "story",
+            "voidId",
+            "chatSettings",
+            "privacySettings",
           ]),
-          presetPromptIds: lodash.map(responseBody.presetPrompts || [], 'id'),
+          presetPromptIds: lodash.map(responseBody.presetPrompts || [], "id"),
         },
       },
     };
@@ -133,7 +133,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
     response,
     userId,
   }: RecordLogDto): CreateDeviceLogVdBindingChangedDto {
-    const afterGearId = response.getHeader('after-gear-id');
+    const afterGearId = response.getHeader("after-gear-id");
     return {
       userId,
       source: DeviceLogSource.USER,
@@ -201,7 +201,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
     response,
     userId,
   }: RecordLogDto): CreateDeviceLogVdBindingChangedDto {
-    const prevGearId = response.getHeader('pre-gear-id');
+    const prevGearId = response.getHeader("pre-gear-id");
     return {
       userId,
       source: DeviceLogSource.USER,
@@ -240,7 +240,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
     response,
     request,
   }: RecordLogDto): CreateDeviceLogVdUInvitationDto {
-    const familyMemberId = response.getHeader('family-member-id');
+    const familyMemberId = response.getHeader("family-member-id");
     return {
       userId,
       source: DeviceLogSource.USER,
@@ -278,7 +278,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
     userId,
     response,
   }: RecordLogDto): CreateDeviceLogVdUInvitationDto {
-    const virtualDeviceId = response.getHeader('virtual-device-id');
+    const virtualDeviceId = response.getHeader("virtual-device-id");
     return {
       userId,
       source: DeviceLogSource.USER,
@@ -517,8 +517,8 @@ export class DeviceLogInterceptor implements NestInterceptor {
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const request = context.switchToHttp().getRequest();
-    const runAs = request.headers['x-service-run-as'];
-    const userId = lodash.get(request, 'user.subject');
+    const runAs = request.headers["x-service-run-as"];
+    const userId = lodash.get(request, "user.subject");
     const logRecordOptions = this.reflector.get<LogRecordOptions>(
       METADATA_KEY_DEVICE_LOG_TYPE,
       context.getHandler(),

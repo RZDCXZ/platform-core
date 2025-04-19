@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { DeviceMfrService } from './device-mfr.service';
-import { CreateDeviceMfrDto } from './dto/create-device-mfr.dto';
-import { ListDeviceMfrQuery } from './dto/list-device-mfr.dto';
-import { UpdateDeviceMfrDto } from './dto/update-device-mfr.dto';
-import { DeviceMfr } from './entities/device-mfr.entity';
+import { DeviceMfrService } from "./device-mfr.service";
+import { CreateDeviceMfrDto } from "./dto/create-device-mfr.dto";
+import { ListDeviceMfrQuery } from "./dto/list-device-mfr.dto";
+import { UpdateDeviceMfrDto } from "./dto/update-device-mfr.dto";
+import { DeviceMfr } from "./entities/device-mfr.entity";
 
-@ApiTags('device')
+@ApiTags("device")
 @ApiBearerAuth()
-@Controller('device-mfrs')
+@Controller("device-mfrs")
 export class DeviceMfrController {
   constructor(private readonly deviceMfrService: DeviceMfrService) {}
 
   /**
    * Create device manufacture
    */
-  @ApiOperation({ operationId: 'createDeviceMfr' })
+  @ApiOperation({ operationId: "createDeviceMfr" })
   @ApiCreatedResponse({
-    description: 'The device manufacture has been successfully created.',
+    description: "The device manufacture has been successfully created.",
     type: DeviceMfr,
   })
   @Post()
@@ -52,29 +52,29 @@ export class DeviceMfrController {
   /**
    * List device manufactures
    */
-  @ApiOperation({ operationId: 'listDeviceMfrs' })
+  @ApiOperation({ operationId: "listDeviceMfrs" })
   @ApiOkResponse({
-    description: 'A paged array of device manufacture.',
+    description: "A paged array of device manufacture.",
     type: [DeviceMfr],
   })
   @Get()
   async list(@Query() query: ListDeviceMfrQuery, @Res() res: Response) {
     const count = await this.deviceMfrService.count(query);
     const data = await this.deviceMfrService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find device manufacture by id
    */
-  @ApiOperation({ operationId: 'getDeviceMfr' })
+  @ApiOperation({ operationId: "getDeviceMfr" })
   @ApiOkResponse({
-    description: 'The device manufacture with expected id.',
+    description: "The device manufacture with expected id.",
     type: DeviceMfr,
   })
-  @Get(':deviceMfrId')
-  async get(@Param('deviceMfrId') deviceMfrId: string) {
+  @Get(":deviceMfrId")
+  async get(@Param("deviceMfrId") deviceMfrId: string) {
     const deviceMfr = await this.deviceMfrService.get(deviceMfrId);
     if (!deviceMfr)
       throw new NotFoundException({
@@ -83,7 +83,7 @@ export class DeviceMfrController {
         details: [
           {
             message: `Device manufacture ${deviceMfrId} not found.`,
-            field: 'deviceMfrId',
+            field: "deviceMfrId",
           },
         ],
       });
@@ -93,14 +93,14 @@ export class DeviceMfrController {
   /**
    * Update device manufacture
    */
-  @ApiOperation({ operationId: 'updateDeviceMfr' })
+  @ApiOperation({ operationId: "updateDeviceMfr" })
   @ApiOkResponse({
-    description: 'The device manufacture has been updated.',
+    description: "The device manufacture has been updated.",
     type: DeviceMfr,
   })
-  @Patch(':deviceMfrId')
+  @Patch(":deviceMfrId")
   async update(
-    @Param('deviceMfrId') deviceMfrId: string,
+    @Param("deviceMfrId") deviceMfrId: string,
     @Body() updateDto: UpdateDeviceMfrDto,
   ) {
     const deviceMfr = await this.deviceMfrService.update(
@@ -114,7 +114,7 @@ export class DeviceMfrController {
         details: [
           {
             message: `Device manufacture ${deviceMfrId} not found.`,
-            field: 'deviceMfrId',
+            field: "deviceMfrId",
           },
         ],
       });
@@ -124,11 +124,11 @@ export class DeviceMfrController {
   /**
    * Delete device manufacture
    */
-  @ApiOperation({ operationId: 'deleteDeviceMfr' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDeviceMfr" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':deviceMfrId')
-  async delete(@Param('deviceMfrId') deviceMfrId: string) {
+  @Delete(":deviceMfrId")
+  async delete(@Param("deviceMfrId") deviceMfrId: string) {
     await this.deviceMfrService.delete(deviceMfrId);
   }
 }

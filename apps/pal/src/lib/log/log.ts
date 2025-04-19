@@ -1,22 +1,22 @@
-import { SetMetadata } from '@nestjs/common';
+import { SetMetadata } from "@nestjs/common";
 
-import { DeviceLogType } from 'src/device-log';
+import { DeviceLogType } from "src/device-log";
 
 /**
  * 日志类型在metadata中的key
  */
-export const METADATA_KEY_DEVICE_LOG_TYPE = 'deviceLogType';
+export const METADATA_KEY_DEVICE_LOG_TYPE = "deviceLogType";
 
 export enum LogRecordAction {
-  BIND = 'BIND',
-  UNBIND = 'UNBIND',
-  INVITE = 'INVITE',
-  ACCEPT = 'ACCEPT',
-  REJECT = 'REJECT',
-  CANCEL = 'CANCEL',
-  USER_CHECK_IN = 'USER_CHECK_IN',
-  GEAR_CHECK_IN = 'GEAR_CHECK_IN',
-  ADJUST = 'ADJUST',
+  BIND = "BIND",
+  UNBIND = "UNBIND",
+  INVITE = "INVITE",
+  ACCEPT = "ACCEPT",
+  REJECT = "REJECT",
+  CANCEL = "CANCEL",
+  USER_CHECK_IN = "USER_CHECK_IN",
+  GEAR_CHECK_IN = "GEAR_CHECK_IN",
+  ADJUST = "ADJUST",
 }
 
 export type LogRecordOptions = {

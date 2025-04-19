@@ -12,7 +12,7 @@ import {
   Query,
   Res,
   UseInterceptors,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -20,23 +20,23 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { DeviceLogType } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { LogRecord } from 'src/lib/log';
+import { errCodes } from "src/common";
+import { DeviceLogType } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { LogRecord } from "src/lib/log";
 
-import { CreateReportDto } from './dto/create-report.dto';
-import { ListReportQuery } from './dto/list-report.dto';
-import { UpdateReportDto } from './dto/update-report.dto';
-import { Report } from './entities/report.entity';
-import { ReportService } from './report.service';
+import { CreateReportDto } from "./dto/create-report.dto";
+import { ListReportQuery } from "./dto/list-report.dto";
+import { UpdateReportDto } from "./dto/update-report.dto";
+import { Report } from "./entities/report.entity";
+import { ReportService } from "./report.service";
 
-@ApiTags('reports')
+@ApiTags("reports")
 @ApiBearerAuth()
-@Controller('reports')
+@Controller("reports")
 @UseInterceptors(DeviceLogInterceptor)
 export class ReportController {
   constructor(private readonly reportService: ReportService) {}
@@ -44,9 +44,9 @@ export class ReportController {
   /**
    * Create report
    */
-  @ApiOperation({ operationId: 'createReport' })
+  @ApiOperation({ operationId: "createReport" })
   @ApiCreatedResponse({
-    description: 'The report has been successfully created.',
+    description: "The report has been successfully created.",
     type: Report,
   })
   @Post()
@@ -57,29 +57,29 @@ export class ReportController {
   /**
    * List reports
    */
-  @ApiOperation({ operationId: 'listReports' })
+  @ApiOperation({ operationId: "listReports" })
   @ApiOkResponse({
-    description: 'A paged array of reports.',
+    description: "A paged array of reports.",
     type: [Report],
   })
   @Get()
   async list(@Query() query: ListReportQuery, @Res() res: Response) {
     const count = await this.reportService.count(query);
     const data = await this.reportService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find report by id
    */
-  @ApiOperation({ operationId: 'getReport' })
+  @ApiOperation({ operationId: "getReport" })
   @ApiOkResponse({
-    description: 'The report with expected id.',
+    description: "The report with expected id.",
     type: Report,
   })
-  @Get(':reportId')
-  async get(@Param('reportId') reportId: string) {
+  @Get(":reportId")
+  async get(@Param("reportId") reportId: string) {
     const report = await this.reportService.get(reportId);
     if (!report)
       throw new NotFoundException({
@@ -87,7 +87,7 @@ export class ReportController {
         message: `Report ${reportId} not found.`,
         details: [
           {
-            field: 'reportId',
+            field: "reportId",
             message: `Report ${reportId} not found.`,
           },
         ],
@@ -98,14 +98,14 @@ export class ReportController {
   /**
    * Update report
    */
-  @ApiOperation({ operationId: 'updateReport' })
+  @ApiOperation({ operationId: "updateReport" })
   @ApiOkResponse({
-    description: 'The report updated.',
+    description: "The report updated.",
     type: Report,
   })
-  @Patch(':reportId')
+  @Patch(":reportId")
   async update(
-    @Param('reportId') reportId: string,
+    @Param("reportId") reportId: string,
     @Body() updateDto: UpdateReportDto,
   ) {
     const report = await this.reportService.update(reportId, updateDto);
@@ -115,7 +115,7 @@ export class ReportController {
         message: `Report ${reportId} not found.`,
         details: [
           {
-            field: 'reportId',
+            field: "reportId",
             message: `Report ${reportId} not found.`,
           },
         ],
@@ -126,26 +126,26 @@ export class ReportController {
   /**
    * Delete report
    */
-  @ApiOperation({ operationId: 'deleteReport' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteReport" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':reportId')
-  async delete(@Param('reportId') reportId: string) {
+  @Delete(":reportId")
+  async delete(@Param("reportId") reportId: string) {
     await this.reportService.delete(reportId);
   }
 
   /**
    * Release report
    */
-  @ApiOperation({ operationId: 'releaseReport' })
+  @ApiOperation({ operationId: "releaseReport" })
   @ApiNoContentResponse({
-    description: 'The report is released.',
+    description: "The report is released.",
     type: Report,
   })
   @HttpCode(HttpStatus.OK)
-  @Post(':reportId/@release')
+  @Post(":reportId/@release")
   @LogRecord({ type: DeviceLogType.VD_REPORT_CREATED })
-  async release(@Param('reportId') reportId: string, @Res() res: Response) {
+  async release(@Param("reportId") reportId: string, @Res() res: Response) {
     const report = await this.reportService.release(reportId);
     res.json(report);
     return report;

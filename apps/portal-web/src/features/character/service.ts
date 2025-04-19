@@ -1,8 +1,8 @@
-import { listAccessPolicies } from '@/features/access-policy';
-import { pal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { listAccessPolicies } from "@/features/access-policy";
+import { pal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toCharacter, toTag, toTunedLLM } from './dto';
+import { toCharacter, toTag, toTunedLLM } from "./dto";
 import type {
   Character,
   CreateCharacterDto,
@@ -13,7 +13,7 @@ import type {
   Tag,
   TunedLLM,
   UpdateCharacterDto,
-} from './types';
+} from "./types";
 
 export async function listCharacters(
   query: ListCharactersQuery = {},
@@ -22,7 +22,7 @@ export async function listCharacters(
   const res = await pal.listCharacters({
     query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toCharacter),
     total: _total !== null ? Number(_total) : 0,
@@ -61,7 +61,7 @@ export async function listTags(
   const res = await pal.listTags({
     query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toTag),
     total: _total !== null ? Number(_total) : 0,
@@ -75,7 +75,7 @@ export async function listTunedLlm(
   const res = await pal.listTunedLlm({
     query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toTunedLLM),
     total: _total !== null ? Number(_total) : 0,
@@ -106,7 +106,7 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
   };
   const policies = await listAccessPolicies({
     ...q,
-    resourceType: 'CHARACTER',
+    resourceType: "CHARACTER",
     limit,
     offset,
     sort,

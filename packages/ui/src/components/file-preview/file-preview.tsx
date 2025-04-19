@@ -19,7 +19,6 @@ import { PdfPreview } from "./pdf-preview";
 import { RivePreview } from "./rive-preview";
 import { FileTypes } from "./types.ts";
 
-
 // 获取文件类型的预览组件
 const getFilePreview = (file: string | Blob, fileType?: FileTypes) => {
   const normalizedFileType = fileType || getFileTypeFromFile(file);
@@ -55,7 +54,7 @@ export type FilePreviewProps = HTMLAttributes<HTMLDivElement> &
     controllPreview?: boolean; // 是否控制预览
     showPreview?: boolean; // 是否显示预览
     onClosePreview?: () => void; // 关闭预览的回调函数
-    thumbnailFit?: 'contain' | 'cover'; // 适应方式
+    thumbnailFit?: "contain" | "cover"; // 适应方式
   };
 
 const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
@@ -124,7 +123,15 @@ const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
         )}
 
         {/* 弹窗显示文件预览 */}
-        <Modal backdrop className={cn("", { "ui-overflow-visible": (fileType || getFileTypeFromFile(file)) === FileTypes.AUDIO })} onClose={handleCloseModal} ref={modalRef}>
+        <Modal
+          backdrop
+          className={cn("", {
+            "ui-overflow-visible":
+              (fileType || getFileTypeFromFile(file)) === FileTypes.AUDIO,
+          })}
+          onClose={handleCloseModal}
+          ref={modalRef}
+        >
           <form method="dialog">
             <Button
               aria-label="Close modal"

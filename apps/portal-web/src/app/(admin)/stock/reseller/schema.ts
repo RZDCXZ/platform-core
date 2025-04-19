@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const baseResellerSchemaObject = {
-  name: z.string().trim().min(1, { message: '经销商不能为空' }),
+  name: z.string().trim().min(1, { message: "经销商不能为空" }),
   description: z.string().optional(),
 };
 
 export const createResellerSchema = z.object({
   ...baseResellerSchemaObject,
-  bu: z.string().trim().min(1, { message: '商业单位不能为空' }),
+  bu: z.string().trim().min(1, { message: "商业单位不能为空" }),
 });
 
 export const editResellerSchema = z.object({

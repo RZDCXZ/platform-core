@@ -2,23 +2,23 @@ import {
   BadRequestException,
   Injectable,
   InternalServerErrorException,
-} from '@nestjs/common';
+} from "@nestjs/common";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { Namespace } from 'src/namespace';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { Namespace } from "src/namespace";
 import {
   Sms,
   SmsAliyun,
   SmsStatus,
   SmsTransporter,
   SmsVolc,
-} from 'src/namespace/entities/sms.entity';
+} from "src/namespace/entities/sms.entity";
 
-import { SendCaptchaSmsDto } from './dto/sms.dto';
-import { AliyunSmsClient } from './sms.aliyun';
-import { SmsFactory } from './sms.factory';
-import { VolcSmsClient } from './sms.volc';
+import { SendCaptchaSmsDto } from "./dto/sms.dto";
+import { AliyunSmsClient } from "./sms.aliyun";
+import { SmsFactory } from "./sms.factory";
+import { VolcSmsClient } from "./sms.volc";
 
 @Injectable()
 export class SmsService {
@@ -29,7 +29,7 @@ export class SmsService {
     if (!settings.sms.fallback && !isSmsOpen) {
       throw new BadRequestException({
         code: errCodes.SMS_UNAVAILABLE,
-        message: 'SMS unavailable',
+        message: "SMS unavailable",
         details: [],
       });
     }

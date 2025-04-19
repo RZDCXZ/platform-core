@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,20 +19,20 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { AchievementTypeService } from './achievement-type.service';
-import { CreateAchievementTypeDto } from './dto/create-achievement-type.dto';
-import { ListAchievementTypeQuery } from './dto/list-achievement-type.dto';
-import { UpdateAchievementTypeDto } from './dto/update-achievement-type.dto';
-import { AchievementType } from './entities/achievement-type.entity';
+import { AchievementTypeService } from "./achievement-type.service";
+import { CreateAchievementTypeDto } from "./dto/create-achievement-type.dto";
+import { ListAchievementTypeQuery } from "./dto/list-achievement-type.dto";
+import { UpdateAchievementTypeDto } from "./dto/update-achievement-type.dto";
+import { AchievementType } from "./entities/achievement-type.entity";
 
-@ApiTags('achievement-types')
+@ApiTags("achievement-types")
 @ApiBearerAuth()
-@Controller('achievement-types')
+@Controller("achievement-types")
 export class AchievementTypeController {
   constructor(
     private readonly achievementTypeService: AchievementTypeService,
@@ -41,9 +41,9 @@ export class AchievementTypeController {
   /**
    * Create achievementType
    */
-  @ApiOperation({ operationId: 'createAchievementType' })
+  @ApiOperation({ operationId: "createAchievementType" })
   @ApiCreatedResponse({
-    description: 'The achievementType has been successfully created.',
+    description: "The achievementType has been successfully created.",
     type: AchievementType,
   })
   @Post()
@@ -54,29 +54,29 @@ export class AchievementTypeController {
   /**
    * List achievementTypes
    */
-  @ApiOperation({ operationId: 'listAchievementType' })
+  @ApiOperation({ operationId: "listAchievementType" })
   @ApiOkResponse({
-    description: 'A paged array of achievementType.',
+    description: "A paged array of achievementType.",
     type: [AchievementType],
   })
   @Get()
   async list(@Query() query: ListAchievementTypeQuery, @Res() res: Response) {
     const count = await this.achievementTypeService.count(query);
     const data = await this.achievementTypeService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find achievementType by id
    */
-  @ApiOperation({ operationId: 'getAchievementType' })
+  @ApiOperation({ operationId: "getAchievementType" })
   @ApiOkResponse({
-    description: 'The achievementType with expected id.',
+    description: "The achievementType with expected id.",
     type: AchievementType,
   })
-  @Get(':achievementTypeId')
-  async get(@Param('achievementTypeId') achievementTypeId: string) {
+  @Get(":achievementTypeId")
+  async get(@Param("achievementTypeId") achievementTypeId: string) {
     const achievementType =
       await this.achievementTypeService.get(achievementTypeId);
     if (!achievementType)
@@ -85,7 +85,7 @@ export class AchievementTypeController {
         message: `AchievementType ${achievementTypeId} not found.`,
         details: [
           {
-            field: 'achievementTypeId',
+            field: "achievementTypeId",
             message: `AchievementType ${achievementTypeId} not found.`,
           },
         ],
@@ -96,14 +96,14 @@ export class AchievementTypeController {
   /**
    * Update achievementType
    */
-  @ApiOperation({ operationId: 'updateAchievementType' })
+  @ApiOperation({ operationId: "updateAchievementType" })
   @ApiOkResponse({
-    description: 'The achievementType updated.',
+    description: "The achievementType updated.",
     type: AchievementType,
   })
-  @Patch(':achievementTypeId')
+  @Patch(":achievementTypeId")
   async update(
-    @Param('achievementTypeId') achievementTypeId: string,
+    @Param("achievementTypeId") achievementTypeId: string,
     @Body() updateDto: UpdateAchievementTypeDto,
   ) {
     const achievementType = await this.achievementTypeService.update(
@@ -116,7 +116,7 @@ export class AchievementTypeController {
         message: `AchievementType ${achievementTypeId} not found.`,
         details: [
           {
-            field: 'achievementTypeId',
+            field: "achievementTypeId",
             message: `AchievementType ${achievementTypeId} not found.`,
           },
         ],
@@ -127,11 +127,11 @@ export class AchievementTypeController {
   /**
    * Delete achievementType
    */
-  @ApiOperation({ operationId: 'deleteAchievementType' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteAchievementType" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':achievementTypeId')
-  async delete(@Param('achievementTypeId') achievementTypeId: string) {
+  @Delete(":achievementTypeId")
+  async delete(@Param("achievementTypeId") achievementTypeId: string) {
     await this.achievementTypeService.delete(achievementTypeId);
   }
 }

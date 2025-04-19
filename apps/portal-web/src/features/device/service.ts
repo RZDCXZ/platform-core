@@ -1,13 +1,13 @@
-'use server';
+"use server";
 
-import type { Device as BaseDevice } from '@haivivi/pms-sdk-ts-fetch';
+import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
 
-import type { IResponsePaginated } from '@/types/actions';
+import type { IResponsePaginated } from "@/types/actions";
 
-import { pms } from 'src/lib/sdk';
+import { pms } from "src/lib/sdk";
 
-import { toDevice } from './dto';
-import type { Device, ListDeviceQuery } from './type';
+import { toDevice } from "./dto";
+import type { Device, ListDeviceQuery } from "./type";
 
 export async function listDevice(
   query: ListDeviceQuery = {},
@@ -21,7 +21,7 @@ export async function listDevice(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toDevice),
     total: _total !== null ? Number(_total) : 0,

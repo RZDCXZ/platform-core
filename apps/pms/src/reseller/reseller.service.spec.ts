@@ -1,10 +1,10 @@
-import { faker } from '@faker-js/faker';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   StockTxn,
   StockTxnMethod,
@@ -12,20 +12,20 @@ import {
   StockTxnService,
   StockTxnStatus,
   StockTxnType,
-} from 'src/stock-txn';
+} from "src/stock-txn";
 
-import { CreateResellerDto } from './dto/create-reseller.dto';
-import { Reseller, ResellerSchema } from './entities/reseller.entity';
-import { ResellerService } from './reseller.service';
+import { CreateResellerDto } from "./dto/create-reseller.dto";
+import { Reseller, ResellerSchema } from "./entities/reseller.entity";
+import { ResellerService } from "./reseller.service";
 
 const mockReseller = (name: string): CreateResellerDto => ({
   name,
-  bu: 'pal',
+  bu: "pal",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-reseller-test`;
 
-describe('ResellerService', () => {
+describe("ResellerService", () => {
   let resellerService: ResellerService;
   let stockTxnService: StockTxnService;
   let mongoConnection: Connection;
@@ -78,29 +78,29 @@ describe('ResellerService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(resellerService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createReseller', () => {
-    it('should create a reseller', async () => {
-      const toBeCreated = mockReseller('reseller-name-1');
+  describe("createReseller", () => {
+    it("should create a reseller", async () => {
+      const toBeCreated = mockReseller("reseller-name-1");
       const reseller = await resellerService.create(toBeCreated);
       expect(reseller).toBeDefined();
       expect(reseller).toMatchObject(toBeCreated);
     });
 
-    it('should not create a reseller with duplicate name and bu', async () => {
-      await resellerService.create({ name: 'name', bu: 'bu' });
-      await resellerService.create({ name: 'name1', bu: 'bu' });
-      await resellerService.create({ name: 'name1', bu: 'bu1' });
+    it("should not create a reseller with duplicate name and bu", async () => {
+      await resellerService.create({ name: "name", bu: "bu" });
+      await resellerService.create({ name: "name1", bu: "bu" });
+      await resellerService.create({ name: "name1", bu: "bu1" });
       try {
-        await resellerService.create({ name: 'name1', bu: 'bu1' });
+        await resellerService.create({ name: "name1", bu: "bu1" });
       } catch (e) {
         // code 11000对应DuplicateKey异常
         expect(e).toMatchObject({ code: 11000 });
@@ -108,30 +108,30 @@ describe('ResellerService', () => {
     });
   });
 
-  describe('updateReseller', () => {
-    it('should update a reseller', async () => {
-      const toBeCreated = mockReseller('reseller-name-1');
+  describe("updateReseller", () => {
+    it("should update a reseller", async () => {
+      const toBeCreated = mockReseller("reseller-name-1");
       const reseller = await resellerService.create(toBeCreated);
-      const updateDoc = { description: 'updated description' };
+      const updateDoc = { description: "updated description" };
       const updated = await resellerService.update(reseller.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('upsertReseller', () => {
-    it('should create reseller when not exist name', async () => {
-      const toBeCreated = mockReseller('reseller-name-1');
+  describe("upsertReseller", () => {
+    it("should create reseller when not exist name", async () => {
+      const toBeCreated = mockReseller("reseller-name-1");
       const reseller = await resellerService.upsert(toBeCreated);
       expect(reseller).toBeDefined();
       expect(reseller).toMatchObject(toBeCreated);
     });
 
-    it('should update reseller when exist', async () => {
+    it("should update reseller when exist", async () => {
       const reseller = await resellerService.create(
-        mockReseller('reseller-name-1'),
+        mockReseller("reseller-name-1"),
       );
-      const updateDto = { description: 'upserted description' };
+      const updateDto = { description: "upserted description" };
       const updated = await resellerService.upsert({
         ...reseller.toJSON(),
         ...updateDto,
@@ -142,31 +142,31 @@ describe('ResellerService', () => {
     });
   });
 
-  describe('listReseller', () => {
-    it('should list reseller', async () => {
-      await resellerService.create(mockReseller('reseller-name-1'));
-      await resellerService.create(mockReseller('reseller-name-2'));
-      await resellerService.create(mockReseller('reseller-name-3'));
+  describe("listReseller", () => {
+    it("should list reseller", async () => {
+      await resellerService.create(mockReseller("reseller-name-1"));
+      await resellerService.create(mockReseller("reseller-name-2"));
+      await resellerService.create(mockReseller("reseller-name-3"));
       const resellers = await resellerService.list({});
       expect(resellers).toBeDefined();
       expect(resellers).toHaveLength(3);
     });
   });
 
-  describe('countReseller', () => {
-    it('should count reseller', async () => {
-      await resellerService.create(mockReseller('reseller-name-1'));
-      await resellerService.create(mockReseller('reseller-name-2'));
-      await resellerService.create(mockReseller('reseller-name-3'));
+  describe("countReseller", () => {
+    it("should count reseller", async () => {
+      await resellerService.create(mockReseller("reseller-name-1"));
+      await resellerService.create(mockReseller("reseller-name-2"));
+      await resellerService.create(mockReseller("reseller-name-3"));
       const count = await resellerService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getReseller', () => {
-    it('should get a reseller', async () => {
-      const toBeCreated = mockReseller('reseller-name-1');
+  describe("getReseller", () => {
+    it("should get a reseller", async () => {
+      const toBeCreated = mockReseller("reseller-name-1");
       const reseller = await resellerService.create(toBeCreated);
       const found = await resellerService.get(reseller.id);
       expect(found).toBeDefined();
@@ -174,9 +174,9 @@ describe('ResellerService', () => {
     });
   });
 
-  describe('deleteReseller', () => {
-    it('should delete a reseller', async () => {
-      const toBeCreated = mockReseller('reseller-name-1');
+  describe("deleteReseller", () => {
+    it("should delete a reseller", async () => {
+      const toBeCreated = mockReseller("reseller-name-1");
       const reseller = await resellerService.create(toBeCreated);
       const deleted = await resellerService.delete(reseller.id);
       expect(deleted).toBeDefined();
@@ -184,22 +184,22 @@ describe('ResellerService', () => {
     });
   });
 
-  describe('updateStock', () => {
-    it('should update a reseller stock state', async () => {
+  describe("updateStock", () => {
+    it("should update a reseller stock state", async () => {
       const reseller = await resellerService.create(
-        mockReseller('reseller-name-1'),
+        mockReseller("reseller-name-1"),
       );
       const stockTxn = await stockTxnService.create({
         method: StockTxnMethod.DIRECT,
         type: StockTxnType.OUTBOUND,
         operateIp: faker.internet.ip(),
-        uid: 'xxxx',
+        uid: "xxxx",
         total: faker.number.int(),
         success: faker.number.int(),
         status: StockTxnStatus.COMPLETED,
       });
       const tobeUpdated = {
-        lastOutboundAt: dayjs().subtract(1, 'D').toDate(),
+        lastOutboundAt: dayjs().subtract(1, "D").toDate(),
         lastOutboundQty: faker.number.int({ min: 1, max: 10 }),
         lastOutboundTxnId: stockTxn.id,
       };
@@ -216,7 +216,7 @@ describe('ResellerService', () => {
       expect(updated.lastOutboundTxn.id).toBe(stockTxn.id);
 
       const tobeUpdated1 = {
-        lastOutboundAt: dayjs().subtract(1, 'D').toDate(),
+        lastOutboundAt: dayjs().subtract(1, "D").toDate(),
         lastOutboundQty: faker.number.int({ min: 1, max: 10 }),
         lastOutboundTxnId: stockTxn.id,
       };

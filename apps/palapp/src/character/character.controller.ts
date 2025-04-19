@@ -1,4 +1,4 @@
-import { CacheTTL } from '@nestjs/cache-manager';
+import { CacheTTL } from "@nestjs/cache-manager";
 import {
   Controller,
   Get,
@@ -7,45 +7,45 @@ import {
   Request,
   Res,
   UseInterceptors,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
-import { PalAppChatTopic } from 'src/chat-topic';
+import { RequestWithPassport } from "src/auth";
+import { PalAppChatTopic } from "src/chat-topic";
 import {
   ListWithTotalHeaderInterceptor,
   SetCacheInterceptor,
-} from 'src/common';
-import { settings } from 'src/config';
+} from "src/common";
+import { settings } from "src/config";
 
-import { CharacterService } from './character.service';
-import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from './dto/list-character-by-policy.dto';
-import { PalAppListCharacterQuery } from './dto/list-character.dto';
-import { PalAppCharacter } from './entities/character.entity';
+import { CharacterService } from "./character.service";
+import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from "./dto/list-character-by-policy.dto";
+import { PalAppListCharacterQuery } from "./dto/list-character.dto";
+import { PalAppCharacter } from "./entities/character.entity";
 
-@ApiTags('characters')
+@ApiTags("characters")
 @ApiBearerAuth()
-@Controller('characters')
+@Controller("characters")
 export class CharacterController {
   constructor(private readonly characterService: CharacterService) {}
 
   /**
    * List characters with policy
    */
-  @ApiOperation({ operationId: 'listCharactersByPolicy' })
+  @ApiOperation({ operationId: "listCharactersByPolicy" })
   @ApiOkResponse({
-    description: 'A paged array of characters.',
+    description: "A paged array of characters.",
     type: [PalAppCharacter],
   })
   @UseInterceptors(ListWithTotalHeaderInterceptor, SetCacheInterceptor)
   @CacheTTL(settings.response.cache.ttl)
-  @Get('@byPolicy')
+  @Get("@byPolicy")
   async listByPolicy(
     @Query() query: PalAppListCharacterQueryByPolicy,
     @Request() req: RequestWithPassport,
@@ -57,9 +57,9 @@ export class CharacterController {
   /**
    * List characters
    */
-  @ApiOperation({ operationId: 'listCharacters' })
+  @ApiOperation({ operationId: "listCharacters" })
   @ApiOkResponse({
-    description: 'A paged array of characters.',
+    description: "A paged array of characters.",
     type: [PalAppCharacter],
   })
   @UseInterceptors(ListWithTotalHeaderInterceptor, SetCacheInterceptor)
@@ -72,34 +72,34 @@ export class CharacterController {
   /**
    * Find character by id
    */
-  @ApiOperation({ operationId: 'getCharacter' })
+  @ApiOperation({ operationId: "getCharacter" })
   @ApiOkResponse({
-    description: 'The character with expected id.',
+    description: "The character with expected id.",
     type: PalAppCharacter,
   })
   @UseInterceptors(SetCacheInterceptor)
   @CacheTTL(settings.response.cache.ttl)
-  @Get(':characterId')
-  async get(@Param('characterId') characterId: string) {
+  @Get(":characterId")
+  async get(@Param("characterId") characterId: string) {
     return await this.characterService.get(characterId);
   }
 
   /**
    * Find chatTopics by characterId
    */
-  @ApiOperation({ operationId: 'getCharacterChatTopics' })
+  @ApiOperation({ operationId: "getCharacterChatTopics" })
   @ApiOkResponse({
-    description: 'The chatTopics of character',
+    description: "The chatTopics of character",
     type: [PalAppChatTopic],
   })
-  @Get(':characterId/chat-topics')
+  @Get(":characterId/chat-topics")
   async getCharacterChatTopics(
-    @Param('characterId') characterId: string,
+    @Param("characterId") characterId: string,
     @Res() res: Response,
   ) {
     const { list, count } =
       await this.characterService.getCharacterChatTopics(characterId);
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 }

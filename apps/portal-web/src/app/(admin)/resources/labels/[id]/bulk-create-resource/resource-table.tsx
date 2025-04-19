@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
 
-import { getResourceCreationColumns } from './resource-columns';
-import { useBulkCreateResource } from './use-bulk-create-resource';
+import { getResourceCreationColumns } from "./resource-columns";
+import { useBulkCreateResource } from "./use-bulk-create-resource";
 
 function ResourceTable() {
   const {
@@ -48,7 +48,7 @@ function ResourceTable() {
             <Button
               disabled={isLoading}
               onClick={() => {
-                setStage('file-picker');
+                setStage("file-picker");
               }}
               size="sm"
             >

@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput } from '@repo/ui/forms';
-import { Plus, X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput } from "@repo/ui/forms";
+import { Plus, X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import CharacterTab from '@/app/(admin)/dce/character/[type]/character-tab';
-import { useCharacter } from '@/app/(admin)/dce/character/[type]/use-character';
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { permissions } from '@/lib/routes';
+import CharacterTab from "@/app/(admin)/dce/character/[type]/character-tab";
+import { useCharacter } from "@/app/(admin)/dce/character/[type]/use-character";
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { permissions } from "@/lib/routes";
 
-import { getBaseInfoColumns, getTechInfoColumns } from './character-columns';
-import { DceCharacterPage } from './type';
+import { getBaseInfoColumns, getTechInfoColumns } from "./character-columns";
+import { DceCharacterPage } from "./type";
 
 export function CharacterTable() {
   const {

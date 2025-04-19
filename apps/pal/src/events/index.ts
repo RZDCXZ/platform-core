@@ -1,6 +1,6 @@
-import { Order } from 'src/order';
-import { Payment } from 'src/payment';
-import { Subscription } from 'src/subscription';
+import { Order } from "src/order";
+import { Payment } from "src/payment";
+import { Subscription } from "src/subscription";
 
 export class OrderCreatedEvent {
   constructor(

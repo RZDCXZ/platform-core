@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { cn } from '@repo/ui/helpers';
-import { Menu, MenuItem, MenuTitle } from '@repo/ui/menu';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { cn } from "@repo/ui/helpers";
+import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import { routes } from '@/lib/routes';
+import { routes } from "@/lib/routes";
 
 interface MenuItemProps {
   item: string;
@@ -35,9 +35,9 @@ function SecondaryMenuItem({ item, isActive }: MenuItemProps) {
     <div className="pl-8">
       <div
         className={cn(
-          'w-[160px] px-1 py-0.5 text-sm text-black/35 rounded-lg flex items-center justify-center',
+          "w-[160px] px-1 py-0.5 text-sm text-black/35 rounded-lg flex items-center justify-center",
           {
-            'text-black w-[160px] px-4 py-2 text-sm rounded-md flex items-center justify-center bg-[#e8e8e9] ':
+            "text-black w-[160px] px-4 py-2 text-sm rounded-md flex items-center justify-center bg-[#e8e8e9] ":
               isActive,
           },
         )}
@@ -51,9 +51,9 @@ function SecondaryMenuItem({ item, isActive }: MenuItemProps) {
 export function DcpsLeftbar() {
   const pathname = usePathname();
   const isMenuActive = (path: string) => {
-    const routeLastSegment = path.split('/').filter(Boolean).slice(-1)[0];
+    const routeLastSegment = path.split("/").filter(Boolean).slice(-1)[0];
     const pathnameLastSegment = pathname
-      .split('/')
+      .split("/")
       .filter(Boolean)
       .slice(-1)[0];
 
@@ -73,7 +73,7 @@ export function DcpsLeftbar() {
 
       {/* 角色上下架菜单 */}
       <SecondaryMenuItem
-        isActive={isMenuActive(routes.apps.dcps.series.character.view.path(''))}
+        isActive={isMenuActive(routes.apps.dcps.series.character.view.path(""))}
         item="角色上下架"
         path="#"
       />

@@ -51,7 +51,7 @@ function FormUpload<
                   const result =
                     other.multiple || (other.maxFiles ?? 1) > 1
                       ? files.map((f) => f.url)
-                      : files[0]?.url ?? "";
+                      : (files[0]?.url ?? "");
                   field.onChange(result);
                   onUploadResult?.(files);
                 }}

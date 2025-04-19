@@ -1,20 +1,20 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
-import { PageContainer } from '@/components/page-container';
-import type { ListResourceQuery } from '@/features/resource';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
+import { PageContainer } from "@/components/page-container";
+import type { ListResourceQuery } from "@/features/resource";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { listAllResource, listAllResourceLabel } from './action';
-import { ResourceTable } from './resource-table';
-import ResourceSearchBar from './resource.search';
-import { ResourceProvider } from './use-resource';
+import { listAllResource, listAllResourceLabel } from "./action";
+import { ResourceTable } from "./resource-table";
+import ResourceSearchBar from "./resource.search";
+import { ResourceProvider } from "./use-resource";
 
 export const metadata: Metadata = {
-  title: '资源管理 - Portal',
+  title: "资源管理 - Portal",
 };
 const toQuery = (
   searchParams: SearchParamsType,
@@ -29,9 +29,9 @@ const toQuery = (
     // eslint-disable-next-line no-nested-ternary -- 默认排序
     sort: searchParams.sort
       ? lodash.isArray(searchParams.sort)
-        ? (searchParams.sort[0] as ListResourceQuery['sort'])
-        : (searchParams.sort as ListResourceQuery['sort'])
-      : '-createAt',
+        ? (searchParams.sort[0] as ListResourceQuery["sort"])
+        : (searchParams.sort as ListResourceQuery["sort"])
+      : "-createAt",
   };
 };
 const ResourceListPage = async ({
@@ -53,8 +53,8 @@ const ResourceListPage = async ({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '资源管理', active: true },
-        { label: '所有资源', active: true },
+        { label: "资源管理", active: true },
+        { label: "所有资源", active: true },
       ]}
       title="所有资源"
     >
@@ -62,15 +62,15 @@ const ResourceListPage = async ({
         labels={labels}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
-        partnerId={resultData.id || ''}
+        partnerId={resultData.id || ""}
         resource={resourceResp.data?.result || []}
         sorting={
           // eslint-disable-next-line no-nested-ternary -- 默认排序
           searchParams.sort
             ? lodash.isArray(searchParams.sort)
-              ? (searchParams.sort[0] as ListResourceQuery['sort'])
-              : (searchParams.sort as ListResourceQuery['sort'])
-            : '-createAt'
+              ? (searchParams.sort[0] as ListResourceQuery["sort"])
+              : (searchParams.sort as ListResourceQuery["sort"])
+            : "-createAt"
         }
         total={resourceResp.data?.total || 0}
       >

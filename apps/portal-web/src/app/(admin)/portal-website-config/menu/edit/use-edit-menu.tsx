@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { upsertMenu } from '@/app/(admin)/portal-website-config/action';
-import type { PortalMenuItem } from '@/features/portal-website-config';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { upsertMenu } from "@/app/(admin)/portal-website-config/action";
+import type { PortalMenuItem } from "@/features/portal-website-config";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
-import type { MenuFormSchemaType } from './schema';
-import { menuformSchema } from './schema';
+import type { MenuFormSchemaType } from "./schema";
+import { menuformSchema } from "./schema";
 
 interface HookProp {
   menuItems?: PortalMenuItem[];
@@ -29,8 +29,8 @@ const useHook = ({ menuItems }: HookProp) => {
     defaultValues: {
       items: menuItems || [
         {
-          title: '',
-          url: '',
+          title: "",
+          url: "",
           children: [],
         },
       ],
@@ -49,12 +49,12 @@ const useHook = ({ menuItems }: HookProp) => {
     setIsLoading(true);
     const response = await upsertMenu(data.items);
     if (response.success) {
-      toaster.success('portal 菜单已更新');
+      toaster.success("portal 菜单已更新");
       router.push(routes.apps.portalWebsiteConfig.menu.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || 'portal 菜单更新失败');
+      toaster.error(response.message || "portal 菜单更新失败");
     }
     setIsLoading(false);
   });

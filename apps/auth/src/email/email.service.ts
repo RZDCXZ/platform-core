@@ -1,31 +1,31 @@
-import fs from 'fs';
+import fs from "fs";
 
 import {
   BadRequestException,
   Injectable,
   InternalServerErrorException,
-} from '@nestjs/common';
-import dayjs from '@repo/ts-utils/dayjs';
-import nodemailer from 'nodemailer';
-import { ServerClient } from 'postmark';
+} from "@nestjs/common";
+import dayjs from "@repo/ts-utils/dayjs";
+import nodemailer from "nodemailer";
+import { ServerClient } from "postmark";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { Namespace } from 'src/namespace';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { Namespace } from "src/namespace";
 import {
   Email,
   EmailNodemailer,
   EmailPostmark,
   EmailStatus,
   EmailTransporter,
-} from 'src/namespace/entities/email.entity';
+} from "src/namespace/entities/email.entity";
 
-import { SendCaptchaEmailDto, SendEmailDto } from './dto/send-email.dto';
+import { SendCaptchaEmailDto, SendEmailDto } from "./dto/send-email.dto";
 
 @Injectable()
 export class EmailService {
   private getTemplateContent(templatePath: string) {
-    return fs.readFileSync(templatePath, 'utf-8');
+    return fs.readFileSync(templatePath, "utf-8");
   }
 
   private buildEmailConfig(scope: Namespace): Email {
@@ -33,7 +33,7 @@ export class EmailService {
     if (!settings.email.fallback && !isEmailOpen) {
       throw new BadRequestException({
         code: errCodes.EMAIL_UNAVAILABLE,
-        message: 'Email unavailable',
+        message: "Email unavailable",
         details: [],
       });
     }
@@ -102,12 +102,12 @@ export class EmailService {
   private buildHtmlBody(htmlContent: string, to: string, code: string) {
     let htmlBody = htmlContent.replace(
       /\{{email}}/gi,
-      to.split('').join('&#8203;'),
+      to.split("").join("&#8203;"),
     );
     htmlBody = htmlBody.replace(/\{{code}}/gi, code);
     htmlBody = htmlBody.replace(
       /\{{time}}/gi,
-      dayjs().format('YYYY-MM-DD HH:mm:ss'),
+      dayjs().format("YYYY-MM-DD HH:mm:ss"),
     );
 
     return htmlBody;

@@ -5,9 +5,9 @@
  */
 export const isExcelFile = (file: File) => {
   return (
-    file.type === 'application/vnd.ms-excel' || // .xls
+    file.type === "application/vnd.ms-excel" || // .xls
     file.type ===
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   ); // .xlsx
 };
 
@@ -28,7 +28,7 @@ export const getFileNameUUID = () => {
 
 export const getFileSuffix = (fileName: string) => {
   const obj = fileName;
-  const index = obj.lastIndexOf('.');
+  const index = obj.lastIndexOf(".");
   return obj.substring(index, obj.length);
 };
 
@@ -38,18 +38,18 @@ export const getFileSuffix = (fileName: string) => {
  * @returns
  */
 export const setContentType = (type: string) => {
-  if (type.indexOf('.bmp') !== -1) {
-    return 'image/bmp';
-  } else if (type.indexOf('.gif') !== -1) {
-    return 'image/gif';
+  if (type.indexOf(".bmp") !== -1) {
+    return "image/bmp";
+  } else if (type.indexOf(".gif") !== -1) {
+    return "image/gif";
   } else if (
-    type.indexOf('.jpeg') !== -1 ||
-    type.indexOf('.jpg') !== -1 ||
-    type.indexOf('.png') !== -1
+    type.indexOf(".jpeg") !== -1 ||
+    type.indexOf(".jpg") !== -1 ||
+    type.indexOf(".png") !== -1
   ) {
-    return 'image/jpg';
-  } else if (type.indexOf('.zip') !== -1) {
-    return 'application/zip';
+    return "image/jpg";
+  } else if (type.indexOf(".zip") !== -1) {
+    return "application/zip";
   }
-  return 'application/octet-stream';
+  return "application/octet-stream";
 };

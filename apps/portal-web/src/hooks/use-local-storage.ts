@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
 const useLocalStorage = <T>(key: string | undefined, initialValue: T) => {
   const [storedValue, setStoredValue] = useState<T>(() => {

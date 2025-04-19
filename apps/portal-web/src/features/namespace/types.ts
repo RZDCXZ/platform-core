@@ -17,7 +17,7 @@ export interface Namespace {
 export interface ListNamespacesQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   key?: string[];
   labels?: string[];
   name_like?: string;

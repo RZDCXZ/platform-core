@@ -1,14 +1,14 @@
-import type { Dayjs } from 'dayjs';
-import dayjs, { extend } from 'dayjs';
-import duration from 'dayjs/plugin/duration';
-import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
-import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
-import localizedFormat from 'dayjs/plugin/localizedFormat';
-import relativeTime from 'dayjs/plugin/relativeTime';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
+import type { Dayjs } from "dayjs";
+import dayjs, { extend } from "dayjs";
+import duration from "dayjs/plugin/duration";
+import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
+import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+import localizedFormat from "dayjs/plugin/localizedFormat";
+import relativeTime from "dayjs/plugin/relativeTime";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
 
-import 'dayjs/locale/zh-cn';
+import "dayjs/locale/zh-cn";
 
 extend(relativeTime);
 extend(utc);
@@ -18,8 +18,8 @@ extend(isSameOrBefore);
 extend(timezone);
 extend(localizedFormat);
 
-dayjs.tz.setDefault('Asia/Shanghai');
-dayjs.locale('zh-cn');
+dayjs.tz.setDefault("Asia/Shanghai");
+dayjs.locale("zh-cn");
 
 // eslint-disable-next-line import/no-default-export -- ignore this
 export default dayjs;

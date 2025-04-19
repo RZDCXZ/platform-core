@@ -1,91 +1,91 @@
-import { permissions } from './permission';
+import { permissions } from "./permission";
 // @ts-ignore express 引用 0.1.7 版本
-import pathToRegexp from 'path-to-regexp';
+import pathToRegexp from "path-to-regexp";
 
 export const routes = {
   home: {
     index: {
-      path: '/',
+      path: "/",
     },
   },
   pages: {
     auth: {
-      login: '/auth/login',
-      register: '/auth/register',
-      forgotPassword: '/auth/forgot-password',
-      resetPassword: '/auth/reset-password',
+      login: "/auth/login",
+      register: "/auth/register",
+      forgotPassword: "/auth/forgot-password",
+      resetPassword: "/auth/reset-password",
     },
     dashboard: {
-      path: '/dashboard',
+      path: "/dashboard",
     },
   },
   apps: {
     personal: {
       index: {
-        path: '/personal/profile',
+        path: "/personal/profile",
       },
       profile: {
         index: {
-          path: '/personal/profile',
+          path: "/personal/profile",
         },
         edit: {
-          path: '/personal/profile/edit',
+          path: "/personal/profile/edit",
         },
       },
       password: {
         index: {
-          path: '/personal/password',
+          path: "/personal/password",
         },
       },
     },
     portalWebsiteConfig: {
       index: {
-        path: '/portal-website-config/base-info',
+        path: "/portal-website-config/base-info",
       },
       baseInfo: {
         index: {
-          path: '/portal-website-config/base-info',
+          path: "/portal-website-config/base-info",
           permission: permissions.portalWebsiteConfig.view,
         },
         edit: {
-          path: '/portal-website-config/base-info/edit',
+          path: "/portal-website-config/base-info/edit",
           permission: permissions.portalWebsiteConfig.edit,
         },
       },
       menu: {
         index: {
-          path: '/portal-website-config/menu',
+          path: "/portal-website-config/menu",
           permission: permissions.portalWebsiteConfig.view,
         },
         edit: {
-          path: '/portal-website-config/menu/edit',
+          path: "/portal-website-config/menu/edit",
           permission: permissions.portalWebsiteConfig.edit,
         },
       },
       ad: {
         index: {
-          path: '/portal-website-config/ad',
+          path: "/portal-website-config/ad",
           permission: permissions.portalWebsiteConfig.view,
         },
         edit: {
-          path: '/portal-website-config/ad/edit',
+          path: "/portal-website-config/ad/edit",
           permission: permissions.portalWebsiteConfig.edit,
         },
       },
       app: {
         index: {
-          path: '/portal-website-config/app',
+          path: "/portal-website-config/app",
           permission: permissions.portalWebsiteConfig.view,
         },
         edit: {
-          path: '/portal-website-config/app/edit',
+          path: "/portal-website-config/app/edit",
           permission: permissions.portalWebsiteConfig.edit,
         },
       },
     },
     partner: {
       index: {
-        path: '/partners',
+        path: "/partners",
         permission: permissions.partner.view,
       },
       show: {
@@ -93,7 +93,7 @@ export const routes = {
         permission: permissions.partner.view,
       },
       create: {
-        path: '/partners/create',
+        path: "/partners/create",
         permission: permissions.partner.create,
       },
       edit: {
@@ -103,11 +103,11 @@ export const routes = {
     },
     partnerProfile: {
       index: {
-        path: '/partner-profile/info',
+        path: "/partner-profile/info",
         permission: permissions.partnerProfile.view,
       },
       info: {
-        path: '/partner-profile/info',
+        path: "/partner-profile/info",
         permission: permissions.partnerProfile.view,
       },
       user: {
@@ -116,7 +116,7 @@ export const routes = {
           permission: permissions.partnerProfile.view,
         },
         create: {
-          path: '/partner-profile/user-mgt/users/create',
+          path: "/partner-profile/user-mgt/users/create",
           permission: permissions.partnerProfile.create,
         },
         edit: {
@@ -124,7 +124,7 @@ export const routes = {
           permission: permissions.partnerProfile.edit,
         },
         view: {
-          path: '/partner-profile/user-mgt',
+          path: "/partner-profile/user-mgt",
           permission: permissions.partnerProfile.view,
         },
       },
@@ -134,7 +134,7 @@ export const routes = {
           permission: permissions.partnerProfile.view,
         },
         create: {
-          path: '/partner-profile/user-mgt/namespaces/create',
+          path: "/partner-profile/user-mgt/namespaces/create",
           permission: permissions.partnerProfile.create,
         },
         edit: {
@@ -146,21 +146,21 @@ export const routes = {
       wdt: {
         warehouse: {
           index: {
-            path: '/partner-profile/wdt/warehouse',
+            path: "/partner-profile/wdt/warehouse",
             permission: permissions.wdt.view,
           },
           edit: {
-            path: '/partner-profile/wdt/warehouse/edit',
+            path: "/partner-profile/wdt/warehouse/edit",
             permission: permissions.wdt.edit,
           },
         },
         store: {
           index: {
-            path: '/partner-profile/wdt/store',
+            path: "/partner-profile/wdt/store",
             permission: permissions.wdt.view,
           },
           edit: {
-            path: '/partner-profile/wdt/store/edit',
+            path: "/partner-profile/wdt/store/edit",
             permission: permissions.wdt.edit,
           },
         },
@@ -168,11 +168,11 @@ export const routes = {
     },
     resource: {
       index: {
-        path: '/resources',
+        path: "/resources",
         permission: permissions.resource.view,
       },
       create: {
-        path: '/resources/create',
+        path: "/resources/create",
         permission: permissions.resource.create,
       },
       show: {
@@ -186,7 +186,7 @@ export const routes = {
     },
     resourceLabels: {
       index: {
-        path: '/resources/labels',
+        path: "/resources/labels",
         permission: permissions.resourceLabels.view,
       },
       show: {
@@ -194,7 +194,7 @@ export const routes = {
         permission: permissions.resourceLabels.view,
       },
       create: {
-        path: '/resources/labels/create',
+        path: "/resources/labels/create",
         permission: permissions.resourceLabels.create,
       },
       edit: {
@@ -208,24 +208,24 @@ export const routes = {
     },
     stock: {
       index: {
-        path: '/stock/stats',
+        path: "/stock/stats",
         permission: permissions.stock.view,
       },
       stats: {
-        path: '/stock/stats',
+        path: "/stock/stats",
         permission: permissions.stock.view,
       },
       items: {
-        path: '/stock/items',
+        path: "/stock/items",
         permission: permissions.stock.view,
       },
       reseller: {
         index: {
-          path: '/stock/reseller',
+          path: "/stock/reseller",
           permission: permissions.reseller.view,
         },
         create: {
-          path: '/stock/reseller/create',
+          path: "/stock/reseller/create",
           permission: permissions.reseller.create,
         },
         show: {
@@ -239,23 +239,23 @@ export const routes = {
       },
       erpSync: {
         index: {
-          path: '/stock/erp-sync',
+          path: "/stock/erp-sync",
           permission: permissions.erpSync.view,
         },
         create: {
-          path: '/stock/erp-sync',
+          path: "/stock/erp-sync",
           permission: permissions.erpSync.create,
         },
       },
     },
     snLookup: {
       index: {
-        path: '/sn-lookup/sn',
+        path: "/sn-lookup/sn",
         permission: permissions.sn.view,
       },
       sn: {
         index: {
-          path: '/sn-lookup/sn',
+          path: "/sn-lookup/sn",
           permission: permissions.sn.view,
         },
         baseInfo: {
@@ -269,7 +269,7 @@ export const routes = {
       },
       order: {
         index: {
-          path: '/sn-lookup/order',
+          path: "/sn-lookup/order",
           permission: permissions.sn.view,
         },
         snList: {
@@ -292,12 +292,12 @@ export const routes = {
     },
     dcpam: {
       index: {
-        path: '/dcpam/partners',
+        path: "/dcpam/partners",
         permission: permissions.dcpam.view,
       },
       partner: {
         show: {
-          path: '/dcpam/partners',
+          path: "/dcpam/partners",
           permission: permissions.dcpam.view,
         },
         character: {
@@ -311,12 +311,12 @@ export const routes = {
     },
     dcps: {
       index: {
-        path: '/dcps/series',
+        path: "/dcps/series",
         permission: permissions.dcps.view,
       },
       series: {
         show: {
-          path: '/dcps/series',
+          path: "/dcps/series",
           permission: permissions.dcps.view,
         },
         character: {
@@ -330,16 +330,16 @@ export const routes = {
     },
     dce: {
       index: {
-        path: '/dce/character/base-info',
+        path: "/dce/character/base-info",
         permission: permissions.dce.view,
       },
       chatTopicIndex: {
-        path: '/dce/chat-topic/base-info',
+        path: "/dce/chat-topic/base-info",
         permission: permissions.dce.view,
       },
       character: {
         index: {
-          path: '/dce/character',
+          path: "/dce/character",
         },
         show: {
           path: (type: string) => `/dce/character/${type}`,
@@ -352,17 +352,17 @@ export const routes = {
       },
       voice: {
         index: {
-          path: '/dce/voice',
+          path: "/dce/voice",
           permission: permissions.dce.view,
         },
         edit: {
-          path: '/dce/voice/edit',
+          path: "/dce/voice/edit",
           permission: permissions.dce.edit,
         },
       },
       chatTopic: {
         index: {
-          path: '/dce/chat-topic',
+          path: "/dce/chat-topic",
         },
         show: {
           path: (type: string) => `/dce/chat-topic/${type}`,
@@ -376,12 +376,12 @@ export const routes = {
     },
     cdcc: {
       index: {
-        path: '/cdcc/character',
+        path: "/cdcc/character",
         permission: permissions.cdcc.view,
       },
       chatTopics: {
         show: {
-          path: '/cdcc/character',
+          path: "/cdcc/character",
           permission: permissions.cdcc.view,
         },
         character: {
@@ -404,15 +404,15 @@ export const findPermissionForPath = (pathName: string): string[] | null => {
       const route = routeObject[key];
 
       // 路径是一个字符串
-      if (typeof route === 'object' && route.path) {
+      if (typeof route === "object" && route.path) {
         // 如果是直接的路径匹配
         if (route.path === pathName) {
           return route.permission || null;
         }
 
         // 如果路径是函数，尝试用正则匹配
-        if (typeof route.path === 'function') {
-          const dynamicPath = route.path(':id');
+        if (typeof route.path === "function") {
+          const dynamicPath = route.path(":id");
           // 使用 path-to-regexp 将路径模板转为正则表达式
           const pathRegex = pathToRegexp(dynamicPath);
           if (pathRegex.test(pathName)) {
@@ -422,7 +422,7 @@ export const findPermissionForPath = (pathName: string): string[] | null => {
       }
 
       // 如果有子路由，递归查找
-      if (typeof route === 'object') {
+      if (typeof route === "object") {
         const result = findInRoutes(route);
         if (result) return result;
       }

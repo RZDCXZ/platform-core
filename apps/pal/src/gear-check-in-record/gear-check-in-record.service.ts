@@ -1,26 +1,26 @@
-import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
+import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import {
   BadRequestException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { MembershipService } from 'src/membership';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
-import { VirtualDeviceService } from 'src/virtual-device';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { MembershipService } from "src/membership";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { CreateGearCheckInRecordDto } from './dto/create-gear-check-in-record.dto';
-import { ListGearCheckInRecordQuery } from './dto/list-gear-check-in-record.dto';
+import { CreateGearCheckInRecordDto } from "./dto/create-gear-check-in-record.dto";
+import { ListGearCheckInRecordQuery } from "./dto/list-gear-check-in-record.dto";
 import {
   GearCheckInRecord,
   GearCheckInRecordDocument,
-} from './entities/gear-check-in-record.entity';
+} from "./entities/gear-check-in-record.entity";
 
 @Injectable()
 export class GearCheckInRecordService {
@@ -46,7 +46,7 @@ export class GearCheckInRecordService {
         message: `Gear ${createDto.gearId} not found`,
         details: [
           {
-            field: 'gearId',
+            field: "gearId",
             message: `Gear ${createDto.gearId} not found`,
           },
         ],
@@ -62,7 +62,7 @@ export class GearCheckInRecordService {
         message: `Virtual device retrieved by gear ${createDto.gearId} not found`,
         details: [
           {
-            field: 'gearId',
+            field: "gearId",
             message: `Virtual device retrieved by gear ${createDto.gearId} not found`,
           },
         ],
@@ -76,7 +76,7 @@ export class GearCheckInRecordService {
       user = await this.userService.get(bindTo);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during gearCheckInRecord creation',
+        "Error retrieving user scope during gearCheckInRecord creation",
         error,
       );
     }

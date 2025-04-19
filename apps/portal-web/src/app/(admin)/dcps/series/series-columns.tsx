@@ -1,29 +1,29 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { Smile } from '@repo/ui/icons';
-import { Tooltip } from '@repo/ui/tooltip';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { Smile } from "@repo/ui/icons";
+import { Tooltip } from "@repo/ui/tooltip";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import type { DeviceSeries } from '@/features/device';
-import { routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import type { DeviceSeries } from "@/features/device";
+import { routes } from "@/lib/routes";
 
 const columnHelper = createColumnHelper<DeviceSeries>();
 export const getSeriesColumns = () => [
-  columnHelper.accessor('seriesName', {
-    header: '设备系列名称',
+  columnHelper.accessor("seriesName", {
+    header: "设备系列名称",
   }),
-  columnHelper.accessor('id', {
-    header: '系列 ID',
+  columnHelper.accessor("id", {
+    header: "系列 ID",
   }),
-  columnHelper.accessor('seriesNo', {
-    header: '系列编号',
+  columnHelper.accessor("seriesNo", {
+    header: "系列编号",
   }),
   columnHelper.display({
-    id: 'actions',
-    header: '操作',
+    id: "actions",
+    header: "操作",
     cell: ({ row }) => {
       return <SeriesTableTaction id={row.original.id} />;
     },

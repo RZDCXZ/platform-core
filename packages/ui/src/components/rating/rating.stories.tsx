@@ -145,19 +145,28 @@ export const Icon: Story = {
       const ratingItems = canvas.getAllByRole("checkbox");
 
       // 验证默认评分值
-      await expect(ratingItems[3]).toHaveClass("ui-mask ui-mask-heart ui-bg-lime-400");
-      await expect(ratingItems[4]).toHaveClass("ui-mask ui-mask-heart ui-bg-green-400");
+      await expect(ratingItems[3]).toHaveClass(
+        "ui-mask ui-mask-heart ui-bg-lime-400",
+      );
+      await expect(ratingItems[4]).toHaveClass(
+        "ui-mask ui-mask-heart ui-bg-green-400",
+      );
 
       // 点击评分项
       await userEvent.click(ratingItems[2]);
 
       // 验证点击后的评分值
-      await expect(ratingItems[2]).toHaveClass("ui-mask ui-mask-heart ui-bg-yellow-400");
-      await expect(ratingItems[3]).toHaveClass("ui-mask ui-mask-heart ui-bg-lime-400");
-      await expect(ratingItems[4]).toHaveClass("ui-mask ui-mask-heart ui-bg-green-400");
+      await expect(ratingItems[2]).toHaveClass(
+        "ui-mask ui-mask-heart ui-bg-yellow-400",
+      );
+      await expect(ratingItems[3]).toHaveClass(
+        "ui-mask ui-mask-heart ui-bg-lime-400",
+      );
+      await expect(ratingItems[4]).toHaveClass(
+        "ui-mask ui-mask-heart ui-bg-green-400",
+      );
     });
   },
-
 };
 
 export const HalfStart: Story = {
@@ -192,17 +201,29 @@ export const HalfStart: Story = {
       const ratingItems = canvas.getAllByRole("checkbox");
 
       // 验证默认评分值
-      await expect(ratingItems[8]).toHaveClass("ui-mask ui-mask-star ui-mask-half-1 ui-bg-green-500");
-      await expect(ratingItems[9]).toHaveClass("ui-mask ui-mask-star ui-mask-half-2 ui-bg-green-500");
+      await expect(ratingItems[8]).toHaveClass(
+        "ui-mask ui-mask-star ui-mask-half-1 ui-bg-green-500",
+      );
+      await expect(ratingItems[9]).toHaveClass(
+        "ui-mask ui-mask-star ui-mask-half-2 ui-bg-green-500",
+      );
 
       // 点击评分项
       await userEvent.click(ratingItems[6]);
 
       // 验证点击后的评分值
-      await expect(ratingItems[6]).toHaveClass("ui-mask ui-mask-star ui-mask-half-1 ui-bg-green-500");
-      await expect(ratingItems[7]).toHaveClass("ui-mask ui-mask-star ui-mask-half-2 ui-bg-green-500");
-      await expect(ratingItems[8]).toHaveClass("ui-mask ui-mask-star ui-mask-half-1 ui-bg-green-500");
-      await expect(ratingItems[9]).toHaveClass("ui-mask ui-mask-star ui-mask-half-2 ui-bg-green-500");
+      await expect(ratingItems[6]).toHaveClass(
+        "ui-mask ui-mask-star ui-mask-half-1 ui-bg-green-500",
+      );
+      await expect(ratingItems[7]).toHaveClass(
+        "ui-mask ui-mask-star ui-mask-half-2 ui-bg-green-500",
+      );
+      await expect(ratingItems[8]).toHaveClass(
+        "ui-mask ui-mask-star ui-mask-half-1 ui-bg-green-500",
+      );
+      await expect(ratingItems[9]).toHaveClass(
+        "ui-mask ui-mask-star ui-mask-half-2 ui-bg-green-500",
+      );
     });
   },
 };

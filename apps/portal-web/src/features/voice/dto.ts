@@ -1,9 +1,9 @@
 import type {
   TtsModel as BaseTtsModel,
   Voice as BaseVoice,
-} from '@haivivi/pal-sdk-ts-fetch';
+} from "@haivivi/pal-sdk-ts-fetch";
 
-import type { TtsModel, Voice } from './types';
+import type { TtsModel, Voice } from "./types";
 
 export function toVoice(voice: BaseVoice): Voice {
   return {

@@ -1,23 +1,23 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getQueueToken } from '@nestjs/bull';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getQueueToken } from "@nestjs/bull";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
-import { settings } from 'src/config';
+import { Campaign, CampaignSchema, CampaignService } from "src/campaign";
+import { settings } from "src/config";
 import {
   DeviceGiftCard,
   DeviceGiftCardSchema,
   DeviceGiftCardService,
-} from 'src/device-gift-card';
-import { OrderCreatedEvent, SubscriptionCreatedRenewedEvent } from 'src/events';
-import { Membership, MembershipService } from 'src/membership';
-import { Order, OrderSchema, OrderService } from 'src/order';
-import { CreateOrderDto } from 'src/order/dto/create-order.dto';
+} from "src/device-gift-card";
+import { OrderCreatedEvent, SubscriptionCreatedRenewedEvent } from "src/events";
+import { Membership, MembershipService } from "src/membership";
+import { Order, OrderSchema, OrderService } from "src/order";
+import { CreateOrderDto } from "src/order/dto/create-order.dto";
 import {
   Plan,
   PlanChannel,
@@ -25,18 +25,18 @@ import {
   PlanSchema,
   PlanService,
   PlanType,
-} from 'src/plan';
-import { CreatePlanDto } from 'src/plan/dto/create-plan.dto';
+} from "src/plan";
+import { CreatePlanDto } from "src/plan/dto/create-plan.dto";
 import {
   Subscription,
   SubscriptionSchema,
   SubscriptionService,
-} from 'src/subscription';
-import { UserService } from 'src/user';
+} from "src/subscription";
+import { UserService } from "src/user";
 
-import { CreatePaymentDto } from './dto/create-payment.dto';
-import { Payment, PaymentSchema } from './entities/payment.entity';
-import { PaymentService } from './payment.service';
+import { CreatePaymentDto } from "./dto/create-payment.dto";
+import { Payment, PaymentSchema } from "./entities/payment.entity";
+import { PaymentService } from "./payment.service";
 
 const mockPayment = (uid, orderId, txn, externalId): CreatePaymentDto => ({
   uid,
@@ -44,7 +44,7 @@ const mockPayment = (uid, orderId, txn, externalId): CreatePaymentDto => ({
   txn,
   purchaseAt: dayjs().toDate(),
   channel: PlanChannel.TEST,
-  amount: '10.23',
+  amount: "10.23",
   externalId,
 });
 
@@ -55,24 +55,24 @@ const mockOrder = (uid, planId): CreateOrderDto => ({
 });
 
 const mockPlan = (): CreatePlanDto => ({
-  name: 'test',
+  name: "test",
   channelItems: [
     {
       channel: PlanChannel.TEST,
-      config: 'sss',
+      config: "sss",
     },
   ],
   type: PlanType.ONE_TIME,
   period: PlanPeriod.MONTH,
-  discountPrice: '20',
+  discountPrice: "20",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-payment-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('PaymentService', () => {
+describe("PaymentService", () => {
   let paymentService: PaymentService;
   let subscriptionService: SubscriptionService;
   let orderService: OrderService;
@@ -113,7 +113,7 @@ describe('PaymentService', () => {
           useValue: subscriptionModel,
         },
         {
-          provide: getQueueToken('pending-renew-subscription-actions'),
+          provide: getQueueToken("pending-renew-subscription-actions"),
           useValue: {
             add: jest.fn(),
           },
@@ -161,7 +161,7 @@ describe('PaymentService', () => {
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -180,23 +180,23 @@ describe('PaymentService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(paymentService).toBeDefined();
     expect(subscriptionService).toBeDefined();
     expect(orderService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createPayment', () => {
-    it('should create a payment', async () => {
+  describe("createPayment", () => {
+    it("should create a payment", async () => {
       const uid = new ObjectId().toString();
       const planId = (await planService.create(mockPlan())).id;
       const oid = (await orderService.create(mockOrder(uid, planId))).id;
-      const toBeCreated = mockPayment(uid, oid, '1', '1');
+      const toBeCreated = mockPayment(uid, oid, "1", "1");
       const payment = await paymentService.create(toBeCreated);
       expect(payment).toBeDefined();
       const { orderId, ...rest } = toBeCreated;
@@ -205,12 +205,12 @@ describe('PaymentService', () => {
     });
   });
 
-  describe('updatePayment', () => {
-    it('should update a payment', async () => {
+  describe("updatePayment", () => {
+    it("should update a payment", async () => {
       const uid = new ObjectId().toString();
       const planId = (await planService.create(mockPlan())).id;
       const oid = (await orderService.create(mockOrder(uid, planId))).id;
-      const toBeCreated = mockPayment(uid, oid, '1', '1');
+      const toBeCreated = mockPayment(uid, oid, "1", "1");
       const payment = await paymentService.create(toBeCreated);
       const updateDoc = {
         orderId: oid,
@@ -223,40 +223,40 @@ describe('PaymentService', () => {
     });
   });
 
-  describe('listPayment', () => {
-    it('should list payment', async () => {
+  describe("listPayment", () => {
+    it("should list payment", async () => {
       const uid = new ObjectId().toString();
       const planId = (await planService.create(mockPlan())).id;
       const oid = (await orderService.create(mockOrder(uid, planId))).id;
-      await paymentService.create(mockPayment(uid, oid, '1', '1'));
-      await paymentService.create(mockPayment(uid, oid, '2', '2'));
-      await paymentService.create(mockPayment(uid, oid, '3', '3'));
+      await paymentService.create(mockPayment(uid, oid, "1", "1"));
+      await paymentService.create(mockPayment(uid, oid, "2", "2"));
+      await paymentService.create(mockPayment(uid, oid, "3", "3"));
       const payments = await paymentService.list({});
       expect(payments).toBeDefined();
       expect(payments).toHaveLength(3);
     });
   });
 
-  describe('countPayment', () => {
-    it('should count payment', async () => {
+  describe("countPayment", () => {
+    it("should count payment", async () => {
       const uid = new ObjectId().toString();
       const planId = (await planService.create(mockPlan())).id;
       const oid = (await orderService.create(mockOrder(uid, planId))).id;
-      await paymentService.create(mockPayment(uid, oid, '1', '1'));
-      await paymentService.create(mockPayment(uid, oid, '2', '2'));
-      await paymentService.create(mockPayment(uid, oid, '3', '3'));
+      await paymentService.create(mockPayment(uid, oid, "1", "1"));
+      await paymentService.create(mockPayment(uid, oid, "2", "2"));
+      await paymentService.create(mockPayment(uid, oid, "3", "3"));
       const count = await paymentService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getPayment', () => {
-    it('should get a payment', async () => {
+  describe("getPayment", () => {
+    it("should get a payment", async () => {
       const uid = new ObjectId().toString();
       const planId = (await planService.create(mockPlan())).id;
       const oid = (await orderService.create(mockOrder(uid, planId))).id;
-      const toBeCreated = mockPayment(uid, oid, '1', '1');
+      const toBeCreated = mockPayment(uid, oid, "1", "1");
       const payment = await paymentService.create(toBeCreated);
       const found = await paymentService.get(payment.id);
       expect(found).toBeDefined();
@@ -266,12 +266,12 @@ describe('PaymentService', () => {
     });
   });
 
-  describe('deletePayment', () => {
-    it('should delete a payment', async () => {
+  describe("deletePayment", () => {
+    it("should delete a payment", async () => {
       const uid = new ObjectId().toString();
       const planId = (await planService.create(mockPlan())).id;
       const oid = (await orderService.create(mockOrder(uid, planId))).id;
-      const toBeCreated = mockPayment(uid, oid, '1', '1');
+      const toBeCreated = mockPayment(uid, oid, "1", "1");
       const payment = await paymentService.create(toBeCreated);
       const deleted = await paymentService.delete(payment.id);
       expect(deleted).toBeDefined();
@@ -281,8 +281,8 @@ describe('PaymentService', () => {
     });
   });
 
-  describe('createWithOrder', () => {
-    it('should create a payment with order', async () => {
+  describe("createWithOrder", () => {
+    it("should create a payment with order", async () => {
       const uid = new ObjectId().toString();
       const planId = (await planService.create(mockPlan())).id;
       const order = await orderService.create(mockOrder(uid, planId));
@@ -306,28 +306,28 @@ describe('PaymentService', () => {
     });
   });
 
-  describe('createWithSubscription', () => {
-    it('should create a payment with subscription', async () => {
+  describe("createWithSubscription", () => {
+    it("should create a payment with subscription", async () => {
       const uid = new ObjectId().toString();
 
       const mPlan = {
-        name: 'test',
+        name: "test",
         channelItems: [
           {
             channel: PlanChannel.DEVICE_GIFT_CARD,
-            config: 'sss',
+            config: "sss",
           },
         ],
         type: PlanType.SUBSCRIPTION,
         period: PlanPeriod.MONTH,
-        discountPrice: '20',
+        discountPrice: "20",
       };
 
       const plan = await planService.create(mPlan);
       const subscription = await subscriptionService.create({
         planId: plan.id,
         uid,
-        nextRenewAt: dayjs().add(1, 'month').toDate(),
+        nextRenewAt: dayjs().add(1, "month").toDate(),
         channel: PlanChannel.DEVICE_GIFT_CARD,
       });
 

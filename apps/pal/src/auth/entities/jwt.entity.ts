@@ -1,5 +1,5 @@
-import { JwtPayload as JwtPayloadBase } from '@repo/shared-module/auth/entities/jwt.entity';
-export type { Acl } from '@repo/shared-module/auth/entities/jwt.entity';
+import { JwtPayload as JwtPayloadBase } from "@repo/shared-module/auth/entities/jwt.entity";
+export type { Acl } from "@repo/shared-module/auth/entities/jwt.entity";
 
 /**
  * @description JWT Payload

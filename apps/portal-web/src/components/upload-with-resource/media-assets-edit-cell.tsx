@@ -1,28 +1,28 @@
-'use client';
+"use client";
 
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   type ColumnDef,
   DataTable,
   EditableCellCustomForm,
-} from '@repo/ui/data-table';
-import { Description, DescriptionContent } from '@repo/ui/description';
-import { FilePreview } from '@repo/ui/file-preview';
-import { Check } from '@repo/ui/icons';
-import { type Control, useForm } from 'react-hook-form';
-import { type z } from 'zod';
+} from "@repo/ui/data-table";
+import { Description, DescriptionContent } from "@repo/ui/description";
+import { FilePreview } from "@repo/ui/file-preview";
+import { Check } from "@repo/ui/icons";
+import { type Control, useForm } from "react-hook-form";
+import { type z } from "zod";
 
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import type { Asset, MediaAssets } from '@/features/character/types';
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import type { Asset, MediaAssets } from "@/features/character/types";
 
-import { FormUploadWithResource } from './form-upload-with-resource';
-import { type ResourceSelectType } from './resource-select-modal';
+import { FormUploadWithResource } from "./form-upload-with-resource";
+import { type ResourceSelectType } from "./resource-select-modal";
 
 export const MEDIA_ASSET_RESOURCE_TYPES = [
-  'image',
-  'mp4',
-  'riv',
-  'gif',
+  "image",
+  "mp4",
+  "riv",
+  "gif",
 ] as const;
 
 export type MediaAssetResourceType =
@@ -195,20 +195,20 @@ function MediaCell({
 const getColumns = (
   control: Control<MediaAssetsFormData>,
   mediaAssets?: MediaAssetsRecord,
-  dir = 'portal/character',
+  dir = "portal/character",
 ): ColumnDef<MediaAssetField>[] => [
   {
-    accessorKey: 'type',
-    header: '',
+    accessorKey: "type",
+    header: "",
     cell: ({ row }) => <div className="font-medium">{row.original.type}</div>,
   },
   {
-    accessorKey: 'image',
-    header: '图片',
+    accessorKey: "image",
+    header: "图片",
     cell: ({ row }) => (
       <MediaCell
         accept="image/*"
-        allowedResourceTypes={['image/']}
+        allowedResourceTypes={["image/"]}
         assetType="image"
         className="!gap-0"
         control={control}
@@ -219,12 +219,12 @@ const getColumns = (
     ),
   },
   {
-    accessorKey: 'gif',
-    header: 'GIF',
+    accessorKey: "gif",
+    header: "GIF",
     cell: ({ row }) => (
       <MediaCell
         accept="image/*"
-        allowedResourceTypes={['image/']}
+        allowedResourceTypes={["image/"]}
         assetType="gif"
         className="!gap-0"
         control={control}
@@ -235,12 +235,12 @@ const getColumns = (
     ),
   },
   {
-    accessorKey: 'riv',
-    header: '动画',
+    accessorKey: "riv",
+    header: "动画",
     cell: ({ row }) => (
       <MediaCell
         accept=".riv"
-        allowedResourceTypes={['riv/']}
+        allowedResourceTypes={["riv/"]}
         assetType="riv"
         className="!gap-0"
         control={control}
@@ -251,12 +251,12 @@ const getColumns = (
     ),
   },
   {
-    accessorKey: 'mp4',
-    header: '视频',
+    accessorKey: "mp4",
+    header: "视频",
     cell: ({ row }) => (
       <MediaCell
         accept="video/*"
-        allowedResourceTypes={['video/']}
+        allowedResourceTypes={["video/"]}
         assetType="mp4"
         className="!gap-0"
         control={control}
@@ -267,8 +267,8 @@ const getColumns = (
     ),
   },
   {
-    accessorKey: 'filled',
-    header: '已填',
+    accessorKey: "filled",
+    header: "已填",
     cell: ({ row }) => {
       const field = row.original.field;
       return hasAnyAsset(field, mediaAssets) ? <Check size={20} /> : null;
@@ -281,7 +281,7 @@ export function MediaAssetsEditCell<T = MediaAssetsRecord>({
   id,
   mediaAssets,
   onUpdate,
-  dir = 'portal/',
+  dir = "portal/",
   schema,
   fields,
 }: {
@@ -343,33 +343,33 @@ const renderAsset = (asset?: Asset) => {
 // 定义查看模式的表格列配置
 const mediaAssetViewColumns: ColumnDef<MediaAssetData>[] = [
   {
-    accessorKey: 'type',
-    header: '',
+    accessorKey: "type",
+    header: "",
     cell: ({ row }) => <div className="font-medium">{row.original.type}</div>,
   },
   {
-    accessorKey: 'image',
-    header: '图片',
+    accessorKey: "image",
+    header: "图片",
     cell: ({ row }) => renderAsset(row.original.image),
   },
   {
-    accessorKey: 'gif',
-    header: 'GIF',
+    accessorKey: "gif",
+    header: "GIF",
     cell: ({ row }) => renderAsset(row.original.gif),
   },
   {
-    accessorKey: 'riv',
-    header: '动画',
+    accessorKey: "riv",
+    header: "动画",
     cell: ({ row }) => renderAsset(row.original.riv),
   },
   {
-    accessorKey: 'mp4',
-    header: '视频',
+    accessorKey: "mp4",
+    header: "视频",
     cell: ({ row }) => renderAsset(row.original.mp4),
   },
   {
-    accessorKey: 'filled',
-    header: '已填',
+    accessorKey: "filled",
+    header: "已填",
     cell: ({ row }) => {
       const hasData = Boolean(
         row.original.image?.url ||

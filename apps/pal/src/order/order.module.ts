@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { PlanModule } from 'src/plan';
-import { UserModule } from 'src/user';
+import { PlanModule } from "src/plan";
+import { UserModule } from "src/user";
 
-import { Order, OrderSchema } from './entities/order.entity';
-import { OrderController } from './order.controller';
-import { OrderService } from './order.service';
+import { Order, OrderSchema } from "./entities/order.entity";
+import { OrderController } from "./order.controller";
+import { OrderService } from "./order.service";
 
 @Module({
   imports: [

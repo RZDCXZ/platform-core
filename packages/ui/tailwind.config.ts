@@ -1,12 +1,12 @@
-import sharedConfig from '@repo/tailwind-config';
-import daisyuiPlugin from 'daisyui';
-import type { Config } from 'tailwindcss';
-import plugin from 'tailwindcss/plugin';
+import sharedConfig from "@repo/tailwind-config";
+import daisyuiPlugin from "daisyui";
+import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
-import { getDaisyUIConfig } from './src/lib/theme';
+import { getDaisyUIConfig } from "./src/lib/theme";
 
 const myPlugin = plugin(function ({ addVariant, e }) {
-  addVariant('svg-path', [
+  addVariant("svg-path", [
     // @ts-expect-error
     ({ modifySelectors, separator }: any) => {
       modifySelectors(({ className }: any) => {
@@ -18,17 +18,17 @@ const myPlugin = plugin(function ({ addVariant, e }) {
 
 const config: Pick<
   Config,
-  'prefix' | 'presets' | 'content' | 'plugins' | 'darkMode' | 'daisyui'
+  "prefix" | "presets" | "content" | "plugins" | "darkMode" | "daisyui"
 > = {
   content: [
-    './src/**/*.tsx',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './.storybook/**/*.{js,jsx,ts,tsx,mdx}',
+    "./src/**/*.tsx",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./.storybook/**/*.{js,jsx,ts,tsx,mdx}",
   ],
-  prefix: 'ui-',
+  prefix: "ui-",
   presets: [sharedConfig],
   plugins: [daisyuiPlugin, myPlugin],
-  darkMode: 'class',
+  darkMode: "class",
   daisyui: getDaisyUIConfig(),
 };
 

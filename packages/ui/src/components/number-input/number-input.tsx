@@ -36,11 +36,16 @@ const formatNumber = (value: number, precision = 0): number => {
 // 根据尺寸获取图标大小
 const getIconSize = (size?: ComponentSize) => {
   switch (size) {
-    case "lg": return 18;
-    case "md": return 16;
-    case "sm": return 14;
-    case "xs": return 12;
-    default: return 16;
+    case "lg":
+      return 18;
+    case "md":
+      return 16;
+    case "sm":
+      return 14;
+    case "xs":
+      return 12;
+    default:
+      return 16;
   }
 };
 
@@ -64,10 +69,10 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       onBlur,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [internalValue, setInternalValue] = useState<number | null>(
-      value !== undefined ? value : defaultValue ?? null
+      value !== undefined ? value : (defaultValue ?? null),
     );
     const containerRef = useRef<HTMLDivElement>(null);
     const iconSize = getIconSize(size);
@@ -86,7 +91,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       setInternalValue(numberVal);
       const clampedValue = Math.min(Math.max(numberVal, min), max);
       const formattedValue = formatNumber(clampedValue, precision);
-      
+
       if (formattedValue !== numberVal) {
         setTimeout(() => {
           setInternalValue(formattedValue);
@@ -99,7 +104,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       const currentValue = internalValue ?? 0;
       const newValue = formatNumber(
         Math.min(currentValue + step, max),
-        precision
+        precision,
       );
       setInternalValue(newValue);
       onChange?.(newValue);
@@ -109,7 +114,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       const currentValue = internalValue ?? 0;
       const newValue = formatNumber(
         Math.max(currentValue - step, min),
-        precision
+        precision,
       );
       setInternalValue(newValue);
       onChange?.(newValue);
@@ -119,7 +124,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       onBlur?.(e);
 
       const val = e.target.value;
-      
+
       const numberVal = Number(val);
       if (isNaN(numberVal)) {
         const defaultVal = 0;
@@ -137,7 +142,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             "ui-border-offset": borderOffset,
             "ui-bg-gray-200": disabled,
           },
-          className
+          className,
         )}
         data-theme={dataTheme}
         ref={containerRef}
@@ -150,19 +155,24 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           max={max}
           min={min}
           onBlur={handleBlur}
-          onChange={(e) => { handleChange(e.target.value); }}
+          onChange={(e) => {
+            handleChange(e.target.value);
+          }}
           ref={ref}
           size={size}
           step={step}
           value={internalValue === null ? "" : String(internalValue)}
         />
-        
+
         {!hideControls && (
           <div className="ui-flex ui-flex-col ui-border-l ui-border-gray-200">
             <Button
-              className={cn('ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-tr hover:ui-bg-gray-50 ui-border-0 ui-text-gray-400 hover:ui-text-gray-400 ui-shadow-none', {
-                "!ui-bg-gray-200": disabled || (internalValue ?? 0) >= max,
-              })}
+              className={cn(
+                "ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-tr hover:ui-bg-gray-50 ui-border-0 ui-text-gray-400 hover:ui-text-gray-400 ui-shadow-none",
+                {
+                  "!ui-bg-gray-200": disabled || (internalValue ?? 0) >= max,
+                },
+              )}
               disabled={disabled || (internalValue ?? 0) >= max}
               onClick={increment}
               variant="outline"
@@ -170,9 +180,12 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               <ChevronUpIcon size={iconSize} />
             </Button>
             <Button
-              className={cn('ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-br hover:ui-bg-gray-50 ui-border-0 ui-border-t ui-border-gray-200 hover:ui-border-gray-200 ui-text-gray-400 hover:ui-text-gray-400 ui-shadow-none', {
-                "!ui-bg-gray-200": disabled || (internalValue ?? 0) <= min,
-              })}
+              className={cn(
+                "ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-br hover:ui-bg-gray-50 ui-border-0 ui-border-t ui-border-gray-200 hover:ui-border-gray-200 ui-text-gray-400 hover:ui-text-gray-400 ui-shadow-none",
+                {
+                  "!ui-bg-gray-200": disabled || (internalValue ?? 0) <= min,
+                },
+              )}
               disabled={disabled || (internalValue ?? 0) <= min}
               onClick={decrement}
               variant="outline"
@@ -183,7 +196,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 NumberInput.displayName = "NumberInput";

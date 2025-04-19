@@ -2,16 +2,16 @@ import {
   ExecutionContext,
   ForbiddenException,
   Injectable,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { AccessControlGuard } from '@repo/shared-module/access-control/access-control.guard';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import { Observable } from 'rxjs';
+} from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { AccessControlGuard } from "@repo/shared-module/access-control/access-control.guard";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { Observable } from "rxjs";
 
-import { IS_PUBLIC_KEY } from 'src/common';
-import { settings } from 'src/config';
+import { IS_PUBLIC_KEY } from "src/common";
+import { settings } from "src/config";
 
-const rootDir = __dirname + '/../../';
+const rootDir = __dirname + "/../../";
 
 @Injectable()
 export class PushAccessControlGuard extends AccessControlGuard {

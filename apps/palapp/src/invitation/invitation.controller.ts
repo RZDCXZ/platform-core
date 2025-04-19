@@ -1,17 +1,17 @@
-import { Controller, Get, Param } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Controller, Get, Param } from "@nestjs/common";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
-import { Public } from 'src/auth';
-import { CharacterService, PalAppCharacter } from 'src/character';
-import { PalAppUser, UserService } from 'src/user';
-import { VirtualDeviceService } from 'src/virtual-device';
+import { Public } from "src/auth";
+import { CharacterService, PalAppCharacter } from "src/character";
+import { PalAppUser, UserService } from "src/user";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { PalAppInvitation } from './entities/invitation.entity';
-import { InvitationService } from './invitation.service';
+import { PalAppInvitation } from "./entities/invitation.entity";
+import { InvitationService } from "./invitation.service";
 
-@ApiTags('invitations')
+@ApiTags("invitations")
 @Public()
-@Controller('invitations')
+@Controller("invitations")
 export class InvitationController {
   constructor(
     private readonly virtualDeviceService: VirtualDeviceService,
@@ -23,13 +23,13 @@ export class InvitationController {
   /**
    * Find invitation by id
    */
-  @ApiOperation({ operationId: 'getInvitation' })
+  @ApiOperation({ operationId: "getInvitation" })
   @ApiOkResponse({
-    description: 'The invitation with expected id.',
+    description: "The invitation with expected id.",
     type: PalAppInvitation,
   })
-  @Get(':invitationId')
-  async get(@Param('invitationId') invitationId: string) {
+  @Get(":invitationId")
+  async get(@Param("invitationId") invitationId: string) {
     const invitation = await this.invitationService.get(invitationId);
 
     const virtualDevice = await this.virtualDeviceService.get(

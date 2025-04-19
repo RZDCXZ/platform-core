@@ -1,13 +1,13 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
+import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { Partner } from 'src/partner';
-import { ResourceLabel } from 'src/resource-label';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { Partner } from "src/partner";
+import { ResourceLabel } from "src/resource-label";
 
 @Schema()
 export class ResourceDoc {
@@ -44,7 +44,7 @@ export class ResourceDoc {
     type: [
       {
         type: SchemaTypes.ObjectId,
-        ref: 'ResourceLabel',
+        ref: "ResourceLabel",
         autopopulate: true,
       },
     ],

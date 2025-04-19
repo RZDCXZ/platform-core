@@ -1,4 +1,4 @@
-import { Type } from 'class-transformer';
+import { Type } from "class-transformer";
 import {
   IsBooleanString,
   IsDate,
@@ -6,7 +6,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
 export class QueryDto {
   /**
@@ -58,7 +58,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_gte'?: Date;
+  "createAt_gte"?: Date;
 
   /**
    * 创建时间大于该时间
@@ -66,7 +66,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_gt'?: Date;
+  "createAt_gt"?: Date;
 
   /**
    * 创建时间小于该时间
@@ -74,7 +74,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_lt'?: Date;
+  "createAt_lt"?: Date;
 
   /**
    * 更新时间小于等于该时间
@@ -82,7 +82,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_lte'?: Date;
+  "createAt_lte"?: Date;
 
   /**
    * 更新时间大于等于该时间
@@ -90,7 +90,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'updateAt_gte'?: Date;
+  "updateAt_gte"?: Date;
 
   /**
    * 更新时间大于该时间
@@ -98,7 +98,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'updateAt_gt'?: Date;
+  "updateAt_gt"?: Date;
 
   /**
    * 更新时间小于该时间
@@ -106,7 +106,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'updateAt_lt'?: Date;
+  "updateAt_lt"?: Date;
 
   /**
    * 更新时间小于等于该时间
@@ -114,7 +114,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'updateAt_lte'?: Date;
+  "updateAt_lte"?: Date;
 
   /**
    * 删除时间大于等于该时间
@@ -122,7 +122,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'deleteAt_gte'?: Date;
+  "deleteAt_gte"?: Date;
 
   /**
    * 删除时间大于该时间
@@ -130,7 +130,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'deleteAt_gt'?: Date;
+  "deleteAt_gt"?: Date;
 
   /**
    * 删除时间小于该时间
@@ -138,7 +138,7 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'deleteAt_lt'?: Date;
+  "deleteAt_lt"?: Date;
 
   /**
    * 删除时间小于等于该时间
@@ -146,5 +146,5 @@ export class QueryDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'deleteAt_lte'?: Date;
+  "deleteAt_lte"?: Date;
 }

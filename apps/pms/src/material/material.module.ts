@@ -1,11 +1,11 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { CounterModule } from 'src/counter';
+import { CounterModule } from "src/counter";
 
-import { Material, MaterialSchema } from './entities/material.entity';
-import { MaterialController } from './material.controller';
-import { MaterialService } from './material.service';
+import { Material, MaterialSchema } from "./entities/material.entity";
+import { MaterialController } from "./material.controller";
+import { MaterialService } from "./material.service";
 
 @Module({
   imports: [

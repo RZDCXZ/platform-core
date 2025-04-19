@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
 import {
   formatTime,
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
-} from '@repo/ts-utils/helpers';
-import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
+} from "@repo/ts-utils/helpers";
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from '@repo/ui/description';
-import { Drawer } from '@repo/ui/drawer';
-import { Loading } from '@repo/ui/loading';
+} from "@repo/ui/description";
+import { Drawer } from "@repo/ui/drawer";
+import { Loading } from "@repo/ui/loading";
 
-import { type CardsInfo, getUserInfo } from '@/app/(admin)/sn-lookup/action';
+import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
 
-import { useIpModal } from './ip-modal';
+import { useIpModal } from "./ip-modal";
 
 interface UserInfoDrawerProps {
   userId?: string;
@@ -29,7 +29,7 @@ interface UserInfoDrawerProps {
 export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [userInfo, setUserInfo] = useState<CardsInfo['userInfo'] | null>(null);
+  const [userInfo, setUserInfo] = useState<CardsInfo["userInfo"] | null>(null);
   const { handleIpClick, IpModalComponent } = useIpModal();
 
   // 获取用户信息
@@ -53,8 +53,8 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
 
   // 添加辅助函数处理实名制状态显示
   const getVerificationStatus = (verified?: boolean) => {
-    if (verified === undefined) return '--';
-    return verified ? '是' : '否';
+    if (verified === undefined) return "--";
+    return verified ? "是" : "否";
   };
 
   return (
@@ -83,10 +83,10 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                       <DescriptionItem label="注册时间">
                         {userInfo.user?.createAt
                           ? toFriendlyTimeFormat(userInfo.user.createAt, {
-                              unit: 'day',
+                              unit: "day",
                               length: 30,
                             })
-                          : '--'}
+                          : "--"}
                       </DescriptionItem>
                       <DescriptionItem label="手机号">
                         {getFormattedPhoneNumber({
@@ -114,15 +114,15 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                                 </Badge>
                               ),
                             )
-                          : '--'}
+                          : "--"}
                       </DescriptionItem>
                       <DescriptionItem label="会员有效期">
                         {userInfo.membership?.expireAt
                           ? formatTime(
                               userInfo.membership.expireAt,
-                              'YYYY-MM-DD HH:mm:ss',
+                              "YYYY-MM-DD HH:mm:ss",
                             )
-                          : '--'}
+                          : "--"}
                       </DescriptionItem>
                       <DescriptionItem label="注册 IP">
                         {userInfo.user?.registerIp ? (
@@ -137,7 +137,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                             {userInfo.user.registerIp}
                           </span>
                         ) : (
-                          '--'
+                          "--"
                         )}
                       </DescriptionItem>
                       <DescriptionItem label="实名制">
@@ -174,7 +174,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
           className="text-[#2962FF] cursor-pointer hover:underline"
           onClick={handleOpenDrawer}
         >
-          {userId ? userId.slice(-6) : '--'}
+          {userId ? userId.slice(-6) : "--"}
         </span>
       </Drawer>
       {IpModalComponent}

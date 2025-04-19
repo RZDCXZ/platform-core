@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { Session, SessionSchema } from './entities/session.entity';
-import { SessionController } from './session.controller';
-import { SessionService } from './session.service';
+import { Session, SessionSchema } from "./entities/session.entity";
+import { SessionController } from "./session.controller";
+import { SessionService } from "./session.service";
 
 @Module({
   imports: [

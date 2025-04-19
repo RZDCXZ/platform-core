@@ -1,8 +1,8 @@
-import fs from 'fs';
-import { Stream } from 'stream';
+import fs from "fs";
+import { Stream } from "stream";
 
-import * as exceljs from 'exceljs';
-import { CellValue } from 'exceljs';
+import * as exceljs from "exceljs";
+import { CellValue } from "exceljs";
 
 export async function excelStreamingReader(
   file: string | Stream,
@@ -10,7 +10,7 @@ export async function excelStreamingReader(
   batchHandler?: (data: any[]) => Promise<void>,
 ) {
   let stream: Stream;
-  if (typeof file === 'string') {
+  if (typeof file === "string") {
     stream = fs.createReadStream(file);
   } else {
     stream = file;
@@ -40,7 +40,7 @@ export async function excelStreamingReader(
           const index = columnIndexMap.get(column);
           rowData[column] = (row.values as CellValue[])[index];
         });
-        rowData['rowNumber'] = row.number;
+        rowData["rowNumber"] = row.number;
         data.push(rowData);
         if (data.length >= batchSize) {
           batchHandler && (await batchHandler(data));

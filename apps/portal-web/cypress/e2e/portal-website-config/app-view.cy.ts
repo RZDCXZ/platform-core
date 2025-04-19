@@ -1,13 +1,13 @@
 /// <reference types="cypress" />
 
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import type { UserAndNamespace } from 'cypress/support/commands';
-import { upsertPortalAppList } from 'cypress/support/seed';
+import type { UserAndNamespace } from "cypress/support/commands";
+import { upsertPortalAppList } from "cypress/support/seed";
 
-describe('Portal App List View', () => {
+describe("Portal App List View", () => {
   const testEmail = faker.internet.email();
-  const [nickname, ns] = testEmail.split('@');
+  const [nickname, ns] = testEmail.split("@");
 
   // 测试用户
   let userWithoutPermission: UserAndNamespace;
@@ -18,7 +18,7 @@ describe('Portal App List View', () => {
   const testUserWithoutPermission = {
     nickname: `${nickname}-no-perm`,
     email: `${nickname}-no-perm@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-no-perm.${ns}`,
     roles: [],
   };
@@ -26,17 +26,17 @@ describe('Portal App List View', () => {
   const testUserWithViewPermission = {
     nickname: `${nickname}-view`,
     email: `${nickname}-view@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-view.${ns}`,
-    roles: ['pt:hvv.pwc:view', 'pt:hvv.pwc:admin'],
+    roles: ["pt:hvv.pwc:view", "pt:hvv.pwc:admin"],
   };
 
   const testUserWithEditPermission = {
     nickname: `${nickname}-edit`,
     email: `${nickname}-edit@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-edit.${ns}`,
-    roles: ['pt:hvv.pwc:edit', 'pt:hvv.pwc:view', 'pt:hvv.pwc:admin'],
+    roles: ["pt:hvv.pwc:edit", "pt:hvv.pwc:view", "pt:hvv.pwc:admin"],
   };
 
   // 应用测试数据
@@ -68,44 +68,44 @@ describe('Portal App List View', () => {
     cy.wrap(upsertPortalAppList(testAppData));
   });
 
-  context('权限验证', () => {
-    it('无权限用户应重定向到无权限页面', () => {
+  context("权限验证", () => {
+    it("无权限用户应重定向到无权限页面", () => {
       cy.loginViaUi(
         testUserWithoutPermission.email,
         testUserWithoutPermission.password,
         testUserWithoutPermission.ns,
       );
-      cy.visit('/portal-website-config/app');
-      cy.url().should('include', '/403');
+      cy.visit("/portal-website-config/app");
+      cy.url().should("include", "/403");
     });
 
-    it('有view权限用户应显示页面但无编辑按钮', () => {
+    it("有view权限用户应显示页面但无编辑按钮", () => {
       cy.loginViaUi(
         testUserWithViewPermission.email,
         testUserWithViewPermission.password,
         testUserWithViewPermission.ns,
       );
-      cy.visit('/portal-website-config/app');
+      cy.visit("/portal-website-config/app");
 
-      cy.get('[data-cy="app-edit-button"]').should('not.exist');
+      cy.get('[data-cy="app-edit-button"]').should("not.exist");
     });
   });
 
-  context('应用列表展示', () => {
+  context("应用列表展示", () => {
     beforeEach(() => {
       cy.loginViaUi(
         testUserWithEditPermission.email,
         testUserWithEditPermission.password,
         testUserWithEditPermission.ns,
       );
-      cy.visit('/portal-website-config/app');
+      cy.visit("/portal-website-config/app");
     });
 
-    it('应正确显示应用列表', () => {
+    it("应正确显示应用列表", () => {
       // 验证表格行数 应该有相应的子元素个数
       cy.get('[data-cy="table-body"]')
         .children()
-        .should('have.length', testAppData.items.length);
+        .should("have.length", testAppData.items.length);
 
       // 验证第一条数据
       const firstApp = testAppData.items[0];
@@ -113,16 +113,16 @@ describe('Portal App List View', () => {
         .children()
         .first()
         .within(() => {
-          cy.get('[data-cy="app-icon"]').should('have.attr', 'src');
-          cy.get('[data-cy="app-name"]').should('contain', firstApp.name);
-          cy.get('[data-cy="app-id"]').should('contain', firstApp.appId);
+          cy.get('[data-cy="app-icon"]').should("have.attr", "src");
+          cy.get('[data-cy="app-name"]').should("contain", firstApp.name);
+          cy.get('[data-cy="app-id"]').should("contain", firstApp.appId);
         });
     });
 
-    it('应显示编辑按钮并可跳转', () => {
-      cy.get('[data-cy="app-edit-button"]').should('exist').click();
+    it("应显示编辑按钮并可跳转", () => {
+      cy.get('[data-cy="app-edit-button"]').should("exist").click();
 
-      cy.url().should('include', '/portal-website-config/app');
+      cy.url().should("include", "/portal-website-config/app");
     });
   });
 

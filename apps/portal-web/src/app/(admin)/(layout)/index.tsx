@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { usePathname } from 'next/navigation';
+import { usePathname } from "next/navigation";
 
-import { useApplicationContext } from '@/contexts/application';
-import { useLayoutContext } from '@/contexts/layout';
+import { useApplicationContext } from "@/contexts/application";
+import { useLayoutContext } from "@/contexts/layout";
 
-import { Leftbar } from './slots/leftbar';
-import { Topbar } from './slots/topbar';
+import { Leftbar } from "./slots/leftbar";
+import { Topbar } from "./slots/topbar";
 
 interface IAdminLayoutProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- children can be of any type

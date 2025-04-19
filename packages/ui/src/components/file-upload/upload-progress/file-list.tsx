@@ -24,7 +24,12 @@ function UploadItem({
   const lastProgress = progress[progress.length - 1];
   if (state === FILE_STATES.FINISHED) {
     return (
-      <div className={cn("ui-flex ui-w-full ui-justify-start ui-items-center ui-gap-2", className)}>
+      <div
+        className={cn(
+          "ui-flex ui-w-full ui-justify-start ui-items-center ui-gap-2",
+          className,
+        )}
+      >
         <Paperclip className="ui-flex-none" size={14} />
         <div className="ui-flex-grow ui-flex ui-justify-between ui-items-center">
           {success && url ? (
@@ -110,7 +115,13 @@ export function FileList({
   return (
     <div className="ui-py-2 ui-space-y-2">
       {Object.entries(uploads).map(([id, upload]) => (
-        <UploadItem className={uploadItemClassName} id={id} key={id} onDelete={onDelete} upload={upload} />
+        <UploadItem
+          className={uploadItemClassName}
+          id={id}
+          key={id}
+          onDelete={onDelete}
+          upload={upload}
+        />
       ))}
     </div>
   );

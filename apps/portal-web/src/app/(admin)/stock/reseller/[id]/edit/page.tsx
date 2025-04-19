@@ -1,17 +1,17 @@
-import { toShortMongoId } from '@repo/ts-utils/helpers';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { toShortMongoId } from "@repo/ts-utils/helpers";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { getResellerById } from '@/app/(admin)/stock/reseller/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import type { Reseller } from '@/features/reseller';
-import { routes } from '@/lib/routes';
+import { getResellerById } from "@/app/(admin)/stock/reseller/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import type { Reseller } from "@/features/reseller";
+import { routes } from "@/lib/routes";
 
-import { EditReseller } from './edit-reseller';
-import { EditResellerProvider } from './use-edit-reseller';
+import { EditReseller } from "./edit-reseller";
+import { EditResellerProvider } from "./use-edit-reseller";
 
 export const metadata: Metadata = {
-  title: '编辑经销商',
+  title: "编辑经销商",
 };
 
 const EditResellerPage = async ({ params }: { params: { id: string } }) => {
@@ -28,12 +28,12 @@ const EditResellerPage = async ({ params }: { params: { id: string } }) => {
     <div>
       <PageTitle
         breadCrumbItems={[
-          { label: '库存管理', path: routes.apps.stock.reseller.index.path },
+          { label: "库存管理", path: routes.apps.stock.reseller.index.path },
           {
             label: toShortMongoId(params.id),
             path: routes.apps.stock.reseller.show.path(params.id),
           },
-          { label: '编辑经销商', active: true },
+          { label: "编辑经销商", active: true },
         ]}
         title="编辑经销商"
       />

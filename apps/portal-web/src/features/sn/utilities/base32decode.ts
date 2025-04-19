@@ -2,19 +2,19 @@
 export function base32Decode(input: string, variant: string) {
   let alphabet: string;
 
-  const RFC4648 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-  const RFC4648_HEX = '0123456789ABCDEFGHIJKLMNOPQRSTUV';
-  const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const RFC4648 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const RFC4648_HEX = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
+  const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
   switch (variant) {
-    case 'RFC3548':
-    case 'RFC4648':
+    case "RFC3548":
+    case "RFC4648":
       alphabet = RFC4648;
       break;
-    case 'RFC4648-HEX':
+    case "RFC4648-HEX":
       alphabet = RFC4648_HEX;
       break;
-    case 'Crockford':
+    case "Crockford":
       alphabet = CROCKFORD;
       break;
     default:
@@ -22,7 +22,7 @@ export function base32Decode(input: string, variant: string) {
   }
 
   // Remove any padding characters ('=')
-  const formatted = input.replace(/=+$/, '');
+  const formatted = input.replace(/=+$/, "");
 
   let bits = 0;
   let value = 0;

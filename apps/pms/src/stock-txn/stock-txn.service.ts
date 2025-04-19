@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateStockTxnDto } from './dto/create-stock-txn.dto';
-import { ListStockTxnQuery } from './dto/list-stock-txn.dto';
-import { UpdateStockTxnDto } from './dto/update-stock-txn.dto';
-import { StockTxn, StockTxnDocument } from './entities/stock-txn.entity';
+import { CreateStockTxnDto } from "./dto/create-stock-txn.dto";
+import { ListStockTxnQuery } from "./dto/list-stock-txn.dto";
+import { UpdateStockTxnDto } from "./dto/update-stock-txn.dto";
+import { StockTxn, StockTxnDocument } from "./entities/stock-txn.entity";
 
 @Injectable()
 export class StockTxnService {

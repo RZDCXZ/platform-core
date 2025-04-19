@@ -12,7 +12,7 @@ const meta = {
         component: "ColorPicker 组件用于选择颜色。",
       },
       story: {
-        height: '400px',
+        height: "400px",
       },
     },
   },
@@ -50,10 +50,23 @@ const meta = {
     },
     color: {
       control: "select",
-      options: ["primary", "secondary", "accent", "ghost", "link", "info", "success", "warning", "error"],
+      options: [
+        "primary",
+        "secondary",
+        "accent",
+        "ghost",
+        "link",
+        "info",
+        "success",
+        "warning",
+        "error",
+      ],
       description: "选择器颜色",
       table: {
-        type: { summary: "primary | secondary | accent | ghost | link | info | success | warning | error" },
+        type: {
+          summary:
+            "primary | secondary | accent | ghost | link | info | success | warning | error",
+        },
       },
     },
     placeholder: {
@@ -123,13 +136,13 @@ export const Default: Story = {
     defaultValue: "#1890ff",
   },
   play: async ({ canvasElement, step }) => {
-    await step("验证点击后显示颜色选择器面板", async () => {      
+    await step("验证点击后显示颜色选择器面板", async () => {
       await waitFor(async () => {
         const trigger = canvasElement.querySelector(".ui-input");
         expect(trigger).toBeInTheDocument();
-      
+
         await userEvent.click(trigger!);
-        
+
         // 等待颜色选择器面板出现
         await waitFor(async () => {
           const colorPanel = document.querySelector(".chrome-picker");
@@ -163,13 +176,13 @@ export const Disabled: Story = {
       await waitFor(async () => {
         const trigger = canvasElement.querySelector(".ui-input");
         expect(trigger).toBeInTheDocument();
-      
+
         await userEvent.click(trigger!);
-        
+
         // 验证颜色选择器面板没有出现
         const colorPanel = document.querySelector(".chrome-picker");
         expect(colorPanel).not.toBeInTheDocument();
       });
     });
   },
-}; 
+};

@@ -1,12 +1,12 @@
-import React from 'react';
+import React from "react";
 
-import { Avatar } from '@repo/ui/avatar';
-import { Card, CardBody } from '@repo/ui/cards';
+import { Avatar } from "@repo/ui/avatar";
+import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
 interface UserProfileProps {
   avatar: string;

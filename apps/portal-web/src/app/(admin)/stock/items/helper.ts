@@ -1,12 +1,12 @@
-import { lodash } from '@repo/ts-utils/lodash';
+import { lodash } from "@repo/ts-utils/lodash";
 
 import type {
   DeviceSeries,
   DeviceStockStatus,
   ListDeviceQuery,
-} from '@/features/device';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+} from "@/features/device";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
 export const toQuery = (
   searchParams: SearchParamsType,
@@ -27,14 +27,14 @@ export const toQuery = (
     limit,
     ...(stockStatus
       ? {
-          'stockState.status': lodash.isArray(stockStatus)
+          "stockState.status": lodash.isArray(stockStatus)
             ? (stockStatus as DeviceStockStatus[])
             : ([stockStatus] as DeviceStockStatus[]),
         }
       : {}),
     ...(stockReseller
       ? {
-          'stockState.reseller': lodash.isArray(stockReseller)
+          "stockState.reseller": lodash.isArray(stockReseller)
             ? stockReseller
             : [stockReseller],
         }

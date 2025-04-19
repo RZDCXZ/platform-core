@@ -1,7 +1,7 @@
 export interface ListDeviceGiftCardsQuery {
   _limit?: number;
   _offset?: number;
-  _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  _sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   campaignId?: string;
   code?: string;
   expireAt_gt?: Date;
@@ -39,7 +39,7 @@ export interface Campaign {
   updateBy?: string;
 }
 
-export type Gender = 'MALE' | 'FEMALE' | 'UNKNOWN';
+export type Gender = "MALE" | "FEMALE" | "UNKNOWN";
 
 export interface Child {
   gender?: Gender;
@@ -51,15 +51,15 @@ export interface Child {
 }
 
 export type FamilyMemberRelationship =
-  | 'MOM'
-  | 'DAD'
-  | 'GRANDMA'
-  | 'GRANDPA'
-  | 'UNCLE'
-  | 'AUNTIE'
-  | 'SISTER'
-  | 'BROTHER'
-  | 'OTHER';
+  | "MOM"
+  | "DAD"
+  | "GRANDMA"
+  | "GRANDPA"
+  | "UNCLE"
+  | "AUNTIE"
+  | "SISTER"
+  | "BROTHER"
+  | "OTHER";
 
 export interface VdFamilyMember {
   relationship?: FamilyMemberRelationship;
@@ -149,24 +149,24 @@ export interface VirtualDevice {
 }
 
 export type PlanChannel =
-  | 'APP_STORE'
-  | 'WECHAT'
-  | 'ALIPAY'
-  | 'TEST'
-  | 'DISCOUNT_ORDER_TICKET'
-  | 'DEVICE_GIFT_CARD'
-  | 'DEVICE_FIRST_BIND';
+  | "APP_STORE"
+  | "WECHAT"
+  | "ALIPAY"
+  | "TEST"
+  | "DISCOUNT_ORDER_TICKET"
+  | "DEVICE_GIFT_CARD"
+  | "DEVICE_FIRST_BIND";
 
 export interface PlanChannelItem {
   channel: PlanChannel;
   config: string;
 }
 
-export type OrderStatus = 'CREATED' | 'UNPAID' | 'COMPLETED' | 'CANCELLED';
+export type OrderStatus = "CREATED" | "UNPAID" | "COMPLETED" | "CANCELLED";
 
-export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
+export type PlanType = "ONE_TIME" | "SUBSCRIPTION";
 
-export type PlanPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
+export type PlanPeriod = "MONTH" | "QUARTER" | "YEAR";
 
 export interface Plan {
   channels: PlanChannel[];

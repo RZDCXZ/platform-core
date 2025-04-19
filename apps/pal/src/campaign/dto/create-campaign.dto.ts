@@ -1,10 +1,10 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsNotEmpty, IsNumber } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsNotEmpty, IsNumber } from "class-validator";
 
-import { CampaignDoc } from '../entities/campaign.entity';
+import { CampaignDoc } from "../entities/campaign.entity";
 
 export class CreateCampaignDto extends OmitType(CampaignDoc, [
-  'freePlan',
+  "freePlan",
 ] as const) {
   @IsNotEmpty()
   @IsNumber()

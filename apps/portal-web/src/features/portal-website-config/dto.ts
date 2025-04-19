@@ -4,7 +4,7 @@ import type {
   PortalMenu as BasePortalMenu,
   PortalMenuItem as BasePortalMenuItem,
   PortalApp as BasePortalApp,
-} from '@haivivi/portal-sdk-ts-fetch';
+} from "@haivivi/portal-sdk-ts-fetch";
 
 import type {
   PortalAd,
@@ -12,7 +12,7 @@ import type {
   PortalBaseInfo,
   PortalMenu,
   PortalMenuItem,
-} from './types';
+} from "./types";
 
 /**
  * 转换 portal base info

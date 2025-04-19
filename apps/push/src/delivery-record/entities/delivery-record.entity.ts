@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsArray,
   IsDate,
@@ -12,28 +12,28 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
-import { helper } from 'src/lib/mongoose-helper';
+import { helper } from "src/lib/mongoose-helper";
 import {
   AppPushContent,
   EmailContent,
   InboxContent,
   MessageChannel,
   SMSContent,
-} from 'src/message/entities/message.entity';
-import { MongoBaseDoc, MongoEntity } from 'src/mongo';
+} from "src/message/entities/message.entity";
+import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
 // 投递状态枚举
 export enum DeliveryStatus {
-  PENDING = 'PENDING', // 待发送
-  SENDING = 'SENDING', // 发送中
-  SENT = 'SENT', // 已发送
-  DELIVERED = 'DELIVERED', // 已送达
-  READ = 'READ', // 已读取
-  FAILED = 'FAILED', // 发送失败
-  RECALLED = 'RECALLED', // 已撤回
-  EXPIRED = 'EXPIRED', // 已过期
+  PENDING = "PENDING", // 待发送
+  SENDING = "SENDING", // 发送中
+  SENT = "SENT", // 已发送
+  DELIVERED = "DELIVERED", // 已送达
+  READ = "READ", // 已读取
+  FAILED = "FAILED", // 发送失败
+  RECALLED = "RECALLED", // 已撤回
+  EXPIRED = "EXPIRED", // 已过期
 }
 
 @Schema({ _id: false })
@@ -73,7 +73,7 @@ export const DeliveryRecordContentSchema = helper(
 );
 export class DeliveryRecordContent extends DeliveryRecordContentDoc {}
 
-@Schema({ collection: 'push_deliveryrecords' })
+@Schema({ collection: "push_deliveryrecords" })
 export class DeliveryRecordDoc extends MongoBaseDoc {
   /**
    * 项目ID
@@ -104,7 +104,7 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageChannel)
-  @ApiProperty({ enum: MessageChannel, enumName: 'MessageChannel' })
+  @ApiProperty({ enum: MessageChannel, enumName: "MessageChannel" })
   @Prop()
   channel!: MessageChannel;
 
@@ -137,7 +137,7 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeliveryStatus)
-  @ApiProperty({ enum: DeliveryStatus, enumName: 'DeliveryStatus' })
+  @ApiProperty({ enum: DeliveryStatus, enumName: "DeliveryStatus" })
   @Prop()
   status!: DeliveryStatus;
 

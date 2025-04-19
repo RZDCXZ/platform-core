@@ -1,33 +1,33 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
-import { settings } from 'src/config';
-import { Order, OrderSchema } from 'src/order';
-import { UserService } from 'src/user';
+import { Campaign, CampaignSchema, CampaignService } from "src/campaign";
+import { settings } from "src/config";
+import { Order, OrderSchema } from "src/order";
+import { UserService } from "src/user";
 
-import { DeviceGiftCardService } from './device-gift-card.service';
-import { CreateDeviceGiftCardDto } from './dto/create-device-gift-card.dto';
+import { DeviceGiftCardService } from "./device-gift-card.service";
+import { CreateDeviceGiftCardDto } from "./dto/create-device-gift-card.dto";
 import {
   DeviceGiftCard,
   DeviceGiftCardSchema,
-} from './entities/device-gift-card.entity';
+} from "./entities/device-gift-card.entity";
 
 const mockDeviceGiftCard = (): CreateDeviceGiftCardDto => ({
   campaignId: new ObjectId().toString(),
-  code: 'code',
-  tags: ['tag1', 'tag2'],
+  code: "code",
+  tags: ["tag1", "tag2"],
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-gift-card-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('DeviceGiftCardService', () => {
+describe("DeviceGiftCardService", () => {
   let deviceGiftCardService: DeviceGiftCardService;
   let campaignService: CampaignService;
   let mongoConnection: Connection;
@@ -76,7 +76,7 @@ describe('DeviceGiftCardService', () => {
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -95,18 +95,18 @@ describe('DeviceGiftCardService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deviceGiftCardModel).toBeDefined();
     expect(campaignModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDeviceGiftCard', () => {
-    it('should create a deviceGiftCard', async () => {
+  describe("createDeviceGiftCard", () => {
+    it("should create a deviceGiftCard", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -125,15 +125,15 @@ describe('DeviceGiftCardService', () => {
     });
   });
 
-  describe('updateDeviceGiftCard', () => {
-    it('should update a deviceGiftCard', async () => {
+  describe("updateDeviceGiftCard", () => {
+    it("should update a deviceGiftCard", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
         toBeCreated,
         expireAt,
       );
-      const updateDoc = { tags: ['tag1'] };
+      const updateDoc = { tags: ["tag1"] };
       const updated = await deviceGiftCardService.update(
         deviceGiftCard.id,
         updateDoc,
@@ -151,18 +151,18 @@ describe('DeviceGiftCardService', () => {
     });
   });
 
-  describe('listDeviceGiftCard', () => {
-    it('should list deviceGiftCard', async () => {
+  describe("listDeviceGiftCard", () => {
+    it("should list deviceGiftCard", async () => {
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: 'code1' },
+        { ...mockDeviceGiftCard(), code: "code1" },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: 'code2' },
+        { ...mockDeviceGiftCard(), code: "code2" },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: 'code3' },
+        { ...mockDeviceGiftCard(), code: "code3" },
         new Date(),
       );
       const deviceGiftCard = await deviceGiftCardService.list({});
@@ -171,18 +171,18 @@ describe('DeviceGiftCardService', () => {
     });
   });
 
-  describe('countDeviceGiftCard', () => {
-    it('should count deviceGiftCard', async () => {
+  describe("countDeviceGiftCard", () => {
+    it("should count deviceGiftCard", async () => {
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: 'code1' },
+        { ...mockDeviceGiftCard(), code: "code1" },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: 'code2' },
+        { ...mockDeviceGiftCard(), code: "code2" },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: 'code3' },
+        { ...mockDeviceGiftCard(), code: "code3" },
         new Date(),
       );
       const count = await deviceGiftCardService.count({});
@@ -191,8 +191,8 @@ describe('DeviceGiftCardService', () => {
     });
   });
 
-  describe('getDeviceGiftCard', () => {
-    it('should get a deviceGiftCard', async () => {
+  describe("getDeviceGiftCard", () => {
+    it("should get a deviceGiftCard", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -211,8 +211,8 @@ describe('DeviceGiftCardService', () => {
     });
   });
 
-  describe('deleteDeviceGiftCard', () => {
-    it('should delete a deviceGiftCard', async () => {
+  describe("deleteDeviceGiftCard", () => {
+    it("should delete a deviceGiftCard", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(

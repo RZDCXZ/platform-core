@@ -1,23 +1,23 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
 
-import { PageContainer } from '@/components/page-container';
-import type { Character } from '@/features/character';
-import type { ListPartnerQuery } from '@/features/partner';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { PageContainer } from "@/components/page-container";
+import type { Character } from "@/features/character";
+import type { ListPartnerQuery } from "@/features/partner";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
 import {
   listCharactersWithDigitalContents,
   listAllTags,
   listAllChatTopics,
-} from './action';
-import CharacterSearchBar from './character-search';
-import { CharacterTable } from './character-table';
-import { CharactersProvider } from './use-character';
+} from "./action";
+import CharacterSearchBar from "./character-search";
+import { CharacterTable } from "./character-table";
+import { CharactersProvider } from "./use-character";
 
 export const metadata: Metadata = {
-  title: '角色数字内容配置 - Portal',
+  title: "角色数字内容配置 - Portal",
 };
 const toQuery = (searchParams: SearchParamsType): ListPartnerQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
@@ -42,8 +42,8 @@ async function CharacterListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '角色数字内容配置', active: true },
-        { label: '角色列表', active: true },
+        { label: "角色数字内容配置", active: true },
+        { label: "角色列表", active: true },
       ]}
       title="角色列表"
     >

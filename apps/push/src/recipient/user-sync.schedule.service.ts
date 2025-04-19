@@ -1,9 +1,9 @@
-import { listUsers } from '@haivivi/auth-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { AnyBulkWriteOperation, Model } from 'mongoose';
+import { listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { AnyBulkWriteOperation, Model } from "mongoose";
 
-import { Recipient, RecipientDocument } from './entities/recipient.entity';
+import { Recipient, RecipientDocument } from "./entities/recipient.entity";
 
 @Injectable()
 export class UserSyncScheduleService {

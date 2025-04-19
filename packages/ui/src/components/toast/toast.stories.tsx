@@ -60,7 +60,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始状态应该没有显示toast", async () => {
       const initialToast = canvas.queryByText("Default toast");
       await expect(initialToast).toBeNull();
@@ -69,13 +69,15 @@ export const Default: Story = {
     await step("点击按钮后应该显示toast", async () => {
       const button = canvas.getByRole("button", { name: "显示默认提示" });
       await userEvent.click(button);
-      
+
       await waitFor(() => {
         const toast = canvas.getByText("Default toast");
         expect(toast).toBeInTheDocument();
       });
-      
-      const toastContainer = canvas.getByText("Default toast").closest(".ui-toast");
+
+      const toastContainer = canvas
+        .getByText("Default toast")
+        .closest(".ui-toast");
       expect(toastContainer).toHaveClass("ui-toast-end");
       expect(toastContainer).toHaveClass("ui-toast-bottom");
     });
@@ -102,7 +104,7 @@ export const WithAlert: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始状态应该没有显示alert toast", async () => {
       const initialAlert = canvas.queryByText("新消息已到达");
       await expect(initialAlert).toBeNull();
@@ -111,16 +113,18 @@ export const WithAlert: Story = {
     await step("点击按钮后应该显示带Alert的toast", async () => {
       const button = canvas.getByRole("button", { name: "显示警告提示" });
       await userEvent.click(button);
-      
+
       await waitFor(() => {
         const alertText = canvas.getByText("新消息已到达");
         expect(alertText).toBeInTheDocument();
       });
-      
-      const alertElement = canvas.getByText("新消息已到达").closest(".ui-alert");
+
+      const alertElement = canvas
+        .getByText("新消息已到达")
+        .closest(".ui-alert");
       expect(alertElement).toBeInTheDocument();
       expect(alertElement).toHaveClass("ui-alert-info");
-      
+
       const toastContainer = alertElement?.closest(".ui-toast");
       expect(toastContainer).toHaveClass("ui-toast-end");
       expect(toastContainer).toHaveClass("ui-toast-bottom");
@@ -149,7 +153,7 @@ export const Multiple: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始状态应该没有显示多条提示", async () => {
       const initialInfoAlert = canvas.queryByText("新消息已到达");
       const initialSuccessAlert = canvas.queryByText("消息发送成功");
@@ -160,23 +164,27 @@ export const Multiple: Story = {
     await step("点击按钮后应该显示多条Alert提示", async () => {
       const button = canvas.getByRole("button", { name: "显示多条提示" });
       await userEvent.click(button);
-      
+
       await waitFor(() => {
         const infoAlert = canvas.getByText("新消息已到达");
         const successAlert = canvas.getByText("消息发送成功");
         expect(infoAlert).toBeInTheDocument();
         expect(successAlert).toBeInTheDocument();
       });
-      
-      const infoAlertElement = canvas.getByText("新消息已到达").closest(".ui-alert");
-      const successAlertElement = canvas.getByText("消息发送成功").closest(".ui-alert");
-      
+
+      const infoAlertElement = canvas
+        .getByText("新消息已到达")
+        .closest(".ui-alert");
+      const successAlertElement = canvas
+        .getByText("消息发送成功")
+        .closest(".ui-alert");
+
       expect(infoAlertElement).toHaveClass("ui-alert-info");
       expect(successAlertElement).toHaveClass("ui-alert-success");
-      
+
       const toastContainer = infoAlertElement?.closest(".ui-toast");
       expect(successAlertElement?.closest(".ui-toast")).toBe(toastContainer);
-      
+
       expect(toastContainer).toHaveClass("ui-toast-end");
       expect(toastContainer).toHaveClass("ui-toast-bottom");
     });

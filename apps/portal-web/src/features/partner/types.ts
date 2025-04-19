@@ -71,9 +71,9 @@ export interface Warehouse {
   type: WarehouseType;
   name: string;
 }
-export type WarehouseType = 'NORMAL' | 'AFTER_SALE';
+export type WarehouseType = "NORMAL" | "AFTER_SALE";
 
-export type OutboundType = 'RETAIL' | 'WHOLESALE';
+export type OutboundType = "RETAIL" | "WHOLESALE";
 export interface Store {
   outboundType: OutboundType;
   name: string;
@@ -96,7 +96,7 @@ export interface ListPartnerQuery {
   name_like?: string;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 
 export interface CreatePartnerDto {

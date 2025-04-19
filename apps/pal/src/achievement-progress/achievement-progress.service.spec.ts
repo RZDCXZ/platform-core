@@ -1,39 +1,39 @@
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
 // eslint-disable-next-line import/order
 import {
   AchievementType,
   AchievementTypeSchema,
   AchievementTypeService,
-} from 'src/achievement-type';
-import { AchievementService } from 'src/achievement/achievement.service';
+} from "src/achievement-type";
+import { AchievementService } from "src/achievement/achievement.service";
 import {
   Achievement,
   AchievementSchema,
-} from 'src/achievement/entities/achievement.entity';
-import { settings } from 'src/config';
-import { DeviceLogService } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { OrderService } from 'src/order';
-import { PlanService } from 'src/plan';
-import { UserService } from 'src/user';
+} from "src/achievement/entities/achievement.entity";
+import { settings } from "src/config";
+import { DeviceLogService } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { OrderService } from "src/order";
+import { PlanService } from "src/plan";
+import { UserService } from "src/user";
 import {
   VirtualDevice,
   VirtualDeviceSchema,
   VirtualDeviceService,
-} from 'src/virtual-device';
+} from "src/virtual-device";
 
-import { AchievementProgressService } from './achievement-progress.service';
-import { CreateAchievementProgressDto } from './dto/create-achievement-progress.dto';
+import { AchievementProgressService } from "./achievement-progress.service";
+import { CreateAchievementProgressDto } from "./dto/create-achievement-progress.dto";
 import {
   AchievementProgress,
   AchievementProgressSchema,
   ProgressStatus,
-} from './entities/achievement-progress.entity';
+} from "./entities/achievement-progress.entity";
 
 const uid = new ObjectId().toString();
 
@@ -51,7 +51,7 @@ const mockAchievementProgress = (
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-achievement-progress-test`;
 
-describe('AchievementProgressService', () => {
+describe("AchievementProgressService", () => {
   let achievementProgressService: AchievementProgressService;
   let achievementTypeService: AchievementTypeService;
   let achievementService: AchievementService;
@@ -115,7 +115,7 @@ describe('AchievementProgressService', () => {
           useValue: {},
         },
         {
-          provide: 'AIOT_CLIENT',
+          provide: "AIOT_CLIENT",
           useValue: {},
         },
         {
@@ -143,7 +143,7 @@ describe('AchievementProgressService', () => {
     userService.get = jest.fn().mockReturnValue({
       id: uid,
       ns: settings.init.namespace.key,
-      scope: 'scope',
+      scope: "scope",
     });
   });
 
@@ -161,17 +161,17 @@ describe('AchievementProgressService', () => {
     }
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(achievementProgressModel).toBeDefined();
   });
 
-  describe('createAchievementProgress', () => {
-    it('should create a AchievementProgress', async () => {
+  describe("createAchievementProgress", () => {
+    it("should create a AchievementProgress", async () => {
       const toBeCreated = mockAchievementProgress();
       const achievementProgress =
         await achievementProgressService.create(toBeCreated);
@@ -194,8 +194,8 @@ describe('AchievementProgressService', () => {
     });
   });
 
-  describe('updateAchievementProgress', () => {
-    it('should update a AchievementProgress', async () => {
+  describe("updateAchievementProgress", () => {
+    it("should update a AchievementProgress", async () => {
       const toBeCreated = mockAchievementProgress();
       const AchievementProgress =
         await achievementProgressService.create(toBeCreated);
@@ -211,8 +211,8 @@ describe('AchievementProgressService', () => {
     });
   });
 
-  describe('listAchievementProgress', () => {
-    it('should list AchievementProgress', async () => {
+  describe("listAchievementProgress", () => {
+    it("should list AchievementProgress", async () => {
       await achievementProgressService.create(mockAchievementProgress());
       await achievementProgressService.create(mockAchievementProgress());
       await achievementProgressService.create(mockAchievementProgress());
@@ -222,8 +222,8 @@ describe('AchievementProgressService', () => {
     });
   });
 
-  describe('countAchievementProgress', () => {
-    it('should count AchievementProgress', async () => {
+  describe("countAchievementProgress", () => {
+    it("should count AchievementProgress", async () => {
       await achievementProgressService.create(mockAchievementProgress());
       await achievementProgressService.create(mockAchievementProgress());
       await achievementProgressService.create(mockAchievementProgress());
@@ -233,8 +233,8 @@ describe('AchievementProgressService', () => {
     });
   });
 
-  describe('getAchievementProgress', () => {
-    it('should get a AchievementProgress', async () => {
+  describe("getAchievementProgress", () => {
+    it("should get a AchievementProgress", async () => {
       const toBeCreated = mockAchievementProgress();
       const achievementProgress =
         await achievementProgressService.create(toBeCreated);
@@ -255,8 +255,8 @@ describe('AchievementProgressService', () => {
     });
   });
 
-  describe('deleteAchievementProgress', () => {
-    it('should delete a AchievementProgress', async () => {
+  describe("deleteAchievementProgress", () => {
+    it("should delete a AchievementProgress", async () => {
       const toBeCreated = mockAchievementProgress();
       const achievementProgress =
         await achievementProgressService.create(toBeCreated);
@@ -277,8 +277,8 @@ describe('AchievementProgressService', () => {
     });
   });
 
-  describe('sealAchievementProgress', () => {
-    it('should seal a finished AchievementProgress', async () => {
+  describe("sealAchievementProgress", () => {
+    it("should seal a finished AchievementProgress", async () => {
       const toBeCreated = mockAchievementProgress(
         ProgressStatus.UNFINISHED,
         100,
@@ -305,7 +305,7 @@ describe('AchievementProgressService', () => {
       expect(sealed1.finishedNo).toBe(2);
     });
 
-    it('should seal a unfinished AchievementProgress', async () => {
+    it("should seal a unfinished AchievementProgress", async () => {
       const toBeCreated = mockAchievementProgress(
         ProgressStatus.UNFINISHED,
         80,

@@ -1,40 +1,40 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Plan, PlanSchema, PlanService } from 'src/plan';
-import { UserService } from 'src/user';
+import { settings } from "src/config";
+import { Plan, PlanSchema, PlanService } from "src/plan";
+import { UserService } from "src/user";
 
-import { DiscountOrderTicketService } from './discount-order-ticket.service';
-import { CreateDiscountOrderTicketDto } from './dto/create-discount-order-ticket.dto';
-import { UpdateDiscountOrderTicketDto } from './dto/update-discount-order-ticket.dto';
+import { DiscountOrderTicketService } from "./discount-order-ticket.service";
+import { CreateDiscountOrderTicketDto } from "./dto/create-discount-order-ticket.dto";
+import { UpdateDiscountOrderTicketDto } from "./dto/update-discount-order-ticket.dto";
 import {
   DiscountOrderTicket,
   DiscountOrderTicketSchema,
   DOTOperationAction,
   DOTStatus,
-} from './entities/discount-order-ticket.entity';
+} from "./entities/discount-order-ticket.entity";
 
 const mockDiscountOrderTicket = (): CreateDiscountOrderTicketDto => ({
   customerId: new ObjectId().toString(),
-  customerName: 'customerName',
-  deviceSn: 'deviceSn',
+  customerName: "customerName",
+  deviceSn: "deviceSn",
   planId: new ObjectId().toString(),
-  note: 'note',
-  images: ['images'],
+  note: "note",
+  images: ["images"],
 });
 
 const createtor = new ObjectId().toString();
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-discount-order-ticket-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('DiscountOrderTicketService', () => {
+describe("DiscountOrderTicketService", () => {
   let dotService: DiscountOrderTicketService;
   let planService: PlanService;
   let mongoConnection: Connection;
@@ -73,7 +73,7 @@ describe('DiscountOrderTicketService', () => {
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -92,18 +92,18 @@ describe('DiscountOrderTicketService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(dotModel).toBeDefined();
     expect(dotService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDiscountOrderTicket', () => {
-    it('should create a DiscountOrderTicket', async () => {
+  describe("createDiscountOrderTicket", () => {
+    it("should create a DiscountOrderTicket", async () => {
       const toBeCreated = mockDiscountOrderTicket();
       const discountOrderTicket = await dotService.create(
         toBeCreated,
@@ -127,14 +127,14 @@ describe('DiscountOrderTicketService', () => {
     });
   });
 
-  describe('updateDiscountOrderTicket', () => {
-    it('should update a DiscountOrderTicket', async () => {
+  describe("updateDiscountOrderTicket", () => {
+    it("should update a DiscountOrderTicket", async () => {
       const toBeCreated = mockDiscountOrderTicket();
       const discountOrderTicket = await dotService.create(
         toBeCreated,
         createtor,
       );
-      const updateDoc: UpdateDiscountOrderTicketDto = { note: 'new note' };
+      const updateDoc: UpdateDiscountOrderTicketDto = { note: "new note" };
       const updated = await dotService.update(
         discountOrderTicket.id,
         updateDoc,
@@ -150,8 +150,8 @@ describe('DiscountOrderTicketService', () => {
     });
   });
 
-  describe('listDiscountOrderTicket', () => {
-    it('should list DiscountOrderTickets', async () => {
+  describe("listDiscountOrderTicket", () => {
+    it("should list DiscountOrderTickets", async () => {
       await dotService.create(mockDiscountOrderTicket(), createtor);
       await dotService.create(mockDiscountOrderTicket(), createtor);
       await dotService.create(mockDiscountOrderTicket(), createtor);
@@ -161,8 +161,8 @@ describe('DiscountOrderTicketService', () => {
     });
   });
 
-  describe('countDiscountOrderTicket', () => {
-    it('should count DiscountOrderTickets', async () => {
+  describe("countDiscountOrderTicket", () => {
+    it("should count DiscountOrderTickets", async () => {
       await dotService.create(mockDiscountOrderTicket(), createtor);
       await dotService.create(mockDiscountOrderTicket(), createtor);
       await dotService.create(mockDiscountOrderTicket(), createtor);
@@ -172,8 +172,8 @@ describe('DiscountOrderTicketService', () => {
     });
   });
 
-  describe('getDiscountOrderTicket', () => {
-    it('should get a DiscountOrderTicket', async () => {
+  describe("getDiscountOrderTicket", () => {
+    it("should get a DiscountOrderTicket", async () => {
       const toBeCreated = mockDiscountOrderTicket();
       const discountOrderTicket = await dotService.create(
         toBeCreated,
@@ -191,8 +191,8 @@ describe('DiscountOrderTicketService', () => {
     });
   });
 
-  describe('deleteDiscountOrderTicket', () => {
-    it('should delete a DiscountOrderTicket', async () => {
+  describe("deleteDiscountOrderTicket", () => {
+    it("should delete a DiscountOrderTicket", async () => {
       const toBeCreated = mockDiscountOrderTicket();
       const discountOrderTicket = await dotService.create(
         toBeCreated,
@@ -210,8 +210,8 @@ describe('DiscountOrderTicketService', () => {
     });
   });
 
-  describe('operations', () => {
-    it('should approve a DiscountOrderTicket', async () => {
+  describe("operations", () => {
+    it("should approve a DiscountOrderTicket", async () => {
       const toBeCreated = mockDiscountOrderTicket();
       const discountOrderTicket = await dotService.create(
         toBeCreated,
@@ -222,7 +222,7 @@ describe('DiscountOrderTicketService', () => {
         discountOrderTicket.id,
         operatorId,
         {
-          note: 'approved-note',
+          note: "approved-note",
         },
       );
 
@@ -230,10 +230,10 @@ describe('DiscountOrderTicketService', () => {
       expect(approved.status).toBe(DOTStatus.APPROVED);
       expect(approved.operations.length).toBe(2);
       expect(approved.operations[1].operatorId).toBe(operatorId);
-      expect(approved.operations[1].note).toBe('approved-note');
+      expect(approved.operations[1].note).toBe("approved-note");
     });
 
-    it('should reject a DiscountOrderTicket', async () => {
+    it("should reject a DiscountOrderTicket", async () => {
       const toBeCreated = mockDiscountOrderTicket();
       const discountOrderTicket = await dotService.create(
         toBeCreated,
@@ -244,7 +244,7 @@ describe('DiscountOrderTicketService', () => {
         discountOrderTicket.id,
         operatorId,
         {
-          note: 'rejected-note',
+          note: "rejected-note",
         },
       );
 
@@ -252,10 +252,10 @@ describe('DiscountOrderTicketService', () => {
       expect(rejected.status).toBe(DOTStatus.REJECTED);
       expect(rejected.operations.length).toBe(2);
       expect(rejected.operations[1].operatorId).toBe(operatorId);
-      expect(rejected.operations[1].note).toBe('rejected-note');
+      expect(rejected.operations[1].note).toBe("rejected-note");
     });
 
-    it('should reopen a DiscountOrderTicket', async () => {
+    it("should reopen a DiscountOrderTicket", async () => {
       const toBeCreated = mockDiscountOrderTicket();
       const discountOrderTicket = await dotService.create(
         toBeCreated,
@@ -266,7 +266,7 @@ describe('DiscountOrderTicketService', () => {
         discountOrderTicket.id,
         operatorId,
         {
-          note: 'reopened-note',
+          note: "reopened-note",
         },
       );
 
@@ -274,7 +274,7 @@ describe('DiscountOrderTicketService', () => {
       expect(reopened.status).toBe(DOTStatus.PENDING);
       expect(reopened.operations.length).toBe(2);
       expect(reopened.operations[1].operatorId).toBe(operatorId);
-      expect(reopened.operations[1].note).toBe('reopened-note');
+      expect(reopened.operations[1].note).toBe("reopened-note");
     });
   });
 });

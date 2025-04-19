@@ -1,16 +1,16 @@
-'use client';
-import { Badge } from '@repo/ui/badge';
-import { Card, CardBody } from '@repo/ui/cards';
+"use client";
+import { Badge } from "@repo/ui/badge";
+import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionTitle,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
-import { FilePreview } from '@repo/ui/file-preview';
+} from "@repo/ui/description";
+import { FilePreview } from "@repo/ui/file-preview";
 
-import type { Partner } from '@/features/partner';
-import { getRoleText } from '@/features/role';
+import type { Partner } from "@/features/partner";
+import { getRoleText } from "@/features/role";
 
 function PartnerDetail({ partner }: { partner: Partner }) {
   return (
@@ -20,21 +20,21 @@ function PartnerDetail({ partner }: { partner: Partner }) {
           <DescriptionTitle title="配置信息" />
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem data-cy="partner-name" key="1" label="名称:">
-              {partner.name || '--'}
+              {partner.name || "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-login-ns-key"
               key="2"
               label="登录命名空间:"
             >
-              {partner.loginNsKey || '--'}
+              {partner.loginNsKey || "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-login-email-domain"
               key="3"
               label="登录邮箱域:"
             >
-              {partner.loginEmailDomain || '--'}
+              {partner.loginEmailDomain || "--"}
             </DescriptionItem>
             <DescriptionItem data-cy="partner-roles" key="4" label="角色范围:">
               {partner.acl?.roles?.length
@@ -47,7 +47,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
                       {getRoleText(role)}
                     </Badge>
                   ))
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-namespaces"
@@ -63,7 +63,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
                       {namespace}
                     </Badge>
                   ))
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-products"
@@ -79,7 +79,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
                       {product}
                     </Badge>
                   ))
-                : '--'}
+                : "--"}
             </DescriptionItem>
           </DescriptionContent>
         </Description>
@@ -91,28 +91,28 @@ function PartnerDetail({ partner }: { partner: Partner }) {
               key="1"
               label="企业全称:"
             >
-              {partner.fullName || '--'}
+              {partner.fullName || "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-usci-code"
               key="2"
               label="统一社会信用代码:"
             >
-              {partner.usciCode || '--'}
+              {partner.usciCode || "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-contact-name"
               key="3"
               label="企业联系人:"
             >
-              {partner.contactName || '--'}
+              {partner.contactName || "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-contact-num"
               key="4"
               label="企业联系方式:"
             >
-              {partner.contactNum || '--'}
+              {partner.contactNum || "--"}
             </DescriptionItem>
             <DescriptionItem
               data-cy="partner-license-pic"

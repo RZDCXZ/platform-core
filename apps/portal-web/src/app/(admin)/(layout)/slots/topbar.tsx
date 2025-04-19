@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { cn } from '@repo/ui/helpers';
-import { Menu } from '@repo/ui/icons';
-import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from '@repo/ui/navbar';
+import { Button } from "@repo/ui/button";
+import { cn } from "@repo/ui/helpers";
+import { Menu } from "@repo/ui/icons";
+import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
 
-import { NotificationButton } from '@/app/(admin)/(layout)/components/notification-button';
-import { SearchButton } from '@/app/(admin)/(layout)/components/search-button';
-import { ThemeToggleButton } from '@/components/theme-toggle-button';
-import { UserMenu } from '@/components/user-menu';
-import { useLayoutContext } from '@/contexts/layout';
+import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
+import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
+import { ThemeToggleButton } from "@/components/theme-toggle-button";
+import { UserMenu } from "@/components/user-menu";
+import { useLayoutContext } from "@/contexts/layout";
 
 interface ITopbarProps {
   className?: string;
@@ -24,7 +24,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
   return (
     <Navbar
       className={cn(
-        'topbar-wrapper z-10 border-b border-base-200 !px-[56px] !min-h-[56px]',
+        "topbar-wrapper z-10 border-b border-base-200 !px-[56px] !min-h-[56px]",
         className,
       )}
     >

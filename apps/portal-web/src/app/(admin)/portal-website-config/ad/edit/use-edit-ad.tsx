@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useFieldArray, useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useFieldArray, useForm } from "react-hook-form";
 
-import { upsertAd } from '@/app/(admin)/portal-website-config/action';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { upsertAd } from "@/app/(admin)/portal-website-config/action";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
-import type { FormSchemaType } from './schema';
-import { formSchema } from './schema';
+import type { FormSchemaType } from "./schema";
+import { formSchema } from "./schema";
 
 interface HookProp {
   images?: string[];
@@ -27,7 +27,7 @@ const useHook = ({ images }: HookProp) => {
     useForm<FormSchemaType>({
       resolver: zodResolver(formSchema),
       defaultValues: {
-        items: images?.map((image) => ({ image })) || [{ image: '' }],
+        items: images?.map((image) => ({ image })) || [{ image: "" }],
       },
     });
 
@@ -42,7 +42,7 @@ const useHook = ({ images }: HookProp) => {
   const { fields, append, remove, move, replace, prepend } =
     useFieldArray<FormSchemaType>({
       control,
-      name: 'items',
+      name: "items",
     });
 
   const onSubmit = handleSubmit(async (data) => {
@@ -52,12 +52,12 @@ const useHook = ({ images }: HookProp) => {
         data.items.map((item) => item.image), // 直接使用表单中的图片数据
       );
       if (response.success) {
-        toaster.success('portal 广告图片已更新');
+        toaster.success("portal 广告图片已更新");
         router.push(routes.apps.portalWebsiteConfig.ad.index.path);
       } else if (response.errors) {
         setErrors(response.errors);
       } else {
-        toaster.error(response.message || 'portal 广告图片更新失败');
+        toaster.error(response.message || "portal 广告图片更新失败");
       }
     } finally {
       setIsLoading(false);

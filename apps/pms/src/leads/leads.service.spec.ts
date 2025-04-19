@@ -1,13 +1,13 @@
-import { faker } from '@faker-js/faker/locale/af_ZA';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker/locale/af_ZA";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreateLeadsDto } from './dto/create-leads.dto';
-import { Leads, LeadsSchema } from './entities/leads.entity';
-import { LeadsService } from './leads.service';
+import { CreateLeadsDto } from "./dto/create-leads.dto";
+import { Leads, LeadsSchema } from "./entities/leads.entity";
+import { LeadsService } from "./leads.service";
 
 const mockLeads = (): CreateLeadsDto => ({
   email: faker.internet.email(),
@@ -15,7 +15,7 @@ const mockLeads = (): CreateLeadsDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-leads-test`;
 
-describe('LeadsService', () => {
+describe("LeadsService", () => {
   let leadsService: LeadsService;
   let mongoConnection: Connection;
   let leadsModel: Model<Leads>;
@@ -51,18 +51,18 @@ describe('LeadsService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(leadsModel).toBeDefined();
     expect(leadsService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createLeads', () => {
-    it('should create a leads', async () => {
+  describe("createLeads", () => {
+    it("should create a leads", async () => {
       const toBeCreated = mockLeads();
       const leads = await leadsService.create(toBeCreated);
       expect(leads).toBeDefined();
@@ -70,8 +70,8 @@ describe('LeadsService', () => {
     });
   });
 
-  describe('updateLeads', () => {
-    it('should update a leads', async () => {
+  describe("updateLeads", () => {
+    it("should update a leads", async () => {
       const toBeCreated = mockLeads();
       const leads = await leadsService.create(toBeCreated);
       const updateDoc = { email: faker.internet.email() };
@@ -83,8 +83,8 @@ describe('LeadsService', () => {
     });
   });
 
-  describe('listLeads', () => {
-    it('should list leadss', async () => {
+  describe("listLeads", () => {
+    it("should list leadss", async () => {
       await leadsService.create(mockLeads());
       await leadsService.create(mockLeads());
       await leadsService.create(mockLeads());
@@ -94,8 +94,8 @@ describe('LeadsService', () => {
     });
   });
 
-  describe('countLeads', () => {
-    it('should count leadss', async () => {
+  describe("countLeads", () => {
+    it("should count leadss", async () => {
       await leadsService.create(mockLeads());
       await leadsService.create(mockLeads());
       await leadsService.create(mockLeads());
@@ -105,8 +105,8 @@ describe('LeadsService', () => {
     });
   });
 
-  describe('getLeads', () => {
-    it('should get a leads', async () => {
+  describe("getLeads", () => {
+    it("should get a leads", async () => {
       const toBeCreated = mockLeads();
       const leads = await leadsService.create(toBeCreated);
       const found = await leadsService.get(leads.id);
@@ -115,8 +115,8 @@ describe('LeadsService', () => {
     });
   });
 
-  describe('deleteLeads', () => {
-    it('should delete a leads', async () => {
+  describe("deleteLeads", () => {
+    it("should delete a leads", async () => {
       const toBeCreated = mockLeads();
       const leads = await leadsService.create(toBeCreated);
       const deleted = await leadsService.delete(leads.id);

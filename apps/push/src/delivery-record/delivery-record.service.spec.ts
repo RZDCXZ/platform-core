@@ -1,50 +1,50 @@
-import { faker } from '@faker-js/faker';
-import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
-import { getUser, listUsers } from '@haivivi/auth-sdk-ts-fetch';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { getUser, listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { CreateMessageDto } from 'src/message/dto/create-message.dto';
+import { settings } from "src/config";
+import { CreateMessageDto } from "src/message/dto/create-message.dto";
 import {
   Message,
   MessageChannel,
   MessagePushActionEnum,
   MessageSchema,
   MessageStatus,
-} from 'src/message/entities/message.entity';
-import { MessageService } from 'src/message/message.service';
-import { CreateProjectDto } from 'src/project/dto/create-project.dto';
+} from "src/message/entities/message.entity";
+import { MessageService } from "src/message/message.service";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from 'src/project/entities/project.entity';
-import { ProjectService } from 'src/project/project.service';
-import { CreateProviderDto } from 'src/provider/dto/create-provider.dto';
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
+import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
   Provider,
   ProviderSchema,
   ProviderStatus,
   ProviderType,
-} from 'src/provider/entities/provider.entity';
-import { ProviderService } from 'src/provider/provider.service';
+} from "src/provider/entities/provider.entity";
+import { ProviderService } from "src/provider/provider.service";
 
-import { DeliveryRecordService } from './delivery-record.service';
-import { CreateDeliveryRecordDto } from './dto/create-delivery-record.dto';
-import { UpdateDeliveryRecordDto } from './dto/update-delivery-record.dto';
+import { DeliveryRecordService } from "./delivery-record.service";
+import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
+import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import {
   DeliveryRecord,
   DeliveryRecordSchema,
   DeliveryStatus,
-} from './entities/delivery-record.entity';
+} from "./entities/delivery-record.entity";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -80,7 +80,7 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
   contents: {
     appPush: [
       {
-        languageCode: 'zh-CN',
+        languageCode: "zh-CN",
         title: faker.string.alphanumeric(),
         body: faker.string.alphanumeric(),
         icon: faker.string.alphanumeric(),
@@ -88,8 +88,8 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
         sound: faker.string.alphanumeric(),
         badge: faker.number.int({ min: 0, max: 100 }),
         action: MessagePushActionEnum.INTERNAL_ACTION,
-        displayType: 'type',
-        displayStyle: 'style',
+        displayType: "type",
+        displayStyle: "style",
       },
     ],
   },
@@ -118,28 +118,28 @@ const mockDeliveryRecord = (
   providerId,
   messageId,
   channel: MessageChannel.APP_PUSH,
-  language: 'zh-CN',
+  language: "zh-CN",
   status: DeliveryStatus.PENDING,
   userId: new ObjectId().toString(),
   deviceId: new ObjectId().toString(),
-  platform: 'iOS',
+  platform: "iOS",
   createBy: new ObjectId().toString(),
 });
 
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
   listUsers: jest.fn(),
 }));
 
-jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   getProjectGear: jest.fn(),
 }));
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('DeliveryRecordService', () => {
+describe("DeliveryRecordService", () => {
   let deliveryRecordService: DeliveryRecordService;
   let projectService: ProjectService;
   let providerService: ProviderService;
@@ -241,14 +241,14 @@ describe('DeliveryRecordService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deliveryRecordModel).toBeDefined();
     expect(deliveryRecordService).toBeDefined();
   });
 
-  describe('createDeliveryRecord', () => {
-    it('should create a delivery record', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("createDeliveryRecord", () => {
+    it("should create a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       const toBeCreated = mockDeliveryRecord(
@@ -263,16 +263,16 @@ describe('DeliveryRecordService', () => {
     });
   });
 
-  describe('updateDeliveryRecord', () => {
-    it('should update a delivery record', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("updateDeliveryRecord", () => {
+    it("should update a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       const deliveryRecord = await deliveryRecordService.create(
         mockDeliveryRecord(project.id, message.id, provider.id),
       );
       const updateDto: UpdateDeliveryRecordDto = {
-        language: 'en-US',
+        language: "en-US",
       };
       const updated = await deliveryRecordService.update(
         deliveryRecord.id,
@@ -284,9 +284,9 @@ describe('DeliveryRecordService', () => {
     });
   });
 
-  describe('listDeliveryRecord', () => {
-    it('should list delivery record', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("listDeliveryRecord", () => {
+    it("should list delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       await deliveryRecordService.create(
@@ -304,8 +304,8 @@ describe('DeliveryRecordService', () => {
       expect(deliveryRecords).toHaveLength(3);
     });
 
-    it('should list channel include deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list channel include deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       const deliveryRecord1 = await deliveryRecordService.create(
@@ -333,8 +333,8 @@ describe('DeliveryRecordService', () => {
       expect(deliveryRecords).toHaveLength(3);
     });
 
-    it('should list delivery record only deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list delivery record only deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       const deliveryRecord1 = await deliveryRecordService.create(
@@ -363,9 +363,9 @@ describe('DeliveryRecordService', () => {
     });
   });
 
-  describe('countDeliveryRecord', () => {
-    it('should count delivery record', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("countDeliveryRecord", () => {
+    it("should count delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       await deliveryRecordService.create(
@@ -384,9 +384,9 @@ describe('DeliveryRecordService', () => {
     });
   });
 
-  describe('getDeliveryRecord', () => {
-    it('should get a delivery record', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("getDeliveryRecord", () => {
+    it("should get a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       const created = await deliveryRecordService.create(
@@ -398,7 +398,7 @@ describe('DeliveryRecordService', () => {
       expect(found?.id).toBe(created.id);
     });
 
-    it('should return null for non-existent delivery record', async () => {
+    it("should return null for non-existent delivery record", async () => {
       const found = await deliveryRecordService.get(
         faker.database.mongodbObjectId(),
       );
@@ -406,9 +406,9 @@ describe('DeliveryRecordService', () => {
     });
   });
 
-  describe('deleteDeliveryRecord', () => {
-    it('should delete a delivery record', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("deleteDeliveryRecord", () => {
+    it("should delete a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       const deliveryRecord = await deliveryRecordService.create(
@@ -424,9 +424,9 @@ describe('DeliveryRecordService', () => {
     });
   });
 
-  describe('restoreDeliveryRecord', () => {
-    it('should restore a delivery record', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("restoreDeliveryRecord", () => {
+    it("should restore a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const message = await messageService.create(mockMessage(project.id));
       const deliveryRecord = await deliveryRecordService.create(

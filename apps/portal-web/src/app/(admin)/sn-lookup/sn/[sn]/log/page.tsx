@@ -1,18 +1,18 @@
-import { Tab, Tabs } from '@repo/ui/tabs';
-import type { Metadata } from 'next';
+import { Tab, Tabs } from "@repo/ui/tabs";
+import type { Metadata } from "next";
 
-import { getGearIdBySn, listLogsAction } from '@/app/(admin)/sn-lookup/action';
-import { LogFilter } from '@/app/(admin)/sn-lookup/components/log-filter';
-import { LogTable } from '@/app/(admin)/sn-lookup/components/log-table';
-import { toLogQuery } from '@/app/(admin)/sn-lookup/helper';
-import { LogProvider } from '@/app/(admin)/sn-lookup/use-log';
-import { PageContainer } from '@/components/page-container';
-import { settings } from '@/config';
-import { routes } from '@/lib/routes';
-import type { SearchParamsType } from '@/types/search';
+import { getGearIdBySn, listLogsAction } from "@/app/(admin)/sn-lookup/action";
+import { LogFilter } from "@/app/(admin)/sn-lookup/components/log-filter";
+import { LogTable } from "@/app/(admin)/sn-lookup/components/log-table";
+import { toLogQuery } from "@/app/(admin)/sn-lookup/helper";
+import { LogProvider } from "@/app/(admin)/sn-lookup/use-log";
+import { PageContainer } from "@/components/page-container";
+import { settings } from "@/config";
+import { routes } from "@/lib/routes";
+import type { SearchParamsType } from "@/types/search";
 
 export const metadata: Metadata = {
-  title: 'SN 检索 - Portal',
+  title: "SN 检索 - Portal",
 };
 
 async function SnLogPage({
@@ -29,9 +29,9 @@ async function SnLogPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: 'SN 检索', path: routes.apps.snLookup.sn.index.path },
+        { label: "SN 检索", path: routes.apps.snLookup.sn.index.path },
         { label: `设备 ${params.sn.slice(-6)}`, active: true },
-        { label: '日志', active: true },
+        { label: "日志", active: true },
       ]}
       contentClassName="bg-[#F2F5F8] !p-0"
       title={`设备 SN: ${params.sn}`}

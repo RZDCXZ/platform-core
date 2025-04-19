@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDefined,
   IsEnum,
@@ -9,11 +9,11 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 /**
  * ACL
@@ -52,11 +52,11 @@ export enum WarehouseType {
   /**
    * 普通仓
    */
-  NORMAL = 'NORMAL',
+  NORMAL = "NORMAL",
   /**
    * 售后仓
    */
-  AFTER_SALE = 'AFTER_SALE',
+  AFTER_SALE = "AFTER_SALE",
 }
 
 /**
@@ -71,7 +71,7 @@ class WarehouseDoc {
 
   @IsNotEmpty()
   @IsEnum(WarehouseType)
-  @ApiProperty({ enum: WarehouseType, enumName: 'WarehouseType' })
+  @ApiProperty({ enum: WarehouseType, enumName: "WarehouseType" })
   @Prop()
   type!: WarehouseType;
 }
@@ -83,12 +83,12 @@ export enum OutboundType {
   /**
    * 零售
    */
-  RETAIL = 'RETAIL',
+  RETAIL = "RETAIL",
 
   /**
    * 批发
    */
-  WHOLESALE = 'WHOLESALE',
+  WHOLESALE = "WHOLESALE",
 }
 
 /**
@@ -111,7 +111,7 @@ class StoreDoc {
 
   @IsNotEmpty()
   @IsEnum(OutboundType)
-  @ApiProperty({ enum: OutboundType, enumName: 'OutboundType' })
+  @ApiProperty({ enum: OutboundType, enumName: "OutboundType" })
   @Prop()
   outboundType!: OutboundType;
 }

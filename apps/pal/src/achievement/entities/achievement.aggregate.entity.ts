@@ -1,8 +1,8 @@
-import { Type } from 'class-transformer';
-import { IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
+import { Type } from "class-transformer";
+import { IsInt, IsNotEmpty, IsOptional, IsString, Min } from "class-validator";
 
 export enum AchievementGroupField {
-  achievementType = 'achievementType',
+  achievementType = "achievementType",
 }
 
 export class AchievementAggregateResult {

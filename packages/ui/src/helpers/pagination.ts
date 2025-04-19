@@ -2,15 +2,13 @@ export function calculatePagination({
   pageSize,
   currentPage,
   total,
-  maxVisiblePages = 7
+  maxVisiblePages = 7,
 }: {
-  pageSize: number,
-  currentPage: number,
-  total: number,
-  maxVisiblePages?: number,
-}
-
-): { totalPages: number; visiblePages: (number | string)[] } {
+  pageSize: number;
+  currentPage: number;
+  total: number;
+  maxVisiblePages?: number;
+}): { totalPages: number; visiblePages: (number | string)[] } {
   // 计算总页数
   const totalPages = Math.ceil(total / pageSize);
   if (totalPages <= maxVisiblePages) {
@@ -37,9 +35,13 @@ export function calculatePagination({
   const start = Math.max(2, actualCurrentPage - sidePages);
   const end = Math.min(totalPages - 1, actualCurrentPage + sidePages);
   // 如果是最后几页，往前多显示对页页数
-  const actualStart = ((end - start) < sidePages * 2 && end === (totalPages - 1)) ? end - sidePages * 2 : start;
+  const actualStart =
+    end - start < sidePages * 2 && end === totalPages - 1
+      ? end - sidePages * 2
+      : start;
   // 如果是最开始几页，往后多显示对页页数
-  const actualEnd = ((end - start) < sidePages * 2 && start === 2) ? start + sidePages * 2 : end;
+  const actualEnd =
+    end - start < sidePages * 2 && start === 2 ? start + sidePages * 2 : end;
 
   for (let i = actualStart; i <= actualEnd; i++) {
     visiblePages.push(i);

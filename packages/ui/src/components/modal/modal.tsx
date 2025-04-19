@@ -14,21 +14,29 @@ export type ModalProps = HTMLAttributes<HTMLDialogElement> &
 
 const Modal = forwardRef<HTMLDialogElement, ModalProps>(
   (
-    { children, open, responsive, onClose, backdrop = true, dataTheme, className, ...props },
+    {
+      children,
+      open,
+      responsive,
+      onClose,
+      backdrop = true,
+      dataTheme,
+      className,
+      ...props
+    },
     ref,
   ): ReactElement => {
-
     useEffect(() => {
       if (!ref || typeof ref === "function") return;
       const dialog = ref.current;
       if (!dialog) return;
-    
+
       const handleClose = () => {
         onClose?.();
       };
-    
+
       dialog.addEventListener("close", handleClose);
-    
+
       return () => {
         dialog.removeEventListener("close", handleClose);
       };

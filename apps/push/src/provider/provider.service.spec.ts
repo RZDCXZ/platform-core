@@ -1,27 +1,27 @@
-import { faker } from '@faker-js/faker';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { CreateProjectDto } from 'src/project/dto/create-project.dto';
+import { settings } from "src/config";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from 'src/project/entities/project.entity';
-import { ProjectService } from 'src/project/project.service';
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
 
-import { CreateProviderDto } from './dto/create-provider.dto';
+import { CreateProviderDto } from "./dto/create-provider.dto";
 import {
   Provider,
   ProviderSchema,
   ProviderStatus,
   ProviderType,
-} from './entities/provider.entity';
-import { ProviderService } from './provider.service';
+} from "./entities/provider.entity";
+import { ProviderService } from "./provider.service";
 
 const mockProvider = (projectId: string): CreateProviderDto => ({
   projectId,
@@ -46,7 +46,7 @@ const mockProvider = (projectId: string): CreateProviderDto => ({
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -54,11 +54,11 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('ProviderService', () => {
+describe("ProviderService", () => {
   let providerService: ProviderService;
   let projectService: ProjectService;
   let mongoConnection: Connection;
@@ -120,14 +120,14 @@ describe('ProviderService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(providerModel).toBeDefined();
     expect(providerService).toBeDefined();
   });
 
-  describe('createProvider', () => {
-    it('should create a provider', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("createProvider", () => {
+    it("should create a provider", async () => {
+      const project = await projectService.create(mockProject("key"));
       const toBeCreated = mockProvider(project.id);
       const provider = await providerService.create(toBeCreated);
 
@@ -136,9 +136,9 @@ describe('ProviderService', () => {
     });
   });
 
-  describe('updateProvider', () => {
-    it('should update a provider', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("updateProvider", () => {
+    it("should update a provider", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const updateDto = {
         name: faker.string.alphanumeric(),
@@ -150,9 +150,9 @@ describe('ProviderService', () => {
     });
   });
 
-  describe('listProvider', () => {
-    it('should list providers', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("listProvider", () => {
+    it("should list providers", async () => {
+      const project = await projectService.create(mockProject("key"));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
@@ -162,8 +162,8 @@ describe('ProviderService', () => {
       expect(providers).toHaveLength(3);
     });
 
-    it('should list providers include deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list providers include deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider1 = await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
@@ -183,8 +183,8 @@ describe('ProviderService', () => {
       expect(providers).toHaveLength(3);
     });
 
-    it('should list providers only deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list providers only deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider1 = await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
@@ -205,9 +205,9 @@ describe('ProviderService', () => {
     });
   });
 
-  describe('countProvider', () => {
-    it('should count providers', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("countProvider", () => {
+    it("should count providers", async () => {
+      const project = await projectService.create(mockProject("key"));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
@@ -218,9 +218,9 @@ describe('ProviderService', () => {
     });
   });
 
-  describe('getProvider', () => {
-    it('should get a provider', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("getProvider", () => {
+    it("should get a provider", async () => {
+      const project = await projectService.create(mockProject("key"));
       const created = await providerService.create(mockProvider(project.id));
       const found = await providerService.get(created.id);
 
@@ -228,15 +228,15 @@ describe('ProviderService', () => {
       expect(found?.id).toBe(created.id);
     });
 
-    it('should return null for non-existent provider', async () => {
+    it("should return null for non-existent provider", async () => {
       const found = await providerService.get(faker.database.mongodbObjectId());
       expect(found).toBeNull();
     });
   });
 
-  describe('deleteProvider', () => {
-    it('should delete a provider', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("deleteProvider", () => {
+    it("should delete a provider", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await providerService.delete(provider.id, {
         deleteAt: new Date(),
@@ -248,9 +248,9 @@ describe('ProviderService', () => {
     });
   });
 
-  describe('restoreProvider', () => {
-    it('should restore a provider', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("restoreProvider", () => {
+    it("should restore a provider", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await providerService.delete(provider.id, {
         deleteAt: new Date(),

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { FormInput } from '@repo/ui/forms';
-import { Check, Plus, X } from '@repo/ui/icons';
-import { useFieldArray, FormProvider, useFormContext } from 'react-hook-form';
+import { Button } from "@repo/ui/button";
+import { FormInput } from "@repo/ui/forms";
+import { Check, Plus, X } from "@repo/ui/icons";
+import { useFieldArray, FormProvider, useFormContext } from "react-hook-form";
 
-import { FormAction, FormContainer } from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { permissions } from '@/lib/routes';
+import { FormAction, FormContainer } from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/routes";
 
-import { useEditPortalMenu } from './use-edit-menu';
+import { useEditPortalMenu } from "./use-edit-menu";
 
 export function EditPortalMenu() {
   const { onSubmit, isLoading, formMethods } = useEditPortalMenu();
@@ -17,7 +17,7 @@ export function EditPortalMenu() {
   const { control } = formMethods;
   const { fields, append, remove } = useFieldArray({
     control,
-    name: 'items',
+    name: "items",
   });
 
   return (
@@ -30,7 +30,7 @@ export function EditPortalMenu() {
             color="ghost"
             data-cy="add-main-menu"
             onClick={() => {
-              append({ title: '', url: '', children: [] });
+              append({ title: "", url: "", children: [] });
             }}
             size="sm"
             startIcon={<Plus size={16} />}
@@ -142,7 +142,7 @@ function MenuItemField({
           color="ghost"
           data-cy="add-submenu"
           onClick={() => {
-            append({ title: '', url: '', children: [] });
+            append({ title: "", url: "", children: [] });
           }}
           size="sm"
           startIcon={<Plus size={16} />}

@@ -1,9 +1,9 @@
 ---
 name: chore
 about: 工程设置
-title: '[subject] change repo settings'
-labels: 'chore'
-assignees: ''
+title: "[subject] change repo settings"
+labels: "chore"
+assignees: ""
 ---
 
 <!--

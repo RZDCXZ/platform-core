@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-import { AuthThemeToggle } from '@/app/auth/components/theme-toggle';
-import { Logo } from '@/components/logo';
+import { AuthThemeToggle } from "@/app/auth/components/theme-toggle";
+import { Logo } from "@/components/logo";
 
-import { ForgotPasswordAuth } from './forgot-password-auth';
+import { ForgotPasswordAuth } from "./forgot-password-auth";
 
 export const metadata: Metadata = {
-  title: 'Forgot Password',
+  title: "Forgot Password",
 };
 
 function ForgotPasswordPage() {

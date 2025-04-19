@@ -68,23 +68,26 @@ export const Default: Story = {
   play: async ({ canvasElement, step }) => {
     await step("检查消息气泡存在且位置正确", async () => {
       const canvas = within(canvasElement);
-      const chatBubbles = canvas.getAllByRole("generic", { name: "" }).filter(
-        element => element.classList.contains("ui-chat")
-      );
-      
+      const chatBubbles = canvas
+        .getAllByRole("generic", { name: "" })
+        .filter((element) => element.classList.contains("ui-chat"));
+
       // 检查是否有两个聊天气泡组件
       expect(chatBubbles.length).toBe(2);
-      
+
       // 检查第一个气泡应该是左对齐
       const firstBubble = chatBubbles[0];
       expect(firstBubble.classList.contains("ui-chat-start")).toBe(true);
-      
+
       // 检查第二个气泡应该是右对齐
       const secondBubble = chatBubbles[1];
       expect(secondBubble.classList.contains("ui-chat-end")).toBe(true);
-      
+
       // 检查消息内容存在
-      const messages = canvas.getAllByText(/It's over Anakin|You underestimate my power/, { exact: false });
+      const messages = canvas.getAllByText(
+        /It's over Anakin|You underestimate my power/,
+        { exact: false },
+      );
       expect(messages.length).toBe(2);
     });
   },
@@ -100,8 +103,14 @@ export const WithAvatar: Story = {
         "Not leave it in Darkness",
       ].map((message, index) => (
         <ChatBubble {...args} key={index}>
-          <ChatBubbleAvatar key={`avatar-${index}`} src={avatarImage} alt="Chat avatar" />
-          <ChatBubbleMessage key={`message-${index}`}>{message}</ChatBubbleMessage>
+          <ChatBubbleAvatar
+            key={`avatar-${index}`}
+            src={avatarImage}
+            alt="Chat avatar"
+          />
+          <ChatBubbleMessage key={`message-${index}`}>
+            {message}
+          </ChatBubbleMessage>
         </ChatBubble>
       ))}
     </div>
@@ -109,29 +118,35 @@ export const WithAvatar: Story = {
   play: async ({ canvasElement, step }) => {
     await step("检查带头像的气泡布局", async () => {
       const canvas = within(canvasElement);
-      
+
       // 检查头像容器元素存在
       const avatarContainers = canvas.getAllByLabelText("Avatar photo");
       expect(avatarContainers.length).toBe(3);
-      
+
       // 检查头像容器的样式类
       for (const avatarContainer of avatarContainers) {
         expect(avatarContainer.classList.contains("ui-chat-image")).toBe(true);
       }
-      
+
       // 检查实际的图片元素
       const avatarImages = canvas.getAllByAltText("Chat avatar");
       expect(avatarImages.length).toBe(3);
-      
+
       // 检查消息数量
-      const messages = canvas.getAllByRole("generic", { name: "" }).filter(
-        element => element.classList.contains("ui-chat-bubble")
-      );
+      const messages = canvas
+        .getAllByRole("generic", { name: "" })
+        .filter((element) => element.classList.contains("ui-chat-bubble"));
       expect(messages.length).toBe(3);
-      
+
       // 检查所有消息内容都存在
-      expect(canvas.getByText("It was said that you would, destroy the Sith, not join them.")).toBeInTheDocument();
-      expect(canvas.getByText("It was you who would bring balance to the Force")).toBeInTheDocument();
+      expect(
+        canvas.getByText(
+          "It was said that you would, destroy the Sith, not join them.",
+        ),
+      ).toBeInTheDocument();
+      expect(
+        canvas.getByText("It was you who would bring balance to the Force"),
+      ).toBeInTheDocument();
       expect(canvas.getByText("Not leave it in Darkness")).toBeInTheDocument();
     });
   },
@@ -164,29 +179,31 @@ export const WithHeaderAndFooter: Story = {
   play: async ({ canvasElement, step }) => {
     await step("检查头部和底部组件的渲染", async () => {
       const canvas = within(canvasElement);
-      
+
       // 检查头部组件
-      const headers = canvas.getAllByRole("generic", { name: "" }).filter(
-        element => element.classList.contains("ui-chat-header")
-      );
+      const headers = canvas
+        .getAllByRole("generic", { name: "" })
+        .filter((element) => element.classList.contains("ui-chat-header"));
       expect(headers.length).toBe(2);
-      
+
       // 检查底部组件
-      const footers = canvas.getAllByRole("generic", { name: "" }).filter(
-        element => element.classList.contains("ui-chat-footer")
-      );
+      const footers = canvas
+        .getAllByRole("generic", { name: "" })
+        .filter((element) => element.classList.contains("ui-chat-footer"));
       expect(footers.length).toBe(2);
-      
+
       // 检查header中的时间组件
-      const headerTimes = headers.map(header => 
-        within(header).getByText(/12:4[56]/, { exact: false })
+      const headerTimes = headers.map((header) =>
+        within(header).getByText(/12:4[56]/, { exact: false }),
       );
       expect(headerTimes.length).toBe(2);
-      
+
       // 检查发送者名称
-      expect(canvas.getByText("Obi-Wan Kenobi", { exact: false })).toBeInTheDocument();
+      expect(
+        canvas.getByText("Obi-Wan Kenobi", { exact: false }),
+      ).toBeInTheDocument();
       expect(canvas.getByText("Anakin", { exact: false })).toBeInTheDocument();
-      
+
       // 检查底部状态文本
       expect(canvas.getByText("Delivered")).toBeInTheDocument();
       expect(canvas.getByText("Seen at 12:46")).toBeInTheDocument();
@@ -219,19 +236,25 @@ export const OnlyHeaderAndFooter: Story = {
   play: async ({ canvasElement, step }) => {
     await step("检查无头像的气泡结构", async () => {
       const canvas = within(canvasElement);
-      
+
       // 检查没有头像元素
       const avatars = canvas.queryAllByRole("img");
       expect(avatars.length).toBe(0);
-      
+
       // 检查时间显示正确
-      expect(canvas.getByText("2 hours ago", { exact: false })).toBeInTheDocument();
-      expect(canvas.getByText("2 hour ago", { exact: false })).toBeInTheDocument();
-      
+      expect(
+        canvas.getByText("2 hours ago", { exact: false }),
+      ).toBeInTheDocument();
+      expect(
+        canvas.getByText("2 hour ago", { exact: false }),
+      ).toBeInTheDocument();
+
       // 检查消息内容
-      expect(canvas.getByText("You were my brother, Anakin.")).toBeInTheDocument();
+      expect(
+        canvas.getByText("You were my brother, Anakin."),
+      ).toBeInTheDocument();
       expect(canvas.getByText("I loved you.")).toBeInTheDocument();
-      
+
       // 检查状态文本
       expect(canvas.getByText("Seen")).toBeInTheDocument();
       expect(canvas.getByText("Delivered")).toBeInTheDocument();
@@ -281,40 +304,40 @@ export const Colors: Story = {
   play: async ({ canvasElement, step }) => {
     await step("检查不同颜色的消息样式", async () => {
       const canvas = within(canvasElement);
-      
+
       // 获取所有消息气泡
-      const messageBubbles = canvas.getAllByRole("generic", { name: "" }).filter(
-        element => element.classList.contains("ui-chat-bubble")
-      );
-      
+      const messageBubbles = canvas
+        .getAllByRole("generic", { name: "" })
+        .filter((element) => element.classList.contains("ui-chat-bubble"));
+
       // 检查颜色类是否正确应用
       const colorClassMap = {
-        "primary": "ui-chat-bubble-primary",
-        "secondary": "ui-chat-bubble-secondary",
-        "accent": "ui-chat-bubble-accent",
-        "info": "ui-chat-bubble-info",
-        "success": "ui-chat-bubble-success",
-        "warning": "ui-chat-bubble-warning",
-        "error": "ui-chat-bubble-error",
+        primary: "ui-chat-bubble-primary",
+        secondary: "ui-chat-bubble-secondary",
+        accent: "ui-chat-bubble-accent",
+        info: "ui-chat-bubble-info",
+        success: "ui-chat-bubble-success",
+        warning: "ui-chat-bubble-warning",
+        error: "ui-chat-bubble-error",
       };
-      
+
       // 验证每种颜色类别的数量
       for (const colorClass of Object.values(colorClassMap)) {
-        const colorBubbles = messageBubbles.filter(bubble => 
-          bubble.classList.contains(colorClass)
+        const colorBubbles = messageBubbles.filter((bubble) =>
+          bubble.classList.contains(colorClass),
         );
         expect(colorBubbles.length).toBe(1);
       }
-      
+
       // 检查左对齐和右对齐消息的分布
-      const startBubbles = canvas.getAllByRole("generic", { name: "" }).filter(
-        element => element.classList.contains("ui-chat-start")
-      );
+      const startBubbles = canvas
+        .getAllByRole("generic", { name: "" })
+        .filter((element) => element.classList.contains("ui-chat-start"));
       expect(startBubbles.length).toBe(3);
-      
-      const endBubbles = canvas.getAllByRole("generic", { name: "" }).filter(
-        element => element.classList.contains("ui-chat-end")
-      );
+
+      const endBubbles = canvas
+        .getAllByRole("generic", { name: "" })
+        .filter((element) => element.classList.contains("ui-chat-end"));
       expect(endBubbles.length).toBe(4);
     });
   },

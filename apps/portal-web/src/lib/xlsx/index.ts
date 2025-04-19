@@ -1,5 +1,5 @@
-import * as XLSX from 'xlsx';
-import { lodash } from '@repo/ts-utils/lodash';
+import * as XLSX from "xlsx";
+import { lodash } from "@repo/ts-utils/lodash";
 /**
  * accessorKey: 数据在 API 中的路径，支持数组
  * key: 用于数据上传时，设置不同于 accessorKey 的 key
@@ -47,7 +47,7 @@ export const genHeaderCells = (columns: Record<string, any>[] = []) => {
     cs.forEach((c) => {
       ret[XLSX.utils.encode_cell({ c: currentCol, r: row })] = {
         v: c.header,
-        t: 's',
+        t: "s",
       };
       if (c.children) {
         // 如果有children 处理表头横向合并
@@ -80,12 +80,12 @@ export const genHeaderCells = (columns: Record<string, any>[] = []) => {
 
   const { ret: headerCells } = genHeader(columns);
 
-  headerCells['!merges'] = merges;
-  headerCells['!ref'] = XLSX.utils.encode_range({
+  headerCells["!merges"] = merges;
+  headerCells["!ref"] = XLSX.utils.encode_range({
     s: { r: 0, c: 0 },
     e: { r: maxDeep, c: flattenCs.length },
   });
-  headerCells['!cols'] = flattenCs.map((f) => ({
+  headerCells["!cols"] = flattenCs.map((f) => ({
     wpx: f._width || 50,
   }));
 
@@ -103,7 +103,7 @@ function rows2Data(
   const accessorKeys = flattenCs
     .map((c) => c.accessorKey || c.key || c.id)
     .filter((val) => Boolean(val));
-  const fills = flattenCs.map((c) => (lodash.isNil(c._fill) ? '' : c._fill));
+  const fills = flattenCs.map((c) => (lodash.isNil(c._fill) ? "" : c._fill));
   const data = rows
     .map((r) => pickF(r, accessorKeys))
     .map((r) =>
@@ -123,10 +123,10 @@ export interface writeXlsxProps {
 
 export function writeXlsx({
   columns = [],
-  distFile = 'tmp.xlsx',
-  type = 'xlsx',
+  distFile = "tmp.xlsx",
+  type = "xlsx",
   rows = [],
-  sheetName = 'Sheet1',
+  sheetName = "Sheet1",
 }: writeXlsxProps) {
   const { headerCells: ws, flattenCs, maxDeep } = genHeaderCells(columns);
   const wb = XLSX.utils.book_new();

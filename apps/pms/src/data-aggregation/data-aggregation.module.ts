@@ -1,24 +1,24 @@
-import { BullModule } from '@nestjs/bull';
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { BullModule } from "@nestjs/bull";
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { AiotClientModule } from 'src/aiot-client';
-import { AuthClientModule } from 'src/auth-client';
-import { CRON_TAKE_STOCK_SNAPSHOT } from 'src/config/constants';
-import { Device, DeviceSchema } from 'src/device';
-import { DeviceMfr, DeviceMfrSchema } from 'src/device-mfr';
-import { DeviceSeller, DeviceSellerSchema } from 'src/device-seller';
-import { DeviceSeries, DeviceSeriesSchema } from 'src/device-series';
-import { Reseller, ResellerSchema } from 'src/reseller';
+import { AiotClientModule } from "src/aiot-client";
+import { AuthClientModule } from "src/auth-client";
+import { CRON_TAKE_STOCK_SNAPSHOT } from "src/config/constants";
+import { Device, DeviceSchema } from "src/device";
+import { DeviceMfr, DeviceMfrSchema } from "src/device-mfr";
+import { DeviceSeller, DeviceSellerSchema } from "src/device-seller";
+import { DeviceSeries, DeviceSeriesSchema } from "src/device-series";
+import { Reseller, ResellerSchema } from "src/reseller";
 
-import { DataAggregationController } from './data-aggregation.controller';
-import { DataAggregationScheduleService } from './data-aggregation.schedule.service';
-import { DataAggregationService } from './data-aggregation.service';
+import { DataAggregationController } from "./data-aggregation.controller";
+import { DataAggregationScheduleService } from "./data-aggregation.schedule.service";
+import { DataAggregationService } from "./data-aggregation.service";
 import {
   StockSnapshot,
   StockSnapshotSchema,
-} from './entities/stock-snapshot.entity';
-import { TakeStockSnapshotProcessor } from './take-stock-snapshot.processor';
+} from "./entities/stock-snapshot.entity";
+import { TakeStockSnapshotProcessor } from "./take-stock-snapshot.processor";
 
 @Module({
   imports: [

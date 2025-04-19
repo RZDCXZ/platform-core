@@ -1,23 +1,23 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
-import { ClientProxy } from '@nestjs/microservices';
+import { Inject, Injectable } from "@nestjs/common";
+import { OnEvent } from "@nestjs/event-emitter";
+import { ClientProxy } from "@nestjs/microservices";
 
 import {
   EVENT_CHAT_TOPIC_CREATED,
   EVENT_CHAT_TOPIC_DELETED,
   EVENT_CHAT_TOPIC_UPDATED,
-} from 'src/config/constants';
-import { settings } from 'src/config/settings';
+} from "src/config/constants";
+import { settings } from "src/config/settings";
 
 import {
   ChatTopicCreatedEvent,
   ChatTopicDeletedEvent,
   ChatTopicUpdatedEvent,
-} from './chat-topic.events';
+} from "./chat-topic.events";
 
 @Injectable()
 export class ChatTopicListener {
-  constructor(@Inject('MQTT_CLIENT') private readonly client: ClientProxy) {}
+  constructor(@Inject("MQTT_CLIENT") private readonly client: ClientProxy) {}
 
   private readonly enabled = settings.mqtt.chatTopicModified.enabled;
   private readonly topic = settings.mqtt.chatTopicModified.topic;

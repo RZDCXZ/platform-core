@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput, FormSelect } from '@repo/ui/forms';
-import { Plus, X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput, FormSelect } from "@repo/ui/forms";
+import { Plus, X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { permissions } from '@/lib/routes';
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/routes";
 
-import { getEditStoreColumns } from './columns';
-import { useEditPortalStoreList } from './use-edit-store';
+import { getEditStoreColumns } from "./columns";
+import { useEditPortalStoreList } from "./use-edit-store";
 
 export function EditPortalStoreList() {
   const {
@@ -153,8 +153,8 @@ export function EditPortalStoreList() {
                   instanceId="outboundType"
                   name="outboundType"
                   options={[
-                    { label: '零售', value: 'RETAIL' },
-                    { label: '批发', value: 'WHOLESALE' },
+                    { label: "零售", value: "RETAIL" },
+                    { label: "批发", value: "WHOLESALE" },
                   ]}
                   placeholder="销售类型"
                   size="sm"

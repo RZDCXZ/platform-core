@@ -3,19 +3,19 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { AgentDoc } from '../entities/agent.entity';
+import { AgentDoc } from "../entities/agent.entity";
 
 const sortParams = getSortParams(AgentDoc);
 export class ListAgentQuery extends IntersectionType(
-  PickType(AgentDoc, ['gearId'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(AgentDoc, ["gearId"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * id

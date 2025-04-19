@@ -1,20 +1,20 @@
-'use client';
+"use client";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from '@repo/ui/description';
-import { FilePreview } from '@repo/ui/file-preview';
+} from "@repo/ui/description";
+import { FilePreview } from "@repo/ui/file-preview";
 
-import type { CardsInfo } from '@/app/(admin)/sn-lookup/action';
+import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
 
-import { ContentCard } from './content.card';
+import { ContentCard } from "./content.card";
 
 function ProductCard({
   productInfo,
 }: {
-  productInfo: CardsInfo['productInfo'] | undefined;
+  productInfo: CardsInfo["productInfo"] | undefined;
 }) {
   const { device, product } = productInfo || {};
 
@@ -25,22 +25,22 @@ function ProductCard({
         {productInfo ? (
           <DescriptionContent>
             <DescriptionItem label="制造商">
-              {device?.mfr?.mfrName || '--'}
+              {device?.mfr?.mfrName || "--"}
             </DescriptionItem>
             <DescriptionItem label="销售渠道">
-              {device?.seller?.sellerName || '--'}
+              {device?.seller?.sellerName || "--"}
             </DescriptionItem>
             <DescriptionItem label="系列/型号">
-              {device?.series?.seriesName || '--'}
+              {device?.series?.seriesName || "--"}
             </DescriptionItem>
             <DescriptionItem label="SKU编码">
-              {device?.sku || '--'}
+              {device?.sku || "--"}
             </DescriptionItem>
             <DescriptionItem label="图片">
               {product?.picture ? (
                 <FilePreview file={product.picture} thumbnailClassName="w-20" />
               ) : (
-                '--'
+                "--"
               )}
             </DescriptionItem>
           </DescriptionContent>

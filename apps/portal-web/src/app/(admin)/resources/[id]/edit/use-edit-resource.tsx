@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { updqateResourceById } from '@/app/(admin)/resources/action';
-import type { EditResourceSchemaType } from '@/app/(admin)/resources/schema';
-import { editResourceSchema } from '@/app/(admin)/resources/schema';
-import type { Resource } from '@/features/resource';
-import type { ResourceLabel } from '@/features/resource-label';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { updqateResourceById } from "@/app/(admin)/resources/action";
+import type { EditResourceSchemaType } from "@/app/(admin)/resources/schema";
+import { editResourceSchema } from "@/app/(admin)/resources/schema";
+import type { Resource } from "@/features/resource";
+import type { ResourceLabel } from "@/features/resource-label";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   resource: Resource;
@@ -40,7 +40,7 @@ const useHook = ({ resource, labels, id }: HookProp) => {
         url: resource.url,
         labelIds: (resource.labels || []).map((label) => label.id),
         key: resource.key,
-        contentType: resource.contentType || '',
+        contentType: resource.contentType || "",
         partnerId: id,
       },
     });
@@ -57,12 +57,12 @@ const useHook = ({ resource, labels, id }: HookProp) => {
     setIsLoading(true);
     const response = await updqateResourceById(resource.id, data);
     if (response.success) {
-      toaster.success('资源已更新');
+      toaster.success("资源已更新");
       router.push(routes.apps.resource.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '资源更新失败');
+      toaster.error(response.message || "资源更新失败");
     }
     setIsLoading(false);
   });

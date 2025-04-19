@@ -2,13 +2,13 @@ import {
   getProject,
   getProjectGear,
   getProjectGearBySn,
-} from '@haivivi/aiot-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
+} from "@haivivi/aiot-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { GearSettings } from './entities/gear-settings.entity';
-import { ProjectSettings } from './entities/project-settings.entity';
+import { GearSettings } from "./entities/gear-settings.entity";
+import { ProjectSettings } from "./entities/project-settings.entity";
 
 @Injectable()
 export class SettingsService {

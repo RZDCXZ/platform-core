@@ -1,11 +1,11 @@
-'use server';
+"use server";
 
-import type { IResponsePaginated } from '@/types/actions';
+import type { IResponsePaginated } from "@/types/actions";
 
-import { pms } from 'src/lib/sdk';
+import { pms } from "src/lib/sdk";
 
-import { toDeviceMfr } from './dto';
-import type { ListDeviceMfrQuery, DeviceMfr } from './types';
+import { toDeviceMfr } from "./dto";
+import type { ListDeviceMfrQuery, DeviceMfr } from "./types";
 
 /**
  * 列出制造商
@@ -24,7 +24,7 @@ export async function listDeviceMfrs(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toDeviceMfr),
     total: _total !== null ? Number(_total) : 0,

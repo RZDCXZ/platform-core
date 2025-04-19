@@ -1,6 +1,6 @@
-import { IsMongoId, IsNotEmpty } from 'class-validator';
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
-import { Campaign } from 'src/campaign';
+import { Campaign } from "src/campaign";
 
 export class RedeemByCodeResult {
   /**

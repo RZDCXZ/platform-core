@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
-import { useAuthContext } from '@/contexts/auth';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { useAuthContext } from "@/contexts/auth";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 const useForgotPassword = () => {
   const router = useRouter();
@@ -26,7 +26,7 @@ const useForgotPassword = () => {
   const { control, handleSubmit, setError } = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: 'admin@daisyui.com',
+      email: "admin@daisyui.com",
     },
   });
 
@@ -43,7 +43,7 @@ const useForgotPassword = () => {
     setIsLoading(true);
     const response = await forgotPassword(data);
     // eslint-disable-next-line eqeqeq -- 模板遗留问题，暂时忽略
-    if (response.status == 'success') {
+    if (response.status == "success") {
       toaster.success(response.data);
       router.push(routes.pages.auth.login);
     } else {

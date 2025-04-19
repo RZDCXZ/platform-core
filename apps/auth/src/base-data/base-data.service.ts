@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable } from "@nestjs/common";
 
-import { regionList } from 'src/common';
+import { regionList } from "src/common";
 
 @Injectable()
 export class BaseDataService {

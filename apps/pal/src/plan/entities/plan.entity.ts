@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsDefined,
@@ -9,11 +9,11 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 /**
  * 套餐属性
@@ -22,11 +22,11 @@ export enum PlanType {
   /**
    * 单次
    */
-  ONE_TIME = 'ONE_TIME',
+  ONE_TIME = "ONE_TIME",
   /**
    * 订阅
    */
-  SUBSCRIPTION = 'SUBSCRIPTION',
+  SUBSCRIPTION = "SUBSCRIPTION",
 }
 
 /**
@@ -36,15 +36,15 @@ export enum PlanPeriod {
   /**
    * 按月
    */
-  MONTH = 'MONTH',
+  MONTH = "MONTH",
   /**
    * 按季
    */
-  QUARTER = 'QUARTER',
+  QUARTER = "QUARTER",
   /**
    * 按年
    */
-  YEAR = 'YEAR',
+  YEAR = "YEAR",
 }
 
 /**
@@ -54,33 +54,33 @@ export enum PlanChannel {
   /**
    * App Store
    */
-  APP_STORE = 'APP_STORE',
+  APP_STORE = "APP_STORE",
   /**
    * 微信
    */
-  WECHAT = 'WECHAT',
+  WECHAT = "WECHAT",
   /**
    * 支付宝
    */
-  ALIPAY = 'ALIPAY',
+  ALIPAY = "ALIPAY",
   /**
    * 测试渠道
    */
-  TEST = 'TEST',
+  TEST = "TEST",
   /**
    * 赠送
    */
-  DISCOUNT_ORDER_TICKET = 'DISCOUNT_ORDER_TICKET',
+  DISCOUNT_ORDER_TICKET = "DISCOUNT_ORDER_TICKET",
 
   /**
    * 设备礼品卡促销
    */
-  DEVICE_GIFT_CARD = 'DEVICE_GIFT_CARD',
+  DEVICE_GIFT_CARD = "DEVICE_GIFT_CARD",
 
   /**
    * 设备首次绑定
    */
-  DEVICE_FIRST_BIND = 'DEVICE_FIRST_BIND',
+  DEVICE_FIRST_BIND = "DEVICE_FIRST_BIND",
 }
 
 @Schema({ _id: false })
@@ -90,7 +90,7 @@ export class PlanChannelItemDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel' })
+  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
   @Prop()
   channel: PlanChannel;
 
@@ -122,7 +122,7 @@ export class PlanDoc {
    */
   @IsNotEmpty()
   @IsString({ each: true })
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel', isArray: true })
+  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel", isArray: true })
   @Prop()
   channels: string[];
 
@@ -141,7 +141,7 @@ export class PlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanType)
-  @ApiProperty({ enum: PlanType, enumName: 'PlanType' })
+  @ApiProperty({ enum: PlanType, enumName: "PlanType" })
   @Prop()
   type: PlanType;
 
@@ -150,7 +150,7 @@ export class PlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanPeriod)
-  @ApiProperty({ enum: PlanPeriod, enumName: 'PlanPeriod' })
+  @ApiProperty({ enum: PlanPeriod, enumName: "PlanPeriod" })
   @Prop()
   period: PlanPeriod;
 

@@ -1,6 +1,6 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
 import type {
   CreateCharacterDto,
@@ -9,7 +9,7 @@ import type {
   ListTunedLlmQuery,
   ListVoiceQuery,
   UpdateCharacterDto,
-} from '@/features/character';
+} from "@/features/character";
 import {
   createCharacter,
   deleteCharacter,
@@ -17,11 +17,11 @@ import {
   listTags,
   listTunedLlm,
   updateCharacter,
-} from '@/features/character';
-import { listDeviceSeries } from '@/features/device-series';
-import { listVoices } from '@/features/voice';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/character";
+import { listDeviceSeries } from "@/features/device-series";
+import { listVoices } from "@/features/voice";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const listAllTags = makeAction(
   async (query: ListTagsQuery) => {
@@ -58,7 +58,7 @@ export const listAllCharacters = makeAction(
 export const createCharacterAction = makeAction(
   async (dto: CreateCharacterDto) => {
     const created = await createCharacter(dto);
-    revalidatePath(routes.apps.dce.character.index.path, 'layout');
+    revalidatePath(routes.apps.dce.character.index.path, "layout");
     return created;
   },
   {
@@ -71,7 +71,7 @@ export const createCharacterAction = makeAction(
 export const updateCharacterAction = makeAction(
   async (id: string, dto: UpdateCharacterDto) => {
     const updated = await updateCharacter(id, dto);
-    revalidatePath(routes.apps.dce.character.index.path, 'layout');
+    revalidatePath(routes.apps.dce.character.index.path, "layout");
     return updated;
   },
   {
@@ -84,7 +84,7 @@ export const updateCharacterAction = makeAction(
 export const deleteCharacterAction = makeAction(
   async (id: string) => {
     await deleteCharacter(id);
-    revalidatePath(routes.apps.dce.character.index.path, 'layout');
+    revalidatePath(routes.apps.dce.character.index.path, "layout");
   },
   {
     permission: {

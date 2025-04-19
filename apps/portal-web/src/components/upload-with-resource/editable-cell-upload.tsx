@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
 import {
   EditableCellUpload,
   type EditableCellUploadProps,
-} from '@repo/ui/data-table';
-import { Package } from '@repo/ui/icons';
+} from "@repo/ui/data-table";
+import { Package } from "@repo/ui/icons";
 
-import type { ResourceSelectType } from './resource-select-modal';
-import { ResourceSelectModal } from './resource-select-modal';
+import type { ResourceSelectType } from "./resource-select-modal";
+import { ResourceSelectModal } from "./resource-select-modal";
 
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
@@ -30,7 +30,7 @@ export function EditableCellUploadWithResource({
           ...rest.editorProps,
           uploadMediaCustomActions: [
             {
-              label: '资源库',
+              label: "资源库",
               icon: <Package size={18} />,
               onClick: (appendToList) => {
                 setShowResourceSelectModal(true);

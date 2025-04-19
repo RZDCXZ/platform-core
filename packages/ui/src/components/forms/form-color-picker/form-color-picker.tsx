@@ -29,12 +29,7 @@ function FormColorPicker<
       name={name}
       render={({ field, fieldState }) => (
         <>
-          <div
-            className={cn(
-              "ui-form-control",
-              wrapperClassName,
-            )}
-          >
+          <div className={cn("ui-form-control", wrapperClassName)}>
             <ColorPicker
               {...field}
               {...other}
@@ -61,4 +56,4 @@ function FormColorPicker<
   );
 }
 
-export { FormColorPicker }; 
+export { FormColorPicker };

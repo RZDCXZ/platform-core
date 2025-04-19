@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from "react";
 
-import { Button } from '@repo/ui/button';
-import { Drawer } from '@repo/ui/drawer';
+import { Button } from "@repo/ui/button";
+import { Drawer } from "@repo/ui/drawer";
 import {
   Dropdown,
   DropdownItem,
   DropdownMenu,
   DropdownToggle,
-} from '@repo/ui/dropdown';
-import Image from 'next/image';
+} from "@repo/ui/dropdown";
+import Image from "next/image";
 
-import { BatchActionModal } from '@/components/batch-action-modal';
-import { UploadableTextarea } from '@/components/uploadable-textarea';
-import { deviceStatusUiList } from '@/features/device';
+import { BatchActionModal } from "@/components/batch-action-modal";
+import { UploadableTextarea } from "@/components/uploadable-textarea";
+import { deviceStatusUiList } from "@/features/device";
 
-import { updateStatusColumns } from './update-status.columns';
-import type { UpdateStatusDto } from './use-update-status';
-import { useUpdateStatus } from './use-update-status';
+import { updateStatusColumns } from "./update-status.columns";
+import type { UpdateStatusDto } from "./use-update-status";
+import { useUpdateStatus } from "./use-update-status";
 
 export function UpdateStatus() {
   const [open, setOpen] = useState(false);
@@ -51,22 +51,22 @@ export function UpdateStatus() {
               <UploadableTextarea
                 label="sn"
                 onChange={(val) => {
-                  setValue('snList', val);
+                  setValue("snList", val);
                 }}
                 onError={(has: boolean) => {
                   setHasError(has);
                 }}
                 validate={(val) =>
-                  /^[0-9A-Z]{16}$/.test(val) && !val.includes('=')
+                  /^[0-9A-Z]{16}$/.test(val) && !val.includes("=")
                 }
-                value={watch('snList')}
+                value={watch("snList")}
               />
             </div>
 
             <div className="flex justify-end gap-4 flex-none text-[16px]">
               <Button
                 color="primary"
-                disabled={hasError || !watch('snList').length}
+                disabled={hasError || !watch("snList").length}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -103,7 +103,7 @@ export function UpdateStatus() {
                   className="flex items-center gap-3 flex-nowrap !py-2"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setValue('snList', []);
+                    setValue("snList", []);
                     setStatusToUpdate(item);
                     setOpen(true);
                   }}

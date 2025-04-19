@@ -3,18 +3,18 @@ import {
   Module,
   NestModule,
   RequestMethod,
-} from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+} from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { AgentModule, LoadAgentMiddleware } from 'src/agent';
-import { AuthClientModule } from 'src/auth-client';
-import { CounterModule } from 'src/counter';
-import { GearModule, LoadGearMiddleware } from 'src/gear';
+import { AgentModule, LoadAgentMiddleware } from "src/agent";
+import { AuthClientModule } from "src/auth-client";
+import { CounterModule } from "src/counter";
+import { GearModule, LoadGearMiddleware } from "src/gear";
 
-import { Project, ProjectSchema } from './entities/project.entity';
-import { LoadProjectMiddleware } from './project-load.middleware';
-import { ProjectController } from './project.controller';
-import { ProjectService } from './project.service';
+import { Project, ProjectSchema } from "./entities/project.entity";
+import { LoadProjectMiddleware } from "./project-load.middleware";
+import { ProjectController } from "./project.controller";
+import { ProjectService } from "./project.service";
 
 @Module({
   imports: [
@@ -33,40 +33,40 @@ export class ProjectModule implements NestModule {
     consumer
       .apply(LoadProjectMiddleware)
       .forRoutes(
-        { path: '*projects/:projectKeyOrId', method: RequestMethod.ALL },
-        { path: '*projects/:projectKeyOrId/*', method: RequestMethod.ALL },
+        { path: "*projects/:projectKeyOrId", method: RequestMethod.ALL },
+        { path: "*projects/:projectKeyOrId/*", method: RequestMethod.ALL },
       );
 
     consumer.apply(LoadGearMiddleware).forRoutes(
       {
-        path: '*projects/:projectKeyOrId/gears/:gearId',
+        path: "*projects/:projectKeyOrId/gears/:gearId",
         method: RequestMethod.GET,
       },
       {
-        path: '*projects/:projectKeyOrId/gears/:gearId',
+        path: "*projects/:projectKeyOrId/gears/:gearId",
         method: RequestMethod.PATCH,
       },
       {
-        path: '*projects/:projectKeyOrId/gears/:gearId',
+        path: "*projects/:projectKeyOrId/gears/:gearId",
         method: RequestMethod.DELETE,
       },
       {
-        path: '*projects/:projectKeyOrId/gears/:gearId/state',
+        path: "*projects/:projectKeyOrId/gears/:gearId/state",
         method: RequestMethod.GET,
       },
       {
-        path: '*projects/:projectKeyOrId/gears/:gearId/@sign-token',
+        path: "*projects/:projectKeyOrId/gears/:gearId/@sign-token",
         method: RequestMethod.POST,
       },
     );
 
     consumer.apply(LoadAgentMiddleware).forRoutes(
       {
-        path: '*projects/:projectKeyOrId/agents/:agentId',
+        path: "*projects/:projectKeyOrId/agents/:agentId",
         method: RequestMethod.GET,
       },
       {
-        path: '*projects/:projectKeyOrId/agents/:agentId',
+        path: "*projects/:projectKeyOrId/agents/:agentId",
         method: RequestMethod.PATCH,
       },
     );

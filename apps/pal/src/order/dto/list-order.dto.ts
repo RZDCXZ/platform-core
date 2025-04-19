@@ -3,29 +3,29 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { OrderDoc } from '../entities/order.entity';
+import { OrderDoc } from "../entities/order.entity";
 
-import { UpdateOrderDto } from './update-order.dto';
+import { UpdateOrderDto } from "./update-order.dto";
 
 const sortParams = getSortParams(OrderDoc);
 
 export class ListOrderQuery extends IntersectionType(
   PickType(UpdateOrderDto, [
-    'uid',
-    'planId',
-    'status',
-    'channel',
-    'externalId',
+    "uid",
+    "planId",
+    "status",
+    "channel",
+    "externalId",
   ] as const),
-  OmitType(QueryDto, ['_sort']),
-  PickType(OrderDoc, ['userScope'] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(OrderDoc, ["userScope"] as const),
 ) {
   /**
    * 订单编号

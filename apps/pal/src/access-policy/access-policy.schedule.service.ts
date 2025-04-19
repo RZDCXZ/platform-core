@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { CharacterService } from 'src/character';
+import { CharacterService } from "src/character";
 
 import {
   AccessPolicy,
   AccessPolicyDocument,
   ResourceType,
-} from './entities/access-policy.entity';
+} from "./entities/access-policy.entity";
 
 @Injectable()
 export class AccessPolicyScheduleService {

@@ -1,17 +1,17 @@
-import { Search, PencilLine, Upload } from '@repo/ui/icons';
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { Search, PencilLine, Upload } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
-import { getResourceLabelById } from '@/app/(admin)/resources/labels/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import { PermissionGuard } from '@/components/permission-guard';
-import { routes } from '@/lib/routes';
+import { getResourceLabelById } from "@/app/(admin)/resources/labels/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import { PermissionGuard } from "@/components/permission-guard";
+import { routes } from "@/lib/routes";
 
-import { ResourceLabelDetail } from './resource-label-detail';
+import { ResourceLabelDetail } from "./resource-label-detail";
 
 export const metadata: Metadata = {
-  title: '标签详情 - Portal',
+  title: "标签详情 - Portal",
 };
 
 export default async function ResourceLabelPage({
@@ -31,8 +31,8 @@ export default async function ResourceLabelPage({
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: '资源管理', path: routes.apps.resource.index.path },
-          { label: '标签', active: true },
+          { label: "资源管理", path: routes.apps.resource.index.path },
+          { label: "标签", active: true },
           { label: resourceLabel.name, active: true },
         ]}
         title={

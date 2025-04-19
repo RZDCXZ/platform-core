@@ -1,9 +1,9 @@
-import React from 'react';
+import React from "react";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import Link from 'next/link';
+import { Card, CardBody } from "@repo/ui/cards";
+import Link from "next/link";
 
-import type { PortalMenuItem } from '@/features/portal-website-config';
+import type { PortalMenuItem } from "@/features/portal-website-config";
 
 interface IPortalMenuProps {
   menuItems?: PortalMenuItem[];

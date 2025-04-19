@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-import { Theme } from '@repo/ui/themes';
-import { Toaster } from 'sonner';
+import { Theme } from "@repo/ui/themes";
+import { Toaster } from "sonner";
 
-import { AccessControl } from '@/contexts/access-control';
-import { AuthContextProvider } from '@/contexts/auth';
-import { GlobalContextProvider } from '@/contexts/global';
+import { AccessControl } from "@/contexts/access-control";
+import { AuthContextProvider } from "@/contexts/auth";
+import { GlobalContextProvider } from "@/contexts/global";
 
 function AppProvider({ children }: { children: ReactNode }) {
   return (

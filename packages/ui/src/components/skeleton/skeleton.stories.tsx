@@ -65,19 +65,30 @@ export const CircleWithContent: Story = {
     await step("验证带有圆形内容的骨架屏属性", async () => {
       // 验证圆形骨架屏
       const circleSkeleton = canvasElement.querySelector(".ui-skeleton");
-      await expect(circleSkeleton).toHaveClass("ui-h-16", "ui-w-16", "ui-shrink-0", "ui-rounded-full");
+      await expect(circleSkeleton).toHaveClass(
+        "ui-h-16",
+        "ui-w-16",
+        "ui-shrink-0",
+        "ui-rounded-full",
+      );
 
       // 验证矩形骨架屏 1
       const rect1Skeleton = canvasElement.querySelector(".ui-skeleton");
-      await expect(rect1Skeleton).toHaveClass("ui-skeleton ui-h-16 ui-w-16 ui-shrink-0 ui-rounded-full");
+      await expect(rect1Skeleton).toHaveClass(
+        "ui-skeleton ui-h-16 ui-w-16 ui-shrink-0 ui-rounded-full",
+      );
 
       // 验证矩形骨架屏 2
       const rect2Skeleton = canvasElement.querySelector(".ui-skeleton");
-      await expect(rect2Skeleton).toHaveClass("ui-skeleton ui-h-16 ui-w-16 ui-shrink-0 ui-rounded-full");
+      await expect(rect2Skeleton).toHaveClass(
+        "ui-skeleton ui-h-16 ui-w-16 ui-shrink-0 ui-rounded-full",
+      );
 
       // 验证矩形骨架屏 3
       const rect3Skeleton = canvasElement.querySelector(".ui-skeleton");
-      await expect(rect3Skeleton).toHaveClass("ui-skeleton ui-h-16 ui-w-16 ui-shrink-0 ui-rounded-full");
+      await expect(rect3Skeleton).toHaveClass(
+        "ui-skeleton ui-h-16 ui-w-16 ui-shrink-0 ui-rounded-full",
+      );
     });
   },
 };
@@ -100,19 +111,19 @@ export const RectangleWithContent: Story = {
       const canvas = within(canvasElement);
 
       // 验证矩形骨架屏 1
-      const rect1Skeleton = canvasElement.querySelector(".ui-skeleton")
+      const rect1Skeleton = canvasElement.querySelector(".ui-skeleton");
       await expect(rect1Skeleton).toHaveClass("ui-h-32", "ui-w-full");
 
       // 验证矩形骨架屏 2
-      const rect2Skeleton = canvasElement.querySelector(".ui-skeleton")
+      const rect2Skeleton = canvasElement.querySelector(".ui-skeleton");
       await expect(rect2Skeleton).toHaveClass("ui-skeleton ui-h-32 ui-w-full");
 
       // 验证矩形骨架屏 3
-      const rect3Skeleton = canvasElement.querySelector(".ui-skeleton")
+      const rect3Skeleton = canvasElement.querySelector(".ui-skeleton");
       await expect(rect3Skeleton).toHaveClass("ui-skeleton ui-h-32 ui-w-full");
 
       // 验证矩形骨架屏 4
-      const rect4Skeleton = canvasElement.querySelector(".ui-skeleton")
+      const rect4Skeleton = canvasElement.querySelector(".ui-skeleton");
       await expect(rect4Skeleton).toHaveClass("ui-skeleton ui-h-32 ui-w-full");
     });
   },

@@ -1,17 +1,17 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { CounterService } from 'src/counter';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { CounterService } from "src/counter";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateDeviceSellerDto } from './dto/create-device-seller.dto';
-import { ListDeviceSellerQuery } from './dto/list-device-seller.dto';
-import { UpdateDeviceSellerDto } from './dto/update-device-seller.dto';
+import { CreateDeviceSellerDto } from "./dto/create-device-seller.dto";
+import { ListDeviceSellerQuery } from "./dto/list-device-seller.dto";
+import { UpdateDeviceSellerDto } from "./dto/update-device-seller.dto";
 import {
   DeviceSeller,
   DeviceSellerDocument,
-} from './entities/device-seller.entity';
+} from "./entities/device-seller.entity";
 
 @Injectable()
 export class DeviceSellerService {

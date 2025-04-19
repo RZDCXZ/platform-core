@@ -1,26 +1,26 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MessageChannel } from 'src/message/entities/message.entity';
-import { MongoBaseDoc, MongoEntity } from 'src/mongo';
-import { Provider } from 'src/provider/entities/provider.entity';
+import { helper } from "src/lib/mongoose-helper";
+import { MessageChannel } from "src/message/entities/message.entity";
+import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Provider } from "src/provider/entities/provider.entity";
 
 export enum ChannelStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
 }
 
-@Schema({ collection: 'push_channels' })
+@Schema({ collection: "push_channels" })
 export class ChannelDoc extends MongoBaseDoc {
   /**
    * 项目ID
@@ -35,7 +35,7 @@ export class ChannelDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageChannel)
-  @ApiProperty({ enum: MessageChannel, enumName: 'MessageChannel' })
+  @ApiProperty({ enum: MessageChannel, enumName: "MessageChannel" })
   @Prop()
   type!: MessageChannel;
 
@@ -64,7 +64,7 @@ export class ChannelDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(ChannelStatus)
-  @ApiProperty({ enum: ChannelStatus, enumName: 'ChannelStatus' })
+  @ApiProperty({ enum: ChannelStatus, enumName: "ChannelStatus" })
   @Prop()
   status!: ChannelStatus;
 

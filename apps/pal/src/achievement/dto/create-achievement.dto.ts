@@ -1,10 +1,10 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsNotEmpty } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
-import { AchievementDoc } from '../entities/achievement.entity';
+import { AchievementDoc } from "../entities/achievement.entity";
 
 export class CreateAchievementDto extends OmitType(AchievementDoc, [
-  'achievementType',
+  "achievementType",
 ] as const) {
   /**
    * 分类

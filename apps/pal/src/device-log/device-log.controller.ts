@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { DeviceLogBackupService } from './device-log-backup.service';
-import { DeviceLogService } from './device-log.service';
-import { CreateDeviceLogBackupDto } from './dto/create-device-log-backups.dto';
-import { CreateDeviceLogDto } from './dto/create-device-log.dto';
-import { GenerateDeviceLogBackupsDto } from './dto/generate-device-log-backups.dto';
-import { ListDeviceLogBackupQuery } from './dto/list-device-log-backup.dto';
+import { DeviceLogBackupService } from "./device-log-backup.service";
+import { DeviceLogService } from "./device-log.service";
+import { CreateDeviceLogBackupDto } from "./dto/create-device-log-backups.dto";
+import { CreateDeviceLogDto } from "./dto/create-device-log.dto";
+import { GenerateDeviceLogBackupsDto } from "./dto/generate-device-log-backups.dto";
+import { ListDeviceLogBackupQuery } from "./dto/list-device-log-backup.dto";
 import {
   ListDeviceLogByTimelineQuery,
   Sort,
-} from './dto/list-device-log-by-timeline.dto';
-import { ListDeviceLogQuery } from './dto/list-device-log.dto';
-import { UpdateModerationDto } from './dto/update-moderation.dto';
-import { DeviceLogBackup } from './entities/device-log-backup.entity';
-import { DeviceLog } from './entities/device-log.entity';
+} from "./dto/list-device-log-by-timeline.dto";
+import { ListDeviceLogQuery } from "./dto/list-device-log.dto";
+import { UpdateModerationDto } from "./dto/update-moderation.dto";
+import { DeviceLogBackup } from "./entities/device-log-backup.entity";
+import { DeviceLog } from "./entities/device-log.entity";
 
-@ApiTags('device-logs')
+@ApiTags("device-logs")
 @ApiBearerAuth()
-@Controller('device-logs')
+@Controller("device-logs")
 export class DeviceLogController {
   constructor(
     private readonly deviceLogService: DeviceLogService,
@@ -52,9 +52,9 @@ export class DeviceLogController {
   /**
    * Create device log
    */
-  @ApiOperation({ operationId: 'createDeviceLog' })
+  @ApiOperation({ operationId: "createDeviceLog" })
   @ApiCreatedResponse({
-    description: 'The device log has been successfully created.',
+    description: "The device log has been successfully created.",
     type: DeviceLog,
   })
   @Post()
@@ -65,46 +65,46 @@ export class DeviceLogController {
   /**
    * List device logs
    */
-  @ApiOperation({ operationId: 'listDeviceLogs' })
+  @ApiOperation({ operationId: "listDeviceLogs" })
   @ApiOkResponse({
-    description: 'A paged array of device log.',
+    description: "A paged array of device log.",
     type: [DeviceLog],
   })
   @Get()
   async list(@Query() query: ListDeviceLogQuery, @Res() res: Response) {
     const count = await this.deviceLogService.count(query);
     const data = await this.deviceLogService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Delete device log
    */
-  @ApiOperation({ operationId: 'deleteDeviceLog' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDeviceLog" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':deviceLogId')
-  async delete(@Param('deviceLogId') deviceLogId: string) {
+  @Delete(":deviceLogId")
+  async delete(@Param("deviceLogId") deviceLogId: string) {
     await this.deviceLogService.delete(deviceLogId);
   }
 
   /**
    * List device logs by timeline
    */
-  @ApiOperation({ operationId: 'listDeviceLogsByTimeline' })
+  @ApiOperation({ operationId: "listDeviceLogsByTimeline" })
   @ApiOkResponse({
-    description: 'A paged array of device log in dedicate timeline.',
+    description: "A paged array of device log in dedicate timeline.",
     type: [DeviceLog],
   })
-  @Get('@timeline')
+  @Get("@timeline")
   listDeviceLogsByTimeline(@Query() query: ListDeviceLogByTimelineQuery) {
     const { userId, virtualDeviceIds, gearIds } = query;
     if (!userId && !virtualDeviceIds && !gearIds) {
       throw new BadRequestException({
         code: errCodes.MISSING_QUERY_PARAMS,
         message:
-          'userId, virtualDeviceIds, or gearIds must be provided, at least one is required.',
+          "userId, virtualDeviceIds, or gearIds must be provided, at least one is required.",
       });
     }
     const {
@@ -124,12 +124,12 @@ export class DeviceLogController {
   /**
    * Create device log backup
    */
-  @ApiOperation({ operationId: 'createDeviceLogBackup' })
+  @ApiOperation({ operationId: "createDeviceLogBackup" })
   @ApiCreatedResponse({
-    description: 'The character has been successfully created.',
+    description: "The character has been successfully created.",
     type: DeviceLogBackup,
   })
-  @Post('backups')
+  @Post("backups")
   createBackup(@Body() createDto: CreateDeviceLogBackupDto) {
     return this.deviceLogBackupService.create(createDto);
   }
@@ -137,47 +137,47 @@ export class DeviceLogController {
   /**
    * generate device log backups
    */
-  @ApiOperation({ operationId: 'generateDeviceLogBackups' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "generateDeviceLogBackups" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('backups/@generate')
+  @Post("backups/@generate")
   generate(@Body() generateDto: GenerateDeviceLogBackupsDto) {
-    const start = generateDto.start ?? dayjs().utc().startOf('day').toDate();
-    const end = generateDto.end ?? dayjs(start).utc().endOf('day').toDate();
+    const start = generateDto.start ?? dayjs().utc().startOf("day").toDate();
+    const end = generateDto.end ?? dayjs(start).utc().endOf("day").toDate();
     return this.deviceLogBackupService.generate(start, end);
   }
 
   /**
    * List device log backups
    */
-  @ApiOperation({ operationId: 'listDeviceLogBackups' })
+  @ApiOperation({ operationId: "listDeviceLogBackups" })
   @ApiOkResponse({
-    description: 'A paged array of device log backup.',
+    description: "A paged array of device log backup.",
     type: [DeviceLogBackup],
   })
-  @Get('backups')
+  @Get("backups")
   async listBackups(
     @Query() query: ListDeviceLogBackupQuery,
     @Res() res: Response,
   ) {
     const count = await this.deviceLogBackupService.count(query);
     const data = await this.deviceLogBackupService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Get device log from backup
    */
-  @ApiOperation({ operationId: 'getDeviceLogFromBackup' })
+  @ApiOperation({ operationId: "getDeviceLogFromBackup" })
   @ApiOkResponse({
-    description: 'The device log from backup with expected id.',
+    description: "The device log from backup with expected id.",
     type: DeviceLog,
   })
-  @Get('backups/:deviceLogBackupId/device-logs/:deviceLogId')
+  @Get("backups/:deviceLogBackupId/device-logs/:deviceLogId")
   getFromBackup(
-    @Param('deviceLogBackupId') deviceLogBackupId: string,
-    @Param('deviceLogId') deviceLogId: string,
+    @Param("deviceLogBackupId") deviceLogBackupId: string,
+    @Param("deviceLogId") deviceLogId: string,
   ) {
     return this.deviceLogService.getRecordByBackupId(
       deviceLogBackupId,
@@ -188,26 +188,26 @@ export class DeviceLogController {
   /**
    * List device logs from backup
    */
-  @ApiOperation({ operationId: 'listDeviceLogsFromBackup' })
+  @ApiOperation({ operationId: "listDeviceLogsFromBackup" })
   @ApiOkResponse({
-    description: 'The device logs from backup with expected id.',
+    description: "The device logs from backup with expected id.",
     type: [DeviceLog],
   })
-  @Get('backups/:deviceLogBackupId/device-logs')
-  listFromBackup(@Param('deviceLogBackupId') deviceLogBackupId: string) {
+  @Get("backups/:deviceLogBackupId/device-logs")
+  listFromBackup(@Param("deviceLogBackupId") deviceLogBackupId: string) {
     return this.deviceLogService.listRecordsByBackupId(deviceLogBackupId);
   }
 
   /**
    * Find device log backup by id
    */
-  @ApiOperation({ operationId: 'getDeviceLogBackup' })
+  @ApiOperation({ operationId: "getDeviceLogBackup" })
   @ApiOkResponse({
-    description: 'The device log backup with expected id.',
+    description: "The device log backup with expected id.",
     type: DeviceLogBackup,
   })
-  @Get('backups/:deviceLogBackupId')
-  async getBackup(@Param('deviceLogBackupId') deviceLogBackupId: string) {
+  @Get("backups/:deviceLogBackupId")
+  async getBackup(@Param("deviceLogBackupId") deviceLogBackupId: string) {
     const DeviceLogBackup =
       await this.deviceLogBackupService.get(deviceLogBackupId);
     if (!DeviceLogBackup)
@@ -216,7 +216,7 @@ export class DeviceLogController {
         message: `device log backup ${deviceLogBackupId} not found.`,
         details: [
           {
-            field: 'deviceLogBackupId',
+            field: "deviceLogBackupId",
             message: `device log ${deviceLogBackupId} not found.`,
           },
         ],
@@ -227,10 +227,10 @@ export class DeviceLogController {
   /**
    * clear device log backup
    */
-  @ApiOperation({ operationId: 'clearDeviceLogBackups' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "clearDeviceLogBackups" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete('backups/@clear')
+  @Delete("backups/@clear")
   async clearBackups() {
     await this.deviceLogBackupService.clear();
   }
@@ -238,35 +238,35 @@ export class DeviceLogController {
   /**
    * Delete device log backup
    */
-  @ApiOperation({ operationId: 'deleteDeviceLogBackup' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDeviceLogBackup" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete('backups/:deviceLogBackupId')
-  async deleteBackup(@Param('deviceLogBackupId') deviceLogBackupId: string) {
+  @Delete("backups/:deviceLogBackupId")
+  async deleteBackup(@Param("deviceLogBackupId") deviceLogBackupId: string) {
     await this.deviceLogBackupService.delete(deviceLogBackupId);
   }
 
   /**
    * save backup to disk
    */
-  @ApiOperation({ operationId: 'saveToDisk' })
-  @ApiCreatedResponse({ description: 'Created', type: DeviceLogBackup })
+  @ApiOperation({ operationId: "saveToDisk" })
+  @ApiCreatedResponse({ description: "Created", type: DeviceLogBackup })
   @HttpCode(HttpStatus.CREATED)
-  @Post('backups/:deviceLogBackupId/@saveToDisk')
-  async saveToDisk(@Param('deviceLogBackupId') deviceLogBackupId: string) {
+  @Post("backups/:deviceLogBackupId/@saveToDisk")
+  async saveToDisk(@Param("deviceLogBackupId") deviceLogBackupId: string) {
     return this.deviceLogBackupService.saveToDisk(deviceLogBackupId);
   }
 
   /**
    * Find device log by id
    */
-  @ApiOperation({ operationId: 'getDeviceLog' })
+  @ApiOperation({ operationId: "getDeviceLog" })
   @ApiOkResponse({
-    description: 'The device log with expected id.',
+    description: "The device log with expected id.",
     type: DeviceLog,
   })
-  @Get(':deviceLogId')
-  async get(@Param('deviceLogId') deviceLogId: string) {
+  @Get(":deviceLogId")
+  async get(@Param("deviceLogId") deviceLogId: string) {
     const DeviceLog = await this.deviceLogService.get(deviceLogId);
     if (!DeviceLog)
       throw new NotFoundException({
@@ -274,7 +274,7 @@ export class DeviceLogController {
         message: `device log ${deviceLogId} not found.`,
         details: [
           {
-            field: 'deviceLogId',
+            field: "deviceLogId",
             message: `device log ${deviceLogId} not found.`,
           },
         ],
@@ -285,14 +285,14 @@ export class DeviceLogController {
   /**
    * set device log moderation by id
    */
-  @ApiOperation({ operationId: 'setDeviceLogModeration' })
+  @ApiOperation({ operationId: "setDeviceLogModeration" })
   @ApiOkResponse({
-    description: 'The device log with expected id.',
+    description: "The device log with expected id.",
     type: DeviceLog,
   })
-  @Post(':deviceLogId/@setModeration')
+  @Post(":deviceLogId/@setModeration")
   async setModeration(
-    @Param('deviceLogId') deviceLogId: string,
+    @Param("deviceLogId") deviceLogId: string,
     @Body() updateDto: UpdateModerationDto,
   ) {
     return this.deviceLogService.setModeration(deviceLogId, updateDto);

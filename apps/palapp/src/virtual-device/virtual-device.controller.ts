@@ -12,7 +12,7 @@ import {
   Query,
   Request,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -20,45 +20,45 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
-import { errCodes } from 'src/common';
+import { RequestWithPassport } from "src/auth";
+import { errCodes } from "src/common";
 
-import { PalAppAcceptInviteVdFamilyMemberDto } from './dto/accept-invite-family-member.dto';
-import { PalAppCreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
-import { PalAppListConversationQuery } from './dto/list-conversation.dto';
-import { PalAppListReportQuery } from './dto/list-report.dto';
-import { PalAppListVirtualDeviceLogQuery } from './dto/list-virtual-device-log.dto';
-import { PalAppListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
-import { PalAppRejectInviteVdFamilyMemberDto } from './dto/reject-invite-family-member.dto';
-import { PalAppUpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
-import { PalAppUpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
-import { PalAppAchievementProgress } from './entities/achievement-progress.entity';
-import { PalAppConversation } from './entities/conversation.entity';
-import { PalAppGearStateResult } from './entities/gear-state/gear-state-result.entity';
-import { PalAppVdInvitationResult } from './entities/invitation.entity';
-import { PalAppReport } from './entities/report.entity';
-import { PalAppVirtualDeviceLog } from './entities/virtual-device-log.entity';
+import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
+import { PalAppCreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
+import { PalAppListConversationQuery } from "./dto/list-conversation.dto";
+import { PalAppListReportQuery } from "./dto/list-report.dto";
+import { PalAppListVirtualDeviceLogQuery } from "./dto/list-virtual-device-log.dto";
+import { PalAppListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
+import { PalAppRejectInviteVdFamilyMemberDto } from "./dto/reject-invite-family-member.dto";
+import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
+import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
+import { PalAppAchievementProgress } from "./entities/achievement-progress.entity";
+import { PalAppConversation } from "./entities/conversation.entity";
+import { PalAppGearStateResult } from "./entities/gear-state/gear-state-result.entity";
+import { PalAppVdInvitationResult } from "./entities/invitation.entity";
+import { PalAppReport } from "./entities/report.entity";
+import { PalAppVirtualDeviceLog } from "./entities/virtual-device-log.entity";
 import {
   PalAppVdFamilyMember,
   PalAppVirtualDevice,
-} from './entities/virtual-device.entity';
-import { VirtualDeviceService } from './virtual-device.service';
+} from "./entities/virtual-device.entity";
+import { VirtualDeviceService } from "./virtual-device.service";
 
-@ApiTags('virtual-devices')
+@ApiTags("virtual-devices")
 @ApiBearerAuth()
-@Controller('virtual-devices')
+@Controller("virtual-devices")
 export class VirtualDeviceController {
   constructor(private virtualDeviceService: VirtualDeviceService) {}
 
   /**
    * Create virtualDevice
    */
-  @ApiOperation({ operationId: 'createVirtualDevice' })
+  @ApiOperation({ operationId: "createVirtualDevice" })
   @ApiCreatedResponse({
-    description: 'The virtualDevice has been successfully created.',
+    description: "The virtualDevice has been successfully created.",
     type: PalAppVirtualDevice,
   })
   @Post()
@@ -72,9 +72,9 @@ export class VirtualDeviceController {
   /**
    * List virtualDevices
    */
-  @ApiOperation({ operationId: 'listVirtualDevices' })
+  @ApiOperation({ operationId: "listVirtualDevices" })
   @ApiOkResponse({
-    description: 'A paged array of virtualDevices.',
+    description: "A paged array of virtualDevices.",
     type: [PalAppVirtualDevice],
   })
   @Get()
@@ -87,22 +87,22 @@ export class VirtualDeviceController {
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 
   /**
    * Find virtualDevice by id
    */
-  @ApiOperation({ operationId: 'getVirtualDevice' })
+  @ApiOperation({ operationId: "getVirtualDevice" })
   @ApiOkResponse({
-    description: 'The virtualDevice with expected id.',
+    description: "The virtualDevice with expected id.",
     type: PalAppVirtualDevice,
   })
-  @Get(':virtualDeviceId')
+  @Get(":virtualDeviceId")
   async get(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
   ) {
     const vd = await this.virtualDeviceService.get(virtualDeviceId);
     return this.virtualDeviceService.canView(req.user.subject, vd);
@@ -111,15 +111,15 @@ export class VirtualDeviceController {
   /**
    * Update virtualDevice
    */
-  @ApiOperation({ operationId: 'updateVirtualDevice' })
+  @ApiOperation({ operationId: "updateVirtualDevice" })
   @ApiOkResponse({
-    description: 'The virtualDevice updated.',
+    description: "The virtualDevice updated.",
     type: PalAppVirtualDevice,
   })
-  @Patch(':virtualDeviceId')
+  @Patch(":virtualDeviceId")
   async update(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: PalAppUpdateVirtualDeviceDto,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
@@ -134,13 +134,13 @@ export class VirtualDeviceController {
   /**
    * Delete virtualDevice
    */
-  @ApiOperation({ operationId: 'deleteVirtualDevice' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteVirtualDevice" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':virtualDeviceId')
+  @Delete(":virtualDeviceId")
   async delete(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canDelete(req.user.subject, virtualDevice);
@@ -150,15 +150,15 @@ export class VirtualDeviceController {
   /**
    * List family member
    */
-  @ApiOperation({ operationId: 'listVdFamilyMembers' })
+  @ApiOperation({ operationId: "listVdFamilyMembers" })
   @ApiOkResponse({
-    description: 'A array of virtual device family member.',
+    description: "A array of virtual device family member.",
     type: [PalAppVdFamilyMember],
   })
-  @Get(':virtualDeviceId/family-members')
+  @Get(":virtualDeviceId/family-members")
   async listFamilyMembers(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
   ): Promise<PalAppVdFamilyMember[]> {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -168,16 +168,16 @@ export class VirtualDeviceController {
   /**
    * Update family member
    */
-  @ApiOperation({ operationId: 'updateVdFamilyMember' })
+  @ApiOperation({ operationId: "updateVdFamilyMember" })
   @ApiOkResponse({
-    description: 'The family member has been updated.',
+    description: "The family member has been updated.",
     type: PalAppVdFamilyMember,
   })
-  @Patch(':virtualDeviceId/family-members/:familyMemberId')
+  @Patch(":virtualDeviceId/family-members/:familyMemberId")
   async updateFamilyMember(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('familyMemberId') familyMemberId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("familyMemberId") familyMemberId: string,
     @Body() updateDto: PalAppUpdateVdFamilyMemberDto,
   ): Promise<PalAppVdFamilyMember> {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
@@ -196,14 +196,14 @@ export class VirtualDeviceController {
   /**
    * Delete family member
    */
-  @ApiOperation({ operationId: 'deleteVdFamilyMember' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteVdFamilyMember" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':virtualDeviceId/family-members/:familyMemberId')
+  @Delete(":virtualDeviceId/family-members/:familyMemberId")
   async deleteFamilyMembe(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('familyMemberId') familyMemberId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("familyMemberId") familyMemberId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canDeleteFamilyMember(
@@ -220,15 +220,15 @@ export class VirtualDeviceController {
   /**
    * Invite family member
    */
-  @ApiOperation({ operationId: 'inviteVdFamilyMember' })
+  @ApiOperation({ operationId: "inviteVdFamilyMember" })
   @ApiOkResponse({
-    description: 'The family member has been invited.',
+    description: "The family member has been invited.",
     type: PalAppVdFamilyMember,
   })
-  @Post(':virtualDeviceId/family-members/@invite')
+  @Post(":virtualDeviceId/family-members/@invite")
   async inviteFamilyMember(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
   ): Promise<PalAppVdInvitationResult> {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canInviteFamilyMember(
@@ -244,16 +244,16 @@ export class VirtualDeviceController {
   /**
    * accept invite family member
    */
-  @ApiOperation({ operationId: 'acceptInviteVdFamilyMember' })
+  @ApiOperation({ operationId: "acceptInviteVdFamilyMember" })
   @ApiOkResponse({
-    description: 'The family member invitation has been accepted.',
+    description: "The family member invitation has been accepted.",
     type: PalAppVdFamilyMember,
   })
-  @Post(':virtualDeviceId/family-members/@accept')
+  @Post(":virtualDeviceId/family-members/@accept")
   @HttpCode(HttpStatus.OK)
   async acceptInviteFamilyMember(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() acceptDto: PalAppAcceptInviteVdFamilyMemberDto,
   ): Promise<PalAppVdFamilyMember> {
     return await this.virtualDeviceService.acceptInviteFamilyMember(
@@ -266,13 +266,13 @@ export class VirtualDeviceController {
   /**
    * reject invite family member
    */
-  @ApiOperation({ operationId: 'rejectInviteVdFamilyMember' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "rejectInviteVdFamilyMember" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post(':virtualDeviceId/family-members/@reject')
+  @Post(":virtualDeviceId/family-members/@reject")
   async rejectInviteFamilyMember(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() rejectDto: PalAppRejectInviteVdFamilyMemberDto,
   ) {
     await this.virtualDeviceService.rejectInviteFamilyMember(
@@ -285,15 +285,15 @@ export class VirtualDeviceController {
   /**
    * Get device state
    */
-  @ApiOperation({ operationId: 'getGearState' })
+  @ApiOperation({ operationId: "getGearState" })
   @ApiOkResponse({
-    description: 'The device state with expected id',
+    description: "The device state with expected id",
     type: PalAppGearStateResult,
   })
-  @Get(':virtualDeviceId/state')
+  @Get(":virtualDeviceId/state")
   async getState(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -309,15 +309,15 @@ export class VirtualDeviceController {
   /**
    * List conversations
    */
-  @ApiOperation({ operationId: 'listConversations' })
+  @ApiOperation({ operationId: "listConversations" })
   @ApiOkResponse({
-    description: 'A paged array of conversations.',
+    description: "A paged array of conversations.",
     type: [PalAppConversation],
   })
-  @Get(':virtualDeviceId/conversations')
+  @Get(":virtualDeviceId/conversations")
   async listConversations(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Query() query: PalAppListConversationQuery,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
@@ -333,16 +333,16 @@ export class VirtualDeviceController {
   /**
    * Get conversation
    */
-  @ApiOperation({ operationId: 'getConversation' })
+  @ApiOperation({ operationId: "getConversation" })
   @ApiOkResponse({
-    description: 'The conversation with expected id.',
+    description: "The conversation with expected id.",
     type: PalAppConversation,
   })
-  @Get(':virtualDeviceId/conversations/:conversationId')
+  @Get(":virtualDeviceId/conversations/:conversationId")
   async getConversation(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('conversationId') conversationId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("conversationId") conversationId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -355,11 +355,11 @@ export class VirtualDeviceController {
         details: [
           {
             message: `No conversation ${conversationId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'conversationId',
+            field: "conversationId",
           },
           {
             message: `No conversation ${conversationId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
           },
         ],
       });
@@ -370,19 +370,19 @@ export class VirtualDeviceController {
   /**
    * Get conversation from backup
    */
-  @ApiOperation({ operationId: 'getConversationFromBackup' })
+  @ApiOperation({ operationId: "getConversationFromBackup" })
   @ApiOkResponse({
-    description: 'The conversation with expected id.',
+    description: "The conversation with expected id.",
     type: PalAppConversation,
   })
   @Get(
-    ':virtualDeviceId/conversations/backups/:deviceLogBackupId/device-logs/:conversationId',
+    ":virtualDeviceId/conversations/backups/:deviceLogBackupId/device-logs/:conversationId",
   )
   async getConversationFromBackup(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('deviceLogBackupId') deviceLogBackupId: string,
-    @Param('conversationId') conversationId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("deviceLogBackupId") deviceLogBackupId: string,
+    @Param("conversationId") conversationId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -398,15 +398,15 @@ export class VirtualDeviceController {
         details: [
           {
             message: `No conversation ${conversationId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'conversationId',
+            field: "conversationId",
           },
           {
             message: `No conversation ${conversationId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
           },
           {
             message: `No conversation ${conversationId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'deviceLogBackupId',
+            field: "deviceLogBackupId",
           },
         ],
       });
@@ -417,15 +417,15 @@ export class VirtualDeviceController {
   /**
    * List reports
    */
-  @ApiOperation({ operationId: 'listReports' })
+  @ApiOperation({ operationId: "listReports" })
   @ApiOkResponse({
-    description: 'A paged array of reports.',
+    description: "A paged array of reports.",
     type: [PalAppReport],
   })
-  @Get(':virtualDeviceId/reports')
+  @Get(":virtualDeviceId/reports")
   async listReports(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Query() query: PalAppListReportQuery,
     @Res() res: Response,
   ) {
@@ -436,23 +436,23 @@ export class VirtualDeviceController {
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 
   /**
    * Get report
    */
-  @ApiOperation({ operationId: 'getReport' })
+  @ApiOperation({ operationId: "getReport" })
   @ApiOkResponse({
-    description: 'The report with expected id.',
+    description: "The report with expected id.",
     type: PalAppReport,
   })
-  @Get(':virtualDeviceId/reports/:reportId')
+  @Get(":virtualDeviceId/reports/:reportId")
   async getReport(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('reportId') reportId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("reportId") reportId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -464,11 +464,11 @@ export class VirtualDeviceController {
         details: [
           {
             message: `No report ${reportId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'reportId',
+            field: "reportId",
           },
           {
             message: `No report ${reportId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
           },
         ],
       });
@@ -479,15 +479,15 @@ export class VirtualDeviceController {
   /**
    * List achievement progress
    */
-  @ApiOperation({ operationId: 'listAchievementProgress' })
+  @ApiOperation({ operationId: "listAchievementProgress" })
   @ApiOkResponse({
-    description: 'A paged array of achievement progress.',
+    description: "A paged array of achievement progress.",
     type: [PalAppAchievementProgress],
   })
-  @Get(':virtualDeviceId/achievements')
+  @Get(":virtualDeviceId/achievements")
   async listAchievementProgress(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Res() res: Response,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
@@ -498,7 +498,7 @@ export class VirtualDeviceController {
         req.user.subject,
       );
 
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
 
     return list;
   }
@@ -506,16 +506,16 @@ export class VirtualDeviceController {
   /**
    * Get achievement progress
    */
-  @ApiOperation({ operationId: 'getAchievementProgress' })
+  @ApiOperation({ operationId: "getAchievementProgress" })
   @ApiOkResponse({
-    description: 'The achievement progress with expected id.',
+    description: "The achievement progress with expected id.",
     type: PalAppAchievementProgress,
   })
-  @Get(':virtualDeviceId/achievements/:achievementProgressId')
+  @Get(":virtualDeviceId/achievements/:achievementProgressId")
   async getAchievementProgress(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('achievementProgressId') achievementProgressId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("achievementProgressId") achievementProgressId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -530,11 +530,11 @@ export class VirtualDeviceController {
         details: [
           {
             message: `No achievement progress ${achievementProgressId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'achievementProgressId',
+            field: "achievementProgressId",
           },
           {
             message: `No achievement progress ${achievementProgressId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
           },
         ],
       });
@@ -549,13 +549,13 @@ export class VirtualDeviceController {
    * @returns
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'unbindDevice' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "unbindDevice" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post(':virtualDeviceId/@unbind')
+  @Post(":virtualDeviceId/@unbind")
   async unbind(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canUnbind(req.user.subject, virtualDevice);
@@ -565,15 +565,15 @@ export class VirtualDeviceController {
   /**
    * Get virtualDevice logs
    */
-  @ApiOperation({ operationId: 'listVirtualDeviceLogs' })
+  @ApiOperation({ operationId: "listVirtualDeviceLogs" })
   @ApiOkResponse({
-    description: 'logs of a virtual device.',
+    description: "logs of a virtual device.",
     type: PalAppVirtualDeviceLog,
   })
-  @Get(':virtualDeviceId/logs')
+  @Get(":virtualDeviceId/logs")
   async listVirtualDeviceLogs(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Query() query: PalAppListVirtualDeviceLogQuery,
     @Res() res: Response,
   ) {
@@ -585,23 +585,23 @@ export class VirtualDeviceController {
         req.user.subject,
         query,
       );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 
   /**
    * Get virtualDevice log
    */
-  @ApiOperation({ operationId: 'getVirtualDeviceLog' })
+  @ApiOperation({ operationId: "getVirtualDeviceLog" })
   @ApiOkResponse({
-    description: 'The virtualDevice log with expected id.',
+    description: "The virtualDevice log with expected id.",
     type: PalAppVirtualDeviceLog,
   })
-  @Get(':virtualDeviceId/logs/:deviceLogId')
+  @Get(":virtualDeviceId/logs/:deviceLogId")
   async getVirtualDeviceLog(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('deviceLogId') deviceLogId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("deviceLogId") deviceLogId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -615,17 +615,17 @@ export class VirtualDeviceController {
   /**
    * Get virtualDevice log from backup
    */
-  @ApiOperation({ operationId: 'getVirtualDeviceLogFromBackup' })
+  @ApiOperation({ operationId: "getVirtualDeviceLogFromBackup" })
   @ApiOkResponse({
-    description: 'The virtualDevice log with expected id.',
+    description: "The virtualDevice log with expected id.",
     type: PalAppVirtualDeviceLog,
   })
-  @Get(':virtualDeviceId/logs/backups/:deviceLogBackupId/logs/:deviceLogId')
+  @Get(":virtualDeviceId/logs/backups/:deviceLogBackupId/logs/:deviceLogId")
   async getVirtualDeviceLogFromBackup(
     @Request() req: RequestWithPassport,
-    @Param('virtualDeviceId') virtualDeviceId: string,
-    @Param('deviceLogBackupId') deviceLogBackupId: string,
-    @Param('deviceLogId') deviceLogId: string,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Param("deviceLogBackupId") deviceLogBackupId: string,
+    @Param("deviceLogId") deviceLogId: string,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);

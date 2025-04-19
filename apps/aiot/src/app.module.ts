@@ -1,26 +1,26 @@
-import { BullModule } from '@nestjs/bull';
-import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
-import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD, Reflector } from '@nestjs/core';
-import { EventEmitterModule } from '@nestjs/event-emitter';
-import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
-import { ScheduleModule } from '@nestjs/schedule';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import memcachedStore from 'cache-manager-memcached-store';
-import MemCache from 'memcache-pp';
+import { BullModule } from "@nestjs/bull";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
+import { Inject, MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
+import { ScheduleModule } from "@nestjs/schedule";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
 
-import { AccessControlModule } from 'src/access-control';
-import { AiotAccessControlGuard } from 'src/access-control/access-control.guard';
-import { AgentModule } from 'src/agent';
-import { AuthModule, JwtAuthGuard } from 'src/auth';
-import { AuthClientModule } from 'src/auth-client';
-import { RouteLoggerMiddleware } from 'src/common/route-logger.middleware';
-import { settings } from 'src/config';
-import { CounterModule } from 'src/counter';
-import { GearModule } from 'src/gear';
-import { HelloController } from 'src/hello.controller';
-import { ProjectModule } from 'src/project';
-import { RedisModule } from 'src/redis';
+import { AccessControlModule } from "src/access-control";
+import { AiotAccessControlGuard } from "src/access-control/access-control.guard";
+import { AgentModule } from "src/agent";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
+import { RouteLoggerMiddleware } from "src/common/route-logger.middleware";
+import { settings } from "src/config";
+import { CounterModule } from "src/counter";
+import { GearModule } from "src/gear";
+import { HelloController } from "src/hello.controller";
+import { ProjectModule } from "src/project";
+import { RedisModule } from "src/redis";
 
 @Module({
   imports: [
@@ -67,7 +67,7 @@ export class AppModule implements NestModule {
   constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
 
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
+    consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
   }
 
   async onModuleDestroy() {

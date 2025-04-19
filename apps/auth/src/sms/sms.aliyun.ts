@@ -1,13 +1,13 @@
-import SMSClient from '@alicloud/sms-sdk';
-import { BadRequestException } from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
+import SMSClient from "@alicloud/sms-sdk";
+import { BadRequestException } from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
 
-import { errCodes } from 'src/common';
-import { phoneIsCN } from 'src/lib/other';
-import { SmsAliyun } from 'src/namespace/entities/sms.entity';
+import { errCodes } from "src/common";
+import { phoneIsCN } from "src/lib/other";
+import { SmsAliyun } from "src/namespace/entities/sms.entity";
 
-import { SendCaptchaSmsDto } from './dto/sms.dto';
-import { SmsFactory } from './sms.factory';
+import { SendCaptchaSmsDto } from "./dto/sms.dto";
+import { SmsFactory } from "./sms.factory";
 
 export class AliyunSmsClient extends SmsFactory {
   private sms: SmsAliyun;
@@ -34,20 +34,20 @@ export class AliyunSmsClient extends SmsFactory {
     const sign = phoneIsCN(dialingPrefix) ? this.sms.sign : this.sms.intlSign;
 
     const ret = await client.sendSMS({
-      PhoneNumbers: lodash.trimStart(phoneNumbers, '+'),
+      PhoneNumbers: lodash.trimStart(phoneNumbers, "+"),
       SignName: sign,
       TemplateCode: templateCode,
       TemplateParam: code,
     });
 
-    if (ret.Code !== 'OK') {
+    if (ret.Code !== "OK") {
       throw new BadRequestException({
         code: errCodes.SMS_SEND_FAILED,
         message: JSON.stringify(ret),
         details: [
           {
             message: JSON.stringify(ret),
-            field: 'sms',
+            field: "sms",
           },
         ],
       });

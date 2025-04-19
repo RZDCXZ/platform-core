@@ -1,5 +1,5 @@
-import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { Type } from 'class-transformer';
+import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
+import { Type } from "class-transformer";
 import {
   IsOptional,
   IsString,
@@ -7,7 +7,7 @@ import {
   IsNotEmpty,
   IsBoolean,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
 /**
  * 签名配置

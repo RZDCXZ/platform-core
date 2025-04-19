@@ -1,18 +1,18 @@
-import { Module } from '@nestjs/common';
-import { PassportModule } from '@nestjs/passport';
+import { Module } from "@nestjs/common";
+import { PassportModule } from "@nestjs/passport";
 
-import { UserModule } from 'src/user';
+import { UserModule } from "src/user";
 
-import { EmailStrategy } from './email.strategy';
-import { JwtStrategy } from './jwt.strategy';
-import { LocalStrategy } from './local.strategy';
-import { PhoneStrategy } from './phone.strategy';
+import { EmailStrategy } from "./email.strategy";
+import { JwtStrategy } from "./jwt.strategy";
+import { LocalStrategy } from "./local.strategy";
+import { PhoneStrategy } from "./phone.strategy";
 
 @Module({
   imports: [
     UserModule,
     PassportModule.register({
-      defaultStrategy: 'jwt',
+      defaultStrategy: "jwt",
       session: false,
     }),
   ],

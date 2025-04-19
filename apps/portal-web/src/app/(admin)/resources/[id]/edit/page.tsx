@@ -1,21 +1,21 @@
-import { toShortMongoId } from '@repo/ts-utils/helpers';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { toShortMongoId } from "@repo/ts-utils/helpers";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import {
   getResourceById,
   listAllResourceLabel,
-} from '@/app/(admin)/resources/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import type { Resource } from '@/features/resource';
-import { routes } from '@/lib/routes';
+} from "@/app/(admin)/resources/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import type { Resource } from "@/features/resource";
+import { routes } from "@/lib/routes";
 
-import { EditResource } from './edit-resource';
-import { EditResourceProvider } from './use-edit-resource';
+import { EditResource } from "./edit-resource";
+import { EditResourceProvider } from "./use-edit-resource";
 
 export const metadata: Metadata = {
-  title: '编辑资源',
+  title: "编辑资源",
 };
 
 const EditResourcePage = async ({ params }: { params: { id: string } }) => {
@@ -35,17 +35,17 @@ const EditResourcePage = async ({ params }: { params: { id: string } }) => {
   const { data: labels = [] } = await listAllResourceLabel({
     partnerId: resultData.id,
   });
-  const id = result.id || '';
+  const id = result.id || "";
   return (
     <div>
       <PageTitle
         breadCrumbItems={[
-          { label: '资源管理', path: routes.apps.resource.index.path },
+          { label: "资源管理", path: routes.apps.resource.index.path },
           {
             label: toShortMongoId(params.id),
             path: routes.apps.resource.show.path(params.id),
           },
-          { label: '编辑', active: true },
+          { label: "编辑", active: true },
         ]}
         title="编辑资源"
       />

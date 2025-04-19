@@ -9,7 +9,7 @@ export interface DeviceMfr {
 export interface ListDeviceMfrQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   id?: string[];
   mfrName?: string;
   mfrName_like?: string;

@@ -1,14 +1,14 @@
-'use server';
+"use server";
 
-import { getMyInfo } from '@/features/auth';
-import { getPartner } from '@/features/partner';
+import { getMyInfo } from "@/features/auth";
+import { getPartner } from "@/features/partner";
 import {
   getPortalAd,
   getPortalAppList,
   getPortalBaseInfo,
   getPortalMenu,
-} from '@/features/portal-website-config';
-import { makeAction } from '@/lib/action';
+} from "@/features/portal-website-config";
+import { makeAction } from "@/lib/action";
 
 export const getBaseInfo = makeAction(async () => {
   return getPortalBaseInfo();

@@ -1,21 +1,21 @@
-import { OmitType, PartialType, PickType } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { OmitType, PartialType, PickType } from "@nestjs/swagger";
+import { IsEmail, IsNotEmpty, IsString } from "class-validator";
 
-import { CaptchaDoc } from '../entities/captcha.entity';
+import { CaptchaDoc } from "../entities/captcha.entity";
 
-export class CreateCaptchaDto extends OmitType(CaptchaDoc, ['expireAt']) {}
+export class CreateCaptchaDto extends OmitType(CaptchaDoc, ["expireAt"]) {}
 
 export class UpsertCaptchaDto extends PartialType(
-  OmitType(CreateCaptchaDto, ['key']),
+  OmitType(CreateCaptchaDto, ["key"]),
 ) {}
 
 export class CreateCaptchaByKeyDto extends OmitType(CreateCaptchaDto, [
-  'code',
+  "code",
 ]) {}
 
 export class CreateCaptchaBySmsDto extends PickType(CaptchaDoc, [
-  'purpose',
-  'scope',
+  "purpose",
+  "scope",
 ]) {
   /**
    * 手机号，必填
@@ -33,8 +33,8 @@ export class CreateCaptchaBySmsDto extends PickType(CaptchaDoc, [
 }
 
 export class CreateCaptchaByEmailDto extends PickType(CaptchaDoc, [
-  'purpose',
-  'scope',
+  "purpose",
+  "scope",
 ]) {
   @IsNotEmpty()
   @IsEmail()
@@ -43,7 +43,7 @@ export class CreateCaptchaByEmailDto extends PickType(CaptchaDoc, [
 }
 
 export class CreateCaptchaByPhotoDto extends PickType(CaptchaDoc, [
-  'purpose',
-  'key',
-  'scope',
+  "purpose",
+  "key",
+  "scope",
 ]) {}

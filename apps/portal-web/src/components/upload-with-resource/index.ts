@@ -1,3 +1,3 @@
-import { FormUploadWithResource } from './form-upload-with-resource';
+import { FormUploadWithResource } from "./form-upload-with-resource";
 
 export { FormUploadWithResource };

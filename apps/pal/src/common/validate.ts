@@ -1,14 +1,14 @@
-import dayjs from '@repo/ts-utils/dayjs';
+import dayjs from "@repo/ts-utils/dayjs";
 import {
   registerDecorator,
   ValidationArguments,
   ValidationOptions,
-} from 'class-validator';
+} from "class-validator";
 
 export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
   return (object: any, propertyName: string) => {
     registerDecorator({
-      name: 'IsNonPrimitiveArray',
+      name: "IsNonPrimitiveArray",
       target: object.constructor,
       propertyName,
       constraints: [],
@@ -18,7 +18,7 @@ export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
           return (
             Array.isArray(value) &&
             value.reduce(
-              (a, b) => a && typeof b === 'object' && !Array.isArray(b),
+              (a, b) => a && typeof b === "object" && !Array.isArray(b),
               true,
             )
           );
@@ -36,7 +36,7 @@ export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
 export function IsUsername(validationOptions?: ValidationOptions) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'isUsername',
+      name: "isUsername",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
@@ -44,7 +44,7 @@ export function IsUsername(validationOptions?: ValidationOptions) {
       validator: {
         validate(value: any) {
           const regex = /^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/;
-          return typeof value === 'string' && regex.test(value);
+          return typeof value === "string" && regex.test(value);
         },
         defaultMessage(args: ValidationArguments) {
           return `${args.property} must match the regex /^[a-zA-Z][a-zA-Z0-9_.-]{2,14}$/`;
@@ -57,7 +57,7 @@ export function IsUsername(validationOptions?: ValidationOptions) {
 export function IsValidTimezone(validationOptions?: ValidationOptions) {
   return (object: any, propertyName: string) => {
     registerDecorator({
-      name: 'IsValidTimezone',
+      name: "IsValidTimezone",
       target: object.constructor,
       propertyName,
       constraints: [],
@@ -65,7 +65,7 @@ export function IsValidTimezone(validationOptions?: ValidationOptions) {
       validator: {
         validate(value: any) {
           if (!Intl || !Intl.DateTimeFormat().resolvedOptions().timeZone) {
-            throw new Error('Time zones are not available in this environment');
+            throw new Error("Time zones are not available in this environment");
           }
 
           try {
@@ -86,14 +86,14 @@ export function IsValidDateString(
 ) {
   return (object: any, propertyName: string) => {
     registerDecorator({
-      name: 'IsValidDateString',
+      name: "IsValidDateString",
       target: object.constructor,
       propertyName,
       constraints: [format],
       options: validationOptions,
       validator: {
         validate(value: any, args: ValidationArguments) {
-          if (typeof value !== 'string') {
+          if (typeof value !== "string") {
             return false;
           }
           const [format] = args.constraints;

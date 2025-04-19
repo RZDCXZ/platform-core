@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { ProjectModule } from 'src/project/project.module';
-import { ProviderModule } from 'src/provider/provider.module';
+import { ProjectModule } from "src/project/project.module";
+import { ProviderModule } from "src/provider/provider.module";
 
-import { SMSTemplate, SMSTemplateSchema } from './entities/sms-template.entity';
-import { SMSTemplateController } from './sms-template.controller';
-import { SMSTemplateService } from './sms-template.service';
+import { SMSTemplate, SMSTemplateSchema } from "./entities/sms-template.entity";
+import { SMSTemplateController } from "./sms-template.controller";
+import { SMSTemplateService } from "./sms-template.service";
 
 @Module({
   imports: [

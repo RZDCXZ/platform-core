@@ -4,20 +4,20 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { ResellerDoc } from '../entities/reseller.entity';
+import { ResellerDoc } from "../entities/reseller.entity";
 
 const sortParams = getSortParams(ResellerDoc);
 
 export class ListResellerQuery extends IntersectionType(
-  PartialType(PickType(ResellerDoc, ['name', 'lastOutboundAt', 'bu'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(ResellerDoc, ["name", "lastOutboundAt", "bu"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * ID精确查询

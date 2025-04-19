@@ -1,6 +1,6 @@
-import type { Partner as BasePartner } from '@haivivi/portal-sdk-ts-fetch';
+import type { Partner as BasePartner } from "@haivivi/portal-sdk-ts-fetch";
 
-import type { Partner } from './types';
+import type { Partner } from "./types";
 
 /**
  * 转换用户
@@ -14,7 +14,7 @@ export function toPartner(partner: BasePartner): Partner {
     loginEmailDomain: partner.loginEmailDomain,
     loginNsKey: partner.loginNsKey,
     acl: {
-      roles: partner.acl?.roles?.filter((role) => role.startsWith('pt:')) || [], // filter all roles not starting with pt:
+      roles: partner.acl?.roles?.filter((role) => role.startsWith("pt:")) || [], // filter all roles not starting with pt:
       namespaces: partner.acl?.namespaces,
       products: partner.acl?.products,
     },

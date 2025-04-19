@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
 /* eslint-disable @typescript-eslint/no-unsafe-argument -- 遗留问题 */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
-import { Button } from '@repo/ui/button';
-import { UploadIcon } from '@repo/ui/icons';
-import { Textarea } from '@repo/ui/textarea';
-import * as XLSX from 'xlsx';
+import { Button } from "@repo/ui/button";
+import { UploadIcon } from "@repo/ui/icons";
+import { Textarea } from "@repo/ui/textarea";
+import * as XLSX from "xlsx";
 
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from "@/hooks/use-toast";
 
 interface DrawerContentProps {
   label: string;
@@ -30,12 +30,12 @@ export function UploadableTextarea({
   const fileInputRef = useRef<HTMLInputElement>(null);
   // State variable to manage content
   const [content, setContent] = useState<string>(
-    Array.isArray(value) ? value.join('\n') : value || '',
+    Array.isArray(value) ? value.join("\n") : value || "",
   );
 
   // Update content when value prop changes
   useEffect(() => {
-    setContent(Array.isArray(value) ? value.join('\n') : value || '');
+    setContent(Array.isArray(value) ? value.join("\n") : value || "");
   }, [value]);
 
   const [validContent, invalidContent] = useMemo(() => {
@@ -44,8 +44,8 @@ export function UploadableTextarea({
     }
 
     return content
-      .split('\n')
-      .filter((item) => item.trim() !== '') // 过滤掉空白行
+      .split("\n")
+      .filter((item) => item.trim() !== "") // 过滤掉空白行
       .reduce<[string[], string[]]>(
         (acc, item) => {
           if (validate && !validate(item)) {
@@ -76,7 +76,7 @@ export function UploadableTextarea({
   };
 
   const readXlsx = (fileData: Uint8Array): string[] => {
-    const workbook = XLSX.read(fileData, { type: 'array' });
+    const workbook = XLSX.read(fileData, { type: "array" });
     const sheetName = workbook.SheetNames[0];
     const worksheet = workbook.Sheets[sheetName];
     const data = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
@@ -96,7 +96,7 @@ export function UploadableTextarea({
       return;
     }
     if (file.size === 0) {
-      toaster.error('上传的文件为空');
+      toaster.error("上传的文件为空");
       return;
     }
     const fileData = await readFile(file);
@@ -105,10 +105,10 @@ export function UploadableTextarea({
     // Merge with existing content and remove duplicates
     setContent((prevContent) => {
       const existingValue = prevContent
-        ? prevContent.split('\n').filter((line) => line.trim() !== '')
+        ? prevContent.split("\n").filter((line) => line.trim() !== "")
         : [];
       const newValueArray = Array.from(new Set([...existingValue, ...rows]));
-      const newContent = newValueArray.join('\n');
+      const newContent = newValueArray.join("\n");
 
       // Call onChange with the new merged array
       onChange?.(newValueArray);
@@ -123,7 +123,7 @@ export function UploadableTextarea({
   ) => {
     const newContent = e.target.value;
     const newValue = Array.from(
-      new Set(newContent.split('\n').filter((line) => line.trim() !== '')),
+      new Set(newContent.split("\n").filter((line) => line.trim() !== "")),
     );
     setContent(newContent);
     onChange?.(newValue);

@@ -1,19 +1,19 @@
-import { createUser, getUser, listUsers } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { createUser, getUser, listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
 import {
   AchievementProgress,
   AchievementProgressSchema,
   AchievementProgressService,
-} from 'src/achievement-progress';
-import { settings } from 'src/config';
+} from "src/achievement-progress";
+import { settings } from "src/config";
 import {
   InboxMessage,
   InboxMessageSchema,
   InboxMessageService,
-} from 'src/inbox-message';
+} from "src/inbox-message";
 import {
   MessageResourceType,
   MessageType,
@@ -22,36 +22,36 @@ import {
   PublishMessageSchema,
   PublishMessageService,
   PublishMessageStatus,
-} from 'src/publish-message';
-import { ReportService } from 'src/report';
-import { UserService } from 'src/user';
+} from "src/publish-message";
+import { ReportService } from "src/report";
+import { UserService } from "src/user";
 
 const mockUser = {
-  email: 'aaa@aa.com',
-  name: 'kitty',
-  password: '123456',
-  username: 'kitty',
+  email: "aaa@aa.com",
+  name: "kitty",
+  password: "123456",
+  username: "kitty",
 };
 
 const mockPublishMessage = (): PublishMessage => ({
-  title: 'test-tile-1',
+  title: "test-tile-1",
   type: MessageType.VD_REPORT_CREATED,
-  subtitle: 'test-subtitle-1',
+  subtitle: "test-subtitle-1",
   status: PublishMessageStatus.CREATED,
   resources: [
-    { id: '662252f0fb9647cdc23baaf3', type: MessageResourceType.REPORT },
+    { id: "662252f0fb9647cdc23baaf3", type: MessageResourceType.REPORT },
   ],
-  id: '662252f0fb9647cdc23baaf3',
+  id: "662252f0fb9647cdc23baaf3",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-publish-message-processor-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   createUser: jest.fn(),
   getUser: jest.fn(),
   listUsers: jest.fn(),
 }));
 
-describe('PublishMessageProcessor', () => {
+describe("PublishMessageProcessor", () => {
   let publishMessageProcessor: PublishMessageProcessor;
   let inboxMessageService: InboxMessageService;
   let mongoConnection: Connection;
@@ -91,7 +91,7 @@ describe('PublishMessageProcessor', () => {
           useValue: {
             getMany: jest
               .fn()
-              .mockResolvedValue([{ uid: 'test-report-uid-1' }]),
+              .mockResolvedValue([{ uid: "test-report-uid-1" }]),
           },
         },
         AchievementProgressService,
@@ -109,22 +109,22 @@ describe('PublishMessageProcessor', () => {
     );
     (createUser as jest.Mock).mockResolvedValue({
       data: {
-        id: 'xxxx',
+        id: "xxxx",
         ns: settings.init.namespace.key,
         ...mockUser,
       },
     });
     (getUser as jest.Mock).mockResolvedValue({
       data: {
-        id: 'xxxx',
+        id: "xxxx",
         ns: settings.init.namespace.key,
         ...mockUser,
       },
     });
     const headers = new Headers();
-    headers.set('x-total-count', '3');
+    headers.set("x-total-count", "3");
     (listUsers as jest.Mock).mockResolvedValue({
-      data: [{ id: 'xxxx', ns: settings.init.namespace.key, ...mockUser }],
+      data: [{ id: "xxxx", ns: settings.init.namespace.key, ...mockUser }],
       response: {
         headers,
       } as unknown as Response,
@@ -145,17 +145,17 @@ describe('PublishMessageProcessor', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(publishMessageProcessor).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('processByPublishMessage', () => {
-    it('should create inbox message', async () => {
+  describe("processByPublishMessage", () => {
+    it("should create inbox message", async () => {
       const inboxMessagesBefore = await inboxMessageService.list({});
       expect(inboxMessagesBefore).toBeDefined();
       expect(inboxMessagesBefore).toHaveLength(0);

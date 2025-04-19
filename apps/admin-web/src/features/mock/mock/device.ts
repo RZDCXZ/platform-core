@@ -8,7 +8,6 @@ import { aiot, pms } from 'src/services';
 // eslint-disable-next-line import/order
 import { getEmployeeWithToken } from '..';
 
-
 async function createMultipleDeviceGenRecords(count: number = 10) {
   const deviceMfrsResp = await pms.listDeviceMfrs({ _limit: 1000 });
   const deviceMfrs = deviceMfrsResp.data;

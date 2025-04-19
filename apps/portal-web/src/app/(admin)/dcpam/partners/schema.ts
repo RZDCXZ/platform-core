@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const searchPartnerSchema = z.object({
   name_like: z.string().optional(),

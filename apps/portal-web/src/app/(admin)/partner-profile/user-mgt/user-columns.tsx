@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { Eye, Pencil, Trash } from '@repo/ui/icons';
-import Link from 'next/link';
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { getRoleText } from '@/features/role';
-import type { User } from '@/features/user';
-import { permissions, routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { getRoleText } from "@/features/role";
+import type { User } from "@/features/user";
+import { permissions, routes } from "@/lib/routes";
 
 const columnHelper = createColumnHelper<User>();
 
@@ -18,14 +18,14 @@ export const getUserColumns = ({
 }: {
   onDelete: (id: string) => void;
 }) => [
-  columnHelper.accessor('nickname', {
-    header: '昵称',
+  columnHelper.accessor("nickname", {
+    header: "昵称",
   }),
-  columnHelper.accessor('email', {
-    header: '邮箱',
+  columnHelper.accessor("email", {
+    header: "邮箱",
   }),
-  columnHelper.accessor('roles', {
-    header: '许可角色',
+  columnHelper.accessor("roles", {
+    header: "许可角色",
     cell: ({ row }) => (
       <div className="flex gap-3 flex-wrap">
         {row.original.roles?.map((role, index) => (
@@ -41,8 +41,8 @@ export const getUserColumns = ({
     ),
   }),
   columnHelper.display({
-    id: 'actions',
-    header: '操作',
+    id: "actions",
+    header: "操作",
     cell: ({ row }) => (
       <UserTableAction id={row.original.id} onDelete={onDelete} />
     ),

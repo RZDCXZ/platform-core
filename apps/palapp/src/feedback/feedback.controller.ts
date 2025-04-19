@@ -6,35 +6,35 @@ import {
   Query,
   Request,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
+import { RequestWithPassport } from "src/auth";
 
-import { PalAppCreateFeedbackDto } from './dto/create-feedback.dto';
-import { PalAppFeedbackQuery } from './dto/list-feedback.dto';
-import { PalAppFeedback } from './entities/feedback.entity';
-import { FeedbackService } from './feedback.service';
+import { PalAppCreateFeedbackDto } from "./dto/create-feedback.dto";
+import { PalAppFeedbackQuery } from "./dto/list-feedback.dto";
+import { PalAppFeedback } from "./entities/feedback.entity";
+import { FeedbackService } from "./feedback.service";
 
-@ApiTags('feedbacks')
+@ApiTags("feedbacks")
 @ApiBearerAuth()
-@Controller('feedbacks')
+@Controller("feedbacks")
 export class FeedbackController {
   constructor(private feedbackService: FeedbackService) {}
 
   /**
    * Create feedback
    */
-  @ApiOperation({ operationId: 'createFeedback' })
+  @ApiOperation({ operationId: "createFeedback" })
   @ApiCreatedResponse({
-    description: 'The feedback has been successfully created.',
+    description: "The feedback has been successfully created.",
     type: PalAppFeedback,
   })
   @Post()
@@ -48,9 +48,9 @@ export class FeedbackController {
   /**
    * List feedbacks
    */
-  @ApiOperation({ operationId: 'listFeedbacks' })
+  @ApiOperation({ operationId: "listFeedbacks" })
   @ApiOkResponse({
-    description: 'A paged array of feedbacks.',
+    description: "A paged array of feedbacks.",
     type: [PalAppFeedback],
   })
   @Get()
@@ -63,7 +63,7 @@ export class FeedbackController {
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 }

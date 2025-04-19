@@ -1,21 +1,21 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { Campaign, CampaignSchema, CampaignService } from 'src/campaign';
-import { settings } from 'src/config';
+import { Campaign, CampaignSchema, CampaignService } from "src/campaign";
+import { settings } from "src/config";
 
-import { DgcGenRecordService } from './dgc-gen-record.service';
-import { CreateDgcGenRecordDto } from './dto/create-dgc-gen-record.dto';
+import { DgcGenRecordService } from "./dgc-gen-record.service";
+import { CreateDgcGenRecordDto } from "./dto/create-dgc-gen-record.dto";
 import {
   DgcGenRecord,
   DgcGenRecordSchema,
-} from './entities/dgc-gen-record.entity';
+} from "./entities/dgc-gen-record.entity";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-dgc-gen-record-service-test`;
 
-describe('DgcGenRecordService', () => {
+describe("DgcGenRecordService", () => {
   let dgcGenRecordService: DgcGenRecordService;
   let campaignService: CampaignService;
   let mongoConnection: Connection;
@@ -75,19 +75,19 @@ describe('DgcGenRecordService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(dgcGenRecordService).toBeDefined();
     expect(campaignService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDgcGenRecord', () => {
-    it('should create a dgc gen record', async () => {
-      const toBeCreated = mockDgcGenRecord(['tags1'], 10);
+  describe("createDgcGenRecord", () => {
+    it("should create a dgc gen record", async () => {
+      const toBeCreated = mockDgcGenRecord(["tags1"], 10);
       const dgcGenRecord = await dgcGenRecordService.create(toBeCreated);
 
       const { campaignId, ...rest } = toBeCreated;
@@ -99,11 +99,11 @@ describe('DgcGenRecordService', () => {
     });
   });
 
-  describe('updateDgcGenRecord', () => {
-    it('should update a dgc manufacture', async () => {
-      const toBeCreated = mockDgcGenRecord(['tags1'], 10);
+  describe("updateDgcGenRecord", () => {
+    it("should update a dgc manufacture", async () => {
+      const toBeCreated = mockDgcGenRecord(["tags1"], 10);
       const DgcGenRecord = await dgcGenRecordService.create(toBeCreated);
-      const updateDoc = { tags: ['tags2'] };
+      const updateDoc = { tags: ["tags2"] };
       const updated = await dgcGenRecordService.update(
         DgcGenRecord.id,
         updateDoc,
@@ -114,31 +114,31 @@ describe('DgcGenRecordService', () => {
     });
   });
 
-  describe('listDgcGenRecord', () => {
-    it('should list dgc manufacture', async () => {
-      await dgcGenRecordService.create(mockDgcGenRecord(['tags1'], 10));
-      await dgcGenRecordService.create(mockDgcGenRecord(['tags2'], 10));
-      await dgcGenRecordService.create(mockDgcGenRecord(['tags3'], 10));
+  describe("listDgcGenRecord", () => {
+    it("should list dgc manufacture", async () => {
+      await dgcGenRecordService.create(mockDgcGenRecord(["tags1"], 10));
+      await dgcGenRecordService.create(mockDgcGenRecord(["tags2"], 10));
+      await dgcGenRecordService.create(mockDgcGenRecord(["tags3"], 10));
       const DgcGenRecords = await dgcGenRecordService.list({});
       expect(DgcGenRecords).toBeDefined();
       expect(DgcGenRecords).toHaveLength(3);
     });
   });
 
-  describe('countDgcGenRecord', () => {
-    it('should count dgc manufacture', async () => {
-      await dgcGenRecordService.create(mockDgcGenRecord(['tags1'], 10));
-      await dgcGenRecordService.create(mockDgcGenRecord(['tags2'], 10));
-      await dgcGenRecordService.create(mockDgcGenRecord(['tags3'], 10));
+  describe("countDgcGenRecord", () => {
+    it("should count dgc manufacture", async () => {
+      await dgcGenRecordService.create(mockDgcGenRecord(["tags1"], 10));
+      await dgcGenRecordService.create(mockDgcGenRecord(["tags2"], 10));
+      await dgcGenRecordService.create(mockDgcGenRecord(["tags3"], 10));
       const count = await dgcGenRecordService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getDgcGenRecord', () => {
-    it('should get a dgc manufacture', async () => {
-      const toBeCreated = mockDgcGenRecord(['tags1'], 10);
+  describe("getDgcGenRecord", () => {
+    it("should get a dgc manufacture", async () => {
+      const toBeCreated = mockDgcGenRecord(["tags1"], 10);
       const DgcGenRecord = await dgcGenRecordService.create(toBeCreated);
       const found = await dgcGenRecordService.get(DgcGenRecord.id);
       expect(found).toBeDefined();
@@ -152,9 +152,9 @@ describe('DgcGenRecordService', () => {
     });
   });
 
-  describe('deleteDgcGenRecord', () => {
-    it('should delete a dgc manufacture', async () => {
-      const toBeCreated = mockDgcGenRecord(['tags1'], 10);
+  describe("deleteDgcGenRecord", () => {
+    it("should delete a dgc manufacture", async () => {
+      const toBeCreated = mockDgcGenRecord(["tags1"], 10);
       const DgcGenRecord = await dgcGenRecordService.create(toBeCreated);
       const deleted = await dgcGenRecordService.delete(DgcGenRecord.id);
       expect(deleted).toBeDefined();

@@ -1,10 +1,10 @@
-import type { StockTrend } from '@haivivi/pms-sdk-ts-fetch';
+import type { StockTrend } from "@haivivi/pms-sdk-ts-fetch";
 
 import type {
   StockTimeline,
   StockTxnOutboundType,
   StockTxnUiItem,
-} from './type';
+} from "./type";
 
 export const toStockTimeline = (trend: StockTrend): StockTimeline => {
   return {
@@ -21,8 +21,8 @@ export const toStockTimeline = (trend: StockTrend): StockTimeline => {
 };
 
 export const stockTxnOutboundTypeUiList: StockTxnUiItem[] = [
-  { value: 'RETAIL', text: '零售' },
-  { value: 'WHOLESALE', text: '批发' },
+  { value: "RETAIL", text: "零售" },
+  { value: "WHOLESALE", text: "批发" },
 ];
 
 /**

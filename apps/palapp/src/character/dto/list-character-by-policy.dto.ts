@@ -3,16 +3,16 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
+import { QueryDto } from "src/common";
 
-import { PalAppCharacterDoc } from '../entities/character.entity';
+import { PalAppCharacterDoc } from "../entities/character.entity";
 
 export class PalAppListCharacterQuery extends IntersectionType(
-  PartialType(PickType(PalAppCharacterDoc, ['type', 'series'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(PalAppCharacterDoc, ["type", "series"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 标签

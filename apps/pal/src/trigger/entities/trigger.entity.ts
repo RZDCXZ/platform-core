@@ -1,15 +1,15 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { IsEnum, IsMongoId, IsNotEmpty, IsString } from 'class-validator';
-import { Document } from 'mongoose';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { IsEnum, IsMongoId, IsNotEmpty, IsString } from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum TriggerType {
-  CHARACTER_SKIN = 'CHARACTER_SKIN',
-  CHARACTER = 'CHARACTER',
-  CHAT_TOPIC = 'CHAT_TOPIC',
+  CHARACTER_SKIN = "CHARACTER_SKIN",
+  CHARACTER = "CHARACTER",
+  CHAT_TOPIC = "CHAT_TOPIC",
 }
 
 @Schema()
@@ -27,7 +27,7 @@ export class TriggerDoc {
    */
   @IsNotEmpty()
   @IsEnum(TriggerType)
-  @ApiProperty({ enum: TriggerType, enumName: 'TriggerType' })
+  @ApiProperty({ enum: TriggerType, enumName: "TriggerType" })
   @Prop()
   type: TriggerType;
 

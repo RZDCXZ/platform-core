@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { cn } from '@repo/ui/helpers';
-import { Trash2, AlertCircle } from '@repo/ui/icons';
-import { Menu, MenuItem, MenuTitle } from '@repo/ui/menu';
-import { Tooltip } from '@repo/ui/tooltip';
-import Link from 'next/link';
+import { cn } from "@repo/ui/helpers";
+import { Trash2, AlertCircle } from "@repo/ui/icons";
+import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
+import { Tooltip } from "@repo/ui/tooltip";
+import Link from "next/link";
 
-import { routes } from '@/lib/routes';
+import { routes } from "@/lib/routes";
 
-import { useSnLookup } from './use-sn-lookup';
+import { useSnLookup } from "./use-sn-lookup";
 
 interface HistoryItemProps {
   item: string;
@@ -24,8 +24,8 @@ function HistoryItem({ item, path, isActive, onRemove }: HistoryItemProps) {
       <Link href={path} title={item}>
         <div
           className={cn(
-            'w-[160px] px-1 py-0.5 text-sm border text-black/35 border-black rounded-lg flex items-center justify-center',
-            { 'text-primary border-primary': isActive },
+            "w-[160px] px-1 py-0.5 text-sm border text-black/35 border-black rounded-lg flex items-center justify-center",
+            { "text-primary border-primary": isActive },
           )}
         >
           <span className="text-[14px] truncate">{item}</span>

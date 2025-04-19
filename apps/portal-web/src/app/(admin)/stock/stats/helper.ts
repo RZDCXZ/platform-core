@@ -1,21 +1,21 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import { parse } from 'qs';
+import { lodash } from "@repo/ts-utils/lodash";
+import { parse } from "qs";
 
-import dayjs from '@/dayjs-config';
-import type { DeviceMfr, DeviceSeller, DeviceSeries } from '@/features/device';
-import type { StockTimelineQuery } from '@/features/stock';
-import { generateQueryString } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import dayjs from "@/dayjs-config";
+import type { DeviceMfr, DeviceSeller, DeviceSeries } from "@/features/device";
+import type { StockTimelineQuery } from "@/features/stock";
+import { generateQueryString } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
 export const toStatsQuery = (
   searchParams: SearchParamsType,
   allSeries: DeviceSeries[],
 ): StockTimelineQuery => {
   const startTime = dayjs()
-    .subtract(15, 'day')
-    .startOf('day')
-    .format('YYYY-MM-DD');
-  const endTime = dayjs().endOf('day').format('YYYY-MM-DD');
+    .subtract(15, "day")
+    .startOf("day")
+    .format("YYYY-MM-DD");
+  const endTime = dayjs().endOf("day").format("YYYY-MM-DD");
   const timezone = dayjs.tz.guess();
 
   const { seriesNo, sellerNo, mfrNo, ...rest } = searchParams;
@@ -63,12 +63,12 @@ export const generateItemsQueryString = (
     ignoreQueryPrefix: true,
   });
   const keys = new Map<string, string>([
-    ['lotNo', 'mfrWeek'],
-    ['seriesNo', 'seriesId'],
-    ['sku', 'sku'],
-    ['reseller', 'stockReseller'],
-    ['mfrNo', 'mfrId'],
-    ['sellerNo', 'sellerId'],
+    ["lotNo", "mfrWeek"],
+    ["seriesNo", "seriesId"],
+    ["sku", "sku"],
+    ["reseller", "stockReseller"],
+    ["mfrNo", "mfrId"],
+    ["sellerNo", "sellerId"],
   ]);
 
   const itemsParams = Object.fromEntries(
@@ -76,7 +76,7 @@ export const generateItemsQueryString = (
       .filter(([key, value]) => Boolean(value) && keys.has(key))
 
       .map(([key, value]) => {
-        if (key === 'mfrNo') {
+        if (key === "mfrNo") {
           const mfrIds = mfrs
             .filter((mfr) =>
               (lodash.isArray(value) ? value : [value]).includes(
@@ -84,9 +84,9 @@ export const generateItemsQueryString = (
               ),
             )
             .map((mfr) => mfr.id);
-          return ['mfrId', mfrIds];
+          return ["mfrId", mfrIds];
         }
-        if (key === 'sellerNo') {
+        if (key === "sellerNo") {
           const sellerIds = sellers
             .filter((seller) =>
               (lodash.isArray(value) ? value : [value]).includes(
@@ -94,9 +94,9 @@ export const generateItemsQueryString = (
               ),
             )
             .map((seller) => seller.id);
-          return ['sellerId', sellerIds];
+          return ["sellerId", sellerIds];
         }
-        if (key === 'seriesNo') {
+        if (key === "seriesNo") {
           const seriesIds = series
             .filter((s) =>
               (lodash.isArray(value) ? value : [value]).includes(
@@ -104,7 +104,7 @@ export const generateItemsQueryString = (
               ),
             )
             .map((s) => s.id);
-          return ['seriesId', seriesIds];
+          return ["seriesId", seriesIds];
         }
 
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 允许这里使用非空断言

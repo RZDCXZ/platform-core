@@ -1,5 +1,5 @@
-import { settings } from '@/config';
-import dayjs from '@/dayjs-config';
+import { settings } from "@/config";
+import dayjs from "@/dayjs-config";
 
 // 内存缓存
 type TokenCache = {
@@ -24,11 +24,11 @@ async function getTokenFromServer(): Promise<string> {
 
   // 如果没有缓存或者缓存的 token 已过期，刷新 token
   const res = await fetch(
-    `${settings.auth.endpoint.replace(/\/+$/, '')}/auth/v1/me/@refresh`,
+    `${settings.auth.endpoint.replace(/\/+$/, "")}/auth/v1/me/@refresh`,
     {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
         key: settings.authentication.key,
@@ -43,7 +43,7 @@ async function getTokenFromServer(): Promise<string> {
   const data = await res.json();
 
   // 计算过期时间，提前 10 分钟过期以确保安全
-  const expiresAt = dayjs(data.tokenExpireAt).subtract(10, 'minutes').toDate();
+  const expiresAt = dayjs(data.tokenExpireAt).subtract(10, "minutes").toDate();
 
   // 将 token 存储在内存中
   global.tokenCache = {
@@ -55,9 +55,9 @@ async function getTokenFromServer(): Promise<string> {
 }
 
 export const injectFetchToken = () => async (request: Request) => {
-  if (!request.headers.has('Authorization')) {
+  if (!request.headers.has("Authorization")) {
     const token = await getTokenFromServer();
-    request.headers.set('Authorization', `Bearer ${token}`);
+    request.headers.set("Authorization", `Bearer ${token}`);
   }
   return request;
 };

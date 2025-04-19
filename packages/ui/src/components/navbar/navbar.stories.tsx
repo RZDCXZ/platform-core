@@ -62,7 +62,7 @@ export const Default: Story = {
       // 验证导航栏是否渲染
       const navbar = canvas.getByRole("navigation");
       await expect(navbar).toBeInTheDocument();
-      
+
       // 验证按钮是否渲染
       const button = canvas.getByRole("button", { name: /daisyUI/i });
       await expect(button).toBeInTheDocument();
@@ -210,15 +210,15 @@ export const WithTitleAndIcon: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证标题和图标共存", async () => {
       const canvas = within(canvasElement);
-      
+
       // 验证导航栏是否渲染
       const navbar = canvas.getByRole("navigation");
       await expect(navbar).toBeInTheDocument();
-      
+
       // 验证按钮是否渲染
       const titleButton = canvas.getByRole("button", { name: /daisyUI/i });
       await expect(titleButton).toBeInTheDocument();
-      
+
       // 验证图标按钮是否渲染
       const buttons = canvas.getAllByRole("button");
       await expect(buttons.length).toBe(2);
@@ -252,18 +252,18 @@ export const WithStartEndIcons: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证两端图标布局", async () => {
       const canvas = within(canvasElement);
-      
+
       // 验证导航栏是否渲染
       const navbar = canvas.getByRole("navigation");
       await expect(navbar).toBeInTheDocument();
-      
+
       // 验证按钮数量
       const buttons = canvas.getAllByRole("button");
       await expect(buttons.length).toBe(3);
-      
+
       // 验证中间按钮是标题
       await expect(buttons[1]).toHaveTextContent("daisyUI");
-      
+
       // 验证两端按钮是图标按钮
       await expect(buttons[0]).toHaveClass("ui-btn-square");
       await expect(buttons[2]).toHaveClass("ui-btn-square");
@@ -311,19 +311,19 @@ export const WithMenuAndSubmenu: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证菜单和子菜单", async () => {
       const canvas = within(canvasElement);
-      
+
       // 验证导航栏是否渲染
       const navbar = canvas.getByRole("navigation");
       await expect(navbar).toBeInTheDocument();
-      
+
       // 验证菜单项是否存在
       const menuItem = canvas.getByText("Link");
       await expect(menuItem).toBeInTheDocument();
-      
+
       // 验证父菜单项
       const parentMenuItem = canvas.getByText("Parent");
       await expect(parentMenuItem).toBeInTheDocument();
-      
+
       // 验证子菜单
       const subMenuItem1 = canvas.getByText("Link 1");
       const subMenuItem2 = canvas.getByText("Link 2");
@@ -386,28 +386,28 @@ export const WithSearchAndDropdown: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证搜索框和下拉菜单", async () => {
       const canvas = within(canvasElement);
-      
+
       // 验证导航栏是否渲染
       const navbar = canvas.getByRole("navigation");
       await expect(navbar).toBeInTheDocument();
-      
+
       // 验证搜索框是否存在
       const searchInput = canvas.getByPlaceholderText("Search");
       await expect(searchInput).toBeInTheDocument();
-      
+
       // 验证头像是否存在
       const avatar = canvas.getByAltText("Avatar");
       await expect(avatar).toBeInTheDocument();
-      
+
       // 测试点击头像打开下拉菜单
       await userEvent.click(avatar);
-      
+
       // 验证下拉菜单
       const profileItem = canvas.getByText("Profile");
       const settingsItem = canvas.getByText("Settings");
       const logoutItem = canvas.getByText("Logout");
       const badgeNew = canvas.getByText("New");
-      
+
       await expect(profileItem).toBeInTheDocument();
       await expect(settingsItem).toBeInTheDocument();
       await expect(logoutItem).toBeInTheDocument();
@@ -489,45 +489,45 @@ export const WithIconIndicatorAndDropdown: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证带指示器的图标和下拉菜单", async () => {
       const canvas = within(canvasElement);
-      
+
       // 验证导航栏是否渲染
       const navbar = canvas.getByRole("navigation");
       await expect(navbar).toBeInTheDocument();
-      
+
       // 验证徽章指示器是否存在
       const badge = canvas.getByText("8");
       await expect(badge).toBeInTheDocument();
-      
+
       // 验证头像是否存在
       const avatar = canvas.getByAltText("Avatar");
       await expect(avatar).toBeInTheDocument();
-      
+
       // 测试点击购物车图标打开下拉菜单
       const cartButton = badge.closest("button") || badge.closest(".ui-btn");
       if (cartButton) {
         await userEvent.click(cartButton);
-        
+
         // 等待下拉菜单显示并验证内容
         await waitFor(async () => {
           const itemsText = canvas.getByText("8 Items");
           const subtotalText = canvas.getByText("Subtotal: $999");
           const viewCartButton = canvas.getByText("View cart");
-          
+
           await expect(itemsText).toBeInTheDocument();
           await expect(subtotalText).toBeInTheDocument();
           await expect(viewCartButton).toBeInTheDocument();
         });
       }
-      
+
       // 测试点击头像打开用户下拉菜单
       await userEvent.click(avatar);
-      
+
       // 等待下拉菜单显示并验证菜单项
       await waitFor(async () => {
         const profileItem = canvas.getByText("Profile");
         const settingsItem = canvas.getByText("Settings");
         const logoutItem = canvas.getByText("Logout");
-        
+
         await expect(profileItem).toBeInTheDocument();
         await expect(settingsItem).toBeInTheDocument();
         await expect(logoutItem).toBeInTheDocument();
@@ -587,29 +587,29 @@ export const WithDropdownAndCenterLogo: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证中央Logo和两端功能布局", async () => {
       const canvas = within(canvasElement);
-      
+
       // 验证导航栏是否渲染
       const navbar = canvas.getByRole("navigation");
       await expect(navbar).toBeInTheDocument();
-      
+
       // 验证中央Logo按钮
       const logoButton = canvas.getByRole("button", { name: /daisyUI/i });
       await expect(logoButton).toBeInTheDocument();
-      
+
       // 验证区域分布
       const navbarStart = canvasElement.querySelector(".ui-navbar-start");
       const navbarCenter = canvasElement.querySelector(".ui-navbar-center");
       const navbarEnd = canvasElement.querySelector(".ui-navbar-end");
-      
+
       await expect(navbarStart).toBeInTheDocument();
       await expect(navbarCenter).toBeInTheDocument();
       await expect(navbarEnd).toBeInTheDocument();
-      
+
       // 验证左侧下拉菜单
       const homepageItem = canvas.getByText("Homepage");
       const portfolioItem = canvas.getByText("Portfolio");
       const aboutItem = canvas.getByText("About");
-      
+
       await expect(homepageItem).toBeInTheDocument();
       await expect(portfolioItem).toBeInTheDocument();
       await expect(aboutItem).toBeInTheDocument();
@@ -702,11 +702,15 @@ export const ResponsiveWithDropdown: Story = {
 
     await step("验证响应式类名", async () => {
       // 验证移动端菜单按钮
-      const mobileMenuToggle = canvasElement.querySelector("label.lg\\:ui-hidden");
+      const mobileMenuToggle = canvasElement.querySelector(
+        "label.lg\\:ui-hidden",
+      );
       await expect(mobileMenuToggle).toBeInTheDocument();
-      
+
       // 验证大屏幕导航中心的响应式类
-      const desktopNavCenter = canvasElement.querySelector(".ui-hidden.lg\\:ui-flex");
+      const desktopNavCenter = canvasElement.querySelector(
+        ".ui-hidden.lg\\:ui-flex",
+      );
       await expect(desktopNavCenter).toBeInTheDocument();
     });
   },
@@ -735,20 +739,20 @@ export const Colors: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证不同颜色的导航栏", async () => {
       const canvas = within(canvasElement);
-      
+
       // 验证导航栏数量
       const navbars = canvasElement.querySelectorAll(".ui-navbar");
       await expect(navbars.length).toBe(3);
-      
+
       // 验证三种不同颜色的导航栏
       const neutralNavbar = canvasElement.querySelector(".ui-bg-neutral");
       const baseNavbar = canvasElement.querySelector(".ui-bg-base-300");
       const primaryNavbar = canvasElement.querySelector(".ui-bg-primary");
-      
+
       await expect(neutralNavbar).toBeInTheDocument();
       await expect(baseNavbar).toBeInTheDocument();
       await expect(primaryNavbar).toBeInTheDocument();
-      
+
       // 验证按钮存在
       const buttons = canvas.getAllByRole("button", { name: /daisyUI/i });
       await expect(buttons.length).toBe(3);

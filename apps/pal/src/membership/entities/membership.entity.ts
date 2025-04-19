@@ -1,11 +1,11 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import {
   ApiHideProperty,
   ApiProperty,
   IntersectionType,
-} from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsDate,
@@ -15,14 +15,14 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 @Schema({
-  collection: 'membership',
+  collection: "membership",
   toJSON: {
     virtuals: true,
   },
@@ -65,7 +65,7 @@ export class MembershipDoc {
    * 激活状态
    */
   @IsBoolean()
-  @ApiProperty({ type: 'boolean' })
+  @ApiProperty({ type: "boolean" })
   active: boolean;
 
   /**
@@ -92,14 +92,14 @@ export const MembershipSchema = helper(
 export class Membership extends IntersectionType(MembershipDoc, MongoEntity) {}
 export type MembershipDocument = Membership & Document;
 
-MembershipSchema.virtual('expireAt').get(function (): Date {
+MembershipSchema.virtual("expireAt").get(function (): Date {
   return new Date((this.expiryUnixSec as number) * 1000);
 });
 
-MembershipSchema.virtual('expireAt').set(function (expireAt: Date) {
+MembershipSchema.virtual("expireAt").set(function (expireAt: Date) {
   this.expiryUnixSec = Math.floor(expireAt.getTime() / 1000);
 });
 
-MembershipSchema.virtual('active').get(function (): boolean {
+MembershipSchema.virtual("active").get(function (): boolean {
   return dayjs(this.expireAt as Date).isSameOrAfter(dayjs());
 });

@@ -1,39 +1,39 @@
-import { faker } from '@faker-js/faker';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { MessageChannel } from 'src/message/entities/message.entity';
-import { CreateProjectDto } from 'src/project/dto/create-project.dto';
+import { settings } from "src/config";
+import { MessageChannel } from "src/message/entities/message.entity";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from 'src/project/entities/project.entity';
-import { ProjectService } from 'src/project/project.service';
-import { CreateProviderDto } from 'src/provider/dto/create-provider.dto';
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
+import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
   Provider,
   ProviderSchema,
   ProviderStatus,
   ProviderType,
-} from 'src/provider/entities/provider.entity';
-import { ProviderService } from 'src/provider/provider.service';
+} from "src/provider/entities/provider.entity";
+import { ProviderService } from "src/provider/provider.service";
 
-import { ChannelService } from './channel.service';
-import { CreateChannelDto } from './dto/create-channel.dto';
+import { ChannelService } from "./channel.service";
+import { CreateChannelDto } from "./dto/create-channel.dto";
 import {
   Channel,
   ChannelSchema,
   ChannelStatus,
-} from './entities/channel.entity';
+} from "./entities/channel.entity";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -74,11 +74,11 @@ const mockChannel = (
   createBy: new ObjectId().toString(),
 });
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('ChannelService', () => {
+describe("ChannelService", () => {
   let channelService: ChannelService;
   let projectService: ProjectService;
   let providerService: ProviderService;
@@ -149,14 +149,14 @@ describe('ChannelService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(channelModel).toBeDefined();
     expect(channelService).toBeDefined();
   });
 
-  describe('createChannel', () => {
-    it('should create a channel', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("createChannel", () => {
+    it("should create a channel", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const toBeCreated = mockChannel(project.id, [provider.id]);
       const channel = await channelService.create(toBeCreated);
@@ -172,9 +172,9 @@ describe('ChannelService', () => {
     });
   });
 
-  describe('updateChannel', () => {
-    it('should update a channel', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("updateChannel", () => {
+    it("should update a channel", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel = await channelService.create(
         mockChannel(project.id, [provider.id]),
@@ -190,9 +190,9 @@ describe('ChannelService', () => {
     });
   });
 
-  describe('listChannel', () => {
-    it('should list channel', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("listChannel", () => {
+    it("should list channel", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await channelService.create(mockChannel(project.id, [provider.id]));
       await channelService.create(mockChannel(project.id, [provider.id]));
@@ -203,8 +203,8 @@ describe('ChannelService', () => {
       expect(channels).toHaveLength(3);
     });
 
-    it('should list channel include deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list channel include deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel1 = await channelService.create(
         mockChannel(project.id, [provider.id]),
@@ -227,8 +227,8 @@ describe('ChannelService', () => {
       expect(channels).toHaveLength(3);
     });
 
-    it('should list channel only deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list channel only deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel1 = await channelService.create(
         mockChannel(project.id, [provider.id]),
@@ -252,9 +252,9 @@ describe('ChannelService', () => {
     });
   });
 
-  describe('countChannel', () => {
-    it('should count channel', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("countChannel", () => {
+    it("should count channel", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await channelService.create(mockChannel(project.id, [provider.id]));
       await channelService.create(mockChannel(project.id, [provider.id]));
@@ -266,9 +266,9 @@ describe('ChannelService', () => {
     });
   });
 
-  describe('getChannel', () => {
-    it('should get a channel', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("getChannel", () => {
+    it("should get a channel", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const created = await channelService.create(
         mockChannel(project.id, [provider.id]),
@@ -279,15 +279,15 @@ describe('ChannelService', () => {
       expect(found?.id).toBe(created.id);
     });
 
-    it('should return null for non-existent channel', async () => {
+    it("should return null for non-existent channel", async () => {
       const found = await channelService.get(faker.database.mongodbObjectId());
       expect(found).toBeNull();
     });
   });
 
-  describe('deleteChannel', () => {
-    it('should delete a channel', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("deleteChannel", () => {
+    it("should delete a channel", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel = await channelService.create(
         mockChannel(project.id, [provider.id]),
@@ -302,9 +302,9 @@ describe('ChannelService', () => {
     });
   });
 
-  describe('restoreChannel', () => {
-    it('should restore a channel', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("restoreChannel", () => {
+    it("should restore a channel", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel = await channelService.create(
         mockChannel(project.id, [provider.id]),

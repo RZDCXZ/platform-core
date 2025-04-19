@@ -1,20 +1,20 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { UserService } from 'src/user';
+import { settings } from "src/config";
+import { UserService } from "src/user";
 
-import { CreateInvitationDto } from './dto/create-invitation.dto';
-import { UpdateInvitationDto } from './dto/update-invitation.dto';
+import { CreateInvitationDto } from "./dto/create-invitation.dto";
+import { UpdateInvitationDto } from "./dto/update-invitation.dto";
 import {
   Invitation,
   InvitationSchema,
   InvitationStatus,
-} from './entities/invitation.entity';
-import { InvitationService } from './invitation.service';
+} from "./entities/invitation.entity";
+import { InvitationService } from "./invitation.service";
 
 const mockInvitation = (): CreateInvitationDto => ({
   virtualDeviceId: new ObjectId().toString(),
@@ -23,10 +23,10 @@ const mockInvitation = (): CreateInvitationDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-invitation-service-test`;
 
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
-describe('InvitationService', () => {
+describe("InvitationService", () => {
   let invitationService: InvitationService;
   let mongoConnection: Connection;
   let invitationModel: Model<Invitation>;
@@ -54,7 +54,7 @@ describe('InvitationService', () => {
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -73,17 +73,17 @@ describe('InvitationService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(invitationModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createInvitation', () => {
-    it('should create a invitation', async () => {
+  describe("createInvitation", () => {
+    it("should create a invitation", async () => {
       const toBeCreated = mockInvitation();
       const invitation = await invitationService.create(toBeCreated);
       expect(invitation).toBeDefined();
@@ -92,8 +92,8 @@ describe('InvitationService', () => {
     });
   });
 
-  describe('updateInvitation', () => {
-    it('should update a invitation', async () => {
+  describe("updateInvitation", () => {
+    it("should update a invitation", async () => {
       const toBeCreated = mockInvitation();
       const invitation = await invitationService.create(toBeCreated);
       const updateDoc: UpdateInvitationDto = {
@@ -105,8 +105,8 @@ describe('InvitationService', () => {
     });
   });
 
-  describe('listInvitation', () => {
-    it('should list invitations', async () => {
+  describe("listInvitation", () => {
+    it("should list invitations", async () => {
       await invitationService.create(mockInvitation());
       await invitationService.create(mockInvitation());
       await invitationService.create(mockInvitation());
@@ -116,8 +116,8 @@ describe('InvitationService', () => {
     });
   });
 
-  describe('countInvitation', () => {
-    it('should count invitations', async () => {
+  describe("countInvitation", () => {
+    it("should count invitations", async () => {
       await invitationService.create(mockInvitation());
       await invitationService.create(mockInvitation());
       await invitationService.create(mockInvitation());
@@ -127,8 +127,8 @@ describe('InvitationService', () => {
     });
   });
 
-  describe('getInvitation', () => {
-    it('should get a invitation', async () => {
+  describe("getInvitation", () => {
+    it("should get a invitation", async () => {
       const toBeCreated = mockInvitation();
       const invitation = await invitationService.create(toBeCreated);
       const found = await invitationService.get(invitation.id);
@@ -137,8 +137,8 @@ describe('InvitationService', () => {
     });
   });
 
-  describe('deleteInvitation', () => {
-    it('should delete a invitation', async () => {
+  describe("deleteInvitation", () => {
+    it("should delete a invitation", async () => {
       const toBeCreated = mockInvitation();
       const invitation = await invitationService.create(toBeCreated);
       const deleted = await invitationService.delete(invitation.id);
@@ -147,8 +147,8 @@ describe('InvitationService', () => {
     });
   });
 
-  describe('operations', () => {
-    it('should approve a invitation', async () => {
+  describe("operations", () => {
+    it("should approve a invitation", async () => {
       const toBeCreated = mockInvitation();
       const invitation = await invitationService.create(toBeCreated);
 
@@ -158,7 +158,7 @@ describe('InvitationService', () => {
       expect(accepted.status).toBe(InvitationStatus.ACCEPTED);
     });
 
-    it('should reject a invitation', async () => {
+    it("should reject a invitation", async () => {
       const toBeCreated = mockInvitation();
       const invitation = await invitationService.create(toBeCreated);
       const rejected = await invitationService.reject(invitation.id);

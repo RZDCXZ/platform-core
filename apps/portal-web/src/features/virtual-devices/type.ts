@@ -1,6 +1,6 @@
-import type { Character } from '@/features/character';
+import type { Character } from "@/features/character";
 
-export type Gender = 'MALE' | 'FEMALE' | 'UNKNOWN';
+export type Gender = "MALE" | "FEMALE" | "UNKNOWN";
 export interface Child {
   gender?: Gender;
   calcGender?: Gender;
@@ -11,15 +11,15 @@ export interface Child {
 }
 
 export type FamilyMemberRelationship =
-  | 'MOM'
-  | 'DAD'
-  | 'GRANDMA'
-  | 'GRANDPA'
-  | 'UNCLE'
-  | 'AUNTIE'
-  | 'SISTER'
-  | 'BROTHER'
-  | 'OTHER';
+  | "MOM"
+  | "DAD"
+  | "GRANDMA"
+  | "GRANDPA"
+  | "UNCLE"
+  | "AUNTIE"
+  | "SISTER"
+  | "BROTHER"
+  | "OTHER";
 
 export interface VdFamilyMember {
   relationship?: FamilyMemberRelationship;
@@ -114,7 +114,7 @@ export interface CountVirtualDevicesData {
   query?: {
     characterId?: string;
     deviceSn?: string;
-    'familyMembers.uid'?: string;
+    "familyMembers.uid"?: string;
     gearId?: string;
     name_like?: string;
     presetPromptIds?: string[];

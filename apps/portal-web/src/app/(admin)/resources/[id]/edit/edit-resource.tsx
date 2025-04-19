@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput, FormSelect, FormUpload } from '@repo/ui/forms';
-import { Check } from '@repo/ui/icons';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput, FormSelect, FormUpload } from "@repo/ui/forms";
+import { Check } from "@repo/ui/icons";
 
 import {
   FormContainer,
   FormLayout,
   FormItem,
   FormAction,
-} from '@/components/edit-form';
+} from "@/components/edit-form";
 
-import { useEditResource } from './use-edit-resource';
+import { useEditResource } from "./use-edit-resource";
 
 function EditResource() {
   const { control, onSubmit, isLoading, setValue, labelOptions, resource } =
@@ -60,7 +60,7 @@ function EditResource() {
                 onUploadResult={(files) => {
                   if (files[0]) {
                     setValue(
-                      'contentType',
+                      "contentType",
                       files[0].mimeType || files[0].extension,
                     );
                   }

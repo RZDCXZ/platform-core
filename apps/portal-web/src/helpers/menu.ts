@@ -1,4 +1,4 @@
-import type { IMenuItem } from '@/types/layout/admin';
+import type { IMenuItem } from "@/types/layout/admin";
 
 const findItem = (menuItems: IMenuItem[], url: string): IMenuItem | null => {
   let closestMatch: IMenuItem | null = null;

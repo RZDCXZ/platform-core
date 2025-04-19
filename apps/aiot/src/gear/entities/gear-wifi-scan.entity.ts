@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsOptional } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsOptional } from "class-validator";
 
 export class WifiScan {
   /**
@@ -38,9 +38,9 @@ export class GearWifiScan {
 
   @IsOptional()
   @ApiProperty({
-    name: 'update_at',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "update_at",
+    type: "number",
+    format: "epoch-millis",
   })
   update_at?: number;
 }

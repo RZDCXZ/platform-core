@@ -1,34 +1,34 @@
-'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import type { TableInstaceProps } from 'node_modules/@repo/ui/src/components/data-table/data-table';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
+import { useForm } from "react-hook-form";
 
 import {
   setAccessPolicy,
   setAllAccessPolicies,
-} from '@/app/(admin)/dcpam/partners/[id]/characters/action';
-import { useAuthContext } from '@/contexts/auth';
+} from "@/app/(admin)/dcpam/partners/[id]/characters/action";
+import { useAuthContext } from "@/contexts/auth";
 import type {
   CharacterWithAccessPolicy,
   Tag,
   TunedLLM,
-} from '@/features/character';
+} from "@/features/character";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { permissions } from '@/lib/routes';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { permissions } from "@/lib/routes";
 
 import {
   searchCharacterSchema,
   type SearchCharacterSchemaType,
-} from './schema';
+} from "./schema";
 
 interface HookProp {
   characters: CharacterWithAccessPolicy[];
@@ -90,7 +90,7 @@ const useHook = ({
     useRef<TableInstaceProps<CharacterWithAccessPolicy>>(null);
 
   const [batchOperationType, setBatchOperationType] = useState<
-    'put' | 'remove' | undefined
+    "put" | "remove" | undefined
   >(undefined);
 
   const tunedLlmOptions = useMemo(
@@ -116,7 +116,7 @@ const useHook = ({
     setCharacterInfo(character);
   };
 
-  const showAllAccessPolicyOperation = (operation: 'put' | 'remove') => {
+  const showAllAccessPolicyOperation = (operation: "put" | "remove") => {
     setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
     setBatchOperationType(operation);
     allAccessPolicyOperationRef.current?.showModal();
@@ -145,8 +145,8 @@ const useHook = ({
   };
 
   const statusOptions = [
-    { label: '已上架', value: 'put' },
-    { label: '已下架', value: 'remove' },
+    { label: "已上架", value: "put" },
+    { label: "已下架", value: "remove" },
   ];
 
   const {
@@ -158,10 +158,10 @@ const useHook = ({
   } = useForm<SearchCharacterSchemaType>({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
-      id: '',
-      name_like: '',
+      id: "",
+      name_like: "",
       tagIds: [],
-      tunedLLMId: '',
+      tunedLLMId: "",
       status: undefined,
     },
   });

@@ -94,7 +94,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, step }) => {
     await step("验证徽章是否存在", async () => {
-      const badge = canvasElement.querySelector('.ui-badge');
+      const badge = canvasElement.querySelector(".ui-badge");
 
       await expect(badge).toBeInTheDocument();
     });
@@ -134,7 +134,17 @@ export const Colors: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("验证所有颜色的徽章是否存在", async () => {
-      const colors = [".ui-badge-primary", ".ui-badge-primary", ".ui-badge-secondary", ".ui-badge-success", ".ui-badge-warning", ".ui-badge-info", ".ui-badge-error", ".ui-badge-neutral", ".ui-badge-ghost"];
+      const colors = [
+        ".ui-badge-primary",
+        ".ui-badge-primary",
+        ".ui-badge-secondary",
+        ".ui-badge-success",
+        ".ui-badge-warning",
+        ".ui-badge-info",
+        ".ui-badge-error",
+        ".ui-badge-neutral",
+        ".ui-badge-ghost",
+      ];
       for (const color of colors) {
         const badge = canvasElement.querySelector(color);
         await expect(badge).toBeInTheDocument();
@@ -163,7 +173,7 @@ export const Outline: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("验证所有轮廓样式的徽章是否存在", async () => {
-      const outline = canvasElement.querySelector(".ui-badge-outline")
+      const outline = canvasElement.querySelector(".ui-badge-outline");
       await expect(outline).toBeInTheDocument();
     });
   },
@@ -189,7 +199,12 @@ export const Sizes: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("验证所有尺寸的徽章是否存在", async () => {
-      const sizes = [".ui-badge-lg", ".ui-badge-md", ".ui-badge-sm", ".ui-badge-xs"];
+      const sizes = [
+        ".ui-badge-lg",
+        ".ui-badge-md",
+        ".ui-badge-sm",
+        ".ui-badge-xs",
+      ];
       for (const size of sizes) {
         const badge = canvasElement.querySelector(size);
         await expect(badge).toBeInTheDocument();

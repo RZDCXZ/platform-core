@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter } from "next/navigation";
 
-import { listDevice } from '@/features/device';
-import { SerialNumber } from '@/features/sn';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { routes } from '@/lib/routes';
+import { listDevice } from "@/features/device";
+import { SerialNumber } from "@/features/sn";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { routes } from "@/lib/routes";
 
 // 历史记录存储键
-const HISTORY_STORAGE_KEY = 'snLookupMenuHistory';
+const HISTORY_STORAGE_KEY = "snLookupMenuHistory";
 
 // 历史记录类型
 interface HistoryStorage {
@@ -127,7 +127,7 @@ const useHook = () => {
       addSnHistory(sn);
       router.push(routes.apps.snLookup.sn.baseInfo.path(sn));
     } catch (error) {
-      throw new Error('设备 SN 格式错误');
+      throw new Error("设备 SN 格式错误");
     }
   };
 
@@ -135,7 +135,7 @@ const useHook = () => {
   const handleHistoricalSearchSalesOrderNo = async (orderNo: string) => {
     const data = await listDevice({ salesOrderNo: [orderNo] });
     if (data.result.length === 0) {
-      throw new Error('该订单号不存在');
+      throw new Error("该订单号不存在");
     }
     addOrderHistory(orderNo);
     router.push(routes.apps.snLookup.order.snList.path(orderNo));

@@ -63,7 +63,7 @@ export const Size1: Story = {
     size: 1,
   },
   render: (args) => <Artboard {...args}>320×568</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证尺寸为 320×568", async () => {
       const size = canvasElement.querySelector(".ui-phone-1");
       await expect(size).toBeInTheDocument();
@@ -76,7 +76,7 @@ export const Size2: Story = {
     size: 2,
   },
   render: (args) => <Artboard {...args}>375×667</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证尺寸为 375×667", async () => {
       const size = canvasElement.querySelector(".ui-phone-2");
       await expect(size).toBeInTheDocument();
@@ -89,7 +89,7 @@ export const Size3: Story = {
     size: 3,
   },
   render: (args) => <Artboard {...args}>414×736</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证尺寸为 414×736", async () => {
       const size = canvasElement.querySelector(".ui-phone-3");
       await expect(size).toBeInTheDocument();
@@ -102,7 +102,7 @@ export const Size4: Story = {
     size: 4,
   },
   render: (args) => <Artboard {...args}>375×812</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证尺寸为 375×812", async () => {
       const size = canvasElement.querySelector(".ui-phone-4");
       await expect(size).toBeInTheDocument();
@@ -115,7 +115,7 @@ export const Size5: Story = {
     size: 5,
   },
   render: (args) => <Artboard {...args}>414×896</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证尺寸为 414×896", async () => {
       const size = canvasElement.querySelector(".ui-phone-5");
       await expect(size).toBeInTheDocument();
@@ -128,7 +128,7 @@ export const Size6: Story = {
     size: 6,
   },
   render: (args) => <Artboard {...args}>320×1024</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证尺寸为 320×1024", async () => {
       const size = canvasElement.querySelector(".ui-phone-6");
       await expect(size).toBeInTheDocument();
@@ -142,7 +142,7 @@ export const HorizontalSize1: Story = {
     horizontal: true,
   },
   render: (args) => <Artboard {...args}>568×320</Artboard>,
-  play: async ({ canvasElement ,step}) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证水平尺寸为 568×320", async () => {
       const size = canvasElement.querySelector(".ui-phone-1");
       await expect(size).toBeInTheDocument();
@@ -156,7 +156,7 @@ export const HorizontalSize2: Story = {
     horizontal: true,
   },
   render: (args) => <Artboard {...args}>667×375</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证水平尺寸为 667×375", async () => {
       const size = canvasElement.querySelector(".ui-phone-2");
       await expect(size).toBeInTheDocument();
@@ -170,7 +170,7 @@ export const HorizontalSize3: Story = {
     horizontal: true,
   },
   render: (args) => <Artboard {...args}>736×414</Artboard>,
-  play: async ({ canvasElement ,step}) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证水平尺寸为 736×414", async () => {
       const size = canvasElement.querySelector(".ui-phone-3");
       await expect(size).toBeInTheDocument();
@@ -184,7 +184,7 @@ export const HorizontalSize4: Story = {
     horizontal: true,
   },
   render: (args) => <Artboard {...args}>812×375</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证水平尺寸为 812×375", async () => {
       const size = canvasElement.querySelector(".ui-phone-4");
       await expect(size).toBeInTheDocument();
@@ -198,7 +198,7 @@ export const HorizontalSize5: Story = {
     horizontal: true,
   },
   render: (args) => <Artboard {...args}>896×414</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证水平尺寸为 896×414", async () => {
       const size = canvasElement.querySelector(".ui-phone-5");
       await expect(size).toBeInTheDocument();
@@ -212,7 +212,7 @@ export const HorizontalSize6: Story = {
     horizontal: true,
   },
   render: (args) => <Artboard {...args}>1024×320</Artboard>,
-  play: async ({ canvasElement,step }) => {
+  play: async ({ canvasElement, step }) => {
     await step("验证水平尺寸为 1024×320", async () => {
       const size = canvasElement.querySelector(".ui-phone-6");
       await expect(size).toBeInTheDocument();

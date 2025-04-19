@@ -2,16 +2,16 @@ export function maskPhoneNumber(phone?: string) {
   if (!phone) return null;
   const len = phone.length;
   if (len >= 7 && len <= 9) {
-    return phone.replace(/(\d{2})\d+(\d{2})/, '$1***$2');
+    return phone.replace(/(\d{2})\d+(\d{2})/, "$1***$2");
   }
   if (len >= 10 && len <= 12) {
-    return phone.replace(/(\d{3})\d+(\d{4})/, '$1****$2');
+    return phone.replace(/(\d{3})\d+(\d{4})/, "$1****$2");
   }
   if (len >= 13 && len <= 15) {
-    return phone.replace(/(\d{3})\d+(\d{4})/, '$1****$2');
+    return phone.replace(/(\d{3})\d+(\d{4})/, "$1****$2");
   }
   if (len >= 16) {
-    return phone.replace(/(\d{4})\d+(\d{4})/, '$1****$2');
+    return phone.replace(/(\d{4})\d+(\d{4})/, "$1****$2");
   }
   return phone;
 }
@@ -26,7 +26,7 @@ export function maskPhoneNumber(phone?: string) {
 export function getFormattedPhoneNumber({
   dialingPrefix,
   phone,
-  defaultValue = '--',
+  defaultValue = "--",
 }: {
   dialingPrefix?: string;
   phone?: string;
@@ -39,7 +39,7 @@ export function getFormattedPhoneNumber({
   // 获取手机号前三位和后四位，中间用星号代替
   const prefix = phone.substring(0, 3);
   const suffix = phone.substring(phone.length - 4);
-  const maskedPhone = `${prefix}${'*'.repeat(phone.length - 7)}${suffix}`;
+  const maskedPhone = `${prefix}${"*".repeat(phone.length - 7)}${suffix}`;
 
   return `${dialingPrefix} ${maskedPhone}`;
 }

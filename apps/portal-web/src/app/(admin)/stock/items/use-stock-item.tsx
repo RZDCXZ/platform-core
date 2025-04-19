@@ -1,30 +1,30 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { listStockItem } from '@/app/(admin)/stock/action';
+import { listStockItem } from "@/app/(admin)/stock/action";
 import type {
   Device,
   DeviceMfr,
   DeviceSeller,
   DeviceSeries,
   ListDeviceQuery,
-} from '@/features/device';
-import type { Reseller } from '@/features/reseller';
+} from "@/features/device";
+import type { Reseller } from "@/features/reseller";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { StockItemSearchSchemaType } from './schema';
-import { stockItemSearchSchema } from './schema';
+import type { StockItemSearchSchemaType } from "./schema";
+import { stockItemSearchSchema } from "./schema";
 
 interface HookProp {
   devices: Device[];

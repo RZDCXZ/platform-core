@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-import { AuthThemeToggle } from '@/app/auth/components/theme-toggle';
-import { Logo } from '@/components/logo';
+import { AuthThemeToggle } from "@/app/auth/components/theme-toggle";
+import { Logo } from "@/components/logo";
 
-import { RegisterAuth } from './register-auth';
+import { RegisterAuth } from "./register-auth";
 
 export const metadata: Metadata = {
-  title: 'Register',
+  title: "Register",
 };
 
 function RegisterPage() {

@@ -9,7 +9,11 @@ export type CardBodyProps = HTMLAttributes<HTMLDivElement> &
 
 const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(
   ({ className, ...props }, ref) => (
-    <div {...props} className={cn("ui-card-body ui-gap-6 ui-p-8 ", className)} ref={ref} />
+    <div
+      {...props}
+      className={cn("ui-card-body ui-gap-6 ui-p-8 ", className)}
+      ref={ref}
+    />
   ),
 );
 

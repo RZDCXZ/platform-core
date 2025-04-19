@@ -24,7 +24,6 @@ To learn more about NestJs, take a look at the following resources:
 - [Official NestJS Courses](https://courses.nestjs.com) - Learn everything you need to master NestJS and tackle modern backend applications at any scale.
 - [GitHub Repo](https://github.com/nestjs/nest)
 
-
 ## 生成 openapi.json
 
 ```sh

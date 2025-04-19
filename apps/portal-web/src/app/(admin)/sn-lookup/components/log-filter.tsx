@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { copyToClipboard } from '@repo/ts-utils/helpers';
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { DatePicker } from '@repo/ui/date-picker';
-import { FormSelect } from '@repo/ui/forms';
-import { Bug } from '@repo/ui/icons';
-import { Tooltip } from '@repo/ui/tooltip';
+import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { DatePicker } from "@repo/ui/date-picker";
+import { FormSelect } from "@repo/ui/forms";
+import { Bug } from "@repo/ui/icons";
+import { Tooltip } from "@repo/ui/tooltip";
 
-import { useLog } from '@/app/(admin)/sn-lookup/use-log';
-import type { DeviceLogType } from '@/features/device-logs';
-import { deviceLogTypeUiList } from '@/features/device-logs';
-import { useToast } from '@/hooks/use-toast';
+import { useLog } from "@/app/(admin)/sn-lookup/use-log";
+import type { DeviceLogType } from "@/features/device-logs";
+import { deviceLogTypeUiList } from "@/features/device-logs";
+import { useToast } from "@/hooks/use-toast";
 
 export function LogFilter() {
   const {
@@ -78,7 +78,7 @@ export function LogFilter() {
               className="cursor-pointer w-5 h-5 ml-2"
               onClick={() => {
                 copyToClipboard(generateLogUrl());
-                toaster.success('链接已复制到剪贴板');
+                toaster.success("链接已复制到剪贴板");
               }}
             />
           </Tooltip>

@@ -1,40 +1,40 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 import {
   countProjectGears,
   listProjectGears,
-} from '@haivivi/aiot-sdk-ts-fetch';
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { lodash } from '@repo/ts-utils/lodash';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+} from "@haivivi/aiot-sdk-ts-fetch";
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { lodash } from "@repo/ts-utils/lodash";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { Character, CharacterSchema, CharacterType } from 'src/character';
-import { CreateCharacterDto } from 'src/character/dto/create-character.dto';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
+import { Character, CharacterSchema, CharacterType } from "src/character";
+import { CreateCharacterDto } from "src/character/dto/create-character.dto";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
 import {
   DeviceLog,
   DeviceLogSchema,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
-import { Tag, TagSchema } from 'src/tag';
-import { UserService } from 'src/user';
+} from "src/device-log";
+import { Tag, TagSchema } from "src/tag";
+import { UserService } from "src/user";
 
-import { DataAggregationService } from './data-aggregation.service';
-import { CreateHourlyCharAggDto } from './dto/create-hourly-character-aggregate.dto';
+import { DataAggregationService } from "./data-aggregation.service";
+import { CreateHourlyCharAggDto } from "./dto/create-hourly-character-aggregate.dto";
 import {
   HourlyCharAgg,
   HourlyCharAggSchema,
   HourlyCharAggType,
-} from './entities/hourly-character-aggregate.entity';
+} from "./entities/hourly-character-aggregate.entity";
 
 const mockHourlyCharAgg = (): CreateHourlyCharAggDto => ({
-  startTime: dayjs().subtract(1, 'hour').toDate(),
+  startTime: dayjs().subtract(1, "hour").toDate(),
   endTime: dayjs().toDate(),
   characterId: new ObjectId().toString(),
   onlineDevicesCount: 10,
@@ -46,33 +46,33 @@ const mockHourlyCharAgg = (): CreateHourlyCharAggDto => ({
 
 const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   type: CharacterType.IP,
-  animator: { name: 'Test character animator' },
-  bgColor: '#fff',
-  designer: { name: 'Test character designer' },
-  avatar: 'https://picsum.photos/200',
+  animator: { name: "Test character animator" },
+  bgColor: "#fff",
+  designer: { name: "Test character designer" },
+  avatar: "https://picsum.photos/200",
   name: name,
   gender: Gender.FEMALE,
-  intro: 'Test character intro',
+  intro: "Test character intro",
   voiceId: new ObjectId().toString(),
   tunedLLMId: new ObjectId().toString(),
-  prompt: 'Test preset prompts',
-  parameter: 'Test Character parameter',
-  portraitPhotoUrl: 'https://picsum.photos/200',
-  story: 'Test character story',
+  prompt: "Test preset prompts",
+  parameter: "Test Character parameter",
+  portraitPhotoUrl: "https://picsum.photos/200",
+  story: "Test character story",
   tagIds: [],
   series: series,
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-aggregation-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
-jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   listProjectGears: jest.fn(),
   countProjectGears: jest.fn(),
 }));
 
-xdescribe('DataAggregationService', () => {
+xdescribe("DataAggregationService", () => {
   let dataAggregationService: DataAggregationService;
   let mongoConnection: Connection;
   let hourlyCharAggModel: Model<HourlyCharAgg>;
@@ -109,7 +109,7 @@ xdescribe('DataAggregationService', () => {
           useValue: deviceLogModel,
         },
         {
-          provide: 'AIOT_CLIENT',
+          provide: "AIOT_CLIENT",
           useValue: {},
         },
         {
@@ -132,7 +132,7 @@ xdescribe('DataAggregationService', () => {
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
 
@@ -140,8 +140,8 @@ xdescribe('DataAggregationService', () => {
       response: {
         headers: {
           get: (header: string) => {
-            if (header === 'x-total-count') {
-              return '3';
+            if (header === "x-total-count") {
+              return "3";
             }
             return null;
           },
@@ -168,17 +168,17 @@ xdescribe('DataAggregationService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(hourlyCharAggModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createHourlyCharAgg', () => {
-    it('should create a hourly character aggregate', async () => {
+  describe("createHourlyCharAgg", () => {
+    it("should create a hourly character aggregate", async () => {
       const toBeCreated = mockHourlyCharAgg();
       const dataAggregation =
         await dataAggregationService.createHourlyCharAgg(toBeCreated);
@@ -187,8 +187,8 @@ xdescribe('DataAggregationService', () => {
     });
   });
 
-  describe('listHourlyCharAggs', () => {
-    it('should list hourly character aggregates', async () => {
+  describe("listHourlyCharAggs", () => {
+    it("should list hourly character aggregates", async () => {
       await dataAggregationService.createHourlyCharAgg(mockHourlyCharAgg());
       await dataAggregationService.createHourlyCharAgg(mockHourlyCharAgg());
       await dataAggregationService.createHourlyCharAgg(mockHourlyCharAgg());
@@ -198,8 +198,8 @@ xdescribe('DataAggregationService', () => {
     });
   });
 
-  describe('countHourlyCharAggs', () => {
-    it('should count hourly character aggregates', async () => {
+  describe("countHourlyCharAggs", () => {
+    it("should count hourly character aggregates", async () => {
       await dataAggregationService.createHourlyCharAgg(mockHourlyCharAgg());
       await dataAggregationService.createHourlyCharAgg(mockHourlyCharAgg());
       await dataAggregationService.createHourlyCharAgg(mockHourlyCharAgg());
@@ -209,8 +209,8 @@ xdescribe('DataAggregationService', () => {
     });
   });
 
-  describe('upsertHourlyCharAgg', () => {
-    it('should upsert a hourly character aggregate', async () => {
+  describe("upsertHourlyCharAgg", () => {
+    it("should upsert a hourly character aggregate", async () => {
       const toBeCreated = mockHourlyCharAgg();
 
       const upserted =
@@ -229,7 +229,7 @@ xdescribe('DataAggregationService', () => {
       expect(found[0].humanInputWordsTotal).toBe(1000);
     });
 
-    it('should upsert a hourly device aggregate', async () => {
+    it("should upsert a hourly device aggregate", async () => {
       const toBeCreated = mockHourlyCharAgg();
       toBeCreated.type = HourlyCharAggType.GEAR_ACTIVE;
       delete toBeCreated.characterId;
@@ -251,10 +251,10 @@ xdescribe('DataAggregationService', () => {
     });
   });
 
-  describe('getStartOfHour', () => {
-    it('should get startOfHours', () => {
-      const startTime = dayjs('2024-01-01 12:15:00');
-      const endTime = dayjs('2024-01-01 14:30:00');
+  describe("getStartOfHour", () => {
+    it("should get startOfHours", () => {
+      const startTime = dayjs("2024-01-01 12:15:00");
+      const endTime = dayjs("2024-01-01 14:30:00");
 
       const ret = dataAggregationService.getStartOfHour(
         startTime.toDate(),
@@ -266,9 +266,9 @@ xdescribe('DataAggregationService', () => {
       expect(ret[0].getHours()).toBe(13);
     });
 
-    it('should not get startOfHours', () => {
-      const startTime = dayjs('2024-01-01 15:15:00');
-      const endTime = dayjs('2024-01-01 14:30:00');
+    it("should not get startOfHours", () => {
+      const startTime = dayjs("2024-01-01 15:15:00");
+      const endTime = dayjs("2024-01-01 14:30:00");
       const ret = dataAggregationService.getStartOfHour(
         startTime.toDate(),
         endTime.toDate(),
@@ -276,9 +276,9 @@ xdescribe('DataAggregationService', () => {
       expect(ret.length).toBe(0);
     });
 
-    it('should get startOfHours', () => {
-      const startTime = dayjs('2024-01-01 12:00:00');
-      const endTime = dayjs('2024-01-01 14:00:00');
+    it("should get startOfHours", () => {
+      const startTime = dayjs("2024-01-01 12:00:00");
+      const endTime = dayjs("2024-01-01 14:00:00");
 
       const ret = dataAggregationService.getStartOfHour(
         startTime.toDate(),
@@ -292,9 +292,9 @@ xdescribe('DataAggregationService', () => {
       expect(ret[1].getHours()).toBe(13);
     });
 
-    it('should get startOfHours', () => {
-      const startTime = dayjs('2024-01-01 12:00:00');
-      const endTime = dayjs('2024-01-01 13:59:00').endOf('hour');
+    it("should get startOfHours", () => {
+      const startTime = dayjs("2024-01-01 12:00:00");
+      const endTime = dayjs("2024-01-01 13:59:00").endOf("hour");
 
       const ret = dataAggregationService.getStartOfHour(
         startTime.toDate(),
@@ -309,8 +309,8 @@ xdescribe('DataAggregationService', () => {
     });
   });
 
-  describe('generateHourlyCharAggData', () => {
-    it('should generate hourly character aggregate data', async () => {
+  describe("generateHourlyCharAggData", () => {
+    it("should generate hourly character aggregate data", async () => {
       const characterId1 = new ObjectId().toString();
       const characterId2 = new ObjectId().toString();
       const gearId: string = new ObjectId().toString();
@@ -323,7 +323,7 @@ xdescribe('DataAggregationService', () => {
           characterIds: [characterId1],
           gearIds: [gearId],
           payload: JSON.stringify({
-            text: 'xxx',
+            text: "xxx",
           }),
           createAt: new Date(),
         },
@@ -332,7 +332,7 @@ xdescribe('DataAggregationService', () => {
           type: DeviceLogType.AIOT_INPUT_MESSAGE,
           userId: new ObjectId().toString(),
           payload: JSON.stringify({
-            text: 'xx',
+            text: "xx",
           }),
           createAt: new Date(),
         },
@@ -343,13 +343,13 @@ xdescribe('DataAggregationService', () => {
           characterIds: [characterId1, characterId2],
           gearIds: [gearId],
           payload: JSON.stringify({
-            text: 'xxxx',
+            text: "xxxx",
           }),
           createAt: new Date(),
         },
       ]);
 
-      const startTime = dayjs().startOf('hour').toDate();
+      const startTime = dayjs().startOf("hour").toDate();
 
       await dataAggregationService.generateHourlyCharAggData(startTime);
 
@@ -382,19 +382,19 @@ xdescribe('DataAggregationService', () => {
     });
   });
 
-  describe('getCharDailyRank', () => {
-    it('should aggregate daily activity', async () => {
+  describe("getCharDailyRank", () => {
+    it("should aggregate daily activity", async () => {
       const characterId1 = new ObjectId().toString();
       const characterId2 = new ObjectId().toString();
       const gearId1 = new ObjectId().toString();
       const gearId2 = new ObjectId().toString();
-      const timezone = 'Asia/Shanghai';
+      const timezone = "Asia/Shanghai";
       const data = [
         {
           characterId: characterId1,
           type: HourlyCharAggType.CHARACTER_EVENT,
-          startTime: dayjs.tz('2024-01-01 12:00:00', timezone).toDate(),
-          endTime: dayjs.tz('2024-01-01 12:59:59', timezone).toDate(),
+          startTime: dayjs.tz("2024-01-01 12:00:00", timezone).toDate(),
+          endTime: dayjs.tz("2024-01-01 12:59:59", timezone).toDate(),
           onlineDevices: [gearId1],
           humanInputWordsTotal: 350,
           aiOutputWordsTotal: 450,
@@ -403,8 +403,8 @@ xdescribe('DataAggregationService', () => {
         {
           characterId: characterId1,
           type: HourlyCharAggType.CHARACTER_EVENT,
-          startTime: dayjs.tz('2024-01-01 14:00:00', timezone).toDate(),
-          endTime: dayjs.tz('2024-01-01 14:59:59', timezone).toDate(),
+          startTime: dayjs.tz("2024-01-01 14:00:00", timezone).toDate(),
+          endTime: dayjs.tz("2024-01-01 14:59:59", timezone).toDate(),
           onlineDevices: [gearId2],
           humanInputWordsTotal: 200,
           aiOutputWordsTotal: 450,
@@ -413,8 +413,8 @@ xdescribe('DataAggregationService', () => {
         {
           characterId: characterId1,
           type: HourlyCharAggType.CHARACTER_EVENT,
-          startTime: dayjs.tz('2024-01-02 12:00:00', timezone).toDate(),
-          endTime: dayjs.tz('2024-01-02 12:59:59', timezone).toDate(),
+          startTime: dayjs.tz("2024-01-02 12:00:00", timezone).toDate(),
+          endTime: dayjs.tz("2024-01-02 12:59:59", timezone).toDate(),
           onlineDevices: [gearId1],
           humanInputWordsTotal: 300,
           aiOutputWordsTotal: 420,
@@ -423,8 +423,8 @@ xdescribe('DataAggregationService', () => {
         {
           characterId: characterId2,
           type: HourlyCharAggType.CHARACTER_EVENT,
-          startTime: dayjs.tz('2024-01-02 12:00:00', timezone).toDate(),
-          endTime: dayjs.tz('2024-01-02 12:59:59', timezone).toDate(),
+          startTime: dayjs.tz("2024-01-02 12:00:00", timezone).toDate(),
+          endTime: dayjs.tz("2024-01-02 12:59:59", timezone).toDate(),
           onlineDevices: [gearId1, gearId2],
           humanInputWordsTotal: 330,
           aiOutputWordsTotal: 440,
@@ -433,8 +433,8 @@ xdescribe('DataAggregationService', () => {
         {
           characterId: characterId2,
           type: HourlyCharAggType.CHARACTER_EVENT,
-          startTime: dayjs.tz('2024-01-03 12:00:00', timezone).toDate(),
-          endTime: dayjs.tz('2024-01-03 12:59:59', timezone).toDate(),
+          startTime: dayjs.tz("2024-01-03 12:00:00", timezone).toDate(),
+          endTime: dayjs.tz("2024-01-03 12:59:59", timezone).toDate(),
           onlineDevices: [gearId1, gearId2],
           humanInputWordsTotal: 230,
           aiOutputWordsTotal: 140,
@@ -444,8 +444,8 @@ xdescribe('DataAggregationService', () => {
       await hourlyCharAggModel.insertMany(data);
 
       const result = await dataAggregationService.getCharDailyRank({
-        startTime: '2024-01-01',
-        endTime: '2024-01-04',
+        startTime: "2024-01-01",
+        endTime: "2024-01-04",
         timezone,
       });
 
@@ -456,7 +456,7 @@ xdescribe('DataAggregationService', () => {
               const date = dayjs
                 .utc(v.startTime)
                 .tz(timezone)
-                .format('YYYY-MM-DD');
+                .format("YYYY-MM-DD");
               const key = `${v.characterId}-${date}`;
               if (acc.has(key)) {
                 acc.get(key).aiOutputWordsTotal += v.aiOutputWordsTotal;
@@ -476,7 +476,7 @@ xdescribe('DataAggregationService', () => {
             .entries(),
         ]
           .reduce((a, [k, v]) => {
-            const [characterId] = k.split('-');
+            const [characterId] = k.split("-");
             if (a.has(characterId)) {
               a.get(characterId).dailyAIWordsAgg += v.aiOutputWordsTotal;
               a.get(characterId).dailyHumanInputWordsAgg +=
@@ -541,7 +541,7 @@ xdescribe('DataAggregationService', () => {
     });
   });
 
-  describe('aggregatePopularityRank', () => {
+  describe("aggregatePopularityRank", () => {
     const mockCharactersData = async (count: number) => {
       const charactersData = Array.from({ length: count }).map((_, i) => ({
         _id: new ObjectId().toString(),
@@ -585,10 +585,10 @@ xdescribe('DataAggregationService', () => {
       expect(result).toEqual(expectData);
     });
   });
-  describe('aggregateDailyReport and aggregateTimeline', () => {
-    const fromTime = '2024-01-01';
-    const toTime = '2024-02-01';
-    const timezone = 'Asia/Shanghai';
+  describe("aggregateDailyReport and aggregateTimeline", () => {
+    const fromTime = "2024-01-01";
+    const toTime = "2024-02-01";
+    const timezone = "Asia/Shanghai";
 
     const generateData = async () => {
       const characters = Array.from({
@@ -606,8 +606,8 @@ xdescribe('DataAggregationService', () => {
           const time = dayjs(
             faker.date.between({ from: fromTime, to: toTime }),
           );
-          const startTime = time.startOf('h').toDate();
-          const endTime = time.endOf('h').toDate();
+          const startTime = time.startOf("h").toDate();
+          const endTime = time.endOf("h").toDate();
           const characterId =
             characters[
               faker.number.int({ min: 0, max: characters.length - 1 })
@@ -635,8 +635,8 @@ xdescribe('DataAggregationService', () => {
           const time = dayjs(
             faker.date.between({ from: fromTime, to: toTime }),
           );
-          const startTime = time.startOf('h').toDate();
-          const endTime = time.endOf('h').toDate();
+          const startTime = time.startOf("h").toDate();
+          const endTime = time.endOf("h").toDate();
           return {
             startTime,
             endTime,
@@ -658,7 +658,7 @@ xdescribe('DataAggregationService', () => {
       {
         startTime,
         endTime,
-        timezone = 'UTC',
+        timezone = "UTC",
         characterId,
       }: {
         startTime?: string;
@@ -666,7 +666,7 @@ xdescribe('DataAggregationService', () => {
         timezone?: string;
         characterId?: string;
       },
-      by: 'd' | 'h' = 'd',
+      by: "d" | "h" = "d",
     ) => {
       const aggCharacterData = lodash
         .chain(characterData)
@@ -689,9 +689,9 @@ xdescribe('DataAggregationService', () => {
           return true;
         })
         .groupBy((v) =>
-          by === 'd'
-            ? dayjs.utc(v.startTime).tz(timezone).format('YYYY-MM-DD')
-            : dayjs.utc(v.startTime).tz(timezone).format('YYYY-MM-DD HH'),
+          by === "d"
+            ? dayjs.utc(v.startTime).tz(timezone).format("YYYY-MM-DD")
+            : dayjs.utc(v.startTime).tz(timezone).format("YYYY-MM-DD HH"),
         )
         .map((v, k) => ({
           startTime: k,
@@ -718,9 +718,9 @@ xdescribe('DataAggregationService', () => {
           return true;
         })
         .groupBy((v) =>
-          by === 'd'
-            ? dayjs.utc(v.startTime).tz(timezone).format('YYYY-MM-DD')
-            : dayjs.utc(v.startTime).tz(timezone).format('YYYY-MM-DD HH'),
+          by === "d"
+            ? dayjs.utc(v.startTime).tz(timezone).format("YYYY-MM-DD")
+            : dayjs.utc(v.startTime).tz(timezone).format("YYYY-MM-DD HH"),
         )
         .map((v, k) => ({
           startTime: k,
@@ -749,7 +749,7 @@ xdescribe('DataAggregationService', () => {
       return { aggCharacterData, aggGearData: filteredAggGearData };
     };
 
-    it('should aggregate daily timeline', async () => {
+    it("should aggregate daily timeline", async () => {
       const { characterData, gearData } = await generateData();
       const count = await hourlyCharAggModel.countDocuments();
       expect(count).toEqual(characterData.length + gearData.length);
@@ -763,13 +763,13 @@ xdescribe('DataAggregationService', () => {
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'd',
+        "d",
       );
 
       expect(items).toEqual(expectData);
     });
 
-    it('should aggregate daily timeline by character', async () => {
+    it("should aggregate daily timeline by character", async () => {
       const { characterData, gearData, characters } = await generateData();
       const characterId = characters[0];
       const result = await dataAggregationService.getDailyTimeline({
@@ -784,13 +784,13 @@ xdescribe('DataAggregationService', () => {
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'd',
+        "d",
       );
 
       expect(result).toEqual(expectData);
     });
 
-    it('should aggregate daily timeline by timezone', async () => {
+    it("should aggregate daily timeline by timezone", async () => {
       const { characterData, gearData } = await generateData();
       const result = await dataAggregationService.getDailyTimeline({
         timezone,
@@ -804,22 +804,22 @@ xdescribe('DataAggregationService', () => {
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'd',
+        "d",
       );
 
       expect(result).toEqual(expectData);
     });
 
-    it('should aggregate daily timeline by time', async () => {
+    it("should aggregate daily timeline by time", async () => {
       const { characterData, gearData } = await generateData();
       const startTime = dayjs(
         faker.date.between({ from: fromTime, to: toTime }),
       )
-        .startOf('d')
-        .format('YYYY-MM-DD');
+        .startOf("d")
+        .format("YYYY-MM-DD");
       const endTime = dayjs(faker.date.between({ from: startTime, to: toTime }))
-        .endOf('d')
-        .format('YYYY-MM-DD');
+        .endOf("d")
+        .format("YYYY-MM-DD");
       const result = await dataAggregationService.getDailyTimeline({
         startTime,
         endTime,
@@ -836,23 +836,23 @@ xdescribe('DataAggregationService', () => {
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'd',
+        "d",
       );
 
       expect(result).toEqual(expectData);
     });
 
-    it('should aggregate daily timeline by character and time', async () => {
+    it("should aggregate daily timeline by character and time", async () => {
       const { characterData, gearData, characters } = await generateData();
       const characterId = characters[0];
       const startTime = dayjs(
         faker.date.between({ from: fromTime, to: toTime }),
       )
-        .startOf('d')
-        .format('YYYY-MM-DD');
+        .startOf("d")
+        .format("YYYY-MM-DD");
       const endTime = dayjs(faker.date.between({ from: startTime, to: toTime }))
-        .endOf('d')
-        .format('YYYY-MM-DD');
+        .endOf("d")
+        .format("YYYY-MM-DD");
       const result = await dataAggregationService.getDailyTimeline({
         characterId,
         startTime,
@@ -871,13 +871,13 @@ xdescribe('DataAggregationService', () => {
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'd',
+        "d",
       );
 
       expect(result).toEqual(expectData);
     });
 
-    it('should aggregate hourly timeline', async () => {
+    it("should aggregate hourly timeline", async () => {
       const { characterData, gearData } = await generateData();
       const result = await dataAggregationService.getHourlyTimeline({});
 
@@ -885,27 +885,27 @@ xdescribe('DataAggregationService', () => {
         characterData,
         gearData,
         {},
-        'h',
+        "h",
       );
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'h',
+        "h",
       );
 
       expect(result).toEqual(expectData);
     });
 
-    it('should aggregate hourly timeline by time', async () => {
+    it("should aggregate hourly timeline by time", async () => {
       const { characterData, gearData } = await generateData();
       const s = dayjs(faker.date.between({ from: fromTime, to: toTime }))
-        .startOf('h')
+        .startOf("h")
         .toDate();
 
-      const e = dayjs(faker.date.between({ from: s, to: toTime })).endOf('h');
+      const e = dayjs(faker.date.between({ from: s, to: toTime })).endOf("h");
 
-      const startTime = dayjs(s).format('YYYY-MM-DD HH');
-      const endTime = e.format('YYYY-MM-DD HH');
+      const startTime = dayjs(s).format("YYYY-MM-DD HH");
+      const endTime = e.format("YYYY-MM-DD HH");
 
       const result = await dataAggregationService.getHourlyTimeline({
         startTime,
@@ -916,18 +916,18 @@ xdescribe('DataAggregationService', () => {
         characterData,
         gearData,
         { startTime, endTime },
-        'h',
+        "h",
       );
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'h',
+        "h",
       );
 
       expect(result).toEqual(expectData);
     });
 
-    it('should aggregate hourly timeline by timezone', async () => {
+    it("should aggregate hourly timeline by timezone", async () => {
       const { characterData, gearData } = await generateData();
       const result = await dataAggregationService.getHourlyTimeline({
         timezone,
@@ -937,12 +937,12 @@ xdescribe('DataAggregationService', () => {
         characterData,
         gearData,
         { timezone },
-        'h',
+        "h",
       );
       const expectData = dataAggregationService.aggCharacterAndGearByTime(
         aggCharacterData,
         aggGearData,
-        'h',
+        "h",
       );
 
       expect(result).toEqual(expectData);

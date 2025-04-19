@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
 
-import { stringToSortingState } from '@/helpers/search';
+import { stringToSortingState } from "@/helpers/search";
 
-import { getSeriesColumns } from './series-columns';
-import { useSeries } from './use-series';
+import { getSeriesColumns } from "./series-columns";
+import { useSeries } from "./use-series";
 
 function SeriesTable() {
   const {

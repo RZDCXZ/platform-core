@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useState, useRef } from 'react';
+import { useState, useRef } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
+import { useForm } from "react-hook-form";
 
-import { updateStoreById } from '@/app/(admin)/partner-profile/user-mgt/action';
-import type { Store } from '@/features/partner';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
+import { updateStoreById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { Store } from "@/features/partner";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
-import type { WdtStoreEditSchemaType } from './schema';
-import { wdtStoreEditSchema } from './schema';
+import type { WdtStoreEditSchemaType } from "./schema";
+import { wdtStoreEditSchema } from "./schema";
 
 export interface ListStore extends Store {
   id: string;
@@ -38,9 +38,9 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     useForm<WdtStoreEditSchemaType>({
       resolver: zodResolver(wdtStoreEditSchema),
       defaultValues: {
-        name: '',
-        reseller: '',
-        outboundType: '',
+        name: "",
+        reseller: "",
+        outboundType: "",
       },
     });
 
@@ -59,13 +59,13 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     };
     const response = await updateStoreById(id, transformedData);
     if (response.success) {
-      toaster.success('店铺管理列表创建成功');
+      toaster.success("店铺管理列表创建成功");
       createRef.current?.close();
       reset();
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '店铺管理列表创建失败');
+      toaster.error(response.message || "店铺管理列表创建失败");
     }
     setIsLoading(false);
   });
@@ -92,18 +92,18 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     try {
       const response = await updateStoreById(id, transformedData);
       if (response.success) {
-        toaster.success('店铺管理列表已更新');
+        toaster.success("店铺管理列表已更新");
       } else {
-        toaster.error(response.message || '店铺管理列表更新失败');
+        toaster.error(response.message || "店铺管理列表更新失败");
       }
     } catch (error) {
-      toaster.error('更新失败，请重试');
+      toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const showDeleteConfirmation = (storeId: ListStore['id']) => {
+  const showDeleteConfirmation = (storeId: ListStore["id"]) => {
     deleteConfirmationRef.current?.showModal();
     setToBeDelete(storeList.find(({ id: cid }) => cid === storeId));
   };
@@ -120,12 +120,12 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
       try {
         const response = await updateStoreById(id, transformedData);
         if (response.success) {
-          toaster.success('店铺管理列表删除成功');
+          toaster.success("店铺管理列表删除成功");
         } else {
-          toaster.error(response.message || '店铺管理列表删除失败');
+          toaster.error(response.message || "店铺管理列表删除失败");
         }
       } catch (error) {
-        toaster.error('删除失败，请重试');
+        toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
       }

@@ -1,16 +1,16 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateMarkdownContentDto } from './dto/create-markdown-content.dto';
-import { ListMarkdownContentQuery } from './dto/list-markdown-content.dto';
-import { UpdateMarkdownContentDto } from './dto/update-markdown-content.dto';
+import { CreateMarkdownContentDto } from "./dto/create-markdown-content.dto";
+import { ListMarkdownContentQuery } from "./dto/list-markdown-content.dto";
+import { UpdateMarkdownContentDto } from "./dto/update-markdown-content.dto";
 import {
   MarkdownContent,
   MarkdownContentDocument,
-} from './entities/markdown-content.entity';
+} from "./entities/markdown-content.entity";
 
 @Injectable()
 export class MarkdownContentService {

@@ -1,6 +1,6 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 
-import { EmailService } from './email.service';
+import { EmailService } from "./email.service";
 
 @Module({
   controllers: [],

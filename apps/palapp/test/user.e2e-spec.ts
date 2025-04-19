@@ -1,5 +1,5 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
+import { faker } from "@faker-js/faker";
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createMembership,
   createPayment,
@@ -9,31 +9,31 @@ import {
   deletePayment,
   deletePlan,
   deleteSubscription,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
 import {
   PalAppPlan,
   PlanChannelEnum,
   PlanPeriodEnum,
   PlanTypeEnum,
-} from 'src/plan';
-import { PalAppSubscription } from 'src/subscription';
-import { PalAppMembership } from 'src/user/entities/membership.entity';
-import { PalAppPayment } from 'src/user/entities/payment.entity';
-import { PalAppUser } from 'src/user/entities/user.entity';
+} from "src/plan";
+import { PalAppSubscription } from "src/subscription";
+import { PalAppMembership } from "src/user/entities/membership.entity";
+import { PalAppPayment } from "src/user/entities/payment.entity";
+import { PalAppUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('User (e2e)', () => {
+describe("User (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let userAnyone: PalAppUser;
@@ -110,7 +110,7 @@ describe('User (e2e)', () => {
       body: {
         uid: user.id,
         planId: plan.id,
-        nextRenewAt: dayjs(orderAt).add(1, 'month').toDate(),
+        nextRenewAt: dayjs(orderAt).add(1, "month").toDate(),
         channel: PlanChannelEnum[faker.helpers.arrayElement(plan.channels)],
       },
     });
@@ -154,9 +154,9 @@ describe('User (e2e)', () => {
     // 获取其他用户的信息
     const profileResp = await request(app.getHttpServer())
       .get(`/user-profiles/${userAnyone.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const profile = profileResp.body;
     expect(profile).toBeDefined();
@@ -168,9 +168,9 @@ describe('User (e2e)', () => {
     // 获取当前登录用户的信息
     const profileResp = await request(app.getHttpServer())
       .get(`/membership`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const _membership = profileResp.body;
     expect(_membership).toBeDefined();
@@ -181,9 +181,9 @@ describe('User (e2e)', () => {
     // 获取会员续费记录列表
     const listPaymentsResp = await request(app.getHttpServer())
       .get(`/membership-changes`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const paymentList = listPaymentsResp.body;
     expect(paymentList).toBeDefined();
@@ -195,9 +195,9 @@ describe('User (e2e)', () => {
     // 获取会员续费记录详情(成功)
     const paymentResp = await request(app.getHttpServer())
       .get(`/membership-changes/${payment.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const paymentFounded = paymentResp.body;
     expect(paymentFounded).toBeDefined();
@@ -206,9 +206,9 @@ describe('User (e2e)', () => {
     // 获取会员续费记录详情失败（无权限）
     await request(app.getHttpServer())
       .get(`/membership-changes/${payment.id}`)
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
   });
 
@@ -216,9 +216,9 @@ describe('User (e2e)', () => {
     // restictToken
     const restictResp = await request(app.getHttpServer())
       .post(`/sign-push-token`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const restictToken = restictResp.body;
     expect(restictToken).toBeDefined();

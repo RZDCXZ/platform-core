@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
-import { useAuthContext } from '@/contexts/auth';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { useAuthContext } from "@/contexts/auth";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 const useUpdatePassword = () => {
   const router = useRouter();
@@ -18,8 +18,8 @@ const useUpdatePassword = () => {
   const toaster = useToast();
 
   const formSchema = z.object({
-    oldPassword: z.string().min(1, '旧密码不能为空'),
-    newPassword: z.string().min(1, '新密码不能为空'),
+    oldPassword: z.string().min(1, "旧密码不能为空"),
+    newPassword: z.string().min(1, "新密码不能为空"),
   });
 
   type FormSchemaType = z.infer<typeof formSchema>;
@@ -27,8 +27,8 @@ const useUpdatePassword = () => {
   const { control, handleSubmit, setError } = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      oldPassword: '',
-      newPassword: '',
+      oldPassword: "",
+      newPassword: "",
     },
   });
 
@@ -44,13 +44,13 @@ const useUpdatePassword = () => {
     setIsLoading(true);
     const response = await updatePassword(data);
     if (response.success) {
-      toaster.success('密码修改成功，请重新登录');
+      toaster.success("密码修改成功，请重新登录");
       await logout();
       router.push(routes.pages.auth.login);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error('密码修改失败，请稍后重试');
+      toaster.error("密码修改失败，请稍后重试");
     }
     setIsLoading(false);
   });

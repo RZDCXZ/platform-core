@@ -66,10 +66,10 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("默认状态验证", async () => {
       const toggles = canvas.getAllByRole("checkbox");
-      
+
       await expect(toggles[0]).toBeChecked();
       await expect(toggles[1]).toBeChecked();
       await expect(toggles[2]).not.toBeChecked();
@@ -78,18 +78,18 @@ export const Default: Story = {
       await expect(toggles[4]).toBeDisabled();
       await expect(toggles[4]).not.toBeChecked();
     });
-    
+
     await step("点击切换状态", async () => {
       const toggles = canvas.getAllByRole("checkbox");
-      
+
       await userEvent.click(toggles[0]);
       await expect(toggles[0]).not.toBeChecked();
       await userEvent.click(toggles[0]);
       await expect(toggles[0]).toBeChecked();
-      
+
       await userEvent.click(toggles[2]);
       await expect(toggles[2]).toBeChecked();
-      
+
       await userEvent.click(toggles[3]);
       await expect(toggles[3]).toBeChecked();
       await userEvent.click(toggles[4]);
@@ -114,14 +114,14 @@ export const Color: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("验证不同颜色的Toggle", async () => {
       const toggles = canvas.getAllByRole("checkbox");
-      
+
       for (let i = 0; i < toggles.length; i++) {
         await expect(toggles[i]).toBeChecked();
       }
-      
+
       await expect(toggles[0]).toHaveClass("ui-toggle-primary");
       await expect(toggles[1]).toHaveClass("ui-toggle-secondary");
       await expect(toggles[2]).toHaveClass("ui-toggle-success");
@@ -129,10 +129,10 @@ export const Color: Story = {
       await expect(toggles[4]).toHaveClass("ui-toggle-info");
       await expect(toggles[5]).toHaveClass("ui-toggle-error");
     });
-    
+
     await step("点击切换状态", async () => {
       const toggles = canvas.getAllByRole("checkbox");
-      
+
       for (let i = 0; i < toggles.length; i++) {
         await userEvent.click(toggles[i]);
         await expect(toggles[i]).not.toBeChecked();
@@ -157,23 +157,23 @@ export const Size: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("验证不同尺寸的Toggle", async () => {
       const toggles = canvas.getAllByRole("checkbox");
-      
+
       for (let i = 0; i < toggles.length; i++) {
         await expect(toggles[i]).toBeChecked();
       }
-      
+
       await expect(toggles[0]).toHaveClass("ui-toggle-xs");
       await expect(toggles[1]).toHaveClass("ui-toggle-sm");
       await expect(toggles[2]).toHaveClass("ui-toggle-md");
       await expect(toggles[3]).toHaveClass("ui-toggle-lg");
     });
-    
+
     await step("测试不同尺寸的Toggle交互", async () => {
       const toggles = canvas.getAllByRole("checkbox");
-      
+
       for (let i = 0; i < toggles.length; i++) {
         await userEvent.click(toggles[i]);
         await expect(toggles[i]).not.toBeChecked();
@@ -198,26 +198,26 @@ export const FormControl: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("验证表单控件内的Toggle", async () => {
       const toggle = canvas.getByRole("checkbox");
       const label = canvas.getByText("Remember me");
-      
+
       await expect(toggle).toBeChecked();
       await expect(toggle).toHaveClass("ui-toggle-secondary");
       await expect(label).toBeInTheDocument();
     });
-    
+
     await step("测试点击标签也可以切换Toggle状态", async () => {
       const toggle = canvas.getByRole("checkbox");
       const label = canvas.getByText("Remember me");
-      
+
       await userEvent.click(label);
       await expect(toggle).not.toBeChecked();
-      
+
       await userEvent.click(label);
       await expect(toggle).toBeChecked();
-      
+
       await userEvent.click(toggle);
       await expect(toggle).not.toBeChecked();
     });

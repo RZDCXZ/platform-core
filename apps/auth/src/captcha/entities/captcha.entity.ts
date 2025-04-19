@@ -1,29 +1,29 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { settings } from 'src/config';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { settings } from "src/config";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum CaptchaPurpose {
-  REGISTER = 'REGISTER',
-  LOGIN = 'LOGIN',
-  RESET_PASSWORD = 'RESET_PASSWORD',
-  UPDATE_PHONE = 'UPDATE_PHONE',
-  UPDATE_EMAIL = 'UPDATE_EMAIL',
+  REGISTER = "REGISTER",
+  LOGIN = "LOGIN",
+  RESET_PASSWORD = "RESET_PASSWORD",
+  UPDATE_PHONE = "UPDATE_PHONE",
+  UPDATE_EMAIL = "UPDATE_EMAIL",
 }
 
 export enum CaptchaScopeSource {
-  BODY = 'BODY',
-  TOKEN = 'TOKEN',
+  BODY = "BODY",
+  TOKEN = "TOKEN",
 }
 
 @Schema()
@@ -33,7 +33,7 @@ export class CaptchaDoc {
    */
   @IsNotEmpty()
   @IsEnum(CaptchaPurpose)
-  @ApiProperty({ enum: CaptchaPurpose, enumName: 'CaptchaPurpose' })
+  @ApiProperty({ enum: CaptchaPurpose, enumName: "CaptchaPurpose" })
   @Prop()
   purpose: CaptchaPurpose;
 
@@ -77,7 +77,7 @@ export class CaptchaDoc {
   @IsDate()
   @Prop({
     default: () => Date.now() + settings.captcha.expiresInSec * 1000,
-    expires: '1s',
+    expires: "1s",
   })
   expireAt: Date;
 }

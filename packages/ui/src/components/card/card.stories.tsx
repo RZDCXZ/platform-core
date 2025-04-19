@@ -202,7 +202,9 @@ export const CenteredContent: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("应显示居中内容的卡片", async () => {
-      const card = canvasElement.querySelector(".ui-items-center, .ui-text-center");
+      const card = canvasElement.querySelector(
+        ".ui-items-center, .ui-text-center",
+      );
       await expect(card).toBeInTheDocument();
     });
   },
@@ -273,7 +275,9 @@ export const CustomColor: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("应显示自定义颜色的卡片", async () => {
-      const card = canvasElement.querySelector(".ui-bg-primary, .ui-text-primary-content");
+      const card = canvasElement.querySelector(
+        ".ui-bg-primary, .ui-text-primary-content",
+      );
       await expect(card).toBeInTheDocument();
     });
   },
@@ -297,7 +301,9 @@ export const CenteredNeutral: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("应显示居中中性色内容的卡片", async () => {
-      const card = canvasElement.querySelector(".ui-items-center, .ui-text-center, .ui-bg-neutral, .ui-text-neutral-content");
+      const card = canvasElement.querySelector(
+        ".ui-items-center, .ui-text-center, .ui-bg-neutral, .ui-text-neutral-content",
+      );
       await expect(card).toBeInTheDocument();
     });
   },

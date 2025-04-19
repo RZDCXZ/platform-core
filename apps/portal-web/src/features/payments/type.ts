@@ -1,16 +1,16 @@
 export type PlanChannel =
-  | 'APP_STORE'
-  | 'WECHAT'
-  | 'ALIPAY'
-  | 'TEST'
-  | 'DISCOUNT_ORDER_TICKET'
-  | 'DEVICE_GIFT_CARD'
-  | 'DEVICE_FIRST_BIND';
+  | "APP_STORE"
+  | "WECHAT"
+  | "ALIPAY"
+  | "TEST"
+  | "DISCOUNT_ORDER_TICKET"
+  | "DEVICE_GIFT_CARD"
+  | "DEVICE_FIRST_BIND";
 
 export interface ListPaymentsQuery {
   _limit?: number;
   _offset?: number;
-  _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  _sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   channel?: PlanChannel;
   externalId?: string;
   orderCreateAt_gt?: Date;
@@ -37,8 +37,8 @@ export interface PlanChannelItem {
   channel: PlanChannel;
   config: string;
 }
-export type PlanPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
-export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
+export type PlanPeriod = "MONTH" | "QUARTER" | "YEAR";
+export type PlanType = "ONE_TIME" | "SUBSCRIPTION";
 
 export interface Plan {
   channels: PlanChannel[];
@@ -75,9 +75,9 @@ export interface Subscription {
   createBy?: string;
   updateBy?: string;
 }
-export type SubscriptionStatus = 'CREATED' | 'VALID' | 'CANCELLED';
+export type SubscriptionStatus = "CREATED" | "VALID" | "CANCELLED";
 
-export type OrderStatus = 'CREATED' | 'UNPAID' | 'COMPLETED' | 'CANCELLED';
+export type OrderStatus = "CREATED" | "UNPAID" | "COMPLETED" | "CANCELLED";
 
 export interface Order {
   channel: PlanChannel;

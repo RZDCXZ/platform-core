@@ -1,14 +1,14 @@
-import { InjectQueue, Process, Processor } from '@nestjs/bull';
-import { Injectable, OnModuleInit } from '@nestjs/common';
-import { Job, Queue } from 'bull';
+import { InjectQueue, Process, Processor } from "@nestjs/bull";
+import { Injectable, OnModuleInit } from "@nestjs/common";
+import { Job, Queue } from "bull";
 
-import { JobResult } from 'src/common/job-result';
+import { JobResult } from "src/common/job-result";
 import {
   ACTION_AGGREGATE_HOURLY,
   CRON_AGGREGATE_HOURLY,
-} from 'src/config/constants';
+} from "src/config/constants";
 
-import { DataAggScheduleService } from './data-agg.schedule.service';
+import { DataAggScheduleService } from "./data-agg.schedule.service";
 
 @Processor(CRON_AGGREGATE_HOURLY)
 @Injectable()
@@ -24,7 +24,7 @@ export class HourlyAggregationProcessor implements OnModuleInit {
     await this.queue.add(
       ACTION_AGGREGATE_HOURLY,
       {},
-      { repeat: { cron: '0 * * * *' } },
+      { repeat: { cron: "0 * * * *" } },
     );
   }
 
@@ -32,7 +32,7 @@ export class HourlyAggregationProcessor implements OnModuleInit {
   async handleHourlyAggregation(job: Job) {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
 
     try {

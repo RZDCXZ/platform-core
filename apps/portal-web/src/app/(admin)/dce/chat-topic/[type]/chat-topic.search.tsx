@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { FormInput, FormSelect } from '@repo/ui/forms';
+import { FormInput, FormSelect } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { DceChatTopicPage } from './type';
-import { useChatTopic } from './use-chat-topic';
+import { DceChatTopicPage } from "./type";
+import { useChatTopic } from "./use-chat-topic";
 
 function ChatTopicSearchBar() {
   const { type, filterControl, reset, handleSearch, tunedLlmOptions } =
     useChatTopic();
   const baseColumns = [
     {
-      label: '标题',
-      name: 'title',
+      label: "标题",
+      name: "title",
       renderComponent: (
         <FormInput
           className="w-full flex-grow text-base !border-0 focus:!outline-0"
@@ -30,8 +30,8 @@ function ChatTopicSearchBar() {
 
   const techColumns = [
     {
-      label: '标题',
-      name: 'title',
+      label: "标题",
+      name: "title",
       renderComponent: (
         <FormInput
           className="w-full flex-grow text-base !border-0 focus:!outline-0"
@@ -45,8 +45,8 @@ function ChatTopicSearchBar() {
       ),
     },
     {
-      label: '预训练大模型',
-      name: 'tunedLLMId',
+      label: "预训练大模型",
+      name: "tunedLLMId",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"

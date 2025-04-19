@@ -97,29 +97,32 @@ const CountdownExample = () => {
     await step("验证倒计时显示正确的值", async () => {
       const countdownElement = within(canvasElement).getByRole("timer");
       const spanElement = countdownElement.querySelector("span");
-      
+
       // 空值检查
       if (!spanElement) {
         throw new Error("Countdown span element not found");
       }
-      
+
       // 验证有样式属性
       expect(spanElement).toHaveAttribute("style");
-      
+
       // 保存初始值
       const initialValue = spanElement.style.getPropertyValue("--value");
-      
+
       // 等待计时器减少值
-      await waitFor(() => {
-        const currentValue = spanElement.style.getPropertyValue("--value");
-        // 验证值减少了（考虑到从0到99的特殊情况）
-        if (initialValue === "0") {
-          expect(currentValue).toBe("99");
-        } else {
-          const expectedValue = String(Number(initialValue) - 1);
-          expect(currentValue).toBe(expectedValue);
-        }
-      }, { timeout: 2000 });
+      await waitFor(
+        () => {
+          const currentValue = spanElement.style.getPropertyValue("--value");
+          // 验证值减少了（考虑到从0到99的特殊情况）
+          if (initialValue === "0") {
+            expect(currentValue).toBe("99");
+          } else {
+            const expectedValue = String(Number(initialValue) - 1);
+            expect(currentValue).toBe(expectedValue);
+          }
+        },
+        { timeout: 2000 },
+      );
     });
   },
 };
@@ -159,7 +162,7 @@ export const Clock: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证时钟格式正确显示", async () => {
       const countdownElements = within(canvasElement).getAllByRole("timer");
-      
+
       // 验证有3个计时器元素
       expect(countdownElements.length).toBe(3);
     });
@@ -225,12 +228,14 @@ export const Outline: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证轮廓样式布局和计时", async () => {
       const countdownElements = within(canvasElement).getAllByRole("timer");
-      
+
       // 验证有4个计时器元素
       expect(countdownElements.length).toBe(4);
-      
+
       // 验证日/时/分/秒标签存在
-      const labels = canvasElement.querySelectorAll("span[role='timer'] + span");
+      const labels = canvasElement.querySelectorAll(
+        "span[role='timer'] + span",
+      );
       expect(labels[0].textContent).toBe("days");
       expect(labels[1].textContent).toBe("hours");
       expect(labels[2].textContent).toBe("min");
@@ -298,16 +303,16 @@ export const Boxes: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证盒子样式布局和计时", async () => {
       const countdownElements = within(canvasElement).getAllByRole("timer");
-      
+
       // 验证有4个计时器元素
       expect(countdownElements.length).toBe(4);
-      
+
       // 验证每个计时器都在一个 ui-rounded-box 容器内
       countdownElements.forEach((timerElement) => {
         // 查找最近的父元素中是否包含 ui-rounded-box 类
-        const boxContainer = timerElement.closest('.ui-rounded-box');
+        const boxContainer = timerElement.closest(".ui-rounded-box");
         expect(boxContainer).not.toBeNull();
-        expect(boxContainer).toHaveClass('ui-rounded-box', 'ui-bg-neutral');
+        expect(boxContainer).toHaveClass("ui-rounded-box", "ui-bg-neutral");
       });
     });
   },

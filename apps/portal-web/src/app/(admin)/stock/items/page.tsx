@@ -1,26 +1,26 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import {
   listAllMfrs,
   listAllResellers,
   listAllSellers,
   listAllSeries,
   listStockItem,
-} from '@/app/(admin)/stock/action';
-import { PageContainer } from '@/components/page-container';
-import type { Device } from '@/features/device';
-import type { SearchParamsType } from '@/types/search';
+} from "@/app/(admin)/stock/action";
+import { PageContainer } from "@/components/page-container";
+import type { Device } from "@/features/device";
+import type { SearchParamsType } from "@/types/search";
 
-import { toQuery } from './helper';
-import { StockItemTable } from './stock-item-table';
-import StockItemSearchBar from './stock-items.search';
-import { StockItemProvider } from './use-stock-item';
+import { toQuery } from "./helper";
+import { StockItemTable } from "./stock-item-table";
+import StockItemSearchBar from "./stock-items.search";
+import { StockItemProvider } from "./use-stock-item";
 
 export const metadata: Metadata = {
-  title: '库存管理 - Stock',
+  title: "库存管理 - Stock",
 };
 
 async function StockItemListPage({
@@ -47,8 +47,8 @@ async function StockItemListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '库存管理', active: true },
-        { label: '库存明细', active: true },
+        { label: "库存管理", active: true },
+        { label: "库存明细", active: true },
       ]}
       title="库存明细"
     >

@@ -1,1 +1,1 @@
-export * from "./form-color-picker"; 
+export * from "./form-color-picker";

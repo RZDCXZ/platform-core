@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { copyToClipboard } from '@repo/ts-utils/helpers';
-import { Description, DescriptionTitle } from '@repo/ui/description';
-import { Copy } from '@repo/ui/icons';
-import { Tooltip } from '@repo/ui/tooltip';
+import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { Description, DescriptionTitle } from "@repo/ui/description";
+import { Copy } from "@repo/ui/icons";
+import { Tooltip } from "@repo/ui/tooltip";
 
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from "@/hooks/use-toast";
 
-import { ContentCard } from './content.card';
+import { ContentCard } from "./content.card";
 
 function AIoTStateCard({
   gearStateResult,
@@ -28,7 +28,7 @@ function AIoTStateCard({
                   onClick={() => {
                     if (gearStateResult) {
                       copyToClipboard(JSON.stringify(gearStateResult, null, 2));
-                      toaster.success('复制成功');
+                      toaster.success("复制成功");
                     }
                   }}
                 />

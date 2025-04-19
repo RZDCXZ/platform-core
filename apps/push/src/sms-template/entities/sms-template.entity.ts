@@ -1,11 +1,11 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
-import { IsMongoId, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
+import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoBaseDoc, MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
-@Schema({ collection: 'push_smstemplates' })
+@Schema({ collection: "push_smstemplates" })
 export class SMSTemplateDoc extends MongoBaseDoc {
   /**
    * 项目ID

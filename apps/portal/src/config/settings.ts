@@ -1,63 +1,63 @@
-import { env } from './env';
+import { env } from "./env";
 
 export const settings = env({
   port: 9527,
-  prefix: '/portal/v1',
+  prefix: "/portal/v1",
   mqtt: {
-    url: 'mqtt://localhost:1883',
-    username: 'admin',
-    password: 'admin',
-    group: 'haivivi',
-    prefix: 'haivivi/',
-    clientId: 'portal_server_' + Math.random().toString(16).substring(2, 10),
+    url: "mqtt://localhost:1883",
+    username: "admin",
+    password: "admin",
+    group: "haivivi",
+    prefix: "haivivi/",
+    clientId: "portal_server_" + Math.random().toString(16).substring(2, 10),
     keepalive: 20,
     reconnectPeriod: 1000,
     resubscribe: true,
   },
   mongo: {
-    url: 'mongodb://localhost:27017/haivivi-local',
-    testBaseUrl: 'mongodb://localhost:27017',
+    url: "mongodb://localhost:27017/haivivi-local",
+    testBaseUrl: "mongodb://localhost:27017",
   },
   memcached: {
-    url: 'localhost:11211',
+    url: "localhost:11211",
   },
   redis: {
-    host: 'localhost',
+    host: "localhost",
   },
   swagger: {
-    username: 'admin',
-    password: 'Hai12345',
+    username: "admin",
+    password: "Hai12345",
   },
   init: {
-    bu: 'bubblepal',
+    bu: "bubblepal",
   },
   auth: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: "https://api.v18.uat.haivivi.com",
   },
   pal: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: "https://api.v18.uat.haivivi.com",
   },
   pms: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: "https://api.v18.uat.haivivi.com",
   },
   aiot: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: "https://api.v18.uat.haivivi.com",
     project: {
-      key: 'bubblepal.haivivi.cn',
+      key: "bubblepal.haivivi.cn",
     },
   },
   authentication: {
-    key: 'root-session-key',
+    key: "root-session-key",
   },
   access: {
     control: {
-      file: 'access.yaml',
+      file: "access.yaml",
       watch: false,
     },
   },
   json: {
-    limit: '200kb',
+    limit: "200kb",
   },
   roles:
-    'biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,biz:portal:editor,biz:portal:viewer,pt:hvv.pwc:admin,pt:hvv.pwc:editor,pt:hvv.pwc:viewer,pt:hvv.pm:admin,pt:hvv.pm:editor,pt:hvv.pm:viewer,pt:hvv.pp:admin,pt:hvv.pp:editor,pt:hvv.pp:viewer,pt:hvv.rm:admin,pt:hvv.rm:editor,pt:hvv.rm:viewer,pt:hvv.sm:admin,pt:hvv.sm:editor,pt:hvv.sm:viewer,pt:hvv.sm:erp-op,pt:hvv.sl:admin,pt:hvv.sl:editor,pt:hvv.sl:viewer,pt:hvv.sl:cs,pt:hvv.dcpam:admin,pt:hvv.dcpam:editor,pt:hvv.dcpam:viewer,pt:hvv.dcps:admin,pt:hvv.dcps:editor,pt:hvv.dcps:viewer,pt:hvv.dce:admin,pt:hvv.dce:editor,pt:hvv.dce:viewer,pt:hvv.cdcc:admin,pt:hvv.cdcc:editor,pt:hvv.cdcc:viewer',
+    "biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,biz:portal:editor,biz:portal:viewer,pt:hvv.pwc:admin,pt:hvv.pwc:editor,pt:hvv.pwc:viewer,pt:hvv.pm:admin,pt:hvv.pm:editor,pt:hvv.pm:viewer,pt:hvv.pp:admin,pt:hvv.pp:editor,pt:hvv.pp:viewer,pt:hvv.rm:admin,pt:hvv.rm:editor,pt:hvv.rm:viewer,pt:hvv.sm:admin,pt:hvv.sm:editor,pt:hvv.sm:viewer,pt:hvv.sm:erp-op,pt:hvv.sl:admin,pt:hvv.sl:editor,pt:hvv.sl:viewer,pt:hvv.sl:cs,pt:hvv.dcpam:admin,pt:hvv.dcpam:editor,pt:hvv.dcpam:viewer,pt:hvv.dcps:admin,pt:hvv.dcps:editor,pt:hvv.dcps:viewer,pt:hvv.dce:admin,pt:hvv.dce:editor,pt:hvv.dce:viewer,pt:hvv.cdcc:admin,pt:hvv.cdcc:editor,pt:hvv.cdcc:viewer",
 });

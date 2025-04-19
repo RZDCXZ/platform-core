@@ -1,28 +1,28 @@
-import { faker } from '@faker-js/faker';
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { CreateProjectDto } from 'src/project/dto/create-project.dto';
+import { settings } from "src/config";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from 'src/project/entities/project.entity';
-import { ProjectService } from 'src/project/project.service';
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
 
-import { CreateRecipientDto } from './dto/create-recipient.dto';
-import { UpdateRecipientDto } from './dto/update-recipient.dto';
-import { Recipient, RecipientSchema } from './entities/recipient.entity';
-import { RecipientService } from './recipient.service';
+import { CreateRecipientDto } from "./dto/create-recipient.dto";
+import { UpdateRecipientDto } from "./dto/update-recipient.dto";
+import { Recipient, RecipientSchema } from "./entities/recipient.entity";
+import { RecipientService } from "./recipient.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -39,11 +39,11 @@ const mockRecipient = (projectId: string): CreateRecipientDto => ({
   tags: [faker.string.alphanumeric()],
   preferences: {
     notification: {
-      allowedNotificationTags: ['a'],
-      blockedNotificationTags: ['b'],
+      allowedNotificationTags: ["a"],
+      blockedNotificationTags: ["b"],
       doNotDisturbStart: faker.date.past(),
       doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: 'Asia/Shanghai',
+      doNotDisturbTimeZone: "Asia/Shanghai",
     },
   },
   createBy: new ObjectId().toString(),
@@ -51,18 +51,18 @@ const mockRecipient = (projectId: string): CreateRecipientDto => ({
 
 const phone = faker.phone.number();
 const email = faker.internet.email();
-const language = 'zh-CN';
+const language = "zh-CN";
 
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getNamespace: jest.fn(),
   getUser: jest.fn(),
 }));
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('RecipientService', () => {
+describe("RecipientService", () => {
   let recipientService: RecipientService;
   let projectService: ProjectService;
   let mongoConnection: Connection;
@@ -135,14 +135,14 @@ describe('RecipientService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(recipientModel).toBeDefined();
     expect(recipientService).toBeDefined();
   });
 
-  describe('createRecipient', () => {
-    it('should create a recipient', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("createRecipient", () => {
+    it("should create a recipient", async () => {
+      const project = await projectService.create(mockProject("key"));
       const toBeCreated = mockRecipient(project.id);
       const recipient = await recipientService.create(toBeCreated);
       expect(recipient).toBeDefined();
@@ -150,9 +150,9 @@ describe('RecipientService', () => {
     });
   });
 
-  describe('updateRecipient', () => {
-    it('should update a recipient', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("updateRecipient", () => {
+    it("should update a recipient", async () => {
+      const project = await projectService.create(mockProject("key"));
       const recipient = await recipientService.create(
         mockRecipient(project.id),
       );
@@ -166,9 +166,9 @@ describe('RecipientService', () => {
     });
   });
 
-  describe('listRecipient', () => {
-    it('should list recipient', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("listRecipient", () => {
+    it("should list recipient", async () => {
+      const project = await projectService.create(mockProject("key"));
       await recipientService.create(mockRecipient(project.id));
       await recipientService.create(mockRecipient(project.id));
       await recipientService.create(mockRecipient(project.id));
@@ -178,8 +178,8 @@ describe('RecipientService', () => {
       expect(recipients).toHaveLength(3);
     });
 
-    it('should list recipient include deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list recipient include deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const channel1 = await recipientService.create(mockRecipient(project.id));
       await recipientService.create(mockRecipient(project.id));
       await recipientService.create(mockRecipient(project.id));
@@ -199,8 +199,8 @@ describe('RecipientService', () => {
       expect(recipients).toHaveLength(3);
     });
 
-    it('should list recipient only deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list recipient only deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const recipient1 = await recipientService.create(
         mockRecipient(project.id),
       );
@@ -223,9 +223,9 @@ describe('RecipientService', () => {
     });
   });
 
-  describe('countRecipient', () => {
-    it('should count recipient', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("countRecipient", () => {
+    it("should count recipient", async () => {
+      const project = await projectService.create(mockProject("key"));
       await recipientService.create(mockRecipient(project.id));
       await recipientService.create(mockRecipient(project.id));
       await recipientService.create(mockRecipient(project.id));
@@ -236,9 +236,9 @@ describe('RecipientService', () => {
     });
   });
 
-  describe('getRecipient', () => {
-    it('should get a recipient', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("getRecipient", () => {
+    it("should get a recipient", async () => {
+      const project = await projectService.create(mockProject("key"));
       const created = await recipientService.create(mockRecipient(project.id));
       const found = await recipientService.get(created.id);
 
@@ -246,7 +246,7 @@ describe('RecipientService', () => {
       expect(found?.id).toBe(created.id);
     });
 
-    it('should return null for non-existent recipient', async () => {
+    it("should return null for non-existent recipient", async () => {
       const found = await recipientService.get(
         faker.database.mongodbObjectId(),
       );
@@ -254,9 +254,9 @@ describe('RecipientService', () => {
     });
   });
 
-  describe('deleteRecipient', () => {
-    it('should delete a recipient', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("deleteRecipient", () => {
+    it("should delete a recipient", async () => {
+      const project = await projectService.create(mockProject("key"));
       const recipient = await recipientService.create(
         mockRecipient(project.id),
       );
@@ -270,9 +270,9 @@ describe('RecipientService', () => {
     });
   });
 
-  describe('restoreRecipient', () => {
-    it('should restore a recipient', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("restoreRecipient", () => {
+    it("should restore a recipient", async () => {
+      const project = await projectService.create(mockProject("key"));
       const recipient = await recipientService.create(
         mockRecipient(project.id),
       );
@@ -292,9 +292,9 @@ describe('RecipientService', () => {
     });
   });
 
-  describe('syncUser', () => {
-    it('should sync user', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("syncUser", () => {
+    it("should sync user", async () => {
+      const project = await projectService.create(mockProject("key"));
       const recipient = await recipientService.create(
         mockRecipient(project.id),
       );

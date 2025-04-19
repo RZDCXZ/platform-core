@@ -1,25 +1,25 @@
-import { FamilyMemberRelationship } from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty } from '@nestjs/swagger';
+import { FamilyMemberRelationship } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty } from "@nestjs/swagger";
 import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
 export const FamilyMemberRelationshipEnum: {
   [K in FamilyMemberRelationship]: K;
 } = {
-  MOM: 'MOM',
-  DAD: 'DAD',
-  GRANDMA: 'GRANDMA',
-  GRANDPA: 'GRANDPA',
-  UNCLE: 'UNCLE',
-  AUNTIE: 'AUNTIE',
-  SISTER: 'SISTER',
-  BROTHER: 'BROTHER',
-  OTHER: 'OTHER',
+  MOM: "MOM",
+  DAD: "DAD",
+  GRANDMA: "GRANDMA",
+  GRANDPA: "GRANDPA",
+  UNCLE: "UNCLE",
+  AUNTIE: "AUNTIE",
+  SISTER: "SISTER",
+  BROTHER: "BROTHER",
+  OTHER: "OTHER",
 };
 
 export class PalAppAcceptInviteVdFamilyMemberDto {
@@ -30,7 +30,7 @@ export class PalAppAcceptInviteVdFamilyMemberDto {
   @IsEnum(FamilyMemberRelationshipEnum)
   @ApiProperty({
     enum: FamilyMemberRelationshipEnum,
-    enumName: 'FamilyMemberRelationship',
+    enumName: "FamilyMemberRelationship",
   })
   relationship?: FamilyMemberRelationship;
 

@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { X, ArrowUpDown } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
-import { Tooltip } from '@repo/ui/tooltip';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { X, ArrowUpDown } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Tooltip } from "@repo/ui/tooltip";
 
-import { CharacterInfo } from '@/app/(admin)/dcpam/partners/[id]/characters/character-info';
-import { SortList } from '@/app/(admin)/dcps/series/[id]/characters/sort-list';
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { permissions } from '@/lib/routes';
+import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
+import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { permissions } from "@/lib/routes";
 
-import { getCharacterColumnsInSeries } from './character-columns';
-import { useCharactersInSeries } from './use-characters';
+import { getCharacterColumnsInSeries } from "./character-columns";
+import { useCharactersInSeries } from "./use-characters";
 
 function CharacterTableInSeries() {
   const {
@@ -65,8 +65,8 @@ function CharacterTableInSeries() {
                 <Tooltip
                   message={
                     listedCount > 0
-                      ? '调整已上架角色展示顺序'
-                      : '仅可对已上架角色进行顺序调整'
+                      ? "调整已上架角色展示顺序"
+                      : "仅可对已上架角色进行顺序调整"
                   }
                   position="top"
                 >
@@ -87,7 +87,7 @@ function CharacterTableInSeries() {
                   color="primary"
                   disabled={isAllListed}
                   onClick={() => {
-                    showAllAccessPolicyOperation('put');
+                    showAllAccessPolicyOperation("put");
                   }}
                   size="sm"
                 >
@@ -98,7 +98,7 @@ function CharacterTableInSeries() {
                   color="primary"
                   disabled={isAllUnlisted}
                   onClick={() => {
-                    showAllAccessPolicyOperation('remove');
+                    showAllAccessPolicyOperation("remove");
                   }}
                   size="sm"
                 >
@@ -155,7 +155,7 @@ function CharacterTableInSeries() {
           </Button>
         </form>
         <ModalHeader className="font-bold">
-          {characterInfo?.accessPolicy ? '角色下架确认' : '角色上架确认'}
+          {characterInfo?.accessPolicy ? "角色下架确认" : "角色上架确认"}
         </ModalHeader>
         <ModalBody>
           {characterInfo?.accessPolicy
@@ -193,10 +193,10 @@ function CharacterTableInSeries() {
           </Button>
         </form>
         <ModalHeader className="font-bold">
-          {batchOperationType === 'remove' ? '角色下架确认' : '角色上架确认'}
+          {batchOperationType === "remove" ? "角色下架确认" : "角色上架确认"}
         </ModalHeader>
         <ModalBody>
-          {batchOperationType === 'remove'
+          {batchOperationType === "remove"
             ? `确认将这 ${amount} 个角色从设备系列 ${seriesName} 下架吗?`
             : `确认将这 ${amount} 个角色上架至设备系列 ${seriesName} 吗?`}
         </ModalBody>

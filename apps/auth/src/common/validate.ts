@@ -2,15 +2,15 @@ import {
   registerDecorator,
   ValidationArguments,
   ValidationOptions,
-} from 'class-validator';
+} from "class-validator";
 
-import { settings } from 'src/config';
-import { checkIdCard } from 'src/lib/identity';
+import { settings } from "src/config";
+import { checkIdCard } from "src/lib/identity";
 
 export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
   return (object: any, propertyName: string) => {
     registerDecorator({
-      name: 'IsNonPrimitiveArray',
+      name: "IsNonPrimitiveArray",
       target: object.constructor,
       propertyName,
       constraints: [],
@@ -20,7 +20,7 @@ export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
           return (
             Array.isArray(value) &&
             value.reduce(
-              (a, b) => a && typeof b === 'object' && !Array.isArray(b),
+              (a, b) => a && typeof b === "object" && !Array.isArray(b),
               true,
             )
           );
@@ -32,7 +32,7 @@ export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
 
 export function isNs(value: any): boolean {
   const regex = /^[a-zA-Z][a-zA-Z0-9._-]{0,30}$/;
-  return typeof value === 'string' && regex.test(value);
+  return typeof value === "string" && regex.test(value);
 }
 
 /**
@@ -43,7 +43,7 @@ export function isNs(value: any): boolean {
 export function IsNs(validationOptions?: ValidationOptions) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'isNs',
+      name: "isNs",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
@@ -62,7 +62,7 @@ export function IsNs(validationOptions?: ValidationOptions) {
 
 export function isUserName(value: any): boolean {
   const regex = /^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/;
-  return typeof value === 'string' && regex.test(value);
+  return typeof value === "string" && regex.test(value);
 }
 
 /**
@@ -73,7 +73,7 @@ export function isUserName(value: any): boolean {
 export function IsUsername(validationOptions?: ValidationOptions) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'isUsername',
+      name: "isUsername",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
@@ -96,7 +96,7 @@ export function IsUsername(validationOptions?: ValidationOptions) {
 export function IsIdentity(validationOptions?: ValidationOptions) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'isIdentity',
+      name: "isIdentity",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
@@ -122,7 +122,7 @@ export function IsIdentity(validationOptions?: ValidationOptions) {
 export function IsRealName(validationOptions?: ValidationOptions) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'isRealName',
+      name: "isRealName",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
@@ -148,7 +148,7 @@ export function IsRealName(validationOptions?: ValidationOptions) {
 export function IsRegExp(validationOptions?: ValidationOptions) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'isRegExp',
+      name: "isRegExp",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,

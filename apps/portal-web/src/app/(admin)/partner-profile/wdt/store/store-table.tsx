@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import { DataTable } from '@repo/ui/data-table';
+import { Card, CardBody } from "@repo/ui/cards";
+import { DataTable } from "@repo/ui/data-table";
 
-import type { Store } from '@/features/partner';
-import type { Reseller } from '@/features/reseller';
+import type { Store } from "@/features/partner";
+import type { Reseller } from "@/features/reseller";
 
-import { getPortalStoreListColumns } from './store-columns';
+import { getPortalStoreListColumns } from "./store-columns";
 
 interface PartnerTableProps {
   storeList: Store[];

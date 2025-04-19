@@ -2,66 +2,66 @@ import {
   createGearSignToken,
   getProjectGearByEid,
   updateProjectGear,
-} from '@haivivi/aiot-sdk-ts-fetch';
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+} from "@haivivi/aiot-sdk-ts-fetch";
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { EventEmitter2, EventEmitterModule } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { CharacterService } from 'src/character';
-import { settings } from 'src/config';
+import { CharacterService } from "src/character";
+import { settings } from "src/config";
 import {
   EVENT_VIRTUAL_DEVICE_CREATED,
   EVENT_VIRTUAL_DEVICE_DELETED,
   EVENT_VIRTUAL_DEVICE_UPDATED,
-} from 'src/config/constants';
-import { DeviceLogService } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { OrderService } from 'src/order';
-import { PlanService } from 'src/plan';
+} from "src/config/constants";
+import { DeviceLogService } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { OrderService } from "src/order";
+import { PlanService } from "src/plan";
 import {
   PresetPrompt,
   PresetPromptSchema,
   PresetPromptService,
-} from 'src/preset-prompt';
-import { UserService } from 'src/user';
+} from "src/preset-prompt";
+import { UserService } from "src/user";
 
-import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
-import { UpdateVirtualDeviceEpithetDto } from './dto/update-epithet.dto';
-import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
-import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
+import { CreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
+import { UpdateVirtualDeviceEpithetDto } from "./dto/update-epithet.dto";
+import { UpdateVirtualDeviceJungTheoryDto } from "./dto/update-jung-theory.dto";
+import { UpdateVirtualDeviceMiTheoryDto } from "./dto/update-mi-theory.dto";
 import {
   FamilyMemberRelationship,
   VirtualDevice,
   VirtualDeviceSchema,
-} from './entities/virtual-device.entity';
+} from "./entities/virtual-device.entity";
 import {
   VirtualDeviceCreatedEvent,
   VirtualDeviceDeletedEvent,
   VirtualDeviceUpdatedEvent,
-} from './virtual-device.events';
-import { VirtualDeviceListener } from './virtual-device.listener';
-import { VirtualDeviceService } from './virtual-device.service';
+} from "./virtual-device.events";
+import { VirtualDeviceListener } from "./virtual-device.listener";
+import { VirtualDeviceService } from "./virtual-device.service";
 
 const mockVirtualDevice = (): CreateVirtualDeviceDto => ({
-  uid: '1234',
-  name: 'kitty',
-  avatar: 'kitty',
+  uid: "1234",
+  name: "kitty",
+  avatar: "kitty",
   child: {},
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-virtual-device-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
-jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   getProjectGearByEid: jest.fn(),
   updateProjectGear: jest.fn(),
   createGearSignToken: jest.fn(),
 }));
 
-describe('VirtualDeviceService', () => {
+describe("VirtualDeviceService", () => {
   let virtualDeviceService: VirtualDeviceService;
   let presetPromptService: PresetPromptService;
   let virtualDeviceListener: VirtualDeviceListener;
@@ -118,12 +118,12 @@ describe('VirtualDeviceService', () => {
           useValue: {},
         },
         {
-          provide: 'AIOT_CLIENT',
+          provide: "AIOT_CLIENT",
           useValue: {},
         },
         UserService,
         {
-          provide: 'MQTT_CLIENT',
+          provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
           },
@@ -142,16 +142,16 @@ describe('VirtualDeviceService', () => {
     eventEmitter = module.get<EventEmitter2>(EventEmitter2);
     (getUser as jest.Mock).mockResolvedValue({
       data: {
-        id: '1234',
+        id: "1234",
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
 
     (getProjectGearByEid as jest.Mock).mockResolvedValue({
       data: {
-        id: 'gear-id',
-        sn: 'gear-sn',
+        id: "gear-id",
+        sn: "gear-sn",
       },
     });
 
@@ -159,9 +159,9 @@ describe('VirtualDeviceService', () => {
 
     (createGearSignToken as jest.Mock).mockResolvedValue({
       data: {
-        keyId: 'gear-id',
-        key: 'gear-key',
-        token: 'gear-token',
+        keyId: "gear-id",
+        key: "gear-key",
+        token: "gear-token",
         expiryUnixSec: 10,
       },
     });
@@ -182,23 +182,23 @@ describe('VirtualDeviceService', () => {
     jest.clearAllMocks();
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(virtualDeviceService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createVirtualDevice', () => {
-    it('should create a virtual device and trigger event handler', async () => {
+  describe("createVirtualDevice", () => {
+    it("should create a virtual device and trigger event handler", async () => {
       const toBeCreated = mockVirtualDevice();
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleCreatedSpy = jest.spyOn(
         virtualDeviceListener,
-        'handleVirtualDeviceCreatedEvent',
+        "handleVirtualDeviceCreatedEvent",
       );
 
       const virtualDevice = await virtualDeviceService.create(toBeCreated);
@@ -214,10 +214,10 @@ describe('VirtualDeviceService', () => {
       );
     });
 
-    it('should create a virtual device with prompt', async () => {
+    it("should create a virtual device with prompt", async () => {
       const prompt = await presetPromptService.create({
-        title: 'prompt',
-        prompt: 'prompt',
+        title: "prompt",
+        prompt: "prompt",
       });
       const toBeCreated = mockVirtualDevice();
       toBeCreated.presetPromptIds = [prompt.id];
@@ -227,8 +227,8 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('countVirtualDevices', () => {
-    it('should count virtual devices', async () => {
+  describe("countVirtualDevices", () => {
+    it("should count virtual devices", async () => {
       await virtualDeviceService.create(mockVirtualDevice());
       await virtualDeviceService.create(mockVirtualDevice());
       await virtualDeviceService.create(mockVirtualDevice());
@@ -238,8 +238,8 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('listVirtualDevices', () => {
-    it('should list virtual devices', async () => {
+  describe("listVirtualDevices", () => {
+    it("should list virtual devices", async () => {
       const v1 = await virtualDeviceService.create(mockVirtualDevice());
       const v2 = await virtualDeviceService.create(mockVirtualDevice());
       const virtualDevices = await virtualDeviceService.list({});
@@ -247,8 +247,8 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('getVirtualDevice', () => {
-    it('should get virtual device', async () => {
+  describe("getVirtualDevice", () => {
+    it("should get virtual device", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       expect(virtualDevice).toBeDefined();
@@ -257,31 +257,31 @@ describe('VirtualDeviceService', () => {
       expect(found).toMatchObject(virtualDevice.toJSON());
     });
 
-    it('should get virtual device by device id', async () => {
+    it("should get virtual device by device id", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       await virtualDeviceService.bind(virtualDevice.id, {
-        gearId: '1234',
-        deviceSn: 'device sn',
+        gearId: "1234",
+        deviceSn: "device sn",
         bindAt: new Date(),
       });
       expect(virtualDevice).toBeDefined();
 
-      const found = await virtualDeviceService.getByGearId('1234');
+      const found = await virtualDeviceService.getByGearId("1234");
       expect(found.id).toBe(virtualDevice.id);
     });
   });
 
-  describe('updateVirtualDevice', () => {
-    it('should update virtual device and trigger event handler', async () => {
+  describe("updateVirtualDevice", () => {
+    it("should update virtual device and trigger event handler", async () => {
       const toBeUpdated =
         await virtualDeviceService.create(mockVirtualDevice());
-      const updateDoc = { name: 'updated' };
+      const updateDoc = { name: "updated" };
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleUpdatedSpy = jest.spyOn(
         virtualDeviceListener,
-        'handleVirtualDeviceUpdatedEvent',
+        "handleVirtualDeviceUpdatedEvent",
       );
 
       const updated = await virtualDeviceService.update(
@@ -299,7 +299,7 @@ describe('VirtualDeviceService', () => {
       );
     });
 
-    it('should update virtual device mi theory', async () => {
+    it("should update virtual device mi theory", async () => {
       const miTheoryDto: UpdateVirtualDeviceMiTheoryDto = {
         linguistic: 1,
         logical: 2,
@@ -310,7 +310,7 @@ describe('VirtualDeviceService', () => {
         introspective: 7,
         naturalistic: 8,
         existential: 9,
-        calculationState: 'test',
+        calculationState: "test",
       };
       const toBeUpdated =
         await virtualDeviceService.create(mockVirtualDevice());
@@ -321,7 +321,7 @@ describe('VirtualDeviceService', () => {
       expect(updated).toMatchObject({ miTheory: miTheoryDto });
     });
 
-    it('should update virtual device jung theory', async () => {
+    it("should update virtual device jung theory", async () => {
       const jungTheoryDto: UpdateVirtualDeviceJungTheoryDto = {
         extraThinking: 1,
         introThinking: 1,
@@ -331,7 +331,7 @@ describe('VirtualDeviceService', () => {
         introSensing: 1,
         extraIntuition: 0,
         introIntuition: 0,
-        calculationState: 'test',
+        calculationState: "test",
       };
       const toBeUpdated =
         await virtualDeviceService.create(mockVirtualDevice());
@@ -342,11 +342,11 @@ describe('VirtualDeviceService', () => {
       expect(updated).toMatchObject({ jungTheory: jungTheoryDto });
     });
 
-    it('should update virtual device epithet', async () => {
+    it("should update virtual device epithet", async () => {
       const epithetDto: UpdateVirtualDeviceEpithetDto = {
-        title: 'title',
-        description: 'description',
-        calculationState: 'test',
+        title: "title",
+        description: "description",
+        calculationState: "test",
       };
       const toBeUpdated =
         await virtualDeviceService.create(mockVirtualDevice());
@@ -358,11 +358,11 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('bindVirtualDevice', () => {
-    it('should bind virtual device with device info', async () => {
+  describe("bindVirtualDevice", () => {
+    it("should bind virtual device with device info", async () => {
       const bindDto = {
-        gearId: '1234',
-        deviceSn: 'device sn',
+        gearId: "1234",
+        deviceSn: "device sn",
         bindAt: new Date(),
       };
       const bindedVd = await virtualDeviceService.create({
@@ -376,19 +376,19 @@ describe('VirtualDeviceService', () => {
       expect(updated).toMatchObject(bindDto);
 
       const unbindedVd = await virtualDeviceService.get(bindedVd.id);
-      expect(unbindedVd.gearId).toBe('');
-      expect(unbindedVd.deviceSn).toBe('');
+      expect(unbindedVd.gearId).toBe("");
+      expect(unbindedVd.deviceSn).toBe("");
       expect(unbindedVd.bindAt).toBeNull();
     });
   });
 
-  describe('unbindVirtualDevice', () => {
-    it('should unbind virtual device', async () => {
+  describe("unbindVirtualDevice", () => {
+    it("should unbind virtual device", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       await virtualDeviceService.bind(virtualDevice.id, {
-        gearId: '1234',
-        deviceSn: 'device sn',
+        gearId: "1234",
+        deviceSn: "device sn",
         bindAt: new Date(),
       });
 
@@ -401,15 +401,15 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('deleteVirtualDevice', () => {
-    it('should delete virtual device and trigger event handler', async () => {
+  describe("deleteVirtualDevice", () => {
+    it("should delete virtual device and trigger event handler", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleDeletedSpy = jest.spyOn(
         virtualDeviceListener,
-        'handleVirtualDeviceDeletedEvent',
+        "handleVirtualDeviceDeletedEvent",
       );
 
       await virtualDeviceService.delete(virtualDevice.id);
@@ -426,15 +426,15 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('addFamilyMember', () => {
-    it('should add a family member', async () => {
+  describe("addFamilyMember", () => {
+    it("should add a family member", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       const familyMember = await virtualDeviceService.addFamilyMember(
         virtualDevice.id,
         {
-          phone: 'xxxxxx',
-          uid: '1234',
+          phone: "xxxxxx",
+          uid: "1234",
         },
       );
       expect(familyMember).toBeDefined();
@@ -442,16 +442,16 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('updateFamilyMember', () => {
-    it('should update a family member', async () => {
+  describe("updateFamilyMember", () => {
+    it("should update a family member", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       const familyMember = await virtualDeviceService.addFamilyMember(
         virtualDevice.id,
         {
-          phone: 'xxxxxx',
+          phone: "xxxxxx",
           relationship: FamilyMemberRelationship.BROTHER,
-          uid: '1234',
+          uid: "1234",
         },
       );
       const updated = await virtualDeviceService.updateFamilyMember(
@@ -466,16 +466,16 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('deleteFamilyMember', () => {
-    it('should delete a family member', async () => {
+  describe("deleteFamilyMember", () => {
+    it("should delete a family member", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       const familyMember = await virtualDeviceService.addFamilyMember(
         virtualDevice.id,
         {
-          phone: 'xxxxxx',
+          phone: "xxxxxx",
           relationship: FamilyMemberRelationship.BROTHER,
-          uid: '1234',
+          uid: "1234",
         },
       );
       await virtualDeviceService.deleteFamilyMember(
@@ -492,8 +492,8 @@ describe('VirtualDeviceService', () => {
     });
   });
 
-  describe('updateChatStatistics', () => {
-    it('should increase chatMilliSec and chatCount', async () => {
+  describe("updateChatStatistics", () => {
+    it("should increase chatMilliSec and chatCount", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       expect(virtualDevice.chatMilliSec).toBe(0);

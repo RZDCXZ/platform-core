@@ -1,4 +1,4 @@
-import { getGearState } from '@haivivi/aiot-sdk-ts-fetch';
+import { getGearState } from "@haivivi/aiot-sdk-ts-fetch";
 import {
   acceptInvitation,
   createInvitation,
@@ -28,38 +28,38 @@ import {
   updateVdFamilyMember,
   updateVirtualDevice,
   UpdateVirtualDeviceDto,
-} from '@haivivi/pal-sdk-ts-fetch';
+} from "@haivivi/pal-sdk-ts-fetch";
 import {
   ForbiddenException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
+} from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
 
-import { errCodes } from 'src/common';
-import { ResourceRole } from 'src/common/resource-role';
-import { settings } from 'src/config';
+import { errCodes } from "src/common";
+import { ResourceRole } from "src/common/resource-role";
+import { settings } from "src/config";
 
-import { PalAppAcceptInviteVdFamilyMemberDto } from './dto/accept-invite-family-member.dto';
-import { PalAppCreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
-import { PalAppListConversationQuery } from './dto/list-conversation.dto';
-import { PalAppListReportQuery } from './dto/list-report.dto';
-import { PalAppListVirtualDeviceLogQuery } from './dto/list-virtual-device-log.dto';
-import { PalAppListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
-import { PalAppRejectInviteVdFamilyMemberDto } from './dto/reject-invite-family-member.dto';
-import { PalAppUpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
-import { PalAppUpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
-import { PalAppAchievementProgress } from './entities/achievement-progress.entity';
-import { PalAppConversation } from './entities/conversation.entity';
-import { PalAppGearStateResult } from './entities/gear-state/gear-state-result.entity';
-import { PalAppVdInvitationResult } from './entities/invitation.entity';
-import { PalAppReport, ReportStatusEnum } from './entities/report.entity';
-import { PalAppVirtualDeviceLog } from './entities/virtual-device-log.entity';
+import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
+import { PalAppCreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
+import { PalAppListConversationQuery } from "./dto/list-conversation.dto";
+import { PalAppListReportQuery } from "./dto/list-report.dto";
+import { PalAppListVirtualDeviceLogQuery } from "./dto/list-virtual-device-log.dto";
+import { PalAppListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
+import { PalAppRejectInviteVdFamilyMemberDto } from "./dto/reject-invite-family-member.dto";
+import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
+import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
+import { PalAppAchievementProgress } from "./entities/achievement-progress.entity";
+import { PalAppConversation } from "./entities/conversation.entity";
+import { PalAppGearStateResult } from "./entities/gear-state/gear-state-result.entity";
+import { PalAppVdInvitationResult } from "./entities/invitation.entity";
+import { PalAppReport, ReportStatusEnum } from "./entities/report.entity";
+import { PalAppVirtualDeviceLog } from "./entities/virtual-device-log.entity";
 import {
   PalAppVdFamilyMember,
   PalAppVdRolePermission,
   PalAppVirtualDevice,
-} from './entities/virtual-device.entity';
+} from "./entities/virtual-device.entity";
 
 export type ListVirtualDeviceResult = {
   list: PalAppVirtualDevice[];
@@ -99,7 +99,7 @@ export class VirtualDeviceService {
       body.child = child;
     }
     const res = await createVirtualDevice({
-      headers: { 'x-service-run-as': uid },
+      headers: { "x-service-run-as": uid },
       body,
     });
     return PalAppVirtualDevice.transToInstance(res.data);
@@ -121,12 +121,12 @@ export class VirtualDeviceService {
       query: {
         ...query,
         _limit: LIST_LIMIT,
-        'familyMembers.uid': uid,
+        "familyMembers.uid": uid,
       },
     } as ListVirtualDevicesData);
 
     const list = lodash
-      .uniqBy([...ownerVds.data, ...memberVds.data], 'id')
+      .uniqBy([...ownerVds.data, ...memberVds.data], "id")
       .map((vd) => {
         const { uid: ownerId, familyMembers } = vd;
         if (ownerId === uid) {
@@ -171,7 +171,7 @@ export class VirtualDeviceService {
       body.child = child;
     }
     const res = await updateVirtualDevice({
-      headers: { 'x-service-run-as': uid },
+      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId: id,
       },
@@ -182,7 +182,7 @@ export class VirtualDeviceService {
 
   async delete(uid: string, id: string) {
     return await deleteVirtualDevice({
-      headers: { 'x-service-run-as': uid },
+      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId: id,
       },
@@ -223,7 +223,7 @@ export class VirtualDeviceService {
     familyMemberId: string,
   ) {
     await deleteVdFamilyMember({
-      headers: { 'x-service-run-as': uid },
+      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId,
         familyMemberId,
@@ -245,7 +245,7 @@ export class VirtualDeviceService {
   ): Promise<PalAppVdFamilyMember> {
     const { relationship, ...rest } = updateDto;
     const res = await updateVdFamilyMember({
-      headers: { 'x-service-run-as': uid },
+      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId,
         familyMemberId,
@@ -269,7 +269,7 @@ export class VirtualDeviceService {
     virtualDeviceId: string,
   ): Promise<PalAppVdInvitationResult> {
     const res = await createInvitation({
-      headers: { 'x-service-run-as': userId },
+      headers: { "x-service-run-as": userId },
       body: { virtualDeviceId, createBy: userId },
     });
     return {
@@ -292,7 +292,7 @@ export class VirtualDeviceService {
   ): Promise<PalAppVdFamilyMember> {
     const { invitationId, relationship, ...rest } = acceptlInviteDto;
     await acceptInvitation({
-      headers: { 'x-service-run-as': userId },
+      headers: { "x-service-run-as": userId },
       path: { invitationId },
       body: {
         uid: userId,
@@ -317,7 +317,7 @@ export class VirtualDeviceService {
   ) {
     const { invitationId, ...rest } = arejectInviteDto;
     await rejectInvitation({
-      headers: { 'x-service-run-as': userId },
+      headers: { "x-service-run-as": userId },
       path: { invitationId },
       body: rest,
     });
@@ -412,7 +412,7 @@ export class VirtualDeviceService {
     query: PalAppListReportQuery,
   ): Promise<ListReportResult> {
     const {
-      _sort = '-startAt',
+      _sort = "-startAt",
       _limit = 10,
       startAt_lte = new Date(),
       status = ReportStatusEnum.RELEASED,
@@ -430,7 +430,7 @@ export class VirtualDeviceService {
       },
     } as ListReportsData);
     const list = res.data.map((report) => PalAppReport.transToInstance(report));
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -467,7 +467,7 @@ export class VirtualDeviceService {
     const list = res.data.map((achievementProgress) =>
       PalAppAchievementProgress.transToInstance(achievementProgress),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -493,7 +493,7 @@ export class VirtualDeviceService {
    */
   async unbind(uid: string, id: string) {
     return await unbindDevice({
-      headers: { 'x-service-run-as': uid },
+      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId: id,
       },
@@ -542,11 +542,11 @@ export class VirtualDeviceService {
       details: [
         {
           message: `The user ${userId} has no permission to view the virtual device ${vd.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to view the virtual device ${vd.id}.`,
-          field: 'virtualDeviceId',
+          field: "virtualDeviceId",
         },
       ],
     });
@@ -569,11 +569,11 @@ export class VirtualDeviceService {
       details: [
         {
           message: `The user ${userId} has no permission to update the virtual device ${vd.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to update the virtual device ${vd.id}.`,
-          field: 'virtualDeviceId',
+          field: "virtualDeviceId",
         },
       ],
     });
@@ -596,11 +596,11 @@ export class VirtualDeviceService {
       details: [
         {
           message: `The user ${userId} has no permission to delete the virtual device ${vd.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to delete the virtual device ${vd.id}.`,
-          field: 'virtualDeviceId',
+          field: "virtualDeviceId",
         },
       ],
     });
@@ -626,11 +626,11 @@ export class VirtualDeviceService {
       details: [
         {
           message: `The user ${userId} has no permission to invite family member to the virtual device ${vd.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to invite family member to the virtual device ${vd.id}.`,
-          field: 'virtualDeviceId',
+          field: "virtualDeviceId",
         },
       ],
     });
@@ -656,11 +656,11 @@ export class VirtualDeviceService {
       details: [
         {
           message: `The user ${userId} has no permission to delete family member from the virtual device ${vd.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to delete family member from the virtual device ${vd.id}.`,
-          field: 'virtualDeviceId',
+          field: "virtualDeviceId",
         },
       ],
     });
@@ -686,11 +686,11 @@ export class VirtualDeviceService {
       details: [
         {
           message: `The user ${userId} has no permission to update family member about the virtual device ${vd.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to update family member about the virtual device ${vd.id}.`,
-          field: 'virtualDeviceId',
+          field: "virtualDeviceId",
         },
       ],
     });
@@ -713,11 +713,11 @@ export class VirtualDeviceService {
       details: [
         {
           message: `The user ${userId} has no permission to unbind the virtual device ${vd.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to unbind the virtual device ${vd.id}.`,
-          field: 'virtualDeviceId',
+          field: "virtualDeviceId",
         },
       ],
     });
@@ -747,7 +747,7 @@ export class VirtualDeviceService {
     const list = res.data.map((deviceLog) =>
       PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, deviceLog),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -760,7 +760,7 @@ export class VirtualDeviceService {
       },
     });
     const list = res.data.map((v) => PalAppVirtualDevice.transToInstance(v));
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -787,11 +787,11 @@ export class VirtualDeviceService {
         details: [
           {
             message: `No virtualDevice log ${deviceLogId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'deviceLogId',
+            field: "deviceLogId",
           },
           {
             message: `No virtualDevice log ${deviceLogId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
           },
         ],
       });
@@ -825,15 +825,15 @@ export class VirtualDeviceService {
         details: [
           {
             message: `No virtualDevice log ${deviceLogId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'deviceLogBackupId',
+            field: "deviceLogBackupId",
           },
           {
             message: `No virtualDevice log ${deviceLogId} from backup ${deviceLogBackupId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'deviceLogId',
+            field: "deviceLogId",
           },
           {
             message: `No virtualDevice log ${deviceLogId} matching the virtual device ${virtualDeviceId} was found`,
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
           },
         ],
       });

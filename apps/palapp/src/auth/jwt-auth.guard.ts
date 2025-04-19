@@ -3,16 +3,16 @@ import {
   Injectable,
   SetMetadata,
   UnauthorizedException,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { AuthGuard } from '@nestjs/passport';
+} from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { AuthGuard } from "@nestjs/passport";
 
-export const IS_PUBLIC_KEY = 'isPublic';
+export const IS_PUBLIC_KEY = "isPublic";
 
 export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
 
 @Injectable()
-export class JwtAuthGuard extends AuthGuard('jwt') {
+export class JwtAuthGuard extends AuthGuard("jwt") {
   constructor(private reflector: Reflector) {
     super({});
   }
@@ -27,7 +27,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     }
     // 如果是 rpc 调用，则不校验 jwt
     // nestjs 升级到 9.2.0 后，会对 rpc 类型的 method 进行校验，导致无法调用
-    if (context.getType() === 'rpc') {
+    if (context.getType() === "rpc") {
       return true;
     }
     // Add your custom authentication logic here

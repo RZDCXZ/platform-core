@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-import { Button } from '@repo/ui/button';
-import { Drawer } from '@repo/ui/drawer';
-import { FormLabel } from '@repo/ui/form';
-import { UploadIcon } from '@repo/ui/icons';
-import { Select } from '@repo/ui/select';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { Drawer } from "@repo/ui/drawer";
+import { FormLabel } from "@repo/ui/form";
+import { UploadIcon } from "@repo/ui/icons";
+import { Select } from "@repo/ui/select";
+import Link from "next/link";
 
-import { BatchActionModal } from '@/components/batch-action-modal';
-import { FormItem } from '@/components/edit-form';
-import { stockTxnOutboundTypeUiList } from '@/features/stock';
+import { BatchActionModal } from "@/components/batch-action-modal";
+import { FormItem } from "@/components/edit-form";
+import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
-import { columns } from './modal-table-columns';
-import { type OrderData, useOrderSyncDrawer } from './use-order-sync-drawer';
+import { columns } from "./modal-table-columns";
+import { type OrderData, useOrderSyncDrawer } from "./use-order-sync-drawer";
 
 interface OrderSyncDrawerProps {
   isOpen: boolean;

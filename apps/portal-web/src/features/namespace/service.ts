@@ -1,17 +1,17 @@
-'use server';
+"use server";
 
-import type { IResponsePaginated } from '@/types/actions';
+import type { IResponsePaginated } from "@/types/actions";
 
-import { auth } from 'src/lib/sdk';
+import { auth } from "src/lib/sdk";
 
-import { toNamespace } from './dto';
+import { toNamespace } from "./dto";
 import type {
   CreateNamespaceDto,
   ListNamespacesQuery,
   Namespace,
   RestrictNamespaceRolesDto,
   UpdateNamespaceDto,
-} from './types';
+} from "./types";
 
 /**
  * 列出 namespace
@@ -30,7 +30,7 @@ export async function listNamespaces(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toNamespace),
     total: _total !== null ? Number(_total) : 0,
@@ -54,7 +54,7 @@ export async function listScopes(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toNamespace),
     total: _total !== null ? Number(_total) : 0,
@@ -106,7 +106,7 @@ export async function updateNamespace(
   // 提取非 pt 开头的角色
   const nonPtRoles =
     currentNamespace.data.registerDefaultRoles?.filter(
-      (role) => !role.startsWith('pt:'),
+      (role) => !role.startsWith("pt:"),
     ) || [];
   const mergedRoles = [...nonPtRoles, ...(dto.registerDefaultRoles || [])];
   dto.registerDefaultRoles = mergedRoles;

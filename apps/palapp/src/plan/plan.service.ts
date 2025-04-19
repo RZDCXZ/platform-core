@@ -1,8 +1,8 @@
-import { getPlan, listPlans, ListPlansData } from '@haivivi/pal-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
+import { getPlan, listPlans, ListPlansData } from "@haivivi/pal-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
 
-import { PalAppListPlanQuery } from './dto/list-plan.dto';
-import { PalAppPlan } from './entities/plan.entity';
+import { PalAppListPlanQuery } from "./dto/list-plan.dto";
+import { PalAppPlan } from "./entities/plan.entity";
 
 export type ListPlanResult = {
   list: PalAppPlan[];
@@ -21,7 +21,7 @@ export class PlanService {
       },
     } as ListPlansData);
     const list = res.data.map((plan) => PalAppPlan.transToInstance(plan));
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 

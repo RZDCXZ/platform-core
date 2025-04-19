@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable } from "@nestjs/common";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
 const mqttScope = settings.mqtt.prefix;
 

@@ -1,22 +1,22 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   HttpStatus,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { isValidObjectId, Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { isValidObjectId, Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { ProjectService } from 'src/project/project.service';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ProjectService } from "src/project/project.service";
 
-import { CreateRecipientDto } from './dto/create-recipient.dto';
-import { ListRecipientQuery } from './dto/list-recipient.dto';
-import { UpdateRecipientDto } from './dto/update-recipient.dto';
-import { Recipient, RecipientDocument } from './entities/recipient.entity';
+import { CreateRecipientDto } from "./dto/create-recipient.dto";
+import { ListRecipientQuery } from "./dto/list-recipient.dto";
+import { UpdateRecipientDto } from "./dto/update-recipient.dto";
+import { Recipient, RecipientDocument } from "./entities/recipient.entity";
 
 @Injectable()
 export class RecipientService {
@@ -35,7 +35,7 @@ export class RecipientService {
           message: `Project ${dto.projectId} not found.`,
           details: [
             {
-              field: 'projectId',
+              field: "projectId",
               message: `Project ${dto.projectId} not found.`,
             },
           ],
@@ -51,7 +51,7 @@ export class RecipientService {
           message: `User ${dto.userId} not found.`,
           details: [
             {
-              field: 'userId',
+              field: "userId",
               message: `User ${dto.userId} not found.`,
             },
           ],
@@ -86,7 +86,7 @@ export class RecipientService {
       return this.RecipientModel.findById(searchCriteria).exec();
     } else {
       // 检查是否符合 prop:value 格式
-      const parts = searchCriteria.split(':');
+      const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value }; // 构造查询条件
@@ -121,7 +121,7 @@ export class RecipientService {
         message: `Recipient ${recipientId} not found.`,
         details: [
           {
-            field: 'recipientId',
+            field: "recipientId",
             message: `Recipient ${recipientId} not found.`,
           },
         ],
@@ -133,7 +133,7 @@ export class RecipientService {
         message: `Recipient ${recipientId} is not deleted and cannot be restored.`,
         details: [
           {
-            field: 'recipientId',
+            field: "recipientId",
             message: `Recipient ${recipientId} is not in a deleted state.`,
           },
         ],
@@ -156,7 +156,7 @@ export class RecipientService {
         message: `User ${userId} not found.`,
         details: [
           {
-            field: 'userId',
+            field: "userId",
             message: `User ${userId} not found.`,
           },
         ],

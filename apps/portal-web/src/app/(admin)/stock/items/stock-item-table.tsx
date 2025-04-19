@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { Download } from '@repo/ui/icons';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { Download } from "@repo/ui/icons";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { ExportModal } from '@/components/xlsx-export-modal';
-import dayjs from '@/dayjs-config';
-import { stringToSortingState } from '@/helpers/search';
-import { permissions, routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { ExportModal } from "@/components/xlsx-export-modal";
+import dayjs from "@/dayjs-config";
+import { stringToSortingState } from "@/helpers/search";
+import { permissions, routes } from "@/lib/routes";
 
-import { toQuery } from './helper';
-import { OrderSyncDrawer } from './order-sync-drawer/order-sync-drawer';
-import { stockItemColumns } from './stock-item-columns';
-import { UpdateStatus } from './update-status/update-status';
-import { UpdateStockStatus } from './update-stock-status/update-stock-status';
-import { useStockItem } from './use-stock-item';
+import { toQuery } from "./helper";
+import { OrderSyncDrawer } from "./order-sync-drawer/order-sync-drawer";
+import { stockItemColumns } from "./stock-item-columns";
+import { UpdateStatus } from "./update-status/update-status";
+import { UpdateStockStatus } from "./update-stock-status/update-stock-status";
+import { useStockItem } from "./use-stock-item";
 
 function StockItemTable() {
   const {
@@ -85,7 +85,7 @@ function StockItemTable() {
                   api={handleFetchForExport}
                   args={toQuery({ ...watch(), sorting }, series)}
                   columns={stockItemColumns}
-                  filename={`库存明细${dayjs().format('YYYY-MM-DD')}.xlsx`}
+                  filename={`库存明细${dayjs().format("YYYY-MM-DD")}.xlsx`}
                   onClose={() => {
                     setExportVisible(false);
                   }}

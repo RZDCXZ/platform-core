@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,21 +19,21 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { CampaignService } from 'src/campaign';
-import { errCodes } from 'src/common';
+import { CampaignService } from "src/campaign";
+import { errCodes } from "src/common";
 
-import { DeviceGiftCardService } from './device-gift-card.service';
-import { CreateDeviceGiftCardDto } from './dto/create-device-gift-card.dto';
-import { ListDeviceGiftCardQuery } from './dto/list-device-gift-card.dto';
-import { UpdateDeviceGiftCardDto } from './dto/update-device-gift-card.dto';
-import { DeviceGiftCard } from './entities/device-gift-card.entity';
+import { DeviceGiftCardService } from "./device-gift-card.service";
+import { CreateDeviceGiftCardDto } from "./dto/create-device-gift-card.dto";
+import { ListDeviceGiftCardQuery } from "./dto/list-device-gift-card.dto";
+import { UpdateDeviceGiftCardDto } from "./dto/update-device-gift-card.dto";
+import { DeviceGiftCard } from "./entities/device-gift-card.entity";
 
-@ApiTags('device-gift-cards')
+@ApiTags("device-gift-cards")
 @ApiBearerAuth()
-@Controller('device-gift-cards')
+@Controller("device-gift-cards")
 export class DeviceGiftCardController {
   constructor(
     private readonly deviceGiftCardService: DeviceGiftCardService,
@@ -43,9 +43,9 @@ export class DeviceGiftCardController {
   /**
    * Create DeviceGiftCard
    */
-  @ApiOperation({ operationId: 'createDeviceGiftCard' })
+  @ApiOperation({ operationId: "createDeviceGiftCard" })
   @ApiCreatedResponse({
-    description: 'The deviceGiftCard has been successfully created.',
+    description: "The deviceGiftCard has been successfully created.",
     type: DeviceGiftCard,
   })
   @Post()
@@ -58,7 +58,7 @@ export class DeviceGiftCardController {
         message: `Campaign ${campaignId} not found.`,
         details: [
           {
-            field: 'campaignId',
+            field: "campaignId",
             message: `Campaign ${campaignId} not found.`,
           },
         ],
@@ -70,29 +70,29 @@ export class DeviceGiftCardController {
   /**
    * List DeviceGiftCards
    */
-  @ApiOperation({ operationId: 'listDeviceGiftCards' })
+  @ApiOperation({ operationId: "listDeviceGiftCards" })
   @ApiOkResponse({
-    description: 'A paged array of deviceGiftCards.',
+    description: "A paged array of deviceGiftCards.",
     type: [DeviceGiftCard],
   })
   @Get()
   async list(@Query() query: ListDeviceGiftCardQuery, @Res() res: Response) {
     const count = await this.deviceGiftCardService.count(query);
     const data = await this.deviceGiftCardService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find DeviceGiftCard by id
    */
-  @ApiOperation({ operationId: 'getDeviceGiftCard' })
+  @ApiOperation({ operationId: "getDeviceGiftCard" })
   @ApiOkResponse({
-    description: 'The deviceGiftCard with expected id.',
+    description: "The deviceGiftCard with expected id.",
     type: DeviceGiftCard,
   })
-  @Get(':deviceGiftCardId')
-  async get(@Param('deviceGiftCardId') deviceGiftCardId: string) {
+  @Get(":deviceGiftCardId")
+  async get(@Param("deviceGiftCardId") deviceGiftCardId: string) {
     const deviceGiftCard =
       await this.deviceGiftCardService.get(deviceGiftCardId);
     if (!deviceGiftCard)
@@ -101,7 +101,7 @@ export class DeviceGiftCardController {
         message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
         details: [
           {
-            field: 'deviceGiftCardId',
+            field: "deviceGiftCardId",
             message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
           },
         ],
@@ -112,14 +112,14 @@ export class DeviceGiftCardController {
   /**
    * Update DeviceGiftCard
    */
-  @ApiOperation({ operationId: 'updateDeviceGiftCard' })
+  @ApiOperation({ operationId: "updateDeviceGiftCard" })
   @ApiOkResponse({
-    description: 'The deviceGiftCard updated.',
+    description: "The deviceGiftCard updated.",
     type: DeviceGiftCard,
   })
-  @Patch(':deviceGiftCardId')
+  @Patch(":deviceGiftCardId")
   async update(
-    @Param('deviceGiftCardId') deviceGiftCardId: string,
+    @Param("deviceGiftCardId") deviceGiftCardId: string,
     @Body() updateDto: UpdateDeviceGiftCardDto,
   ) {
     const { campaignId } = updateDto;
@@ -131,7 +131,7 @@ export class DeviceGiftCardController {
           message: `Campaign ${campaignId} not found.`,
           details: [
             {
-              field: 'campaignId',
+              field: "campaignId",
               message: `Campaign ${campaignId} not found.`,
             },
           ],
@@ -148,7 +148,7 @@ export class DeviceGiftCardController {
         message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
         details: [
           {
-            field: 'deviceGiftCardId',
+            field: "deviceGiftCardId",
             message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
           },
         ],
@@ -159,11 +159,11 @@ export class DeviceGiftCardController {
   /**
    * Delete DeviceGiftCard
    */
-  @ApiOperation({ operationId: 'deleteDeviceGiftCard' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDeviceGiftCard" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':deviceGiftCardId')
-  async delete(@Param('deviceGiftCardId') deviceGiftCardId: string) {
+  @Delete(":deviceGiftCardId")
+  async delete(@Param("deviceGiftCardId") deviceGiftCardId: string) {
     await this.deviceGiftCardService.delete(deviceGiftCardId);
   }
 }

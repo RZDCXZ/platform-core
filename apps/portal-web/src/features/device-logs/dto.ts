@@ -1,8 +1,8 @@
-import type { DeviceLogSource } from '@haivivi/pal-sdk-ts-fetch';
+import type { DeviceLogSource } from "@haivivi/pal-sdk-ts-fetch";
 
 export interface ListDeviceLogsByTimelineQuery {
   limit?: number;
-  sort?: '-createAt' | 'createAt';
+  sort?: "-createAt" | "createAt";
   achievementIds?: string[];
   achievementProgressIds?: string[];
   achievementTypeIds?: string[];
@@ -15,7 +15,7 @@ export interface ListDeviceLogsByTimelineQuery {
   gearIds?: string[];
   id?: string[];
   moderation_exists?: boolean;
-  'moderation.flagged'?: boolean;
+  "moderation.flagged"?: boolean;
   reportIds?: string[];
   source?: DeviceLogSource;
   type?: string[];

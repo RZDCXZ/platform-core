@@ -1,4 +1,4 @@
-import { deleteSession, refreshSession } from '@haivivi/auth-sdk-ts-fetch';
+import { deleteSession, refreshSession } from "@haivivi/auth-sdk-ts-fetch";
 import {
   Body,
   Controller,
@@ -12,7 +12,7 @@ import {
   Res,
   UnauthorizedException,
   UseInterceptors,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -20,25 +20,25 @@ import {
   ApiOperation,
   ApiQuery,
   ApiTags,
-} from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Response } from "express";
 
-import { Public, RequestWithPassport } from 'src/auth';
-import { errCodes } from 'src/common';
-import { DeviceLogType } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { LogRecord, LogRecordAction } from 'src/lib/log';
-import { VirtualDeviceService } from 'src/virtual-device';
+import { Public, RequestWithPassport } from "src/auth";
+import { errCodes } from "src/common";
+import { DeviceLogType } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { LogRecord, LogRecordAction } from "src/lib/log";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { DeviceAuthService } from './device-auth.service';
-import { RefreshTokenDto } from './dto/refresh-token.dto';
-import { SetupDeviceDto } from './dto/setup-device.dto';
-import { DeviceAuth } from './entities/device-auth.entity';
-import { PingResult } from './entities/ping-result';
+import { DeviceAuthService } from "./device-auth.service";
+import { RefreshTokenDto } from "./dto/refresh-token.dto";
+import { SetupDeviceDto } from "./dto/setup-device.dto";
+import { DeviceAuth } from "./entities/device-auth.entity";
+import { PingResult } from "./entities/ping-result";
 
-@ApiTags('device-auth')
-@Controller('device-auth')
+@ApiTags("device-auth")
+@Controller("device-auth")
 @UseInterceptors(DeviceLogInterceptor)
 export class DeviceAuthController {
   constructor(
@@ -53,12 +53,12 @@ export class DeviceAuthController {
    * @returns
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'setupDeviceAuth' })
+  @ApiOperation({ operationId: "setupDeviceAuth" })
   @ApiCreatedResponse({
-    description: '认证结果',
+    description: "认证结果",
     type: DeviceAuth,
   })
-  @Post('setup')
+  @Post("setup")
   @HttpCode(200)
   @LogRecord({
     type: DeviceLogType.VD_BINDING_CHANGED,
@@ -78,7 +78,7 @@ export class DeviceAuthController {
         message: `Virtual device ${vid} not found`,
         details: [
           {
-            field: 'vid',
+            field: "vid",
             message: `Virtual device ${vid} not found`,
           },
         ],
@@ -93,7 +93,7 @@ export class DeviceAuthController {
         message: `User token not match virtual device ${setupDto.vid}`,
         details: [
           {
-            field: 'vid',
+            field: "vid",
             message: `User token not match virtual device ${setupDto.vid}`,
           },
         ],
@@ -101,7 +101,7 @@ export class DeviceAuthController {
     }
 
     const data = await this.virtualDeviceService.bindDevice(vid, eid);
-    res.set({ 'after-gear-id': data.keyId }).json(data);
+    res.set({ "after-gear-id": data.keyId }).json(data);
     return data;
   }
 
@@ -111,13 +111,13 @@ export class DeviceAuthController {
    * @param refreshDto - 刷新 token 需要携带的参数
    * @returns
    */
-  @ApiOperation({ operationId: 'refreshDeviceToken' })
+  @ApiOperation({ operationId: "refreshDeviceToken" })
   @ApiCreatedResponse({
-    description: '刷新认证的结果',
+    description: "刷新认证的结果",
     type: DeviceAuth,
   })
   @Public()
-  @Post('refresh-token')
+  @Post("refresh-token")
   @HttpCode(200)
   async refreshToken(@Body() refreshDto: RefreshTokenDto): Promise<DeviceAuth> {
     const sessionRes = await refreshSession({
@@ -136,7 +136,7 @@ export class DeviceAuthController {
         message: `Cannot refresh token: no virtual device is bound.`,
         details: [
           {
-            field: 'key',
+            field: "key",
             message: `No virtual device is bound to refresh the token.`,
           },
         ],
@@ -151,7 +151,7 @@ export class DeviceAuthController {
         message: `Cannot refresh token: virtual device does not belong to the user.`,
         details: [
           {
-            field: 'key',
+            field: "key",
             message: `The virtual device is not associated with the current user.`,
           },
         ],
@@ -166,15 +166,15 @@ export class DeviceAuthController {
     };
   }
 
-  @ApiOperation({ operationId: 'ping' })
+  @ApiOperation({ operationId: "ping" })
   @ApiOkResponse({
-    description: 'A ntp service.',
+    description: "A ntp service.",
     type: PingResult,
   })
-  @ApiQuery({ name: 'timestamp', type: 'number', required: false })
+  @ApiQuery({ name: "timestamp", type: "number", required: false })
   @Public()
-  @Get('/ping')
-  ping(@Query('timestamp') timestamp?: number): PingResult {
+  @Get("/ping")
+  ping(@Query("timestamp") timestamp?: number): PingResult {
     return {
       recv_at: Date.now(),
       send_at: Date.now(),

@@ -1,18 +1,18 @@
-import { PencilLine } from '@repo/ui/icons';
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { PencilLine } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
-import { getResellerById } from '@/app/(admin)/stock/reseller/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Reseller } from '@/features/reseller';
-import { routes } from '@/lib/routes';
+import { getResellerById } from "@/app/(admin)/stock/reseller/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Reseller } from "@/features/reseller";
+import { routes } from "@/lib/routes";
 
-import { ResellerDetail } from './reseller-detail';
+import { ResellerDetail } from "./reseller-detail";
 
 export const metadata: Metadata = {
-  title: '资源详情 - Portal',
+  title: "资源详情 - Portal",
 };
 
 const ResellerDetailPage = async ({ params }: { params: { id: string } }) => {
@@ -29,8 +29,8 @@ const ResellerDetailPage = async ({ params }: { params: { id: string } }) => {
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: '库存管理', path: routes.apps.stock.reseller.index.path },
-          { label: '经销商管理', active: true },
+          { label: "库存管理", path: routes.apps.stock.reseller.index.path },
+          { label: "经销商管理", active: true },
           { label: reseller.id.slice(-6), active: true },
         ]}
         title={

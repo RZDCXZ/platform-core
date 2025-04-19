@@ -1,12 +1,12 @@
-import { getNamespace, type Namespace } from '@/features/namespace';
-import { type CreateUserDto, type User } from '@/features/user';
+import { getNamespace, type Namespace } from "@/features/namespace";
+import { type CreateUserDto, type User } from "@/features/user";
 
 import {
   createNamespace,
   createUser,
   deleteNamespace,
   deleteUser,
-} from './seed';
+} from "./seed";
 
 export interface UserAndNamespace {
   user: User;
@@ -51,59 +51,59 @@ declare global {
   }
 }
 
-Cypress.Commands.add('loginViaUi', (email, password, scope) => {
+Cypress.Commands.add("loginViaUi", (email, password, scope) => {
   cy.session(
     `${email}-${scope}`,
     () => {
       // 匹配包含必要登录参数的请求
-      cy.intercept('POST', '/auth/login', (req) => {
+      cy.intercept("POST", "/auth/login", (req) => {
         try {
           const body = JSON.parse(req.body as string) as Record<
             string,
             string
           >[];
           if (
-            'email' in body[0] &&
-            'password' in body[0] &&
-            'scope' in body[0]
+            "email" in body[0] &&
+            "password" in body[0] &&
+            "scope" in body[0]
           ) {
-            req.alias = 'loginRequest';
+            req.alias = "loginRequest";
           }
           req.continue();
         } catch (e) {
           req.continue();
         }
-      }).as('pageRequest');
+      }).as("pageRequest");
       // 匹配包含必要登录参数的请求
-      cy.intercept('POST', '/auth/login', (req) => {
+      cy.intercept("POST", "/auth/login", (req) => {
         try {
           const body = JSON.parse(req.body as string) as Record<
             string,
             string
           >[];
           if (
-            'email' in body[0] &&
-            'password' in body[0] &&
-            'scope' in body[0]
+            "email" in body[0] &&
+            "password" in body[0] &&
+            "scope" in body[0]
           ) {
-            req.alias = 'loginRequest';
+            req.alias = "loginRequest";
           }
           req.continue();
         } catch (e) {
           req.continue();
         }
-      }).as('pageRequest');
+      }).as("pageRequest");
 
-      cy.visit('/auth/login');
-      cy.get('#email').type(email);
-      cy.get('#password').type(password);
-      cy.contains('button', '不是该企业').click();
-      cy.get('#scope').clear().type(scope);
-      cy.contains('button', '登录').click();
+      cy.visit("/auth/login");
+      cy.get("#email").type(email);
+      cy.get("#password").type(password);
+      cy.contains("button", "不是该企业").click();
+      cy.get("#scope").clear().type(scope);
+      cy.contains("button", "登录").click();
 
-      cy.wait('@loginRequest', { timeout: 25000 })
-        .its('response.statusCode')
-        .should('eq', 200);
+      cy.wait("@loginRequest", { timeout: 25000 })
+        .its("response.statusCode")
+        .should("eq", 200);
     },
     {
       validate: () => {
@@ -114,18 +114,18 @@ Cypress.Commands.add('loginViaUi', (email, password, scope) => {
         function checkCookie() {
           cy.log(`尝试验证 Cookie (${retries + 1}/${maxRetries})`);
 
-          cy.getCookie('__HAIVIVI_PORTAL__AUTHENTICATED__').then((cookie) => {
+          cy.getCookie("__HAIVIVI_PORTAL__AUTHENTICATED__").then((cookie) => {
             if (cookie) {
-              cy.log('✅ Cookie 验证成功');
+              cy.log("✅ Cookie 验证成功");
               return;
             }
 
             retries++;
             if (retries < maxRetries) {
-              cy.log('❌ Cookie 未找到，等待后重试...');
+              cy.log("❌ Cookie 未找到，等待后重试...");
               cy.wait(retryInterval).then(checkCookie);
             } else {
-              throw new Error('Cookie 验证失败：超过最大重试次数');
+              throw new Error("Cookie 验证失败：超过最大重试次数");
             }
           });
         }
@@ -136,8 +136,8 @@ Cypress.Commands.add('loginViaUi', (email, password, scope) => {
   );
 });
 
-Cypress.Commands.add('seedUser', (data: CreateUserDto) => {
-  cy.log('Seeding user...');
+Cypress.Commands.add("seedUser", (data: CreateUserDto) => {
+  cy.log("Seeding user...");
 
   return cy.wrap(
     getNamespace(data.ns)
@@ -145,7 +145,7 @@ Cypress.Commands.add('seedUser', (data: CreateUserDto) => {
         if (ns) {
           return ns;
         }
-        throw new Error('Namespace not found');
+        throw new Error("Namespace not found");
       })
       .catch(() =>
         createNamespace({
@@ -162,8 +162,8 @@ Cypress.Commands.add('seedUser', (data: CreateUserDto) => {
   );
 });
 
-Cypress.Commands.add('cleanupUser', (data: UserAndNamespace) => {
-  cy.log('Cleaning up user...');
+Cypress.Commands.add("cleanupUser", (data: UserAndNamespace) => {
+  cy.log("Cleaning up user...");
 
   return cy.wrap(
     deleteUser(data.user.id)

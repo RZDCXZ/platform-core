@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { createResourceWithBaseInfo } from '@/app/(admin)/resources/action';
-import type { CreateResourceSchemaType } from '@/app/(admin)/resources/schema';
-import { createResourceSchema } from '@/app/(admin)/resources/schema';
-import type { ResourceLabel } from '@/features/resource-label';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { createResourceWithBaseInfo } from "@/app/(admin)/resources/action";
+import type { CreateResourceSchemaType } from "@/app/(admin)/resources/schema";
+import { createResourceSchema } from "@/app/(admin)/resources/schema";
+import type { ResourceLabel } from "@/features/resource-label";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   labels: ResourceLabel[];
@@ -35,9 +35,9 @@ const useHook = ({ labels, id }: HookProp) => {
     useForm<CreateResourceSchemaType>({
       resolver: zodResolver(createResourceSchema),
       defaultValues: {
-        name: '',
-        url: '',
-        partnerId: id || '',
+        name: "",
+        url: "",
+        partnerId: id || "",
       },
     });
 
@@ -53,12 +53,12 @@ const useHook = ({ labels, id }: HookProp) => {
     setIsLoading(true);
     const response = await createResourceWithBaseInfo(data);
     if (response.success) {
-      toaster.success('资源创建成功');
+      toaster.success("资源创建成功");
       router.push(routes.apps.resource.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '资源创建失败');
+      toaster.error(response.message || "资源创建失败");
     }
     setIsLoading(false);
   });

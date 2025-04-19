@@ -1,27 +1,27 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { countTailZero, isNumber } from '@repo/ts-utils/helpers';
-import { getScope } from '@repo/ts-utils/helpers';
-import { isEmail } from 'class-validator';
-import Debug from 'debug';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { countTailZero, isNumber } from "@repo/ts-utils/helpers";
+import { getScope } from "@repo/ts-utils/helpers";
+import { isEmail } from "class-validator";
+import Debug from "debug";
+import { Model } from "mongoose";
 
-import { isUserName } from 'src/common/validate';
-import { aesEncrypt } from 'src/lib/crypt';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { isUserName } from "src/common/validate";
+import { aesEncrypt } from "src/lib/crypt";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateUserDto } from './dto/create-user.dto';
-import { ListUserQuery } from './dto/list-user.dto';
-import { RestrictUserRolesDto } from './dto/restrict-user-roles.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { CreateUserDto } from "./dto/create-user.dto";
+import { ListUserQuery } from "./dto/list-user.dto";
+import { RestrictUserRolesDto } from "./dto/restrict-user-roles.dto";
+import { UpdateUserDto } from "./dto/update-user.dto";
 import {
   Identity,
   User,
   UserDocument,
   UserHiddenField,
-} from './entities/user.entity';
+} from "./entities/user.entity";
 
-const debug = Debug('auth:user:service');
+const debug = Debug("auth:user:service");
 
 function wrapFilter(filter: any) {
   if (filter.registerRegion && isNumber(filter.registerRegion)) {
@@ -38,7 +38,7 @@ function wrapFilter(filter: any) {
 
 function changeDto(dto: CreateUserDto | UpdateUserDto) {
   const { ns } = dto;
-  const scope = ns ? getScope(ns) : '';
+  const scope = ns ? getScope(ns) : "";
 
   return { ...dto, ...(ns && { ns }), ...(scope && { scope }) };
 }
@@ -63,7 +63,7 @@ export class UserService {
   ) {}
 
   create(createDto: CreateUserDto) {
-    debug('create user with %o', createDto);
+    debug("create user with %o", createDto);
     const createdUser = new this.userModel(changeDto(createDto));
     return createdUser.save();
   }
@@ -94,7 +94,7 @@ export class UserService {
   ): Promise<UserDocument> {
     const query = this.userModel.findById(id);
     if (select.password) {
-      query.select('+_password');
+      query.select("+_password");
     }
 
     return query.exec();
@@ -128,7 +128,7 @@ export class UserService {
    */
   updateIdentity(
     id: string,
-    identity: Pick<Identity, 'name' | 'type'>,
+    identity: Pick<Identity, "name" | "type">,
   ): Promise<UserDocument> {
     return this.userModel
       .findByIdAndUpdate(id, {
@@ -198,7 +198,7 @@ export class UserService {
           email: login,
           scope,
         })
-        .select('_password')
+        .select("_password")
         .exec();
     } else if (isUserName(login)) {
       return this.userModel
@@ -206,10 +206,10 @@ export class UserService {
           username: login,
           scope,
         })
-        .select('_password')
+        .select("_password")
         .exec();
     } else {
-      const [dialingPrefix, phone] = login.split('-', 2);
+      const [dialingPrefix, phone] = login.split("-", 2);
 
       const phoneEncrypted = aesEncrypt(phone);
 
@@ -219,7 +219,7 @@ export class UserService {
           dialingPrefix: dialingPrefix,
           scope,
         })
-        .select('_password')
+        .select("_password")
         .exec();
     }
   }
@@ -230,7 +230,7 @@ export class UserService {
    * @returns
    */
   findByIdWithPassword(id: string): Promise<UserDocument> {
-    return this.userModel.findById(id).select('+_password').exec();
+    return this.userModel.findById(id).select("+_password").exec();
   }
 
   async restrictRoles(
@@ -238,7 +238,7 @@ export class UserService {
     dto: RestrictUserRolesDto,
   ): Promise<void> {
     // 准备过滤条件
-    let filterCondition: any = { $in: ['$$role', dto.roles] };
+    let filterCondition: any = { $in: ["$$role", dto.roles] };
 
     // 如果提供了保留角色的正则表达式
     if (dto.retainRoleRegexes && dto.retainRoleRegexes.length > 0) {
@@ -247,7 +247,7 @@ export class UserService {
         $or: [
           filterCondition,
           ...dto.retainRoleRegexes.map((regex) => ({
-            $regexMatch: { input: '$$role', regex },
+            $regexMatch: { input: "$$role", regex },
           })),
         ],
       };
@@ -263,8 +263,8 @@ export class UserService {
           $set: {
             roles: {
               $filter: {
-                input: '$roles', // 当前的角色列表
-                as: 'role',
+                input: "$roles", // 当前的角色列表
+                as: "role",
                 cond: filterCondition, // 保留在 dto.roles 中或匹配正则的角色
               },
             },

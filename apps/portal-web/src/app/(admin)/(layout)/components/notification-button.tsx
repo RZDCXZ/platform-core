@@ -1,14 +1,14 @@
-import { Button } from '@repo/ui/button';
-import { Dropdown, DropdownMenu, DropdownToggle } from '@repo/ui/dropdown';
-import { Bell, X } from '@repo/ui/icons';
-import { maskClassesFn } from '@repo/ui/mask';
-import Image from 'next/image';
+import { Button } from "@repo/ui/button";
+import { Dropdown, DropdownMenu, DropdownToggle } from "@repo/ui/dropdown";
+import { Bell, X } from "@repo/ui/icons";
+import { maskClassesFn } from "@repo/ui/mask";
+import Image from "next/image";
 
-import avatar1Img from '@/assets/images/avatars/1.png';
-import avatar2Img from '@/assets/images/avatars/2.png';
-import avatar3Img from '@/assets/images/avatars/3.png';
-import avatar4Img from '@/assets/images/avatars/4.png';
-import avatar5Img from '@/assets/images/avatars/5.png';
+import avatar1Img from "@/assets/images/avatars/1.png";
+import avatar2Img from "@/assets/images/avatars/2.png";
+import avatar3Img from "@/assets/images/avatars/3.png";
+import avatar4Img from "@/assets/images/avatars/4.png";
+import avatar5Img from "@/assets/images/avatars/5.png";
 
 function NotificationButton() {
   return (
@@ -38,7 +38,7 @@ function NotificationButton() {
           <div className="my-0.5 flex cursor-pointer items-center gap-3 rounded-box p-1.5 transition-all hover:bg-base-content/5 active:scale-[.98]">
             <Image
               alt=""
-              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: 'circle' })}`}
+              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
               src={avatar4Img}
             />
             <div className="grow">
@@ -51,7 +51,7 @@ function NotificationButton() {
           <div className="my-0.5 flex cursor-pointer items-center gap-3 rounded-box p-1.5 transition-all hover:bg-base-content/5 active:scale-[.98]">
             <Image
               alt=""
-              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: 'circle' })}`}
+              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
               src={avatar5Img}
             />
             <div className="grow">
@@ -71,12 +71,12 @@ function NotificationButton() {
           <div className="my-0.5 flex cursor-pointer items-center gap-3 rounded-box p-1.5 transition-all hover:bg-base-content/5 active:scale-[.98]">
             <Image
               alt=""
-              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: 'circle' })}`}
+              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
               src={avatar1Img}
             />
             <div className="grow">
               <p className="text-sm">
-                {'Prepare for the upcoming weekend promotion '}
+                {"Prepare for the upcoming weekend promotion "}
               </p>
               <p className="text-xs text-base-content/60">1 Hour ago</p>
             </div>
@@ -84,7 +84,7 @@ function NotificationButton() {
           <div className="my-0.5 flex cursor-pointer items-center gap-3 rounded-box p-1.5 transition-all hover:bg-base-content/5 active:scale-[.98]">
             <Image
               alt=""
-              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: 'circle' })}`}
+              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
               src={avatar2Img}
             />
             <div className="grow">
@@ -98,7 +98,7 @@ function NotificationButton() {
           <div className="my-0.5 flex cursor-pointer items-center gap-3 rounded-box p-1.5 transition-all hover:bg-base-content/5 active:scale-[.98]">
             <Image
               alt=""
-              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: 'circle' })}`}
+              className={`size-9 bg-base-content/10 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
               src={avatar3Img}
             />
             <div className="grow">

@@ -10,7 +10,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -18,27 +18,27 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { CreatePalUserDto } from './dto/create-user.dto';
-import { ListPalUserQuery } from './dto/list-user.dto';
-import { UpdatePalUserDto } from './dto/update-user.dto';
-import { PalUser } from './entities/user.entity';
-import { UserService } from './user.service';
+import { CreatePalUserDto } from "./dto/create-user.dto";
+import { ListPalUserQuery } from "./dto/list-user.dto";
+import { UpdatePalUserDto } from "./dto/update-user.dto";
+import { PalUser } from "./entities/user.entity";
+import { UserService } from "./user.service";
 
-@ApiTags('users')
+@ApiTags("users")
 @ApiBearerAuth()
-@Controller('users')
+@Controller("users")
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   /**
    * Create user
    */
-  @ApiOperation({ operationId: 'createUser' })
+  @ApiOperation({ operationId: "createUser" })
   @ApiCreatedResponse({
-    description: 'The user has been successfully created.',
+    description: "The user has been successfully created.",
     type: PalUser,
   })
   @Post()
@@ -49,42 +49,42 @@ export class UserController {
   /**
    * List users
    */
-  @ApiOperation({ operationId: 'listUsers' })
+  @ApiOperation({ operationId: "listUsers" })
   @ApiOkResponse({
-    description: 'A paged array of users.',
+    description: "A paged array of users.",
     type: [PalUser],
   })
   @Get()
   async list(@Query() query: ListPalUserQuery, @Res() res: Response) {
     const { count, list } = await this.userService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 
   /**
    * Find user by id
    */
-  @ApiOperation({ operationId: 'getUser' })
+  @ApiOperation({ operationId: "getUser" })
   @ApiOkResponse({
-    description: 'The user with expected id.',
+    description: "The user with expected id.",
     type: PalUser,
   })
-  @Get(':userId')
-  async get(@Param('userId') userId: string) {
+  @Get(":userId")
+  async get(@Param("userId") userId: string) {
     return await this.userService.get(userId);
   }
 
   /**
    * Update user
    */
-  @ApiOperation({ operationId: 'updateUser' })
+  @ApiOperation({ operationId: "updateUser" })
   @ApiOkResponse({
-    description: 'The user updated.',
+    description: "The user updated.",
     type: PalUser,
   })
-  @Patch(':userId')
+  @Patch(":userId")
   async update(
-    @Param('userId') userId: string,
+    @Param("userId") userId: string,
     @Body() updateDto: UpdatePalUserDto,
   ) {
     return await this.userService.update(userId, updateDto);
@@ -93,11 +93,11 @@ export class UserController {
   /**
    * Delete user
    */
-  @ApiOperation({ operationId: 'deleteUser' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteUser" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':userId')
-  async delete(@Param('userId') userId: string) {
+  @Delete(":userId")
+  async delete(@Param("userId") userId: string) {
     await this.userService.delete(userId);
   }
 }

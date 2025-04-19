@@ -1,11 +1,11 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { PlanModule } from 'src/plan';
+import { PlanModule } from "src/plan";
 
-import { CampaignController } from './campaign.controller';
-import { CampaignService } from './campaign.service';
-import { Campaign, CampaignSchema } from './entities/campaign.entity';
+import { CampaignController } from "./campaign.controller";
+import { CampaignService } from "./campaign.service";
+import { Campaign, CampaignSchema } from "./entities/campaign.entity";
 
 @Module({
   imports: [

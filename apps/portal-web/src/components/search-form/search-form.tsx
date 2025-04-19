@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { type ReactNode } from 'react';
+import React, { type ReactNode } from "react";
 
-import { Button } from '@repo/ui/button';
-import { FormLabel } from '@repo/ui/form';
+import { Button } from "@repo/ui/button";
+import { FormLabel } from "@repo/ui/form";
 
 export interface SearchFormColumn {
   /** 表单项标签 */
@@ -35,8 +35,8 @@ export interface SearchFormProps {
  */
 export function SearchForm({
   columns,
-  searchText = '查询',
-  resetText = '重置',
+  searchText = "查询",
+  resetText = "重置",
   isLoading = false,
   onSearch,
   onReset,

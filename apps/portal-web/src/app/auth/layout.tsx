@@ -1,9 +1,9 @@
-import { type ReactNode, Suspense } from 'react';
+import { type ReactNode, Suspense } from "react";
 
-import Image from 'next/image';
+import Image from "next/image";
 
-import { RedirectIfAuthedSuspense } from '@/app/auth/redirect-if-authed.tsx';
-import authImage from '@/assets/images/auth/auth-hero.png';
+import { RedirectIfAuthedSuspense } from "@/app/auth/redirect-if-authed.tsx";
+import authImage from "@/assets/images/auth/auth-hero.png";
 
 function AuthLayout({ children }: { children: ReactNode }) {
   return (

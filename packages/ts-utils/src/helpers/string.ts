@@ -1,11 +1,11 @@
-import { lodash } from '../lodash';
+import { lodash } from "../lodash";
 
 export const toUpperSnakeCase = (str: string) =>
   lodash.toUpper(lodash.snakeCase(str));
 
 export const getScope = (ns: string) => {
   let scope = ns;
-  const index = ns.indexOf('/');
+  const index = ns.indexOf("/");
   if (index >= 0) {
     scope = ns.substring(0, index);
   }
@@ -18,15 +18,15 @@ export const toShortMongoId = (id: string): string => {
 
 export const convertToStorageUnits = (bytes: number): string => {
   const units = [
-    'bytes',
-    'KiB',
-    'MiB',
-    'GiB',
-    'TiB',
-    'PiB',
-    'EiB',
-    'ZiB',
-    'YiB',
+    "bytes",
+    "KiB",
+    "MiB",
+    "GiB",
+    "TiB",
+    "PiB",
+    "EiB",
+    "ZiB",
+    "YiB",
   ];
 
   let l = 0;
@@ -41,7 +41,7 @@ export const convertToStorageUnits = (bytes: number): string => {
 
 export const convertToCurrency = (amount: number): string => {
   // eslint-disable-next-line prefer-named-capture-group -- 模板遗留问题，暂时忽略
-  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
 export const convertToFixed = (number: number, fixed = 2): string => {

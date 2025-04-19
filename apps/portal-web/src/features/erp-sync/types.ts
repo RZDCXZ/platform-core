@@ -1,8 +1,8 @@
-import type { Partner } from '@/features/partner';
-import type { ErpSyncConfig } from '@/types/erp-sync';
+import type { Partner } from "@/features/partner";
+import type { ErpSyncConfig } from "@/types/erp-sync";
 
-export type SyncSource = 'WDT';
-export type SyncStatus = 'PENDING' | 'SYNCING' | 'SUCCESS' | 'FAILED';
+export type SyncSource = "WDT";
+export type SyncStatus = "PENDING" | "SYNCING" | "SUCCESS" | "FAILED";
 export interface SyncResultDoc {
   total: number;
   success: number;
@@ -23,7 +23,7 @@ export interface ERPSyncRecord {
 export interface ListErpSyncRecordQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   partnerId?: string;
 }
 export interface CreateERPSyncRecordDto {

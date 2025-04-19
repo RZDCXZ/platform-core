@@ -1,29 +1,29 @@
-import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   HttpStatus,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { MessageService } from 'src/message/message.service';
-import { ProjectService } from 'src/project/project.service';
-import { ProviderService } from 'src/provider/provider.service';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { MessageService } from "src/message/message.service";
+import { ProjectService } from "src/project/project.service";
+import { ProviderService } from "src/provider/provider.service";
 
-import { CreateDeliveryRecordDto } from './dto/create-delivery-record.dto';
-import { ListDeliveryRecordQuery } from './dto/list-delivery-record.dto';
-import { UpdateDeliveryRecordDto } from './dto/update-delivery-record.dto';
+import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
+import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
+import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import {
   DeliveryRecord,
   DeliveryRecordDocument,
-} from './entities/delivery-record.entity';
+} from "./entities/delivery-record.entity";
 
 @Injectable()
 export class DeliveryRecordService {
@@ -44,7 +44,7 @@ export class DeliveryRecordService {
           message: `Project ${dto.projectId} not found.`,
           details: [
             {
-              field: 'projectId',
+              field: "projectId",
               message: `Project ${dto.projectId} not found.`,
             },
           ],
@@ -60,7 +60,7 @@ export class DeliveryRecordService {
           message: `Message ${dto.messageId} not found.`,
           details: [
             {
-              field: 'messageId',
+              field: "messageId",
               message: `Message ${dto.messageId} not found.`,
             },
           ],
@@ -76,7 +76,7 @@ export class DeliveryRecordService {
           message: `User ${dto.userId} not found.`,
           details: [
             {
-              field: 'userId',
+              field: "userId",
               message: `User ${dto.userId} not found.`,
             },
           ],
@@ -91,7 +91,7 @@ export class DeliveryRecordService {
           message: `Provider ${dto.providerId} not found.`,
           details: [
             {
-              field: 'providerId',
+              field: "providerId",
               message: `Provider ${dto.providerId} not found.`,
             },
           ],
@@ -112,7 +112,7 @@ export class DeliveryRecordService {
           message: `Device ${dto.deviceId} not found.`,
           details: [
             {
-              field: 'deviceId',
+              field: "deviceId",
               message: `Device ${dto.deviceId} not found.`,
             },
           ],
@@ -170,7 +170,7 @@ export class DeliveryRecordService {
         message: `DeliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
-            field: 'deliveryRecordId',
+            field: "deliveryRecordId",
             message: `DeliveryRecord ${deliveryRecordId} not found.`,
           },
         ],
@@ -182,7 +182,7 @@ export class DeliveryRecordService {
         message: `DeliveryRecord ${deliveryRecordId} is not deleted and cannot be restored.`,
         details: [
           {
-            field: 'deliveryRecordId',
+            field: "deliveryRecordId",
             message: `DeliveryRecord ${deliveryRecordId} is not in a deleted state.`,
           },
         ],

@@ -63,27 +63,33 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       }
     };
 
-    const classes = cn("ui-input focus:ui-outline-offset-0 ui-border-0", className, {
-      "ui-input-lg": size === "lg",
-      "ui-input-md": size === "md",
-      "ui-input-sm": size === "sm",
-      "ui-input-xs": size === "xs",
-      "ui-input-primary": color === "primary",
-      "ui-input-secondary": color === "secondary",
-      "ui-input-accent": color === "accent",
-      "ui-input-ghost": color === "ghost",
-      "ui-input-info": color === "info",
-      "ui-input-success": color === "success",
-      "ui-input-warning": color === "warning",
-      "ui-input-error": color === "error",
-    });
+    const classes = cn(
+      "ui-input focus:ui-outline-offset-0 ui-border-0",
+      className,
+      {
+        "ui-input-lg": size === "lg",
+        "ui-input-md": size === "md",
+        "ui-input-sm": size === "sm",
+        "ui-input-xs": size === "xs",
+        "ui-input-primary": color === "primary",
+        "ui-input-secondary": color === "secondary",
+        "ui-input-accent": color === "accent",
+        "ui-input-ghost": color === "ghost",
+        "ui-input-info": color === "info",
+        "ui-input-success": color === "success",
+        "ui-input-warning": color === "warning",
+        "ui-input-error": color === "error",
+      },
+    );
 
     return (
-      <div className={cn("ui-w-full ui-flex ui-items-center ui-justify-start", {
-        "ui-border ui-input-bordered": bordered,
-        "ui-border-offset": borderOffset,
-        "ui-pr-3": showClear,
-      })}>
+      <div
+        className={cn("ui-w-full ui-flex ui-items-center ui-justify-start", {
+          "ui-border ui-input-bordered": bordered,
+          "ui-border-offset": borderOffset,
+          "ui-pr-3": showClear,
+        })}
+      >
         <input
           {...props}
           className={`${classes} ui-pr-7 focus-within:!ui-border-transparent`}
@@ -95,11 +101,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           value={inputValue}
         />
         {showClear && inputValue ? (
-          <Button
-            onClick={handleClear}
-            shape="circle"
-            size="xs"
-          >
+          <Button onClick={handleClear} shape="circle" size="xs">
             <XIcon className="ui-text-secondary" size={12} />
           </Button>
         ) : null}

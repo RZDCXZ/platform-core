@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
-import { Checkbox } from '@repo/ui/checkbox';
-import { FormLabel } from '@repo/ui/form';
-import { FormInputPassword, FormInput } from '@repo/ui/forms';
-import { KeyRound, Mail, User, UserPlus, UserSquare } from '@repo/ui/icons';
-import Image from 'next/image';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { Checkbox } from "@repo/ui/checkbox";
+import { FormLabel } from "@repo/ui/form";
+import { FormInputPassword, FormInput } from "@repo/ui/forms";
+import { KeyRound, Mail, User, UserPlus, UserSquare } from "@repo/ui/icons";
+import Image from "next/image";
+import Link from "next/link";
 
-import googleMiniImage from '@/assets/images/brand-logo/google-mini.svg';
-import { routes } from '@/lib/routes';
+import googleMiniImage from "@/assets/images/brand-logo/google-mini.svg";
+import { routes } from "@/lib/routes";
 
-import { useRegister } from './use-register';
+import { useRegister } from "./use-register";
 
 function RegisterAuth() {
   const { isLoading, control, onSubmit } = useRegister();
@@ -100,7 +100,7 @@ function RegisterAuth() {
         <div className="mt-4 flex items-center gap-3 md:mt-6">
           <Checkbox color="primary" id="agreement" name="agreement" size="xs" />
           <label htmlFor="agreement">
-            I agree with{' '}
+            I agree with{" "}
             <span className="cursor-pointer text-primary underline">
               terms and conditions
             </span>
@@ -132,7 +132,7 @@ function RegisterAuth() {
         </Button>
       </div>
       <p className="mt-4 text-center text-sm text-base-content/80 md:mt-6">
-        I have already to{' '}
+        I have already to{" "}
         <Link
           className="text-primary hover:underline"
           href={routes.pages.auth.login}

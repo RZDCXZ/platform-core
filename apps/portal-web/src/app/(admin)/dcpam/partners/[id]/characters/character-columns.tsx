@@ -1,9 +1,9 @@
-import { Badge } from '@repo/ui/badge';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { Square, SquareCheck } from '@repo/ui/icons';
-import Image from 'next/image';
+import { Badge } from "@repo/ui/badge";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { Square, SquareCheck } from "@repo/ui/icons";
+import Image from "next/image";
 
-import type { CharacterWithAccessPolicy } from '@/features/character';
+import type { CharacterWithAccessPolicy } from "@/features/character";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
 interface CharacterColumnsProps {
@@ -18,8 +18,8 @@ export const getCharacterColumns = ({
   isDisabled,
 }: CharacterColumnsProps) => {
   return [
-    columnHelper.accessor('id', {
-      header: '角色 ID',
+    columnHelper.accessor("id", {
+      header: "角色 ID",
       cell: ({ row }) => (
         <div
           className="inline-flex w-fit text-primary cursor-pointer"
@@ -31,22 +31,22 @@ export const getCharacterColumns = ({
         </div>
       ),
     }),
-    columnHelper.accessor('name', {
-      header: '角色',
+    columnHelper.accessor("name", {
+      header: "角色",
       cell: ({ row }) => (
         <div className="inline-flex justify-center items-center gap-[10px] text-[14px] leading-6">
           <Image
             alt="avatar"
             height={24}
-            src={row.original.avatar ?? ''}
+            src={row.original.avatar ?? ""}
             width={24}
           />
           <span>{row.original.name}</span>
         </div>
       ),
     }),
-    columnHelper.accessor('tags', {
-      header: '角色标签',
+    columnHelper.accessor("tags", {
+      header: "角色标签",
       cell: ({ row }) => {
         const tags = row.original.tags;
         return (
@@ -64,22 +64,22 @@ export const getCharacterColumns = ({
         );
       },
     }),
-    columnHelper.accessor('tunedLLM', {
-      header: '预训练大模型',
+    columnHelper.accessor("tunedLLM", {
+      header: "预训练大模型",
       cell: ({ row }) => row.original.name,
     }),
-    columnHelper.accessor('voice', {
-      header: '声音资源',
+    columnHelper.accessor("voice", {
+      header: "声音资源",
       cell: ({ row }) => row.original.name,
     }),
-    columnHelper.accessor('deviceNum', {
-      header: '绑定虚拟设备数',
+    columnHelper.accessor("deviceNum", {
+      header: "绑定虚拟设备数",
     }),
-    columnHelper.accessor('accessPolicy', {
-      header: '已上架',
+    columnHelper.accessor("accessPolicy", {
+      header: "已上架",
       cell: ({ row }) => (
         <div
-          className={isDisabled ? 'cursor-not-allowed opacity-20' : ''}
+          className={isDisabled ? "cursor-not-allowed opacity-20" : ""}
           onClick={() => {
             onSetPolicy?.(row.original);
           }}

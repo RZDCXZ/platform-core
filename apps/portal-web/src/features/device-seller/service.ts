@@ -1,11 +1,11 @@
-'use server';
+"use server";
 
-import type { IResponsePaginated } from '@/types/actions';
+import type { IResponsePaginated } from "@/types/actions";
 
-import { pms } from 'src/lib/sdk';
+import { pms } from "src/lib/sdk";
 
-import { toDeviceSeller } from './dto';
-import type { ListDeviceSellerQuery, DeviceSeller } from './types';
+import { toDeviceSeller } from "./dto";
+import type { ListDeviceSellerQuery, DeviceSeller } from "./types";
 
 /**
  * 列出销售渠道
@@ -24,7 +24,7 @@ export async function listDeviceSellers(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toDeviceSeller),
     total: _total !== null ? Number(_total) : 0,

@@ -1,4 +1,4 @@
-import type { AccessPolicy } from '@/features/access-policy';
+import type { AccessPolicy } from "@/features/access-policy";
 
 export interface TunedLLM {
   secrets: string;
@@ -53,7 +53,7 @@ export interface ChatTopic {
 export interface ListChatTopicQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   description_like?: string;
   id?: string[];
   subtitle_like?: string;

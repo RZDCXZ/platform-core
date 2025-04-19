@@ -1,21 +1,21 @@
-'use client';
-import { useState } from 'react';
+"use client";
+import { useState } from "react";
 
-import type { UpdateFieldDto } from '@repo/ui/data-table';
-import { useRouter } from 'next/navigation';
-import pLimit from 'p-limit';
+import type { UpdateFieldDto } from "@repo/ui/data-table";
+import { useRouter } from "next/navigation";
+import pLimit from "p-limit";
 
-import { createResourceWithBaseInfo } from '@/app/(admin)/resources/action';
-import type { ResourceLabel } from '@/features/resource-label';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { createResourceWithBaseInfo } from "@/app/(admin)/resources/action";
+import type { ResourceLabel } from "@/features/resource-label";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
-import { ResourceCreationState } from './types';
+import { ResourceCreationState } from "./types";
 import type {
   ResourceWithCreationState,
   BulkCreateResourceStage,
-} from './types';
+} from "./types";
 
 interface HookProp {
   label: ResourceLabel;
@@ -28,7 +28,7 @@ const useHook = ({ label, id }: HookProp) => {
   const toaster = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const [stage, setStage] = useState<BulkCreateResourceStage>('file-picker');
+  const [stage, setStage] = useState<BulkCreateResourceStage>("file-picker");
   const [resourcesTobeCreate, setResourcesTobeCreate] = useState<
     ResourceWithCreationState[]
   >([]);
@@ -53,11 +53,11 @@ const useHook = ({ label, id }: HookProp) => {
     const dto = resourcesTobeCreate[index];
     updateState(index, ResourceCreationState.PROCESSING);
     const formData = new FormData();
-    formData.append('file', dto.file);
-    formData.append('dir', 'portal/resources');
+    formData.append("file", dto.file);
+    formData.append("dir", "portal/resources");
     try {
-      const uploadResp = await fetch('/api/upload', {
-        method: 'POST',
+      const uploadResp = await fetch("/api/upload", {
+        method: "POST",
         body: formData,
       });
 
@@ -116,16 +116,16 @@ const useHook = ({ label, id }: HookProp) => {
 
       const results = await Promise.allSettled(creationPromises);
       // 判断是否有失败的请求
-      const hasFailed = results.some((result) => result.status === 'rejected');
+      const hasFailed = results.some((result) => result.status === "rejected");
 
       if (hasFailed) {
-        toaster.error('部分资源创建失败');
+        toaster.error("部分资源创建失败");
       } else {
-        toaster.success('新建资源成功');
+        toaster.success("新建资源成功");
         router.push(`${routes.apps.resource.index.path}?labelIds=${label.id}`);
       }
     } catch (error) {
-      toaster.error('新建资源失败');
+      toaster.error("新建资源失败");
     } finally {
       setIsLoading(false);
     }

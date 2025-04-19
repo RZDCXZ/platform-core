@@ -1,16 +1,16 @@
-import { PencilLineIcon } from '@repo/ui/icons';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { PencilLineIcon } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { getLoginUserInfo } from '@/app/action';
-import defaultAvatar from '@/assets/images/avatars/default-avatar.png';
-import { PageContainer } from '@/components/page-container';
-import { routes } from '@/lib/routes';
+import { getLoginUserInfo } from "@/app/action";
+import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
+import { PageContainer } from "@/components/page-container";
+import { routes } from "@/lib/routes";
 
-import { UserProfile } from './user-profile';
+import { UserProfile } from "./user-profile";
 
 export const metadata: Metadata = {
-  title: '个人信息 - Portal',
+  title: "个人信息 - Portal",
 };
 
 async function ProfilePage() {
@@ -18,8 +18,8 @@ async function ProfilePage() {
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '我的设置', path: routes.apps.personal.index.path },
-        { label: '个人信息', active: true },
+        { label: "我的设置", path: routes.apps.personal.index.path },
+        { label: "个人信息", active: true },
       ]}
       title={
         <div className="flex items-center justify-start gap-2">
@@ -35,7 +35,7 @@ async function ProfilePage() {
     >
       <UserProfile
         avatar={myInfo?.avatar || defaultAvatar.src}
-        nickname={myInfo?.nickname || '--'}
+        nickname={myInfo?.nickname || "--"}
       />
     </PageContainer>
   );

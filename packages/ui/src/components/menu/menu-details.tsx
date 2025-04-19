@@ -15,18 +15,21 @@ export type MenuDetailsProps = DetailsHTMLAttributes<HTMLDetailsElement> &
   };
 
 const MenuDetails = forwardRef<HTMLDetailsElement, MenuDetailsProps>(
-  ({ 
-    className, 
-    label, 
-    open: controlledOpen, 
-    subMenuCloseDelay = 330,
-    triggerSubMenuAction = "hover", 
-    children, 
-    ...props 
-  }, ref) => {
+  (
+    {
+      className,
+      label,
+      open: controlledOpen,
+      subMenuCloseDelay = 330,
+      triggerSubMenuAction = "hover",
+      children,
+      ...props
+    },
+    ref,
+  ) => {
     const [isOpen, setIsOpen] = useState(controlledOpen);
     const closeTimerRef = useRef<NodeJS.Timeout | null>(null);
-    
+
     // 同步受控组件的 open 状态
     useEffect(() => {
       if (controlledOpen !== undefined) {
@@ -62,7 +65,7 @@ const MenuDetails = forwardRef<HTMLDetailsElement, MenuDetailsProps>(
         // 原生 details 元素会自动切换 open 状态，这里不需要额外处理
         return;
       }
-      
+
       // 如果是 hover 模式，阻止点击事件的默认行为（切换 open 状态）
       e.preventDefault();
     };
@@ -78,7 +81,11 @@ const MenuDetails = forwardRef<HTMLDetailsElement, MenuDetailsProps>(
 
     return (
       <details
-        className={cn(className, "ui-group ui-relative", isOpen && "ui-menu-open")}
+        className={cn(
+          className,
+          "ui-group ui-relative",
+          isOpen && "ui-menu-open",
+        )}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         open={isOpen}

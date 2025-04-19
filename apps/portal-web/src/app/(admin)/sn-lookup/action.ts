@@ -1,41 +1,41 @@
-'use server';
+"use server";
 
-import { PAGE_SIZE } from '@/app/(admin)/sn-lookup/constants';
-import { convertToLocalDateTime } from '@/app/(admin)/sn-lookup/helper';
-import type { DeviceLogWithContent } from '@/app/(admin)/sn-lookup/use-log';
-import { getLoginUserInfo } from '@/app/action';
-import { settings } from '@/config/settings';
-import { getGearState } from '@/features/aiot';
-import { type Device, getDeviceBySn } from '@/features/device';
-import { listDeviceGiftCards } from '@/features/device-gift-card/service';
-import type { DeviceGiftCard } from '@/features/device-gift-card/type';
+import { PAGE_SIZE } from "@/app/(admin)/sn-lookup/constants";
+import { convertToLocalDateTime } from "@/app/(admin)/sn-lookup/helper";
+import type { DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
+import { getLoginUserInfo } from "@/app/action";
+import { settings } from "@/config/settings";
+import { getGearState } from "@/features/aiot";
+import { type Device, getDeviceBySn } from "@/features/device";
+import { listDeviceGiftCards } from "@/features/device-gift-card/service";
+import type { DeviceGiftCard } from "@/features/device-gift-card/type";
 import type {
   DeviceLog,
   DeviceLogPayload,
   DeviceLogType,
   ListDeviceLogsByTimelineQuery,
-} from '@/features/device-logs';
-import { listDeviceLogsByTimeline } from '@/features/device-logs';
-import type { Gear } from '@/features/gear';
+} from "@/features/device-logs";
+import { listDeviceLogsByTimeline } from "@/features/device-logs";
+import type { Gear } from "@/features/gear";
 import {
   countProjectGears,
   getProjectGear,
   getProjectGearBySn,
-} from '@/features/gear/service';
-import { getMembershipByUser, type Membership } from '@/features/memberships';
-import { listPayments, type Payment } from '@/features/payments';
-import { listProducts, type Product } from '@/features/product';
-import type { SnInfo } from '@/features/sn';
-import { SerialNumber } from '@/features/sn';
-import { getUser, type User } from '@/features/user';
+} from "@/features/gear/service";
+import { getMembershipByUser, type Membership } from "@/features/memberships";
+import { listPayments, type Payment } from "@/features/payments";
+import { listProducts, type Product } from "@/features/product";
+import type { SnInfo } from "@/features/sn";
+import { SerialNumber } from "@/features/sn";
+import { getUser, type User } from "@/features/user";
 import {
   countVirtualDevices,
   getVirtualDeviceBySn,
   type VirtualDeviceWithChar,
-} from '@/features/virtual-devices';
-import { makeAction } from '@/lib/action';
-import { permissions } from '@/lib/routes';
-import type { IResponsePaginated } from '@/types/actions';
+} from "@/features/virtual-devices";
+import { makeAction } from "@/lib/action";
+import { permissions } from "@/lib/routes";
+import type { IResponsePaginated } from "@/types/actions";
 
 export interface CardsInfo {
   deviceInfo: Device | undefined;
@@ -286,13 +286,13 @@ export const listDeviceLogsByTimelineAction = makeAction(
 export const listLogsAction = makeAction(
   async ({
     gearIds,
-    sort = '-createAt',
+    sort = "-createAt",
     type,
     datetime,
     limit = PAGE_SIZE,
   }: {
     gearIds?: string[];
-    sort?: ListDeviceLogsByTimelineQuery['sort'];
+    sort?: ListDeviceLogsByTimelineQuery["sort"];
     type?: DeviceLogType[];
     datetime?: Date;
     limit?: number;
@@ -302,7 +302,7 @@ export const listLogsAction = makeAction(
   }> => {
     let timeQuery = {};
     if (datetime) {
-      const isDesc = sort !== 'createAt';
+      const isDesc = sort !== "createAt";
       timeQuery = isDesc
         ? { createAt_lt: datetime }
         : { createAt_gt: datetime };
@@ -344,107 +344,107 @@ export const toHumanReadableLog = async (log: DeviceLog) => {
 
   const logType = log.type as string;
 
-  if (logType === 'VD_UPDATED' && data.updateReq) {
+  if (logType === "VD_UPDATED" && data.updateReq) {
     const { updateReq } = data;
 
     // 1. 切换角色
     if (
-      'characterId' in updateReq &&
+      "characterId" in updateReq &&
       (updateReq.characterId === null ||
-        typeof updateReq.characterId === 'string')
+        typeof updateReq.characterId === "string")
     ) {
       if (updateReq.characterId) {
         results.push(`切换角色至 ${updateReq.characterId}`);
       } else {
-        results.push('切换为默认角色');
+        results.push("切换为默认角色");
       }
     }
 
     // 2. 设置儿童信息
     if (
-      'child' in updateReq &&
-      (updateReq.child === null || typeof updateReq.child === 'string')
+      "child" in updateReq &&
+      (updateReq.child === null || typeof updateReq.child === "string")
     ) {
       if (updateReq.child) {
-        results.push('设置使用者信息');
+        results.push("设置使用者信息");
       } else {
-        results.push('清除使用者信息');
+        results.push("清除使用者信息");
       }
     }
 
     // 3. 设置预设提示词
     if (
-      'presetPrompts' in updateReq &&
+      "presetPrompts" in updateReq &&
       (updateReq.presetPrompts === null ||
         Array.isArray(updateReq.presetPrompts))
     ) {
       if (updateReq.presetPrompts && updateReq.presetPrompts.length > 0) {
-        results.push('设置预设提示词');
+        results.push("设置预设提示词");
       } else {
-        results.push('清除预设提示词');
+        results.push("清除预设提示词");
       }
     }
 
     // 4. 切换声音
     if (
-      'voiceId' in updateReq &&
-      (updateReq.voiceId === null || typeof updateReq.voiceId === 'string')
+      "voiceId" in updateReq &&
+      (updateReq.voiceId === null || typeof updateReq.voiceId === "string")
     ) {
       if (updateReq.voiceId) {
         results.push(`设置自定义声音为 ${updateReq.voiceId}`);
       } else {
-        results.push('清除自定义声音');
+        results.push("清除自定义声音");
       }
     }
 
     // 5. 设置提示词
     if (
-      'prompt' in updateReq &&
-      (updateReq.prompt === null || typeof updateReq.prompt === 'string')
+      "prompt" in updateReq &&
+      (updateReq.prompt === null || typeof updateReq.prompt === "string")
     ) {
       if (updateReq.prompt) {
-        results.push('设置提示词');
+        results.push("设置提示词");
       } else {
-        results.push('清除提示词');
+        results.push("清除提示词");
       }
     }
 
     // 6. 设置头像
     if (
-      'avatar' in updateReq &&
-      (updateReq.avatar === null || typeof updateReq.avatar === 'string')
+      "avatar" in updateReq &&
+      (updateReq.avatar === null || typeof updateReq.avatar === "string")
     ) {
       if (updateReq.avatar) {
-        results.push('设置头像');
+        results.push("设置头像");
       } else {
-        results.push('清除头像');
+        results.push("清除头像");
       }
     }
 
     // 7. 设置智能体名字
     if (
-      'name' in updateReq &&
-      (updateReq.name === null || typeof updateReq.name === 'string')
+      "name" in updateReq &&
+      (updateReq.name === null || typeof updateReq.name === "string")
     ) {
       if (updateReq.name) {
         results.push(`设置智能体名字为 ${updateReq.name}`);
       } else {
-        results.push('清除智能体名字');
+        results.push("清除智能体名字");
       }
     }
 
     // 8. 设置智能体性别
     if (
-      'gender' in updateReq &&
-      (updateReq.gender === null || typeof updateReq.gender === 'string')
+      "gender" in updateReq &&
+      (updateReq.gender === null || typeof updateReq.gender === "string")
     ) {
       if (updateReq.gender) {
         results.push(`设置智能体性别为 ${updateReq.gender}`);
       } else {
-        results.push('清除智能体性别');
+        results.push("清除智能体性别");
       }
     }
-  } else if (logType === 'VD_BINDING_CHANGED' && 'afterGearId' in data) {
+  } else if (logType === "VD_BINDING_CHANGED" && "afterGearId" in data) {
     if (data.afterGearId) {
       // 9. 绑定设备
       const { data: sn } = await getSnByGearId(data.afterGearId);
@@ -454,22 +454,22 @@ export const toHumanReadableLog = async (log: DeviceLog) => {
       const { data: sn } = await getSnByGearId(data.prevGearId);
       results.push(`解绑智能体与 ${sn}`);
     }
-  } else if (logType === 'AIOT_INPUT_MESSAGE') {
+  } else if (logType === "AIOT_INPUT_MESSAGE") {
     // 11. 用户说话
     results.push(`用户说：${data.text}`);
   } else if (
-    logType === 'AIOT_OUTPUT_MESSAGE' ||
-    logType === 'AITO_OUTPUT_MESSAGE'
+    logType === "AIOT_OUTPUT_MESSAGE" ||
+    logType === "AITO_OUTPUT_MESSAGE"
   ) {
     // 12. AI 回复
     results.push(`AI 回复：${data.text}`);
   } else if (
-    logType === 'AIOT_OUTPUT_COMMAND' ||
-    logType === 'AITO_OUTPUT_COMMAND'
+    logType === "AIOT_OUTPUT_COMMAND" ||
+    logType === "AITO_OUTPUT_COMMAND"
   ) {
     // 13. 语音指令
     results.push(`${data.text}`);
   }
 
-  return results.join('；');
+  return results.join("；");
 };

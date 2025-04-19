@@ -1,13 +1,13 @@
-import { pal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { pal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toChatTopic } from './dto';
+import { toChatTopic } from "./dto";
 import type {
   ChatTopic,
   CreateChatTopicDto,
   ListChatTopicQuery,
   UpdateChatTopicDto,
-} from './types';
+} from "./types";
 
 export async function listChatTopics(
   query: ListChatTopicQuery = {},
@@ -16,7 +16,7 @@ export async function listChatTopics(
   const res = await pal.listChatTopics({
     query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toChatTopic),
     total: _total !== null ? Number(_total) : 0,

@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Model } from "mongoose";
 
-import { DataAggregationService } from './data-aggregation.service';
-import { StockTrend } from './entities/stock-snapshot-daily-timeline.result.entity';
+import { DataAggregationService } from "./data-aggregation.service";
+import { StockTrend } from "./entities/stock-snapshot-daily-timeline.result.entity";
 import {
   StockSnapshot,
   StockSnapshotDocument,
-} from './entities/stock-snapshot.entity';
+} from "./entities/stock-snapshot.entity";
 
 @Injectable()
 export class DataAggregationScheduleService {
@@ -21,7 +21,7 @@ export class DataAggregationScheduleService {
     shouldAggregate = true,
     shouldSaveDB = true,
   ): Promise<StockTrend> {
-    const now = dayjs(new Date()).startOf('hour').toDate();
+    const now = dayjs(new Date()).startOf("hour").toDate();
     const snapshots = await this.dataAggregationService.generateStockAgg();
 
     if (shouldSaveDB) {

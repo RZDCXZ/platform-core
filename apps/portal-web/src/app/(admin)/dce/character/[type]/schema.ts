@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const searchDceCharacterSchema = z.object({
   gender: z.string().optional(),
@@ -8,16 +8,16 @@ export const searchDceCharacterSchema = z.object({
 });
 
 export const createCharacterSchema = z.object({
-  name: z.string().min(1, '角色名称不能为空'),
+  name: z.string().min(1, "角色名称不能为空"),
 });
 
 export const editCharacterBaseInfoSchema = z.object({
-  name: z.string().min(1, '名称不能为空'),
+  name: z.string().min(1, "名称不能为空"),
   avatar: z.string(),
   portraitPhotoUrl: z.string().optional(),
   series: z.array(z.union([z.number(), z.string()])).optional(),
   age: z.number().optional(),
-  gender: z.enum(['MALE', 'FEMALE', 'UNKNOWN']).optional(),
+  gender: z.enum(["MALE", "FEMALE", "UNKNOWN"]).optional(),
   keywords: z.string().optional(),
   tagIds: z.array(z.string()).optional(),
   bgColor: z.string().optional(),
@@ -26,7 +26,7 @@ export const editCharacterBaseInfoSchema = z.object({
 });
 
 export const editCharacterTechInfoSchema = z.object({
-  name: z.string().min(1, '名称不能为空'),
+  name: z.string().min(1, "名称不能为空"),
   voiceId: z.string().optional(),
   tunedLLMId: z.string().optional(),
   prompt: z.string().optional(),

@@ -1,20 +1,20 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum FeedbackType {
-  APP_WISH_LIST = 'APP_WISH_LIST', // 心愿单
-  ABUSE_REPORT = 'ABUSE_REPORT', // 不当行为报告
+  APP_WISH_LIST = "APP_WISH_LIST", // 心愿单
+  ABUSE_REPORT = "ABUSE_REPORT", // 不当行为报告
 }
 
 @Schema()
@@ -24,7 +24,7 @@ export class FeedbackDoc {
    */
   @IsNotEmpty()
   @IsEnum(FeedbackType)
-  @ApiProperty({ enum: FeedbackType, enumName: 'FeedbackType' })
+  @ApiProperty({ enum: FeedbackType, enumName: "FeedbackType" })
   @Prop()
   type: FeedbackType;
 

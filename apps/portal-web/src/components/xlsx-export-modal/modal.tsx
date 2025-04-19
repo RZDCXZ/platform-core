@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { lodash } from '@repo/ts-utils/lodash';
-import { Button } from '@repo/ui/button';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
-import { Progress } from '@repo/ui/progress';
+import { lodash } from "@repo/ts-utils/lodash";
+import { Button } from "@repo/ui/button";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Progress } from "@repo/ui/progress";
 
-import { MAX_TABLE_RECORDS } from 'src/config';
-import type { ApiResult } from 'src/lib/react-xlsx';
-import { ExportStatus, useExport } from 'src/lib/react-xlsx';
+import { MAX_TABLE_RECORDS } from "src/config";
+import type { ApiResult } from "src/lib/react-xlsx";
+import { ExportStatus, useExport } from "src/lib/react-xlsx";
 
 interface ModalExportProps<K extends object, T extends object = object> {
   api: (params: K) => Promise<ApiResult<T> | undefined>;
@@ -31,20 +31,20 @@ function getTip(status: ExportStatus, error?: string) {
     case ExportStatus.INIT:
       return `准备导出`;
     case ExportStatus.FETCHING:
-      return '正在下载...';
+      return "正在下载...";
     case ExportStatus.WRITING:
-      return '正在写入文件...';
+      return "正在写入文件...";
     case ExportStatus.SUCCESS:
-      return '导出成功';
+      return "导出成功";
     case ExportStatus.FAILURE:
-      return error || '导出失败';
+      return error || "导出失败";
   }
 }
 
 function getColor(status: ExportStatus) {
   switch (status) {
     case ExportStatus.FAILURE:
-      return 'red';
+      return "red";
     default:
   }
 }
@@ -62,11 +62,11 @@ function getLoading(status: ExportStatus) {
 function getOkText(status: ExportStatus) {
   switch (status) {
     case ExportStatus.SUCCESS:
-      return '完成';
+      return "完成";
     case ExportStatus.FAILURE:
-      return '关闭';
+      return "关闭";
     default:
-      return '导出';
+      return "导出";
   }
 }
 
@@ -143,7 +143,7 @@ export function ExportModal<K extends object, T extends object = object>(
         </p>
         <Progress
           className="w-[450px] h-[20px]"
-          color={status === ExportStatus.FAILURE ? 'error' : 'primary'}
+          color={status === ExportStatus.FAILURE ? "error" : "primary"}
           value={progress}
         />
       </ModalBody>

@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -11,65 +11,65 @@ import {
   IsOptional,
   IsString,
   IsUrl,
-} from 'class-validator';
-import { Document } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
 export enum StockTxnMethod {
   /**
    * 直接操作
    */
-  DIRECT = 'DIRECT',
+  DIRECT = "DIRECT",
 
   /**
    * 批量操作
    */
-  BATCH = 'BATCH',
+  BATCH = "BATCH",
 }
 
 export enum StockTxnOutboundType {
   /**
    * 零售
    */
-  RETAIL = 'RETAIL',
+  RETAIL = "RETAIL",
 
   /**
    * 批发
    */
-  WHOLESALE = 'WHOLESALE',
+  WHOLESALE = "WHOLESALE",
 }
 
 export enum StockTxnType {
   /**
    * 入库
    */
-  INBOUND = 'INBOUND',
+  INBOUND = "INBOUND",
 
   /**
    * 出库
    */
-  OUTBOUND = 'OUTBOUND',
+  OUTBOUND = "OUTBOUND",
 }
 
 export enum StockTxnStatus {
   /**
    * 新建
    */
-  CREATED = 'CREATED',
+  CREATED = "CREATED",
 
   /**
    * 进行中
    */
-  WORKING_INPROGRESS = 'WORKING_INPROGRESS',
+  WORKING_INPROGRESS = "WORKING_INPROGRESS",
 
   /**
    * 完成
    */
-  COMPLETED = 'COMPLETED',
+  COMPLETED = "COMPLETED",
 }
 
 @Schema({ _id: false })
@@ -122,7 +122,7 @@ export class StockTxnApiRequest {
    */
   @IsOptional()
   @IsEnum(StockTxnOutboundType)
-  @ApiProperty({ enum: StockTxnOutboundType, enumName: 'StockTxnOutboundType' })
+  @ApiProperty({ enum: StockTxnOutboundType, enumName: "StockTxnOutboundType" })
   @Prop()
   outboundType?: StockTxnOutboundType;
 }
@@ -131,37 +131,37 @@ export enum StockTxnExceptionCode {
   /**
    * 设备sn缺失
    */
-  DEVICE_SN_MISS = 'DEVICE_SN_MISS',
+  DEVICE_SN_MISS = "DEVICE_SN_MISS",
 
   /**
    * 设备不存在
    */
-  DEVICE_SN_NOT_FOUND = 'DEVICE_SN_NOT_FOUND',
+  DEVICE_SN_NOT_FOUND = "DEVICE_SN_NOT_FOUND",
 
   /**
    * 出库类型缺失
    */
-  OUTBOUND_TYPE_MISS = 'OUTBOUND_TYPE_MISS',
+  OUTBOUND_TYPE_MISS = "OUTBOUND_TYPE_MISS",
 
   /**
    * 出库类型不匹配
    */
-  OUTBOUND_TYPE_NOT_MATCH = 'OUTBOUND_TYPE_NOT_MATCH',
+  OUTBOUND_TYPE_NOT_MATCH = "OUTBOUND_TYPE_NOT_MATCH",
 
   /**
    * 经销商不存在
    */
-  RESELLER_NOT_FOUND = 'RESELLER_NOT_FOUND',
+  RESELLER_NOT_FOUND = "RESELLER_NOT_FOUND",
 
   /**
    * 文件解析失败
    */
-  FILE_PARSE_ERROR = 'FILE_PARSE_ERROR',
+  FILE_PARSE_ERROR = "FILE_PARSE_ERROR",
 
   /**
    * 其他错误
    */
-  UNKNOWN_ERROR = 'UNKNOWN_ERROR',
+  UNKNOWN_ERROR = "UNKNOWN_ERROR",
 }
 
 @Schema({ _id: false })
@@ -173,7 +173,7 @@ export class StockTxnException {
   @IsEnum(StockTxnExceptionCode)
   @ApiProperty({
     enum: StockTxnExceptionCode,
-    enumName: 'StockTxnExceptionCode',
+    enumName: "StockTxnExceptionCode",
   })
   @Prop()
   code: StockTxnExceptionCode;
@@ -205,14 +205,14 @@ export class StockTxnException {
 }
 
 @Schema()
-@SortFields(['completeAt'])
+@SortFields(["completeAt"])
 export class StockTxnDoc {
   /**
    * 方法
    */
   @IsNotEmpty()
   @IsEnum(StockTxnMethod)
-  @ApiProperty({ enum: StockTxnMethod, enumName: 'StockTxnMethod' })
+  @ApiProperty({ enum: StockTxnMethod, enumName: "StockTxnMethod" })
   @Prop()
   method: StockTxnMethod;
 
@@ -237,7 +237,7 @@ export class StockTxnDoc {
    */
   @IsNotEmpty()
   @IsEnum(StockTxnType)
-  @ApiProperty({ enum: StockTxnType, enumName: 'StockTxnType' })
+  @ApiProperty({ enum: StockTxnType, enumName: "StockTxnType" })
   @Prop()
   type: StockTxnType;
 
@@ -289,7 +289,7 @@ export class StockTxnDoc {
    */
   @IsNotEmpty()
   @IsEnum(StockTxnStatus)
-  @ApiProperty({ enum: StockTxnStatus, enumName: 'StockTxnStatus' })
+  @ApiProperty({ enum: StockTxnStatus, enumName: "StockTxnStatus" })
   @Prop()
   status: StockTxnStatus;
 

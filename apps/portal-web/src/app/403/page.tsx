@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { Button } from '@repo/ui/button';
-import Image from 'next/image';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import Image from "next/image";
+import Link from "next/link";
 
-import error403Image from '@/assets/images/landscape/error-403.svg';
-import { routes } from '@/lib/routes';
+import error403Image from "@/assets/images/landscape/error-403.svg";
+import { routes } from "@/lib/routes";
 
 function ForbiddenPage(): JSX.Element {
   useEffect(() => {
-    document.title = 'Forbidden - Haivivi Portal';
+    document.title = "Forbidden - Haivivi Portal";
   }, []);
 
   return (

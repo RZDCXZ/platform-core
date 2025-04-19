@@ -1,15 +1,15 @@
-'use server';
+"use server";
 
-import { portal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { portal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toResource } from './dto';
+import { toResource } from "./dto";
 import type {
   CreateResourceDto,
   ListResourceQuery,
   Resource,
   UpdateResourceDto,
-} from './types';
+} from "./types";
 
 /**
  * 列出资源
@@ -39,7 +39,7 @@ export async function listResource(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toResource),
     total: _total !== null ? Number(_total) : 0,

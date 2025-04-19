@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
+import Image from "next/image";
 
-import defaultDarkLogo from '@/assets/images/logo/logo-blue.png';
-import defaultLightLogo from '@/assets/images/logo/logo.svg';
+import defaultDarkLogo from "@/assets/images/logo/logo-blue.png";
+import defaultLightLogo from "@/assets/images/logo/logo.svg";
 
 interface ILogoProp {
   size?: number;

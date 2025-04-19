@@ -1,16 +1,16 @@
-import { type Metadata } from 'next';
+import { type Metadata } from "next";
 
-import { getEcommerceDashboardData } from '@/app/(admin)/dashboard/action';
-import { PageContainer } from '@/components/page-container';
+import { getEcommerceDashboardData } from "@/app/(admin)/dashboard/action";
+import { PageContainer } from "@/components/page-container";
 
-import { EcommerceDashboard } from './ecommerce-dashboard';
-import { EcommerceDashboardProvider } from './use-ecommerce-dashboard';
+import { EcommerceDashboard } from "./ecommerce-dashboard";
+import { EcommerceDashboardProvider } from "./use-ecommerce-dashboard";
 
 export const metadata: Metadata = {
-  title: 'Dashboard - Haivivi Portal',
+  title: "Dashboard - Haivivi Portal",
 };
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 async function EcommerceDashboardPage() {
   const { data } = await getEcommerceDashboardData();

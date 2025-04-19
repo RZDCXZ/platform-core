@@ -307,13 +307,13 @@ export const Sizes: Story = {
           size={size as BottomNavigationProps["size"]}
         >
           <BottomNavigationItem key={`${size}-item1`}>
-            <HomeIcon className="ui-w-5 ui-h-5" key={`${size}-icon1`}/>
+            <HomeIcon className="ui-w-5 ui-h-5" key={`${size}-icon1`} />
           </BottomNavigationItem>
           <BottomNavigationItem active key={`${size}-item2`}>
-            <WarningsIcon className="ui-w-5 ui-h-5" key={`${size}-icon2`}/>
+            <WarningsIcon className="ui-w-5 ui-h-5" key={`${size}-icon2`} />
           </BottomNavigationItem>
-          <BottomNavigationItem  key={`${size}-item3`}>
-            <StaticsIcon className="ui-w-5 ui-h-5" key={`${size}-icon3`}/>
+          <BottomNavigationItem key={`${size}-item3`}>
+            <StaticsIcon className="ui-w-5 ui-h-5" key={`${size}-icon3`} />
           </BottomNavigationItem>
         </BottomNavigation>
       ))}

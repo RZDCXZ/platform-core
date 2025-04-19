@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
-import { updateResourceLabelById } from '@/app/(admin)/resources/labels/action';
-import { type ResourceLabel } from '@/features/resource-label/types';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { updateResourceLabelById } from "@/app/(admin)/resources/labels/action";
+import { type ResourceLabel } from "@/features/resource-label/types";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 const editResourceLabelSchema = z.object({
-  name: z.string().min(1, '标签名不能为空'),
+  name: z.string().min(1, "标签名不能为空"),
   key: z.string(),
   description: z.string().optional(),
   color: z.string().optional(),
-  partnerId: z.string().trim().min(1, { message: 'partner不能为空' }),
+  partnerId: z.string().trim().min(1, { message: "partner不能为空" }),
 });
 
 type EditResourceLabelSchema = z.infer<typeof editResourceLabelSchema>;
@@ -40,8 +40,8 @@ const useHook = ({ resourceLabel, id }: HookProp) => {
     defaultValues: {
       name: resourceLabel.name,
       key: resourceLabel.key,
-      description: resourceLabel.description ?? '',
-      color: resourceLabel.color ?? '',
+      description: resourceLabel.description ?? "",
+      color: resourceLabel.color ?? "",
       partnerId: id,
     },
   });
@@ -78,15 +78,15 @@ const useHook = ({ resourceLabel, id }: HookProp) => {
       );
 
       if (response.success && response.data) {
-        toaster.success('标签更新成功');
+        toaster.success("标签更新成功");
         router.push(routes.apps.resourceLabels.show.path(resourceLabel.id));
       } else if (response.errors) {
         setErrors(response.errors);
       } else {
-        toaster.error(response.message || '标签更新失败');
+        toaster.error(response.message || "标签更新失败");
       }
     } catch (error) {
-      toaster.error('标签更新失败');
+      toaster.error("标签更新失败");
     } finally {
       setIsLoading(false);
     }

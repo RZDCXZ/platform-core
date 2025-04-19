@@ -3,26 +3,26 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { UpdateRecipientDto } from './update-recipient.dto';
+import { UpdateRecipientDto } from "./update-recipient.dto";
 
 const sortParams = getSortParams({});
 
 export class ListRecipientQuery extends IntersectionType(
   PickType(UpdateRecipientDto, [
-    'userId',
-    'projectId',
-    'email',
-    'phone',
-    'language',
-    'tags',
+    "userId",
+    "projectId",
+    "email",
+    "phone",
+    "language",
+    "tags",
   ]),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -34,5 +34,5 @@ export class ListRecipientQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 }

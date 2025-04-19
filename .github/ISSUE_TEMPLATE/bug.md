@@ -1,9 +1,9 @@
 ---
 name: bug
 about: 提交缺陷
-title: '[subject] what is wrong'
-labels: 'bug'
-assignees: ''
+title: "[subject] what is wrong"
+labels: "bug"
+assignees: ""
 ---
 
 <!--

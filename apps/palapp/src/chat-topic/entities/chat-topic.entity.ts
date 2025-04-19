@@ -1,12 +1,12 @@
-import { ChatTopic } from '@haivivi/pal-sdk-ts-fetch';
-import { IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import { ChatTopic } from "@haivivi/pal-sdk-ts-fetch";
+import { IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
-@SortFields(['deviceNum', 'displayOrder'])
+@SortFields(["deviceNum", "displayOrder"])
 export class PalAppChatTopicDoc {
   /**
    * 聊天主题头像

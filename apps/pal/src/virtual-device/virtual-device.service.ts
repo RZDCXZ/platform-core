@@ -3,47 +3,47 @@ import {
   Gear,
   getProjectGearByEid,
   updateProjectGear,
-} from '@haivivi/aiot-sdk-ts-fetch';
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Model } from 'mongoose';
+} from "@haivivi/aiot-sdk-ts-fetch";
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
 import {
   EVENT_VIRTUAL_DEVICE_CREATED,
   EVENT_VIRTUAL_DEVICE_DELETED,
   EVENT_VIRTUAL_DEVICE_UPDATED,
   EXTERNAL_DEVICE_FIRST_BIND,
-} from 'src/config/constants';
-import { DeviceAuth } from 'src/device-auth/entities/device-auth.entity';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { OrderService } from 'src/order';
-import { PlanChannel, PlanService } from 'src/plan';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+} from "src/config/constants";
+import { DeviceAuth } from "src/device-auth/entities/device-auth.entity";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { OrderService } from "src/order";
+import { PlanChannel, PlanService } from "src/plan";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { AddVdFamilyMemberDto } from './dto/add-family-member.dto';
-import { BindVirtualDeviceDto } from './dto/bind-virtual-device.dto';
-import { CreateVirtualDeviceDto } from './dto/create-virtual-device.dto';
-import { ListVirtualDeviceQuery } from './dto/list-virtual-device.dto';
-import { UpdateVirtualDeviceEpithetDto } from './dto/update-epithet.dto';
-import { UpdateVdFamilyMemberDto } from './dto/update-family-member.dto';
-import { UpdateVirtualDeviceJungTheoryDto } from './dto/update-jung-theory.dto';
-import { UpdateVirtualDeviceMiTheoryDto } from './dto/update-mi-theory.dto';
-import { UpdateVirtualDeviceDto } from './dto/update-virtual-device.dto';
+import { AddVdFamilyMemberDto } from "./dto/add-family-member.dto";
+import { BindVirtualDeviceDto } from "./dto/bind-virtual-device.dto";
+import { CreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
+import { ListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
+import { UpdateVirtualDeviceEpithetDto } from "./dto/update-epithet.dto";
+import { UpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
+import { UpdateVirtualDeviceJungTheoryDto } from "./dto/update-jung-theory.dto";
+import { UpdateVirtualDeviceMiTheoryDto } from "./dto/update-mi-theory.dto";
+import { UpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
 import {
   VdFamilyMember,
   VirtualDevice,
   VirtualDeviceDocument,
-} from './entities/virtual-device.entity';
+} from "./entities/virtual-device.entity";
 import {
   VirtualDeviceCreatedEvent,
   VirtualDeviceDeletedEvent,
   VirtualDeviceUpdatedEvent,
-} from './virtual-device.events';
+} from "./virtual-device.events";
 
 const changeDto = (
   obj: CreateVirtualDeviceDto | UpdateVirtualDeviceDto | ListVirtualDeviceQuery,
@@ -72,7 +72,7 @@ export class VirtualDeviceService {
       user = await this.userService.get(createDto.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during virtual device creation:',
+        "Error retrieving user scope during virtual device creation:",
         error,
       );
     }
@@ -146,7 +146,7 @@ export class VirtualDeviceService {
     await this.virtualDeviceModel
       .updateMany(
         { gearId: bindDto.gearId },
-        { gearId: '', deviceSn: '', bindAt: null, unbindAt: new Date() },
+        { gearId: "", deviceSn: "", bindAt: null, unbindAt: new Date() },
       )
       .exec();
 
@@ -319,11 +319,11 @@ export class VirtualDeviceService {
     // 为了 partial update，需要将 updateDto 的字段转换为 { 'subDocs.$.field': value } 的形式
     const set = {};
     for (const field in updateDto) {
-      set['familyMembers.$.' + field] = updateDto[field];
+      set["familyMembers.$." + field] = updateDto[field];
     }
     const virtualDevice = await this.virtualDeviceModel
       .findOneAndUpdate(
-        { _id: virtualDeviceId, 'familyMembers._id': familyMemberId },
+        { _id: virtualDeviceId, "familyMembers._id": familyMemberId },
         { $set: set },
         { new: true },
       )
@@ -342,7 +342,7 @@ export class VirtualDeviceService {
   async deleteFamilyMember(virtualDeviceId: string, familyMemberId: string) {
     await this.virtualDeviceModel
       .findOneAndUpdate(
-        { _id: virtualDeviceId, 'familyMembers._id': familyMemberId },
+        { _id: virtualDeviceId, "familyMembers._id": familyMemberId },
         { $pull: { familyMembers: { _id: familyMemberId } } },
       )
       .exec();
@@ -381,7 +381,7 @@ export class VirtualDeviceService {
       throw new NotFoundException({
         code: errCodes.GEAR_NOT_FOUND,
         message: `Bind gear ${eid} failed`,
-        keyPattern: 'eid',
+        keyPattern: "eid",
         keyValue: { eid },
       });
     }

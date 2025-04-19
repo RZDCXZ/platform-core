@@ -3,21 +3,21 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { GearDoc } from '../entities/gear.entity';
+import { GearDoc } from "../entities/gear.entity";
 
-import { UpdateGearDto } from './update-gear.dto';
+import { UpdateGearDto } from "./update-gear.dto";
 
 const sortParams = getSortParams(GearDoc);
 export class ListGearsQuery extends IntersectionType(
-  PickType(UpdateGearDto, ['bindTo', 'userScope'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateGearDto, ["bindTo", "userScope"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * id

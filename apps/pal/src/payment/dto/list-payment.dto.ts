@@ -3,30 +3,30 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PaymentDoc } from '../entities/payment.entity';
+import { PaymentDoc } from "../entities/payment.entity";
 
-import { UpdatePaymentDto } from './update-payment.dto';
+import { UpdatePaymentDto } from "./update-payment.dto";
 
 const sortParams = getSortParams(PaymentDoc);
 
 export class ListPaymentQuery extends IntersectionType(
   PickType(UpdatePaymentDto, [
-    'subscriptionId',
-    'uid',
-    'orderId',
-    'channel',
-    'txn',
-    'externalId',
+    "subscriptionId",
+    "uid",
+    "orderId",
+    "channel",
+    "txn",
+    "externalId",
   ] as const),
-  OmitType(QueryDto, ['_sort']),
-  PickType(PaymentDoc, ['userScope'] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(PaymentDoc, ["userScope"] as const),
 ) {
   /**
    * 排序参数

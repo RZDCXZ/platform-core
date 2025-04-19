@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { formatTime, toFriendlyTimeFormat } from '@repo/ts-utils/helpers';
+import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/helpers";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
-import type { Gear } from '@/features/gear/type';
+import type { Gear } from "@/features/gear/type";
 
-import { ContentCard } from './content.card';
-import { useIpModal } from './ip-modal';
+import { ContentCard } from "./content.card";
+import { useIpModal } from "./ip-modal";
 
 function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
   const { handleIpClick, IpModalComponent } = useIpModal();
@@ -24,8 +24,8 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
           <DescriptionContent>
             <DescriptionItem label="激活时间">
               {gearInfo.firstSeenAt
-                ? formatTime(gearInfo.firstSeenAt, 'YYYY-MM-DD HH:mm:ss')
-                : '--'}
+                ? formatTime(gearInfo.firstSeenAt, "YYYY-MM-DD HH:mm:ss")
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="激活IP">
               {gearInfo.firstSeenIp ? (
@@ -40,16 +40,16 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
                   {gearInfo.firstSeenIp}
                 </span>
               ) : (
-                '--'
+                "--"
               )}
             </DescriptionItem>
             <DescriptionItem label="最后活跃时间">
               {gearInfo.lastSeenAt
                 ? toFriendlyTimeFormat(gearInfo.lastSeenAt, {
-                    unit: 'day',
+                    unit: "day",
                     length: 30,
                   })
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="最后活跃IP">
               {gearInfo.lastSeenIp ? (
@@ -64,7 +64,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
                   {gearInfo.lastSeenIp}
                 </span>
               ) : (
-                '--'
+                "--"
               )}
             </DescriptionItem>
           </DescriptionContent>

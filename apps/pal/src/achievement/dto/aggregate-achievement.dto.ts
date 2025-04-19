@@ -1,6 +1,6 @@
-import { IsEnum, IsOptional } from 'class-validator';
+import { IsEnum, IsOptional } from "class-validator";
 
-import { AchievementGroupField } from '../entities/achievement.aggregate.entity';
+import { AchievementGroupField } from "../entities/achievement.aggregate.entity";
 
 export class AggregateAchievementDto {
   /**

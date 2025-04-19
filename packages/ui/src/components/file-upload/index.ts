@@ -6,6 +6,6 @@ import type { UploadFile } from "./types";
 
 export { FileUpload };
 
-type FileLike = BatchItem['file'];
+type FileLike = BatchItem["file"];
 
 export type { FileUploadProps, UploadFile, FileLike };

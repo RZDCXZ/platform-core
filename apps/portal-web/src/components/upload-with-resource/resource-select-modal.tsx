@@ -1,58 +1,58 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { lodash } from '@repo/ts-utils/lodash';
-import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
-import { Divider } from '@repo/ui/divider';
-import { FilePreview } from '@repo/ui/file-preview';
-import { X } from '@repo/ui/icons';
-import { Input } from '@repo/ui/input';
-import { LoadingOverlay } from '@repo/ui/loading';
-import { Modal, ModalBody, ModalHeader } from '@repo/ui/modal';
-import { Tooltip } from '@repo/ui/tooltip';
+import { lodash } from "@repo/ts-utils/lodash";
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
+import { Divider } from "@repo/ui/divider";
+import { FilePreview } from "@repo/ui/file-preview";
+import { X } from "@repo/ui/icons";
+import { Input } from "@repo/ui/input";
+import { LoadingOverlay } from "@repo/ui/loading";
+import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Tooltip } from "@repo/ui/tooltip";
 
 import {
   listPresetResourceLabelByPartner,
   listResourceByPartner,
-} from '@/app/(admin)/action';
-import type { Resource } from '@/features/resource';
-import type { ResourceLabel } from '@/features/resource-label';
+} from "@/app/(admin)/action";
+import type { Resource } from "@/features/resource";
+import type { ResourceLabel } from "@/features/resource-label";
 
 export type ResourceSelectType =
-  | 'image/'
-  | 'video/'
-  | 'audio/'
-  | 'text/'
-  | 'other'
-  | 'application/'
-  | 'riv/';
+  | "image/"
+  | "video/"
+  | "audio/"
+  | "text/"
+  | "other"
+  | "application/"
+  | "riv/";
 
 const resourceTypes: { label: string; value: ResourceSelectType }[] = [
   {
-    label: '图片',
-    value: 'image/',
+    label: "图片",
+    value: "image/",
   },
   {
-    label: '视频',
-    value: 'video/',
+    label: "视频",
+    value: "video/",
   },
   {
-    label: '音频',
-    value: 'audio/',
+    label: "音频",
+    value: "audio/",
   },
   {
-    label: '文本',
-    value: 'application/',
+    label: "文本",
+    value: "application/",
   },
   {
-    label: '其他',
-    value: 'other',
+    label: "其他",
+    value: "other",
   },
   {
-    label: '动画',
-    value: 'riv/',
+    label: "动画",
+    value: "riv/",
   },
 ];
 
@@ -71,7 +71,7 @@ export function ResourceSelectModal({
   const [labels, setLabels] = useState<ResourceLabel[]>([]);
   const [selectedLabelIds, setSelectedLabelIds] = useState<string[]>([]);
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
-  const [keywords, setKeywords] = useState<string>('');
+  const [keywords, setKeywords] = useState<string>("");
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [previewingId, setPreviewingId] = useState<string | null>(null);
@@ -110,14 +110,14 @@ export function ResourceSelectModal({
       selectedTypes.length > 0
         ? selectedTypes
         : availableTypes.map((item) => item.value),
-      (item) => item === 'other',
+      (item) => item === "other",
     );
     listResourceByPartner({
       limit: 1000,
       labelIds: selectedLabelIds,
       contentTypeNotStart: contentNotStartTypes.length
         ? availableTypes
-            .filter((item) => item.value !== 'other')
+            .filter((item) => item.value !== "other")
             .map((item) => item.value)
         : undefined,
       contentTypeStart: contentStartTypes.length
@@ -169,7 +169,7 @@ export function ResourceSelectModal({
                     <Badge
                       className="cursor-pointer"
                       color={
-                        selectedTypes.includes(value) ? 'primary' : undefined
+                        selectedTypes.includes(value) ? "primary" : undefined
                       }
                       key={label}
                       onClick={() => {
@@ -196,7 +196,7 @@ export function ResourceSelectModal({
                     <Badge
                       className="cursor-pointer"
                       color={
-                        selectedLabelIds.includes(id) ? 'primary' : undefined
+                        selectedLabelIds.includes(id) ? "primary" : undefined
                       }
                       key={id}
                       onClick={() => {
@@ -222,10 +222,10 @@ export function ResourceSelectModal({
                   <Input
                     className="w-full focus:!outline-0"
                     onClear={() => {
-                      setKeywords('');
+                      setKeywords("");
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
+                      if (e.key === "Enter") {
                         setKeywords(e.currentTarget.value);
                       }
                     }}
@@ -248,7 +248,7 @@ export function ResourceSelectModal({
                     <FilePreview
                       className="!w-16 !h-16 hover:!border hover:!border-primary cursor-pointer"
                       controllPreview
-                      file={item.url || ''}
+                      file={item.url || ""}
                       onClick={() => {
                         setPreviewingId(item.id);
                       }}
@@ -257,7 +257,7 @@ export function ResourceSelectModal({
                       }}
                       onDoubleClick={() => {
                         modalRef.current?.close();
-                        onSelcted?.(item.url || '');
+                        onSelcted?.(item.url || "");
                       }}
                       showPreview={previewingId === item.id}
                       thumbnailClassName="w-full h-full object-cover"

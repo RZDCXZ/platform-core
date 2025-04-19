@@ -1,22 +1,22 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test, TestingModule } from "@nestjs/testing";
 
-import { PlanChannel } from 'src/plan';
+import { PlanChannel } from "src/plan";
 
-import { Order, OrderStatus } from './entities/order.entity';
-import { OrderController } from './order.controller';
-import { OrderService } from './order.service';
+import { Order, OrderStatus } from "./entities/order.entity";
+import { OrderController } from "./order.controller";
+import { OrderService } from "./order.service";
 
 const mockOrder = (id: string): Order => ({
   id,
-  uid: 'xxxxx',
+  uid: "xxxxx",
   plan: null,
   channel: PlanChannel.TEST,
-  externalId: '000000',
+  externalId: "000000",
   status: OrderStatus.CREATED,
-  planId: 'xxxx',
+  planId: "xxxx",
 });
 
-describe('OrderController', () => {
+describe("OrderController", () => {
   let controller: OrderController;
   let response: any;
 
@@ -27,12 +27,12 @@ describe('OrderController', () => {
         {
           provide: OrderService,
           useValue: {
-            list: jest.fn().mockResolvedValue([mockOrder('order-id')]),
+            list: jest.fn().mockResolvedValue([mockOrder("order-id")]),
             count: jest.fn().mockResolvedValue(1),
-            create: jest.fn().mockResolvedValue(mockOrder('order-id')),
-            get: jest.fn().mockResolvedValue(mockOrder('order-id')),
-            update: jest.fn().mockResolvedValue(mockOrder('order-id')),
-            upsert: jest.fn().mockResolvedValue(mockOrder('order-id')),
+            create: jest.fn().mockResolvedValue(mockOrder("order-id")),
+            get: jest.fn().mockResolvedValue(mockOrder("order-id")),
+            update: jest.fn().mockResolvedValue(mockOrder("order-id")),
+            upsert: jest.fn().mockResolvedValue(mockOrder("order-id")),
             delete: jest.fn().mockResolvedValue(undefined),
           },
         },
@@ -43,48 +43,48 @@ describe('OrderController', () => {
     controller = module.get<OrderController>(OrderController);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(controller).toBeDefined();
   });
 
-  describe('createOrder', () => {
-    it('should create a order', async () => {
-      const toBeCreated = mockOrder('order-id');
-      const order = await controller.create({ ...toBeCreated, planId: 'xxxx' });
+  describe("createOrder", () => {
+    it("should create a order", async () => {
+      const toBeCreated = mockOrder("order-id");
+      const order = await controller.create({ ...toBeCreated, planId: "xxxx" });
       expect(order).toBeDefined();
       expect(order).toMatchObject(toBeCreated);
     });
   });
 
-  describe('listOrders', () => {
-    it('should list order', async () => {
+  describe("listOrders", () => {
+    it("should list order", async () => {
       const orders = await controller.list({} as any, response);
       expect(orders).toBeDefined();
       expect(orders).toHaveLength(1);
     });
   });
 
-  describe('updateOrder', () => {
-    it('should update a order', async () => {
-      const toBeUpdated = mockOrder('order-id');
-      const updated = await controller.update('order-id', toBeUpdated);
+  describe("updateOrder", () => {
+    it("should update a order", async () => {
+      const toBeUpdated = mockOrder("order-id");
+      const updated = await controller.update("order-id", toBeUpdated);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(toBeUpdated);
     });
   });
 
-  describe('deleteOrder', () => {
-    it('should delete a order', async () => {
-      const deleted = await controller.delete('order-id');
+  describe("deleteOrder", () => {
+    it("should delete a order", async () => {
+      const deleted = await controller.delete("order-id");
       expect(deleted).toBeUndefined();
     });
   });
 
-  describe('getOrder', () => {
-    it('should get a order', async () => {
-      const Order = await controller.get('order-id');
+  describe("getOrder", () => {
+    it("should get a order", async () => {
+      const Order = await controller.get("order-id");
       expect(Order).toBeDefined();
-      expect(Order).toMatchObject(mockOrder('order-id'));
+      expect(Order).toMatchObject(mockOrder("order-id"));
     });
   });
 });

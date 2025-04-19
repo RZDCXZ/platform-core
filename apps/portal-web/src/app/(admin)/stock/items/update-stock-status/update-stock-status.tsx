@@ -1,29 +1,29 @@
-'use client';
+"use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from "react";
 
-import { Button } from '@repo/ui/button';
-import { Drawer } from '@repo/ui/drawer';
+import { Button } from "@repo/ui/button";
+import { Drawer } from "@repo/ui/drawer";
 import {
   Dropdown,
   DropdownItem,
   DropdownMenu,
   DropdownToggle,
-} from '@repo/ui/dropdown';
-import { FormLabel } from '@repo/ui/form';
-import { FormSelect } from '@repo/ui/forms';
-import Image from 'next/image';
+} from "@repo/ui/dropdown";
+import { FormLabel } from "@repo/ui/form";
+import { FormSelect } from "@repo/ui/forms";
+import Image from "next/image";
 
-import { useStockItem } from '@/app/(admin)/stock/items/use-stock-item';
-import { BatchActionModal } from '@/components/batch-action-modal';
-import { FormContainer, FormItem } from '@/components/edit-form';
-import { UploadableTextarea } from '@/components/uploadable-textarea';
-import { deviceStockStatusUiList } from '@/features/device';
-import { stockTxnOutboundTypeUiList } from '@/features/stock';
+import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
+import { BatchActionModal } from "@/components/batch-action-modal";
+import { FormContainer, FormItem } from "@/components/edit-form";
+import { UploadableTextarea } from "@/components/uploadable-textarea";
+import { deviceStockStatusUiList } from "@/features/device";
+import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
-import { updateStockStatusColumns } from './update-stock-status.columns';
-import type { UpdateStockStatusDto } from './use-update-stock-status';
-import { useUpdateStockStatus } from './use-update-stock-status';
+import { updateStockStatusColumns } from "./update-stock-status.columns";
+import type { UpdateStockStatusDto } from "./use-update-stock-status";
+import { useUpdateStockStatus } from "./use-update-stock-status";
 
 export function UpdateStockStatus() {
   const [open, setOpen] = useState(false);
@@ -55,7 +55,7 @@ export function UpdateStockStatus() {
           <div className="flex flex-col h-full bg-white p-4 w-96  text-[14px]">
             <div className="flex-none font-medium pb-4">{`设备${statusToUpdate?.actionText}`}</div>
             <div className="flex-grow space-y-3 overflow-y-scroll">
-              {statusToUpdate?.value === 'STOCK_OUT' && (
+              {statusToUpdate?.value === "STOCK_OUT" && (
                 <FormContainer className="lg:grid-cols-1">
                   <FormItem className="flex items-center gap-2 flex-nowrap  w-full">
                     <FormLabel
@@ -103,22 +103,22 @@ export function UpdateStockStatus() {
               <UploadableTextarea
                 label="sn"
                 onChange={(val) => {
-                  setValue('snList', val);
+                  setValue("snList", val);
                 }}
                 onError={(has: boolean) => {
                   setHasError(has);
                 }}
                 validate={(val) =>
-                  /^[0-9A-Z]{16}$/.test(val) && !val.includes('=')
+                  /^[0-9A-Z]{16}$/.test(val) && !val.includes("=")
                 }
-                value={watch('snList')}
+                value={watch("snList")}
               />
             </div>
 
             <div className="flex justify-end gap-4 flex-none text-[16px]">
               <Button
                 color="primary"
-                disabled={hasError || !watch('snList').length}
+                disabled={hasError || !watch("snList").length}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -155,9 +155,9 @@ export function UpdateStockStatus() {
                   className="flex items-center gap-3 flex-nowrap !py-2"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setValue('snList', []);
-                    setValue('outboundType', 'WHOLESALE');
-                    setValue('resellerId', '');
+                    setValue("snList", []);
+                    setValue("outboundType", "WHOLESALE");
+                    setValue("resellerId", "");
                     setStatusToUpdate(item);
                     setOpen(true);
                   }}

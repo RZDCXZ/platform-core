@@ -1,13 +1,13 @@
-import crypto from 'crypto';
+import crypto from "crypto";
 
 const SALT_LENGTH = 13;
 
 function generateSalt(len) {
   const set =
-    '0123456789abcdefghijklmnopqurstuvwxyzABCDEFGHIJKLMNOPQURSTUVWXYZ';
+    "0123456789abcdefghijklmnopqurstuvwxyzABCDEFGHIJKLMNOPQURSTUVWXYZ";
   const setLen = set.length;
 
-  let salt = '';
+  let salt = "";
   for (let i = 0; i < len; i++) {
     const p = Math.floor(Math.random() * setLen);
     salt += set[p];
@@ -16,7 +16,7 @@ function generateSalt(len) {
 }
 
 function md5(string) {
-  return crypto.createHash('md5').update(string).digest('hex');
+  return crypto.createHash("md5").update(string).digest("hex");
 }
 
 export function createHash(password) {

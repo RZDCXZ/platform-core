@@ -4,11 +4,11 @@ import {
   Gender,
   VdFamilyMember,
   VirtualDevice,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Prop } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Prop } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsDate,
@@ -23,17 +23,17 @@ import {
   Max,
   Min,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
-import { ResourceRole } from 'src/common/resource-role';
-import { IsNonPrimitiveArray } from 'src/common/validate';
-import { MongoEntity } from 'src/mongo';
-import { PalAppPresetPrompt } from 'src/preset-prompt';
+import { ResourceRole } from "src/common/resource-role";
+import { IsNonPrimitiveArray } from "src/common/validate";
+import { MongoEntity } from "src/mongo";
+import { PalAppPresetPrompt } from "src/preset-prompt";
 
 export enum PalAppVdPermissionType {
-  READ = 'READ',
-  WRITE = 'WRITE',
-  ADMIN = 'ADMIN',
+  READ = "READ",
+  WRITE = "WRITE",
+  ADMIN = "ADMIN",
 }
 
 export const PalAppVdRolePermission = {
@@ -48,21 +48,21 @@ export const PalAppVdRolePermission = {
 export const FamilyMemberRelationshipEnum: {
   [K in FamilyMemberRelationship]: K;
 } = {
-  MOM: 'MOM',
-  DAD: 'DAD',
-  GRANDMA: 'GRANDMA',
-  GRANDPA: 'GRANDPA',
-  UNCLE: 'UNCLE',
-  AUNTIE: 'AUNTIE',
-  SISTER: 'SISTER',
-  BROTHER: 'BROTHER',
-  OTHER: 'OTHER',
+  MOM: "MOM",
+  DAD: "DAD",
+  GRANDMA: "GRANDMA",
+  GRANDPA: "GRANDPA",
+  UNCLE: "UNCLE",
+  AUNTIE: "AUNTIE",
+  SISTER: "SISTER",
+  BROTHER: "BROTHER",
+  OTHER: "OTHER",
 };
 
 export const GenderEnum: { [K in Gender]: K } = {
-  MALE: 'MALE',
-  FEMALE: 'FEMALE',
-  UNKNOWN: 'UNKNOWN',
+  MALE: "MALE",
+  FEMALE: "FEMALE",
+  UNKNOWN: "UNKNOWN",
 };
 
 /**
@@ -90,7 +90,7 @@ export class PalAppVdFamilyMemberDoc {
   @IsEnum(FamilyMemberRelationshipEnum)
   @ApiProperty({
     enum: FamilyMemberRelationshipEnum,
-    enumName: 'FamilyMemberRelationship',
+    enumName: "FamilyMemberRelationship",
   })
   relationship?: FamilyMemberRelationship;
 
@@ -173,7 +173,7 @@ export class PalAppChild {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
+  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
   gender?: Gender;
 
   /**
@@ -181,7 +181,7 @@ export class PalAppChild {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
+  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
   calcGender?: Gender;
 
   /**
@@ -558,7 +558,7 @@ export class PalAppVirtualDeviceDoc {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: 'Gender' })
+  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
   @Prop()
   gender?: Gender;
 
@@ -662,7 +662,7 @@ export class PalAppVirtualDeviceDoc {
   @IsString({ each: true })
   @ApiProperty({
     enum: PalAppVdPermissionType,
-    enumName: 'PalAppVdPermissionType',
+    enumName: "PalAppVdPermissionType",
     isArray: true,
   })
   permissions?: string[];

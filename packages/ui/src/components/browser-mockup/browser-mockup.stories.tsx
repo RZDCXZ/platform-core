@@ -95,7 +95,7 @@ export const WithBorder: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    await step('验证 border', async () => {
+    await step("验证 border", async () => {
       const disabledItem = canvasElement.querySelector(".ui-border-base-300");
       await expect(disabledItem).toBeInTheDocument();
     });
@@ -114,7 +114,7 @@ export const WithBackground: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    await step('验证背景色', async () => {
+    await step("验证背景色", async () => {
       const disabledItem = canvasElement.querySelector(".ui-bg-base-300");
       await expect(disabledItem).toBeInTheDocument();
     });

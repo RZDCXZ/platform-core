@@ -1,14 +1,14 @@
-import { OmitType, PickType } from '@nestjs/swagger';
+import { OmitType, PickType } from "@nestjs/swagger";
 
-import { MembershipDoc } from '../entities/membership.entity';
+import { MembershipDoc } from "../entities/membership.entity";
 
 export class CreateMembershipDto extends OmitType(MembershipDoc, [
-  'active',
-  'expireAt',
-  'expiryUnixSec',
-  'userScope',
+  "active",
+  "expireAt",
+  "expiryUnixSec",
+  "userScope",
 ] as const) {}
 
 export class GetMembershipByUserDto extends PickType(MembershipDoc, [
-  'uid',
+  "uid",
 ] as const) {}

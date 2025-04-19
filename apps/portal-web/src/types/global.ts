@@ -1,4 +1,4 @@
-import type { IPrimaryColor, IThemeMode } from '@/types/theme';
+import type { IPrimaryColor, IThemeMode } from "@/types/theme";
 
 export interface IThemeState {
   mode: IThemeMode;

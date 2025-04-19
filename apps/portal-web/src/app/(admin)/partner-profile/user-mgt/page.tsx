@@ -1,23 +1,23 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { getLoginUserInfo } from '@/app/action';
-import { PageContainer } from '@/components/page-container';
-import type { ListUsersQuery } from '@/features/user';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { getLoginUserInfo } from "@/app/action";
+import { PageContainer } from "@/components/page-container";
+import type { ListUsersQuery } from "@/features/user";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
 import {
   getNamespaceByIdOrNs,
   listAllNamespaces,
   listAllUsers,
-} from './action';
-import { PartnerProfileCard } from './partner-profile-card';
-import { PartnerProfileProvider } from './use-partner-profile';
+} from "./action";
+import { PartnerProfileCard } from "./partner-profile-card";
+import { PartnerProfileProvider } from "./use-partner-profile";
 
 export const metadata: Metadata = {
-  title: '用户管理 - Portal',
+  title: "用户管理 - Portal",
 };
 
 const toQuery = (
@@ -50,7 +50,7 @@ async function PartnerProfilePage({
 
   // 设置过滤的命名空间和显示范围
   const showSub =
-    searchParams.showSub === undefined ? true : searchParams.showSub === 'true';
+    searchParams.showSub === undefined ? true : searchParams.showSub === "true";
 
   const filterNs = showSub
     ? (searchParams.nsScope as string) || myInfo.scope
@@ -76,8 +76,8 @@ async function PartnerProfilePage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '我的企业', active: true },
-        { label: '用户管理', active: true },
+        { label: "我的企业", active: true },
+        { label: "用户管理", active: true },
       ]}
       title="用户管理"
     >

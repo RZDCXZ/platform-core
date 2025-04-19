@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsJSON,
@@ -10,39 +10,39 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoBaseDoc, MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
 import {
   AppPushChannelConfig,
   AppPushChannelConfigSchema,
-} from './app-push-channel-config.entity';
+} from "./app-push-channel-config.entity";
 import {
   EmailChannelConfig,
   EmailChannelConfigSchema,
-} from './email-channel-config.entity';
+} from "./email-channel-config.entity";
 import {
   InboxChannelConfig,
   InboxChannelConfigSchema,
-} from './inbox-channel-config.entity';
-import { ProviderAuth, ProviderAuthSchema } from './provider-auth.entity';
+} from "./inbox-channel-config.entity";
+import { ProviderAuth, ProviderAuthSchema } from "./provider-auth.entity";
 import {
   SMSChannelConfig,
   SMSChannelConfigSchema,
-} from './sms-channel-config.entity';
+} from "./sms-channel-config.entity";
 
 export enum ProviderType {
-  JIGUANG = 'JIGUANG', // 极光
-  UMENG = 'UMENG', // 友盟
-  HUOSHAN = 'HUOSHAN', // 火山云
+  JIGUANG = "JIGUANG", // 极光
+  UMENG = "UMENG", // 友盟
+  HUOSHAN = "HUOSHAN", // 火山云
 }
 
 export enum ProviderStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  ERROR = 'ERROR',
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
+  ERROR = "ERROR",
 }
 
 @Schema({ _id: false })
@@ -137,9 +137,9 @@ export const ProviderContactSchema =
 export class ProviderContact extends ProviderContactDoc {}
 
 export enum QuotaReset {
-  DAILY = 'DAILY',
-  MONTHLY = 'MONTHLY',
-  NEVER = 'NEVER',
+  DAILY = "DAILY",
+  MONTHLY = "MONTHLY",
+  NEVER = "NEVER",
 }
 /**
  * 配额信息
@@ -167,7 +167,7 @@ export class ProviderQuotaDoc {
    */
   @IsNotEmpty()
   @IsEnum(QuotaReset)
-  @ApiProperty({ enum: QuotaReset, enumName: 'QuotaReset' })
+  @ApiProperty({ enum: QuotaReset, enumName: "QuotaReset" })
   @Prop()
   reset!: QuotaReset;
 }
@@ -217,7 +217,7 @@ export const ProviderQuotasSchema =
   SchemaFactory.createForClass(ProviderQuotasDoc);
 export class ProviderQuotas extends ProviderQuotasDoc {}
 
-@Schema({ collection: 'push_providers' })
+@Schema({ collection: "push_providers" })
 export class ProviderDoc extends MongoBaseDoc {
   /**
    * 项目ID
@@ -240,7 +240,7 @@ export class ProviderDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(ProviderType)
-  @ApiProperty({ enum: ProviderType, enumName: 'ProviderType' })
+  @ApiProperty({ enum: ProviderType, enumName: "ProviderType" })
   @Prop()
   type!: ProviderType;
 
@@ -257,7 +257,7 @@ export class ProviderDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(ProviderStatus)
-  @ApiProperty({ enum: ProviderStatus, enumName: 'ProviderStatus' })
+  @ApiProperty({ enum: ProviderStatus, enumName: "ProviderStatus" })
   @Prop({ default: ProviderStatus.ACTIVE })
   status!: ProviderStatus;
 

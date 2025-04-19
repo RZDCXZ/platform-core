@@ -74,7 +74,7 @@ export const Default: Story = {
     await step("默认情况下，第一个标签应该处于激活状态", async () => {
       const canvas = within(canvasElement);
       const tabs = canvas.getAllByRole("tab");
-      
+
       await expect(tabs[0]).toHaveClass("ui-tab-active");
       await expect(tabs[1]).not.toHaveClass("ui-tab-active");
       await expect(tabs[2]).not.toHaveClass("ui-tab-active");
@@ -98,13 +98,13 @@ export const Lifted: Story = {
     await step("验证标签状态", async () => {
       const canvas = within(canvasElement);
       const tabs = canvas.getAllByRole("tab");
-      
+
       await expect(tabs[0]).toHaveClass("ui-tab-active");
       await expect(tabs[1]).toHaveClass("ui-tab-disabled");
       await expect(tabs[2]).not.toHaveClass("ui-tab-active");
       await expect(tabs[2]).not.toHaveClass("ui-tab-disabled");
     });
-    
+
     await step("验证 Lifted 样式", async () => {
       const tabsContainer = canvasElement.querySelector(".ui-tabs");
       await expect(tabsContainer).toHaveClass("ui-tabs-lifted");
@@ -164,12 +164,12 @@ export const Sizes: Story = {
   play: async ({ canvasElement, step }) => {
     await step("验证不同尺寸的标签", async () => {
       const tabsContainers = canvasElement.querySelectorAll(".ui-tabs");
-      
+
       await expect(tabsContainers[0]).toHaveClass("ui-tabs-lg");
       await expect(tabsContainers[1]).toHaveClass("ui-tabs-md");
       await expect(tabsContainers[2]).toHaveClass("ui-tabs-sm");
       await expect(tabsContainers[3]).toHaveClass("ui-tabs-xs");
-      
+
       for (let i = 0; i < tabsContainers.length; i++) {
         const tabGroup = within(tabsContainers[i] as HTMLElement);
         const tabs = tabGroup.getAllByRole("tab");
@@ -223,10 +223,10 @@ export const RadioTabBordered: Story = {
     await step("测试 RadioTab 交互", async () => {
       const canvas = within(canvasElement);
       const radioTabs = canvas.getAllByRole("tab");
-      
+
       await userEvent.click(radioTabs[0]);
       await waitFor(() => expect(radioTabs[0]).toBeChecked());
-      
+
       const contents = canvasElement.querySelectorAll(".ui-tab-content");
       await expect(contents[0].textContent).toContain("Content 1");
     });
@@ -278,9 +278,9 @@ export const RadioTabLifted: Story = {
       const canvas = within(canvasElement);
       const radioTabs = canvas.getAllByRole("tab");
       const tabsContainer = canvasElement.querySelector(".ui-tabs");
-      
+
       await expect(tabsContainer).toHaveClass("ui-tabs-lifted");
-      
+
       await userEvent.click(radioTabs[2]);
       await waitFor(() => expect(radioTabs[2]).toBeChecked());
     });
@@ -305,7 +305,7 @@ export const CustomColor: Story = {
     await step("验证自定义颜色样式", async () => {
       const canvas = within(canvasElement);
       const tabs = canvas.getAllByRole("tab");
-      
+
       await expect(tabs[0]).toHaveClass("ui-bg-blue-500");
       await expect(tabs[0]).toHaveClass("ui-text-white");
       await expect(tabs[1]).not.toHaveClass("ui-bg-blue-500");

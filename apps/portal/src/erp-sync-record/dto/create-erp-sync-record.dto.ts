@@ -1,13 +1,13 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsNotEmpty } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
-import { ERPSyncRecordDoc } from '../entities/erp-sync-record.entity';
+import { ERPSyncRecordDoc } from "../entities/erp-sync-record.entity";
 
 export class CreateERPSyncRecordDto extends OmitType(ERPSyncRecordDoc, [
-  'partner',
-  'status',
-  'result',
-  'log',
+  "partner",
+  "status",
+  "result",
+  "log",
 ]) {
   /**
    * 合作伙伴ID

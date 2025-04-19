@@ -1,31 +1,31 @@
-import fs from 'fs';
+import fs from "fs";
 
-import { BullModule } from '@nestjs/bull';
-import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
-import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD, Reflector } from '@nestjs/core';
-import { JwtModule } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
-import { ScheduleModule } from '@nestjs/schedule';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import memcachedStore from 'cache-manager-memcached-store';
-import MemCache from 'memcache-pp';
+import { BullModule } from "@nestjs/bull";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
+import { Inject, MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { JwtModule } from "@nestjs/jwt";
+import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
+import { ScheduleModule } from "@nestjs/schedule";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
 
-import { AccessControlModule, PushAccessControlGuard } from './access-control';
-import { AiotClientModule } from './aiot-client';
-import { AuthModule, JwtAuthGuard } from './auth';
-import { AuthClientModule } from './auth-client';
-import { ChannelModule } from './channel/channel.module';
-import { RouteLoggerMiddleware } from './common/route-logger.middleware';
-import { settings } from './config';
-import { DeliveryRecordModule } from './delivery-record/delivery-record.module';
-import { HelloController } from './hello.controller';
-import { MessageModule } from './message/message.module';
-import { PortalClientModule } from './portal-client';
-import { ProjectModule } from './project/project.module';
-import { ProviderModule } from './provider/provider.module';
-import { RecipientModule } from './recipient/recipient.module';
-import { SMSTemplateModule } from './sms-template/sms-template.module';
+import { AccessControlModule, PushAccessControlGuard } from "./access-control";
+import { AiotClientModule } from "./aiot-client";
+import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthClientModule } from "./auth-client";
+import { ChannelModule } from "./channel/channel.module";
+import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
+import { settings } from "./config";
+import { DeliveryRecordModule } from "./delivery-record/delivery-record.module";
+import { HelloController } from "./hello.controller";
+import { MessageModule } from "./message/message.module";
+import { PortalClientModule } from "./portal-client";
+import { ProjectModule } from "./project/project.module";
+import { ProviderModule } from "./provider/provider.module";
+import { RecipientModule } from "./recipient/recipient.module";
+import { SMSTemplateModule } from "./sms-template/sms-template.module";
 
 @Module({
   imports: [
@@ -44,11 +44,11 @@ import { SMSTemplateModule } from './sms-template/sms-template.module';
     }),
     JwtModule.register({
       global: true,
-      privateKey: fs.readFileSync('ssl/private.key', 'utf-8'),
+      privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
       signOptions: {
         allowInsecureKeySizes: true,
-        algorithm: 'RS256',
-        expiresIn: '60d',
+        algorithm: "RS256",
+        expiresIn: "60d",
       },
     }),
     AccessControlModule,
@@ -84,7 +84,7 @@ export class AppModule implements NestModule {
   constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
 
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
+    consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
   }
 
   async onModuleDestroy() {

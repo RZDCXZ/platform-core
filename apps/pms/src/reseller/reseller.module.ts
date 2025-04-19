@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { Reseller, ResellerSchema } from './entities/reseller.entity';
-import { ResellerController } from './reseller.controller';
-import { ResellerService } from './reseller.service';
+import { Reseller, ResellerSchema } from "./entities/reseller.entity";
+import { ResellerController } from "./reseller.controller";
+import { ResellerService } from "./reseller.service";
 
 @Module({
   imports: [

@@ -1,43 +1,43 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model, Types } from 'mongoose';
-import { createClient, RedisClientType } from 'redis';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model, Types } from "mongoose";
+import { createClient, RedisClientType } from "redis";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreateGearDto } from './dto/create-gear.dto';
-import { GearStateDto } from './dto/gear-state.dto';
-import { GearState } from './entities/gear-state.entity';
-import { GearStats } from './entities/gear-stats.entity';
-import { Gear, GearSchema } from './entities/gear.entity';
-import { GearService, mergeState, mergeStats } from './gear.service';
+import { CreateGearDto } from "./dto/create-gear.dto";
+import { GearStateDto } from "./dto/gear-state.dto";
+import { GearState } from "./entities/gear-state.entity";
+import { GearStats } from "./entities/gear-stats.entity";
+import { Gear, GearSchema } from "./entities/gear.entity";
+import { GearService, mergeState, mergeStats } from "./gear.service";
 
 const { host } = settings.redis;
 
 const mockGearStateDto: GearStateDto = {
   v: 1,
   t: 1704627672474,
-  s: 'sleeping',
+  s: "sleeping",
   ut: 1704627672474,
 };
 
 const mockGearState: GearState = {
   time: 1704627672474,
-  state: 'sleeping',
+  state: "sleeping",
   update_at: 1704627672474,
 };
 
 const mergeStateSrc: GearStateDto = {
   v: 1,
   t: 1704627673474,
-  s: 'ready',
+  s: "ready",
   ut: 1704627673474,
 };
 
 const mergeStateDest: GearState = {
   time: 1704627672474,
-  state: 'sleeping',
+  state: "sleeping",
   update_at: 1704627672474,
 };
 
@@ -58,28 +58,28 @@ const mockGearStats: GearStats = {
     cycle_count: 150,
   },
   wifi_network: {
-    ip: '192.168.1.2',
-    gateway: '192.168.1.1/24',
-    dns: ['192.168.1.1'],
-    ssid: 'HAIVIVI-IoT',
-    bssid: '4a:81:d4:8a:4a:93',
-    security: 'WPA2',
+    ip: "192.168.1.2",
+    gateway: "192.168.1.1/24",
+    dns: ["192.168.1.1"],
+    ssid: "HAIVIVI-IoT",
+    bssid: "4a:81:d4:8a:4a:93",
+    security: "WPA2",
     rssi: -30,
-    mac: '4a:81:d4:8a:4a:93',
+    mac: "4a:81:d4:8a:4a:93",
   },
   system_version: {
     current_build: 1386,
-    currenct_version: '1.0.0',
+    currenct_version: "1.0.0",
     update_at: 1704627672474,
     installing_build: 1456,
-    installing_version: '1.0.0',
+    installing_version: "1.0.0",
     installing_percentage: 20,
   },
   wifi_store: {
     list: [
       {
-        ssid: 'Network1',
-        security: 'WPA2',
+        ssid: "Network1",
+        security: "WPA2",
         last_connect_at: 1704627672474,
       },
     ],
@@ -88,10 +88,10 @@ const mockGearStats: GearStats = {
   wifi_scan: {
     list: [
       {
-        ssid: 'Network1',
+        ssid: "Network1",
         rssi: -45,
-        security: 'WPA2',
-        bssid: '00:1A:2B:3C:4D:5F',
+        security: "WPA2",
+        bssid: "00:1A:2B:3C:4D:5F",
       },
     ],
     update_at: 1704627672474,
@@ -133,12 +133,12 @@ const mergeStatsData: GearStats = {
 };
 
 const mockGear: CreateGearDto = {
-  eid: 'eid',
-  sn: 'sn',
+  eid: "eid",
+  sn: "sn",
 };
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-gear-service-test`;
 
-describe('GearService', () => {
+describe("GearService", () => {
   let mongoConnection: Connection;
   let service: GearService;
   let gearModel: Model<Gear>;
@@ -157,14 +157,14 @@ describe('GearService', () => {
           useValue: gearModel,
         },
         {
-          provide: 'REDIS_CLIENT',
+          provide: "REDIS_CLIENT",
           useValue: redisClient,
         },
         {
-          provide: 'AUTH_CLIENT',
+          provide: "AUTH_CLIENT",
           useValue: {
             getUser: jest.fn().mockResolvedValue({
-              data: { id: 'xxxx', scope: 'mock' },
+              data: { id: "xxxx", scope: "mock" },
             }),
           },
         },
@@ -190,13 +190,13 @@ describe('GearService', () => {
     }
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createGear', () => {
-    it('should create a gear', async () => {
+  describe("createGear", () => {
+    it("should create a gear", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const gear = await service.create(projectId, createBy, mockGear);
@@ -206,8 +206,8 @@ describe('GearService', () => {
     });
   });
 
-  describe('countGear', () => {
-    it('should count gears', async () => {
+  describe("countGear", () => {
+    it("should count gears", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       await service.create(projectId, createBy, mockGear);
@@ -217,30 +217,30 @@ describe('GearService', () => {
 
       // count with updateAt
       count = await service.count(projectId, {
-        updateAt_gte: dayjs().subtract(2, 'hour').toDate(),
-        updateAt_lte: dayjs().subtract(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(2, "hour").toDate(),
+        updateAt_lte: dayjs().subtract(1, "hour").toDate(),
       });
       expect(count).toBe(0);
 
       count = await service.count(projectId, {
-        updateAt_gte: dayjs().subtract(1, 'hour').toDate(),
-        updateAt_lte: dayjs().add(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(1, "hour").toDate(),
+        updateAt_lte: dayjs().add(1, "hour").toDate(),
       });
 
       expect(count).toBe(1);
     });
   });
 
-  describe('listGears', () => {
-    it('should list gears', async () => {
+  describe("listGears", () => {
+    it("should list gears", async () => {
       const projectId1 = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       await service.create(projectId1, createBy, mockGear);
 
       const projectId2 = new Types.ObjectId().toString();
       await service.create(projectId2, createBy, {
-        eid: 'eid2',
-        sn: 'sn2',
+        eid: "eid2",
+        sn: "sn2",
       });
 
       let gears = await service.list(projectId1, {});
@@ -249,23 +249,23 @@ describe('GearService', () => {
 
       // list with updateAt
       gears = await service.list(projectId1, {
-        updateAt_gte: dayjs().subtract(2, 'hour').toDate(),
-        updateAt_lte: dayjs().subtract(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(2, "hour").toDate(),
+        updateAt_lte: dayjs().subtract(1, "hour").toDate(),
       });
 
       expect(gears).toHaveLength(0);
 
       gears = await service.list(projectId1, {
-        updateAt_gte: dayjs().subtract(1, 'hour').toDate(),
-        updateAt_lte: dayjs().add(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(1, "hour").toDate(),
+        updateAt_lte: dayjs().add(1, "hour").toDate(),
       });
 
       expect(gears).toHaveLength(1);
     });
   });
 
-  describe('getGear', () => {
-    it('should get a gear', async () => {
+  describe("getGear", () => {
+    it("should get a gear", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const gear = await service.create(projectId, createBy, mockGear);
@@ -276,8 +276,8 @@ describe('GearService', () => {
     });
   });
 
-  describe('getGearByEid', () => {
-    it('should get a gear', async () => {
+  describe("getGearByEid", () => {
+    it("should get a gear", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const gear = await service.create(projectId, createBy, mockGear);
@@ -288,20 +288,20 @@ describe('GearService', () => {
     });
   });
 
-  describe('updateGear', () => {
-    it('should update a gear', async () => {
+  describe("updateGear", () => {
+    it("should update a gear", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const gear = await service.create(projectId, createBy, mockGear);
-      const updateDoc = { eid: 'eid2' };
+      const updateDoc = { eid: "eid2" };
       const updated = await service.update(gear.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('deleteGear', () => {
-    it('should delete a gear', async () => {
+  describe("deleteGear", () => {
+    it("should delete a gear", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const gear = await service.create(projectId, createBy, mockGear);
@@ -311,39 +311,39 @@ describe('GearService', () => {
     });
   });
 
-  describe('saveGearState', () => {
-    it('should create gear state', async () => {
-      await service.saveGearState('123', mockGearStateDto);
-      expect(await service.getGearStateResult('123')).toMatchObject({
+  describe("saveGearState", () => {
+    it("should create gear state", async () => {
+      await service.saveGearState("123", mockGearStateDto);
+      expect(await service.getGearStateResult("123")).toMatchObject({
         state: mockGearState,
       });
     });
 
-    it('should update gear state', async () => {
-      await service.saveGearState('1234', mockGearStateDto);
-      await service.saveGearState('1234', {
-        s: 'ready',
+    it("should update gear state", async () => {
+      await service.saveGearState("1234", mockGearStateDto);
+      await service.saveGearState("1234", {
+        s: "ready",
         t: mockGearStateDto.t + 1000,
         ut: mockGearStateDto.ut + 1000,
         v: 1,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         state: {
           ...mockGearState,
-          state: 'ready',
+          state: "ready",
           time: mockGearStateDto.t + 1000,
           update_at: mockGearStateDto.ut + 1000,
         },
       });
     });
 
-    it('should not update gear state', async () => {
-      await service.saveGearState('1234', mockGearStateDto);
+    it("should not update gear state", async () => {
+      await service.saveGearState("1234", mockGearStateDto);
 
       // 版本不匹配
       await expect(
-        service.saveGearState('1234', {
-          s: 'ready',
+        service.saveGearState("1234", {
+          s: "ready",
           t: mockGearStateDto.t + 1000,
           ut: mockGearStateDto.ut + 1000,
           v: 2,
@@ -351,57 +351,57 @@ describe('GearService', () => {
       ).rejects.toThrowError();
 
       // 消息延迟
-      await service.saveGearState('1234', {
-        s: 'ready',
+      await service.saveGearState("1234", {
+        s: "ready",
         t: mockGearStateDto.t - 1000,
         ut: mockGearStateDto.ut + 1000,
         v: 1,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         state: mockGearState,
       });
 
-      await service.saveGearState('1234', {
-        s: 'ready',
+      await service.saveGearState("1234", {
+        s: "ready",
         t: mockGearStateDto.t + 1000,
         ut: mockGearStateDto.ut - 1000,
         v: 1,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         state: mockGearState,
       });
     });
 
-    it('should add gear state', async () => {
-      await service.saveGearStats('1234', {
+    it("should add gear state", async () => {
+      await service.saveGearStats("1234", {
         ...mockGearStats,
         version: 1,
       });
-      await service.saveGearState('1234', mockGearStateDto);
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      await service.saveGearState("1234", mockGearStateDto);
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         state: mockGearState,
         stats: mockGearStats,
       });
     });
   });
 
-  describe('saveGearStats', () => {
-    it('should create gear stats', async () => {
-      await service.saveGearStats('1234', {
+  describe("saveGearStats", () => {
+    it("should create gear stats", async () => {
+      await service.saveGearStats("1234", {
         ...mockGearStats,
         version: 1,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         stats: mockGearStats,
       });
     });
 
-    it('should update gear state', async () => {
-      await service.saveGearStats('1234', {
+    it("should update gear state", async () => {
+      await service.saveGearStats("1234", {
         ...mockGearStats,
         version: 1,
       });
-      await service.saveGearStats('1234', {
+      await service.saveGearStats("1234", {
         version: 1,
         volume: {
           update_at: mockGearStats.volume.update_at + 1000,
@@ -409,7 +409,7 @@ describe('GearService', () => {
         },
         time: mockGearStats.time + 1000,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         stats: {
           ...mockGearStats,
           volume: {
@@ -421,21 +421,21 @@ describe('GearService', () => {
       });
     });
 
-    it('should not update gear state', async () => {
+    it("should not update gear state", async () => {
       // 版本不匹配
       await expect(
-        service.saveGearStats('1234', {
+        service.saveGearStats("1234", {
           ...mockGearStats,
           version: 2,
         }),
       ).rejects.toThrowError();
 
-      await service.saveGearStats('1234', {
+      await service.saveGearStats("1234", {
         ...mockGearStats,
         version: 1,
       });
 
-      await service.saveGearStats('1234', {
+      await service.saveGearStats("1234", {
         version: 1,
         volume: {
           update_at: mockGearStats.volume.update_at + 1000,
@@ -443,26 +443,26 @@ describe('GearService', () => {
         },
         time: mockGearStats.time - 1000,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         stats: mockGearStats,
       });
 
-      await service.saveGearStats('1234', {
+      await service.saveGearStats("1234", {
         version: 1,
         wifi_scan: {
           list: [
             {
-              ssid: '11111',
+              ssid: "11111",
               rssi: -45,
-              security: '11111',
-              bssid: '1111',
+              security: "11111",
+              bssid: "1111",
             },
           ],
           update_at: mockGearStats.wifi_scan.update_at - 100,
         },
         time: mockGearStats.time + 1000,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         stats: {
           ...mockGearStats,
           time: mockGearStats.time + 1000,
@@ -470,57 +470,57 @@ describe('GearService', () => {
       });
     });
 
-    it('should add gear stats', async () => {
-      await service.saveGearState('1234', mockGearStateDto);
-      await service.saveGearStats('1234', {
+    it("should add gear stats", async () => {
+      await service.saveGearState("1234", mockGearStateDto);
+      await service.saveGearStats("1234", {
         ...mockGearStats,
         version: 1,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         stats: mockGearStats,
         state: mockGearState,
       });
     });
   });
 
-  describe('getGearStateResult', () => {
-    it('should get gear state result to be null', async () => {
-      expect(await service.getGearStateResult('1234')).toMatchObject({});
+  describe("getGearStateResult", () => {
+    it("should get gear state result to be null", async () => {
+      expect(await service.getGearStateResult("1234")).toMatchObject({});
     });
 
-    it('should get gear state result to be real', async () => {
-      await service.saveGearState('1234', mockGearStateDto);
-      await service.saveGearStats('1234', {
+    it("should get gear state result to be real", async () => {
+      await service.saveGearState("1234", mockGearStateDto);
+      await service.saveGearStats("1234", {
         ...mockGearStats,
         version: 1,
       });
-      expect(await service.getGearStateResult('1234')).toMatchObject({
+      expect(await service.getGearStateResult("1234")).toMatchObject({
         stats: mockGearStats,
         state: mockGearState,
       });
     });
   });
 
-  describe('mergeState', () => {
-    it('src version should equal 1', () => {
+  describe("mergeState", () => {
+    it("src version should equal 1", () => {
       const src = { ...mergeStateSrc, v: 2 };
       const dest = mergeStateDest;
       expect(mergeState(dest, src)).toEqual(dest);
     });
 
-    it('src t should more than dest time', () => {
+    it("src t should more than dest time", () => {
       const src = { ...mergeStateSrc, t: mergeStateSrc.t - 2000 };
       const dest = mergeStateDest;
       expect(mergeState(dest, src)).toEqual(dest);
     });
 
-    it('src ut should no less than dest update_at', () => {
+    it("src ut should no less than dest update_at", () => {
       const src = { ...mergeStateSrc, t: mergeStateSrc.ut - 2000 };
       const dest = mergeStateDest;
       expect(mergeState(dest, src)).toEqual(dest);
     });
 
-    it('should update', () => {
+    it("should update", () => {
       const src = mergeStateSrc;
       const dest = mergeStateDest;
       expect(mergeState(dest, src)).toMatchObject({
@@ -531,8 +531,8 @@ describe('GearService', () => {
     });
   });
 
-  describe('mergeStats', () => {
-    it('src version should equal 1', () => {
+  describe("mergeStats", () => {
+    it("src version should equal 1", () => {
       const src = {
         ...mergeStatsData,
         time: mockGearStats.time + 1000,
@@ -542,7 +542,7 @@ describe('GearService', () => {
       expect(mergeStats(dest, src)).toEqual(dest);
     });
 
-    it('src t should more than dest time', () => {
+    it("src t should more than dest time", () => {
       const src = {
         ...mergeStatsData,
         time: mergeStatsData.time - 1000,
@@ -552,7 +552,7 @@ describe('GearService', () => {
       expect(mergeStats(dest, src)).toEqual(dest);
     });
 
-    it('add key if not exist', () => {
+    it("add key if not exist", () => {
       const src = {
         time: mergeStatsData.time + 1000,
         last_reset_at: mergeStatsData.last_reset_at,
@@ -567,7 +567,7 @@ describe('GearService', () => {
       expect(result.battery).toEqual(src.battery);
     });
 
-    it('keep last_reset_at if no more than dest', () => {
+    it("keep last_reset_at if no more than dest", () => {
       const src = {
         time: mergeStatsData.time + 1000,
         last_reset_at: mergeStatsData.last_reset_at - 1000,
@@ -580,7 +580,7 @@ describe('GearService', () => {
       expect(mergeStats(dest, src).last_reset_at).toEqual(dest.last_reset_at);
     });
 
-    it('update last_reset_at if more than dest', () => {
+    it("update last_reset_at if more than dest", () => {
       const src = {
         time: mergeStatsData.time + 1000,
         last_reset_at: mergeStatsData.last_reset_at + 1000,
@@ -593,7 +593,7 @@ describe('GearService', () => {
       expect(mergeStats(dest, src).last_reset_at).toEqual(src.last_reset_at);
     });
 
-    it('key key if no shouldUpdate and no isInvalid', () => {
+    it("key key if no shouldUpdate and no isInvalid", () => {
       const src = {
         time: mergeStatsData.time + 1000,
         last_reset_at: mergeStatsData.last_reset_at,
@@ -614,7 +614,7 @@ describe('GearService', () => {
       );
     });
 
-    it('update key if shouldUpdate', () => {
+    it("update key if shouldUpdate", () => {
       const src = {
         time: mergeStatsData.time + 1000,
         last_reset_at: mergeStatsData.last_reset_at,
@@ -632,7 +632,7 @@ describe('GearService', () => {
       expect(mergeStats(dest, src).volume).toEqual(src.volume);
     });
 
-    it('update key if no shouldUpdate but isInvalid', () => {
+    it("update key if no shouldUpdate but isInvalid", () => {
       const src = {
         time: mergeStatsData.time + 1000,
         last_reset_at: mergeStatsData.last_reset_at,
@@ -652,12 +652,12 @@ describe('GearService', () => {
     });
   });
 
-  describe('updateConnectionState', () => {
+  describe("updateConnectionState", () => {
     let gear: Gear;
     const firstSeenAt = 1725347957561;
-    const firstSeenIp = '192.168.0.10';
+    const firstSeenIp = "192.168.0.10";
     const lastSeenAt = 1725348313286;
-    const lastSeenIp = '192.168.0.11';
+    const lastSeenIp = "192.168.0.11";
 
     beforeEach(async () => {
       const projectId = new Types.ObjectId().toString();
@@ -665,7 +665,7 @@ describe('GearService', () => {
       gear = await service.create(projectId, createBy, mockGear);
     });
 
-    it('should update gear firstSeenIp and firstSeenAt', async () => {
+    it("should update gear firstSeenIp and firstSeenAt", async () => {
       await service.updateConnectState(gear.id, firstSeenIp, firstSeenAt);
       const result = await service.get(gear.id);
       expect({
@@ -681,7 +681,7 @@ describe('GearService', () => {
       });
     });
 
-    it('should update gear lastSeenIp and lastSeenAt', async () => {
+    it("should update gear lastSeenIp and lastSeenAt", async () => {
       await service.updateConnectState(gear.id, firstSeenIp, firstSeenAt);
       const firstResult = await service.get(gear.id);
       await service.updateConnectState(gear.id, lastSeenIp, lastSeenAt);

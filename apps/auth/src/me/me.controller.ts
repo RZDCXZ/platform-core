@@ -14,8 +14,8 @@ import {
   Req,
   Request,
   UseGuards,
-} from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
+} from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -23,12 +23,12 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
-import { getScope } from '@repo/ts-utils/helpers';
-import { addShortTimeSpan } from '@repo/ts-utils/helpers';
-import { lodash } from '@repo/ts-utils/lodash';
-import { nanoid } from 'nanoid';
+} from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
+import { getScope } from "@repo/ts-utils/helpers";
+import { addShortTimeSpan } from "@repo/ts-utils/helpers";
+import { lodash } from "@repo/ts-utils/lodash";
+import { nanoid } from "nanoid";
 
 import {
   EmailAuthGuard,
@@ -36,15 +36,15 @@ import {
   LocalAuthGuard,
   PhoneAuthGuard,
   RequestWithPassport,
-} from 'src/auth';
+} from "src/auth";
 import {
   CaptchaPurpose,
   CaptchaScopeSource,
   WithCaptchaGuard,
-} from 'src/captcha';
-import { errCodes, Public } from 'src/common';
-import { settings } from 'src/config';
-import { Namespace, NamespaceService } from 'src/namespace';
+} from "src/captcha";
+import { errCodes, Public } from "src/common";
+import { settings } from "src/config";
+import { Namespace, NamespaceService } from "src/namespace";
 import {
   LoginSessionByEmailDto,
   LoginSessionByPhoneDto,
@@ -52,31 +52,31 @@ import {
   RefreshSessionDto,
   SessionService,
   SessionWithToken,
-} from 'src/session';
-import { LogoutSessionDto } from 'src/session/dto/logout-session.dto';
-import { UserService } from 'src/user';
-import { CreateUserDto } from 'src/user/dto/create-user.dto';
-import { Identity, UserDocument } from 'src/user/entities/user.entity';
-import { VerifyIdentityService } from 'src/user/verify-identity.service';
+} from "src/session";
+import { LogoutSessionDto } from "src/session/dto/logout-session.dto";
+import { UserService } from "src/user";
+import { CreateUserDto } from "src/user/dto/create-user.dto";
+import { Identity, UserDocument } from "src/user/entities/user.entity";
+import { VerifyIdentityService } from "src/user/verify-identity.service";
 
 import {
   RegisterUserByEmailDto,
   RegisterUserByPhoneDto,
   RegisterUserByUsernameDto,
-} from './dto/register.dto';
-import { ResetMyPasswordDto } from './dto/reset-password.dto';
-import { UpdateMyInfoDto } from './dto/update-info.dto';
-import { UpdateMyPasswordDto } from './dto/update-me-password.dto';
+} from "./dto/register.dto";
+import { ResetMyPasswordDto } from "./dto/reset-password.dto";
+import { UpdateMyInfoDto } from "./dto/update-info.dto";
+import { UpdateMyPasswordDto } from "./dto/update-me-password.dto";
 import {
   UpdateMyEmailDto,
   UpdateMyPhoneDto,
-} from './dto/update-phone-email.dto';
-import { VerifyIdentityDto } from './dto/verify-identity.dto';
-import { MyInfo } from './entities/my-info.entity';
+} from "./dto/update-phone-email.dto";
+import { VerifyIdentityDto } from "./dto/verify-identity.dto";
+import { MyInfo } from "./entities/my-info.entity";
 
-const LOGIN_SESSION_EXPIRES_IN = '7d';
-const LOGIN_TOKEN_EXPIRES_IN = '1d';
-const DEFAULT_TOKEN_EXPIRES_IN = '1h';
+const LOGIN_SESSION_EXPIRES_IN = "7d";
+const LOGIN_TOKEN_EXPIRES_IN = "1d";
+const DEFAULT_TOKEN_EXPIRES_IN = "1h";
 
 const assertUser = (user: UserDocument) => {
   if (!user) {
@@ -87,9 +87,9 @@ const assertUser = (user: UserDocument) => {
   }
 };
 
-@ApiTags('me')
+@ApiTags("me")
 @ApiBearerAuth()
-@Controller('me')
+@Controller("me")
 export class MeController {
   constructor(
     private readonly userService: UserService,
@@ -108,7 +108,7 @@ export class MeController {
       expireAt: addShortTimeSpan(
         LOGIN_SESSION_EXPIRES_IN,
         settings.jwt.manual
-          ? dayjs().subtract(settings.jwt.manualIatSec, 'second').toDate()
+          ? dayjs().subtract(settings.jwt.manualIatSec, "second").toDate()
           : undefined,
       ),
       tokenExpiresIn: LOGIN_TOKEN_EXPIRES_IN,
@@ -121,7 +121,7 @@ export class MeController {
     };
     if (settings.jwt.manual) {
       jwtpayload.iat = dayjs()
-        .subtract(settings.jwt.manualIatSec, 'second')
+        .subtract(settings.jwt.manualIatSec, "second")
         .unix();
     }
 
@@ -132,7 +132,7 @@ export class MeController {
     const tokenExpireAt = addShortTimeSpan(
       LOGIN_TOKEN_EXPIRES_IN,
       settings.jwt.manual
-        ? dayjs().subtract(settings.jwt.manualIatSec, 'second').toDate()
+        ? dayjs().subtract(settings.jwt.manualIatSec, "second").toDate()
         : undefined,
     );
 
@@ -150,30 +150,30 @@ export class MeController {
   /**
    * Get my info
    */
-  @ApiOperation({ operationId: 'getMyInfo' })
+  @ApiOperation({ operationId: "getMyInfo" })
   @ApiOkResponse({
-    description: 'The info of mine.',
+    description: "The info of mine.",
     type: MyInfo,
   })
-  @Get('info')
+  @Get("info")
   async getInfo(@Req() req: RequestWithPassport) {
     const me = await this.userService.get(req.user.subject, { password: true });
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, '_password')),
+      hasPassword: Boolean(lodash.get(me, "_password")),
     };
   }
 
   /**
    * Update my info
    */
-  @ApiOperation({ operationId: 'updateMyInfo' })
+  @ApiOperation({ operationId: "updateMyInfo" })
   @ApiOkResponse({
-    description: 'The info of mine has been updated.',
+    description: "The info of mine has been updated.",
     type: MyInfo,
   })
-  @Patch('info')
+  @Patch("info")
   async updateInfo(
     @Req() req: RequestWithPassport,
     @Body() updateDto: UpdateMyInfoDto,
@@ -183,19 +183,19 @@ export class MeController {
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, '_password')),
+      hasPassword: Boolean(lodash.get(me, "_password")),
     };
   }
 
   /**
    * Update my password
    */
-  @ApiOperation({ operationId: 'updateMyPassword' })
+  @ApiOperation({ operationId: "updateMyPassword" })
   @ApiOkResponse({
-    description: 'The password of mine has been updated.',
+    description: "The password of mine has been updated.",
     type: MyInfo,
   })
-  @Patch('password')
+  @Patch("password")
   async updatePassword(
     @Req() req: RequestWithPassport,
     @Body() updateDto: UpdateMyPasswordDto,
@@ -205,7 +205,7 @@ export class MeController {
 
     const { oldPassword, newPassword } = updateDto;
 
-    const hasPassword = Boolean(lodash.get(me, '_password'));
+    const hasPassword = Boolean(lodash.get(me, "_password"));
 
     if (!hasPassword) {
       me.password = newPassword;
@@ -220,7 +220,7 @@ export class MeController {
         details: [
           {
             message: `Old passwords do not match`,
-            field: 'oldPassword',
+            field: "oldPassword",
           },
         ],
       });
@@ -231,7 +231,7 @@ export class MeController {
     this.namespaceService.passwordValidate(
       newPassword,
       scope?.passwordRegExp,
-      'newPassword',
+      "newPassword",
     );
 
     me.password = newPassword;
@@ -242,14 +242,14 @@ export class MeController {
   /**
    * Reset my password
    */
-  @ApiOperation({ operationId: 'resetMyPassword' })
+  @ApiOperation({ operationId: "resetMyPassword" })
   @ApiOkResponse({
-    description: 'The password of mine has been reset.',
+    description: "The password of mine has been reset.",
     type: MyInfo,
   })
   @Public()
   @WithCaptchaGuard(CaptchaPurpose.RESET_PASSWORD)
-  @Post('@resetPassword')
+  @Post("@resetPassword")
   async resetPassword(@Body() resetDto: ResetMyPasswordDto) {
     const { phone, email, scope, newPassword, dialingPrefix } = resetDto;
     let me: UserDocument;
@@ -270,11 +270,11 @@ export class MeController {
         details: [
           {
             message: `User ${phone || email} not found in scope ${scope}.`,
-            field: 'phone',
+            field: "phone",
           },
           {
             message: `User ${phone || email} not found in scope ${scope}.`,
-            field: 'email',
+            field: "email",
           },
         ],
       });
@@ -285,7 +285,7 @@ export class MeController {
     this.namespaceService.passwordValidate(
       newPassword,
       namespace?.passwordRegExp,
-      'newPassword',
+      "newPassword",
     );
 
     me.password = newPassword;
@@ -296,14 +296,14 @@ export class MeController {
   /**
    * Register user by phone
    */
-  @ApiOperation({ operationId: 'registerUserByPhone' })
+  @ApiOperation({ operationId: "registerUserByPhone" })
   @ApiCreatedResponse({
-    description: 'The user has been successfully created.',
+    description: "The user has been successfully created.",
     type: SessionWithToken,
   })
   @Public()
   @WithCaptchaGuard(CaptchaPurpose.REGISTER)
-  @Post('@registerByPhone')
+  @Post("@registerByPhone")
   async registerByPhone(@Body() dto: RegisterUserByPhoneDto) {
     const { scope, phone, dialingPrefix, password } = dto;
     const createBody: CreateUserDto = { phone, ns: scope, dialingPrefix };
@@ -334,14 +334,14 @@ export class MeController {
   /**
    * Register user by email
    */
-  @ApiOperation({ operationId: 'registerUserByEmail' })
+  @ApiOperation({ operationId: "registerUserByEmail" })
   @ApiCreatedResponse({
-    description: 'The user has been successfully created.',
+    description: "The user has been successfully created.",
     type: SessionWithToken,
   })
   @Public()
   @WithCaptchaGuard(CaptchaPurpose.REGISTER)
-  @Post('@registerByEmail')
+  @Post("@registerByEmail")
   async registerByEmail(@Body() dto: RegisterUserByEmailDto) {
     const { scope, email, password } = dto;
     const createBody: CreateUserDto = { email, ns: scope };
@@ -372,13 +372,13 @@ export class MeController {
   /**
    * Register user by username and password
    */
-  @ApiOperation({ operationId: 'register' })
+  @ApiOperation({ operationId: "register" })
   @ApiCreatedResponse({
-    description: 'The user has been successfully created.',
+    description: "The user has been successfully created.",
     type: SessionWithToken,
   })
   @Public()
-  @Post('@register')
+  @Post("@register")
   async register(
     @Body() dto: RegisterUserByUsernameDto,
     @Request() req: RequestWithPassport,
@@ -394,7 +394,7 @@ export class MeController {
           details: [
             {
               message: `Namespace ${scope} not found.`,
-              field: 'scope',
+              field: "scope",
             },
           ],
         });
@@ -413,7 +413,7 @@ export class MeController {
     }
 
     // 获取客户端IP
-    const clientIp = lodash.get(req, 'user.clientIp');
+    const clientIp = lodash.get(req, "user.clientIp");
 
     // 添加用户登录信息
     if (clientIp) {
@@ -435,22 +435,22 @@ export class MeController {
    * @param loginSessionDto
    * @returns session
    */
-  @ApiOperation({ operationId: 'login' })
+  @ApiOperation({ operationId: "login" })
   @ApiCreatedResponse({
-    description: 'The session which is created by login.',
+    description: "The session which is created by login.",
     type: SessionWithToken,
   })
   @Public()
   @UseGuards(LocalAuthGuard)
-  @Post('@login')
+  @Post("@login")
   @HttpCode(200)
   async login(
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionDto, // eslint-disable-line
   ): Promise<SessionWithToken> {
-    const userId = lodash.get(req, 'user.subject');
+    const userId = lodash.get(req, "user.subject");
 
-    const clientIp = lodash.get(req, 'user.clientIp');
+    const clientIp = lodash.get(req, "user.clientIp");
     if (clientIp) {
       // 更新最后登录IP
       await this.userService.updateIp(userId, clientIp);
@@ -458,7 +458,7 @@ export class MeController {
 
     const user = await this.userService.findByIdWithPassword(userId);
 
-    return this.sessionForLogon(userId, Boolean(lodash.get(user, '_password')));
+    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
   }
 
   /**
@@ -468,9 +468,9 @@ export class MeController {
    * @param LoginSessionByPhoneDto
    * @returns session
    */
-  @ApiOperation({ operationId: 'loginByPhone' })
+  @ApiOperation({ operationId: "loginByPhone" })
   @ApiCreatedResponse({
-    description: 'The session which is created by login.',
+    description: "The session which is created by login.",
     type: SessionWithToken,
   })
   @Public()
@@ -479,14 +479,14 @@ export class MeController {
     CaptchaScopeSource.BODY,
     PhoneAuthGuard,
   )
-  @Post('@loginByPhone')
+  @Post("@loginByPhone")
   @HttpCode(200)
   async loginByPhone(
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionByPhoneDto,
   ): Promise<SessionWithToken> {
-    let userId = lodash.get(req, 'user.subject');
-    const clientIp = lodash.get(req, 'user.clientIp');
+    let userId = lodash.get(req, "user.subject");
+    const clientIp = lodash.get(req, "user.clientIp");
 
     if (!userId) {
       // 需要创建用户
@@ -501,7 +501,7 @@ export class MeController {
             details: [
               {
                 message: `Namespace ${scope} not found.`,
-                field: 'scope',
+                field: "scope",
               },
             ],
           });
@@ -526,7 +526,7 @@ export class MeController {
     }
 
     const user = await this.userService.findByIdWithPassword(userId);
-    return this.sessionForLogon(userId, Boolean(lodash.get(user, '_password')));
+    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
   }
 
   /**
@@ -536,9 +536,9 @@ export class MeController {
    * @param LoginSessionByEmailDto
    * @returns session
    */
-  @ApiOperation({ operationId: 'loginByEmail' })
+  @ApiOperation({ operationId: "loginByEmail" })
   @ApiCreatedResponse({
-    description: 'The session which is created by login.',
+    description: "The session which is created by login.",
     type: SessionWithToken,
   })
   @Public()
@@ -547,14 +547,14 @@ export class MeController {
     CaptchaScopeSource.BODY,
     EmailAuthGuard,
   )
-  @Post('@loginByEmail')
+  @Post("@loginByEmail")
   @HttpCode(200)
   async loginByEmail(
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionByEmailDto,
   ): Promise<SessionWithToken> {
-    let userId = lodash.get(req, 'user.subject');
-    const clientIp = lodash.get(req, 'user.clientIp');
+    let userId = lodash.get(req, "user.subject");
+    const clientIp = lodash.get(req, "user.clientIp");
 
     if (!userId) {
       // 需要创建用户
@@ -569,7 +569,7 @@ export class MeController {
             details: [
               {
                 message: `Namespace ${scope} not found.`,
-                field: 'scope',
+                field: "scope",
               },
             ],
           });
@@ -593,7 +593,7 @@ export class MeController {
     }
 
     const user = await this.userService.findByIdWithPassword(userId);
-    return this.sessionForLogon(userId, Boolean(lodash.get(user, '_password')));
+    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
   }
 
   /**
@@ -602,13 +602,13 @@ export class MeController {
    * @param UpdateMyEmailDto
    * @returns MyInfo
    */
-  @ApiOperation({ operationId: 'updateMyEmail' })
+  @ApiOperation({ operationId: "updateMyEmail" })
   @ApiOkResponse({
-    description: 'The email of mine has been updated.',
+    description: "The email of mine has been updated.",
     type: MyInfo,
   })
   @WithCaptchaGuard(CaptchaPurpose.UPDATE_EMAIL, CaptchaScopeSource.TOKEN)
-  @Patch('email')
+  @Patch("email")
   async updateEmail(
     @Request() req: RequestWithPassport,
     @Body() updateDto: UpdateMyEmailDto,
@@ -618,7 +618,7 @@ export class MeController {
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, '_password')),
+      hasPassword: Boolean(lodash.get(me, "_password")),
     };
   }
 
@@ -628,13 +628,13 @@ export class MeController {
    * @param UpdateMyPhoneDto
    * @returns MyInfo
    */
-  @ApiOperation({ operationId: 'updateMyPhone' })
+  @ApiOperation({ operationId: "updateMyPhone" })
   @ApiOkResponse({
-    description: 'The phone number of mine has been updated.',
+    description: "The phone number of mine has been updated.",
     type: MyInfo,
   })
   @WithCaptchaGuard(CaptchaPurpose.UPDATE_PHONE, CaptchaScopeSource.TOKEN)
-  @Patch('phone')
+  @Patch("phone")
   async updatePhone(
     @Request() req: RequestWithPassport,
     @Body() updateDto: UpdateMyPhoneDto,
@@ -645,7 +645,7 @@ export class MeController {
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, '_password')),
+      hasPassword: Boolean(lodash.get(me, "_password")),
     };
   }
 
@@ -656,9 +656,9 @@ export class MeController {
    * @param logoutSessionDto
    * @returns session
    */
-  @ApiOperation({ operationId: 'logout' })
-  @ApiNoContentResponse({ description: 'No content.' })
-  @Post('@logout')
+  @ApiOperation({ operationId: "logout" })
+  @ApiNoContentResponse({ description: "No content." })
+  @Post("@logout")
   @HttpCode(HttpStatus.NO_CONTENT)
   async logout(
     @Request() req: RequestWithPassport,
@@ -672,7 +672,7 @@ export class MeController {
         details: [
           {
             message: `key ${body.key} not found.`,
-            field: 'key',
+            field: "key",
           },
         ],
       });
@@ -681,7 +681,7 @@ export class MeController {
     if (session.user.id !== req.user.subject) {
       throw new ForbiddenException({
         code: errCodes.SESSION_CANNOT_BE_DELETED,
-        message: 'You can only delete your own session.',
+        message: "You can only delete your own session.",
       });
     }
 
@@ -696,13 +696,13 @@ export class MeController {
    * @param refreshSessionDto
    * @returns session
    */
-  @ApiOperation({ operationId: 'refreshSession' })
+  @ApiOperation({ operationId: "refreshSession" })
   @ApiCreatedResponse({
-    description: 'The session has been successfully refreshed.',
+    description: "The session has been successfully refreshed.",
     type: SessionWithToken,
   })
   @Public()
-  @Post('@refresh')
+  @Post("@refresh")
   @HttpCode(200)
   async refresh(
     @Body() refreshSessionDto: RefreshSessionDto,
@@ -716,7 +716,7 @@ export class MeController {
         details: [
           {
             message: `key ${refreshSessionDto.key} not found.`,
-            field: 'key',
+            field: "key",
           },
         ],
       });
@@ -724,12 +724,12 @@ export class MeController {
     if (session.expireAt.getTime() < Date.now()) {
       throw new ForbiddenException({
         code: errCodes.SESSION_EXPIRED,
-        message: 'Session has expired.',
+        message: "Session has expired.",
       });
     }
 
     // 获取客户端IP并更新用户登录信息
-    const clientIp = lodash.get(req, 'user.clientIp');
+    const clientIp = lodash.get(req, "user.clientIp");
     if (clientIp) {
       await this.userService.updateIp(session.user.id, clientIp);
     }
@@ -750,7 +750,7 @@ export class MeController {
       ns: session.user.ns,
       super: session.user.super,
       acl: session.acl,
-      iat: dayjs().subtract(1, 'minute').unix(),
+      iat: dayjs().subtract(1, "minute").unix(),
     };
     const token = this.jwtService.sign(jwtpayload, {
       expiresIn,
@@ -768,7 +768,7 @@ export class MeController {
       tokenExpireAt,
     };
 
-    res.user.hasPassword = Boolean(lodash.get(me, '_password'));
+    res.user.hasPassword = Boolean(lodash.get(me, "_password"));
     return res;
   }
 
@@ -778,12 +778,12 @@ export class MeController {
    * @param verifyIdentityDto
    * @returns Identity
    */
-  @ApiOperation({ operationId: 'verifyIdentity' })
+  @ApiOperation({ operationId: "verifyIdentity" })
   @ApiCreatedResponse({
-    description: 'The user has been identity verified.',
+    description: "The user has been identity verified.",
     type: Identity,
   })
-  @Post('@verifyIdentity')
+  @Post("@verifyIdentity")
   @HttpCode(200)
   async verifyIdentity(
     @Request() req: RequestWithPassport,
@@ -822,7 +822,7 @@ export class MeController {
         details: [
           {
             message: JSON.stringify(e),
-            field: 'identity',
+            field: "identity",
           },
         ],
       });
@@ -844,8 +844,8 @@ export class MeController {
   /**
    * 清空用户
    */
-  @ApiOperation({ operationId: 'deleteMe' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteMe" })
+  @ApiNoContentResponse({ description: "No content." })
   @Delete()
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteMe(@Request() req: RequestWithPassport): Promise<void> {

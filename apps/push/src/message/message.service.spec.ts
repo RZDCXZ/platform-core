@@ -1,33 +1,33 @@
-import { faker } from '@faker-js/faker';
-import { listUsers } from '@haivivi/auth-sdk-ts-fetch';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   Message,
   MessagePushActionEnum,
   MessageSchema,
   MessageStatus,
-} from 'src/message/entities/message.entity';
-import { CreateProjectDto } from 'src/project/dto/create-project.dto';
+} from "src/message/entities/message.entity";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from 'src/project/entities/project.entity';
-import { ProjectService } from 'src/project/project.service';
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
 
-import { CreateMessageDto } from './dto/create-message.dto';
-import { UpdateMessageDto } from './dto/update-message.dto';
-import { MessageService } from './message.service';
+import { CreateMessageDto } from "./dto/create-message.dto";
+import { UpdateMessageDto } from "./dto/update-message.dto";
+import { MessageService } from "./message.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -42,7 +42,7 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
   contents: {
     appPush: [
       {
-        languageCode: 'zh-CN',
+        languageCode: "zh-CN",
         title: faker.string.alphanumeric(),
         body: faker.string.alphanumeric(),
         icon: faker.string.alphanumeric(),
@@ -50,8 +50,8 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
         sound: faker.string.alphanumeric(),
         badge: faker.number.int({ min: 0, max: 100 }),
         action: MessagePushActionEnum.INTERNAL_ACTION,
-        displayType: 'type',
-        displayStyle: 'style',
+        displayType: "type",
+        displayStyle: "style",
       },
     ],
   },
@@ -71,15 +71,15 @@ const mockUsers = [
   },
 ];
 
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   listUsers: jest.fn(),
 }));
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('MessageService', () => {
+describe("MessageService", () => {
   let messageService: MessageService;
   let projectService: ProjectService;
   let mongoConnection: Connection;
@@ -145,14 +145,14 @@ describe('MessageService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(messageModel).toBeDefined();
     expect(messageService).toBeDefined();
   });
 
-  describe('createMessage', () => {
-    it('should create a message', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("createMessage", () => {
+    it("should create a message", async () => {
+      const project = await projectService.create(mockProject("key"));
       const toBeCreated = mockMessage(project.id);
       const message = await messageService.create(toBeCreated);
 
@@ -161,12 +161,12 @@ describe('MessageService', () => {
     });
   });
 
-  describe('updateMessage', () => {
-    it('should update a message', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("updateMessage", () => {
+    it("should update a message", async () => {
+      const project = await projectService.create(mockProject("key"));
       const message = await messageService.create(mockMessage(project.id));
       const updateDto: UpdateMessageDto = {
-        title: 'title',
+        title: "title",
         updateBy: new ObjectId().toString(),
       };
       const updated = await messageService.update(message.id, updateDto);
@@ -176,9 +176,9 @@ describe('MessageService', () => {
     });
   });
 
-  describe('listTitle', () => {
-    it('should list title', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("listTitle", () => {
+    it("should list title", async () => {
+      const project = await projectService.create(mockProject("key"));
       await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
@@ -188,8 +188,8 @@ describe('MessageService', () => {
       expect(titles).toHaveLength(3);
     });
 
-    it('should list title include deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list title include deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const message1 = await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
@@ -209,8 +209,8 @@ describe('MessageService', () => {
       expect(messages).toHaveLength(3);
     });
 
-    it('should list message only deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list message only deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const message1 = await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
@@ -231,9 +231,9 @@ describe('MessageService', () => {
     });
   });
 
-  describe('countMessage', () => {
-    it('should count message', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("countMessage", () => {
+    it("should count message", async () => {
+      const project = await projectService.create(mockProject("key"));
       await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
       await messageService.create(mockMessage(project.id));
@@ -244,9 +244,9 @@ describe('MessageService', () => {
     });
   });
 
-  describe('getMessage', () => {
-    it('should get a message', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("getMessage", () => {
+    it("should get a message", async () => {
+      const project = await projectService.create(mockProject("key"));
       const created = await messageService.create(mockMessage(project.id));
       const found = await messageService.get(created.id);
 
@@ -254,15 +254,15 @@ describe('MessageService', () => {
       expect(found?.id).toBe(created.id);
     });
 
-    it('should return null for non-existent message', async () => {
+    it("should return null for non-existent message", async () => {
       const found = await messageService.get(faker.database.mongodbObjectId());
       expect(found).toBeNull();
     });
   });
 
-  describe('deleteMessage', () => {
-    it('should delete a message', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("deleteMessage", () => {
+    it("should delete a message", async () => {
+      const project = await projectService.create(mockProject("key"));
       const message = await messageService.create(mockMessage(project.id));
       await messageService.delete(message.id, {
         deleteAt: new Date(),
@@ -274,9 +274,9 @@ describe('MessageService', () => {
     });
   });
 
-  describe('restoreMessage', () => {
-    it('should restore message', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("restoreMessage", () => {
+    it("should restore message", async () => {
+      const project = await projectService.create(mockProject("key"));
       const message = await messageService.create(mockMessage(project.id));
       await messageService.delete(message.id, {
         deleteAt: new Date(),

@@ -3,22 +3,22 @@ import {
   Injectable,
   BadRequestException,
   forwardRef,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { ObjectId } from 'mongodb';
-import { isValidObjectId, Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { ObjectId } from "mongodb";
+import { isValidObjectId, Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { ResourceService } from 'src/resource/resource.service';
+import { errCodes } from "src/common";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ResourceService } from "src/resource/resource.service";
 
-import { CreateResourceLabelDto } from './dto/create-resource-label.dto';
-import { ListResourceLabelQuery } from './dto/list-resource-label.dto';
-import { UpdateResourceLabelDto } from './dto/update-resource-label.dto';
+import { CreateResourceLabelDto } from "./dto/create-resource-label.dto";
+import { ListResourceLabelQuery } from "./dto/list-resource-label.dto";
+import { UpdateResourceLabelDto } from "./dto/update-resource-label.dto";
 import {
   ResourceLabel,
   ResourceLabelDocument,
-} from './entities/resource-label.entity';
+} from "./entities/resource-label.entity";
 
 @Injectable()
 export class ResourceLabelService {
@@ -72,7 +72,7 @@ export class ResourceLabelService {
       return this.ResourceLabelModel.findById(searchCriteria).exec();
     } else {
       // 检查是否符合 prop:value 格式
-      const parts = searchCriteria.split(':');
+      const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value }; // 构造查询条件
@@ -102,7 +102,7 @@ export class ResourceLabelService {
       ).exec();
     } else {
       // 检查是否符合 prop:value 格式
-      const parts = searchCriteria.split(':');
+      const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value }; // 构造查询条件
@@ -159,10 +159,10 @@ export class ResourceLabelService {
             resourceCount: {
               $cond: {
                 if: {
-                  $in: ['$_id', oldLabels],
+                  $in: ["$_id", oldLabels],
                 },
-                then: { $subtract: ['$resourceCount', 1] }, // 原有标签，减1
-                else: { $add: ['$resourceCount', 1] }, // 新增标签，加1
+                then: { $subtract: ["$resourceCount", 1] }, // 原有标签，减1
+                else: { $add: ["$resourceCount", 1] }, // 新增标签，加1
               },
             },
           },
@@ -205,7 +205,7 @@ export class ResourceLabelService {
     const existingLabels = await this.ResourceLabelModel.find({
       _id: { $in: labelIds },
       partner: partnerId,
-    }).select('id');
+    }).select("id");
 
     const existingIds = existingLabels.map((label) => label.id);
     const notFoundIds = labelIds.filter((id) => !existingIds.includes(id));
@@ -213,11 +213,11 @@ export class ResourceLabelService {
     if (notFoundIds.length) {
       throw new BadRequestException({
         code: errCodes.RESOURCE_LABEL_NOT_FOUND,
-        message: `Label ids not found: ${notFoundIds.join(', ')}`,
+        message: `Label ids not found: ${notFoundIds.join(", ")}`,
         details: [
           {
-            field: 'labelIds',
-            message: `Label ids not found: ${notFoundIds.join(', ')}`,
+            field: "labelIds",
+            message: `Label ids not found: ${notFoundIds.join(", ")}`,
           },
         ],
       });

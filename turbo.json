@@ -17,6 +17,8 @@
     "lint": {},
     "test": {},
     "test:e2e": {},
-    "gen:sdk": {}
+    "gen:sdk": {},
+    "storybook": {},
+    "build-storybook": {}
   }
 }

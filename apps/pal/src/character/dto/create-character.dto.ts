@@ -1,13 +1,13 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional } from "class-validator";
 
-import { CharacterDoc } from '../entities/character.entity';
+import { CharacterDoc } from "../entities/character.entity";
 
 export class CreateCharacterDto extends OmitType(CharacterDoc, [
-  'tags',
-  'tunedLLM',
-  'voice',
-  'deviceNum',
+  "tags",
+  "tunedLLM",
+  "voice",
+  "deviceNum",
 ] as const) {
   /**
    * 标签

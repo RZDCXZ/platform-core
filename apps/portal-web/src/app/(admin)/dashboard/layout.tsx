@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { Airplay } from '@repo/ui/icons';
+import { Airplay } from "@repo/ui/icons";
 
-import AdminLayout from '@/app/(admin)/(layout)';
-import { MenuList } from '@/app/(admin)/(layout)/components/menu-list';
-import { routes } from '@/lib/routes';
-import type { IMenuItem } from '@/types/layout/admin';
+import AdminLayout from "@/app/(admin)/(layout)";
+import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
+import { routes } from "@/lib/routes";
+import type { IMenuItem } from "@/types/layout/admin";
 
 const menuItems: IMenuItem[] = [
   {
-    key: 'dashboard',
+    key: "dashboard",
     icon: Airplay,
-    label: '日活数据看板',
+    label: "日活数据看板",
     url: routes.pages.dashboard.path,
   },
 ];

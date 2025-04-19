@@ -1,16 +1,16 @@
-'use client';
+"use client";
 /* eslint-disable @typescript-eslint/no-unsafe-member-access -- 遗留问题  */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment -- 遗留问题  */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from "react";
 
-import { lodash } from '@repo/ts-utils/lodash';
-import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
-import { Checkbox } from '@repo/ui/checkbox';
-import { Drawer } from '@repo/ui/drawer';
-import { cn } from '@repo/ui/helpers';
-import { XIcon } from '@repo/ui/icons';
+import { lodash } from "@repo/ts-utils/lodash";
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
+import { Checkbox } from "@repo/ui/checkbox";
+import { Drawer } from "@repo/ui/drawer";
+import { cn } from "@repo/ui/helpers";
+import { XIcon } from "@repo/ui/icons";
 
 // CheckboxListProps 支持泛型
 interface CheckboxListProps {
@@ -27,8 +27,8 @@ export function CheckboxList({
   value = [],
   onChange,
   options = [],
-  labelProp = 'text',
-  valueProp = 'value',
+  labelProp = "text",
+  valueProp = "value",
 }: CheckboxListProps) {
   const normalizedValue = useMemo(() => {
     return lodash.isArray(value) ? value : [value];
@@ -139,10 +139,10 @@ export function CheckboxList({
     >
       <div
         className={cn(
-          'py-2 px-4 h-10 text-[14px] rounded-lg whitespace-nowrap cursor-pointer flex flex-nowrap justify-between items-center gap-2',
+          "py-2 px-4 h-10 text-[14px] rounded-lg whitespace-nowrap cursor-pointer flex flex-nowrap justify-between items-center gap-2",
           {
-            'bg-[#2962FF26]': normalizedValue.length > 0,
-            'bg-[#0000000D]': normalizedValue.length === 0,
+            "bg-[#2962FF26]": normalizedValue.length > 0,
+            "bg-[#0000000D]": normalizedValue.length === 0,
           },
         )}
       >

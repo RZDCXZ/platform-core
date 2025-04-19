@@ -11,7 +11,7 @@ const meta: Meta<FormColorPickerProps> = {
         component: "FormColorPicker 组件用于表单颜色选择字段。",
       },
       story: {
-        height: '400px',
+        height: "400px",
       },
     },
   },

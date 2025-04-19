@@ -1,27 +1,27 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
 
-import { listAllTags } from '@/app/(admin)/dcpam/partners/[id]/characters/action';
-import { PageContainer } from '@/components/page-container';
+import { listAllTags } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
+import { PageContainer } from "@/components/page-container";
 import {
   ScopeLevelEnum,
   type ListCharacterByPolicyQuery,
-} from '@/features/character';
-import { parsePaginationParams } from '@/helpers/search';
-import { routes } from '@/lib/routes';
-import type { SearchParamsType } from '@/types/search';
+} from "@/features/character";
+import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/routes";
+import type { SearchParamsType } from "@/types/search";
 
 import {
   getDeviceSeriesName,
   listAccessPoliciesWithCharacter,
   listAllCharacterInSeries,
-} from './action';
-import { CharacterTableInSeries } from './character-table';
-import CharactersSearchBarInSeries from './characters.search';
-import { CharactersInSeriesProvider } from './use-characters';
+} from "./action";
+import { CharacterTableInSeries } from "./character-table";
+import CharactersSearchBarInSeries from "./characters.search";
+import { CharactersInSeriesProvider } from "./use-characters";
 
 export const metadata: Metadata = {
-  title: '角色管理 - Portal',
+  title: "角色管理 - Portal",
 };
 const toQuery = (
   scope: string[],
@@ -38,7 +38,7 @@ const toQuery = (
         : [searchParams.tagIds],
     }),
     scope,
-    sort: 'displayOrder',
+    sort: "displayOrder",
     scopeLevel: ScopeLevelEnum.NAMESPACE,
   };
 };
@@ -53,7 +53,7 @@ const CharacterListPage = async ({
   const charactersResp = await listAllCharacterInSeries(
     toQuery([params.id], searchParams),
   );
-  const { data: seriesName = '' } = await getDeviceSeriesName(params.id);
+  const { data: seriesName = "" } = await getDeviceSeriesName(params.id);
   const { data: tags = [] } = await listAllTags({});
 
   const { data: accessPolicies = [] } = await listAccessPoliciesWithCharacter([
@@ -62,9 +62,9 @@ const CharacterListPage = async ({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '数字内容企业自管理', active: true },
-        { label: '设备系列', path: routes.apps.dcps.index.path },
-        { label: '角色上下架', active: true },
+        { label: "数字内容企业自管理", active: true },
+        { label: "设备系列", path: routes.apps.dcps.index.path },
+        { label: "角色上下架", active: true },
       ]}
       title="角色上下架"
     >

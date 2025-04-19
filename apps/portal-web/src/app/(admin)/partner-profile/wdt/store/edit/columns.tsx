@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
+import { Button } from "@repo/ui/button";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
-} from '@repo/ui/data-table';
-import { Trash } from '@repo/ui/icons';
+} from "@repo/ui/data-table";
+import { Trash } from "@repo/ui/icons";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { permissions } from '@/lib/routes/permission';
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/routes/permission";
 
-import { wdtStoreEditSchema } from './schema';
-import type { ListStore, Reseller } from './use-edit-store';
+import { wdtStoreEditSchema } from "./schema";
+import type { ListStore, Reseller } from "./use-edit-store";
 
 const columnHelper = createColumnHelper<ListStore>();
 export const getEditStoreColumns = ({
@@ -28,8 +28,8 @@ export const getEditStoreColumns = ({
   resellers: Reseller[];
 }) => {
   return [
-    columnHelper.accessor('name', {
-      header: '店铺名',
+    columnHelper.accessor("name", {
+      header: "店铺名",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="name"
@@ -40,14 +40,14 @@ export const getEditStoreColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('reseller', {
-      header: '经销商',
+    columnHelper.accessor("reseller", {
+      header: "经销商",
       cell: ({ row }) => (
         <EditableCellSelect
           columnId="reseller"
           editorProps={{
             options: resellers,
-            className: 'w-full !min-w-24',
+            className: "w-full !min-w-24",
           }}
           rowIndex={row.index}
           schema={wdtStoreEditSchema.shape.reseller}
@@ -56,17 +56,17 @@ export const getEditStoreColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('outboundType', {
-      header: '销售类型',
+    columnHelper.accessor("outboundType", {
+      header: "销售类型",
       cell: ({ row }) => (
         <EditableCellSelect
           columnId="outboundType"
           editorProps={{
             options: [
-              { label: '零售', value: 'RETAIL' },
-              { label: '批发', value: 'WHOLESALE' },
+              { label: "零售", value: "RETAIL" },
+              { label: "批发", value: "WHOLESALE" },
             ],
-            className: 'w-full !min-w-24',
+            className: "w-full !min-w-24",
           }}
           rowIndex={row.index}
           schema={wdtStoreEditSchema.shape.outboundType}
@@ -76,8 +76,8 @@ export const getEditStoreColumns = ({
       ),
     }),
     columnHelper.display({
-      id: 'actions',
-      header: '操作',
+      id: "actions",
+      header: "操作",
       cell: ({ row }) => (
         <StoreEditTableAction id={row.original.id} onDelete={onDelete} />
       ),

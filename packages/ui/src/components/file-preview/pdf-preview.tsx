@@ -34,11 +34,11 @@ export function PdfPreview({ file }: PDFPreviewProps): ReactElement {
 
         // Get all pages in parallel
         const pdfPages = await Promise.all(
-          pageNumbers.map(pageNum => pdf.getPage(pageNum))
+          pageNumbers.map((pageNum) => pdf.getPage(pageNum)),
         );
 
         // Render all pages in parallel
-        const renderedPagesPromises = pdfPages.map(page => {
+        const renderedPagesPromises = pdfPages.map((page) => {
           const scale = 1.5;
           const viewport = page.getViewport({ scale });
 
@@ -52,18 +52,20 @@ export function PdfPreview({ file }: PDFPreviewProps): ReactElement {
           canvas.height = viewport.height;
 
           // Render PDF page to canvas
-          return page.render({
-            canvasContext: context,
-            viewport
-          }).promise.then(() => {
-            // Convert canvas to data URL
-            return canvas.toDataURL("image/png");
-          });
+          return page
+            .render({
+              canvasContext: context,
+              viewport,
+            })
+            .promise.then(() => {
+              // Convert canvas to data URL
+              return canvas.toDataURL("image/png");
+            });
         });
 
         // Wait for all renders to complete and filter out nulls
         const renderedPages = (await Promise.all(renderedPagesPromises)).filter(
-          (page): page is string => page !== null
+          (page): page is string => page !== null,
         );
 
         setPages(renderedPages);

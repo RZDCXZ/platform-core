@@ -3,28 +3,28 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsEnum, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { ProjectStatus } from '../entities/project.entity';
+import { ProjectStatus } from "../entities/project.entity";
 
-import { UpdateProjectDto } from './update-project.dto';
+import { UpdateProjectDto } from "./update-project.dto";
 
 const sortParams = getSortParams({});
 
 export class ListProjectQuery extends IntersectionType(
-  PickType(UpdateProjectDto, ['projectKey', 'partner', 'description', 'icon']),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateProjectDto, ["projectKey", "partner", "description", "icon"]),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 项目名称 模糊查询
    */
   @IsOptional()
   @IsString()
-  'name_like'?: string;
+  "name_like"?: string;
 
   /**
    * 项目状态
@@ -33,7 +33,7 @@ export class ListProjectQuery extends IntersectionType(
   @IsEnum(ProjectStatus, { each: true })
   @ApiProperty({
     enum: ProjectStatus,
-    enumName: 'ProjectStatus',
+    enumName: "ProjectStatus",
     isArray: true,
   })
   status?: ProjectStatus[];
@@ -41,5 +41,5 @@ export class ListProjectQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 }

@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { FormSelect } from '@repo/ui/forms';
+import { FormSelect } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { DceCharacterPage, genderOptions } from './type';
-import { useCharacter } from './use-character';
+import { DceCharacterPage, genderOptions } from "./type";
+import { useCharacter } from "./use-character";
 
 function CharacterSearchBar() {
   const {
@@ -19,8 +19,8 @@ function CharacterSearchBar() {
   } = useCharacter();
   const baseColumns = [
     {
-      label: '角色性别',
-      name: 'gender',
+      label: "角色性别",
+      name: "gender",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -35,8 +35,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '标签',
-      name: 'tagIds',
+      label: "标签",
+      name: "tagIds",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -55,8 +55,8 @@ function CharacterSearchBar() {
 
   const techColumns = [
     {
-      label: '声音资源',
-      name: 'voiceId',
+      label: "声音资源",
+      name: "voiceId",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -71,8 +71,8 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: '预训练大模型',
-      name: 'tunedLLMId',
+      label: "预训练大模型",
+      name: "tunedLLMId",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"

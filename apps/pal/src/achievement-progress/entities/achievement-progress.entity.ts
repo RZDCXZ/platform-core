@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsMongoId,
@@ -10,21 +10,21 @@ import {
   IsString,
   Max,
   Min,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { AchievementType } from 'src/achievement-type';
+import { AchievementType } from "src/achievement-type";
 // eslint-disable-next-line import/order
-import { Achievement } from 'src/achievement/entities/achievement.entity';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { VirtualDevice } from 'src/virtual-device';
+import { Achievement } from "src/achievement/entities/achievement.entity";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { VirtualDevice } from "src/virtual-device";
 
 export enum ProgressStatus {
-  UNFINISHED = 'UNFINISHED', // 未完成
-  FINISHED = 'FINISHED', // 已完成
-  SEALED = 'SEALED', // 已锁定
+  UNFINISHED = "UNFINISHED", // 未完成
+  FINISHED = "FINISHED", // 已完成
+  SEALED = "SEALED", // 已锁定
 }
 @Schema()
 export class AchievementProgressDoc {
@@ -96,7 +96,7 @@ export class AchievementProgressDoc {
    */
   @IsOptional()
   @IsEnum(ProgressStatus)
-  @ApiProperty({ enum: ProgressStatus, enumName: 'ProgressStatus' })
+  @ApiProperty({ enum: ProgressStatus, enumName: "ProgressStatus" })
   @Prop()
   status: ProgressStatus;
 

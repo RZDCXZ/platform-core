@@ -1,19 +1,19 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-import { PageContainer } from '@/components/page-container';
+import { PageContainer } from "@/components/page-container";
 
-import { SnSearch } from './sn.search';
+import { SnSearch } from "./sn.search";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: 'SN 检索 - Portal',
+  title: "SN 检索 - Portal",
 };
 
 function SnSearchPage() {
   return (
     <PageContainer
-      breadCrumbItems={[{ label: 'SN 检索', active: true }]}
+      breadCrumbItems={[{ label: "SN 检索", active: true }]}
       className="h-full"
       title="SN 检索"
     >

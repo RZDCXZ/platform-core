@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsArray,
   IsDate,
@@ -12,20 +12,20 @@ import {
   IsOptional,
   IsString,
   Min,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
-import { VirtualDevice } from 'src/virtual-device';
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
+import { VirtualDevice } from "src/virtual-device";
 
 export enum ReportStatus {
-  CREATED = 'CREATED',
-  GENERATED = 'GENERATED',
-  SKIPPED = 'SKIPPED',
-  RELEASED = 'RELEASED',
+  CREATED = "CREATED",
+  GENERATED = "GENERATED",
+  SKIPPED = "SKIPPED",
+  RELEASED = "RELEASED",
 }
 
 /**
@@ -132,7 +132,7 @@ class HighlightWordDoc {
 }
 
 @Schema()
-@SortFields(['startAt'])
+@SortFields(["startAt"])
 export class ReportDoc {
   /**
    * 标题
@@ -201,7 +201,7 @@ export class ReportDoc {
    */
   @IsOptional()
   @IsEnum(ReportStatus)
-  @ApiProperty({ enum: ReportStatus, enumName: 'ReportStatus' })
+  @ApiProperty({ enum: ReportStatus, enumName: "ReportStatus" })
   @Prop({ default: ReportStatus.CREATED })
   status?: string;
 

@@ -1,15 +1,15 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test, TestingModule } from "@nestjs/testing";
 
-import { AchievementTypeController } from './achievement-type.controller';
-import { AchievementTypeService } from './achievement-type.service';
-import { PalAppAchievementType } from './entities/achievement-type.entity';
+import { AchievementTypeController } from "./achievement-type.controller";
+import { AchievementTypeService } from "./achievement-type.service";
+import { PalAppAchievementType } from "./entities/achievement-type.entity";
 
 const mockAchievementType: PalAppAchievementType = {
-  id: 'xxxx',
-  name: 'Achievement1',
+  id: "xxxx",
+  name: "Achievement1",
 };
 
-describe('AchievementTypeController', () => {
+describe("AchievementTypeController", () => {
   let controller: AchievementTypeController;
   let response: any;
 
@@ -35,21 +35,21 @@ describe('AchievementTypeController', () => {
     );
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(controller).toBeDefined();
   });
 
-  describe('listAchievementType', () => {
-    it('should list achievementTypes', async () => {
+  describe("listAchievementType", () => {
+    it("should list achievementTypes", async () => {
       const achievementType = await controller.list({} as any, response);
       expect(achievementType).toBeDefined();
       expect(achievementType).toHaveLength(1);
     });
   });
 
-  describe('getAchievementType', () => {
-    it('should get a achievementType', async () => {
-      const achievementType = await controller.get('achievementType-id');
+  describe("getAchievementType", () => {
+    it("should get a achievementType", async () => {
+      const achievementType = await controller.get("achievementType-id");
       expect(achievementType).toBeDefined();
       expect(achievementType).toMatchObject(mockAchievementType);
     });

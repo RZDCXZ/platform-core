@@ -1,16 +1,16 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Counter, CounterSchema, CounterService } from 'src/counter';
+import { settings } from "src/config";
+import { Counter, CounterSchema, CounterService } from "src/counter";
 
-import { DeviceSellerService } from './device-seller.service';
-import { CreateDeviceSellerDto } from './dto/create-device-seller.dto';
+import { DeviceSellerService } from "./device-seller.service";
+import { CreateDeviceSellerDto } from "./dto/create-device-seller.dto";
 import {
   DeviceSeller,
   DeviceSellerSchema,
-} from './entities/device-seller.entity';
+} from "./entities/device-seller.entity";
 
 const mockDeviceSeller = (sellerName: string): CreateDeviceSellerDto => ({
   sellerName,
@@ -18,7 +18,7 @@ const mockDeviceSeller = (sellerName: string): CreateDeviceSellerDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-seller-test`;
 
-describe('DeviceSellerService', () => {
+describe("DeviceSellerService", () => {
   let deviceSellerService: DeviceSellerService;
   let mongoConnection: Connection;
   let deviceSellerModel: Model<DeviceSeller>;
@@ -64,40 +64,40 @@ describe('DeviceSellerService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deviceSellerService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDeviceSeller', () => {
-    it('should create a device seller', async () => {
-      const toBeCreated = mockDeviceSeller('seller-name-1');
+  describe("createDeviceSeller", () => {
+    it("should create a device seller", async () => {
+      const toBeCreated = mockDeviceSeller("seller-name-1");
       const deviceSeller = await deviceSellerService.create(toBeCreated);
       expect(deviceSeller).toBeDefined();
       expect(deviceSeller).toMatchObject(toBeCreated);
     });
 
-    it('should create a device seller with increment mfrNo', async () => {
+    it("should create a device seller with increment mfrNo", async () => {
       for (let i = 1; i <= 30; i++) {
-        await deviceSellerService.create(mockDeviceSeller('seller-name'));
+        await deviceSellerService.create(mockDeviceSeller("seller-name"));
       }
 
       const deviceSeller = await deviceSellerService.create(
-        mockDeviceSeller('seller-name'),
+        mockDeviceSeller("seller-name"),
       );
       expect(deviceSeller.sellerNo).toBe(31);
     });
   });
 
-  describe('updateDeviceSeller', () => {
-    it('should update a device seller', async () => {
-      const toBeCreated = mockDeviceSeller('seller-name-1');
+  describe("updateDeviceSeller", () => {
+    it("should update a device seller", async () => {
+      const toBeCreated = mockDeviceSeller("seller-name-1");
       const DeviceSeller = await deviceSellerService.create(toBeCreated);
-      const updateDoc = { sellerName: 'updated seller name' };
+      const updateDoc = { sellerName: "updated seller name" };
       const updated = await deviceSellerService.update(
         DeviceSeller.id,
         updateDoc,
@@ -107,31 +107,31 @@ describe('DeviceSellerService', () => {
     });
   });
 
-  describe('listDeviceSeller', () => {
-    it('should list device seller', async () => {
-      await deviceSellerService.create(mockDeviceSeller('seller-name-1'));
-      await deviceSellerService.create(mockDeviceSeller('seller-name-2'));
-      await deviceSellerService.create(mockDeviceSeller('seller-name-3'));
+  describe("listDeviceSeller", () => {
+    it("should list device seller", async () => {
+      await deviceSellerService.create(mockDeviceSeller("seller-name-1"));
+      await deviceSellerService.create(mockDeviceSeller("seller-name-2"));
+      await deviceSellerService.create(mockDeviceSeller("seller-name-3"));
       const deviceSellers = await deviceSellerService.list({});
       expect(deviceSellers).toBeDefined();
       expect(deviceSellers).toHaveLength(3);
     });
   });
 
-  describe('countDeviceSeller', () => {
-    it('should count device seller', async () => {
-      await deviceSellerService.create(mockDeviceSeller('seller-name-1'));
-      await deviceSellerService.create(mockDeviceSeller('seller-name-2'));
-      await deviceSellerService.create(mockDeviceSeller('seller-name-3'));
+  describe("countDeviceSeller", () => {
+    it("should count device seller", async () => {
+      await deviceSellerService.create(mockDeviceSeller("seller-name-1"));
+      await deviceSellerService.create(mockDeviceSeller("seller-name-2"));
+      await deviceSellerService.create(mockDeviceSeller("seller-name-3"));
       const count = await deviceSellerService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getDeviceSeller', () => {
-    it('should get a device seller', async () => {
-      const toBeCreated = mockDeviceSeller('seller-name-1');
+  describe("getDeviceSeller", () => {
+    it("should get a device seller", async () => {
+      const toBeCreated = mockDeviceSeller("seller-name-1");
       const deviceSeller = await deviceSellerService.create(toBeCreated);
       const found = await deviceSellerService.get(deviceSeller.id);
       expect(found).toBeDefined();
@@ -139,9 +139,9 @@ describe('DeviceSellerService', () => {
     });
   });
 
-  describe('deleteDeviceSeller', () => {
-    it('should delete a device seller', async () => {
-      const toBeCreated = mockDeviceSeller('seller-name-1');
+  describe("deleteDeviceSeller", () => {
+    it("should delete a device seller", async () => {
+      const toBeCreated = mockDeviceSeller("seller-name-1");
       const deviceSeller = await deviceSellerService.create(toBeCreated);
       const deleted = await deviceSellerService.delete(deviceSeller.id);
       expect(deleted).toBeDefined();

@@ -1,6 +1,6 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 
-import { SmsService } from './sms.service';
+import { SmsService } from "./sms.service";
 
 @Module({
   controllers: [],

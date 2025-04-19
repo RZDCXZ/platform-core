@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { crerateNamespaceWithParent } from '@/app/(admin)/partner-profile/user-mgt/action';
-import type { CreateNamespaceSchemaType } from '@/app/(admin)/partner-profile/user-mgt/schema';
-import { createNamespaceSchema } from '@/app/(admin)/partner-profile/user-mgt/schema';
-import { getRoleText } from '@/features/role';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { crerateNamespaceWithParent } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { CreateNamespaceSchemaType } from "@/app/(admin)/partner-profile/user-mgt/schema";
+import { createNamespaceSchema } from "@/app/(admin)/partner-profile/user-mgt/schema";
+import { getRoleText } from "@/features/role";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   parent: string;
@@ -32,9 +32,9 @@ const useHook = ({ parent, roles }: HookProp) => {
     useForm<CreateNamespaceSchemaType>({
       resolver: zodResolver(createNamespaceSchema),
       defaultValues: {
-        name: '',
+        name: "",
         registerDefaultRoles: [],
-        key: '',
+        key: "",
       },
     });
 
@@ -50,12 +50,12 @@ const useHook = ({ parent, roles }: HookProp) => {
     setIsLoading(true);
     const response = await crerateNamespaceWithParent({ ...data, parent });
     if (response.success) {
-      toaster.success('部门创建成功');
+      toaster.success("部门创建成功");
       router.push(routes.apps.partnerProfile.user.view.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '部门创建失败');
+      toaster.error(response.message || "部门创建失败");
     }
     setIsLoading(false);
   });

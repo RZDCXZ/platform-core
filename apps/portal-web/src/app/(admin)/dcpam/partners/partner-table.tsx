@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
 
-import { stringToSortingState } from '@/helpers/search';
+import { stringToSortingState } from "@/helpers/search";
 
-import { partnerColumns } from './partner-columns';
-import { usePartners } from './use-partners';
+import { partnerColumns } from "./partner-columns";
+import { usePartners } from "./use-partners";
 
 function PartnerTable() {
   const {

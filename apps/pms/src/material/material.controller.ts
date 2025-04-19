@@ -13,7 +13,7 @@ import {
   Put,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -21,36 +21,36 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { AddBomDto } from './dto/add-bom.dto';
-import { AddMaterialResourceDto } from './dto/add-resource.dto';
-import { CreateMaterialDto } from './dto/create-material.dto';
-import { ListMaterialQuery } from './dto/list-material.dto';
-import { UpdateBomDto } from './dto/update-bom.dto';
-import { UpdateMaterialDto } from './dto/update-material.dto';
-import { UpdateMaterialResourceDto } from './dto/update-resource.dto';
-import { UpsertMaterialDto } from './dto/upsert-material.dto';
-import { BomItem } from './entities/bom-item.entity';
-import { Material } from './entities/material.entity';
-import { MaterialResource } from './entities/resource.entity';
-import { MaterialService } from './material.service';
+import { AddBomDto } from "./dto/add-bom.dto";
+import { AddMaterialResourceDto } from "./dto/add-resource.dto";
+import { CreateMaterialDto } from "./dto/create-material.dto";
+import { ListMaterialQuery } from "./dto/list-material.dto";
+import { UpdateBomDto } from "./dto/update-bom.dto";
+import { UpdateMaterialDto } from "./dto/update-material.dto";
+import { UpdateMaterialResourceDto } from "./dto/update-resource.dto";
+import { UpsertMaterialDto } from "./dto/upsert-material.dto";
+import { BomItem } from "./entities/bom-item.entity";
+import { Material } from "./entities/material.entity";
+import { MaterialResource } from "./entities/resource.entity";
+import { MaterialService } from "./material.service";
 
-@ApiTags('material')
+@ApiTags("material")
 @ApiBearerAuth()
-@Controller('materials')
+@Controller("materials")
 export class MaterialController {
   constructor(private readonly materialService: MaterialService) {}
 
   /**
    * Create Material
    */
-  @ApiOperation({ operationId: 'createMaterial' })
+  @ApiOperation({ operationId: "createMaterial" })
   @ApiCreatedResponse({
-    description: 'The Material has been successfully created.',
+    description: "The Material has been successfully created.",
     type: Material,
   })
   @Post()
@@ -61,9 +61,9 @@ export class MaterialController {
   /**
    * Upsert Material
    */
-  @ApiOperation({ operationId: 'upsertMaterial' })
+  @ApiOperation({ operationId: "upsertMaterial" })
   @ApiCreatedResponse({
-    description: 'The Material has been successfully upserted.',
+    description: "The Material has been successfully upserted.",
     type: Material,
   })
   @Put()
@@ -74,9 +74,9 @@ export class MaterialController {
   /**
    * List Material
    */
-  @ApiOperation({ operationId: 'listMaterials' })
+  @ApiOperation({ operationId: "listMaterials" })
   @ApiOkResponse({
-    description: 'A paged array of Material.',
+    description: "A paged array of Material.",
     type: [Material],
   })
   @Get()
@@ -86,20 +86,20 @@ export class MaterialController {
   ): Promise<Material[]> {
     const count = await this.materialService.count(query);
     const data = await this.materialService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find Material by id
    */
-  @ApiOperation({ operationId: 'getMaterial' })
+  @ApiOperation({ operationId: "getMaterial" })
   @ApiOkResponse({
-    description: 'The Material with expected id.',
+    description: "The Material with expected id.",
     type: Material,
   })
-  @Get(':materialId')
-  async get(@Param('materialId') materialId: string): Promise<Material> {
+  @Get(":materialId")
+  async get(@Param("materialId") materialId: string): Promise<Material> {
     const material = await this.materialService.get(materialId);
     if (!material)
       throw new NotFoundException({
@@ -108,7 +108,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -118,14 +118,14 @@ export class MaterialController {
   /**
    * Update Material
    */
-  @ApiOperation({ operationId: 'updateMaterial' })
+  @ApiOperation({ operationId: "updateMaterial" })
   @ApiOkResponse({
-    description: 'The Material updated.',
+    description: "The Material updated.",
     type: Material,
   })
-  @Patch(':materialId')
+  @Patch(":materialId")
   async update(
-    @Param('materialId') materialId: string,
+    @Param("materialId") materialId: string,
     @Body() updateDto: UpdateMaterialDto,
   ): Promise<Material> {
     const material = await this.materialService.update(materialId, updateDto);
@@ -136,7 +136,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -146,25 +146,25 @@ export class MaterialController {
   /**
    * Delete Material
    */
-  @ApiOperation({ operationId: 'deleteMaterial' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteMaterial" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':materialId')
-  async delete(@Param('materialId') materialId: string) {
+  @Delete(":materialId")
+  async delete(@Param("materialId") materialId: string) {
     await this.materialService.delete(materialId);
   }
 
   /**
    * List bom item
    */
-  @ApiOperation({ operationId: 'listMaterialBomItems' })
+  @ApiOperation({ operationId: "listMaterialBomItems" })
   @ApiOkResponse({
-    description: 'The bom.',
+    description: "The bom.",
     type: [BomItem],
   })
-  @Get(':materialId/bom')
+  @Get(":materialId/bom")
   async listBomItems(
-    @Param('materialId') materialId: string,
+    @Param("materialId") materialId: string,
   ): Promise<BomItem[]> {
     const material = await this.materialService.get(materialId);
     if (!material)
@@ -174,7 +174,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -184,14 +184,14 @@ export class MaterialController {
   /**
    * Add bom item
    */
-  @ApiOperation({ operationId: 'addMaterialBomItem' })
+  @ApiOperation({ operationId: "addMaterialBomItem" })
   @ApiOkResponse({
-    description: 'The bom item has been added.',
+    description: "The bom item has been added.",
     type: BomItem,
   })
-  @Post(':materialId/bom')
+  @Post(":materialId/bom")
   async addBomItem(
-    @Param('materialId') materialId: string,
+    @Param("materialId") materialId: string,
     @Body() addBomDto: AddBomDto,
   ): Promise<BomItem> {
     const material = await this.materialService.get(materialId);
@@ -202,7 +202,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -214,7 +214,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${addBomDto.materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -229,7 +229,7 @@ export class MaterialController {
         details: [
           {
             message: `Bom item with material id ${addBomDto.materialId} exists.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -239,15 +239,15 @@ export class MaterialController {
   /**
    * Update bom item
    */
-  @ApiOperation({ operationId: 'updateMaterialBomItem' })
+  @ApiOperation({ operationId: "updateMaterialBomItem" })
   @ApiOkResponse({
-    description: 'The bom item has been updated.',
+    description: "The bom item has been updated.",
     type: BomItem,
   })
-  @Patch(':materialId/bom/:bomItemMid')
+  @Patch(":materialId/bom/:bomItemMid")
   async updateBomItem(
-    @Param('materialId') materialId: string,
-    @Param('bomItemMid') bomItemMid: string,
+    @Param("materialId") materialId: string,
+    @Param("bomItemMid") bomItemMid: string,
     @Body() updateBomDto: UpdateBomDto,
   ): Promise<BomItem> {
     const material = await this.materialService.get(materialId);
@@ -258,7 +258,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -274,7 +274,7 @@ export class MaterialController {
         details: [
           {
             message: `Bom item with material id ${bomItemMid} exists.`,
-            field: 'bomItemMid',
+            field: "bomItemMid",
           },
         ],
       });
@@ -284,13 +284,13 @@ export class MaterialController {
   /**
    * Delete bom item
    */
-  @ApiOperation({ operationId: 'deleteMaterialBomItem' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteMaterialBomItem" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':materialId/bom/:bomItemMid')
+  @Delete(":materialId/bom/:bomItemMid")
   async deleteBomItem(
-    @Param('materialId') materialId: string,
-    @Param('bomItemMid') bomItemMid: string,
+    @Param("materialId") materialId: string,
+    @Param("bomItemMid") bomItemMid: string,
   ) {
     const material = await this.materialService.get(materialId);
     if (!material)
@@ -300,7 +300,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -310,14 +310,14 @@ export class MaterialController {
   /**
    * List resource
    */
-  @ApiOperation({ operationId: 'listMaterialResources' })
+  @ApiOperation({ operationId: "listMaterialResources" })
   @ApiOkResponse({
-    description: 'A array of resource.',
+    description: "A array of resource.",
     type: [MaterialResource],
   })
-  @Get(':materialId/resources')
+  @Get(":materialId/resources")
   async listResources(
-    @Param('materialId') materialId: string,
+    @Param("materialId") materialId: string,
   ): Promise<MaterialResource[]> {
     const material = await this.materialService.get(materialId);
     if (!material)
@@ -327,7 +327,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -337,14 +337,14 @@ export class MaterialController {
   /**
    * Add resource
    */
-  @ApiOperation({ operationId: 'addMaterialResource' })
+  @ApiOperation({ operationId: "addMaterialResource" })
   @ApiOkResponse({
-    description: 'The resource has been added.',
+    description: "The resource has been added.",
     type: MaterialResource,
   })
-  @Post(':materialId/resources')
+  @Post(":materialId/resources")
   async addResource(
-    @Param('materialId') materialId: string,
+    @Param("materialId") materialId: string,
     @Body() addDto: AddMaterialResourceDto,
   ): Promise<MaterialResource> {
     const material = await this.materialService.get(materialId);
@@ -355,7 +355,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -365,15 +365,15 @@ export class MaterialController {
   /**
    * Update resource
    */
-  @ApiOperation({ operationId: 'updateMaterialResource' })
+  @ApiOperation({ operationId: "updateMaterialResource" })
   @ApiOkResponse({
-    description: 'The resource has been updated.',
+    description: "The resource has been updated.",
     type: MaterialResource,
   })
-  @Patch(':materialId/resources/:resourceId')
+  @Patch(":materialId/resources/:resourceId")
   async updateResource(
-    @Param('materialId') materialId: string,
-    @Param('resourceId') resourceId: string,
+    @Param("materialId") materialId: string,
+    @Param("resourceId") resourceId: string,
     @Body() updateDto: UpdateMaterialResourceDto,
   ): Promise<MaterialResource> {
     const material = await this.materialService.get(materialId);
@@ -384,7 +384,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });
@@ -400,7 +400,7 @@ export class MaterialController {
         details: [
           {
             message: `Material resource with id ${resourceId} not found.`,
-            field: 'resourceId',
+            field: "resourceId",
           },
         ],
       });
@@ -410,13 +410,13 @@ export class MaterialController {
   /**
    * Delete resource
    */
-  @ApiOperation({ operationId: 'deleteMaterialResource' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteMaterialResource" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':materialId/resources/:resourceId')
+  @Delete(":materialId/resources/:resourceId")
   async deleteResource(
-    @Param('materialId') materialId: string,
-    @Param('resourceId') resourceId: string,
+    @Param("materialId") materialId: string,
+    @Param("resourceId") resourceId: string,
   ) {
     const material = await this.materialService.get(materialId);
     if (!material)
@@ -426,7 +426,7 @@ export class MaterialController {
         details: [
           {
             message: `Material ${materialId} not found.`,
-            field: 'materialId',
+            field: "materialId",
           },
         ],
       });

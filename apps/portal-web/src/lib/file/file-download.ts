@@ -1,8 +1,8 @@
 export async function downloadFile(fileName: string, filePath: string) {
-  const response = await fetch('/api/download', {
-    method: 'POST',
+  const response = await fetch("/api/download", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ filePath }),
   });
@@ -10,7 +10,7 @@ export async function downloadFile(fileName: string, filePath: string) {
   if (response.ok) {
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
     a.download = fileName;
     document.body.appendChild(a);
@@ -19,6 +19,6 @@ export async function downloadFile(fileName: string, filePath: string) {
     window.URL.revokeObjectURL(url);
   } else {
     const data = await response.json();
-    throw new Error(data.error || '下载失败');
+    throw new Error(data.error || "下载失败");
   }
 }

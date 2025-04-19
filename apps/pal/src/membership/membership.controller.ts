@@ -13,7 +13,7 @@ import {
   Query,
   Res,
   UseInterceptors,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -21,37 +21,37 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { EXTERNAL_DEVICE_GIFT_CARD } from 'src/config/constants';
-import { DeviceGiftCardService } from 'src/device-gift-card';
-import { UpdateDgcByRedeemDto } from 'src/device-gift-card/dto/update-dgc-by-redeem.dto';
-import { DeviceLogType } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { LogRecord, LogRecordAction } from 'src/lib/log';
-import { OrderService } from 'src/order';
-import { PlanChannel, PlanService, PlanType } from 'src/plan';
-import { SubscriptionService } from 'src/subscription';
-import { VirtualDeviceService } from 'src/virtual-device';
+import { errCodes } from "src/common";
+import { EXTERNAL_DEVICE_GIFT_CARD } from "src/config/constants";
+import { DeviceGiftCardService } from "src/device-gift-card";
+import { UpdateDgcByRedeemDto } from "src/device-gift-card/dto/update-dgc-by-redeem.dto";
+import { DeviceLogType } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { LogRecord, LogRecordAction } from "src/lib/log";
+import { OrderService } from "src/order";
+import { PlanChannel, PlanService, PlanType } from "src/plan";
+import { SubscriptionService } from "src/subscription";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { AddSubtractPointDto } from './dto/add-subtract-point.dto';
+import { AddSubtractPointDto } from "./dto/add-subtract-point.dto";
 import {
   CreateMembershipDto,
   GetMembershipByUserDto,
-} from './dto/create-membership.dto';
-import { ListMembershipQuery } from './dto/list-membership.dto';
-import { RedeemByCodeDto } from './dto/redeem-by-code.dto';
-import { UpdateMembershipDto } from './dto/update-membership.dto';
-import { Membership } from './entities/membership.entity';
-import { RedeemByCodeResult } from './entities/redeem-by-code.entity';
-import { MembershipService } from './membership.service';
+} from "./dto/create-membership.dto";
+import { ListMembershipQuery } from "./dto/list-membership.dto";
+import { RedeemByCodeDto } from "./dto/redeem-by-code.dto";
+import { UpdateMembershipDto } from "./dto/update-membership.dto";
+import { Membership } from "./entities/membership.entity";
+import { RedeemByCodeResult } from "./entities/redeem-by-code.entity";
+import { MembershipService } from "./membership.service";
 
-@ApiTags('memberships')
+@ApiTags("memberships")
 @ApiBearerAuth()
-@Controller('memberships')
+@Controller("memberships")
 @UseInterceptors(DeviceLogInterceptor)
 export class MembershipController {
   constructor(
@@ -66,9 +66,9 @@ export class MembershipController {
   /**
    * Create membership
    */
-  @ApiOperation({ operationId: 'createMembership' })
+  @ApiOperation({ operationId: "createMembership" })
   @ApiCreatedResponse({
-    description: 'The membership has been created successfully.',
+    description: "The membership has been created successfully.",
     type: Membership,
   })
   @Post()
@@ -79,29 +79,29 @@ export class MembershipController {
   /**
    * List memberships
    */
-  @ApiOperation({ operationId: 'listMemberships' })
+  @ApiOperation({ operationId: "listMemberships" })
   @ApiOkResponse({
-    description: 'A paged array of memberships.',
+    description: "A paged array of memberships.",
     type: [Membership],
   })
   @Get()
   async list(@Query() query: ListMembershipQuery, @Res() res: Response) {
     const count = await this.membershipService.count(query);
     const data = await this.membershipService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find membership by id
    */
-  @ApiOperation({ operationId: 'getMembership' })
+  @ApiOperation({ operationId: "getMembership" })
   @ApiOkResponse({
-    description: 'Get the membership with expected id.',
+    description: "Get the membership with expected id.",
     type: Membership,
   })
-  @Get(':membershipId')
-  async get(@Param('membershipId') membershipId: string) {
+  @Get(":membershipId")
+  async get(@Param("membershipId") membershipId: string) {
     const membership = await this.membershipService.get(membershipId);
     if (!membership)
       throw new NotFoundException({
@@ -109,7 +109,7 @@ export class MembershipController {
         message: `Membership ${membershipId} not found.`,
         details: [
           {
-            field: 'membershipId',
+            field: "membershipId",
             message: `Membership ${membershipId} not found.`,
           },
         ],
@@ -120,12 +120,12 @@ export class MembershipController {
   /**
    * Get membership by uid
    */
-  @ApiOperation({ operationId: 'getMembershipByUser' })
+  @ApiOperation({ operationId: "getMembershipByUser" })
   @ApiCreatedResponse({
-    description: 'The membership with expected uid.',
+    description: "The membership with expected uid.",
     type: Membership,
   })
-  @Post('@getByUser')
+  @Post("@getByUser")
   async getByUser(@Body() dto: GetMembershipByUserDto) {
     const membership = await this.membershipService.getOrCreate(
       {
@@ -144,14 +144,14 @@ export class MembershipController {
   /**
    * Update membership
    */
-  @ApiOperation({ operationId: 'updateMembership' })
+  @ApiOperation({ operationId: "updateMembership" })
   @ApiOkResponse({
-    description: 'The membership updated.',
+    description: "The membership updated.",
     type: Membership,
   })
-  @Patch(':membershipId')
+  @Patch(":membershipId")
   async update(
-    @Param('membershipId') membershipId: string,
+    @Param("membershipId") membershipId: string,
     @Body() updateDto: UpdateMembershipDto,
   ) {
     const membership = await this.membershipService.update(
@@ -164,7 +164,7 @@ export class MembershipController {
         message: `Membership ${membershipId} not found.`,
         details: [
           {
-            field: 'membershipId',
+            field: "membershipId",
             message: `Membership ${membershipId} not found.`,
           },
         ],
@@ -175,24 +175,24 @@ export class MembershipController {
   /**
    * Delete membership
    */
-  @ApiOperation({ operationId: 'deleteMembership' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteMembership" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':membershipId')
-  async delete(@Param('membershipId') membershipId: string) {
+  @Delete(":membershipId")
+  async delete(@Param("membershipId") membershipId: string) {
     await this.membershipService.delete(membershipId);
   }
 
   /**
    * Redeem membership
    */
-  @ApiOperation({ operationId: 'redeemMembershipByCode' })
+  @ApiOperation({ operationId: "redeemMembershipByCode" })
   @ApiOkResponse({
-    description: 'The code has been redeemed successfully',
+    description: "The code has been redeemed successfully",
     type: RedeemByCodeResult,
   })
   @HttpCode(HttpStatus.OK)
-  @Post('@redeemByCode')
+  @Post("@redeemByCode")
   async redeemByCode(
     @Body() redeemByCodeDto: RedeemByCodeDto,
   ): Promise<RedeemByCodeResult> {
@@ -204,7 +204,7 @@ export class MembershipController {
         message: `Device gift card not found.`,
         details: [
           {
-            field: 'code',
+            field: "code",
             message: `The device gift card with code ${code} was not found.`,
           },
         ],
@@ -221,7 +221,7 @@ export class MembershipController {
         message: `Device gift card has expired.`,
         details: [
           {
-            field: 'code',
+            field: "code",
             message: `The device gift card with code ${code} has expired.`,
           },
         ],
@@ -234,7 +234,7 @@ export class MembershipController {
         message: `Device gift card has been used.`,
         details: [
           {
-            field: 'code',
+            field: "code",
             message: `The device gift card with code ${code} has been used.`,
           },
         ],
@@ -246,15 +246,15 @@ export class MembershipController {
     });
     let redeemableSn: string;
     let virtualDeviceId: string;
-    console.log('redeemByCode uid', uid);
+    console.log("redeemByCode uid", uid);
     for (const vd of virtualDevices.filter((vd) => Boolean(vd.deviceSn))) {
-      console.log('vd.deviceSn', vd.deviceSn);
+      console.log("vd.deviceSn", vd.deviceSn);
       const cards = await this.deviceGiftCardService.list({
         sn_exists: true,
         sn: vd.deviceSn,
       });
       if (cards.length === 0) {
-        console.log('redeemableSn', vd.deviceSn);
+        console.log("redeemableSn", vd.deviceSn);
         redeemableSn = vd.deviceSn;
         virtualDeviceId = vd.id;
         break;
@@ -266,7 +266,7 @@ export class MembershipController {
         message: `Redeemable virtual device not found.`,
         details: [
           {
-            field: 'uid',
+            field: "uid",
             message: `Redeemable virtual device with uid ${uid} not found.`,
           },
         ],
@@ -282,7 +282,7 @@ export class MembershipController {
         message: `Plan not found.`,
         details: [
           {
-            field: 'planId',
+            field: "planId",
             message: `The plan with id ${planId} was not found.`,
           },
         ],
@@ -348,19 +348,19 @@ export class MembershipController {
   /**
    * Add points to membership
    */
-  @ApiOperation({ operationId: 'membershipAddPoint' })
+  @ApiOperation({ operationId: "membershipAddPoint" })
   @ApiOkResponse({
-    description: 'Points has been added to membership',
+    description: "Points has been added to membership",
     type: Membership,
   })
   @HttpCode(HttpStatus.OK)
-  @Post(':membershipId/@addPoint')
+  @Post(":membershipId/@addPoint")
   @LogRecord({
     type: DeviceLogType.USER_POINT_ADDED,
     action: LogRecordAction.ADJUST,
   })
   addPoint(
-    @Param('membershipId') membershipId: string,
+    @Param("membershipId") membershipId: string,
     @Body() dto: AddSubtractPointDto,
   ) {
     return this.membershipService.addPoint(membershipId, dto);
@@ -369,19 +369,19 @@ export class MembershipController {
   /**
    * Subtract points to membership
    */
-  @ApiOperation({ operationId: 'membershipSubtractPoint' })
+  @ApiOperation({ operationId: "membershipSubtractPoint" })
   @ApiOkResponse({
-    description: 'Points has been subtracted from membership',
+    description: "Points has been subtracted from membership",
     type: Membership,
   })
   @HttpCode(HttpStatus.OK)
-  @Post(':membershipId/@subtractPoint')
+  @Post(":membershipId/@subtractPoint")
   @LogRecord({
     type: DeviceLogType.USER_POINT_SUBTRACTED,
     action: LogRecordAction.ADJUST,
   })
   subtractPoint(
-    @Param('membershipId') membershipId: string,
+    @Param("membershipId") membershipId: string,
     @Body() dto: AddSubtractPointDto,
   ) {
     return this.membershipService.subtractPoint(membershipId, dto);

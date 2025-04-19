@@ -1,6 +1,6 @@
-import dayjs from '../dayjs';
+import dayjs from "../dayjs";
 
-type KnownFormats = 'DD MM' | 'DD MM YYYY' | 'DD MMM' | 'MMM YYYY';
+type KnownFormats = "DD MM" | "DD MM YYYY" | "DD MMM" | "MMM YYYY";
 
 interface IdateProps {
   onlyDate?: boolean;
@@ -11,28 +11,28 @@ interface IdateProps {
 const defaultProps: IdateProps = { onlyDate: true };
 
 export const monthNames = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
 export const formatted = (
   date: Date,
   props: IdateProps = defaultProps,
 ): string => {
-  let format = '';
+  let format = "";
   if (props.format) {
     format = props.format;
-  } else if (props.onlyDate) format += 'DD MMM YYYY';
+  } else if (props.onlyDate) format += "DD MMM YYYY";
 
   return dayjs(date).format(format);
 };

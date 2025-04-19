@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { AuthClientModule } from 'src/auth-client';
-import { RedisModule } from 'src/redis';
+import { AuthClientModule } from "src/auth-client";
+import { RedisModule } from "src/redis";
 
-import { Gear, GearSchema } from './entities/gear.entity';
-import { GearController } from './gear.controller';
-import { GearService } from './gear.service';
+import { Gear, GearSchema } from "./entities/gear.entity";
+import { GearController } from "./gear.controller";
+import { GearService } from "./gear.service";
 
 @Module({
   imports: [

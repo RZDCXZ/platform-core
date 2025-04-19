@@ -53,7 +53,6 @@ export const Default: Story = {
     await step("显示单个导航链接", async () => {
       const breadcrumbItem = canvasElement.querySelector(".ui-breadcrumbs");
       await expect(breadcrumbItem).toBeInTheDocument();
-
     });
   },
 };

@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput, FormSelect, FormTextarea } from '@repo/ui/forms';
-import { Plus, X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput, FormSelect, FormTextarea } from "@repo/ui/forms";
+import { Plus, X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { permissions } from '@/lib/routes';
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { permissions } from "@/lib/routes";
 
-import { useVoice } from './use-voice';
-import { getVoiceColumns } from './voice-columns';
+import { useVoice } from "./use-voice";
+import { getVoiceColumns } from "./voice-columns";
 
 export function VoiceTable() {
   const {

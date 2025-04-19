@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import type { SortingState } from '@repo/ui/data-table';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import type { SortingState } from "@repo/ui/data-table";
+import { useSearchParams, useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { type Partner } from '@/features/partner';
+import { type Partner } from "@/features/partner";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { SearchPartnerSchemaType } from './schema';
+import type { SearchPartnerSchemaType } from "./schema";
 
 interface HookProp {
   partners: Partner[];
@@ -41,12 +41,12 @@ const useHook = ({
     handleSubmit,
   } = useForm({
     defaultValues: {
-      name_like: '',
-      fullName_like: '',
-      loginNsKey: '',
-      loginEmailDomain: '',
-      contactName: '',
-      contactNum: '',
+      name_like: "",
+      fullName_like: "",
+      loginNsKey: "",
+      loginEmailDomain: "",
+      contactName: "",
+      contactNum: "",
     },
   });
   useEffect(() => {

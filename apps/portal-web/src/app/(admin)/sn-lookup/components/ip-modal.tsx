@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { copyToClipboard } from '@repo/ts-utils/helpers';
-import { Button } from '@repo/ui/button';
+import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { Button } from "@repo/ui/button";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
-import { X } from '@repo/ui/icons';
-import { Modal, ModalBody, ModalHeader, ModalActions } from '@repo/ui/modal';
+} from "@repo/ui/description";
+import { X } from "@repo/ui/icons";
+import { Modal, ModalBody, ModalHeader, ModalActions } from "@repo/ui/modal";
 
 export interface IpInfo {
   ip: string;
@@ -49,7 +49,7 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
             {ipInfo
               ? Object.entries(ipInfo).map(([key, value]) => (
                   <DescriptionItem key={key} label={key}>
-                    {typeof value === 'object'
+                    {typeof value === "object"
                       ? JSON.stringify(value)
                       : String(value)}
                   </DescriptionItem>
@@ -77,14 +77,14 @@ export function useIpModal() {
 
   const handleIpClick = (ip: string) => {
     setIsModalOpen(true);
-    fetch(`https://api.iplocation.net/?ip=${ip}`, { method: 'GET' })
+    fetch(`https://api.iplocation.net/?ip=${ip}`, { method: "GET" })
       .then((res) => res.json())
       .then((data) => {
         setIpInfo(data as IpInfo);
       })
       .catch((error) => {
         // eslint-disable-next-line no-console -- 仅用于调试，记录API错误信息
-        console.error('获取IP信息失败:', error);
+        console.error("获取IP信息失败:", error);
       });
   };
 

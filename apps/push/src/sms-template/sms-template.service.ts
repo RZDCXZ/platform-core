@@ -3,23 +3,23 @@ import {
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { ProjectService } from 'src/project/project.service';
-import { ProviderService } from 'src/provider/provider.service';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ProjectService } from "src/project/project.service";
+import { ProviderService } from "src/provider/provider.service";
 
-import { CreateSMSTemplateDto } from './dto/create-sms-template.dto';
-import { ListSMSTemplateQuery } from './dto/list-sms-template.dto';
-import { UpdateSMSTemplateDto } from './dto/update-sms-template.dto';
+import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
+import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
+import { UpdateSMSTemplateDto } from "./dto/update-sms-template.dto";
 import {
   SMSTemplate,
   SMSTemplateDocument,
-} from './entities/sms-template.entity';
+} from "./entities/sms-template.entity";
 
 @Injectable()
 export class SMSTemplateService {
@@ -39,7 +39,7 @@ export class SMSTemplateService {
           message: `Project ${dto.projectId} not found.`,
           details: [
             {
-              field: 'projectId',
+              field: "projectId",
               message: `Project ${dto.projectId} not found.`,
             },
           ],
@@ -55,7 +55,7 @@ export class SMSTemplateService {
           message: `Provider ${dto.providerId} not found.`,
           details: [
             {
-              field: 'providerId',
+              field: "providerId",
               message: `Provider ${dto.providerId} not found.`,
             },
           ],
@@ -110,7 +110,7 @@ export class SMSTemplateService {
         message: `SMSTemplate ${smsTemplateId} not found.`,
         details: [
           {
-            field: 'smsTemplateId',
+            field: "smsTemplateId",
             message: `SMSTemplate ${smsTemplateId} not found.`,
           },
         ],
@@ -122,7 +122,7 @@ export class SMSTemplateService {
         message: `SMSTemplate ${smsTemplateId} is not deleted and cannot be restored.`,
         details: [
           {
-            field: 'smsTemplateId',
+            field: "smsTemplateId",
             message: `SMSTemplate ${smsTemplateId} is not in a deleted state.`,
           },
         ],

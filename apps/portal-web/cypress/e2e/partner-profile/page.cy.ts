@@ -1,9 +1,9 @@
 /// <reference types="cypress" />
 
-import type { UserAndNamespace } from 'cypress/support/commands';
-import { mockTestUser, Permissions } from 'cypress/support/helpers';
+import type { UserAndNamespace } from "cypress/support/commands";
+import { mockTestUser, Permissions } from "cypress/support/helpers";
 
-describe('Partner Profile Page', () => {
+describe("Partner Profile Page", () => {
   let seedViewerResult: UserAndNamespace;
   let seedNoPermissionUserResult: UserAndNamespace;
 
@@ -21,24 +21,24 @@ describe('Partner Profile Page', () => {
     });
   });
 
-  context('Test Permissions', () => {
-    it('should redirect to Partner Profile Page when user has permission to access', () => {
+  context("Test Permissions", () => {
+    it("should redirect to Partner Profile Page when user has permission to access", () => {
       cy.loginViaUi(viewer.email, viewer.password, viewer.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.location('pathname', { timeout: 10000 }).should(
-        'eq',
-        '/partner-profile/user-mgt',
+      cy.visit("/partner-profile/user-mgt");
+      cy.location("pathname", { timeout: 10000 }).should(
+        "eq",
+        "/partner-profile/user-mgt",
       );
     });
 
-    it('should hide partner profile button', () => {
+    it("should hide partner profile button", () => {
       cy.loginViaUi(
         noPermissionUser.email,
         noPermissionUser.password,
         noPermissionUser.ns,
       );
-      cy.visit('/partner-profile/user-mgt');
-      cy.location('pathname', { timeout: 10000 }).should('eq', '/403');
+      cy.visit("/partner-profile/user-mgt");
+      cy.location("pathname", { timeout: 10000 }).should("eq", "/403");
     });
   });
 

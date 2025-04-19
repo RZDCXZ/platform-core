@@ -1,18 +1,18 @@
-import { client } from '@haivivi/aiot-sdk-ts-fetch';
-import { Module } from '@nestjs/common';
+import { client } from "@haivivi/aiot-sdk-ts-fetch";
+import { Module } from "@nestjs/common";
 
-import { AuthClientModule } from 'src/auth-client';
-import { fetchErrorHanding } from 'src/common';
-import { injectFetchToken, settings } from 'src/config';
+import { AuthClientModule } from "src/auth-client";
+import { fetchErrorHanding } from "src/common";
+import { injectFetchToken, settings } from "src/config";
 
-import { AiotClientService } from './aiot-client.service';
+import { AiotClientService } from "./aiot-client.service";
 
 @Module({
   imports: [AuthClientModule],
   providers: [
     AiotClientService,
     {
-      provide: 'AIOT_CLIENT',
+      provide: "AIOT_CLIENT",
       useFactory: async () => {
         client.setConfig({ baseUrl: settings.aiot.endpoint });
         client.interceptors.request.use(injectFetchToken());
@@ -21,7 +21,7 @@ import { AiotClientService } from './aiot-client.service';
       },
     },
   ],
-  exports: ['AIOT_CLIENT'],
+  exports: ["AIOT_CLIENT"],
 })
 export class AiotClientModule {
   constructor(private readonly aiotClientService: AiotClientService) {}

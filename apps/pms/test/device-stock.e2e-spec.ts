@@ -1,20 +1,20 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser, User } from '@haivivi/auth-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { deleteUser, User } from "@haivivi/auth-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
-import { Device, DeviceService, DeviceStockStatus } from 'src/device';
-import { Reseller, ResellerService } from 'src/reseller';
-import { StockTxnOutboundType, StockTxnStatus } from 'src/stock-txn';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
+import { Device, DeviceService, DeviceStockStatus } from "src/device";
+import { Reseller, ResellerService } from "src/reseller";
+import { StockTxnOutboundType, StockTxnStatus } from "src/stock-txn";
 
-import { mockUser } from './factory';
+import { mockUser } from "./factory";
 
-describe('create-report (e2e)', () => {
+describe("create-report (e2e)", () => {
   let app: INestApplication;
   let deviceService: DeviceService;
   let resellerService: ResellerService;
@@ -53,7 +53,7 @@ describe('create-report (e2e)', () => {
 
     mockReseller = await resellerService.create({
       name: faker.person.fullName(),
-      bu: 'pal',
+      bu: "pal",
     });
   });
 
@@ -70,9 +70,9 @@ describe('create-report (e2e)', () => {
     // 入库
     const inboundResp = await request(app.getHttpServer())
       .post(`/devices/${device.id}/@inbound`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const inbound = inboundResp.body;
     expect(inbound).toBeDefined();
@@ -94,9 +94,9 @@ describe('create-report (e2e)', () => {
         outboundType: StockTxnOutboundType.WHOLESALE,
         resellerId: mockReseller.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const outbound = outboundResp.body;
     expect(inbound).toBeDefined();

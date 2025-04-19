@@ -1,6 +1,6 @@
-import type { TreeData } from '@repo/ui/tree';
+import type { TreeData } from "@repo/ui/tree";
 
-import type { Namespace } from './types';
+import type { Namespace } from "./types";
 
 export function buildTree(namespaces: Namespace[]): TreeData[] {
   const nodeMap = new Map<string, TreeData>();

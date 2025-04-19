@@ -1,23 +1,23 @@
-import { toShortMongoId } from '@repo/ts-utils/helpers';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { toShortMongoId } from "@repo/ts-utils/helpers";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import {
   getPartnerById,
   listAllNamespaces,
   listAllProducts,
   listAllScopes,
-} from '@/app/(admin)/partners/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import { settings } from '@/config';
-import type { Partner } from '@/features/partner';
-import { routes } from '@/lib/routes';
+} from "@/app/(admin)/partners/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import { settings } from "@/config";
+import type { Partner } from "@/features/partner";
+import { routes } from "@/lib/routes";
 
-import { EditPartner } from './edit-partner';
-import { EditPartnerProvider } from './use-edit-partner';
+import { EditPartner } from "./edit-partner";
+import { EditPartnerProvider } from "./use-edit-partner";
 
 export const metadata: Metadata = {
-  title: '编辑合作伙伴',
+  title: "编辑合作伙伴",
 };
 
 async function EditPartnerPage({ params }: { params: { id: string } }) {
@@ -31,8 +31,8 @@ async function EditPartnerPage({ params }: { params: { id: string } }) {
   }
 
   const roles = settings.roles
-    .split(',')
-    .filter((role) => role.startsWith('pt:'));
+    .split(",")
+    .filter((role) => role.startsWith("pt:"));
   const { data: scopes = [] } = await listAllScopes();
   const { data: namespaces = [] } = await listAllNamespaces();
   const { data: products = [] } = await listAllProducts();
@@ -41,12 +41,12 @@ async function EditPartnerPage({ params }: { params: { id: string } }) {
     <div>
       <PageTitle
         breadCrumbItems={[
-          { label: '合作伙伴管理', path: routes.apps.partner.index.path },
+          { label: "合作伙伴管理", path: routes.apps.partner.index.path },
           {
             label: toShortMongoId(params.id),
             path: routes.apps.partner.show.path(params.id),
           },
-          { label: '编辑', active: true },
+          { label: "编辑", active: true },
         ]}
         title="编辑合作伙伴"
       />

@@ -1,24 +1,24 @@
-import { Feedback, FeedbackType } from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { IsEnum, IsMongoId, IsNotEmpty, IsString } from 'class-validator';
+import { Feedback, FeedbackType } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { IsEnum, IsMongoId, IsNotEmpty, IsString } from "class-validator";
 
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
 export const FeedbackTypeEnum: { [K in FeedbackType]: K } = {
-  APP_WISH_LIST: 'APP_WISH_LIST',
-  ABUSE_REPORT: 'ABUSE_REPORT',
+  APP_WISH_LIST: "APP_WISH_LIST",
+  ABUSE_REPORT: "ABUSE_REPORT",
 };
 
-@SortFields(['createAt'])
+@SortFields(["createAt"])
 export class PalAppFeedbackDoc {
   /**
    * 类型
    */
   @IsNotEmpty()
   @IsEnum(FeedbackTypeEnum)
-  @ApiProperty({ enum: FeedbackTypeEnum, enumName: 'FeedbackType' })
+  @ApiProperty({ enum: FeedbackTypeEnum, enumName: "FeedbackType" })
   type: FeedbackType;
 
   /**

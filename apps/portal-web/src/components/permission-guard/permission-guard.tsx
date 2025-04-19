@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { useRouter } from 'next/navigation';
+import { useRouter } from "next/navigation";
 
-import { useAuthContext } from '@/contexts/auth';
+import { useAuthContext } from "@/contexts/auth";
 
-import type { PermissionCheckParams } from './helper';
-import { checkPermission } from './helper';
+import type { PermissionCheckParams } from "./helper";
+import { checkPermission } from "./helper";
 
 interface PermissionGuardProps
-  extends Omit<PermissionCheckParams, 'userRoles'> {
-  mode?: 'redirect' | 'hide'; // 权限不足时的处理方式
+  extends Omit<PermissionCheckParams, "userRoles"> {
+  mode?: "redirect" | "hide"; // 权限不足时的处理方式
   children: React.ReactNode;
 }
 
 export function PermissionGuard({
   requiredRoles,
   matchAll = false,
-  mode = 'hide', // 默认使用重定向
+  mode = "hide", // 默认使用重定向
   children,
 }: PermissionGuardProps) {
   const {
@@ -37,10 +37,10 @@ export function PermissionGuard({
   }, [matchAll, mode, requiredRoles, router, user?.roles]);
 
   if (!pass) {
-    if (mode === 'redirect') {
-      router.push('/403');
+    if (mode === "redirect") {
+      router.push("/403");
     }
-    if (mode === 'hide') {
+    if (mode === "hide") {
       return null;
     }
   }

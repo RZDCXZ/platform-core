@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
-import { updateDeviceStatusAction } from '@/app/(admin)/stock/action';
+import { updateDeviceStatusAction } from "@/app/(admin)/stock/action";
 import type {
   ProcessableItem,
   SyncStatus,
-} from '@/components/batch-action-modal';
-import type { DeviceStatusUiItem } from '@/features/device';
+} from "@/components/batch-action-modal";
+import type { DeviceStatusUiItem } from "@/features/device";
 
-import type { UpdateStatusSchemaType } from './schema';
-import { updateStatusSchema } from './schema';
+import type { UpdateStatusSchemaType } from "./schema";
+import { updateStatusSchema } from "./schema";
 
 export interface UpdateStatusDto extends ProcessableItem {
   sn: string;
@@ -56,8 +56,8 @@ const useUpdateStatus = () => {
         statusToUpdate?.value!,
       );
       const salesStatus = {
-        status: (result.success ? 'success' : 'danger') as SyncStatus,
-        errorMsg: result.errors ? result.message || '请求失败' : '',
+        status: (result.success ? "success" : "danger") as SyncStatus,
+        errorMsg: result.errors ? result.message || "请求失败" : "",
       };
       return {
         ...dto,

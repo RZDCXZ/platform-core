@@ -1,15 +1,15 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { OrderModule } from 'src/order';
-import { UserModule } from 'src/user';
+import { OrderModule } from "src/order";
+import { UserModule } from "src/user";
 
-import { DiscountOrderTicketController } from './discount-order-ticket.controller';
-import { DiscountOrderTicketService } from './discount-order-ticket.service';
+import { DiscountOrderTicketController } from "./discount-order-ticket.controller";
+import { DiscountOrderTicketService } from "./discount-order-ticket.service";
 import {
   DiscountOrderTicket,
   DiscountOrderTicketSchema,
-} from './entities/discount-order-ticket.entity';
+} from "./entities/discount-order-ticket.entity";
 
 @Module({
   imports: [

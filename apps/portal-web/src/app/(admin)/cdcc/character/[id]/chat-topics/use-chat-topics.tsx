@@ -1,30 +1,30 @@
-'use client';
-import { useEffect, useRef, useState } from 'react';
+"use client";
+import { useEffect, useRef, useState } from "react";
 
-import type { AccessPolicyListResult } from '@haivivi/pal-sdk-ts-fetch';
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import type { TableInstaceProps } from 'node_modules/@repo/ui/src/components/data-table/data-table';
-import { useForm } from 'react-hook-form';
+import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
+import { useForm } from "react-hook-form";
 
-import { useAuthContext } from '@/contexts/auth';
-import type { ChatTopicWithAccessPolicy } from '@/features/chat-topics';
+import { useAuthContext } from "@/contexts/auth";
+import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { permissions } from '@/lib/routes';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { permissions } from "@/lib/routes";
 
 import {
   setAccessPolicyInCharacters,
   setAllAccessPoliciesInCharacters,
   setDisplayOrder,
-} from './action';
-import type { SearchChatTopicSchemaType } from './schema';
-import { searchChatTopicSchema } from './schema';
+} from "./action";
+import type { SearchChatTopicSchemaType } from "./schema";
+import { searchChatTopicSchema } from "./schema";
 
 interface HookProp {
   chatTopics: ChatTopicWithAccessPolicy[];
@@ -92,7 +92,7 @@ const useHook = ({
     useRef<TableInstaceProps<ChatTopicWithAccessPolicy>>(null);
 
   const [batchOperationType, setBatchOperationType] = useState<
-    'put' | 'remove' | undefined
+    "put" | "remove" | undefined
   >(undefined);
 
   const showChatTopicInfo = (chatTopic: ChatTopicWithAccessPolicy) => {
@@ -116,7 +116,7 @@ const useHook = ({
     setSortList(accessPolicies);
   };
 
-  const showAllAccessPolicyOperation = (operation: 'put' | 'remove') => {
+  const showAllAccessPolicyOperation = (operation: "put" | "remove") => {
     setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
     setBatchOperationType(operation);
     allAccessPolicyOperationRef.current?.showModal();
@@ -130,7 +130,7 @@ const useHook = ({
   };
 
   const handleSetDisplayOrder = async () => {
-    const ids = sortList.map((item) => item.id ?? '');
+    const ids = sortList.map((item) => item.id ?? "");
     await setDisplayOrder(ids, chatTopicsId);
   };
 
@@ -150,8 +150,8 @@ const useHook = ({
   };
 
   const statusOptions = [
-    { label: '已上架', value: 'put' },
-    { label: '已下架', value: 'remove' },
+    { label: "已上架", value: "put" },
+    { label: "已下架", value: "remove" },
   ];
 
   const {
@@ -163,8 +163,8 @@ const useHook = ({
   } = useForm<SearchChatTopicSchemaType>({
     resolver: zodResolver(searchChatTopicSchema),
     defaultValues: {
-      id: '',
-      title_like: '',
+      id: "",
+      title_like: "",
       status: undefined,
     },
   });

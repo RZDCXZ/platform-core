@@ -1,12 +1,12 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
-import { AccessPolicyDoc } from '../entities/access-policy.entity';
+import { AccessPolicyDoc } from "../entities/access-policy.entity";
 
 export class CreateAccessPolicyDto extends OmitType(AccessPolicyDoc, [
-  'title',
-  'displayName',
-  'filters',
+  "title",
+  "displayName",
+  "filters",
 ] as const) {
   /**
    * 显示名称

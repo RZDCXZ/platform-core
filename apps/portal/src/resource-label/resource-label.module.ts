@@ -1,15 +1,15 @@
-import { forwardRef, Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { forwardRef, Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { PartnerModule } from 'src/partner';
-import { ResourceModule } from 'src/resource/resource.module';
+import { PartnerModule } from "src/partner";
+import { ResourceModule } from "src/resource/resource.module";
 
 import {
   ResourceLabel,
   ResourceLabelSchema,
-} from './entities/resource-label.entity';
-import { ResourceLabelController } from './resource-label.controller';
-import { ResourceLabelService } from './resource-label.service';
+} from "./entities/resource-label.entity";
+import { ResourceLabelController } from "./resource-label.controller";
+import { ResourceLabelService } from "./resource-label.service";
 
 @Module({
   imports: [

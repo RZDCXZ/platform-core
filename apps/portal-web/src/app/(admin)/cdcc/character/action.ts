@@ -1,21 +1,21 @@
-'use server';
+"use server";
 
-import type { AccessPolicy } from '@/features/access-policy';
-import { listAccessPolicies } from '@/features/access-policy';
-import type { ListTagsQuery } from '@/features/character';
+import type { AccessPolicy } from "@/features/access-policy";
+import { listAccessPolicies } from "@/features/access-policy";
+import type { ListTagsQuery } from "@/features/character";
 import {
   listCharacters,
   listTags,
   ResourceTypeEnum,
   ScopeLevelEnum,
-} from '@/features/character';
+} from "@/features/character";
 import type {
   ListCharacterWithAccessPolicyQuery,
   ListChatTopicQuery,
-} from '@/features/chat-topics';
-import { listChatTopics } from '@/features/chat-topics';
-import { makeAction } from '@/lib/action';
-import { permissions } from '@/lib/routes';
+} from "@/features/chat-topics";
+import { listChatTopics } from "@/features/chat-topics";
+import { makeAction } from "@/lib/action";
+import { permissions } from "@/lib/routes";
 
 // 获取角色列表
 export const listCharactersWithDigitalContents = makeAction(

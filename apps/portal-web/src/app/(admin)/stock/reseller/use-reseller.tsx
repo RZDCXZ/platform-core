@@ -1,23 +1,23 @@
-'use client';
-import { useEffect, useRef, useState } from 'react';
+"use client";
+import { useEffect, useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import type { Reseller } from '@/features/reseller';
+import type { Reseller } from "@/features/reseller";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
-import { deleteResellerById } from './action';
-import type { SearchResellerSchemaType } from './schema';
-import { searchResellerSchema } from './schema';
+import { deleteResellerById } from "./action";
+import type { SearchResellerSchemaType } from "./schema";
+import { searchResellerSchema } from "./schema";
 
 interface HookProp {
   resellers: Reseller[];
@@ -50,7 +50,7 @@ const useHook = ({
   } = useForm<SearchResellerSchemaType>({
     resolver: zodResolver(searchResellerSchema),
     defaultValues: {
-      name_like: '',
+      name_like: "",
     },
   });
 
@@ -92,7 +92,7 @@ const useHook = ({
     router.push(`?${queryString}`);
   };
 
-  const showDeleteResellerConfirmation = (id: Reseller['id']) => {
+  const showDeleteResellerConfirmation = (id: Reseller["id"]) => {
     resellerDeleteConfirmationRef.current?.showModal();
     setResellerToBeDelete(resellers.find(({ id: cId }) => cId === id));
   };
@@ -102,7 +102,7 @@ const useHook = ({
       const response = await deleteResellerById(resellerToBeDelete.id);
       if (response.success) {
         setResellerToBeDelete(undefined);
-        toaster.success('经销商删除成功');
+        toaster.success("经销商删除成功");
       }
     }
   };

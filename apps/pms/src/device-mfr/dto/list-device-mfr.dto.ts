@@ -3,21 +3,21 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsMongoId, IsNumber, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { DeviceMfrDoc } from '../entities/device-mfr.entity';
+import { DeviceMfrDoc } from "../entities/device-mfr.entity";
 
-import { UpdateDeviceMfrDto } from './update-device-mfr.dto';
+import { UpdateDeviceMfrDto } from "./update-device-mfr.dto";
 
 const sortParams = getSortParams(DeviceMfrDoc);
 export class ListDeviceMfrQuery extends IntersectionType(
-  PickType(UpdateDeviceMfrDto, ['mfrName'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateDeviceMfrDto, ["mfrName"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

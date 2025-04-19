@@ -1,15 +1,15 @@
-'use server';
+"use server";
 
-import { portal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { portal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toResourceLabel } from './dto';
+import { toResourceLabel } from "./dto";
 import type {
   CreateResourceLabelDto,
   ListResourceLabelQuery,
   ResourceLabel,
   UpdateResourceLabelDto,
-} from './types';
+} from "./types";
 
 /**
  * 创建标签
@@ -42,7 +42,7 @@ export async function listResourceLabel(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toResourceLabel),
     total: _total !== null ? Number(_total) : 0,

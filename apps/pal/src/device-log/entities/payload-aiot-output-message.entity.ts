@@ -3,8 +3,8 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsMongoId,
@@ -14,16 +14,16 @@ import {
   IsOptional,
   IsString,
   IsUUID,
-} from 'class-validator';
+} from "class-validator";
 
-import { VirtualDevice } from 'src/virtual-device';
-import { CreateVirtualDeviceDto } from 'src/virtual-device/dto/create-virtual-device.dto';
+import { VirtualDevice } from "src/virtual-device";
+import { CreateVirtualDeviceDto } from "src/virtual-device/dto/create-virtual-device.dto";
 
-import { AiotMessageEmotion } from './payload-aiot-input-message.entity';
+import { AiotMessageEmotion } from "./payload-aiot-input-message.entity";
 
 export class DeviceLogPayloadVdSnapshot extends IntersectionType(
-  OmitType(VirtualDevice, ['presetPrompts'] as const),
-  PickType(CreateVirtualDeviceDto, ['presetPromptIds'] as const),
+  OmitType(VirtualDevice, ["presetPrompts"] as const),
+  PickType(CreateVirtualDeviceDto, ["presetPromptIds"] as const),
 ) {}
 
 export class DeviceLogPayloadAiotOutputMessage {
@@ -53,7 +53,7 @@ export class DeviceLogPayloadAiotOutputMessage {
    */
   @IsNotEmpty()
   @IsEnum(AiotMessageEmotion)
-  @ApiProperty({ enum: AiotMessageEmotion, enumName: 'AiotMessageEmotion' })
+  @ApiProperty({ enum: AiotMessageEmotion, enumName: "AiotMessageEmotion" })
   emotion: AiotMessageEmotion;
 
   /**

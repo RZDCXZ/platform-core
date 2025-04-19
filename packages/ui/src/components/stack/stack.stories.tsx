@@ -60,8 +60,12 @@ export const Default: Story = {
 
       // 验证每个堆叠项的CSS类
       await expect(stackItems[0]).toHaveClass("ui-stack");
-      await expect(stackItems[1]).toHaveClass("ui-bg-primary ui-text-primary-content ui-grid ui-h-20 ui-w-32 ui-place-content-center ui-rounded");
-      await expect(stackItems[2]).toHaveClass("ui-bg-accent ui-text-accent-content ui-grid ui-h-20 ui-w-32 ui-place-content-center ui-rounded");
+      await expect(stackItems[1]).toHaveClass(
+        "ui-bg-primary ui-text-primary-content ui-grid ui-h-20 ui-w-32 ui-place-content-center ui-rounded",
+      );
+      await expect(stackItems[2]).toHaveClass(
+        "ui-bg-accent ui-text-accent-content ui-grid ui-h-20 ui-w-32 ui-place-content-center ui-rounded",
+      );
     });
   },
 };
@@ -113,14 +117,23 @@ export const Images: Story = {
 
   play: async ({ canvasElement, step }) => {
     await step("检查带有图片的堆叠效果", async () => {
-      const images= canvasElement.querySelectorAll(".ui-rounded");
+      const images = canvasElement.querySelectorAll(".ui-rounded");
       // 验证图片的数量
       await expect(images.length).toBe(3);
 
       // 验证每个图片的src属性
-      await expect(images[0]).toHaveAttribute("src", "https://img.daisyui.com/images/stock/photo-1559703248-dcaaec9fab78.webp");
-      await expect(images[1]).toHaveAttribute("src", "https://img.daisyui.com/images/stock/photo-1565098772267-60af42b81ef2.webp");
-      await expect(images[2]).toHaveAttribute("src", "https://img.daisyui.com/images/stock/photo-1572635148818-ef6fd45eb394.webp");
+      await expect(images[0]).toHaveAttribute(
+        "src",
+        "https://img.daisyui.com/images/stock/photo-1559703248-dcaaec9fab78.webp",
+      );
+      await expect(images[1]).toHaveAttribute(
+        "src",
+        "https://img.daisyui.com/images/stock/photo-1565098772267-60af42b81ef2.webp",
+      );
+      await expect(images[2]).toHaveAttribute(
+        "src",
+        "https://img.daisyui.com/images/stock/photo-1572635148818-ef6fd45eb394.webp",
+      );
 
       // 验证每个图片的CSS类
       await expect(images[0]).toHaveClass("ui-rounded");
@@ -156,7 +169,9 @@ export const Shadow: Story = {
 
       // 验证每个卡片的CSS类
       await expect(cards[0]).toHaveClass("ui-stack");
-      await expect(cards[1]).toHaveClass("ui-card ui-shadow-lg ui-bg-gray-200 ui-text-primary-content ui-rounded ui-p-4 ui-card-bordered");
+      await expect(cards[1]).toHaveClass(
+        "ui-card ui-shadow-lg ui-bg-gray-200 ui-text-primary-content ui-rounded ui-p-4 ui-card-bordered",
+      );
       await expect(cards[2]).toHaveClass("ui-card-body");
 
       // 验证每个卡片的内容
@@ -202,13 +217,19 @@ export const Cards: Story = {
 
       // 验证每个卡片的CSS类
       await expect(cards[0]).toHaveClass("ui-stack");
-      await expect(cards[1]).toHaveClass("ui-card ui-bg-primary ui-text-primary-content ui-rounded ui-p-4 ui-card-bordered");
+      await expect(cards[1]).toHaveClass(
+        "ui-card ui-bg-primary ui-text-primary-content ui-rounded ui-p-4 ui-card-bordered",
+      );
       await expect(cards[2]).toHaveClass("ui-card-body");
 
       // 验证每个卡片的内容
       await expect(cards[0]).toHaveTextContent("Card 1");
-      await expect(cards[1]).toHaveTextContent("Card 1This is a card without shadow.");
-      await expect(cards[2]).toHaveTextContent("Card 1This is a card without shadow.");
+      await expect(cards[1]).toHaveTextContent(
+        "Card 1This is a card without shadow.",
+      );
+      await expect(cards[2]).toHaveTextContent(
+        "Card 1This is a card without shadow.",
+      );
     });
   },
 };

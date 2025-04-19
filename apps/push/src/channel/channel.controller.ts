@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 
-import { ChannelService } from './channel.service';
-import { CreateChannelDto } from './dto/create-channel.dto';
-import { ListChannelQuery } from './dto/list-channel.dto';
-import { UpdateChannelDto } from './dto/update-channel.dto';
-import { Channel } from './entities/channel.entity';
+import { ChannelService } from "./channel.service";
+import { CreateChannelDto } from "./dto/create-channel.dto";
+import { ListChannelQuery } from "./dto/list-channel.dto";
+import { UpdateChannelDto } from "./dto/update-channel.dto";
+import { Channel } from "./entities/channel.entity";
 
-@ApiTags('channel')
+@ApiTags("channel")
 @ApiBearerAuth()
-@Controller('channels')
+@Controller("channels")
 export class ChannelController {
   constructor(private readonly channelService: ChannelService) {}
 
   /**
    * Create channel
    */
-  @ApiOperation({ operationId: 'createChannel' })
+  @ApiOperation({ operationId: "createChannel" })
   @ApiCreatedResponse({
-    description: 'Create channel.',
+    description: "Create channel.",
     type: Channel,
   })
   @Post()
@@ -54,29 +54,29 @@ export class ChannelController {
   /**
    * List channels
    */
-  @ApiOperation({ operationId: 'listChannels' })
+  @ApiOperation({ operationId: "listChannels" })
   @ApiOkResponse({
-    description: 'List channels.',
+    description: "List channels.",
     type: [Channel],
   })
   @Get()
   async list(@Query() query: ListChannelQuery, @Res() res: Response) {
     const count = await this.channelService.count(query);
     const data = await this.channelService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find channel by id
    */
-  @ApiOperation({ operationId: 'getChannel' })
+  @ApiOperation({ operationId: "getChannel" })
   @ApiOkResponse({
-    description: 'Get channel by id.',
+    description: "Get channel by id.",
     type: Channel,
   })
-  @Get(':channelId')
-  async get(@Param('channelId') channelId: string) {
+  @Get(":channelId")
+  async get(@Param("channelId") channelId: string) {
     const channel = await this.channelService.get(channelId);
     if (!channel)
       throw new NotFoundException({
@@ -84,7 +84,7 @@ export class ChannelController {
         message: `channel ${channelId} not found.`,
         details: [
           {
-            field: 'channelId',
+            field: "channelId",
             message: `channel ${channelId} not found.`,
           },
         ],
@@ -95,14 +95,14 @@ export class ChannelController {
   /**
    * Update channel
    */
-  @ApiOperation({ operationId: 'updateChannel' })
+  @ApiOperation({ operationId: "updateChannel" })
   @ApiOkResponse({
-    description: 'Update channel.',
+    description: "Update channel.",
     type: Channel,
   })
-  @Patch(':channelId')
+  @Patch(":channelId")
   async update(
-    @Param('channelId') channelId: string,
+    @Param("channelId") channelId: string,
     @Body() updateDto: UpdateChannelDto,
   ) {
     const channel = await this.channelService.update(channelId, updateDto);
@@ -112,7 +112,7 @@ export class ChannelController {
         message: `channel ${channelId} not found.`,
         details: [
           {
-            field: 'channelId',
+            field: "channelId",
             message: `channel ${channelId} not found.`,
           },
         ],
@@ -123,12 +123,12 @@ export class ChannelController {
   /**
    * Delete channel
    */
-  @ApiOperation({ operationId: 'deleteChannel' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteChannel" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':channelId')
+  @Delete(":channelId")
   async delete(
-    @Param('channelId') channelId: string,
+    @Param("channelId") channelId: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.channelService.delete(channelId, deleteDto);
@@ -137,13 +137,13 @@ export class ChannelController {
   /**
    * restore channel
    */
-  @ApiOperation({ operationId: 'restoreChannel' })
+  @ApiOperation({ operationId: "restoreChannel" })
   @ApiOkResponse({
-    description: 'Restore channel.',
+    description: "Restore channel.",
     type: Channel,
   })
-  @Post(':channelId/@restore')
-  async restore(@Param('channelId') channelId: string) {
+  @Post(":channelId/@restore")
+  async restore(@Param("channelId") channelId: string) {
     return this.channelService.restore(channelId);
   }
 }

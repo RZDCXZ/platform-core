@@ -5,18 +5,18 @@ import {
   ForbiddenException,
   Injectable,
   UseGuards,
-} from '@nestjs/common';
-import { Observable } from 'rxjs';
+} from "@nestjs/common";
+import { Observable } from "rxjs";
 
-import { PassportAuth } from 'src/auth';
-import { errCodes } from 'src/common';
+import { PassportAuth } from "src/auth";
+import { errCodes } from "src/common";
 
 export enum Role {
-  ADMIN = 'ADMIN',
-  AUTH_MANAGER = 'AUTH_MANAGER',
-  USER_MANAGER = 'USER_MANAGER',
-  NS_MANAGER = 'NS_MANAGER',
-  SESSION_MANAGER = 'SESSION_MANAGER',
+  ADMIN = "ADMIN",
+  AUTH_MANAGER = "AUTH_MANAGER",
+  USER_MANAGER = "USER_MANAGER",
+  NS_MANAGER = "NS_MANAGER",
+  SESSION_MANAGER = "SESSION_MANAGER",
 }
 
 @Injectable()

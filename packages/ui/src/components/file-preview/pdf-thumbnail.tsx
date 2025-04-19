@@ -1,7 +1,7 @@
-import type {ReactElement} from "react";
-import { useEffect, useState} from "react";
+import type { ReactElement } from "react";
+import { useEffect, useState } from "react";
 
-import {FileTextIcon} from "lucide-react";
+import { FileTextIcon } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 
 import "pdfjs-dist/build/pdf.worker.mjs";
@@ -36,7 +36,7 @@ export function PDFThumbnail({ src }: { src: string }): ReactElement {
         // Render PDF page to canvas
         await page.render({
           canvasContext: context,
-          viewport
+          viewport,
         }).promise;
 
         // Convert canvas to data URL
@@ -55,18 +55,22 @@ export function PDFThumbnail({ src }: { src: string }): ReactElement {
   }, [src]);
 
   if (isLoading) {
-    return <div className="ui-flex ui-justify-center ui-items-center ui-w-full ui-h-full ui-bg-gray-200">
-      <div className="ui-animate-pulse">Loading...</div>
-    </div>;
+    return (
+      <div className="ui-flex ui-justify-center ui-items-center ui-w-full ui-h-full ui-bg-gray-200">
+        <div className="ui-animate-pulse">Loading...</div>
+      </div>
+    );
   }
 
   if (error) {
     return <FileTextIcon className="ui-w-full ui-h-full ui-bg-gray-400" />;
   }
 
-  return <img
-    alt="PDF thumbnail"
-    className="ui-w-full ui-h-full ui-object-cover"
-    src={thumbnail}
-  />;
+  return (
+    <img
+      alt="PDF thumbnail"
+      className="ui-w-full ui-h-full ui-object-cover"
+      src={thumbnail}
+    />
+  );
 }

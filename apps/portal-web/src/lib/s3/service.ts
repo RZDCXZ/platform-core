@@ -1,4 +1,4 @@
-'use server';
+"use server";
 
 import {
   AbortMultipartUploadCommandOutput,
@@ -8,12 +8,12 @@ import {
   HeadObjectCommand,
   HeadObjectCommandOutput,
   S3Client,
-} from '@aws-sdk/client-s3';
-import { Upload as s3Upload } from '@aws-sdk/lib-storage';
+} from "@aws-sdk/client-s3";
+import { Upload as s3Upload } from "@aws-sdk/lib-storage";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { setContentType } from './helper';
+import { setContentType } from "./helper";
 
 /** minio配置
  *  [accessKeyId] {String}：通过minio控制台创建的AccessKey。
@@ -70,13 +70,13 @@ export const mutiload = async ({
         Bucket: settings.oss.bucket,
         Key: objName,
         Body: file,
-        ChecksumAlgorithm: 'CRC32',
+        ChecksumAlgorithm: "CRC32",
         ContentType: setContentType(objName),
         ...(originalname && { Metadata: { originalname } }),
       },
     });
 
-    parallelUploads3.on('httpUploadProgress', (progress: any) => {
+    parallelUploads3.on("httpUploadProgress", (progress: any) => {
       // 统计上传进度
       onProgress?.({
         percent: Math.round((progress.loaded / progress.total) * 100).toFixed(
@@ -115,7 +115,7 @@ export const deleteObject = async (fileUrl: string) => {
       }),
     );
   } catch (err) {
-    console.error('Error deleting object:', err);
+    console.error("Error deleting object:", err);
   }
 };
 
@@ -136,7 +136,7 @@ export const getObjectMetadata = async (
       }),
     );
   } catch (err) {
-    console.error('Error deleting object:', err);
+    console.error("Error deleting object:", err);
     return undefined;
   }
 };
@@ -159,7 +159,7 @@ export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
 
     // 检查是否有文件数据流
     if (!response.Body) {
-      console.error('Error: No file data received');
+      console.error("Error: No file data received");
       return undefined;
     }
 
@@ -169,12 +169,12 @@ export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
       dataChunks.push(chunk);
     }
     const blob = new Blob(dataChunks, {
-      type: response.ContentType || 'application/octet-stream',
+      type: response.ContentType || "application/octet-stream",
     });
 
     return blob;
   } catch (err) {
-    console.error('Error downloading file:', err);
+    console.error("Error downloading file:", err);
     return undefined;
   }
 };

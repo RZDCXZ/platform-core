@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import type { ApexOptions } from 'apexcharts';
+import type { ApexOptions } from "apexcharts";
 // eslint-disable-next-line import/default -- 模板遗留问题，暂时忽略
-import ApexChart from 'react-apexcharts';
+import ApexChart from "react-apexcharts";
 
-import { useEcommerceDashboard } from '@/app/(admin)/dashboard/use-ecommerce-dashboard';
-import { useGlobalContext } from '@/contexts/global';
+import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
+import { useGlobalContext } from "@/contexts/global";
 
 function DashboardTopCountryChart() {
   const { state } = useGlobalContext();
@@ -19,9 +19,9 @@ function DashboardTopCountryChart() {
       },
       chart: {
         height: 380,
-        type: 'bar',
+        type: "bar",
         parentHeightOffset: 0,
-        background: 'transparent',
+        background: "transparent",
         toolbar: {
           show: false,
         },
@@ -31,14 +31,14 @@ function DashboardTopCountryChart() {
           horizontal: true,
           borderRadius: 4,
           distributed: true,
-          borderRadiusApplication: 'end',
+          borderRadiusApplication: "end",
         },
       },
       dataLabels: {
         enabled: true,
-        textAnchor: 'start',
+        textAnchor: "start",
         style: {
-          colors: ['#fff'],
+          colors: ["#fff"],
         },
         formatter(val, opt) {
           // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/restrict-template-expressions -- 模板遗留问题，暂时忽略
@@ -59,7 +59,7 @@ function DashboardTopCountryChart() {
       },
       stroke: {
         width: 0,
-        colors: ['#fff'],
+        colors: ["#fff"],
       },
       xaxis: {
         categories: topCountries.map((country) => country.name),
@@ -70,35 +70,35 @@ function DashboardTopCountryChart() {
         },
       },
       grid: {
-        borderColor: 'transparent',
+        borderColor: "transparent",
         padding: {
           top: -16,
         },
       },
 
       tooltip: {
-        theme: 'dark',
+        theme: "dark",
         x: {
           show: false,
         },
         y: {
           formatter: (val: number) => `${val}%`,
           title: {
-            formatter: () => '',
+            formatter: () => "",
           },
         },
       },
       colors: [
-        '#3e60d5',
-        '#47ad77',
-        '#fa5c7c',
-        '#6c757d',
-        '#39afd1',
-        '#2b908f',
-        '#ffbc00',
-        '#90ee7e',
-        '#f48024',
-        '#212730',
+        "#3e60d5",
+        "#47ad77",
+        "#fa5c7c",
+        "#6c757d",
+        "#39afd1",
+        "#2b908f",
+        "#ffbc00",
+        "#90ee7e",
+        "#f48024",
+        "#212730",
       ],
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 模板遗留问题，暂时忽略

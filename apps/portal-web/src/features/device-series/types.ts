@@ -10,7 +10,7 @@ export interface DeviceSeries {
 export interface ListDeviceSeriesQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   bu?: string;
   id?: string[];
   seriesName?: string;

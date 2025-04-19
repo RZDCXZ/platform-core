@@ -333,7 +333,15 @@ export const Ring: Story = {
     await step("验证带边框的头像显示", async () => {
       const avatars = within(canvasElement).getAllByRole("img");
       await expect(avatars.length).toBe(7);
-      const rings = ["error", "info", "neutral", "primary","secondary","success","warning"];
+      const rings = [
+        "error",
+        "info",
+        "neutral",
+        "primary",
+        "secondary",
+        "success",
+        "warning",
+      ];
       for (const ring of rings) {
         const item = canvasElement.querySelector(`.ui-ring-${ring}`);
         await expect(item).toBeInTheDocument();

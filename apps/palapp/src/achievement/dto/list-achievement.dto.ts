@@ -4,26 +4,26 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsMongoId,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppAchievementDoc } from '../entities/achievement.entity';
+import { PalAppAchievementDoc } from "../entities/achievement.entity";
 
 const sortParams = getSortParams(PalAppAchievementDoc);
 
 export class PalAppListAchievementQuery extends IntersectionType(
-  PartialType(PickType(PalAppAchievementDoc, ['name'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(PalAppAchievementDoc, ["name"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 分类

@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { FormInput, FormSelect } from '@repo/ui/forms';
+import { FormInput, FormSelect } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { useChatTopic } from './use-chat-topics';
+import { useChatTopic } from "./use-chat-topics";
 
 function ChatTopicSearchBar() {
   const { reset, handleSearch, filterControl, statusOptions } = useChatTopic();
 
   const searchColumns = [
     {
-      label: '聊天主题 ID',
-      name: 'id',
+      label: "聊天主题 ID",
+      name: "id",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -26,8 +26,8 @@ function ChatTopicSearchBar() {
       ),
     },
     {
-      label: '标题',
-      name: 'title_like',
+      label: "标题",
+      name: "title_like",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -41,8 +41,8 @@ function ChatTopicSearchBar() {
       ),
     },
     {
-      label: '上下架状态',
-      name: 'status',
+      label: "上下架状态",
+      name: "status",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"

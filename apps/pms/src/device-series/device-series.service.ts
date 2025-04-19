@@ -1,17 +1,17 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { CounterService } from 'src/counter';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { CounterService } from "src/counter";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateDeviceSeriesDto } from './dto/create-device-series.dto';
-import { ListDeviceSeriesQuery } from './dto/list-device-series.dto';
-import { UpdateDeviceSeriesDto } from './dto/update-device-series.dto';
+import { CreateDeviceSeriesDto } from "./dto/create-device-series.dto";
+import { ListDeviceSeriesQuery } from "./dto/list-device-series.dto";
+import { UpdateDeviceSeriesDto } from "./dto/update-device-series.dto";
 import {
   DeviceSeries,
   DeviceSeriesDocument,
-} from './entities/device-series.entity';
+} from "./entities/device-series.entity";
 
 @Injectable()
 export class DeviceSeriesService {

@@ -1,4 +1,4 @@
-import { HttpException } from '@nestjs/common';
+import { HttpException } from "@nestjs/common";
 
 export const fetchErrorHanding = (
   error: unknown,
@@ -21,7 +21,7 @@ export const fetchErrorHanding = (
     }),
   };
 
-  console.error('Request error:', JSON.stringify(errorLog));
+  console.error("Request error:", JSON.stringify(errorLog));
 
   let throwErr = error;
   if (response) {

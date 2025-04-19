@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { TunedLLM, TunedLLMSchema } from './entities/tuned-llm.entity';
-import { TunedLLMController } from './tuned-llm.controller';
-import { TunedLLMService } from './tuned-llm.service';
+import { TunedLLM, TunedLLMSchema } from "./entities/tuned-llm.entity";
+import { TunedLLMController } from "./tuned-llm.controller";
+import { TunedLLMService } from "./tuned-llm.service";
 
 @Module({
   imports: [

@@ -1,8 +1,8 @@
-'use server';
+"use server";
 
-import { portal } from 'src/lib/sdk';
+import { portal } from "src/lib/sdk";
 
-import { toPortalAd, toPortalApp, toPortalBaseInfo, toPortalMenu } from './dto';
+import { toPortalAd, toPortalApp, toPortalBaseInfo, toPortalMenu } from "./dto";
 import type {
   PortalAd,
   PortalApp,
@@ -12,7 +12,7 @@ import type {
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
-} from './types';
+} from "./types";
 
 /**
  * 获取基本信息

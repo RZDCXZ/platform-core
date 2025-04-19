@@ -105,11 +105,11 @@ export const Default: Story = {
       const mockupWindow = canvasElement.querySelector(".mockup-window");
       await expect(mockupWindow).not.toBeNull();
       await expect(mockupWindow).toHaveClass("border");
-      
+
       const content = mockupWindow?.querySelector(".ui-flex");
       await expect(content).not.toBeNull();
       await expect(content?.textContent).toContain("窗口内容");
-      
+
       await expect(mockupWindow).toHaveClass("ui-border-base-300");
       await expect(mockupWindow).toHaveClass("ui-bg-base-300");
     });
@@ -150,19 +150,19 @@ export const Colors: Story = {
     await step("颜色变体应正确应用", async () => {
       const mockupWindows = canvasElement.querySelectorAll(".mockup-window");
       await expect(mockupWindows.length).toBe(3);
-      
+
       // 检查 primary 颜色
       const primaryWindow = mockupWindows[0];
       await expect(primaryWindow).toHaveClass("ui-border-primary");
       await expect(primaryWindow).toHaveClass("ui-bg-primary");
       await expect(primaryWindow.textContent).toContain("Primary");
-      
+
       // 检查 secondary 颜色
       const secondaryWindow = mockupWindows[1];
       await expect(secondaryWindow).toHaveClass("ui-border-secondary");
       await expect(secondaryWindow).toHaveClass("ui-bg-secondary");
       await expect(secondaryWindow.textContent).toContain("Secondary");
-      
+
       // 检查 accent 颜色
       const accentWindow = mockupWindows[2];
       await expect(accentWindow).toHaveClass("ui-border-accent");
@@ -202,21 +202,27 @@ export const Backgrounds: Story = {
     await step("背景颜色应正确应用", async () => {
       const mockupWindows = canvasElement.querySelectorAll(".mockup-window");
       await expect(mockupWindows.length).toBe(3);
-      
+
       const windows = Array.from(mockupWindows);
-      
+
       // 检查 base-100 背景
-      const base100Content = windows[0].querySelector(".ui-flex")?.closest("div");
+      const base100Content = windows[0]
+        .querySelector(".ui-flex")
+        ?.closest("div");
       await expect(base100Content).toHaveClass("ui-bg-base-100");
       await expect(windows[0].textContent).toContain("Base 100");
-      
+
       // 检查 base-200 背景
-      const base200Content = windows[1].querySelector(".ui-flex")?.closest("div");
+      const base200Content = windows[1]
+        .querySelector(".ui-flex")
+        ?.closest("div");
       await expect(base200Content).toHaveClass("ui-bg-base-200");
       await expect(windows[1].textContent).toContain("Base 200");
-      
+
       // 检查 base-300 背景
-      const base300Content = windows[2].querySelector(".ui-flex")?.closest("div");
+      const base300Content = windows[2]
+        .querySelector(".ui-flex")
+        ?.closest("div");
       await expect(base300Content).toHaveClass("ui-bg-base-300");
       await expect(windows[2].textContent).toContain("Base 300");
     });

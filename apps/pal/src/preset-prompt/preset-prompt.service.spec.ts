@@ -1,25 +1,25 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreatePresetPromptDto } from './dto/create-preset-prompt.dto';
+import { CreatePresetPromptDto } from "./dto/create-preset-prompt.dto";
 import {
   PresetPrompt,
   PresetPromptSchema,
-} from './entities/preset-prompt.entity';
-import { PresetPromptService } from './preset-prompt.service';
+} from "./entities/preset-prompt.entity";
+import { PresetPromptService } from "./preset-prompt.service";
 
 const mockPresetPrompt = (title: string): CreatePresetPromptDto => ({
   title,
-  prompt: 'Test preset prompt',
-  icon: 'Test preset prompt icon',
+  prompt: "Test preset prompt",
+  icon: "Test preset prompt icon",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-preset-prompt-test`;
 
-describe('PresetPromptService', () => {
+describe("PresetPromptService", () => {
   let presetPromptService: PresetPromptService;
   let mongoConnection: Connection;
   let presetPromptModel: Model<PresetPrompt>;
@@ -58,49 +58,49 @@ describe('PresetPromptService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(presetPromptService).toBeDefined();
     expect(presetPromptModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createPresetPrompt', () => {
-    it('should create a preset prompt', async () => {
-      const toBeCreated = mockPresetPrompt('preset-prompt-id');
+  describe("createPresetPrompt", () => {
+    it("should create a preset prompt", async () => {
+      const toBeCreated = mockPresetPrompt("preset-prompt-id");
       const presetPrompt = await presetPromptService.create(toBeCreated);
       expect(presetPrompt).toBeDefined();
       expect(presetPrompt).toMatchObject(toBeCreated);
     });
   });
 
-  describe('listPresetPrompt', () => {
-    it('should list preset prompt', async () => {
-      await presetPromptService.create(mockPresetPrompt('preset-prompt-id1'));
-      await presetPromptService.create(mockPresetPrompt('preset-prompt-id2'));
+  describe("listPresetPrompt", () => {
+    it("should list preset prompt", async () => {
+      await presetPromptService.create(mockPresetPrompt("preset-prompt-id1"));
+      await presetPromptService.create(mockPresetPrompt("preset-prompt-id2"));
       const presetPrompts = await presetPromptService.list({});
       expect(presetPrompts).toBeDefined();
       expect(presetPrompts).toHaveLength(2);
     });
   });
 
-  describe('countPresetPrompt', () => {
-    it('should count preset prompt', async () => {
-      await presetPromptService.create(mockPresetPrompt('preset-prompt-id1'));
-      await presetPromptService.create(mockPresetPrompt('preset-prompt-id2'));
+  describe("countPresetPrompt", () => {
+    it("should count preset prompt", async () => {
+      await presetPromptService.create(mockPresetPrompt("preset-prompt-id1"));
+      await presetPromptService.create(mockPresetPrompt("preset-prompt-id2"));
       const count = await presetPromptService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(2);
     });
   });
 
-  describe('getPresetPrompt', () => {
-    it('should get preset prompt', async () => {
+  describe("getPresetPrompt", () => {
+    it("should get preset prompt", async () => {
       const presetPrompt = await presetPromptService.create(
-        mockPresetPrompt('preset-prompt-id'),
+        mockPresetPrompt("preset-prompt-id"),
       );
 
       const found = await presetPromptService.get(presetPrompt.id);
@@ -110,12 +110,12 @@ describe('PresetPromptService', () => {
     });
   });
 
-  describe('updatePresetPrompt', () => {
-    it('should update preset prompt', async () => {
+  describe("updatePresetPrompt", () => {
+    it("should update preset prompt", async () => {
       const presetPrompt = await presetPromptService.create(
-        mockPresetPrompt('preset-prompt-id'),
+        mockPresetPrompt("preset-prompt-id"),
       );
-      const updateDoc = { title: 'updated title' };
+      const updateDoc = { title: "updated title" };
       const updated = await presetPromptService.update(
         presetPrompt.id,
         updateDoc,
@@ -125,10 +125,10 @@ describe('PresetPromptService', () => {
     });
   });
 
-  describe('deletePresetPrompt', () => {
-    it('should delete preset prompt', async () => {
+  describe("deletePresetPrompt", () => {
+    it("should delete preset prompt", async () => {
       const presetPrompt = await presetPromptService.create(
-        mockPresetPrompt('preset-prompt-id'),
+        mockPresetPrompt("preset-prompt-id"),
       );
       await presetPromptService.delete(presetPrompt.id);
       const found = await presetPromptService.get(presetPrompt.id);

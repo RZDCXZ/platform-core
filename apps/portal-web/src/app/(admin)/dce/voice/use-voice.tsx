@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState, UpdateFieldDto } from '@repo/ui/data-table';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { checkPermission } from '@/components/permission-guard';
-import { useAuthContext } from '@/contexts/auth';
-import type { TtsModel, Voice } from '@/features/voice';
-import { generateQueryString, sortingStateToString } from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { permissions } from '@/lib/routes';
+import { checkPermission } from "@/components/permission-guard";
+import { useAuthContext } from "@/contexts/auth";
+import type { TtsModel, Voice } from "@/features/voice";
+import { generateQueryString, sortingStateToString } from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/routes";
 
 import {
   createVoiceWithBaseInfo,
   deleteVoiceById,
   updateVoiceAction,
-} from './action';
-import type { VoiceCreateSchemaType } from './schema';
-import { createVoiceSchema } from './schema';
+} from "./action";
+import type { VoiceCreateSchemaType } from "./schema";
+import { createVoiceSchema } from "./schema";
 
 interface HookProp {
   voices: Voice[];
@@ -94,18 +94,18 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success('声音列表已更新');
+        toaster.success("声音列表已更新");
       } else {
-        toaster.error(response.message || '声音列表更新失败');
+        toaster.error(response.message || "声音列表更新失败");
       }
     } catch (error) {
-      toaster.error('更新失败，请重试');
+      toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const showDeleteConfirm = (id: Voice['id']) => {
+  const showDeleteConfirm = (id: Voice["id"]) => {
     deleteConfirmRef.current?.showModal();
     setToBeDelete(voices.find(({ id: cid }) => cid === id));
   };
@@ -115,12 +115,12 @@ const useHook = ({
       try {
         const response = await deleteVoiceById(toBeDelete.id);
         if (response.success) {
-          toaster.success('声音删除成功');
+          toaster.success("声音删除成功");
         } else {
-          toaster.error(response.message || '声音删除失败');
+          toaster.error(response.message || "声音删除失败");
         }
       } catch (error) {
-        toaster.error('删除失败，请重试');
+        toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
       }
@@ -131,11 +131,11 @@ const useHook = ({
     useForm<VoiceCreateSchemaType>({
       resolver: zodResolver(createVoiceSchema),
       defaultValues: {
-        name: '',
-        voicer: '',
-        parameter: '',
-        showcase: '',
-        ttsModelId: '',
+        name: "",
+        voicer: "",
+        parameter: "",
+        showcase: "",
+        ttsModelId: "",
       },
     });
 
@@ -149,13 +149,13 @@ const useHook = ({
     setIsLoading(true);
     const response = await createVoiceWithBaseInfo(data);
     if (response.success) {
-      toaster.success('声音创建成功');
+      toaster.success("声音创建成功");
       reset();
       createRef.current?.close();
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '声音创建失败');
+      toaster.error(response.message || "声音创建失败");
     }
     setIsLoading(false);
   });

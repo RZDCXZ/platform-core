@@ -1,19 +1,19 @@
-import { Type } from 'class-transformer';
-import { IsMongoId, IsNumber, IsOptional, IsString } from 'class-validator';
+import { Type } from "class-transformer";
+import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { IsValidDateString, IsValidTimezone } from 'src/common/validate';
+import { IsValidDateString, IsValidTimezone } from "src/common/validate";
 
 export class DailyTimelineQuery {
   // 起始时间大于，对应时区的时间字符串
   @IsOptional()
   @IsString()
-  @IsValidDateString('YYYY-MM-DD')
+  @IsValidDateString("YYYY-MM-DD")
   startTime?: string;
 
   // 结束时间小于，对应时区的时间字符串
   @IsOptional()
   @IsString()
-  @IsValidDateString('YYYY-MM-DD')
+  @IsValidDateString("YYYY-MM-DD")
   endTime?: string;
 
   @IsOptional()

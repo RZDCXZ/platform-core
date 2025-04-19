@@ -1,23 +1,23 @@
-import { IsMongoId, IsNotEmpty, IsObject, IsOptional } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsObject, IsOptional } from "class-validator";
 
 export enum VdInvitationType {
   /**
    * 新邀请
    */
-  NEW = 'NEW',
+  NEW = "NEW",
   /**
    * 邀请取消或删除家庭成员
    */
-  CANCEL = 'CANCEL',
+  CANCEL = "CANCEL",
   /**
    * 家庭成员接受邀请
    */
-  ACCEPT = 'ACCEPT',
+  ACCEPT = "ACCEPT",
 
   /**
    * 拒绝邀请
    */
-  REJECT = 'REJECT',
+  REJECT = "REJECT",
 }
 
 export class DeviceLogPayloadVdInvitation {

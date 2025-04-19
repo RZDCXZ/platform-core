@@ -3,21 +3,21 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { TagDoc } from '../entities/tag.entity';
+import { TagDoc } from "../entities/tag.entity";
 
-import { UpdateTagDto } from './update-tag.dto';
+import { UpdateTagDto } from "./update-tag.dto";
 
 const sortParams = getSortParams(TagDoc);
 
 export class ListTagQuery extends IntersectionType(
-  PickType(UpdateTagDto, ['color'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateTagDto, ["color"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 标签名称 精确查询

@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
+import { Button } from "@repo/ui/button";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
-} from '@repo/ui/data-table';
-import { Trash } from '@repo/ui/icons';
+} from "@repo/ui/data-table";
+import { Trash } from "@repo/ui/icons";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { EditableCellUploadWithResource } from '@/components/upload-with-resource/editable-cell-upload';
-import type { PortalApp } from '@/features/portal-website-config';
-import { permissions } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
+import type { PortalApp } from "@/features/portal-website-config";
+import { permissions } from "@/lib/routes";
 
-import { portalAppEditSchema } from './schema';
+import { portalAppEditSchema } from "./schema";
 
 const columnHelper = createColumnHelper<PortalApp>();
 export const getPortalAppEditColumns = ({
@@ -25,17 +25,17 @@ export const getPortalAppEditColumns = ({
   onDelete: (id: string) => void;
 }) => {
   return [
-    columnHelper.accessor('icon', {
-      header: 'APP 图标',
+    columnHelper.accessor("icon", {
+      header: "APP 图标",
       cell: ({ row, getValue }) => (
         <EditableCellUploadWithResource
-          allowedResourceTypes={['image/']}
+          allowedResourceTypes={["image/"]}
           columnId="icon"
           editorProps={{
             defaultFiles: getValue() ? [getValue()] : [],
             multiple: false,
             maxFiles: 1,
-            dir: 'portal/settings',
+            dir: "portal/settings",
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.icon}
@@ -43,8 +43,8 @@ export const getPortalAppEditColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('name', {
-      header: 'APP 名称',
+    columnHelper.accessor("name", {
+      header: "APP 名称",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="name"
@@ -55,8 +55,8 @@ export const getPortalAppEditColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('appId', {
-      header: 'APP ID',
+    columnHelper.accessor("appId", {
+      header: "APP ID",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="appId"
@@ -67,8 +67,8 @@ export const getPortalAppEditColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('notes', {
-      header: '备注',
+    columnHelper.accessor("notes", {
+      header: "备注",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="notes"
@@ -79,8 +79,8 @@ export const getPortalAppEditColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('runParams', {
-      header: 'APP Run Params',
+    columnHelper.accessor("runParams", {
+      header: "APP Run Params",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="runParams"
@@ -91,8 +91,8 @@ export const getPortalAppEditColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('appPermId', {
-      header: 'APP Permission ID',
+    columnHelper.accessor("appPermId", {
+      header: "APP Permission ID",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="appPermId"
@@ -103,29 +103,29 @@ export const getPortalAppEditColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('showInList', {
-      header: '是否上线',
+    columnHelper.accessor("showInList", {
+      header: "是否上线",
       cell: ({ cell, row }) => (
         <EditableCellSelect
           columnId="showInList"
           editorProps={{
             options: [
-              { label: '是', value: 'true' },
-              { label: '否', value: 'false' },
+              { label: "是", value: "true" },
+              { label: "否", value: "false" },
             ],
-            className: 'w-full !min-w-24',
+            className: "w-full !min-w-24",
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.showInList}
           updateField={handleUpdate}
-          value={cell.getValue() ? 'true' : 'false'}
-          valueTransForm={(v) => v === 'true'}
+          value={cell.getValue() ? "true" : "false"}
+          valueTransForm={(v) => v === "true"}
         />
       ),
     }),
     columnHelper.display({
-      id: 'actions',
-      header: '操作',
+      id: "actions",
+      header: "操作",
       cell: ({ row }) => (
         <PortalAppEditTableAction id={row.original.appId} onDelete={onDelete} />
       ),

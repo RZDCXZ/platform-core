@@ -3,28 +3,28 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
   IsMongoId,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { MessageDoc, MessageStatus } from '../entities/message.entity';
+import { MessageDoc, MessageStatus } from "../entities/message.entity";
 
-import { UpdateMessageDto } from './update-message.dto';
+import { UpdateMessageDto } from "./update-message.dto";
 
 const sortParams = getSortParams(MessageDoc);
 
 export class ListMessageQuery extends IntersectionType(
-  PickType(UpdateMessageDto, ['projectId', 'tags']),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateMessageDto, ["projectId", "tags"]),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -38,7 +38,7 @@ export class ListMessageQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString()
-  'title_like'?: string;
+  "title_like"?: string;
 
   /**
    * 消息状态
@@ -47,7 +47,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsEnum(MessageStatus, { each: true })
   @ApiProperty({
     enum: MessageStatus,
-    enumName: 'MessageStatus',
+    enumName: "MessageStatus",
     isArray: true,
   })
   status?: MessageStatus[];
@@ -58,7 +58,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'scheduledAt_gt'?: Date;
+  "scheduledAt_gt"?: Date;
 
   /**
    * 计划发送时间大于等于该时间
@@ -66,7 +66,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'scheduledAt_gte'?: Date;
+  "scheduledAt_gte"?: Date;
 
   /**
    * 计划发送时间小于该时间
@@ -74,7 +74,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'scheduledAt_lt'?: Date;
+  "scheduledAt_lt"?: Date;
 
   /**
    * 计划发送时间小于等于该时间
@@ -82,7 +82,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'scheduledAt_lte'?: Date;
+  "scheduledAt_lte"?: Date;
 
   /**
    * 消息过期时间大于该时间
@@ -90,7 +90,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'expiresAt_gt'?: Date;
+  "expiresAt_gt"?: Date;
 
   /**
    * 消息过期时间大于等于该时间
@@ -98,7 +98,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'expiresAt_gte'?: Date;
+  "expiresAt_gte"?: Date;
 
   /**
    * 消息过期时间小于该时间
@@ -106,7 +106,7 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'expiresAt_lt'?: Date;
+  "expiresAt_lt"?: Date;
 
   /**
    * 消息过期时间小于等于该时间
@@ -114,10 +114,10 @@ export class ListMessageQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'expiresAt_lte'?: Date;
+  "expiresAt_lte"?: Date;
 
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 }

@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { X, Plus } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { X, Plus } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { routes } from "@/lib/routes";
 
-import { getResourceColumns } from './resource-columns';
-import { useResource } from './use-resource';
+import { getResourceColumns } from "./resource-columns";
+import { useResource } from "./use-resource";
 
 function ResourceTable() {
   const {

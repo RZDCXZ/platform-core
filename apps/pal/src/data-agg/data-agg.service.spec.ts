@@ -1,21 +1,21 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { DataAggService } from './data-agg.service';
-import { CreateHourlyAggregationDto } from './dto/create-hourly-aggregation.dto';
+import { DataAggService } from "./data-agg.service";
+import { CreateHourlyAggregationDto } from "./dto/create-hourly-aggregation.dto";
 import {
   HourlyAggregation,
   HourlyAggregationSchema,
   HourlyAggregationType,
-} from './entities/hourly-aggregation.entity';
+} from "./entities/hourly-aggregation.entity";
 
 const mockHourlyAggregation = (): CreateHourlyAggregationDto => ({
-  startTime: dayjs().subtract(1, 'hour').toDate(),
+  startTime: dayjs().subtract(1, "hour").toDate(),
   endTime: dayjs().toDate(),
   characterId: new ObjectId().toString(),
   onlineDevicesCount: 10,
@@ -27,7 +27,7 @@ const mockHourlyAggregation = (): CreateHourlyAggregationDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-data-agg-service-test`;
 
-describe('DataAggService', () => {
+describe("DataAggService", () => {
   let dataAggService: DataAggService;
   let mongoConnection: Connection;
   let hourlyAggregationModel: Model<HourlyAggregation>;
@@ -66,17 +66,17 @@ describe('DataAggService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(hourlyAggregationModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createHourlyAggregation', () => {
-    it('should create a hourly aggregate', async () => {
+  describe("createHourlyAggregation", () => {
+    it("should create a hourly aggregate", async () => {
       const toBeCreated = mockHourlyAggregation();
       const dataAggregation =
         await dataAggService.createHourlyAggregation(toBeCreated);
@@ -85,8 +85,8 @@ describe('DataAggService', () => {
     });
   });
 
-  describe('listHourlyAggregations', () => {
-    it('should list hourly aggregates', async () => {
+  describe("listHourlyAggregations", () => {
+    it("should list hourly aggregates", async () => {
       await dataAggService.createHourlyAggregation(mockHourlyAggregation());
       await dataAggService.createHourlyAggregation(mockHourlyAggregation());
       await dataAggService.createHourlyAggregation(mockHourlyAggregation());
@@ -96,8 +96,8 @@ describe('DataAggService', () => {
     });
   });
 
-  describe('countHourlyAggregations', () => {
-    it('should count hourly aggregates', async () => {
+  describe("countHourlyAggregations", () => {
+    it("should count hourly aggregates", async () => {
       await dataAggService.createHourlyAggregation(mockHourlyAggregation());
       await dataAggService.createHourlyAggregation(mockHourlyAggregation());
       await dataAggService.createHourlyAggregation(mockHourlyAggregation());
@@ -107,8 +107,8 @@ describe('DataAggService', () => {
     });
   });
 
-  describe('upsertHourlyAggregation', () => {
-    it('should upsert a hourly aggregate', async () => {
+  describe("upsertHourlyAggregation", () => {
+    it("should upsert a hourly aggregate", async () => {
       const toBeCreated = mockHourlyAggregation();
 
       const upserted =
@@ -127,7 +127,7 @@ describe('DataAggService', () => {
       expect(found[0].humanInputWordsTotal).toBe(1000);
     });
 
-    it('should upsert a hourly device aggregate', async () => {
+    it("should upsert a hourly device aggregate", async () => {
       const toBeCreated = mockHourlyAggregation();
       toBeCreated.type = HourlyAggregationType.GEAR_ACTIVE;
       delete toBeCreated.characterId;

@@ -1,36 +1,36 @@
-import { faker } from '@faker-js/faker';
-import { getUser, listUsers } from '@haivivi/auth-sdk-ts-fetch';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getQueueToken } from '@nestjs/bull';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getUser, listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getQueueToken } from "@nestjs/bull";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { CRON_RECIPIENT_USER_SYNC } from 'src/config/constants';
-import { CreateProjectDto } from 'src/project/dto/create-project.dto';
+import { settings } from "src/config";
+import { CRON_RECIPIENT_USER_SYNC } from "src/config/constants";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from 'src/project/entities/project.entity';
-import { ProjectService } from 'src/project/project.service';
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
 
-import { CreateRecipientDto } from './dto/create-recipient.dto';
-import { Recipient, RecipientSchema } from './entities/recipient.entity';
-import { RecipientService } from './recipient.service';
-import { UserSyncScheduleService } from './user-sync.schedule.service';
+import { CreateRecipientDto } from "./dto/create-recipient.dto";
+import { Recipient, RecipientSchema } from "./entities/recipient.entity";
+import { RecipientService } from "./recipient.service";
+import { UserSyncScheduleService } from "./user-sync.schedule.service";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-user-sync-schedule-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
   listUsers: jest.fn(),
 }));
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -50,11 +50,11 @@ const mockRecipient = (
   tags: [faker.string.alphanumeric()],
   preferences: {
     notification: {
-      allowedNotificationTags: ['a'],
-      blockedNotificationTags: ['b'],
+      allowedNotificationTags: ["a"],
+      blockedNotificationTags: ["b"],
       doNotDisturbStart: faker.date.past(),
       doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: 'Asia/Shanghai',
+      doNotDisturbTimeZone: "Asia/Shanghai",
     },
   },
   createBy: new ObjectId().toString(),
@@ -65,27 +65,27 @@ const mockUsers = [
     id: new ObjectId().toString(),
     phone: faker.phone.number(),
     email: faker.internet.email(),
-    language: 'zh-CN',
+    language: "zh-CN",
   },
   {
     id: new ObjectId().toString(),
     phone: faker.phone.number(),
     email: faker.internet.email(),
-    language: 'en-US',
+    language: "en-US",
   },
   {
     id: new ObjectId().toString(),
     phone: faker.phone.number(),
     email: faker.internet.email(),
-    language: 'fr-FR',
+    language: "fr-FR",
   },
 ];
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('UserSyncScheduleService', () => {
+describe("UserSyncScheduleService", () => {
   let userSyncScheduleService: UserSyncScheduleService;
   let recipientService: RecipientService;
   let projectService: ProjectService;
@@ -163,18 +163,18 @@ describe('UserSyncScheduleService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(recipientModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('syncUserData ', () => {
-    it('should sync user data', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("syncUserData ", () => {
+    it("should sync user data", async () => {
+      const project = await projectService.create(mockProject("key"));
       for (const user of mockUsers) {
         await recipientService.create(mockRecipient(project.id, user.id));
       }

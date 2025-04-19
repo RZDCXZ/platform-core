@@ -1,36 +1,36 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState, UpdateFieldDto } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { checkPermission } from '@/components/permission-guard';
-import { useAuthContext } from '@/contexts/auth';
-import { type TunedLLM } from '@/features/character';
-import type { ChatTopic } from '@/features/chat-topics';
+import { checkPermission } from "@/components/permission-guard";
+import { useAuthContext } from "@/contexts/auth";
+import { type TunedLLM } from "@/features/character";
+import type { ChatTopic } from "@/features/chat-topics";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { permissions } from '@/lib/routes';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/routes";
 
 import {
   createCharacterAction,
   deleteChatTopicsAction,
   updateChatTopicAction,
-} from './action';
-import { createChatTopicSchema, searchDceChatTopicSchema } from './schema';
+} from "./action";
+import { createChatTopicSchema, searchDceChatTopicSchema } from "./schema";
 import type {
   CreateChatTopicSchemaType,
   SearchDceChatTopicSchemaType,
-} from './schema';
-import type { DceChatTopicPage } from './type';
+} from "./schema";
+import type { DceChatTopicPage } from "./type";
 
 interface HookProp {
   type: DceChatTopicPage;
@@ -74,8 +74,8 @@ const useHook = ({
   } = useForm<SearchDceChatTopicSchemaType>({
     resolver: zodResolver(searchDceChatTopicSchema),
     defaultValues: {
-      title_like: '',
-      tunedLLMId: '',
+      title_like: "",
+      tunedLLMId: "",
     },
   });
 
@@ -129,12 +129,12 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success('聊天主题列表已更新');
+        toaster.success("聊天主题列表已更新");
       } else {
-        toaster.error(response.message || '聊天主题列表更新失败');
+        toaster.error(response.message || "聊天主题列表更新失败");
       }
     } catch (error) {
-      toaster.error('更新失败，请重试');
+      toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
@@ -148,8 +148,8 @@ const useHook = ({
   } = useForm<CreateChatTopicSchemaType>({
     resolver: zodResolver(createChatTopicSchema),
     defaultValues: {
-      title: '',
-      subtitle: 'subtitle',
+      title: "",
+      subtitle: "subtitle",
     },
   });
 
@@ -159,7 +159,7 @@ const useHook = ({
       ...data,
     });
     if (response.success) {
-      toaster.success('聊天主题创建成功');
+      toaster.success("聊天主题创建成功");
       resetCreate();
       reset();
       createRef.current?.close();
@@ -170,7 +170,7 @@ const useHook = ({
         });
       });
     } else {
-      toaster.error(response.message || '聊天主题创建失败');
+      toaster.error(response.message || "聊天主题创建失败");
     }
     setIsLoading(false);
   });
@@ -187,7 +187,7 @@ const useHook = ({
     setCanDelete(deletePermission);
   }, [user?.roles]);
 
-  const showDeleteConfirm = (id: ChatTopic['id']) => {
+  const showDeleteConfirm = (id: ChatTopic["id"]) => {
     deleteConfirmRef.current?.showModal();
     setToBeDelete(chatTopics.find(({ id: cid }) => cid === id));
   };
@@ -197,12 +197,12 @@ const useHook = ({
       try {
         const response = await deleteChatTopicsAction(toBeDelete.id);
         if (response.success) {
-          toaster.success('聊天主题删除成功');
+          toaster.success("聊天主题删除成功");
         } else {
-          toaster.error(response.message || '聊天主题删除失败');
+          toaster.error(response.message || "聊天主题删除失败");
         }
       } catch (error) {
-        toaster.error('删除失败，请重试');
+        toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
       }

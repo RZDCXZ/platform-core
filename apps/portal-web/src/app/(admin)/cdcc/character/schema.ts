@@ -1,5 +1,5 @@
-import { isMongoId } from 'class-validator';
-import { z } from 'zod';
+import { isMongoId } from "class-validator";
+import { z } from "zod";
 
 export const searchCharacterSchema = z.object({
   name_like: z.string().optional(),
@@ -7,7 +7,7 @@ export const searchCharacterSchema = z.object({
     .string()
     .optional()
     .refine((val) => !val || isMongoId(val), {
-      message: '请输入有效的 ID',
+      message: "请输入有效的 ID",
     }),
   series: z.string().optional(),
   gender: z.string().optional(),

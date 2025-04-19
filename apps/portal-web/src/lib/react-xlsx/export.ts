@@ -1,8 +1,8 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import { useCallback, useState } from 'react';
+import { lodash } from "@repo/ts-utils/lodash";
+import { useCallback, useState } from "react";
 
-import { MAX_TABLE_RECORDS } from 'src/config';
-import { writeXlsx } from 'src/lib/xlsx';
+import { MAX_TABLE_RECORDS } from "src/config";
+import { writeXlsx } from "src/lib/xlsx";
 
 export interface ApiResult<T> {
   result: T[];
@@ -10,11 +10,11 @@ export interface ApiResult<T> {
 }
 
 export enum ExportStatus {
-  INIT = 'INIT',
-  FETCHING = 'FETCHING',
-  WRITING = 'WRITING',
-  SUCCESS = 'SUCCESS',
-  FAILURE = 'FAILURE',
+  INIT = "INIT",
+  FETCHING = "FETCHING",
+  WRITING = "WRITING",
+  SUCCESS = "SUCCESS",
+  FAILURE = "FAILURE",
 }
 
 export type XlsxExportState = {
@@ -108,7 +108,7 @@ export const useExport = <K extends object, T extends object = object>(
             ? records.map((item, index) => ({ ...item, rowNo: index + 1 }))
             : records,
           columns: options?.showRowNo
-            ? [...[{ header: '序号', accessorKey: 'rowNo' }], ...exportColumns]
+            ? [...[{ header: "序号", accessorKey: "rowNo" }], ...exportColumns]
             : exportColumns,
           distFile: filename,
         });

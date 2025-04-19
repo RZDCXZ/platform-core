@@ -1,28 +1,28 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Model } from "mongoose";
 
 import {
   Device,
   DeviceDocument,
   DeviceStatus,
   DeviceStockStatus,
-} from 'src/device';
-import { DeviceMfr, DeviceMfrDoc } from 'src/device-mfr';
-import { DeviceSeller } from 'src/device-seller';
-import { DeviceSeries } from 'src/device-series';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+} from "src/device";
+import { DeviceMfr, DeviceMfrDoc } from "src/device-mfr";
+import { DeviceSeller } from "src/device-seller";
+import { DeviceSeries } from "src/device-series";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateStockSnapshotDto } from './dto/create-stock-snapshot.dto';
-import { ListStockSnapshotQuery } from './dto/list-stock-snapshot.query.dto';
-import { StockSnapshotDailyTimelineQuery } from './dto/stock-snapshot-daily-timeline.query.dto';
-import { UpdateStockSnapshotDto } from './dto/update-stock-snapshot.dto';
-import { StockTrend } from './entities/stock-snapshot-daily-timeline.result.entity';
+import { CreateStockSnapshotDto } from "./dto/create-stock-snapshot.dto";
+import { ListStockSnapshotQuery } from "./dto/list-stock-snapshot.query.dto";
+import { StockSnapshotDailyTimelineQuery } from "./dto/stock-snapshot-daily-timeline.query.dto";
+import { UpdateStockSnapshotDto } from "./dto/update-stock-snapshot.dto";
+import { StockTrend } from "./entities/stock-snapshot-daily-timeline.result.entity";
 import {
   StockSnapshot,
   StockSnapshotDocument,
-} from './entities/stock-snapshot.entity';
+} from "./entities/stock-snapshot.entity";
 
 @Injectable()
 export class DataAggregationService {
@@ -46,9 +46,9 @@ export class DataAggregationService {
     const aggRet = await this.deviceModel.aggregate([
       {
         $addFields: {
-          mfrId: { $toObjectId: '$mfr' },
-          sellerId: { $toObjectId: '$seller' },
-          seriesId: { $toObjectId: '$series' },
+          mfrId: { $toObjectId: "$mfr" },
+          sellerId: { $toObjectId: "$seller" },
+          seriesId: { $toObjectId: "$series" },
         },
       },
       {
@@ -56,59 +56,59 @@ export class DataAggregationService {
           status: 1,
           lastSeenAt: 1,
           destroyAt: 1,
-          stockStatus: '$stockState.status',
-          mfr: '$mfrId',
+          stockStatus: "$stockState.status",
+          mfr: "$mfrId",
           mfrWeek: 1,
-          seller: '$sellerId',
-          series: '$seriesId',
+          seller: "$sellerId",
+          series: "$seriesId",
           sku: 1,
-          reseller: '$stockState.reseller',
+          reseller: "$stockState.reseller",
         },
       },
       {
         $lookup: {
           from: this.deviceMfrModel.collection.name,
-          localField: 'mfr',
-          foreignField: '_id',
-          as: 'mfrInfo',
+          localField: "mfr",
+          foreignField: "_id",
+          as: "mfrInfo",
         },
       },
       {
-        $unwind: '$mfrInfo',
+        $unwind: "$mfrInfo",
       },
       {
         $lookup: {
           from: this.deviceSellerModel.collection.name,
-          localField: 'seller',
-          foreignField: '_id',
-          as: 'sellerInfo',
+          localField: "seller",
+          foreignField: "_id",
+          as: "sellerInfo",
         },
       },
       {
-        $unwind: '$sellerInfo',
+        $unwind: "$sellerInfo",
       },
       {
         $lookup: {
           from: this.deviceSeriesModel.collection.name,
-          localField: 'series',
-          foreignField: '_id',
-          as: 'seriesInfo',
+          localField: "series",
+          foreignField: "_id",
+          as: "seriesInfo",
         },
       },
       {
-        $unwind: '$seriesInfo',
+        $unwind: "$seriesInfo",
       },
       {
         $group: {
           _id: {
-            status: '$status',
-            stockStatus: '$stockStatus',
-            mfrNo: '$mfrInfo.mfrNo',
-            lotNo: '$mfrWeek',
-            sellerNo: '$sellerInfo.sellerNo',
-            seriesNo: '$seriesInfo.seriesNo',
-            sku: '$sku',
-            reseller: '$reseller',
+            status: "$status",
+            stockStatus: "$stockStatus",
+            mfrNo: "$mfrInfo.mfrNo",
+            lotNo: "$mfrWeek",
+            sellerNo: "$sellerInfo.sellerNo",
+            seriesNo: "$seriesInfo.seriesNo",
+            sku: "$sku",
+            reseller: "$reseller",
           },
           count: { $sum: 1 },
           usedAfterDestroyed: {
@@ -119,8 +119,8 @@ export class DataAggregationService {
                         if (!destroyAt) return 0;
                         return lastSeenAt > destroyAt ? 1 : 0;
                       }`,
-                args: ['$status', '$lastSeenAt', '$destroyAt'],
-                lang: 'js',
+                args: ["$status", "$lastSeenAt", "$destroyAt"],
+                lang: "js",
               },
             },
           },
@@ -129,12 +129,12 @@ export class DataAggregationService {
       {
         $group: {
           _id: {
-            mfrNo: '$_id.mfrNo',
-            lotNo: '$_id.lotNo',
-            sellerNo: '$_id.sellerNo',
-            seriesNo: '$_id.seriesNo',
-            sku: '$_id.sku',
-            reseller: '$_id.reseller',
+            mfrNo: "$_id.mfrNo",
+            lotNo: "$_id.lotNo",
+            sellerNo: "$_id.sellerNo",
+            seriesNo: "$_id.seriesNo",
+            sku: "$_id.sku",
+            reseller: "$_id.reseller",
           },
           // 可销售数量：数值取自销售状态中的可销售（WAITING）+IN_STOCK
           availableStock: {
@@ -142,11 +142,11 @@ export class DataAggregationService {
               $cond: [
                 {
                   $and: [
-                    { $eq: ['$_id.status', DeviceStatus.WAITING] },
-                    { $eq: ['$_id.stockStatus', DeviceStockStatus.IN_STOCK] },
+                    { $eq: ["$_id.status", DeviceStatus.WAITING] },
+                    { $eq: ["$_id.stockStatus", DeviceStockStatus.IN_STOCK] },
                   ],
                 },
-                '$count',
+                "$count",
                 0,
               ],
             },
@@ -157,11 +157,11 @@ export class DataAggregationService {
               $cond: [
                 {
                   $and: [
-                    { $eq: ['$_id.status', DeviceStatus.RETURNED] },
-                    { $eq: ['$_id.stockStatus', DeviceStockStatus.IN_STOCK] },
+                    { $eq: ["$_id.status", DeviceStatus.RETURNED] },
+                    { $eq: ["$_id.stockStatus", DeviceStockStatus.IN_STOCK] },
                   ],
                 },
-                '$count',
+                "$count",
                 0,
               ],
             },
@@ -170,8 +170,8 @@ export class DataAggregationService {
           destroyed: {
             $sum: {
               $cond: [
-                { $eq: ['$_id.status', DeviceStatus.DESTROYED] },
-                '$count',
+                { $eq: ["$_id.status", DeviceStatus.DESTROYED] },
+                "$count",
                 0,
               ],
             },
@@ -182,11 +182,11 @@ export class DataAggregationService {
               $cond: [
                 {
                   $and: [
-                    { $eq: ['$_id.status', DeviceStatus.RETURNED] },
-                    { $eq: ['$_id.stockStatus', DeviceStockStatus.STOCK_OUT] },
+                    { $eq: ["$_id.status", DeviceStatus.RETURNED] },
+                    { $eq: ["$_id.stockStatus", DeviceStockStatus.STOCK_OUT] },
                   ],
                 },
-                '$count',
+                "$count",
                 0,
               ],
             },
@@ -197,11 +197,11 @@ export class DataAggregationService {
               $cond: [
                 {
                   $and: [
-                    { $eq: ['$_id.status', DeviceStatus.WAITING] },
-                    { $eq: ['$_id.stockStatus', DeviceStockStatus.STOCK_OUT] },
+                    { $eq: ["$_id.status", DeviceStatus.WAITING] },
+                    { $eq: ["$_id.stockStatus", DeviceStockStatus.STOCK_OUT] },
                   ],
                 },
-                '$count',
+                "$count",
                 0,
               ],
             },
@@ -212,11 +212,11 @@ export class DataAggregationService {
               $cond: [
                 {
                   $and: [
-                    { $eq: ['$_id.status', DeviceStatus.SHIPPED] },
-                    { $eq: ['$_id.stockStatus', DeviceStockStatus.IN_STOCK] },
+                    { $eq: ["$_id.status", DeviceStatus.SHIPPED] },
+                    { $eq: ["$_id.stockStatus", DeviceStockStatus.IN_STOCK] },
                   ],
                 },
-                '$count',
+                "$count",
                 0,
               ],
             },
@@ -227,28 +227,28 @@ export class DataAggregationService {
               $cond: [
                 {
                   $and: [
-                    { $eq: ['$_id.status', DeviceStatus.DESTROYED] },
-                    { $eq: ['$_id.stockStatus', DeviceStockStatus.STOCK_OUT] },
+                    { $eq: ["$_id.status", DeviceStatus.DESTROYED] },
+                    { $eq: ["$_id.stockStatus", DeviceStockStatus.STOCK_OUT] },
                   ],
                 },
-                '$count',
+                "$count",
                 0,
               ],
             },
           },
           // 销毁后仍在使用数量：数值取自lastSeenAt>destroyAt
-          usedAfterDestroyed: { $sum: '$usedAfterDestroyed' },
+          usedAfterDestroyed: { $sum: "$usedAfterDestroyed" },
         },
       },
       {
         $project: {
           _id: 0,
-          mfrNo: '$_id.mfrNo',
-          lotNo: '$_id.lotNo',
-          sellerNo: '$_id.sellerNo',
-          seriesNo: '$_id.seriesNo',
-          sku: '$_id.sku',
-          reseller: '$_id.reseller',
+          mfrNo: "$_id.mfrNo",
+          lotNo: "$_id.lotNo",
+          sellerNo: "$_id.sellerNo",
+          seriesNo: "$_id.seriesNo",
+          sku: "$_id.sku",
+          reseller: "$_id.reseller",
           availableStock: 1,
           toBeDestroyed: 1,
           destroyed: 1,
@@ -267,15 +267,15 @@ export class DataAggregationService {
     query: StockSnapshotDailyTimelineQuery,
   ): Promise<StockTrend[]> {
     const {
-      timezone = 'UTC',
-      startTime = dayjs.tz(dayjs(), timezone).format('YYYY-MM-DD'),
-      endTime = dayjs.tz(dayjs(), timezone).format('YYYY-MM-DD'),
+      timezone = "UTC",
+      startTime = dayjs.tz(dayjs(), timezone).format("YYYY-MM-DD"),
+      endTime = dayjs.tz(dayjs(), timezone).format("YYYY-MM-DD"),
       ...restQuery
     } = query;
     const { filter } = buildMongooseQuery(restQuery);
 
-    const startTimeUTC = dayjs.tz(startTime, timezone).startOf('day').toDate();
-    const endTimeUTC = dayjs.tz(endTime, timezone).endOf('day').toDate();
+    const startTimeUTC = dayjs.tz(startTime, timezone).startOf("day").toDate();
+    const endTimeUTC = dayjs.tz(endTime, timezone).endOf("day").toDate();
 
     const result = await this.stockSnapshotModel.aggregate([
       // 1. 应用基础过滤条件和时间范围筛选
@@ -298,14 +298,14 @@ export class DataAggregationService {
               $group: {
                 _id: {
                   $dateToString: {
-                    format: '%Y-%m-%d',
-                    date: '$cutoffTime',
+                    format: "%Y-%m-%d",
+                    date: "$cutoffTime",
                     timezone,
                   },
                 },
-                cutoffTime: { $min: '$cutoffTime' }, // 取每天最早的时间点
+                cutoffTime: { $min: "$cutoffTime" }, // 取每天最早的时间点
                 records: {
-                  $push: '$$ROOT', // 保存该天所有原始记录
+                  $push: "$$ROOT", // 保存该天所有原始记录
                 },
               },
             },
@@ -336,8 +336,8 @@ export class DataAggregationService {
                   if: {
                     $gt: [
                       // 判断最新时间点是否比查询范围内的最新时间更晚
-                      { $first: '$latestTime.cutoffTime' }, // 获取最新时间点
-                      { $max: '$dailyData.cutoffTime' }, // 获取查询范围内最新时间
+                      { $first: "$latestTime.cutoffTime" }, // 获取最新时间点
+                      { $max: "$dailyData.cutoffTime" }, // 获取查询范围内最新时间
                     ],
                   },
                   then: [
@@ -346,17 +346,17 @@ export class DataAggregationService {
                       $let: {
                         // 使用let定义临时变量
                         vars: {
-                          latestTime: { $first: '$latestTime.cutoffTime' }, // 存储最新时间点
+                          latestTime: { $first: "$latestTime.cutoffTime" }, // 存储最新时间点
                           matchingRecords: {
                             // 从第一天(最新的一天)的记录中筛选匹配最新时间点的记录
                             $filter: {
-                              input: { $first: '$dailyData.records' }, // 获取按日期降序排序后的第一天记录
-                              as: 'record',
+                              input: { $first: "$dailyData.records" }, // 获取按日期降序排序后的第一天记录
+                              as: "record",
                               cond: {
                                 // 筛选条件：记录的时间点等于最新时间点
                                 $eq: [
-                                  '$$record.cutoffTime',
-                                  { $first: '$latestTime.cutoffTime' },
+                                  "$$record.cutoffTime",
+                                  { $first: "$latestTime.cutoffTime" },
                                 ],
                               },
                             },
@@ -364,8 +364,8 @@ export class DataAggregationService {
                         },
                         in: {
                           // 构造最新时间点的数据结构
-                          cutoffTime: '$$latestTime',
-                          records: '$$matchingRecords',
+                          cutoffTime: "$$latestTime",
+                          records: "$$matchingRecords",
                         },
                       },
                     },
@@ -376,18 +376,18 @@ export class DataAggregationService {
               {
                 $map: {
                   // 处理每日数据
-                  input: '$dailyData',
-                  as: 'daily',
+                  input: "$dailyData",
+                  as: "daily",
                   in: {
                     // 为每一天构造数据结构
-                    cutoffTime: '$$daily.cutoffTime', // 使用该天的时间点
+                    cutoffTime: "$$daily.cutoffTime", // 使用该天的时间点
                     records: {
                       // 筛选该天时间点对应的记录
                       $filter: {
-                        input: '$$daily.records',
-                        as: 'record',
+                        input: "$$daily.records",
+                        as: "record",
                         cond: {
-                          $eq: ['$$record.cutoffTime', '$$daily.cutoffTime'],
+                          $eq: ["$$record.cutoffTime", "$$daily.cutoffTime"],
                         },
                       },
                     },
@@ -399,12 +399,12 @@ export class DataAggregationService {
         },
       },
       // 4. 展开合并后的数据数组
-      { $unwind: '$allData' },
+      { $unwind: "$allData" },
       // 5. 准备聚合计算
       {
         $project: {
-          cutoffTime: '$allData.cutoffTime',
-          records: '$allData.records',
+          cutoffTime: "$allData.cutoffTime",
+          records: "$allData.records",
         },
       },
       // 6. 执行聚合计算：计算各个字段的总和
@@ -412,14 +412,14 @@ export class DataAggregationService {
         $project: {
           cutoffTime: 1,
           // 计算每个字段的总和
-          availableStock: { $sum: '$records.availableStock' },
-          toBeDestroyed: { $sum: '$records.toBeDestroyed' },
-          destroyed: { $sum: '$records.destroyed' },
-          toBeReceived: { $sum: '$records.toBeReceived' },
-          abnormalShipped: { $sum: '$records.abnormalShipped' },
-          toBeShipped: { $sum: '$records.toBeShipped' },
-          refundOnly: { $sum: '$records.refundOnly' },
-          usedAfterDestroyed: { $sum: '$records.usedAfterDestroyed' },
+          availableStock: { $sum: "$records.availableStock" },
+          toBeDestroyed: { $sum: "$records.toBeDestroyed" },
+          destroyed: { $sum: "$records.destroyed" },
+          toBeReceived: { $sum: "$records.toBeReceived" },
+          abnormalShipped: { $sum: "$records.abnormalShipped" },
+          toBeShipped: { $sum: "$records.toBeShipped" },
+          refundOnly: { $sum: "$records.refundOnly" },
+          usedAfterDestroyed: { $sum: "$records.usedAfterDestroyed" },
         },
       },
     ]);
@@ -453,7 +453,7 @@ export class DataAggregationService {
         },
         {
           $group: {
-            _id: '$cutoffTime',
+            _id: "$cutoffTime",
           },
         },
         { $sort: { _id: -1 } },
@@ -472,15 +472,15 @@ export class DataAggregationService {
           {
             $group: {
               _id: null,
-              cutoffTime: { $first: '$cutoffTime' },
-              availableStock: { $sum: '$availableStock' },
-              toBeDestroyed: { $sum: '$toBeDestroyed' },
-              destroyed: { $sum: '$destroyed' },
-              toBeReceived: { $sum: '$toBeReceived' },
-              abnormalShipped: { $sum: '$abnormalShipped' },
-              toBeShipped: { $sum: '$toBeShipped' },
-              refundOnly: { $sum: '$refundOnly' },
-              usedAfterDestroyed: { $sum: '$usedAfterDestroyed' },
+              cutoffTime: { $first: "$cutoffTime" },
+              availableStock: { $sum: "$availableStock" },
+              toBeDestroyed: { $sum: "$toBeDestroyed" },
+              destroyed: { $sum: "$destroyed" },
+              toBeReceived: { $sum: "$toBeReceived" },
+              abnormalShipped: { $sum: "$abnormalShipped" },
+              toBeShipped: { $sum: "$toBeShipped" },
+              refundOnly: { $sum: "$refundOnly" },
+              usedAfterDestroyed: { $sum: "$usedAfterDestroyed" },
             },
           },
         ]);
@@ -490,14 +490,14 @@ export class DataAggregationService {
           const interpolated = this.calculateInterpolatedValues(
             prevResult,
             record,
-            time.startOf('day').toDate(),
+            time.startOf("day").toDate(),
           );
           processedResult.push(interpolated);
         } else {
           // 如果找不到前一时间点的聚合数据，使用当前记录作为0点数据
           const zeroHourRecord = {
             ...record,
-            cutoffTime: time.startOf('day').toDate(),
+            cutoffTime: time.startOf("day").toDate(),
           };
           processedResult.push(zeroHourRecord);
         }
@@ -505,7 +505,7 @@ export class DataAggregationService {
         // 如果找不到前一个时间点，使用当前记录作为0点数据
         const zeroHourRecord = {
           ...record,
-          cutoffTime: time.startOf('day').toDate(),
+          cutoffTime: time.startOf("day").toDate(),
         };
         processedResult.push(zeroHourRecord);
       }
@@ -523,7 +523,7 @@ export class DataAggregationService {
 
     // 创建基础对象，使用 prev 作为模板
     const interpolated = fields.reduce((acc, field) => {
-      if (field === 'cutoffTime') {
+      if (field === "cutoffTime") {
         acc[field] = targetTime;
       } else {
         acc[field] = 0;
@@ -533,7 +533,7 @@ export class DataAggregationService {
 
     // 计算插值
     fields.forEach((field) => {
-      if (field !== 'cutoffTime') {
+      if (field !== "cutoffTime") {
         interpolated[field] = Math.round((prev[field] + next[field]) / 2);
       }
     });

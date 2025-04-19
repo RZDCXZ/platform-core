@@ -1,22 +1,22 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { AiotClientModule } from 'src/aiot-client';
-import { CharacterModule } from 'src/character';
-import { ChatTopicModule } from 'src/chat-topic';
-import { DeviceLogModule } from 'src/device-log';
-import { MqttModule } from 'src/mqtt';
-import { OrderModule } from 'src/order';
-import { PlanModule } from 'src/plan';
-import { UserModule } from 'src/user';
+import { AiotClientModule } from "src/aiot-client";
+import { CharacterModule } from "src/character";
+import { ChatTopicModule } from "src/chat-topic";
+import { DeviceLogModule } from "src/device-log";
+import { MqttModule } from "src/mqtt";
+import { OrderModule } from "src/order";
+import { PlanModule } from "src/plan";
+import { UserModule } from "src/user";
 
 import {
   VirtualDevice,
   VirtualDeviceSchema,
-} from './entities/virtual-device.entity';
-import { VirtualDeviceController } from './virtual-device.controller';
-import { VirtualDeviceListener } from './virtual-device.listener';
-import { VirtualDeviceService } from './virtual-device.service';
+} from "./entities/virtual-device.entity";
+import { VirtualDeviceController } from "./virtual-device.controller";
+import { VirtualDeviceListener } from "./virtual-device.listener";
+import { VirtualDeviceService } from "./virtual-device.service";
 
 @Module({
   imports: [

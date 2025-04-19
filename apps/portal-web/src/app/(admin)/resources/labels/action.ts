@@ -1,20 +1,20 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-import { resourceLabelErrCodes } from '@/constants';
-import { getPartner } from '@/features/partner';
+import { resourceLabelErrCodes } from "@/constants";
+import { getPartner } from "@/features/partner";
 import type {
   CreateResourceLabelDto,
   UpdateResourceLabelDto,
-} from '@/features/resource-label';
+} from "@/features/resource-label";
 import {
   getResourceLabel,
   updateResourceLabel,
   createResourceLabel,
-} from '@/features/resource-label';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/resource-label";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const getResourceLabelById = makeAction(
   async (id: string) => {
@@ -28,7 +28,7 @@ export const getResourceLabelById = makeAction(
 );
 
 export const updateResourceLabelById = makeAction(
-  async (id: string, data: Pick<UpdateResourceLabelDto, 'key'>) => {
+  async (id: string, data: Pick<UpdateResourceLabelDto, "key">) => {
     const resourceLabel = await updateResourceLabel(id, data);
     revalidatePath(routes.apps.resource.index.path);
     revalidatePath(routes.apps.resourceLabels.show.path(id));
@@ -47,7 +47,7 @@ export const createResourceLabelAction = makeAction(
   async (
     data: Pick<
       CreateResourceLabelDto,
-      'key' | 'name' | 'partnerId' | 'color' | 'description'
+      "key" | "name" | "partnerId" | "color" | "description"
     >,
   ) => {
     const resourceLabel = await createResourceLabel(data);

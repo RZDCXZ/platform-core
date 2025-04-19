@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { TtsModel, TtsModelSchema } from './entities/tts-model.entity';
-import { TtsModelController } from './tts-model.controller';
-import { TtsModelService } from './tts-model.service';
+import { TtsModel, TtsModelSchema } from "./entities/tts-model.entity";
+import { TtsModelController } from "./tts-model.controller";
+import { TtsModelService } from "./tts-model.service";
 
 @Module({
   imports: [

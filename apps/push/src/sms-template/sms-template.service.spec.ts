@@ -1,34 +1,34 @@
-import { faker } from '@faker-js/faker';
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { CreateProjectDto } from 'src/project/dto/create-project.dto';
+import { settings } from "src/config";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
   ProjectSchema,
   ProjectStatus,
-} from 'src/project/entities/project.entity';
-import { ProjectService } from 'src/project/project.service';
-import { CreateProviderDto } from 'src/provider/dto/create-provider.dto';
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
+import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
   Provider,
   ProviderSchema,
   ProviderStatus,
   ProviderType,
-} from 'src/provider/entities/provider.entity';
-import { ProviderService } from 'src/provider/provider.service';
+} from "src/provider/entities/provider.entity";
+import { ProviderService } from "src/provider/provider.service";
 
-import { CreateSMSTemplateDto } from './dto/create-sms-template.dto';
-import { SMSTemplate, SMSTemplateSchema } from './entities/sms-template.entity';
-import { SMSTemplateService } from './sms-template.service';
+import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
+import { SMSTemplate, SMSTemplateSchema } from "./entities/sms-template.entity";
+import { SMSTemplateService } from "./sms-template.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: 'haivivi.cn',
+  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -69,11 +69,11 @@ const mockSMSTemplate = (
   createBy: new ObjectId().toString(),
 });
 
-jest.mock('@haivivi/portal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
-describe('SMSTemplateService', () => {
+describe("SMSTemplateService", () => {
   let smsTemplateService: SMSTemplateService;
   let projectService: ProjectService;
   let providerService: ProviderService;
@@ -147,14 +147,14 @@ describe('SMSTemplateService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(smsTemplateModel).toBeDefined();
     expect(smsTemplateService).toBeDefined();
   });
 
-  describe('createSMSTemplate', () => {
-    it('should create a smsTemplate', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("createSMSTemplate", () => {
+    it("should create a smsTemplate", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const toBeCreated = mockSMSTemplate(project.id, provider.id);
       const smsTemplate = await smsTemplateService.create(toBeCreated);
@@ -164,9 +164,9 @@ describe('SMSTemplateService', () => {
     });
   });
 
-  describe('updateSMSTemplate', () => {
-    it('should update a smsTemplate', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("updateSMSTemplate", () => {
+    it("should update a smsTemplate", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const smsTemplate = await smsTemplateService.create(
         mockSMSTemplate(project.id, provider.id),
@@ -185,9 +185,9 @@ describe('SMSTemplateService', () => {
     });
   });
 
-  describe('listSMSTemplate', () => {
-    it('should list smsTemplates', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("listSMSTemplate", () => {
+    it("should list smsTemplates", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await smsTemplateService.create(mockSMSTemplate(project.id, provider.id));
       await smsTemplateService.create(mockSMSTemplate(project.id, provider.id));
@@ -198,8 +198,8 @@ describe('SMSTemplateService', () => {
       expect(smsTemplates).toHaveLength(3);
     });
 
-    it('should list smsTemplate include deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list smsTemplate include deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const smsTemplate1 = await smsTemplateService.create(
         mockSMSTemplate(project.id, provider.id),
@@ -222,8 +222,8 @@ describe('SMSTemplateService', () => {
       expect(smsTemplates).toHaveLength(3);
     });
 
-    it('should list smsTemplate only deleted', async () => {
-      const project = await projectService.create(mockProject('key'));
+    it("should list smsTemplate only deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const smsTemplate1 = await smsTemplateService.create(
         mockSMSTemplate(project.id, provider.id),
@@ -247,9 +247,9 @@ describe('SMSTemplateService', () => {
     });
   });
 
-  describe('countSMSTemplate', () => {
-    it('should count smsTemplates', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("countSMSTemplate", () => {
+    it("should count smsTemplates", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await smsTemplateService.create(mockSMSTemplate(project.id, provider.id));
       await smsTemplateService.create(mockSMSTemplate(project.id, provider.id));
@@ -261,9 +261,9 @@ describe('SMSTemplateService', () => {
     });
   });
 
-  describe('getSMSTemplate', () => {
-    it('should get a smsTemplate', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("getSMSTemplate", () => {
+    it("should get a smsTemplate", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const created = await smsTemplateService.create(
         mockSMSTemplate(project.id, provider.id),
@@ -274,7 +274,7 @@ describe('SMSTemplateService', () => {
       expect(found?.id).toBe(created.id);
     });
 
-    it('should return null for non-existent smsTemplate', async () => {
+    it("should return null for non-existent smsTemplate", async () => {
       const found = await smsTemplateService.get(
         faker.database.mongodbObjectId(),
       );
@@ -282,9 +282,9 @@ describe('SMSTemplateService', () => {
     });
   });
 
-  describe('deleteSMSTemplate', () => {
-    it('should delete a smsTemplate', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("deleteSMSTemplate", () => {
+    it("should delete a smsTemplate", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const smsTemplate = await smsTemplateService.create(
         mockSMSTemplate(project.id, provider.id),
@@ -299,9 +299,9 @@ describe('SMSTemplateService', () => {
     });
   });
 
-  describe('restoreSMSTemplate', () => {
-    it('should restore a smsTemplate', async () => {
-      const project = await projectService.create(mockProject('key'));
+  describe("restoreSMSTemplate", () => {
+    it("should restore a smsTemplate", async () => {
+      const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const smsTemplate = await smsTemplateService.create(
         mockSMSTemplate(project.id, provider.id),

@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 
-import { CreateMessageDto } from './dto/create-message.dto';
-import { ListMessageQuery } from './dto/list-message.dto';
-import { UpdateMessageDto } from './dto/update-message.dto';
-import { Message } from './entities/message.entity';
-import { MessageService } from './message.service';
+import { CreateMessageDto } from "./dto/create-message.dto";
+import { ListMessageQuery } from "./dto/list-message.dto";
+import { UpdateMessageDto } from "./dto/update-message.dto";
+import { Message } from "./entities/message.entity";
+import { MessageService } from "./message.service";
 
-@ApiTags('message')
+@ApiTags("message")
 @ApiBearerAuth()
-@Controller('messages')
+@Controller("messages")
 export class MessageController {
   constructor(private readonly messageService: MessageService) {}
 
   /**
    * Create message
    */
-  @ApiOperation({ operationId: 'createMessage' })
+  @ApiOperation({ operationId: "createMessage" })
   @ApiCreatedResponse({
-    description: 'Create message.',
+    description: "Create message.",
     type: Message,
   })
   @Post()
@@ -54,29 +54,29 @@ export class MessageController {
   /**
    * List messages
    */
-  @ApiOperation({ operationId: 'listMessages' })
+  @ApiOperation({ operationId: "listMessages" })
   @ApiOkResponse({
-    description: 'List messages.',
+    description: "List messages.",
     type: [Message],
   })
   @Get()
   async list(@Query() query: ListMessageQuery, @Res() res: Response) {
     const count = await this.messageService.count(query);
     const data = await this.messageService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find message by id
    */
-  @ApiOperation({ operationId: 'getMessage' })
+  @ApiOperation({ operationId: "getMessage" })
   @ApiOkResponse({
-    description: 'Get message by id.',
+    description: "Get message by id.",
     type: Message,
   })
-  @Get(':messageId')
-  async get(@Param('messageId') messageId: string) {
+  @Get(":messageId")
+  async get(@Param("messageId") messageId: string) {
     const message = await this.messageService.get(messageId);
     if (!message)
       throw new NotFoundException({
@@ -84,7 +84,7 @@ export class MessageController {
         message: `message ${messageId} not found.`,
         details: [
           {
-            field: 'messageId',
+            field: "messageId",
             message: `message ${messageId} not found.`,
           },
         ],
@@ -95,14 +95,14 @@ export class MessageController {
   /**
    * Update message
    */
-  @ApiOperation({ operationId: 'updateMessage' })
+  @ApiOperation({ operationId: "updateMessage" })
   @ApiOkResponse({
-    description: 'Update message.',
+    description: "Update message.",
     type: Message,
   })
-  @Patch(':messageId')
+  @Patch(":messageId")
   async update(
-    @Param('messageId') messageId: string,
+    @Param("messageId") messageId: string,
     @Body() updateDto: UpdateMessageDto,
   ) {
     const message = await this.messageService.update(messageId, updateDto);
@@ -112,7 +112,7 @@ export class MessageController {
         message: `message ${messageId} not found.`,
         details: [
           {
-            field: 'messageId',
+            field: "messageId",
             message: `message ${messageId} not found.`,
           },
         ],
@@ -123,12 +123,12 @@ export class MessageController {
   /**
    * Delete message
    */
-  @ApiOperation({ operationId: 'deleteMessage' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteMessage" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':messageId')
+  @Delete(":messageId")
   async delete(
-    @Param('messageId') messageId: string,
+    @Param("messageId") messageId: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.messageService.delete(messageId, deleteDto);
@@ -137,13 +137,13 @@ export class MessageController {
   /**
    * restore message
    */
-  @ApiOperation({ operationId: 'restoreMessage' })
+  @ApiOperation({ operationId: "restoreMessage" })
   @ApiOkResponse({
-    description: 'Restore message.',
+    description: "Restore message.",
     type: Message,
   })
-  @Post(':messageId/@restore')
-  async restore(@Param('messageId') messageId: string) {
+  @Post(":messageId/@restore")
+  async restore(@Param("messageId") messageId: string) {
     return this.messageService.restore(messageId);
   }
 }

@@ -1,6 +1,6 @@
-import dayjs, { Dayjs, ManipulateType } from 'dayjs';
+import dayjs, { Dayjs, ManipulateType } from "dayjs";
 
-import { lodash } from '../lodash';
+import { lodash } from "../lodash";
 
 /** Duration defines duration in milliseconds, the default time unit in Javascript. */
 export const enum Duration {
@@ -25,8 +25,8 @@ export const delay = (ms: number) =>
  */
 export function ymdhms(date: string | Date | number) {
   if (lodash.isNil(date)) return date;
-  if (typeof date === 'string' && isNaN(Date.parse(date))) return date;
-  return dayjs(date).format('YYYY-MM-DD HH:mm:ss');
+  if (typeof date === "string" && isNaN(Date.parse(date))) return date;
+  return dayjs(date).format("YYYY-MM-DD HH:mm:ss");
 }
 
 /**
@@ -35,8 +35,8 @@ export function ymdhms(date: string | Date | number) {
  */
 export function ymd(date: string | Date | number) {
   if (lodash.isNil(date)) return date;
-  if (typeof date === 'string' && isNaN(Date.parse(date))) return date;
-  return dayjs(date).format('YYYY-MM-DD');
+  if (typeof date === "string" && isNaN(Date.parse(date))) return date;
+  return dayjs(date).format("YYYY-MM-DD");
 }
 
 /**
@@ -46,8 +46,8 @@ export function ymd(date: string | Date | number) {
 
 export function ym(date: string | Date | number) {
   if (lodash.isNil(date)) return date;
-  if (typeof date === 'string' && isNaN(Date.parse(date))) return date;
-  return dayjs(date).format('YYYY-MM');
+  if (typeof date === "string" && isNaN(Date.parse(date))) return date;
+  return dayjs(date).format("YYYY-MM");
 }
 
 export function splitShortTimeSpan(timeSpan: string): [number, ManipulateType] {
@@ -55,7 +55,7 @@ export function splitShortTimeSpan(timeSpan: string): [number, ManipulateType] {
     /^(\d+)(d|D|M|y|h|m|s|ms|w|milliseconds?|seconds?|minutes?|hours?|days?|months?|years?|weeks?)$/,
   );
   if (!match || !match[1]) {
-    throw new Error('invalid short timeSpan');
+    throw new Error("invalid short timeSpan");
   }
   return [+match[1], match[2] as ManipulateType];
 }
@@ -64,15 +64,15 @@ export function splitShortTimeSpan(timeSpan: string): [number, ManipulateType] {
 // 12:30 - 14:15, 取 [13:00]
 // 12:00 - 13:59, 取 [12:00,13:00]
 export const getFullHoursBetween = (startTime: Date, endTime: Date): Date[] => {
-  const startOfHour = dayjs(startTime).startOf('hour');
+  const startOfHour = dayjs(startTime).startOf("hour");
 
   const result: Date[] = [];
   for (
     let start = startOfHour;
     start.isBefore(endTime);
-    start = dayjs(start).add(1, 'hour')
+    start = dayjs(start).add(1, "hour")
   ) {
-    const end = dayjs(start).endOf('hour');
+    const end = dayjs(start).endOf("hour");
     if (
       (start.isAfter(startTime) || start.isSame(startTime)) &&
       (end.isBefore(endTime) || end.isSame(endTime))
@@ -90,9 +90,9 @@ export function addShortTimeSpan(timeSpan: string, date?: Date): Date {
 }
 
 export const DateFormat = {
-  DATETIME: 'YYYY-MM-DD HH:mm:ss',
-  DATE: 'YYYY-MM-DD',
-  MONTH: 'YYYY-MM',
+  DATETIME: "YYYY-MM-DD HH:mm:ss",
+  DATE: "YYYY-MM-DD",
+  MONTH: "YYYY-MM",
 } as const;
 
 /**
@@ -101,20 +101,20 @@ export const DateFormat = {
  */
 function validateDate(date: DateLike): Dayjs | null {
   if (lodash.isNil(date)) return null;
-  if (typeof date === 'string' && isNaN(Date.parse(date))) return null;
+  if (typeof date === "string" && isNaN(Date.parse(date))) return null;
   return dayjs(date);
 }
 
 type TimeUnit =
-  | 'day'
-  | 'week'
-  | 'month'
-  | 'quarter'
-  | 'year'
-  | 'hour'
-  | 'minute'
-  | 'second'
-  | 'millisecond';
+  | "day"
+  | "week"
+  | "month"
+  | "quarter"
+  | "year"
+  | "hour"
+  | "minute"
+  | "second"
+  | "millisecond";
 
 // 将时间转换为友好格式 例如：1分钟前、1小时前、1天前、1周前、1个月前、1年前
 export function toFriendlyTimeFormat(

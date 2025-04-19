@@ -1,9 +1,9 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional } from "class-validator";
 
-import { VoiceDoc } from '../entities/voice.entity';
+import { VoiceDoc } from "../entities/voice.entity";
 
-export class CreateVoiceDto extends OmitType(VoiceDoc, ['ttsModel'] as const) {
+export class CreateVoiceDto extends OmitType(VoiceDoc, ["ttsModel"] as const) {
   /**
    * 声音模型Id
    */

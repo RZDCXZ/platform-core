@@ -1,40 +1,40 @@
-import { Body, Controller, Get, NotFoundException, Put } from '@nestjs/common';
+import { Body, Controller, Get, NotFoundException, Put } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
+} from "@nestjs/swagger";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
 import {
   UpsertPortalAdDto,
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
-} from './dto/upsert.dto';
-import { PortalAd } from './entities/ad.entity';
-import { PortalAppList } from './entities/app.entity';
-import { PortalBaseInfo } from './entities/base-info.entity';
-import { PortalMenu } from './entities/menu.entity';
-import { PortalSettingsService } from './portal-settings.service';
+} from "./dto/upsert.dto";
+import { PortalAd } from "./entities/ad.entity";
+import { PortalAppList } from "./entities/app.entity";
+import { PortalBaseInfo } from "./entities/base-info.entity";
+import { PortalMenu } from "./entities/menu.entity";
+import { PortalSettingsService } from "./portal-settings.service";
 
-@ApiTags('portal-settings')
+@ApiTags("portal-settings")
 @ApiBearerAuth()
-@Controller('portal-settings')
+@Controller("portal-settings")
 export class PortalSettingsController {
   constructor(private readonly portalSettingsService: PortalSettingsService) {}
 
   /**
    * get portal base info
    */
-  @ApiOperation({ operationId: 'getPortalBaseinfo' })
+  @ApiOperation({ operationId: "getPortalBaseinfo" })
   @ApiOkResponse({
-    description: 'The portal base info.',
+    description: "The portal base info.",
     type: PortalBaseInfo,
   })
-  @Get('/base-info')
+  @Get("/base-info")
   async getPortalBaseInfo(): Promise<PortalBaseInfo> {
     const baseInfo = await this.portalSettingsService.getBaseInfo();
     if (!baseInfo) {
@@ -49,12 +49,12 @@ export class PortalSettingsController {
   /**
    * Upsert portal base info
    */
-  @ApiOperation({ operationId: 'upsertPortalBaseinfo' })
+  @ApiOperation({ operationId: "upsertPortalBaseinfo" })
   @ApiOkResponse({
-    description: 'The portal base info upserted.',
+    description: "The portal base info upserted.",
     type: PortalBaseInfo,
   })
-  @Put('/base-info')
+  @Put("/base-info")
   upsertPortalBaseInfo(
     @Body() dto: UpsertPortalBaseInfoDto,
   ): Promise<PortalBaseInfo> {
@@ -64,12 +64,12 @@ export class PortalSettingsController {
   /**
    * get portal menu
    */
-  @ApiOperation({ operationId: 'getPortalMenu' })
+  @ApiOperation({ operationId: "getPortalMenu" })
   @ApiOkResponse({
-    description: 'The portal menu.',
+    description: "The portal menu.",
     type: PortalMenu,
   })
-  @Get('/menu')
+  @Get("/menu")
   async getPortalMenu(): Promise<PortalMenu> {
     const menu = await this.portalSettingsService.getMenu();
     if (!menu) {
@@ -84,12 +84,12 @@ export class PortalSettingsController {
   /**
    * Upsert menu
    */
-  @ApiOperation({ operationId: 'upsertPortalMenu' })
+  @ApiOperation({ operationId: "upsertPortalMenu" })
   @ApiOkResponse({
-    description: 'The portal menu upserted.',
+    description: "The portal menu upserted.",
     type: PortalMenu,
   })
-  @Put('/menu')
+  @Put("/menu")
   upsertPortalMenu(@Body() dto: UpsertPortalMenuDto): Promise<PortalMenu> {
     return this.portalSettingsService.upsertMenu(dto);
   }
@@ -97,12 +97,12 @@ export class PortalSettingsController {
   /**
    * get portal ad
    */
-  @ApiOperation({ operationId: 'getPortalAd' })
+  @ApiOperation({ operationId: "getPortalAd" })
   @ApiOkResponse({
-    description: 'The portal ad.',
+    description: "The portal ad.",
     type: PortalAd,
   })
-  @Get('/ad')
+  @Get("/ad")
   async getPortalAd(): Promise<PortalAd> {
     const ad = await this.portalSettingsService.getAd();
     if (!ad) {
@@ -117,12 +117,12 @@ export class PortalSettingsController {
   /**
    * Upsert ad
    */
-  @ApiOperation({ operationId: 'upsertPortalAd' })
+  @ApiOperation({ operationId: "upsertPortalAd" })
   @ApiOkResponse({
-    description: 'The portal ad upserted.',
+    description: "The portal ad upserted.",
     type: PortalAd,
   })
-  @Put('/ad')
+  @Put("/ad")
   upsertPortalAd(@Body() dto: UpsertPortalAdDto): Promise<PortalAd> {
     return this.portalSettingsService.upsertAd(dto);
   }
@@ -130,12 +130,12 @@ export class PortalSettingsController {
   /**
    * get portal app list
    */
-  @ApiOperation({ operationId: 'getPortalAppList' })
+  @ApiOperation({ operationId: "getPortalAppList" })
   @ApiOkResponse({
-    description: 'The portal app list.',
+    description: "The portal app list.",
     type: PortalAppList,
   })
-  @Get('/app-list')
+  @Get("/app-list")
   async getPortalAppList(): Promise<PortalAppList> {
     const appList = await this.portalSettingsService.getAppList();
     if (!appList) {
@@ -150,12 +150,12 @@ export class PortalSettingsController {
   /**
    * Upsert  app list
    */
-  @ApiOperation({ operationId: 'upsertPortalAppList' })
+  @ApiOperation({ operationId: "upsertPortalAppList" })
   @ApiOkResponse({
-    description: 'The portal app list upserted.',
+    description: "The portal app list upserted.",
     type: PortalAppList,
   })
-  @Put('/app-list')
+  @Put("/app-list")
   upsertPortalAppList(
     @Body() dto: UpsertPortalAppListDto,
   ): Promise<PortalAppList> {

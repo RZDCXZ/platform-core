@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { X, ArrowUpDown } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
-import { Tooltip } from '@repo/ui/tooltip';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { X, ArrowUpDown } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Tooltip } from "@repo/ui/tooltip";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { permissions } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { permissions } from "@/lib/routes";
 
-import { getChatTopicColumns } from './chat-topics-columns';
-import { SortList } from './sort-list';
-import { useChatTopic } from './use-chat-topics';
+import { getChatTopicColumns } from "./chat-topics-columns";
+import { SortList } from "./sort-list";
+import { useChatTopic } from "./use-chat-topics";
 
 function ChatTopicTable() {
   const {
@@ -61,8 +61,8 @@ function ChatTopicTable() {
                 <Tooltip
                   message={
                     listedCount > 0
-                      ? '调整已上架聊天主题展示顺序'
-                      : '仅可对已上架聊天主题进行顺序调整'
+                      ? "调整已上架聊天主题展示顺序"
+                      : "仅可对已上架聊天主题进行顺序调整"
                   }
                   position="top"
                 >
@@ -84,7 +84,7 @@ function ChatTopicTable() {
                   color="primary"
                   disabled={isAllListed}
                   onClick={() => {
-                    showAllAccessPolicyOperation('put');
+                    showAllAccessPolicyOperation("put");
                   }}
                   size="sm"
                 >
@@ -95,7 +95,7 @@ function ChatTopicTable() {
                   color="primary"
                   disabled={isAllUnlisted}
                   onClick={() => {
-                    showAllAccessPolicyOperation('remove');
+                    showAllAccessPolicyOperation("remove");
                   }}
                   size="sm"
                 >
@@ -132,8 +132,8 @@ function ChatTopicTable() {
         </form>
         <ModalHeader className="font-bold">
           {chatTopicInfo?.accessPolicy
-            ? '聊天主题下架确认'
-            : '聊天主题上架确认'}
+            ? "聊天主题下架确认"
+            : "聊天主题上架确认"}
         </ModalHeader>
         <ModalBody>
           {chatTopicInfo?.accessPolicy
@@ -171,12 +171,12 @@ function ChatTopicTable() {
           </Button>
         </form>
         <ModalHeader className="font-bold">
-          {batchOperationType === 'remove'
-            ? '聊天主题下架确认'
-            : '聊天主题上架确认'}
+          {batchOperationType === "remove"
+            ? "聊天主题下架确认"
+            : "聊天主题上架确认"}
         </ModalHeader>
         <ModalBody>
-          {batchOperationType === 'remove'
+          {batchOperationType === "remove"
             ? `确认将这 ${amount} 个聊天主题从角色 ${characterName} 下架吗?`
             : `确认将这 ${amount} 个聊天主题上架至角色 ${characterName} 吗?`}
         </ModalBody>

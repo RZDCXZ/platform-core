@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from "react";
 
-import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+import type { Edge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 // eslint-disable-next-line import/order -- ignore this line
-import { reorder } from '@atlaskit/pragmatic-drag-and-drop/reorder';
+import { reorder } from "@atlaskit/pragmatic-drag-and-drop/reorder";
 // eslint-disable-next-line import/order -- ignore this line
-import { getReorderDestinationIndex } from '@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index';
+import { getReorderDestinationIndex } from "@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index";
 
 // eslint-disable-next-line import/order -- ignore this line
-import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 
-import type { AccessPolicyListResult } from '@haivivi/pal-sdk-ts-fetch';
+import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 
 import {
   isItemData,
   SortListItem,
-} from '@/app/(admin)/dcps/series/[id]/characters/sort-list-item';
+} from "@/app/(admin)/dcps/series/[id]/characters/sort-list-item";
 
-import { useCharactersInSeries } from './use-characters';
+import { useCharactersInSeries } from "./use-characters";
 
-export type ItemPosition = 'first' | 'last' | 'middle' | 'only';
+export type ItemPosition = "first" | "last" | "middle" | "only";
 function getItemPosition({
   index,
   items,
@@ -29,18 +29,18 @@ function getItemPosition({
   items: AccessPolicyListResult[];
 }): ItemPosition {
   if (items.length === 1) {
-    return 'only';
+    return "only";
   }
 
   if (index === 0) {
-    return 'first';
+    return "first";
   }
 
   if (index === items.length - 1) {
-    return 'last';
+    return "last";
   }
 
-  return 'middle';
+  return "middle";
 }
 export function SortList() {
   const { sortList: items, setSortList } = useCharactersInSeries();
@@ -59,7 +59,7 @@ export function SortList() {
         startIndex,
         closestEdgeOfTarget,
         indexOfTarget,
-        axis: 'vertical',
+        axis: "vertical",
       });
 
       if (finishIndex === startIndex) {

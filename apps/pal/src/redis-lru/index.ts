@@ -1,1 +1,1 @@
-export * from './redis-lru.module';
+export * from "./redis-lru.module";

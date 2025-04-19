@@ -15,6 +15,7 @@ pnpm install
 ## Running the app
 
 请先启动 `docker-compose` 中的服务
+
 ```bash
 $ docker-compose up -d
 ```

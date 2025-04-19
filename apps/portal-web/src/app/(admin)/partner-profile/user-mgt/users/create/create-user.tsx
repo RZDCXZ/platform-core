@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput, FormInputPassword, FormSelect } from '@repo/ui/forms';
-import { Check } from '@repo/ui/icons';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput, FormInputPassword, FormSelect } from "@repo/ui/forms";
+import { Check } from "@repo/ui/icons";
 
 import {
   FormContainer,
   FormLayout,
   FormItem,
   FormAction,
-} from '@/components/edit-form';
+} from "@/components/edit-form";
 
-import { useCreateUser } from './use-create-user';
+import { useCreateUser } from "./use-create-user";
 
 export function CreateUser() {
   const { control, onSubmit, isLoading, roleOptions } = useCreateUser();

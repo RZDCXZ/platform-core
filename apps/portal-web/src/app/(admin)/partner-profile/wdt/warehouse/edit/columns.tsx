@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
+import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   type UpdateFieldDto,
-} from '@repo/ui/data-table';
-import { Trash } from '@repo/ui/icons';
+} from "@repo/ui/data-table";
+import { Trash } from "@repo/ui/icons";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { permissions } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/routes";
 
-import { wdtWarehouseEditSchema } from './schema';
-import type { ListWarehouse } from './use-edit-warehouse';
+import { wdtWarehouseEditSchema } from "./schema";
+import type { ListWarehouse } from "./use-edit-warehouse";
 
 const columnHelper = createColumnHelper<ListWarehouse>();
 
@@ -27,8 +27,8 @@ export const getEditWarehouseColumns = ({
   onDelete: (id: string) => void;
 }) => {
   return [
-    columnHelper.accessor('name', {
-      header: '仓库名',
+    columnHelper.accessor("name", {
+      header: "仓库名",
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="name"
@@ -39,17 +39,17 @@ export const getEditWarehouseColumns = ({
         />
       ),
     }),
-    columnHelper.accessor('type', {
-      header: '仓库属性',
+    columnHelper.accessor("type", {
+      header: "仓库属性",
       cell: ({ row }) => (
         <EditableCellSelect
           columnId="type"
           editorProps={{
             options: [
-              { label: '普通仓', value: 'NORMAL' },
-              { label: '售后仓', value: 'AFTER_SALE' },
+              { label: "普通仓", value: "NORMAL" },
+              { label: "售后仓", value: "AFTER_SALE" },
             ],
-            className: 'w-full !min-w-24',
+            className: "w-full !min-w-24",
           }}
           rowIndex={row.index}
           schema={wdtWarehouseEditSchema.shape.type}
@@ -59,8 +59,8 @@ export const getEditWarehouseColumns = ({
       ),
     }),
     columnHelper.display({
-      id: 'actions',
-      header: '操作',
+      id: "actions",
+      header: "操作",
       cell: ({ row }) => (
         <WarehouseEditTableAction id={row.original.id} onDelete={onDelete} />
       ),

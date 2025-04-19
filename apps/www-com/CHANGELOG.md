@@ -2,17 +2,15 @@
 
 ## [1.44.0](https://github.com/haivivi/platform-web/compare/www-com-v1.43.0...www-com-v1.44.0) (2025-04-02)
 
-
 ### Features
 
-* milestone v17 ([#192](https://github.com/haivivi/platform-web/issues/192)) ([cc8fb7d](https://github.com/haivivi/platform-web/commit/cc8fb7d4a0b8766a843b06d27bfb6dc4d708eb81))
+- milestone v17 ([#192](https://github.com/haivivi/platform-web/issues/192)) ([cc8fb7d](https://github.com/haivivi/platform-web/commit/cc8fb7d4a0b8766a843b06d27bfb6dc4d708eb81))
 
 ## [1.43.0](https://github.com/haivivi/platform-web/compare/www-com-v1.42.0...www-com-v1.43.0) (2025-03-10)
 
-
 ### Features
 
-* milestone v16 ([#102](https://github.com/haivivi/platform-web/issues/102)) ([7737735](https://github.com/haivivi/platform-web/commit/77377352f1c7e7218ecdd2e3ca1350a1ad0b127c))
+- milestone v16 ([#102](https://github.com/haivivi/platform-web/issues/102)) ([7737735](https://github.com/haivivi/platform-web/commit/77377352f1c7e7218ecdd2e3ca1350a1ad0b127c))
 
 ## [1.42.0](https://github.com/haivivi/platform-web/compare/www-com-v1.41.0...www-com-v1.42.0) (2025-02-07)
 

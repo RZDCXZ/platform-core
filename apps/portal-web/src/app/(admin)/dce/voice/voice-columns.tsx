@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import type { UpdateFieldDto } from '@repo/ui/data-table';
+import { Button } from "@repo/ui/button";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   EditableCellTextarea,
-} from '@repo/ui/data-table';
-import { Trash } from '@repo/ui/icons';
+} from "@repo/ui/data-table";
+import { Trash } from "@repo/ui/icons";
 
-import { EditableCellUploadWithResource } from '@/components/upload-with-resource/editable-cell-upload';
-import type { Voice } from '@/features/voice';
+import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
+import type { Voice } from "@/features/voice";
 
-import { editVoiceSchema } from './schema';
+import { editVoiceSchema } from "./schema";
 
 const columnHelper = createColumnHelper<Voice>();
 export const getVoiceColumns = ({
@@ -27,8 +27,8 @@ export const getVoiceColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
 }) => [
-  columnHelper.accessor('name', {
-    header: '声音名称',
+  columnHelper.accessor("name", {
+    header: "声音名称",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"
@@ -39,8 +39,8 @@ export const getVoiceColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('voicer', {
-    header: '声音作者',
+  columnHelper.accessor("voicer", {
+    header: "声音作者",
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="voicer"
@@ -51,17 +51,17 @@ export const getVoiceColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('avatar', {
-    header: '作者头像',
+  columnHelper.accessor("avatar", {
+    header: "作者头像",
     cell: ({ row }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={['image/']}
+        allowedResourceTypes={["image/"]}
         columnId="avatar"
         editorProps={{
           defaultFiles: row.original.avatar ? [row.original.avatar] : [],
           multiple: false,
           maxFiles: 1,
-          dir: 'portal/voice',
+          dir: "portal/voice",
         }}
         rowIndex={row.index}
         schema={editVoiceSchema.shape.avatar}
@@ -69,14 +69,14 @@ export const getVoiceColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('ttsModel.name', {
-    header: '声音模型',
+  columnHelper.accessor("ttsModel.name", {
+    header: "声音模型",
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="ttsModelId"
         editorProps={{
           options: ttsModelOptions,
-          className: 'w-full !min-w-24',
+          className: "w-full !min-w-24",
         }}
         rowIndex={row.index}
         schema={editVoiceSchema.shape.ttsModelId}
@@ -85,8 +85,8 @@ export const getVoiceColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('parameter', {
-    header: '参数配置',
+  columnHelper.accessor("parameter", {
+    header: "参数配置",
     cell: ({ row, getValue }) => (
       <EditableCellTextarea
         columnId="parameter"
@@ -98,8 +98,8 @@ export const getVoiceColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('showcase', {
-    header: '演示文本',
+  columnHelper.accessor("showcase", {
+    header: "演示文本",
     size: 250,
     cell: ({ row, getValue }) => (
       <EditableCellTextarea
@@ -113,20 +113,20 @@ export const getVoiceColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('showcaseAudio', {
-    header: '演示URL',
+  columnHelper.accessor("showcaseAudio", {
+    header: "演示URL",
     cell: ({ row }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={['audio/']}
+        allowedResourceTypes={["audio/"]}
         columnId="showcaseAudio"
         editorProps={{
-          accept: 'audio/*',
+          accept: "audio/*",
           defaultFiles: row.original.showcaseAudio
             ? [row.original.showcaseAudio]
             : undefined,
           multiple: false,
           maxFiles: 1,
-          dir: 'portal/voice',
+          dir: "portal/voice",
         }}
         rowIndex={row.index}
         schema={editVoiceSchema.shape.showcaseAudio}
@@ -134,20 +134,20 @@ export const getVoiceColumns = ({
       />
     ),
   }),
-  columnHelper.accessor('originalVoice', {
-    header: '原语音',
+  columnHelper.accessor("originalVoice", {
+    header: "原语音",
     cell: ({ row }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={['audio/']}
+        allowedResourceTypes={["audio/"]}
         columnId="originalVoice"
         editorProps={{
-          accept: 'audio/*',
+          accept: "audio/*",
           defaultFiles: row.original.originalVoice
             ? [row.original.originalVoice]
             : undefined,
           multiple: false,
           maxFiles: 1,
-          dir: 'portal/voice',
+          dir: "portal/voice",
         }}
         rowIndex={row.index}
         schema={editVoiceSchema.shape.originalVoice}
@@ -158,8 +158,8 @@ export const getVoiceColumns = ({
   ...(canDelete
     ? [
         columnHelper.display({
-          id: 'actions',
-          header: '操作',
+          id: "actions",
+          header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

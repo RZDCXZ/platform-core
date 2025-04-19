@@ -1,14 +1,14 @@
-'use server';
+"use server";
 
-import { portal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { portal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toERPSyncRecord } from './dto';
+import { toERPSyncRecord } from "./dto";
 import type {
   CreateERPSyncRecordDto,
   ERPSyncRecord,
   ListErpSyncRecordQuery,
-} from './types';
+} from "./types";
 
 export async function listErpSyncRecord(
   query: ListErpSyncRecordQuery = {},
@@ -22,7 +22,7 @@ export async function listErpSyncRecord(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toERPSyncRecord),
     total: _total !== null ? Number(_total) : 0,

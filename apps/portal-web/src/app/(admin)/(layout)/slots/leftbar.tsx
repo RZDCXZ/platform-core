@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
-import { cn } from '@repo/ui/helpers';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import type SimpleBarCore from 'simplebar-core';
-import SimpleBar from 'simplebar-react';
-import 'simplebar-react/dist/simplebar.min.css';
+import { cn } from "@repo/ui/helpers";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type SimpleBarCore from "simplebar-core";
+import SimpleBar from "simplebar-react";
+import "simplebar-react/dist/simplebar.min.css";
 
-import { Logo } from '@/components/logo';
-import { useApplicationContext } from '@/contexts/application';
-import { routes } from '@/lib/routes';
+import { Logo } from "@/components/logo";
+import { useApplicationContext } from "@/contexts/application";
+import { routes } from "@/lib/routes";
 
 interface LeftbarProps {
   children: React.ReactNode;
@@ -30,12 +30,12 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
       const scrollElement = scrollRef.current?.getScrollElement();
       if (contentElement) {
         const activatedItem =
-          contentElement.querySelector<HTMLElement>('.active');
+          contentElement.querySelector<HTMLElement>(".active");
         const top = activatedItem?.getBoundingClientRect().top;
         if (activatedItem && scrollElement && top && top !== 0) {
           scrollElement.scrollTo({
             top: scrollElement.scrollTop + top - 300,
-            behavior: 'smooth',
+            behavior: "smooth",
           });
         }
       }
@@ -43,7 +43,7 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
   }, [pathname]);
 
   return (
-    <div className={cn('leftmenu-wrapper')}>
+    <div className={cn("leftmenu-wrapper")}>
       <Link
         className="flex h-16 items-center justify-center"
         href={routes.home.index.path}

@@ -2,74 +2,65 @@
 
 ## [1.46.0](https://github.com/haivivi/platform-web/compare/admin-web-v1.45.0...admin-web-v1.46.0) (2025-04-17)
 
-
 ### Features
 
-* [paltform-web] admin-web 实现 ChatTopic 相关页面调整 ([#313](https://github.com/haivivi/platform-web/issues/313)) ([58152ff](https://github.com/haivivi/platform-web/commit/58152ff40d066de9be0cfd084baab538fafec777))
-* [platform-web] admin-web 调整 character/virtualDevice 相关页面 ([#388](https://github.com/haivivi/platform-web/issues/388)) ([e16a194](https://github.com/haivivi/platform-web/commit/e16a194a7b6e105824924d6ba0a1d0a6b9e347ff))
-* [platform-web] v18 review 结果修复 ([#355](https://github.com/haivivi/platform-web/issues/355)) ([b4038e7](https://github.com/haivivi/platform-web/commit/b4038e78a43f692c739db13cf9775895c7e846c5))
-* milestone v18 ([#304](https://github.com/haivivi/platform-web/issues/304)) ([965e8d0](https://github.com/haivivi/platform-web/commit/965e8d0da94123eb1c00ab7303a633888b23ab20))
-* reource select ([#341](https://github.com/haivivi/platform-web/issues/341)) ([ecdacfd](https://github.com/haivivi/platform-web/commit/ecdacfd1e3157a78e6bdb73c7a52c5a0582a2a64))
-* vd.chatSettings.babblingMode ([24e68c1](https://github.com/haivivi/platform-web/commit/24e68c131cb7b8318425f40e0a69d4bddf348a03))
-* vd.chatSettings.babblingMode ([64163db](https://github.com/haivivi/platform-web/commit/64163db4fb91330f560de73e72767194d81dcf2f))
-
+- [paltform-web] admin-web 实现 ChatTopic 相关页面调整 ([#313](https://github.com/haivivi/platform-web/issues/313)) ([58152ff](https://github.com/haivivi/platform-web/commit/58152ff40d066de9be0cfd084baab538fafec777))
+- [platform-web] admin-web 调整 character/virtualDevice 相关页面 ([#388](https://github.com/haivivi/platform-web/issues/388)) ([e16a194](https://github.com/haivivi/platform-web/commit/e16a194a7b6e105824924d6ba0a1d0a6b9e347ff))
+- [platform-web] v18 review 结果修复 ([#355](https://github.com/haivivi/platform-web/issues/355)) ([b4038e7](https://github.com/haivivi/platform-web/commit/b4038e78a43f692c739db13cf9775895c7e846c5))
+- milestone v18 ([#304](https://github.com/haivivi/platform-web/issues/304)) ([965e8d0](https://github.com/haivivi/platform-web/commit/965e8d0da94123eb1c00ab7303a633888b23ab20))
+- reource select ([#341](https://github.com/haivivi/platform-web/issues/341)) ([ecdacfd](https://github.com/haivivi/platform-web/commit/ecdacfd1e3157a78e6bdb73c7a52c5a0582a2a64))
+- vd.chatSettings.babblingMode ([24e68c1](https://github.com/haivivi/platform-web/commit/24e68c131cb7b8318425f40e0a69d4bddf348a03))
+- vd.chatSettings.babblingMode ([64163db](https://github.com/haivivi/platform-web/commit/64163db4fb91330f560de73e72767194d81dcf2f))
 
 ### Bug Fixes
 
-* file upload ([#338](https://github.com/haivivi/platform-web/issues/338)) ([f97d143](https://github.com/haivivi/platform-web/commit/f97d143fb1447e0f87d6ae550eb30e190d352783))
-* issueadmin-web 聊天主题列表页图片预览按钮被遮盖[#171](https://github.com/haivivi/platform-web/issues/171) ([#379](https://github.com/haivivi/platform-web/issues/379)) ([6b05ad9](https://github.com/haivivi/platform-web/commit/6b05ad9fb31bbd15dce7969e8d1362c5b6727dd9))
-* vd detail ([d9bde59](https://github.com/haivivi/platform-web/commit/d9bde597b261925260a89b85e00e2ca3d03d721d))
+- file upload ([#338](https://github.com/haivivi/platform-web/issues/338)) ([f97d143](https://github.com/haivivi/platform-web/commit/f97d143fb1447e0f87d6ae550eb30e190d352783))
+- issueadmin-web 聊天主题列表页图片预览按钮被遮盖[#171](https://github.com/haivivi/platform-web/issues/171) ([#379](https://github.com/haivivi/platform-web/issues/379)) ([6b05ad9](https://github.com/haivivi/platform-web/commit/6b05ad9fb31bbd15dce7969e8d1362c5b6727dd9))
+- vd detail ([d9bde59](https://github.com/haivivi/platform-web/commit/d9bde597b261925260a89b85e00e2ca3d03d721d))
 
 ## [1.45.0](https://github.com/haivivi/platform-web/compare/admin-web-v1.44.3...admin-web-v1.45.0) (2025-04-02)
 
-
 ### Features
 
-* milestone v17 ([#192](https://github.com/haivivi/platform-web/issues/192)) ([cc8fb7d](https://github.com/haivivi/platform-web/commit/cc8fb7d4a0b8766a843b06d27bfb6dc4d708eb81))
-* portal 资源管理页面 bug 修复 ([#289](https://github.com/haivivi/platform-web/issues/289)) ([ec23cb5](https://github.com/haivivi/platform-web/commit/ec23cb5f07604c4226d3592df8485dbb1b0f440f))
-
+- milestone v17 ([#192](https://github.com/haivivi/platform-web/issues/192)) ([cc8fb7d](https://github.com/haivivi/platform-web/commit/cc8fb7d4a0b8766a843b06d27bfb6dc4d708eb81))
+- portal 资源管理页面 bug 修复 ([#289](https://github.com/haivivi/platform-web/issues/289)) ([ec23cb5](https://github.com/haivivi/platform-web/commit/ec23cb5f07604c4226d3592df8485dbb1b0f440f))
 
 ### Bug Fixes
 
-* rename IotNo to iotNo ([b2f1cf7](https://github.com/haivivi/platform-web/commit/b2f1cf78f10b2406d66cb0d23753f16a4dddb6fd))
-* report release ([#310](https://github.com/haivivi/platform-web/issues/310)) ([ae64f9d](https://github.com/haivivi/platform-web/commit/ae64f9da3ed3f3715d005afc9c9a6a702da02fac))
-* stock manage ([#281](https://github.com/haivivi/platform-web/issues/281)) ([e2e4bd2](https://github.com/haivivi/platform-web/commit/e2e4bd21a4415a8d902b5cac774394b09fcdd6ee))
+- rename IotNo to iotNo ([b2f1cf7](https://github.com/haivivi/platform-web/commit/b2f1cf78f10b2406d66cb0d23753f16a4dddb6fd))
+- report release ([#310](https://github.com/haivivi/platform-web/issues/310)) ([ae64f9d](https://github.com/haivivi/platform-web/commit/ae64f9da3ed3f3715d005afc9c9a6a702da02fac))
+- stock manage ([#281](https://github.com/haivivi/platform-web/issues/281)) ([e2e4bd2](https://github.com/haivivi/platform-web/commit/e2e4bd21a4415a8d902b5cac774394b09fcdd6ee))
 
 ## [1.44.3](https://github.com/haivivi/platform-web/compare/admin-web-v1.44.2...admin-web-v1.44.3) (2025-03-28)
 
-
 ### Bug Fixes
 
-* report ([1a4b649](https://github.com/haivivi/platform-web/commit/1a4b649079face338c7ac88cf64f0401c7b03276))
+- report ([1a4b649](https://github.com/haivivi/platform-web/commit/1a4b649079face338c7ac88cf64f0401c7b03276))
 
 ## [1.44.2](https://github.com/haivivi/platform-web/compare/admin-web-v1.44.1...admin-web-v1.44.2) (2025-03-27)
 
-
 ### Bug Fixes
 
-* report subtitle ([4c23210](https://github.com/haivivi/platform-web/commit/4c23210d65d8d980739b30d8549bb5b29f3a14ff))
+- report subtitle ([4c23210](https://github.com/haivivi/platform-web/commit/4c23210d65d8d980739b30d8549bb5b29f3a14ff))
 
 ## [1.44.1](https://github.com/haivivi/platform-web/compare/admin-web-v1.44.0...admin-web-v1.44.1) (2025-03-26)
 
-
 ### Bug Fixes
 
-* **admin-web:** export limit ([99d1443](https://github.com/haivivi/platform-web/commit/99d14430f66da5e90676e7fc80b4a0af70e79fb7))
-* **admin-web:** report ([#288](https://github.com/haivivi/platform-web/issues/288)) ([edc6a10](https://github.com/haivivi/platform-web/commit/edc6a10cf7fdca39fe1375dc5e5ece45fd9abe84))
+- **admin-web:** export limit ([99d1443](https://github.com/haivivi/platform-web/commit/99d14430f66da5e90676e7fc80b4a0af70e79fb7))
+- **admin-web:** report ([#288](https://github.com/haivivi/platform-web/issues/288)) ([edc6a10](https://github.com/haivivi/platform-web/commit/edc6a10cf7fdca39fe1375dc5e5ece45fd9abe84))
 
 ## [1.44.0](https://github.com/haivivi/platform-web/compare/admin-web-v1.43.0...admin-web-v1.44.0) (2025-03-10)
 
-
 ### Features
 
-* milestone v16 ([#102](https://github.com/haivivi/platform-web/issues/102)) ([7737735](https://github.com/haivivi/platform-web/commit/77377352f1c7e7218ecdd2e3ca1350a1ad0b127c))
-
+- milestone v16 ([#102](https://github.com/haivivi/platform-web/issues/102)) ([7737735](https://github.com/haivivi/platform-web/commit/77377352f1c7e7218ecdd2e3ca1350a1ad0b127c))
 
 ### Bug Fixes
 
-* [platform-web] portal 设置页面的 bug 修复 ([#222](https://github.com/haivivi/platform-web/issues/222)) ([1279125](https://github.com/haivivi/platform-web/commit/12791256c7dc5374fa8227589813b855f59737b8))
-* portal-settings ([a8626c9](https://github.com/haivivi/platform-web/commit/a8626c9b3f2e25fcd9cfc72b7bb0ef59b37e759d))
-* portal-settings ([a27eff1](https://github.com/haivivi/platform-web/commit/a27eff1b59d3c2397a5841f202ed1e57fd2be2a0))
+- [platform-web] portal 设置页面的 bug 修复 ([#222](https://github.com/haivivi/platform-web/issues/222)) ([1279125](https://github.com/haivivi/platform-web/commit/12791256c7dc5374fa8227589813b855f59737b8))
+- portal-settings ([a8626c9](https://github.com/haivivi/platform-web/commit/a8626c9b3f2e25fcd9cfc72b7bb0ef59b37e759d))
+- portal-settings ([a27eff1](https://github.com/haivivi/platform-web/commit/a27eff1b59d3c2397a5841f202ed1e57fd2be2a0))
 
 ## [1.43.0](https://github.com/haivivi/platform-web/compare/admin-web-v1.42.0...admin-web-v1.43.0) (2025-02-07)
 

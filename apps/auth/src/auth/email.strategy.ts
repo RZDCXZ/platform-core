@@ -2,26 +2,26 @@ import {
   BadRequestException,
   Injectable,
   UnauthorizedException,
-} from '@nestjs/common';
-import { PassportStrategy } from '@nestjs/passport';
-import { lodash } from '@repo/ts-utils/lodash';
-import { validateOrReject } from 'class-validator';
-import { Request } from 'express';
-import { Strategy } from 'passport-local';
+} from "@nestjs/common";
+import { PassportStrategy } from "@nestjs/passport";
+import { lodash } from "@repo/ts-utils/lodash";
+import { validateOrReject } from "class-validator";
+import { Request } from "express";
+import { Strategy } from "passport-local";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { LoginSessionByEmailDto } from 'src/session/dto/login-session.dto';
-import { UserService } from 'src/user';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { LoginSessionByEmailDto } from "src/session/dto/login-session.dto";
+import { UserService } from "src/user";
 
-import { PassportAuth } from './dto/passport-request.dto';
+import { PassportAuth } from "./dto/passport-request.dto";
 
 @Injectable()
-export class EmailStrategy extends PassportStrategy(Strategy, 'email') {
+export class EmailStrategy extends PassportStrategy(Strategy, "email") {
   constructor(private userService: UserService) {
     super({
-      usernameField: 'email',
-      passwordField: 'code',
+      usernameField: "email",
+      passwordField: "code",
       passReqToCallback: true,
     });
   }
@@ -36,7 +36,7 @@ export class EmailStrategy extends PassportStrategy(Strategy, 'email') {
     dto.code = code;
     dto.scope = request.body.scope;
 
-    const clientIp = lodash.get(request, 'headers.x-client-ip', '') as string;
+    const clientIp = lodash.get(request, "headers.x-client-ip", "") as string;
 
     try {
       await validateOrReject(dto);
@@ -62,8 +62,8 @@ export class EmailStrategy extends PassportStrategy(Strategy, 'email') {
       }
 
       throw new UnauthorizedException({
-        message: 'User email wrong',
-        code: 'USER_EMAIL_WRONG',
+        message: "User email wrong",
+        code: "USER_EMAIL_WRONG",
       });
     }
 

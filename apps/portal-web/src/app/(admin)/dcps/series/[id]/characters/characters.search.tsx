@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { FormInput, FormSelect } from '@repo/ui/forms';
+import { FormInput, FormSelect } from "@repo/ui/forms";
 
-import { useCharactersInSeries } from '@/app/(admin)/dcps/series/[id]/characters/use-characters';
-import { SearchForm } from '@/components/search-form';
+import { useCharactersInSeries } from "@/app/(admin)/dcps/series/[id]/characters/use-characters";
+import { SearchForm } from "@/components/search-form";
 
 function CharactersSearchBarInSeries() {
   const { reset, handleSearch, filterControl, statusOptions, tagsOptions } =
@@ -11,8 +11,8 @@ function CharactersSearchBarInSeries() {
 
   const searchColumns = [
     {
-      label: '角色 ID',
-      name: 'id',
+      label: "角色 ID",
+      name: "id",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -26,8 +26,8 @@ function CharactersSearchBarInSeries() {
       ),
     },
     {
-      label: '角色名称',
-      name: 'name',
+      label: "角色名称",
+      name: "name",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -41,8 +41,8 @@ function CharactersSearchBarInSeries() {
       ),
     },
     {
-      label: '角色标签',
-      name: 'tagIds',
+      label: "角色标签",
+      name: "tagIds",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"
@@ -59,8 +59,8 @@ function CharactersSearchBarInSeries() {
       ),
     },
     {
-      label: '上下架状态',
-      name: 'status',
+      label: "上下架状态",
+      name: "status",
       renderComponent: (
         <FormSelect
           className="w-full flex-grow border-0 text-base"

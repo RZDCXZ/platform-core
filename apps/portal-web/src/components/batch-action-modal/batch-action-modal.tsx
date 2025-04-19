@@ -1,25 +1,25 @@
-'use client';
-import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
-import type { RefObject } from 'react';
+"use client";
+import { useCallback, useEffect, useRef, useState, useMemo } from "react";
+import type { RefObject } from "react";
 
-import { Button } from '@repo/ui/button';
-import { type ColumnDef, DataTable } from '@repo/ui/data-table';
+import { Button } from "@repo/ui/button";
+import { type ColumnDef, DataTable } from "@repo/ui/data-table";
 import {
   CheckCircle,
   XCircle,
   MinusCircle,
   Loader2,
   Close,
-} from '@repo/ui/icons';
-import { Modal, ModalBody, ModalHeader } from '@repo/ui/modal';
-import { Progress } from '@repo/ui/progress';
-import * as XLSX from 'xlsx-js-style';
+} from "@repo/ui/icons";
+import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Progress } from "@repo/ui/progress";
+import * as XLSX from "xlsx-js-style";
 
-import { useAuthContext } from '@/contexts/auth';
-import dayjs from '@/dayjs-config';
+import { useAuthContext } from "@/contexts/auth";
+import dayjs from "@/dayjs-config";
 
 // 定义基础类型
-export type SyncStatus = 'waiting' | 'doing' | 'success' | 'danger';
+export type SyncStatus = "waiting" | "doing" | "success" | "danger";
 
 // 定义状态对象类型
 export interface StatusItem {
@@ -37,10 +37,10 @@ export const StatusIcon = {
 
 // 状态文本映射
 export const StatusText = {
-  waiting: '等待中',
-  doing: '处理中',
-  success: '成功',
-  danger: '失败',
+  waiting: "等待中",
+  doing: "处理中",
+  success: "成功",
+  danger: "失败",
 };
 
 // 定义列配置类型
@@ -76,7 +76,7 @@ export function BatchActionModal<T extends ProcessableItem>({
   rawData = [],
   processItem,
   isOpen = false,
-  title = '零售数据同步',
+  title = "零售数据同步",
   onClose,
   columns,
 }: BatchActionModalProps<T>) {
@@ -109,9 +109,9 @@ export function BatchActionModal<T extends ProcessableItem>({
 
         // 将cell函数提取为独立常量
         const statusCell = ({ row }: { row: { original: unknown } }) => {
-          let status: StatusItem = { status: 'waiting' };
+          let status: StatusItem = { status: "waiting" };
           if (statusKey) {
-            const parts = statusKey.split('.');
+            const parts = statusKey.split(".");
             let value: unknown = row.original;
             for (const part of parts) {
               value = (value as Record<string, unknown>)[part];
@@ -122,19 +122,19 @@ export function BatchActionModal<T extends ProcessableItem>({
             // 否则使用默认的multiStatus.[id]
             status = (
               row.original as { multiStatus?: Record<string, StatusItem> }
-            ).multiStatus?.[col.id] || { status: 'waiting' };
+            ).multiStatus?.[col.id] || { status: "waiting" };
           }
 
           return (
             <div className="flex items-center gap-1">
               {StatusIcon[status.status]}
               <span
-                className={status.status === 'danger' ? 'text-red-500' : ''}
+                className={status.status === "danger" ? "text-red-500" : ""}
               >
                 {StatusText[status.status]}
-                {status.status === 'danger' && status.errorMsg
+                {status.status === "danger" && status.errorMsg
                   ? `: ${status.errorMsg}`
-                  : ''}
+                  : ""}
               </span>
             </div>
           );
@@ -162,13 +162,13 @@ export function BatchActionModal<T extends ProcessableItem>({
     const initialProcessData = rawData.map((item, index) => ({
       ...item,
       key: index,
-      actionTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+      actionTime: dayjs().format("YYYY-MM-DD HH:mm:ss"),
       multiStatus: Object.fromEntries(
         columns
           .filter((col): col is BatchModalColumn<T> & { id: string } =>
             Boolean(col.isStatusColumn && col.id),
           )
-          .map((col) => [col.id, { status: 'waiting' } as StatusItem]),
+          .map((col) => [col.id, { status: "waiting" } as StatusItem]),
       ),
     }));
 
@@ -195,7 +195,7 @@ export function BatchActionModal<T extends ProcessableItem>({
                 ...newData[index],
                 multiStatus: Object.fromEntries(
                   Object.entries(newData[index].multiStatus || {}).map(
-                    ([key]) => [key, { status: 'doing' }],
+                    ([key]) => [key, { status: "doing" }],
                   ),
                 ),
               };
@@ -229,9 +229,9 @@ export function BatchActionModal<T extends ProcessableItem>({
                     ([key]) => [
                       key,
                       {
-                        status: 'danger',
+                        status: "danger",
                         errorMsg:
-                          error instanceof Error ? error.message : '未知错误',
+                          error instanceof Error ? error.message : "未知错误",
                       },
                     ],
                   ),
@@ -276,9 +276,9 @@ export function BatchActionModal<T extends ProcessableItem>({
     processedData.forEach((item) => {
       const statusEntries = Object.entries(item.multiStatus || {});
       const allFinished = statusEntries.every(
-        ([_, s]) => s.status !== 'waiting' && s.status !== 'doing',
+        ([_, s]) => s.status !== "waiting" && s.status !== "doing",
       );
-      const hasError = statusEntries.some(([_, s]) => s.status === 'danger');
+      const hasError = statusEntries.some(([_, s]) => s.status === "danger");
 
       if (allFinished) {
         finished++;
@@ -300,8 +300,8 @@ export function BatchActionModal<T extends ProcessableItem>({
 
     // 获取当前时间
     const now = new Date();
-    const dateStr = now.toISOString().split('T')[0];
-    const timeStr = now.toTimeString().split(' ')[0].replace(/:/g, '-');
+    const dateStr = now.toISOString().split("T")[0];
+    const timeStr = now.toTimeString().split(" ")[0].replace(/:/g, "-");
 
     // 创建工作簿
     const wb = XLSX.utils.book_new();
@@ -315,41 +315,41 @@ export function BatchActionModal<T extends ProcessableItem>({
     const normalColumns = columns.filter(
       (col) =>
         !col.isStatusColumn &&
-        col.id !== 'actionTime' &&
-        col.accessorKey !== 'actionTime',
+        col.id !== "actionTime" &&
+        col.accessorKey !== "actionTime",
     );
 
     // 构建表头，确保操作时间在最后
     const headers = [
       ...normalColumns.map((col) => col.header),
       ...statusColumns.map((col) => col.header),
-      '操作时间',
+      "操作时间",
     ];
 
     // 创建工作表，添加标题和描述
     const ws = XLSX.utils.aoa_to_sheet([
       [`${title}批量操作记录`],
       [
-        `操作内容：${title}\n操作人：${user?.username || user?.nickname || ''}\n共 ${processedData.length} 条，成功 ${processedData.length - errorCount} 条，失败 ${errorCount} 条，用时 ${formattedDuration}`,
+        `操作内容：${title}\n操作人：${user?.username || user?.nickname || ""}\n共 ${processedData.length} 条，成功 ${processedData.length - errorCount} 条，失败 ${errorCount} 条，用时 ${formattedDuration}`,
       ],
       headers,
     ]);
 
-    ws['!merges'] = [
+    ws["!merges"] = [
       { s: { r: 0, c: 0 }, e: { r: 0, c: headers.length - 1 } },
       { s: { r: 1, c: 0 }, e: { r: 1, c: headers.length - 1 } },
     ];
 
-    ws['!rows'] = [{ hpt: 20 }, { hpt: 100 }];
-    ws['!cols'] = headers.map(() => ({ wch: 30 }));
+    ws["!rows"] = [{ hpt: 20 }, { hpt: 100 }];
+    ws["!cols"] = headers.map(() => ({ wch: 30 }));
 
     // 设置合并单元格的样式，启用自动换行
     const cellA1 = ws.A1 as XLSX.CellObject | undefined;
     const cellA2 = ws.A2 as XLSX.CellObject | undefined;
     if (cellA1)
-      cellA1.s = { alignment: { wrapText: true, vertical: 'center' } };
+      cellA1.s = { alignment: { wrapText: true, vertical: "center" } };
     if (cellA2)
-      cellA2.s = { alignment: { wrapText: true, vertical: 'center' } };
+      cellA2.s = { alignment: { wrapText: true, vertical: "center" } };
 
     // 动态生成数据行
     XLSX.utils.sheet_add_json(
@@ -360,10 +360,10 @@ export function BatchActionModal<T extends ProcessableItem>({
         // 普通列 - 确保正确获取数据
         normalColumns.forEach((col) => {
           const accessor = col.accessorKey || col.id;
-          if (typeof accessor === 'string' && col.header) {
+          if (typeof accessor === "string" && col.header) {
             const value = item[accessor as keyof T];
             rowData[accessor] =
-              typeof value === 'string' || typeof value === 'number'
+              typeof value === "string" || typeof value === "number"
                 ? value
                 : undefined;
           }
@@ -373,20 +373,20 @@ export function BatchActionModal<T extends ProcessableItem>({
         statusColumns.forEach((col) => {
           const id = col.id;
 
-          if (col.header && typeof id === 'string') {
+          if (col.header && typeof id === "string") {
             const status = item.multiStatus?.[id] || {
-              status: 'waiting' as SyncStatus,
+              status: "waiting" as SyncStatus,
             };
 
             rowData[id] = `${StatusText[status.status]}${
-              status.status === 'danger' && status.errorMsg
+              status.status === "danger" && status.errorMsg
                 ? `：错误，${status.errorMsg}`
-                : ''
+                : ""
             }`;
           }
         });
 
-        rowData['操作时间'] = item.actionTime || '';
+        rowData["操作时间"] = item.actionTime || "";
         return rowData;
       }),
       { skipHeader: true, origin: `A4` },

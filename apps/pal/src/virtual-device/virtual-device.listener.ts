@@ -1,23 +1,23 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
-import { ClientProxy } from '@nestjs/microservices';
+import { Inject, Injectable } from "@nestjs/common";
+import { OnEvent } from "@nestjs/event-emitter";
+import { ClientProxy } from "@nestjs/microservices";
 
 import {
   EVENT_VIRTUAL_DEVICE_CREATED,
   EVENT_VIRTUAL_DEVICE_DELETED,
   EVENT_VIRTUAL_DEVICE_UPDATED,
-} from 'src/config/constants';
-import { settings } from 'src/config/settings';
+} from "src/config/constants";
+import { settings } from "src/config/settings";
 
 import {
   VirtualDeviceCreatedEvent,
   VirtualDeviceDeletedEvent,
   VirtualDeviceUpdatedEvent,
-} from './virtual-device.events';
+} from "./virtual-device.events";
 
 @Injectable()
 export class VirtualDeviceListener {
-  constructor(@Inject('MQTT_CLIENT') private readonly client: ClientProxy) {}
+  constructor(@Inject("MQTT_CLIENT") private readonly client: ClientProxy) {}
 
   private readonly enabled = settings.mqtt.virtualDeviceModified.enabled;
   private readonly topic = settings.mqtt.virtualDeviceModified.topic;

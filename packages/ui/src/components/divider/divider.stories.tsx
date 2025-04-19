@@ -122,7 +122,7 @@ export const Horizontal: Story = {
     await step("应正确分隔内容", async () => {
       const divider = within(canvasElement).getByRole("separator");
       const contentAreas = canvasElement.querySelectorAll(".ui-card");
-      
+
       await expect(contentAreas.length).toBe(2); // 确认有两个内容区域
       await expect(divider).toHaveTextContent("OR");
     });
@@ -203,9 +203,9 @@ export const Colors: Story = {
   play: async ({ canvasElement, step }) => {
     await step("应显示不同颜色的分割线", async () => {
       const dividers = canvasElement.querySelectorAll("[role='separator']");
-      
+
       await expect(dividers.length).toBe(9); // 验证9个不同颜色的分割线
-      
+
       await expect(dividers[1]).toHaveClass("ui-divider-neutral");
       await expect(dividers[2]).toHaveClass("ui-divider-primary");
       await expect(dividers[3]).toHaveClass("ui-divider-secondary");
@@ -215,10 +215,10 @@ export const Colors: Story = {
       await expect(dividers[7]).toHaveClass("ui-divider-info");
       await expect(dividers[8]).toHaveClass("ui-divider-error");
     });
-    
+
     await step("应显示正确的文本内容", async () => {
       const dividers = canvasElement.querySelectorAll("[role='separator']");
-      
+
       await expect(dividers[0]).toHaveTextContent("Default");
       await expect(dividers[1]).toHaveTextContent("Neutral");
       await expect(dividers[8]).toHaveTextContent("Error");
@@ -241,17 +241,17 @@ export const Positions: Story = {
   play: async ({ canvasElement, step }) => {
     await step("应有不同位置的分割线", async () => {
       const dividers = canvasElement.querySelectorAll("[role='separator']");
-      
+
       await expect(dividers.length).toBe(3);
-      
+
       // 验证位置类
       await expect(dividers[0]).toHaveClass("ui-divider-start");
       await expect(dividers[0]).toHaveTextContent("Start");
-      
+
       await expect(dividers[1]).not.toHaveClass("ui-divider-start");
       await expect(dividers[1]).not.toHaveClass("ui-divider-end");
       await expect(dividers[1]).toHaveTextContent("Default");
-      
+
       await expect(dividers[2]).toHaveClass("ui-divider-end");
       await expect(dividers[2]).toHaveTextContent("End");
     });
@@ -278,22 +278,22 @@ export const HorizontalPositions: Story = {
   play: async ({ canvasElement, step }) => {
     await step("应有水平且不同位置的分割线", async () => {
       const dividers = canvasElement.querySelectorAll("[role='separator']");
-      
+
       await expect(dividers.length).toBe(3);
-      
+
       // 检查所有分割线是否都有水平类
       for (let i = 0; i < dividers.length; i++) {
         await expect(dividers[i]).toHaveClass("ui-divider-horizontal");
       }
-      
+
       // 验证位置类
       await expect(dividers[0]).toHaveClass("ui-divider-start");
       await expect(dividers[0]).toHaveTextContent("Start");
-      
+
       await expect(dividers[1]).not.toHaveClass("ui-divider-start");
       await expect(dividers[1]).not.toHaveClass("ui-divider-end");
       await expect(dividers[1]).toHaveTextContent("Default");
-      
+
       await expect(dividers[2]).toHaveClass("ui-divider-end");
       await expect(dividers[2]).toHaveTextContent("End");
     });

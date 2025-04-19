@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from "react";
 
-import { lodash } from '@repo/ts-utils/lodash';
-import { Alert } from '@repo/ui/alert';
-import { Button } from '@repo/ui/button';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput, FormInputPassword } from '@repo/ui/forms';
-import { KeyRound, LogIn, Mail, XCircle } from '@repo/ui/icons';
-import { useWatch } from 'react-hook-form';
+import { lodash } from "@repo/ts-utils/lodash";
+import { Alert } from "@repo/ui/alert";
+import { Button } from "@repo/ui/button";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput, FormInputPassword } from "@repo/ui/forms";
+import { KeyRound, LogIn, Mail, XCircle } from "@repo/ui/icons";
+import { useWatch } from "react-hook-form";
 
-import { useLogin } from './use-login';
+import { useLogin } from "./use-login";
 
 function LoginAuth() {
   const {
@@ -23,16 +23,16 @@ function LoginAuth() {
     getLoginNsKeyByEmailDomain,
   } = useLogin();
   const [showScopeInput, setShowScopeInput] = useState(false);
-  const [scope, setScope] = useState('');
+  const [scope, setScope] = useState("");
 
   const emailField = useWatch({
     control,
-    name: 'email',
+    name: "email",
   });
 
   const scopeField = useWatch({
     control,
-    name: 'scope',
+    name: "scope",
   });
 
   // 创建防抖的域名查询函数
@@ -41,7 +41,7 @@ function LoginAuth() {
     lodash.debounce((email: string) => {
       getLoginNsKeyByEmailDomain(email)
         .then((newScope) => {
-          setValue('scope', newScope || email.split('@')[1]);
+          setValue("scope", newScope || email.split("@")[1]);
         })
         .catch(() => {
           // ignore
@@ -51,9 +51,9 @@ function LoginAuth() {
   );
 
   useEffect(() => {
-    const trimmedEmail = (emailField || '').trim();
+    const trimmedEmail = (emailField || "").trim();
     if (trimmedEmail !== emailField) {
-      setValue('email', trimmedEmail);
+      setValue("email", trimmedEmail);
     }
     if (trimmedEmail) {
       debouncedGetScope(trimmedEmail);
@@ -112,7 +112,7 @@ function LoginAuth() {
           />
         </div>
         <div
-          className={`mt-3 flex items-center justify-between text-sm ${showScopeInput || !scope ? 'hidden' : ''}`}
+          className={`mt-3 flex items-center justify-between text-sm ${showScopeInput || !scope ? "hidden" : ""}`}
         >
           <div>企业：{scope}</div>
           <button
@@ -125,7 +125,7 @@ function LoginAuth() {
             不是该企业
           </button>
         </div>
-        <div className={`form-control mt-3 ${!showScopeInput ? 'hidden' : ''}`}>
+        <div className={`form-control mt-3 ${!showScopeInput ? "hidden" : ""}`}>
           <FormLabel htmlFor="scope" title="企业" />
           <FormInput
             borderOffset={false}

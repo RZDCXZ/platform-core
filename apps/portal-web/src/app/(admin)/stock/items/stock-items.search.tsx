@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { lodash } from '@repo/ts-utils/lodash';
-import { Card, CardBody } from '@repo/ui/cards';
-import { cn } from '@repo/ui/helpers';
+import { lodash } from "@repo/ts-utils/lodash";
+import { Card, CardBody } from "@repo/ui/cards";
+import { cn } from "@repo/ui/helpers";
 
-import { CheckboxList } from '@/components/checkbox-list';
+import { CheckboxList } from "@/components/checkbox-list";
 import {
   deviceAbnormalStatsUiList,
   deviceStatusUiList,
   deviceStockStatusUiList,
-} from '@/features/device';
+} from "@/features/device";
 
-import { StockItemTextFilter } from './stock-items.text-filter';
-import { useStockItem } from './use-stock-item';
+import { StockItemTextFilter } from "./stock-items.text-filter";
+import { useStockItem } from "./use-stock-item";
 
 function StockItemSearchBar() {
   const {
@@ -38,12 +38,12 @@ function StockItemSearchBar() {
         <form className="flex gap-2">
           <div
             className={cn(
-              'py-2 px-4 h-10 text-[14px] rounded-lg whitespace-nowrap flex items-center',
+              "py-2 px-4 h-10 text-[14px] rounded-lg whitespace-nowrap flex items-center",
               {
-                'bg-[#2962FF26]': hasValue,
-                'bg-[#0000000D]': !hasValue,
-                'cursor-pointer': hasValue,
-                'not-allowed': !hasValue,
+                "bg-[#2962FF26]": hasValue,
+                "bg-[#0000000D]": !hasValue,
+                "cursor-pointer": hasValue,
+                "not-allowed": !hasValue,
               },
             )}
             onClick={() => {
@@ -58,106 +58,106 @@ function StockItemSearchBar() {
           <StockItemTextFilter
             label="设备 SN"
             onChange={(value) => {
-              setValue('sn', value);
+              setValue("sn", value);
               void handleSearch();
             }}
-            validate={(val) => /^[0-9A-Z]{16}$/.test(val) && !val.includes('=')}
-            value={watch('sn')}
+            validate={(val) => /^[0-9A-Z]{16}$/.test(val) && !val.includes("=")}
+            value={watch("sn")}
           />
           <CheckboxList
             label="异常状态"
             onChange={(value) => {
-              setValue('abnormalStates', value);
+              setValue("abnormalStates", value);
               void handleSearch();
             }}
             options={deviceAbnormalStatsUiList}
-            value={watch('abnormalStates')}
+            value={watch("abnormalStates")}
           />
           <CheckboxList
             label="销售状态"
             onChange={(value) => {
-              setValue('status', value);
+              setValue("status", value);
               void handleSearch();
             }}
             options={deviceStatusUiList}
-            value={watch('status')}
+            value={watch("status")}
           />
           <CheckboxList
             label="库存状态"
             onChange={(value) => {
-              setValue('stockStatus', value);
+              setValue("stockStatus", value);
               void handleSearch();
             }}
             options={deviceStockStatusUiList}
-            value={watch('stockStatus')}
+            value={watch("stockStatus")}
           />
           <StockItemTextFilter
             label="生产批次"
             onChange={(val) => {
-              setValue('mfrWeek', val);
+              setValue("mfrWeek", val);
               void handleSearch();
             }}
-            value={watch('mfrWeek')}
+            value={watch("mfrWeek")}
           />
 
           <CheckboxList
             label="经销商"
             labelProp="name"
             onChange={(value) => {
-              setValue('stockReseller', value);
+              setValue("stockReseller", value);
               void handleSearch();
             }}
             options={resellers}
-            value={watch('stockReseller')}
+            value={watch("stockReseller")}
             valueProp="id"
           />
           <StockItemTextFilter
             label="SKU"
             onChange={(val) => {
-              setValue('sku', val);
+              setValue("sku", val);
               void handleSearch();
             }}
-            value={watch('sku')}
+            value={watch("sku")}
           />
           <StockItemTextFilter
             label="订单号"
             onChange={(val) => {
-              setValue('salesOrderNo', val);
+              setValue("salesOrderNo", val);
               void handleSearch();
             }}
-            value={watch('salesOrderNo')}
+            value={watch("salesOrderNo")}
           />
           <CheckboxList
             label="产品系列"
             labelProp="seriesName"
             onChange={(value) => {
-              setValue('seriesId', value);
+              setValue("seriesId", value);
               void handleSearch();
             }}
             options={series}
-            value={watch('seriesId')}
+            value={watch("seriesId")}
             valueProp="id"
           />
           <CheckboxList
             label="销售渠道"
             labelProp="sellerName"
             onChange={(value) => {
-              setValue('sellerId', value);
+              setValue("sellerId", value);
               void handleSearch();
             }}
             options={sellers}
-            value={watch('sellerId')}
+            value={watch("sellerId")}
             valueProp="id"
           />
           <CheckboxList
             label="制造商"
             labelProp="mfrName"
             onChange={(value) => {
-              setValue('mfrId', value);
+              setValue("mfrId", value);
               void handleSearch();
             }}
             options={mfrs}
-            value={watch('mfrId')}
+            value={watch("mfrId")}
             valueProp="id"
           />
         </form>

@@ -146,7 +146,7 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("应显示警告信息", async () => {
-      const alerts = canvasElement.querySelectorAll('.ui-alert');
+      const alerts = canvasElement.querySelectorAll(".ui-alert");
       await expect(alerts.length).toBeGreaterThan(0);
     });
   },
@@ -169,7 +169,7 @@ export const WithButton: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("应显示按钮", async () => {
-      const btns = canvasElement.querySelectorAll('.ui-btn');
+      const btns = canvasElement.querySelectorAll(".ui-btn");
       await expect(btns.length).toBeGreaterThan(0);
     });
   },
@@ -192,7 +192,7 @@ export const Description: Story = {
     await step("应显示描述信息和按钮", async () => {
       const message = within(canvasElement).getByText("New message!");
       await expect(message).toBeInTheDocument();
-      const btns = canvasElement.querySelectorAll('.ui-btn');
+      const btns = canvasElement.querySelectorAll(".ui-btn");
       await expect(btns.length).toBeGreaterThan(0);
     });
   },
@@ -218,9 +218,9 @@ export const UseCase: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("应显示用例信息和按钮", async () => {
-      const savedMessages = canvasElement.querySelectorAll('.ui-alert');
+      const savedMessages = canvasElement.querySelectorAll(".ui-alert");
       await expect(savedMessages.length).toBeGreaterThan(0);
-      const btns = canvasElement.querySelectorAll('.ui-btn');
+      const btns = canvasElement.querySelectorAll(".ui-btn");
       await expect(btns.length).toBeGreaterThan(0);
     });
   },
@@ -248,10 +248,10 @@ export const Colors: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     await step("应显示不同状态的警告框", async () => {
-      const successAlert = canvasElement.querySelector('.ui-alert-success');
-      const warningAlert = canvasElement.querySelector('.ui-alert-warning');
-      const infoAlert = canvasElement.querySelector('.ui-alert-info');
-      const errorAlert = canvasElement.querySelector('.ui-alert-error');
+      const successAlert = canvasElement.querySelector(".ui-alert-success");
+      const warningAlert = canvasElement.querySelector(".ui-alert-warning");
+      const infoAlert = canvasElement.querySelector(".ui-alert-info");
+      const errorAlert = canvasElement.querySelector(".ui-alert-error");
 
       await expect(successAlert).toBeInTheDocument();
       await expect(warningAlert).toBeInTheDocument();

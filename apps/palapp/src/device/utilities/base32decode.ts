@@ -1,27 +1,27 @@
 export function base32Decode(input: string, variant: string) {
   let alphabet: string;
 
-  const RFC4648 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-  const RFC4648_HEX = '0123456789ABCDEFGHIJKLMNOPQRSTUV';
-  const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const RFC4648 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const RFC4648_HEX = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
+  const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
   switch (variant) {
-    case 'RFC3548':
-    case 'RFC4648':
+    case "RFC3548":
+    case "RFC4648":
       alphabet = RFC4648;
       break;
-    case 'RFC4648-HEX':
+    case "RFC4648-HEX":
       alphabet = RFC4648_HEX;
       break;
-    case 'Crockford':
+    case "Crockford":
       alphabet = CROCKFORD;
       break;
     default:
-      throw new Error('Unknown base32 variant: ' + variant);
+      throw new Error("Unknown base32 variant: " + variant);
   }
 
   // Remove any padding characters ('=')
-  input = input.replace(/=+$/, '');
+  input = input.replace(/=+$/, "");
 
   let bits = 0;
   let value = 0;
@@ -30,7 +30,7 @@ export function base32Decode(input: string, variant: string) {
   for (let i = 0; i < input.length; i++) {
     const idx = alphabet.indexOf(input[i].toUpperCase());
     if (idx === -1) {
-      throw new Error('Invalid character found: ' + input[i]);
+      throw new Error("Invalid character found: " + input[i]);
     }
 
     value = (value << 5) | idx;

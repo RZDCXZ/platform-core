@@ -1,10 +1,10 @@
 /// <reference types="cypress" />
 
-import type { UserAndNamespace } from 'cypress/support/commands';
-import { mockTestUser, Permissions } from 'cypress/support/helpers';
-import { updateNamespace } from 'cypress/support/seed';
+import type { UserAndNamespace } from "cypress/support/commands";
+import { mockTestUser, Permissions } from "cypress/support/helpers";
+import { updateNamespace } from "cypress/support/seed";
 
-describe('User Edit Page', () => {
+describe("User Edit Page", () => {
   let seedViewerResult: UserAndNamespace;
   let seedEditorResult: UserAndNamespace;
   let seedAdminResult: UserAndNamespace;
@@ -44,75 +44,75 @@ describe('User Edit Page', () => {
     });
   });
 
-  context('Test View Permission', () => {
+  context("Test View Permission", () => {
     // viewer 权限用户没有编辑用户的权限 编辑按钮不可见
-    it('should hide edit button for user with viewer permission', () => {
+    it("should hide edit button for user with viewer permission", () => {
       cy.loginViaUi(viewer.email, viewer.password, viewer.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="user-edit"]').should('not.exist');
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="user-edit"]').should("not.exist");
     });
 
     // editor 权限用户具有编辑用户的权限 编辑按钮可见
-    it('should display edit button for user with editor permission', () => {
+    it("should display edit button for user with editor permission", () => {
       cy.loginViaUi(editor.email, editor.password, editor.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="user-edit"]').should('exist');
-      cy.contains('tr', editor.nickname).within(() => {
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="user-edit"]').should("exist");
+      cy.contains("tr", editor.nickname).within(() => {
         cy.get('[data-cy="user-edit"]').click();
       });
-      cy.location('pathname', { timeout: 10000 }).should(
-        'match',
+      cy.location("pathname", { timeout: 10000 }).should(
+        "match",
         /^\/partner-profile\/user-mgt\/users\/[a-f0-9]{24}\/edit$/,
       );
     });
 
     // admin 权限用户具有编辑用户的权限 编辑按钮可见
-    it('should display edit button for user with admin permission', () => {
+    it("should display edit button for user with admin permission", () => {
       cy.loginViaUi(admin.email, admin.password, admin.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.get('[data-cy="user-edit"]').should('exist');
-      cy.contains('tr', admin.nickname).within(() => {
+      cy.visit("/partner-profile/user-mgt");
+      cy.get('[data-cy="user-edit"]').should("exist");
+      cy.contains("tr", admin.nickname).within(() => {
         cy.get('[data-cy="user-edit"]').click();
       });
-      cy.location('pathname', { timeout: 10000 }).should(
-        'match',
+      cy.location("pathname", { timeout: 10000 }).should(
+        "match",
         /^\/partner-profile\/user-mgt\/users\/[a-f0-9]{24}\/edit$/,
       );
     });
   });
 
-  context('Test Edit User', () => {
+  context("Test Edit User", () => {
     beforeEach(() => {
       cy.loginViaUi(editor.email, editor.password, editor.ns);
-      cy.visit('/partner-profile/user-mgt');
-      cy.contains('tr', editor.nickname).within(() => {
+      cy.visit("/partner-profile/user-mgt");
+      cy.contains("tr", editor.nickname).within(() => {
         cy.get('[data-cy="user-edit"]').click();
       });
     });
     // 验证表单各项的提示报错
-    it('should display form error', () => {
-      cy.get('#nickname').clear();
-      cy.get('#email').clear();
+    it("should display form error", () => {
+      cy.get("#nickname").clear();
+      cy.get("#email").clear();
       cy.get(
-        'div.react-select__indicator.react-select__clear-indicator',
+        "div.react-select__indicator.react-select__clear-indicator",
       ).click();
-      cy.contains('保存').click();
-      cy.contains('昵称不能为空').should('exist');
-      cy.contains('邮箱不能为空').should('exist');
-      cy.get('#nickname').type(editor.nickname);
-      cy.get('#email').type('aaa');
-      cy.contains('保存').click();
-      cy.contains('邮箱格式错误').should('exist');
+      cy.contains("保存").click();
+      cy.contains("昵称不能为空").should("exist");
+      cy.contains("邮箱不能为空").should("exist");
+      cy.get("#nickname").type(editor.nickname);
+      cy.get("#email").type("aaa");
+      cy.contains("保存").click();
+      cy.contains("邮箱格式错误").should("exist");
     });
 
-    it('should edit success', () => {
-      cy.get('#nickname').clear();
-      cy.get('#email').clear();
+    it("should edit success", () => {
+      cy.get("#nickname").clear();
+      cy.get("#email").clear();
       cy.get(
-        'div.react-select__indicator.react-select__clear-indicator',
+        "div.react-select__indicator.react-select__clear-indicator",
       ).click();
-      cy.get('#nickname').type(user.nickname);
-      cy.get('#email').type(user.email);
+      cy.get("#nickname").type(user.nickname);
+      cy.get("#email").type(user.email);
       // cy.get(
       //   "div.react-select__indicator.react-select__dropdown-indicator",
       // ).click();
@@ -135,8 +135,8 @@ describe('User Edit Page', () => {
       // cy.contains(Permissions.PARTNER_PROFILE_EDITOR).should("be.visible");
       // cy.contains(Permissions.PARTNER_PROFILE_ADMIN).should("be.visible");
 
-      cy.contains('保存').click();
-      cy.contains('用户已更新').should('exist');
+      cy.contains("保存").click();
+      cy.contains("用户已更新").should("exist");
       // cy.location("pathname", { timeout: 10000 }).should(
       //   "match",
       //   /^\/partner-profile\/user-mgt\/users\/[a-f0-9]{24}$/,

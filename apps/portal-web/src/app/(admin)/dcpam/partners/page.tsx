@@ -1,18 +1,18 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
 
-import { PageContainer } from '@/components/page-container';
-import type { ListPartnerQuery } from '@/features/partner';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { PageContainer } from "@/components/page-container";
+import type { ListPartnerQuery } from "@/features/partner";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { listAllPartners } from './action';
-import { PartnerTable } from './partner-table';
-import PartnerSearchBar from './partner.search';
-import { PartnersProvider } from './use-partners';
+import { listAllPartners } from "./action";
+import { PartnerTable } from "./partner-table";
+import PartnerSearchBar from "./partner.search";
+import { PartnersProvider } from "./use-partners";
 
 export const metadata: Metadata = {
-  title: '数字内容企业访问权限管理 - Portal',
+  title: "数字内容企业访问权限管理 - Portal",
 };
 const toQuery = (searchParams: SearchParamsType): ListPartnerQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
@@ -32,8 +32,8 @@ async function PartnerListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '数字内容企业访问权限管理', active: true },
-        { label: '企业列表', active: true },
+        { label: "数字内容企业访问权限管理", active: true },
+        { label: "企业列表", active: true },
       ]}
       title="企业列表"
     >

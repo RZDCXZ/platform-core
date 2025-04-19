@@ -135,10 +135,10 @@ export const Zebra: Story = {
     <Table {...args}>
       <thead>
         <TableHead>
-        <div>Header 1</div>
-        <div>Header 2</div>
-        <div>Header 3</div>
-      </TableHead>
+          <div>Header 1</div>
+          <div>Header 2</div>
+          <div>Header 3</div>
+        </TableHead>
       </thead>
       <TableBody>
         <TableRow>
@@ -180,14 +180,14 @@ export const PinRows: Story = {
       <Table {...args}>
         <thead>
           <TableHead>
-          <div></div>
-          <div>Name</div>
-          <div>Job</div>
-          <div>company</div>
-          <div>location</div>
-          <div>Last Login</div>
-          <div>Favorite Color</div>
-        </TableHead>
+            <div></div>
+            <div>Name</div>
+            <div>Job</div>
+            <div>company</div>
+            <div>location</div>
+            <div>Last Login</div>
+            <div>Favorite Color</div>
+          </TableHead>
         </thead>
         <TableBody>
           <TableRow>
@@ -342,11 +342,11 @@ export const Hover: Story = {
     <Table {...args}>
       <thead>
         <TableHead>
-        <div></div>
-        <div>Name</div>
-        <div>Job</div>
-        <div>Favorite Color</div>
-      </TableHead>
+          <div></div>
+          <div>Name</div>
+          <div>Job</div>
+          <div>Favorite Color</div>
+        </TableHead>
       </thead>
       <TableBody>
         <TableRow className="ui-hover">
@@ -411,13 +411,13 @@ export const TableWithVisualElements: Story = {
     <Table {...args}>
       <thead>
         <TableHead>
-        <div>
-          <Checkbox />
-        </div>
-        <div>Name</div>
-        <div>Job</div>
-        <div></div>
-      </TableHead>
+          <div>
+            <Checkbox />
+          </div>
+          <div>Name</div>
+          <div>Job</div>
+          <div></div>
+        </TableHead>
       </thead>
       <TableBody>
         <TableRow>
@@ -487,11 +487,10 @@ export const TableWithVisualElements: Story = {
 
   play: async ({ canvasElement, step }) => {
     await step("检查checkbox的表格", async () => {
-
       const pin = canvasElement.querySelector(".ui-checkbox");
       await expect(pin).toBeInTheDocument();
     });
-  }
+  },
 };
 
 export const TableXS: Story = {

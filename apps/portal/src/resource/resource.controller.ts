@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,21 +19,21 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { PartnerService } from 'src/partner/partner.service';
-import { ResourceLabelService } from 'src/resource-label/resource-label.service';
+import { errCodes } from "src/common";
+import { PartnerService } from "src/partner/partner.service";
+import { ResourceLabelService } from "src/resource-label/resource-label.service";
 
-import { CreateResourceDto } from './dto/create-resource.dto';
-import { ListResourceQuery } from './dto/list-resource.dto';
-import { UpdateResourceDto } from './dto/update-resource.dto';
-import { Resource } from './entities/resource.entity';
-import { ResourceService } from './resource.service';
-@ApiTags('resource')
+import { CreateResourceDto } from "./dto/create-resource.dto";
+import { ListResourceQuery } from "./dto/list-resource.dto";
+import { UpdateResourceDto } from "./dto/update-resource.dto";
+import { Resource } from "./entities/resource.entity";
+import { ResourceService } from "./resource.service";
+@ApiTags("resource")
 @ApiBearerAuth()
-@Controller('resources')
+@Controller("resources")
 export class ResourceController {
   constructor(
     private readonly resourceService: ResourceService,
@@ -44,9 +44,9 @@ export class ResourceController {
   /**
    * Create resource
    */
-  @ApiOperation({ operationId: 'createResource' })
+  @ApiOperation({ operationId: "createResource" })
   @ApiCreatedResponse({
-    description: 'The resource has been successfully created.',
+    description: "The resource has been successfully created.",
     type: Resource,
   })
   @Post()
@@ -65,7 +65,7 @@ export class ResourceController {
         message: `Partner ${createDto.partnerId} not found.`,
         details: [
           {
-            field: 'partnerId',
+            field: "partnerId",
             message: `Partner ${createDto.partnerId} not found.`,
           },
         ],
@@ -77,29 +77,29 @@ export class ResourceController {
   /**
    * List resources
    */
-  @ApiOperation({ operationId: 'listResource' })
+  @ApiOperation({ operationId: "listResource" })
   @ApiOkResponse({
-    description: 'A paged array of resources.',
+    description: "A paged array of resources.",
     type: [Resource],
   })
   @Get()
   async list(@Query() query: ListResourceQuery, @Res() res: Response) {
     const count = await this.resourceService.count(query);
     const data = await this.resourceService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find resource by id
    */
-  @ApiOperation({ operationId: 'getResource' })
+  @ApiOperation({ operationId: "getResource" })
   @ApiOkResponse({
-    description: 'The resource with expected id.',
+    description: "The resource with expected id.",
     type: Resource,
   })
-  @Get(':resourceId')
-  async get(@Param('resourceId') resourceId: string) {
+  @Get(":resourceId")
+  async get(@Param("resourceId") resourceId: string) {
     const resource = await this.resourceService.get(resourceId);
     if (!resource)
       throw new NotFoundException({
@@ -107,7 +107,7 @@ export class ResourceController {
         message: `Resource ${resourceId} not found.`,
         details: [
           {
-            field: 'resourceId',
+            field: "resourceId",
             message: `Resource ${resourceId} not found.`,
           },
         ],
@@ -118,14 +118,14 @@ export class ResourceController {
   /**
    * Update resource
    */
-  @ApiOperation({ operationId: 'updateResource' })
+  @ApiOperation({ operationId: "updateResource" })
   @ApiOkResponse({
-    description: 'The resource updated.',
+    description: "The resource updated.",
     type: Resource,
   })
-  @Patch(':resourceId')
+  @Patch(":resourceId")
   async update(
-    @Param('resourceId') resourceId: string,
+    @Param("resourceId") resourceId: string,
     @Body() updateDto: UpdateResourceDto,
   ) {
     const origin = await this.resourceService.get(resourceId);
@@ -135,7 +135,7 @@ export class ResourceController {
         message: `Resource ${resourceId} not found.`,
         details: [
           {
-            field: 'resourceId',
+            field: "resourceId",
             message: `Resource ${resourceId} not found.`,
           },
         ],
@@ -148,7 +148,7 @@ export class ResourceController {
           message: `Partner ${updateDto.partnerId} not found.`,
           details: [
             {
-              field: 'partnerId',
+              field: "partnerId",
               message: `Partner ${updateDto.partnerId} not found.`,
             },
           ],
@@ -170,11 +170,11 @@ export class ResourceController {
   /**
    * Delete resource
    */
-  @ApiOperation({ operationId: 'deleteResource' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteResource" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':resourceId')
-  async delete(@Param('resourceId') resourceId: string) {
+  @Delete(":resourceId")
+  async delete(@Param("resourceId") resourceId: string) {
     await this.resourceService.delete(resourceId);
   }
 }

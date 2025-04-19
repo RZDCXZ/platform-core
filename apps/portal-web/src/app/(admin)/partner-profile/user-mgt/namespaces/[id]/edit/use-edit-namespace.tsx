@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { updqateNamespaceById } from '@/app/(admin)/partner-profile/user-mgt/action';
-import type { UpdateNamespaceSchemaType } from '@/app/(admin)/partner-profile/user-mgt/schema';
-import { updateNamespaceSchema } from '@/app/(admin)/partner-profile/user-mgt/schema';
-import type { Namespace } from '@/features/namespace';
-import { getRoleText } from '@/features/role';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { updqateNamespaceById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { UpdateNamespaceSchemaType } from "@/app/(admin)/partner-profile/user-mgt/schema";
+import { updateNamespaceSchema } from "@/app/(admin)/partner-profile/user-mgt/schema";
+import type { Namespace } from "@/features/namespace";
+import { getRoleText } from "@/features/role";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   namespace: Namespace;
@@ -33,7 +33,7 @@ const useHook = ({ namespace, roles }: HookProp) => {
     useForm<UpdateNamespaceSchemaType>({
       resolver: zodResolver(updateNamespaceSchema),
       defaultValues: {
-        name: namespace.name || '',
+        name: namespace.name || "",
         registerDefaultRoles: namespace.registerDefaultRoles || [],
       },
     });
@@ -50,12 +50,12 @@ const useHook = ({ namespace, roles }: HookProp) => {
     setIsLoading(true);
     const response = await updqateNamespaceById(namespace.id, data);
     if (response.success) {
-      toaster.success('部门已更新');
+      toaster.success("部门已更新");
       router.push(routes.apps.partnerProfile.namespace.show.path(namespace.id));
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '部门更新失败');
+      toaster.error(response.message || "部门更新失败");
     }
     setIsLoading(false);
   });

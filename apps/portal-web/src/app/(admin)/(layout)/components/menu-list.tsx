@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { cn } from '@repo/ui/helpers';
-import { Menu, MenuDetails, MenuItem, MenuTitle } from '@repo/ui/menu';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { cn } from "@repo/ui/helpers";
+import { Menu, MenuDetails, MenuItem, MenuTitle } from "@repo/ui/menu";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import { checkPermission } from '@/components/permission-guard';
-import { useApplicationContext } from '@/contexts/application';
-import { menuHelper } from '@/helpers';
-import type { IMenuItem } from '@/types/layout/admin';
+import { checkPermission } from "@/components/permission-guard";
+import { useApplicationContext } from "@/contexts/application";
+import { menuHelper } from "@/helpers";
+import type { IMenuItem } from "@/types/layout/admin";
 
 function LeftMenuItem({
   menuItem,
@@ -41,7 +41,7 @@ function LeftMenuItem({
           className={cn({
             active: selected,
           })}
-          href={url ?? ''}
+          href={url ?? ""}
         >
           <div className="flex items-center gap-2">
             {Icon ? <Icon size={18} /> : null}

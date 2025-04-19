@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreateFeedbackDto } from './dto/create-feedback.dto';
-import { ListFeedbackQuery } from './dto/list-feedback.dto';
-import { UpdateFeedbackDto } from './dto/update-feedback.dto';
-import { Feedback } from './entities/feedback.entity';
-import { FeedbackService } from './feedback.service';
+import { CreateFeedbackDto } from "./dto/create-feedback.dto";
+import { ListFeedbackQuery } from "./dto/list-feedback.dto";
+import { UpdateFeedbackDto } from "./dto/update-feedback.dto";
+import { Feedback } from "./entities/feedback.entity";
+import { FeedbackService } from "./feedback.service";
 
-@ApiTags('feedbacks')
+@ApiTags("feedbacks")
 @ApiBearerAuth()
-@Controller('feedbacks')
+@Controller("feedbacks")
 export class FeedbackController {
   constructor(private readonly feedbackService: FeedbackService) {}
 
   /**
    * Create feedback
    */
-  @ApiOperation({ operationId: 'createFeedback' })
+  @ApiOperation({ operationId: "createFeedback" })
   @ApiCreatedResponse({
-    description: 'The feedback has been successfully created.',
+    description: "The feedback has been successfully created.",
     type: Feedback,
   })
   @Post()
@@ -52,29 +52,29 @@ export class FeedbackController {
   /**
    * List feedbacks
    */
-  @ApiOperation({ operationId: 'listFeedback' })
+  @ApiOperation({ operationId: "listFeedback" })
   @ApiOkResponse({
-    description: 'A paged array of feedback.',
+    description: "A paged array of feedback.",
     type: [Feedback],
   })
   @Get()
   async list(@Query() query: ListFeedbackQuery, @Res() res: Response) {
     const count = await this.feedbackService.count(query);
     const data = await this.feedbackService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find feedback by id
    */
-  @ApiOperation({ operationId: 'getFeedback' })
+  @ApiOperation({ operationId: "getFeedback" })
   @ApiOkResponse({
-    description: 'The feedback with expected id.',
+    description: "The feedback with expected id.",
     type: Feedback,
   })
-  @Get(':feedbackId')
-  async get(@Param('feedbackId') feedbackId: string) {
+  @Get(":feedbackId")
+  async get(@Param("feedbackId") feedbackId: string) {
     const feedback = await this.feedbackService.get(feedbackId);
     if (!feedback)
       throw new NotFoundException({
@@ -82,7 +82,7 @@ export class FeedbackController {
         message: `Feedback ${feedbackId} not found.`,
         details: [
           {
-            field: 'feedbackId',
+            field: "feedbackId",
             message: `Feedback ${feedbackId} not found.`,
           },
         ],
@@ -93,14 +93,14 @@ export class FeedbackController {
   /**
    * Update feedback
    */
-  @ApiOperation({ operationId: 'updateFeedback' })
+  @ApiOperation({ operationId: "updateFeedback" })
   @ApiOkResponse({
-    description: 'The feedback updated.',
+    description: "The feedback updated.",
     type: Feedback,
   })
-  @Patch(':feedbackId')
+  @Patch(":feedbackId")
   async update(
-    @Param('feedbackId') feedbackId: string,
+    @Param("feedbackId") feedbackId: string,
     @Body() updateDto: UpdateFeedbackDto,
   ) {
     const feedback = await this.feedbackService.update(feedbackId, updateDto);
@@ -110,7 +110,7 @@ export class FeedbackController {
         message: `Feedback ${feedbackId} not found.`,
         details: [
           {
-            field: 'feedbackId',
+            field: "feedbackId",
             message: `Feedback ${feedbackId} not found.`,
           },
         ],
@@ -121,11 +121,11 @@ export class FeedbackController {
   /**
    * Delete feedback
    */
-  @ApiOperation({ operationId: 'deleteFeedback' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteFeedback" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':feedbackId')
-  async delete(@Param('feedbackId') feedbackId: string) {
+  @Delete(":feedbackId")
+  async delete(@Param("feedbackId") feedbackId: string) {
     await this.feedbackService.delete(feedbackId);
   }
 }

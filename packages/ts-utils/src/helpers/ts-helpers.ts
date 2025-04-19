@@ -102,7 +102,7 @@ export interface HasMatchFunction<T> {
 export const hasMatchFunction = <T>(
   v: Matcher<T>,
 ): v is HasMatchFunction<T> => {
-  return v && typeof (v as HasMatchFunction<T>).match === 'function';
+  return v && typeof (v as HasMatchFunction<T>).match === "function";
 };
 
 /** @public */
@@ -114,32 +114,32 @@ export type ActionFromMatcher<M extends Matcher<any>> =
 
 // Inlined / shortened version of `kindOf` from https://github.com/jonschlinkert/kind-of
 export function miniKindOf(val: any): string {
-  if (val === void 0) return 'undefined';
-  if (val === null) return 'null';
+  if (val === void 0) return "undefined";
+  if (val === null) return "null";
 
   const type = typeof val;
   switch (type) {
-    case 'boolean':
-    case 'string':
-    case 'number':
-    case 'symbol':
-    case 'function': {
+    case "boolean":
+    case "string":
+    case "number":
+    case "symbol":
+    case "function": {
       return type;
     }
   }
 
-  if (Array.isArray(val)) return 'array';
-  if (isDate(val)) return 'date';
-  if (isError(val)) return 'error';
+  if (Array.isArray(val)) return "array";
+  if (isDate(val)) return "date";
+  if (isError(val)) return "error";
 
   const constructorName = ctorName(val);
   switch (constructorName) {
-    case 'Symbol':
-    case 'Promise':
-    case 'WeakMap':
-    case 'WeakSet':
-    case 'Map':
-    case 'Set':
+    case "Symbol":
+    case "Promise":
+    case "WeakMap":
+    case "WeakSet":
+    case "Map":
+    case "Set":
       return constructorName;
   }
 
@@ -148,28 +148,28 @@ export function miniKindOf(val: any): string {
     .call(val)
     .slice(8, -1)
     .toLowerCase()
-    .replace(/\s/g, '');
+    .replace(/\s/g, "");
 }
 
 function ctorName(val: any): string | null {
-  return typeof val.constructor === 'function' ? val.constructor.name : null;
+  return typeof val.constructor === "function" ? val.constructor.name : null;
 }
 
 function isError(val: any): boolean {
   return (
     val instanceof Error ||
-    (typeof val.message === 'string' &&
+    (typeof val.message === "string" &&
       val.constructor &&
-      typeof val.constructor.stackTraceLimit === 'number')
+      typeof val.constructor.stackTraceLimit === "number")
   );
 }
 
 function isDate(val: any): boolean {
   if (val instanceof Date) return true;
   return (
-    typeof val.toDateString === 'function' &&
-    typeof val.getDate === 'function' &&
-    typeof val.setDate === 'function'
+    typeof val.toDateString === "function" &&
+    typeof val.getDate === "function" &&
+    typeof val.setDate === "function"
   );
 }
 
@@ -177,7 +177,7 @@ export function kindOf(val: any): string {
   let typeOfVal: string = typeof val;
 
   // eslint-disable-next-line turbo/no-undeclared-env-vars
-  if (process.env.NODE_ENV !== 'production') {
+  if (process.env.NODE_ENV !== "production") {
     typeOfVal = miniKindOf(val);
   }
 

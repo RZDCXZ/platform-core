@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useRef } from 'react';
+import { useRef } from "react";
 
-import { Button } from '@repo/ui/button';
+import { Button } from "@repo/ui/button";
 import {
   FilePlus,
   FolderPlus,
@@ -14,10 +14,10 @@ import {
   User,
   UserPlus,
   X,
-} from '@repo/ui/icons';
-import { Input } from '@repo/ui/input';
-import { Menu, MenuItem, MenuTitle } from '@repo/ui/menu';
-import { Modal } from '@repo/ui/modal';
+} from "@repo/ui/icons";
+import { Input } from "@repo/ui/input";
+import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
+import { Modal } from "@repo/ui/modal";
 
 export function SearchButton() {
   const modalRef = useRef<HTMLDialogElement | null>(null);

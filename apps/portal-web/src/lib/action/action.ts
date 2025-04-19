@@ -1,14 +1,14 @@
 import {
   checkPermission,
   PermissionCheckParams,
-} from '@/components/permission-guard/helper';
-import { errCodes } from '@/constants';
-import { getMyInfo } from '@/features/auth';
-import { toUpperSnakeCase } from '@repo/ts-utils/helpers';
-import { lodash } from '@repo/ts-utils/lodash';
+} from "@/components/permission-guard/helper";
+import { errCodes } from "@/constants";
+import { getMyInfo } from "@/features/auth";
+import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
+import { lodash } from "@repo/ts-utils/lodash";
 
 export interface MakeActionOptions {
-  permission?: Omit<PermissionCheckParams, 'userRoles'>; // 执行这个 action 需要对应的权限
+  permission?: Omit<PermissionCheckParams, "userRoles">; // 执行这个 action 需要对应的权限
   customErrorCodes?: Record<string, string>; // 自定义错误码
 }
 
@@ -34,7 +34,7 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
         if (!hasPermission) {
           return {
             success: false,
-            message: '没有权限访问',
+            message: "没有权限访问",
           };
         }
       }
@@ -42,11 +42,11 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
       return { success: true, data };
     } catch (err: any) {
       //redirect是通过throw error来实现的，因此不能在这接住他
-      if (err.message === 'NEXT_REDIRECT') {
+      if (err.message === "NEXT_REDIRECT") {
         throw err;
       }
 
-      console.log('err', err);
+      console.log("err", err);
 
       const result: ActionState<DataType> = {
         message: err.message,
@@ -79,7 +79,7 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
                   ]
               }
              */
-            const fields = detail.field.split(',');
+            const fields = detail.field.split(",");
             fields.forEach((field: string | number) => {
               result.errors![field] =
                 (options?.customErrorCodes ?? {})[

@@ -4,10 +4,10 @@ import {
   HttpException,
   HttpStatus,
   Logger,
-} from '@nestjs/common';
-import { BaseExceptionFilter } from '@nestjs/core';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Response } from 'express';
+} from "@nestjs/common";
+import { BaseExceptionFilter } from "@nestjs/core";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Response } from "express";
 
 interface ErrorResponse {
   status: number;
@@ -32,9 +32,9 @@ export class AllExceptionsFilter extends BaseExceptionFilter {
     if (exception instanceof HttpException) {
       const cause = exception.getResponse();
       const status = exception.getStatus();
-      const code = lodash.get(cause, 'code', `ERROR_${status}`);
-      const message = lodash.get(cause, 'message', exception.message);
-      const details = lodash.get(cause, 'details', undefined);
+      const code = lodash.get(cause, "code", `ERROR_${status}`);
+      const message = lodash.get(cause, "message", exception.message);
+      const details = lodash.get(cause, "details", undefined);
 
       errorResponse = {
         status,
@@ -53,8 +53,8 @@ export class AllExceptionsFilter extends BaseExceptionFilter {
 
       errorResponse = {
         status: HttpStatus.INTERNAL_SERVER_ERROR,
-        code: 'INTERNAL_SERVER_ERROR',
-        message: '服务器内部错误',
+        code: "INTERNAL_SERVER_ERROR",
+        message: "服务器内部错误",
         timestamp: new Date().toISOString(),
         path: request.url,
       };

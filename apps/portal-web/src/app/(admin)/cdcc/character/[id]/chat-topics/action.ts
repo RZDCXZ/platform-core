@@ -1,27 +1,27 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-import dayjs from '@/dayjs-config';
-import type { AccessPolicy } from '@/features/access-policy';
+import dayjs from "@/dayjs-config";
+import type { AccessPolicy } from "@/features/access-policy";
 import {
   createAccessPolicy,
   deleteAccessPolicy,
   listAccessPolicies,
   updateAccessPolicy,
-} from '@/features/access-policy';
+} from "@/features/access-policy";
 import {
   getCharacter,
   ResourceTypeEnum,
   ScopeLevelEnum,
-} from '@/features/character';
+} from "@/features/character";
 import type {
   ChatTopicWithAccessPolicy,
   ListChatTopicWithAccessPolicyQuery,
-} from '@/features/chat-topics';
-import { listChatTopics } from '@/features/chat-topics';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/chat-topics";
+import { listChatTopics } from "@/features/chat-topics";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 //获取聊天主题
 export const listAllChatTopicWithPolicy = makeAction(
   async (query: ListChatTopicWithAccessPolicyQuery) => {
@@ -56,7 +56,7 @@ export const listAllChatTopicWithPolicy = makeAction(
     // 根据状态筛选
     const filteredChatTopics = chatTopicRes.result
       .filter((char) =>
-        status === 'put' ? policyMap.has(char.id) : !policyMap.has(char.id),
+        status === "put" ? policyMap.has(char.id) : !policyMap.has(char.id),
       )
       .map((char) => ({
         ...char,
@@ -101,9 +101,9 @@ export const setAllAccessPoliciesInCharacters = makeAction(
       chatTopics: ChatTopicWithAccessPolicy[];
       chatTopicsId: string;
     },
-    operation: 'put' | 'remove',
+    operation: "put" | "remove",
   ) => {
-    if (operation === 'put') {
+    if (operation === "put") {
       const chatTopics = input.filter((chatTopic) => !chatTopic.accessPolicy);
       await Promise.all(
         chatTopics.map(async (chatTopic) =>
@@ -156,7 +156,7 @@ export const listAccessPoliciesWithCharacter = makeAction(
       resourceType: ResourceTypeEnum.CHAT_TOPIC,
       limit: 1000,
       enablePopulate: true,
-      sort: 'displayOrder',
+      sort: "displayOrder",
     });
 
     return policies;

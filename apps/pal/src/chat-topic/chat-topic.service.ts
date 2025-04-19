@@ -1,24 +1,24 @@
-import { Injectable } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
 import {
   EVENT_CHAT_TOPIC_CREATED,
   EVENT_CHAT_TOPIC_DELETED,
   EVENT_CHAT_TOPIC_UPDATED,
-} from 'src/config/constants';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+} from "src/config/constants";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import {
   ChatTopicCreatedEvent,
   ChatTopicDeletedEvent,
   ChatTopicUpdatedEvent,
-} from './chat-topic.events';
-import { CreateChatTopicDto } from './dto/create-chat-topic.dto';
-import { ListChatTopicQuery } from './dto/list-chat-topic.dto';
-import { UpdateChatTopicDto } from './dto/update-chat-topic.dto';
-import { ChatTopic, ChatTopicDocument } from './entities/chat-topic.entity';
+} from "./chat-topic.events";
+import { CreateChatTopicDto } from "./dto/create-chat-topic.dto";
+import { ListChatTopicQuery } from "./dto/list-chat-topic.dto";
+import { UpdateChatTopicDto } from "./dto/update-chat-topic.dto";
+import { ChatTopic, ChatTopicDocument } from "./entities/chat-topic.entity";
 
 const changeDto = (
   obj: CreateChatTopicDto | UpdateChatTopicDto | ListChatTopicQuery,

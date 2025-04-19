@@ -1,16 +1,16 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateHourlyAggregationDto } from './dto/create-hourly-aggregation.dto';
-import { ListHourlyAggregation } from './dto/list-hourly-aggregation.dto';
+import { CreateHourlyAggregationDto } from "./dto/create-hourly-aggregation.dto";
+import { ListHourlyAggregation } from "./dto/list-hourly-aggregation.dto";
 import {
   HourlyAggregation,
   HourlyAggregationDocument,
   HourlyAggregationType,
-} from './entities/hourly-aggregation.entity';
+} from "./entities/hourly-aggregation.entity";
 
 @Injectable()
 export class DataAggService {

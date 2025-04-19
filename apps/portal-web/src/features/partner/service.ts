@@ -1,15 +1,15 @@
-'use server';
+"use server";
 
-import { portal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { portal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toPartner } from './dto';
+import { toPartner } from "./dto";
 import type {
   CreatePartnerDto,
   ListPartnerQuery,
   Partner,
   UpdatePartnerDto,
-} from './types';
+} from "./types";
 
 /**
  * 列出合作伙伴
@@ -28,7 +28,7 @@ export async function listPartners(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toPartner),
     total: _total !== null ? Number(_total) : 0,
@@ -44,8 +44,8 @@ export async function createPartner(dto: CreatePartnerDto): Promise<Partner> {
   dto.acl.roles = dto.acl.roles || [];
 
   // add "biz:user" role
-  if (!dto.acl.roles.includes('biz:user')) {
-    dto.acl.roles.push('biz:user');
+  if (!dto.acl.roles.includes("biz:user")) {
+    dto.acl.roles.push("biz:user");
   }
   const res = await portal.createPartner({
     body: dto,
@@ -84,7 +84,7 @@ export async function updatePartner(
 
   //从当前partner中提取roles并过滤以非“pt”开头的角色
   const currentRoles = currentPartner.data.acl?.roles || [];
-  const nonPtRoles = currentRoles.filter((role) => !role.startsWith('pt:'));
+  const nonPtRoles = currentRoles.filter((role) => !role.startsWith("pt:"));
 
   const mergedRoles = [...nonPtRoles, ...(dto.acl?.roles || [])];
   dto.acl = dto.acl || {};

@@ -1,11 +1,11 @@
-import { describe, it } from '@jest/globals';
-import { INestApplication } from '@nestjs/common';
-import { Test, TestingModule } from '@nestjs/testing';
-import request from 'supertest';
+import { describe, it } from "@jest/globals";
+import { INestApplication } from "@nestjs/common";
+import { Test, TestingModule } from "@nestjs/testing";
+import request from "supertest";
 
-import { AppModule } from '../src/app.module';
+import { AppModule } from "../src/app.module";
 
-describe('AppController (e2e)', () => {
+describe("AppController (e2e)", () => {
   let app: INestApplication;
 
   beforeAll(async () => {
@@ -21,9 +21,9 @@ describe('AppController (e2e)', () => {
     await app.close();
   });
 
-  it('/hello (GET)', () => {
+  it("/hello (GET)", () => {
     return request(app.getHttpServer())
-      .get('/hello')
+      .get("/hello")
       .expect(200)
       .expect('{"message":"Hello World!"}');
   });

@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-import { Button } from '@repo/ui/button';
-import { Checkbox } from '@repo/ui/checkbox';
-import { FormLabel } from '@repo/ui/form';
-import { FormInputPassword } from '@repo/ui/forms';
-import { Check, KeyRound } from '@repo/ui/icons';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { Checkbox } from "@repo/ui/checkbox";
+import { FormLabel } from "@repo/ui/form";
+import { FormInputPassword } from "@repo/ui/forms";
+import { Check, KeyRound } from "@repo/ui/icons";
+import Link from "next/link";
 
-import { routes } from '@/lib/routes';
+import { routes } from "@/lib/routes";
 
-import { useResetPassword } from './use-reset-password';
+import { useResetPassword } from "./use-reset-password";
 
 function ResetPasswordAuth() {
   const { isLoading, control, onSubmit } = useResetPassword();
@@ -50,7 +50,7 @@ function ResetPasswordAuth() {
         <div className="mt-4 flex items-center gap-3 md:mt-6">
           <Checkbox color="primary" id="agreement" name="agreement" size="xs" />
           <label htmlFor="agreement">
-            I agree with{' '}
+            I agree with{" "}
             <span className="cursor-pointer text-primary underline">
               terms and conditions
             </span>
@@ -70,7 +70,7 @@ function ResetPasswordAuth() {
         </Button>
       </div>
       <p className="mt-4 text-center text-sm text-base-content/80 md:mt-6">
-        Go to{' '}
+        Go to{" "}
         <Link
           className="text-primary hover:underline"
           href={routes.pages.auth.login}

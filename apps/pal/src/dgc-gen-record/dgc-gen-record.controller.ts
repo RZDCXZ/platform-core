@@ -1,4 +1,4 @@
-import { InjectQueue } from '@nestjs/bull';
+import { InjectQueue } from "@nestjs/bull";
 import {
   Body,
   Controller,
@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,25 +19,25 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Queue } from 'bull';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Queue } from "bull";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 import {
   JOB_DGC_GEN_RECORD,
   ACTION_DGC_GEN_RECORD,
-} from 'src/config/constants';
+} from "src/config/constants";
 
-import { DgcGenRecordService } from './dgc-gen-record.service';
-import { CreateDgcGenRecordDto } from './dto/create-dgc-gen-record.dto';
-import { ListDgcGenRecordQuery } from './dto/list-dgc-gen-record.dto';
-import { UpdateDgcGenRecordDto } from './dto/update-dgc-gen-record.dto';
-import { DgcGenRecord } from './entities/dgc-gen-record.entity';
+import { DgcGenRecordService } from "./dgc-gen-record.service";
+import { CreateDgcGenRecordDto } from "./dto/create-dgc-gen-record.dto";
+import { ListDgcGenRecordQuery } from "./dto/list-dgc-gen-record.dto";
+import { UpdateDgcGenRecordDto } from "./dto/update-dgc-gen-record.dto";
+import { DgcGenRecord } from "./entities/dgc-gen-record.entity";
 
-@ApiTags('dgc-gen-records')
+@ApiTags("dgc-gen-records")
 @ApiBearerAuth()
-@Controller('dgc-gen-records')
+@Controller("dgc-gen-records")
 export class DgcGenRecordController {
   constructor(
     private readonly dgcGenRecordService: DgcGenRecordService,
@@ -48,9 +48,9 @@ export class DgcGenRecordController {
   /**
    * Create dgc generation record
    */
-  @ApiOperation({ operationId: 'createDgcGenRecord' })
+  @ApiOperation({ operationId: "createDgcGenRecord" })
   @ApiCreatedResponse({
-    description: 'The dgc generation record has been successfully created.',
+    description: "The dgc generation record has been successfully created.",
     type: DgcGenRecord,
   })
   @Post()
@@ -65,29 +65,29 @@ export class DgcGenRecordController {
   /**
    * List dgc generation records
    */
-  @ApiOperation({ operationId: 'listDgcGenRecords' })
+  @ApiOperation({ operationId: "listDgcGenRecords" })
   @ApiOkResponse({
-    description: 'A paged array of dgc generation records.',
+    description: "A paged array of dgc generation records.",
     type: [DgcGenRecord],
   })
   @Get()
   async list(@Query() query: ListDgcGenRecordQuery, @Res() res: Response) {
     const count = await this.dgcGenRecordService.count(query);
     const data = await this.dgcGenRecordService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find dgc generation record by id
    */
-  @ApiOperation({ operationId: 'getDgcGenRecord' })
+  @ApiOperation({ operationId: "getDgcGenRecord" })
   @ApiOkResponse({
-    description: 'The dgc generation record with the expected id.',
+    description: "The dgc generation record with the expected id.",
     type: DgcGenRecord,
   })
-  @Get(':dgcGenRecordId')
-  async get(@Param('dgcGenRecordId') dgcGenRecordId: string) {
+  @Get(":dgcGenRecordId")
+  async get(@Param("dgcGenRecordId") dgcGenRecordId: string) {
     const dgcGenRecord = await this.dgcGenRecordService.get(dgcGenRecordId);
     if (!dgcGenRecord)
       throw new NotFoundException({
@@ -96,7 +96,7 @@ export class DgcGenRecordController {
         details: [
           {
             message: `Dgc generation record ${dgcGenRecordId} not found.`,
-            field: 'dgcGenRecordId',
+            field: "dgcGenRecordId",
           },
         ],
       });
@@ -106,14 +106,14 @@ export class DgcGenRecordController {
   /**
    * Update dgc generation record
    */
-  @ApiOperation({ operationId: 'updateDgcGenRecord' })
+  @ApiOperation({ operationId: "updateDgcGenRecord" })
   @ApiOkResponse({
-    description: 'The dgc generation record updated.',
+    description: "The dgc generation record updated.",
     type: DgcGenRecord,
   })
-  @Patch(':dgcGenRecordId')
+  @Patch(":dgcGenRecordId")
   async update(
-    @Param('dgcGenRecordId') dgcGenRecordId: string,
+    @Param("dgcGenRecordId") dgcGenRecordId: string,
     @Body() updateDto: UpdateDgcGenRecordDto,
   ) {
     const dgcGenRecord = await this.dgcGenRecordService.update(
@@ -127,7 +127,7 @@ export class DgcGenRecordController {
         details: [
           {
             message: `Dgc generation record ${dgcGenRecordId} not found.`,
-            field: 'dgcGenRecordId',
+            field: "dgcGenRecordId",
           },
         ],
       });
@@ -137,13 +137,13 @@ export class DgcGenRecordController {
   /**
    * Delete dgc generation record
    */
-  @ApiOperation({ operationId: 'deleteDgcGenRecord' })
+  @ApiOperation({ operationId: "deleteDgcGenRecord" })
   @ApiNoContentResponse({
-    description: 'The dgc generation record has been successfully deleted.',
+    description: "The dgc generation record has been successfully deleted.",
   })
-  @Delete(':dgcGenRecordId')
+  @Delete(":dgcGenRecordId")
   @HttpCode(204)
-  async delete(@Param('dgcGenRecordId') dgcGenRecordId: string) {
+  async delete(@Param("dgcGenRecordId") dgcGenRecordId: string) {
     await this.dgcGenRecordService.delete(dgcGenRecordId);
   }
 }

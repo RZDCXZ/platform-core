@@ -3,22 +3,22 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { CampaignDoc } from '../entities/campaign.entity';
+import { CampaignDoc } from "../entities/campaign.entity";
 
-import { UpdateCampaignDto } from './update-campaign.dto';
+import { UpdateCampaignDto } from "./update-campaign.dto";
 
 const sortParams = getSortParams(CampaignDoc);
 
 export class ListCampaignQuery extends IntersectionType(
-  PickType(UpdateCampaignDto, ['gtmLabels', 'name'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateCampaignDto, ["gtmLabels", "name"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 创建时间大于等于
@@ -26,7 +26,7 @@ export class ListCampaignQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_gte'?: Date;
+  "createAt_gte"?: Date;
 
   /**
    * 创建时间大于
@@ -34,7 +34,7 @@ export class ListCampaignQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_gt'?: Date;
+  "createAt_gt"?: Date;
 
   /**
    * 创建时间小于
@@ -42,7 +42,7 @@ export class ListCampaignQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_lt'?: Date;
+  "createAt_lt"?: Date;
 
   /**
    * 创建时间小于等于
@@ -50,21 +50,21 @@ export class ListCampaignQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'createAt_lte'?: Date;
+  "createAt_lte"?: Date;
 
   /**
    * 按id筛选
    */
   @IsOptional()
   @IsMongoId({ each: true })
-  'id'?: string[];
+  "id"?: string[];
 
   /**
    * 名称 模糊查询
    */
   @IsOptional()
   @IsString()
-  'name_like'?: string;
+  "name_like"?: string;
 
   /**
    * 排序参数
@@ -72,12 +72,12 @@ export class ListCampaignQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 
   /**
    * plan id
    */
   @IsOptional()
   @IsString()
-  'freePlan.id'?: string;
+  "freePlan.id"?: string;
 }

@@ -1,19 +1,19 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateAchievementProgressDto } from './dto/create-achievement-progress.dto';
-import { ListAchievementProgressQuery } from './dto/list-achievement-progress.dto';
-import { UpdateAchievementProgressDto } from './dto/update-achievement-progress.dto';
+import { CreateAchievementProgressDto } from "./dto/create-achievement-progress.dto";
+import { ListAchievementProgressQuery } from "./dto/list-achievement-progress.dto";
+import { UpdateAchievementProgressDto } from "./dto/update-achievement-progress.dto";
 import {
   AchievementProgress,
   AchievementProgressDocument,
   ProgressStatus,
-} from './entities/achievement-progress.entity';
+} from "./entities/achievement-progress.entity";
 
 const changeDto = (
   obj:
@@ -45,7 +45,7 @@ export class AchievementProgressService {
       user = await this.userService.get(createDto.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during achievement progress creation:',
+        "Error retrieving user scope during achievement progress creation:",
         error,
       );
     }
@@ -88,11 +88,11 @@ export class AchievementProgressService {
     try {
       if (updateDto.uid) {
         const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
+        updateDto["userScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during achievement progress update:',
+        "Error retrieving user scope during achievement progress update:",
         error,
       );
     }

@@ -1,8 +1,8 @@
-'use server';
+"use server";
 
-import { pal } from '@/lib/sdk';
+import { pal } from "@/lib/sdk";
 
-import { toMembership } from './dto';
+import { toMembership } from "./dto";
 
 export async function getMembershipByUser(uid: string) {
   const res = await pal.getMembershipByUser({

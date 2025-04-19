@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput, FormSelect } from '@repo/ui/forms';
-import { Plus, X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput, FormSelect } from "@repo/ui/forms";
+import { Plus, X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { FormUploadWithResource } from '@/components/upload-with-resource';
-import { permissions } from '@/lib/routes';
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { FormUploadWithResource } from "@/components/upload-with-resource";
+import { permissions } from "@/lib/routes";
 
-import { getPortalAppEditColumns } from './columns';
-import { useEditPortalAppList } from './use-edit-app';
+import { getPortalAppEditColumns } from "./columns";
+import { useEditPortalAppList } from "./use-edit-app";
 
 export function EditPortalAppList() {
   const {
@@ -123,7 +123,7 @@ export function EditPortalAppList() {
                 <FormLabel htmlFor="icon" title="APP 图标" />
                 <FormUploadWithResource
                   accept="image/*"
-                  allowedResourceTypes={['image/']}
+                  allowedResourceTypes={["image/"]}
                   control={control}
                   dir="portal/settings"
                   listType="media"
@@ -195,8 +195,8 @@ export function EditPortalAppList() {
                   instanceId="showInList"
                   name="showInList"
                   options={[
-                    { label: '是', value: 'true' },
-                    { label: '否', value: 'false' },
+                    { label: "是", value: "true" },
+                    { label: "否", value: "false" },
                   ]}
                   placeholder="是否上线"
                   size="sm"

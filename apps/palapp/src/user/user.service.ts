@@ -1,5 +1,5 @@
-import { getProject } from '@haivivi/aiot-sdk-ts-fetch';
-import { createSession, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
+import { getProject } from "@haivivi/aiot-sdk-ts-fetch";
+import { createSession, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createUserCheckInRecord,
   getMembershipByUser,
@@ -11,33 +11,33 @@ import {
   ListPaymentsData,
   listUserCheckInRecords,
   redeemMembershipByCode,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { ForbiddenException, Injectable } from '@nestjs/common';
-import dayjs from '@repo/ts-utils/dayjs';
-import { splitShortTimeSpan } from '@repo/ts-utils/helpers';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { ForbiddenException, Injectable } from "@nestjs/common";
+import dayjs from "@repo/ts-utils/dayjs";
+import { splitShortTimeSpan } from "@repo/ts-utils/helpers";
 
-import { errCodes } from 'src/common';
-import { settings, storage } from 'src/config';
+import { errCodes } from "src/common";
+import { settings, storage } from "src/config";
 
-import { PalAppListPaymentQuery } from './dto/list-payment.dto';
-import { PalAppListPointBalanceChangeQuery } from './dto/list-point-balance-change.dto';
-import { ListPalAppUserCheckInRecordQuery } from './dto/list-user-check-in-record.dto';
-import { UpdateDgcByRedeem } from './dto/update-dgc-by-redeem.dto';
-import { PalAppMembership } from './entities/membership.entity';
-import { PalAppOnlyToken } from './entities/only-token.entity';
-import { PalAppPayment } from './entities/payment.entity';
+import { PalAppListPaymentQuery } from "./dto/list-payment.dto";
+import { PalAppListPointBalanceChangeQuery } from "./dto/list-point-balance-change.dto";
+import { ListPalAppUserCheckInRecordQuery } from "./dto/list-user-check-in-record.dto";
+import { UpdateDgcByRedeem } from "./dto/update-dgc-by-redeem.dto";
+import { PalAppMembership } from "./entities/membership.entity";
+import { PalAppOnlyToken } from "./entities/only-token.entity";
+import { PalAppPayment } from "./entities/payment.entity";
 import {
   PalAppDeviceLogSource,
   PalAppDeviceLogType,
   PalAppPointBalanceChange,
-} from './entities/point-balance-change.entity';
-import { PalAppRedeemByCodeResult } from './entities/redeem-by-code.entity';
-import { PalAppUserCheckInRecord } from './entities/user-check-in-record.entity';
-import { PalAppUser } from './entities/user.entity';
+} from "./entities/point-balance-change.entity";
+import { PalAppRedeemByCodeResult } from "./entities/redeem-by-code.entity";
+import { PalAppUserCheckInRecord } from "./entities/user-check-in-record.entity";
+import { PalAppUser } from "./entities/user.entity";
 
 const MQTT_SCOPE = settings.mqtt.prefix;
-const KEY_EXPIRES_IN = '1h';
-const TOKEN_EXPIRES_IN = '1h';
+const KEY_EXPIRES_IN = "1h";
+const TOKEN_EXPIRES_IN = "1h";
 
 export type ListPaymentResult = {
   list: PalAppPayment[];
@@ -55,9 +55,9 @@ const changeListUserCheckInRecordDto = (
   const { day_gt, day_gte, day_lt, day_lte, _sort, ...rest } = query;
   const q: Record<string, any> = { ...rest };
   if (_sort) {
-    if (_sort.includes('day')) {
-      const index = _sort.indexOf('day');
-      q._sort = _sort.slice(0, index) + 'checkInAt';
+    if (_sort.includes("day")) {
+      const index = _sort.indexOf("day");
+      q._sort = _sort.slice(0, index) + "checkInAt";
     } else {
       q._sort = _sort;
     }
@@ -123,7 +123,7 @@ export class UserService {
       projectShotId = projectRes.data?.shortId;
     } catch (error) {
       console.error(
-        'Restrict token error: failed to get project shortId',
+        "Restrict token error: failed to get project shortId",
         error,
       );
     }
@@ -156,7 +156,7 @@ export class UserService {
     const list = res.data.map((payment) =>
       PalAppPayment.transToInstance(payment),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -185,11 +185,11 @@ export class UserService {
       details: [
         {
           message: `The user ${userId} has no permission to view the payment ${payment.id}.`,
-          field: 'userId',
+          field: "userId",
         },
         {
           message: `The user ${userId} has no permission to view the payment ${payment.id}.`,
-          field: 'paymentId',
+          field: "paymentId",
         },
       ],
     });
@@ -222,7 +222,7 @@ export class UserService {
     const list = res.data.map((userCheckInRecord) =>
       PalAppUserCheckInRecord.transToInstance(userCheckInRecord),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -230,8 +230,8 @@ export class UserService {
     const res = await createUserCheckInRecord({
       body: {
         userId: uid,
-        type: 'DAILY_APP_CHECK_IN',
-        checkInAt: dayjs().startOf('day').toDate(),
+        type: "DAILY_APP_CHECK_IN",
+        checkInAt: dayjs().startOf("day").toDate(),
       },
     });
     return PalAppUserCheckInRecord.transToInstance(res.data);
@@ -255,7 +255,7 @@ export class UserService {
     const list = res.data.map((deviceLog) =>
       PalAppPointBalanceChange.transToInstance(deviceLog),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 }

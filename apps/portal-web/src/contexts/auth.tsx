@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from "react";
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter } from "next/navigation";
 
-import { updatePersonalPassword } from '@/app/(admin)/personal/password/action';
-import { updateUserProfile } from '@/app/(admin)/personal/profile/edit/action';
+import { updatePersonalPassword } from "@/app/(admin)/personal/password/action";
+import { updateUserProfile } from "@/app/(admin)/personal/profile/edit/action";
 import {
   forgotPassword as forgotPasswordAction,
   loginWithEmail as loginAction,
@@ -14,14 +14,14 @@ import {
   register as registerAction,
   resetPassword as resetPasswordAction,
   findPartnerByEmailDoamin,
-} from '@/app/auth/action';
-import { SESSION_TOKEN_THRESHOLD } from '@/constants';
-import dayjs from '@/dayjs-config';
-import type { SessionWithToken } from '@/features/auth';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useLocalStorage } from '@/hooks/use-local-storage';
-import { clearAuthCookie, updateAuthCookie } from '@/lib/cookie/auth';
-import { routes } from '@/lib/routes';
+} from "@/app/auth/action";
+import { SESSION_TOKEN_THRESHOLD } from "@/constants";
+import dayjs from "@/dayjs-config";
+import type { SessionWithToken } from "@/features/auth";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useLocalStorage } from "@/hooks/use-local-storage";
+import { clearAuthCookie, updateAuthCookie } from "@/lib/cookie/auth";
+import { routes } from "@/lib/routes";
 
 interface IAuthState {
   user?: {
@@ -42,7 +42,7 @@ const useHook = () => {
   const router = useRouter();
   const pathName = usePathname();
   const [state, setState] = useLocalStorage<IAuthState>(
-    '__HAIVIVI_PORTAL_AUTH__',
+    "__HAIVIVI_PORTAL_AUTH__",
     {},
   );
 
@@ -80,7 +80,7 @@ const useHook = () => {
         token: session.token,
         roles: session.user.roles || [],
       },
-      dayjs(session.tokenExpireAt).subtract(10, 'minutes').toDate(),
+      dayjs(session.tokenExpireAt).subtract(10, "minutes").toDate(),
     );
   };
 
@@ -97,9 +97,9 @@ const useHook = () => {
   };
 
   const getLoginNsKeyByEmailDomain = async (email: string): Promise<string> => {
-    const domain = email.split('@')[1];
+    const domain = email.split("@")[1];
     const { data: partner } = await findPartnerByEmailDoamin(domain);
-    return partner?.loginNsKey || '';
+    return partner?.loginNsKey || "";
   };
 
   const clearLoginState = async () => {
@@ -114,7 +114,7 @@ const useHook = () => {
 
   const logout = async () => {
     await logoutAction({
-      key: state.key ?? '',
+      key: state.key ?? "",
     });
     await clearLoginState();
     return true;
@@ -193,7 +193,7 @@ const useHook = () => {
           state.token &&
           state.key &&
           dayjs(state.tokenExpireAt) <
-            dayjs().add(SESSION_TOKEN_THRESHOLD, 'minutes')
+            dayjs().add(SESSION_TOKEN_THRESHOLD, "minutes")
         ) {
           refreshSessionAction(state.key)
             .then(async (res) => {

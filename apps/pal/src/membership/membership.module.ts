@@ -1,18 +1,18 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { DeviceGiftCardModule } from 'src/device-gift-card';
-import { DeviceLogModule } from 'src/device-log';
-import { OrderModule } from 'src/order';
-import { PaymentModule } from 'src/payment';
-import { PlanModule } from 'src/plan';
-import { SubscriptionModule } from 'src/subscription';
-import { UserModule } from 'src/user';
-import { VirtualDeviceModule } from 'src/virtual-device';
+import { DeviceGiftCardModule } from "src/device-gift-card";
+import { DeviceLogModule } from "src/device-log";
+import { OrderModule } from "src/order";
+import { PaymentModule } from "src/payment";
+import { PlanModule } from "src/plan";
+import { SubscriptionModule } from "src/subscription";
+import { UserModule } from "src/user";
+import { VirtualDeviceModule } from "src/virtual-device";
 
-import { Membership, MembershipSchema } from './entities/membership.entity';
-import { MembershipController } from './membership.controller';
-import { MembershipService } from './membership.service';
+import { Membership, MembershipSchema } from "./entities/membership.entity";
+import { MembershipController } from "./membership.controller";
+import { MembershipService } from "./membership.service";
 
 @Module({
   imports: [

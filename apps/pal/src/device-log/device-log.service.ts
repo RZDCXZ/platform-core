@@ -1,63 +1,63 @@
-import path from 'path';
+import path from "path";
 
-import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
+import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 import {
   Inject,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Cursor, Model } from 'mongoose';
-import { RedisClientType } from 'redis';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Cursor, Model } from "mongoose";
+import { RedisClientType } from "redis";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { getObject } from 'src/lib/s3';
-import { sortFilterByIndex } from 'src/lib/sort';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { getObject } from "src/lib/s3";
+import { sortFilterByIndex } from "src/lib/sort";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateDeviceLogAiotInputCommandDto } from './dto/create-device-aiot-input-command.dto';
-import { CreateDeviceLogAiotInputMessageDto } from './dto/create-device-aiot-input-message.dto';
-import { CreateDeviceLogAiotOutputCommandDto } from './dto/create-device-aiot-output-command.dto';
-import { CreateDeviceLogAiotOutputMessageDto } from './dto/create-device-aiot-output-message.dto';
-import { CreateDeviceLogUserPointUpdatedDto } from './dto/create-device-log-user-point-updated.dto';
-import { CreateDeviceLogVdAchievementUpdatedDto } from './dto/create-device-log-vd-achievement-updated.dto';
-import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-binding-changed.dto';
-import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
-import { CreateDeviceLogVdDeletedDto } from './dto/create-device-log-vd-deleted.dto';
-import { CreateDeviceLogVdEpithetUpdatedDto } from './dto/create-device-log-vd-epithet-updated.dto';
-import { CreateDeviceLogVdUInvitationDto } from './dto/create-device-log-vd-invitation.dto';
-import { CreateDeviceLogVdJungTheoryUpdatedDto } from './dto/create-device-log-vd-jung-theory-updated.dto';
-import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-updated.dto';
-import { CreateDeviceLogVdReportCreatedDto } from './dto/create-device-log-vd-report-created.dto';
-import { CreateDeviceLogVdUpdatedDto } from './dto/create-device-log-vd-updated.dto';
-import { CreateDeviceLogDto } from './dto/create-device-log.dto';
+import { CreateDeviceLogAiotInputCommandDto } from "./dto/create-device-aiot-input-command.dto";
+import { CreateDeviceLogAiotInputMessageDto } from "./dto/create-device-aiot-input-message.dto";
+import { CreateDeviceLogAiotOutputCommandDto } from "./dto/create-device-aiot-output-command.dto";
+import { CreateDeviceLogAiotOutputMessageDto } from "./dto/create-device-aiot-output-message.dto";
+import { CreateDeviceLogUserPointUpdatedDto } from "./dto/create-device-log-user-point-updated.dto";
+import { CreateDeviceLogVdAchievementUpdatedDto } from "./dto/create-device-log-vd-achievement-updated.dto";
+import { CreateDeviceLogVdBindingChangedDto } from "./dto/create-device-log-vd-binding-changed.dto";
+import { CreateDeviceLogVdCreatedDto } from "./dto/create-device-log-vd-created.dto";
+import { CreateDeviceLogVdDeletedDto } from "./dto/create-device-log-vd-deleted.dto";
+import { CreateDeviceLogVdEpithetUpdatedDto } from "./dto/create-device-log-vd-epithet-updated.dto";
+import { CreateDeviceLogVdUInvitationDto } from "./dto/create-device-log-vd-invitation.dto";
+import { CreateDeviceLogVdJungTheoryUpdatedDto } from "./dto/create-device-log-vd-jung-theory-updated.dto";
+import { CreateDeviceLogVdMitUpdatedDto } from "./dto/create-device-log-vd-mit-updated.dto";
+import { CreateDeviceLogVdReportCreatedDto } from "./dto/create-device-log-vd-report-created.dto";
+import { CreateDeviceLogVdUpdatedDto } from "./dto/create-device-log-vd-updated.dto";
+import { CreateDeviceLogDto } from "./dto/create-device-log.dto";
 import {
   ListDeviceLogByTimelineQuery,
   Sort,
-} from './dto/list-device-log-by-timeline.dto';
-import { ListDeviceLogQuery } from './dto/list-device-log.dto';
-import { UpdateDeviceLogDto } from './dto/update-device-log.dto';
-import { UpdateModerationDto } from './dto/update-moderation.dto';
+} from "./dto/list-device-log-by-timeline.dto";
+import { ListDeviceLogQuery } from "./dto/list-device-log.dto";
+import { UpdateDeviceLogDto } from "./dto/update-device-log.dto";
+import { UpdateModerationDto } from "./dto/update-moderation.dto";
 import {
   DeviceLogBackup,
   DeviceLogBackupDocument,
   DeviceLogBackupStatus,
-} from './entities/device-log-backup.entity';
+} from "./entities/device-log-backup.entity";
 import {
   DEVICE_LOG_INDEX,
   DeviceLog,
   DeviceLogDocument,
   DeviceLogType,
-} from './entities/device-log.entity';
-import { MaximumHeap, MinimumHeap } from './utilities/heap';
-import { SerialNumber } from './utilities/sn';
+} from "./entities/device-log.entity";
+import { MaximumHeap, MinimumHeap } from "./utilities/heap";
+import { SerialNumber } from "./utilities/sn";
 
-const REDIS_PREFIX = 'device_log_in_oss:';
+const REDIS_PREFIX = "device_log_in_oss:";
 
 function getRedisKey(key: string) {
   return `${REDIS_PREFIX}${key}`;
@@ -71,7 +71,7 @@ export class DeviceLogService {
     private readonly userService: UserService,
     @InjectModel(DeviceLogBackup.name)
     private readonly deviceLogBackupModel: Model<DeviceLogBackupDocument>,
-    @Inject('REDIS_LRU_CLIENT')
+    @Inject("REDIS_LRU_CLIENT")
     private readonly redisLruClient: RedisClientType,
   ) {}
 
@@ -95,7 +95,7 @@ export class DeviceLogService {
       });
       series = [...new Set(series)];
     } catch (e) {
-      console.error('Failed to get gears series number:', e);
+      console.error("Failed to get gears series number:", e);
     }
 
     return series;
@@ -107,7 +107,7 @@ export class DeviceLogService {
       user = await this.userService.get(createDto.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -129,7 +129,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -153,7 +153,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -177,7 +177,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -201,7 +201,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -225,7 +225,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -249,7 +249,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -271,7 +271,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -293,7 +293,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -315,7 +315,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -337,7 +337,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -359,7 +359,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -381,7 +381,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -405,7 +405,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -429,7 +429,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -451,7 +451,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -473,7 +473,7 @@ export class DeviceLogService {
       user = await this.userService.get(rest.userId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device log creation:',
+        "Error retrieving user scope during device log creation:",
         error,
       );
     }
@@ -550,11 +550,11 @@ export class DeviceLogService {
       const cursor = this.deviceLogBackupModel
         .find({
           ...filter,
-          'timeRange.start': { $lt: createAt_lt },
-          'timeRange.end': { $gt: createAt_gt },
+          "timeRange.start": { $lt: createAt_lt },
+          "timeRange.end": { $gt: createAt_gt },
           status: DeviceLogBackupStatus.CLOSE,
         })
-        .sort({ 'timeRange.end': -1 })
+        .sort({ "timeRange.end": -1 })
         .cursor() as unknown as Cursor<DeviceLogBackupDocument>;
 
       try {
@@ -598,11 +598,11 @@ export class DeviceLogService {
       const cursor = this.deviceLogBackupModel
         .find({
           ...filter,
-          'timeRange.end': { $gt: createAt_gt },
-          'timeRange.start': { $lt: createAt_lt },
+          "timeRange.end": { $gt: createAt_gt },
+          "timeRange.start": { $lt: createAt_lt },
           status: DeviceLogBackupStatus.CLOSE,
         })
-        .sort({ 'timeRange.start': 1 })
+        .sort({ "timeRange.start": 1 })
         .cursor() as unknown as Cursor<DeviceLogBackupDocument>;
       try {
         const heap = new MinimumHeap<DeviceLogBackupDocument>();
@@ -645,7 +645,7 @@ export class DeviceLogService {
           const { key, id } = backup;
           const jsonl = await this.getJsonl(key);
           return jsonl
-            .split('\n')
+            .split("\n")
             .filter(Boolean)
             .map((line) => {
               const log = JSON.parse(line);
@@ -686,12 +686,12 @@ export class DeviceLogService {
     } else {
       const fileUrl = path.join(
         settings.oss.bucket,
-        'device_logs/v1',
+        "device_logs/v1",
         `${key}.jsonl`,
       );
       try {
         const buffer = await getObject(fileUrl);
-        jsonl = buffer.toString('utf-8');
+        jsonl = buffer.toString("utf-8");
         await this.redisLruClient.set(getRedisKey(key), jsonl);
       } catch (error) {
         throw new InternalServerErrorException({
@@ -733,7 +733,7 @@ export class DeviceLogService {
           id,
           {
             $unset: {
-              moderation: '',
+              moderation: "",
             },
           },
           { new: true },
@@ -753,7 +753,7 @@ export class DeviceLogService {
         message: `Device log backup by ${id} not found`,
         details: [
           {
-            field: 'deviceLogBackupId',
+            field: "deviceLogBackupId",
             message: `Device log backup by ${id} not found`,
           },
         ],
@@ -767,7 +767,7 @@ export class DeviceLogService {
     } else {
       const jsonl = await this.getJsonl(backup.key);
 
-      const lines = jsonl.split('\n').filter(Boolean);
+      const lines = jsonl.split("\n").filter(Boolean);
       const logs = lines.map((line) => JSON.parse(line));
 
       return logs.map((log) => ({
@@ -788,7 +788,7 @@ export class DeviceLogService {
         message: `Device log backup by ${id} not found`,
         details: [
           {
-            field: 'deviceLogBackupId',
+            field: "deviceLogBackupId",
             message: `Device log backup by ${id} not found`,
           },
         ],
@@ -802,7 +802,7 @@ export class DeviceLogService {
     } else {
       const jsonl = await this.getJsonl(backup.key);
 
-      const lines = jsonl.split('\n').filter(Boolean);
+      const lines = jsonl.split("\n").filter(Boolean);
       const logs = lines.map((line) => JSON.parse(line));
       const log = logs.find((log) => log.id === deviceLogId);
       if (!log) {
@@ -811,7 +811,7 @@ export class DeviceLogService {
           message: `Device log ${deviceLogId} not found in backup ${id}`,
           details: [
             {
-              field: 'deviceLogId',
+              field: "deviceLogId",
               message: `Device log ${deviceLogId} not found in backup ${id}`,
             },
           ],

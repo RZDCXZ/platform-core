@@ -1,8 +1,8 @@
-import { OmitType } from '@nestjs/swagger';
+import { OmitType } from "@nestjs/swagger";
 
-import { DOTOperationItemDoc } from '../entities/discount-order-ticket.entity';
+import { DOTOperationItemDoc } from "../entities/discount-order-ticket.entity";
 
 export class DOTOperationDto extends OmitType(DOTOperationItemDoc, [
-  'action',
-  'operatorId',
+  "action",
+  "operatorId",
 ] as const) {}

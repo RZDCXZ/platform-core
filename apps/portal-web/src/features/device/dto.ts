@@ -1,11 +1,11 @@
-import type { Device as BaseDevice } from '@haivivi/pms-sdk-ts-fetch';
+import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
 
-import deviceDestroyedIcon from '@/assets/images/apps/stock/device-destroyed.svg';
-import deviceReturnedIcon from '@/assets/images/apps/stock/device-returned.svg';
-import deviceShippedIcon from '@/assets/images/apps/stock/device-shipped.svg';
-import deviceWaitingIcon from '@/assets/images/apps/stock/device-waiting.svg';
-import inStockIcon from '@/assets/images/apps/stock/in-stock.svg';
-import stockOutIcon from '@/assets/images/apps/stock/stock-out.svg';
+import deviceDestroyedIcon from "@/assets/images/apps/stock/device-destroyed.svg";
+import deviceReturnedIcon from "@/assets/images/apps/stock/device-returned.svg";
+import deviceShippedIcon from "@/assets/images/apps/stock/device-shipped.svg";
+import deviceWaitingIcon from "@/assets/images/apps/stock/device-waiting.svg";
+import inStockIcon from "@/assets/images/apps/stock/in-stock.svg";
+import stockOutIcon from "@/assets/images/apps/stock/stock-out.svg";
 
 import type {
   Device,
@@ -15,7 +15,7 @@ import type {
   DeviceStatusUiItem,
   DeviceStockStatus,
   DeviceStockStatusUiItem,
-} from './type';
+} from "./type";
 
 export function toDevice(device: BaseDevice): Device {
   return {
@@ -52,52 +52,52 @@ export function toDevice(device: BaseDevice): Device {
  */
 export const deviceAbnormalStatsUiList: DeviceAbnormalStateItem[] = [
   {
-    color: '#52C41A',
-    uiType: 'text',
-    value: 'NO_ABNORMAL',
-    text: '无异常',
+    color: "#52C41A",
+    uiType: "text",
+    value: "NO_ABNORMAL",
+    text: "无异常",
   },
   {
-    color: '#FFFFB8',
-    uiType: 'tag',
-    value: 'REFUNDED_NO_RECEIVED',
-    text: '未收到货',
+    color: "#FFFFB8",
+    uiType: "tag",
+    value: "REFUNDED_NO_RECEIVED",
+    text: "未收到货",
   },
   {
-    color: '#FFCCC7',
-    uiType: 'tag',
-    value: 'REFUND_ONLY',
-    text: '仅退款',
+    color: "#FFCCC7",
+    uiType: "tag",
+    value: "REFUND_ONLY",
+    text: "仅退款",
   },
   {
-    color: '#FF4D4F',
-    uiType: 'text',
-    value: 'ABNORMAL_SHIPPING',
-    text: '异常出货',
+    color: "#FF4D4F",
+    uiType: "text",
+    value: "ABNORMAL_SHIPPING",
+    text: "异常出货",
   },
   {
-    color: '#D9F7BE',
-    uiType: 'tag',
-    value: 'PENDING_SHIPMENT',
-    text: '待发货',
+    color: "#D9F7BE",
+    uiType: "tag",
+    value: "PENDING_SHIPMENT",
+    text: "待发货",
   },
   {
-    color: 'rgba(0,0,0,0.08)',
-    uiType: 'tag',
-    value: 'IN_USE_AFTER_DESTRUCTION',
-    text: '销毁后仍在使用',
+    color: "rgba(0,0,0,0.08)",
+    uiType: "tag",
+    value: "IN_USE_AFTER_DESTRUCTION",
+    text: "销毁后仍在使用",
   },
   {
-    color: '#FF4D4F',
-    uiType: 'text',
-    value: 'ACTIVED_BEFORE_SHIPPING',
-    text: '在库激活',
+    color: "#FF4D4F",
+    uiType: "text",
+    value: "ACTIVED_BEFORE_SHIPPING",
+    text: "在库激活",
   },
   {
-    color: 'rgba(0,0,0,0.08)',
-    uiType: 'tag',
-    value: 'ACTIVED_AFTER_DESTRUCTION',
-    text: '销毁后激活',
+    color: "rgba(0,0,0,0.08)",
+    uiType: "tag",
+    value: "ACTIVED_AFTER_DESTRUCTION",
+    text: "销毁后激活",
   },
 ];
 
@@ -106,33 +106,33 @@ export const deviceAbnormalStatsUiList: DeviceAbnormalStateItem[] = [
  */
 export const deviceStatusUiList: DeviceStatusUiItem[] = [
   {
-    value: 'WAITING',
-    text: '可销售',
-    actionText: '',
+    value: "WAITING",
+    text: "可销售",
+    actionText: "",
     actions: [],
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
     icon: deviceWaitingIcon.src,
   },
   {
-    value: 'SHIPPED',
-    text: '已售出',
-    actionText: '取消退货',
-    actions: ['RETURNED'],
+    value: "SHIPPED",
+    text: "已售出",
+    actionText: "取消退货",
+    actions: ["RETURNED"],
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
     icon: deviceShippedIcon.src,
   },
   {
-    value: 'RETURNED',
-    text: '已退款',
-    actionText: '退货',
-    actions: ['SHIPPED', 'DESTROYED'],
+    value: "RETURNED",
+    text: "已退款",
+    actionText: "退货",
+    actions: ["SHIPPED", "DESTROYED"],
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
     icon: deviceReturnedIcon.src,
   },
   {
-    value: 'DESTROYED',
-    text: '已销毁',
-    actionText: '销毁',
+    value: "DESTROYED",
+    text: "已销毁",
+    actionText: "销毁",
     actions: [],
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
     icon: deviceDestroyedIcon.src,
@@ -141,16 +141,16 @@ export const deviceStatusUiList: DeviceStatusUiItem[] = [
 
 export const deviceStockStatusUiList: DeviceStockStatusUiItem[] = [
   {
-    value: 'IN_STOCK',
-    text: '在库',
-    actionText: '入库',
+    value: "IN_STOCK",
+    text: "在库",
+    actionText: "入库",
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
     icon: inStockIcon.src,
   },
   {
-    value: 'STOCK_OUT',
-    text: '未在库',
-    actionText: '出库',
+    value: "STOCK_OUT",
+    text: "未在库",
+    actionText: "出库",
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
     icon: stockOutIcon.src,
   },

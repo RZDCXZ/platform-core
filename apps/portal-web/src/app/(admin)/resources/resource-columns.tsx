@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { ymdhms } from '@repo/ts-utils/helpers';
-import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { FileThumbnail } from '@repo/ui/file-preview';
-import { Eye, Pencil, Trash } from '@repo/ui/icons';
-import { Tooltip } from '@repo/ui/tooltip';
-import Link from 'next/link';
+import { ymdhms } from "@repo/ts-utils/helpers";
+import { Badge } from "@repo/ui/badge";
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { FileThumbnail } from "@repo/ui/file-preview";
+import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import { Tooltip } from "@repo/ui/tooltip";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Resource } from '@/features/resource';
-import { permissions, routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Resource } from "@/features/resource";
+import { permissions, routes } from "@/lib/routes";
 
 const columnHelper = createColumnHelper<Resource>();
 
@@ -21,12 +21,12 @@ export const getResourceColumns = ({
   onDelete: (id: string) => void;
 }) => {
   return [
-    columnHelper.accessor('id', {
-      header: '资源 ID',
+    columnHelper.accessor("id", {
+      header: "资源 ID",
     }),
 
-    columnHelper.accessor('name', {
-      header: '资源',
+    columnHelper.accessor("name", {
+      header: "资源",
       cell: ({ row }) => (
         <div className="flex gap-3 items-center">
           {row.original.url ? <FileThumbnail file={row.original.url} /> : null}
@@ -35,8 +35,8 @@ export const getResourceColumns = ({
       ),
     }),
 
-    columnHelper.accessor('labels', {
-      header: '标签',
+    columnHelper.accessor("labels", {
+      header: "标签",
       cell: ({ row }) => (
         <div className="flex gap-3 flex-wrap w-80">
           {row.original.labels?.map((label, index) => (
@@ -52,10 +52,10 @@ export const getResourceColumns = ({
       ),
     }),
 
-    columnHelper.accessor('contentType', {
-      header: '文件类型',
+    columnHelper.accessor("contentType", {
+      header: "文件类型",
       cell: ({ row }) => (
-        <Tooltip message={row.original.contentType || ''}>
+        <Tooltip message={row.original.contentType || ""}>
           <div className="max-w-[200px] truncate">
             {row.original.contentType}
           </div>
@@ -64,24 +64,24 @@ export const getResourceColumns = ({
     }),
 
     columnHelper.accessor(
-      (row) => (row.createAt ? ymdhms(row.createAt) : '--'),
+      (row) => (row.createAt ? ymdhms(row.createAt) : "--"),
       {
-        id: 'createAt',
-        header: '创建时间',
+        id: "createAt",
+        header: "创建时间",
         enableSorting: true,
       },
     ),
     columnHelper.accessor(
-      (row) => (row.updateAt ? ymdhms(row.updateAt) : '--'),
+      (row) => (row.updateAt ? ymdhms(row.updateAt) : "--"),
       {
-        id: 'updateAt',
-        header: '更新时间',
+        id: "updateAt",
+        header: "更新时间",
         enableSorting: true,
       },
     ),
     columnHelper.display({
-      id: 'actions',
-      header: '操作',
+      id: "actions",
+      header: "操作",
       cell: ({ row }) => (
         <ResourceTableAction id={row.original.id} onDelete={onDelete} />
       ),

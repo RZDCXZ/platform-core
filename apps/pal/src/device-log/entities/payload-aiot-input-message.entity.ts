@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsMongoId,
@@ -8,57 +8,57 @@ import {
   IsOptional,
   IsString,
   IsUUID,
-} from 'class-validator';
+} from "class-validator";
 
 export enum AiotMessageEmotion {
   /**
    * 快乐或满足
    */
-  HAPPY = 'HAPPY',
+  HAPPY = "HAPPY",
   /**
    * 悲伤或失落
    */
-  SAD = 'SAD',
+  SAD = "SAD",
   /**
    * 愤怒或不满
    */
-  ANGRY = 'ANGRY',
+  ANGRY = "ANGRY",
   /**
    * 害怕或担忧
    */
-  FEARFUL = 'FEARFUL',
+  FEARFUL = "FEARFUL",
   /**
    * 惊讶或不可思议
    */
-  SURPRISED = 'SURPRISED',
+  SURPRISED = "SURPRISED",
   /**
    * 厌恶或反感
    */
-  DISGUSTED = 'DISGUSTED',
+  DISGUSTED = "DISGUSTED",
   /**
    * 没有特别情绪，或者情绪不明显
    */
-  NEUTRAL = 'NEUTRAL',
+  NEUTRAL = "NEUTRAL",
   /**
    * 困惑或不确定
    */
-  CONFUSED = 'CONFUSED',
+  CONFUSED = "CONFUSED",
   /**
    * 兴奋或热情
    */
-  EXCITED = 'EXCITED',
+  EXCITED = "EXCITED",
   /**
    * 感激或感谢
    */
-  GRATEFUL = 'GRATEFUL',
+  GRATEFUL = "GRATEFUL",
   /**
    * 希望或期待
    */
-  HOPEFUL = 'HOPEFUL',
+  HOPEFUL = "HOPEFUL",
   /**
    * 爱慕或喜爱
    */
-  LOVE = 'LOVE',
+  LOVE = "LOVE",
 }
 
 export class DeviceLogPayloadAiotInputMessage {
@@ -88,7 +88,7 @@ export class DeviceLogPayloadAiotInputMessage {
    */
   @IsNotEmpty()
   @IsEnum(AiotMessageEmotion)
-  @ApiProperty({ enum: AiotMessageEmotion, enumName: 'AiotMessageEmotion' })
+  @ApiProperty({ enum: AiotMessageEmotion, enumName: "AiotMessageEmotion" })
   emotion: AiotMessageEmotion;
 
   /**

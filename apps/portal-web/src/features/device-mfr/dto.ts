@@ -1,6 +1,6 @@
-import type { DeviceMfr as BaseDeviceMfr } from '@haivivi/pms-sdk-ts-fetch';
+import type { DeviceMfr as BaseDeviceMfr } from "@haivivi/pms-sdk-ts-fetch";
 
-import type { DeviceMfr } from './types';
+import type { DeviceMfr } from "./types";
 
 /**
  * 转换制造商

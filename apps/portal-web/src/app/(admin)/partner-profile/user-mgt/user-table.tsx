@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { cn } from '@repo/ui/helpers';
-import { Plus } from '@repo/ui/icons';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { cn } from "@repo/ui/helpers";
+import { Plus } from "@repo/ui/icons";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { stringToSortingState } from '@/helpers/search';
-import { routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { stringToSortingState } from "@/helpers/search";
+import { routes } from "@/lib/routes";
 
-import { usePartnerProfile } from './use-partner-profile';
-import { getUserColumns } from './user-columns';
+import { usePartnerProfile } from "./use-partner-profile";
+import { getUserColumns } from "./user-columns";
 
 interface UserTableProps {
   className?: string;
@@ -35,7 +35,7 @@ function UserTable({ className }: UserTableProps) {
   });
 
   return (
-    <div className={cn('min-w-0 flex flex-col h-full space-y-2', className)}>
+    <div className={cn("min-w-0 flex flex-col h-full space-y-2", className)}>
       <div className="flex items-center justify-between flex-shrink-0">
         <div className="inline-flex items-center gap-3">
           <h2 className="text-lg font-semibold truncate">

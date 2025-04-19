@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { ChatTopicService } from './chat-topic.service';
-import { CreateChatTopicDto } from './dto/create-chat-topic.dto';
-import { ListChatTopicQuery } from './dto/list-chat-topic.dto';
-import { UpdateChatTopicDto } from './dto/update-chat-topic.dto';
-import { ChatTopic } from './entities/chat-topic.entity';
+import { ChatTopicService } from "./chat-topic.service";
+import { CreateChatTopicDto } from "./dto/create-chat-topic.dto";
+import { ListChatTopicQuery } from "./dto/list-chat-topic.dto";
+import { UpdateChatTopicDto } from "./dto/update-chat-topic.dto";
+import { ChatTopic } from "./entities/chat-topic.entity";
 
-@ApiTags('chat-topics')
+@ApiTags("chat-topics")
 @ApiBearerAuth()
-@Controller('chat-topics')
+@Controller("chat-topics")
 export class ChatTopicController {
   constructor(private readonly chatTopicService: ChatTopicService) {}
 
   /**
    * Create chatTopic
    */
-  @ApiOperation({ operationId: 'createChatTopic' })
+  @ApiOperation({ operationId: "createChatTopic" })
   @ApiCreatedResponse({
-    description: 'The chatTopic has been successfully created.',
+    description: "The chatTopic has been successfully created.",
     type: ChatTopic,
   })
   @Post()
@@ -52,29 +52,29 @@ export class ChatTopicController {
   /**
    * List chatTopis
    */
-  @ApiOperation({ operationId: 'listChatTopics' })
+  @ApiOperation({ operationId: "listChatTopics" })
   @ApiOkResponse({
-    description: 'A paged array of chatTopics.',
+    description: "A paged array of chatTopics.",
     type: [ChatTopic],
   })
   @Get()
   async list(@Query() query: ListChatTopicQuery, @Res() res: Response) {
     const count = await this.chatTopicService.count(query);
     const data = await this.chatTopicService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find chatTopic by id
    */
-  @ApiOperation({ operationId: 'getChatTopic' })
+  @ApiOperation({ operationId: "getChatTopic" })
   @ApiOkResponse({
-    description: 'The chatTopic with expected id.',
+    description: "The chatTopic with expected id.",
     type: ChatTopic,
   })
-  @Get(':chatTopicId')
-  async get(@Param('chatTopicId') chatTopicId: string) {
+  @Get(":chatTopicId")
+  async get(@Param("chatTopicId") chatTopicId: string) {
     const chatTopic = await this.chatTopicService.get(chatTopicId);
     if (!chatTopic)
       throw new NotFoundException({
@@ -82,7 +82,7 @@ export class ChatTopicController {
         message: `ChatTopic ${chatTopicId} not found.`,
         details: [
           {
-            field: 'chatTopicId',
+            field: "chatTopicId",
             message: `ChatTopic ${chatTopicId} not found.`,
           },
         ],
@@ -93,14 +93,14 @@ export class ChatTopicController {
   /**
    * Update chatTopic
    */
-  @ApiOperation({ operationId: 'updateChatTopic' })
+  @ApiOperation({ operationId: "updateChatTopic" })
   @ApiOkResponse({
-    description: 'The chatTopic updated.',
+    description: "The chatTopic updated.",
     type: ChatTopic,
   })
-  @Patch(':chatTopicId')
+  @Patch(":chatTopicId")
   async update(
-    @Param('chatTopicId') chatTopicId: string,
+    @Param("chatTopicId") chatTopicId: string,
     @Body() updateDto: UpdateChatTopicDto,
   ) {
     const chatTopic = await this.chatTopicService.update(
@@ -113,7 +113,7 @@ export class ChatTopicController {
         message: `ChatTopic ${chatTopicId} not found.`,
         details: [
           {
-            field: 'chatTopicId',
+            field: "chatTopicId",
             message: `ChatTopic ${chatTopicId} not found.`,
           },
         ],
@@ -124,11 +124,11 @@ export class ChatTopicController {
   /**
    * Delete chatTopic
    */
-  @ApiOperation({ operationId: 'deleteChatTopic' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteChatTopic" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':chatTopicId')
-  async delete(@Param('chatTopicId') chatTopicId: string) {
+  @Delete(":chatTopicId")
+  async delete(@Param("chatTopicId") chatTopicId: string) {
     await this.chatTopicService.delete(chatTopicId);
   }
 }

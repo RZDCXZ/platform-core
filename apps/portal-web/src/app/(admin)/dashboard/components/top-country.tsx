@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { Globe2, Eye } from '@repo/ui/icons';
-import dynamic from 'next/dynamic';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { Globe2, Eye } from "@repo/ui/icons";
+import dynamic from "next/dynamic";
 
-import { LoadingEffect } from '@/components/loading-effect';
+import { LoadingEffect } from "@/components/loading-effect";
 
 const TopCountryChart = dynamic(
-  () => import('./top-country-chart').then((d) => d.DashboardTopCountryChart),
+  () => import("./top-country-chart").then((d) => d.DashboardTopCountryChart),
   {
     ssr: false,
     loading: () => <LoadingEffect className="m-5" height={290} />,

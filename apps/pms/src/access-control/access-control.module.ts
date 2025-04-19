@@ -1,5 +1,5 @@
-import { Module } from '@nestjs/common';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
+import { Module } from "@nestjs/common";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
 
 @Module({
   imports: [],

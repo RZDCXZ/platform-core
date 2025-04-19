@@ -1,7 +1,7 @@
-import AdminLayout from '@/app/(admin)/(layout)';
-import { DceLeftbar } from '@/app/(admin)/dce/dce-leftbar';
+import AdminLayout from "@/app/(admin)/(layout)";
+import { DceLeftbar } from "@/app/(admin)/dce/dce-leftbar";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 interface AppLayoutLayoutProps {
   children: React.ReactNode;
 }

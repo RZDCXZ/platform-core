@@ -1,26 +1,26 @@
-import { createHash } from 'crypto';
+import { createHash } from "crypto";
 
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { DeleteResult, Model } from 'mongoose';
+import { BadRequestException, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { DeleteResult, Model } from "mongoose";
 
-import { toJsonlines } from 'src/lib/jsonlines';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { mutiload } from 'src/lib/s3';
-import { sortFilterByIndex } from 'src/lib/sort';
+import { toJsonlines } from "src/lib/jsonlines";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { mutiload } from "src/lib/s3";
+import { sortFilterByIndex } from "src/lib/sort";
 
-import { CreateDeviceLogBackupDto } from './dto/create-device-log-backups.dto';
-import { ListDeviceLogBackupQuery } from './dto/list-device-log-backup.dto';
+import { CreateDeviceLogBackupDto } from "./dto/create-device-log-backups.dto";
+import { ListDeviceLogBackupQuery } from "./dto/list-device-log-backup.dto";
 import {
   DeviceLogBackup,
   DeviceLogBackupDocument,
   DeviceLogBackupStatus,
-} from './entities/device-log-backup.entity';
+} from "./entities/device-log-backup.entity";
 import {
   DEVICE_LOG_INDEX,
   DeviceLog,
   DeviceLogDocument,
-} from './entities/device-log.entity';
+} from "./entities/device-log.entity";
 
 @Injectable()
 export class DeviceLogBackupService {
@@ -40,8 +40,8 @@ export class DeviceLogBackupService {
       ...objectIds,
       startTime.toISOString(),
       endTime.toISOString(),
-    ].join(',');
-    return 'v2_' + createHash('md5').update(key).digest('base64url');
+    ].join(",");
+    return "v2_" + createHash("md5").update(key).digest("base64url");
   }
 
   async create(
@@ -73,7 +73,7 @@ export class DeviceLogBackupService {
       })
       .sort({ createdAt: 1 });
     if (!deviceLogs.length) {
-      throw new BadRequestException('No device logs found.');
+      throw new BadRequestException("No device logs found.");
     }
     const objectIds = deviceLogs.map((log) => log._id as string);
     const timeRange = {
@@ -180,13 +180,13 @@ export class DeviceLogBackupService {
    * 查询出全部记录的 ID （主要用于定时任务中推送队列）
    */
   listAllRecoredWithId(
-    query: Omit<ListDeviceLogBackupQuery, '_limit' | '_offset'>,
+    query: Omit<ListDeviceLogBackupQuery, "_limit" | "_offset">,
   ): Promise<DeviceLogBackupDocument[]> {
     const { sort, filter } = buildMongooseQuery(query);
     return this.deviceLogBackupModel
       .find(filter)
       .sort(sort)
-      .select('_id')
+      .select("_id")
       .exec();
   }
 
@@ -266,7 +266,7 @@ export class DeviceLogBackupService {
 
     const jsonlData = await toJsonlines(deviceLogs);
 
-    const md5 = createHash('md5').update(jsonlData).digest('base64');
+    const md5 = createHash("md5").update(jsonlData).digest("base64");
     try {
       const fileName = `${key}.jsonl`;
       const objName = `device_logs/v1/${fileName}`;
@@ -284,7 +284,7 @@ export class DeviceLogBackupService {
           deviceLogBackupId,
           {
             status: DeviceLogBackupStatus.CLOSE,
-            remark: '',
+            remark: "",
           },
           { new: true },
         );
@@ -294,25 +294,25 @@ export class DeviceLogBackupService {
           _id: { $in: deviceLogs.map((v) => v._id) },
         });
         if (deletedCount !== deviceLogs.length) {
-          throw new Error('deviceLogs are not deleted completely');
+          throw new Error("deviceLogs are not deleted completely");
         }
 
         // 确保deviceLogs删除之后删除logIds字段
         result = await this.deviceLogBackupModel.findByIdAndUpdate(
           deviceLogBackupId,
-          { $unset: { logIds: '' } },
+          { $unset: { logIds: "" } },
           { new: true },
         );
         return result;
       } else {
-        console.error('Filed to save device log to disk', res.error);
+        console.error("Filed to save device log to disk", res.error);
         await this.deviceLogBackupModel.findByIdAndUpdate(deviceLogBackupId, {
           remark: JSON.stringify(res.error),
         });
         throw new BadRequestException(res.error.toString());
       }
     } catch (error) {
-      console.error('Filed to save device log to disk', error);
+      console.error("Filed to save device log to disk", error);
       await this.deviceLogBackupModel.findByIdAndUpdate(deviceLogBackupId, {
         remark: JSON.stringify(error),
       });
@@ -334,55 +334,55 @@ const logBackupPipeline = (startDate: Date, endDate: Date) => [
   },
   {
     $addFields: {
-      dateOnly: { $dateTrunc: { date: '$createAt', unit: 'day' } },
+      dateOnly: { $dateTrunc: { date: "$createAt", unit: "day" } },
     },
   },
   {
     $group: {
       _id: {
-        date: '$dateOnly',
-        source: '$source',
-        type: '$type',
-        userId: '$userId',
-        userScope: '$userScope',
-        userIds: '$userIds',
-        virtualDeviceIds: '$virtualDeviceIds',
-        gearIds: '$gearIds',
-        characterIds: '$characterIds',
-        chatTopicIds: '$chatTopicIds',
-        reportIds: '$reportIds',
-        achievementIds: '$achievementIds',
-        achievementTypeIds: '$achievementTypeIds',
-        achievementProgressIds: '$achievementProgressIds',
-        deviceSeries: '$deviceSeries',
+        date: "$dateOnly",
+        source: "$source",
+        type: "$type",
+        userId: "$userId",
+        userScope: "$userScope",
+        userIds: "$userIds",
+        virtualDeviceIds: "$virtualDeviceIds",
+        gearIds: "$gearIds",
+        characterIds: "$characterIds",
+        chatTopicIds: "$chatTopicIds",
+        reportIds: "$reportIds",
+        achievementIds: "$achievementIds",
+        achievementTypeIds: "$achievementTypeIds",
+        achievementProgressIds: "$achievementProgressIds",
+        deviceSeries: "$deviceSeries",
       },
-      objectIds: { $push: '$_id' }, // 收集符合条件的 ObjectId
+      objectIds: { $push: "$_id" }, // 收集符合条件的 ObjectId
       size: { $sum: 1 },
-      minCreateAt: { $min: '$createAt' },
-      maxCreateAt: { $max: '$createAt' },
+      minCreateAt: { $min: "$createAt" },
+      maxCreateAt: { $max: "$createAt" },
     },
   },
   {
     $project: {
       _id: 0,
-      source: '$_id.source',
-      type: '$_id.type',
-      userId: '$_id.userId',
-      userScope: '$_id.userScope',
-      userIds: '$_id.userIds',
-      virtualDeviceIds: '$_id.virtualDeviceIds',
-      gearIds: '$_id.gearIds',
-      characterIds: '$_id.characterIds',
-      chatTopicIds: '$_id.chatTopicIds',
-      reportIds: '$_id.reportIds',
-      achievementIds: '$_id.achievementIds',
-      achievementTypeIds: '$_id.achievementTypeIds',
-      achievementProgressIds: '$_id.achievementProgressIds',
-      deviceSeries: '$_id.deviceSeries',
+      source: "$_id.source",
+      type: "$_id.type",
+      userId: "$_id.userId",
+      userScope: "$_id.userScope",
+      userIds: "$_id.userIds",
+      virtualDeviceIds: "$_id.virtualDeviceIds",
+      gearIds: "$_id.gearIds",
+      characterIds: "$_id.characterIds",
+      chatTopicIds: "$_id.chatTopicIds",
+      reportIds: "$_id.reportIds",
+      achievementIds: "$_id.achievementIds",
+      achievementTypeIds: "$_id.achievementTypeIds",
+      achievementProgressIds: "$_id.achievementProgressIds",
+      deviceSeries: "$_id.deviceSeries",
       size: 1,
       timeRange: {
-        start: '$minCreateAt',
-        end: '$maxCreateAt',
+        start: "$minCreateAt",
+        end: "$maxCreateAt",
       },
       status: DeviceLogBackupStatus.OPEN, // 添加 status 字段，值为 'OPEN'
       objectIds: 1, // 收集 ObjectId

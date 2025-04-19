@@ -3,19 +3,19 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { UpdateProviderDto } from './update-provider.dto';
+import { UpdateProviderDto } from "./update-provider.dto";
 
 const sortParams = getSortParams({});
 
 export class ListProviderQuery extends IntersectionType(
-  PickType(UpdateProviderDto, ['projectId', 'type', 'code', 'status']),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateProviderDto, ["projectId", "type", "code", "status"]),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -29,10 +29,10 @@ export class ListProviderQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString()
-  'name_like'?: string;
+  "name_like"?: string;
 
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 }

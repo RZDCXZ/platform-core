@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { lodash } from '@repo/ts-utils/lodash';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { lodash } from "@repo/ts-utils/lodash";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { updqatePartnerById } from '@/app/(admin)/partners/action';
-import type { EditPartnerSchemaType } from '@/app/(admin)/partners/schema';
-import { editPartnerSchema } from '@/app/(admin)/partners/schema';
-import type { Namespace } from '@/features/namespace';
-import type { Partner } from '@/features/partner';
-import type { Product } from '@/features/product';
-import { getRoleText } from '@/features/role';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import { updqatePartnerById } from "@/app/(admin)/partners/action";
+import type { EditPartnerSchemaType } from "@/app/(admin)/partners/schema";
+import { editPartnerSchema } from "@/app/(admin)/partners/schema";
+import type { Namespace } from "@/features/namespace";
+import type { Partner } from "@/features/partner";
+import type { Product } from "@/features/product";
+import { getRoleText } from "@/features/role";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 interface HookProp {
   partner: Partner;
@@ -72,11 +72,11 @@ const useHook = ({
           namespaces: partner.acl?.namespaces || [],
           products: partner.acl?.products || [],
         },
-        fullName: partner.fullName || '',
-        usciCode: partner.usciCode || '',
-        contactName: partner.contactName || '',
-        contactNum: partner.contactNum || '',
-        licensePic: partner.licensePic || '',
+        fullName: partner.fullName || "",
+        usciCode: partner.usciCode || "",
+        contactName: partner.contactName || "",
+        contactNum: partner.contactNum || "",
+        licensePic: partner.licensePic || "",
       },
     });
 
@@ -92,12 +92,12 @@ const useHook = ({
     setIsLoading(true);
     const response = await updqatePartnerById(partner.id, data);
     if (response.success) {
-      toaster.success('合作伙伴已更新');
+      toaster.success("合作伙伴已更新");
       router.push(routes.apps.partner.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '合作伙伴更新失败');
+      toaster.error(response.message || "合作伙伴更新失败");
     }
     setIsLoading(false);
   });

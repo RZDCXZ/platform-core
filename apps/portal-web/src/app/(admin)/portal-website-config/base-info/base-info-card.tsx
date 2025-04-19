@@ -1,16 +1,16 @@
-'use client';
-import React from 'react';
+"use client";
+import React from "react";
 
-import { Card, CardBody } from '@repo/ui/cards';
+import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
-import { FilePreview } from '@repo/ui/file-preview';
+} from "@repo/ui/description";
+import { FilePreview } from "@repo/ui/file-preview";
 
-import logoImg from '@/assets/images/logo/logo.svg';
-import type { PortalBaseInfo } from '@/features/portal-website-config';
+import logoImg from "@/assets/images/logo/logo.svg";
+import type { PortalBaseInfo } from "@/features/portal-website-config";
 
 interface IPortalBaseInfoProps {
   baseInfo?: PortalBaseInfo;
@@ -29,12 +29,12 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
             </DescriptionItem>
             <DescriptionItem key="2" label="联系电话:">
               <p className="mt-2 text-gray-500" data-cy="base-info-contact">
-                {baseInfo?.contactNum || '--'}
+                {baseInfo?.contactNum || "--"}
               </p>
             </DescriptionItem>
             <DescriptionItem key="3" label="欢迎语:">
               <p className="mt-2 text-gray-500" data-cy="base-info-welcome">
-                {baseInfo?.welcomeMessage || '--'}
+                {baseInfo?.welcomeMessage || "--"}
               </p>
             </DescriptionItem>
           </DescriptionContent>

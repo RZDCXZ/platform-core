@@ -1,6 +1,6 @@
-import fs from 'fs';
-import os from 'os';
-import { Readable, Stream } from 'stream';
+import fs from "fs";
+import os from "os";
+import { Readable, Stream } from "stream";
 
 import {
   ERPSyncRecord,
@@ -9,17 +9,17 @@ import {
   updateErpSyncRecord,
   UpdateERPSyncRecordDto,
   Warehouse,
-} from '@haivivi/portal-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
-import dayjs from '@repo/ts-utils/dayjs';
+} from "@haivivi/portal-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
+import dayjs from "@repo/ts-utils/dayjs";
 
-import { settings } from 'src/config';
-import { excelStreamingReader } from 'src/lib/excel/streaming-reader';
-import { getObjectStream, headObject, mutiload } from 'src/lib/s3';
+import { settings } from "src/config";
+import { excelStreamingReader } from "src/lib/excel/streaming-reader";
+import { getObjectStream, headObject, mutiload } from "src/lib/s3";
 
-import { DeviceService } from './device.service';
-import { OutboundData, InBoundData } from './dto/sync-erp.dto';
-import { DeviceStatus, DeviceStockStatus } from './entities/device.entity';
+import { DeviceService } from "./device.service";
+import { OutboundData, InBoundData } from "./dto/sync-erp.dto";
+import { DeviceStatus, DeviceStockStatus } from "./entities/device.entity";
 
 type ErpSyncValidateResult = {
   data: OutboundData | InBoundData;
@@ -47,23 +47,23 @@ export class DeviceScheduleService {
       throw new Error(`file: ${input} not exist`);
     }
 
-    if (status === 'SUCCESS' || status === 'SYNCING') {
+    if (status === "SUCCESS" || status === "SYNCING") {
       throw new Error(`erpSyncRecord status error: ${status}`);
     }
 
     // 检测配置是否存在
     const { syncConfigWdtWeiWaiXuLie } = partner;
     if (!syncConfigWdtWeiWaiXuLie) {
-      throw new Error('syncConfigWdtWeiWaiXuLie not exist');
+      throw new Error("syncConfigWdtWeiWaiXuLie not exist");
     }
 
     const { warehouse, store } = syncConfigWdtWeiWaiXuLie;
     if (!warehouse) {
-      throw new Error('warehouse not exist');
+      throw new Error("warehouse not exist");
     }
 
     if (!store) {
-      throw new Error('store not exist');
+      throw new Error("store not exist");
     }
 
     return erpSyncRecordRes.data;
@@ -92,18 +92,18 @@ export class DeviceScheduleService {
       string,
       { time: string | number; rowNumber: number }
     >();
-    await excelStreamingReader(file, ['SN码', '时间'], async (rows) => {
+    await excelStreamingReader(file, ["SN码", "时间"], async (rows) => {
       for (const row of rows) {
-        const sn = row['SN码'];
-        const time = row['时间'];
+        const sn = row["SN码"];
+        const time = row["时间"];
         if (!validSnRowNumberMap.has(sn)) {
           validSnRowNumberMap.set(sn, { time, rowNumber: row.rowNumber });
         } else {
           const currentData = validSnRowNumberMap.get(sn);
           // 时间的类型为string时使用dayjs进行比较
           if (
-            typeof time === 'string' &&
-            typeof currentData.time === 'string' &&
+            typeof time === "string" &&
+            typeof currentData.time === "string" &&
             dayjs(time).diff(currentData.time) > 0
           ) {
             validSnRowNumberMap.set(sn, { time, rowNumber: row.rowNumber });
@@ -111,8 +111,8 @@ export class DeviceScheduleService {
 
           // 时间的类型为number时直接比较大小
           if (
-            typeof time === 'number' &&
-            typeof currentData.time === 'number' &&
+            typeof time === "number" &&
+            typeof currentData.time === "number" &&
             time > currentData.time
           ) {
             validSnRowNumberMap.set(sn, { time, rowNumber: row.rowNumber });
@@ -139,18 +139,18 @@ export class DeviceScheduleService {
     warehouses: Warehouse[],
     stores: Store[],
   ): ErpSyncValidateResult {
-    const sn = originRow['SN码'];
-    const warehouseName = originRow['仓库'];
-    const businessType = originRow['业务类型'];
-    const salesOrderNo = originRow['原始单号'];
-    const storeName = originRow['店铺'];
+    const sn = originRow["SN码"];
+    const warehouseName = originRow["仓库"];
+    const businessType = originRow["业务类型"];
+    const salesOrderNo = originRow["原始单号"];
+    const storeName = originRow["店铺"];
 
-    let error = '';
+    let error = "";
     if (!sn) {
       error = `格式错误：缺少SN码`;
     }
     let data: OutboundData | InBoundData;
-    if (businessType === '销售出库') {
+    if (businessType === "销售出库") {
       const store = stores.find((v) => v.name === storeName);
       if (!store) {
         error = `未配置：店铺[${storeName}]未配置`;
@@ -166,7 +166,7 @@ export class DeviceScheduleService {
           salesOrderNo,
         };
       }
-    } else if (['委外入库', '采购入库', '退货入库'].includes(businessType)) {
+    } else if (["委外入库", "采购入库", "退货入库"].includes(businessType)) {
       const warehouse = warehouses.find((v) => v.name === warehouseName);
       if (!warehouse) {
         error = `未配置：仓库[${warehouseName}]未配置`;
@@ -174,7 +174,7 @@ export class DeviceScheduleService {
         data = {
           sn,
           status:
-            warehouse.type === 'AFTER_SALE'
+            warehouse.type === "AFTER_SALE"
               ? DeviceStatus.RETURNED
               : DeviceStatus.WAITING,
           stockStateStatus: DeviceStockStatus.IN_STOCK,
@@ -194,10 +194,10 @@ export class DeviceScheduleService {
 
   appendMultipleLines(filePath: string, lines: string[]) {
     fs.appendFileSync(filePath, lines.join(os.EOL), {
-      encoding: 'utf-8',
+      encoding: "utf-8",
     });
     fs.appendFileSync(filePath, os.EOL, {
-      encoding: 'utf-8',
+      encoding: "utf-8",
     });
   }
 
@@ -220,12 +220,12 @@ export class DeviceScheduleService {
     this.appendMultipleLines(logPath, [`开始解析文件${input}`]);
     await excelStreamingReader(
       file,
-      ['SN码', '仓库', '业务类型', '原始单号', '店铺'],
+      ["SN码", "仓库", "业务类型", "原始单号", "店铺"],
       async (rows) => {
         const logs: string[] = [];
         const batch: (OutboundData | InBoundData)[] = [];
         for (const row of rows) {
-          const sn = row['SN码'];
+          const sn = row["SN码"];
           const validSnRowNumber = validSnRowNumberMap.get(sn);
           // 不是有效的sn数据，跳过
           if (validSnRowNumber !== row.rowNumber) {
@@ -242,7 +242,7 @@ export class DeviceScheduleService {
             if (isValid) {
               batch.push(data);
               logs.push(
-                `line ${row.rowNumber}: ${'outboundType' in data ? '销售状态一致，库存状态一致，零售单号一致' : `销售状态修改为 ${data.status}, 库存状态修改为 IN_STOCK`}`,
+                `line ${row.rowNumber}: ${"outboundType" in data ? "销售状态一致，库存状态一致，零售单号一致" : `销售状态修改为 ${data.status}, 库存状态修改为 IN_STOCK`}`,
               );
               successCount++;
             } else {
@@ -279,8 +279,8 @@ export class DeviceScheduleService {
     const stream = (await getObjectStream(url)) as Readable;
     stream.pipe(writer);
     return new Promise((resolve, reject) => {
-      stream.on('end', resolve);
-      stream.on('error', reject);
+      stream.on("end", resolve);
+      stream.on("error", reject);
     });
   }
 }

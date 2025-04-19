@@ -1,1 +1,1 @@
-export * from './hash-password';
+export * from "./hash-password";

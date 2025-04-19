@@ -1,4 +1,4 @@
-import { toast, type ExternalToast } from 'sonner';
+import { toast, type ExternalToast } from "sonner";
 
 const useToast = () => {
   const show = (message: string, options?: ExternalToast) => {

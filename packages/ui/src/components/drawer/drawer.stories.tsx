@@ -95,33 +95,33 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始状态下抽屉应该是关闭的", async () => {
       // 检查抽屉元素是否存在但不可见
       const sideElement = canvasElement.querySelector(".ui-drawer-side");
       expect(sideElement).toBeTruthy();
-      
+
       // 检查是否未勾选抽屉的 checkbox
       const drawerToggle = canvas.getByLabelText("Drawer handler");
       expect(drawerToggle).not.toBeChecked();
     });
-    
+
     await step("点击按钮应该打开抽屉", async () => {
       // 点击打开抽屉按钮
       const openButton = canvas.getByText("Open Drawer");
       await userEvent.click(openButton);
-      
+
       // 等待抽屉打开并检查 checkbox 是否被勾选
       await waitFor(() => {
         const drawerToggle = canvas.getByLabelText("Drawer handler");
         expect(drawerToggle).toBeChecked();
       });
-      
+
       // 验证侧边栏内容是否可见
       const menuItem = canvas.getByText("Sidebar Item 1");
       expect(menuItem).toBeVisible();
     });
-    
+
     await step("点击遮罩层应该关闭抽屉", async () => {
       // 点击遮罩层
       const overlay = canvasElement.querySelector(".ui-drawer-overlay");
@@ -129,7 +129,7 @@ export const Default: Story = {
         throw new Error("Overlay element not found");
       }
       await userEvent.click(overlay);
-      
+
       // 等待抽屉关闭并检查 checkbox 是否未被勾选
       await waitFor(() => {
         const drawerToggle = canvas.getByLabelText("Drawer handler");
@@ -173,39 +173,39 @@ export const End: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始状态下右侧抽屉应该是关闭的", async () => {
       // 检查抽屉元素是否存在但不可见
       const drawer = canvasElement.querySelector(".ui-drawer");
       expect(drawer).toHaveClass("ui-drawer-end");
-      
+
       // 检查是否未勾选抽屉的 checkbox
       const drawerToggle = canvas.getByLabelText("Drawer handler");
       expect(drawerToggle).not.toBeChecked();
     });
-    
+
     await step("点击按钮应该打开右侧抽屉", async () => {
       // 点击打开抽屉按钮
       const openButton = canvas.getByText("Right Drawer");
       await userEvent.click(openButton);
-      
+
       // 等待抽屉打开并检查 checkbox 是否被勾选
       await waitFor(() => {
         const drawerToggle = canvas.getByLabelText("Drawer handler");
         expect(drawerToggle).toBeChecked();
       });
-      
+
       // 验证侧边栏内容是否可见
       const menuItem = canvas.getByText("Sidebar Item 1");
       expect(menuItem).toBeVisible();
     });
-    
+
     await step("验证抽屉的位置是在右侧", async () => {
       // 检查抽屉的类名，确保它有 drawer-end 类
       const drawer = canvasElement.querySelector(".ui-drawer");
       expect(drawer).toHaveClass("ui-drawer-end");
     });
-    
+
     await step("点击遮罩层应该关闭右侧抽屉", async () => {
       // 点击遮罩层
       const overlay = canvasElement.querySelector(".ui-drawer-overlay");
@@ -213,7 +213,7 @@ export const End: Story = {
         throw new Error("Overlay element not found");
       }
       await userEvent.click(overlay);
-      
+
       // 等待抽屉关闭并检查 checkbox 是否未被勾选
       await waitFor(() => {
         const drawerToggle = canvas.getByLabelText("Drawer handler");

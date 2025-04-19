@@ -1,37 +1,37 @@
-'use client';
+"use client";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { EditableCellCustomForm } from '@repo/ui/data-table';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { EditableCellCustomForm } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput } from '@repo/ui/forms';
-import Image from 'next/image';
-import { useForm } from 'react-hook-form';
+} from "@repo/ui/description";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput } from "@repo/ui/forms";
+import Image from "next/image";
+import { useForm } from "react-hook-form";
 
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import { FormUploadWithResource } from '@/components/upload-with-resource';
-import type { Character } from '@/features/character';
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormUploadWithResource } from "@/components/upload-with-resource";
+import type { Character } from "@/features/character";
 
-import type { EditCharacterAuthorInfoSchemaType } from './schema';
-import { editCharacterAuthorInfoSchema } from './schema';
-import { useCharacter } from './use-character';
+import type { EditCharacterAuthorInfoSchemaType } from "./schema";
+import { editCharacterAuthorInfoSchema } from "./schema";
+import { useCharacter } from "./use-character";
 
 export function AuthorInfoView({
   designer,
   animator,
 }: {
-  designer?: Character['designer'];
-  animator?: Character['animator'];
+  designer?: Character["designer"];
+  animator?: Character["animator"];
 }) {
   return (
     <Description>
       <DescriptionContent>
         <DescriptionItem key="1" label="创作者">
-          {designer?.name || '--'}
+          {designer?.name || "--"}
         </DescriptionItem>
         <DescriptionItem key="2" label="创作者头像">
           {designer?.avatar ? (
@@ -42,11 +42,11 @@ export function AuthorInfoView({
               width={64}
             />
           ) : (
-            '--'
+            "--"
           )}
         </DescriptionItem>
         <DescriptionItem key="3" label="动画作者">
-          {animator?.name || '--'}
+          {animator?.name || "--"}
         </DescriptionItem>
         <DescriptionItem key="4" label="动画作者头像">
           {animator?.avatar ? (
@@ -57,7 +57,7 @@ export function AuthorInfoView({
               width={64}
             />
           ) : (
-            '--'
+            "--"
           )}
         </DescriptionItem>
       </DescriptionContent>
@@ -70,21 +70,21 @@ export function AuthorInfoEditCell({
   designer,
   animator,
 }: {
-  id: Character['id'];
-  designer?: Character['designer'];
-  animator?: Character['animator'];
+  id: Character["id"];
+  designer?: Character["designer"];
+  animator?: Character["animator"];
 }) {
   const { control, reset, handleSubmit, formState } =
     useForm<EditCharacterAuthorInfoSchemaType>({
       resolver: zodResolver(editCharacterAuthorInfoSchema),
       defaultValues: {
         designer: {
-          name: designer?.name || '',
-          avatar: designer?.avatar || '',
+          name: designer?.name || "",
+          avatar: designer?.avatar || "",
         },
         animator: {
-          name: animator?.name || '',
-          avatar: animator?.avatar || '',
+          name: animator?.name || "",
+          avatar: animator?.avatar || "",
         },
       },
     });
@@ -124,7 +124,7 @@ export function AuthorInfoEditCell({
               <FormLabel htmlFor="designerAvatar" title="创作者头像" />
               <FormUploadWithResource
                 accept="image/*"
-                allowedResourceTypes={['image/']} // 允许的资源类型
+                allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={designer?.avatar ? [designer.avatar] : []}
                 dir="portal/character"
@@ -148,7 +148,7 @@ export function AuthorInfoEditCell({
               <FormLabel htmlFor="animatorAvatar" title="动画者头像" />
               <FormUploadWithResource
                 accept="image/*"
-                allowedResourceTypes={['image/']} // 允许的资源类型
+                allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={animator?.avatar ? [animator.avatar] : []}
                 dir="portal/character"

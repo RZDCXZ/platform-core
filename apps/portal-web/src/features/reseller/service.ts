@@ -1,15 +1,15 @@
-'use server';
+"use server";
 
-import { pms } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { pms } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toReseller } from './dto';
+import { toReseller } from "./dto";
 import type {
   CreateResellerDto,
   ListResellerQuery,
   Reseller,
   UpdateResellerDto,
-} from './types';
+} from "./types";
 
 /**
  * 列出经销商
@@ -28,7 +28,7 @@ export async function listReseller(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toReseller),
     total: _total !== null ? Number(_total) : 0,

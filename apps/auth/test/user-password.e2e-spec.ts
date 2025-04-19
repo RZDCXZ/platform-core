@@ -1,22 +1,22 @@
-import { faker } from '@faker-js/faker';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { CaptchaPurpose, CaptchaService } from 'src/captcha';
-import { settings } from 'src/config';
-import { MongoErrorsInterceptor } from 'src/mongo';
-import { NamespaceService } from 'src/namespace';
+import { AppModule } from "src/app.module";
+import { CaptchaPurpose, CaptchaService } from "src/captcha";
+import { settings } from "src/config";
+import { MongoErrorsInterceptor } from "src/mongo";
+import { NamespaceService } from "src/namespace";
 
-const scope = 'test';
-const phone = '12345678910';
-const email = 'test@test.com';
-const password = 'Test_password1234';
+const scope = "test";
+const phone = "12345678910";
+const email = "test@test.com";
+const password = "Test_password1234";
 
-describe('user password workflow (e2e)', () => {
+describe("user password workflow (e2e)", () => {
   let app: INestApplication;
   let namespaceService: NamespaceService;
   let captchaService: CaptchaService;
@@ -43,7 +43,7 @@ describe('user password workflow (e2e)', () => {
     await namespaceService.create({
       name: faker.company.name(),
       key: scope,
-      registerDefaultRoles: ['mock'],
+      registerDefaultRoles: ["mock"],
     });
   });
 
@@ -53,38 +53,38 @@ describe('user password workflow (e2e)', () => {
   });
 
   // 用手机号注册，并设置密码，然后用密码登录
-  it('register by phone with password, login', async () => {
+  it("register by phone with password, login", async () => {
     // 获取手机验证码
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.REGISTER,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.REGISTER,
     });
-    expect(captcha.key).toBe('+55' + phone);
+    expect(captcha.key).toBe("+55" + phone);
     expect(captcha.purpose).toBe(CaptchaPurpose.REGISTER);
-    expect(captcha.dialingPrefix).toBe('+55');
+    expect(captcha.dialingPrefix).toBe("+55");
 
     // 注册，并设置密码
     const registerResp = await request(app.getHttpServer())
-      .post('/me/@registerByPhone')
+      .post("/me/@registerByPhone")
       .send({
         phone,
         code: captcha.code,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
         password,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     const session = registerResp.body;
@@ -92,52 +92,52 @@ describe('user password workflow (e2e)', () => {
 
     // 使用账号密码登录
     const loginResp = await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
         scope,
-        login: '+55-' + phone,
+        login: "+55-" + phone,
         password,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     expect(loginResp.body.user.hasPassword).toBe(true);
   });
 
   // 用手机号注册带密码，修改密码时不填入原密码，应该失败
-  it('register by phone with password, reset password fail', async () => {
+  it("register by phone with password, reset password fail", async () => {
     // 获取手机验证码
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.REGISTER,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.REGISTER,
     });
-    expect(captcha.key).toBe('+55' + phone);
+    expect(captcha.key).toBe("+55" + phone);
     expect(captcha.purpose).toBe(CaptchaPurpose.REGISTER);
-    expect(captcha.dialingPrefix).toBe('+55');
+    expect(captcha.dialingPrefix).toBe("+55");
 
     // 注册，并设置密码
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@registerByPhone')
+      .post("/me/@registerByPhone")
       .send({
         phone,
         code: captcha.code,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
         password,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     const session = sessionResp.body;
@@ -147,10 +147,10 @@ describe('user password workflow (e2e)', () => {
 
     // 设置密码, 不设置原密码
     await request(app.getHttpServer())
-      .patch('/me/password')
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .patch("/me/password")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .send({
         newPassword: password,
       })
@@ -158,54 +158,54 @@ describe('user password workflow (e2e)', () => {
 
     // 设置密码，错误密码
     await request(app.getHttpServer())
-      .patch('/me/password')
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .patch("/me/password")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .send({
         newPassword: password,
-        oldPassword: 'wrong_password',
+        oldPassword: "wrong_password",
       })
       .expect(403);
   });
 
   // 用手机号注册，不设置密码，修改密码，用密码登录
-  it('register by phone without password, reset password, login', async () => {
+  it("register by phone without password, reset password, login", async () => {
     // 获取手机验证码
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.REGISTER,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.REGISTER,
     });
-    expect(captcha.key).toBe('+55' + phone);
+    expect(captcha.key).toBe("+55" + phone);
     expect(captcha.purpose).toBe(CaptchaPurpose.REGISTER);
-    expect(captcha.dialingPrefix).toBe('+55');
+    expect(captcha.dialingPrefix).toBe("+55");
 
     // 注册，不设置密码
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@registerByPhone')
-      .send({ phone, code: captcha.code, dialingPrefix: '+55', scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@registerByPhone")
+      .send({ phone, code: captcha.code, dialingPrefix: "+55", scope })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     const token = sessionResp.body.token;
 
     // 设置密码
     const resetPasswordResp = await request(app.getHttpServer())
-      .patch('/me/password')
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .patch("/me/password")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .send({
         newPassword: password,
       });
@@ -215,26 +215,26 @@ describe('user password workflow (e2e)', () => {
 
     // 使用账号密码登录
     const loginResp = await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
         scope,
-        login: '+55-' + phone,
+        login: "+55-" + phone,
         password,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     expect(loginResp.body.user.hasPassword).toBe(true);
   });
 
-  it('register by email with password, login', async () => {
+  it("register by email with password, login", async () => {
     // 获取邮箱验证码
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaByEmail')
+      .post("/captchas/@createCaptchaByEmail")
       .send({ email, purpose: CaptchaPurpose.REGISTER, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const captcha = await captchaService.getByKey(email, scope, {
       purpose: CaptchaPurpose.REGISTER,
@@ -244,10 +244,10 @@ describe('user password workflow (e2e)', () => {
 
     // 注册, 并设置密码
     const registerResp = await request(app.getHttpServer())
-      .post('/me/@registerByEmail')
+      .post("/me/@registerByEmail")
       .send({ email, code: captcha.code, scope, password })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     const session = registerResp.body;
@@ -255,14 +255,14 @@ describe('user password workflow (e2e)', () => {
 
     // 使用账号密码登录
     const loginResp = await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
         scope,
         login: email,
         password,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     expect(loginResp.body.user.hasPassword).toBe(true);

@@ -44,7 +44,7 @@ export function EditableCellUpload({
           const result =
             editorProps?.multiple || (editorProps?.maxFiles ?? 1) > 1
               ? files.map((f) => f.url)
-              : files[0]?.url ?? "";
+              : (files[0]?.url ?? "");
           queueMicrotask(() => {
             reset();
             validateAndUpdate(result);

@@ -1,27 +1,27 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CaptchaService } from './captcha.service';
+import { CaptchaService } from "./captcha.service";
 import {
   Captcha,
   CaptchaPurpose,
   CaptchaSchema,
-} from './entities/captcha.entity';
+} from "./entities/captcha.entity";
 
 const mockCaptcha = {
-  key: 'key',
-  code: '123456',
+  key: "key",
+  code: "123456",
   purpose: CaptchaPurpose.LOGIN,
-  scope: 'test',
+  scope: "test",
 };
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-auth-captcha-test`;
 
-describe('CaptchaService', () => {
+describe("CaptchaService", () => {
   let mongoConnection: Connection;
   let service: CaptchaService;
   let captchaModel: Model<Captcha>;
@@ -50,7 +50,7 @@ describe('CaptchaService', () => {
     await mongoConnection.close();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
@@ -63,10 +63,10 @@ describe('CaptchaService', () => {
     }
   });
 
-  describe('createCaptcha', () => {
-    it('should create a captcha', async () => {
+  describe("createCaptcha", () => {
+    it("should create a captcha", async () => {
       const captcha = await service.create({
-        scope: 'test',
+        scope: "test",
         ...mockCaptcha,
       });
       expect(captcha).toBeDefined();
@@ -74,24 +74,24 @@ describe('CaptchaService', () => {
     });
   });
 
-  describe('upsertCaptchaByKey', () => {
-    it('should upsert a captcha by key', async () => {
+  describe("upsertCaptchaByKey", () => {
+    it("should upsert a captcha by key", async () => {
       const { key, scope, ...rest } = mockCaptcha;
       const captcha = await service.upsertByKey(key, scope, rest);
 
       expect(captcha).toMatchObject(mockCaptcha);
 
-      const upsertDoc = { code: '234567' };
+      const upsertDoc = { code: "234567" };
       const upserted = await service.upsertByKey(key, scope, upsertDoc);
       expect(upserted).toBeDefined();
       expect(upserted).toMatchObject(upsertDoc);
     });
   });
 
-  describe('getCaptcha', () => {
-    it('should get a captcha', async () => {
+  describe("getCaptcha", () => {
+    it("should get a captcha", async () => {
       const captcha = await service.create({
-        scope: 'test',
+        scope: "test",
         ...mockCaptcha,
       });
       expect(captcha).toBeDefined();
@@ -102,10 +102,10 @@ describe('CaptchaService', () => {
     });
   });
 
-  describe('getCaptchaByKey', () => {
-    it('should get a captcha by key', async () => {
+  describe("getCaptchaByKey", () => {
+    it("should get a captcha by key", async () => {
       const captcha = await service.create({
-        scope: 'test',
+        scope: "test",
         ...mockCaptcha,
       });
       expect(captcha).toBeDefined();
@@ -118,7 +118,7 @@ describe('CaptchaService', () => {
 
       // 验证过期时间
       await service.update(founded.id, {
-        expireAt: dayjs().subtract(1, 'second').toDate(),
+        expireAt: dayjs().subtract(1, "second").toDate(),
       });
       expect(
         await service.getByKey(captcha.key, captcha.scope, {
@@ -131,25 +131,25 @@ describe('CaptchaService', () => {
     });
   });
 
-  describe('updateCaptcha', () => {
-    it('should update a captcha', async () => {
+  describe("updateCaptcha", () => {
+    it("should update a captcha", async () => {
       const captcha = await service.create({
-        scope: 'test',
+        scope: "test",
         ...mockCaptcha,
       });
       expect(captcha).toBeDefined();
 
-      const updateDoc = { code: '234567' };
+      const updateDoc = { code: "234567" };
       const updated = await service.update(captcha.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('deleteCaptcha', () => {
-    it('should delete a captcha', async () => {
+  describe("deleteCaptcha", () => {
+    it("should delete a captcha", async () => {
       const captcha = await service.create({
-        scope: 'test',
+        scope: "test",
         ...mockCaptcha,
       });
       expect(captcha).toBeDefined();

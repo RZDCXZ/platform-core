@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { FileUpload } from '@repo/ui/file-upload';
-import { Plus, Trash, X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
-import { Select } from '@repo/ui/select';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { FileUpload } from "@repo/ui/file-upload";
+import { Plus, Trash, X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Select } from "@repo/ui/select";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import { erpSyncTemplateUiList, type SyncSource } from '@/features/erp-sync';
-import { stringToSortingState } from '@/helpers/search';
-import { routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import { erpSyncTemplateUiList, type SyncSource } from "@/features/erp-sync";
+import { stringToSortingState } from "@/helpers/search";
+import { routes } from "@/lib/routes";
 
-import { getErpSyncRecordColumns } from './erp-sync-columns';
-import { useErpSync } from './use-erp-sync';
+import { getErpSyncRecordColumns } from "./erp-sync-columns";
+import { useErpSync } from "./use-erp-sync";
 
 export function ErpSyncTable() {
   const {
@@ -133,7 +133,7 @@ export function ErpSyncTable() {
                 multiple={false}
                 onUploadDone={(files) => {
                   // eslint-disable-next-line no-console -- ss
-                  console.log('files', files);
+                  console.log("files", files);
                   handleProcessFile(files);
                 }}
               />
@@ -143,7 +143,7 @@ export function ErpSyncTable() {
               <Select
                 className="border-none"
                 onChange={(value) => {
-                  if (typeof value === 'string' || typeof value === 'number') {
+                  if (typeof value === "string" || typeof value === "number") {
                     const selectedValue = value as SyncSource;
                     const selectedTemplate = erpSyncTemplateUiList.find(
                       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里目前就只有一个选项

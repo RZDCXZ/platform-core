@@ -1,6 +1,6 @@
-import Redis from 'ioredis';
+import Redis from "ioredis";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
 let redis: Redis;
 
@@ -10,7 +10,7 @@ declare const globalThis: {
 
 export function getRedisClient() {
   if (!redis) {
-    if (process.env.NODE_ENV === 'production') {
+    if (process.env.NODE_ENV === "production") {
       redis = new Redis(settings.redis.host);
     } else {
       if (!globalThis.redis) {

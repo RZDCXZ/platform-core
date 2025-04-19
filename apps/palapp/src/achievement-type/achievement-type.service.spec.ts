@@ -1,30 +1,30 @@
 import {
   getAchievementType,
   listAchievementType,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Test, TestingModule } from '@nestjs/testing';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Test, TestingModule } from "@nestjs/testing";
 
-import { AchievementTypeService } from './achievement-type.service';
-import { PalAppAchievementType } from './entities/achievement-type.entity';
+import { AchievementTypeService } from "./achievement-type.service";
+import { PalAppAchievementType } from "./entities/achievement-type.entity";
 
-jest.mock('@haivivi/pal-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/pal-sdk-ts-fetch", () => ({
   listAchievementType: jest.fn(),
   getAchievementType: jest.fn(),
 }));
 
 const mockAchievementType: PalAppAchievementType = {
-  id: 'xxxx',
-  name: 'test AchievementType',
+  id: "xxxx",
+  name: "test AchievementType",
 };
 
-describe('AchievementTypeService', () => {
+describe("AchievementTypeService", () => {
   let achievementTypeService: AchievementTypeService;
   beforeAll(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AchievementTypeService,
         {
-          provide: 'PAL_CLIENT',
+          provide: "PAL_CLIENT",
           useValue: {},
         },
       ],
@@ -39,8 +39,8 @@ describe('AchievementTypeService', () => {
       response: {
         headers: {
           get: (header: string) => {
-            if (header === 'x-total-count') {
-              return '3';
+            if (header === "x-total-count") {
+              return "3";
             }
             return null;
           },
@@ -53,12 +53,12 @@ describe('AchievementTypeService', () => {
     });
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(AchievementTypeService).toBeDefined();
   });
 
-  describe('listAchievementType', () => {
-    it('should return a list of achievement types', async () => {
+  describe("listAchievementType", () => {
+    it("should return a list of achievement types", async () => {
       const result = await achievementTypeService.list({});
       expect(result).toBeDefined();
       expect(result.list).toHaveLength(1);
@@ -66,9 +66,9 @@ describe('AchievementTypeService', () => {
     });
   });
 
-  describe('getAchievementType', () => {
-    it('should return an achievement type', async () => {
-      const result = await achievementTypeService.get('xxxx');
+  describe("getAchievementType", () => {
+    it("should return an achievement type", async () => {
+      const result = await achievementTypeService.get("xxxx");
       expect(result).toBeDefined();
       expect(result).toMatchObject(mockAchievementType);
     });

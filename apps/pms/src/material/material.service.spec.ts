@@ -1,26 +1,26 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { lodash } from '@repo/ts-utils/lodash';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { lodash } from "@repo/ts-utils/lodash";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Counter, CounterSchema, CounterService } from 'src/counter';
+import { settings } from "src/config";
+import { Counter, CounterSchema, CounterService } from "src/counter";
 
-import { CreateMaterialDto } from './dto/create-material.dto';
+import { CreateMaterialDto } from "./dto/create-material.dto";
 import {
   Material,
   MaterialColor,
   MaterialSchema,
   MaterialTexture,
   MaterialType,
-} from './entities/material.entity';
-import { MaterialService } from './material.service';
+} from "./entities/material.entity";
+import { MaterialService } from "./material.service";
 
 const mockMaterial = (name: string): CreateMaterialDto => ({
   name,
-  description: 'Test Material Description',
+  description: "Test Material Description",
   type: MaterialType.AA,
-  picture: 'https://picsum.photos/200',
+  picture: "https://picsum.photos/200",
   texture: MaterialTexture.AAA,
   color: MaterialColor.A,
   week: 0,
@@ -28,7 +28,7 @@ const mockMaterial = (name: string): CreateMaterialDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-material-test`;
 
-describe('MaterialService', () => {
+describe("MaterialService", () => {
   let materialService: MaterialService;
   let mongoConnection: Connection;
   let materialModel: Model<Material>;
@@ -74,63 +74,63 @@ describe('MaterialService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(materialService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createMaterial', () => {
-    it('should create a material', async () => {
-      const toBeCreated = mockMaterial('111');
+  describe("createMaterial", () => {
+    it("should create a material", async () => {
+      const toBeCreated = mockMaterial("111");
       const material = await materialService.create(toBeCreated);
       expect(material).toBeDefined();
       expect(material).toMatchObject(toBeCreated);
     });
   });
 
-  describe('updateMaterial', () => {
-    it('should update a material', async () => {
-      const toBeCreated = mockMaterial('111');
+  describe("updateMaterial", () => {
+    it("should update a material", async () => {
+      const toBeCreated = mockMaterial("111");
       const material = await materialService.create(toBeCreated);
-      const updateDoc = { name: 'updated name' };
+      const updateDoc = { name: "updated name" };
       const updated = await materialService.update(material.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('listMaterial', () => {
-    it('should list materials', async () => {
-      await materialService.create(mockMaterial('111'));
-      await materialService.create(mockMaterial('222'));
-      await materialService.create(mockMaterial('333'));
+  describe("listMaterial", () => {
+    it("should list materials", async () => {
+      await materialService.create(mockMaterial("111"));
+      await materialService.create(mockMaterial("222"));
+      await materialService.create(mockMaterial("333"));
       const materials = await materialService.list({});
       expect(materials).toBeDefined();
       expect(materials).toHaveLength(3);
     });
   });
 
-  describe('countMaterial', () => {
-    it('should count materials', async () => {
-      await materialService.create(mockMaterial('111'));
-      await materialService.create(mockMaterial('222'));
-      await materialService.create(mockMaterial('333'));
+  describe("countMaterial", () => {
+    it("should count materials", async () => {
+      await materialService.create(mockMaterial("111"));
+      await materialService.create(mockMaterial("222"));
+      await materialService.create(mockMaterial("333"));
       const count = await materialService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('upsertMaterial', () => {
-    it('should upsert a material', async () => {
-      const toBeCreated = mockMaterial('111');
+  describe("upsertMaterial", () => {
+    it("should upsert a material", async () => {
+      const toBeCreated = mockMaterial("111");
       const material1 = await materialService.create(toBeCreated);
       const material2 = await materialService.upsert({
-        name: 'updated name',
+        name: "updated name",
         code: material1.code,
       });
       expect(material1).toBeDefined();
@@ -138,16 +138,16 @@ describe('MaterialService', () => {
       expect(material1.id).toBe(material2.id);
 
       const material3 = await materialService.upsert({
-        name: 'updated name',
-        code: 'xxxxxx',
+        name: "updated name",
+        code: "xxxxxx",
       });
       expect(material3).toBeNull();
     });
   });
 
-  describe('getMaterial', () => {
-    it('should get a material', async () => {
-      const toBeCreated = mockMaterial('111');
+  describe("getMaterial", () => {
+    it("should get a material", async () => {
+      const toBeCreated = mockMaterial("111");
       const material = await materialService.create(toBeCreated);
       const found = await materialService.get(material.id);
       expect(found).toBeDefined();
@@ -155,9 +155,9 @@ describe('MaterialService', () => {
     });
   });
 
-  describe('deleteMaterial', () => {
-    it('should delete a material', async () => {
-      const toBeCreated = mockMaterial('111');
+  describe("deleteMaterial", () => {
+    it("should delete a material", async () => {
+      const toBeCreated = mockMaterial("111");
       const material = await materialService.create(toBeCreated);
       const deleted = await materialService.delete(material.id);
       expect(deleted).toBeDefined();
@@ -165,8 +165,8 @@ describe('MaterialService', () => {
     });
   });
 
-  describe('generateCode', () => {
-    it('should generate a code', async () => {
+  describe("generateCode", () => {
+    it("should generate a code", async () => {
       for (let i = 0; i < 30; i++) {
         await materialService.generateCode({
           type: MaterialType.AA,
@@ -182,7 +182,7 @@ describe('MaterialService', () => {
         week: 1,
       });
       expect(code1).toBeDefined();
-      expect(code1).toBe('YW1-AAAAAA-001031');
+      expect(code1).toBe("YW1-AAAAAA-001031");
 
       const code2 = await materialService.generateCode({
         type: MaterialType.DA,
@@ -191,10 +191,10 @@ describe('MaterialService', () => {
         week: 2,
       });
       expect(code2).toBeDefined();
-      expect(code2).toBe('YW1-DAALME-002001');
+      expect(code2).toBe("YW1-DAALME-002001");
     });
 
-    it('should throw exception while over weekly limit', async () => {
+    it("should throw exception while over weekly limit", async () => {
       await Promise.all(
         lodash.range(999).map(async () =>
           materialService.generateCode({
@@ -215,16 +215,16 @@ describe('MaterialService', () => {
       } catch (error) {
         // @ts-expect-error 历史遗留问题，暂时忽略
         expect(error.message).toBe(
-          'The quantity of materials exceeds the weekly limit.',
+          "The quantity of materials exceeds the weekly limit.",
         );
       }
     });
   });
 
-  describe('addBomItem', () => {
-    it('should add a bom item', async () => {
-      const toBeCreated1 = mockMaterial('111');
-      const toBeCreated2 = mockMaterial('222');
+  describe("addBomItem", () => {
+    it("should add a bom item", async () => {
+      const toBeCreated1 = mockMaterial("111");
+      const toBeCreated2 = mockMaterial("222");
       const material1 = await materialService.create(toBeCreated1);
       const material2 = await materialService.create(toBeCreated2);
       const bomItem = await materialService.addBomItem(material1.id, {
@@ -237,10 +237,10 @@ describe('MaterialService', () => {
     });
   });
 
-  describe('updateBomItem', () => {
-    it('should update a bom item', async () => {
-      const toBeCreated1 = mockMaterial('111');
-      const toBeCreated2 = mockMaterial('222');
+  describe("updateBomItem", () => {
+    it("should update a bom item", async () => {
+      const toBeCreated1 = mockMaterial("111");
+      const toBeCreated2 = mockMaterial("222");
       const material1 = await materialService.create(toBeCreated1);
       const material2 = await materialService.create(toBeCreated2);
       const bomItem = await materialService.addBomItem(material1.id, {
@@ -260,10 +260,10 @@ describe('MaterialService', () => {
     });
   });
 
-  describe('deleteBomItem', () => {
-    it('should delete a bom item', async () => {
-      const toBeCreated1 = mockMaterial('111');
-      const toBeCreated2 = mockMaterial('222');
+  describe("deleteBomItem", () => {
+    it("should delete a bom item", async () => {
+      const toBeCreated1 = mockMaterial("111");
+      const toBeCreated2 = mockMaterial("222");
       const material1 = await materialService.create(toBeCreated1);
       const material2 = await materialService.create(toBeCreated2);
       const bomItem = await materialService.addBomItem(material1.id, {
@@ -284,10 +284,10 @@ describe('MaterialService', () => {
     });
   });
 
-  describe('getBomItem', () => {
-    it('should get a bom item', async () => {
-      const toBeCreated1 = mockMaterial('111');
-      const toBeCreated2 = mockMaterial('222');
+  describe("getBomItem", () => {
+    it("should get a bom item", async () => {
+      const toBeCreated1 = mockMaterial("111");
+      const toBeCreated2 = mockMaterial("222");
       const material1 = await materialService.create(toBeCreated1);
       const material2 = await materialService.create(toBeCreated2);
       const bomItem = await materialService.addBomItem(material1.id, {
@@ -303,46 +303,46 @@ describe('MaterialService', () => {
     });
   });
 
-  describe('addResrouce', () => {
-    it('should add a resource', async () => {
-      const mDoc = mockMaterial('111');
+  describe("addResrouce", () => {
+    it("should add a resource", async () => {
+      const mDoc = mockMaterial("111");
       const material = await materialService.create(mDoc);
       const resource = await materialService.addResource(material.id, {
-        name: 'resource name',
-        url: 'https://www.google.com',
+        name: "resource name",
+        url: "https://www.google.com",
       });
       expect(resource).toBeDefined();
       expect(resource.updateAt).toBeDefined();
     });
   });
 
-  describe('updateResource', () => {
-    it('should update a resource', async () => {
-      const mDoc = mockMaterial('111');
+  describe("updateResource", () => {
+    it("should update a resource", async () => {
+      const mDoc = mockMaterial("111");
       const material = await materialService.create(mDoc);
       const resource = await materialService.addResource(material.id, {
-        name: 'resource name',
-        url: 'https://www.google.com',
+        name: "resource name",
+        url: "https://www.google.com",
       });
       const updated = await materialService.updateResource(
         material.id,
         resource.id,
         {
-          name: 'updated name',
+          name: "updated name",
         },
       );
       expect(updated.id).toBe(resource.id);
-      expect(updated.name).toBe('updated name');
+      expect(updated.name).toBe("updated name");
     });
   });
 
-  describe('deleteResource', () => {
-    it('should delete a resource', async () => {
-      const mDoc = mockMaterial('111');
+  describe("deleteResource", () => {
+    it("should delete a resource", async () => {
+      const mDoc = mockMaterial("111");
       const material = await materialService.create(mDoc);
       const resource = await materialService.addResource(material.id, {
-        name: 'resource name',
-        url: 'https://www.google.com',
+        name: "resource name",
+        url: "https://www.google.com",
       });
       await materialService.deleteResource(material.id, resource.id);
       const materialAfterDelete = await materialService.get(material.id);

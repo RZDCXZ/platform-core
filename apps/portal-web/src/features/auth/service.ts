@@ -1,12 +1,12 @@
-'use server';
+"use server";
 
-import type { CreateUserDto, User } from '@haivivi/auth-sdk-ts-fetch';
+import type { CreateUserDto, User } from "@haivivi/auth-sdk-ts-fetch";
 
-import { getAuthCookie } from '@/lib/cookie/auth';
+import { getAuthCookie } from "@/lib/cookie/auth";
 
-import { auth } from 'src/lib/sdk';
+import { auth } from "src/lib/sdk";
 
-import { toMyInfo, toSessionWithToken } from './dto';
+import { toMyInfo, toSessionWithToken } from "./dto";
 import type {
   LoginDto,
   LogoutDto,
@@ -14,7 +14,7 @@ import type {
   SessionWithToken,
   UpdatePasswordDto,
   UpdateProfileDto,
-} from './types';
+} from "./types";
 
 export async function login(req: LoginDto): Promise<SessionWithToken> {
   const res = await auth.login({

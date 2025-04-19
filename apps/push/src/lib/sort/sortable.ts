@@ -1,10 +1,10 @@
-import { SetMetadata } from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
+import { SetMetadata } from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
 
 /**
  * 可排序字段在metadata中的key
  */
-export const METADATA_KEY_SORT_FIELDS = 'sortFields';
+export const METADATA_KEY_SORT_FIELDS = "sortFields";
 
 /**
  * 可排序字段的装饰器
@@ -43,6 +43,6 @@ export const toSortParams = (sortableFileds: string[]): string[] => {
  */
 export const getSortParams = (target: any): string[] => {
   return toSortParams(
-    lodash.concat(['createAt', 'updateAt'], getSortableFields(target)),
+    lodash.concat(["createAt", "updateAt"], getSortableFields(target)),
   );
 };

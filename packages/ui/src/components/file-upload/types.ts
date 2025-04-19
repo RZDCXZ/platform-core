@@ -44,7 +44,5 @@ export type ListType = "file" | "media";
 export interface UploadMediaCustomAction {
   label: string;
   icon: ReactNode;
-  onClick: (
-    appendToList?: (url: string[], download?: boolean) => void
-  ) => void;
-};
+  onClick: (appendToList?: (url: string[], download?: boolean) => void) => void;
+}

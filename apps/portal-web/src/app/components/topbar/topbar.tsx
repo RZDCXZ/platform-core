@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { Button } from '@repo/ui/button';
-import { Drawer } from '@repo/ui/drawer';
-import { cn } from '@repo/ui/helpers';
-import { Menu as MenuIcon, PhoneCall } from '@repo/ui/icons';
-import { MenuItem, MenuDetails, Menu } from '@repo/ui/menu';
-import { Navbar, NavbarStart, NavbarEnd } from '@repo/ui/navbar';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { Drawer } from "@repo/ui/drawer";
+import { cn } from "@repo/ui/helpers";
+import { Menu as MenuIcon, PhoneCall } from "@repo/ui/icons";
+import { MenuItem, MenuDetails, Menu } from "@repo/ui/menu";
+import { Navbar, NavbarStart, NavbarEnd } from "@repo/ui/navbar";
+import Link from "next/link";
 
-import { NotificationButton } from '@/app/(admin)/(layout)/components/notification-button';
-import { Logo } from '@/components/logo';
-import { ThemeToggleButton } from '@/components/theme-toggle-button';
-import { UserMenu } from '@/components/user-menu/user-menu';
-import type { PortalMenuItem } from '@/features/portal-website-config';
+import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
+import { Logo } from "@/components/logo";
+import { ThemeToggleButton } from "@/components/theme-toggle-button";
+import { UserMenu } from "@/components/user-menu/user-menu";
+import type { PortalMenuItem } from "@/features/portal-website-config";
 
 interface ITopbarProps {
   className?: string;
@@ -44,18 +44,18 @@ export function Topbar({
     const onWindowScroll = () => {
       setAtTop(window.scrollY < 30);
     };
-    window.addEventListener('scroll', onWindowScroll);
+    window.addEventListener("scroll", onWindowScroll);
     onWindowScroll();
   }, []);
 
   return (
     <div
       className={cn(
-        'fixed inset-x-0 top-0 z-[60] backdrop-blur-sm transition-all duration-500 dark:bg-base-100',
+        "fixed inset-x-0 top-0 z-[60] backdrop-blur-sm transition-all duration-500 dark:bg-base-100",
         {
-          'z-20 border-b border-base-content/10 bg-base-100 lg:bg-opacity-90 dark:lg:bg-opacity-95':
+          "z-20 border-b border-base-content/10 bg-base-100 lg:bg-opacity-90 dark:lg:bg-opacity-95":
             !atTop,
-          'bg-white': atTop,
+          "bg-white": atTop,
         },
         className,
       )}

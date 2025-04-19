@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateProductDto } from './dto/create-product.dto';
-import { ListProductQuery } from './dto/list-product.dto';
-import { UpdateProductDto } from './dto/update-product.dto';
-import { Product, ProductDocument } from './entities/product.entity';
+import { CreateProductDto } from "./dto/create-product.dto";
+import { ListProductQuery } from "./dto/list-product.dto";
+import { UpdateProductDto } from "./dto/update-product.dto";
+import { Product, ProductDocument } from "./entities/product.entity";
 
 @Injectable()
 export class ProductService {

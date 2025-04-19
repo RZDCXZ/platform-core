@@ -1,20 +1,20 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { CharacterService } from 'src/character';
-import { ChatTopicService } from 'src/chat-topic';
-import { errCodes } from 'src/common';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { CharacterService } from "src/character";
+import { ChatTopicService } from "src/chat-topic";
+import { errCodes } from "src/common";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateTriggerDto } from './dto/create-trigger.dto';
-import { ListTriggerQuery } from './dto/list-trigger.dto';
-import { UpdateTriggerDto } from './dto/update-trigger.dto';
+import { CreateTriggerDto } from "./dto/create-trigger.dto";
+import { ListTriggerQuery } from "./dto/list-trigger.dto";
+import { UpdateTriggerDto } from "./dto/update-trigger.dto";
 import {
   Trigger,
   TriggerDocument,
   TriggerType,
-} from './entities/trigger.entity';
+} from "./entities/trigger.entity";
 
 @Injectable()
 export class TriggerService {
@@ -34,7 +34,7 @@ export class TriggerService {
           message: `Character ${target} not found.`,
           details: [
             {
-              field: 'target',
+              field: "target",
               message: `Character ${target} not found.`,
             },
           ],
@@ -47,7 +47,7 @@ export class TriggerService {
           message: `ChatTopic ${target} not found.`,
           details: [
             {
-              field: 'target',
+              field: "target",
               message: `ChatTopic ${target} not found.`,
             },
           ],

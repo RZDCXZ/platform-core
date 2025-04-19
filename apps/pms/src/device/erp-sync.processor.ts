@@ -1,15 +1,15 @@
-import fs from 'fs';
-import path from 'path';
+import fs from "fs";
+import path from "path";
 
-import { UpdateERPSyncRecordDto } from '@haivivi/portal-sdk-ts-fetch';
-import { Process, Processor } from '@nestjs/bull';
-import { Job } from 'bull';
+import { UpdateERPSyncRecordDto } from "@haivivi/portal-sdk-ts-fetch";
+import { Process, Processor } from "@nestjs/bull";
+import { Job } from "bull";
 
-import { JobResult } from 'src/common/job-result';
-import { settings } from 'src/config';
-import { ACTION_ERP_SYNC, JOB_ERP_SYNC } from 'src/config/constants';
+import { JobResult } from "src/common/job-result";
+import { settings } from "src/config";
+import { ACTION_ERP_SYNC, JOB_ERP_SYNC } from "src/config/constants";
 
-import { DeviceScheduleService } from './device.schedule.service';
+import { DeviceScheduleService } from "./device.schedule.service";
 
 @Processor(JOB_ERP_SYNC)
 export class ErpSyncProcessor {
@@ -19,7 +19,7 @@ export class ErpSyncProcessor {
   async handleErpSync(job: Job): Promise<JobResult> {
     const result = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     const erpSyncRecordId = job.data;
     const filePath = path.join(
@@ -32,25 +32,25 @@ export class ErpSyncProcessor {
     let failCount = 0;
     try {
       // 获取同步记录并检查数据
-      job.log('checkErpSyncRecord started');
+      job.log("checkErpSyncRecord started");
       const erpSyncRecord =
         await this.deviceScheduleService.checkErpSyncRecord(erpSyncRecordId);
-      job.log('checkErpSyncRecord finished');
+      job.log("checkErpSyncRecord finished");
 
       // 创建临时文件的存放目录
-      job.log('ensureTmpDir started');
+      job.log("ensureTmpDir started");
       await this.deviceScheduleService.ensureTmpDir();
-      job.log('ensureTmpDir finished');
+      job.log("ensureTmpDir finished");
 
       // 更新同步记录状态
-      job.log('updateErpSyncRecordStatus started');
+      job.log("updateErpSyncRecordStatus started");
       await this.deviceScheduleService.updateErpSyncRecord(erpSyncRecordId, {
-        status: 'SYNCING',
+        status: "SYNCING",
       });
       job.log(`updateErpSyncRecordStatus finished, status: SYNCING`);
 
       // 下载文件
-      job.log('downloadFile started');
+      job.log("downloadFile started");
       await this.deviceScheduleService.downloadFile(
         erpSyncRecord.input,
         filePath,
@@ -58,7 +58,7 @@ export class ErpSyncProcessor {
       job.log(`downloadFile finished, filePath: ${filePath}`);
 
       // 读取文件获取有效的数据集
-      job.log('getValidRowsData started');
+      job.log("getValidRowsData started");
       const getValidRowsDataRes =
         await this.deviceScheduleService.getValidRowsData(filePath);
       const { validSnRowNumberMap } = getValidRowsDataRes;
@@ -66,7 +66,7 @@ export class ErpSyncProcessor {
       job.log(`getValidRowsData finished, total count: ${total}`);
 
       // 读取文件执行数据更新
-      job.log('validateAndUpdateDevice started');
+      job.log("validateAndUpdateDevice started");
 
       const validateAndUpdateDeviceRes =
         await this.deviceScheduleService.validateAndUpdateDevice(
@@ -85,7 +85,7 @@ export class ErpSyncProcessor {
       );
 
       // 上传日志文件
-      job.log('uploadErpSyncLog started');
+      job.log("uploadErpSyncLog started");
       const logUrl = await this.deviceScheduleService.uploadLogFile(
         erpSyncRecordId,
         logPath,
@@ -93,9 +93,9 @@ export class ErpSyncProcessor {
       job.log(`uploadErpSyncLog finished, logUrl: ${logUrl}`);
 
       // 更新同步记录状态
-      job.log('updateErpSyncRecord started');
+      job.log("updateErpSyncRecord started");
       const updateDto: UpdateERPSyncRecordDto = {
-        status: failCount ? 'FAILED' : 'SUCCESS',
+        status: failCount ? "FAILED" : "SUCCESS",
         result: {
           total,
           success: successCount,
@@ -117,16 +117,16 @@ export class ErpSyncProcessor {
       this.deviceScheduleService.appendMultipleLines(logPath, [
         `同步异常：${error}`,
       ]);
-      job.log('uploadLogFile started');
+      job.log("uploadLogFile started");
       const logUrl = await this.deviceScheduleService.uploadLogFile(
         erpSyncRecordId,
         logPath,
       );
-      job.log('uploadLogFile finished');
+      job.log("uploadLogFile finished");
 
-      job.log('updateErpSyncRecord started');
+      job.log("updateErpSyncRecord started");
       await this.deviceScheduleService.updateErpSyncRecord(erpSyncRecordId, {
-        status: 'FAILED',
+        status: "FAILED",
         result: {
           total,
           success: successCount,
@@ -134,15 +134,15 @@ export class ErpSyncProcessor {
         },
         log: logUrl,
       });
-      job.log('updateErpSyncRecord finished');
+      job.log("updateErpSyncRecord finished");
     } finally {
-      job.log('remove tmp file started');
+      job.log("remove tmp file started");
       fs.existsSync(filePath) && fs.unlinkSync(filePath);
-      job.log('remove tmp file finished');
+      job.log("remove tmp file finished");
 
-      job.log('remove log file started');
+      job.log("remove log file started");
       fs.existsSync(logPath) && fs.unlinkSync(logPath);
-      job.log('remove log file finished');
+      job.log("remove log file finished");
     }
     return result;
   }

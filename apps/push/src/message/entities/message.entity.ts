@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsArray,
   IsBoolean,
@@ -13,36 +13,36 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoBaseDoc, MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
 // 消息渠道枚举
 export enum MessageChannel {
-  APP_PUSH = 'APP_PUSH',
-  SMS = 'SMS',
-  EMAIL = 'EMAIL',
-  INBOX = 'INBOX',
-  MKT_SMS = 'MKT_SMS', // 营销短信（营销类短信需要大批量推送，与送达率和费用有关）
-  MKT_EMAIL = 'MKT_EMAIL', // 营销邮件（营销类邮件需要大批量推送，与送达率和费用有关）
+  APP_PUSH = "APP_PUSH",
+  SMS = "SMS",
+  EMAIL = "EMAIL",
+  INBOX = "INBOX",
+  MKT_SMS = "MKT_SMS", // 营销短信（营销类短信需要大批量推送，与送达率和费用有关）
+  MKT_EMAIL = "MKT_EMAIL", // 营销邮件（营销类邮件需要大批量推送，与送达率和费用有关）
 }
 
 // 消息状态枚举
 export enum MessageStatus {
-  DRAFT = 'DRAFT', // 草稿
-  PENDING = 'PENDING', // 待发送
-  SENDING = 'SENDING', // 发送中
-  SENT = 'SENT', // 已发送
-  FAILED = 'FAILED', // 发送失败
-  RECALLED = 'RECALLED', // 已撤回
-  EXPIRED = 'EXPIRED', // 已过期
+  DRAFT = "DRAFT", // 草稿
+  PENDING = "PENDING", // 待发送
+  SENDING = "SENDING", // 发送中
+  SENT = "SENT", // 已发送
+  FAILED = "FAILED", // 发送失败
+  RECALLED = "RECALLED", // 已撤回
+  EXPIRED = "EXPIRED", // 已过期
 }
 
 export enum MessagePushActionEnum {
-  URL = 'URL',
-  INTERNAL_ACTION = 'INTERNAL_ACTION',
+  URL = "URL",
+  INTERNAL_ACTION = "INTERNAL_ACTION",
 }
 
 @Schema({ _id: false })
@@ -107,7 +107,7 @@ export class AppPushContentDoc {
   @IsEnum(MessagePushActionEnum)
   @ApiProperty({
     enum: MessagePushActionEnum,
-    enumName: 'MessagePushActionEnum',
+    enumName: "MessagePushActionEnum",
   })
   @Prop()
   action?: MessagePushActionEnum;
@@ -347,7 +347,7 @@ export class InboxContentDoc {
   @IsEnum(MessagePushActionEnum)
   @ApiProperty({
     enum: MessagePushActionEnum,
-    enumName: 'MessagePushActionEnum',
+    enumName: "MessagePushActionEnum",
   })
   @Prop()
   action?: MessagePushActionEnum;
@@ -542,8 +542,8 @@ export const MessageRecipientsSchema =
   SchemaFactory.createForClass(MessageRecipientsDoc);
 export class MessageRecipients extends MessageRecipientsDoc {}
 
-@Schema({ collection: 'push_messages' })
-@SortFields(['scheduledAt', 'expiresAt'])
+@Schema({ collection: "push_messages" })
+@SortFields(["scheduledAt", "expiresAt"])
 export class MessageDoc extends MongoBaseDoc {
   /**
    * 所属项目的ID
@@ -583,7 +583,7 @@ export class MessageDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageStatus)
-  @ApiProperty({ enum: MessageStatus, enumName: 'MessageStatus' })
+  @ApiProperty({ enum: MessageStatus, enumName: "MessageStatus" })
   @Prop()
   status!: MessageStatus;
 

@@ -1,21 +1,21 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateDiscountOrderTicketDto } from './dto/create-discount-order-ticket.dto';
-import { ListDiscountOrderTicketQuery } from './dto/list-discount-order-ticket.dto';
-import { DOTOperationDto } from './dto/operate-discount-order-ticket.dto';
-import { UpdateDiscountOrderTicketDto } from './dto/update-discount-order-ticket.dto';
+import { CreateDiscountOrderTicketDto } from "./dto/create-discount-order-ticket.dto";
+import { ListDiscountOrderTicketQuery } from "./dto/list-discount-order-ticket.dto";
+import { DOTOperationDto } from "./dto/operate-discount-order-ticket.dto";
+import { UpdateDiscountOrderTicketDto } from "./dto/update-discount-order-ticket.dto";
 import {
   DiscountOrderTicket,
   DiscountOrderTicketDocument,
   DOTOperationAction,
   DOTStatus,
-} from './entities/discount-order-ticket.entity';
+} from "./entities/discount-order-ticket.entity";
 
 const changeDto = (
   obj:
@@ -44,7 +44,7 @@ export class DiscountOrderTicketService {
       user = await this.userService.get(createDto.customerId);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during discount order ticket creation:',
+        "Error retrieving user scope during discount order ticket creation:",
         error,
       );
     }

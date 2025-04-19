@@ -1,23 +1,23 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
 
-import { PageContainer } from '@/components/page-container';
-import type { ListChatTopicWithAccessPolicyQuery } from '@/features/chat-topics';
-import { parsePaginationParams } from '@/helpers/search';
-import { routes } from '@/lib/routes';
-import type { SearchParamsType } from '@/types/search';
+import { PageContainer } from "@/components/page-container";
+import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
+import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/routes";
+import type { SearchParamsType } from "@/types/search";
 
 import {
   getCharacterName,
   listAccessPoliciesWithCharacter,
   listAllChatTopicWithPolicy,
-} from './action';
-import { ChatTopicTable } from './chat-topics-table';
-import ChatTopicSearchBar from './chat-topics.search';
-import { ChatTopicProvider } from './use-chat-topics';
+} from "./action";
+import { ChatTopicTable } from "./chat-topics-table";
+import ChatTopicSearchBar from "./chat-topics.search";
+import { ChatTopicProvider } from "./use-chat-topics";
 
 export const metadata: Metadata = {
-  title: '角色管理 - Portal',
+  title: "角色管理 - Portal",
 };
 const toQuery = (
   scope: string[],
@@ -42,7 +42,7 @@ const ChatTopicListPage = async ({
   const chatTopicResp = await listAllChatTopicWithPolicy(
     toQuery([params.id], searchParams),
   );
-  const { data: characterName = '' } = await getCharacterName(params.id);
+  const { data: characterName = "" } = await getCharacterName(params.id);
 
   const { data: accessPolicies = [] } = await listAccessPoliciesWithCharacter([
     params.id,
@@ -50,12 +50,12 @@ const ChatTopicListPage = async ({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '角色数字内容配置', active: true },
+        { label: "角色数字内容配置", active: true },
         {
-          label: '角色列表',
+          label: "角色列表",
           path: routes.apps.cdcc.index.path,
         },
-        { label: '聊天主题配置', active: true },
+        { label: "聊天主题配置", active: true },
       ]}
       title="聊天主题配置"
     >

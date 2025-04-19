@@ -1,13 +1,13 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional } from "class-validator";
 
-import { PaymentDoc } from '../entities/payment.entity';
+import { PaymentDoc } from "../entities/payment.entity";
 
 export class CreatePaymentDto extends OmitType(PaymentDoc, [
-  'subscription',
-  'order',
-  'planId',
-  'userScope',
+  "subscription",
+  "order",
+  "planId",
+  "userScope",
 ] as const) {
   /**
    * 订阅Id

@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { FormInput } from '@repo/ui/forms';
+import { FormInput } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { useSeries } from './use-series';
+import { useSeries } from "./use-series";
 
 function SeriesSearchBar() {
   const { reset, handleSearch, filterControl } = useSeries();
 
   const searchColumns = [
     {
-      label: '设备系列名称',
-      name: 'seriesName',
+      label: "设备系列名称",
+      name: "seriesName",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -26,8 +26,8 @@ function SeriesSearchBar() {
       ),
     },
     {
-      label: '系列 ID',
-      name: 'id',
+      label: "系列 ID",
+      name: "id",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -41,8 +41,8 @@ function SeriesSearchBar() {
       ),
     },
     {
-      label: '系列编号',
-      name: 'seriesNo',
+      label: "系列编号",
+      name: "seriesNo",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"

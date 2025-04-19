@@ -1,14 +1,14 @@
-import { ApiProperty, OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppPaymentDoc } from '../entities/payment.entity';
+import { PalAppPaymentDoc } from "../entities/payment.entity";
 
 const sortParams = getSortParams(PalAppPaymentDoc);
 
-export class PalAppListPaymentQuery extends OmitType(QueryDto, ['_sort']) {
+export class PalAppListPaymentQuery extends OmitType(QueryDto, ["_sort"]) {
   /**
    * 订阅Id
    */

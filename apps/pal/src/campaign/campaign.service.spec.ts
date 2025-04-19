@@ -1,25 +1,25 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CampaignService } from './campaign.service';
-import { CreateCampaignDto } from './dto/create-campaign.dto';
-import { Campaign, CampaignSchema } from './entities/campaign.entity';
+import { CampaignService } from "./campaign.service";
+import { CreateCampaignDto } from "./dto/create-campaign.dto";
+import { Campaign, CampaignSchema } from "./entities/campaign.entity";
 
 const mockCampaign = (): CreateCampaignDto => ({
-  gtmLabels: ['label1', 'label2'],
+  gtmLabels: ["label1", "label2"],
   expireAt: new Date(),
   quantity: 100,
-  name: 'test',
+  name: "test",
   planId: new ObjectId().toString(),
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-campaign-test`;
 
-describe('CampaignService', () => {
+describe("CampaignService", () => {
   let campaignService: CampaignService;
   let mongoConnection: Connection;
   let campaignModel: Model<Campaign>;
@@ -58,17 +58,17 @@ describe('CampaignService', () => {
     }
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(campaignModel).toBeDefined();
   });
 
-  describe('createCampaign', () => {
-    it('should create a campaign', async () => {
+  describe("createCampaign", () => {
+    it("should create a campaign", async () => {
       const toBeCreated = mockCampaign();
       const campaign = await campaignService.create(toBeCreated);
 
@@ -82,11 +82,11 @@ describe('CampaignService', () => {
     });
   });
 
-  describe('updateCampaign', () => {
-    it('should update a campaign', async () => {
+  describe("updateCampaign", () => {
+    it("should update a campaign", async () => {
       const toBeCreated = mockCampaign();
       const campaign = await campaignService.create(toBeCreated);
-      const updateDoc = { gtmLabels: ['label3', 'label4'], quantity: 200 };
+      const updateDoc = { gtmLabels: ["label3", "label4"], quantity: 200 };
       const updated = await campaignService.update(campaign.id, updateDoc);
       expect(updated).toBeDefined();
       const { freePlan, ...rest } = updated.toJSON();
@@ -96,17 +96,17 @@ describe('CampaignService', () => {
 
       const newPlanId = new ObjectId().toString();
       const updated2 = await campaignService.update(campaign.id, {
-        name: 'test333',
+        name: "test333",
         planId: newPlanId,
       });
       expect(updated2).toBeDefined();
-      expect(updated2.name).toBe('test333');
+      expect(updated2.name).toBe("test333");
       expect(updated2.freePlan.id).toBe(newPlanId);
     });
   });
 
-  describe('listCampaign', () => {
-    it('should list campaign', async () => {
+  describe("listCampaign", () => {
+    it("should list campaign", async () => {
       await campaignService.create(mockCampaign());
       await campaignService.create(mockCampaign());
       await campaignService.create(mockCampaign());
@@ -116,8 +116,8 @@ describe('CampaignService', () => {
     });
   });
 
-  describe('countCampaign', () => {
-    it('should count campaign', async () => {
+  describe("countCampaign", () => {
+    it("should count campaign", async () => {
       await campaignService.create(mockCampaign());
       await campaignService.create(mockCampaign());
       await campaignService.create(mockCampaign());
@@ -127,8 +127,8 @@ describe('CampaignService', () => {
     });
   });
 
-  describe('getCampaign', () => {
-    it('should get a campaign', async () => {
+  describe("getCampaign", () => {
+    it("should get a campaign", async () => {
       const toBeCreated = mockCampaign();
       const campaign = await campaignService.create(toBeCreated);
       const found = await campaignService.get(campaign.id);
@@ -143,8 +143,8 @@ describe('CampaignService', () => {
     });
   });
 
-  describe('deleteCampaign', () => {
-    it('should delete a campaign', async () => {
+  describe("deleteCampaign", () => {
+    it("should delete a campaign", async () => {
       const toBeCreated = mockCampaign();
       const campaign = await campaignService.create(toBeCreated);
       const deleted = await campaignService.delete(campaign.id);

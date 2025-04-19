@@ -1,13 +1,13 @@
-import { Badge } from '@repo/ui/badge';
-import { Card, CardBody } from '@repo/ui/cards';
+import { Badge } from "@repo/ui/badge";
+import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
-import { getRoleText } from '@/features/role';
-import type { User } from '@/features/user';
+import { getRoleText } from "@/features/role";
+import type { User } from "@/features/user";
 
 function UserDetail({ user }: { user: User }) {
   return (
@@ -16,7 +16,7 @@ function UserDetail({ user }: { user: User }) {
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem key="1" label="邮箱:">
-              {user.email || '--'}
+              {user.email || "--"}
             </DescriptionItem>
             <DescriptionItem key="2" label="角色:">
               {user.roles?.length
@@ -29,7 +29,7 @@ function UserDetail({ user }: { user: User }) {
                       {getRoleText(role)}
                     </Badge>
                   ))
-                : '--'}
+                : "--"}
             </DescriptionItem>
           </DescriptionContent>
         </Description>

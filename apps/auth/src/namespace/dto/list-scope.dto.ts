@@ -1,7 +1,7 @@
-import { OmitType } from '@nestjs/swagger';
+import { OmitType } from "@nestjs/swagger";
 
-import { ListNamespaceQuery } from './list-namespace.dto';
+import { ListNamespaceQuery } from "./list-namespace.dto";
 
 export class ListScopeQuery extends OmitType(ListNamespaceQuery, [
-  'parent_scope',
+  "parent_scope",
 ]) {}

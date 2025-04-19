@@ -3,19 +3,19 @@ import {
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { ProjectService } from 'src/project/project.service';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ProjectService } from "src/project/project.service";
 
-import { CreateProviderDto } from './dto/create-provider.dto';
-import { ListProviderQuery } from './dto/list-provider.dto';
-import { UpdateProviderDto } from './dto/update-provider.dto';
-import { Provider, ProviderDocument } from './entities/provider.entity';
+import { CreateProviderDto } from "./dto/create-provider.dto";
+import { ListProviderQuery } from "./dto/list-provider.dto";
+import { UpdateProviderDto } from "./dto/update-provider.dto";
+import { Provider, ProviderDocument } from "./entities/provider.entity";
 
 @Injectable()
 export class ProviderService {
@@ -33,7 +33,7 @@ export class ProviderService {
         message: `Project ${projectId} not found.`,
         details: [
           {
-            field: 'projectId',
+            field: "projectId",
             message: `Project ${projectId} not found.`,
           },
         ],
@@ -89,7 +89,7 @@ export class ProviderService {
         message: `Provider ${providerId} not found.`,
         details: [
           {
-            field: 'providerId',
+            field: "providerId",
             message: `Provider ${providerId} not found.`,
           },
         ],
@@ -101,7 +101,7 @@ export class ProviderService {
         message: `Provider ${providerId} is not deleted and cannot be restored.`,
         details: [
           {
-            field: 'providerId',
+            field: "providerId",
             message: `Provider ${providerId} is not in a deleted state.`,
           },
         ],

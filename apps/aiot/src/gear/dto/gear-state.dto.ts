@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class GearStateDto {
   /**
@@ -16,9 +16,9 @@ export class GearStateDto {
    */
   @IsOptional()
   @ApiProperty({
-    name: 't',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "t",
+    type: "number",
+    format: "epoch-millis",
   })
   t?: number;
 
@@ -34,9 +34,9 @@ export class GearStateDto {
    */
   @IsOptional()
   @ApiProperty({
-    name: 'ut',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "ut",
+    type: "number",
+    format: "epoch-millis",
   })
   ut?: number;
 }

@@ -1,6 +1,6 @@
-import { Prop } from '@nestjs/mongoose';
-import { ApiHideProperty } from '@nestjs/swagger';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+import { Prop } from "@nestjs/mongoose";
+import { ApiHideProperty } from "@nestjs/swagger";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
 export class MongoEntity {
   /**

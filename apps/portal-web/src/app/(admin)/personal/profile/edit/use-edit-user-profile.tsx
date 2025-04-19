@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
-import type { MyInfo } from '@/features/auth';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+import type { MyInfo } from "@/features/auth";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
-import { updateUserProfile } from './action';
+import { updateUserProfile } from "./action";
 
 interface EditUserProfileProps {
   myInfo?: MyInfo;
@@ -24,8 +24,8 @@ const useHook = ({ myInfo }: EditUserProfileProps) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const formSchema = z.object({
-    avatar: z.string().min(1, '头像不能为空'),
-    nickname: z.string().min(1, '昵称不能为空'),
+    avatar: z.string().min(1, "头像不能为空"),
+    nickname: z.string().min(1, "昵称不能为空"),
   });
 
   type FormSchemaType = z.infer<typeof formSchema>;
@@ -34,8 +34,8 @@ const useHook = ({ myInfo }: EditUserProfileProps) => {
     useForm<FormSchemaType>({
       resolver: zodResolver(formSchema),
       defaultValues: {
-        nickname: myInfo?.nickname || '',
-        avatar: myInfo?.avatar || '',
+        nickname: myInfo?.nickname || "",
+        avatar: myInfo?.avatar || "",
       },
     });
 
@@ -51,12 +51,12 @@ const useHook = ({ myInfo }: EditUserProfileProps) => {
     setIsLoading(true);
     const response = await updateUserProfile(data);
     if (response.success) {
-      toaster.success('个人信息已更新');
+      toaster.success("个人信息已更新");
       router.push(routes.apps.personal.profile.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '个人信息更新失败');
+      toaster.error(response.message || "个人信息更新失败");
     }
     setIsLoading(false);
   });

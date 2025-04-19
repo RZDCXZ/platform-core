@@ -1,9 +1,9 @@
 /* eslint-disable no-bitwise -- allow this file to use bitwise operations*/
 // eslint-disable-next-line unicorn/prefer-node-protocol -- prefix of node is not supported by nextjs
-import * as crypto from 'crypto';
+import * as crypto from "crypto";
 
-import { base32Decode } from './base32decode';
-import { base32Encode } from './base32encode';
+import { base32Decode } from "./base32decode";
+import { base32Encode } from "./base32encode";
 
 // BatchOptions is the options for generating a batch of serial numbers.
 export interface BatchOptions {
@@ -35,7 +35,7 @@ export class SerialNumber {
   }
   public set manufacturer(v: number) {
     if (v > 0b1_11111111_1 || v < 0) {
-      throw new Error('manufacturer must be between 0 and 1023 inclusive');
+      throw new Error("manufacturer must be between 0 and 1023 inclusive");
     }
     const p0 = v & 0b1_00000000_0;
     const p1 = v & 0b0_11111111_0;
@@ -51,7 +51,7 @@ export class SerialNumber {
   }
   public set year(v: number) {
     if (v > 2039 || v < 2024) {
-      throw new Error('year must be between 2024 and 2039 inclusive');
+      throw new Error("year must be between 2024 and 2039 inclusive");
     }
     const diff = v - 2024;
     const p2 = diff & 0xf;
@@ -63,7 +63,7 @@ export class SerialNumber {
   }
   public set week(v: number) {
     if (v > 52 || v < 0) {
-      throw new Error('week must be between 1 and 52 inclusive');
+      throw new Error("week must be between 1 and 52 inclusive");
     }
     const p6 = v & 0b11_1111;
     this.data[6] = (this.data[6] & 0b1000_0001) | (p6 << 1);
@@ -78,7 +78,7 @@ export class SerialNumber {
   }
   public set model(v: number) {
     if (v > 0b1_11111111_11111111_1 || v < 0) {
-      throw new Error('model must be between 0 and 262143 inclusive');
+      throw new Error("model must be between 0 and 262143 inclusive");
     }
     const p3 = v & 0b10_0000_0000_0000_0000;
     const p4 = v & 0b01_1111_1110_0000_0000;
@@ -97,7 +97,7 @@ export class SerialNumber {
   }
   public set salesChannel(v: number) {
     if (v > 0b11111_11111 || v < 0) {
-      throw new Error('salesChannel must be between 0 and 1023 inclusive');
+      throw new Error("salesChannel must be between 0 and 1023 inclusive");
     }
     const p7 = v & 0b11_1110_0000;
     const p8 = v & 0b00_0001_1111;
@@ -124,18 +124,18 @@ export class SerialNumber {
     );
   }
   public get crockfordString(): string {
-    return base32Encode(this.data, 'Crockford', { padding: false });
+    return base32Encode(this.data, "Crockford", { padding: false });
   }
 
   public get readableString(): string {
     return [
       `YS${this.version}`,
-      this.model.toString(16).padStart(5, '0').toUpperCase(),
-      this.manufacturer.toString(16).padStart(3, '0').toUpperCase(),
-      this.salesChannel.toString(16).padStart(3, '0').toUpperCase(),
-      `${(this.year % 100).toString().padStart(2, '0')}${this.week.toString().padStart(2, '0')}`,
-      this.obfs.toString(16).padStart(8, '0').toUpperCase(),
-    ].join('-');
+      this.model.toString(16).padStart(5, "0").toUpperCase(),
+      this.manufacturer.toString(16).padStart(3, "0").toUpperCase(),
+      this.salesChannel.toString(16).padStart(3, "0").toUpperCase(),
+      `${(this.year % 100).toString().padStart(2, "0")}${this.week.toString().padStart(2, "0")}`,
+      this.obfs.toString(16).padStart(8, "0").toUpperCase(),
+    ].join("-");
   }
 
   static generate(opts: BatchOptions, count: number): SerialNumber[] {
@@ -166,7 +166,7 @@ export class SerialNumber {
    * @param sn - 序列号
    */
   static decodeSn(sn: string): SerialNumber {
-    const data = base32Decode(sn, 'Crockford');
+    const data = base32Decode(sn, "Crockford");
     return new SerialNumber(data);
   }
 }

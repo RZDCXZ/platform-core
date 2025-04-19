@@ -1,20 +1,20 @@
-import { ApiProperty, OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsNotEmpty } from 'class-validator';
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
 import {
   AchievementProgressDoc,
   ProgressStatus,
-} from '../entities/achievement-progress.entity';
+} from "../entities/achievement-progress.entity";
 
 export class CreateAchievementProgressDto extends OmitType(
   AchievementProgressDoc,
   [
-    'achievement',
-    'achievementType',
-    'virtualDevice',
-    'status',
-    'finishedNo',
-    'userScope',
+    "achievement",
+    "achievementType",
+    "virtualDevice",
+    "status",
+    "finishedNo",
+    "userScope",
   ] as const,
 ) {
   @IsNotEmpty()
@@ -30,6 +30,6 @@ export class CreateAchievementProgressDto extends OmitType(
   virtualDeviceId: string;
 
   @IsNotEmpty()
-  @ApiProperty({ enum: ProgressStatus, enumName: 'ProgressStatus' })
+  @ApiProperty({ enum: ProgressStatus, enumName: "ProgressStatus" })
   status: ProgressStatus;
 }

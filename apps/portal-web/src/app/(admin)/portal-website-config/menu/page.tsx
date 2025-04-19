@@ -1,16 +1,16 @@
-import { PencilLineIcon } from '@repo/ui/icons';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { PencilLineIcon } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import { getMenu } from '@/app/(admin)/portal-website-config/action';
-import { PageContainer } from '@/components/page-container';
-import { PermissionGuard } from '@/components/permission-guard';
-import { routes } from '@/lib/routes';
+import { getMenu } from "@/app/(admin)/portal-website-config/action";
+import { PageContainer } from "@/components/page-container";
+import { PermissionGuard } from "@/components/permission-guard";
+import { routes } from "@/lib/routes";
 
-import { PortalMenuCard } from './menu-card';
+import { PortalMenuCard } from "./menu-card";
 
 export const metadata: Metadata = {
-  title: '菜单 - Portal 设置',
+  title: "菜单 - Portal 设置",
 };
 
 async function PortalMenuPage() {
@@ -20,10 +20,10 @@ async function PortalMenuPage() {
     <PageContainer
       breadCrumbItems={[
         {
-          label: 'Portal 设置',
+          label: "Portal 设置",
           path: routes.apps.portalWebsiteConfig.index.path,
         },
-        { label: '菜单', active: true },
+        { label: "菜单", active: true },
       ]}
       title={
         <div className="flex items-center justify-start gap-2">

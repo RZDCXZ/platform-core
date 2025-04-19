@@ -1,13 +1,13 @@
-import { client } from '@haivivi/pal-sdk-ts-fetch';
-import { Module } from '@nestjs/common';
+import { client } from "@haivivi/pal-sdk-ts-fetch";
+import { Module } from "@nestjs/common";
 
-import { fetchErrorHanding } from 'src/common';
-import { injectFetchToken, settings } from 'src/config';
+import { fetchErrorHanding } from "src/common";
+import { injectFetchToken, settings } from "src/config";
 
 @Module({
   providers: [
     {
-      provide: 'PAL_CLIENT',
+      provide: "PAL_CLIENT",
       useFactory: async () => {
         client.setConfig({ baseUrl: settings.pal.endpoint });
         client.interceptors.request.use(injectFetchToken());
@@ -16,6 +16,6 @@ import { injectFetchToken, settings } from 'src/config';
       },
     },
   ],
-  exports: ['PAL_CLIENT'],
+  exports: ["PAL_CLIENT"],
 })
 export class PalClientModule {}

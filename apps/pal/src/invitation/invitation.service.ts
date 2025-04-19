@@ -1,21 +1,21 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Model } from 'mongoose';
-import { nanoid } from 'nanoid';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Model } from "mongoose";
+import { nanoid } from "nanoid";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateInvitationDto } from './dto/create-invitation.dto';
-import { ListInvitationQuery } from './dto/list-invitation.dto';
-import { UpdateInvitationDto } from './dto/update-invitation.dto';
+import { CreateInvitationDto } from "./dto/create-invitation.dto";
+import { ListInvitationQuery } from "./dto/list-invitation.dto";
+import { UpdateInvitationDto } from "./dto/update-invitation.dto";
 import {
   Invitation,
   InvitationDocument,
   InvitationStatus,
-} from './entities/invitation.entity';
+} from "./entities/invitation.entity";
 
 @Injectable()
 export class InvitationService {
@@ -31,7 +31,7 @@ export class InvitationService {
       user = await this.userService.get(createDto.createBy);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during invitation creation:',
+        "Error retrieving user scope during invitation creation:",
         error,
       );
     }
@@ -39,7 +39,7 @@ export class InvitationService {
       ...createDto,
       code: nanoid(8),
       // 48 hours
-      expireAt: dayjs().add(48, 'hour').toDate(),
+      expireAt: dayjs().add(48, "hour").toDate(),
       creatorScope: user?.scope,
     });
 
@@ -72,11 +72,11 @@ export class InvitationService {
     try {
       if (updateDto.createBy) {
         const user = await this.userService.get(updateDto.createBy);
-        updateDto['creatorScope'] = user.scope;
+        updateDto["creatorScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during invitation update:',
+        "Error retrieving user scope during invitation update:",
         error,
       );
     }

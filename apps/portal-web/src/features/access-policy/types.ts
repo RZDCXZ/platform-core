@@ -2,20 +2,20 @@ import type {
   AccessPolicyListResult,
   CreateAccessPolicyDto,
   UpdateAccessPolicyDto,
-} from '@haivivi/pal-sdk-ts-fetch';
+} from "@haivivi/pal-sdk-ts-fetch";
 
 type ListAccessPolicyQuery = Partial<
-  Pick<AccessPolicy, 'scopeLevel' | 'resource' | 'resourceType' | 'title'>
+  Pick<AccessPolicy, "scopeLevel" | "resource" | "resourceType" | "title">
 > & {
   limit?: number;
   offset?: number;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'displayOrder'
-    | '-displayOrder';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "displayOrder"
+    | "-displayOrder";
   id?: string[];
   scope?: string[];
   displayOrder_gt?: number;
@@ -23,15 +23,15 @@ type ListAccessPolicyQuery = Partial<
   filters?: string;
 };
 
-type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC';
+type ResourceType = "CHARACTER" | "VOICE" | "CHAT_TOPIC";
 
 type ScopeLevel =
-  | 'NAMESPACE'
-  | 'USER'
-  | 'VIRTUAL_DEVICE'
-  | 'DEVICE_SERIES'
-  | 'DEVICE'
-  | 'CHARACTER';
+  | "NAMESPACE"
+  | "USER"
+  | "VIRTUAL_DEVICE"
+  | "DEVICE_SERIES"
+  | "DEVICE"
+  | "CHARACTER";
 
 interface AccessPolicy {
   scopeLevel: ScopeLevel;

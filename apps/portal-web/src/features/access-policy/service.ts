@@ -1,14 +1,14 @@
-import { pal } from '@/lib/sdk';
-import type { IResponsePaginated } from '@/types/actions';
+import { pal } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
 
-import { toAccessPolicy } from './dto';
+import { toAccessPolicy } from "./dto";
 import type {
   AccessPolicy,
   AccessPolicyListResult,
   CreateAccessPolicyDto,
   ListAccessPolicyQuery,
   UpdateAccessPolicyDto,
-} from './types';
+} from "./types";
 
 /**
  * 列出访问策略
@@ -22,7 +22,7 @@ export async function listAccessPolicies(
   const res = await pal.listAccessPolicy({
     query: { _limit: limit, _offset: offset, _sort: sort, ...rest },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data,
     total: _total !== null ? Number(_total) : 0,

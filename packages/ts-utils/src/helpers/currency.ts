@@ -1,4 +1,4 @@
-const sign = '$';
+const sign = "$";
 
 export const currencyHelper = {
   sign,

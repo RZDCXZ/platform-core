@@ -1,15 +1,15 @@
-'use server';
+"use server";
 
-import type { DeviceStatus } from '@/features/device/type';
+import type { DeviceStatus } from "@/features/device/type";
 
-import { pms } from 'src/lib/sdk';
+import { pms } from "src/lib/sdk";
 
-import { toStockTimeline } from './dto';
+import { toStockTimeline } from "./dto";
 import type {
   StockTimelineQuery,
   StockTimeline,
   StockTxnOutboundType,
-} from './type';
+} from "./type";
 
 export async function getStockDailyTimeline(
   query: StockTimelineQuery = {},

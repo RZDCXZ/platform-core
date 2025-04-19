@@ -1,23 +1,23 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { delay } from '@repo/ts-utils/helpers';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { delay } from "@repo/ts-utils/helpers";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config";
 import {
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
-import { MembershipService } from 'src/membership';
-import { PalUser } from 'src/user/entities/user.entity';
+} from "src/device-log";
+import { MembershipService } from "src/membership";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('user check in (e2e)', () => {
+describe("user check in (e2e)", () => {
   let app: INestApplication;
   let membershipService: MembershipService;
   let deviceLogService: DeviceLogService;
@@ -58,16 +58,16 @@ describe('user check in (e2e)', () => {
 
     const createUserCheckInRecordDto = {
       userId: user.id,
-      type: 'DAILY_APP_CHECK_IN',
-      checkInAt: new Date('2022-01-01T00:00:00.000Z'),
+      type: "DAILY_APP_CHECK_IN",
+      checkInAt: new Date("2022-01-01T00:00:00.000Z"),
     };
 
     const createResp = await request(app.getHttpServer())
       .post(`/user-check-in-records`)
       .send(createUserCheckInRecordDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(createResp.statusCode).toBe(201);
     const createResult = createResp.body;
     expect(createResult).toBeDefined();
@@ -85,12 +85,12 @@ describe('user check in (e2e)', () => {
       source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_ADDED],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(logs[0].payload).toBe(
       JSON.stringify({
         userId: user.id,
-        type: 'USER_CHECK_IN',
+        type: "USER_CHECK_IN",
         userCheckInRecordId: createResult.id,
       }),
     );
@@ -98,9 +98,9 @@ describe('user check in (e2e)', () => {
     const deleteResp = await request(app.getHttpServer())
       .delete(`/user-check-in-records/${createResult.id}`)
       .send({})
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(deleteResp.statusCode).toBe(200);
 
     membershipResult = await membershipService.get(membership.id);
@@ -112,12 +112,12 @@ describe('user check in (e2e)', () => {
       source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_SUBTRACTED],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(logs[0].payload).toBe(
       JSON.stringify({
         userId: user.id,
-        type: 'USER_CHECK_IN',
+        type: "USER_CHECK_IN",
         userCheckInRecordId: createResult.id,
       }),
     );

@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-import { AuthThemeToggle } from '@/app/auth/components/theme-toggle';
-import { Logo } from '@/components/logo';
+import { AuthThemeToggle } from "@/app/auth/components/theme-toggle";
+import { Logo } from "@/components/logo";
 
-import { ResetPasswordAuth } from './reset-password-auth';
+import { ResetPasswordAuth } from "./reset-password-auth";
 
 export const metadata: Metadata = {
-  title: 'Reset Password',
+  title: "Reset Password",
 };
 
 function ResetPasswordPage() {

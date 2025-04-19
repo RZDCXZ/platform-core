@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
 
-import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { Check, Plus } from '@repo/ui/icons';
+import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { Check, Plus } from "@repo/ui/icons";
 
 import {
   FormContainer,
   FormLayout,
   FormItem,
   FormAction,
-} from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { permissions } from '@/lib/routes';
+} from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/routes";
 
-import { AdInputItem, isFieldData } from './ad-input-item';
-import { useEditPortalAd } from './use-edit-ad';
+import { AdInputItem, isFieldData } from "./ad-input-item";
+import { useEditPortalAd } from "./use-edit-ad";
 
 export function EditPortalAd() {
   const { fields, onSubmit, isLoading, control, prepend, remove, move } =
@@ -64,7 +64,7 @@ export function EditPortalAd() {
                   color="ghost"
                   data-cy="ad-add"
                   onClick={() => {
-                    prepend({ image: '' });
+                    prepend({ image: "" });
                   }}
                   size="sm"
                   startIcon={<Plus size={16} />}

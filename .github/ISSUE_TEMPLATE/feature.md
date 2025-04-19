@@ -1,9 +1,9 @@
 ---
 name: feature
 about: 发布任务
-title: '[subject] xxxx'
-labels: 'feature'
-assignees: ''
+title: "[subject] xxxx"
+labels: "feature"
+assignees: ""
 ---
 
 <!--

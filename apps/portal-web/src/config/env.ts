@@ -3,7 +3,7 @@ import {
   isNumber,
   toBoolean,
   toUpperSnakeCase,
-} from '@repo/ts-utils/helpers';
+} from "@repo/ts-utils/helpers";
 
 type ConfigValuePrimitive = string | number | boolean;
 interface ConfigObject {
@@ -17,14 +17,14 @@ type Config = Record<string, ConfigValue>;
  * @param settings - Configuration settings to read from environment variables.
  * @param base - Base prefix for the environment variable keys.
  */
-export function env<T extends Config>(settings: T, base = ''): T {
+export function env<T extends Config>(settings: T, base = ""): T {
   const result = {} as T;
 
   for (const key in settings) {
     const envKey = base + toUpperSnakeCase(key);
     result[key] = settings[key];
 
-    if (typeof settings[key] === 'object') {
+    if (typeof settings[key] === "object") {
       // 修复类型转换问题
       const nestedResult = env(
         settings[key] as unknown as Config,

@@ -1,35 +1,35 @@
-'use client';
+"use client";
 
 import {
   formatTime,
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
-} from '@repo/ts-utils/helpers';
-import { Badge } from '@repo/ui/badge';
+} from "@repo/ts-utils/helpers";
+import { Badge } from "@repo/ui/badge";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
-import type { CardsInfo } from '@/app/(admin)/sn-lookup/action';
+import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
 
-import { ContentCard } from './content.card';
-import { useIpModal } from './ip-modal';
+import { ContentCard } from "./content.card";
+import { useIpModal } from "./ip-modal";
 
 function UserCard({
   userInfo,
 }: {
-  userInfo: CardsInfo['userInfo'] | undefined;
+  userInfo: CardsInfo["userInfo"] | undefined;
 }) {
   const { handleIpClick, IpModalComponent } = useIpModal();
   const { user, membership, gearCount, virtualDeviceCount } = userInfo || {};
 
   // 添加辅助函数处理实名制状态显示
   const getVerificationStatus = () => {
-    if (!user?.identity) return '--';
-    return user.identity.verified ? '是' : '否';
+    if (!user?.identity) return "--";
+    return user.identity.verified ? "是" : "否";
   };
 
   return (
@@ -41,10 +41,10 @@ function UserCard({
             <DescriptionItem label="注册时间">
               {user?.createAt
                 ? toFriendlyTimeFormat(user.createAt, {
-                    unit: 'day',
+                    unit: "day",
                     length: 30,
                   })
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="手机号">
               {getFormattedPhoneNumber({
@@ -53,10 +53,10 @@ function UserCard({
               })}
             </DescriptionItem>
             <DescriptionItem label="虚拟设备总数">
-              {virtualDeviceCount ?? '--'}
+              {virtualDeviceCount ?? "--"}
             </DescriptionItem>
             <DescriptionItem label="设备总数">
-              {gearCount ?? '--'}
+              {gearCount ?? "--"}
             </DescriptionItem>
             <DescriptionItem label="GTM标签">
               {membership?.gtmLabels && membership.gtmLabels.length > 0
@@ -65,12 +65,12 @@ function UserCard({
                       {label}
                     </Badge>
                   ))
-                : '--'}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="会员有效期">
               {membership?.expireAt
-                ? formatTime(membership.expireAt, 'YYYY-MM-DD HH:mm:ss')
-                : '--'}
+                ? formatTime(membership.expireAt, "YYYY-MM-DD HH:mm:ss")
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="注册 IP">
               {user?.registerIp ? (
@@ -85,7 +85,7 @@ function UserCard({
                   {user.registerIp}
                 </span>
               ) : (
-                '--'
+                "--"
               )}
             </DescriptionItem>
             <DescriptionItem label="实名制">

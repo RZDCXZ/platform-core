@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import type { DeviceSeries } from '@/features/device';
+import type { DeviceSeries } from "@/features/device";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { SearchSeriesSchemaType } from './schema';
-import { searchSeriesSchema } from './schema';
+import type { SearchSeriesSchemaType } from "./schema";
+import { searchSeriesSchema } from "./schema";
 
 interface HookProp {
   series: DeviceSeries[];
@@ -39,9 +39,9 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
   } = useForm({
     resolver: zodResolver(searchSeriesSchema),
     defaultValues: {
-      seriesName: '',
-      id: '',
-      seriesNo: '',
+      seriesName: "",
+      id: "",
+      seriesNo: "",
     },
   });
 

@@ -1,17 +1,17 @@
-import { Plus } from '@repo/ui/icons';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { Plus } from "@repo/ui/icons";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
-import AdminLayout from '@/app/(admin)/(layout)';
-import { MenuList } from '@/app/(admin)/(layout)/components/menu-list';
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
-import { PermissionGuard } from '@/components/permission-guard';
-import { routes } from '@/lib/routes';
-import type { IMenuItem } from '@/types/layout/admin';
+import AdminLayout from "@/app/(admin)/(layout)";
+import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
+import { PermissionGuard } from "@/components/permission-guard";
+import { routes } from "@/lib/routes";
+import type { IMenuItem } from "@/types/layout/admin";
 
-import { listAllResourceLabel } from './action';
+import { listAllResourceLabel } from "./action";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 interface ResourceLayoutProps {
   children: React.ReactNode;
@@ -30,12 +30,12 @@ export default async function ResourceLayout({
 
   const menuItems: IMenuItem[] = [
     {
-      key: 'resource-label',
+      key: "resource-label",
       isTitle: true,
-      label: '资源管理',
+      label: "资源管理",
     },
     {
-      key: 'resource-label-create',
+      key: "resource-label-create",
       label: (
         <div className="flex items-center gap-3">
           标签
@@ -63,8 +63,8 @@ export default async function ResourceLayout({
       })),
     },
     {
-      key: 'resource-manage',
-      label: '所有资源',
+      key: "resource-manage",
+      label: "所有资源",
       url: routes.apps.resource.index.path,
       permission: routes.apps.resource.index.permission,
     },

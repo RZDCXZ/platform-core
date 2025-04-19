@@ -1,31 +1,31 @@
-import fs from 'fs';
+import fs from "fs";
 
-import { BullModule } from '@nestjs/bull';
-import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
-import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD, Reflector } from '@nestjs/core';
-import { EventEmitterModule } from '@nestjs/event-emitter';
-import { JwtModule } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
-import { ScheduleModule } from '@nestjs/schedule';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import memcachedStore from 'cache-manager-memcached-store';
-import MemCache from 'memcache-pp';
+import { BullModule } from "@nestjs/bull";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
+import { Inject, MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { JwtModule } from "@nestjs/jwt";
+import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
+import { ScheduleModule } from "@nestjs/schedule";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
 
 import {
   AccessControlModule,
   PortalAccessControlGuard,
-} from './access-control';
-import { AuthModule, JwtAuthGuard } from './auth';
-import { AuthClientModule } from './auth-client';
-import { RouteLoggerMiddleware } from './common/route-logger.middleware';
-import { settings } from './config';
-import { ERPSyncRecordModule } from './erp-sync-record';
-import { HelloController } from './hello.controller';
-import { PartnerModule } from './partner';
-import { PortalSettingsModule } from './portal-settings';
-import { ResourceModule } from './resource';
-import { ResourceLabelModule } from './resource-label';
+} from "./access-control";
+import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthClientModule } from "./auth-client";
+import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
+import { settings } from "./config";
+import { ERPSyncRecordModule } from "./erp-sync-record";
+import { HelloController } from "./hello.controller";
+import { PartnerModule } from "./partner";
+import { PortalSettingsModule } from "./portal-settings";
+import { ResourceModule } from "./resource";
+import { ResourceLabelModule } from "./resource-label";
 
 @Module({
   imports: [
@@ -44,11 +44,11 @@ import { ResourceLabelModule } from './resource-label';
     }),
     JwtModule.register({
       global: true,
-      privateKey: fs.readFileSync('ssl/private.key', 'utf-8'),
+      privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
       signOptions: {
         allowInsecureKeySizes: true,
-        algorithm: 'RS256',
-        expiresIn: '60d',
+        algorithm: "RS256",
+        expiresIn: "60d",
       },
     }),
     AccessControlModule,
@@ -81,7 +81,7 @@ export class AppModule implements NestModule {
   constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
 
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
+    consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
   }
 
   async onModuleDestroy() {

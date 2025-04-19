@@ -1,29 +1,29 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
 import {
   listDevice,
   type ListDeviceQuery,
   type DeviceStatus,
-} from '@/features/device';
-import { listDeviceMfrs } from '@/features/device-mfr';
-import { listDeviceSellers } from '@/features/device-seller';
-import { listDeviceSeries } from '@/features/device-series';
-import { listReseller } from '@/features/reseller';
+} from "@/features/device";
+import { listDeviceMfrs } from "@/features/device-mfr";
+import { listDeviceSellers } from "@/features/device-seller";
+import { listDeviceSeries } from "@/features/device-series";
+import { listReseller } from "@/features/reseller";
 import {
   getStockDailyTimeline,
   updateDeviceStatus,
   updateDeviceSalesOrderNo,
   outboundDevice,
   inboundDevice,
-} from '@/features/stock';
+} from "@/features/stock";
 import type {
   StockTimelineQuery,
   StockTxnOutboundType,
-} from '@/features/stock';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/stock";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const getStats = makeAction(
   async (query: StockTimelineQuery) => {
@@ -40,14 +40,14 @@ export const listAllDevices = makeAction(
   async (
     query: Pick<
       ListDeviceQuery,
-      | 'sn'
-      | 'abnormalStates'
-      | 'status'
-      | 'stockState.status'
-      | 'mfrWeek'
-      | 'stockState.reseller'
-      | 'sku'
-      | 'salesOrderNo'
+      | "sn"
+      | "abnormalStates"
+      | "status"
+      | "stockState.status"
+      | "mfrWeek"
+      | "stockState.reseller"
+      | "sku"
+      | "salesOrderNo"
     >,
   ) => {
     const res = await listDevice({ ...query, limit: 1000 });

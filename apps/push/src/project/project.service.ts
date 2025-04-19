@@ -1,21 +1,21 @@
-import { getPartner } from '@haivivi/portal-sdk-ts-fetch';
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import {
   HttpStatus,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateProjectDto } from './dto/create-project.dto';
-import { ListProjectQuery } from './dto/list-project.dto';
-import { UpdateProjectDto } from './dto/update-project.dto';
-import { Project, ProjectDocument } from './entities/project.entity';
+import { CreateProjectDto } from "./dto/create-project.dto";
+import { ListProjectQuery } from "./dto/list-project.dto";
+import { UpdateProjectDto } from "./dto/update-project.dto";
+import { Project, ProjectDocument } from "./entities/project.entity";
 
 @Injectable()
 export class ProjectService {
@@ -35,7 +35,7 @@ export class ProjectService {
           message: `Partner ${dto.partner} not found.`,
           details: [
             {
-              field: 'partner',
+              field: "partner",
               message: `Partner ${dto.partner} not found.`,
             },
           ],
@@ -90,7 +90,7 @@ export class ProjectService {
         message: `Project ${projectId} not found.`,
         details: [
           {
-            field: 'projectId',
+            field: "projectId",
             message: `Project ${projectId} not found.`,
           },
         ],
@@ -102,7 +102,7 @@ export class ProjectService {
         message: `Project ${projectId} is not deleted and cannot be restored.`,
         details: [
           {
-            field: 'projectId',
+            field: "projectId",
             message: `Project ${projectId} is not in a deleted state.`,
           },
         ],

@@ -1,45 +1,45 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { SortingState, UpdateFieldDto } from '@repo/ui/data-table';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
 
 import {
   createCharacterSchema,
   searchDceCharacterSchema,
-} from '@/app/(admin)/dce/character/[type]/schema';
+} from "@/app/(admin)/dce/character/[type]/schema";
 import type {
   CreateCharacterSchemaType,
   SearchDceCharacterSchemaType,
-} from '@/app/(admin)/dce/character/[type]/schema';
-import { checkPermission } from '@/components/permission-guard';
-import { useAuthContext } from '@/contexts/auth';
+} from "@/app/(admin)/dce/character/[type]/schema";
+import { checkPermission } from "@/components/permission-guard";
+import { useAuthContext } from "@/contexts/auth";
 import {
   CharacterTypeEnum,
   type Character,
   type Tag,
   type TunedLLM,
-} from '@/features/character';
-import type { DeviceSeries } from '@/features/device-series';
-import type { Voice } from '@/features/voice';
+} from "@/features/character";
+import type { DeviceSeries } from "@/features/device-series";
+import type { Voice } from "@/features/voice";
 import {
   generateQueryString,
   parseAndSetFormValues,
   sortingStateToString,
-} from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { permissions } from '@/lib/routes';
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/routes";
 
 import {
   createCharacterAction,
   deleteCharacterAction,
   updateCharacterAction,
-} from './action';
-import type { DceCharacterPage } from './type';
+} from "./action";
+import type { DceCharacterPage } from "./type";
 
 interface HookProp {
   type: DceCharacterPage;
@@ -107,9 +107,9 @@ const useHook = ({
   } = useForm<SearchDceCharacterSchemaType>({
     resolver: zodResolver(searchDceCharacterSchema),
     defaultValues: {
-      voiceId: '',
-      tunedLLMId: '',
-      gender: '',
+      voiceId: "",
+      tunedLLMId: "",
+      gender: "",
       tagIds: [],
     },
   });
@@ -166,12 +166,12 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success('角色列表已更新');
+        toaster.success("角色列表已更新");
       } else {
-        toaster.error(response.message || '角色列表更新失败');
+        toaster.error(response.message || "角色列表更新失败");
       }
     } catch (error) {
-      toaster.error('更新失败，请重试');
+      toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
@@ -182,9 +182,9 @@ const useHook = ({
     designer,
     animator,
   }: {
-    id: Character['id'];
-    designer?: Character['designer'];
-    animator?: Character['animator'];
+    id: Character["id"];
+    designer?: Character["designer"];
+    animator?: Character["animator"];
   }) => {
     setIsLoading(true);
     try {
@@ -193,14 +193,14 @@ const useHook = ({
         animator,
       });
       // eslint-disable-next-line no-console -- ss
-      console.log('response', response);
+      console.log("response", response);
       if (response.success) {
-        toaster.success('角色列表已更新');
+        toaster.success("角色列表已更新");
       } else {
-        toaster.error(response.message || '角色列表更新失败');
+        toaster.error(response.message || "角色列表更新失败");
       }
     } catch (error) {
-      toaster.error('更新失败，请重试');
+      toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
@@ -214,7 +214,7 @@ const useHook = ({
   } = useForm<CreateCharacterSchemaType>({
     resolver: zodResolver(createCharacterSchema),
     defaultValues: {
-      name: '',
+      name: "",
     },
   });
 
@@ -225,7 +225,7 @@ const useHook = ({
       type: CharacterTypeEnum.IP,
     });
     if (response.success) {
-      toaster.success('角色创建成功');
+      toaster.success("角色创建成功");
       resetCreate();
       reset();
       createRef.current?.close();
@@ -236,7 +236,7 @@ const useHook = ({
         });
       });
     } else {
-      toaster.error(response.message || '角色创建失败');
+      toaster.error(response.message || "角色创建失败");
     }
     setIsLoading(false);
   });
@@ -253,7 +253,7 @@ const useHook = ({
     setCanDelete(deletePermission);
   }, [user?.roles]);
 
-  const showDeleteConfirm = (id: Character['id']) => {
+  const showDeleteConfirm = (id: Character["id"]) => {
     deleteConfirmRef.current?.showModal();
     setToBeDelete(characters.find(({ id: cid }) => cid === id));
   };
@@ -263,12 +263,12 @@ const useHook = ({
       try {
         const response = await deleteCharacterAction(toBeDelete.id);
         if (response.success) {
-          toaster.success('角色删除成功');
+          toaster.success("角色删除成功");
         } else {
-          toaster.error(response.message || '角色删除失败');
+          toaster.error(response.message || "角色删除失败");
         }
       } catch (error) {
-        toaster.error('删除失败，请重试');
+        toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
       }

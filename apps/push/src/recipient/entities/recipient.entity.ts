@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEmail,
@@ -9,10 +9,10 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoBaseDoc, MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
 @Schema({ _id: false })
 export class NotificationDoc {
@@ -72,7 +72,7 @@ export const UserPreferenceSchema =
   SchemaFactory.createForClass(UserPreferenceDoc);
 export class UserPreference extends UserPreferenceDoc {}
 
-@Schema({ collection: 'push_recipients' })
+@Schema({ collection: "push_recipients" })
 export class RecipientDoc extends MongoBaseDoc {
   /**
    * 用户ID

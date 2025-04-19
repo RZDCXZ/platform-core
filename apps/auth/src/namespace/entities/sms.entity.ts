@@ -1,23 +1,23 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
 export enum SmsStatus {
-  OPEN = 'OPEN',
-  PAUSE = 'PAUSE',
-  CLOSED = 'CLOSED',
+  OPEN = "OPEN",
+  PAUSE = "PAUSE",
+  CLOSED = "CLOSED",
 }
 
 export enum SmsTransporter {
-  ALIYUN = 'ALIYUN',
-  VOLC = 'VOLC',
+  ALIYUN = "ALIYUN",
+  VOLC = "VOLC",
 }
 
 @Schema({ _id: false })
@@ -74,8 +74,8 @@ export const SmsAliyunSchema = SchemaFactory.createForClass(SmsAliyunDoc);
 export class SmsAliyun extends SmsAliyunDoc {}
 
 export enum SmsVolcEncryptType {
-  AES256 = 'AES256',
-  RSA2048 = 'RSA2048',
+  AES256 = "AES256",
+  RSA2048 = "RSA2048",
 }
 
 @Schema({ _id: false })
@@ -149,7 +149,7 @@ export class SmsVolcDoc {
    */
   @IsNotEmpty()
   @IsEnum(SmsVolcEncryptType)
-  @ApiProperty({ enum: SmsVolcEncryptType, enumName: 'SmsVolcEncryptType' })
+  @ApiProperty({ enum: SmsVolcEncryptType, enumName: "SmsVolcEncryptType" })
   @Prop()
   encryptType: SmsVolcEncryptType;
 
@@ -179,7 +179,7 @@ export class SmsDoc {
    */
   @IsOptional()
   @IsEnum(SmsStatus)
-  @ApiProperty({ enum: SmsStatus, enumName: 'SmsStatus' })
+  @ApiProperty({ enum: SmsStatus, enumName: "SmsStatus" })
   @Prop({ default: SmsStatus.CLOSED })
   status?: SmsStatus;
 
@@ -188,7 +188,7 @@ export class SmsDoc {
    */
   @IsOptional()
   @IsEnum(SmsTransporter)
-  @ApiProperty({ enum: SmsTransporter, enumName: 'SmsTransporter' })
+  @ApiProperty({ enum: SmsTransporter, enumName: "SmsTransporter" })
   @Prop()
   transporter?: SmsTransporter;
 

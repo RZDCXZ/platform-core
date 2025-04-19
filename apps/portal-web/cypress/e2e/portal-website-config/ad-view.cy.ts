@@ -1,13 +1,13 @@
 /// <reference types="cypress" />
 
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import type { UserAndNamespace } from 'cypress/support/commands';
-import { upsertPortalAppList, upsertPortalAd } from 'cypress/support/seed';
+import type { UserAndNamespace } from "cypress/support/commands";
+import { upsertPortalAppList, upsertPortalAd } from "cypress/support/seed";
 
-describe('Portal Ad View', () => {
+describe("Portal Ad View", () => {
   const testEmail = faker.internet.email();
-  const [nickname, ns] = testEmail.split('@');
+  const [nickname, ns] = testEmail.split("@");
 
   // 测试用户
   let userWithoutPermission: UserAndNamespace;
@@ -18,7 +18,7 @@ describe('Portal Ad View', () => {
   const testUserWithoutPermission = {
     nickname: `${nickname}-no-perm`,
     email: `${nickname}-no-perm@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-no-perm.${ns}`,
     roles: [],
   };
@@ -26,17 +26,17 @@ describe('Portal Ad View', () => {
   const testUserWithViewPermission = {
     nickname: `${nickname}-view`,
     email: `${nickname}-view@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-view.${ns}`,
-    roles: ['pt:hvv.pwc:view'],
+    roles: ["pt:hvv.pwc:view"],
   };
 
   const testUserWithEditPermission = {
     nickname: `${nickname}-edit`,
     email: `${nickname}-edit@faker.${ns}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: `faker-edit.${ns}`,
-    roles: ['pt:hvv.pwc:edit', 'pt:hvv.pwc:view', 'pt:hvv.pwc:admin'],
+    roles: ["pt:hvv.pwc:edit", "pt:hvv.pwc:view", "pt:hvv.pwc:admin"],
   };
 
   // 广告测试数据
@@ -64,11 +64,11 @@ describe('Portal Ad View', () => {
         items: [
           {
             icon: faker.image.avatarGitHub(),
-            name: 'Portal设置',
-            notes: '系统设置',
-            appId: 'portal-website-config',
-            appPermId: 'hvv.pwc',
-            runParams: '/portal-website-config',
+            name: "Portal设置",
+            notes: "系统设置",
+            appId: "portal-website-config",
+            appPermId: "hvv.pwc",
+            runParams: "/portal-website-config",
             showInList: true,
           },
         ],
@@ -76,52 +76,52 @@ describe('Portal Ad View', () => {
     );
   });
 
-  context('权限验证', () => {
-    it('无权限用户应重定向到403页面', () => {
+  context("权限验证", () => {
+    it("无权限用户应重定向到403页面", () => {
       cy.loginViaUi(
         testUserWithoutPermission.email,
         testUserWithoutPermission.password,
         testUserWithoutPermission.ns,
       );
-      cy.visit('/portal-website-config/ad');
+      cy.visit("/portal-website-config/ad");
 
-      cy.url().should('include', '/403');
+      cy.url().should("include", "/403");
     });
 
-    it('有view权限用户应显示页面但无编辑按钮', () => {
+    it("有view权限用户应显示页面但无编辑按钮", () => {
       cy.loginViaUi(
         testUserWithViewPermission.email,
         testUserWithViewPermission.password,
         testUserWithViewPermission.ns,
       );
-      cy.visit('/portal-website-config/ad');
+      cy.visit("/portal-website-config/ad");
 
-      cy.get('[data-cy="ad-edit-button"]').should('not.exist');
+      cy.get('[data-cy="ad-edit-button"]').should("not.exist");
     });
   });
 
-  context('广告展示', () => {
+  context("广告展示", () => {
     beforeEach(() => {
       cy.loginViaUi(
         testUserWithEditPermission.email,
         testUserWithEditPermission.password,
         testUserWithEditPermission.ns,
       );
-      cy.visit('/portal-website-config/ad');
+      cy.visit("/portal-website-config/ad");
     });
 
-    it('应正确显示广告图片', () => {
+    it("应正确显示广告图片", () => {
       cy.get('[data-cy="ad-image"]')
-        .should('have.length', testAdData.images.length)
+        .should("have.length", testAdData.images.length)
         .each(($img) => {
-          cy.wrap($img).should('have.attr', 'src');
+          cy.wrap($img).should("have.attr", "src");
         });
     });
 
-    it('应显示编辑按钮并可跳转', () => {
-      cy.get('[data-cy="ad-edit-button"]').should('exist').click();
+    it("应显示编辑按钮并可跳转", () => {
+      cy.get('[data-cy="ad-edit-button"]').should("exist").click();
 
-      cy.url().should('include', '/portal-website-config/ad/edit');
+      cy.url().should("include", "/portal-website-config/ad/edit");
     });
   });
 

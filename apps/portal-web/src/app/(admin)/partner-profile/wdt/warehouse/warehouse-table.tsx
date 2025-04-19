@@ -1,9 +1,9 @@
-import { Card, CardBody } from '@repo/ui/cards';
-import { DataTable } from '@repo/ui/data-table';
+import { Card, CardBody } from "@repo/ui/cards";
+import { DataTable } from "@repo/ui/data-table";
 
-import type { Warehouse } from '@/features/partner';
+import type { Warehouse } from "@/features/partner";
 
-import { portalWarehouseListColumns } from './warehouse-columns';
+import { portalWarehouseListColumns } from "./warehouse-columns";
 
 interface PartnerTableProps {
   warehouseList: Warehouse[];

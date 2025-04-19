@@ -1,16 +1,16 @@
-'use server';
+"use server";
 
-import type { IResponsePaginated } from '@/types/actions';
+import type { IResponsePaginated } from "@/types/actions";
 
-import { auth } from 'src/lib/sdk';
+import { auth } from "src/lib/sdk";
 
-import { toUser } from './dto';
+import { toUser } from "./dto";
 import type {
   CreateUserDto,
   ListUsersQuery,
   UpdateUserDto,
   User,
-} from './types';
+} from "./types";
 
 /**
  * 列出 user
@@ -29,7 +29,7 @@ export async function listUsers(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toUser),
     total: _total !== null ? Number(_total) : 0,
@@ -44,8 +44,8 @@ export async function createUser(dto: CreateUserDto): Promise<User> {
   dto.roles = dto.roles || [];
 
   // add "biz:user" role
-  if (!dto.roles.includes('biz:user')) {
-    dto.roles.push('biz:user');
+  if (!dto.roles.includes("biz:user")) {
+    dto.roles.push("biz:user");
   }
   const res = await auth.createUser({
     body: dto,
@@ -84,7 +84,7 @@ export async function updateUser(
   });
   //从当前partner中提取roles并过滤以非“pt”开头的角色
   const currentRoles = currentUser.data.roles || [];
-  const nonPtRoles = currentRoles.filter((role) => !role.startsWith('pt:'));
+  const nonPtRoles = currentRoles.filter((role) => !role.startsWith("pt:"));
 
   const mergedRoles = [...nonPtRoles, ...(dto.roles || [])];
   dto.roles = mergedRoles;

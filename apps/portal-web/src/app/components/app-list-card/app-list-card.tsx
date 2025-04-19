@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import { cn } from '@repo/ui/helpers';
-import { Settings } from '@repo/ui/icons';
-import Image from 'next/image';
-import Link from 'next/link';
+import { Card, CardBody } from "@repo/ui/cards";
+import { cn } from "@repo/ui/helpers";
+import { Settings } from "@repo/ui/icons";
+import Image from "next/image";
+import Link from "next/link";
 
-import type { PortalApp } from '@/features/portal-website-config';
+import type { PortalApp } from "@/features/portal-website-config";
 
 interface AppListCardProps {
   className?: string;
@@ -19,7 +19,7 @@ export function AppListCard({ className, apps }: AppListCardProps) {
   return (
     <Card
       bordered={false}
-      className={cn('bg-base-100 border-none py-[4px]', className)}
+      className={cn("bg-base-100 border-none py-[4px]", className)}
       data-cy="app-list-card"
     >
       <CardBody className="flex !flex-row flex-wrap !gap-8 !py-[24px] !px-[32px]">

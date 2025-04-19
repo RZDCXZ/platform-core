@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
 
-import { stringToSortingState } from '@/helpers/search';
+import { stringToSortingState } from "@/helpers/search";
 
-import { characterColumns } from './character-columns';
-import { useCharacters } from './use-character';
+import { characterColumns } from "./character-columns";
+import { useCharacters } from "./use-character";
 
 function CharacterTable() {
   const {

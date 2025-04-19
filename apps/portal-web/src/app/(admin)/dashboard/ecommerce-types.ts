@@ -1,4 +1,4 @@
-import type { LucideIcon } from '@repo/ui/icons';
+import type { LucideIcon } from "@repo/ui/icons";
 
 export interface IEcommerceDashboardRevenueStat {
   amount: number;
@@ -18,7 +18,7 @@ export interface IEcommerceDashboardUserInteraction {
   percent: number;
 }
 
-export type IEcommerceDashboardRevenueDuration = 'day' | 'month' | 'year';
+export type IEcommerceDashboardRevenueDuration = "day" | "month" | "year";
 
 export interface IEcommerceDashboardCounter {
   icon?: LucideIcon;
@@ -48,7 +48,7 @@ export interface IEcommerceDashboardOrder {
   category: string;
   date: Date;
   amount: number;
-  status: 'delivered' | 'on_going' | 'cancelled';
+  status: "delivered" | "on_going" | "cancelled";
 }
 
 export interface IEcommerceDashboardData {

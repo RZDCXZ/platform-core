@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,20 +19,20 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreatePresetPromptDto } from './dto/create-preset-prompt.dto';
-import { ListPresetPromptQuery } from './dto/list-preset-prompt.dto';
-import { UpdatePresetPromptDto } from './dto/update-preset-prompt.dto';
-import { PresetPrompt } from './entities/preset-prompt.entity';
-import { PresetPromptService } from './preset-prompt.service';
+import { CreatePresetPromptDto } from "./dto/create-preset-prompt.dto";
+import { ListPresetPromptQuery } from "./dto/list-preset-prompt.dto";
+import { UpdatePresetPromptDto } from "./dto/update-preset-prompt.dto";
+import { PresetPrompt } from "./entities/preset-prompt.entity";
+import { PresetPromptService } from "./preset-prompt.service";
 
-@ApiTags('preset-prompts')
+@ApiTags("preset-prompts")
 @ApiBearerAuth()
-@Controller('preset-prompts')
+@Controller("preset-prompts")
 export class PresetPromptController {
   constructor(private readonly presetPromptService: PresetPromptService) {}
 
@@ -42,9 +42,9 @@ export class PresetPromptController {
    * @param createDto - The create preset prompt dto
    * @returns The created preset prompt
    */
-  @ApiOperation({ operationId: 'createPresetPrompt' })
+  @ApiOperation({ operationId: "createPresetPrompt" })
   @ApiCreatedResponse({
-    description: 'The preset prompt has been successfully created.',
+    description: "The preset prompt has been successfully created.",
     type: PresetPrompt,
   })
   @Post()
@@ -59,16 +59,16 @@ export class PresetPromptController {
    * @param res - The response
    * @returns The list of preset prompts
    */
-  @ApiOperation({ operationId: 'listPresetPrompts' })
+  @ApiOperation({ operationId: "listPresetPrompts" })
   @ApiOkResponse({
-    description: 'A paged array of preset prompts.',
+    description: "A paged array of preset prompts.",
     type: [PresetPrompt],
   })
   @Get()
   async list(@Query() query: ListPresetPromptQuery, @Res() res: Response) {
     const count = await this.presetPromptService.count(query);
     const data = await this.presetPromptService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
@@ -78,13 +78,13 @@ export class PresetPromptController {
    * @param presetPromptId - The preset prompt id
    * @returns The preset prompt
    */
-  @ApiOperation({ operationId: 'getPresetPrompt' })
+  @ApiOperation({ operationId: "getPresetPrompt" })
   @ApiOkResponse({
-    description: 'The preset prompt with expected id.',
+    description: "The preset prompt with expected id.",
     type: PresetPrompt,
   })
-  @Get(':presetPromptId')
-  async get(@Param('presetPromptId') presetPromptId: string) {
+  @Get(":presetPromptId")
+  async get(@Param("presetPromptId") presetPromptId: string) {
     const presetPrompt = await this.presetPromptService.get(presetPromptId);
     if (!presetPrompt)
       throw new NotFoundException({
@@ -92,7 +92,7 @@ export class PresetPromptController {
         message: `Preset prompt ${presetPromptId} not found.`,
         details: [
           {
-            field: 'presetPromptId',
+            field: "presetPromptId",
             message: `Preset prompt ${presetPromptId} not found.`,
           },
         ],
@@ -103,14 +103,14 @@ export class PresetPromptController {
   /**
    * Update preset prompt
    */
-  @ApiOperation({ operationId: 'updatePresetPrompt' })
+  @ApiOperation({ operationId: "updatePresetPrompt" })
   @ApiOkResponse({
-    description: 'The preset prompt updated.',
+    description: "The preset prompt updated.",
     type: PresetPrompt,
   })
-  @Patch(':presetPromptId')
+  @Patch(":presetPromptId")
   async update(
-    @Param('presetPromptId') presetPromptId: string,
+    @Param("presetPromptId") presetPromptId: string,
     @Body() updateDto: UpdatePresetPromptDto,
   ) {
     const presetPrompt = await this.presetPromptService.update(
@@ -123,7 +123,7 @@ export class PresetPromptController {
         message: `Preset ${presetPromptId} not found.`,
         details: [
           {
-            field: 'presetPromptId',
+            field: "presetPromptId",
             message: `Preset ${presetPromptId} not found.`,
           },
         ],
@@ -134,11 +134,11 @@ export class PresetPromptController {
   /**
    * Delete preset prompt
    */
-  @ApiOperation({ operationId: 'deletePresetPrompt' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deletePresetPrompt" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':presetPromptId')
-  async delete(@Param('presetPromptId') presetPromptId: string) {
+  @Delete(":presetPromptId")
+  async delete(@Param("presetPromptId") presetPromptId: string) {
     await this.presetPromptService.delete(presetPromptId);
   }
 }

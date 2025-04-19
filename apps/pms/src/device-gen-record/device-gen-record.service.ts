@@ -1,19 +1,19 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import Debug from 'debug';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import Debug from "debug";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateDeviceGenRecordDto } from './dto/create-device-gen-record.dto';
-import { ListDeviceGenRecordQuery } from './dto/list-device-gen-record.dto';
-import { UpdateDeviceGenRecordDto } from './dto/update-device-gen-record.dto';
+import { CreateDeviceGenRecordDto } from "./dto/create-device-gen-record.dto";
+import { ListDeviceGenRecordQuery } from "./dto/list-device-gen-record.dto";
+import { UpdateDeviceGenRecordDto } from "./dto/update-device-gen-record.dto";
 import {
   DeviceGenRecord,
   DeviceGenRecordDocument,
-} from './entities/device-gen-record.entity';
+} from "./entities/device-gen-record.entity";
 
-const debug = Debug('pms:device-gen-record:service');
+const debug = Debug("pms:device-gen-record:service");
 
 const changeDto = (
   dto:
@@ -40,7 +40,7 @@ export class DeviceGenRecordService {
   async create(
     createDto: CreateDeviceGenRecordDto,
   ): Promise<DeviceGenRecordDocument> {
-    debug('createDto: %O', createDto);
+    debug("createDto: %O", createDto);
 
     const createdDeviceGenRecord = new this.deviceGenRecordModel({
       ...changeDto(createDto),

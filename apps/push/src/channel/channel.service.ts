@@ -3,20 +3,20 @@ import {
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { ProjectService } from 'src/project/project.service';
-import { ProviderService } from 'src/provider/provider.service';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ProjectService } from "src/project/project.service";
+import { ProviderService } from "src/provider/provider.service";
 
-import { CreateChannelDto } from './dto/create-channel.dto';
-import { ListChannelQuery } from './dto/list-channel.dto';
-import { UpdateChannelDto } from './dto/update-channel.dto';
-import { Channel, ChannelDocument } from './entities/channel.entity';
+import { CreateChannelDto } from "./dto/create-channel.dto";
+import { ListChannelQuery } from "./dto/list-channel.dto";
+import { UpdateChannelDto } from "./dto/update-channel.dto";
+import { Channel, ChannelDocument } from "./entities/channel.entity";
 
 const changeDto = (
   dto: CreateChannelDto | UpdateChannelDto | ListChannelQuery,
@@ -46,7 +46,7 @@ export class ChannelService {
           message: `Project ${dto.projectId} not found.`,
           details: [
             {
-              field: 'projectId',
+              field: "projectId",
               message: `Project ${dto.projectId} not found.`,
             },
           ],
@@ -59,7 +59,7 @@ export class ChannelService {
           message: `Project ${dto.projectId} is deleted`,
           details: [
             {
-              field: 'projectId',
+              field: "projectId",
               message: `Project ${dto.projectId} is deleted`,
             },
           ],
@@ -80,7 +80,7 @@ export class ChannelService {
           message: `Provider ${notFoundProviderIds} not found.`,
           details: [
             {
-              field: 'providerIds',
+              field: "providerIds",
               message: `Provider ${notFoundProviderIds} not found.`,
             },
           ],
@@ -135,7 +135,7 @@ export class ChannelService {
         message: `Channel ${channelId} not found.`,
         details: [
           {
-            field: 'channelId',
+            field: "channelId",
             message: `Channel ${channelId} not found.`,
           },
         ],
@@ -147,7 +147,7 @@ export class ChannelService {
         message: `Channel ${channelId} is not deleted and cannot be restored.`,
         details: [
           {
-            field: 'channelId',
+            field: "channelId",
             message: `Channel ${channelId} is not in a deleted state.`,
           },
         ],

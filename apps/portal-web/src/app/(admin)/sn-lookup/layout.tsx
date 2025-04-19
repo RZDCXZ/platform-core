@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import AdminLayout from '@/app/(admin)/(layout)';
+import AdminLayout from "@/app/(admin)/(layout)";
 
-import { SnLookupLeftbar } from './sn-lookup-leftbar';
-import { SnLookupProvider } from './use-sn-lookup';
+import { SnLookupLeftbar } from "./sn-lookup-leftbar";
+import { SnLookupProvider } from "./use-sn-lookup";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 interface AppLayoutLayoutProps {
   children: React.ReactNode;

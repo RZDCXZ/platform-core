@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { type ReactNode } from 'react';
+import { type ReactNode } from "react";
 
-import { cn } from '@repo/ui/helpers';
+import { cn } from "@repo/ui/helpers";
 
 export interface FormItemProps {
   children: ReactNode;
@@ -15,9 +15,9 @@ export function FormItem({ children, className, span = 1 }: FormItemProps) {
   return (
     <div
       className={cn(className, {
-        'md:col-span-2': span === 2,
-        'md:col-span-3': span === 3,
-        'md:col-span-4': span === 4,
+        "md:col-span-2": span === 2,
+        "md:col-span-3": span === 3,
+        "md:col-span-4": span === 4,
       })}
     >
       {children}

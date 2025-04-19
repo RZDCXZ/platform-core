@@ -1,24 +1,24 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-import { resourceErrCodes } from '@/constants';
+import { resourceErrCodes } from "@/constants";
 import type {
   CreateResourceDto,
   ListResourceQuery,
   UpdateResourceDto,
-} from '@/features/resource';
+} from "@/features/resource";
 import {
   listResource,
   createResource,
   updateResource,
   getResource,
   deleteResource,
-} from '@/features/resource';
-import type { ListResourceLabelQuery } from '@/features/resource-label';
-import { listResourceLabel } from '@/features/resource-label';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/resource";
+import type { ListResourceLabelQuery } from "@/features/resource-label";
+import { listResourceLabel } from "@/features/resource-label";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const listAllResource = makeAction(
   async (query: ListResourceQuery) => {
@@ -36,7 +36,7 @@ export const createResourceWithBaseInfo = makeAction(
   async (
     dto: Pick<
       CreateResourceDto,
-      'key' | 'name' | 'url' | 'partnerId' | 'contentType' | 'labelIds'
+      "key" | "name" | "url" | "partnerId" | "contentType" | "labelIds"
     >,
   ) => {
     const created = await createResource(dto);
@@ -69,7 +69,7 @@ export const updqateResourceById = makeAction(
     id: string,
     dto: Pick<
       UpdateResourceDto,
-      'key' | 'name' | 'url' | 'partnerId' | 'contentType' | 'labelIds'
+      "key" | "name" | "url" | "partnerId" | "contentType" | "labelIds"
     >,
   ) => {
     const updated = await updateResource(id, dto);

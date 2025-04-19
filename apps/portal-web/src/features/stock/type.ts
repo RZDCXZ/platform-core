@@ -22,18 +22,18 @@ export interface StockTimeline {
   usedAfterDestroyed: number;
 }
 
-export type StockTxnOutboundType = 'RETAIL' | 'WHOLESALE';
-export type StockTxnMethod = 'DIRECT' | 'BATCH';
-export type StockTxnType = 'INBOUND' | 'OUTBOUND';
-export type StockTxnStatus = 'CREATED' | 'WORKING_INPROGRESS' | 'COMPLETED';
+export type StockTxnOutboundType = "RETAIL" | "WHOLESALE";
+export type StockTxnMethod = "DIRECT" | "BATCH";
+export type StockTxnType = "INBOUND" | "OUTBOUND";
+export type StockTxnStatus = "CREATED" | "WORKING_INPROGRESS" | "COMPLETED";
 export type StockTxnExceptionCode =
-  | 'DEVICE_SN_MISS'
-  | 'DEVICE_SN_NOT_FOUND'
-  | 'OUTBOUND_TYPE_MISS'
-  | 'OUTBOUND_TYPE_NOT_MATCH'
-  | 'RESELLER_NOT_FOUND'
-  | 'FILE_PARSE_ERROR'
-  | 'UNKNOWN_ERROR';
+  | "DEVICE_SN_MISS"
+  | "DEVICE_SN_NOT_FOUND"
+  | "OUTBOUND_TYPE_MISS"
+  | "OUTBOUND_TYPE_NOT_MATCH"
+  | "RESELLER_NOT_FOUND"
+  | "FILE_PARSE_ERROR"
+  | "UNKNOWN_ERROR";
 
 export interface StockTxnApiRequest {
   outboundType?: StockTxnOutboundType;

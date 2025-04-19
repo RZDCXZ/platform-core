@@ -1,39 +1,39 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { createColumnHelper } from '@repo/ui/data-table';
-import { Smile } from '@repo/ui/icons';
-import { Tooltip } from '@repo/ui/tooltip';
-import Link from 'next/link';
+import { Button } from "@repo/ui/button";
+import { createColumnHelper } from "@repo/ui/data-table";
+import { Smile } from "@repo/ui/icons";
+import { Tooltip } from "@repo/ui/tooltip";
+import Link from "next/link";
 
-import { PermissionGuard } from '@/components/permission-guard';
-import type { Partner } from '@/features/partner';
-import { routes } from '@/lib/routes';
+import { PermissionGuard } from "@/components/permission-guard";
+import type { Partner } from "@/features/partner";
+import { routes } from "@/lib/routes";
 
 const columnHelper = createColumnHelper<Partner>();
 export const partnerColumns = () => [
-  columnHelper.accessor('name', {
-    header: '企业名称',
+  columnHelper.accessor("name", {
+    header: "企业名称",
   }),
-  columnHelper.accessor('fullName', {
-    header: '企业全称',
+  columnHelper.accessor("fullName", {
+    header: "企业全称",
   }),
-  columnHelper.accessor('loginNsKey', {
-    header: '命名空间',
+  columnHelper.accessor("loginNsKey", {
+    header: "命名空间",
   }),
-  columnHelper.accessor('loginEmailDomain', {
-    header: '登录邮箱域',
+  columnHelper.accessor("loginEmailDomain", {
+    header: "登录邮箱域",
   }),
-  columnHelper.accessor('contactName', {
-    header: '企业联系人',
+  columnHelper.accessor("contactName", {
+    header: "企业联系人",
   }),
-  columnHelper.accessor('contactNum', {
-    header: '联系方式',
+  columnHelper.accessor("contactNum", {
+    header: "联系方式",
   }),
 
   columnHelper.display({
-    id: 'actions',
-    header: '操作',
+    id: "actions",
+    header: "操作",
     cell: ({ row }) => <PartnerTableAction id={row.original.id} />,
   }),
 ];

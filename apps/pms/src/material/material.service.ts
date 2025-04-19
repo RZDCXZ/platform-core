@@ -1,29 +1,29 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Model } from 'mongoose';
+import { BadRequestException, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { CounterService } from 'src/counter';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { errCodes } from "src/common";
+import { CounterService } from "src/counter";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { AddBomDto } from './dto/add-bom.dto';
-import { AddMaterialResourceDto } from './dto/add-resource.dto';
-import { CreateMaterialDto } from './dto/create-material.dto';
-import { ListMaterialQuery } from './dto/list-material.dto';
-import { UpdateBomDto } from './dto/update-bom.dto';
-import { UpdateMaterialDto } from './dto/update-material.dto';
-import { UpdateMaterialResourceDto } from './dto/update-resource.dto';
-import { UpsertMaterialDto } from './dto/upsert-material.dto';
-import { BomItem } from './entities/bom-item.entity';
+import { AddBomDto } from "./dto/add-bom.dto";
+import { AddMaterialResourceDto } from "./dto/add-resource.dto";
+import { CreateMaterialDto } from "./dto/create-material.dto";
+import { ListMaterialQuery } from "./dto/list-material.dto";
+import { UpdateBomDto } from "./dto/update-bom.dto";
+import { UpdateMaterialDto } from "./dto/update-material.dto";
+import { UpdateMaterialResourceDto } from "./dto/update-resource.dto";
+import { UpsertMaterialDto } from "./dto/upsert-material.dto";
+import { BomItem } from "./entities/bom-item.entity";
 import {
   Material,
   MaterialColor,
   MaterialDocument,
   MaterialTexture,
   MaterialType,
-} from './entities/material.entity';
-import { MaterialResource } from './entities/resource.entity';
+} from "./entities/material.entity";
+import { MaterialResource } from "./entities/resource.entity";
 
 const changeBomDto = (obj: AddBomDto) => {
   const { materialId, ...rest } = obj;
@@ -106,14 +106,14 @@ export class MaterialService {
         details: [
           {
             message: `The quantity of materials exceeds the weekly limit.`,
-            field: 'week',
+            field: "week",
           },
         ],
       });
     }
-    const version = 'YW1';
-    const weekStr = lodash.padStart(week.toString(), 3, '0');
-    const counterStr = lodash.padStart(counter.toString(), 3, '0');
+    const version = "YW1";
+    const weekStr = lodash.padStart(week.toString(), 3, "0");
+    const counterStr = lodash.padStart(counter.toString(), 3, "0");
     return `${version}-${type}${texture}${color}-${weekStr}${counterStr}`;
   }
 
@@ -147,7 +147,7 @@ export class MaterialService {
     const material = await this.materialModel
       .findOneAndUpdate(
         // only update if bom item not exists in bom list
-        { _id: materialId, 'bom.material': { $ne: addDto.materialId } },
+        { _id: materialId, "bom.material": { $ne: addDto.materialId } },
         { $push: { bom: changeBomDto(addDto) } },
         { new: true },
       )
@@ -162,9 +162,9 @@ export class MaterialService {
   ): Promise<BomItem | undefined> {
     const result = await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, 'bom.material': bomItemMid },
-        { $set: { 'bom.$[element].quantity': updateDto.quantity } },
-        { arrayFilters: [{ 'element.material': bomItemMid }], new: true },
+        { _id: materialId, "bom.material": bomItemMid },
+        { $set: { "bom.$[element].quantity": updateDto.quantity } },
+        { arrayFilters: [{ "element.material": bomItemMid }], new: true },
       )
       .exec();
     return result?.bom?.find((item) => item.material.id == bomItemMid);
@@ -179,7 +179,7 @@ export class MaterialService {
   async deleteBomItem(materialId: string, bomItemMid: string) {
     await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, 'bom.material': bomItemMid },
+        { _id: materialId, "bom.material": bomItemMid },
         { $pull: { bom: { material: bomItemMid } } },
       )
       .exec();
@@ -226,11 +226,11 @@ export class MaterialService {
     // 为了 partial update，需要将 updateDto 的字段转换为 { 'subDocs.$.field': value } 的形式
     const set = {};
     for (const field in updateDto) {
-      set['resources.$.' + field] = updateDto[field];
+      set["resources.$." + field] = updateDto[field];
     }
     const material = await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, 'resources._id': resourceId },
+        { _id: materialId, "resources._id": resourceId },
         { $set: set },
         { new: true },
       )
@@ -247,7 +247,7 @@ export class MaterialService {
   async deleteResource(materialId: string, resourceId: string) {
     await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, 'resources._id': resourceId },
+        { _id: materialId, "resources._id": resourceId },
         { $pull: { resources: { _id: resourceId } } },
       )
       .exec();

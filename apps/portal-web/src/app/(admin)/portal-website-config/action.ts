@@ -1,12 +1,12 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
 import type {
   PortalApp,
   PortalMenuItem,
   UpsertPortalBaseInfoDto,
-} from '@/features/portal-website-config';
+} from "@/features/portal-website-config";
 import {
   getPortalAd,
   getPortalAppList,
@@ -16,9 +16,9 @@ import {
   upsertPortalAppList,
   upsertPortalBaseInfo,
   upsertPortalMenu,
-} from '@/features/portal-website-config';
-import { makeAction } from '@/lib/action';
-import { permissions } from '@/lib/routes';
+} from "@/features/portal-website-config";
+import { makeAction } from "@/lib/action";
+import { permissions } from "@/lib/routes";
 
 export const getBaseInfo = makeAction(
   async () => {
@@ -58,7 +58,7 @@ export const upsertMenu = makeAction(
     const res = await upsertPortalMenu({
       items,
     });
-    revalidatePath('portal-website-config/menu');
+    revalidatePath("portal-website-config/menu");
     return res;
   },
   {
@@ -84,7 +84,7 @@ export const upsertAd = makeAction(
     const res = await upsertPortalAd({
       images,
     });
-    revalidatePath('portal-website-config/ad');
+    revalidatePath("portal-website-config/ad");
     return res;
   },
   {
@@ -110,7 +110,7 @@ export const upsertAppList = makeAction(
     const res = await upsertPortalAppList({
       items: appList,
     });
-    revalidatePath('portal-website-config/app');
+    revalidatePath("portal-website-config/app");
     return res;
   },
   {

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { Card, CardBody } from '@repo/ui/cards';
-import { Carousel, CarouselItem } from '@repo/ui/carousel';
-import { cn } from '@repo/ui/helpers';
+import { Card, CardBody } from "@repo/ui/cards";
+import { Carousel, CarouselItem } from "@repo/ui/carousel";
+import { cn } from "@repo/ui/helpers";
 
 interface AdCardProps {
   images: string[];
@@ -12,7 +12,7 @@ interface AdCardProps {
 export function AdCard({ images, className }: AdCardProps) {
   return (
     <Card
-      className={cn('border-none overflow-hidden', className)}
+      className={cn("border-none overflow-hidden", className)}
       data-cy="ad-card"
     >
       <CardBody className="relative w-full h-full !p-0">

@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { FileUpload } from '@repo/ui/file-upload';
+import { FileUpload } from "@repo/ui/file-upload";
 
-import { ResourceCreationState } from './types';
-import { useBulkCreateResource } from './use-bulk-create-resource';
+import { ResourceCreationState } from "./types";
+import { useBulkCreateResource } from "./use-bulk-create-resource";
 
 function ResourcePicker() {
   const { setStage, setResourcesTobeCreate } = useBulkCreateResource();
@@ -12,7 +12,7 @@ function ResourcePicker() {
       <FileUpload
         autoUpload={false}
         fileFilter={(_file, _index, files) => {
-          setStage('creating');
+          setStage("creating");
           setResourcesTobeCreate(
             files
               .filter((item) => item instanceof File)
@@ -20,7 +20,7 @@ function ResourcePicker() {
                 file,
                 name: file.name,
                 contentType: file.type,
-                key: '',
+                key: "",
                 state: ResourceCreationState.WAITING,
               })),
           );

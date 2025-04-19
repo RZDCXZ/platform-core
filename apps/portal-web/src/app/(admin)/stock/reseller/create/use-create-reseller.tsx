@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
-import { createResellerWithBaseInfo } from '@/app/(admin)/stock/reseller/action';
+import { createResellerWithBaseInfo } from "@/app/(admin)/stock/reseller/action";
 import {
   createResellerSchema,
   type CreateResellerSchemaType,
-} from '@/app/(admin)/stock/reseller/schema';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { routes } from '@/lib/routes';
+} from "@/app/(admin)/stock/reseller/schema";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/routes";
 
 const useHook = ({ bu }: { bu: string }) => {
   const toaster = useToast();
@@ -24,8 +24,8 @@ const useHook = ({ bu }: { bu: string }) => {
     {
       resolver: zodResolver(createResellerSchema),
       defaultValues: {
-        name: '',
-        description: '',
+        name: "",
+        description: "",
         bu,
       },
     },
@@ -41,12 +41,12 @@ const useHook = ({ bu }: { bu: string }) => {
     setIsLoading(true);
     const response = await createResellerWithBaseInfo(data);
     if (response.success) {
-      toaster.success('经销商创建成功');
+      toaster.success("经销商创建成功");
       router.push(routes.apps.stock.reseller.index.path);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || '经销商创建失败');
+      toaster.error(response.message || "经销商创建失败");
     }
     setIsLoading(false);
   });

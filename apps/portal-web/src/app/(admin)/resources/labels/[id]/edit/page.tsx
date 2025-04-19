@@ -1,20 +1,20 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import {
   getPartnerId,
   getResourceLabelById,
-} from '@/app/(admin)/resources/labels/action';
-import { getLoginUserInfo } from '@/app/action';
-import { PageTitle } from '@/components/page-title/page-title';
-import type { User } from '@/features/user';
-import { routes } from '@/lib/routes';
+} from "@/app/(admin)/resources/labels/action";
+import { getLoginUserInfo } from "@/app/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import type { User } from "@/features/user";
+import { routes } from "@/lib/routes";
 
-import { EditResourceLabel } from './edit-resource-label';
-import { EditResourceLabelProvider } from './use-edit-resource-label';
+import { EditResourceLabel } from "./edit-resource-label";
+import { EditResourceLabelProvider } from "./use-edit-resource-label";
 
 export const metadata: Metadata = {
-  title: '编辑标签 - Portal',
+  title: "编辑标签 - Portal",
 };
 
 export default async function EditResourceLabelPage({
@@ -31,21 +31,21 @@ export default async function EditResourceLabelPage({
   const resourceLabel = rResourceLabel.data;
   const { data: user = {} as User } = await getLoginUserInfo();
   const { data: result } = await getPartnerId(user.scope);
-  const id = result?.id || '';
+  const id = result?.id || "";
   return (
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: '资源管理', path: routes.apps.resource.index.path },
+          { label: "资源管理", path: routes.apps.resource.index.path },
           {
-            label: '标签',
+            label: "标签",
             path: routes.apps.resourceLabels.show.path(resourceLabel.id),
           },
           {
             label: resourceLabel.name,
             path: routes.apps.resourceLabels.show.path(resourceLabel.id),
           },
-          { label: '编辑', active: true },
+          { label: "编辑", active: true },
         ]}
         title="编辑标签"
       />

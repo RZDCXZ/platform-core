@@ -1,13 +1,13 @@
-import { PickType } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { PickType } from "@nestjs/swagger";
+import { IsEmail, IsNotEmpty, IsString } from "class-validator";
 
-import { CaptchaDoc } from './captcha.entity';
+import { CaptchaDoc } from "./captcha.entity";
 
 export class CaptchaBySmsResult extends PickType(CaptchaDoc, [
-  'purpose',
-  'scope',
-  'dialingPrefix',
-  'expireAt',
+  "purpose",
+  "scope",
+  "dialingPrefix",
+  "expireAt",
 ]) {
   @IsNotEmpty()
   @IsString()
@@ -15,9 +15,9 @@ export class CaptchaBySmsResult extends PickType(CaptchaDoc, [
 }
 
 export class CaptchaByEmailResult extends PickType(CaptchaDoc, [
-  'purpose',
-  'scope',
-  'expireAt',
+  "purpose",
+  "scope",
+  "expireAt",
 ]) {
   @IsNotEmpty()
   @IsEmail()
@@ -26,10 +26,10 @@ export class CaptchaByEmailResult extends PickType(CaptchaDoc, [
 }
 
 export class CaptchaByPhotoResult extends PickType(CaptchaDoc, [
-  'purpose',
-  'scope',
-  'key',
-  'expireAt',
+  "purpose",
+  "scope",
+  "key",
+  "expireAt",
 ]) {
   /**
    * gif 图片内容

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { ymdhms } from '@repo/ts-utils/helpers';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ColorPicker } from '@repo/ui/color-picker';
+import { ymdhms } from "@repo/ts-utils/helpers";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ColorPicker } from "@repo/ui/color-picker";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from '@repo/ui/description';
+} from "@repo/ui/description";
 
-import type { ResourceLabel } from '@/features/resource-label/types';
+import type { ResourceLabel } from "@/features/resource-label/types";
 
 interface ResourceLabelProps {
   resourceLabel: ResourceLabel;
@@ -22,13 +22,13 @@ export function ResourceLabelDetail({ resourceLabel }: ResourceLabelProps) {
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
             <DescriptionItem key="key" label="标签 Key:">
-              {resourceLabel.key || '--'}
+              {resourceLabel.key || "--"}
             </DescriptionItem>
             <DescriptionItem key="description" label="标签描述:">
-              {resourceLabel.description || '--'}
+              {resourceLabel.description || "--"}
             </DescriptionItem>
             <DescriptionItem key="id" label="标签 ID:">
-              {resourceLabel.id || '--'}
+              {resourceLabel.id || "--"}
             </DescriptionItem>
             {resourceLabel.color ? (
               <DescriptionItem key="color" label="标签颜色:">
@@ -42,10 +42,10 @@ export function ResourceLabelDetail({ resourceLabel }: ResourceLabelProps) {
               </DescriptionItem>
             ) : null}
             <DescriptionItem key="createAt" label="创建时间:">
-              {ymdhms(resourceLabel.createAt ?? '--')}
+              {ymdhms(resourceLabel.createAt ?? "--")}
             </DescriptionItem>
             <DescriptionItem key="updateAt" label="更新时间:">
-              {ymdhms(resourceLabel.updateAt ?? '--')}
+              {ymdhms(resourceLabel.updateAt ?? "--")}
             </DescriptionItem>
           </DescriptionContent>
         </Description>

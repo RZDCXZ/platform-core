@@ -1,1 +1,1 @@
-export * from './app-list-card';
+export * from "./app-list-card";

@@ -1,13 +1,13 @@
-import { OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional } from 'class-validator';
+import { OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional } from "class-validator";
 
-import { ChannelDoc } from '../entities/channel.entity';
+import { ChannelDoc } from "../entities/channel.entity";
 
 export class CreateChannelDto extends OmitType(ChannelDoc, [
-  'providers',
-  'updateBy',
-  'deleteAt',
-  'deleteBy',
+  "providers",
+  "updateBy",
+  "deleteAt",
+  "deleteBy",
 ]) {
   /**
    * 提供商ID数组

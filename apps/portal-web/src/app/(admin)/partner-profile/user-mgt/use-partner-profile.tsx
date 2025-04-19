@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from "react";
 
-import type { SortingState } from '@repo/ui/data-table';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import type { SortingState } from "@repo/ui/data-table";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import { checkPermission } from '@/components/permission-guard';
-import { useAuthContext } from '@/contexts/auth';
-import type { MyInfo } from '@/features/auth';
-import type { Namespace } from '@/features/namespace';
-import type { User } from '@/features/user';
-import { generateQueryString, sortingStateToString } from '@/helpers/search';
-import { createHookedContext } from '@/hooks/create-hooked-context';
-import { useToast } from '@/hooks/use-toast';
-import { permissions, routes } from '@/lib/routes';
+import { checkPermission } from "@/components/permission-guard";
+import { useAuthContext } from "@/contexts/auth";
+import type { MyInfo } from "@/features/auth";
+import type { Namespace } from "@/features/namespace";
+import type { User } from "@/features/user";
+import { generateQueryString, sortingStateToString } from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { permissions, routes } from "@/lib/routes";
 
-import { deleteNamespaceById, deleteUserById } from './action';
+import { deleteNamespaceById, deleteUserById } from "./action";
 
 interface HookProp {
   users: User[];
@@ -51,9 +51,9 @@ const useHook = ({
 
   // 处理分页变化
   const handlePageChange = (index: number, size: number) => {
-    const currentNs = searchParams.get('ns') || undefined;
-    const currentNsScope = searchParams.get('nsScope') || undefined;
-    const currentShowSub = searchParams.get('showSub') || undefined;
+    const currentNs = searchParams.get("ns") || undefined;
+    const currentNsScope = searchParams.get("nsScope") || undefined;
+    const currentShowSub = searchParams.get("showSub") || undefined;
     const queryString = generateQueryString({
       ns: currentNs,
       nsScope: currentNsScope,
@@ -67,9 +67,9 @@ const useHook = ({
 
   // 处理排序变化
   const handleSortChange = (sortingState: SortingState) => {
-    const currentNs = searchParams.get('ns') || undefined;
-    const currentNsScope = searchParams.get('nsScope') || undefined;
-    const currentShowSub = searchParams.get('showSub') || undefined;
+    const currentNs = searchParams.get("ns") || undefined;
+    const currentNsScope = searchParams.get("nsScope") || undefined;
+    const currentShowSub = searchParams.get("showSub") || undefined;
     const queryString = generateQueryString({
       ns: currentNs,
       nsScope: currentNsScope,
@@ -104,7 +104,7 @@ const useHook = ({
     ];
   }, [user?.roles]);
 
-  const showDeleteUserConfirmation = (id: User['id']) => {
+  const showDeleteUserConfirmation = (id: User["id"]) => {
     userDeleteConfirmationRef.current?.showModal();
     setUserToBeDelete(users.find(({ id: cId }) => cId === id));
   };
@@ -114,14 +114,14 @@ const useHook = ({
       const response = await deleteUserById(userToBeDelete.id);
       if (response.success) {
         setUserToBeDelete(undefined);
-        toaster.success('用户删除成功');
+        toaster.success("用户删除成功");
       }
     }
   };
 
-  const showDeleteNamespaceConfirmation = (id: Namespace['id']) => {
+  const showDeleteNamespaceConfirmation = (id: Namespace["id"]) => {
     if (users.length > 0) {
-      toaster.error('请将该分组下用户移出后再次尝试删除');
+      toaster.error("请将该分组下用户移出后再次尝试删除");
       return;
     }
     namespaceDeleteConfirmationRef.current?.showModal();
@@ -134,11 +134,11 @@ const useHook = ({
       if (response.success) {
         if (selectedNamespace?.id === namespaceToBeDelete.id) {
           const params = new URLSearchParams(searchParams.toString());
-          params.delete('ns');
+          params.delete("ns");
           router.push(`${pathname}?${params.toString()}`);
         }
         setNamespaceToBeDelete(undefined);
-        toaster.success('分组删除成功');
+        toaster.success("分组删除成功");
       }
     }
   };
@@ -146,11 +146,11 @@ const useHook = ({
   const handleSelectNamespace = (ns: Namespace, showSub: boolean) => {
     const params = new URLSearchParams(searchParams.toString());
     if (showSub) {
-      params.set('nsScope', ns.ns);
-      params.delete('ns');
+      params.set("nsScope", ns.ns);
+      params.delete("ns");
     } else {
-      params.set('ns', ns.ns);
-      params.delete('nsScope');
+      params.set("ns", ns.ns);
+      params.delete("nsScope");
     }
 
     router.push(`${pathname}?${params.toString()}`);

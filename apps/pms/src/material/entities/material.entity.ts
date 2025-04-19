@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsDate,
@@ -13,171 +13,171 @@ import {
   Max,
   Min,
   ValidateNested,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { IsNonPrimitiveArray } from 'src/common/validate';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { IsNonPrimitiveArray } from "src/common/validate";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
-import { BomItem, BomItemSchema } from './bom-item.entity';
-import { MaterialResource, MaterialResourceSchema } from './resource.entity';
+import { BomItem, BomItemSchema } from "./bom-item.entity";
+import { MaterialResource, MaterialResourceSchema } from "./resource.entity";
 
 export enum MaterialType {
   /**
    * 商品成品
    */
-  FG = 'FG',
+  FG = "FG",
   /**
    * 电子器件
    */
-  EC = 'EC',
+  EC = "EC",
   /**
    * 毛绒材料
    */
-  FT = 'FT',
+  FT = "FT",
   /**
    * 装饰配件
    */
-  DA = 'DA',
+  DA = "DA",
   /**
    * 电池电源
    */
-  BP = 'BP',
+  BP = "BP",
   /**
    * 组装部件
    */
-  AP = 'AP',
+  AP = "AP",
   /**
    * 包装材料
    */
-  PM = 'PM',
+  PM = "PM",
   /**
    * 产品文档
    */
-  PD = 'PD',
+  PD = "PD",
   /**
    * 未指定
    */
-  AA = 'AA',
+  AA = "AA",
 }
 
 export enum MaterialTexture {
   /**
    * 未指定
    */
-  AAA = 'AAA',
+  AAA = "AAA",
   /**
    * ABS塑料
    */
-  ABS = 'ABS',
+  ABS = "ABS",
   /**
    * 聚酯纤维布
    */
-  PES = 'PES',
+  PES = "PES",
   /**
    * PP棉
    */
-  PPC = 'PPC',
+  PPC = "PPC",
   /**
    * 锂电池
    */
-  LIB = 'LIB',
+  LIB = "LIB",
   /**
    * 铝合金
    */
-  ALM = 'ALM',
+  ALM = "ALM",
   /**
    * 硅胶
    */
-  SLC = 'SLC',
+  SLC = "SLC",
   /**
    * 无铅涂料
    */
-  NLP = 'NLP',
+  NLP = "NLP",
   /**
    * 尼龙材料
    */
-  NYL = 'NYL',
+  NYL = "NYL",
   /**
    * PVC包装膜
    */
-  PVC = 'PVC',
+  PVC = "PVC",
   /**
    * 纸
    */
-  PPR = 'PPR',
+  PPR = "PPR",
   /**
    * 贴纸
    */
-  STK = 'STK',
+  STK = "STK",
 }
 
 export enum MaterialColor {
   /**
    * 未指定
    */
-  A = 'A',
+  A = "A",
   /**
    * 黑色 #000000
    */
-  B = 'B',
+  B = "B",
   /**
    * Red (红色) #f5222d
    */
-  C = 'C',
+  C = "C",
   /**
    * Volcano (橙红) #ff7a45
    */
-  D = 'D',
+  D = "D",
   /**
    * Orange (橙色) #fa8c16
    */
-  E = 'E',
+  E = "E",
   /**
    * Gold (金色) #ffc53d
    */
-  F = 'F',
+  F = "F",
   /**
    * Yellow (黄色) #ffec3d
    */
-  G = 'G',
+  G = "G",
   /**
    * Lime (草绿) #a0d911
    */
-  H = 'H',
+  H = "H",
   /**
    * Green (绿色) #389e0d
    */
-  I = 'I',
+  I = "I",
   /**
    * Cyan (青色) #13c2c2
    */
-  J = 'J',
+  J = "J",
   /**
    * Blue (蓝色) #0958d9
    */
-  K = 'K',
+  K = "K",
   /**
    * Geek Blue (科技蓝) #1d39c4
    */
-  L = 'L',
+  L = "L",
   /**
    * Purple (紫色) #722ed1
    */
-  M = 'M',
+  M = "M",
   /**
    * Magenta (洋红) #c41d7f
    */
-  N = 'N',
+  N = "N",
   /**
    * 白色 #ffffff
    */
-  W = 'W',
+  W = "W",
   /**
    * 混合色
    */
-  X = 'X',
+  X = "X",
 }
 
 @Schema()
@@ -227,7 +227,7 @@ export class MaterialDoc {
    */
   @IsNotEmpty()
   @IsEnum(MaterialType)
-  @ApiProperty({ enum: MaterialType, enumName: 'MaterialType' })
+  @ApiProperty({ enum: MaterialType, enumName: "MaterialType" })
   @Prop()
   type: MaterialType;
 
@@ -236,7 +236,7 @@ export class MaterialDoc {
    */
   @IsNotEmpty()
   @IsEnum(MaterialTexture)
-  @ApiProperty({ enum: MaterialTexture, enumName: 'MaterialTexture' })
+  @ApiProperty({ enum: MaterialTexture, enumName: "MaterialTexture" })
   @Prop()
   texture: MaterialTexture;
 
@@ -245,7 +245,7 @@ export class MaterialDoc {
    */
   @IsNotEmpty()
   @IsEnum(MaterialColor)
-  @ApiProperty({ enum: MaterialColor, enumName: 'MaterialColor' })
+  @ApiProperty({ enum: MaterialColor, enumName: "MaterialColor" })
   @Prop()
   color: MaterialColor;
 
@@ -300,7 +300,7 @@ export class Material extends IntersectionType(MaterialDoc, MongoEntity) {}
 export type MaterialDocument = Material & Document;
 
 // text search index
-MaterialSchema.index({ name: 'text', code: 'text' });
+MaterialSchema.index({ name: "text", code: "text" });
 
 // auto populate
 // MaterialSchema.plugin(autopopulate);
@@ -311,6 +311,6 @@ MaterialSchema.pre(/^find/, function (next) {
     return next();
   }
   // @ts-expect-error 历史遗留问题，暂时忽略
-  this.populate({ path: 'bom.material', options: { _recursed: true } });
+  this.populate({ path: "bom.material", options: { _recursed: true } });
   next();
 });

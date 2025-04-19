@@ -1,15 +1,15 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { DeleteResult } from 'mongodb';
-import { Model } from 'mongoose';
-import { nanoid } from 'nanoid';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { DeleteResult } from "mongodb";
+import { Model } from "mongoose";
+import { nanoid } from "nanoid";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateSessionDto } from './dto/create-session.dto';
-import { ListSessionQuery } from './dto/list-session.dto';
-import { UpdateSessionDto } from './dto/update-session.dto';
-import { Session, SessionDocument } from './entities/session.entity';
+import { CreateSessionDto } from "./dto/create-session.dto";
+import { ListSessionQuery } from "./dto/list-session.dto";
+import { UpdateSessionDto } from "./dto/update-session.dto";
+import { Session, SessionDocument } from "./entities/session.entity";
 
 const changeDto = (
   obj: CreateSessionDto | UpdateSessionDto | ListSessionQuery,

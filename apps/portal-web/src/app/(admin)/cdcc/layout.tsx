@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import AdminLayout from '@/app/(admin)/(layout)';
+import AdminLayout from "@/app/(admin)/(layout)";
 
-import { CdccLeftbar } from './cdcc-leftbar';
+import { CdccLeftbar } from "./cdcc-leftbar";
 
 interface AppLayoutLayoutProps {
   children: React.ReactNode;

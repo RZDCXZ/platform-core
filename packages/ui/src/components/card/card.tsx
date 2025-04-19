@@ -46,14 +46,18 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     { bordered = true, imageFull, normal, compact, side, className, ...props },
     ref,
   ): ReactElement => {
-    const classes = cn("ui-card bg-base-100 ui-rounded-[8px] border-none", className, {
-      "ui-card-bordered": bordered,
-      "ui-image-full": imageFull,
-      [(compact && DYNAMIC_MODIFIERS.compact[compact.toString()]) || ""]:
-        compact,
-      [(normal && DYNAMIC_MODIFIERS.normal[normal.toString()]) || ""]: normal,
-      [(side && DYNAMIC_MODIFIERS.side[side.toString()]) || ""]: side,
-    });
+    const classes = cn(
+      "ui-card bg-base-100 ui-rounded-[8px] border-none",
+      className,
+      {
+        "ui-card-bordered": bordered,
+        "ui-image-full": imageFull,
+        [(compact && DYNAMIC_MODIFIERS.compact[compact.toString()]) || ""]:
+          compact,
+        [(normal && DYNAMIC_MODIFIERS.normal[normal.toString()]) || ""]: normal,
+        [(side && DYNAMIC_MODIFIERS.side[side.toString()]) || ""]: side,
+      },
+    );
 
     return <div aria-label="Card" {...props} className={classes} ref={ref} />;
   },

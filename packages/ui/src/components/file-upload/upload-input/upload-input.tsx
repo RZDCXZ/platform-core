@@ -19,9 +19,19 @@ export function UploadInput({
 }: UploadInputProps) {
   return (
     <div>
-      {mode === "button" && <SimpleUploadButton className={className} text={`上传文件${directory ? '夹' : ''}`} />}
+      {mode === "button" && (
+        <SimpleUploadButton
+          className={className}
+          text={`上传文件${directory ? "夹" : ""}`}
+        />
+      )}
       {mode === "drag" && <UploadDropZone className={className} />}
-      {mode === "media" && <UploadMedia className={className} customActions={uploadMediaCustomActions} />}
+      {mode === "media" && (
+        <UploadMedia
+          className={className}
+          customActions={uploadMediaCustomActions}
+        />
+      )}
     </div>
   );
 }

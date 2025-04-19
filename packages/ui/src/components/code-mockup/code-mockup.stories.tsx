@@ -45,14 +45,14 @@ export const Default: Story = {
     await step("验证基本结构和前缀", async () => {
       const canvas = within(canvasElement);
       const mockupContainer = canvas.getByLabelText("Code mockup");
-      
+
       // 验证包含 mockup-code 类
       expect(mockupContainer).toHaveClass("ui-mockup-code");
-      
+
       // 验证是否有正确的前缀
       const codeLine = mockupContainer.querySelector("pre");
       expect(codeLine).toHaveAttribute("data-prefix", "$");
-      
+
       // 验证内容是否正确
       const codeContent = codeLine?.querySelector("code");
       expect(codeContent).toHaveTextContent("npm i daisyui");
@@ -73,21 +73,21 @@ export const MultiLine: Story = {
     await step("验证多行展示和状态样式", async () => {
       const canvas = within(canvasElement);
       const mockupContainer = canvas.getByLabelText("Code mockup");
-      
+
       // 验证行数
       const codeLines = mockupContainer.querySelectorAll("pre");
       expect(codeLines.length).toBe(3);
-      
+
       // 验证状态样式
       const warningLine = codeLines[1];
       const successLine = codeLines[2];
-      
+
       expect(warningLine).toHaveClass("ui-bg-warning");
       expect(warningLine).toHaveClass("ui-text-warning-content");
-      
+
       expect(successLine).toHaveClass("ui-bg-success");
       expect(successLine).toHaveClass("ui-text-success-content");
-      
+
       // 验证内容
       expect(warningLine).toHaveTextContent("installing...");
       expect(successLine).toHaveTextContent("Done!");
@@ -110,13 +110,13 @@ export const HighlightedLine: Story = {
     await step("验证行号前缀和高亮行", async () => {
       const canvas = within(canvasElement);
       const mockupContainer = canvas.getByLabelText("Code mockup");
-      
+
       // 验证行号前缀
       const codeLines = mockupContainer.querySelectorAll("pre");
       expect(codeLines[0]).toHaveAttribute("data-prefix", "1");
       expect(codeLines[1]).toHaveAttribute("data-prefix", "2");
       expect(codeLines[2]).toHaveAttribute("data-prefix", "3");
-      
+
       // 验证高亮行样式
       const warningLine = codeLines[2];
       expect(warningLine).toHaveClass("ui-bg-warning");
@@ -139,14 +139,15 @@ export const LongLine: Story = {
     await step("验证长文本行展示", async () => {
       const canvas = within(canvasElement);
       const mockupContainer = canvas.getByLabelText("Code mockup");
-      
+
       // 验证长文本内容
       const codeLine = mockupContainer.querySelector("pre");
       const codeContent = codeLine?.querySelector("code");
-      
-      const expectedText = "Magnam dolore beatae necessitatibus nemopsum itaque sit. Et porro quae qui et et dolore ratione.";
+
+      const expectedText =
+        "Magnam dolore beatae necessitatibus nemopsum itaque sit. Et porro quae qui et et dolore ratione.";
       expect(codeContent).toHaveTextContent(expectedText);
-      
+
       // 验证前缀
       expect(codeLine).toHaveAttribute("data-prefix", "~");
     });
@@ -164,11 +165,11 @@ export const WithoutPrefix: Story = {
     await step("验证无前缀显示", async () => {
       const canvas = within(canvasElement);
       const mockupContainer = canvas.getByLabelText("Code mockup");
-      
+
       // 验证是否没有前缀
       const codeLine = mockupContainer.querySelector("pre");
       expect(codeLine).not.toHaveAttribute("data-prefix");
-      
+
       // 验证内容
       const codeContent = codeLine?.querySelector("code");
       expect(codeContent).toHaveTextContent("without prefix");
@@ -189,11 +190,11 @@ export const WithColor: Story = {
     await step("验证自定义颜色", async () => {
       const canvas = within(canvasElement);
       const mockupContainer = canvas.getByLabelText("Code mockup");
-      
+
       // 验证自定义颜色类名
       expect(mockupContainer).toHaveClass("ui-bg-primary");
       expect(mockupContainer).toHaveClass("ui-text-primary-content");
-      
+
       // 验证内容
       const codeLine = mockupContainer.querySelector("pre");
       const codeContent = codeLine?.querySelector("code");

@@ -1,19 +1,19 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
 
-import { getPartnerByCurrentUser } from '@/app/(admin)/action';
-import { listDeviceSeriesByPartner } from '@/app/(admin)/dcps/series/action';
-import { PageContainer } from '@/components/page-container';
-import type { ListDeviceSeriesQuery } from '@/features/device-series';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
+import { listDeviceSeriesByPartner } from "@/app/(admin)/dcps/series/action";
+import { PageContainer } from "@/components/page-container";
+import type { ListDeviceSeriesQuery } from "@/features/device-series";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { SeriesTable } from './series-table';
-import SeriesSearchBar from './series.search';
-import { SeriesProvider } from './use-series';
+import { SeriesTable } from "./series-table";
+import SeriesSearchBar from "./series.search";
+import { SeriesProvider } from "./use-series";
 
 export const metadata: Metadata = {
-  title: '数字内容企业自管理 - Portal',
+  title: "数字内容企业自管理 - Portal",
 };
 
 const toQuery = (
@@ -37,13 +37,13 @@ async function SeriesListPage({
   const { data: partner } = await getPartnerByCurrentUser();
 
   const deviceSeriesResp = await listDeviceSeriesByPartner(
-    toQuery(searchParams, partner?.loginNsKey || ''),
+    toQuery(searchParams, partner?.loginNsKey || ""),
   );
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: '数字内容企业自管理', active: true },
-        { label: '设备系列', active: true },
+        { label: "数字内容企业自管理", active: true },
+        { label: "设备系列", active: true },
       ]}
       title="Device Series 列表"
     >

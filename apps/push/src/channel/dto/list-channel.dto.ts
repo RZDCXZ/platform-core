@@ -3,25 +3,25 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { UpdateChannelDto } from './update-channel.dto';
+import { UpdateChannelDto } from "./update-channel.dto";
 
 const sortParams = getSortParams({});
 
 export class ListChannelQuery extends IntersectionType(
   PickType(UpdateChannelDto, [
-    'projectId',
-    'type',
-    'status',
-    'providerIds',
-    'statusMessage',
+    "projectId",
+    "type",
+    "status",
+    "providerIds",
+    "statusMessage",
   ]),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -35,10 +35,10 @@ export class ListChannelQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString()
-  'name_like'?: string;
+  "name_like"?: string;
 
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 }

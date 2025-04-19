@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-import { getAppList } from '@/app/(admin)/portal-website-config/action';
-import { PageTitle } from '@/components/page-title';
-import { routes } from '@/lib/routes';
+import { getAppList } from "@/app/(admin)/portal-website-config/action";
+import { PageTitle } from "@/components/page-title";
+import { routes } from "@/lib/routes";
 
-import { EditPortalAppList } from './edit-app';
-import { EditPortalAppListProvider } from './use-edit-app';
+import { EditPortalAppList } from "./edit-app";
+import { EditPortalAppListProvider } from "./use-edit-app";
 
 export const metadata: Metadata = {
-  title: '编辑 APP 列表 - Portal 设置',
+  title: "编辑 APP 列表 - Portal 设置",
 };
 
 async function EditPortalApplicationPage() {
@@ -18,14 +18,14 @@ async function EditPortalApplicationPage() {
       <PageTitle
         breadCrumbItems={[
           {
-            label: 'Portal 设置',
+            label: "Portal 设置",
             path: routes.apps.portalWebsiteConfig.index.path,
           },
           {
-            label: 'APP 列表',
+            label: "APP 列表",
             path: routes.apps.portalWebsiteConfig.app.index.path,
           },
-          { label: '编辑', active: true },
+          { label: "编辑", active: true },
         ]}
         title="编辑 APP 列表"
       />

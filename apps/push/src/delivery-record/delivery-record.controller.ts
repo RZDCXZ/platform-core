@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { BaseDeleteDto } from 'src/common/base-delete.dto';
+import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 
-import { DeliveryRecordService } from './delivery-record.service';
-import { CreateDeliveryRecordDto } from './dto/create-delivery-record.dto';
-import { ListDeliveryRecordQuery } from './dto/list-delivery-record.dto';
-import { UpdateDeliveryRecordDto } from './dto/update-delivery-record.dto';
-import { DeliveryRecord } from './entities/delivery-record.entity';
+import { DeliveryRecordService } from "./delivery-record.service";
+import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
+import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
+import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
+import { DeliveryRecord } from "./entities/delivery-record.entity";
 
-@ApiTags('delivery-record')
+@ApiTags("delivery-record")
 @ApiBearerAuth()
-@Controller('delivery-records')
+@Controller("delivery-records")
 export class DeliveryRecordController {
   constructor(private readonly deliveryRecordService: DeliveryRecordService) {}
 
   /**
    * Create deliveryRecord
    */
-  @ApiOperation({ operationId: 'createDeliveryRecord' })
+  @ApiOperation({ operationId: "createDeliveryRecord" })
   @ApiCreatedResponse({
-    description: 'Create deliveryRecord.',
+    description: "Create deliveryRecord.",
     type: DeliveryRecord,
   })
   @Post()
@@ -54,29 +54,29 @@ export class DeliveryRecordController {
   /**
    * List deliveryRecords
    */
-  @ApiOperation({ operationId: 'listDeliveryRecords' })
+  @ApiOperation({ operationId: "listDeliveryRecords" })
   @ApiOkResponse({
-    description: 'List deliveryRecords.',
+    description: "List deliveryRecords.",
     type: [DeliveryRecord],
   })
   @Get()
   async list(@Query() query: ListDeliveryRecordQuery, @Res() res: Response) {
     const count = await this.deliveryRecordService.count(query);
     const data = await this.deliveryRecordService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find deliveryRecord by id
    */
-  @ApiOperation({ operationId: 'getDeliveryRecord' })
+  @ApiOperation({ operationId: "getDeliveryRecord" })
   @ApiOkResponse({
-    description: 'Get deliveryRecord by id.',
+    description: "Get deliveryRecord by id.",
     type: DeliveryRecord,
   })
-  @Get(':deliveryRecordId')
-  async get(@Param('deliveryRecordId') deliveryRecordId: string) {
+  @Get(":deliveryRecordId")
+  async get(@Param("deliveryRecordId") deliveryRecordId: string) {
     const deliveryRecord =
       await this.deliveryRecordService.get(deliveryRecordId);
     if (!deliveryRecord)
@@ -85,7 +85,7 @@ export class DeliveryRecordController {
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
-            field: 'deliveryRecordId',
+            field: "deliveryRecordId",
             message: `deliveryRecord ${deliveryRecordId} not found.`,
           },
         ],
@@ -96,14 +96,14 @@ export class DeliveryRecordController {
   /**
    * Update deliveryRecord
    */
-  @ApiOperation({ operationId: 'updateDeliveryRecord' })
+  @ApiOperation({ operationId: "updateDeliveryRecord" })
   @ApiOkResponse({
-    description: 'Update deliveryRecord.',
+    description: "Update deliveryRecord.",
     type: DeliveryRecord,
   })
-  @Patch(':deliveryRecordId')
+  @Patch(":deliveryRecordId")
   async update(
-    @Param('deliveryRecordId') deliveryRecordId: string,
+    @Param("deliveryRecordId") deliveryRecordId: string,
     @Body() updateDto: UpdateDeliveryRecordDto,
   ) {
     const deliveryRecord = await this.deliveryRecordService.update(
@@ -116,7 +116,7 @@ export class DeliveryRecordController {
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
-            field: 'deliveryRecordId',
+            field: "deliveryRecordId",
             message: `deliveryRecord ${deliveryRecordId} not found.`,
           },
         ],
@@ -127,12 +127,12 @@ export class DeliveryRecordController {
   /**
    * Delete deliveryRecord
    */
-  @ApiOperation({ operationId: 'deleteDeliveryRecord' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDeliveryRecord" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':deliveryRecordId')
+  @Delete(":deliveryRecordId")
   async delete(
-    @Param('deliveryRecordId') deliveryRecordId: string,
+    @Param("deliveryRecordId") deliveryRecordId: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.deliveryRecordService.delete(deliveryRecordId, deleteDto);
@@ -141,13 +141,13 @@ export class DeliveryRecordController {
   /**
    * restore deliveryRecord
    */
-  @ApiOperation({ operationId: 'restoreDeliveryRecord' })
+  @ApiOperation({ operationId: "restoreDeliveryRecord" })
   @ApiOkResponse({
-    description: 'Restore deliveryRecord.',
+    description: "Restore deliveryRecord.",
     type: DeliveryRecord,
   })
-  @Post(':deliveryRecordId/@restore')
-  async restore(@Param('deliveryRecordId') deliveryRecordId: string) {
+  @Post(":deliveryRecordId/@restore")
+  async restore(@Param("deliveryRecordId") deliveryRecordId: string) {
     return this.deliveryRecordService.restore(deliveryRecordId);
   }
 }

@@ -1,6 +1,6 @@
-import { IsMongoId, IsNotEmpty, IsObject } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsObject } from "class-validator";
 
-import { JungTheoryDoc } from 'src/virtual-device';
+import { JungTheoryDoc } from "src/virtual-device";
 
 export class DeviceLogPayloadVdJungTheoryUpdated {
   /**

@@ -30,12 +30,12 @@ export interface ListVoiceQuery {
   limit?: number;
   offset?: number;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'displayOrder'
-    | '-displayOrder';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "displayOrder"
+    | "-displayOrder";
   displayOrder_gt?: number;
   displayOrder_lt?: number;
   id?: string[];
@@ -66,7 +66,7 @@ export type UpdateVoiceDto = Partial<CreateVoiceDto>;
 export interface ListTTSModelsQuery {
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   id?: string[];
   name_like?: string;
   vendor?: string;

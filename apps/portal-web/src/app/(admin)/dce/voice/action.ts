@@ -1,21 +1,21 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
 import type {
   CreateVoiceDto,
   ListVoiceQuery,
   UpdateVoiceDto,
-} from '@/features/voice';
-import { listVoices } from '@/features/voice';
+} from "@/features/voice";
+import { listVoices } from "@/features/voice";
 import {
   createVoice,
   deleteVoice,
   listTTSModels,
   updateVoice,
-} from '@/features/voice/service';
-import { makeAction } from '@/lib/action';
-import { permissions, routes } from '@/lib/routes';
+} from "@/features/voice/service";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/routes";
 
 export const listAllVoices = makeAction(
   async (query: ListVoiceQuery) => {
@@ -67,7 +67,7 @@ export const updateVoiceAction = makeAction(
 export const deleteVoicesAction = makeAction(
   async (id: string) => {
     await deleteVoice(id);
-    revalidatePath(routes.apps.dce.voice.index.path, 'layout');
+    revalidatePath(routes.apps.dce.voice.index.path, "layout");
   },
   {
     permission: {

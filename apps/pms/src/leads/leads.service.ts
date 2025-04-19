@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateLeadsDto } from './dto/create-leads.dto';
-import { ListLeadsQuery } from './dto/list-leads.dto';
-import { UpdateLeadsDto } from './dto/update-leads.dto';
-import { Leads, LeadsDocument } from './entities/leads.entity';
+import { CreateLeadsDto } from "./dto/create-leads.dto";
+import { ListLeadsQuery } from "./dto/list-leads.dto";
+import { UpdateLeadsDto } from "./dto/update-leads.dto";
+import { Leads, LeadsDocument } from "./entities/leads.entity";
 
 @Injectable()
 export class LeadsService {

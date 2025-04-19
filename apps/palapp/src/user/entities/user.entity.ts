@@ -1,17 +1,17 @@
-import { PalUser } from '@haivivi/pal-sdk-ts-fetch';
-import { IntersectionType, OmitType } from '@nestjs/swagger';
-import { UserBaseDoc } from '@repo/shared-module/user/entities/user.entity';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { IsOptional, IsString } from 'class-validator';
+import { PalUser } from "@haivivi/pal-sdk-ts-fetch";
+import { IntersectionType, OmitType } from "@nestjs/swagger";
+import { UserBaseDoc } from "@repo/shared-module/user/entities/user.entity";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { IsOptional, IsString } from "class-validator";
 
-import { MongoEntity } from 'src/mongo';
+import { MongoEntity } from "src/mongo";
 
 export class PalAppUserDoc extends OmitType(UserBaseDoc, [
-  '_password',
-  'password',
-  'dialingPrefix',
-  'ns',
-  'scope',
+  "_password",
+  "password",
+  "dialingPrefix",
+  "ns",
+  "scope",
 ]) {
   /**
    * 姓名

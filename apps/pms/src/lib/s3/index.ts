@@ -1,4 +1,4 @@
-import { Readable } from 'stream';
+import { Readable } from "stream";
 
 import {
   AbortMultipartUploadCommandOutput,
@@ -8,11 +8,11 @@ import {
   HeadObjectCommand,
   HeadObjectCommandOutput,
   S3Client,
-} from '@aws-sdk/client-s3';
-import { Upload as s3Upload } from '@aws-sdk/lib-storage';
-import { lodash } from '@repo/ts-utils/lodash';
+} from "@aws-sdk/client-s3";
+import { Upload as s3Upload } from "@aws-sdk/lib-storage";
+import { lodash } from "@repo/ts-utils/lodash";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
 /** minio配置
  *  [accessKeyId] {String}：通过minio控制台创建的AccessKey。
@@ -37,18 +37,18 @@ const client = new S3Client({
 });
 
 const setContentType = (type: string) => {
-  if (type.indexOf('.bmp') !== -1) {
-    return 'image/bmp';
-  } else if (type.indexOf('.gif') !== -1) {
-    return 'image/gif';
+  if (type.indexOf(".bmp") !== -1) {
+    return "image/bmp";
+  } else if (type.indexOf(".gif") !== -1) {
+    return "image/gif";
   } else if (
-    type.indexOf('.jpeg') !== -1 ||
-    type.indexOf('.jpg') !== -1 ||
-    type.indexOf('.png') !== -1
+    type.indexOf(".jpeg") !== -1 ||
+    type.indexOf(".jpg") !== -1 ||
+    type.indexOf(".png") !== -1
   ) {
-    return 'image/jpg';
+    return "image/jpg";
   }
-  return 'application/octet-stream';
+  return "application/octet-stream";
 };
 /**
  *  上传文件，大小不能超过10M
@@ -96,7 +96,7 @@ export const mutiload = async ({
       },
     });
 
-    parallelUploads3.on('httpUploadProgress', (progress: any) => {
+    parallelUploads3.on("httpUploadProgress", (progress: any) => {
       // 统计上传进度
       onProgress?.({
         percent: Math.round((progress.loaded / progress.total) * 100).toFixed(
@@ -137,7 +137,7 @@ export const getFileNameUUID = () => {
 
 export const getFileSuffix = (fileName: string) => {
   const obj = fileName;
-  const index = obj.lastIndexOf('.');
+  const index = obj.lastIndexOf(".");
   return obj.substring(index, obj.length);
 };
 
@@ -156,7 +156,7 @@ export const deleteObject = async (fileUrl: string) => {
       }),
     );
   } catch (err) {
-    console.error('Error deleting object:', err);
+    console.error("Error deleting object:", err);
   }
 };
 
@@ -177,7 +177,7 @@ export const getObjectMetadata = async (
       }),
     );
   } catch (err) {
-    console.error('Error deleting object:', err);
+    console.error("Error deleting object:", err);
   }
 };
 
@@ -191,13 +191,13 @@ export const getObject = async (fileUrl: string): Promise<Buffer> => {
   try {
     const command = new GetObjectCommand({
       Bucket: bucket,
-      Key: lodash.trim(key, '/'),
+      Key: lodash.trim(key, "/"),
     });
 
     const response = await client.send(command);
     const stream = response.Body;
     if (!stream) {
-      throw new Error('Response body is empty');
+      throw new Error("Response body is empty");
     }
 
     const chucks: Uint8Array[] = [];
@@ -207,7 +207,7 @@ export const getObject = async (fileUrl: string): Promise<Buffer> => {
 
     return Buffer.concat(chucks);
   } catch (err) {
-    console.error('Error get file:', err);
+    console.error("Error get file:", err);
   }
 };
 
@@ -219,13 +219,13 @@ export const headObject = async (
   try {
     const command = new HeadObjectCommand({
       Bucket: bucket,
-      Key: lodash.trim(key, '/'),
+      Key: lodash.trim(key, "/"),
     });
 
     const response = await client.send(command);
     return response;
   } catch (err) {
-    console.error('Error head file:', err);
+    console.error("Error head file:", err);
     return null;
   }
 };
@@ -240,7 +240,7 @@ export const getObjectStream = async (fileUrl: string) => {
   const [, key] = fileUrl.split(bucket);
   const command = new GetObjectCommand({
     Bucket: bucket,
-    Key: lodash.trim(key, '/'),
+    Key: lodash.trim(key, "/"),
   });
 
   const response = await client.send(command);

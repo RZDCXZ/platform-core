@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { ControlledDataTable } from '@repo/ui/data-table';
-import { FormLabel } from '@repo/ui/form';
-import { FormInput, FormSelect } from '@repo/ui/forms';
-import { Plus, X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { ControlledDataTable } from "@repo/ui/data-table";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput, FormSelect } from "@repo/ui/forms";
+import { Plus, X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { FormContainer, FormItem, FormLayout } from '@/components/edit-form';
-import { PermissionGuard } from '@/components/permission-guard';
-import { permissions } from '@/lib/routes';
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/routes";
 
-import { getEditWarehouseColumns } from './columns';
-import { useEditPortalWarehouseList } from './use-edit-warehouse';
+import { getEditWarehouseColumns } from "./columns";
+import { useEditPortalWarehouseList } from "./use-edit-warehouse";
 
 export function EditPortalWarehouseList() {
   const {
@@ -136,8 +136,8 @@ export function EditPortalWarehouseList() {
                   instanceId="type"
                   name="type"
                   options={[
-                    { label: '普通仓', value: 'NORMAL' },
-                    { label: '售后仓', value: 'AFTER_SALE' },
+                    { label: "普通仓", value: "NORMAL" },
+                    { label: "售后仓", value: "AFTER_SALE" },
                   ]}
                   placeholder="仓库属性"
                   size="sm"

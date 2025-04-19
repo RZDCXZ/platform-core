@@ -1,25 +1,25 @@
-import { faker } from '@faker-js/faker';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model, Types } from 'mongoose';
-import { nanoid } from 'nanoid';
+import { faker } from "@faker-js/faker";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model, Types } from "mongoose";
+import { nanoid } from "nanoid";
 
-import { settings } from 'src/config';
-import { Counter, CounterSchema, CounterService } from 'src/counter';
-import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from 'src/device-mfr';
+import { settings } from "src/config";
+import { Counter, CounterSchema, CounterService } from "src/counter";
+import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from "src/device-mfr";
 import {
   DeviceSeller,
   DeviceSellerSchema,
   DeviceSellerService,
-} from 'src/device-seller';
+} from "src/device-seller";
 import {
   DeviceSeries,
   DeviceSeriesSchema,
   DeviceSeriesService,
-} from 'src/device-series';
-import { Reseller, ResellerSchema, ResellerService } from 'src/reseller';
+} from "src/device-series";
+import { Reseller, ResellerSchema, ResellerService } from "src/reseller";
 import {
   StockTxn,
   StockTxnMethod,
@@ -28,23 +28,23 @@ import {
   StockTxnService,
   StockTxnStatus,
   StockTxnType,
-} from 'src/stock-txn';
+} from "src/stock-txn";
 
-import { DeviceService } from './device.service';
-import { CreateDeviceDto } from './dto/create-device.dto';
+import { DeviceService } from "./device.service";
+import { CreateDeviceDto } from "./dto/create-device.dto";
 import {
   Device,
   DeviceAbnormalState,
   DeviceSchema,
   DeviceStatus,
   DeviceStockStatus,
-} from './entities/device.entity';
+} from "./entities/device.entity";
 
 const mockDevice = (eid: string): CreateDeviceDto => ({
-  name: '1234',
+  name: "1234",
   eid,
   sn: eid,
-  sku: '1234',
+  sku: "1234",
   mfrId: new ObjectId().toString(),
   seriesId: new ObjectId().toString(),
   sellerId: new ObjectId().toString(),
@@ -53,7 +53,7 @@ const mockDevice = (eid: string): CreateDeviceDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-test`;
 
-describe('DeviceService', () => {
+describe("DeviceService", () => {
   let deviceService: DeviceService;
   let deviceMfrService: DeviceMfrService;
   let deviceSellerService: DeviceSellerService;
@@ -122,7 +122,7 @@ describe('DeviceService', () => {
           useValue: counterModel,
         },
         {
-          provide: 'REDIS_CLIENT',
+          provide: "REDIS_CLIENT",
           useValue: null,
         },
         EventEmitter2,
@@ -161,7 +161,7 @@ describe('DeviceService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deviceService).toBeDefined();
     expect(deviceMfrService).toBeDefined();
     expect(deviceSellerService).toBeDefined();
@@ -170,14 +170,14 @@ describe('DeviceService', () => {
     expect(stockTxnService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDevice', () => {
-    it('should create a device', async () => {
-      const toBeCreatedDto = mockDevice('eid-1');
+  describe("createDevice", () => {
+    it("should create a device", async () => {
+      const toBeCreatedDto = mockDevice("eid-1");
       const device = await deviceService.create(toBeCreatedDto);
       expect(device).toBeDefined();
 
@@ -191,8 +191,8 @@ describe('DeviceService', () => {
       });
     });
 
-    it('should not create device with duplicated eid', async () => {
-      const eid = 'eid-1';
+    it("should not create device with duplicated eid", async () => {
+      const eid = "eid-1";
       await deviceService.create(mockDevice(eid));
 
       try {
@@ -204,39 +204,39 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('count', () => {
-    it('should return 0 when no device', async () => {
+  describe("count", () => {
+    it("should return 0 when no device", async () => {
       expect(await deviceService.count({})).toBe(0);
     });
 
-    it('should return 1 when there is one device', async () => {
-      await deviceService.create(mockDevice('eid-1'));
+    it("should return 1 when there is one device", async () => {
+      await deviceService.create(mockDevice("eid-1"));
       expect(await deviceService.count({})).toBe(1);
     });
   });
 
-  describe('list', () => {
-    it('should return empty array when no device', async () => {
+  describe("list", () => {
+    it("should return empty array when no device", async () => {
       expect(await deviceService.list({})).toEqual([]);
     });
 
-    it('should return array of devices', async () => {
-      await deviceService.create(mockDevice('eid-1'));
-      await deviceService.create(mockDevice('eid-2'));
+    it("should return array of devices", async () => {
+      await deviceService.create(mockDevice("eid-1"));
+      await deviceService.create(mockDevice("eid-2"));
       const devices = await deviceService.list({});
 
       expect(devices).toHaveLength(2);
     });
   });
 
-  describe('get', () => {
-    it('should return null when no device', async () => {
+  describe("get", () => {
+    it("should return null when no device", async () => {
       const notExistId = new Types.ObjectId();
       expect(await deviceService.get(notExistId.toString())).toBeNull();
     });
 
-    it('should return device when there is one', async () => {
-      const toBeCreate = mockDevice('eid-1');
+    it("should return device when there is one", async () => {
+      const toBeCreate = mockDevice("eid-1");
       const device = await deviceService.create(toBeCreate);
 
       const found = await deviceService.get(device.id);
@@ -252,28 +252,28 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('update', () => {
-    it('should update device', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
-      const updateDto = { name: 'updated name' };
+  describe("update", () => {
+    it("should update device", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
+      const updateDto = { name: "updated name" };
       const updated = await deviceService.update(device.id, updateDto);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDto);
     });
   });
 
-  describe('upsert', () => {
-    it('should create device when not exist', async () => {
-      const eid = 'eid-1';
+  describe("upsert", () => {
+    it("should create device when not exist", async () => {
+      const eid = "eid-1";
       const device = await deviceService.upsert(mockDevice(eid));
       expect(device).toBeDefined();
       expect(device).toMatchObject({ eid });
     });
 
-    it('should update device when exist', async () => {
-      const eid = 'eid-1';
+    it("should update device when exist", async () => {
+      const eid = "eid-1";
       const device = await deviceService.create(mockDevice(eid));
-      const updateDto = { name: 'updated name' };
+      const updateDto = { name: "updated name" };
       const updated = await deviceService.upsert({
         ...device.toJSON(),
         ...updateDto,
@@ -286,16 +286,16 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('delete', () => {
-    it('should delete device', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
+  describe("delete", () => {
+    it("should delete device", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
       await deviceService.delete(device.id);
       expect(await deviceService.get(device.id)).toBeNull();
     });
   });
 
-  describe('getByEid and getBySn', () => {
-    it('should get device by eid', async () => {
+  describe("getByEid and getBySn", () => {
+    it("should get device by eid", async () => {
       const eid = `eid-${nanoid()}`;
       const sn = `sn-${nanoid()}`;
       const name = `name-${nanoid()}`;
@@ -305,7 +305,7 @@ describe('DeviceService', () => {
       expect(device.name).toBe(name);
     });
 
-    it('should get device by sn', async () => {
+    it("should get device by sn", async () => {
       const eid = `eid-${nanoid()}`;
       const sn = `sn-${nanoid()}`;
       const name = `name-${nanoid()}`;
@@ -316,34 +316,34 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('aggregate', () => {
-    it('should return empty array when no device', async () => {
+  describe("aggregate", () => {
+    it("should return empty array when no device", async () => {
       expect(await deviceService.aggregate({}, {})).toEqual([]);
     });
 
-    it('should return array of devices', async () => {
-      await deviceService.create(mockDevice('eid-1'));
-      await deviceService.create(mockDevice('eid-2'));
+    it("should return array of devices", async () => {
+      await deviceService.create(mockDevice("eid-1"));
+      await deviceService.create(mockDevice("eid-2"));
       const aggResult = await deviceService.aggregate({}, {});
       expect(aggResult).toMatchObject([{ count: 2 }]);
     });
   });
 
-  describe('inbound', () => {
-    it('should update stock state to inbound', async () => {
+  describe("inbound", () => {
+    it("should update stock state to inbound", async () => {
       const stockTxn = await stockTxnService.create({
         method: StockTxnMethod.DIRECT,
         type: StockTxnType.INBOUND,
         operateIp: faker.internet.ip(),
-        uid: 'xxxx',
+        uid: "xxxx",
         total: faker.number.int(),
         success: faker.number.int(),
         status: StockTxnStatus.COMPLETED,
       });
 
-      const device = await deviceService.create(mockDevice('eid-1'));
+      const device = await deviceService.create(mockDevice("eid-1"));
       const inboundDevice = await deviceService.inbound({
-        key: 'id',
+        key: "id",
         keyValue: device.id,
         stockTxnId: stockTxn.id,
         notes: stockTxn.notes,
@@ -362,26 +362,26 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('outbound', () => {
-    it('should update stock state to outbound', async () => {
+  describe("outbound", () => {
+    it("should update stock state to outbound", async () => {
       const stockTxn = await stockTxnService.create({
         method: StockTxnMethod.DIRECT,
         type: StockTxnType.OUTBOUND,
         operateIp: faker.internet.ip(),
-        uid: 'xxxx',
+        uid: "xxxx",
         total: faker.number.int(),
         success: faker.number.int(),
         status: StockTxnStatus.COMPLETED,
       });
 
       const resellerMock = await resellerService.create({
-        name: 'reseller',
-        bu: 'bu',
+        name: "reseller",
+        bu: "bu",
       });
 
-      const device = await deviceService.create(mockDevice('eid-1'));
+      const device = await deviceService.create(mockDevice("eid-1"));
       const outboundDevice = await deviceService.outbound({
-        key: 'id',
+        key: "id",
         keyValue: device.id,
         outboundType: StockTxnOutboundType.RETAIL,
         resellerId: resellerMock.id,
@@ -403,10 +403,10 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('update activation status', () => {
-    it('should update device activation status', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
-      const updateDto = { activateAt: new Date(), activateIp: '0.0.0.1' };
+  describe("update activation status", () => {
+    it("should update device activation status", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
+      const updateDto = { activateAt: new Date(), activateIp: "0.0.0.1" };
       const updated = await deviceService.updateActivationStatus(
         device.id,
         updateDto,
@@ -418,12 +418,12 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should update device activation status and abnormal states', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
+    it("should update device activation status and abnormal states", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
       device.destroyAt = new Date(Date.now() - 10000);
       await device.save();
 
-      const updateDto = { activateAt: new Date(), activateIp: '0.0.0.1' };
+      const updateDto = { activateAt: new Date(), activateIp: "0.0.0.1" };
       const updated = await deviceService.updateActivationStatus(
         device.sn,
         updateDto,
@@ -436,22 +436,22 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('update last seen', () => {
-    it('should update device last seen', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
-      const updateDto = { lastSeenAt: new Date(), lastSeenIp: '0.0.0.1' };
+  describe("update last seen", () => {
+    it("should update device last seen", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
+      const updateDto = { lastSeenAt: new Date(), lastSeenIp: "0.0.0.1" };
       const updated = await deviceService.updateLastSeen(device.id, updateDto);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDto);
       expect(updated.abnormalStates).toContain(DeviceAbnormalState.NO_ABNORMAL);
     });
 
-    it('should update device last seen status and abnormal states', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
+    it("should update device last seen status and abnormal states", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
       device.destroyAt = new Date(Date.now() - 10000);
       await device.save();
 
-      const updateDto = { lastSeenAt: new Date(), lastSeenIp: '0.0.0.1' };
+      const updateDto = { lastSeenAt: new Date(), lastSeenIp: "0.0.0.1" };
       const updated = await deviceService.updateLastSeen(device.id, updateDto);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDto);
@@ -461,12 +461,12 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('update status', () => {
-    it('should update device status', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
+  describe("update status", () => {
+    it("should update device status", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
       const updateDto = {
         status: DeviceStatus.DESTROYED,
-        statUpdDesc: 'Destroyed',
+        statUpdDesc: "Destroyed",
       };
       const updated = await deviceService.updateStatus(device.id, updateDto);
       expect(updated).toBeDefined();
@@ -476,8 +476,8 @@ describe('DeviceService', () => {
       expect(updated.abnormalStates).toContain(DeviceAbnormalState.NO_ABNORMAL);
     });
 
-    it('should update device status and abnormal states', async () => {
-      const device = await deviceService.create(mockDevice('eid-1'));
+    it("should update device status and abnormal states", async () => {
+      const device = await deviceService.create(mockDevice("eid-1"));
       device.stockState = {
         status: DeviceStockStatus.STOCK_OUT,
         lastStockTxn: null,
@@ -495,8 +495,8 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('calcAbnormalStates', () => {
-    it('should calculate and update abnormal states with REFUNDED_NO_RECEIVED', async () => {
+  describe("calcAbnormalStates", () => {
+    it("should calculate and update abnormal states with REFUNDED_NO_RECEIVED", async () => {
       const device = new deviceModel({
         status: DeviceStatus.RETURNED,
         stockState: { status: DeviceStockStatus.STOCK_OUT },
@@ -514,7 +514,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should calculate and update abnormal states with REFUND_ONLY', async () => {
+    it("should calculate and update abnormal states with REFUND_ONLY", async () => {
       const device = new deviceModel({
         status: DeviceStatus.DESTROYED,
         stockState: { status: DeviceStockStatus.STOCK_OUT },
@@ -532,7 +532,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should calculate and update abnormal states with ABNORMAL_SHIPPING', async () => {
+    it("should calculate and update abnormal states with ABNORMAL_SHIPPING", async () => {
       const device = new deviceModel({
         status: DeviceStatus.WAITING,
         stockState: { status: DeviceStockStatus.STOCK_OUT },
@@ -550,7 +550,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should calculate and update abnormal states with PENDING_SHIPMENT', async () => {
+    it("should calculate and update abnormal states with PENDING_SHIPMENT", async () => {
       const device = new deviceModel({
         status: DeviceStatus.SHIPPED,
         stockState: { status: DeviceStockStatus.IN_STOCK },
@@ -568,7 +568,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should calculate and update abnormal states with IN_USE_AFTER_DESTRUCTION', async () => {
+    it("should calculate and update abnormal states with IN_USE_AFTER_DESTRUCTION", async () => {
       const device = new deviceModel({
         status: DeviceStatus.DESTROYED,
         stockState: { status: DeviceStockStatus.IN_STOCK },
@@ -586,7 +586,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should calculate and update abnormal states with ACTIVED_BEFORE_SHIPPING', async () => {
+    it("should calculate and update abnormal states with ACTIVED_BEFORE_SHIPPING", async () => {
       const device = new deviceModel({
         status: DeviceStatus.WAITING,
         stockState: { status: DeviceStockStatus.IN_STOCK },
@@ -604,7 +604,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should calculate and update abnormal states with ACTIVED_AFTER_DESTRUCTION', async () => {
+    it("should calculate and update abnormal states with ACTIVED_AFTER_DESTRUCTION", async () => {
       const device = new deviceModel({
         status: DeviceStatus.DESTROYED,
         stockState: { status: DeviceStockStatus.IN_STOCK },
@@ -622,7 +622,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should return NO_ABNORMAL if no conditions are met', async () => {
+    it("should return NO_ABNORMAL if no conditions are met", async () => {
       const device = new deviceModel({
         status: DeviceStatus.WAITING,
         stockState: { status: DeviceStockStatus.IN_STOCK },
@@ -640,7 +640,7 @@ describe('DeviceService', () => {
       );
     });
 
-    it('should calculate and update abnormal states with multiple abnormal states', async () => {
+    it("should calculate and update abnormal states with multiple abnormal states", async () => {
       const device = new deviceModel({
         status: DeviceStatus.RETURNED,
         stockState: { status: DeviceStockStatus.IN_STOCK },
@@ -662,10 +662,10 @@ describe('DeviceService', () => {
     });
   });
 
-  describe('update sales order no', () => {
-    it('should update sales order no', async () => {
-      const salesOrderNo = 'SO12345';
-      const device = await deviceService.create(mockDevice('eid-1'));
+  describe("update sales order no", () => {
+    it("should update sales order no", async () => {
+      const salesOrderNo = "SO12345";
+      const device = await deviceService.create(mockDevice("eid-1"));
       const updateDto = { salesOrderNo };
       const updated = await deviceService.updateSalesOrderNo(
         device.id,
@@ -675,11 +675,11 @@ describe('DeviceService', () => {
       expect(updated.salesOrderNo).toBe(salesOrderNo);
     });
 
-    it('should return devices matching sales order no', async () => {
-      const salesOrderNo = 'SO12345';
-      const device1 = await deviceService.create(mockDevice('eid-1'));
+    it("should return devices matching sales order no", async () => {
+      const salesOrderNo = "SO12345";
+      const device1 = await deviceService.create(mockDevice("eid-1"));
       await deviceService.updateSalesOrderNo(device1.id, { salesOrderNo });
-      await deviceService.create(mockDevice('eid-2'));
+      await deviceService.create(mockDevice("eid-2"));
 
       const result = await deviceService.list({ salesOrderNo: [salesOrderNo] });
 

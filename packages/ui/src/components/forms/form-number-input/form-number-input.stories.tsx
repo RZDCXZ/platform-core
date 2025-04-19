@@ -8,7 +8,8 @@ const meta: Meta<FormNumberInputProps> = {
   parameters: {
     docs: {
       description: {
-        component: "FormNumberInput 组件用于表单数字输入字段，支持步进控制和精度控制。",
+        component:
+          "FormNumberInput 组件用于表单数字输入字段，支持步进控制和精度控制。",
       },
     },
   },
@@ -99,7 +100,9 @@ export const Default: Story = {
   },
   render: (args) => {
     const { control } = useForm<FieldValues>({});
-    return <FormNumberInput {...args} control={control} className="ui-w-full" />;
+    return (
+      <FormNumberInput {...args} control={control} className="ui-w-full" />
+    );
   },
 };
 
@@ -111,6 +114,8 @@ export const HideControls: Story = {
   },
   render: (args) => {
     const { control } = useForm<FieldValues>({});
-    return <FormNumberInput {...args} control={control} className="ui-w-full" />;
+    return (
+      <FormNumberInput {...args} control={control} className="ui-w-full" />
+    );
   },
 };

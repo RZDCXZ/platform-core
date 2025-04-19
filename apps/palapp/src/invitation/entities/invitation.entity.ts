@@ -1,7 +1,7 @@
-import { InvitationStatus } from '@haivivi/pal-sdk-ts-fetch';
-import { Prop } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { InvitationStatus } from "@haivivi/pal-sdk-ts-fetch";
+import { Prop } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -9,12 +9,12 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
 export const InvitationStatusEnum: { [K in InvitationStatus]: K } = {
-  PENDING: 'PENDING',
-  ACCEPTED: 'ACCEPTED',
-  REJECTED: 'REJECTED',
+  PENDING: "PENDING",
+  ACCEPTED: "ACCEPTED",
+  REJECTED: "REJECTED",
 };
 
 export class PalAppInvitationDoc {
@@ -31,7 +31,7 @@ export class PalAppInvitationDoc {
    */
   @IsOptional()
   @IsEnum(InvitationStatusEnum)
-  @ApiProperty({ enum: InvitationStatusEnum, enumName: 'InvitationStatus' })
+  @ApiProperty({ enum: InvitationStatusEnum, enumName: "InvitationStatus" })
   status?: InvitationStatus;
 
   /**

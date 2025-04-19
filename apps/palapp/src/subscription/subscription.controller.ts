@@ -1,29 +1,29 @@
-import { Controller, Get, Param, Query, Request, Res } from '@nestjs/common';
+import { Controller, Get, Param, Query, Request, Res } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
+import { RequestWithPassport } from "src/auth";
 
-import { PalAppListSubscriptionQuery } from './dto/list-subscription.dto';
-import { PalAppSubscription } from './entities/subscription.entity';
-import { SubscriptionService } from './subscription.service';
+import { PalAppListSubscriptionQuery } from "./dto/list-subscription.dto";
+import { PalAppSubscription } from "./entities/subscription.entity";
+import { SubscriptionService } from "./subscription.service";
 
-@ApiTags('subscriptions')
+@ApiTags("subscriptions")
 @ApiBearerAuth()
-@Controller('subscriptions')
+@Controller("subscriptions")
 export class SubscriptionController {
   constructor(private readonly subscriptionService: SubscriptionService) {}
   /**
    * List Subscriptions
    */
-  @ApiOperation({ operationId: 'listSubscriptions' })
+  @ApiOperation({ operationId: "listSubscriptions" })
   @ApiOkResponse({
-    description: 'A paged array of subscription.',
+    description: "A paged array of subscription.",
     type: [PalAppSubscription],
   })
   @Get()
@@ -36,22 +36,22 @@ export class SubscriptionController {
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
 
   /**
    * Find Subscription by id
    */
-  @ApiOperation({ operationId: 'getSubscription' })
+  @ApiOperation({ operationId: "getSubscription" })
   @ApiOkResponse({
-    description: 'The subscription with expected id.',
+    description: "The subscription with expected id.",
     type: PalAppSubscription,
   })
-  @Get(':subscriptionId')
+  @Get(":subscriptionId")
   async get(
     @Request() req: RequestWithPassport,
-    @Param('subscriptionId') subscriptionId: string,
+    @Param("subscriptionId") subscriptionId: string,
   ) {
     const subscription = await this.subscriptionService.get(subscriptionId);
     return this.subscriptionService.canView(req.user.subject, subscription);

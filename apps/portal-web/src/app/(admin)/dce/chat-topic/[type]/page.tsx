@@ -1,20 +1,20 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { PageTitle } from '@/components/page-title';
-import type { ListChatTopicQuery, TunedLLM } from '@/features/chat-topics';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { PageTitle } from "@/components/page-title";
+import type { ListChatTopicQuery, TunedLLM } from "@/features/chat-topics";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { listAllChatTopics, listAllTunedLlm } from './action';
-import { ChatTopicTable } from './chat-topic-table';
-import ChatTopicSearchBar from './chat-topic.search';
-import { DceChatTopicPage } from './type';
-import { ChatTopicProvider } from './use-chat-topic';
+import { listAllChatTopics, listAllTunedLlm } from "./action";
+import { ChatTopicTable } from "./chat-topic-table";
+import ChatTopicSearchBar from "./chat-topic.search";
+import { DceChatTopicPage } from "./type";
+import { ChatTopicProvider } from "./use-chat-topic";
 
 export const metadata: Metadata = {
-  title: '数字内容编辑 - Portal',
+  title: "数字内容编辑 - Portal",
 };
 
 const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
@@ -23,7 +23,7 @@ const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
     ...searchParams,
     offset,
     limit,
-    sort: '-createAt',
+    sort: "-createAt",
   };
 };
 
@@ -46,8 +46,8 @@ export default async function InfoPage({
     <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
       <PageTitle
         breadCrumbItems={[
-          { label: '数字内容编辑', active: true },
-          { label: '聊天主题编辑', active: true },
+          { label: "数字内容编辑", active: true },
+          { label: "聊天主题编辑", active: true },
         ]}
         title="聊天主题编辑"
       />

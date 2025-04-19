@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { Button } from '@repo/ui/button';
-import { Card, CardBody } from '@repo/ui/cards';
-import { Divider } from '@repo/ui/divider';
-import { X } from '@repo/ui/icons';
-import { Modal, ModalActions, ModalBody, ModalHeader } from '@repo/ui/modal';
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { Divider } from "@repo/ui/divider";
+import { X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { NamespaceTree } from './namespace-tree';
-import { usePartnerProfile } from './use-partner-profile';
-import { UserTable } from './user-table';
+import { NamespaceTree } from "./namespace-tree";
+import { usePartnerProfile } from "./use-partner-profile";
+import { UserTable } from "./user-table";
 
 function PartnerProfileCard() {
   const {

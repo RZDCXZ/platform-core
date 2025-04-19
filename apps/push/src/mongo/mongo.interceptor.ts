@@ -6,19 +6,19 @@ import {
   Injectable,
   InternalServerErrorException,
   NestInterceptor,
-} from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+} from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Observable, throwError } from "rxjs";
+import { catchError } from "rxjs/operators";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
 function isMongoError(error: any): boolean {
-  return ['MongoError', 'MongoServerError'].includes(error.name);
+  return ["MongoError", "MongoServerError"].includes(error.name);
 }
 
 function isCastError(error: any): boolean {
-  return error.name === 'CastError';
+  return error.name === "CastError";
 }
 
 @Injectable()
@@ -38,7 +38,7 @@ export class MongoErrorsInterceptor implements NestInterceptor {
                       {
                         message: err.message,
                         field: lodash.isObject(err.keyPattern)
-                          ? Object.keys(err.keyPattern).join(',')
+                          ? Object.keys(err.keyPattern).join(",")
                           : err.keyPattern,
                       },
                     ],

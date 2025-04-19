@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -8,9 +8,9 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { DeviceLogSource, DeviceLogType } from '../entities/device-log.entity';
+import { DeviceLogSource, DeviceLogType } from "../entities/device-log.entity";
 
 export class CreateDeviceLogBackupDto {
   /**
@@ -18,7 +18,7 @@ export class CreateDeviceLogBackupDto {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogSource)
-  @ApiProperty({ enum: DeviceLogSource, enumName: 'DeviceLogSource' })
+  @ApiProperty({ enum: DeviceLogSource, enumName: "DeviceLogSource" })
   source: DeviceLogSource;
 
   /**
@@ -26,7 +26,7 @@ export class CreateDeviceLogBackupDto {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogType)
-  @ApiProperty({ enum: DeviceLogType, enumName: 'DeviceLogType' })
+  @ApiProperty({ enum: DeviceLogType, enumName: "DeviceLogType" })
   type: DeviceLogType;
 
   /**

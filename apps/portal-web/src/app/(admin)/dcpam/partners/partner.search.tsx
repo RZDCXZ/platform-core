@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { FormInput } from '@repo/ui/forms';
+import { FormInput } from "@repo/ui/forms";
 
-import { SearchForm } from '@/components/search-form';
+import { SearchForm } from "@/components/search-form";
 
-import { usePartners } from './use-partners';
+import { usePartners } from "./use-partners";
 
 function PartnerSearchBar() {
   const { reset, handleSearch, filterControl } = usePartners();
 
   const searchColumns = [
     {
-      label: '企业名称',
-      name: 'name_like',
+      label: "企业名称",
+      name: "name_like",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -26,8 +26,8 @@ function PartnerSearchBar() {
       ),
     },
     {
-      label: '企业全称',
-      name: 'fullName_like',
+      label: "企业全称",
+      name: "fullName_like",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -41,8 +41,8 @@ function PartnerSearchBar() {
       ),
     },
     {
-      label: '命名空间',
-      name: 'loginNsKey',
+      label: "命名空间",
+      name: "loginNsKey",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -56,8 +56,8 @@ function PartnerSearchBar() {
       ),
     },
     {
-      label: '登录邮箱域',
-      name: 'loginEmailDomain',
+      label: "登录邮箱域",
+      name: "loginEmailDomain",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -71,8 +71,8 @@ function PartnerSearchBar() {
       ),
     },
     {
-      label: '企业联系人',
-      name: 'contactName',
+      label: "企业联系人",
+      name: "contactName",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
@@ -86,8 +86,8 @@ function PartnerSearchBar() {
       ),
     },
     {
-      label: '联系方式',
-      name: 'contactNum',
+      label: "联系方式",
+      name: "contactNum",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"

@@ -1,1 +1,1 @@
-export * from './uploadable-textarea';
+export * from "./uploadable-textarea";

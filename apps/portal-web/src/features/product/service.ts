@@ -1,11 +1,11 @@
-'use server';
+"use server";
 
-import type { IResponsePaginated } from '@/types/actions';
+import type { IResponsePaginated } from "@/types/actions";
 
-import { pms } from 'src/lib/sdk';
+import { pms } from "src/lib/sdk";
 
-import { toProduct } from './dto';
-import type { ListProductQuery, Product } from './types';
+import { toProduct } from "./dto";
+import type { ListProductQuery, Product } from "./types";
 
 /**
  * 列出 product
@@ -24,7 +24,7 @@ export async function listProducts(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toProduct),
     total: _total !== null ? Number(_total) : 0,

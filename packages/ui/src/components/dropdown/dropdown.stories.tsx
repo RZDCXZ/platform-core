@@ -86,30 +86,34 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("初始状态下菜单应该是关闭的", async () => {
       const dropdownMenu = canvasElement.querySelector(".ui-dropdown-content");
       await expect(dropdownMenu).not.toBeVisible();
     });
-    
+
     await step("点击触发器后应该显示菜单", async () => {
       const trigger = canvas.getByText("Click");
       await userEvent.click(trigger);
-      
+
       await waitFor(() => {
-        const dropdownMenu = canvasElement.querySelector(".ui-dropdown-content");
+        const dropdownMenu = canvasElement.querySelector(
+          ".ui-dropdown-content",
+        );
         expect(dropdownMenu).toBeVisible();
       });
-      
+
       const menuItems = canvas.getAllByText(/Item \d/);
       expect(menuItems).toHaveLength(2);
     });
-    
+
     await step("点击外部应该关闭菜单", async () => {
       await userEvent.click(canvasElement);
-      
+
       await waitFor(() => {
-        const dropdownMenu = canvasElement.querySelector(".ui-dropdown-content");
+        const dropdownMenu = canvasElement.querySelector(
+          ".ui-dropdown-content",
+        );
         expect(dropdownMenu).not.toBeVisible();
       });
     });
@@ -126,7 +130,10 @@ export const AsCard: Story = {
   render: (args) => (
     <Dropdown {...args}>
       <DropdownToggle key="toggle">Click</DropdownToggle>
-      <DropdownMenu key="menu" className="ui-card ui-card-compact ui-m-1 ui-w-64 ui-bg-primary ui-p-2 ui-text-primary-content ui-shadow">
+      <DropdownMenu
+        key="menu"
+        className="ui-card ui-card-compact ui-m-1 ui-w-64 ui-bg-primary ui-p-2 ui-text-primary-content ui-shadow"
+      >
         <CardBody>
           <CardTitle tag="h3">Card title!</CardTitle>
           <p>you can use any element as a dropdown</p>
@@ -136,16 +143,18 @@ export const AsCard: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("点击触发器后应该显示卡片式菜单", async () => {
       const trigger = canvas.getByText("Click");
       await userEvent.click(trigger);
-      
+
       await waitFor(() => {
         const cardTitle = canvas.getByText("Card title!");
         expect(cardTitle).toBeVisible();
-        
-        const cardContent = canvas.getByText("you can use any element as a dropdown");
+
+        const cardContent = canvas.getByText(
+          "you can use any element as a dropdown",
+        );
         expect(cardContent).toBeVisible();
       });
     });
@@ -212,22 +221,22 @@ export const Position: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("测试不同位置的下拉菜单", async () => {
       const positions = ["Top", "Bottom", "Left", "Right"];
-      
+
       for (const position of positions) {
         const trigger = canvas.getByText(position);
         await userEvent.click(trigger);
-        
+
         await waitFor(() => {
           const menuElements = canvas.getAllByRole("menu");
           expect(menuElements.length).toBeGreaterThan(0);
-          
+
           const items = within(menuElements[0]).getAllByText(/Item \d/);
           expect(items).toHaveLength(2);
         });
-        
+
         await userEvent.click(canvasElement);
       }
     });
@@ -246,7 +255,9 @@ export const Colors: Story = {
       {["primary", "secondary", "success", "info", "warning", "error"].map(
         (color) => (
           <Dropdown {...args} key={color}>
-            <DropdownToggle key="toggle" color={color as any}>{color}</DropdownToggle>
+            <DropdownToggle key="toggle" color={color as any}>
+              {color}
+            </DropdownToggle>
             <DropdownMenu key="menu" className="ui-w-52">
               <DropdownItem key={`${color}-item-1`} anchor={false}>
                 <div>Item 1</div>
@@ -262,19 +273,26 @@ export const Colors: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("验证不同颜色的下拉菜单触发器", async () => {
-      const colors = ["primary", "secondary", "success", "info", "warning", "error"];
-      const colorButtons = colors.map(color => canvas.getByText(color));
-      
+      const colors = [
+        "primary",
+        "secondary",
+        "success",
+        "info",
+        "warning",
+        "error",
+      ];
+      const colorButtons = colors.map((color) => canvas.getByText(color));
+
       expect(colorButtons.length).toBe(6);
-      
+
       await userEvent.click(colorButtons[0]);
-      
+
       await waitFor(() => {
         const menuElements = canvas.getAllByRole("menu");
         expect(menuElements.length).toBeGreaterThan(0);
-        
+
         const items = within(menuElements[0]).getAllByText(/Item \d/);
         expect(items).toHaveLength(2);
       });
@@ -302,7 +320,10 @@ export const InText: Story = {
         >
           <Info className="ui-size-4" />
         </DropdownToggle>
-        <DropdownMenu key="menu" className="ui-card ui-compact ui-w-64 ui-rounded-box ui-bg-base-100 !ui-p-0 ui-shadow">
+        <DropdownMenu
+          key="menu"
+          className="ui-card ui-compact ui-w-64 ui-rounded-box ui-bg-base-100 !ui-p-0 ui-shadow"
+        >
           <CardBody>
             <CardTitle tag="h2">You needed more info?</CardTitle>
             <p>Here is a description!</p>
@@ -313,11 +334,13 @@ export const InText: Story = {
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    
+
     await step("测试文本内的图标触发下拉菜单", async () => {
-      const textElement = canvas.getByText("A normal text and a helper dropdown");
+      const textElement = canvas.getByText(
+        "A normal text and a helper dropdown",
+      );
       expect(textElement).toBeInTheDocument();
-      
+
       const infoIcon = canvasElement.querySelector(".ui-btn-circle");
       expect(infoIcon).toBeInTheDocument();
 
@@ -326,11 +349,11 @@ export const InText: Story = {
       }
 
       await userEvent.click(infoIcon);
-      
+
       await waitFor(() => {
         const infoTitle = canvas.getByText("You needed more info?");
         expect(infoTitle).toBeVisible();
-        
+
         const infoDescription = canvas.getByText("Here is a description!");
         expect(infoDescription).toBeVisible();
       });

@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreateTtsModelDto } from './dto/create-tts-model.dto';
-import { ListTtsModelQuery } from './dto/list-tts-model.dto';
-import { UpdateTtsModelDto } from './dto/update-tts-model.dto';
-import { TtsModel, TtsModelSecrets } from './entities/tts-model.entity';
-import { TtsModelService } from './tts-model.service';
+import { CreateTtsModelDto } from "./dto/create-tts-model.dto";
+import { ListTtsModelQuery } from "./dto/list-tts-model.dto";
+import { UpdateTtsModelDto } from "./dto/update-tts-model.dto";
+import { TtsModel, TtsModelSecrets } from "./entities/tts-model.entity";
+import { TtsModelService } from "./tts-model.service";
 
-@ApiTags('tts-models')
+@ApiTags("tts-models")
 @ApiBearerAuth()
-@Controller('tts-models')
+@Controller("tts-models")
 export class TtsModelController {
   constructor(private readonly ttsModelService: TtsModelService) {}
 
   /**
    * Create ttsModel
    */
-  @ApiOperation({ operationId: 'createTtsModel' })
+  @ApiOperation({ operationId: "createTtsModel" })
   @ApiCreatedResponse({
-    description: 'The ttsModel has been successfully created.',
+    description: "The ttsModel has been successfully created.",
     type: TtsModel,
   })
   @Post()
@@ -52,29 +52,29 @@ export class TtsModelController {
   /**
    * List ttsModels
    */
-  @ApiOperation({ operationId: 'listTtsModels' })
+  @ApiOperation({ operationId: "listTtsModels" })
   @ApiOkResponse({
-    description: 'A paged array of ttsModels.',
+    description: "A paged array of ttsModels.",
     type: [TtsModel],
   })
   @Get()
   async list(@Query() query: ListTtsModelQuery, @Res() res: Response) {
     const count = await this.ttsModelService.count(query);
     const data = await this.ttsModelService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find ttsModel by id
    */
-  @ApiOperation({ operationId: 'getTtsModel' })
+  @ApiOperation({ operationId: "getTtsModel" })
   @ApiOkResponse({
-    description: 'The ttsModel with expected id.',
+    description: "The ttsModel with expected id.",
     type: TtsModel,
   })
-  @Get(':ttsModelId')
-  async get(@Param('ttsModelId') ttsModelId: string) {
+  @Get(":ttsModelId")
+  async get(@Param("ttsModelId") ttsModelId: string) {
     const ttsModel = await this.ttsModelService.get(ttsModelId);
     if (!ttsModel)
       throw new NotFoundException({
@@ -82,7 +82,7 @@ export class TtsModelController {
         message: `TtsModel ${ttsModelId} not found.`,
         details: [
           {
-            field: 'ttsModelId',
+            field: "ttsModelId",
             message: `TtsModel ${ttsModelId} not found.`,
           },
         ],
@@ -93,14 +93,14 @@ export class TtsModelController {
   /**
    * Update ttsModel
    */
-  @ApiOperation({ operationId: 'updateTtsModel' })
+  @ApiOperation({ operationId: "updateTtsModel" })
   @ApiOkResponse({
-    description: 'The ttsModel updated.',
+    description: "The ttsModel updated.",
     type: TtsModel,
   })
-  @Patch(':ttsModelId')
+  @Patch(":ttsModelId")
   async update(
-    @Param('ttsModelId') ttsModelId: string,
+    @Param("ttsModelId") ttsModelId: string,
     @Body() updateDto: UpdateTtsModelDto,
   ) {
     const ttsModel = await this.ttsModelService.update(ttsModelId, updateDto);
@@ -110,7 +110,7 @@ export class TtsModelController {
         message: `TtsModel ${ttsModelId} not found.`,
         details: [
           {
-            field: 'ttsModelId',
+            field: "ttsModelId",
             message: `TtsModel ${ttsModelId} not found.`,
           },
         ],
@@ -121,25 +121,25 @@ export class TtsModelController {
   /**
    * Delete ttsModel
    */
-  @ApiOperation({ operationId: 'deleteTtsModel' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteTtsModel" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':ttsModelId')
-  async delete(@Param('ttsModelId') ttsModelId: string) {
+  @Delete(":ttsModelId")
+  async delete(@Param("ttsModelId") ttsModelId: string) {
     await this.ttsModelService.delete(ttsModelId);
   }
 
   /**
    * Get a ttsModel's secrets
    */
-  @ApiOperation({ operationId: 'getTtsModelSecrets' })
+  @ApiOperation({ operationId: "getTtsModelSecrets" })
   @ApiOkResponse({
-    description: 'The ttsModel with expected id.',
+    description: "The ttsModel with expected id.",
     type: TtsModelSecrets,
   })
-  @Get(':ttsModelId/secrets')
+  @Get(":ttsModelId/secrets")
   async getSecrets(
-    @Param('ttsModelId') ttsModelId: string,
+    @Param("ttsModelId") ttsModelId: string,
   ): Promise<TtsModelSecrets> {
     const ttsModel = await this.ttsModelService.getWithSecrets(ttsModelId);
     if (!ttsModel)
@@ -148,7 +148,7 @@ export class TtsModelController {
         message: `TtsModel ${ttsModelId} not found.`,
         details: [
           {
-            field: 'ttsModelId',
+            field: "ttsModelId",
             message: `TtsModel ${ttsModelId} not found.`,
           },
         ],

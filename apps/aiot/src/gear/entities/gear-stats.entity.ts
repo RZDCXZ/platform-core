@@ -1,25 +1,25 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsOptional } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsOptional } from "class-validator";
 
-import { GearBattery } from './gear-battery.entity';
-import { GearSystemCpu } from './gear-system-cpu.entity';
-import { GearSystemDisk } from './gear-system-disk.entity';
-import { GearSystemMem } from './gear-system-mem.entity';
-import { GearSystemVersion } from './gear-system-version.entity';
-import { GearVolume } from './gear-volume.entity ';
-import { GearWifiNetwork } from './gear-wifi-network.entity';
-import { GearWifiScan } from './gear-wifi-scan.entity';
-import { GearWifiStore } from './gear-wifi-store.entity';
+import { GearBattery } from "./gear-battery.entity";
+import { GearSystemCpu } from "./gear-system-cpu.entity";
+import { GearSystemDisk } from "./gear-system-disk.entity";
+import { GearSystemMem } from "./gear-system-mem.entity";
+import { GearSystemVersion } from "./gear-system-version.entity";
+import { GearVolume } from "./gear-volume.entity ";
+import { GearWifiNetwork } from "./gear-wifi-network.entity";
+import { GearWifiScan } from "./gear-wifi-scan.entity";
+import { GearWifiStore } from "./gear-wifi-store.entity";
 
 export class GearStats {
   /**
    * 更新时间: int64 milliseconds since Unix epoch
    */
   @ApiProperty({
-    name: 'time',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "time",
+    type: "number",
+    format: "epoch-millis",
   })
   @IsOptional()
   time?: number;
@@ -28,9 +28,9 @@ export class GearStats {
    * 上次的系统重置时间戳: int64 milliseconds since Unix epoch
    */
   @ApiProperty({
-    name: 'last_reset_at',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "last_reset_at",
+    type: "number",
+    format: "epoch-millis",
   })
   @IsOptional()
   last_reset_at?: number;

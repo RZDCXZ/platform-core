@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-import { Card } from '@repo/ui/cards';
-import { AnnotationLineChart } from '@repo/ui/charts/line';
-import { Search, X } from '@repo/ui/icons';
-import { Modal, ModalBody, ModalHeader } from '@repo/ui/modal';
-import type { ApexOptions } from 'apexcharts';
-import Link from 'next/link';
+import { Card } from "@repo/ui/cards";
+import { AnnotationLineChart } from "@repo/ui/charts/line";
+import { Search, X } from "@repo/ui/icons";
+import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
+import type { ApexOptions } from "apexcharts";
+import Link from "next/link";
 
-import { useStockStats } from '@/app/(admin)/stock/stats/use-stock-stats';
-import { generateQueryString } from '@/helpers/search';
+import { useStockStats } from "@/app/(admin)/stock/stats/use-stock-stats";
+import { generateQueryString } from "@/helpers/search";
 
 interface StatsCardProps {
   id: string;
@@ -27,34 +27,34 @@ interface StatsCardProps {
 
 const linkParams: Record<string, Record<string, string[]>> = {
   availableStock: {
-    status: ['WAITING'],
+    status: ["WAITING"],
   },
   toBeDestroyed: {
-    status: ['RETURNED'],
-    stockStatus: ['IN_STOCK'],
+    status: ["RETURNED"],
+    stockStatus: ["IN_STOCK"],
   },
   destroyed: {
-    status: ['DESTROYED'],
+    status: ["DESTROYED"],
   },
   toBeReceived: {
-    status: ['RETURNED'],
-    stockStatus: ['STOCK_OUT'],
+    status: ["RETURNED"],
+    stockStatus: ["STOCK_OUT"],
   },
-  abnormalShipped: { abnormalStates: ['ABNORMAL_SHIPPING'] },
+  abnormalShipped: { abnormalStates: ["ABNORMAL_SHIPPING"] },
   toBeShipped: {
-    abnormalStates: ['PENDING_SHIPMENT'],
+    abnormalStates: ["PENDING_SHIPMENT"],
   },
-  refundOnly: { abnormalStates: ['REFUND_ONLY'] },
-  usedAfterDestroyed: { abnormalStates: ['IN_USE_AFTER_DESTRUCTION'] },
+  refundOnly: { abnormalStates: ["REFUND_ONLY"] },
+  usedAfterDestroyed: { abnormalStates: ["IN_USE_AFTER_DESTRUCTION"] },
 };
 
 // 千分位格式化数字
 function formatNumber(num: number) {
-  return num.toString().replace(/\B(?:(?:\d{3})+(?!\d))/g, ',');
+  return num.toString().replace(/\B(?:(?:\d{3})+(?!\d))/g, ",");
 }
 
 // 创建自定义tooltip
-function createCustomTooltip(trend: StatsCardProps['trend']) {
+function createCustomTooltip(trend: StatsCardProps["trend"]) {
   return function custom({
     series,
     seriesIndex,
@@ -65,12 +65,12 @@ function createCustomTooltip(trend: StatsCardProps['trend']) {
     dataPointIndex: number;
   }) {
     const dateStr = trend[dataPointIndex].date;
-    const dateParts = dateStr.split('-');
+    const dateParts = dateStr.split("-");
     let formattedDate = dateStr;
     if (dateParts.length >= 3) {
       const year = dateParts[0];
-      const month = dateParts[1].padStart(2, '0');
-      const day = dateParts[2].padStart(2, '0');
+      const month = dateParts[1].padStart(2, "0");
+      const day = dateParts[2].padStart(2, "0");
       formattedDate = `${year}年${month}月${day}日`;
     }
     const value = formatNumber(series[seriesIndex][dataPointIndex]);
@@ -88,7 +88,7 @@ const dropShadowConfig = {
   left: 0,
   blur: 4,
   opacity: 0.25,
-  color: '#000000',
+  color: "#000000",
 };
 
 // 详情弹窗组件
@@ -161,7 +161,7 @@ function ChartModal({
             </span>
             <Link
               className="text-[#1677ff] text-[12px] flex items-center gap-1 focus:outline-none"
-              href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ''}`}
+              href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ""}`}
             >
               <Search className="h-3.5 w-3.5" />
               <span>查看明细</span>
@@ -192,7 +192,7 @@ export function StatsCard({
   yesterdayTitle,
   yesterdayTotal,
   trend,
-  primaryColor = '#4096ff',
+  primaryColor = "#4096ff",
 }: StatsCardProps) {
   const [visible, setVisible] = useState(false);
   const linkParamString = generateQueryString(linkParams[id]);

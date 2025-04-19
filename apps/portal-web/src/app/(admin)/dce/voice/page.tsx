@@ -1,17 +1,17 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import type { Metadata } from 'next';
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
 
-import { PageTitle } from '@/components/page-title';
-import type { ListVoiceQuery } from '@/features/voice';
-import { parsePaginationParams } from '@/helpers/search';
-import type { SearchParamsType } from '@/types/search';
+import { PageTitle } from "@/components/page-title";
+import type { ListVoiceQuery } from "@/features/voice";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
 
-import { listAllTTSModels, listAllVoices } from './action';
-import { VoiceProvider } from './use-voice';
-import { VoiceTable } from './voice-table';
+import { listAllTTSModels, listAllVoices } from "./action";
+import { VoiceProvider } from "./use-voice";
+import { VoiceTable } from "./voice-table";
 
 export const metadata: Metadata = {
-  title: '数字内容编辑 - Portal',
+  title: "数字内容编辑 - Portal",
 };
 
 const toQuery = (searchParams: SearchParamsType): ListVoiceQuery => {
@@ -20,7 +20,7 @@ const toQuery = (searchParams: SearchParamsType): ListVoiceQuery => {
     offset,
     limit,
     ...searchParams,
-    sort: '-createAt',
+    sort: "-createAt",
   };
 };
 
@@ -35,8 +35,8 @@ export default async function VoicePage({
     <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
       <PageTitle
         breadCrumbItems={[
-          { label: '数字内容编辑', active: true },
-          { label: '声音编辑', active: true },
+          { label: "数字内容编辑", active: true },
+          { label: "声音编辑", active: true },
         ]}
         title="声音编辑"
       />

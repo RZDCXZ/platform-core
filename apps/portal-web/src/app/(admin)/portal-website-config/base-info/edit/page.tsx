@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-import { getBaseInfo } from '@/app/(admin)/portal-website-config/action';
-import { PageContainer } from '@/components/page-container';
-import { routes } from '@/lib/routes';
+import { getBaseInfo } from "@/app/(admin)/portal-website-config/action";
+import { PageContainer } from "@/components/page-container";
+import { routes } from "@/lib/routes";
 
-import { EditPortalBaseInfo } from './edit-base-info';
-import { EditPortalBaseInfoProvider } from './use-edit-base-info';
+import { EditPortalBaseInfo } from "./edit-base-info";
+import { EditPortalBaseInfoProvider } from "./use-edit-base-info";
 
 export const metadata: Metadata = {
-  title: '编辑基本信息 - Portal 设置',
+  title: "编辑基本信息 - Portal 设置",
 };
 
 async function EditPortalBaseInfoPage() {
@@ -18,14 +18,14 @@ async function EditPortalBaseInfoPage() {
     <PageContainer
       breadCrumbItems={[
         {
-          label: 'Portal 设置',
+          label: "Portal 设置",
           path: routes.apps.portalWebsiteConfig.index.path,
         },
         {
-          label: '基本信息',
+          label: "基本信息",
           path: routes.apps.portalWebsiteConfig.baseInfo.index.path,
         },
-        { label: '编辑', active: true },
+        { label: "编辑", active: true },
       ]}
       title="编辑基本信息"
     >

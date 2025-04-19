@@ -12,7 +12,7 @@ import {
   Put,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -20,29 +20,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreateResellerDto } from './dto/create-reseller.dto';
-import { ListResellerQuery } from './dto/list-reseller.dto';
-import { UpdateResellerDto } from './dto/update-reseller.dto';
-import { Reseller } from './entities/reseller.entity';
-import { ResellerService } from './reseller.service';
+import { CreateResellerDto } from "./dto/create-reseller.dto";
+import { ListResellerQuery } from "./dto/list-reseller.dto";
+import { UpdateResellerDto } from "./dto/update-reseller.dto";
+import { Reseller } from "./entities/reseller.entity";
+import { ResellerService } from "./reseller.service";
 
-@ApiTags('reseller')
+@ApiTags("reseller")
 @ApiBearerAuth()
-@Controller('resellers')
+@Controller("resellers")
 export class ResellerController {
   constructor(private readonly resellerService: ResellerService) {}
 
   /**
    * Create reseller
    */
-  @ApiOperation({ operationId: 'createReseller' })
+  @ApiOperation({ operationId: "createReseller" })
   @ApiCreatedResponse({
-    description: 'The reseller has been successfully created.',
+    description: "The reseller has been successfully created.",
     type: Reseller,
   })
   @Post()
@@ -53,29 +53,29 @@ export class ResellerController {
   /**
    * List reseller
    */
-  @ApiOperation({ operationId: 'listReseller' })
+  @ApiOperation({ operationId: "listReseller" })
   @ApiOkResponse({
-    description: 'A paged array of reseller.',
+    description: "A paged array of reseller.",
     type: [Reseller],
   })
   @Get()
   async list(@Query() query: ListResellerQuery, @Res() res: Response) {
     const count = await this.resellerService.count(query);
     const data = await this.resellerService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
   /**
    * Find reseller by id
    */
-  @ApiOperation({ operationId: 'getReseller' })
+  @ApiOperation({ operationId: "getReseller" })
   @ApiOkResponse({
-    description: 'The reseller with expected id.',
+    description: "The reseller with expected id.",
     type: Reseller,
   })
-  @Get(':resellerId')
-  async get(@Param('resellerId') resellerId: string) {
+  @Get(":resellerId")
+  async get(@Param("resellerId") resellerId: string) {
     const reseller = await this.resellerService.get(resellerId);
     if (!reseller)
       throw new NotFoundException({
@@ -84,7 +84,7 @@ export class ResellerController {
         details: [
           {
             message: `reseller ${resellerId} not found.`,
-            field: 'resellerId',
+            field: "resellerId",
           },
         ],
       });
@@ -94,14 +94,14 @@ export class ResellerController {
   /**
    * Update reseller
    */
-  @ApiOperation({ operationId: 'updateReseller' })
+  @ApiOperation({ operationId: "updateReseller" })
   @ApiOkResponse({
-    description: 'The reseller updated.',
+    description: "The reseller updated.",
     type: Reseller,
   })
-  @Patch(':resellerId')
+  @Patch(":resellerId")
   async update(
-    @Param('resellerId') resellerId: string,
+    @Param("resellerId") resellerId: string,
     @Body() updateDto: UpdateResellerDto,
   ) {
     const reseller = await this.resellerService.update(resellerId, updateDto);
@@ -112,7 +112,7 @@ export class ResellerController {
         details: [
           {
             message: `reseller ${resellerId} not found.`,
-            field: 'resellerId',
+            field: "resellerId",
           },
         ],
       });
@@ -122,9 +122,9 @@ export class ResellerController {
   /**
    * Upsert reseller
    */
-  @ApiOperation({ operationId: 'upsertReseller' })
+  @ApiOperation({ operationId: "upsertReseller" })
   @ApiCreatedResponse({
-    description: 'The reseller has been successfully upserted.',
+    description: "The reseller has been successfully upserted.",
     type: Reseller,
   })
   @Put()
@@ -135,11 +135,11 @@ export class ResellerController {
   /**
    * Delete reseller
    */
-  @ApiOperation({ operationId: 'deleteReseller' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteReseller" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':resellerId')
-  async delete(@Param('resellerId') resellerId: string) {
+  @Delete(":resellerId")
+  async delete(@Param("resellerId") resellerId: string) {
     await this.resellerService.delete(resellerId);
   }
 }

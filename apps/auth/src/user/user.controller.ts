@@ -12,7 +12,7 @@ import {
   Query,
   Req,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -21,23 +21,23 @@ import {
   ApiOperation,
   ApiParam,
   ApiTags,
-} from '@nestjs/swagger';
-import { getScope } from '@repo/ts-utils/helpers';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Request, Response } from 'express';
+} from "@nestjs/swagger";
+import { getScope } from "@repo/ts-utils/helpers";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Request, Response } from "express";
 
-import { errCodes } from 'src/common';
-import { NamespaceService } from 'src/namespace';
+import { errCodes } from "src/common";
+import { NamespaceService } from "src/namespace";
 
-import { CreateUserDto } from './dto/create-user.dto';
-import { ListUserQuery } from './dto/list-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from './entities/user.entity';
-import { UserService } from './user.service';
+import { CreateUserDto } from "./dto/create-user.dto";
+import { ListUserQuery } from "./dto/list-user.dto";
+import { UpdateUserDto } from "./dto/update-user.dto";
+import { User } from "./entities/user.entity";
+import { UserService } from "./user.service";
 
-@ApiTags('user')
+@ApiTags("user")
 @ApiBearerAuth()
-@Controller('users')
+@Controller("users")
 export class UserController {
   constructor(
     private readonly userService: UserService,
@@ -48,9 +48,9 @@ export class UserController {
    * Create user
    * Role required: USER_MANAGER
    */
-  @ApiOperation({ operationId: 'createUser' })
+  @ApiOperation({ operationId: "createUser" })
   @ApiCreatedResponse({
-    description: 'The user has been successfully created.',
+    description: "The user has been successfully created.",
     type: User,
   })
   @Post()
@@ -65,7 +65,7 @@ export class UserController {
         details: [
           {
             message: `Namespace ${userNs} not found.`,
-            field: 'ns',
+            field: "ns",
           },
         ],
       });
@@ -84,16 +84,16 @@ export class UserController {
    * List users
    * Role required: USER_MANAGER
    */
-  @ApiOperation({ operationId: 'listUsers' })
+  @ApiOperation({ operationId: "listUsers" })
   @ApiOkResponse({
-    description: 'A paged array of users.',
+    description: "A paged array of users.",
     type: [User],
   })
   @Get()
   async list(@Query() query: ListUserQuery, @Res() res: Response) {
     const count = await this.userService.count(query);
     const data = await this.userService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    res.set({ "X-Total-Count": count.toString() }).json(data);
     return data;
   }
 
@@ -101,34 +101,34 @@ export class UserController {
    * Find user
    * Role required: USER_MANAGER
    */
-  @ApiOperation({ operationId: 'getUser' })
+  @ApiOperation({ operationId: "getUser" })
   @ApiOkResponse({
-    description: 'The user with expected id.',
+    description: "The user with expected id.",
     type: User,
   })
   @ApiParam({
-    name: 'userId',
-    type: 'string',
-    description: 'User id',
+    name: "userId",
+    type: "string",
+    description: "User id",
   })
-  @Get(':userId')
+  @Get(":userId")
   async get(@Req() request: Request) {
-    return lodash.get(request, 'state.user');
+    return lodash.get(request, "state.user");
   }
 
   /**
    * Update user
    * Role required: USER_MANAGER
    */
-  @ApiOperation({ operationId: 'updateUser' })
+  @ApiOperation({ operationId: "updateUser" })
   @ApiOkResponse({
-    description: 'The user updated.',
+    description: "The user updated.",
     type: User,
   })
-  @Patch(':userId')
+  @Patch(":userId")
   async update(
     @Req() request: Request,
-    @Param('userId') userId: string,
+    @Param("userId") userId: string,
     @Body() updateDto: UpdateUserDto,
   ) {
     const { ns: updateNs, password, phone } = updateDto;
@@ -141,7 +141,7 @@ export class UserController {
           details: [
             {
               message: `Namespace ${updateNs} not found.`,
-              field: 'ns',
+              field: "ns",
             },
           ],
         });
@@ -151,7 +151,7 @@ export class UserController {
     // 验证密码强度
     if (password) {
       const checkScope = getScope(
-        updateNs ? updateNs : lodash.get(request, 'state.user.ns'),
+        updateNs ? updateNs : lodash.get(request, "state.user.ns"),
       );
       const scope = await this.namespaceService.getByFullPath(checkScope);
       this.namespaceService.passwordValidate(password, scope?.passwordRegExp);
@@ -176,11 +176,11 @@ export class UserController {
    * Delete user
    * Role required: USER_MANAGER
    */
-  @ApiOperation({ operationId: 'deleteUser' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteUser" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':userId')
-  async delete(@Param('userId') userId: string) {
+  @Delete(":userId")
+  async delete(@Param("userId") userId: string) {
     await this.userService.delete(userId);
   }
 }

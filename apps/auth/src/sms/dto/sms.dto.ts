@@ -1,4 +1,4 @@
-import { IsJSON, IsNotEmpty, IsString } from 'class-validator';
+import { IsJSON, IsNotEmpty, IsString } from "class-validator";
 
 export class SendCaptchaSmsDto {
   @IsNotEmpty()

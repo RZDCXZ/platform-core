@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType, PickType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType, PickType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsArray,
   IsDate,
@@ -10,70 +10,70 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { DeviceMfr } from 'src/device-mfr';
-import { DeviceSeller } from 'src/device-seller';
-import { DeviceSeries } from 'src/device-series';
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
-import { Reseller } from 'src/reseller';
-import { StockTxn, StockTxnOutboundType } from 'src/stock-txn';
+import { DeviceMfr } from "src/device-mfr";
+import { DeviceSeller } from "src/device-seller";
+import { DeviceSeries } from "src/device-series";
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
+import { Reseller } from "src/reseller";
+import { StockTxn, StockTxnOutboundType } from "src/stock-txn";
 
 export enum DeviceStatus {
   /**
    * 待生产
    */
-  WAITING = 'WAITING',
+  WAITING = "WAITING",
 
   /**
    * 已出厂
    */
-  SHIPPED = 'SHIPPED',
+  SHIPPED = "SHIPPED",
 
   /**
    * 已返厂
    */
-  RETURNED = 'RETURNED',
+  RETURNED = "RETURNED",
 
   /**
    * 已销毁
    */
-  DESTROYED = 'DESTROYED',
+  DESTROYED = "DESTROYED",
 }
 
 export enum DeviceStockStatus {
   /**
    * 出库
    */
-  STOCK_OUT = 'STOCK_OUT',
+  STOCK_OUT = "STOCK_OUT",
 
   /**
    * 入库
    */
-  IN_STOCK = 'IN_STOCK',
+  IN_STOCK = "IN_STOCK",
 }
 
 export enum DeviceAbnormalState {
   // 无异常
-  NO_ABNORMAL = 'NO_ABNORMAL',
+  NO_ABNORMAL = "NO_ABNORMAL",
   // 已退款但未收到
-  REFUNDED_NO_RECEIVED = 'REFUNDED_NO_RECEIVED',
+  REFUNDED_NO_RECEIVED = "REFUNDED_NO_RECEIVED",
   // 仅退款
-  REFUND_ONLY = 'REFUND_ONLY',
+  REFUND_ONLY = "REFUND_ONLY",
   // 发货异常
-  ABNORMAL_SHIPPING = 'ABNORMAL_SHIPPING',
+  ABNORMAL_SHIPPING = "ABNORMAL_SHIPPING",
   // 待发货
-  PENDING_SHIPMENT = 'PENDING_SHIPMENT',
+  PENDING_SHIPMENT = "PENDING_SHIPMENT",
   // 销毁后仍在使用
-  IN_USE_AFTER_DESTRUCTION = 'IN_USE_AFTER_DESTRUCTION',
+  IN_USE_AFTER_DESTRUCTION = "IN_USE_AFTER_DESTRUCTION",
   // 在库激活
-  ACTIVED_BEFORE_SHIPPING = 'ACTIVED_BEFORE_SHIPPING',
+  ACTIVED_BEFORE_SHIPPING = "ACTIVED_BEFORE_SHIPPING",
   // 销毁后被激活
-  ACTIVED_AFTER_DESTRUCTION = 'ACTIVED_AFTER_DESTRUCTION',
+  ACTIVED_AFTER_DESTRUCTION = "ACTIVED_AFTER_DESTRUCTION",
 }
 
 @Schema({ _id: false })
@@ -83,7 +83,7 @@ export class StockStateDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceStockStatus)
-  @ApiProperty({ enum: DeviceStockStatus, enumName: 'DeviceStockStatus' })
+  @ApiProperty({ enum: DeviceStockStatus, enumName: "DeviceStockStatus" })
   @Prop()
   status: DeviceStockStatus;
 
@@ -92,7 +92,7 @@ export class StockStateDoc {
    */
   @IsOptional()
   @IsEnum(StockTxnOutboundType)
-  @ApiProperty({ enum: StockTxnOutboundType, enumName: 'StockTxnOutboundType' })
+  @ApiProperty({ enum: StockTxnOutboundType, enumName: "StockTxnOutboundType" })
   @Prop()
   outboundType?: StockTxnOutboundType;
 
@@ -123,13 +123,13 @@ export const StockStateSchema = helper(
 );
 export class StockState extends IntersectionType(
   StockStateDoc,
-  PickType(MongoEntity, ['createAt', 'updateAt']),
+  PickType(MongoEntity, ["createAt", "updateAt"]),
 ) {}
 // auto populate
 StockStateSchema.plugin(autopopulate);
 
 @Schema()
-@SortFields(['lastSeeAt', 'stockState.updateAt'])
+@SortFields(["lastSeeAt", "stockState.updateAt"])
 export class DeviceDoc {
   /**
    * 设备唯一标识
@@ -200,7 +200,7 @@ export class DeviceDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceStatus)
-  @ApiProperty({ enum: DeviceStatus, enumName: 'DeviceStatus' })
+  @ApiProperty({ enum: DeviceStatus, enumName: "DeviceStatus" })
   @Prop()
   status: DeviceStatus;
 
@@ -307,9 +307,9 @@ export class DeviceDoc {
   @IsEnum(DeviceAbnormalState, { each: true })
   @ApiProperty({
     enum: DeviceAbnormalState, // 枚举的值
-    enumName: 'DeviceAbnormalState', // 枚举的名称
+    enumName: "DeviceAbnormalState", // 枚举的名称
     isArray: true, // 标记为数组
-    description: 'The list of abnormal states of the device', // 描述
+    description: "The list of abnormal states of the device", // 描述
   })
   @Prop({ default: [] })
   abnormalStates?: DeviceAbnormalState[];
