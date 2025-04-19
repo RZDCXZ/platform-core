@@ -21,6 +21,5 @@ extend(localizedFormat);
 dayjs.tz.setDefault("Asia/Shanghai");
 locale("zh-cn");
 
-// eslint-disable-next-line import/no-default-export -- ignore this
 export default dayjs;
 export type { Dayjs };

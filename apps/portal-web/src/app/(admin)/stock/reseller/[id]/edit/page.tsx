@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "编辑经销商",
 };
 
-const EditResellerPage = async ({ params }: { params: { id: string } }) => {
+async function EditResellerPage({ params }: { params: { id: string } }) {
   let reseller: Reseller | null = null;
   const rReseller = await getResellerById(params.id);
 
@@ -44,6 +44,6 @@ const EditResellerPage = async ({ params }: { params: { id: string } }) => {
       </div>
     </div>
   );
-};
+}
 
 export default EditResellerPage;
