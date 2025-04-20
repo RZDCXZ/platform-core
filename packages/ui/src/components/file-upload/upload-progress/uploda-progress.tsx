@@ -140,9 +140,13 @@ export function UploadProgress({
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- item.url 经过处理一定有值
             url: _item.url!,
             name: _item.name,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
             mimeType: _item.mimeType,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
             extension: _item.extension,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
             size: _item.size,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
             nameWithoutExtension: _item.nameWithoutExtension,
           }));
         onUploadDone?.(successFiles);
