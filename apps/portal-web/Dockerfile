@@ -50,11 +50,11 @@ RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 USER nextjs
 
-COPY --from=installer --chown=nextjs:nodejs /app/apps/portal/.next/standalone ./
-COPY --from=installer --chown=nextjs:nodejs /app/apps/portal/.next/static ./apps/portal/.next/static
-COPY --from=installer --chown=nextjs:nodejs /app/apps/portal/public ./apps/portal/public
+COPY --from=installer --chown=nextjs:nodejs /app/apps/portal-web/.next/standalone ./
+COPY --from=installer --chown=nextjs:nodejs /app/apps/portal-web/.next/static ./apps/portal-web/.next/static
+COPY --from=installer --chown=nextjs:nodejs /app/apps/portal-web/public ./apps/portal-web/public
 
 EXPOSE 3000
 ENV PORT 3000
 
-CMD HOSTNAME="0.0.0.0" node apps/portal/server.js
+CMD HOSTNAME="0.0.0.0" node apps/portal-web/server.js
