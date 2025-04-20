@@ -59,6 +59,8 @@ jobs:
       ui: ${{ steps.paths-filter.outputs.ui }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       
       - uses: dorny/paths-filter@v2
         id: paths-filter
