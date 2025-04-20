@@ -35,7 +35,7 @@ on:
         value: ${{ jobs.changes.outputs.admin_web }}
       portal_web:
         description: "Whether portal web files changed"
-        value: ${{ jobs.changes.outputs.portal }}
+        value: ${{ jobs.changes.outputs.portal_web }}
       ui:
         description: "Whether ui files changed"
         value: ${{ jobs.changes.outputs.ui }}
@@ -54,7 +54,7 @@ jobs:
       push: ${{ steps.paths-filter.outputs.push }}
       www_com: ${{ steps.paths-filter.outputs.www_com }}
       www_web: ${{ steps.paths-filter.outputs.www_web }}
-      admin_web: ${{ steps.paths-filter.outputs.www_web }}
+      admin_web: ${{ steps.paths-filter.outputs.admin_web }}
       portal_web: ${{ steps.paths-filter.outputs.portal_web }}
       ui: ${{ steps.paths-filter.outputs.ui }}
     steps:
@@ -96,7 +96,7 @@ jobs:
             admin_web:
               - 'apps/admin-web/**'
             portal_web:
-              - 'apps/portal/**'
+              - 'apps/portal-web/**'
               - 'packages/ui/**'
             ui:
               - 'packages/ui/**'
