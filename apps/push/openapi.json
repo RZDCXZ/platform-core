@@ -1,5 +1,5 @@
 {
-  "hash": "e71bdfa062442cc1c2853273e9da702277bbcb70435a6cfbf24855c5fdfb80f0",
+  "hash": "fb5c5777f74d6f063014e75aa3f630916b9539994e859c25f0a454bea4f415e1",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2966,6 +2966,53 @@
         ]
       }
     },
+    "/push/v1/messages/{messageId}/@recall": {
+      "post": {
+        "operationId": "recallMessage",
+        "summary": "",
+        "description": "撤回消息",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recall message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/push/v1/delivery-records": {
       "post": {
         "operationId": "createDeliveryRecord",
@@ -3483,6 +3530,53 @@
         "responses": {
           "200": {
             "description": "Restore deliveryRecord.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-records/{deliveryRecordId}/@recall": {
+      "post": {
+        "operationId": "recallDeliveryRecord",
+        "summary": "",
+        "description": "撤回投递记录",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recall deliveryRecord.",
             "content": {
               "application/json": {
                 "schema": {

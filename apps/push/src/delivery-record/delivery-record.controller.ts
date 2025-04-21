@@ -150,4 +150,17 @@ export class DeliveryRecordController {
   async restore(@Param("deliveryRecordId") deliveryRecordId: string) {
     return this.deliveryRecordService.restore(deliveryRecordId);
   }
+
+  /**
+   * 撤回投递记录
+   */
+  @ApiOperation({ operationId: "recallDeliveryRecord" })
+  @ApiOkResponse({
+    description: "Recall deliveryRecord.",
+    type: DeliveryRecord,
+  })
+  @Post(":deliveryRecordId/@recall")
+  async recall(@Param("deliveryRecordId") deliveryRecordId: string) {
+    return this.deliveryRecordService.recall(deliveryRecordId);
+  }
 }

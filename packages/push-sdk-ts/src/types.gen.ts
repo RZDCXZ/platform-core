@@ -2601,6 +2601,18 @@ export type RestoreMessageResponse = (Message | {
 
 export type RestoreMessageError = unknown;
 
+export type RecallMessageData = {
+    path: {
+        messageId: string;
+    };
+};
+
+export type RecallMessageResponse = (Message | {
+    [key: string]: unknown;
+});
+
+export type RecallMessageError = unknown;
+
 export type CreateDeliveryRecordData = {
     body: CreateDeliveryRecordDto;
 };
@@ -2783,6 +2795,18 @@ export type RestoreDeliveryRecordResponse = (DeliveryRecord | {
 });
 
 export type RestoreDeliveryRecordError = unknown;
+
+export type RecallDeliveryRecordData = {
+    path: {
+        deliveryRecordId: string;
+    };
+};
+
+export type RecallDeliveryRecordResponse = (DeliveryRecord | {
+    [key: string]: unknown;
+});
+
+export type RecallDeliveryRecordError = unknown;
 
 export type CreateProjectResponseTransformer = (data: any) => Promise<CreateProjectResponse>;
 

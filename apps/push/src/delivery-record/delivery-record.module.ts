@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
@@ -19,9 +19,9 @@ import {
     MongooseModule.forFeature([
       { name: DeliveryRecord.name, schema: DeliveryRecordSchema },
     ]),
+    forwardRef(() => MessageModule),
     ProjectModule,
     ProviderModule,
-    MessageModule,
     AuthClientModule,
     AiotClientModule,
   ],

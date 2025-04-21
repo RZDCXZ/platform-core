@@ -447,4 +447,70 @@ describe("DeliveryRecordService", () => {
       expect(restored?.deleteBy).toBeUndefined();
     });
   });
+
+  describe("recallDeliveryRecord", () => {
+    it("should recall a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const message = await messageService.create(mockMessage(project.id));
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+
+      const recalled = await deliveryRecordService.recall(deliveryRecord.id);
+      expect(recalled).toBeDefined();
+      expect(recalled?.status).toBe(DeliveryStatus.RECALLED);
+    });
+
+    it("should throw NotFoundException when recalling non-existent delivery record", async () => {
+      const nonExistentId = new ObjectId().toString();
+      await expect(deliveryRecordService.recall(nonExistentId)).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERY_RECORD_NOT_FOUND",
+          }),
+        }),
+      );
+    });
+  });
+
+  describe("recallByMessageId", () => {
+    it("should recall all delivery records for a message", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const message = await messageService.create(mockMessage(project.id));
+
+      // 创建多个投递记录
+      const deliveryRecord1 = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+      const deliveryRecord2 = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+
+      // 调用recallByMessageId
+      const result = await deliveryRecordService.recallByMessageId(message.id);
+      expect(result.modifiedCount).toBe(2);
+
+      // 验证所有投递记录的状态都已更新
+      const updatedRecord1 = await deliveryRecordModel.findById(
+        deliveryRecord1.id,
+      );
+      const updatedRecord2 = await deliveryRecordModel.findById(
+        deliveryRecord2.id,
+      );
+
+      expect(updatedRecord1?.status).toBe(DeliveryStatus.RECALLED);
+      expect(updatedRecord2?.status).toBe(DeliveryStatus.RECALLED);
+    });
+
+    it("should handle message with no delivery records", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const message = await messageService.create(mockMessage(project.id));
+
+      // 调用recallByMessageId
+      const result = await deliveryRecordService.recallByMessageId(message.id);
+      expect(result.modifiedCount).toBe(0);
+    });
+  });
 });

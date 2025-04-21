@@ -146,4 +146,17 @@ export class MessageController {
   async restore(@Param("messageId") messageId: string) {
     return this.messageService.restore(messageId);
   }
+
+  /**
+   * 撤回消息
+   */
+  @ApiOperation({ operationId: "recallMessage" })
+  @ApiOkResponse({
+    description: "Recall message.",
+    type: Message,
+  })
+  @Post(":messageId/@recall")
+  async recall(@Param("messageId") messageId: string) {
+    return this.messageService.recall(messageId);
+  }
 }

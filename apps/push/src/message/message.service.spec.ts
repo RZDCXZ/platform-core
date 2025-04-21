@@ -1,5 +1,6 @@
 import { faker } from "@faker-js/faker";
-import { listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { getUser, listUsers } from "@haivivi/auth-sdk-ts-fetch";
 import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
@@ -7,8 +8,15 @@ import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
+import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
+import {
+  DeliveryRecord,
+  DeliveryStatus,
+  DeliveryRecordSchema,
+} from "src/delivery-record/entities/delivery-record.entity";
 import {
   Message,
+  MessageChannel,
   MessagePushActionEnum,
   MessageSchema,
   MessageStatus,
@@ -20,6 +28,14 @@ import {
   ProjectStatus,
 } from "src/project/entities/project.entity";
 import { ProjectService } from "src/project/project.service";
+import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
+import {
+  Provider,
+  ProviderSchema,
+  ProviderStatus,
+  ProviderType,
+} from "src/provider/entities/provider.entity";
+import { ProviderService } from "src/provider/provider.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
@@ -79,12 +95,63 @@ jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   getPartner: jest.fn(),
 }));
 
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
+  getProjectGear: jest.fn(),
+}));
+
+const mockProvider = (projectId: string): CreateProviderDto => ({
+  projectId,
+  status: ProviderStatus.ACTIVE,
+  name: faker.string.alphanumeric(),
+  type: faker.helpers.arrayElement([
+    ProviderType.JIGUANG,
+    ProviderType.UMENG,
+    ProviderType.HUOSHAN,
+  ]),
+  code: faker.string.alphanumeric(),
+  auth: {
+    appKey: faker.string.alphanumeric(),
+    appSecret: faker.string.alphanumeric(),
+    appId: faker.string.alphanumeric(),
+    masterSecret: faker.string.alphanumeric(),
+    accessKeyId: faker.string.alphanumeric(),
+    accessKeySecret: faker.string.alphanumeric(),
+  },
+  createBy: new ObjectId().toString(),
+});
+
+const mockDeliveryRecord = (
+  projectId: string,
+  messageId: string,
+  providerId: string,
+) => ({
+  projectId,
+  providerId,
+  messageId,
+  channel: MessageChannel.APP_PUSH,
+  language: "zh-CN",
+  status: DeliveryStatus.PENDING,
+  userId: new ObjectId().toString(),
+  deviceId: new ObjectId().toString(),
+  platform: "iOS",
+  createBy: new ObjectId().toString(),
+});
+
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
+  getUser: jest.fn(),
+  listUsers: jest.fn(),
+}));
+
 describe("MessageService", () => {
   let messageService: MessageService;
   let projectService: ProjectService;
+  let providerService: ProviderService;
+  let deliveryRecordService: DeliveryRecordService;
   let mongoConnection: Connection;
   let messageModel: Model<Message>;
   let projectModel: Model<Project>;
+  let providerModel: Model<Provider>;
+  let deliveryRecordModel: Model<DeliveryRecord>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-message-test`;
 
@@ -94,6 +161,14 @@ describe("MessageService", () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     messageModel = mongoConnection.model<Message>(Message.name, MessageSchema);
     projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
+    providerModel = mongoConnection.model<Provider>(
+      Provider.name,
+      ProviderSchema,
+    );
+    deliveryRecordModel = mongoConnection.model<DeliveryRecord>(
+      DeliveryRecord.name,
+      DeliveryRecordSchema,
+    );
 
     // 创建测试模块
     const module: TestingModule = await Test.createTestingModule({
@@ -102,6 +177,16 @@ describe("MessageService", () => {
         {
           provide: getModelToken(Project.name),
           useValue: projectModel,
+        },
+        ProviderService,
+        {
+          provide: getModelToken(Provider.name),
+          useValue: providerModel,
+        },
+        DeliveryRecordService,
+        {
+          provide: getModelToken(DeliveryRecord.name),
+          useValue: deliveryRecordModel,
         },
         MessageService,
         {
@@ -113,9 +198,27 @@ describe("MessageService", () => {
 
     messageService = module.get<MessageService>(MessageService);
     projectService = module.get<ProjectService>(ProjectService);
+    providerService = module.get<ProviderService>(ProviderService);
+    deliveryRecordService = module.get<DeliveryRecordService>(
+      DeliveryRecordService,
+    );
 
     (listUsers as jest.Mock).mockResolvedValue({
       data: mockUsers,
+      response: {
+        status: 200,
+      },
+    });
+
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+
+    (getProjectGear as jest.Mock).mockResolvedValue({
+      data: {},
       response: {
         status: 200,
       },
@@ -291,6 +394,43 @@ describe("MessageService", () => {
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
+    });
+  });
+
+  describe("recallMessage", () => {
+    it("should recall a message and its delivery records", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const message = await messageService.create(mockMessage(project.id));
+
+      // 创建投递记录
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id),
+      );
+
+      // 调用recall方法
+      const recalled = await messageService.recall(message.id);
+
+      // 验证消息状态已更新
+      expect(recalled).toBeDefined();
+      expect(recalled?.status).toBe(MessageStatus.RECALLED);
+
+      // 验证投递记录状态已更新
+      const updatedRecord = await deliveryRecordModel.findById(
+        deliveryRecord.id,
+      );
+      expect(updatedRecord?.status).toBe(DeliveryStatus.RECALLED);
+    });
+
+    it("should throw NotFoundException when recalling non-existent message", async () => {
+      const nonExistentId = new ObjectId().toString();
+      await expect(messageService.recall(nonExistentId)).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "MESSAGE_NOT_FOUND",
+          }),
+        }),
+      );
     });
   });
 });

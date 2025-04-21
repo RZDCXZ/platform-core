@@ -1,7 +1,7 @@
 import { listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import {
   BadRequestException,
-  Injectable,
   NotFoundException,
   PreconditionFailedException,
 } from "@nestjs/common";
@@ -10,19 +10,26 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageQuery } from "./dto/list-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
-import { Message, MessageDocument } from "./entities/message.entity";
+import {
+  Message,
+  MessageDocument,
+  MessageStatus,
+} from "./entities/message.entity";
 
 @Injectable()
 export class MessageService {
   constructor(
     @InjectModel(Message.name)
     private readonly MessageModel: Model<MessageDocument>,
+    @Inject(forwardRef(() => DeliveryRecordService))
+    private readonly deliveryRecordService: DeliveryRecordService,
     private readonly projectService: ProjectService,
   ) {}
 
@@ -133,5 +140,30 @@ export class MessageService {
       },
       { new: true },
     ).exec();
+  }
+
+  async recall(messageId: string) {
+    const message = await this.MessageModel.findById(messageId);
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message ${messageId} not found.`,
+        details: [
+          {
+            field: "messageId",
+            message: `Message ${messageId} not found.`,
+          },
+        ],
+      });
+    }
+
+    // 更新消息状态为已撤回
+    message.status = MessageStatus.RECALLED;
+    await message.save();
+
+    // 使用DeliveryRecordService撤回所有相关投递记录
+    await this.deliveryRecordService.recallByMessageId(messageId);
+
+    return message;
   }
 }

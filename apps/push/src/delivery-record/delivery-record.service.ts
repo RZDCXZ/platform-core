@@ -5,6 +5,8 @@ import {
   Injectable,
   NotFoundException,
   PreconditionFailedException,
+  forwardRef,
+  Inject,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
@@ -24,6 +26,7 @@ import {
   DeliveryRecord,
   DeliveryRecordDocument,
 } from "./entities/delivery-record.entity";
+import { DeliveryStatus } from "./entities/delivery-record.entity";
 
 @Injectable()
 export class DeliveryRecordService {
@@ -32,6 +35,7 @@ export class DeliveryRecordService {
     private readonly DeliveryRecordModel: Model<DeliveryRecordDocument>,
     private readonly projectService: ProjectService,
     private readonly providerService: ProviderService,
+    @Inject(forwardRef(() => MessageService))
     private readonly messageService: MessageService,
   ) {}
 
@@ -195,5 +199,35 @@ export class DeliveryRecordService {
       },
       { new: true },
     ).exec();
+  }
+
+  async recall(deliveryRecordId: string) {
+    const deliveryRecord =
+      await this.DeliveryRecordModel.findById(deliveryRecordId);
+    if (!deliveryRecord) {
+      throw new NotFoundException({
+        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        message: `DeliveryRecord ${deliveryRecordId} not found.`,
+        details: [
+          {
+            field: "deliveryRecordId",
+            message: `DeliveryRecord ${deliveryRecordId} not found.`,
+          },
+        ],
+      });
+    }
+
+    // 更新投递记录状态为已撤回
+    deliveryRecord.status = DeliveryStatus.RECALLED;
+    return deliveryRecord.save();
+  }
+
+  async recallByMessageId(messageId: string) {
+    // 更新此消息的所有投递记录状态为已撤回
+    const result = await this.DeliveryRecordModel.updateMany(
+      { messageId: messageId },
+      { $set: { status: DeliveryStatus.RECALLED } },
+    );
+    return result;
   }
 }
