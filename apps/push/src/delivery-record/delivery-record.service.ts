@@ -19,6 +19,10 @@ import { MessageService } from "src/message/message.service";
 import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
 
+import {
+  BatchUpdateDeliveryRecordDto,
+  BatchUpdateDeliveryRecordFilter,
+} from "./dto/batch-update-delivery-record.dto";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
 import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
 import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
@@ -233,5 +237,12 @@ export class DeliveryRecordService {
 
   async batchCreate(dto: CreateDeliveryRecordDto[]) {
     await this.DeliveryRecordModel.insertMany(dto);
+  }
+
+  async batchUpdateDeliveryRecord(
+    filter: BatchUpdateDeliveryRecordFilter,
+    dto: BatchUpdateDeliveryRecordDto,
+  ) {
+    await this.DeliveryRecordModel.updateMany(filter, dto);
   }
 }

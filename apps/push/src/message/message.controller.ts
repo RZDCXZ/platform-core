@@ -1,3 +1,4 @@
+import { InjectQueue } from "@nestjs/bull";
 import {
   Body,
   Controller,
@@ -20,10 +21,13 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Queue } from "bull";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageQuery } from "./dto/list-message.dto";
@@ -35,7 +39,11 @@ import { MessageService } from "./message.service";
 @ApiBearerAuth()
 @Controller("messages")
 export class MessageController {
-  constructor(private readonly messageService: MessageService) {}
+  constructor(
+    private readonly messageService: MessageService,
+    @InjectQueue(JOB_SEND_MESSAGE)
+    private readonly sendMessageQueue: Queue,
+  ) {}
 
   /**
    * Create message
@@ -170,6 +178,10 @@ export class MessageController {
   })
   @Post(":messageId/@send")
   async send(@Param("messageId") messageId: string) {
-    return this.messageService.send(messageId);
+    const message = await this.messageService.send(messageId);
+    await this.sendMessageQueue.add(ACTION_SEND_MESSAGE, messageId, {
+      delay: dayjs(message?.scheduledAt).diff(dayjs(), "ms"),
+    });
+    return message;
   }
 }
