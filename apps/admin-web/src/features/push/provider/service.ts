@@ -118,3 +118,4 @@ export async function getProvider(id: string): Promise<Provider | undefined> {
   });
   return toProvider(res.data);
 }
+export const apiErrorMap: { [key: string]: { [key: string]: string } } = {};

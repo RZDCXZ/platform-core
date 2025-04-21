@@ -1,9 +1,9 @@
-import { Spin } from 'antd';
+import { message, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { getProvider, Provider } from 'src/features/push/provider';
+import { deleteProvider, getProvider, Provider, restoreProvider } from 'src/features/push/provider';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 
@@ -14,7 +14,7 @@ type ProviderDetailLayoutProps = {
 const ProviderDetailLayout: React.FC<ProviderDetailLayoutProps> = ({ entities }) => {
   const matches = useMatches() as UIMatch<any, RouteHandle>[];
   const { id } = useParams();
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(true);
 
   const [data, setData] = useState<Provider>();
@@ -33,22 +33,22 @@ const ProviderDetailLayout: React.FC<ProviderDetailLayoutProps> = ({ entities })
   // 请求未结束
   if (loading) return <Spin />;
   const handleAction = async (id: string) => {
-    // if (data.deleteAt) {
-    //   await restoreProvider(id);
-    //   message.success('恢复删除成功');
-    // } else {
-    //   await deleteProvider(id);
-    //   message.success('删除成功');
-    // }
-    // navigate('/push/providers');
+    if (data.deleteAt) {
+      await restoreProvider(id);
+      message.success('恢复删除成功');
+    } else {
+      await deleteProvider(id);
+      message.success('删除成功');
+    }
+    navigate('/push/providers');
   };
   const operators: OperatorProps[] = [
     {
-      url: `#`,
+      url: `/push/providers/edit/${id}`,
       label: '编辑',
     },
     {
-      url: `#`,
+      url: `/push/providers/provider-status/${id}`,
       label: '修改状态',
     },
     {

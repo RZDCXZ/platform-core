@@ -21,7 +21,9 @@ import PushProjectEditor from 'src/containers/push/project/project.editor';
 import ProviderDebugPage from 'src/containers/push/provider/provider-debug.page';
 import ProviderInfoPage from 'src/containers/push/provider/provider-info.page';
 import ProviderListPage from 'src/containers/push/provider/provider-list.page';
+import ProviderStatus from 'src/containers/push/provider/provider-status.page';
 import ProviderDetailLayout from 'src/containers/push/provider/provider.detail.layout';
+import ProviderEditor from 'src/containers/push/provider/provider.editor';
 import { Entry } from 'src/lib/react-sitemap';
 
 const pushProjectEntries: Entry[] = [
@@ -247,6 +249,47 @@ export const pushEntries: Entry[] = [
         isLeaf: true,
         children: [
           { index: true, element: <ProviderListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <ProviderEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <ProviderEditor />,
+              },
+            ],
+          },
+          {
+            path: 'provider-status',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `修改状态`,
+                  },
+                ],
+                element: <ProviderStatus />,
+              },
+            ],
+          },
           {
             path: ':id',
             crumbRender: (params) => [

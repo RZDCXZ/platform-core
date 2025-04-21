@@ -69,7 +69,7 @@ const ProviderListPage: React.FC = () => {
   };
 
   const handleOpenEditor = () => {
-    nav(`/push/providers`);
+    nav(`/push/providers/new`);
   };
 
   const columns = getProviderColumns({ search });
