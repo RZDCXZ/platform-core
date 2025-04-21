@@ -1,9 +1,10 @@
 import { faker } from "@faker-js/faker";
 import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
-import { getUser, listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { getUser, listUsers, ListUsersData } from "@haivivi/auth-sdk-ts-fetch";
 import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -70,12 +71,71 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
         displayStyle: "style",
       },
     ],
+    inbox: [
+      {
+        languageCode: "zh-CN",
+        title: faker.string.alphanumeric(),
+        content: faker.string.alphanumeric(),
+        html: faker.string.alphanumeric(),
+        markdown: faker.string.alphanumeric(),
+        action: MessagePushActionEnum.INTERNAL_ACTION,
+        isPinned: false,
+        expireAfter: faker.number.int({ min: 0, max: 100 }),
+      },
+    ],
+    sms: [
+      {
+        languageCode: "zh-CN",
+        content: faker.string.alphanumeric(),
+        signature: faker.string.alphanumeric(),
+        templateId: faker.string.alphanumeric(),
+        variables: faker.string.alphanumeric(),
+      },
+    ],
+    mktSMS: [
+      {
+        languageCode: "zh-CN",
+        content: faker.string.alphanumeric(),
+        signature: faker.string.alphanumeric(),
+        templateId: faker.string.alphanumeric(),
+        variables: faker.string.alphanumeric(),
+      },
+    ],
+    email: [
+      {
+        languageCode: "zh-CN",
+        subject: faker.string.alphanumeric(),
+        textBody: faker.string.alphanumeric(),
+        htmlBody: faker.string.alphanumeric(),
+        attachments: [
+          {
+            name: faker.string.alphanumeric(),
+            contentType: faker.string.alphanumeric(),
+            content: faker.string.alphanumeric(),
+          },
+        ],
+        replyTo: faker.string.alphanumeric(),
+      },
+    ],
+    mktEmail: [
+      {
+        languageCode: "zh-CN",
+        subject: faker.string.alphanumeric(),
+        textBody: faker.string.alphanumeric(),
+        htmlBody: faker.string.alphanumeric(),
+        attachments: [
+          {
+            name: faker.string.alphanumeric(),
+            contentType: faker.string.alphanumeric(),
+            content: faker.string.alphanumeric(),
+          },
+        ],
+        replyTo: faker.string.alphanumeric(),
+      },
+    ],
   },
-  scheduledAt: faker.date.future(),
-  expiresAt: faker.date.future(),
-  recipients: {
-    userIds: mockUsers.map((u) => u.id),
-  },
+  scheduledAt: dayjs().add(1, "d").toDate(),
+  expiresAt: dayjs().add(3, "d").toDate(),
 });
 
 const mockUsers = [
@@ -193,6 +253,16 @@ describe("MessageService", () => {
           provide: getModelToken(Message.name),
           useValue: messageModel,
         },
+        DeliveryRecordService,
+        {
+          provide: getModelToken(DeliveryRecord.name),
+          useValue: deliveryRecordModel,
+        },
+        ProviderService,
+        {
+          provide: getModelToken(Provider.name),
+          useValue: providerModel,
+        },
       ],
     }).compile();
 
@@ -203,11 +273,15 @@ describe("MessageService", () => {
       DeliveryRecordService,
     );
 
-    (listUsers as jest.Mock).mockResolvedValue({
-      data: mockUsers,
-      response: {
-        status: 200,
-      },
+    (listUsers as jest.Mock).mockImplementation((dto: ListUsersData) => {
+      const limit = dto.query?._limit || 10;
+      const offset = dto.query?._offset || 0;
+      return Promise.resolve({
+        data: mockUsers.slice(offset, offset + limit),
+        response: {
+          status: 200,
+        },
+      });
     });
 
     (getUser as jest.Mock).mockResolvedValue({
@@ -431,6 +505,18 @@ describe("MessageService", () => {
           }),
         }),
       );
+    });
+  });
+
+  describe("sendMessage", () => {
+    it("should send message", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const message = await messageService.create(mockMessage(project.id));
+      const result = await messageService.send(message.id);
+      expect(result?.status).toBe(MessageStatus.PENDING);
+      const deliveryRecordsCount = await deliveryRecordService.count({});
+      // 6个渠道，2个用户
+      expect(deliveryRecordsCount).toBe(6 * 2);
     });
   });
 });

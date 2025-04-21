@@ -243,3 +243,8 @@ export class DeliveryRecord extends IntersectionType(
   MongoEntity,
 ) {}
 export type DeliveryRecordDocument = DeliveryRecord & Document;
+
+DeliveryRecordSchema.index(
+  { messageId: 1, userId: 1, channel: 1 },
+  { unique: true },
+);

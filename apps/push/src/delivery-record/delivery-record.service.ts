@@ -1,12 +1,12 @@
 import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
+  forwardRef,
   HttpStatus,
+  Inject,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-  forwardRef,
-  Inject,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
@@ -229,5 +229,9 @@ export class DeliveryRecordService {
       { $set: { status: DeliveryStatus.RECALLED } },
     );
     return result;
+  }
+
+  async batchCreate(dto: CreateDeliveryRecordDto[]) {
+    await this.DeliveryRecordModel.insertMany(dto);
   }
 }

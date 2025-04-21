@@ -1,5 +1,5 @@
 {
-  "hash": "fb5c5777f74d6f063014e75aa3f630916b9539994e859c25f0a454bea4f415e1",
+  "hash": "7150641c4cc18cc112ed681238f8851fad1c5b21726ae3ddf25096b84f47bcbe",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2984,6 +2984,53 @@
         "responses": {
           "200": {
             "description": "Recall message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/messages/{messageId}/@send": {
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "",
+        "description": "send message",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Send message.",
             "content": {
               "application/json": {
                 "schema": {

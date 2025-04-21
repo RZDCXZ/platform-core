@@ -159,4 +159,17 @@ export class MessageController {
   async recall(@Param("messageId") messageId: string) {
     return this.messageService.recall(messageId);
   }
+
+  /**
+   * send message
+   */
+  @ApiOperation({ operationId: "sendMessage" })
+  @ApiOkResponse({
+    description: "Send message.",
+    type: Message,
+  })
+  @Post(":messageId/@send")
+  async send(@Param("messageId") messageId: string) {
+    return this.messageService.send(messageId);
+  }
 }
