@@ -54,6 +54,7 @@ import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
 import { cookPushChannels } from 'src/features/mock/mock/push/channels';
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
 import { cookPushProjects } from 'src/features/mock/mock/push/project';
+import { cookPushProviders } from 'src/features/mock/mock/push/provider';
 import { cookResource } from 'src/features/mock/mock/resource';
 import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
 import { useSlice } from 'src/lib/react-slice';
@@ -195,6 +196,12 @@ const initState: State = {
       name: '初始化 PUSH 项目',
       status: 'waiting',
       handle: cookPushProjects,
+    },
+    {
+      id: 'init-push-providers',
+      name: '初始化 PUSH 提供商',
+      status: 'waiting',
+      handle: cookPushProviders,
     },
     {
       id: 'init-push-channels',

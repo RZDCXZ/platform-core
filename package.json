@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "turbo dev --ui tui --concurrency=14",
     "build": "turbo build --ui tui --concurrency=14",
-    "build:sdk": "turbo build --ui tui --concurrency=14 --filter=@haivivi/auth-sdk-ts-fetch --filter=@haivivi/aiot-sdk-ts-fetch --filter=@haivivi/pms-sdk-ts-fetch --filter=@haivivi/pal-sdk-ts-fetch --filter=@haivivi/palapp-sdk-ts-fetch --filter=@haivivi/portal-sdk-ts-fetch",
+    "build:sdk": "turbo build --ui tui --concurrency=14 --filter=@haivivi/auth-sdk-ts-fetch --filter=@haivivi/aiot-sdk-ts-fetch --filter=@haivivi/pms-sdk-ts-fetch --filter=@haivivi/pal-sdk-ts-fetch --filter=@haivivi/palapp-sdk-ts-fetch --filter=@haivivi/portal-sdk-ts-fetch --filter=@haivivi/push-sdk-ts-fetch",
     "build:docker:auth": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-auth:main -f apps/auth/Dockerfile .",
     "build:docker:aiot": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-aiot:main -f apps/aiot/Dockerfile .",
     "build:docker:www-com": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www-com:main -f apps/www-com/Dockerfile .",

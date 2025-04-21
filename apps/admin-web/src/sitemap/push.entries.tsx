@@ -18,6 +18,10 @@ import PushProjectListPage from 'src/containers/push/project/project-list.page';
 import PushProjectStatus from 'src/containers/push/project/project-status.page';
 import PushProjectDetailLayout from 'src/containers/push/project/project.detail.layout';
 import PushProjectEditor from 'src/containers/push/project/project.editor';
+import ProviderDebugPage from 'src/containers/push/provider/provider-debug.page';
+import ProviderInfoPage from 'src/containers/push/provider/provider-info.page';
+import ProviderListPage from 'src/containers/push/provider/provider-list.page';
+import ProviderDetailLayout from 'src/containers/push/provider/provider.detail.layout';
 import { Entry } from 'src/lib/react-sitemap';
 
 const pushProjectEntries: Entry[] = [
@@ -34,6 +38,11 @@ const messageEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <MessageInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <MessageDebugPage /> },
+];
+const providerEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ProviderInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ProviderDebugPage /> },
 ];
 
 export const pushEntries: Entry[] = [
@@ -229,6 +238,28 @@ export const pushEntries: Entry[] = [
             ],
             element: <ChannelDetailLayout entities={channelEntries} />,
             children: channelEntries,
+          },
+        ],
+      },
+      {
+        title: '提供商管理',
+        path: 'providers',
+        isLeaf: true,
+        children: [
+          { index: true, element: <ProviderListPage /> },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <ProviderDetailLayout entities={providerEntries} />,
+            children: providerEntries,
           },
         ],
       },

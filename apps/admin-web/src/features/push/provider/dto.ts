@@ -1,6 +1,6 @@
 import type { Provider as BaseProvider } from '@haivivi/push-sdk-ts-fetch';
 
-import type { Provider } from './types';
+import type { Provider, ProviderStatus, ProviderType } from './types';
 
 export function toProvider(provider: BaseProvider): Provider {
   return {
@@ -23,3 +23,16 @@ export function toProvider(provider: BaseProvider): Provider {
     deleteBy: provider.deleteBy,
   };
 }
+export const providerStatusUiList = [
+  { value: 'ACTIVE', text: '启用' },
+  { value: 'INACTIVE', text: '禁用' },
+  { value: 'ERROR', text: '错误' },
+];
+export const toProviderStatusText = (status: ProviderStatus) =>
+  providerStatusUiList.find((item) => item.value === status)?.text;
+export const providerTypeUiList = [
+  { value: 'JIGUANG', text: '极光' },
+  { value: 'UMENG', text: '友盟' },
+  { value: 'HUOSHAN', text: '火山云' },
+];
+export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;

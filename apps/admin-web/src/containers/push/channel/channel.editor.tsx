@@ -1,4 +1,6 @@
 import { Button, Form, Input, message, Space, Spin } from 'antd';
+import { isMongoId } from 'class-validator';
+import { isArray } from 'lodash';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
@@ -54,11 +56,11 @@ const ChannelEditor: React.FC = () => {
   const handleFinished = async (values: any) => {
     const processedValues = {
       ...values,
-      // providerIds: isArray(values.providerIds)
-      //   ? values.providerIds
-      //   : values.providerIds
-      //     ? values.providerIds.split(',')
-      //     : [],
+      providerIds: isArray(values.providerIds)
+        ? values.providerIds
+        : values.providerIds
+          ? values.providerIds.split(',')
+          : [],
     };
     if (isEdit) {
       try {
@@ -84,7 +86,7 @@ const ChannelEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
-        // providerIds: data.providers.map((item) => item.id).join(','),
+        providerIds: data.providers.map((item) => item.id).join(','),
       }
     : {};
 
@@ -112,7 +114,7 @@ const ChannelEditor: React.FC = () => {
           <Form.Item label="渠道名称" name="name" rules={[{ required: true, message: '请输入渠道名称' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          {/* <Form.Item
+          <Form.Item
             label="提供商"
             name="providerIds"
             rules={[
@@ -134,7 +136,7 @@ const ChannelEditor: React.FC = () => {
               onChange={() => form.setFields([{ name: ['providerIds'], errors: null }])}
               allowClear
             />
-          </Form.Item> */}
+          </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

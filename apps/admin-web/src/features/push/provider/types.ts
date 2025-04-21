@@ -183,3 +183,29 @@ export interface ListProviderQuery {
   deleteAt_lt?: string;
   deleteAt_lte?: string;
 }
+export type CreateProviderDto = {
+  type: ProviderType;
+  status: ProviderStatus;
+  projectId: string;
+  name: string;
+  code: string;
+  auth: ProviderAuth;
+  channelConfig?: ChannelConfig;
+  extras?: string;
+  contact?: ProviderContact;
+
+  quotas?: ProviderQuotas;
+};
+
+export type UpdateProviderDto = {
+  type?: ProviderType;
+  status?: ProviderStatus;
+  projectId?: string;
+  name?: string;
+  code?: string;
+  auth?: ProviderAuth;
+  channelConfig?: ChannelConfig;
+  extras?: string;
+  contact?: ProviderContact;
+  quotas?: ProviderQuotas;
+};
