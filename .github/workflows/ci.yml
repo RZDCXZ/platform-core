@@ -3,12 +3,12 @@ name: CI
 on:
   push:
     branches:
-      - 'main'
+      - "main"
   pull_request:
     types: [opened, reopened, edited, synchronize]
     branches:
-      - 'main'
-      - 'milestone/*'
+      - "main"
+      - "milestone/*"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -42,7 +42,7 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: aiot_tag
-      axios_sdk: '@haivivi/aiot-sdk-ts'
+      axios_sdk: "@haivivi/aiot-sdk-ts"
       # fetch_sdk: '@haivivi/aiot-sdk-ts-fetch'
       docker_image: haivivi-aiot
       app_name: aiot
@@ -54,7 +54,7 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: auth_tag
-      axios_sdk: '@haivivi/auth-sdk-ts'
+      axios_sdk: "@haivivi/auth-sdk-ts"
       # fetch_sdk: '@haivivi/auth-sdk-ts-fetch'
       docker_image: haivivi-auth
       app_name: auth
@@ -66,7 +66,7 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pal_tag
-      axios_sdk: '@haivivi/pal-sdk-ts'
+      axios_sdk: "@haivivi/pal-sdk-ts"
       # fetch_sdk: '@haivivi/pal-sdk-ts-fetch'
       docker_image: haivivi-pal
       app_name: pal
@@ -78,7 +78,7 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: palapp_tag
-      axios_sdk: '@haivivi/palapp-sdk-ts'
+      axios_sdk: "@haivivi/palapp-sdk-ts"
       # fetch_sdk: '@haivivi/palapp-sdk-ts-fetch'
       docker_image: haivivi-palapp
       app_name: palapp
@@ -90,7 +90,7 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pms_tag
-      axios_sdk: '@haivivi/pms-sdk-ts'
+      axios_sdk: "@haivivi/pms-sdk-ts"
       # fetch_sdk: '@haivivi/pms-sdk-ts-fetch'
       docker_image: haivivi-pms
       app_name: pms
@@ -116,7 +116,7 @@ jobs:
       # fetch_sdk: '@haivivi/push-sdk-ts-fetch'
       docker_image: haivivi-push
       app_name: push
-    secrets: inherit 
+    secrets: inherit
 
   www-web:
     needs: [changes-detection, test]
@@ -169,9 +169,24 @@ jobs:
     secrets: inherit
 
   deploy:
-    needs: [aiot, auth, pal, palapp, pms, portal, push, www-web, www-com, admin-web, portal-web, storybook, test]
+    needs:
+      [
+        aiot,
+        auth,
+        pal,
+        palapp,
+        pms,
+        portal,
+        push,
+        www-web,
+        www-com,
+        admin-web,
+        portal-web,
+        storybook,
+        test,
+      ]
     if: |
-      always() && 
+      always() &&
       needs.test.result == 'success'
     runs-on: contabo-hosted
     steps:
@@ -180,7 +195,7 @@ jobs:
         id: pr-env
         uses: 36node/action-pr-env@v1.0.0
         with:
-          text: '${{ github.event.pull_request.body }}'
+          text: "${{ github.event.pull_request.body }}"
 
       - name: Assemble Tag
         id: assemble_tag
@@ -284,7 +299,7 @@ jobs:
           script: |
             cd ${{ env.CLUSTER_DIR }}
             source .envrc
-            EXPORT_COMMANDS=$(echo '${{ toJson(steps.pr-env.outputs.env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
+            EXPORT_COMMANDS=$(echo '${{ toJson(env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
             echo "$EXPORT_COMMANDS"
             eval "$EXPORT_COMMANDS"
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }} deploy=${{ env.DEPLOY }}"
@@ -363,8 +378,8 @@ jobs:
   notify-for-sdk:
     needs: [aiot, auth, pal, palapp, pms, portal, push, test]
     if: |
-      always() && 
-      needs.test.result == 'success' && 
+      always() &&
+      needs.test.result == 'success' &&
       github.event_name == 'pull_request' &&
       (
         (needs.aiot.outputs.new_axios_sdk == 'true' || needs.aiot.outputs.new_fetch_sdk == 'true') ||

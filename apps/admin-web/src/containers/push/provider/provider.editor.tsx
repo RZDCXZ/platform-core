@@ -1,3 +1,4 @@
+import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -67,24 +68,6 @@ const ProviderEditor: React.FC = () => {
         await createProvider({
           ...processedValues,
           status: 'ACTIVE',
-          auth: {
-            appKey: 'appKey',
-            appSecret: 'appSecret',
-            appId: 'appId',
-            masterSecret: 'masterSecret',
-            accessKeyId: 'accessKeyId',
-            accessKeySecret: 'accessKeySecret',
-            serverKey: 'serverKey',
-            certificates: [
-              {
-                environment: 'DEVELOPMENT',
-                type: 'type',
-                content: 'content',
-                password: 'password',
-              },
-            ],
-            extra: '{"test":1}',
-          },
         });
         onSuccess();
       } catch (error) {
@@ -118,6 +101,7 @@ const ProviderEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
+          <InFoTitle>基本信息</InFoTitle>
           <Form.Item label="提供商名称" name="name" rules={[{ required: true, message: '请输入提供商名称' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
@@ -129,6 +113,77 @@ const ProviderEditor: React.FC = () => {
           </Form.Item>
           <Form.Item label="提供商代码" name="code" rules={[{ required: true, message: '请输入提供商代码' }]}>
             <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>认证信息</div>
+          </InFoTitle>
+          <Form.Item label="应用秘钥 Key" name={['auth', 'appKey']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="应用秘钥 Secret" name={['auth', 'appSecret']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="应用 ID" name={['auth', 'appId']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="主密钥" name={['auth', 'masterSecret']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="访问秘钥 ID" name={['auth', 'accessKeyId']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="访问秘钥 Secret" name={['auth', 'accessKeySecret']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="服务器秘钥" name={['auth', 'serverKey']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="">
+            <TableHeader>
+              <div className="type">证书类型</div>
+              <div className="content">证书内容</div>
+              <div className="password">证书密码</div>
+              <div className="env">环境</div>
+            </TableHeader>
+          </Form.Item>
+          <Form.Item label="" name={['auth', 'certificates']} rules={[{ required: true }]}>
+            <Form.List name={['auth', 'certificates']}>
+              {(fields, { add, remove }) => (
+                <>
+                  {fields.map((field) => (
+                    <Space key={field.key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'type']}
+                        rules={[{ required: true, message: '请输入证书类型' }]}
+                      >
+                        <Input placeholder="证书类型" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'content']}
+                        rules={[{ required: true, message: '请输入证书内容' }]}
+                      >
+                        <Input placeholder="证书内容" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item {...field} name={[field.name, 'password']}>
+                        <Input placeholder="证书密码" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item {...field} name={[field.name, 'environment']}>
+                        <Input placeholder="环境" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <MinusCircleOutlined onClick={() => remove(field.name)} />
+                    </Space>
+                  ))}
+                  <Form.Item>
+                    <Button type="link" onClick={() => add()} icon={<PlusOutlined />}>
+                      新增
+                    </Button>
+                  </Form.Item>
+                </>
+              )}
+            </Form.List>
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
@@ -177,4 +232,28 @@ const Body = styled.div`
   padding: 24px;
   display: flex;
   justify-content: center;
+  position: relative;
+`;
+const TableHeader = styled.div`
+    width: 830px;
+    display: flex;
+    background-color: #f0f0f0;
+    padding: 4px 10px;
+    justify-content: space-around;
+  }
+`;
+const InFoTitle = styled.div`
+    width: 800px;
+    display: flex;
+    padding: 4px 10px;
+    margin: 50px 0 20px;
+    justify-content: center;
+    font-weight: bold;
+  }
+`;
+const Divider = styled.div`
+  border: 1px solid #ccc;
+  width: 100%;
+  position: absolute;
+  right: 0;
 `;
