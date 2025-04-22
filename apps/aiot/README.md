@@ -72,18 +72,6 @@ cd apps/aiot
 node ./bin/generate-openapi.js
 ```
 
-## Token for development
-
-生成秘钥对的方法:
-
-```
-## 私钥
-ssh-keygen -t rsa -b 2048 -m PEM -f private.key
-
-## 公钥
-ssh-keygen -f private.key -e -m PKCS8 > public.key
-```
-
 ## 关于时间戳
 
 本系统在没有特殊说明的情况下，都是指 毫秒时间戳
