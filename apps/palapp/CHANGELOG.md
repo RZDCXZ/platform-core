@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.47.2](https://github.com/haivivi/platform-core/compare/palapp-v1.47.1...palapp-v1.47.2) (2025-04-22)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.2
+
 ## [1.47.1](https://github.com/haivivi/platform-core/compare/palapp-v1.47.0...palapp-v1.47.1) (2025-04-18)
 
 
