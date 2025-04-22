@@ -59,7 +59,7 @@ const DeviceSeriesEditorPage = () => {
   const handleFinished = (values: CreateDeviceSeriesDto) => {
     if (isEdit) {
       update({
-        deviceSeriesId: params.id,
+        searchCriteria: params.id,
         body: { ...values },
       });
     } else {

@@ -73,20 +73,52 @@ export class PartnerService {
   }
 
   update(
-    id: string,
+    searchCriteria: string,
     updateDto: UpdatePartnerDto,
   ): Promise<PartnerDocument | null> {
-    return this.PartnerModel.findByIdAndUpdate(
-      id,
-      { $set: changeUpdateDto(updateDto) },
-      {
-        new: true,
-      },
-    ).exec();
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isValidObjectId(searchCriteria)) {
+      return this.PartnerModel.findByIdAndUpdate(
+        searchCriteria,
+        { $set: changeUpdateDto(updateDto) },
+        {
+          new: true,
+        },
+      ).exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.PartnerModel.findOneAndUpdate(
+          query,
+          { $set: changeUpdateDto(updateDto) },
+          {
+            new: true,
+          },
+        ).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
-  delete(id: string) {
-    return this.PartnerModel.findByIdAndDelete(id).exec();
+  delete(searchCriteria: string): Promise<PartnerDocument | null> {
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isValidObjectId(searchCriteria)) {
+      return this.PartnerModel.findByIdAndDelete(searchCriteria).exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.PartnerModel.findOneAndDelete(query).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
   async checkScope(scope: string): Promise<boolean> {

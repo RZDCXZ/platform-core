@@ -41,7 +41,7 @@ export async function getDeviceSeries(
 ): Promise<DeviceSeries | undefined> {
   const res = await pms.getDeviceSeries({
     path: {
-      deviceSeriesId: id,
+      searchCriteria: id,
     },
   });
   return toDeviceSeries(res.data);

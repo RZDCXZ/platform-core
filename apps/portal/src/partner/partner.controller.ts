@@ -166,9 +166,9 @@ export class PartnerController {
     description: "The partner updated.",
     type: Partner,
   })
-  @Patch(":partnerId")
+  @Patch(":searchCriteria")
   async update(
-    @Param("partnerId") partnerId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdatePartnerDto,
   ) {
     // 检查 scope
@@ -237,15 +237,15 @@ export class PartnerController {
         ],
       });
     }
-    const partner = await this.partnerService.update(partnerId, updateDto);
+    const partner = await this.partnerService.update(searchCriteria, updateDto);
     if (!partner)
       throw new NotFoundException({
         code: errCodes.LABEL_NOT_FOUND,
-        message: `Partner ${partnerId} not found.`,
+        message: `Partner ${searchCriteria} not found.`,
         details: [
           {
-            field: "partnerId",
-            message: `Partner ${partnerId} not found.`,
+            field: "searchCriteria",
+            message: `Partner ${searchCriteria} not found.`,
           },
         ],
       });
@@ -258,8 +258,8 @@ export class PartnerController {
   @ApiOperation({ operationId: "deletePartner" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(":partnerId")
-  async delete(@Param("partnerId") partnerId: string) {
-    await this.partnerService.delete(partnerId);
+  @Delete(":searchCriteria")
+  async delete(@Param("searchCriteria") searchCriteria: string) {
+    await this.partnerService.delete(searchCriteria);
   }
 }

@@ -56,7 +56,7 @@ export async function deletePartner(id: string): Promise<void> {
     await portalClient.delete({
       url: `/partners/${id}`,
       path: {
-        partnerId: id,
+        searchCriteria: id,
       },
     });
     console.log(`Partner with ID ${id} deleted successfully.`);
@@ -76,7 +76,7 @@ export async function updatePartner(id: string, dto: UpdatePartnerDto): Promise<
     const res = await portalClient.patch<BasePartner>({
       url: `/partners/${id}`,
       path: {
-        partnerId: id,
+        searchCriteria: id,
       },
       body: dto as Record<string, unknown>,
     });
@@ -96,7 +96,7 @@ export async function getPartner(id: string): Promise<Partner | undefined> {
   const res = await portalClient.get<BasePartner>({
     url: `/partners/${id}`,
     path: {
-      partnerId: id,
+      searchCriteria: id,
     },
   });
   return toPartner(res.data);

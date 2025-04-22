@@ -1,5 +1,5 @@
 {
-  "hash": "c0e68187ef53949a10b76c95312c260586787899d422526c0910bc3cfbefd988",
+  "hash": "fb62e4c1bf86fce96da7cc116cb54ecf429e4c7dffb70b6aa19ca76fcd632222",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -510,14 +510,14 @@
         ]
       }
     },
-    "/pms/v1/device-series/{deviceSeriesId}": {
+    "/pms/v1/device-series/{searchCriteria}": {
       "get": {
         "operationId": "getDeviceSeries",
         "summary": "",
         "description": "Find device series by id",
         "parameters": [
           {
-            "name": "deviceSeriesId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -552,7 +552,7 @@
         "description": "Update device series",
         "parameters": [
           {
-            "name": "deviceSeriesId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -597,7 +597,7 @@
         "description": "Delete device series",
         "parameters": [
           {
-            "name": "deviceSeriesId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -760,14 +760,14 @@
         ]
       }
     },
-    "/pms/v1/device-sellers/{deviceSellerId}": {
+    "/pms/v1/device-sellers/{searchCriteria}": {
       "get": {
         "operationId": "getDeviceSeller",
         "summary": "",
         "description": "Find device seller by id",
         "parameters": [
           {
-            "name": "deviceSellerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -802,7 +802,7 @@
         "description": "Update device seller",
         "parameters": [
           {
-            "name": "deviceSellerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -847,7 +847,7 @@
         "description": "Delete device seller",
         "parameters": [
           {
-            "name": "deviceSellerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1010,14 +1010,14 @@
         ]
       }
     },
-    "/pms/v1/device-mfrs/{deviceMfrId}": {
+    "/pms/v1/device-mfrs/{searchCriteria}": {
       "get": {
         "operationId": "getDeviceMfr",
         "summary": "",
         "description": "Find device manufacture by id",
         "parameters": [
           {
-            "name": "deviceMfrId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1052,7 +1052,7 @@
         "description": "Update device manufacture",
         "parameters": [
           {
-            "name": "deviceMfrId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1097,7 +1097,7 @@
         "description": "Delete device manufacture",
         "parameters": [
           {
-            "name": "deviceMfrId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {

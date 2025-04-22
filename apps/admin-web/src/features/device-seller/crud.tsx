@@ -14,6 +14,6 @@ export const useDeviceSellerList = (req: ListDeviceSellersRequest = {}) => {
 };
 
 export const useDeviceSeller = (deviceSellerId: string) => {
-  const [state, getDeviceSeller] = useQuery(pms.getDeviceSeller, { deviceSellerId });
+  const [state, getDeviceSeller] = useQuery(pms.getDeviceSeller, { searchCriteria: deviceSellerId });
   return [state, getDeviceSeller] as const;
 };

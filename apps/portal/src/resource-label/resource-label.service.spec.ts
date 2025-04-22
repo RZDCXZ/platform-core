@@ -115,28 +115,6 @@ describe("ResourceLabelService", () => {
       expect(updated).toBeDefined();
       expect(updated?.name).toBe(updateDto.name);
     });
-
-    it("should update a resource label by prop:value", async () => {
-      const created = await resourceLabelService.create(
-        mockResourceLabel(faker.string.alphanumeric(8)),
-      );
-      const updateDto = { name: faker.commerce.productName() };
-      const updated = await resourceLabelService.update(
-        `key:${created.key}`,
-        updateDto,
-      );
-      expect(updated).toBeDefined();
-      expect(updated?.name).toBe(updateDto.name);
-    });
-
-    it("should return null when resource label not found", async () => {
-      const updateDto = { name: faker.commerce.productName() };
-      const updated = await resourceLabelService.update(
-        "non-existent-id",
-        updateDto,
-      );
-      expect(updated).toBeNull();
-    });
   });
 
   describe("listResourceLabel", () => {
@@ -193,20 +171,6 @@ describe("ResourceLabelService", () => {
       const found = await resourceLabelService.get(created.id);
       expect(found).toBeDefined();
       expect(found?.id).toBe(created.id);
-    });
-
-    it("should get a resource label by prop:value", async () => {
-      const created = await resourceLabelService.create(
-        mockResourceLabel(faker.string.alphanumeric(8)),
-      );
-      const found = await resourceLabelService.get(`key:${created.key}`);
-      expect(found).toBeDefined();
-      expect(found?.id).toBe(created.id);
-    });
-
-    it("should return null for invalid search criteria", async () => {
-      const found = await resourceLabelService.get("invalid-format-string");
-      expect(found).toBeNull();
     });
   });
 

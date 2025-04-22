@@ -73,17 +73,17 @@ export class DeviceMfrController {
     description: "The device manufacture with expected id.",
     type: DeviceMfr,
   })
-  @Get(":deviceMfrId")
-  async get(@Param("deviceMfrId") deviceMfrId: string) {
-    const deviceMfr = await this.deviceMfrService.get(deviceMfrId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const deviceMfr = await this.deviceMfrService.get(searchCriteria);
     if (!deviceMfr)
       throw new NotFoundException({
         code: errCodes.DEVICE_MANUFACTURE_NOT_FOUND,
-        message: `Device manufacture ${deviceMfrId} not found.`,
+        message: `Device manufacture ${searchCriteria} not found.`,
         details: [
           {
-            message: `Device manufacture ${deviceMfrId} not found.`,
-            field: "deviceMfrId",
+            message: `Device manufacture ${searchCriteria} not found.`,
+            field: "searchCriteria",
           },
         ],
       });
@@ -98,23 +98,23 @@ export class DeviceMfrController {
     description: "The device manufacture has been updated.",
     type: DeviceMfr,
   })
-  @Patch(":deviceMfrId")
+  @Patch(":searchCriteria")
   async update(
-    @Param("deviceMfrId") deviceMfrId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateDeviceMfrDto,
   ) {
     const deviceMfr = await this.deviceMfrService.update(
-      deviceMfrId,
+      searchCriteria,
       updateDto,
     );
     if (!deviceMfr)
       throw new NotFoundException({
         code: errCodes.DEVICE_MANUFACTURE_NOT_FOUND,
-        message: `Device manufacture ${deviceMfrId} not found.`,
+        message: `Device manufacture ${searchCriteria} not found.`,
         details: [
           {
-            message: `Device manufacture ${deviceMfrId} not found.`,
-            field: "deviceMfrId",
+            message: `Device manufacture ${searchCriteria} not found.`,
+            field: "searchCriteria",
           },
         ],
       });
@@ -127,8 +127,8 @@ export class DeviceMfrController {
   @ApiOperation({ operationId: "deleteDeviceMfr" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(":deviceMfrId")
-  async delete(@Param("deviceMfrId") deviceMfrId: string) {
-    await this.deviceMfrService.delete(deviceMfrId);
+  @Delete(":searchCriteria")
+  async delete(@Param("searchCriteria") searchCriteria: string) {
+    await this.deviceMfrService.delete(searchCriteria);
   }
 }

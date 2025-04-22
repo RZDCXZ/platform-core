@@ -90,17 +90,17 @@ export class ResourceLabelController {
     description: "The resource label with expected id.",
     type: ResourceLabel,
   })
-  @Get(":searchCriteria")
-  async get(@Param("searchCriteria") searchCriteria: string) {
-    const resourceLabel = await this.resourceLabelService.get(searchCriteria);
+  @Get(":labelId")
+  async get(@Param("labelId") labelId: string) {
+    const resourceLabel = await this.resourceLabelService.get(labelId);
     if (!resourceLabel)
       throw new NotFoundException({
         code: errCodes.RESOURCE_LABEL_NOT_FOUND,
-        message: `Resource label ${searchCriteria} not found.`,
+        message: `Resource label ${labelId} not found.`,
         details: [
           {
-            field: "searchCriteria",
-            message: `Resource label ${searchCriteria} not found.`,
+            field: "labelId",
+            message: `Resource label ${labelId} not found.`,
           },
         ],
       });
@@ -115,9 +115,9 @@ export class ResourceLabelController {
     description: "The resource label updated.",
     type: ResourceLabel,
   })
-  @Patch(":searchCriteria")
+  @Patch(":labelId")
   async update(
-    @Param("searchCriteria") searchCriteria: string,
+    @Param("labelId") labelId: string,
     @Body() updateDto: UpdateResourceLabelDto,
   ) {
     if (updateDto.partnerId) {
@@ -136,17 +136,17 @@ export class ResourceLabelController {
       }
     }
     const resourceLabel = await this.resourceLabelService.update(
-      searchCriteria,
+      labelId,
       updateDto,
     );
     if (!resourceLabel)
       throw new NotFoundException({
         code: errCodes.RESOURCE_LABEL_NOT_FOUND,
-        message: `Resource label ${searchCriteria} not found.`,
+        message: `Resource label ${labelId} not found.`,
         details: [
           {
-            field: "searchCriteria",
-            message: `Resource label ${searchCriteria} not found.`,
+            field: "labelId",
+            message: `Resource label ${labelId} not found.`,
           },
         ],
       });

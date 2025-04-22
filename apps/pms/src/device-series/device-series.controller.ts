@@ -89,17 +89,17 @@ export class DeviceSeriesController {
     description: "The device series with expected id.",
     type: DeviceSeries,
   })
-  @Get(":deviceSeriesId")
-  async get(@Param("deviceSeriesId") deviceSeriesId: string) {
-    const deviceSeries = await this.deviceSeriesService.get(deviceSeriesId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const deviceSeries = await this.deviceSeriesService.get(searchCriteria);
     if (!deviceSeries)
       throw new NotFoundException({
         code: errCodes.DEVICE_SERIES_NOT_FOUND,
-        message: `Device series ${deviceSeriesId} not found.`,
+        message: `Device series ${searchCriteria} not found.`,
         details: [
           {
-            message: `Device series ${deviceSeriesId} not found.`,
-            field: "deviceSeriesId",
+            message: `Device series ${searchCriteria} not found.`,
+            field: "searchCriteria",
           },
         ],
       });
@@ -114,23 +114,23 @@ export class DeviceSeriesController {
     description: "The device series updated.",
     type: DeviceSeries,
   })
-  @Patch(":deviceSeriesId")
+  @Patch(":searchCriteria")
   async update(
-    @Param("deviceSeriesId") deviceSeriesId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateDeviceSeriesDto,
   ) {
     const deviceSeries = await this.deviceSeriesService.update(
-      deviceSeriesId,
+      searchCriteria,
       updateDto,
     );
     if (!deviceSeries)
       throw new NotFoundException({
         code: errCodes.DEVICE_SERIES_NOT_FOUND,
-        message: `Device series ${deviceSeriesId} not found.`,
+        message: `Device series ${searchCriteria} not found.`,
         details: [
           {
-            message: `Device series ${deviceSeriesId} not found.`,
-            field: "deviceSeriesId",
+            message: `Device series ${searchCriteria} not found.`,
+            field: "searchCriteria",
           },
         ],
       });
@@ -143,8 +143,8 @@ export class DeviceSeriesController {
   @ApiOperation({ operationId: "deleteDeviceSeries" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(":deviceSeriesId")
-  async delete(@Param("deviceSeriesId") deviceSeriesId: string) {
-    await this.deviceSeriesService.delete(deviceSeriesId);
+  @Delete(":searchCriteria")
+  async delete(@Param("searchCriteria") searchCriteria: string) {
+    await this.deviceSeriesService.delete(searchCriteria);
   }
 }

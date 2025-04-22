@@ -108,7 +108,7 @@ export const countDeviceSeries = <ThrowOnError extends boolean = true>(options?:
 export const getDeviceSeries = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetDeviceSeriesData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetDeviceSeriesResponse, GetDeviceSeriesError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-series/{deviceSeriesId}',
+        url: '/pms/v1/device-series/{searchCriteria}',
         responseTransformer: GetDeviceSeriesResponseTransformer
     });
 };
@@ -119,7 +119,7 @@ export const getDeviceSeries = <ThrowOnError extends boolean = true>(options: Op
 export const updateDeviceSeries = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateDeviceSeriesData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateDeviceSeriesResponse, UpdateDeviceSeriesError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-series/{deviceSeriesId}',
+        url: '/pms/v1/device-series/{searchCriteria}',
         responseTransformer: UpdateDeviceSeriesResponseTransformer
     });
 };
@@ -130,7 +130,7 @@ export const updateDeviceSeries = <ThrowOnError extends boolean = true>(options:
 export const deleteDeviceSeries = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<DeleteDeviceSeriesData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteDeviceSeriesResponse, DeleteDeviceSeriesError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-series/{deviceSeriesId}'
+        url: '/pms/v1/device-series/{searchCriteria}'
     });
 };
 
@@ -162,7 +162,7 @@ export const listDeviceSellers = <ThrowOnError extends boolean = true>(options?:
 export const getDeviceSeller = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetDeviceSellerData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetDeviceSellerResponse, GetDeviceSellerError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-sellers/{deviceSellerId}',
+        url: '/pms/v1/device-sellers/{searchCriteria}',
         responseTransformer: GetDeviceSellerResponseTransformer
     });
 };
@@ -173,7 +173,7 @@ export const getDeviceSeller = <ThrowOnError extends boolean = true>(options: Op
 export const updateDeviceSeller = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateDeviceSellerData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateDeviceSellerResponse, UpdateDeviceSellerError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-sellers/{deviceSellerId}',
+        url: '/pms/v1/device-sellers/{searchCriteria}',
         responseTransformer: UpdateDeviceSellerResponseTransformer
     });
 };
@@ -184,7 +184,7 @@ export const updateDeviceSeller = <ThrowOnError extends boolean = true>(options:
 export const deleteDeviceSeller = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<DeleteDeviceSellerData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteDeviceSellerResponse, DeleteDeviceSellerError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-sellers/{deviceSellerId}'
+        url: '/pms/v1/device-sellers/{searchCriteria}'
     });
 };
 
@@ -216,7 +216,7 @@ export const listDeviceMfrs = <ThrowOnError extends boolean = true>(options?: Op
 export const getDeviceMfr = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetDeviceMfrData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetDeviceMfrResponse, GetDeviceMfrError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-mfrs/{deviceMfrId}',
+        url: '/pms/v1/device-mfrs/{searchCriteria}',
         responseTransformer: GetDeviceMfrResponseTransformer
     });
 };
@@ -227,7 +227,7 @@ export const getDeviceMfr = <ThrowOnError extends boolean = true>(options: Optio
 export const updateDeviceMfr = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateDeviceMfrData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateDeviceMfrResponse, UpdateDeviceMfrError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-mfrs/{deviceMfrId}',
+        url: '/pms/v1/device-mfrs/{searchCriteria}',
         responseTransformer: UpdateDeviceMfrResponseTransformer
     });
 };
@@ -238,7 +238,7 @@ export const updateDeviceMfr = <ThrowOnError extends boolean = true>(options: Op
 export const deleteDeviceMfr = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<DeleteDeviceMfrData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteDeviceMfrResponse, DeleteDeviceMfrError, ThrowOnError>({
         ...options,
-        url: '/pms/v1/device-mfrs/{deviceMfrId}'
+        url: '/pms/v1/device-mfrs/{searchCriteria}'
     });
 };
 

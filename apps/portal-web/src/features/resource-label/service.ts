@@ -57,7 +57,7 @@ export async function listResourceLabel(
 export async function getResourceLabel(id: string): Promise<ResourceLabel> {
   const res = await portal.getResourceLabel({
     path: {
-      searchCriteria: id,
+      labelId: id,
     },
   });
   return toResourceLabel(res.data);
@@ -75,7 +75,7 @@ export async function updateResourceLabel(
 ): Promise<ResourceLabel> {
   const res = await portal.updateResourceLabel({
     path: {
-      searchCriteria: id,
+      labelId: id,
     },
     body: dto,
   });

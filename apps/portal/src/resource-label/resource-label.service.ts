@@ -6,7 +6,7 @@ import {
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { ObjectId } from "mongodb";
-import { isValidObjectId, Model } from "mongoose";
+import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
@@ -66,53 +66,21 @@ export class ResourceLabelService {
       .exec();
   }
 
-  get(searchCriteria: string): Promise<ResourceLabelDocument | null> {
-    // 检查是否是有效的 MongoDB ObjectId
-    if (isValidObjectId(searchCriteria)) {
-      return this.ResourceLabelModel.findById(searchCriteria).exec();
-    } else {
-      // 检查是否符合 prop:value 格式
-      const parts = searchCriteria.split(":");
-      if (parts.length === 2) {
-        const [prop, value] = parts;
-        const query = { [prop as string]: value }; // 构造查询条件
-        return this.ResourceLabelModel.findOne(query).exec();
-      }
-    }
-    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+  get(id: string): Promise<ResourceLabelDocument | null> {
+    return this.ResourceLabelModel.findById(id).exec();
   }
 
   async update(
-    searchCriteria: string,
+    id: string,
     updateDto: UpdateResourceLabelDto,
   ): Promise<ResourceLabelDocument | null> {
     // 将 partnerId 转换为 partner
     const { partnerId, ...rest } = updateDto;
     const updateData = partnerId ? { ...rest, partner: partnerId } : rest;
 
-    // 检查是否是有效的 MongoDB ObjectId
-    if (isValidObjectId(searchCriteria)) {
-      return this.ResourceLabelModel.findByIdAndUpdate(
-        searchCriteria,
-        updateData,
-        {
-          new: true,
-        },
-      ).exec();
-    } else {
-      // 检查是否符合 prop:value 格式
-      const parts = searchCriteria.split(":");
-      if (parts.length === 2) {
-        const [prop, value] = parts;
-        const query = { [prop as string]: value }; // 构造查询条件
-        return this.ResourceLabelModel.findOneAndUpdate(query, updateData, {
-          new: true,
-        }).exec();
-      }
-    }
-    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return null;
+    return this.ResourceLabelModel.findByIdAndUpdate(id, updateData, {
+      new: true,
+    }).exec();
   }
 
   async delete(id: string) {

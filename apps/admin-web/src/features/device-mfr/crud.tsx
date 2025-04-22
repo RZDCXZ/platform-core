@@ -14,6 +14,6 @@ export const useDeviceMfrList = (req: ListDeviceMfrsRequest = {}) => {
 };
 
 export const useDeviceMfr = (id: string) => {
-  const [state, getDeviceMfr] = useQuery(pms.getDeviceMfr, { deviceMfrId: id });
+  const [state, getDeviceMfr] = useQuery(pms.getDeviceMfr, { searchCriteria: id });
   return [state, getDeviceMfr] as const;
 };

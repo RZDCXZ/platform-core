@@ -761,7 +761,7 @@ export type GetPartnerError = unknown;
 export type UpdatePartnerData = {
     body: UpdatePartnerDto;
     path: {
-        partnerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -771,7 +771,7 @@ export type UpdatePartnerError = unknown;
 
 export type DeletePartnerData = {
     path: {
-        partnerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -819,7 +819,7 @@ export type ListResourceLabelError = unknown;
 
 export type GetResourceLabelData = {
     path: {
-        searchCriteria: string;
+        labelId: string;
     };
 };
 
@@ -830,7 +830,7 @@ export type GetResourceLabelError = unknown;
 export type UpdateResourceLabelData = {
     body: UpdateResourceLabelDto;
     path: {
-        searchCriteria: string;
+        labelId: string;
     };
 };
 

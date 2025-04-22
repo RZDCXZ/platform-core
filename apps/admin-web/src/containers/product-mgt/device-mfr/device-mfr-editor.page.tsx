@@ -59,7 +59,7 @@ const DeviceMfrEditorPage = () => {
   const handleFinished = (values: CreateDeviceMfrDto) => {
     if (isEdit) {
       update({
-        deviceMfrId: params.id,
+        searchCriteria: params.id,
         body: { ...values },
       });
     } else {

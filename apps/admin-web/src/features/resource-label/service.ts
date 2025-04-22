@@ -78,7 +78,7 @@ export async function updateResourceLabel(id: string, dto: UpdateResourceLabelDt
     const res = await portalClient.patch<BaseResourceLabel>({
       url: `/resource-labels/${id}`,
       path: {
-        searchCriteria: id,
+        labelId: id,
       },
       body: dto as Record<string, unknown>,
     });
@@ -98,7 +98,7 @@ export async function getResourceLabel(id: string): Promise<ResourceLabel | unde
   const res = await portalClient.get<BaseResourceLabel>({
     url: `/resource-labels/${id}`,
     path: {
-      searchCriteria: id,
+      labelId: id,
     },
   });
   return toResourceLabel(res.data);

@@ -24,7 +24,7 @@ const DeviceSeriesInfoPage = () => {
   }
 
   const handleDelete = (id: string) => {
-    pms.deleteDeviceSeries({ deviceSeriesId: id }).then(() => {
+    pms.deleteDeviceSeries({ searchCriteria: id }).then(() => {
       message.success('删除成功');
       navigate('/product-mgt/settings/series');
     });

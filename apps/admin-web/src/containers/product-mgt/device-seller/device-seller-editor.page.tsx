@@ -59,7 +59,7 @@ const DeviceSellerEditorPage = () => {
   const handleFinished = (values: CreateDeviceSellerDto) => {
     if (isEdit) {
       update({
-        deviceSellerId: params.id,
+        searchCriteria: params.id,
         body: { ...values },
       });
     } else {

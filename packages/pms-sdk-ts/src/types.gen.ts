@@ -1915,7 +1915,7 @@ export type CountDeviceSeriesError = unknown;
 
 export type GetDeviceSeriesData = {
     path: {
-        deviceSeriesId: string;
+        searchCriteria: string;
     };
 };
 
@@ -1926,7 +1926,7 @@ export type GetDeviceSeriesError = unknown;
 export type UpdateDeviceSeriesData = {
     body: UpdateDeviceSeriesDto;
     path: {
-        deviceSeriesId: string;
+        searchCriteria: string;
     };
 };
 
@@ -1936,7 +1936,7 @@ export type UpdateDeviceSeriesError = unknown;
 
 export type DeleteDeviceSeriesData = {
     path: {
-        deviceSeriesId: string;
+        searchCriteria: string;
     };
 };
 
@@ -1991,7 +1991,7 @@ export type ListDeviceSellersError = unknown;
 
 export type GetDeviceSellerData = {
     path: {
-        deviceSellerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2002,7 +2002,7 @@ export type GetDeviceSellerError = unknown;
 export type UpdateDeviceSellerData = {
     body: UpdateDeviceSellerDto;
     path: {
-        deviceSellerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2012,7 +2012,7 @@ export type UpdateDeviceSellerError = unknown;
 
 export type DeleteDeviceSellerData = {
     path: {
-        deviceSellerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2067,7 +2067,7 @@ export type ListDeviceMfrsError = unknown;
 
 export type GetDeviceMfrData = {
     path: {
-        deviceMfrId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2078,7 +2078,7 @@ export type GetDeviceMfrError = unknown;
 export type UpdateDeviceMfrData = {
     body: UpdateDeviceMfrDto;
     path: {
-        deviceMfrId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2088,7 +2088,7 @@ export type UpdateDeviceMfrError = unknown;
 
 export type DeleteDeviceMfrData = {
     path: {
-        deviceMfrId: string;
+        searchCriteria: string;
     };
 };
 

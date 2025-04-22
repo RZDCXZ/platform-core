@@ -60,7 +60,7 @@ export async function createPartner(dto: CreatePartnerDto): Promise<Partner> {
 export async function deletePartner(id: string): Promise<void> {
   const res = await portal.deletePartner({
     path: {
-      partnerId: id,
+      searchCriteria: id,
     },
   });
   return res.data;
@@ -92,7 +92,7 @@ export async function updatePartner(
 
   const res = await portal.updatePartner({
     path: {
-      partnerId: id,
+      searchCriteria: id,
     },
     body: dto,
   });
