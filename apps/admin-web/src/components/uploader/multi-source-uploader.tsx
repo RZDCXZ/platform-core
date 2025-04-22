@@ -167,9 +167,8 @@ const isVideoFile = (file: UploadFile) => {
 };
 
 const isRiveFile = (file: UploadFile) => {
-  return (
-    file.type === 'application/octet-stream' && (file.url?.endsWith('.riv') || file.url?.toLowerCase().includes('rive'))
-  );
+  // 判断是否为 rive 文件 - 由于浏览器无法识别riv文件的类型导致mimeType为空，因此需要通过文件后缀名来判断
+  return file.url?.endsWith('.riv');
 };
 
 export function MultiSourceUploader({

@@ -50,34 +50,114 @@ export const editCharacterAuthorInfoSchema = z.object({
 export const editCharacterMediaAssetsSchema = z.object({
   avatar: z
     .object({
-      image: z.string().optional(),
-      mp4: z.string().optional(),
-      riv: z.string().optional(),
-      gif: z.string().optional(),
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
     })
     .optional(),
   advertiseAvatar: z
     .object({
-      image: z.string().optional(),
-      mp4: z.string().optional(),
-      riv: z.string().optional(),
-      gif: z.string().optional(),
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
     })
     .optional(),
   portrait: z
     .object({
-      image: z.string().optional(),
-      mp4: z.string().optional(),
-      riv: z.string().optional(),
-      gif: z.string().optional(),
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
     })
     .optional(),
   background: z
     .object({
-      image: z.string().optional(),
-      mp4: z.string().optional(),
-      riv: z.string().optional(),
-      gif: z.string().optional(),
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
     })
     .optional(),
 });

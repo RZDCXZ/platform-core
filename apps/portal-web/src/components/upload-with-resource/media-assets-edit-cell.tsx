@@ -8,8 +8,9 @@ import {
 } from "@repo/ui/data-table";
 import { Description, DescriptionContent } from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
+import { type UploadFile } from "@repo/ui/file-upload";
 import { Check } from "@repo/ui/icons";
-import { type Control, useForm } from "react-hook-form";
+import { type Control, useForm, type UseFormSetValue } from "react-hook-form";
 import { type z } from "zod";
 
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
@@ -56,17 +57,40 @@ export type MediaAssetsSchema = z.ZodObject<
     string,
     z.ZodOptional<
       z.ZodObject<{
-        image?: z.ZodOptional<z.ZodString>;
-        mp4?: z.ZodOptional<z.ZodString>;
-        riv?: z.ZodOptional<z.ZodString>;
-        gif?: z.ZodOptional<z.ZodString>;
+        image?: z.ZodOptional<
+          z.ZodObject<{
+            url: z.ZodString;
+            mimeType: z.ZodString;
+          }>
+        >;
+        mp4?: z.ZodOptional<
+          z.ZodObject<{
+            url: z.ZodString;
+            mimeType: z.ZodString;
+          }>
+        >;
+        riv?: z.ZodOptional<
+          z.ZodObject<{
+            url: z.ZodString;
+            mimeType: z.ZodString;
+          }>
+        >;
+        gif?: z.ZodOptional<
+          z.ZodObject<{
+            url: z.ZodString;
+            mimeType: z.ZodString;
+          }>
+        >;
       }>
     >
   >
 >;
 
 export type MediaAssetsFormData = Partial<
-  Record<string, Partial<Record<MediaAssetResourceType, string>>>
+  Record<
+    string,
+    Partial<Record<MediaAssetResourceType, { url: string; mimeType: string }>>
+  >
 >;
 
 // 将表单数据转换为媒体资源类型
@@ -82,11 +106,11 @@ const formDataToMediaAssets = (
       const fieldData: MediaAssets = {};
 
       MEDIA_ASSET_RESOURCE_TYPES.forEach((type) => {
-        const url = data[field]?.[type];
-        if (url !== undefined) {
+        const assetData = data[field]?.[type];
+        if (assetData?.url !== undefined) {
           fieldData[type] = {
-            url,
-            mimeType: fieldData[type]?.mimeType,
+            url: assetData.url,
+            mimeType: assetData.mimeType,
           };
         }
       });
@@ -114,19 +138,24 @@ const mediaAssetsToFormData = (
 
     if (fieldAssets) {
       // 直接构建结果对象
-      const urlMap: Partial<Record<MediaAssetResourceType, string>> = {};
+      const assetMap: Partial<
+        Record<MediaAssetResourceType, { url: string; mimeType: string }>
+      > = {};
 
       // 遍历所有资源类型
       MEDIA_ASSET_RESOURCE_TYPES.forEach((type) => {
-        const url = fieldAssets[type]?.url;
-        if (url) {
-          urlMap[type] = url;
+        const asset = fieldAssets[type];
+        if (asset?.url) {
+          assetMap[type] = {
+            url: asset.url,
+            mimeType: asset.mimeType || "",
+          };
         }
       });
 
       // 只有当有数据时才添加到结果
-      if (Object.keys(urlMap).length > 0) {
-        result[field] = urlMap;
+      if (Object.keys(assetMap).length > 0) {
+        result[field] = assetMap;
       }
     }
   });
@@ -149,6 +178,7 @@ const hasAnyAsset = (
 function MediaCell({
   row,
   control,
+  setValue,
   mediaAssets,
   dir,
   assetType,
@@ -158,6 +188,7 @@ function MediaCell({
 }: {
   row: { original: MediaAssetField };
   control: Control<MediaAssetsFormData>;
+  setValue: UseFormSetValue<MediaAssetsFormData>;
   mediaAssets?: MediaAssetsRecord;
   dir: string;
   assetType: MediaAssetResourceType;
@@ -174,6 +205,28 @@ function MediaCell({
 
   const fieldName = `${row.original.field}.${assetType}`;
 
+  const handleUploadResult = (file: UploadFile[]) => {
+    if (file.length > 0) {
+      const uploadedFile = file[0];
+      const { url, mimeType } = uploadedFile;
+
+      // 获取当前字段的其它资源值
+      const currentValue = control._formValues[row.original.field] as Partial<
+        Record<MediaAssetResourceType, { url: string; mimeType: string }>
+      >;
+
+      // 更新特定资源类型，保留其他类型
+      setValue(row.original.field, {
+        ...currentValue, // 保留现有的其它资源类型
+        [assetType]: {
+          // 更新当前上传的资源类型
+          url,
+          mimeType,
+        },
+      });
+    }
+  };
+
   return (
     <FormItem className="m-0">
       <FormUploadWithResource
@@ -186,6 +239,7 @@ function MediaCell({
         listType="media"
         mode="media"
         name={fieldName}
+        onUploadResult={handleUploadResult}
       />
     </FormItem>
   );
@@ -194,6 +248,7 @@ function MediaCell({
 // 定义表格列配置
 const getColumns = (
   control: Control<MediaAssetsFormData>,
+  setValue: UseFormSetValue<MediaAssetsFormData>,
   mediaAssets?: MediaAssetsRecord,
   dir = "portal/character",
 ): ColumnDef<MediaAssetField>[] => [
@@ -215,6 +270,7 @@ const getColumns = (
         dir={dir}
         mediaAssets={mediaAssets}
         row={row}
+        setValue={setValue}
       />
     ),
   },
@@ -223,7 +279,7 @@ const getColumns = (
     header: "GIF",
     cell: ({ row }) => (
       <MediaCell
-        accept="image/*"
+        accept="image/gif"
         allowedResourceTypes={["image/"]}
         assetType="gif"
         className="!gap-0"
@@ -231,12 +287,13 @@ const getColumns = (
         dir={dir}
         mediaAssets={mediaAssets}
         row={row}
+        setValue={setValue}
       />
     ),
   },
   {
     accessorKey: "riv",
-    header: "动画",
+    header: "RIV",
     cell: ({ row }) => (
       <MediaCell
         accept=".riv"
@@ -247,6 +304,7 @@ const getColumns = (
         dir={dir}
         mediaAssets={mediaAssets}
         row={row}
+        setValue={setValue}
       />
     ),
   },
@@ -263,6 +321,7 @@ const getColumns = (
         dir={dir}
         mediaAssets={mediaAssets}
         row={row}
+        setValue={setValue}
       />
     ),
   },
@@ -294,7 +353,7 @@ export function MediaAssetsEditCell<T = MediaAssetsRecord>({
 }) {
   const mediaAssetsRecord = mediaAssets as MediaAssetsRecord;
 
-  const { handleSubmit, control, reset, formState } = useForm({
+  const { handleSubmit, control, reset, formState, setValue } = useForm({
     resolver: zodResolver(schema),
     defaultValues: mediaAssetsToFormData(schema, mediaAssetsRecord),
   });
@@ -308,7 +367,7 @@ export function MediaAssetsEditCell<T = MediaAssetsRecord>({
     })();
   };
 
-  const columns = getColumns(control, mediaAssetsRecord, dir);
+  const columns = getColumns(control, setValue, mediaAssetsRecord, dir);
 
   return (
     <EditableCellCustomForm
@@ -359,7 +418,7 @@ const mediaAssetViewColumns: ColumnDef<MediaAssetData>[] = [
   },
   {
     accessorKey: "riv",
-    header: "动画",
+    header: "RIV",
     cell: ({ row }) => renderAsset(row.original.riv),
   },
   {

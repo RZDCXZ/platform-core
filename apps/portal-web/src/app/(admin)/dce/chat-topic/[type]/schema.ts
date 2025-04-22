@@ -28,26 +28,86 @@ export const editChatTopicTechInfoSchema = z.object({
 export const editChatTopicMediaAssetsSchema = z.object({
   avatar: z
     .object({
-      image: z.string().optional(),
-      mp4: z.string().optional(),
-      riv: z.string().optional(),
-      gif: z.string().optional(),
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
     })
     .optional(),
   advertiseAvatar: z
     .object({
-      image: z.string().optional(),
-      mp4: z.string().optional(),
-      riv: z.string().optional(),
-      gif: z.string().optional(),
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
     })
     .optional(),
   cover: z
     .object({
-      image: z.string().optional(),
-      mp4: z.string().optional(),
-      riv: z.string().optional(),
-      gif: z.string().optional(),
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
     })
     .optional(),
 });
