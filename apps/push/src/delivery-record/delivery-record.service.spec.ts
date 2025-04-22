@@ -36,6 +36,12 @@ import {
   ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
+import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";
+import {
+  Recipient,
+  RecipientSchema,
+} from "src/recipient/entities/recipient.entity";
+import { RecipientService } from "src/recipient/recipient.service";
 
 import { DeliveryRecordService } from "./delivery-record.service";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
@@ -86,10 +92,30 @@ const mockUsers = [
   },
 ];
 
+const mockRecipient = (projectId: string): CreateRecipientDto => ({
+  userId: new ObjectId().toString(),
+  projectId,
+  email: faker.internet.email(),
+  phone: faker.phone.number(),
+  language: [],
+  tags: [faker.string.alphanumeric()],
+  preferences: {
+    notification: {
+      allowedNotificationTags: ["a"],
+      blockedNotificationTags: ["b"],
+      doNotDisturbStart: faker.date.past(),
+      doNotDisturbEnd: faker.date.future(),
+      doNotDisturbTimeZone: "Asia/Shanghai",
+    },
+  },
+  createBy: new ObjectId().toString(),
+});
+
 const mockDeliveryRecord = (
   projectId: string,
   messageId: string,
   providerId: string,
+  recipientId: string,
 ): CreateDeliveryRecordDto => ({
   projectId,
   providerId,
@@ -98,6 +124,7 @@ const mockDeliveryRecord = (
   language: "zh-CN",
   status: DeliveryStatus.PENDING,
   userId: new ObjectId().toString(),
+  recipientId,
   deviceId: new ObjectId().toString(),
   platform: "iOS",
   createBy: new ObjectId().toString(),
@@ -122,12 +149,14 @@ describe("DeliveryRecordService", () => {
   let providerService: ProviderService;
   let messageService: MessageService;
   let channelService: ChannelService;
+  let recipientService: RecipientService;
   let mongoConnection: Connection;
   let deliveryRecordModel: Model<DeliveryRecord>;
   let projectModel: Model<Project>;
   let providerModel: Model<Provider>;
   let messageModel: Model<Message>;
   let channelModel: Model<Channel>;
+  let recipientModel: Model<Recipient>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-delivery-record-test`;
 
@@ -146,6 +175,10 @@ describe("DeliveryRecordService", () => {
     );
     messageModel = mongoConnection.model<Message>(Message.name, MessageSchema);
     channelModel = mongoConnection.model<Channel>(Channel.name, ChannelSchema);
+    recipientModel = mongoConnection.model<Recipient>(
+      Recipient.name,
+      RecipientSchema,
+    );
 
     // 创建测试模块
     const module: TestingModule = await Test.createTestingModule({
@@ -175,6 +208,11 @@ describe("DeliveryRecordService", () => {
           provide: getModelToken(Channel.name),
           useValue: channelModel,
         },
+        RecipientService,
+        {
+          provide: getModelToken(Recipient.name),
+          useValue: recipientModel,
+        },
       ],
     }).compile();
 
@@ -185,6 +223,7 @@ describe("DeliveryRecordService", () => {
     providerService = module.get<ProviderService>(ProviderService);
     messageService = module.get<MessageService>(MessageService);
     channelService = module.get<ChannelService>(ChannelService);
+    recipientService = module.get<RecipientService>(RecipientService);
     (getUser as jest.Mock).mockResolvedValue({
       data: {},
       response: {
@@ -328,10 +367,14 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const toBeCreated = mockDeliveryRecord(
         project.id,
         message.id,
         provider.id,
+        recipient.id,
       );
       const deliveryRecord = await deliveryRecordService.create(toBeCreated);
 
@@ -347,8 +390,11 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const deliveryRecord = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       const updateDto: UpdateDeliveryRecordDto = {
         language: "en-US",
@@ -370,14 +416,17 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
-      await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
 
       const deliveryRecords = await deliveryRecordService.list({});
@@ -391,14 +440,17 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const deliveryRecord1 = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
 
       let deliveryRecords = await deliveryRecordService.list({});
@@ -422,14 +474,17 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const deliveryRecord1 = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
 
       let deliveryRecords = await deliveryRecordService.list({});
@@ -455,14 +510,17 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
-      await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
 
       const count = await deliveryRecordService.count({});
@@ -478,8 +536,11 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const created = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       const found = await deliveryRecordService.get(created.id);
 
@@ -502,8 +563,11 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const deliveryRecord = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.delete(deliveryRecord.id, {
         deleteAt: new Date(),
@@ -522,8 +586,11 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const deliveryRecord = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       await deliveryRecordService.delete(deliveryRecord.id, {
         deleteAt: new Date(),
@@ -548,8 +615,11 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
       const deliveryRecord = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
 
       const recalled = await deliveryRecordService.recall(deliveryRecord.id);
@@ -576,13 +646,16 @@ describe("DeliveryRecordService", () => {
       const message = await messageService.create(
         await mockMessage(project.id, provider.id),
       );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
 
       // 创建多个投递记录
       const deliveryRecord1 = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
       const deliveryRecord2 = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
 
       // 调用recallByMessageId

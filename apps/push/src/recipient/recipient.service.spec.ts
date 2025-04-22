@@ -30,7 +30,7 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-const mockRecipient = (projectId: string): CreateRecipientDto => ({
+export const mockRecipient = (projectId: string): CreateRecipientDto => ({
   userId: new ObjectId().toString(),
   projectId,
   email: faker.internet.email(),

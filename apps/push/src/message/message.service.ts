@@ -10,6 +10,7 @@ import {
 import { InjectModel } from "@nestjs/mongoose";
 import dayjs from "@repo/ts-utils/dayjs";
 import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
+import { ObjectId } from "mongodb";
 import { Model } from "mongoose";
 
 import { ChannelService } from "src/channel/channel.service";
@@ -334,6 +335,8 @@ export class MessageService {
                 projectId,
                 messageId,
                 userId: user.id,
+                // 由于现在使用的是全量userId，不一定有对应的recipient，暂时随机
+                recipientId: new ObjectId().toString(),
                 channel: toUpperSnakeCase(key) as MessageChannel,
                 language: contents[key][0].languageCode,
                 contents: {

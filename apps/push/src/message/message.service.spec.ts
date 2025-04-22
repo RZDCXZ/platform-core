@@ -44,6 +44,12 @@ import {
   ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
+import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";
+import {
+  Recipient,
+  RecipientSchema,
+} from "src/recipient/entities/recipient.entity";
+import { RecipientService } from "src/recipient/recipient.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
@@ -118,6 +124,7 @@ const mockDeliveryRecord = (
   projectId: string,
   messageId: string,
   providerId: string,
+  recipientId: string,
 ) => ({
   projectId,
   providerId,
@@ -126,6 +133,7 @@ const mockDeliveryRecord = (
   language: "zh-CN",
   status: DeliveryStatus.PENDING,
   userId: new ObjectId().toString(),
+  recipientId,
   deviceId: new ObjectId().toString(),
   platform: "iOS",
   createBy: new ObjectId().toString(),
@@ -135,6 +143,25 @@ jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
   listUsers: jest.fn(),
 }));
+
+export const mockRecipient = (projectId: string): CreateRecipientDto => ({
+  userId: new ObjectId().toString(),
+  projectId,
+  email: faker.internet.email(),
+  phone: faker.phone.number(),
+  language: [],
+  tags: [faker.string.alphanumeric()],
+  preferences: {
+    notification: {
+      allowedNotificationTags: ["a"],
+      blockedNotificationTags: ["b"],
+      doNotDisturbStart: faker.date.past(),
+      doNotDisturbEnd: faker.date.future(),
+      doNotDisturbTimeZone: "Asia/Shanghai",
+    },
+  },
+  createBy: new ObjectId().toString(),
+});
 
 const mockMessage = (
   projectId: string,
@@ -174,12 +201,14 @@ describe("MessageService", () => {
   let providerService: ProviderService;
   let deliveryRecordService: DeliveryRecordService;
   let channelService: ChannelService;
+  let recipientService: RecipientService;
   let mongoConnection: Connection;
   let messageModel: Model<Message>;
   let projectModel: Model<Project>;
   let providerModel: Model<Provider>;
   let deliveryRecordModel: Model<DeliveryRecord>;
   let channelModel: Model<Channel>;
+  let recipientModel: Model<Recipient>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-message-test`;
 
@@ -198,6 +227,10 @@ describe("MessageService", () => {
       DeliveryRecordSchema,
     );
     channelModel = mongoConnection.model<Channel>(Channel.name, ChannelSchema);
+    recipientModel = mongoConnection.model<Recipient>(
+      Recipient.name,
+      RecipientSchema,
+    );
 
     // 创建测试模块
     const module: TestingModule = await Test.createTestingModule({
@@ -237,6 +270,11 @@ describe("MessageService", () => {
           provide: getModelToken(Channel.name),
           useValue: channelModel,
         },
+        RecipientService,
+        {
+          provide: getModelToken(Recipient.name),
+          useValue: recipientModel,
+        },
       ],
     }).compile();
 
@@ -247,6 +285,7 @@ describe("MessageService", () => {
       DeliveryRecordService,
     );
     channelService = module.get<ChannelService>(ChannelService);
+    recipientService = module.get<RecipientService>(RecipientService);
 
     (listUsers as jest.Mock).mockImplementation((dto: ListUsersData) => {
       const limit = dto.query?._limit || 10;
@@ -510,9 +549,13 @@ describe("MessageService", () => {
         mockMessage(project.id, appPushChannel.id),
       );
 
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
       // 创建投递记录
       const deliveryRecord = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id),
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
       );
 
       // 调用recall方法

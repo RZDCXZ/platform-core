@@ -18,6 +18,7 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MessageService } from "src/message/message.service";
 import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
+import { RecipientService } from "src/recipient/recipient.service";
 
 import {
   BatchUpdateDeliveryRecordDto,
@@ -41,6 +42,7 @@ export class DeliveryRecordService {
     private readonly providerService: ProviderService,
     @Inject(forwardRef(() => MessageService))
     private readonly messageService: MessageService,
+    private readonly recipientService: RecipientService,
   ) {}
 
   async checkParams(dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) {
@@ -122,6 +124,22 @@ export class DeliveryRecordService {
             {
               field: "deviceId",
               message: `Device ${dto.deviceId} not found.`,
+            },
+          ],
+        });
+      }
+    }
+
+    if (dto.recipientId) {
+      const recipient = await this.recipientService.get(dto.recipientId);
+      if (!recipient) {
+        throw new NotFoundException({
+          code: errCodes.RECIPIENT_NOT_FOUND,
+          message: `Recipient ${dto.recipientId} not found.`,
+          details: [
+            {
+              field: "recipientId",
+              message: `Recipient ${dto.recipientId} not found.`,
             },
           ],
         });

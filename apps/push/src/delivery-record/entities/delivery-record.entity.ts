@@ -97,6 +97,14 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
   userId!: string;
 
   /**
+   * 接收人ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop()
+  recipientId!: string;
+
+  /**
    * 渠道类型
    */
   @IsNotEmpty()

@@ -314,6 +314,10 @@ export type CreateDeliveryRecordDto = {
      */
     userId: string;
     /**
+     * 接收人ID
+     */
+    recipientId: string;
+    /**
      * 支持的语言列表
      */
     language: string;
@@ -643,6 +647,10 @@ export type DeliveryRecord = {
      * 用户ID
      */
     userId: string;
+    /**
+     * 接收人ID
+     */
+    recipientId: string;
     /**
      * 支持的语言列表
      */
@@ -1588,6 +1596,10 @@ export type UpdateDeliveryRecordDto = {
      * 用户ID
      */
     userId?: string;
+    /**
+     * 接收人ID
+     */
+    recipientId?: string;
     /**
      * 支持的语言列表
      */
@@ -2950,6 +2962,10 @@ export type ListDeliveryRecordsData = {
          * 阅读时间小于等于
          */
         readAt_lte?: Date;
+        /**
+         * 接收人ID
+         */
+        recipientId?: string;
         /**
          * 下次重试时间
          */

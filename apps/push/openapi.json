@@ -1,5 +1,5 @@
 {
-  "hash": "32f5d0216a3840e7e8ad0a040d2c022b8ddaee95d2ccc735d5d6fd58bf6a5c45",
+  "hash": "e8564409e30773aaaac30aaf66d970bac4e7820602065ccd0c3db5647eb42b2f",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3337,6 +3337,15 @@
             }
           },
           {
+            "name": "recipientId",
+            "required": false,
+            "in": "query",
+            "description": "接收人ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "language",
             "required": false,
             "in": "query",
@@ -6253,6 +6262,10 @@
             "type": "string",
             "description": "用户ID"
           },
+          "recipientId": {
+            "type": "string",
+            "description": "接收人ID"
+          },
           "language": {
             "type": "string",
             "description": "支持的语言列表"
@@ -6319,6 +6332,7 @@
           "projectId",
           "messageId",
           "userId",
+          "recipientId",
           "language",
           "providerId"
         ]
@@ -6343,6 +6357,10 @@
           "userId": {
             "type": "string",
             "description": "用户ID"
+          },
+          "recipientId": {
+            "type": "string",
+            "description": "接收人ID"
           },
           "language": {
             "type": "string",
@@ -6441,6 +6459,7 @@
           "projectId",
           "messageId",
           "userId",
+          "recipientId",
           "language",
           "providerId",
           "id"
@@ -6466,6 +6485,10 @@
           "userId": {
             "type": "string",
             "description": "用户ID"
+          },
+          "recipientId": {
+            "type": "string",
+            "description": "接收人ID"
           },
           "language": {
             "type": "string",

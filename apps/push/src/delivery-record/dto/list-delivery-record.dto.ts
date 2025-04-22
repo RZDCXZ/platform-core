@@ -27,6 +27,7 @@ export class ListDeliveryRecordQuery extends IntersectionType(
     "projectId",
     "messageId",
     "userId",
+    "recipientId",
     "channel",
     "language",
     "providerId",
