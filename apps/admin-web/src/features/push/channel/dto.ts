@@ -31,7 +31,5 @@ export const channelTypeUiList = [
   { value: 'SMS', text: '短信' },
   { value: 'EMAIL', text: '电子邮件' },
   { value: 'INBOX', text: '应用内消息' },
-  { value: 'MKT_SMS', text: '营销短信' },
-  { value: 'MKT_EMAIL', text: '营销邮件' },
 ];
 export const toChannelTypeText = (type: MessageChannel) => channelTypeUiList.find((item) => item.value === type)?.text;

@@ -39,7 +39,7 @@ export type AndroidPushConfigVendor = {
     /**
      * Firebase推送
      */
-    fcm?: (VendorChannelConfig);
+    fcm?: (FCMConfig);
 };
 
 export type AppPushChannelConfig = {
@@ -81,7 +81,6 @@ export type AppPushChannelStrategy = {
 };
 
 export type AppPushContent = {
-    action?: MessagePushActionEnum;
     /**
      * 语言
      */
@@ -110,6 +109,7 @@ export type AppPushContent = {
      * 角标数
      */
     badge?: number;
+    action?: AppPushContentAction;
     /**
      * 展示样式类型
      */
@@ -122,6 +122,18 @@ export type AppPushContent = {
      * 额外数据
      */
     extras?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
+};
+
+export type AppPushContentAction = {
+    type: MessagePushActionEnum;
+    /**
+     * URL、深链接或内部动作
+     */
+    value: string;
 };
 
 export type BaseDeleteDto = {
@@ -217,6 +229,54 @@ export type ChannelConfig = {
  */
 export type ChannelStatus = 'ACTIVE' | 'INACTIVE';
 
+export type CreateAppPushContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 推送标题
+     */
+    title?: string;
+    /**
+     * 推送内容
+     */
+    body: string;
+    /**
+     * 图标URL
+     */
+    icon?: string;
+    /**
+     * 大图URL
+     */
+    imageUrl?: string;
+    /**
+     * 提示音
+     */
+    sound?: string;
+    /**
+     * 角标数
+     */
+    badge?: number;
+    action?: AppPushContentAction;
+    /**
+     * 展示样式类型
+     */
+    displayType?: string;
+    /**
+     * 展示样式
+     */
+    displayStyle?: string;
+    /**
+     * 额外数据
+     */
+    extras?: string;
+};
+
 export type CreateChannelDto = {
     type: MessageChannel;
     status: ChannelStatus;
@@ -308,8 +368,94 @@ export type CreateDeliveryRecordDto = {
     extras?: string;
 };
 
+export type CreateEmailContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 邮件主题
+     */
+    subject: string;
+    /**
+     * 纯文本内容
+     */
+    textBody: string;
+    /**
+     * HTML内容
+     */
+    htmlBody: string;
+    /**
+     * 附件
+     */
+    attachments?: Array<EmailAttachment>;
+    /**
+     * 发件人
+     */
+    from?: (EmailFrom);
+    /**
+     * 回复地址
+     */
+    replyTo?: string;
+};
+
+export type CreateInboxContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 内容
+     */
+    content?: string;
+    /**
+     * HTML内容
+     */
+    html?: string;
+    /**
+     * Markdown内容
+     */
+    markdown?: string;
+    action?: AppPushContentAction;
+    /**
+     * 是否置顶
+     */
+    isPinned?: boolean;
+    /**
+     * 过期时间(秒)
+     */
+    expireAfter?: number;
+    /**
+     * 额外数据
+     */
+    extras?: string;
+};
+
+export type CreateMessageContentDto = {
+    appPush?: Array<CreateAppPushContentDto>;
+    inbox?: Array<CreateInboxContentDto>;
+    sms?: Array<CreateSMSContentDto>;
+    email?: Array<CreateEmailContentDto>;
+};
+
 export type CreateMessageDto = {
     status: MessageStatus;
+    /**
+     * 渠道特定内容
+     */
+    contents?: (CreateMessageContentDto);
     /**
      * 所属项目的ID
      */
@@ -318,10 +464,6 @@ export type CreateMessageDto = {
      * 消息标题
      */
     title: string;
-    /**
-     * 渠道特定内容
-     */
-    contents?: (MessageContent);
     /**
      * 标签
      */
@@ -434,6 +576,33 @@ export type CreateRecipientDto = {
      * 偏好设置
      */
     preferences: (UserPreference);
+};
+
+export type CreateSMSContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 短信内容
+     */
+    content: string;
+    /**
+     * 短信签名
+     */
+    signature: string;
+    /**
+     * 短信模板ID
+     */
+    templateId?: string;
+    /**
+     * 模板变量
+     */
+    variables?: string;
 };
 
 export type CreateSMSTemplateDto = {
@@ -558,12 +727,10 @@ export type DeliveryRecord = {
 };
 
 export type DeliveryRecordContent = {
-    appPush?: Array<AppPushContent>;
-    inbox?: Array<InboxContent>;
-    sms?: Array<SMSContent>;
-    mktSMS?: Array<SMSContent>;
-    email?: Array<EmailContent>;
-    mktEmail?: Array<EmailContent>;
+    appPush?: AppPushContent;
+    inbox?: InboxContent;
+    sms?: SMSContent;
+    email?: EmailContent;
 };
 
 export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
@@ -684,6 +851,10 @@ export type EmailContent = {
      * 回复地址
      */
     replyTo?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
 };
 
 export type EmailFrom = {
@@ -701,6 +872,29 @@ export type EmailFrom = {
  * 推送环境
  */
 export type Environment = 'DEVELOPMENT' | 'PRODUCTION';
+
+export type FCMConfig = {
+    /**
+     * 是否启用
+     */
+    enabled: boolean;
+    /**
+     * Firebase 项目ID
+     */
+    projectId?: string;
+    /**
+     * 应用ID
+     */
+    applicationId?: string;
+    /**
+     * API密钥
+     */
+    apiKey?: string;
+    /**
+     * 消息发送者ID
+     */
+    messagingSenderId?: string;
+};
 
 export type HarmonyPushConfig = {
     /**
@@ -737,7 +931,6 @@ export type InboxChannelConfig = {
 };
 
 export type InboxContent = {
-    action?: MessagePushActionEnum;
     /**
      * 语言
      */
@@ -758,6 +951,7 @@ export type InboxContent = {
      * Markdown内容
      */
     markdown?: string;
+    action?: AppPushContentAction;
     /**
      * 是否置顶
      */
@@ -770,6 +964,10 @@ export type InboxContent = {
      * 额外数据
      */
     extras?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
 };
 
 export type IOSPushConfig = {
@@ -860,15 +1058,13 @@ export type Message = {
 /**
  * 渠道类型
  */
-export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKT_SMS' | 'MKT_EMAIL';
+export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX';
 
 export type MessageContent = {
     appPush?: Array<AppPushContent>;
     inbox?: Array<InboxContent>;
     sms?: Array<SMSContent>;
-    mktSMS?: Array<SMSContent>;
     email?: Array<EmailContent>;
-    mktEmail?: Array<EmailContent>;
 };
 
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
@@ -1138,8 +1334,6 @@ export type ProviderQuotas = {
     sms?: ProviderQuota;
     email?: ProviderQuota;
     inbox?: ProviderQuota;
-    mktSMS?: ProviderQuota;
-    mktEmail?: ProviderQuota;
 };
 
 /**
@@ -1235,7 +1429,7 @@ export type SMSChannelConfig = {
     /**
      * 签名配置
      */
-    signatures?: (SMSChannelSignature);
+    signatures?: Array<SMSChannelSignatureDoc>;
     /**
      * 限制配置
      */
@@ -1261,7 +1455,7 @@ export type SMSChannelLimits = {
     rateLimitPerMinute?: number;
 };
 
-export type SMSChannelSignature = {
+export type SMSChannelSignatureDoc = {
     /**
      * 默认签名
      */
@@ -1301,6 +1495,10 @@ export type SMSContent = {
      * 模板变量
      */
     variables?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
 };
 
 export type SMSTemplate = {
@@ -1456,10 +1654,6 @@ export type UpdateMessageDto = {
      */
     title?: string;
     /**
-     * 渠道特定内容
-     */
-    contents?: (MessageContent);
-    /**
      * 标签
      */
     tags?: Array<(string)>;
@@ -1479,6 +1673,10 @@ export type UpdateMessageDto = {
      */
     recipients?: (MessageRecipients);
     extras?: string;
+    /**
+     * 渠道特定内容
+     */
+    contents?: (CreateMessageContentDto);
 };
 
 export type UpdateProjectDto = {
@@ -2685,6 +2883,22 @@ export type ListDeliveryRecordsData = {
          */
         deliveredAt?: Date;
         /**
+         * 送达时间大于
+         */
+        deliveredAt_gt?: Date;
+        /**
+         * 送达时间大于等于
+         */
+        deliveredAt_gte?: Date;
+        /**
+         * 送达时间小于
+         */
+        deliveredAt_lt?: Date;
+        /**
+         * 送达时间小于等于
+         */
+        deliveredAt_lte?: Date;
+        /**
          * 设备ID
          */
         deviceId?: string;
@@ -2721,9 +2935,41 @@ export type ListDeliveryRecordsData = {
          */
         readAt?: Date;
         /**
+         * 阅读时间大于
+         */
+        readAt_gt?: Date;
+        /**
+         * 阅读时间大于等于
+         */
+        readAt_gte?: Date;
+        /**
+         * 阅读时间小于
+         */
+        readAt_lt?: Date;
+        /**
+         * 阅读时间小于等于
+         */
+        readAt_lte?: Date;
+        /**
          * 下次重试时间
          */
         retryAt?: Date;
+        /**
+         * 重试时间大于
+         */
+        retryAt_gt?: Date;
+        /**
+         * 重试时间大于等于
+         */
+        retryAt_gte?: Date;
+        /**
+         * 重试时间小于
+         */
+        retryAt_lt?: Date;
+        /**
+         * 重试时间小于等于
+         */
+        retryAt_lte?: Date;
         /**
          * 重试次数
          */
@@ -2732,7 +2978,26 @@ export type ListDeliveryRecordsData = {
          * 发送时间
          */
         sendAt?: Date;
-        status?: DeliveryStatus;
+        /**
+         * 发送时间大于
+         */
+        sendAt_gt?: Date;
+        /**
+         * 发送时间大于等于
+         */
+        sendAt_gte?: Date;
+        /**
+         * 发送时间小于
+         */
+        sendAt_lt?: Date;
+        /**
+         * 发送时间小于等于
+         */
+        sendAt_lte?: Date;
+        /**
+         * 状态
+         */
+        status?: Array<DeliveryStatus>;
         /**
          * 更新时间大于该时间
          */

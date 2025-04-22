@@ -69,7 +69,7 @@ const mockChannel = (
   projectId,
   providerIds,
   status: ChannelStatus.ACTIVE,
-  type: MessageChannel.APP_PUSH,
+  type: "APP_PUSH" as MessageChannel,
   name: faker.string.uuid(),
   createBy: new ObjectId().toString(),
 });

@@ -200,18 +200,6 @@ export class ProviderQuotasDoc {
   @Prop({ type: ProviderQuotaSchema })
   @ValidateNested()
   inbox?: ProviderQuota;
-
-  @IsOptional()
-  @Type(() => ProviderQuota)
-  @Prop({ type: ProviderQuotaSchema })
-  @ValidateNested()
-  mktSMS?: ProviderQuota;
-
-  @IsOptional()
-  @Type(() => ProviderQuota)
-  @Prop({ type: ProviderQuotaSchema })
-  @ValidateNested()
-  mktEmail?: ProviderQuota;
 }
 export const ProviderQuotasSchema =
   SchemaFactory.createForClass(ProviderQuotasDoc);

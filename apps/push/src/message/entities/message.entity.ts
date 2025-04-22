@@ -14,7 +14,9 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
+import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
@@ -25,8 +27,6 @@ export enum MessageChannel {
   SMS = "SMS",
   EMAIL = "EMAIL",
   INBOX = "INBOX",
-  MKT_SMS = "MKT_SMS", // 营销短信（营销类短信需要大批量推送，与送达率和费用有关）
-  MKT_EMAIL = "MKT_EMAIL", // 营销邮件（营销类邮件需要大批量推送，与送达率和费用有关）
 }
 
 // 消息状态枚举
@@ -44,6 +44,29 @@ export enum MessagePushActionEnum {
   URL = "URL",
   INTERNAL_ACTION = "INTERNAL_ACTION",
 }
+
+@Schema({ _id: false })
+export class AppPushContentActionDoc {
+  @IsNotEmpty()
+  @IsEnum(MessagePushActionEnum)
+  @ApiProperty({
+    enum: MessagePushActionEnum,
+    enumName: "MessagePushActionEnum",
+  })
+  @Prop()
+  type!: MessagePushActionEnum;
+
+  /**
+   * URL、深链接或内部动作
+   */
+  @IsNotEmpty()
+  @IsString()
+  value!: string;
+}
+export const AppPushContentActionSchema = SchemaFactory.createForClass(
+  AppPushContentActionDoc,
+);
+export class AppPushContentAction extends AppPushContentActionDoc {}
 
 @Schema({ _id: false })
 export class AppPushContentDoc {
@@ -104,13 +127,10 @@ export class AppPushContentDoc {
   badge?: number;
 
   @IsOptional()
-  @IsEnum(MessagePushActionEnum)
-  @ApiProperty({
-    enum: MessagePushActionEnum,
-    enumName: "MessagePushActionEnum",
-  })
-  @Prop()
-  action?: MessagePushActionEnum;
+  @Type(() => AppPushContentAction)
+  @Prop({ type: AppPushContentActionSchema })
+  @ValidateNested()
+  action?: AppPushContentAction;
 
   /**
    * 展示样式类型
@@ -135,6 +155,14 @@ export class AppPushContentDoc {
   @IsJSON()
   @Prop()
   extras?: string;
+
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
 }
 
 export const AppPushContentSchema =
@@ -182,6 +210,14 @@ export class SMSContentDoc {
   @IsJSON()
   @Prop()
   variables?: string;
+
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
 }
 
 export const SMSContentSchema = SchemaFactory.createForClass(SMSContentDoc);
@@ -298,6 +334,14 @@ export class EmailContentDoc {
   @IsString()
   @Prop()
   replyTo?: string;
+
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
 }
 export const EmailContentSchema = SchemaFactory.createForClass(EmailContentDoc);
 export class EmailContent extends EmailContentDoc {}
@@ -344,13 +388,10 @@ export class InboxContentDoc {
   markdown?: string;
 
   @IsOptional()
-  @IsEnum(MessagePushActionEnum)
-  @ApiProperty({
-    enum: MessagePushActionEnum,
-    enumName: "MessagePushActionEnum",
-  })
-  @Prop()
-  action?: MessagePushActionEnum;
+  @Type(() => AppPushContentAction)
+  @Prop({ type: AppPushContentActionSchema })
+  @ValidateNested()
+  action?: AppPushContentAction;
 
   /**
    * 是否置顶
@@ -375,6 +416,14 @@ export class InboxContentDoc {
   @IsJSON()
   @Prop()
   extras?: string;
+
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
 }
 export const InboxContentSchema = SchemaFactory.createForClass(InboxContentDoc);
 export class InboxContent extends InboxContentDoc {}
@@ -398,18 +447,8 @@ export class MessageContentDoc {
 
   @IsOptional()
   @IsArray()
-  @Prop({ type: [SMSContent], default: [] })
-  mktSMS?: SMSContent[];
-
-  @IsOptional()
-  @IsArray()
   @Prop({ type: [EmailContent], default: [] })
   email?: EmailContent[];
-
-  @IsOptional()
-  @IsArray()
-  @Prop({ type: [EmailContent], default: [] })
-  mktEmail?: EmailContent[];
 }
 export const MessageContentSchema =
   SchemaFactory.createForClass(MessageContentDoc);
@@ -630,3 +669,4 @@ export class MessageDoc extends MongoBaseDoc {
 export const MessageSchema = helper(SchemaFactory.createForClass(MessageDoc));
 export class Message extends IntersectionType(MessageDoc, MongoEntity) {}
 export type MessageDocument = Message & Document;
+MessageSchema.plugin(autopopulate);

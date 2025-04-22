@@ -10,9 +10,9 @@ import {
 import { InjectModel } from "@nestjs/mongoose";
 import dayjs from "@repo/ts-utils/dayjs";
 import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
-import { ObjectId } from "mongodb";
 import { Model } from "mongoose";
 
+import { ChannelService } from "src/channel/channel.service";
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
@@ -31,6 +31,25 @@ import {
   MessageStatus,
 } from "./entities/message.entity";
 
+const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
+  const { contents, ...rest } = dto;
+  return {
+    ...rest,
+    ...(contents && {
+      contents: Object.keys(contents).reduce((acc, key) => {
+        return {
+          ...acc,
+          [key]:
+            contents[key] &&
+            contents[key].map((content) => ({
+              ...content,
+              channel: content.channelId,
+            })),
+        };
+      }, {}),
+    }),
+  };
+};
 @Injectable()
 export class MessageService {
   constructor(
@@ -39,6 +58,7 @@ export class MessageService {
     @Inject(forwardRef(() => DeliveryRecordService))
     private readonly deliveryRecordService: DeliveryRecordService,
     private readonly projectService: ProjectService,
+    private readonly channelService: ChannelService,
   ) {}
 
   async checkParams(dto: CreateMessageDto | UpdateMessageDto) {
@@ -75,11 +95,49 @@ export class MessageService {
         });
       }
     }
+
+    if (dto.contents) {
+      for (const key of Object.keys(dto.contents)) {
+        if (!dto.contents[key]) {
+          continue;
+        }
+        for (let i = 0; i < dto.contents[key].length; i++) {
+          const content = dto.contents[key][i];
+          const channelId = content.channelId;
+          const channel = await this.channelService.get(channelId);
+          if (!channel) {
+            throw new BadRequestException({
+              code: errCodes.CHANNEL_NOT_FOUND,
+              message: `Channel ${channelId} not found.`,
+              details: [
+                {
+                  field: `contents.${key}[${i}].channelId`,
+                  message: `Channel ${channelId} not found.`,
+                },
+              ],
+            });
+          }
+
+          if (channel.type.toString() !== toUpperSnakeCase(key)) {
+            throw new BadRequestException({
+              code: errCodes.CHANNEL_TYPE_NOT_MATCH,
+              message: `Channel type ${channel.type} not match with message content type ${key}`,
+              details: [
+                {
+                  field: `contents.${key}[${i}].channelId`,
+                  message: `Channel type ${channel.type} not match with message content type ${key}`,
+                },
+              ],
+            });
+          }
+        }
+      }
+    }
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
     await this.checkParams(createDto);
-    const created = new this.MessageModel(createDto);
+    const created = new this.MessageModel(changeDto(createDto));
     return created.save();
   }
 
@@ -106,7 +164,7 @@ export class MessageService {
     updateDto: UpdateMessageDto,
   ): Promise<MessageDocument | null> {
     await this.checkParams(updateDto);
-    return this.MessageModel.findByIdAndUpdate(id, updateDto, {
+    return this.MessageModel.findByIdAndUpdate(id, changeDto(updateDto), {
       new: true,
     }).exec();
   }
@@ -279,10 +337,14 @@ export class MessageService {
                 channel: toUpperSnakeCase(key) as MessageChannel,
                 language: contents[key][0].languageCode,
                 contents: {
-                  [key]: contents[key],
+                  [key]: {
+                    ...contents[key][0],
+                    channel: contents[key][0].channel.id,
+                  },
                 },
-                // 暂时缺少数据
-                providerId: new ObjectId().toString(),
+                // 取第一个渠道的第一个提供商
+                providerId: contents[key][0].channel.providers[0].id,
+                createBy: message.createBy,
               });
             }
           });

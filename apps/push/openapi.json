@@ -1,5 +1,5 @@
 {
-  "hash": "7150641c4cc18cc112ed681238f8851fad1c5b21726ae3ddf25096b84f47bcbe",
+  "hash": "32f5d0216a3840e7e8ad0a040d2c022b8ddaee95d2ccc735d5d6fd58bf6a5c45",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3115,8 +3115,12 @@
             "name": "status",
             "required": false,
             "in": "query",
+            "description": "状态",
             "schema": {
-              "$ref": "#/components/schemas/DeliveryStatus"
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DeliveryStatus"
+              }
             }
           },
           {
@@ -3143,6 +3147,166 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "sendAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "发送时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sendAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "发送时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sendAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "发送时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sendAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "发送时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "送达时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "送达时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "送达时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "送达时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "阅读时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "阅读时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "阅读时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "阅读时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "重试时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "重试时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "重试时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "重试时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
             }
           },
           {
@@ -4116,6 +4280,34 @@
           "enabled"
         ]
       },
+      "FCMConfig": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Firebase 项目ID"
+          },
+          "applicationId": {
+            "type": "string",
+            "description": "应用ID"
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "API密钥"
+          },
+          "messagingSenderId": {
+            "type": "string",
+            "description": "消息发送者ID"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
       "AndroidPushConfigVendor": {
         "type": "object",
         "properties": {
@@ -4171,7 +4363,7 @@
             "description": "Firebase推送",
             "allOf": [
               {
-                "$ref": "#/components/schemas/VendorChannelConfig"
+                "$ref": "#/components/schemas/FCMConfig"
               }
             ]
           }
@@ -4270,7 +4462,7 @@
           "enable"
         ]
       },
-      "SMSChannelSignature": {
+      "SMSChannelSignatureDoc": {
         "type": "object",
         "properties": {
           "default": {
@@ -4317,11 +4509,10 @@
           },
           "signatures": {
             "description": "签名配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SMSChannelSignature"
-              }
-            ]
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SMSChannelSignatureDoc"
+            }
           },
           "limits": {
             "description": "限制配置",
@@ -4577,12 +4768,6 @@
           },
           "inbox": {
             "$ref": "#/components/schemas/ProviderQuota"
-          },
-          "mktSMS": {
-            "$ref": "#/components/schemas/ProviderQuota"
-          },
-          "mktEmail": {
-            "$ref": "#/components/schemas/ProviderQuota"
           }
         }
       },
@@ -4818,9 +5003,7 @@
           "APP_PUSH",
           "SMS",
           "EMAIL",
-          "INBOX",
-          "MKT_SMS",
-          "MKT_EMAIL"
+          "INBOX"
         ]
       },
       "ChannelStatus": {
@@ -5201,11 +5384,28 @@
           "INTERNAL_ACTION"
         ]
       },
-      "AppPushContent": {
+      "AppPushContentAction": {
         "type": "object",
         "properties": {
-          "action": {
+          "type": {
             "$ref": "#/components/schemas/MessagePushActionEnum"
+          },
+          "value": {
+            "type": "string",
+            "description": "URL、深链接或内部动作"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ]
+      },
+      "CreateAppPushContentDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
           },
           "languageCode": {
             "type": "string",
@@ -5235,6 +5435,9 @@
             "type": "number",
             "description": "角标数"
           },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
           "displayType": {
             "type": "string",
             "description": "展示样式类型"
@@ -5249,15 +5452,17 @@
           }
         },
         "required": [
+          "channelId",
           "languageCode",
           "body"
         ]
       },
-      "InboxContent": {
+      "CreateInboxContentDto": {
         "type": "object",
         "properties": {
-          "action": {
-            "$ref": "#/components/schemas/MessagePushActionEnum"
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
           },
           "languageCode": {
             "type": "string",
@@ -5279,6 +5484,9 @@
             "type": "string",
             "description": "Markdown内容"
           },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
           "isPinned": {
             "type": "boolean",
             "description": "是否置顶"
@@ -5293,13 +5501,18 @@
           }
         },
         "required": [
+          "channelId",
           "languageCode",
           "title"
         ]
       },
-      "SMSContent": {
+      "CreateSMSContentDto": {
         "type": "object",
         "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
           "languageCode": {
             "type": "string",
             "description": "语言"
@@ -5322,6 +5535,7 @@
           }
         },
         "required": [
+          "channelId",
           "languageCode",
           "content",
           "signature"
@@ -5365,9 +5579,13 @@
           "email"
         ]
       },
-      "EmailContent": {
+      "CreateEmailContentDto": {
         "type": "object",
         "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
           "languageCode": {
             "type": "string",
             "description": "语言"
@@ -5405,49 +5623,38 @@
           }
         },
         "required": [
+          "channelId",
           "languageCode",
           "subject",
           "textBody",
           "htmlBody"
         ]
       },
-      "MessageContent": {
+      "CreateMessageContentDto": {
         "type": "object",
         "properties": {
           "appPush": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AppPushContent"
+              "$ref": "#/components/schemas/CreateAppPushContentDto"
             }
           },
           "inbox": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/InboxContent"
+              "$ref": "#/components/schemas/CreateInboxContentDto"
             }
           },
           "sms": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/SMSContent"
-            }
-          },
-          "mktSMS": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SMSContent"
+              "$ref": "#/components/schemas/CreateSMSContentDto"
             }
           },
           "email": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/EmailContent"
-            }
-          },
-          "mktEmail": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmailContent"
+              "$ref": "#/components/schemas/CreateEmailContentDto"
             }
           }
         }
@@ -5557,6 +5764,14 @@
           "status": {
             "$ref": "#/components/schemas/MessageStatus"
           },
+          "contents": {
+            "description": "渠道特定内容",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreateMessageContentDto"
+              }
+            ]
+          },
           "projectId": {
             "type": "string",
             "description": "所属项目的ID"
@@ -5564,14 +5779,6 @@
           "title": {
             "type": "string",
             "description": "消息标题"
-          },
-          "contents": {
-            "description": "渠道特定内容",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MessageContent"
-              }
-            ]
           },
           "tags": {
             "description": "标签",
@@ -5610,6 +5817,243 @@
           "projectId",
           "title"
         ]
+      },
+      "AppPushContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "推送标题"
+          },
+          "body": {
+            "type": "string",
+            "description": "推送内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "图标URL"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "大图URL"
+          },
+          "sound": {
+            "type": "string",
+            "description": "提示音"
+          },
+          "badge": {
+            "type": "number",
+            "description": "角标数"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
+          "displayType": {
+            "type": "string",
+            "description": "展示样式类型"
+          },
+          "displayStyle": {
+            "type": "string",
+            "description": "展示样式"
+          },
+          "extras": {
+            "type": "string",
+            "description": "额外数据"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "body",
+          "channel"
+        ]
+      },
+      "InboxContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML内容"
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Markdown内容"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
+          "isPinned": {
+            "type": "boolean",
+            "description": "是否置顶"
+          },
+          "expireAfter": {
+            "type": "number",
+            "description": "过期时间(秒)"
+          },
+          "extras": {
+            "type": "string",
+            "description": "额外数据"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "title",
+          "channel"
+        ]
+      },
+      "SMSContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "content": {
+            "type": "string",
+            "description": "短信内容"
+          },
+          "signature": {
+            "type": "string",
+            "description": "短信签名"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "短信模板ID"
+          },
+          "variables": {
+            "type": "string",
+            "description": "模板变量"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "content",
+          "signature",
+          "channel"
+        ]
+      },
+      "EmailContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "subject": {
+            "type": "string",
+            "description": "邮件主题"
+          },
+          "textBody": {
+            "type": "string",
+            "description": "纯文本内容"
+          },
+          "htmlBody": {
+            "type": "string",
+            "description": "HTML内容"
+          },
+          "attachments": {
+            "description": "附件",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailAttachment"
+            }
+          },
+          "from": {
+            "description": "发件人",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailFrom"
+              }
+            ]
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "回复地址"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "subject",
+          "textBody",
+          "htmlBody",
+          "channel"
+        ]
+      },
+      "MessageContent": {
+        "type": "object",
+        "properties": {
+          "appPush": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppPushContent"
+            }
+          },
+          "inbox": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InboxContent"
+            }
+          },
+          "sms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SMSContent"
+            }
+          },
+          "email": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailContent"
+            }
+          }
+        }
       },
       "Message": {
         "type": "object",
@@ -5717,14 +6161,6 @@
             "type": "string",
             "description": "消息标题"
           },
-          "contents": {
-            "description": "渠道特定内容",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MessageContent"
-              }
-            ]
-          },
           "tags": {
             "description": "标签",
             "type": "array",
@@ -5755,6 +6191,14 @@
           },
           "extras": {
             "type": "string"
+          },
+          "contents": {
+            "description": "渠道特定内容",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreateMessageContentDto"
+              }
+            ]
           }
         }
       },
@@ -5775,40 +6219,16 @@
         "type": "object",
         "properties": {
           "appPush": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AppPushContent"
-            }
+            "$ref": "#/components/schemas/AppPushContent"
           },
           "inbox": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InboxContent"
-            }
+            "$ref": "#/components/schemas/InboxContent"
           },
           "sms": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SMSContent"
-            }
-          },
-          "mktSMS": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SMSContent"
-            }
+            "$ref": "#/components/schemas/SMSContent"
           },
           "email": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmailContent"
-            }
-          },
-          "mktEmail": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmailContent"
-            }
+            "$ref": "#/components/schemas/EmailContent"
           }
         }
       },

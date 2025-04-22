@@ -53,9 +53,7 @@ export type MessageContent = {
   appPush?: Array<AppPushContent>;
   inbox?: Array<InboxContent>;
   sms?: Array<SMSContent>;
-  mktSMS?: Array<SMSContent>;
   email?: Array<EmailContent>;
-  mktEmail?: Array<EmailContent>;
 };
 export type MessageStatusSummary = {
   total: number;

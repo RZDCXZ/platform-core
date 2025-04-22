@@ -2,7 +2,6 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
-  IsArray,
   IsDate,
   IsEnum,
   IsJSON,
@@ -17,10 +16,14 @@ import {
 import { helper } from "src/lib/mongoose-helper";
 import {
   AppPushContent,
+  AppPushContentSchema,
   EmailContent,
+  EmailContentSchema,
   InboxContent,
+  InboxContentSchema,
   MessageChannel,
   SMSContent,
+  SMSContentSchema,
 } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
@@ -39,34 +42,28 @@ export enum DeliveryStatus {
 @Schema({ _id: false })
 export class DeliveryRecordContentDoc {
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [AppPushContent], default: [] })
-  appPush?: AppPushContent[];
+  @Type(() => AppPushContent)
+  @Prop({ type: AppPushContentSchema })
+  @ValidateNested()
+  appPush?: AppPushContent;
 
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [InboxContent], default: [] })
-  inbox?: InboxContent[];
+  @Type(() => InboxContent)
+  @Prop({ type: InboxContentSchema })
+  @ValidateNested()
+  inbox?: InboxContent;
 
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [SMSContent], default: [] })
-  sms?: SMSContent[];
+  @Type(() => SMSContent)
+  @Prop({ type: SMSContentSchema })
+  @ValidateNested()
+  sms?: SMSContent;
 
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [SMSContent], default: [] })
-  mktSMS?: SMSContent[];
-
-  @IsOptional()
-  @IsArray()
-  @Prop({ type: [EmailContent], default: [] })
-  email?: EmailContent[];
-
-  @IsOptional()
-  @IsArray()
-  @Prop({ type: [EmailContent], default: [] })
-  mktEmail?: EmailContent[];
+  @Type(() => EmailContent)
+  @Prop({ type: EmailContentSchema })
+  @ValidateNested()
+  email?: EmailContent;
 }
 export const DeliveryRecordContentSchema = helper(
   SchemaFactory.createForClass(DeliveryRecordContentDoc),

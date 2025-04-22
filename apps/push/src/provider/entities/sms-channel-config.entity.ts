@@ -7,6 +7,7 @@ import {
   IsNotEmpty,
   IsBoolean,
   ValidateNested,
+  IsArray,
 } from "class-validator";
 
 /**
@@ -102,10 +103,9 @@ export class SMSChannelConfigDoc {
    * 签名配置
    */
   @IsOptional()
-  @Type(() => SMSChannelSignature)
-  @Prop({ type: SMSChannelSignatureSchema })
-  @ValidateNested()
-  signatures?: SMSChannelSignature;
+  @IsArray()
+  @Prop({ type: [SMSChannelSignatureDoc], default: [] })
+  signatures?: SMSChannelSignatureDoc[];
 
   /**
    * 限制配置

@@ -3,6 +3,7 @@ import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AuthClientModule } from "src/auth-client";
+import { ChannelModule } from "src/channel/channel.module";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordModule } from "src/delivery-record/delivery-record.module";
 import { ProjectModule } from "src/project/project.module";
@@ -20,6 +21,7 @@ import { SendMessageScheduleService } from "./send-message.schedule.service";
     ProjectModule,
     ProviderModule,
     AuthClientModule,
+    ChannelModule,
     forwardRef(() => DeliveryRecordModule),
     BullModule.registerQueue({
       name: JOB_SEND_MESSAGE,

@@ -12,7 +12,7 @@ export const cookPushChannels = async (count: number = 10) => {
   await Promise.all(
     Array.from({ length: count }).map(async () => {
       const dto: CreateChannelDto = {
-        type: faker.helpers.arrayElement(['APP_PUSH', 'SMS', 'EMAIL', 'INBOX', 'MKT_SMS', 'MKT_EMAIL']),
+        type: faker.helpers.arrayElement(['APP_PUSH', 'SMS', 'EMAIL', 'INBOX']),
         status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE']),
         projectId: faker.helpers.arrayElement(projectIds),
         name: faker.company.name(),

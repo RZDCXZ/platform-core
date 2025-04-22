@@ -40,12 +40,12 @@ export class SendMessageScheduleService {
     const limit = 1000;
     let deliveryRecords = await this.deliveryRecordService.list({
       messageId,
-      status: DeliveryStatus.PENDING,
+      status: [DeliveryStatus.PENDING],
       _limit: limit,
     });
     const total = await this.deliveryRecordService.count({
       messageId,
-      status: DeliveryStatus.PENDING,
+      status: [DeliveryStatus.PENDING],
     });
     let sent = 0;
     let delivered = 0;
@@ -56,7 +56,7 @@ export class SendMessageScheduleService {
         // 超时后将剩下的投递记录设置为已过期
         if (expiresAt && dayjs(expiresAt).isBefore(dayjs())) {
           await this.deliveryRecordService.batchUpdateDeliveryRecord(
-            { messageId, status: DeliveryStatus.PENDING },
+            { messageId, status: [DeliveryStatus.PENDING] },
             { status: DeliveryStatus.EXPIRED },
           );
           break;
@@ -79,7 +79,7 @@ export class SendMessageScheduleService {
       }
       deliveryRecords = await this.deliveryRecordService.list({
         messageId,
-        status: DeliveryStatus.PENDING,
+        status: [DeliveryStatus.PENDING],
         _limit: limit,
       });
     }

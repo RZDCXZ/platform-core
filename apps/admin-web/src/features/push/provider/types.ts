@@ -38,6 +38,15 @@ export type VendorChannelConfig = {
   settings?: string;
   statusMessage?: string;
 };
+
+export type FCMConfig = {
+  enabled: boolean;
+  projectId?: string;
+  applicationId?: string;
+  apiKey?: string;
+  messagingSenderId?: string;
+};
+
 export type AndroidPushConfigVendor = {
   xiaomi?: VendorChannelConfig;
   huawei?: VendorChannelConfig;
@@ -45,7 +54,7 @@ export type AndroidPushConfigVendor = {
   vivo?: VendorChannelConfig;
   meizu?: VendorChannelConfig;
   honor?: VendorChannelConfig;
-  fcm?: VendorChannelConfig;
+  fcm?: FCMConfig;
 };
 export type AndroidPushConfig = {
   packageName: string;
@@ -79,7 +88,7 @@ export type SMSChannelLimits = {
 };
 export type SMSChannelConfig = {
   enabled: boolean;
-  signatures?: SMSChannelSignature;
+  signatures?: Array<SMSChannelSignature>;
   limits?: SMSChannelLimits;
   region?: string;
 };
@@ -136,8 +145,6 @@ export type ProviderQuotas = {
   sms?: ProviderQuota;
   email?: ProviderQuota;
   inbox?: ProviderQuota;
-  mktSMS?: ProviderQuota;
-  mktEmail?: ProviderQuota;
 };
 export type Provider = {
   type: ProviderType;

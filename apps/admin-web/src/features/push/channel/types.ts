@@ -1,7 +1,7 @@
 import { Provider } from '../provider';
 
 export type ChannelStatus = 'ACTIVE' | 'INACTIVE';
-export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKT_SMS' | 'MKT_EMAIL';
+export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX';
 export interface Channel {
   type: MessageChannel;
   status: ChannelStatus;

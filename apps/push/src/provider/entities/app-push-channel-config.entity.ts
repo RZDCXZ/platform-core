@@ -118,6 +118,53 @@ export const VendorChannelConfigSchema = SchemaFactory.createForClass(
 );
 export class VendorChannelConfig extends VendorChannelConfigDoc {}
 
+// Firebase Cloud Messaging 配置
+// 用于配置 Google 推送服务
+@Schema({ _id: false })
+export class FCMConfigDoc {
+  /**
+   * 是否启用
+   */
+  @IsNotEmpty()
+  @IsBoolean()
+  @Prop()
+  enabled!: boolean;
+
+  /**
+   * Firebase 项目ID
+   **/
+  @IsOptional()
+  @IsString()
+  @Prop()
+  projectId?: string;
+
+  /**
+   * 应用ID
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  applicationId?: string;
+
+  /**
+   * API密钥
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  apiKey?: string;
+
+  /**
+   * 消息发送者ID
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  messagingSenderId?: string; // 消息发送者ID
+}
+export const FCMConfigSchema = SchemaFactory.createForClass(FCMConfigDoc);
+export class FCMConfig extends FCMConfigDoc {}
+
 /**
  * Android 推送配置
  * 各厂商通道配置
@@ -182,10 +229,10 @@ export class AndroidPushConfigVendorDoc {
    * Firebase推送
    */
   @IsOptional()
-  @Type(() => VendorChannelConfig)
-  @Prop({ type: VendorChannelConfigSchema })
+  @Type(() => FCMConfig)
+  @Prop({ type: FCMConfigSchema })
   @ValidateNested()
-  fcm?: VendorChannelConfig;
+  fcm?: FCMConfig;
 }
 export const AndroidPushConfigVendorSchema = SchemaFactory.createForClass(
   AndroidPushConfigVendorDoc,
