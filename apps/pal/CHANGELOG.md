@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.47.3](https://github.com/haivivi/platform-core/compare/pal-v1.47.2...pal-v1.47.3) (2025-04-23)
+
+
+### Bug Fixes
+
+* list access policy ([847deb5](https://github.com/haivivi/platform-core/commit/847deb5cc6213ccfbf0c9c0cbf3360b32d9859bd))
+
 ## [1.47.2](https://github.com/haivivi/platform-core/compare/pal-v1.47.1...pal-v1.47.2) (2025-04-22)
 
 
