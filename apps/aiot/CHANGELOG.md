@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.44.2](https://github.com/haivivi/platform-core/compare/aiot-v1.44.1...aiot-v1.44.2) (2025-04-22)
+
+
+### Bug Fixes
+
+* remove log ([a1bc1f4](https://github.com/haivivi/platform-core/commit/a1bc1f4f82c562d71083b4f6ee8f6ab25a52f390))
+
 ## [1.44.1](https://github.com/haivivi/platform-core/compare/aiot-v1.44.0...aiot-v1.44.1) (2025-04-18)
 
 ### Bug Fixes

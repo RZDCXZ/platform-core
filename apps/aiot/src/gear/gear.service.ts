@@ -74,9 +74,6 @@ export function mergeStats(dst: GearStats, src: GearStatsDto): GearStats {
       }
       continue;
     }
-    if (!dst[key] || !dst[key].update_at) {
-      console.log("Invalid gear stats", key, dst, src);
-    }
     const shouldUpdate =
       (src[key]?.update_at ?? 0) >= (dst[key]?.update_at ?? 0);
     const isInvalid = (dst[key]?.update_at ?? 0) > Date.now() + 10 * 60 * 1000;
