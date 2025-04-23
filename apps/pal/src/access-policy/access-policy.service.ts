@@ -354,11 +354,15 @@ export class AccessPolicyService {
         }
       });
       const [voices, characters, chatTopics] = await Promise.all([
-        this.voiceService.list({ id: voiceIds }),
+        this.voiceService.list({ id: voiceIds, _limit: voiceIds.length }),
         this.characterService.list({
           id: characterIds,
+          _limit: characterIds.length,
         }),
-        this.chatTopicService.list({ id: chatTopicIds }),
+        this.chatTopicService.list({
+          id: chatTopicIds,
+          _limit: chatTopicIds.length,
+        }),
       ]);
 
       return result.map<AccessPolicyListResult>((v) => {
