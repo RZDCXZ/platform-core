@@ -200,7 +200,6 @@ export type CreateProviderDto = {
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-
   quotas?: ProviderQuotas;
 };
 

@@ -118,4 +118,9 @@ export async function getProvider(id: string): Promise<Provider | undefined> {
   });
   return toProvider(res.data);
 }
-export const apiErrorMap: { [key: string]: { [key: string]: string } } = {};
+export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
+  VALIDATE_FAILED: {
+    'channelConfig.appPush.ios.environment': '推送环境值是 DEVELOPMENT 或 PRODUCTION ',
+    'channelConfig.email.smtp.port': '端口号必须是数字',
+  },
+};

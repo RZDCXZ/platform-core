@@ -36,3 +36,9 @@ export const providerTypeUiList = [
   { value: 'HUOSHAN', text: '火山云' },
 ];
 export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;
+
+export const booleanUiList = [
+  { value: true, text: '是' },
+  { value: false, text: '否' },
+];
+export const toBooleanText = (type: boolean) => booleanUiList.find((item) => item.value === type)?.text;

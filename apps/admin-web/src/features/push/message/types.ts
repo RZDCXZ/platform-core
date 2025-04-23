@@ -1,7 +1,11 @@
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED';
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
+export type AppPushContentAction = {
+  type: MessagePushActionEnum;
+  value: string;
+};
 export type AppPushContent = {
-  action?: MessagePushActionEnum;
+  action?: AppPushContentAction;
   languageCode: string;
   title?: string;
   body: string;
@@ -14,7 +18,7 @@ export type AppPushContent = {
   extras?: string;
 };
 export type InboxContent = {
-  action?: MessagePushActionEnum;
+  action?: AppPushContentAction;
   languageCode: string;
   title: string;
   content?: string;

@@ -1,12 +1,14 @@
 import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
+import { CommonUploader } from 'src/components/uploader';
 import { ProjectSelect } from 'src/features/push/project';
 import {
   apiErrorMap,
+  BooleanSelect,
   createProvider,
   getProvider,
   Provider,
@@ -55,6 +57,16 @@ const ProviderEditor: React.FC = () => {
   const handleFinished = async (values: any) => {
     const processedValues = {
       ...values,
+      channelConfig: {
+        ...values.channelConfig,
+        email: {
+          ...values.channelConfig.email,
+          smtp: {
+            ...values.channelConfig.email.smtp,
+            port: Number(values.channelConfig.email.smtp.port),
+          },
+        },
+      },
     };
     if (isEdit) {
       try {
@@ -185,6 +197,244 @@ const ProviderEditor: React.FC = () => {
               )}
             </Form.List>
           </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>推送通知</div>
+          </InFoTitle>
+          <Form.Item
+            label="是否启用"
+            name={['channelConfig', 'appPush', 'enable']}
+            rules={[{ required: true, message: '请选择是否启用' }]}
+          >
+            <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+          <Form.Item label="默认优先级" name={['channelConfig', 'appPush', 'strategy', 'defaultPriority']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Form.Item label="消息生存时间" name={['channelConfig', 'appPush', 'strategy', 'timeToLive']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Form.Item label="最大缓存消息数" name={['channelConfig', 'appPush', 'strategy', 'maxCacheSize']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>IOS推送通知</div>
+          </InFoTitle>
+          <Form.Item
+            label="应用包名"
+            name={['channelConfig', 'appPush', 'ios', 'bundleId']}
+            rules={[{ required: true, message: '请输入应用包名' }]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="APNs推送证书" name={['channelConfig', 'appPush', 'ios', 'apnsCertificate']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="证书密码" name={['channelConfig', 'appPush', 'ios', 'certificatePassword']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="推送环境"
+            name={['channelConfig', 'appPush', 'ios', 'environment']}
+            rules={[{ required: true, message: '请输入推送环境' }]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>FCM配置</div>
+          </InFoTitle>
+          <Form.Item
+            label="是否启用"
+            name={['channelConfig', 'appPush', 'android', 'vendors', 'fcm', 'enabled']}
+            rules={[{ required: true, message: '请选择是否启用' }]}
+          >
+            <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="应用标识"
+            name={['channelConfig', 'appPush', 'android', 'packageName']}
+            rules={[{ required: true, message: '请输入应用标识' }]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="firebase项目 ID"
+            name={['channelConfig', 'appPush', 'android', 'vendors', 'fcm', 'projectId']}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="应用 ID" name={['channelConfig', 'appPush', 'android', 'vendors', 'fcm', 'applicationId']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="API 密码" name={['channelConfig', 'appPush', 'android', 'vendors', 'fcm', 'apiKey']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="消息发送者 ID"
+            name={['channelConfig', 'appPush', 'android', 'vendors', 'fcm', 'messagingSenderId']}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>鸿蒙推送通知</div>
+          </InFoTitle>
+          <Form.Item
+            label="应用标识"
+            name={['channelConfig', 'appPush', 'harmony', 'packageName']}
+            rules={[{ required: true, message: '请输入应用标识' }]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>短信</div>
+          </InFoTitle>
+          <Form.Item
+            label="是否启用"
+            name={['channelConfig', 'sms', 'enabled']}
+            rules={[{ required: true, message: '请选择是否启用' }]}
+          >
+            <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+          <Form.Item label="">
+            <TableHeader>
+              <div className="type">默认签名</div>
+              <div className="content">验证码签名</div>
+              <div className="password">通知签名</div>
+              <div className="env">营销签名</div>
+            </TableHeader>
+          </Form.Item>
+          <Form.Item label="" name={['channelConfig', 'sms', 'signatures']}>
+            <Form.List name={['channelConfig', 'sms', 'signatures']}>
+              {(fields, { add, remove }) => (
+                <>
+                  {fields.map((field) => (
+                    <Space key={field.key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                      <Form.Item {...field} name={[field.name, 'default']}>
+                        <Input placeholder="默认签名" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item {...field} name={[field.name, 'verify']}>
+                        <Input placeholder="验证码签名" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item {...field} name={[field.name, 'notice']}>
+                        <Input placeholder="通知签名" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item {...field} name={[field.name, 'marketing']}>
+                        <Input placeholder="营销签名" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                      <MinusCircleOutlined onClick={() => remove(field.name)} />
+                    </Space>
+                  ))}
+                  <Form.Item>
+                    <Button type="link" onClick={() => add()} icon={<PlusOutlined />}>
+                      新增
+                    </Button>
+                  </Form.Item>
+                </>
+              )}
+            </Form.List>
+          </Form.Item>
+          <Form.Item label="最大长度" name={['channelConfig', 'sms', 'limits', 'maxLength']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Form.Item label="每日限额" name={['channelConfig', 'sms', 'limits', 'dailyLimit']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Form.Item label="每分钟限制" name={['channelConfig', 'sms', 'limits', 'rateLimitPerMinute']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Form.Item label="地区" name={['channelConfig', 'sms', 'region']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>电子邮件</div>
+          </InFoTitle>
+          <Form.Item
+            label="是否启用"
+            name={['channelConfig', 'email', 'enabled']}
+            rules={[{ required: true, message: '请选择是否启用' }]}
+          >
+            <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+
+          <Form.Item
+            label="服务器地址"
+            name={['channelConfig', 'email', 'smtp', 'host']}
+            rules={[{ required: true, message: '请输入服务器地址' }]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="端口号"
+            name={['channelConfig', 'email', 'smtp', 'port']}
+            rules={[{ required: true, message: '请输入端口号' }]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="是否使用安全链接"
+            name={['channelConfig', 'email', 'smtp', 'secure']}
+            rules={[{ required: true, message: '请输入安全链接' }]}
+          >
+            <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+          <Form.Item label="用户名" name={['channelConfig', 'email', 'smtp', 'username']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="密码" name={['channelConfig', 'email', 'smtp', 'password']}>
+            <Input.Password placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="发件人邮箱"
+            name={['channelConfig', 'email', 'sender', 'email']}
+            rules={[{ required: true, message: '请输入发件人邮箱' }]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="发件人名称" name={['channelConfig', 'email', 'sender', 'name']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="模版 ID 映射" name={['channelConfig', 'email', 'templates']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="最大附件大小" name={['channelConfig', 'email', 'limits', 'maxAttachmentSize']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="每日发送限制" name={['channelConfig', 'email', 'limits', 'dailyLimit']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Form.Item label="最大收件人数" name={['channelConfig', 'email', 'limits', 'maxRecipients']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>应用内消息</div>
+          </InFoTitle>
+          <Form.Item
+            label="是否启用"
+            name={['channelConfig', 'inbox', 'enabled']}
+            rules={[{ required: true, message: '请选择是否启用' }]}
+          >
+            <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+
+          <Form.Item label="默认图标" name={['channelConfig', 'inbox', 'defaultIcon']}>
+            <CommonUploader dir="push/privider" maxFiles={1} />
+          </Form.Item>
+          <Form.Item label="默认操作" name={['channelConfig', 'inbox', 'defaultAction']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="最大保留天数" name={['channelConfig', 'inbox', 'maxRetention']}>
+            <InputNumber placeholder="请输入" min={1} />
+          </Form.Item>
+          <Form.Item label="是否显示角标" name={['channelConfig', 'inbox', 'badgeEnabled']}>
+            <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

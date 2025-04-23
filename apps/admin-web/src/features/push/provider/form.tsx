@@ -1,6 +1,6 @@
 import { Select } from 'antd';
 
-import { providerStatusUiList, providerTypeUiList } from './dto';
+import { booleanUiList, providerStatusUiList, providerTypeUiList } from './dto';
 
 export function ProviderStatusSelect({ ...props }) {
   return (
@@ -18,6 +18,17 @@ export function ProviderTypeSelect({ ...props }) {
     <Select placeholder="请选择" showSearch optionFilterProp="children" {...props}>
       {providerTypeUiList.map((item) => (
         <Select.Option key={item.value} value={item.value}>
+          {item.text}
+        </Select.Option>
+      ))}
+    </Select>
+  );
+}
+export function BooleanSelect({ ...props }) {
+  return (
+    <Select placeholder="请选择" optionFilterProp="children" {...props}>
+      {booleanUiList.map((item) => (
+        <Select.Option key={item.text} value={item.value}>
           {item.text}
         </Select.Option>
       ))}
