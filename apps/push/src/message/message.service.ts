@@ -40,12 +40,10 @@ const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
       contents: Object.keys(contents).reduce((acc, key) => {
         return {
           ...acc,
-          [key]:
-            contents[key] &&
-            contents[key].map((content) => ({
-              ...content,
-              channel: content.channelId,
-            })),
+          [key]: contents[key] && {
+            ...contents[key],
+            channel: contents[key].channelId,
+          },
         };
       }, {}),
     }),
@@ -329,7 +327,7 @@ export class MessageService {
       for (const user of users.data) {
         contents &&
           Object.keys(contents).forEach((key) => {
-            if (contents[key].length > 0) {
+            if (contents[key]) {
               deliveryRecordsData.push({
                 status: DeliveryStatus.PENDING,
                 projectId,
@@ -338,15 +336,15 @@ export class MessageService {
                 // 由于现在使用的是全量userId，不一定有对应的recipient，暂时随机
                 recipientId: new ObjectId().toString(),
                 channel: toUpperSnakeCase(key) as MessageChannel,
-                language: contents[key][0].languageCode,
+                language: contents[key].languageItems[0].languageCode,
                 contents: {
                   [key]: {
-                    ...contents[key][0],
-                    channel: contents[key][0].channel.id,
+                    ...contents[key].languageItems[0],
+                    channel: contents[key].channel.id,
                   },
                 },
-                // 取第一个渠道的第一个提供商
-                providerId: contents[key][0].channel.providers[0].id,
+                // 取渠道的第一个提供商
+                providerId: contents[key].channel.providers[0].id,
                 createBy: message.createBy,
               });
             }

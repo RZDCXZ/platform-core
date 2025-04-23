@@ -33,6 +33,24 @@ import {
 } from "./entities/delivery-record.entity";
 import { DeliveryStatus } from "./entities/delivery-record.entity";
 
+const changeDto = (dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) => {
+  const { contents, ...rest } = dto;
+  return {
+    ...rest,
+    ...(contents && {
+      contents: Object.keys(contents).reduce((acc, key) => {
+        return {
+          ...acc,
+          [key]: contents[key] && {
+            ...contents[key],
+            channel: contents[key].channelId,
+          },
+        };
+      }, {}),
+    }),
+  };
+};
+
 @Injectable()
 export class DeliveryRecordService {
   constructor(
@@ -151,7 +169,7 @@ export class DeliveryRecordService {
     createDto: CreateDeliveryRecordDto,
   ): Promise<DeliveryRecordDocument> {
     await this.checkParams(createDto);
-    const created = new this.DeliveryRecordModel(createDto);
+    const created = new this.DeliveryRecordModel(changeDto(createDto));
     return created.save();
   }
 
@@ -178,9 +196,13 @@ export class DeliveryRecordService {
     updateDto: UpdateDeliveryRecordDto,
   ): Promise<DeliveryRecordDocument | null> {
     await this.checkParams(updateDto);
-    return this.DeliveryRecordModel.findByIdAndUpdate(id, updateDto, {
-      new: true,
-    }).exec();
+    return this.DeliveryRecordModel.findByIdAndUpdate(
+      id,
+      changeDto(updateDto),
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {

@@ -82,6 +82,22 @@ export type AppPushChannelStrategy = {
 
 export type AppPushContent = {
     /**
+     * 渠道
+     */
+    channel: (Channel);
+    languageItems: Array<AppPushContentLanguageItem>;
+};
+
+export type AppPushContentAction = {
+    type: MessagePushActionEnum;
+    /**
+     * URL、深链接或内部动作
+     */
+    value: string;
+};
+
+export type AppPushContentLanguageItem = {
+    /**
      * 语言
      */
     languageCode: string;
@@ -122,18 +138,6 @@ export type AppPushContent = {
      * 额外数据
      */
     extras?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type AppPushContentAction = {
-    type: MessagePushActionEnum;
-    /**
-     * URL、深链接或内部动作
-     */
-    value: string;
 };
 
 export type BaseDeleteDto = {
@@ -234,6 +238,35 @@ export type CreateAppPushContentDto = {
      * 渠道 ID
      */
     channelId: string;
+    languageItems: Array<AppPushContentLanguageItem>;
+};
+
+export type CreateChannelDto = {
+    type: MessageChannel;
+    status: ChannelStatus;
+    /**
+     * 提供商ID数组
+     */
+    providerIds?: Array<(string)>;
+    /**
+     * 项目ID
+     */
+    projectId: string;
+    /**
+     * 渠道名称
+     */
+    name: string;
+    /**
+     * 渠道状态描述信息
+     */
+    statusMessage?: string;
+};
+
+export type CreateDeliveryRecordAppPushContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
     /**
      * 语言
      */
@@ -277,30 +310,20 @@ export type CreateAppPushContentDto = {
     extras?: string;
 };
 
-export type CreateChannelDto = {
-    type: MessageChannel;
-    status: ChannelStatus;
-    /**
-     * 提供商ID数组
-     */
-    providerIds?: Array<(string)>;
-    /**
-     * 项目ID
-     */
-    projectId: string;
-    /**
-     * 渠道名称
-     */
-    name: string;
-    /**
-     * 渠道状态描述信息
-     */
-    statusMessage?: string;
+export type CreateDeliveryRecordContentDto = {
+    appPush?: CreateDeliveryRecordAppPushContentDto;
+    inbox?: CreateDeliveryRecordInboxContentDto;
+    sms?: CreateDeliveryRecordSMSContentDto;
+    email?: CreateDeliveryRecordEmailContentDto;
 };
 
 export type CreateDeliveryRecordDto = {
     channel: MessageChannel;
     status: DeliveryStatus;
+    /**
+     * 渠道特定内容
+     */
+    contents?: (CreateDeliveryRecordContentDto);
     /**
      * 项目ID
      */
@@ -321,7 +344,6 @@ export type CreateDeliveryRecordDto = {
      * 支持的语言列表
      */
     language: string;
-    contents?: DeliveryRecordContent;
     /**
      * 提供商ID
      */
@@ -372,7 +394,7 @@ export type CreateDeliveryRecordDto = {
     extras?: string;
 };
 
-export type CreateEmailContentDto = {
+export type CreateDeliveryRecordEmailContentDto = {
     /**
      * 渠道 ID
      */
@@ -407,7 +429,7 @@ export type CreateEmailContentDto = {
     replyTo?: string;
 };
 
-export type CreateInboxContentDto = {
+export type CreateDeliveryRecordInboxContentDto = {
     /**
      * 渠道 ID
      */
@@ -447,11 +469,54 @@ export type CreateInboxContentDto = {
     extras?: string;
 };
 
+export type CreateDeliveryRecordSMSContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 短信内容
+     */
+    content: string;
+    /**
+     * 短信签名
+     */
+    signature: string;
+    /**
+     * 短信模板ID
+     */
+    templateId?: string;
+    /**
+     * 模板变量
+     */
+    variables?: string;
+};
+
+export type CreateEmailContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
+    languageItems: Array<EmailContentLanguageItem>;
+};
+
+export type CreateInboxContentDto = {
+    /**
+     * 渠道 ID
+     */
+    channelId: string;
+    languageItems: Array<InboxContentLanguageItem>;
+};
+
 export type CreateMessageContentDto = {
-    appPush?: Array<CreateAppPushContentDto>;
-    inbox?: Array<CreateInboxContentDto>;
-    sms?: Array<CreateSMSContentDto>;
-    email?: Array<CreateEmailContentDto>;
+    appPush?: CreateAppPushContentDto;
+    inbox?: CreateInboxContentDto;
+    sms?: CreateSMSContentDto;
+    email?: CreateEmailContentDto;
 };
 
 export type CreateMessageDto = {
@@ -587,26 +652,7 @@ export type CreateSMSContentDto = {
      * 渠道 ID
      */
     channelId: string;
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 短信内容
-     */
-    content: string;
-    /**
-     * 短信签名
-     */
-    signature: string;
-    /**
-     * 短信模板ID
-     */
-    templateId?: string;
-    /**
-     * 模板变量
-     */
-    variables?: string;
+    languageItems: Array<SMSContentLanguageItem>;
 };
 
 export type CreateSMSTemplateDto = {
@@ -734,11 +780,161 @@ export type DeliveryRecord = {
     deleteBy?: string;
 };
 
+export type DeliveryRecordAppPushContent = {
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 推送标题
+     */
+    title?: string;
+    /**
+     * 推送内容
+     */
+    body: string;
+    /**
+     * 图标URL
+     */
+    icon?: string;
+    /**
+     * 大图URL
+     */
+    imageUrl?: string;
+    /**
+     * 提示音
+     */
+    sound?: string;
+    /**
+     * 角标数
+     */
+    badge?: number;
+    action?: AppPushContentAction;
+    /**
+     * 展示样式类型
+     */
+    displayType?: string;
+    /**
+     * 展示样式
+     */
+    displayStyle?: string;
+    /**
+     * 额外数据
+     */
+    extras?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
+};
+
 export type DeliveryRecordContent = {
-    appPush?: AppPushContent;
-    inbox?: InboxContent;
-    sms?: SMSContent;
-    email?: EmailContent;
+    appPush?: DeliveryRecordAppPushContent;
+    inbox?: DeliveryRecordInboxContent;
+    sms?: DeliveryRecordSMSContent;
+    email?: DeliveryRecordEmailContent;
+};
+
+export type DeliveryRecordEmailContent = {
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 邮件主题
+     */
+    subject: string;
+    /**
+     * 纯文本内容
+     */
+    textBody: string;
+    /**
+     * HTML内容
+     */
+    htmlBody: string;
+    /**
+     * 附件
+     */
+    attachments?: Array<EmailAttachment>;
+    /**
+     * 发件人
+     */
+    from?: (EmailFrom);
+    /**
+     * 回复地址
+     */
+    replyTo?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
+};
+
+export type DeliveryRecordInboxContent = {
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 内容
+     */
+    content?: string;
+    /**
+     * HTML内容
+     */
+    html?: string;
+    /**
+     * Markdown内容
+     */
+    markdown?: string;
+    action?: AppPushContentAction;
+    /**
+     * 是否置顶
+     */
+    isPinned?: boolean;
+    /**
+     * 过期时间(秒)
+     */
+    expireAfter?: number;
+    /**
+     * 额外数据
+     */
+    extras?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
+};
+
+export type DeliveryRecordSMSContent = {
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 短信内容
+     */
+    content: string;
+    /**
+     * 短信签名
+     */
+    signature: string;
+    /**
+     * 短信模板ID
+     */
+    templateId?: string;
+    /**
+     * 模板变量
+     */
+    variables?: string;
+    /**
+     * 渠道
+     */
+    channel: (Channel);
 };
 
 export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
@@ -832,6 +1028,14 @@ export type EmailChannelSmtp = {
 
 export type EmailContent = {
     /**
+     * 渠道
+     */
+    channel: (Channel);
+    languageItems: Array<EmailContentLanguageItem>;
+};
+
+export type EmailContentLanguageItem = {
+    /**
      * 语言
      */
     languageCode: string;
@@ -859,10 +1063,6 @@ export type EmailContent = {
      * 回复地址
      */
     replyTo?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
 };
 
 export type EmailFrom = {
@@ -940,6 +1140,14 @@ export type InboxChannelConfig = {
 
 export type InboxContent = {
     /**
+     * 渠道
+     */
+    channel: (Channel);
+    languageItems: Array<InboxContentLanguageItem>;
+};
+
+export type InboxContentLanguageItem = {
+    /**
      * 语言
      */
     languageCode: string;
@@ -972,10 +1180,6 @@ export type InboxContent = {
      * 额外数据
      */
     extras?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
 };
 
 export type IOSPushConfig = {
@@ -1069,10 +1273,10 @@ export type Message = {
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX';
 
 export type MessageContent = {
-    appPush?: Array<AppPushContent>;
-    inbox?: Array<InboxContent>;
-    sms?: Array<SMSContent>;
-    email?: Array<EmailContent>;
+    appPush?: AppPushContent;
+    inbox?: InboxContent;
+    sms?: SMSContent;
+    email?: EmailContent;
 };
 
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
@@ -1484,6 +1688,14 @@ export type SMSChannelSignatureDoc = {
 
 export type SMSContent = {
     /**
+     * 渠道
+     */
+    channel: (Channel);
+    languageItems: Array<SMSContentLanguageItem>;
+};
+
+export type SMSContentLanguageItem = {
+    /**
      * 语言
      */
     languageCode: string;
@@ -1503,10 +1715,6 @@ export type SMSContent = {
      * 模板变量
      */
     variables?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
 };
 
 export type SMSTemplate = {
@@ -1604,7 +1812,6 @@ export type UpdateDeliveryRecordDto = {
      * 支持的语言列表
      */
     language?: string;
-    contents?: DeliveryRecordContent;
     /**
      * 提供商ID
      */
@@ -1653,6 +1860,10 @@ export type UpdateDeliveryRecordDto = {
      * 元数据
      */
     extras?: string;
+    /**
+     * 渠道特定内容
+     */
+    contents?: (CreateDeliveryRecordContentDto);
 };
 
 export type UpdateMessageDto = {

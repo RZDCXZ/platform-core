@@ -17,6 +17,7 @@ import {
 } from "src/channel/entities/channel.entity";
 import { settings } from "src/config";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
+import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import {
   DeliveryRecord,
   DeliveryStatus,
@@ -125,7 +126,7 @@ const mockDeliveryRecord = (
   messageId: string,
   providerId: string,
   recipientId: string,
-) => ({
+): CreateDeliveryRecordDto => ({
   projectId,
   providerId,
   messageId,
@@ -171,24 +172,26 @@ const mockMessage = (
   status: MessageStatus.DRAFT,
   title: faker.string.alphanumeric(),
   contents: {
-    appPush: [
-      {
-        languageCode: "zh-CN",
-        title: faker.string.alphanumeric(),
-        body: faker.string.alphanumeric(),
-        icon: faker.string.alphanumeric(),
-        imageUrl: faker.string.alphanumeric(),
-        sound: faker.string.alphanumeric(),
-        badge: faker.number.int({ min: 0, max: 100 }),
-        action: {
-          type: MessagePushActionEnum.INTERNAL_ACTION,
-          value: "action",
+    appPush: {
+      channelId: appPushChannelId,
+      languageItems: [
+        {
+          languageCode: "zh-CN",
+          title: faker.string.alphanumeric(),
+          body: faker.string.alphanumeric(),
+          icon: faker.string.alphanumeric(),
+          imageUrl: faker.string.alphanumeric(),
+          sound: faker.string.alphanumeric(),
+          badge: faker.number.int({ min: 0, max: 100 }),
+          action: {
+            type: MessagePushActionEnum.INTERNAL_ACTION,
+            value: "action",
+          },
+          displayType: "type",
+          displayStyle: "style",
         },
-        displayType: "type",
-        displayStyle: "style",
-        channelId: appPushChannelId,
-      },
-    ],
+      ],
+    },
   },
   scheduledAt: dayjs().add(1, "d").toDate(),
   expiresAt: dayjs().add(3, "d").toDate(),
@@ -353,9 +356,9 @@ describe("MessageService", () => {
 
       const { contents, ...rest } = toBeCreated;
       expect(message).toMatchObject(rest);
-      expect(message.contents!.appPush).toHaveLength(1);
-      expect(message!.contents!.appPush![0]!.channel.id).toEqual(
-        contents!.appPush![0]!.channelId,
+      expect(message.contents!.appPush?.languageItems).toHaveLength(1);
+      expect(message!.contents!.appPush?.channel.id).toEqual(
+        contents!.appPush!.channelId,
       );
     });
   });

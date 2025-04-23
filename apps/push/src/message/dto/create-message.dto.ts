@@ -1,7 +1,6 @@
 import { OmitType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
-  IsArray,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
@@ -60,20 +59,24 @@ export class CreateEmailContentDto extends OmitType(EmailContentDoc, [
 
 export class CreateMessageContentDto {
   @IsOptional()
-  @IsArray()
-  appPush?: CreateAppPushContentDto[];
+  @Type(() => CreateAppPushContentDto)
+  @ValidateNested()
+  appPush?: CreateAppPushContentDto;
 
   @IsOptional()
-  @IsArray()
-  inbox?: CreateInboxContentDto[];
+  @Type(() => CreateInboxContentDto)
+  @ValidateNested()
+  inbox?: CreateInboxContentDto;
 
   @IsOptional()
-  @IsArray()
-  sms?: CreateSMSContentDto[];
+  @Type(() => CreateSMSContentDto)
+  @ValidateNested()
+  sms?: CreateSMSContentDto;
 
   @IsOptional()
-  @IsArray()
-  email?: CreateEmailContentDto[];
+  @Type(() => CreateEmailContentDto)
+  @ValidateNested()
+  email?: CreateEmailContentDto;
 }
 
 export class CreateMessageDto extends OmitType(MessageDoc, [

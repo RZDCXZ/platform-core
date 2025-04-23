@@ -61,6 +61,7 @@ export class AppPushContentActionDoc {
    */
   @IsNotEmpty()
   @IsString()
+  @Prop()
   value!: string;
 }
 export const AppPushContentActionSchema = SchemaFactory.createForClass(
@@ -69,7 +70,7 @@ export const AppPushContentActionSchema = SchemaFactory.createForClass(
 export class AppPushContentAction extends AppPushContentActionDoc {}
 
 @Schema({ _id: false })
-export class AppPushContentDoc {
+export class AppPushContentLanguageItemDoc {
   /**
    * 语言
    */
@@ -122,7 +123,7 @@ export class AppPushContentDoc {
    * 角标数
    */
   @IsOptional()
-  @IsString()
+  @IsNumber()
   @Prop()
   badge?: number;
 
@@ -155,7 +156,14 @@ export class AppPushContentDoc {
   @IsJSON()
   @Prop()
   extras?: string;
+}
+export const AppPushContentLanguageItemSchema = SchemaFactory.createForClass(
+  AppPushContentLanguageItemDoc,
+);
+export class AppPushContentLanguageItem extends AppPushContentLanguageItemDoc {}
 
+@Schema({ _id: false })
+export class AppPushContentDoc {
   /**
    * 渠道
    */
@@ -163,6 +171,12 @@ export class AppPushContentDoc {
   @IsMongoId()
   @Prop({ type: String, ref: "Channel", autopopulate: true })
   channel!: Channel;
+
+  @IsNotEmpty()
+  @Type(() => AppPushContentLanguageItem)
+  @Prop({ type: [AppPushContentLanguageItem] })
+  @ValidateNested({ each: true })
+  languageItems!: AppPushContentLanguageItem[];
 }
 
 export const AppPushContentSchema =
@@ -170,7 +184,7 @@ export const AppPushContentSchema =
 export class AppPushContent extends AppPushContentDoc {}
 
 @Schema({ _id: false })
-export class SMSContentDoc {
+export class SMSContentLanguageItemDoc {
   /**
    * 语言
    */
@@ -210,7 +224,14 @@ export class SMSContentDoc {
   @IsJSON()
   @Prop()
   variables?: string;
+}
+export const SMSContentLanguageItemSchema = SchemaFactory.createForClass(
+  SMSContentLanguageItemDoc,
+);
+export class SMSContentLanguageItem extends SMSContentLanguageItemDoc {}
 
+@Schema({ _id: false })
+export class SMSContentDoc {
   /**
    * 渠道
    */
@@ -218,6 +239,12 @@ export class SMSContentDoc {
   @IsMongoId()
   @Prop({ type: String, ref: "Channel", autopopulate: true })
   channel!: Channel;
+
+  @IsNotEmpty()
+  @Type(() => SMSContentLanguageItem)
+  @Prop({ type: [SMSContentLanguageItem] })
+  @ValidateNested({ each: true })
+  languageItems!: SMSContentLanguageItem[];
 }
 
 export const SMSContentSchema = SchemaFactory.createForClass(SMSContentDoc);
@@ -276,7 +303,7 @@ export const EmailFromSchema = SchemaFactory.createForClass(EmailFromDoc);
 export class EmailFrom extends EmailFromDoc {}
 
 @Schema({ _id: false })
-export class EmailContentDoc {
+export class EmailContentLanguageItemDoc {
   /**
    * 语言
    */
@@ -312,8 +339,8 @@ export class EmailContentDoc {
   /**
    * 附件
    */
-  @IsOptional()
-  @IsArray()
+  @IsNotEmpty()
+  @Type(() => EmailAttachment)
   @Prop({ type: [EmailAttachment], default: [] })
   @ValidateNested({ each: true })
   attachments?: EmailAttachment[];
@@ -334,7 +361,14 @@ export class EmailContentDoc {
   @IsString()
   @Prop()
   replyTo?: string;
+}
+export const EmailContentLanguageItemSchema = SchemaFactory.createForClass(
+  EmailContentLanguageItemDoc,
+);
+export class EmailContentLanguageItem extends EmailContentLanguageItemDoc {}
 
+@Schema({ _id: false })
+export class EmailContentDoc {
   /**
    * 渠道
    */
@@ -342,12 +376,17 @@ export class EmailContentDoc {
   @IsMongoId()
   @Prop({ type: String, ref: "Channel", autopopulate: true })
   channel!: Channel;
+
+  @IsNotEmpty()
+  @Type(() => EmailContentLanguageItem)
+  @Prop({ type: [EmailContentLanguageItem] })
+  @ValidateNested({ each: true })
+  languageItems!: EmailContentLanguageItem[];
 }
 export const EmailContentSchema = SchemaFactory.createForClass(EmailContentDoc);
 export class EmailContent extends EmailContentDoc {}
 
-@Schema({ _id: false })
-export class InboxContentDoc {
+export class InboxContentLanguageItemDoc {
   /**
    * 语言
    */
@@ -416,7 +455,13 @@ export class InboxContentDoc {
   @IsJSON()
   @Prop()
   extras?: string;
-
+}
+export const InboxContentLanguageItemSchema = SchemaFactory.createForClass(
+  InboxContentLanguageItemDoc,
+);
+export class InboxContentLanguageItem extends InboxContentLanguageItemDoc {}
+@Schema({ _id: false })
+export class InboxContentDoc {
   /**
    * 渠道
    */
@@ -424,6 +469,12 @@ export class InboxContentDoc {
   @IsMongoId()
   @Prop({ type: String, ref: "Channel", autopopulate: true })
   channel!: Channel;
+
+  @IsNotEmpty()
+  @Type(() => InboxContentLanguageItem)
+  @Prop({ type: [InboxContentLanguageItem] })
+  @ValidateNested({ each: true })
+  languageItems!: InboxContentLanguageItem[];
 }
 export const InboxContentSchema = SchemaFactory.createForClass(InboxContentDoc);
 export class InboxContent extends InboxContentDoc {}
@@ -431,24 +482,28 @@ export class InboxContent extends InboxContentDoc {}
 @Schema({ _id: false })
 export class MessageContentDoc {
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [AppPushContent], default: [] })
-  appPush?: AppPushContent[];
+  @Type(() => AppPushContent)
+  @Prop({ type: AppPushContentSchema })
+  @ValidateNested()
+  appPush?: AppPushContent;
 
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [InboxContent], default: [] })
-  inbox?: InboxContent[];
+  @Type(() => InboxContent)
+  @Prop({ type: InboxContentSchema })
+  @ValidateNested()
+  inbox?: InboxContent;
 
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [SMSContent], default: [] })
-  sms?: SMSContent[];
+  @Type(() => SMSContent)
+  @Prop({ type: SMSContentSchema })
+  @ValidateNested()
+  sms?: SMSContent;
 
   @IsOptional()
-  @IsArray()
-  @Prop({ type: [EmailContent], default: [] })
-  email?: EmailContent[];
+  @Type(() => EmailContent)
+  @Prop({ type: EmailContentSchema })
+  @ValidateNested()
+  email?: EmailContent;
 }
 export const MessageContentSchema =
   SchemaFactory.createForClass(MessageContentDoc);

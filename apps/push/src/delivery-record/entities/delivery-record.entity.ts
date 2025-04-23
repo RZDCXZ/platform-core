@@ -13,17 +13,14 @@ import {
   ValidateNested,
 } from "class-validator";
 
+import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
 import {
-  AppPushContent,
-  AppPushContentSchema,
-  EmailContent,
-  EmailContentSchema,
-  InboxContent,
-  InboxContentSchema,
+  AppPushContentLanguageItem,
+  EmailContentLanguageItem,
+  InboxContentLanguageItem,
   MessageChannel,
-  SMSContent,
-  SMSContentSchema,
+  SMSContentLanguageItem,
 } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
@@ -40,30 +37,92 @@ export enum DeliveryStatus {
 }
 
 @Schema({ _id: false })
+export class DeliveryRecordAppPushContentDoc extends AppPushContentLanguageItem {
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
+}
+
+export const DeliveryRecordAppPushContentSchema = SchemaFactory.createForClass(
+  DeliveryRecordAppPushContentDoc,
+);
+export class DeliveryRecordAppPushContent extends DeliveryRecordAppPushContentDoc {}
+
+@Schema({ _id: false })
+export class DeliveryRecordSMSContentDoc extends SMSContentLanguageItem {
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
+}
+
+export const DeliveryRecordSMSContentSchema = SchemaFactory.createForClass(
+  DeliveryRecordSMSContentDoc,
+);
+export class DeliveryRecordSMSContent extends DeliveryRecordSMSContentDoc {}
+
+@Schema({ _id: false })
+export class DeliveryRecordEmailContentDoc extends EmailContentLanguageItem {
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
+}
+export const DeliveryRecordEmailContentSchema = SchemaFactory.createForClass(
+  DeliveryRecordEmailContentDoc,
+);
+export class DeliveryRecordEmailContent extends DeliveryRecordEmailContentDoc {}
+
+@Schema({ _id: false })
+export class DeliveryRecordInboxContentDoc extends InboxContentLanguageItem {
+  /**
+   * 渠道
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  channel!: Channel;
+}
+export const DeliveryRecordInboxContentSchema = SchemaFactory.createForClass(
+  DeliveryRecordInboxContentDoc,
+);
+export class DeliveryRecordInboxContent extends DeliveryRecordInboxContentDoc {}
+
+@Schema({ _id: false })
 export class DeliveryRecordContentDoc {
   @IsOptional()
-  @Type(() => AppPushContent)
-  @Prop({ type: AppPushContentSchema })
+  @Type(() => DeliveryRecordAppPushContent)
+  @Prop({ type: DeliveryRecordAppPushContentSchema })
   @ValidateNested()
-  appPush?: AppPushContent;
+  appPush?: DeliveryRecordAppPushContent;
 
   @IsOptional()
-  @Type(() => InboxContent)
-  @Prop({ type: InboxContentSchema })
+  @Type(() => DeliveryRecordInboxContent)
+  @Prop({ type: DeliveryRecordInboxContentSchema })
   @ValidateNested()
-  inbox?: InboxContent;
+  inbox?: DeliveryRecordInboxContent;
 
   @IsOptional()
-  @Type(() => SMSContent)
-  @Prop({ type: SMSContentSchema })
+  @Type(() => DeliveryRecordSMSContent)
+  @Prop({ type: DeliveryRecordSMSContentSchema })
   @ValidateNested()
-  sms?: SMSContent;
+  sms?: DeliveryRecordSMSContent;
 
   @IsOptional()
-  @Type(() => EmailContent)
-  @Prop({ type: EmailContentSchema })
+  @Type(() => DeliveryRecordEmailContent)
+  @Prop({ type: DeliveryRecordEmailContentSchema })
   @ValidateNested()
-  email?: EmailContent;
+  email?: DeliveryRecordEmailContent;
 }
 export const DeliveryRecordContentSchema = helper(
   SchemaFactory.createForClass(DeliveryRecordContentDoc),

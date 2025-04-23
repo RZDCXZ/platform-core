@@ -1,5 +1,5 @@
 {
-  "hash": "e8564409e30773aaaac30aaf66d970bac4e7820602065ccd0c3db5647eb42b2f",
+  "hash": "a572942a9f4297dfefbfe9f92da6462eb86e04b79df91329b0307b5ca81dfd8b",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5409,13 +5409,9 @@
           "value"
         ]
       },
-      "CreateAppPushContentDto": {
+      "AppPushContentLanguageItem": {
         "type": "object",
         "properties": {
-          "channelId": {
-            "type": "string",
-            "description": "渠道 ID"
-          },
           "languageCode": {
             "type": "string",
             "description": "语言"
@@ -5461,18 +5457,32 @@
           }
         },
         "required": [
-          "channelId",
           "languageCode",
           "body"
         ]
       },
-      "CreateInboxContentDto": {
+      "CreateAppPushContentDto": {
         "type": "object",
         "properties": {
           "channelId": {
             "type": "string",
             "description": "渠道 ID"
           },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppPushContentLanguageItem"
+            }
+          }
+        },
+        "required": [
+          "channelId",
+          "languageItems"
+        ]
+      },
+      "InboxContentLanguageItem": {
+        "type": "object",
+        "properties": {
           "languageCode": {
             "type": "string",
             "description": "语言"
@@ -5510,18 +5520,32 @@
           }
         },
         "required": [
-          "channelId",
           "languageCode",
           "title"
         ]
       },
-      "CreateSMSContentDto": {
+      "CreateInboxContentDto": {
         "type": "object",
         "properties": {
           "channelId": {
             "type": "string",
             "description": "渠道 ID"
           },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InboxContentLanguageItem"
+            }
+          }
+        },
+        "required": [
+          "channelId",
+          "languageItems"
+        ]
+      },
+      "SMSContentLanguageItem": {
+        "type": "object",
+        "properties": {
           "languageCode": {
             "type": "string",
             "description": "语言"
@@ -5544,10 +5568,28 @@
           }
         },
         "required": [
-          "channelId",
           "languageCode",
           "content",
           "signature"
+        ]
+      },
+      "CreateSMSContentDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SMSContentLanguageItem"
+            }
+          }
+        },
+        "required": [
+          "channelId",
+          "languageItems"
         ]
       },
       "EmailAttachment": {
@@ -5588,13 +5630,9 @@
           "email"
         ]
       },
-      "CreateEmailContentDto": {
+      "EmailContentLanguageItem": {
         "type": "object",
         "properties": {
-          "channelId": {
-            "type": "string",
-            "description": "渠道 ID"
-          },
           "languageCode": {
             "type": "string",
             "description": "语言"
@@ -5632,39 +5670,45 @@
           }
         },
         "required": [
-          "channelId",
           "languageCode",
           "subject",
           "textBody",
           "htmlBody"
         ]
       },
+      "CreateEmailContentDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailContentLanguageItem"
+            }
+          }
+        },
+        "required": [
+          "channelId",
+          "languageItems"
+        ]
+      },
       "CreateMessageContentDto": {
         "type": "object",
         "properties": {
           "appPush": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateAppPushContentDto"
-            }
+            "$ref": "#/components/schemas/CreateAppPushContentDto"
           },
           "inbox": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateInboxContentDto"
-            }
+            "$ref": "#/components/schemas/CreateInboxContentDto"
           },
           "sms": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateSMSContentDto"
-            }
+            "$ref": "#/components/schemas/CreateSMSContentDto"
           },
           "email": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateEmailContentDto"
-            }
+            "$ref": "#/components/schemas/CreateEmailContentDto"
           }
         }
       },
@@ -5830,49 +5874,6 @@
       "AppPushContent": {
         "type": "object",
         "properties": {
-          "languageCode": {
-            "type": "string",
-            "description": "语言"
-          },
-          "title": {
-            "type": "string",
-            "description": "推送标题"
-          },
-          "body": {
-            "type": "string",
-            "description": "推送内容"
-          },
-          "icon": {
-            "type": "string",
-            "description": "图标URL"
-          },
-          "imageUrl": {
-            "type": "string",
-            "description": "大图URL"
-          },
-          "sound": {
-            "type": "string",
-            "description": "提示音"
-          },
-          "badge": {
-            "type": "number",
-            "description": "角标数"
-          },
-          "action": {
-            "$ref": "#/components/schemas/AppPushContentAction"
-          },
-          "displayType": {
-            "type": "string",
-            "description": "展示样式类型"
-          },
-          "displayStyle": {
-            "type": "string",
-            "description": "展示样式"
-          },
-          "extras": {
-            "type": "string",
-            "description": "额外数据"
-          },
           "channel": {
             "description": "渠道",
             "allOf": [
@@ -5880,52 +5881,22 @@
                 "$ref": "#/components/schemas/Channel"
               }
             ]
+          },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppPushContentLanguageItem"
+            }
           }
         },
         "required": [
-          "languageCode",
-          "body",
-          "channel"
+          "channel",
+          "languageItems"
         ]
       },
       "InboxContent": {
         "type": "object",
         "properties": {
-          "languageCode": {
-            "type": "string",
-            "description": "语言"
-          },
-          "title": {
-            "type": "string",
-            "description": "标题"
-          },
-          "content": {
-            "type": "string",
-            "description": "内容"
-          },
-          "html": {
-            "type": "string",
-            "description": "HTML内容"
-          },
-          "markdown": {
-            "type": "string",
-            "description": "Markdown内容"
-          },
-          "action": {
-            "$ref": "#/components/schemas/AppPushContentAction"
-          },
-          "isPinned": {
-            "type": "boolean",
-            "description": "是否置顶"
-          },
-          "expireAfter": {
-            "type": "number",
-            "description": "过期时间(秒)"
-          },
-          "extras": {
-            "type": "string",
-            "description": "额外数据"
-          },
           "channel": {
             "description": "渠道",
             "allOf": [
@@ -5933,37 +5904,22 @@
                 "$ref": "#/components/schemas/Channel"
               }
             ]
+          },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InboxContentLanguageItem"
+            }
           }
         },
         "required": [
-          "languageCode",
-          "title",
-          "channel"
+          "channel",
+          "languageItems"
         ]
       },
       "SMSContent": {
         "type": "object",
         "properties": {
-          "languageCode": {
-            "type": "string",
-            "description": "语言"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
-          "signature": {
-            "type": "string",
-            "description": "短信签名"
-          },
-          "templateId": {
-            "type": "string",
-            "description": "短信模板ID"
-          },
-          "variables": {
-            "type": "string",
-            "description": "模板变量"
-          },
           "channel": {
             "description": "渠道",
             "allOf": [
@@ -5971,53 +5927,22 @@
                 "$ref": "#/components/schemas/Channel"
               }
             ]
+          },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SMSContentLanguageItem"
+            }
           }
         },
         "required": [
-          "languageCode",
-          "content",
-          "signature",
-          "channel"
+          "channel",
+          "languageItems"
         ]
       },
       "EmailContent": {
         "type": "object",
         "properties": {
-          "languageCode": {
-            "type": "string",
-            "description": "语言"
-          },
-          "subject": {
-            "type": "string",
-            "description": "邮件主题"
-          },
-          "textBody": {
-            "type": "string",
-            "description": "纯文本内容"
-          },
-          "htmlBody": {
-            "type": "string",
-            "description": "HTML内容"
-          },
-          "attachments": {
-            "description": "附件",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmailAttachment"
-            }
-          },
-          "from": {
-            "description": "发件人",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailFrom"
-              }
-            ]
-          },
-          "replyTo": {
-            "type": "string",
-            "description": "回复地址"
-          },
           "channel": {
             "description": "渠道",
             "allOf": [
@@ -6025,42 +5950,33 @@
                 "$ref": "#/components/schemas/Channel"
               }
             ]
+          },
+          "languageItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailContentLanguageItem"
+            }
           }
         },
         "required": [
-          "languageCode",
-          "subject",
-          "textBody",
-          "htmlBody",
-          "channel"
+          "channel",
+          "languageItems"
         ]
       },
       "MessageContent": {
         "type": "object",
         "properties": {
           "appPush": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AppPushContent"
-            }
+            "$ref": "#/components/schemas/AppPushContent"
           },
           "inbox": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InboxContent"
-            }
+            "$ref": "#/components/schemas/InboxContent"
           },
           "sms": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SMSContent"
-            }
+            "$ref": "#/components/schemas/SMSContent"
           },
           "email": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmailContent"
-            }
+            "$ref": "#/components/schemas/EmailContent"
           }
         }
       },
@@ -6224,20 +6140,212 @@
           "EXPIRED"
         ]
       },
-      "DeliveryRecordContent": {
+      "CreateDeliveryRecordAppPushContentDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "推送标题"
+          },
+          "body": {
+            "type": "string",
+            "description": "推送内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "图标URL"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "大图URL"
+          },
+          "sound": {
+            "type": "string",
+            "description": "提示音"
+          },
+          "badge": {
+            "type": "number",
+            "description": "角标数"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
+          "displayType": {
+            "type": "string",
+            "description": "展示样式类型"
+          },
+          "displayStyle": {
+            "type": "string",
+            "description": "展示样式"
+          },
+          "extras": {
+            "type": "string",
+            "description": "额外数据"
+          }
+        },
+        "required": [
+          "channelId",
+          "languageCode",
+          "body"
+        ]
+      },
+      "CreateDeliveryRecordInboxContentDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML内容"
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Markdown内容"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
+          "isPinned": {
+            "type": "boolean",
+            "description": "是否置顶"
+          },
+          "expireAfter": {
+            "type": "number",
+            "description": "过期时间(秒)"
+          },
+          "extras": {
+            "type": "string",
+            "description": "额外数据"
+          }
+        },
+        "required": [
+          "channelId",
+          "languageCode",
+          "title"
+        ]
+      },
+      "CreateDeliveryRecordSMSContentDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "content": {
+            "type": "string",
+            "description": "短信内容"
+          },
+          "signature": {
+            "type": "string",
+            "description": "短信签名"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "短信模板ID"
+          },
+          "variables": {
+            "type": "string",
+            "description": "模板变量"
+          }
+        },
+        "required": [
+          "channelId",
+          "languageCode",
+          "content",
+          "signature"
+        ]
+      },
+      "CreateDeliveryRecordEmailContentDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "渠道 ID"
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "subject": {
+            "type": "string",
+            "description": "邮件主题"
+          },
+          "textBody": {
+            "type": "string",
+            "description": "纯文本内容"
+          },
+          "htmlBody": {
+            "type": "string",
+            "description": "HTML内容"
+          },
+          "attachments": {
+            "description": "附件",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailAttachment"
+            }
+          },
+          "from": {
+            "description": "发件人",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailFrom"
+              }
+            ]
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "回复地址"
+          }
+        },
+        "required": [
+          "channelId",
+          "languageCode",
+          "subject",
+          "textBody",
+          "htmlBody"
+        ]
+      },
+      "CreateDeliveryRecordContentDto": {
         "type": "object",
         "properties": {
           "appPush": {
-            "$ref": "#/components/schemas/AppPushContent"
+            "$ref": "#/components/schemas/CreateDeliveryRecordAppPushContentDto"
           },
           "inbox": {
-            "$ref": "#/components/schemas/InboxContent"
+            "$ref": "#/components/schemas/CreateDeliveryRecordInboxContentDto"
           },
           "sms": {
-            "$ref": "#/components/schemas/SMSContent"
+            "$ref": "#/components/schemas/CreateDeliveryRecordSMSContentDto"
           },
           "email": {
-            "$ref": "#/components/schemas/EmailContent"
+            "$ref": "#/components/schemas/CreateDeliveryRecordEmailContentDto"
           }
         }
       },
@@ -6249,6 +6357,14 @@
           },
           "status": {
             "$ref": "#/components/schemas/DeliveryStatus"
+          },
+          "contents": {
+            "description": "渠道特定内容",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreateDeliveryRecordContentDto"
+              }
+            ]
           },
           "projectId": {
             "type": "string",
@@ -6269,9 +6385,6 @@
           "language": {
             "type": "string",
             "description": "支持的语言列表"
-          },
-          "contents": {
-            "$ref": "#/components/schemas/DeliveryRecordContent"
           },
           "providerId": {
             "type": "string",
@@ -6336,6 +6449,231 @@
           "language",
           "providerId"
         ]
+      },
+      "DeliveryRecordAppPushContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "推送标题"
+          },
+          "body": {
+            "type": "string",
+            "description": "推送内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "图标URL"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "大图URL"
+          },
+          "sound": {
+            "type": "string",
+            "description": "提示音"
+          },
+          "badge": {
+            "type": "number",
+            "description": "角标数"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
+          "displayType": {
+            "type": "string",
+            "description": "展示样式类型"
+          },
+          "displayStyle": {
+            "type": "string",
+            "description": "展示样式"
+          },
+          "extras": {
+            "type": "string",
+            "description": "额外数据"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "body",
+          "channel"
+        ]
+      },
+      "DeliveryRecordInboxContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML内容"
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Markdown内容"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppPushContentAction"
+          },
+          "isPinned": {
+            "type": "boolean",
+            "description": "是否置顶"
+          },
+          "expireAfter": {
+            "type": "number",
+            "description": "过期时间(秒)"
+          },
+          "extras": {
+            "type": "string",
+            "description": "额外数据"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "title",
+          "channel"
+        ]
+      },
+      "DeliveryRecordSMSContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "content": {
+            "type": "string",
+            "description": "短信内容"
+          },
+          "signature": {
+            "type": "string",
+            "description": "短信签名"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "短信模板ID"
+          },
+          "variables": {
+            "type": "string",
+            "description": "模板变量"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "content",
+          "signature",
+          "channel"
+        ]
+      },
+      "DeliveryRecordEmailContent": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "subject": {
+            "type": "string",
+            "description": "邮件主题"
+          },
+          "textBody": {
+            "type": "string",
+            "description": "纯文本内容"
+          },
+          "htmlBody": {
+            "type": "string",
+            "description": "HTML内容"
+          },
+          "attachments": {
+            "description": "附件",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailAttachment"
+            }
+          },
+          "from": {
+            "description": "发件人",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailFrom"
+              }
+            ]
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "回复地址"
+          },
+          "channel": {
+            "description": "渠道",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Channel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "languageCode",
+          "subject",
+          "textBody",
+          "htmlBody",
+          "channel"
+        ]
+      },
+      "DeliveryRecordContent": {
+        "type": "object",
+        "properties": {
+          "appPush": {
+            "$ref": "#/components/schemas/DeliveryRecordAppPushContent"
+          },
+          "inbox": {
+            "$ref": "#/components/schemas/DeliveryRecordInboxContent"
+          },
+          "sms": {
+            "$ref": "#/components/schemas/DeliveryRecordSMSContent"
+          },
+          "email": {
+            "$ref": "#/components/schemas/DeliveryRecordEmailContent"
+          }
+        }
       },
       "DeliveryRecord": {
         "type": "object",
@@ -6494,9 +6832,6 @@
             "type": "string",
             "description": "支持的语言列表"
           },
-          "contents": {
-            "$ref": "#/components/schemas/DeliveryRecordContent"
-          },
           "providerId": {
             "type": "string",
             "description": "提供商ID"
@@ -6548,6 +6883,14 @@
           "extras": {
             "type": "string",
             "description": "元数据"
+          },
+          "contents": {
+            "description": "渠道特定内容",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreateDeliveryRecordContentDto"
+              }
+            ]
           }
         }
       }
