@@ -13,7 +13,7 @@ import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface HookProp {
   user: User;

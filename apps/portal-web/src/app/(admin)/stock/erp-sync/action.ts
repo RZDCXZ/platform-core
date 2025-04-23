@@ -13,7 +13,7 @@ import type {
 } from "@/features/erp-sync";
 import { getPartner } from "@/features/partner";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const getPartnerId = makeAction(
   async (scope: string) => {
@@ -21,7 +21,7 @@ export const getPartnerId = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.erpSync.view,
+      requiredPermissions: [permissions.erpSync.view],
     },
   },
 );
@@ -32,7 +32,7 @@ export const listErpSyncRecordByPartner = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.erpSync.view,
+      requiredPermissions: [permissions.erpSync.view],
     },
   },
 );
@@ -44,7 +44,7 @@ export const createErpSyncRecordWithBaseInfo = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.erpSync.create,
+      requiredPermissions: [permissions.erpSync.create],
     },
   },
 );
@@ -57,7 +57,7 @@ export const deleteErpSyncRecordById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.erpSync.delete,
+      requiredPermissions: [permissions.erpSync.delete],
     },
   },
 );

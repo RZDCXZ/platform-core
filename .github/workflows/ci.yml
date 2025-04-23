@@ -20,21 +20,12 @@ env:
   CLUSTER_DIR: ~/Workspace/z-ctyun-stage
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    secrets: inherit
+
   changes-detection:
     uses: ./.github/workflows/changes-detection.yml
-
-  test:
-    needs: changes-detection
-    uses: ./.github/workflows/test.yml
-    with:
-      aiot_changed: ${{ needs.changes-detection.outputs.aiot == 'true' }}
-      auth_changed: ${{ needs.changes-detection.outputs.auth == 'true' }}
-      pal_changed: ${{ needs.changes-detection.outputs.pal == 'true' }}
-      palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
-      pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
-      portal_changed: ${{ needs.changes-detection.outputs.portal == 'true' }}
-      push_changed: ${{ needs.changes-detection.outputs.push == 'true' }}
-    secrets: inherit
 
   aiot:
     needs: [changes-detection, test]

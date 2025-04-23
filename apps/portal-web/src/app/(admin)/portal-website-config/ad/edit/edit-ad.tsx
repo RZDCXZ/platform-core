@@ -14,7 +14,7 @@ import {
   FormAction,
 } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { AdInputItem, isFieldData } from "./ad-input-item";
 import { useEditPortalAd } from "./use-edit-ad";
@@ -56,7 +56,7 @@ export function EditPortalAd() {
         <FormLayout className="lg:grid-cols-4">
           <FormContainer className="!grid-cols-1 !gap-1">
             <PermissionGuard
-              requiredRoles={permissions.portalWebsiteConfig.create}
+              requiredPermissions={[permissions.portalWebsiteConfig.create]}
             >
               <FormItem className="flex items-center gap-2">
                 <Button

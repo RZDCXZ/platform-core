@@ -9,7 +9,7 @@ import {
 } from "@/app/(admin)/resources/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import type { Resource } from "@/features/resource";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditResource } from "./edit-resource";
 import { EditResourceProvider } from "./use-edit-resource";

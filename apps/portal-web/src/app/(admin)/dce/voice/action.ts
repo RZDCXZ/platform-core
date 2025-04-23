@@ -15,14 +15,14 @@ import {
   updateVoice,
 } from "@/features/voice/service";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllVoices = makeAction(
   async (query: ListVoiceQuery) => {
     const res = await listVoices(query);
     return res;
   },
-  { permission: { requiredRoles: [...permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const deleteVoiceById = makeAction(
@@ -33,7 +33,7 @@ export const deleteVoiceById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.delete,
+      requiredPermissions: [permissions.dce.delete],
     },
   },
 );
@@ -46,7 +46,7 @@ export const createVoiceWithBaseInfo = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.create,
+      requiredPermissions: [permissions.dce.create],
     },
   },
 );
@@ -59,7 +59,7 @@ export const updateVoiceAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.edit,
+      requiredPermissions: [permissions.dce.edit],
     },
   },
 );
@@ -71,7 +71,7 @@ export const deleteVoicesAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.delete,
+      requiredPermissions: [permissions.dce.delete],
     },
   },
 );
@@ -81,5 +81,5 @@ export const listAllTTSModels = makeAction(
     const res = await listTTSModels({ limit: 1000 });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dce.edit] } },
+  { permission: { requiredPermissions: [permissions.dce.edit] } },
 );

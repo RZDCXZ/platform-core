@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { UpdatePassword } from "./update-password";
 

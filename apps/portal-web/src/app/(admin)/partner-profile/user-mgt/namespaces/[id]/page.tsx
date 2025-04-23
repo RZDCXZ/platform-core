@@ -7,7 +7,7 @@ import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/act
 import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Namespace } from "@/features/namespace";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { NamesapceDetail } from "./namespace-detail";
 
@@ -40,8 +40,8 @@ async function NamespaceDetailPage({ params }: { params: { id: string } }) {
           <div className="flex items-center justify-start gap-2">
             <div>部门：{namespace.name}</div>
             <PermissionGuard
-              requiredRoles={
-                routes.apps.partnerProfile.namespace.edit.permission
+              requiredPermissions={
+                routes.apps.partnerProfile.namespace.edit.permissions
               }
             >
               <Link

@@ -8,7 +8,7 @@ import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { PortalStoreListTable } from "./store-table";
 
@@ -33,7 +33,9 @@ async function PortalStorelicationPage() {
         <div className="flex items-center justify-start gap-2">
           <div>「旺店通委外序列」导入配置</div>
           <PermissionGuard
-            requiredRoles={routes.apps.partnerProfile.wdt.store.edit.permission}
+            requiredPermissions={
+              routes.apps.partnerProfile.wdt.store.edit.permissions
+            }
           >
             <Link href={routes.apps.partnerProfile.wdt.store.edit.path}>
               <PencilLineIcon className="text-2xl text-[#1677FF]" />

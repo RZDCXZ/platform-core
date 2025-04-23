@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 const cookieKey = "__HAIVIVI_PORTAL__AUTHENTICATED__";
 
 export const updateAuthCookie = async (
-  data: { token: string; roles: string[] },
+  data: { token: string; },
   expires: Date,
 ) => {
   if (!data) {

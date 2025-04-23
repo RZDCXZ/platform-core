@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getBaseInfo } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { PortalBaseInfoCard } from "./base-info-card";
 
@@ -29,9 +29,7 @@ async function PortalBaseInfoPage() {
         <div className="flex items-center justify-start gap-2">
           <div>基本信息</div>
           <PermissionGuard
-            requiredRoles={
-              routes.apps.portalWebsiteConfig.baseInfo.edit.permission
-            }
+            requiredPermissions={routes.apps.portalWebsiteConfig.baseInfo.edit.permissions}
           >
             <Link href={routes.apps.portalWebsiteConfig.baseInfo.edit.path}>
               <PencilLineIcon

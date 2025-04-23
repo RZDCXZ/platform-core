@@ -18,7 +18,7 @@ import {
 import type { ListResourceLabelQuery } from "@/features/resource-label";
 import { listResourceLabel } from "@/features/resource-label";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllResource = makeAction(
   async (query: ListResourceQuery) => {
@@ -27,7 +27,7 @@ export const listAllResource = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.resource.view,
+      requiredPermissions: [permissions.resource.view],
     },
   },
 );
@@ -46,7 +46,7 @@ export const createResourceWithBaseInfo = makeAction(
   {
     customErrorCodes: resourceErrCodes,
     permission: {
-      requiredRoles: permissions.resource.create,
+      requiredPermissions: [permissions.resource.create],
     },
   },
 );
@@ -59,7 +59,7 @@ export const deleteResourceById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.resource.delete,
+      requiredPermissions: [permissions.resource.delete],
     },
   },
 );
@@ -79,7 +79,7 @@ export const updqateResourceById = makeAction(
   {
     customErrorCodes: resourceErrCodes,
     permission: {
-      requiredRoles: permissions.resource.edit,
+      requiredPermissions: [permissions.resource.edit],
     },
   },
 );
@@ -90,7 +90,7 @@ export const getResourceById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.resource.view,
+      requiredPermissions: [permissions.resource.view],
     },
   },
 );
@@ -102,9 +102,9 @@ export const listAllResourceLabel = makeAction(
   },
   {
     permission: {
-      requiredRoles: [
-        ...permissions.resource.view,
-        ...permissions.resourceLabels.view,
+      requiredPermissions: [
+        permissions.resource.view,
+        permissions.resourceLabels.view,
       ],
     },
   },

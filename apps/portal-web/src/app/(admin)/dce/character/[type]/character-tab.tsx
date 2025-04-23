@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { DceCharacterPage } from "./type";
 import { useCharacter } from "./use-character";

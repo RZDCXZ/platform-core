@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { PageContainer } from "@/components/page-container";
 import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import {

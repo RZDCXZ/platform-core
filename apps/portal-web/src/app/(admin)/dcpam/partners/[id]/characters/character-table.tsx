@@ -10,7 +10,7 @@ import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/character
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { CharacterInfo } from "./character-info";
 
@@ -51,7 +51,7 @@ function CharacterTable() {
     <>
       <Card>
         <CardBody>
-          <PermissionGuard requiredRoles={permissions.dcpam.edit}>
+          <PermissionGuard requiredPermissions={[permissions.dcpam.edit]}>
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-3" />
               <div className="inline-flex items-center gap-3">

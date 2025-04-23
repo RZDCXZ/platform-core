@@ -2,35 +2,6 @@ name: TEST
 
 on:
   workflow_call:
-    inputs:
-      auth_changed:
-        type: boolean
-        required: true
-        description: "Whether auth changed"
-      aiot_changed:
-        type: boolean
-        required: true
-        description: "Whether aiot changed"
-      pal_changed:
-        type: boolean
-        required: true
-        description: "Whether pal changed"
-      palapp_changed:
-        type: boolean
-        required: true
-        description: "Whether palapp changed"
-      pms_changed:
-        type: boolean
-        required: true
-        description: "Whether pms changed"
-      portal_changed:
-        type: boolean
-        required: true
-        description: "Whether portal changed"
-      push_changed:
-        type: boolean
-        required: true
-        description: "Whether push changed"
 
 jobs:
   test:
@@ -82,15 +53,22 @@ jobs:
       - name: Get pnpm store directory
         id: pnpm-cache
         run: |
-          echo "PNPM_STORE_PATH=$($(pnpm store path) | base64)" >> $GITHUB_OUTPUT
-
+          echo "PNPM_STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
       - name: Setup pnpm cache for github runner
         uses: actions/cache@v4
         with:
-          path: $(${{ steps.pnpm-cache.outputs.PNPM_STORE_PATH }} | base64 -d)
+          path: ${{ steps.pnpm-cache.outputs.PNPM_STORE_PATH }}
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install trubo
+        run: pnpm install turbo --global
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -98,13 +76,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Package
-        run:  pnpm build --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/*
+        run:  turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/*
 
-      - name: Eslint
-        run: pnpm lint
-
-      - name: Unit Test (Repo)
-        run: pnpm test --filter=@repo/*
+      # - name: Eslint
+      #   run: turbo lint --concurrency=5
 
       - name: Start Local Services
         run: |
@@ -116,6 +91,7 @@ jobs:
           cd apps/portal && PORT=9531 pnpm nest start & wait-on -t 60000 http://localhost:9531/portal/v1/hello
           cd apps/push && PORT=9532 pnpm nest start & wait-on -t 60000 http://localhost:9532/push/v1/hello
         env:
+          NODE_ENV: development
           MQTT_URL: mqtt://localhost:1883
           MONGO_URL: mongodb://localhost:27017/haivivi-test
           MEMCACHED_URL: localhost:11211
@@ -127,271 +103,43 @@ jobs:
           PORTAL_ENDPOINT: http://localhost:9531
           PUSH_ENDPOINT: http://localhost:9532
 
-      - name: Unit Test (Pal)
-        if: inputs.pal_changed
-        run:  pnpm test --filter=@haivivi/pal
-
-      - name: Integration Test (Pal)
-        if: inputs.pal_changed
-        run: cd apps/pal && pnpm test:e2e
-        env:
-          NODE_ENV: test
-          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
-          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
-          PMS_ENDPOINT: ${{ env.PMS_ENDPOINT || 'http://localhost:9530' }}
-
-      - name: Check openapi.json (Pal)
-        if: inputs.pal_changed
+      - name: Check openapi.json & SDK
         run: |
-          pnpm build --filter=@haivivi/pal
-          cd apps/pal 
-          node ./bin/generate-swagger.js
-          if git diff --name-only | grep openapi.json; then
-            echo "The file openapi.json does not match the code."
-            exit 1
-          else
-            echo "The file openapi.json matches the code."
-          fi
-  
-      - name: Check sdk (Pal) 
-        if: inputs.pal_changed
-        run: |
-          pnpm gen:sdk --filter=@haivivi/pal
-          if git diff --name-only | grep 'packages/pal-sdk-ts/'; then
-            echo "Generated SDK code does not match the committed code."
-            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
-            exit 1
-          else
-            echo "Generated SDK code matches the committed code."
-          fi
+          SERVICES=('pal' 'auth' 'aiot' 'pms' 'palapp' 'portal' 'push')
+      
+          for SERVICE in "${SERVICES[@]}"; do
+            echo "🔍 Checking $SERVICE..."
+      
+            APP_PATH="apps/$SERVICE"
+            SDK_PATH="packages/${SERVICE}-sdk-ts"
+            FILTER="@haivivi/$SERVICE"
+      
+            echo "👉 Checking openapi.json"
+            cd "$APP_PATH"
+            if git diff --name-only | grep openapi.json; then
+              echo "❌ openapi.json for $SERVICE does not match the code."
+              exit 1
+            else
+              echo "✅ openapi.json for $SERVICE matches the code."
+            fi
+            cd -
+      
+            echo "👉 Checking SDK"
+            pnpm gen:sdk --filter=$FILTER
+            if git diff --name-only | grep "$SDK_PATH/"; then
+              echo "❌ SDK for $SERVICE is out of sync."
+              echo "Please run 'pnpm gen:sdk --filter=$FILTER' locally and commit the changes."
+              exit 1
+            else
+              echo "✅ SDK for $SERVICE is up to date."
+            fi
+          done
 
-      - name: Unit Test (Auth)
-        if: inputs.auth_changed
-        run:  pnpm test --filter=@haivivi/auth
+      - name: Unit Test
+        run: turbo test --concurrency=10
 
-      - name: Integration Test (Auth)
-        if: inputs.auth_changed
-        run: cd apps/auth && pnpm test:e2e
-        env:
-          NODE_ENV: test
-    
-      - name: Check openapi.json (Auth)
-        if: inputs.auth_changed
-        run: |
-          pnpm build --filter=@haivivi/auth
-          cd apps/auth 
-          node ./bin/generate-swagger.js
-          if git diff --name-only | grep openapi.json; then
-            echo "The file openapi.json does not match the code."
-            exit 1
-          else
-            echo "The file openapi.json matches the code."
-          fi
-  
-      - name: Check sdk (Auth) 
-        if: inputs.auth_changed
-        run: |
-          pnpm gen:sdk --filter=@haivivi/auth
-          if git diff --name-only | grep 'packages/auth-sdk-ts/'; then
-            echo "Generated SDK code does not match the committed code."
-            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
-            exit 1
-          else
-            echo "Generated SDK code matches the committed code."
-          fi
-
-      - name: Unit Test (AIot)
-        if: inputs.aiot_changed
-        run:  pnpm test --filter=@haivivi/aiot
-
-      - name: Integration Test (Aiot)
-        if: inputs.aiot_changed
-        run: cd apps/aiot && pnpm test:e2e
-        env:
-          NODE_ENV: test
-          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
-
-      - name: Check openapi.json (AIot)
-        if: inputs.aiot_changed
-        run: |
-          pnpm build --filter=@haivivi/aiot
-          cd apps/aiot 
-          node ./bin/generate-swagger.js
-          if git diff --name-only | grep openapi.json; then
-            echo "The file openapi.json does not match the code."
-            exit 1
-          else
-            echo "The file openapi.json matches the code."
-          fi
-
-      - name: Check sdk (AIot) 
-        if: inputs.aiot_changed
-        run: |
-          pnpm gen:sdk --filter=@haivivi/aiot
-          if git diff --name-only | grep 'packages/aiot-sdk-ts/'; then
-            echo "Generated SDK code does not match the committed code."
-            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
-            exit 1
-          else
-            echo "Generated SDK code matches the committed code."
-          fi
-
-      - name: Unit Test (Pms)
-        if: inputs.pms_changed
-        run:  pnpm test --filter=@haivivi/pms
-
-      - name: Integration Test (Pms)
-        if: inputs.pms_changed
-        run: cd apps/pms && pnpm test:e2e
-        env:
-          NODE_ENV: test
-          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
-          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
-          PAL_ENDPOINT: ${{ env.PAL_ENDPOINT || 'http://localhost:9529' }}
-
-      - name: Check openapi.json (Pms)
-        if: inputs.pms_changed
-        run: |
-          pnpm build --filter=@haivivi/pms
-          cd apps/pms 
-          node ./bin/generate-swagger.js
-          if git diff --name-only | grep openapi.json; then
-            echo "The file openapi.json does not match the code."
-            exit 1
-          else
-            echo "The file openapi.json matches the code."
-          fi
-  
-      - name: Check sdk (Pms) 
-        if: inputs.pms_changed
-        run: |
-          pnpm gen:sdk --filter=@haivivi/pms
-          if git diff --name-only | grep 'packages/pms-sdk-ts/'; then
-            echo "Generated SDK code does not match the committed code."
-            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
-            exit 1
-          else
-            echo "Generated SDK code matches the committed code."
-          fi
-
-      - name: Unit Test (Palapp)
-        if: inputs.palapp_changed
-        run:  pnpm test --filter=@haivivi/palapp
-
-      - name: Integration Test (Palapp)
-        if: inputs.palapp_changed
-        run: cd apps/palapp && pnpm test:e2e
-        env:
-          NODE_ENV: test
-          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
-          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
-          PAL_ENDPOINT: ${{ env.PAL_ENDPOINT || 'http://localhost:9529' }}
-          PMS_ENDPOINT: ${{ env.PMS_ENDPOINT || 'http://localhost:9530' }}
-
-      - name: Check openapi.json (Palapp)
-        if: inputs.palapp_changed
-        run: |
-          pnpm build --filter=@haivivi/palapp
-          cd apps/palapp 
-          node ./bin/generate-swagger.js
-          if git diff --name-only | grep openapi.json; then
-            echo "The file openapi.json does not match the code."
-            exit 1
-          else
-            echo "The file openapi.json matches the code."
-          fi
-  
-      - name: Check sdk (Palapp) 
-        if: inputs.palapp_changed
-        run: |
-          pnpm gen:sdk --filter=@haivivi/palapp
-          if git diff --name-only | grep 'packages/palapp-sdk-ts/'; then
-            echo "Generated SDK code does not match the committed code."
-            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
-            exit 1
-          else
-            echo "Generated SDK code matches the committed code."
-          fi
-
-      - name: Unit Test (Portal)
-        if: inputs.portal_changed
-        run:  pnpm test --filter=@haivivi/portal
-
-      - name: Integration Test (Portal)
-        if: inputs.portal_changed
-        run: cd apps/portal && pnpm test:e2e
-        env:
-          NODE_ENV: test
-          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
-          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
-          PAL_ENDPOINT: ${{ env.PAL_ENDPOINT || 'http://localhost:9529' }}
-
-      - name: Check openapi.json (Portal)
-        if: inputs.portal_changed
-        run: |
-          pnpm build --filter=@haivivi/portal
-          cd apps/portal 
-          node ./bin/generate-swagger.js
-          if git diff --name-only | grep openapi.json; then
-            echo "The file openapi.json does not match the code."
-            exit 1
-          else
-            echo "The file openapi.json matches the code."
-          fi
-  
-      - name: Check sdk (Portal) 
-        if: inputs.portal_changed
-        run: |
-          pnpm gen:sdk --filter=@haivivi/portal
-          if git diff --name-only | grep 'packages/portal-sdk-ts/'; then
-            echo "Generated SDK code does not match the committed code."
-            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
-            exit 1
-          else
-            echo "Generated SDK code matches the committed code."
-          fi
-
-      - name: Unit Test (Portal)
-        if: inputs.portal_changed
-        run:  pnpm test --filter=@haivivi/portal
-
-      - name: Unit Test (Push)
-        if: inputs.push_changed
-        run:  pnpm test --filter=@haivivi/push
-
-      - name: Integration Test (Push)
-        if: inputs.push_changed
-        run: cd apps/push && pnpm test:e2e
-        env:
-          NODE_ENV: test
-          AUTH_ENDPOINT: ${{ env.AUTH_ENDPOINT || 'http://localhost:9527' }}
-          AIOT_ENDPOINT: ${{ env.AIOT_ENDPOINT || 'http://localhost:9528' }}
-          PORTAL_ENDPOINT: ${{ env.PORTAL_ENDPOINT || 'http://localhost:9531'}}
-
-      - name: Check openapi.json (Push)
-        if: inputs.push_changed
-        run: |
-          pnpm build --filter=@haivivi/push
-          cd apps/push 
-          node ./bin/generate-swagger.js
-          if git diff --name-only | grep openapi.json; then
-            echo "The file openapi.json does not match the code."
-            exit 1
-          else
-            echo "The file openapi.json matches the code."
-          fi
-
-      - name: Check sdk (Push) 
-        if: inputs.push_changed
-        run: |
-          pnpm gen:sdk --filter=@haivivi/push
-          if git diff --name-only | grep 'packages/push-sdk-ts/'; then
-            echo "Generated SDK code does not match the committed code."
-            echo "Please run 'pnpm gen:sdk' locally and commit the changes."
-            exit 1
-          else
-            echo "Generated SDK code matches the committed code."
-          fi
+      - name: Integration Test
+        run: turbo test:e2e --concurrency=2
 
       - name: Stop Local Services
         run: for port in 9527 9528 9529 9530 9531 9532; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done

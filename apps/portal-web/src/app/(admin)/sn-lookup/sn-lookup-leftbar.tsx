@@ -6,7 +6,7 @@ import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
 import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { useSnLookup } from "./use-sn-lookup";
 

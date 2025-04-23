@@ -16,7 +16,7 @@ import {
   sortingStateToString,
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-import { permissions } from "@/lib/routes";
+import { permissions, checkPermission } from "@/lib/route";
 
 import {
   setAccessPolicyInCharacters,
@@ -81,11 +81,12 @@ const useHook = ({
     state: { user },
   } = useAuthContext();
   useEffect(() => {
-    const requiredRoles = permissions.cdcc.publish;
-    const userRoles = user?.roles ?? [];
-    const hasPermission = requiredRoles.some((role) =>
-      userRoles.includes(role),
-    );
+    const requiredPermissions = [permissions.cdcc.publish];
+    const userRoles = user?.permissions ?? [];
+    const hasPermission = checkPermission({
+      requiredPermissions,
+      userPermissions: userRoles,
+    });
     setCanPublish(hasPermission);
   }, [user]);
   const tableInstance =

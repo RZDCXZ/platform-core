@@ -11,7 +11,7 @@ import { upsertBaseInfo } from "@/app/(admin)/portal-website-config/action";
 import type { PortalBaseInfo } from "@/features/portal-website-config";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface HookProp {
   baseInfo?: PortalBaseInfo;

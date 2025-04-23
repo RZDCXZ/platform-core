@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { CreateReseller } from "./create-reseller";
 import { CreateResellerProvider } from "./use-create-reseller";

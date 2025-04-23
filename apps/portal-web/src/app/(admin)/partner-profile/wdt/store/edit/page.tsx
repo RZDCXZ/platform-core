@@ -5,7 +5,7 @@ import { listAllResellers } from "@/app/(admin)/partner-profile/wdt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditPortalStoreList } from "./edit-store";
 import type { ListStore } from "./use-edit-store";

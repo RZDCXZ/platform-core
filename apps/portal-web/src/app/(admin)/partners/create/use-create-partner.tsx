@@ -12,7 +12,7 @@ import { createPartnerSchema } from "@/app/(admin)/partners/schema";
 import type { Namespace } from "@/features/namespace";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface HookProp {
   scopes: Namespace[];

@@ -8,7 +8,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Partner } from "@/features/partner";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<Partner>();
 export const partnerColumns = () => [
@@ -41,7 +41,7 @@ function PartnerTableAction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard
-        requiredRoles={routes.apps.dcpam.partner.show.permission}
+        requiredPermissions={[routes.apps.dcpam.partner.show.permission]}
       >
         <Link
           aria-label="Show partner link"

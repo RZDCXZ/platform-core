@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getBaseInfo } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditPortalBaseInfo } from "./edit-base-info";
 import { EditPortalBaseInfoProvider } from "./use-edit-base-info";

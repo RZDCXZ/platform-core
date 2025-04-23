@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getResellerById } from "@/app/(admin)/stock/reseller/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import type { Reseller } from "@/features/reseller";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditReseller } from "./edit-reseller";
 import { EditResellerProvider } from "./use-edit-reseller";

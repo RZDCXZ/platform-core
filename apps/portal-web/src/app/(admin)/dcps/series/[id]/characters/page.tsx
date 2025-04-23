@@ -8,7 +8,7 @@ import {
   type ListCharacterByPolicyQuery,
 } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import {

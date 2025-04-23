@@ -7,10 +7,10 @@ import { Menu, MenuDetails, MenuItem, MenuTitle } from "@repo/ui/menu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { checkPermission } from "@/components/permission-guard";
 import { useApplicationContext } from "@/contexts/application";
 import { menuHelper } from "@/helpers";
 import type { IMenuItem } from "@/types/layout/admin";
+import { checkPermission } from "@/lib/route";
 
 function LeftMenuItem({
   menuItem,
@@ -81,19 +81,19 @@ interface MenuListProps {
 
 export function MenuList({ menuItems = [] }: MenuListProps) {
   const pathname = usePathname();
-  const { roles } = useApplicationContext();
+  const { permissions } = useApplicationContext();
 
   const filteredMenuItems = useMemo(() => {
     const filteredItems = menuItems.filter((item) => {
       const hasPermission = checkPermission({
-        requiredRoles: item.permission || [],
-        userRoles: roles,
+        requiredPermissions: item.permissions || [],
+        userPermissions: permissions,
       });
       return hasPermission;
     });
 
     return filteredItems;
-  }, [menuItems, roles]);
+  }, [menuItems, permissions]);
 
   const activatedParents = useMemo(
     () =>

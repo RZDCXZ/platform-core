@@ -12,7 +12,7 @@ import {
   type ERPSyncRecord,
 } from "@/features/erp-sync";
 import { downloadFile } from "@/lib/file";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 interface ErpSyncRecordColumnsProps {
   onDelete: (id: string) => void;
@@ -94,7 +94,7 @@ export const getErpSyncRecordColumns = ({
       header: "操作",
       cell: ({ row }) => (
         <div className="inline-flex w-fit">
-          <PermissionGuard requiredRoles={permissions.erpSync.delete}>
+          <PermissionGuard requiredPermissions={[permissions.erpSync.delete]}>
             <Button
               aria-label="Dummy delete reseller"
               className="!text-error/70 hover:!bg-error/20"

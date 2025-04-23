@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { DceChatTopicPage } from "./type";
 import { useChatTopic } from "./use-chat-topic";

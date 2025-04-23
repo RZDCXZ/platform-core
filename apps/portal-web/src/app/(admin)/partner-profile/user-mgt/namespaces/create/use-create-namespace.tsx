@@ -12,7 +12,7 @@ import { createNamespaceSchema } from "@/app/(admin)/partner-profile/user-mgt/sc
 import { getRoleText } from "@/features/role";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface HookProp {
   parent: string;

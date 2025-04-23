@@ -45,248 +45,106 @@ export const routes = {
       baseInfo: {
         index: {
           path: "/portal-website-config/base-info",
-          permission: permissions.portalWebsiteConfig.view,
+          permissions: [permissions.portalWebsiteConfig.view],
         },
         edit: {
           path: "/portal-website-config/base-info/edit",
-          permission: permissions.portalWebsiteConfig.edit,
+          permissions: [permissions.portalWebsiteConfig.edit],
         },
       },
       menu: {
         index: {
           path: "/portal-website-config/menu",
-          permission: permissions.portalWebsiteConfig.view,
+          permissions: [permissions.portalWebsiteConfig.view],
         },
         edit: {
           path: "/portal-website-config/menu/edit",
-          permission: permissions.portalWebsiteConfig.edit,
+          permissions: [permissions.portalWebsiteConfig.edit],
         },
       },
       ad: {
         index: {
           path: "/portal-website-config/ad",
-          permission: permissions.portalWebsiteConfig.view,
+          permissions: [permissions.portalWebsiteConfig.view],
         },
         edit: {
           path: "/portal-website-config/ad/edit",
-          permission: permissions.portalWebsiteConfig.edit,
+          permissions: [permissions.portalWebsiteConfig.edit],
         },
       },
       app: {
         index: {
           path: "/portal-website-config/app",
-          permission: permissions.portalWebsiteConfig.view,
+          permissions: [permissions.portalWebsiteConfig.view],
         },
         edit: {
           path: "/portal-website-config/app/edit",
-          permission: permissions.portalWebsiteConfig.edit,
+          permissions: [permissions.portalWebsiteConfig.edit],
         },
       },
     },
-    partner: {
+    cdcc: {
       index: {
-        path: "/partners",
-        permission: permissions.partner.view,
+        path: "/cdcc/character",
+        permissions: [permissions.cdcc.view],
       },
-      show: {
-        path: (id: string) => `/partners/${id}`,
-        permission: permissions.partner.view,
-      },
-      create: {
-        path: "/partners/create",
-        permission: permissions.partner.create,
-      },
-      edit: {
-        path: (id: string) => `/partners/${id}/edit`,
-        permission: permissions.partner.edit,
-      },
-    },
-    partnerProfile: {
-      index: {
-        path: "/partner-profile/info",
-        permission: permissions.partnerProfile.view,
-      },
-      info: {
-        path: "/partner-profile/info",
-        permission: permissions.partnerProfile.view,
-      },
-      user: {
+      chatTopics: {
         show: {
-          path: (id: string) => `/partner-profile/user-mgt/users/${id}`,
-          permission: permissions.partnerProfile.view,
+          path: "/cdcc/character",
+          permissions: [permissions.cdcc.view],
         },
-        create: {
-          path: "/partner-profile/user-mgt/users/create",
-          permission: permissions.partnerProfile.create,
-        },
-        edit: {
-          path: (id: string) => `/partner-profile/user-mgt/users/${id}/edit`,
-          permission: permissions.partnerProfile.edit,
-        },
-        view: {
-          path: "/partner-profile/user-mgt",
-          permission: permissions.partnerProfile.view,
-        },
-      },
-      namespace: {
-        show: {
-          path: (id: string) => `/partner-profile/user-mgt/namespaces/${id}`,
-          permission: permissions.partnerProfile.view,
-        },
-        create: {
-          path: "/partner-profile/user-mgt/namespaces/create",
-          permission: permissions.partnerProfile.create,
-        },
-        edit: {
-          path: (id: string) =>
-            `/partner-profile/user-mgt/namespaces/${id}/edit`,
-          permission: permissions.partnerProfile.edit,
-        },
-      },
-      wdt: {
-        warehouse: {
-          index: {
-            path: "/partner-profile/wdt/warehouse",
-            permission: permissions.wdt.view,
-          },
-          edit: {
-            path: "/partner-profile/wdt/warehouse/edit",
-            permission: permissions.wdt.edit,
-          },
-        },
-        store: {
-          index: {
-            path: "/partner-profile/wdt/store",
-            permission: permissions.wdt.view,
-          },
-          edit: {
-            path: "/partner-profile/wdt/store/edit",
-            permission: permissions.wdt.edit,
+        character: {
+          view: {
+            path: (chatTopics: string): string =>
+              `/cdcc/character/${chatTopics}/chat-topics`,
+            permissions: [permissions.cdcc.view],
           },
         },
       },
     },
-    resource: {
+    dce: {
       index: {
-        path: "/resources",
-        permission: permissions.resource.view,
+        path: "/dce/character/base-info",
+        permissions: [permissions.dce.view],
       },
-      create: {
-        path: "/resources/create",
-        permission: permissions.resource.create,
+      chatTopicIndex: {
+        path: "/dce/chat-topic/base-info",
+        permissions: [permissions.dce.view],
       },
-      show: {
-        path: (id: string) => `/resources/${id}`,
-        permission: permissions.resource.view,
-      },
-      edit: {
-        path: (id: string) => `/resources/${id}/edit`,
-        permission: permissions.resource.edit,
-      },
-    },
-    resourceLabels: {
-      index: {
-        path: "/resources/labels",
-        permission: permissions.resourceLabels.view,
-      },
-      show: {
-        path: (id: string) => `/resources/labels/${id}`,
-        permission: permissions.resourceLabels.view,
-      },
-      create: {
-        path: "/resources/labels/create",
-        permission: permissions.resourceLabels.create,
-      },
-      edit: {
-        path: (id: string) => `/resources/labels/${id}/edit`,
-        permission: permissions.resourceLabels.edit,
-      },
-      bulkCreateResource: {
-        path: (id: string) => `/resources/labels/${id}/bulk-create-resource`,
-        permission: permissions.resource.create,
-      },
-    },
-    stock: {
-      index: {
-        path: "/stock/stats",
-        permission: permissions.stock.view,
-      },
-      stats: {
-        path: "/stock/stats",
-        permission: permissions.stock.view,
-      },
-      items: {
-        path: "/stock/items",
-        permission: permissions.stock.view,
-      },
-      reseller: {
+      character: {
         index: {
-          path: "/stock/reseller",
-          permission: permissions.reseller.view,
-        },
-        create: {
-          path: "/stock/reseller/create",
-          permission: permissions.reseller.create,
+          path: "/dce/character",
         },
         show: {
-          path: (id: string) => `/stock/reseller/${id}`,
-          permission: permissions.reseller.view,
+          path: (type: string) => `/dce/character/${type}`,
+          permissions: [permissions.dce.view],
         },
         edit: {
-          path: (id: string) => `/stock/reseller/${id}/edit`,
-          permission: permissions.reseller.edit,
+          path: (type: string) => `/dce/character/${type}/edit`,
+          permissions: [permissions.dce.edit],
         },
       },
-      erpSync: {
+      voice: {
         index: {
-          path: "/stock/erp-sync",
-          permission: permissions.erpSync.view,
+          path: "/dce/voice",
+          permissions: [permissions.dce.view],
         },
-        create: {
-          path: "/stock/erp-sync",
-          permission: permissions.erpSync.create,
+        edit: {
+          path: "/dce/voice/edit",
+          permissions: [permissions.dce.edit],
         },
       },
-    },
-    snLookup: {
-      index: {
-        path: "/sn-lookup/sn",
-        permission: permissions.sn.view,
-      },
-      sn: {
+      chatTopic: {
         index: {
-          path: "/sn-lookup/sn",
-          permission: permissions.sn.view,
+          path: "/dce/chat-topic",
         },
-        baseInfo: {
-          path: (sn: string) => `/sn-lookup/sn/${sn}/base-info`,
-          permission: permissions.sn.view,
+        show: {
+          path: (type: string) => `/dce/chat-topic/${type}`,
+          permissions: [permissions.dce.view],
         },
-        log: {
-          path: (sn: string) => `/sn-lookup/sn/${sn}/log`,
-          permission: permissions.sn.view,
-        },
-      },
-      order: {
-        index: {
-          path: "/sn-lookup/order",
-          permission: permissions.sn.view,
-        },
-        snList: {
-          path: (order: string) => `/sn-lookup/order/${order}`,
-          permission: permissions.sn.view,
-        },
-        sn: {
-          baseInfo: {
-            path: (order: string, sn: string) =>
-              `/sn-lookup/order/${order}/sn/${sn}/base-info`,
-            permission: permissions.sn.view,
-          },
-          log: {
-            path: (order: string, sn: string) =>
-              `/sn-lookup/order/${order}/sn/${sn}/log`,
-            permission: permissions.sn.view,
-          },
+        edit: {
+          path: (type: string) => `/dce/chat-topic/${type}/edit`,
+          permissions: [permissions.dce.edit],
         },
       },
     },
@@ -328,67 +186,209 @@ export const routes = {
         },
       },
     },
-    dce: {
+    partnerProfile: {
       index: {
-        path: "/dce/character/base-info",
-        permission: permissions.dce.view,
+        path: "/partner-profile/info",
+        permissions: [permissions.partnerProfile.view],
       },
-      chatTopicIndex: {
-        path: "/dce/chat-topic/base-info",
-        permission: permissions.dce.view,
+      info: {
+        path: "/partner-profile/info",
+        permissions: [permissions.partnerProfile.view],
       },
-      character: {
-        index: {
-          path: "/dce/character",
-        },
+      user: {
         show: {
-          path: (type: string) => `/dce/character/${type}`,
-          permission: permissions.dce.view,
+          path: (id: string) => `/partner-profile/user-mgt/users/${id}`,
+          permissions: [permissions.partnerProfile.view],
+        },
+        create: {
+          path: "/partner-profile/user-mgt/users/create",
+          permissions: [permissions.partnerProfile.create],
         },
         edit: {
-          path: (type: string) => `/dce/character/${type}/edit`,
-          permission: permissions.dce.edit,
+          path: (id: string) => `/partner-profile/user-mgt/users/${id}/edit`,
+          permissions: [permissions.partnerProfile.edit],
+        },
+        view: {
+          path: "/partner-profile/user-mgt",
+          permissions: [permissions.partnerProfile.view],
         },
       },
-      voice: {
-        index: {
-          path: "/dce/voice",
-          permission: permissions.dce.view,
-        },
-        edit: {
-          path: "/dce/voice/edit",
-          permission: permissions.dce.edit,
-        },
-      },
-      chatTopic: {
-        index: {
-          path: "/dce/chat-topic",
-        },
+      namespace: {
         show: {
-          path: (type: string) => `/dce/chat-topic/${type}`,
-          permission: permissions.dce.view,
+          path: (id: string) => `/partner-profile/user-mgt/namespaces/${id}`,
+          permissions: [permissions.partnerProfile.view],
+        },
+        create: {
+          path: "/partner-profile/user-mgt/namespaces/create",
+          permissions: [permissions.partnerProfile.create],
         },
         edit: {
-          path: (type: string) => `/dce/chat-topic/${type}/edit`,
-          permission: permissions.dce.edit,
+          path: (id: string) =>
+            `/partner-profile/user-mgt/namespaces/${id}/edit`,
+          permissions: [permissions.partnerProfile.edit],
+        },
+      },
+      wdt: {
+        warehouse: {
+          index: {
+            path: "/partner-profile/wdt/warehouse",
+            permissions: [permissions.wdt.view],
+          },
+          edit: {
+            path: "/partner-profile/wdt/warehouse/edit",
+            permissions: [permissions.wdt.edit],
+          },
+        },
+        store: {
+          index: {
+            path: "/partner-profile/wdt/store",
+            permissions: [permissions.wdt.view],
+          },
+          edit: {
+            path: "/partner-profile/wdt/store/edit",
+            permissions: [permissions.wdt.edit],
+          },
         },
       },
     },
-    cdcc: {
+    partner: {
       index: {
-        path: "/cdcc/character",
-        permission: permissions.cdcc.view,
+        path: "/partners",
+        permissions: [permissions.partner.view],
       },
-      chatTopics: {
-        show: {
-          path: "/cdcc/character",
-          permission: permissions.cdcc.view,
+      show: {
+        path: (id: string) => `/partners/${id}`,
+        permissions: [permissions.partner.view],
+      },
+      create: {
+        path: "/partners/create",
+        permissions: [permissions.partner.create],
+      },
+      edit: {
+        path: (id: string) => `/partners/${id}/edit`,
+        permissions: [permissions.partner.edit],
+      },
+    },
+    resource: {
+      index: {
+        path: "/resources",
+        permissions: [permissions.resource.view],
+      },
+      create: {
+        path: "/resources/create",
+        permissions: [permissions.resource.create],
+      },
+      show: {
+        path: (id: string) => `/resources/${id}`,
+        permissions: [permissions.resource.view],
+      },
+      edit: {
+        path: (id: string) => `/resources/${id}/edit`,
+        permissions: [permissions.resource.edit],
+      },
+    },
+    resourceLabels: {
+      index: {
+        path: "/resources/labels",
+        permissions: [permissions.resourceLabels.view],
+      },
+      show: {
+        path: (id: string) => `/resources/labels/${id}`,
+        permissions: [permissions.resourceLabels.view],
+      },
+      create: {
+        path: "/resources/labels/create",
+        permissions: [permissions.resourceLabels.create],
+      },
+      edit: {
+        path: (id: string) => `/resources/labels/${id}/edit`,
+        permissions: [permissions.resourceLabels.edit],
+      },
+      bulkCreateResource: {
+        path: (id: string) => `/resources/labels/${id}/bulk-create-resource`,
+        permissions: [permissions.resource.create],
+      },
+    },
+    stock: {
+      index: {
+        path: "/stock/stats",
+        permissions: [permissions.stock.view],
+      },
+      stats: {
+        path: "/stock/stats",
+        permissions: [permissions.stock.view],
+      },
+      items: {
+        path: "/stock/items",
+        permissions: [permissions.stock.view],
+      },
+      reseller: {
+        index: {
+          path: "/stock/reseller",
+          permissions: [permissions.reseller.view],
         },
-        character: {
-          view: {
-            path: (chatTopics: string): string =>
-              `/cdcc/character/${chatTopics}/chat-topics`,
-            permission: permissions.cdcc.view,
+        create: {
+          path: "/stock/reseller/create",
+          permissions: [permissions.reseller.create],
+        },
+        show: {
+          path: (id: string) => `/stock/reseller/${id}`,
+          permissions: [permissions.reseller.view],
+        },
+        edit: {
+          path: (id: string) => `/stock/reseller/${id}/edit`,
+          permissions: [permissions.reseller.edit],
+        },
+      },
+      erpSync: {
+        index: {
+          path: "/stock/erp-sync",
+          permissions: [permissions.erpSync.view],
+        },
+        create: {
+          path: "/stock/erp-sync",
+          permissions: [permissions.erpSync.create],
+        },
+      },
+    },
+    snLookup: {
+      index: {
+        path: "/sn-lookup/sn",
+        permissions: [permissions.sn.view],
+      },
+      sn: {
+        index: {
+          path: "/sn-lookup/sn",
+          permissions: [permissions.sn.view],
+        },
+        baseInfo: {
+          path: (sn: string) => `/sn-lookup/sn/${sn}/base-info`,
+          permissions: [permissions.sn.view],
+        },
+        log: {
+          path: (sn: string) => `/sn-lookup/sn/${sn}/log`,
+          permissions: [permissions.sn.view],
+        },
+      },
+      order: {
+        index: {
+          path: "/sn-lookup/order",
+          permissions: [permissions.sn.view],
+        },
+        snList: {
+          path: (order: string) => `/sn-lookup/order/${order}`,
+          permissions: [permissions.sn.view],
+        },
+        sn: {
+          baseInfo: {
+            path: (order: string, sn: string) =>
+              `/sn-lookup/order/${order}/sn/${sn}/base-info`,
+            permissions: [permissions.sn.view],
+          },
+          log: {
+            path: (order: string, sn: string) =>
+              `/sn-lookup/order/${order}/sn/${sn}/log`,
+            permissions: [permissions.sn.view],
           },
         },
       },
@@ -407,7 +407,7 @@ export const findPermissionForPath = (pathName: string): string[] | null => {
       if (typeof route === "object" && route.path) {
         // 如果是直接的路径匹配
         if (route.path === pathName) {
-          return route.permission || null;
+          return route.permissions ? route.permissions : null;
         }
 
         // 如果路径是函数，尝试用正则匹配
@@ -416,7 +416,7 @@ export const findPermissionForPath = (pathName: string): string[] | null => {
           // 使用 path-to-regexp 将路径模板转为正则表达式
           const pathRegex = pathToRegexp(dynamicPath);
           if (pathRegex.test(pathName)) {
-            return route.permission || null;
+            return route.permissions ? route.permissions : null;
           }
         }
       }

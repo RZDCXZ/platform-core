@@ -21,22 +21,22 @@ export const settings = env({
     bu: "bubblepal",
   },
   auth: {
-    endpoint: "https://api.v18.uat.haivivi.com",
+    endpoint: "http://localhost:9527",
   },
   pal: {
-    endpoint: "https://api.v18.uat.haivivi.com",
+    endpoint: "http://localhost:9529",
   },
   pms: {
-    endpoint: "https://api.v18.uat.haivivi.com",
+    endpoint: "http://localhost:9530",
   },
   aiot: {
-    endpoint: "https://api.v18.uat.haivivi.com",
+    endpoint: "http://localhost:9528",
     project: {
       key: "bubblepal.haivivi.cn",
     },
   },
   portal: {
-    endpoint: "https://api.v18.uat.haivivi.com",
+    endpoint: "http://localhost:9531",
   },
   authentication: {
     key: "root-session-key",

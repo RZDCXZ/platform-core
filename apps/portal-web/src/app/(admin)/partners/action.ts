@@ -23,7 +23,7 @@ import {
 } from "@/features/partner";
 import { listProducts } from "@/features/product";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllPartners = makeAction(
   async (query: ListPartnerQuery) => {
@@ -32,7 +32,7 @@ export const listAllPartners = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partner.view,
+      requiredPermissions: [permissions.partner.view],
     },
   },
 );
@@ -48,7 +48,7 @@ export const createPartnerWithBaseInfo = makeAction(
   {
     customErrorCodes: partnerErrCodes,
     permission: {
-      requiredRoles: permissions.partner.create,
+      requiredPermissions: [permissions.partner.create],
     },
   },
 );
@@ -61,7 +61,7 @@ export const deletePartnerById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partner.delete,
+      requiredPermissions: [permissions.partner.delete],
     },
   },
 );
@@ -86,7 +86,7 @@ export const updqatePartnerById = makeAction(
   {
     customErrorCodes: partnerErrCodes,
     permission: {
-      requiredRoles: permissions.partner.edit,
+      requiredPermissions: [permissions.partner.edit],
     },
   },
 );
@@ -97,7 +97,7 @@ export const getPartnerById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partner.view,
+      requiredPermissions: [permissions.partner.view],
     },
   },
 );
@@ -109,7 +109,7 @@ export const listAllNamespaces = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partner.edit,
+      requiredPermissions: [permissions.partner.edit],
     },
   },
 );
@@ -121,7 +121,7 @@ export const listAllScopes = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partner.edit,
+      requiredPermissions: [permissions.partner.edit],
     },
   },
 );
@@ -133,7 +133,7 @@ export const listAllProducts = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partner.edit,
+      requiredPermissions: [permissions.partner.edit],
     },
   },
 );

@@ -10,7 +10,7 @@ import { z } from "zod";
 import { createResourceLabelAction } from "@/app/(admin)/resources/labels/action";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 const createResourceLabelSchema = z.object({
   name: z.string().min(1, "标签名不能为空"),

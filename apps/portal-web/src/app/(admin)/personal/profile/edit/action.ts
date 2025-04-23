@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import type { UpdateProfileDto } from "@/features/auth";
 import { updateMyInfo } from "@/features/auth";
 import { makeAction } from "@/lib/action";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 export const updateUserProfile = makeAction(
   async ({

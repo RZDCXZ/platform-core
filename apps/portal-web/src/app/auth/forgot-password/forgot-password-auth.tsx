@@ -9,7 +9,7 @@ import { FormInput } from "@repo/ui/forms";
 import { Mail, MailPlus } from "@repo/ui/icons";
 import Link from "next/link";
 
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { useForgotPassword } from "./use-forgot-password";
 

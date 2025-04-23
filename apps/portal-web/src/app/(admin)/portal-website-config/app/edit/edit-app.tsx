@@ -11,7 +11,7 @@ import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { getPortalAppEditColumns } from "./columns";
 import { useEditPortalAppList } from "./use-edit-app";
@@ -41,7 +41,7 @@ export function EditPortalAppList() {
         <CardBody className="h-full">
           <div className="flex justify-end flex-none">
             <PermissionGuard
-              requiredRoles={permissions.portalWebsiteConfig.create}
+              requiredPermissions={[permissions.portalWebsiteConfig.create]}
             >
               <Button
                 className="!no-underline "

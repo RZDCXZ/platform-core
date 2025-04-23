@@ -9,7 +9,7 @@ import { z } from "zod";
 
 import { useAuthContext } from "@/contexts/auth";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 const useRegister = () => {
   const router = useRouter();

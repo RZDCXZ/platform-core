@@ -9,7 +9,7 @@ import { useFieldArray, useForm } from "react-hook-form";
 import { upsertAd } from "@/app/(admin)/portal-website-config/action";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import type { FormSchemaType } from "./schema";
 import { formSchema } from "./schema";

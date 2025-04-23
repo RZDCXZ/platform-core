@@ -28,7 +28,7 @@ import {
   updateUser,
 } from "@/features/user";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllUsers = makeAction(
   async (query: ListUsersQuery) => {
@@ -37,7 +37,7 @@ export const listAllUsers = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.view,
+      requiredPermissions: [permissions.partnerProfile.view],
     },
   },
 );
@@ -56,7 +56,7 @@ export const createUserWithBaseInfo = makeAction(
   {
     customErrorCodes: userErrCodes,
     permission: {
-      requiredRoles: permissions.partnerProfile.create,
+      requiredPermissions: [permissions.partnerProfile.create],
     },
   },
 );
@@ -69,7 +69,7 @@ export const deleteUserById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.delete,
+      requiredPermissions: [permissions.partnerProfile.delete],
     },
   },
 );
@@ -86,7 +86,7 @@ export const updqateUserById = makeAction(
   {
     customErrorCodes: userErrCodes,
     permission: {
-      requiredRoles: permissions.partnerProfile.edit,
+      requiredPermissions: [permissions.partnerProfile.edit],
     },
   },
 );
@@ -97,7 +97,7 @@ export const getUserById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.view,
+      requiredPermissions: [permissions.partnerProfile.view],
     },
   },
 );
@@ -112,7 +112,7 @@ export const listAllNamespaces = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.view,
+      requiredPermissions: [permissions.partnerProfile.view],
     },
   },
 );
@@ -125,7 +125,7 @@ export const deleteNamespaceById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.delete,
+      requiredPermissions: [permissions.partnerProfile.delete],
     },
   },
 );
@@ -142,7 +142,7 @@ export const updqateNamespaceById = makeAction(
   {
     customErrorCodes: namespaceErrCodes,
     permission: {
-      requiredRoles: permissions.partnerProfile.edit,
+      requiredPermissions: [permissions.partnerProfile.edit],
     },
   },
 );
@@ -161,7 +161,7 @@ export const crerateNamespaceWithParent = makeAction(
   {
     customErrorCodes: namespaceErrCodes,
     permission: {
-      requiredRoles: permissions.partnerProfile.create,
+      requiredPermissions: [permissions.partnerProfile.create],
     },
   },
 );
@@ -173,7 +173,7 @@ export const getNamespaceByIdOrNs = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.view,
+      requiredPermissions: [permissions.partnerProfile.view],
     },
   },
 );
@@ -184,7 +184,7 @@ export const getwdt = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.wdt.view,
+      requiredPermissions: [permissions.wdt.view],
     },
   },
 );
@@ -198,7 +198,7 @@ export const updateStoreById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.wdt.edit,
+      requiredPermissions: [permissions.wdt.edit],
     },
   },
 );
@@ -211,7 +211,7 @@ export const updateWarehouseById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.wdt.edit,
+      requiredPermissions: [permissions.wdt.edit],
     },
   },
 );
@@ -222,7 +222,7 @@ export const getPartnerInfo = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.view,
+      requiredPermissions: [permissions.partnerProfile.view],
     },
   },
 );

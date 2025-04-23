@@ -13,7 +13,7 @@ import { PermissionGuard } from "@/components/permission-guard";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
 export const characterColumns = () => [
@@ -83,7 +83,7 @@ export const characterColumns = () => [
 function CharacterTableAction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit space-x-2">
-      <PermissionGuard requiredRoles={permissions.cdcc.view}>
+      <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
         <Link aria-label="Show partner link" href={`#/${id}`}>
           <Tooltip
             color="secondary"
@@ -102,7 +102,7 @@ function CharacterTableAction({ id }: { id: string }) {
           </Tooltip>
         </Link>
       </PermissionGuard>
-      <PermissionGuard requiredRoles={permissions.cdcc.view}>
+      <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
         <Link
           aria-label="Show partner link"
           href={routes.apps.cdcc.chatTopics.character.view.path(id)}

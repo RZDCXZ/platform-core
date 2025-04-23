@@ -8,12 +8,12 @@ import { useAuthContext } from "@/contexts/auth";
 import type { Partner } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface IApplicationContextProps {
   children: React.ReactNode;
   name: string;
-  roles: string[];
+  permissions: string[];
   scope: string;
   avatar: string;
   darkLogo: string;
@@ -23,7 +23,7 @@ interface IApplicationContextProps {
 
 const useHook = ({
   name,
-  roles,
+  permissions,
   scope,
   avatar,
   darkLogo,
@@ -55,7 +55,7 @@ const useHook = ({
   return {
     application: { key: appKey },
     name,
-    roles,
+    permissions,
     scope,
     avatar,
     darkLogo,

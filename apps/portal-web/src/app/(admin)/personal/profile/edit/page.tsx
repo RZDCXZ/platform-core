@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditUserProfile } from "./edit-user-profile";
 import { EditUserProfileProvider } from "./use-edit-user-profile";

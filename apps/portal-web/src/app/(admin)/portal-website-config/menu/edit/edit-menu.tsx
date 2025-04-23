@@ -7,7 +7,7 @@ import { useFieldArray, FormProvider, useFormContext } from "react-hook-form";
 
 import { FormAction, FormContainer } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { useEditPortalMenu } from "./use-edit-menu";
 
@@ -24,7 +24,7 @@ export function EditPortalMenu() {
     <FormProvider {...formMethods}>
       <FormContainer className="!grid-cols-1 w-1/2">
         {/* 新增一级菜单 */}
-        <PermissionGuard requiredRoles={permissions.portalWebsiteConfig.create}>
+        <PermissionGuard requiredPermissions={[permissions.portalWebsiteConfig.create]}>
           <Button
             className="gap-3 text-base !justify-start !pl-0 !no-underline"
             color="ghost"
@@ -76,7 +76,7 @@ export function EditPortalMenu() {
                   </div>
                 </div>
                 <PermissionGuard
-                  requiredRoles={permissions.portalWebsiteConfig.delete}
+                  requiredPermissions={[permissions.portalWebsiteConfig.delete]}
                 >
                   <div className="inline-flex w-fit">
                     {/* 删除菜单按钮 */}
@@ -136,7 +136,7 @@ function MenuItemField({
   return (
     <div className="pl-8 mt-3">
       {/* 新增子菜单按钮 */}
-      <PermissionGuard requiredRoles={permissions.portalWebsiteConfig.create}>
+      <PermissionGuard requiredPermissions={[permissions.portalWebsiteConfig.create]}>
         <Button
           className="gap-3 text-base !justify-start !pl-0 !no-underline"
           color="ghost"
@@ -186,7 +186,7 @@ function MenuItemField({
                 </div>
               </div>
               <PermissionGuard
-                requiredRoles={permissions.portalWebsiteConfig.delete}
+                requiredPermissions={[permissions.portalWebsiteConfig.delete]}
               >
                 <div className="inline-flex w-fit">
                   {/* 删除子菜单按钮 */}

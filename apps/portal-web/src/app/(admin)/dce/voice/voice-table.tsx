@@ -11,7 +11,7 @@ import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { useVoice } from "./use-voice";
 import { getVoiceColumns } from "./voice-columns";
@@ -48,7 +48,7 @@ export function VoiceTable() {
       <Card className="flex flex-col flex-grow overflow-hidden">
         <CardBody className="h-full !pb-0">
           <div className="flex justify-end flex-none">
-            <PermissionGuard requiredRoles={permissions.dce.create}>
+            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
                 className="!no-underline "
                 onClick={() => createRef.current?.showModal()}

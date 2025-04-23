@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { CreateNamespace } from "./create-namesapce";
 import { CreateNamespaceProvider } from "./use-create-namespace";

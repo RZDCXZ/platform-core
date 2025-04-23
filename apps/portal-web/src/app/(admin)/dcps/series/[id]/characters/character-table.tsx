@@ -11,7 +11,7 @@ import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/char
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { getCharacterColumnsInSeries } from "./character-columns";
 import { useCharactersInSeries } from "./use-characters";
@@ -58,7 +58,7 @@ function CharacterTableInSeries() {
     <>
       <Card>
         <CardBody>
-          <PermissionGuard requiredRoles={permissions.dcps.edit}>
+          <PermissionGuard requiredPermissions={[permissions.dcps.edit]}>
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-3" />
               <div className="inline-flex items-center gap-3">

@@ -10,7 +10,7 @@ import { upsertMenu } from "@/app/(admin)/portal-website-config/action";
 import type { PortalMenuItem } from "@/features/portal-website-config";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import type { MenuFormSchemaType } from "./schema";
 import { menuformSchema } from "./schema";

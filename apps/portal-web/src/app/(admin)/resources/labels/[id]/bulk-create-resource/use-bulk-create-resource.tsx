@@ -9,7 +9,7 @@ import { createResourceWithBaseInfo } from "@/app/(admin)/resources/action";
 import type { ResourceLabel } from "@/features/resource-label";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { ResourceCreationState } from "./types";
 import type {

@@ -14,7 +14,7 @@ import { useChatTopic } from "@/app/(admin)/dce/chat-topic/[type]/use-chat-topic
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { getBaseInfoColumns, getTechInfoColumns } from "./chat-topic-columns";
 import ChatTopicTab from "./chat-topic-tab";
@@ -71,7 +71,7 @@ export function ChatTopicTable() {
         <CardBody className="h-full !pb-0">
           <div className="flex justify-between items-center">
             <ChatTopicTab />
-            <PermissionGuard requiredRoles={permissions.dce.create}>
+            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
                 className="!no-underline "
                 onClick={() => createRef.current?.showModal()}

@@ -7,5 +7,5 @@ export interface IMenuItem {
   isTitle?: boolean;
   url?: string;
   children?: IMenuItem[];
-  permission?: string[];
+  permissions?: string[];
 }

@@ -21,7 +21,7 @@ import {
   sortingStateToString,
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-import { permissions } from "@/lib/routes";
+import { permissions, checkPermission } from "@/lib/route";
 
 import {
   searchCharacterSchema,
@@ -85,11 +85,10 @@ const useHook = ({
     state: { user },
   } = useAuthContext();
   useEffect(() => {
-    const requiredRoles = permissions.dcps.edit;
-    const userRoles = user?.roles ?? [];
-    const hasPermission = requiredRoles.some((role) =>
-      userRoles.includes(role),
-    );
+    const hasPermission = checkPermission({
+      requiredPermissions: [permissions.dcps.edit],
+      userPermissions: user?.permissions ?? [],
+    });
     setIsDisabled(!hasPermission);
   }, [user]);
   const tableInstance =

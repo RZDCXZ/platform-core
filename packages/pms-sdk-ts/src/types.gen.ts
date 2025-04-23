@@ -1413,10 +1413,6 @@ export type UpdateBomDto = {
 
 export type UpdateDeviceDto = {
     /**
-     * 用户 Id
-     */
-    uid?: string;
-    /**
      * 设备唯一标识
      */
     eid?: string;

@@ -9,7 +9,7 @@ import { Tooltip } from "@repo/ui/tooltip";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { getChatTopicColumns } from "./chat-topics-columns";
 import { SortList } from "./sort-list";
@@ -57,7 +57,7 @@ function ChatTopicTable() {
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-3" />
             <div className="inline-flex items-center gap-3">
-              <PermissionGuard requiredRoles={permissions.cdcc.sort}>
+              <PermissionGuard requiredPermissions={[permissions.cdcc.sort]}>
                 <Tooltip
                   message={
                     listedCount > 0
@@ -78,7 +78,7 @@ function ChatTopicTable() {
                   </Button>
                 </Tooltip>
               </PermissionGuard>
-              <PermissionGuard requiredRoles={permissions.cdcc.publish}>
+              <PermissionGuard requiredPermissions={[permissions.cdcc.publish]}>
                 <Button
                   className="hidden md:flex"
                   color="primary"

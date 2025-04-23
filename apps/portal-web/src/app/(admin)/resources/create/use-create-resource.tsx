@@ -12,7 +12,7 @@ import { createResourceSchema } from "@/app/(admin)/resources/schema";
 import type { ResourceLabel } from "@/features/resource-label";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface HookProp {
   labels: ResourceLabel[];

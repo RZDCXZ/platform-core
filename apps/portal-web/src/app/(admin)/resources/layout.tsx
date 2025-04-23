@@ -6,7 +6,7 @@ import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PermissionGuard } from "@/components/permission-guard";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { IMenuItem } from "@/types/layout/admin";
 
 import { listAllResourceLabel } from "./action";
@@ -40,7 +40,7 @@ export default async function ResourceLayout({
         <div className="flex items-center gap-3">
           标签
           <PermissionGuard
-            requiredRoles={routes.apps.resourceLabels.create.permission}
+            requiredPermissions={routes.apps.resourceLabels.create.permissions}
           >
             <Link href={routes.apps.resourceLabels.create.path}>
               <Plus className="w-5 h-5" />
@@ -48,7 +48,7 @@ export default async function ResourceLayout({
           </PermissionGuard>
         </div>
       ),
-      permission: routes.apps.resourceLabels.show.permission,
+      permissions: routes.apps.resourceLabels.create.permissions,
       url: routes.apps.resourceLabels.create.path,
       children: resourceLabels.map((label) => ({
         key: `resource-label-${label.id}`,
@@ -59,14 +59,14 @@ export default async function ResourceLayout({
         ),
         url: routes.apps.resourceLabels.show.path(label.id),
         matchUrls: [routes.apps.resourceLabels.edit.path(label.id)],
-        permission: routes.apps.resourceLabels.show.permission,
+        permissions: routes.apps.resourceLabels.show.permissions,
       })),
     },
     {
       key: "resource-manage",
       label: "所有资源",
       url: routes.apps.resource.index.path,
-      permission: routes.apps.resource.index.permission,
+      permissions: routes.apps.resource.index.permissions,
     },
   ];
   return (

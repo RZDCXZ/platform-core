@@ -13,7 +13,7 @@ import { Building2, ChevronRight } from "@repo/ui/icons";
 import { useRouter } from "next/navigation";
 
 import { useAuthContext } from "@/contexts/auth";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface UserMenuProps {
   className?: string;

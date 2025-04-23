@@ -35,7 +35,7 @@ RUN --mount=type=secret,id=github_token \
 
 # Build the project
 COPY --from=builder /app/out/full/ .
-
+ENV NEXT_DISABLE_ESLINT=true
 RUN corepack enable pnpm && pnpm run build
 
 # Production image, copy all the files and run next

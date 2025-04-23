@@ -5,7 +5,7 @@ import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface MenuItemProps {
   item: string;

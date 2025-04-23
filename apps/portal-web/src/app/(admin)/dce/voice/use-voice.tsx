@@ -7,13 +7,12 @@ import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
-import { checkPermission } from "@/components/permission-guard";
 import { useAuthContext } from "@/contexts/auth";
 import type { TtsModel, Voice } from "@/features/voice";
 import { generateQueryString, sortingStateToString } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions } from "@/lib/routes";
+import { permissions, checkPermission } from "@/lib/route";
 
 import {
   createVoiceWithBaseInfo,
@@ -58,11 +57,11 @@ const useHook = ({
 
   useEffect(() => {
     const deletePermission = checkPermission({
-      requiredRoles: permissions.dce.delete,
-      userRoles: user?.roles || [],
+      requiredPermissions: [permissions.dce.delete],
+      userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
-  }, [user?.roles]);
+  }, [user?.permissions]);
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({

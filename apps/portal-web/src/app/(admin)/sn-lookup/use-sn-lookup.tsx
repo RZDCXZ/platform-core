@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { listDevice } from "@/features/device";
 import { SerialNumber } from "@/features/sn";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 // 历史记录存储键
 const HISTORY_STORAGE_KEY = "snLookupMenuHistory";

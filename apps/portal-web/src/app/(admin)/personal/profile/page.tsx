@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getLoginUserInfo } from "@/app/action";
 import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { UserProfile } from "./user-profile";
 

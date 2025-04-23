@@ -12,7 +12,7 @@ import { ProductCard } from "@/app/(admin)/sn-lookup/components/product.card";
 import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
 import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 export const metadata: Metadata = {
   title: "SN 检索 - Portal",

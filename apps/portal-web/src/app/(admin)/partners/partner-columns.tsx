@@ -7,7 +7,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Partner } from "@/features/partner";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<Partner>();
 export const getPartnerColumns = ({
@@ -41,7 +41,9 @@ function PartnerTableAction({
 }) {
   return (
     <div className="inline-flex w-fit space-x-2">
-      <PermissionGuard requiredRoles={routes.apps.partner.edit.permission}>
+      <PermissionGuard
+        requiredPermissions={routes.apps.partner.edit.permissions}
+      >
         <Link
           aria-label="Edit partner link"
           href={routes.apps.partner.edit.path(id)}
@@ -60,7 +62,9 @@ function PartnerTableAction({
           </Button>
         </Link>
       </PermissionGuard>
-      <PermissionGuard requiredRoles={routes.apps.partner.show.permission}>
+      <PermissionGuard
+        requiredPermissions={routes.apps.partner.show.permissions}
+      >
         <Link
           aria-label="Show partner link"
           href={routes.apps.partner.show.path(id)}
@@ -77,7 +81,7 @@ function PartnerTableAction({
         </Link>
       </PermissionGuard>
 
-      <PermissionGuard requiredRoles={permissions.partner.delete}>
+      <PermissionGuard requiredPermissions={[permissions.partner.delete]}>
         <Button
           aria-label="Dummy delete partner"
           className="!text-error/70 hover:!bg-error/20"

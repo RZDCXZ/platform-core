@@ -8,7 +8,7 @@ import {
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditResourceLabel } from "./edit-resource-label";
 import { EditResourceLabelProvider } from "./use-edit-resource-label";

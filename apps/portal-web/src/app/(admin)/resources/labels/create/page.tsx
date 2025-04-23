@@ -2,7 +2,7 @@ import { getPartnerId } from "@/app/(admin)/resources/labels/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { CreateResourceLabel } from "./create-resource-label";
 import { CreateResourceLabelProvider } from "./use-create-resource-label";

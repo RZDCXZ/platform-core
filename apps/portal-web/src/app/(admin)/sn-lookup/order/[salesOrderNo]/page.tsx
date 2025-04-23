@@ -13,7 +13,7 @@ import Link from "next/link";
 
 import { PageContainer } from "@/components/page-container";
 import { listDevice } from "@/features/device";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 export const metadata: Metadata = {
   title: "SN 检索 - Portal",

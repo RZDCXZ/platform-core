@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getAppList } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { PortalAppListTable } from "./app-table";
 
@@ -29,7 +29,7 @@ async function PortalApplicationPage() {
         <div className="flex items-center justify-start gap-2">
           <div>APP 列表</div>
           <PermissionGuard
-            requiredRoles={routes.apps.portalWebsiteConfig.app.edit.permission}
+            requiredPermissions={routes.apps.portalWebsiteConfig.app.edit.permissions}
           >
             <Link href={routes.apps.portalWebsiteConfig.app.edit.path}>
               <PencilLineIcon

@@ -9,7 +9,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { getResourceColumns } from "./resource-columns";
 import { useResource } from "./use-resource";
@@ -39,7 +39,7 @@ function ResourceTable() {
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-3" />
             <PermissionGuard
-              requiredRoles={routes.apps.resource.create.permission}
+              requiredPermissions={routes.apps.resource.create.permissions}
             >
               <div className="inline-flex items-center gap-3">
                 <Link

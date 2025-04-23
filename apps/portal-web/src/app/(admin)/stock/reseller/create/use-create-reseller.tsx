@@ -13,7 +13,7 @@ import {
 } from "@/app/(admin)/stock/reseller/schema";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 const useHook = ({ bu }: { bu: string }) => {
   const toaster = useToast();

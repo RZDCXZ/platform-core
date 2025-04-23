@@ -7,7 +7,7 @@ import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { PortalWarehouseListTable } from "./warehouse-table";
 
@@ -31,8 +31,8 @@ async function PortalWarehouselicationPage() {
         <div className="flex items-center justify-start gap-2">
           <div>「旺店通委外序列」导入配置</div>
           <PermissionGuard
-            requiredRoles={
-              routes.apps.partnerProfile.wdt.warehouse.edit.permission
+            requiredPermissions={
+              routes.apps.partnerProfile.wdt.warehouse.edit.permissions
             }
           >
             <Link href={routes.apps.partnerProfile.wdt.warehouse.edit.path}>

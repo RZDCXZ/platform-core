@@ -23,7 +23,7 @@ import type {
   StockTxnOutboundType,
 } from "@/features/stock";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const getStats = makeAction(
   async (query: StockTimelineQuery) => {
@@ -32,7 +32,7 @@ export const getStats = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -55,7 +55,7 @@ export const listAllDevices = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -67,7 +67,7 @@ export const listAllResellers = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -79,7 +79,7 @@ export const listAllSellers = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -91,7 +91,7 @@ export const listAllSeries = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -103,7 +103,7 @@ export const listAllMfrs = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -115,7 +115,7 @@ export const listStockItem = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -129,7 +129,7 @@ export const updateDeviceStatusAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -143,7 +143,7 @@ export const inboundDeviceAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -161,7 +161,7 @@ export const outboundDeviceAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );
@@ -175,7 +175,7 @@ export const updateDeviceSalesOrder = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.stock.view,
+      requiredPermissions: [permissions.stock.view],
     },
   },
 );

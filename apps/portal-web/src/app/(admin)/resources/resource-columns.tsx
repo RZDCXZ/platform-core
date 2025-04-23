@@ -11,7 +11,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Resource } from "@/features/resource";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<Resource>();
 
@@ -97,7 +97,9 @@ function ResourceTableAction({
 }) {
   return (
     <div className="inline-flex w-fit space-x-2">
-      <PermissionGuard requiredRoles={routes.apps.resource.edit.permission}>
+      <PermissionGuard
+        requiredPermissions={routes.apps.resource.edit.permissions}
+      >
         <Link
           aria-label="Edit resource link"
           href={routes.apps.resource.edit.path(id)}
@@ -115,7 +117,9 @@ function ResourceTableAction({
           </Button>
         </Link>
       </PermissionGuard>
-      <PermissionGuard requiredRoles={routes.apps.resource.show.permission}>
+      <PermissionGuard
+        requiredPermissions={routes.apps.resource.show.permissions}
+      >
         <Link
           aria-label="Show resource link"
           href={routes.apps.resource.show.path(id)}
@@ -131,7 +135,7 @@ function ResourceTableAction({
         </Link>
       </PermissionGuard>
 
-      <PermissionGuard requiredRoles={permissions.resource.delete}>
+      <PermissionGuard requiredPermissions={[permissions.resource.delete]}>
         <Button
           aria-label="Dummy delete resource"
           className="!text-error/70 hover:!bg-error/20"

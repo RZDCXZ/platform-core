@@ -7,7 +7,7 @@ import { getUserById } from "@/app/(admin)/partner-profile/user-mgt/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { UserDetail } from "./user-detail";
 
@@ -36,7 +36,9 @@ async function UserDetailPage({ params }: { params: { id: string } }) {
         <div className="flex items-center justify-start gap-2">
           <div>用户：{user.nickname}</div>{" "}
           <PermissionGuard
-            requiredRoles={routes.apps.partnerProfile.user.edit.permission}
+            requiredPermissions={
+              routes.apps.partnerProfile.user.edit.permissions
+            }
           >
             <Link href={routes.apps.partnerProfile.user.edit.path(params.id)}>
               <PencilLine className="text-2xl text-[#1677FF]" />

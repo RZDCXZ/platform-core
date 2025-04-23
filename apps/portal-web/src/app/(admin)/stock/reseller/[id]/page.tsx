@@ -7,7 +7,7 @@ import { getResellerById } from "@/app/(admin)/stock/reseller/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Reseller } from "@/features/reseller";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { ResellerDetail } from "./reseller-detail";
 
@@ -37,7 +37,7 @@ async function ResellerDetailPage({ params }: { params: { id: string } }) {
           <div className="flex items-center justify-start gap-2">
             <div>经销商: {reseller.name}</div>
             <PermissionGuard
-              requiredRoles={routes.apps.stock.reseller.edit.permission}
+              requiredPermissions={routes.apps.stock.reseller.edit.permissions}
             >
               <Link href={routes.apps.stock.reseller.edit.path(params.id)}>
                 <PencilLine className="text-2xl text-[#1677FF]" />

@@ -34,7 +34,7 @@ import {
   type VirtualDeviceWithChar,
 } from "@/features/virtual-devices";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 import type { IResponsePaginated } from "@/types/actions";
 
 export interface CardsInfo {
@@ -208,7 +208,7 @@ export const getAllCardInfo = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.sn.view,
+      requiredPermissions: [permissions.sn.view],
     },
   },
 );
@@ -225,7 +225,7 @@ export const getGearIdBySn = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.sn.view,
+      requiredPermissions: [permissions.sn.view],
     },
   },
 );
@@ -241,7 +241,7 @@ export const getSnByGearId = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.sn.view,
+      requiredPermissions: [permissions.sn.view],
     },
   },
 );
@@ -266,7 +266,7 @@ export const getUserInfo = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.sn.view,
+      requiredPermissions: [permissions.sn.view],
     },
   },
 );
@@ -278,7 +278,7 @@ export const listDeviceLogsByTimelineAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.sn.view,
+      requiredPermissions: [permissions.sn.view],
     },
   },
 );

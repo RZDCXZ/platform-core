@@ -6,7 +6,7 @@ import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/act
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import type { Namespace } from "@/features/namespace";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditNamespace } from "./edit-namesapce";
 import { EditNamespaceProvider } from "./use-edit-namespace";

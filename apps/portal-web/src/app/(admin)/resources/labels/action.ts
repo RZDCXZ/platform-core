@@ -14,7 +14,7 @@ import {
   createResourceLabel,
 } from "@/features/resource-label";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const getResourceLabelById = makeAction(
   async (id: string) => {
@@ -22,7 +22,7 @@ export const getResourceLabelById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.resourceLabels.view,
+      requiredPermissions: [permissions.resourceLabels.view],
     },
   },
 );
@@ -38,7 +38,7 @@ export const updateResourceLabelById = makeAction(
   {
     customErrorCodes: resourceLabelErrCodes,
     permission: {
-      requiredRoles: permissions.resourceLabels.edit,
+      requiredPermissions: [permissions.resourceLabels.edit],
     },
   },
 );
@@ -58,7 +58,7 @@ export const createResourceLabelAction = makeAction(
   {
     customErrorCodes: resourceLabelErrCodes,
     permission: {
-      requiredRoles: permissions.resourceLabels.create,
+      requiredPermissions: [permissions.resourceLabels.create],
     },
   },
 );
@@ -69,7 +69,7 @@ export const getPartnerId = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.resourceLabels.view,
+      requiredPermissions: [permissions.resourceLabels.view],
     },
   },
 );

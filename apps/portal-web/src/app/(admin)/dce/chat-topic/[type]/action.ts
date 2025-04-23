@@ -16,14 +16,14 @@ import {
   updateChatTopic,
 } from "@/features/chat-topics";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
     const res = await listTunedLlm({ limit: 1000, ...query });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const listAllChatTopics = makeAction(
@@ -31,7 +31,7 @@ export const listAllChatTopics = makeAction(
     const res = await listChatTopics(query);
     return res;
   },
-  { permission: { requiredRoles: [...permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const deleteChatTopicsAction = makeAction(
@@ -41,7 +41,7 @@ export const deleteChatTopicsAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.delete,
+      requiredPermissions: [permissions.dce.delete],
     },
   },
 );
@@ -53,7 +53,7 @@ export const createCharacterAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.create,
+      requiredPermissions: [permissions.dce.create],
     },
   },
 );
@@ -66,7 +66,7 @@ export const updateChatTopicAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.edit,
+      requiredPermissions: [permissions.dce.edit],
     },
   },
 );

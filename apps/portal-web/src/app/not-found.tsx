@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import error404Image from "@/assets/images/landscape/error-404.svg";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 export const metadata: Metadata = {
   title: "Not Found",

@@ -21,7 +21,7 @@ import type {
 } from "@/features/chat-topics";
 import { listChatTopics } from "@/features/chat-topics";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 //获取聊天主题
 export const listAllChatTopicWithPolicy = makeAction(
   async (query: ListChatTopicWithAccessPolicyQuery) => {
@@ -70,7 +70,7 @@ export const listAllChatTopicWithPolicy = makeAction(
   },
   {
     permission: {
-      requiredRoles: [...permissions.cdcc.view],
+      requiredPermissions: [permissions.cdcc.view],
     },
   },
 );

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { getAd } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 export const metadata: Metadata = {
   title: "广告图片 - Portal 设置",
@@ -28,7 +28,7 @@ async function PortalAdPage() {
         <div className="flex items-center justify-start gap-2">
           <div>广告图片</div>
           <PermissionGuard
-            requiredRoles={routes.apps.portalWebsiteConfig.ad.edit.permission}
+            requiredPermissions={routes.apps.portalWebsiteConfig.ad.edit.permissions}
           >
             <Link href={routes.apps.portalWebsiteConfig.ad.edit.path}>
               <PencilLineIcon

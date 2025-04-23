@@ -9,7 +9,7 @@ import Link from "next/link";
 import { PermissionGuard } from "@/components/permission-guard";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<User>();
 
@@ -59,7 +59,7 @@ function UserTableAction({
   return (
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard
-        requiredRoles={routes.apps.partnerProfile.user.edit.permission}
+        requiredPermissions={routes.apps.partnerProfile.user.edit.permissions}
       >
         <Link
           aria-label="Edit user link"
@@ -81,7 +81,7 @@ function UserTableAction({
       </PermissionGuard>
 
       <PermissionGuard
-        requiredRoles={routes.apps.partnerProfile.user.show.permission}
+        requiredPermissions={routes.apps.partnerProfile.user.show.permissions}
       >
         <Link
           aria-label="Show user link"
@@ -99,7 +99,9 @@ function UserTableAction({
         </Link>
       </PermissionGuard>
 
-      <PermissionGuard requiredRoles={permissions.partnerProfile.delete}>
+      <PermissionGuard
+        requiredPermissions={[permissions.partnerProfile.delete]}
+      >
         <Button
           aria-label="Delete user"
           className="!text-error/70 hover:!bg-error/20"

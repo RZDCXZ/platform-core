@@ -18,7 +18,7 @@ import {
   upsertPortalMenu,
 } from "@/features/portal-website-config";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const getBaseInfo = makeAction(
   async () => {
@@ -26,18 +26,20 @@ export const getBaseInfo = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.view,
+      requiredPermissions: [permissions.portalWebsiteConfig.view],
     },
   },
 );
 
 export const upsertBaseInfo = makeAction(
   async (dto: UpsertPortalBaseInfoDto) => {
-    return upsertPortalBaseInfo(dto);
+    const res = upsertPortalBaseInfo(dto);
+    revalidatePath(routes.apps.portalWebsiteConfig.menu.index.path);
+    return res;
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.edit,
+      requiredPermissions: [permissions.portalWebsiteConfig.edit],
     },
   },
 );
@@ -48,7 +50,7 @@ export const getMenu = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.view,
+      requiredPermissions: [permissions.portalWebsiteConfig.view],
     },
   },
 );
@@ -58,12 +60,12 @@ export const upsertMenu = makeAction(
     const res = await upsertPortalMenu({
       items,
     });
-    revalidatePath("portal-website-config/menu");
+    revalidatePath(routes.apps.portalWebsiteConfig.menu.index.path);
     return res;
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.edit,
+      requiredPermissions: [permissions.portalWebsiteConfig.edit],
     },
   },
 );
@@ -74,7 +76,7 @@ export const getAd = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.view,
+      requiredPermissions: [permissions.portalWebsiteConfig.view],
     },
   },
 );
@@ -84,12 +86,12 @@ export const upsertAd = makeAction(
     const res = await upsertPortalAd({
       images,
     });
-    revalidatePath("portal-website-config/ad");
+    revalidatePath(routes.apps.portalWebsiteConfig.ad.index.path);
     return res;
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.edit,
+      requiredPermissions: [permissions.portalWebsiteConfig.edit],
     },
   },
 );
@@ -100,7 +102,7 @@ export const getAppList = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.view,
+      requiredPermissions: [permissions.portalWebsiteConfig.view],
     },
   },
 );
@@ -110,12 +112,12 @@ export const upsertAppList = makeAction(
     const res = await upsertPortalAppList({
       items: appList,
     });
-    revalidatePath("portal-website-config/app");
+    revalidatePath(routes.apps.portalWebsiteConfig.app.index.path);
     return res;
   },
   {
     permission: {
-      requiredRoles: permissions.portalWebsiteConfig.edit,
+      requiredPermissions: [permissions.portalWebsiteConfig.edit],
     },
   },
 );

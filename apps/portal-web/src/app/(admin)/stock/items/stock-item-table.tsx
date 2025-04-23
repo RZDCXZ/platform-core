@@ -9,7 +9,7 @@ import { PermissionGuard } from "@/components/permission-guard";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import dayjs from "@/dayjs-config";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 import { toQuery } from "./helper";
 import { OrderSyncDrawer } from "./order-sync-drawer/order-sync-drawer";
@@ -41,7 +41,9 @@ function StockItemTable() {
       <CardBody>
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-3" />
-          <PermissionGuard requiredRoles={routes.apps.stock.items.permission}>
+          <PermissionGuard
+            requiredPermissions={routes.apps.stock.items.permissions}
+          >
             <div className="inline-flex items-center gap-2">
               <Button
                 color="ghost"
@@ -60,7 +62,9 @@ function StockItemTable() {
                   setOrderSyncDrawerVisible(false);
                 }}
               />
-              <PermissionGuard requiredRoles={permissions.stock.orderSync}>
+              <PermissionGuard
+                requiredPermissions={[permissions.stock.orderSync]}
+              >
                 <Button
                   className="hidden md:flex"
                   color="primary"
@@ -72,11 +76,13 @@ function StockItemTable() {
                   关联订单号
                 </Button>
               </PermissionGuard>
-              <PermissionGuard requiredRoles={permissions.stock.updateStatus}>
+              <PermissionGuard
+                requiredPermissions={[permissions.stock.updateStatus]}
+              >
                 <UpdateStatus />
               </PermissionGuard>
               <PermissionGuard
-                requiredRoles={permissions.stock.updateStockStatus}
+                requiredPermissions={[permissions.stock.updateStockStatus]}
               >
                 <UpdateStockStatus />
               </PermissionGuard>

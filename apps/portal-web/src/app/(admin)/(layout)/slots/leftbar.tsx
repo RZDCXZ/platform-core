@@ -11,7 +11,7 @@ import "simplebar-react/dist/simplebar.min.css";
 
 import { Logo } from "@/components/logo";
 import { useApplicationContext } from "@/contexts/application";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface LeftbarProps {
   children: React.ReactNode;

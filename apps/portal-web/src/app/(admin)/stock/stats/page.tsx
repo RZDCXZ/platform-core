@@ -12,7 +12,7 @@ import { toStatsQuery } from "@/app/(admin)/stock/stats/helper";
 import { PageContainer } from "@/components/page-container";
 import dayjs from "@/dayjs-config";
 import type { StockTimeline } from "@/features/stock";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import StatsGrid from "./stats-grid";

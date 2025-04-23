@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { listAllResourceLabel } from "@/app/(admin)/resources/action";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { CreateResource } from "./create-resource";
 import { CreateResourceProvider } from "./use-create-resource";

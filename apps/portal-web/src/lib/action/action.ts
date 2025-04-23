@@ -1,14 +1,11 @@
-import {
-  checkPermission,
-  PermissionCheckParams,
-} from "@/components/permission-guard/helper";
 import { errCodes } from "@/constants";
 import { getMyInfo } from "@/features/auth";
 import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
+import { PermissionCheckDto, checkPermission, getPermissionsByRoles } from "../route";
 
 export interface MakeActionOptions {
-  permission?: Omit<PermissionCheckParams, "userRoles">; // 执行这个 action 需要对应的权限
+  permission?: Omit<PermissionCheckDto, "userPermissions">; // 执行这个 action 需要对应的权限
   customErrorCodes?: Record<string, string>; // 自定义错误码
 }
 
@@ -29,7 +26,7 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
         const user = await getMyInfo();
         const hasPermission = checkPermission({
           ...options.permission,
-          userRoles: user?.roles || [],
+          userPermissions: getPermissionsByRoles(user?.roles || []),
         });
         if (!hasPermission) {
           return {

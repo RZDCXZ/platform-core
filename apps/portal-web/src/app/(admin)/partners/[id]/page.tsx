@@ -7,7 +7,7 @@ import { getPartnerById } from "@/app/(admin)/partners/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Partner } from "@/features/partner";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { PartnerDetail } from "./partner-detail";
 
@@ -36,7 +36,7 @@ async function PartnerDetailPage({ params }: { params: { id: string } }) {
           <div className="flex items-center justify-start gap-2">
             <div>合作伙伴</div>
             <PermissionGuard
-              requiredRoles={routes.apps.partner.edit.permission}
+              requiredPermissions={routes.apps.partner.edit.permissions}
             >
               <Link href={routes.apps.partner.edit.path(params.id)}>
                 <PencilLine

@@ -13,7 +13,7 @@ import { CharactersProvider } from "@/app/(admin)/dcpam/partners/[id]/characters
 import { PageContainer } from "@/components/page-container";
 import type { ListCharacterWithAccessPolicyQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 export const metadata: Metadata = {

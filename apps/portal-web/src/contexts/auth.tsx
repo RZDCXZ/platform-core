@@ -21,7 +21,7 @@ import type { SessionWithToken } from "@/features/auth";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { clearAuthCookie, updateAuthCookie } from "@/lib/cookie/auth";
-import { routes } from "@/lib/routes";
+import { getPermissionsByRoles, routes } from "@/lib/route";
 
 interface IAuthState {
   user?: {
@@ -31,7 +31,7 @@ interface IAuthState {
     avatar?: string;
     nickname?: string;
     scope?: string;
-    roles?: string[];
+    permissions?: string[];
   };
   key?: string;
   token?: string;
@@ -69,7 +69,8 @@ const useHook = () => {
         nickname: session.user.nickname,
         username: session.user.username,
         scope: session.user.scope,
-        roles: session.user.roles,
+        permissions: getPermissionsByRoles(
+          session.user.roles || [],),
       },
       key: session.key,
       token: session.token,
@@ -78,7 +79,6 @@ const useHook = () => {
     await updateAuthCookie(
       {
         token: session.token,
-        roles: session.user.roles || [],
       },
       dayjs(session.tokenExpireAt).subtract(10, "minutes").toDate(),
     );

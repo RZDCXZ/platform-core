@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getMenu } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditPortalMenu } from "./edit-menu";
 import { EditPortalMenuoProvider } from "./use-edit-menu";

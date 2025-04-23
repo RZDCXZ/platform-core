@@ -12,7 +12,7 @@ import { Trash } from "@repo/ui/icons";
 import { PermissionGuard } from "@/components/permission-guard";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { PortalApp } from "@/features/portal-website-config";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { portalAppEditSchema } from "./schema";
 
@@ -142,7 +142,7 @@ function PortalAppEditTableAction({
 }) {
   return (
     <div className="inline-flex w-fit space-x-2">
-      <PermissionGuard requiredRoles={permissions.portalWebsiteConfig.delete}>
+      <PermissionGuard requiredPermissions={[permissions.portalWebsiteConfig.delete]}>
         <Button
           aria-label="Dummy delete partner"
           className="!text-error/70 hover:!bg-error/20"

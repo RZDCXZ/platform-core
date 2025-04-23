@@ -4,6 +4,7 @@ import darkLogo from "@/assets/images/logo/logo-blue.png";
 import lightLogo from "@/assets/images/logo/logo.svg";
 import { ApplicationContextProvider } from "@/contexts/application";
 import { LayoutContextProvider } from "@/contexts/layout";
+import { getPermissionsByRoles } from "@/lib/route";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Allowing any type for children prop as it can be any React node
 async function Layout({ children }: { children: any }) {
@@ -19,7 +20,8 @@ async function Layout({ children }: { children: any }) {
         lightLogo={baseInfo?.logo || (lightLogo as string)}
         name={myInfo?.nickname || ""}
         partner={partner}
-        roles={myInfo?.roles || []}
+        permissions={getPermissionsByRoles(
+          myInfo?.roles || [],)}
         scope={myInfo?.scope || ""}
       >
         {children}

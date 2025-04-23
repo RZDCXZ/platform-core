@@ -5,36 +5,33 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { useAuthContext } from "@/contexts/auth";
+import { PermissionCheckDto } from "@/lib/route";
+import { checkPermission } from "@/lib/route/permission";
 
-import type { PermissionCheckParams } from "./helper";
-import { checkPermission } from "./helper";
-
-interface PermissionGuardProps
-  extends Omit<PermissionCheckParams, "userRoles"> {
+interface PermissionGuardProps  extends Omit<PermissionCheckDto, "userPermissions">  {
   mode?: "redirect" | "hide"; // 权限不足时的处理方式
   children: React.ReactNode;
 }
 
 export function PermissionGuard({
-  requiredRoles,
-  matchAll = false,
+  requiredPermissions,
   mode = "hide", // 默认使用重定向
   children,
+  matchAll = false, // 是否需要全部匹配，默认为 false：任意匹配即可
 }: PermissionGuardProps) {
   const {
     state: { user },
   } = useAuthContext();
   const router = useRouter();
   const [pass, setPass] = useState<boolean>(false);
-
   useEffect(() => {
     const hasPermission = checkPermission({
-      requiredRoles,
-      userRoles: user?.roles || [],
+      requiredPermissions,
+      userPermissions: user?.permissions || [],
       matchAll,
     });
     setPass(hasPermission);
-  }, [matchAll, mode, requiredRoles, router, user?.roles]);
+  }, [matchAll, mode, requiredPermissions, router, user?.permissions]);
 
   if (!pass) {
     if (mode === "redirect") {

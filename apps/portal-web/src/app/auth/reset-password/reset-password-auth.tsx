@@ -9,7 +9,7 @@ import { FormInputPassword } from "@repo/ui/forms";
 import { Check, KeyRound } from "@repo/ui/icons";
 import Link from "next/link";
 
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { useResetPassword } from "./use-reset-password";
 

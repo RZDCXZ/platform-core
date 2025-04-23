@@ -9,7 +9,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { getPartnerColumns } from "./partner-columns";
 import { usePartners } from "./use-partners";
@@ -40,7 +40,7 @@ function PartnerTable() {
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-3" />
             <PermissionGuard
-              requiredRoles={routes.apps.partner.create.permission}
+              requiredPermissions={routes.apps.partner.create.permissions}
             >
               <div className="inline-flex items-center gap-3">
                 <Link

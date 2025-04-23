@@ -8,7 +8,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Reseller } from "@/features/reseller";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<Reseller>();
 
@@ -56,7 +56,7 @@ function ResellerTableAction({
   return (
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard
-        requiredRoles={routes.apps.stock.reseller.edit.permission}
+        requiredPermissions={routes.apps.stock.reseller.edit.permissions}
       >
         <Link
           aria-label="Edit reseller link"
@@ -77,7 +77,7 @@ function ResellerTableAction({
       </PermissionGuard>
 
       <PermissionGuard
-        requiredRoles={routes.apps.stock.reseller.show.permission}
+        requiredPermissions={routes.apps.stock.reseller.show.permissions}
       >
         <Link
           aria-label="Show reseller link"
@@ -94,7 +94,7 @@ function ResellerTableAction({
         </Link>
       </PermissionGuard>
 
-      <PermissionGuard requiredRoles={permissions.reseller.delete}>
+      <PermissionGuard requiredPermissions={[permissions.reseller.delete]}>
         <Button
           aria-label="Delete reseller"
           className="!text-error/70 hover:!bg-error/20"

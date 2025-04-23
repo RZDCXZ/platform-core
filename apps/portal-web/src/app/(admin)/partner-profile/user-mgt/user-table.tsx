@@ -8,7 +8,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { usePartnerProfile } from "./use-partner-profile";
 import { getUserColumns } from "./user-columns";
@@ -44,7 +44,9 @@ function UserTable({ className }: UserTableProps) {
         </div>
         <div className="inline-flex items-center gap-3 flex-shrink-0">
           <PermissionGuard
-            requiredRoles={routes.apps.partnerProfile.user.create.permission}
+            requiredPermissions={
+              routes.apps.partnerProfile.user.create.permissions
+            }
           >
             <Link
               aria-label="Create partner link"

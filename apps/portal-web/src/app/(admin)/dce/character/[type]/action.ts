@@ -21,14 +21,14 @@ import {
 import { listDeviceSeries } from "@/features/device-series";
 import { listVoices } from "@/features/voice";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllTags = makeAction(
   async (query: ListTagsQuery) => {
     const res = await listTags({ limit: 1000, ...query });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const listAllTunedLlm = makeAction(
@@ -36,7 +36,7 @@ export const listAllTunedLlm = makeAction(
     const res = await listTunedLlm({ limit: 1000, ...query });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const listAllVoices = makeAction(
@@ -44,7 +44,7 @@ export const listAllVoices = makeAction(
     const res = await listVoices({ limit: 1000, ...query });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const listAllCharacters = makeAction(
@@ -52,7 +52,7 @@ export const listAllCharacters = makeAction(
     const res = await listCharacters(query);
     return res;
   },
-  { permission: { requiredRoles: [...permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const createCharacterAction = makeAction(
@@ -63,7 +63,7 @@ export const createCharacterAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.create,
+      requiredPermissions: [permissions.dce.create],
     },
   },
 );
@@ -76,7 +76,7 @@ export const updateCharacterAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.edit,
+      requiredPermissions: [permissions.dce.edit],
     },
   },
 );
@@ -88,7 +88,7 @@ export const deleteCharacterAction = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dce.delete,
+      requiredPermissions: [permissions.dce.delete],
     },
   },
 );
@@ -98,5 +98,5 @@ export const listAllSeries = makeAction(
     const res = await listDeviceSeries({ limit: 1000 });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dce.edit] } },
+  { permission: { requiredPermissions: [permissions.dce.edit] } },
 );

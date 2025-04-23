@@ -4,7 +4,7 @@ import { Airplay } from "@repo/ui/icons";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { IMenuItem } from "@/types/layout/admin";
 
 const menuItems: IMenuItem[] = [

@@ -15,7 +15,7 @@ import { useCharacter } from "@/app/(admin)/dce/character/[type]/use-character";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { getBaseInfoColumns, getTechInfoColumns } from "./character-columns";
 import { DceCharacterPage } from "./type";
@@ -80,7 +80,7 @@ export function CharacterTable() {
         <CardBody className="h-full !pb-0">
           <div className="flex justify-between items-center flex-none">
             <CharacterTab />
-            <PermissionGuard requiredRoles={permissions.dce.create}>
+            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
                 className="!no-underline "
                 onClick={() => createRef.current?.showModal()}

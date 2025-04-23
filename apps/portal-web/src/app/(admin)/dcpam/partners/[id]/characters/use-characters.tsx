@@ -23,7 +23,7 @@ import {
   sortingStateToString,
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import {
   searchCharacterSchema,
@@ -79,10 +79,10 @@ const useHook = ({
     state: { user },
   } = useAuthContext();
   useEffect(() => {
-    const requiredRoles = permissions.dcpam.edit;
-    const userRoles = user?.roles ?? [];
-    const hasPermission = requiredRoles.some((role) =>
-      userRoles.includes(role),
+    const requiredPermissions = [permissions.dcpam.edit];
+    const userPermissions = user?.permissions ?? [];
+    const hasPermission = requiredPermissions.some((permission) =>
+      userPermissions.includes(permission),
     );
     setIsDisabled(!hasPermission);
   }, [user]);

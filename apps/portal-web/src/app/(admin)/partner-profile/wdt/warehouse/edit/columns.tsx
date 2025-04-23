@@ -12,7 +12,7 @@ import {
 import { Trash } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { wdtWarehouseEditSchema } from "./schema";
 import type { ListWarehouse } from "./use-edit-warehouse";
@@ -77,7 +77,9 @@ function WarehouseEditTableAction({
 }) {
   return (
     <div className="inline-flex w-fit space-x-2">
-      <PermissionGuard requiredRoles={permissions.partnerProfile.delete}>
+      <PermissionGuard
+        requiredPermissions={[permissions.partnerProfile.delete]}
+      >
         <Button
           aria-label="Dummy delete partner"
           className="!text-error/70 hover:!bg-error/20"

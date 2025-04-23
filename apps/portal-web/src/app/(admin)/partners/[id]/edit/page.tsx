@@ -11,7 +11,7 @@ import {
 import { PageTitle } from "@/components/page-title/page-title";
 import { settings } from "@/config";
 import type { Partner } from "@/features/partner";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditPartner } from "./edit-partner";
 import { EditPartnerProvider } from "./use-edit-partner";

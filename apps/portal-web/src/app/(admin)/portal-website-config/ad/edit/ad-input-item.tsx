@@ -21,7 +21,7 @@ import invariant from "tiny-invariant";
 import type { z } from "zod";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { DropIndicator } from "./drop-indicator";
 import type { formSchema } from "./schema";
@@ -183,7 +183,7 @@ export function AdInputItem({
             uploadItemClassName="!w-[640px] !h-[200px]"
           />
         </div>
-        <PermissionGuard requiredRoles={permissions.portalWebsiteConfig.delete}>
+        <PermissionGuard requiredPermissions={[permissions.portalWebsiteConfig.delete]}>
           <Button
             aria-label="Delete image"
             className="!text-error/70 hover:!bg-error/20"

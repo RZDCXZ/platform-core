@@ -5,7 +5,7 @@ import { Building2, PencilLine } from "@repo/ui/icons";
 import Link from "next/link";
 
 import dayjs from "@/dayjs-config";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface UserInfoCardProps {
   className?: string;

@@ -15,7 +15,6 @@ import type {
   CreateCharacterSchemaType,
   SearchDceCharacterSchemaType,
 } from "@/app/(admin)/dce/character/[type]/schema";
-import { checkPermission } from "@/components/permission-guard";
 import { useAuthContext } from "@/contexts/auth";
 import {
   CharacterTypeEnum,
@@ -32,7 +31,7 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions } from "@/lib/routes";
+import { permissions, checkPermission } from "@/lib/route";
 
 import {
   createCharacterAction,
@@ -247,11 +246,11 @@ const useHook = ({
 
   useEffect(() => {
     const deletePermission = checkPermission({
-      requiredRoles: permissions.dce.delete,
-      userRoles: user?.roles || [],
+      requiredPermissions: [permissions.dce.delete],
+      userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
-  }, [user?.roles]);
+  }, [user?.permissions]);
 
   const showDeleteConfirm = (id: Character["id"]) => {
     deleteConfirmRef.current?.showModal();

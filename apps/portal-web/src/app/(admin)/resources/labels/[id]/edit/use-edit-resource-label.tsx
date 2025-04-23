@@ -11,7 +11,7 @@ import { updateResourceLabelById } from "@/app/(admin)/resources/labels/action";
 import { type ResourceLabel } from "@/features/resource-label/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 const editResourceLabelSchema = z.object({
   name: z.string().min(1, "标签名不能为空"),

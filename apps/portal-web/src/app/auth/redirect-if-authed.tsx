@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { useAuthContext } from "@/contexts/auth";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 function RedirectIfAuthed({ children }: { children: ReactNode }) {
   const { isLoggedIn } = useAuthContext();

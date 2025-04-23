@@ -13,7 +13,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Namespace } from "@/features/namespace";
 import { buildTree } from "@/features/namespace/helper";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { usePartnerProfile } from "./use-partner-profile";
 
@@ -79,7 +79,9 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
       </div>
       <div className="h-6" />
       <PermissionGuard
-        requiredRoles={routes.apps.partnerProfile.namespace.create.permission}
+        requiredPermissions={
+          routes.apps.partnerProfile.namespace.create.permissions
+        }
       >
         <div
           className="flex text-[14px] leading-6 gap-x-2 items-center cursor-pointer"

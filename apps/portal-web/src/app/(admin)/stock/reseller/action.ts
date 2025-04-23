@@ -16,7 +16,7 @@ import type {
   UpdateResellerDto,
 } from "@/features/reseller";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listResellerByPartner = makeAction(
   async (query: ListResellerQuery) => {
@@ -25,7 +25,7 @@ export const listResellerByPartner = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.reseller.view,
+      requiredPermissions: [permissions.reseller.view],
     },
   },
 );
@@ -39,7 +39,7 @@ export const createResellerWithBaseInfo = makeAction(
   {
     customErrorCodes: resellerErrCodes,
     permission: {
-      requiredRoles: permissions.reseller.create,
+      requiredPermissions: [permissions.reseller.create],
     },
   },
 );
@@ -52,7 +52,7 @@ export const deleteResellerById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.reseller.delete,
+      requiredPermissions: [permissions.reseller.delete],
     },
   },
 );
@@ -66,7 +66,7 @@ export const updateResellerById = makeAction(
   {
     customErrorCodes: resellerErrCodes,
     permission: {
-      requiredRoles: permissions.reseller.edit,
+      requiredPermissions: [permissions.reseller.edit],
     },
   },
 );
@@ -77,7 +77,7 @@ export const getResellerById = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.reseller.view,
+      requiredPermissions: [permissions.reseller.view],
     },
   },
 );

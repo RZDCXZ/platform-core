@@ -22,7 +22,7 @@ import {
 } from "@/features/character";
 import { getDeviceSeries } from "@/features/device-series";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllCharacterInSeries = makeAction(
   async (query: ListCharacterByPolicyQuery & { status?: string }) => {
@@ -82,7 +82,7 @@ export const listAllCharacterInSeries = makeAction(
     }
     return { result: [], total: 0 };
   },
-  { permission: { requiredRoles: [...permissions.dcps.view] } },
+  { permission: { requiredPermissions: [permissions.dcps.view] } },
 );
 
 export const setAccessPolicyInSeries = makeAction(

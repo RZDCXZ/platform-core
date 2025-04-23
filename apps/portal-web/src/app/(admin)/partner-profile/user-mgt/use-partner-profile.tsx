@@ -5,7 +5,6 @@ import { useMemo, useRef, useState } from "react";
 import type { SortingState } from "@repo/ui/data-table";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import { checkPermission } from "@/components/permission-guard";
 import { useAuthContext } from "@/contexts/auth";
 import type { MyInfo } from "@/features/auth";
 import type { Namespace } from "@/features/namespace";
@@ -13,7 +12,7 @@ import type { User } from "@/features/user";
 import { generateQueryString, sortingStateToString } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes, checkPermission } from "@/lib/route";
 
 import { deleteNamespaceById, deleteUserById } from "./action";
 
@@ -90,19 +89,21 @@ const useHook = ({
   const [canCreate, canView, canDelete] = useMemo(() => {
     return [
       checkPermission({
-        requiredRoles: routes.apps.partnerProfile.namespace.create.permission,
-        userRoles: user?.roles || [],
+        requiredPermissions:
+          routes.apps.partnerProfile.namespace.create.permissions,
+        userPermissions: user?.permissions || [],
       }),
       checkPermission({
-        requiredRoles: routes.apps.partnerProfile.namespace.show.permission,
-        userRoles: user?.roles || [],
+        requiredPermissions:
+          routes.apps.partnerProfile.namespace.show.permissions,
+        userPermissions: user?.permissions || [],
       }),
       checkPermission({
-        requiredRoles: permissions.partnerProfile.delete,
-        userRoles: user?.roles || [],
+        requiredPermissions: [permissions.partnerProfile.delete],
+        userPermissions: user?.permissions || [],
       }),
     ];
-  }, [user?.roles]);
+  }, [user?.permissions]);
 
   const showDeleteUserConfirmation = (id: User["id"]) => {
     userDeleteConfirmationRef.current?.showModal();

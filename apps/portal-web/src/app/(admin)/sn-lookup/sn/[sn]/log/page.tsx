@@ -8,7 +8,7 @@ import { toLogQuery } from "@/app/(admin)/sn-lookup/helper";
 import { LogProvider } from "@/app/(admin)/sn-lookup/use-log";
 import { PageContainer } from "@/components/page-container";
 import { settings } from "@/config";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 export const metadata: Metadata = {

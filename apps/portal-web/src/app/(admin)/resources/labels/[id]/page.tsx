@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { getResourceLabelById } from "@/app/(admin)/resources/labels/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { ResourceLabelDetail } from "./resource-label-detail";
 
@@ -40,14 +40,18 @@ export default async function ResourceLabelPage({
             <div>标签: {resourceLabel.name}</div>
             <div className="flex items-center gap-2">
               <PermissionGuard
-                requiredRoles={routes.apps.resourceLabels.edit.permission}
+                requiredPermissions={
+                  routes.apps.resourceLabels.edit.permissions
+                }
               >
                 <Link href={routes.apps.resourceLabels.edit.path(params.id)}>
                   <PencilLine className="text-2xl text-[#1677FF]" />
                 </Link>
               </PermissionGuard>
               <PermissionGuard
-                requiredRoles={routes.apps.resourceLabels.show.permission}
+                requiredPermissions={
+                  routes.apps.resourceLabels.show.permissions
+                }
               >
                 <Link
                   href={`${routes.apps.resource.index.path}?labelIds=${resourceLabel.id}`}
@@ -56,8 +60,8 @@ export default async function ResourceLabelPage({
                 </Link>
               </PermissionGuard>
               <PermissionGuard
-                requiredRoles={
-                  routes.apps.resourceLabels.bulkCreateResource.permission
+                requiredPermissions={
+                  routes.apps.resourceLabels.bulkCreateResource.permissions
                 }
               >
                 <Link

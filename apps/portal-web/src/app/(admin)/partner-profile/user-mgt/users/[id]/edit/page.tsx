@@ -9,7 +9,7 @@ import {
 import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditUser } from "./edit-user";
 import { EditUserProvider } from "./use-edit-user";

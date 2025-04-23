@@ -3,7 +3,7 @@
 import type { ListPartnerQuery } from "@/features/partner";
 import { listPartners } from "@/features/partner";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 export const listAllPartners = makeAction(
   async (query: ListPartnerQuery) => {
@@ -12,7 +12,7 @@ export const listAllPartners = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.dcpam.view,
+      requiredPermissions: [permissions.dcpam.view],
     },
   },
 );

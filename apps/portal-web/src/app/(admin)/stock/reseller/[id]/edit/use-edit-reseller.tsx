@@ -12,7 +12,7 @@ import { editResellerSchema } from "@/app/(admin)/stock/reseller/schema";
 import type { Reseller } from "@/features/reseller";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 interface HookProp {
   reseller: Reseller;

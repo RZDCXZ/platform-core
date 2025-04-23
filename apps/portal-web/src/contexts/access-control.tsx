@@ -8,12 +8,15 @@ import { usePathname } from "next/navigation";
 
 import Page403 from "@/app/403/page";
 import { useAuthContext } from "@/contexts/auth";
-import { findPermissionForPath } from "@/lib/routes/route";
+import { findPermissionForPath } from "@/lib/route";
 
 export function AccessControl({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { state } = useAuthContext();
-  const userRoles = useMemo(() => state.user?.roles || [], [state.user]);
+  const userPermissions = useMemo(
+    () => state.user?.permissions || [],
+    [state.user],
+  );
 
   const [isMounted, setIsMounted] = useState(false);
 
@@ -24,14 +27,14 @@ export function AccessControl({ children }: { children: ReactNode }) {
   // 检查用户是否有权限访问当前页面
   const hasAccess = useMemo(() => {
     // 判断页面权限
-    const requiredRoles = findPermissionForPath(pathname) || [];
-    if (requiredRoles.length === 0) {
+    const requiredPermissions = findPermissionForPath(pathname) || [];
+    if (requiredPermissions.length === 0) {
       return true;
     }
 
     // 检查用户是否有权限
-    return requiredRoles.some((role) => userRoles.includes(role));
-  }, [pathname, userRoles]);
+    return requiredPermissions.some((role) => userPermissions.includes(role));
+  }, [pathname, userPermissions]);
 
   // 如果组件还没有挂载，返回加载动画，避免水合错误
   if (!isMounted) {

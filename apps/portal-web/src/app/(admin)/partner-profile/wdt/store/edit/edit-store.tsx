@@ -12,7 +12,7 @@ import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 import { getEditStoreColumns } from "./columns";
 import { useEditPortalStoreList } from "./use-edit-store";
@@ -43,7 +43,9 @@ export function EditPortalStoreList() {
       <Card className="h-full">
         <CardBody className="h-full">
           <div className="flex justify-end flex-none">
-            <PermissionGuard requiredRoles={permissions.partnerProfile.create}>
+            <PermissionGuard
+              requiredPermissions={[permissions.partnerProfile.create]}
+            >
               <Button
                 className="!no-underline "
                 onClick={() => createRef.current?.showModal()}

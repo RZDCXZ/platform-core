@@ -11,7 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import googleMiniImage from "@/assets/images/brand-logo/google-mini.svg";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { useRegister } from "./use-register";
 

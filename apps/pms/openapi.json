@@ -1,5 +1,5 @@
 {
-  "hash": "fb62e4c1bf86fce96da7cc116cb54ecf429e4c7dffb70b6aa19ca76fcd632222",
+  "hash": "13e88e0aa62e4daffa5ace02cf91e115cf647400992b1e00c14ac1991fcd8299",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -7292,10 +7292,6 @@
       "UpdateDeviceDto": {
         "type": "object",
         "properties": {
-          "uid": {
-            "type": "string",
-            "description": "用户 Id"
-          },
           "eid": {
             "type": "string",
             "description": "设备唯一标识"

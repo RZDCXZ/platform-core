@@ -4,7 +4,7 @@ import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
 import type { User } from "@/features/user";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditPortalWarehouseList } from "./edit-warehouse";
 import type { ListWarehouse } from "./use-edit-warehouse";

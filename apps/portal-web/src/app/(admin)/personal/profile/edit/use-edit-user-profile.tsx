@@ -10,7 +10,7 @@ import { z } from "zod";
 import type { MyInfo } from "@/features/auth";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { updateUserProfile } from "./action";
 

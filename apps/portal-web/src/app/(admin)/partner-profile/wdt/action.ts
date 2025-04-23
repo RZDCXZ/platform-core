@@ -2,7 +2,7 @@
 
 import { listReseller } from "@/features/reseller";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 export const listAllResellers = makeAction(
   async () => {
@@ -11,7 +11,7 @@ export const listAllResellers = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.partnerProfile.view,
+      requiredPermissions: [permissions.partnerProfile.view],
     },
   },
 );

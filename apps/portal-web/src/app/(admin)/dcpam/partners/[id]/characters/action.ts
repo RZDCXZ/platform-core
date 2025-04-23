@@ -24,7 +24,7 @@ import {
 } from "@/features/character";
 import { getPartner } from "@/features/partner";
 import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/routes";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllCharactersWithPolicy = makeAction(
   async (query: ListCharacterWithAccessPolicyQuery) => {
@@ -70,7 +70,7 @@ export const listAllCharactersWithPolicy = makeAction(
 
     return { result: paginatedResult, total: filteredCharacters.length };
   },
-  { permission: { requiredRoles: [...permissions.dcpam.view] } },
+  { permission: { requiredPermissions: [permissions.dcpam.view] } },
 );
 
 export const listAllTags = makeAction(
@@ -78,7 +78,7 @@ export const listAllTags = makeAction(
     const res = await listTags({ limit: 1000, ...query });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dcpam.view] } },
+  { permission: { requiredPermissions: [permissions.dcpam.view] } },
 );
 
 export const listAllTunedLlm = makeAction(
@@ -86,7 +86,7 @@ export const listAllTunedLlm = makeAction(
     const res = await listTunedLlm({ limit: 1000, ...query });
     return res.result;
   },
-  { permission: { requiredRoles: [...permissions.dcpam.view] } },
+  { permission: { requiredPermissions: [permissions.dcpam.view] } },
 );
 
 export const setAccessPolicy = makeAction(

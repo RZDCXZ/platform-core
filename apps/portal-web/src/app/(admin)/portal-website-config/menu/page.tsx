@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getMenu } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { PortalMenuCard } from "./menu-card";
 
@@ -29,7 +29,7 @@ async function PortalMenuPage() {
         <div className="flex items-center justify-start gap-2">
           <div>菜单</div>
           <PermissionGuard
-            requiredRoles={routes.apps.portalWebsiteConfig.menu.edit.permission}
+            requiredPermissions={routes.apps.portalWebsiteConfig.menu.edit.permissions}
           >
             <Link href={routes.apps.portalWebsiteConfig.menu.edit.path}>
               <PencilLineIcon

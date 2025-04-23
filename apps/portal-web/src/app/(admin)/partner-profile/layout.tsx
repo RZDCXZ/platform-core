@@ -1,6 +1,6 @@
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 import type { IMenuItem } from "@/types/layout/admin";
 
 export const dynamic = "force-dynamic";
@@ -15,13 +15,13 @@ const menuItems: IMenuItem[] = [
     key: "partner-profile-info",
     label: "基础信息",
     url: routes.apps.partnerProfile.info.path,
-    permission: routes.apps.partnerProfile.info.permission,
+    permissions: routes.apps.partnerProfile.info.permissions,
   },
   {
     key: "partner-profile-user-mgt",
     label: "用户管理",
     url: routes.apps.partnerProfile.user.view.path,
-    permission: routes.apps.partnerProfile.index.permission,
+    permissions: routes.apps.partnerProfile.index.permissions,
   },
   {
     key: "partner-profile-wdt",
@@ -31,13 +31,13 @@ const menuItems: IMenuItem[] = [
         key: "partner-profile-wdt-warehouse",
         label: "仓库管理",
         url: routes.apps.partnerProfile.wdt.warehouse.index.path,
-        permission: routes.apps.partnerProfile.wdt.warehouse.index.permission,
+        permissions: routes.apps.partnerProfile.wdt.warehouse.index.permissions,
       },
       {
         key: "partner-profile-wdt-store",
         label: "店铺管理",
         url: routes.apps.partnerProfile.wdt.store.index.path,
-        permission: routes.apps.partnerProfile.wdt.store.index.permission,
+        permissions: routes.apps.partnerProfile.wdt.store.index.permissions,
       },
     ],
   },

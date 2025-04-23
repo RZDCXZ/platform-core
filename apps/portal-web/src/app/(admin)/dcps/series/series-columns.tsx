@@ -8,7 +8,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import type { DeviceSeries } from "@/features/device";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<DeviceSeries>();
 export const getSeriesColumns = () => [
@@ -33,7 +33,9 @@ export const getSeriesColumns = () => [
 function SeriesTableTaction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit">
-      <PermissionGuard requiredRoles={routes.apps.dcps.series.show.permission}>
+      <PermissionGuard
+        requiredPermissions={[routes.apps.dcps.series.show.permission]}
+      >
         <Link
           aria-label="Show series link"
           href={routes.apps.dcps.series.character.view.path(id)}

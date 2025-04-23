@@ -7,7 +7,6 @@ import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 
-import { checkPermission } from "@/components/permission-guard";
 import { useAuthContext } from "@/contexts/auth";
 import { type TunedLLM } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
@@ -18,7 +17,7 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions } from "@/lib/routes";
+import { permissions, checkPermission } from "@/lib/route";
 
 import {
   createCharacterAction,
@@ -181,11 +180,11 @@ const useHook = ({
 
   useEffect(() => {
     const deletePermission = checkPermission({
-      requiredRoles: permissions.dce.delete,
-      userRoles: user?.roles || [],
+      requiredPermissions: [permissions.dce.delete],
+      userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
-  }, [user?.roles]);
+  }, [user?.permissions]);
 
   const showDeleteConfirm = (id: ChatTopic["id"]) => {
     deleteConfirmRef.current?.showModal();

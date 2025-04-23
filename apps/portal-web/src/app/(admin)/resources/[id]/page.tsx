@@ -7,7 +7,7 @@ import { getResourceById } from "@/app/(admin)/resources/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Resource } from "@/features/resource";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { ResourceDetail } from "./resource-detail";
 
@@ -37,7 +37,7 @@ async function ResourceDetailPage({ params }: { params: { id: string } }) {
           <div className="flex items-center justify-start gap-2">
             <div>资源: {resource.name}</div>
             <PermissionGuard
-              requiredRoles={routes.apps.resource.edit.permission}
+              requiredPermissions={routes.apps.resource.edit.permissions}
             >
               <Link href={routes.apps.resource.edit.path(params.id)}>
                 <PencilLine className="text-2xl text-[#1677FF]" />

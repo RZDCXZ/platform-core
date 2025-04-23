@@ -15,7 +15,7 @@ import type {
 } from "@/features/chat-topics";
 import { listChatTopics } from "@/features/chat-topics";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/routes";
+import { permissions } from "@/lib/route";
 
 // 获取角色列表
 export const listCharactersWithDigitalContents = makeAction(
@@ -71,7 +71,7 @@ export const listCharactersWithDigitalContents = makeAction(
   },
   {
     permission: {
-      requiredRoles: [...permissions.cdcc.view],
+      requiredPermissions: [permissions.cdcc.view],
     },
   },
 );
@@ -84,7 +84,7 @@ export const listAllTags = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.cdcc.view,
+      requiredPermissions: [permissions.cdcc.view],
     },
   },
 );
@@ -96,7 +96,7 @@ export const listAllChatTopics = makeAction(
   },
   {
     permission: {
-      requiredRoles: permissions.cdcc.view,
+      requiredPermissions: [permissions.cdcc.view],
     },
   },
 );

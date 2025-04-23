@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { listAllScopes } from "@/app/(admin)/partners/action";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { CreatePartner } from "./create-partner";
 import { CreatePartnerProvider } from "./use-create-partner";

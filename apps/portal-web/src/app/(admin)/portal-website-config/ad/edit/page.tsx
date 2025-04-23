@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getAd } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
-import { routes } from "@/lib/routes";
+import { routes } from "@/lib/route";
 
 import { EditPortalAd } from "./edit-ad";
 import { EditPortalAdProvider } from "./use-edit-ad";
