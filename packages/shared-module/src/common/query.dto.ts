@@ -1,6 +1,6 @@
 import { ApiProperty, IntersectionType, PartialType } from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import { IsNumber, IsOptional, IsString } from "class-validator";
+import { Transform, Type } from "class-transformer";
+import { IsBoolean, IsNumber, IsOptional, IsString } from "class-validator";
 
 class QueryOptional {
   /**
@@ -27,6 +27,14 @@ class QueryOptional {
   @IsString()
   @ApiProperty({ type: String, description: "排序字段" })
   _sort?: string;
+
+  /**
+   * 是否查询总数
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Transform(({ value }) => value !== "false")
+  _count?: boolean = true;
 }
 
 export class QueryDto extends IntersectionType(PartialType(QueryOptional)) {}

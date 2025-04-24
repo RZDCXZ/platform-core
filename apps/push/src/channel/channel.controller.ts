@@ -61,9 +61,15 @@ export class ChannelController {
   })
   @Get()
   async list(@Query() query: ListChannelQuery, @Res() res: Response) {
-    const count = await this.channelService.count(query);
     const data = await this.channelService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.channelService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

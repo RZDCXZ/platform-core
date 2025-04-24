@@ -95,9 +95,15 @@ export class NamespaceController {
     @Query() query: ListNamespaceQuery,
     @Res() res: Response,
   ) {
-    const count = await this.namespaceService.count(query);
     const data = await this.namespaceService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.namespaceService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
@@ -174,9 +180,18 @@ export class NamespaceController {
   })
   @Get("scopes")
   async listScopes(@Query() query: ListScopeQuery, @Res() res: Response) {
-    const count = await this.namespaceService.count({ ...query, parent: null });
     const data = await this.namespaceService.list({ ...query, parent: null });
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.namespaceService.count({
+        ...query,
+        parent: null,
+      });
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

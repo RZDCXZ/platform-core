@@ -72,7 +72,7 @@ export type ListConversationResult = {
 
 export type ListReportResult = {
   list: PalAppReport[];
-  count: number;
+  count?: number;
 };
 
 export type ListAchievementProgressResult = {
@@ -82,7 +82,7 @@ export type ListAchievementProgressResult = {
 
 export type ListVirtualDeviceLogResult = {
   list: PalAppVirtualDeviceLog[];
-  count: number;
+  count?: number;
 };
 
 const LIST_LIMIT = 1000;
@@ -430,8 +430,11 @@ export class VirtualDeviceService {
       },
     } as ListReportsData);
     const list = res.data.map((report) => PalAppReport.transToInstance(report));
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   /**
@@ -747,8 +750,11 @@ export class VirtualDeviceService {
     const list = res.data.map((deviceLog) =>
       PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, deviceLog),
     );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async listByCharacterId(

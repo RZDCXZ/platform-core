@@ -114,10 +114,15 @@ export class ProjectController {
   })
   @Get()
   async list(@Query() query: ListProjectsQuery, @Res() res: Response) {
-    const count = await this.projectService.count(query);
     const data = await this.projectService.list(query);
 
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+    if (query._count) {
+      const count = await this.projectService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
@@ -215,10 +220,15 @@ export class ProjectController {
     @Res() res: Response,
   ) {
     const projectId = lodash.get(req, "state.project.id");
-    const count = await this.gearService.count(projectId, query);
     const data = await this.gearService.list(projectId, query);
 
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+    if (query._count) {
+      const count = await this.gearService.count(projectId, query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
@@ -516,10 +526,15 @@ export class ProjectController {
     @Res() res: Response,
   ) {
     const projectId = lodash.get(req, "state.project.id");
-    const count = await this.agentService.count(projectId, query);
     const data = await this.agentService.list(projectId, query);
 
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+    if (query._count) {
+      const count = await this.agentService.count(projectId, query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

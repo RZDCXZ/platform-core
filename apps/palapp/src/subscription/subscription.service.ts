@@ -13,7 +13,7 @@ import { PalAppSubscription } from "./entities/subscription.entity";
 
 export type ListSubscriptionResult = {
   list: PalAppSubscription[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -31,8 +31,11 @@ export class SubscriptionService {
     const list = res.data.map((subscription) =>
       PalAppSubscription.transToInstance(subscription),
     );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalAppSubscription> {

@@ -72,9 +72,15 @@ export class CampaignController {
   })
   @Get()
   async list(@Query() query: ListCampaignQuery, @Res() res: Response) {
-    const count = await this.campaignService.count(query);
     const data = await this.campaignService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.campaignService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

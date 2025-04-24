@@ -4781,6 +4781,10 @@ export type CreateAchievementTypeError = unknown;
 export type ListAchievementTypeData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -4852,6 +4856,10 @@ export type CreateAchievementError = unknown;
 
 export type ListAchievementsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -4958,6 +4966,10 @@ export type AggregateAchievementsData = {
     body: AggregateAchievementDto;
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -5038,6 +5050,10 @@ export type CreateAchievementProgressError = unknown;
 
 export type ListAchievementProgressData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -5132,6 +5148,10 @@ export type CreateDeviceLogError = unknown;
 
 export type ListDeviceLogsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -5258,6 +5278,10 @@ export type GetDeviceLogError = unknown;
 export type ListDeviceLogsByTimelineData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -5366,6 +5390,10 @@ export type CreateDeviceLogBackupError = unknown;
 
 export type ListDeviceLogBackupsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -5652,6 +5680,10 @@ export type CreateCharacterError = unknown;
 export type ListCharactersData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -5785,6 +5817,10 @@ export type CreatePresetPromptError = unknown;
 export type ListPresetPromptsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -5874,6 +5910,10 @@ export type CreateConversationError = unknown;
 
 export type ListConversationsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -6011,6 +6051,10 @@ export type CreateVirtualDeviceError = unknown;
 export type ListVirtualDevicesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -6067,6 +6111,10 @@ export type ListVirtualDevicesError = unknown;
 
 export type CountVirtualDevicesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 角色ID
          */
@@ -6259,6 +6307,10 @@ export type CreateOrderError = unknown;
 export type ListOrdersData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -6379,6 +6431,10 @@ export type CreatePlanError = unknown;
 export type ListPlansData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -6462,6 +6518,10 @@ export type CreateChatTopicError = unknown;
 
 export type ListChatTopicsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -6569,6 +6629,10 @@ export type PingError = unknown;
 export type ListInboxMessagesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -6656,6 +6720,10 @@ export type CreateMembershipError = unknown;
 
 export type ListMembershipsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -6779,6 +6847,10 @@ export type CreateSubscriptionError = unknown;
 export type ListSubscriptionsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -6898,6 +6970,10 @@ export type CreateDeviceGiftCardError = unknown;
 
 export type ListDeviceGiftCardsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -7031,6 +7107,10 @@ export type CreateCampaignError = unknown;
 export type ListCampaignData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -7123,6 +7203,10 @@ export type CreatePaymentError = unknown;
 
 export type ListPaymentsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -7264,6 +7348,10 @@ export type CreatePublishMessageError = unknown;
 export type ListPublishMessagesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -7334,6 +7422,10 @@ export type CreateReportError = unknown;
 
 export type ListReportsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -7480,6 +7572,10 @@ export type CreateTagError = unknown;
 export type ListTagsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -7553,6 +7649,10 @@ export type CreateTtsModelError = unknown;
 
 export type ListTtsModelsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -7635,6 +7735,10 @@ export type CreateTunedLlmError = unknown;
 
 export type ListTunedLlmData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -7725,6 +7829,10 @@ export type CreateVoiceError = unknown;
 
 export type ListVoicesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -7825,6 +7933,10 @@ export type CreateDiscountOrderTicketError = unknown;
 
 export type ListDiscountOrderTicketsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -7953,6 +8065,10 @@ export type CreateInvitationError = unknown;
 export type ListInvitationsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -8060,6 +8176,10 @@ export type CreateFeedbackError = unknown;
 export type ListFeedbackData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -8152,6 +8272,10 @@ export type CreateDgcGenRecordError = unknown;
 export type ListDgcGenRecordsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -8237,6 +8361,10 @@ export type CreateHourlyCharAggError = unknown;
 export type ListHourlyCharAggData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -8310,6 +8438,10 @@ export type CreateHourlyAggregationError = unknown;
 
 export type ListHourlyAggregationData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -8418,6 +8550,10 @@ export type CreateAccessPolicyError = unknown;
 export type ListAccessPolicyData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -8524,6 +8660,10 @@ export type CreateTriggerError = unknown;
 export type ListTriggersData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -8603,6 +8743,10 @@ export type CreateUserCheckInRecordError = unknown;
 
 export type ListUserCheckInRecordsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -8684,6 +8828,10 @@ export type CreateGearCheckInRecordError = unknown;
 
 export type ListGearCheckInRecordsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */

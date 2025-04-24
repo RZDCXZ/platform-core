@@ -61,9 +61,15 @@ export class AchievementController {
   })
   @Get()
   async list(@Query() query: ListAchievementQuery, @Res() res: Response) {
-    const count = await this.achievementService.count(query);
     const data = await this.achievementService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.achievementService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

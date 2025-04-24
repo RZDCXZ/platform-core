@@ -72,9 +72,15 @@ export class DgcGenRecordController {
   })
   @Get()
   async list(@Query() query: ListDgcGenRecordQuery, @Res() res: Response) {
-    const count = await this.dgcGenRecordService.count(query);
     const data = await this.dgcGenRecordService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.dgcGenRecordService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

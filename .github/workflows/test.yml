@@ -78,8 +78,8 @@ jobs:
       - name: Build Package
         run:  turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/*
 
-      # - name: Eslint
-      #   run: turbo lint --concurrency=5
+      - name: Eslint
+        run: turbo lint --concurrency=10
 
       - name: Start Local Services
         run: |

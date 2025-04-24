@@ -76,9 +76,15 @@ export class ResourceLabelController {
   })
   @Get()
   async list(@Query() query: ListResourceLabelQuery, @Res() res: Response) {
-    const count = await this.resourceLabelService.count(query);
     const data = await this.resourceLabelService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.resourceLabelService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

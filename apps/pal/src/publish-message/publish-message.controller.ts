@@ -75,9 +75,15 @@ export class PublishMessageController {
   })
   @Get()
   async list(@Query() query: ListPublishMessageQuery, @Res() res: Response) {
-    const count = await this.publishMessageService.count(query);
     const data = await this.publishMessageService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.publishMessageService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

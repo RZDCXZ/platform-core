@@ -66,9 +66,15 @@ export class PresetPromptController {
   })
   @Get()
   async list(@Query() query: ListPresetPromptQuery, @Res() res: Response) {
-    const count = await this.presetPromptService.count(query);
     const data = await this.presetPromptService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.presetPromptService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

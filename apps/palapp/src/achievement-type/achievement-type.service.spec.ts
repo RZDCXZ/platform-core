@@ -59,7 +59,7 @@ describe("AchievementTypeService", () => {
 
   describe("listAchievementType", () => {
     it("should return a list of achievement types", async () => {
-      const result = await achievementTypeService.list({});
+      const result = await achievementTypeService.list({ _count: true });
       expect(result).toBeDefined();
       expect(result.list).toHaveLength(1);
       expect(result.count).toBe(3);

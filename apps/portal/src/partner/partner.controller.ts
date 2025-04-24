@@ -127,9 +127,15 @@ export class PartnerController {
   })
   @Get()
   async list(@Query() query: ListPartnerQuery, @Res() res: Response) {
-    const count = await this.partnerService.count(query);
     const data = await this.partnerService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.partnerService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

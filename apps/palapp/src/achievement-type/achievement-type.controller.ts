@@ -33,7 +33,11 @@ export class AchievementTypeController {
     @Res() res: Response,
   ) {
     const { count, list } = await this.achievementTypeService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 

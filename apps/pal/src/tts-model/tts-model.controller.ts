@@ -59,9 +59,15 @@ export class TtsModelController {
   })
   @Get()
   async list(@Query() query: ListTtsModelQuery, @Res() res: Response) {
-    const count = await this.ttsModelService.count(query);
     const data = await this.ttsModelService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.ttsModelService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

@@ -59,9 +59,15 @@ export class PlanController {
   })
   @Get()
   async list(@Query() query: ListPlanQuery, @Res() res: Response) {
-    const count = await this.planService.count(query);
     const data = await this.planService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.planService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

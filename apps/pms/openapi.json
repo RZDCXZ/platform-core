@@ -1,5 +1,5 @@
 {
-  "hash": "13e88e0aa62e4daffa5ace02cf91e115cf647400992b1e00c14ac1991fcd8299",
+  "hash": "035a700e11070aa8f46466cbbc6d319f747af9ee6b88c898f8d6dabe138940ea",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -140,6 +140,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -403,6 +413,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -452,6 +472,16 @@
             "description": "商业单位（business unit）",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -733,6 +763,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -982,6 +1022,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -1509,6 +1559,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -2096,6 +2156,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -2790,6 +2860,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -3013,6 +3093,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -3382,6 +3472,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -4044,6 +4144,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -4120,6 +4230,16 @@
             "description": "条形编码",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -5437,6 +5557,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -5717,6 +5847,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -6226,6 +6366,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],

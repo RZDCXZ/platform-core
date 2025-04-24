@@ -17,7 +17,7 @@ import { PalAppVoice } from "./entities/voice.entity";
 
 export type ListVoiceResult = {
   list: PalAppVoice[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -101,8 +101,11 @@ export class VoiceService {
     const list = res.data.map(({ voice }) =>
       PalAppVoice.transToInstance(voice),
     );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async list(query: PalAppListVoiceQuery): Promise<ListVoiceResult> {
@@ -110,8 +113,11 @@ export class VoiceService {
       query: { ...query },
     } as ListVoicesData);
     const list = res.data.map((voice) => PalAppVoice.transToInstance(voice));
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalAppVoice> {

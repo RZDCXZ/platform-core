@@ -697,6 +697,10 @@ export type CreatePartnerError = unknown;
 export type ListPartnerData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -790,6 +794,10 @@ export type CreateResourceLabelError = unknown;
 export type ListResourceLabelData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -858,6 +866,10 @@ export type CreateResourceError = unknown;
 
 export type ListResourceData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -947,6 +959,10 @@ export type CreateErpSyncRecordError = unknown;
 
 export type ListErpSyncRecordData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */

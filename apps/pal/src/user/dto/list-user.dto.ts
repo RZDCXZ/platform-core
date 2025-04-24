@@ -18,6 +18,7 @@ export class ListPalUserQuery extends IntersectionType(
     "_sort",
     "_limit",
     "_offset",
+    "_count",
   ] as const),
 ) {
   /**

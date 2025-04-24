@@ -59,9 +59,15 @@ export class SubscriptionController {
   })
   @Get()
   async list(@Query() query: ListSubscriptionQuery, @Res() res: Response) {
-    const count = await this.subscriptionService.count(query);
     const data = await this.subscriptionService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.subscriptionService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

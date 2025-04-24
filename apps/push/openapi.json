@@ -1,5 +1,5 @@
 {
-  "hash": "a572942a9f4297dfefbfe9f92da6462eb86e04b79df91329b0307b5ca81dfd8b",
+  "hash": "f78cc783f726cbd264e46cafec3c99dcde16c2cdebe0fecc57d05d50aca2c10f",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -166,6 +166,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -631,6 +641,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "withDeleted",
             "required": false,
             "in": "query",
@@ -1090,6 +1110,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -1567,6 +1597,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "withDeleted",
             "required": false,
             "in": "query",
@@ -2041,6 +2081,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -2633,6 +2683,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -3446,6 +3506,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {

@@ -118,7 +118,11 @@ export class UserController {
       req.user.subject,
       query,
     );
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 
@@ -189,7 +193,11 @@ export class UserController {
       req.user.subject,
       query,
     );
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 
@@ -211,7 +219,11 @@ export class UserController {
       req.user.subject,
       query,
     );
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 }

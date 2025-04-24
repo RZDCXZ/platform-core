@@ -27,9 +27,15 @@ export class InboxMessageController {
   })
   @Get()
   async list(@Query() query: ListInboxMessageQuery, @Res() res: Response) {
-    const count = await this.inboxMessageService.count(query);
     const data = await this.inboxMessageService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.inboxMessageService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

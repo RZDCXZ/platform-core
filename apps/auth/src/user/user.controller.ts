@@ -91,9 +91,15 @@ export class UserController {
   })
   @Get()
   async list(@Query() query: ListUserQuery, @Res() res: Response) {
-    const count = await this.userService.count(query);
     const data = await this.userService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.userService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

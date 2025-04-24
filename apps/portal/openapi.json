@@ -1,5 +1,5 @@
 {
-  "hash": "c44c9e9cfe218c90933e465c50276c31d8fb2428729d02963d6363f8dc135bf0",
+  "hash": "ad62ff8673dd999efbecc7526fb94dff1a9927ea29fc693efa653e83eb4074f6",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -438,6 +438,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -677,6 +687,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -972,6 +992,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -1190,6 +1220,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],

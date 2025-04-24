@@ -41,12 +41,12 @@ const TOKEN_EXPIRES_IN = "1h";
 
 export type ListPaymentResult = {
   list: PalAppPayment[];
-  count: number;
+  count?: number;
 };
 
 export type ListUserCheckInRecordResult = {
   list: PalAppUserCheckInRecord[];
-  count: number;
+  count?: number;
 };
 
 const changeListUserCheckInRecordDto = (
@@ -79,7 +79,7 @@ const changeListUserCheckInRecordDto = (
 
 export type ListPointBalanceChangeResult = {
   list: PalAppPointBalanceChange[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -156,8 +156,11 @@ export class UserService {
     const list = res.data.map((payment) =>
       PalAppPayment.transToInstance(payment),
     );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async getPayment(id: string): Promise<PalAppPayment> {
@@ -222,8 +225,11 @@ export class UserService {
     const list = res.data.map((userCheckInRecord) =>
       PalAppUserCheckInRecord.transToInstance(userCheckInRecord),
     );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async appCheckIn(uid: string): Promise<PalAppUserCheckInRecord> {
@@ -255,7 +261,10 @@ export class UserService {
     const list = res.data.map((deviceLog) =>
       PalAppPointBalanceChange.transToInstance(deviceLog),
     );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 }

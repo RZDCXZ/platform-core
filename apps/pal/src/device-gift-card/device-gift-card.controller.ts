@@ -77,9 +77,15 @@ export class DeviceGiftCardController {
   })
   @Get()
   async list(@Query() query: ListDeviceGiftCardQuery, @Res() res: Response) {
-    const count = await this.deviceGiftCardService.count(query);
     const data = await this.deviceGiftCardService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.deviceGiftCardService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

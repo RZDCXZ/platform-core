@@ -59,9 +59,15 @@ export class OrderController {
   })
   @Get()
   async list(@Query() query: ListOrderQuery, @Res() res: Response) {
-    const count = await this.orderService.count(query);
     const data = await this.orderService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.orderService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

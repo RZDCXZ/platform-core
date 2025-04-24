@@ -73,9 +73,15 @@ export class SessionController {
     @Query() query: ListSessionQuery,
     @Res() res: Response,
   ): Promise<Session[]> {
-    const count = await this.sessionService.count(query);
     const data = await this.sessionService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.sessionService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

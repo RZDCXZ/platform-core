@@ -59,9 +59,15 @@ export class CharacterController {
   })
   @Get()
   async list(@Query() query: ListCharacterQuery, @Res() res: Response) {
-    const count = await this.characterService.count(query);
     const data = await this.characterService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.characterService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

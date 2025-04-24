@@ -59,9 +59,15 @@ export class TunedLLMController {
   })
   @Get()
   async list(@Query() query: ListTunedLLMQuery, @Res() res: Response) {
-    const count = await this.tunedLLMService.count(query);
     const data = await this.tunedLLMService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.tunedLLMService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

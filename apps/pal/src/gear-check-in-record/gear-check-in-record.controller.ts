@@ -70,9 +70,15 @@ export class GearCheckInRecordController {
   })
   @Get()
   async list(@Query() query: ListGearCheckInRecordQuery, @Res() res: Response) {
-    const count = await this.gearCheckInRecordService.count(query);
     const data = await this.gearCheckInRecordService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.gearCheckInRecordService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

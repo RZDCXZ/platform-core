@@ -59,9 +59,15 @@ export class TagController {
   })
   @Get()
   async list(@Query() query: ListTagQuery, @Res() res: Response) {
-    const count = await this.tagService.count(query);
     const data = await this.tagService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.tagService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

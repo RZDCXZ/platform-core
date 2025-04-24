@@ -3,7 +3,6 @@ import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { IsEnum, IsMongoId, IsNotEmpty, IsString } from "class-validator";
 
-import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
 export const FeedbackTypeEnum: { [K in FeedbackType]: K } = {
@@ -11,7 +10,6 @@ export const FeedbackTypeEnum: { [K in FeedbackType]: K } = {
   ABUSE_REPORT: "ABUSE_REPORT",
 };
 
-@SortFields(["createAt"])
 export class PalAppFeedbackDoc {
   /**
    * 类型

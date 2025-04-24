@@ -1417,6 +1417,10 @@ export type CreateNamespaceError = unknown;
 export type ListNamespacesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -1457,6 +1461,10 @@ export type ListNamespacesError = unknown;
 
 export type CountNamespacesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * ns 单个或者批量查询
          */
@@ -1520,6 +1528,10 @@ export type DeleteNamespaceError = unknown;
 
 export type ListScopesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -1600,6 +1612,10 @@ export type CreateSessionError = unknown;
 
 export type ListSessionsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */

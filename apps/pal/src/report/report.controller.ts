@@ -64,9 +64,15 @@ export class ReportController {
   })
   @Get()
   async list(@Query() query: ListReportQuery, @Res() res: Response) {
-    const count = await this.reportService.count(query);
     const data = await this.reportService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.reportService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

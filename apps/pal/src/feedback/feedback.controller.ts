@@ -59,9 +59,15 @@ export class FeedbackController {
   })
   @Get()
   async list(@Query() query: ListFeedbackQuery, @Res() res: Response) {
-    const count = await this.feedbackService.count(query);
     const data = await this.feedbackService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.feedbackService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

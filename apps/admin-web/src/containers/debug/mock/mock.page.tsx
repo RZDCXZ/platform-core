@@ -52,7 +52,7 @@ import { cookDiscountOrderTickets } from 'src/features/mock/mock/discount-order-
 import { cookPartner } from 'src/features/mock/mock/partner';
 import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
 import { cookPushChannels } from 'src/features/mock/mock/push/channels';
-import { cookDeliveryRecords } from 'src/features/mock/mock/push/deliveryRecord';
+import { cookDeliveryRecords } from 'src/features/mock/mock/push/delivery-record';
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
 import { cookPushProjects } from 'src/features/mock/mock/push/project';
 import { cookPushProviders } from 'src/features/mock/mock/push/provider';

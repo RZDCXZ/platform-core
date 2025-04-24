@@ -35,7 +35,10 @@ describe("PresetPromptController", () => {
     }).compile();
 
     controller = module.get<PresetPromptController>(PresetPromptController);
-    response = { set: jest.fn(() => ({ json: jest.fn() })) };
+    response = {
+      set: jest.fn().mockReturnThis(),
+      json: jest.fn().mockReturnThis(),
+    };
   });
 
   it("should be defined", () => {

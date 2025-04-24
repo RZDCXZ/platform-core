@@ -61,9 +61,15 @@ export class DeliveryRecordController {
   })
   @Get()
   async list(@Query() query: ListDeliveryRecordQuery, @Res() res: Response) {
-    const count = await this.deliveryRecordService.count(query);
     const data = await this.deliveryRecordService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.deliveryRecordService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

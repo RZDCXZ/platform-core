@@ -28,7 +28,11 @@ export class PlanController {
   @Get()
   async list(@Query() query: PalAppListPlanQuery, @Res() res: Response) {
     const { count, list } = await this.planService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 

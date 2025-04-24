@@ -103,10 +103,15 @@ export class DeviceController {
   })
   @Get()
   async list(@Query() query: ListDeviceQuery, @Res() res: Response) {
-    const count = await this.deviceService.count(query);
     const data = await this.deviceService.list(query);
 
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+    if (query._count) {
+      const count = await this.deviceService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

@@ -84,9 +84,15 @@ export class MaterialController {
     @Query() query: ListMaterialQuery,
     @Res() res: Response,
   ): Promise<Material[]> {
-    const count = await this.materialService.count(query);
     const data = await this.materialService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.materialService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

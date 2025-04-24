@@ -70,9 +70,15 @@ export class DataAggController {
     @Query() query: ListHourlyAggregation,
     @Res() res: Response,
   ) {
-    const count = await this.dataAggService.countHourlyAggregation(query);
     const data = await this.dataAggService.listHourlyAggregation(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.dataAggService.countHourlyAggregation(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

@@ -61,9 +61,15 @@ export class ProjectController {
   })
   @Get()
   async list(@Query() query: ListProjectQuery, @Res() res: Response) {
-    const count = await this.projectService.count(query);
     const data = await this.projectService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.projectService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

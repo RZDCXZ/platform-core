@@ -75,9 +75,15 @@ export class DeviceGenRecordController {
   })
   @Get()
   async list(@Query() query: ListDeviceGenRecordQuery, @Res() res: Response) {
-    const count = await this.deviceGenRecordService.count(query);
     const data = await this.deviceGenRecordService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.deviceGenRecordService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

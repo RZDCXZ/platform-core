@@ -84,9 +84,15 @@ export class ResourceController {
   })
   @Get()
   async list(@Query() query: ListResourceQuery, @Res() res: Response) {
-    const count = await this.resourceService.count(query);
     const data = await this.resourceService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.resourceService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

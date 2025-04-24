@@ -1,5 +1,6 @@
-import { Type } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import {
+  IsBoolean,
   IsBooleanString,
   IsDate,
   IsMongoId,
@@ -29,6 +30,7 @@ export class QueryDto {
    */
   @IsOptional()
   @Type(() => Number)
+  @IsNumber()
   _offset?: number;
 
   /**
@@ -37,6 +39,14 @@ export class QueryDto {
   @IsOptional()
   @IsString()
   _sort?: string;
+
+  /**
+   * 是否查询总数
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Transform(({ value }) => value !== "false")
+  _count?: boolean = true;
 
   /**
    * 是否包含已删除的数据

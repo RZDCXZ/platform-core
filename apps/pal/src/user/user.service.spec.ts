@@ -85,7 +85,7 @@ describe("UserService", () => {
   describe("listUser", () => {
     it("should list users", async () => {
       await service.create(mockUser);
-      const usersResult = await service.list({});
+      const usersResult = await service.list({ _count: true });
       expect(usersResult).toBeDefined();
       expect(usersResult.list).toHaveLength(1);
       expect(usersResult.count).toBe(3);

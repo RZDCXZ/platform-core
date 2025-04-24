@@ -10,7 +10,7 @@ import { PalAppAchievement } from "./entities/achievement.entity";
 
 export type ListAchievementResult = {
   list: PalAppAchievement[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -24,8 +24,11 @@ export class AchievementService {
     const list = res.data.map((achievement) =>
       PalAppAchievement.transToInstance(achievement),
     );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalAppAchievement> {

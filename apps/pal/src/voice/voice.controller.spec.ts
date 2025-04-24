@@ -35,7 +35,10 @@ describe("VoiceController", () => {
       ],
     }).compile();
 
-    response = { set: jest.fn(() => ({ json: jest.fn() })) };
+    response = {
+      set: jest.fn().mockReturnThis(),
+      json: jest.fn().mockReturnThis(),
+    };
     controller = module.get<VoiceController>(VoiceController);
   });
 

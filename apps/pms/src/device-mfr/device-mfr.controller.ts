@@ -59,9 +59,15 @@ export class DeviceMfrController {
   })
   @Get()
   async list(@Query() query: ListDeviceMfrQuery, @Res() res: Response) {
-    const count = await this.deviceMfrService.count(query);
     const data = await this.deviceMfrService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.deviceMfrService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

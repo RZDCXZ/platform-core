@@ -59,9 +59,15 @@ export class TriggerController {
   })
   @Get()
   async list(@Query() query: ListTriggerQuery, @Res() res: Response) {
-    const count = await this.triggerService.count(query);
     const data = await this.triggerService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.triggerService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

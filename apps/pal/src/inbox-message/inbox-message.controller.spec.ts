@@ -53,7 +53,10 @@ describe("InboxMessagesController", () => {
     }).compile();
 
     controller = module.get<InboxMessageController>(InboxMessageController);
-    response = { set: jest.fn(() => ({ json: jest.fn() })) };
+    response = {
+      set: jest.fn().mockReturnThis(),
+      json: jest.fn().mockReturnThis(),
+    };
   });
 
   it("should be defined", () => {

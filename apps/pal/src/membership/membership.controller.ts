@@ -86,9 +86,15 @@ export class MembershipController {
   })
   @Get()
   async list(@Query() query: ListMembershipQuery, @Res() res: Response) {
-    const count = await this.membershipService.count(query);
     const data = await this.membershipService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.membershipService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

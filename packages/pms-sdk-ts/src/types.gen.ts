@@ -1771,6 +1771,10 @@ export type CreateDeviceGenRecordError = unknown;
 export type ListDeviceGenRecordsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -1842,6 +1846,10 @@ export type CreateDeviceSeriesError = unknown;
 export type ListDeviceSeriesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -1882,6 +1890,10 @@ export type ListDeviceSeriesError = unknown;
 
 export type CountDeviceSeriesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 商业单位（business unit）
          */
@@ -1950,6 +1962,10 @@ export type CreateDeviceSellerError = unknown;
 
 export type ListDeviceSellersData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2027,6 +2043,10 @@ export type CreateDeviceMfrError = unknown;
 export type ListDeviceMfrsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2102,6 +2122,10 @@ export type CreateDeviceError = unknown;
 
 export type ListDevicesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2291,6 +2315,10 @@ export type GetDeviceBySnError = unknown;
 export type AggregateDevicesData = {
     body: AggregateDeviceDto;
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2539,6 +2567,10 @@ export type SyncErpRecordError = unknown;
 export type ListStockTxnData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2633,6 +2665,10 @@ export type CreateResellerError = unknown;
 
 export type ListResellerData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2745,6 +2781,10 @@ export type UpsertMaterialError = unknown;
 
 export type ListMaterialsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2922,6 +2962,10 @@ export type CreateProductError = unknown;
 export type ListProductsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2974,6 +3018,10 @@ export type ListProductsError = unknown;
 
 export type CountProductData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 条形编码
          */
@@ -3280,6 +3328,10 @@ export type CreateLeadsError = unknown;
 export type ListLeadsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -3363,6 +3415,10 @@ export type CreateMarkdownContentError = unknown;
 
 export type ListMarkdownContentsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -3479,6 +3535,10 @@ export type CreateStockSnapshotError = unknown;
 
 export type ListStockSnapshotData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */

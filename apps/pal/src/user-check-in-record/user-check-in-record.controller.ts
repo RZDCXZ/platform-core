@@ -70,9 +70,15 @@ export class UserCheckInRecordController {
   })
   @Get()
   async list(@Query() query: ListUserCheckInRecordQuery, @Res() res: Response) {
-    const count = await this.userCheckInRecordService.count(query);
     const data = await this.userCheckInRecordService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.userCheckInRecordService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

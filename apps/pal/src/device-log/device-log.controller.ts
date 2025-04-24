@@ -72,9 +72,15 @@ export class DeviceLogController {
   })
   @Get()
   async list(@Query() query: ListDeviceLogQuery, @Res() res: Response) {
-    const count = await this.deviceLogService.count(query);
     const data = await this.deviceLogService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.deviceLogService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
@@ -160,9 +166,15 @@ export class DeviceLogController {
     @Query() query: ListDeviceLogBackupQuery,
     @Res() res: Response,
   ) {
-    const count = await this.deviceLogBackupService.count(query);
     const data = await this.deviceLogBackupService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.deviceLogBackupService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

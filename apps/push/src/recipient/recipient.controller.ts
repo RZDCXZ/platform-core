@@ -61,9 +61,15 @@ export class RecipientController {
   })
   @Get()
   async list(@Query() query: ListRecipientQuery, @Res() res: Response) {
-    const count = await this.recipientService.count(query);
     const data = await this.recipientService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.recipientService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

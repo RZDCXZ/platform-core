@@ -36,9 +36,15 @@ export class StockTxnController {
   })
   @Get()
   async list(@Query() query: ListStockTxnQuery, @Res() res: Response) {
-    const count = await this.stockTxnService.count(query);
     const data = await this.stockTxnService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.stockTxnService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

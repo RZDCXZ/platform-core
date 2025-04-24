@@ -59,9 +59,15 @@ export class ChatTopicController {
   })
   @Get()
   async list(@Query() query: ListChatTopicQuery, @Res() res: Response) {
-    const count = await this.chatTopicService.count(query);
     const data = await this.chatTopicService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.chatTopicService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

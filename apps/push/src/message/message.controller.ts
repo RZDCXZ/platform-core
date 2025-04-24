@@ -69,9 +69,15 @@ export class MessageController {
   })
   @Get()
   async list(@Query() query: ListMessageQuery, @Res() res: Response) {
-    const count = await this.messageService.count(query);
     const data = await this.messageService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.messageService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

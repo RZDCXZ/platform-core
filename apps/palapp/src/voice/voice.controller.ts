@@ -36,7 +36,11 @@ export class VoiceController {
   ) {
     const ns = req.user.ns;
     const { count, list } = await this.voiceService.listByPolicy(query, ns);
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 
@@ -51,7 +55,11 @@ export class VoiceController {
   @Get()
   async list(@Query() query: PalAppListVoiceQuery, @Res() res: Response) {
     const { count, list } = await this.voiceService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 

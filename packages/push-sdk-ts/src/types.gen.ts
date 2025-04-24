@@ -2081,6 +2081,10 @@ export type CreateProjectError = unknown;
 export type ListProjectsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2235,6 +2239,10 @@ export type CreateSmsTemplateError = unknown;
 export type ListSmsTemplatesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2385,6 +2393,10 @@ export type CreateProviderError = unknown;
 export type ListProvidersData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2534,6 +2546,10 @@ export type CreateChannelError = unknown;
 
 export type ListChannelsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2688,6 +2704,10 @@ export type CreateRecipientError = unknown;
 
 export type ListRecipientsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2854,6 +2874,10 @@ export type CreateMessageError = unknown;
 
 export type ListMessagesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -3056,6 +3080,10 @@ export type CreateDeliveryRecordError = unknown;
 
 export type ListDeliveryRecordsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */

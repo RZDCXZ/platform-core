@@ -18,7 +18,7 @@ import { PalUser } from "./entities/user.entity";
 
 export type ListUserResult = {
   list: PalUser[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -39,8 +39,11 @@ export class UserService {
       ns_scope: [settings.init.namespace.key],
     } as ListUsersData);
     const list = res.data.map((user) => plainToClass(PalUser, user));
-    const count = res.response.headers.get("x-total-count");
-    return { list, count: Number(count) };
+    if (query._count) {
+      const count = res.response.headers.get("x-total-count");
+      return { list, count: Number(count) };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalUser> {

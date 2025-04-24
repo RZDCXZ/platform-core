@@ -61,9 +61,15 @@ export class ProviderController {
   })
   @Get()
   async list(@Query() query: ListProviderQuery, @Res() res: Response) {
-    const count = await this.providerService.count(query);
     const data = await this.providerService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.providerService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

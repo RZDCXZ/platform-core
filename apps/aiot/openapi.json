@@ -1,5 +1,5 @@
 {
-  "hash": "e3d603693a27b94200ec5702df3f0da368fc967193b447da3debe4e5750eb597",
+  "hash": "f35ac3698ceb6d86b80200e190001657099c78fc70b2ea4d688d48c6c7a37d2d",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -303,6 +303,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -700,6 +710,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -1694,6 +1714,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {

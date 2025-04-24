@@ -59,9 +59,15 @@ export class VoiceController {
   })
   @Get()
   async list(@Query() query: ListVoiceQuery, @Res() res: Response) {
-    const count = await this.voiceService.count(query);
     const data = await this.voiceService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.voiceService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 

@@ -106,10 +106,15 @@ export class DataAggregationController {
     @Query() query: ListStockSnapshotQuery,
     @Res() res: Response,
   ): Promise<StockSnapshotDocument[]> {
-    const count = await this.dataAggregationService.countStockSnapshot(query);
     const data = await this.dataAggregationService.listStockSnapshot(query);
 
-    res.set({ "X-Total-Count": count.toString() }).json(data);
+    if (query._count) {
+      const count = await this.dataAggregationService.countStockSnapshot(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
