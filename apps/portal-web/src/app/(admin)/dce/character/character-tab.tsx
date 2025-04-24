@@ -19,6 +19,10 @@ const tabItems: TabItem[] = [
     label: "技术信息",
     url: routes.apps.dce.character.techInfo.path,
   },
+  {
+    label: "触发器信息",
+    url: routes.apps.dce.character.TriggerInfo.path,
+  },
 ];
 
 export default function CharacterTab() {

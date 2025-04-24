@@ -68,6 +68,7 @@ export function toCharacter(character: BaseCharacter): Character {
     layout: character.layout,
     ageString: character.ageString,
     genderString: character.genderString,
+    triggerCount: character.triggerCount,
     id: character.id,
     createAt: character.createAt,
     updateAt: character.updateAt,

@@ -30,7 +30,6 @@ export default async function VoiceBaseInfoPage({
   searchParams: SearchParamsType;
 }) {
   const voiceRes = await listAllVoices(toQuery(searchParams));
-  const ttsModels = (await listAllTTSModels()).data ?? [];
   return (
     <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
       <PageTitle
@@ -50,7 +49,6 @@ export default async function VoiceBaseInfoPage({
             : searchParams.sort
         }
         total={voiceRes.data?.total || 0}
-        ttsModels={ttsModels}
         voices={voiceRes.data?.result || []}
       >
         <div className="flex flex-col flex-grow overflow-hidden">

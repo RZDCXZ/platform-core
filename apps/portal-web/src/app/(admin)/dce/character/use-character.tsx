@@ -7,11 +7,6 @@ import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 
-import { createCharacterSchema, searchDceCharacterSchema } from "./schema";
-import type {
-  CreateCharacterSchemaType,
-  SearchDceCharacterSchemaType,
-} from "./schema";
 import { useAuthContext } from "@/contexts/auth";
 import {
   CharacterTypeEnum,
@@ -28,25 +23,30 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions, checkPermission } from "@/lib/route";
+import { checkPermission, permissions } from "@/lib/route";
+import type {
+  CreateCharacterSchemaType,
+  SearchDceCharacterSchemaType,
+} from "./schema";
+import { createCharacterSchema, searchDceCharacterSchema } from "./schema";
 
+import { toGenderName } from "@/features/character/dto";
 import {
   createCharacterAction,
   deleteCharacterAction,
   updateCharacterAction,
 } from "./action";
-import { toGenderName } from "@/features/character/dto";
 
 interface HookProp {
   pageSize: number;
   pageIndex: number;
   sorting?: string;
   total: number;
-  voices: Voice[];
-  tags: Tag[];
-  tunedLlms: TunedLLM[];
+  voices?: Voice[];
+  tags?: Tag[];
+  tunedLlms?: TunedLLM[];
   characters: Character[];
-  series: DeviceSeries[];
+  series?: DeviceSeries[];
 }
 
 const useHook = ({
@@ -54,11 +54,11 @@ const useHook = ({
   pageSize,
   sorting,
   total,
-  voices,
-  tags,
-  tunedLlms,
+  voices = [],
+  tags = [],
+  tunedLlms = [],
   characters,
-  series,
+  series = [],
 }: HookProp) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -113,6 +113,7 @@ const useHook = ({
       tunedLLMId: "",
       gender: "",
       tagIds: [],
+      name: "",
     },
   });
 
@@ -194,8 +195,6 @@ const useHook = ({
         designer,
         animator,
       });
-      // eslint-disable-next-line no-console -- ss
-      console.log("response", response);
       if (response.success) {
         toaster.success("角色列表已更新");
       } else {

@@ -1,32 +1,8 @@
 "use client";
 
-import { PermissionGuard } from "@/components/permission-guard";
-import { permissions, routes } from "@/lib/route";
-import { Button } from "@repo/ui/button";
-import { Plus } from "@repo/ui/icons";
+import { routes } from "@/lib/route";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-export function VoiceAddButton({
-  createRef,
-}: {
-  createRef: React.RefObject<HTMLDialogElement>;
-}) {
-  return (
-    <div className="flex justify-end flex-none">
-      <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-        <Button
-          className="!no-underline "
-          onClick={() => createRef.current?.showModal()}
-          startIcon={<Plus size={16} />}
-          variant="link"
-        >
-          新增
-        </Button>
-      </PermissionGuard>
-    </div>
-  );
-}
 
 interface TabItem {
   label: string;

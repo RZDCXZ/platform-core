@@ -42,8 +42,6 @@ export default async function InfoPage({
 }: {
   searchParams: SearchParamsType;
 }) {
-  let voices: Voice[] = [];
-  let tunedLlms: TunedLLM[] = [];
   let tags: Tag[] = [];
 
   tags = (await listAllTags({})).data ?? [];
@@ -73,8 +71,6 @@ export default async function InfoPage({
         }
         tags={tags}
         total={characterRes.data?.total || 0}
-        tunedLlms={tunedLlms}
-        voices={voices}
       >
         <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
           <BaseInfoSearchBar />

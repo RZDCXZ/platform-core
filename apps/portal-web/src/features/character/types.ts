@@ -104,6 +104,7 @@ interface Character {
   layout?: string;
   ageString?: string;
   genderString?: string;
+  triggerCount?: number;
   id: string;
   createAt?: Date;
   updateAt?: Date;

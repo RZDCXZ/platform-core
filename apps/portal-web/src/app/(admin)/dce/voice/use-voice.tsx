@@ -28,7 +28,7 @@ interface HookProp {
   pageSize: number;
   pageIndex: number;
   sorting?: string;
-  ttsModels: TtsModel[];
+  ttsModels?: TtsModel[];
 }
 
 const useHook = ({
@@ -37,7 +37,7 @@ const useHook = ({
   pageIndex,
   sorting,
   total,
-  ttsModels,
+  ttsModels = [],
 }: HookProp) => {
   const router = useRouter();
   const toaster = useToast();

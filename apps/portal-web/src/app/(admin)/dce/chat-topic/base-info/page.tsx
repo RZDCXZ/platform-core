@@ -24,10 +24,8 @@ const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
 };
 
 export default async function BaseInfoPage({
-  params,
   searchParams,
 }: {
-  params: Record<string, string>;
   searchParams: SearchParamsType;
 }) {
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));

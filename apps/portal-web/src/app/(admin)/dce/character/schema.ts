@@ -5,6 +5,7 @@ export const searchDceCharacterSchema = z.object({
   tagIds: z.array(z.string()).optional(),
   tunedLLMId: z.string().optional(),
   voiceId: z.string().optional(),
+  name: z.string().optional(),
 });
 
 export const createCharacterSchema = z.object({
@@ -32,6 +33,11 @@ export const editCharacterTechInfoSchema = z.object({
   voiceId: z.string().optional(),
   tunedLLMId: z.string().optional(),
   prompt: z.string().optional(),
+});
+
+export const editCharacterTriggerInfoSchema = z.object({
+  name: z.string().min(1, "名称不能为空"),
+  triggerCount: z.number().optional(),
 });
 
 export const editCharacterAuthorInfoSchema = z.object({

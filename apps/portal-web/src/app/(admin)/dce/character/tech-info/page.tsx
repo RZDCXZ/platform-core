@@ -27,14 +27,12 @@ export const metadata: Metadata = {
 
 const toQuery = (searchParams: SearchParamsType): ListCharactersQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
-  const { tagIds } = searchParams;
   return {
     ...searchParams,
     offset,
     limit,
     sort: "-createAt",
     type: CharacterTypeEnum.IP,
-    ...(tagIds && { tagIds: lodash.isArray(tagIds) ? tagIds : [tagIds] }),
   };
 };
 
@@ -45,13 +43,11 @@ export default async function InfoPage({
 }) {
   let voices: Voice[] = [];
   let tunedLlms: TunedLLM[] = [];
-  let tags: Tag[] = [];
 
   voices = (await listAllVoices({})).data ?? [];
   tunedLlms = (await listAllTunedLlm({})).data ?? [];
 
   const characterRes = await listAllCharacters(toQuery(searchParams));
-  const { data: series } = await listAllSeries();
 
   return (
     <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
@@ -67,13 +63,11 @@ export default async function InfoPage({
         characters={characterRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
-        series={series ?? []}
         sorting={
           lodash.isArray(searchParams.sort)
             ? searchParams.sort[0]
             : searchParams.sort
         }
-        tags={tags}
         total={characterRes.data?.total || 0}
         tunedLlms={tunedLlms}
         voices={voices}
