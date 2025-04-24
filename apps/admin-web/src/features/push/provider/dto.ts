@@ -1,6 +1,6 @@
 import type { Provider as BaseProvider } from '@haivivi/push-sdk-ts-fetch';
 
-import type { Provider, ProviderStatus, ProviderType } from './types';
+import type { Provider, ProviderStatus, ProviderType, QuotaReset } from './types';
 
 export function toProvider(provider: BaseProvider): Provider {
   return {
@@ -42,3 +42,18 @@ export const booleanUiList = [
   { value: false, text: '否' },
 ];
 export const toBooleanText = (type: boolean) => booleanUiList.find((item) => item.value === type)?.text;
+export const resetUiList = [
+  { value: 'DAILY', text: '每日' },
+  { value: 'MONTHLY', text: '每月' },
+  { value: 'NEVER', text: '从不' },
+];
+export const toResetText = (type: QuotaReset) => resetUiList.find((item) => item.value === type)?.text;
+
+export const channelUiList = [
+  { text: '推送通知', value: 'appPush' },
+  { text: '短信', value: 'sms' },
+  { text: '电子邮件', value: 'email' },
+  { text: '应用内消息', value: 'inbox' },
+];
+
+export const toChannelText = (type: string) => channelUiList.find((item) => item.value === type)?.text;

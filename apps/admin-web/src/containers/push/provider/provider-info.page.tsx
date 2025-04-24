@@ -1,7 +1,14 @@
 import { Card, Col, Descriptions, Image, Row, Table } from 'antd';
+import { toUpper } from 'lodash';
 import { Link, useOutletContext } from 'react-router-dom';
 
-import { toBooleanText, toProviderStatusText, toProviderTypeText } from 'src/features/push/provider';
+import {
+  toBooleanText,
+  toChannelText,
+  toProviderStatusText,
+  toProviderTypeText,
+  toResetText,
+} from 'src/features/push/provider';
 
 import { OutletContextData } from './type';
 
@@ -53,6 +60,43 @@ function ProviderInfoPage() {
       key: 'marketing',
     },
   ];
+  const quotaColumns = [
+    {
+      title: '渠道',
+      dataIndex: 'channel',
+      render: (value) => (
+        <Link to={`/push/channels?type=${value === 'appPush' ? 'APP_PUSH' : toUpper(value)}`}>
+          {toChannelText(value)}
+        </Link>
+      ),
+    },
+    {
+      title: '限额',
+      dataIndex: 'limit',
+      key: 'limit',
+    },
+    {
+      title: '已使用',
+      dataIndex: 'used',
+      key: 'used',
+    },
+    {
+      title: '重置周期',
+      dataIndex: 'reset',
+      render: (value) => toResetText(value),
+    },
+  ];
+  // 将 quotas 数据结构调整为表格可以使用的格式
+  const quotaData = Object.keys(provider?.quotas || {}).map((channel) => {
+    const quota = provider?.quotas[channel];
+    return {
+      channel,
+      limit: quota?.limit ?? '--',
+      used: quota?.used ?? '--',
+      reset: quota?.reset ?? '--',
+    };
+  });
+
   return (
     <>
       <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
@@ -249,6 +293,28 @@ function ProviderInfoPage() {
               </Descriptions.Item>
               <Descriptions.Item label="是否显示角标">
                 {toBooleanText(provider?.channelConfig?.inbox?.badgeEnabled) ?? '--'}
+              </Descriptions.Item>
+            </Descriptions>
+          </Card>
+        </Col>
+        <Col span={12}>
+          <Card title="联系信息">
+            <Descriptions column={1}>
+              <Descriptions.Item label="联系人">{provider?.contact?.name ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="电话">{provider?.contact?.phone ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="邮箱">{provider?.contact?.email ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="网站">{provider?.contact?.website ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="备注">{provider?.contact?.notes ?? '--'}</Descriptions.Item>
+            </Descriptions>
+          </Card>
+        </Col>
+      </Row>
+      <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
+        <Col span={12}>
+          <Card title="配额信息">
+            <Descriptions column={1}>
+              <Descriptions.Item label="">
+                <Table columns={quotaColumns} dataSource={quotaData} pagination={false} size="small" />
               </Descriptions.Item>
             </Descriptions>
           </Card>

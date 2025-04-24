@@ -1,10 +1,12 @@
+import { Channel } from '../channel';
+
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED';
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
   value: string;
 };
-export type AppPushContent = {
+export type AppPushContentLanguageItem = {
   action?: AppPushContentAction;
   languageCode: string;
   title?: string;
@@ -17,23 +19,24 @@ export type AppPushContent = {
   displayStyle?: string;
   extras?: string;
 };
-export type InboxContent = {
-  action?: AppPushContentAction;
+export type AppPushContent = {
+  channel: Channel;
+  languageItems: Array<AppPushContentLanguageItem>;
+};
+export type InboxContentLanguageItem = {
   languageCode: string;
   title: string;
   content?: string;
   html?: string;
   markdown?: string;
+  action?: AppPushContentAction;
   isPinned?: boolean;
   expireAfter?: number;
   extras?: string;
 };
-export type SMSContent = {
-  languageCode: string;
-  content: string;
-  signature: string;
-  templateId?: string;
-  variables?: string;
+export type InboxContent = {
+  channel: Channel;
+  languageItems: Array<InboxContentLanguageItem>;
 };
 export type EmailAttachment = {
   name: string;
@@ -44,7 +47,7 @@ export type EmailFrom = {
   email: string;
   name?: string;
 };
-export type EmailContent = {
+export type EmailContentLanguageItem = {
   languageCode: string;
   subject: string;
   textBody: string;
@@ -53,11 +56,26 @@ export type EmailContent = {
   from?: EmailFrom;
   replyTo?: string;
 };
+export type SMSContentLanguageItem = {
+  languageCode: string;
+  content: string;
+  signature: string;
+  templateId?: string;
+  variables?: string;
+};
+export type SMSContent = {
+  channel: Channel;
+  languageItems: Array<SMSContentLanguageItem>;
+};
+export type EmailContent = {
+  channel: Channel;
+  languageItems: Array<EmailContentLanguageItem>;
+};
 export type MessageContent = {
-  appPush?: Array<AppPushContent>;
-  inbox?: Array<InboxContent>;
-  sms?: Array<SMSContent>;
-  email?: Array<EmailContent>;
+  appPush?: AppPushContent;
+  inbox?: InboxContent;
+  sms?: SMSContent;
+  email?: EmailContent;
 };
 export type MessageStatusSummary = {
   total: number;

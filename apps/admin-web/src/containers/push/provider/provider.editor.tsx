@@ -9,10 +9,12 @@ import { ProjectSelect } from 'src/features/push/project';
 import {
   apiErrorMap,
   BooleanSelect,
+  channelUiList,
   createProvider,
   getProvider,
   Provider,
   ProviderTypeSelect,
+  ResetSelect,
   updateProvider,
 } from 'src/features/push/provider';
 import { ApiError, passPushApiErrors } from 'src/services';
@@ -26,6 +28,7 @@ const ProviderEditor: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const isEdit = !location.pathname.endsWith('new');
 
+  const [form] = Form.useForm();
   const getProvidersDetail = async () => {
     setLoading(true);
     const res = await getProvider(params.id);
@@ -33,8 +36,33 @@ const ProviderEditor: React.FC = () => {
     setLoading(false);
   };
   useEffect(() => {
-    isEdit && getProvidersDetail();
+    if (isEdit) {
+      getProvidersDetail();
+    } else {
+      const initialQuotas = channelUiList.map((channel) => ({
+        channel: channel.text,
+        limit: '',
+        used: '',
+        reset: '',
+      }));
+      form.setFieldsValue({ quotas: initialQuotas });
+    }
   }, []);
+
+  useEffect(() => {
+    if (isEdit && data) {
+      const quotasArray = channelUiList.map((channel) => {
+        const channelData = data?.quotas && data?.quotas[channel.value];
+        return {
+          channel: channel.text,
+          limit: channelData?.limit || '',
+          used: channelData?.used || '',
+          reset: channelData?.reset || '',
+        };
+      });
+      form.setFieldsValue({ quotas: quotasArray });
+    }
+  }, [data]);
   const onSuccess = () => {
     message.success(isEdit ? '编辑成功' : '创建成功');
 
@@ -67,6 +95,15 @@ const ProviderEditor: React.FC = () => {
           },
         },
       },
+      quotas: values.quotas.reduce((acc, quota) => {
+        const channel = channelUiList.find((item) => item.text === quota.channel)?.value;
+        acc[channel] = {
+          limit: quota.limit,
+          used: quota.used,
+          reset: quota.reset,
+        };
+        return acc;
+      }, {}),
     };
     if (isEdit) {
       try {
@@ -87,7 +124,6 @@ const ProviderEditor: React.FC = () => {
       }
     }
   };
-  const [form] = Form.useForm();
   if (isEdit) {
     if (loading || !data) return <Spin />;
   }
@@ -391,7 +427,21 @@ const ProviderEditor: React.FC = () => {
           <Form.Item
             label="发件人邮箱"
             name={['channelConfig', 'email', 'sender', 'email']}
-            rules={[{ required: true, message: '请输入发件人邮箱' }]}
+            rules={[
+              { required: true, message: '请输入发件人邮箱' },
+              {
+                validator: (_, value) => {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                  if (!emailPattern.test(value)) {
+                    return Promise.reject('请输入有效的邮箱地址');
+                  }
+                  return Promise.resolve();
+                },
+              },
+            ]}
           >
             <Input placeholder="请输入" allowClear />
           </Form.Item>
@@ -433,6 +483,99 @@ const ProviderEditor: React.FC = () => {
           </Form.Item>
           <Form.Item label="是否显示角标" name={['channelConfig', 'inbox', 'badgeEnabled']}>
             <BooleanSelect placeholder="请选择" allowClear />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>联系信息</div>
+          </InFoTitle>
+          <Form.Item label="联系人" name={['contact', 'name']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="电话"
+            name={['contact', 'phone']}
+            rules={[
+              {
+                pattern: /^1[3-9]\d{9}$/,
+                message: '请输入有效的手机号码',
+              },
+            ]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item
+            label="邮箱"
+            name={['contact', 'email']}
+            rules={[
+              {
+                validator: (_, value) => {
+                  if (!value) {
+                    return Promise.resolve();
+                  }
+                  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                  if (!emailPattern.test(value)) {
+                    return Promise.reject('请输入有效的邮箱地址');
+                  }
+                  return Promise.resolve();
+                },
+              },
+            ]}
+          >
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="网站" name={['contact', 'website']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="备注" name={['contact', 'notes']}>
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Divider></Divider>
+          <InFoTitle>
+            <div>配额信息</div>
+          </InFoTitle>
+          <Form.Item label="">
+            <TableHeader>
+              <div className="type">渠道</div>
+              <div className="content">限额</div>
+              <div className="password">已使用</div>
+              <div className="env">重置周期</div>
+            </TableHeader>
+          </Form.Item>
+          <Form.Item name={['quotas']} rules={[{ required: true }]}>
+            <Form.List name={['quotas']}>
+              {(fields) => (
+                <>
+                  {fields.map((field) => (
+                    <Space key={field.key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                      <Form.Item {...field} name={[field.name, 'channel']}>
+                        <Input placeholder="渠道" allowClear style={{ width: 200 }} disabled />
+                      </Form.Item>
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'limit']}
+                        rules={[{ required: true, message: '请输入限额' }]}
+                      >
+                        <InputNumber placeholder="请输入" min={1} style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'used']}
+                        rules={[{ required: true, message: '请输入已使用' }]}
+                      >
+                        <InputNumber placeholder="请输入" min={1} style={{ width: 200 }} />
+                      </Form.Item>
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'reset']}
+                        rules={[{ required: true, message: '请选择重置周期' }]}
+                      >
+                        <ResetSelect placeholder="请选择" allowClear style={{ width: 200 }} />
+                      </Form.Item>
+                    </Space>
+                  ))}
+                </>
+              )}
+            </Form.List>
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>
