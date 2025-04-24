@@ -262,8 +262,13 @@ export class DeliveryRecordService {
     }
 
     // 更新投递记录状态为已撤回
-    deliveryRecord.status = DeliveryStatus.RECALLED;
-    return deliveryRecord.save();
+    return this.DeliveryRecordModel.findByIdAndUpdate(
+      deliveryRecordId,
+      { status: DeliveryStatus.RECALLED },
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   async recallByMessageId(messageId: string) {

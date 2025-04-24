@@ -222,14 +222,17 @@ export class MessageService {
       });
     }
 
-    // 更新消息状态为已撤回
-    message.status = MessageStatus.RECALLED;
-    await message.save();
-
     // 使用DeliveryRecordService撤回所有相关投递记录
     await this.deliveryRecordService.recallByMessageId(messageId);
 
-    return message;
+    // 更新消息状态为已撤回
+    return this.MessageModel.findByIdAndUpdate(
+      messageId,
+      { status: MessageStatus.RECALLED },
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   async send(messageId: string) {
