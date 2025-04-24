@@ -1,6 +1,8 @@
 import type { Message as BaseMessage } from '@haivivi/push-sdk-ts-fetch';
 
-import { Message, MessageStatus } from './types';
+import { MessageChannel } from 'src/features/push/channel';
+
+import { Message, MessagePushActionEnum, MessageStatus } from './types';
 
 export function toMessage(message: BaseMessage): Message {
   return {
@@ -34,3 +36,30 @@ export const messageStatusUiList = [
 ];
 export const toMessageStatusText = (status: MessageStatus) =>
   messageStatusUiList.find((item) => item.value === status)?.text;
+
+export const messageChannelFields: { channel: MessageChannel; field: string }[] = [
+  { channel: 'APP_PUSH', field: 'appPush' },
+  { channel: 'EMAIL', field: 'email' },
+  { channel: 'INBOX', field: 'inbox' },
+  { channel: 'SMS', field: 'sms' },
+];
+
+export const messageChannelUiList: { label: string; key: MessageChannel }[] = [
+  { label: '推送通知', key: 'APP_PUSH' },
+  { label: '电子邮件', key: 'EMAIL' },
+  { label: '短信', key: 'SMS' },
+  { label: '应用内消息', key: 'INBOX' },
+];
+
+export const toMessageChannelFields = (channel: MessageChannel) =>
+  messageChannelFields.find((item) => item.channel === channel)?.field;
+
+export const toMessageChannel = (field: string) => messageChannelFields.find((item) => item.field === field)?.channel;
+
+export const appPushActionUiList: { value: MessagePushActionEnum; text: string }[] = [
+  { value: 'URL', text: 'URL' },
+  { value: 'INTERNAL_ACTION', text: '内部动作' },
+];
+
+export const toAppPushActionText = (action: MessagePushActionEnum | undefined) =>
+  appPushActionUiList.find((item) => item.value === action)?.text;

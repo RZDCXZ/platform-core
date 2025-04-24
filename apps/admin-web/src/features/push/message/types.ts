@@ -6,6 +6,7 @@ export type AppPushContentAction = {
   type: MessagePushActionEnum;
   value: string;
 };
+
 export type AppPushContentLanguageItem = {
   action?: AppPushContentAction;
   languageCode: string;

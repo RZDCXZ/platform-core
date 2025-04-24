@@ -6,9 +6,19 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 import { apiErrorMap } from 'src/features/push/channel';
-import { createMessage, getMessage, Message, updateMessage } from 'src/features/push/message';
+import {
+  createMessage,
+  getMessage,
+  Message,
+  MessageContent,
+  toMessageChannel,
+  toMessageChannelFields,
+  updateMessage,
+} from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
+
+import MessageChannelsForm from './message.channels.form';
 
 const MessageEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -47,9 +57,25 @@ const MessageEditor: React.FC = () => {
     }
   };
   const handleFinished = async (values: any) => {
+    let contents: MessageContent = {};
+    const { contents: originalContents, ...rest } = values;
+
+    if (originalContents) {
+      originalContents.forEach((content) => {
+        if (!content || !content.channelType) return;
+        const { channelType, channel, ...rest } = content;
+        const c = { ...rest };
+        contents = {
+          ...contents,
+          ...{ [toMessageChannelFields(channelType)]: c },
+        };
+      });
+    }
+
     const processedValues = {
-      ...values,
+      ...rest,
       tags: isArray(values.tags) ? values.tags : values.tags ? values.tags.split(',') : [],
+      ...(contents && { contents }),
     };
     if (isEdit) {
       try {
@@ -78,6 +104,11 @@ const MessageEditor: React.FC = () => {
         tags: data.tags.join(','),
         scheduledAt: dayjs(data.scheduledAt),
         expiresAt: dayjs(data.expiresAt),
+        contents: Object.entries(data.contents ?? {})?.map(([key, values]) => ({
+          ...values,
+          channelType: toMessageChannel(key),
+          channelId: values.channel.id,
+        })),
       }
     : {};
 
@@ -115,6 +146,7 @@ const MessageEditor: React.FC = () => {
           <Form.Item label="过期时间" name="expiresAt" rules={[{ required: true, message: '请选择过期时间' }]}>
             <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
           </Form.Item>
+          <MessageChannelsForm form={form} />
 
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

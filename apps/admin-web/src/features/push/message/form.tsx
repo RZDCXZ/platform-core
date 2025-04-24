@@ -1,6 +1,7 @@
-import { Select } from 'antd';
+import { DownOutlined } from '@ant-design/icons';
+import { Button, Dropdown, MenuProps, Radio, RadioGroupProps, Select, Space } from 'antd';
 
-import { messageStatusUiList } from './dto';
+import { appPushActionUiList, messageStatusUiList } from './dto';
 
 export function MessageStatusSelect({ ...props }) {
   return (
@@ -11,5 +12,30 @@ export function MessageStatusSelect({ ...props }) {
         </Select.Option>
       ))}
     </Select>
+  );
+}
+
+export function AppPushActionRadio(props: RadioGroupProps) {
+  return (
+    <Radio.Group {...props}>
+      {appPushActionUiList.map((item) => (
+        <Radio key={item.value} value={item.value}>
+          {item.text}
+        </Radio>
+      ))}
+    </Radio.Group>
+  );
+}
+
+export function MessageChannelTypeSelect({ items, onClick }: MenuProps) {
+  return (
+    <Dropdown menu={{ items, onClick }}>
+      <Button type="link" onClick={(e) => e.preventDefault()}>
+        <Space>
+          +添加
+          <DownOutlined />
+        </Space>
+      </Button>
+    </Dropdown>
   );
 }
