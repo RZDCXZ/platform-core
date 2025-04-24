@@ -107,10 +107,6 @@ export const routes = {
         path: "/dce/character/base-info",
         permissions: [permissions.dce.view],
       },
-      chatTopicIndex: {
-        path: "/dce/chat-topic/base-info",
-        permissions: [permissions.dce.view],
-      },
       character: {
         index: {
           path: "/dce/character",
@@ -138,13 +134,13 @@ export const routes = {
         index: {
           path: "/dce/chat-topic",
         },
-        show: {
-          path: (type: string) => `/dce/chat-topic/${type}`,
+        baseInfo: {
+          path: "/dce/chat-topic/base-info",
           permissions: [permissions.dce.view],
         },
-        edit: {
-          path: (type: string) => `/dce/chat-topic/${type}/edit`,
-          permissions: [permissions.dce.edit],
+        techInfo: {
+          path: "/dce/chat-topic/tech-info",
+          permissions: [permissions.dce.view],
         },
       },
     },

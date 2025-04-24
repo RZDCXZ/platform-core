@@ -52,7 +52,7 @@ export function DceLeftbar() {
       <PrimaryMenuItem
         isActive={isMenuActive(routes.apps.dce.chatTopic.index.path)}
         item="聊天主题编辑"
-        path={routes.apps.dce.chatTopicIndex.path}
+        path={routes.apps.dce.chatTopic.baseInfo.path}
       />
     </Menu>
   );

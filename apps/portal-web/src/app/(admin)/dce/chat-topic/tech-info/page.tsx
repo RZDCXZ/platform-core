@@ -1,20 +1,18 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 import { PageTitle } from "@/components/page-title";
-import type { ListChatTopicQuery, TunedLLM } from "@/features/chat-topics";
+import type { ListChatTopicQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
+import { listAllChatTopics, listAllTunedLlm } from "../action";
+import { ChatTopicProvider } from "../use-chat-topic";
+import { ChatTopicTechInfoTable } from "./tech-info-table";
+import ChatTopicTechInfoSearchBar from "./tech-info.search";
 
-import { listAllChatTopics, listAllTunedLlm } from "./action";
-import { ChatTopicTable } from "./chat-topic-table";
-import ChatTopicSearchBar from "./chat-topic.search";
-import { DceChatTopicPage } from "./type";
-import { ChatTopicProvider } from "./use-chat-topic";
 
 export const metadata: Metadata = {
-  title: "数字内容编辑 - Portal",
+  title: "技术信息 -数字内容编辑 - Portal",
 };
 
 const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
@@ -27,19 +25,13 @@ const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
   };
 };
 
-export default async function InfoPage({
-  params,
+export default async function TechInfoPage({
   searchParams,
 }: {
   params: Record<string, string>;
   searchParams: SearchParamsType;
 }) {
-  const type = params.type as DceChatTopicPage;
-  if (!Object.values(DceChatTopicPage).includes(type)) return notFound();
-  let tunedLlms: TunedLLM[] = [];
-  type === DceChatTopicPage.TECH_INFO &&
-    (tunedLlms = (await listAllTunedLlm({})).data ?? []);
-
+  const tunedLlms = (await listAllTunedLlm({})).data ?? [];
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
 
   return (
@@ -63,11 +55,10 @@ export default async function InfoPage({
         }
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
-        type={type}
       >
         <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
-          <ChatTopicSearchBar />
-          <ChatTopicTable />
+          <ChatTopicTechInfoSearchBar />
+          <ChatTopicTechInfoTable />
         </div>
       </ChatTopicProvider>
     </div>

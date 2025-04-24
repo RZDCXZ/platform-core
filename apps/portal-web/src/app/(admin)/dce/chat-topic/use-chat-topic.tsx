@@ -29,20 +29,17 @@ import type {
   CreateChatTopicSchemaType,
   SearchDceChatTopicSchemaType,
 } from "./schema";
-import type { DceChatTopicPage } from "./type";
 
 interface HookProp {
-  type: DceChatTopicPage;
   pageSize: number;
   pageIndex: number;
   sorting?: string;
   total: number;
-  tunedLlms: TunedLLM[];
+  tunedLlms?: TunedLLM[];
   chatTopics: ChatTopic[];
 }
 
 const useHook = ({
-  type,
   pageIndex,
   pageSize,
   sorting,
@@ -60,7 +57,7 @@ const useHook = ({
   const [canDelete, setCanDelete] = useState<boolean>(false);
 
   const tunedLlmOptions = useMemo(
-    () => tunedLlms.map((item) => ({ label: item.name, value: item.id })),
+    () => tunedLlms && tunedLlms.map((item) => ({ label: item.name, value: item.id })),
     [tunedLlms],
   );
 
@@ -209,7 +206,6 @@ const useHook = ({
   };
 
   return {
-    type,
     pageIndex,
     pageSize,
     sorting,
