@@ -111,13 +111,13 @@ export const routes = {
         index: {
           path: "/dce/character",
         },
-        show: {
-          path: (type: string) => `/dce/character/${type}`,
+        baseInfo: {
+          path: "/dce/character/base-info",
           permissions: [permissions.dce.view],
         },
-        edit: {
-          path: (type: string) => `/dce/character/${type}/edit`,
-          permissions: [permissions.dce.edit],
+        techInfo: {
+          path: "/dce/character/tech-info",
+          permissions: [permissions.dce.view],
         },
       },
       voice: {

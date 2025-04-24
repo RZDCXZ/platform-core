@@ -101,6 +101,9 @@ interface Character {
   series?: number[];
   keywords?: string;
   mediaAssets?: CharacterMediaAssets;
+  layout?: string;
+  ageString?: string;
+  genderString?: string;
   id: string;
   createAt?: Date;
   updateAt?: Date;
