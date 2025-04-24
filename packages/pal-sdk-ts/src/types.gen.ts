@@ -422,6 +422,10 @@ export type Character = {
      */
     genderString?: string;
     /**
+     * 触发器总数
+     */
+    triggerCount?: number;
+    /**
      * Entity id
      */
     id: string;
@@ -591,6 +595,10 @@ export type ChatTopic = {
      * 主题颜色
      */
     themeColor?: string;
+    /**
+     * 触发器总数
+     */
+    triggerCount?: number;
     /**
      * Entity id
      */
@@ -1515,6 +1523,14 @@ export type CreateTriggerDto = {
      * 目标角色
      */
     target: string;
+    /**
+     * 触发器描述
+     */
+    description?: string;
+    /**
+     * 弹出网页设置
+     */
+    websiteSettings?: (TriggerWebsiteSettings);
 };
 
 export type CreateTtsModelDto = {
@@ -2270,6 +2286,25 @@ export type GetMembershipByUserDto = {
      * 用户 Id
      */
     uid: string;
+};
+
+export type H201TriggerWebsite = {
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
+     * 签名
+     */
+    signature?: (MediaAssets);
+    /**
+     * 展示音频
+     */
+    audioUrl?: string;
+    /**
+     * 购买链接
+     */
+    buyLink?: string;
 };
 
 export type HealthCheckResult = {
@@ -3302,6 +3337,14 @@ export type Trigger = {
      */
     target: string;
     /**
+     * 触发器描述
+     */
+    description?: string;
+    /**
+     * 弹出网页设置
+     */
+    websiteSettings?: (TriggerWebsiteSettings);
+    /**
      * Entity id
      */
     id: string;
@@ -3326,7 +3369,15 @@ export type Trigger = {
 /**
  * 类型
  */
-export type TriggerType = 'CHARACTER_SKIN' | 'CHARACTER' | 'CHAT_TOPIC';
+export type TriggerType = 'CHARACTER_SKIN' | 'CHARACTER_AD' | 'CHARACTER' | 'ALBUM' | 'CHAT_TOPIC';
+
+export type TriggerWebsiteSettings = {
+    h201?: H201TriggerWebsite;
+    /**
+     * 跳转链接
+     */
+    redirectTo?: string;
+};
 
 export type TtsModel = {
     /**
@@ -4060,6 +4111,14 @@ export type UpdateTriggerDto = {
      * 目标角色
      */
     target?: string;
+    /**
+     * 触发器描述
+     */
+    description?: string;
+    /**
+     * 弹出网页设置
+     */
+    websiteSettings?: (TriggerWebsiteSettings);
 };
 
 export type UpdateTtsModelDto = {
@@ -8477,9 +8536,17 @@ export type ListTriggersData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 触发器描述 模糊筛选
+         */
+        description_like?: string;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 唯一key
+         */
+        key?: string;
         /**
          * 目标角色
          */
@@ -8487,7 +8554,7 @@ export type ListTriggersData = {
         /**
          * 类型
          */
-        type?: TriggerType;
+        type?: Array<TriggerType>;
     };
 };
 

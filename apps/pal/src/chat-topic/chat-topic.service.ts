@@ -108,4 +108,10 @@ export class ChatTopicService {
       )
       .exec();
   }
+
+  updateTriggerCount(id: string, count: number) {
+    return this.chatTopicModel
+      .findByIdAndUpdate(id, { $inc: { triggerCount: count } }, { new: true })
+      .exec();
+  }
 }

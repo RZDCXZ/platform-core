@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsHexColor,
   IsMongoId,
@@ -119,6 +120,15 @@ export class ChatTopicDoc {
   @IsHexColor()
   @Prop()
   themeColor?: string;
+
+  /**
+   * 触发器总数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop({ default: 0 })
+  triggerCount?: number;
 }
 
 export const ChatTopicSchema = helper(

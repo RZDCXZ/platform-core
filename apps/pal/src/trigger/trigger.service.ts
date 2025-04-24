@@ -26,7 +26,11 @@ export class TriggerService {
   ) {}
 
   async checkTarget(type: TriggerType, target: string) {
-    if (type === TriggerType.CHARACTER || type === TriggerType.CHARACTER_SKIN) {
+    if (
+      type === TriggerType.CHARACTER ||
+      type === TriggerType.CHARACTER_SKIN ||
+      type === TriggerType.CHARACTER_AD
+    ) {
       const character = await this.characterService.get(target);
       if (!character)
         throw new NotFoundException({
@@ -58,7 +62,17 @@ export class TriggerService {
   async create(createDto: CreateTriggerDto) {
     await this.checkTarget(createDto.type, createDto.target);
     const createdTrigger = new this.triggerModel(createDto);
-    return await createdTrigger.save();
+    const trigger = await createdTrigger.save();
+    if (
+      createDto.type === TriggerType.CHARACTER ||
+      createDto.type === TriggerType.CHARACTER_AD ||
+      createDto.type === TriggerType.CHARACTER_SKIN
+    ) {
+      await this.characterService.updateTriggerCount(createDto.target, 1);
+    } else if (createDto.type === TriggerType.CHAT_TOPIC) {
+      await this.chatTopicService.updateTriggerCount(createDto.target, 1);
+    }
+    return trigger;
   }
 
   count(query: ListTriggerQuery): Promise<number> {
@@ -90,7 +104,17 @@ export class TriggerService {
       .exec();
   }
 
-  delete(id: string) {
-    return this.triggerModel.findByIdAndDelete(id).exec();
+  async delete(id: string) {
+    const trigger = await this.triggerModel.findByIdAndDelete(id).exec();
+    if (
+      trigger.type === TriggerType.CHARACTER ||
+      trigger.type === TriggerType.CHARACTER_AD ||
+      trigger.type === TriggerType.CHARACTER_SKIN
+    ) {
+      await this.characterService.updateTriggerCount(trigger.target, -1);
+    } else if (trigger.type === TriggerType.CHAT_TOPIC) {
+      await this.chatTopicService.updateTriggerCount(trigger.target, -1);
+    }
+    return trigger;
   }
 }

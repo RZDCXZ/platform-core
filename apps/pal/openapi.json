@@ -1,5 +1,5 @@
 {
-  "hash": "5ea026d693ac455ccfa85ba1b09be0383e829b060143f650f46dc3e4f99dd22c",
+  "hash": "61fcd70be6bf771dc9e2243b840f619950a552cfff3c1396e74cd3b5a4c3961f",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -12312,7 +12312,10 @@
             "in": "query",
             "description": "类型",
             "schema": {
-              "$ref": "#/components/schemas/TriggerType"
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/TriggerType"
+              }
             }
           },
           {
@@ -12343,10 +12346,28 @@
             }
           },
           {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "触发器描述 模糊筛选",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "target",
             "required": false,
             "in": "query",
             "description": "目标角色",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "唯一key",
             "schema": {
               "type": "string"
             }
@@ -15382,6 +15403,10 @@
             "type": "string",
             "description": "性别 字符串"
           },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -16658,6 +16683,10 @@
           "themeColor": {
             "type": "string",
             "description": "主题颜色"
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数"
           },
           "id": {
             "type": "string",
@@ -19920,9 +19949,52 @@
         "description": "类型",
         "enum": [
           "CHARACTER_SKIN",
+          "CHARACTER_AD",
           "CHARACTER",
+          "ALBUM",
           "CHAT_TOPIC"
         ]
+      },
+      "H201TriggerWebsite": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "signature": {
+            "description": "签名",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "audioUrl": {
+            "type": "string",
+            "description": "展示音频"
+          },
+          "buyLink": {
+            "type": "string",
+            "description": "购买链接"
+          }
+        }
+      },
+      "TriggerWebsiteSettings": {
+        "type": "object",
+        "properties": {
+          "h201": {
+            "$ref": "#/components/schemas/H201TriggerWebsite"
+          },
+          "redirectTo": {
+            "type": "string",
+            "description": "跳转链接"
+          }
+        }
       },
       "CreateTriggerDto": {
         "type": "object",
@@ -19937,6 +20009,18 @@
           "target": {
             "type": "string",
             "description": "目标角色"
+          },
+          "description": {
+            "type": "string",
+            "description": "触发器描述"
+          },
+          "websiteSettings": {
+            "description": "弹出网页设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
           }
         },
         "required": [
@@ -19958,6 +20042,18 @@
           "target": {
             "type": "string",
             "description": "目标角色"
+          },
+          "description": {
+            "type": "string",
+            "description": "触发器描述"
+          },
+          "websiteSettings": {
+            "description": "弹出网页设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -20002,6 +20098,18 @@
           "target": {
             "type": "string",
             "description": "目标角色"
+          },
+          "description": {
+            "type": "string",
+            "description": "触发器描述"
+          },
+          "websiteSettings": {
+            "description": "弹出网页设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
           }
         }
       },

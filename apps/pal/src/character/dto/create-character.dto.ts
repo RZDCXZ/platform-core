@@ -8,6 +8,7 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
   "tunedLLM",
   "voice",
   "deviceNum",
+  "triggerCount",
 ] as const) {
   /**
    * 标签

@@ -260,6 +260,15 @@ export class CharacterDoc {
   @IsString()
   @Prop()
   genderString?: string;
+
+  /**
+   * 触发器总数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop({ default: 0 })
+  triggerCount?: number;
 }
 
 export const CharacterSchema = helper(
