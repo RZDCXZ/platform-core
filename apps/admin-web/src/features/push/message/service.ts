@@ -85,6 +85,44 @@ export async function restoreMessage(id: string): Promise<void> {
 }
 
 /**
+ * 撤回消息
+ * @param id - ID
+ */
+export async function recallMessage(id: string): Promise<void> {
+  try {
+    await pushClient.post({
+      url: `/messages/${id}/@recall`,
+      path: {
+        messageId: id,
+      },
+    });
+    console.log(`Message with ID ${id} recalled successfully.`);
+  } catch (error) {
+    console.error('Failed to recall message:', error);
+    throw error;
+  }
+}
+
+/**
+ * 发布消息
+ * @param id - ID
+ */
+export async function sendMessage(id: string): Promise<void> {
+  try {
+    await pushClient.post({
+      url: `/messages/${id}/@send`,
+      path: {
+        messageId: id,
+      },
+    });
+    console.log(`Message with ID ${id} send successfully.`);
+  } catch (error) {
+    console.error('Failed to send message:', error);
+    throw error;
+  }
+}
+
+/**
  * 更新消息
  * @param id - ID
  * @param dto - 消息属性

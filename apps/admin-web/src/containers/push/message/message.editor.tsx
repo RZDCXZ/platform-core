@@ -8,9 +8,11 @@ import { styled } from 'styled-components';
 import { apiErrorMap } from 'src/features/push/channel';
 import {
   createMessage,
+  getErrorMessage,
   getMessage,
   Message,
   MessageContent,
+  sendMessage,
   toMessageChannel,
   toMessageChannelFields,
   updateMessage,
@@ -19,11 +21,13 @@ import { ProjectSelect } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
 
 import MessageChannelsForm from './message.channels.form';
+import MessageSendModal from './message.sendModal';
 
 const MessageEditor: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
+  const [isModalVisible, setIsModalVisible] = useState(false);
   const [data, setData] = useState<Message>();
 
   const [loading, setLoading] = useState<boolean>(false);
@@ -46,6 +50,33 @@ const MessageEditor: React.FC = () => {
       navigate('/push/messages', { replace: true });
     }
   };
+
+  // show modal
+  const showSendModal = () => {
+    setIsModalVisible(true);
+  };
+
+  const handleOk = async (id: string) => {
+    try {
+      // 执行异步操作
+      await sendMessage(id);
+      // 发送成功后显示成功提示
+      message.success('发送成功');
+    } catch (error) {
+      const translatedErrors = getErrorMessage(error.code || '');
+      message.error(translatedErrors || '发送失败，请重试');
+      // console.error(translatedErrors);
+    } finally {
+      // 无论成功或失败，都关闭弹窗
+      setIsModalVisible(false);
+    }
+  };
+
+  // 取消按钮回调
+  const handleCancel = () => {
+    setIsModalVisible(false); // 关闭弹窗
+  };
+
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
@@ -115,7 +146,7 @@ const MessageEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑项目' : '创建项目'}</div>
+        <div className="title">{isEdit ? '编辑消息' : '创建消息'}</div>
       </Header>
       <Body>
         <Form
@@ -149,11 +180,23 @@ const MessageEditor: React.FC = () => {
           <MessageChannelsForm form={form} />
 
           <Form.Item wrapperCol={{ offset: 5 }}>
-            <Space>
+            <Space size="middle">
+              <Button type="default" loading={loading} onClick={showSendModal}>
+                发布
+              </Button>
               <Button type="default" htmlType="submit" loading={loading}>
                 保存
               </Button>
             </Space>
+            <div>
+              <MessageSendModal
+                isModalVisible={isModalVisible}
+                onOk={() => handleOk(data.id)}
+                onCancel={handleCancel}
+                messageTitle={data.title}
+                sendTime={dayjs(data.scheduledAt)?.format('YYYY-MM-DD  HH:mm:ss').toString()}
+              />
+            </div>
           </Form.Item>
         </Form>
       </Body>

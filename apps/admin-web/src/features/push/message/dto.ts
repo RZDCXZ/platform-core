@@ -9,7 +9,7 @@ export function toMessage(message: BaseMessage): Message {
     status: message.status,
     projectId: message.projectId,
     title: message.title,
-    contents: message.contents,
+    // contents: message.contents
     tags: message.tags,
     statusSummary: message.statusSummary,
     scheduledAt: message.scheduledAt,

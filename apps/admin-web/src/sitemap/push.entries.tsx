@@ -7,6 +7,10 @@ import ChannelListPage from 'src/containers/push/channel/channel-list.page';
 import ChannelStatus from 'src/containers/push/channel/channel-status.page';
 import ChannelDetailLayout from 'src/containers/push/channel/channel.detail.layout';
 import ChannelEditor from 'src/containers/push/channel/channel.editor';
+import DeliveryRecordDebugPage from 'src/containers/push/delivery-record/delivery-record-debug.page';
+import DeliveryRecordInfoPage from 'src/containers/push/delivery-record/delivery-record-info.page';
+import DeliveryRecordListPage from 'src/containers/push/delivery-record/delivery-record-list.page';
+import DeliveryRecordDetailLayout from 'src/containers/push/delivery-record/delivery-record.detail.layout';
 import MessageDebugPage from 'src/containers/push/message/message-debug.page';
 import MessageInfoPage from 'src/containers/push/message/message-info.page';
 import MessageListPage from 'src/containers/push/message/message-list.page';
@@ -35,6 +39,11 @@ const channelEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ChannelInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ChannelDebugPage /> },
+];
+const deliveryRecordEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DeliveryRecordInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeliveryRecordDebugPage /> },
 ];
 const messageEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
@@ -177,6 +186,28 @@ export const pushEntries: Entry[] = [
             ],
             element: <MessageDetailLayout entities={messageEntries} />,
             children: messageEntries,
+          },
+        ],
+      },
+      {
+        title: '投递记录',
+        path: 'delivery-records',
+        isLeaf: true,
+        children: [
+          { index: true, element: <DeliveryRecordListPage /> },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <DeliveryRecordDetailLayout entities={deliveryRecordEntries} />,
+            children: deliveryRecordEntries,
           },
         ],
       },

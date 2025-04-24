@@ -1,9 +1,9 @@
 import { message, Spin } from 'antd';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { deleteMessage, getMessage, Message } from 'src/features/push/message';
+import { deleteMessage, getErrorMessage, getMessage, Message, recallMessage } from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 
@@ -35,14 +35,41 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
   const handleAction = async (id: string) => {
     await deleteMessage(id);
     message.success('删除成功');
+
     navigate('/push/messages');
   };
+  //撤回消息
+  const handleRecall = async (id: string) => {
+    try {
+      // 执行异步操作
+      await recallMessage(id);
+      // 撤回成功后显示成功提示
+      message.success('撤回成功');
+      getMessagesDetail();
+    } catch (error) {
+      // 捕获错误并显示错误提示
+      const translatedErrors = getErrorMessage(error.code || '');
+      message.error(translatedErrors || '发送失败，请重试');
+    }
+  };
+
   const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'PENDING'].includes(data?.status ?? '');
+  const isStatusValidForRecall = ['SENDING', 'PENDING'].includes(data?.status ?? '');
+
   const operators: OperatorProps[] = [
     {
       url: `/push/messages/edit/${id}`,
       label: '编辑',
       disabled: data.status !== 'DRAFT' || !!data.deleteAt,
+    },
+    {
+      customOp: (
+        // eslint-disable-next-line jsx-a11y/anchor-is-valid
+        <a rel="noopener noreferrer" onClick={(event) => handleRecall(data.id)}>
+          撤回
+        </a>
+      ),
+      disabled: !isStatusValidForRecall || !!data.deleteAt,
     },
     {
       customOp: <DeleteOperator func={() => handleAction(id)} disabled={!isStatusValidForDelete || !!data.deleteAt} />,
@@ -69,5 +96,4 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
     </>
   );
 };
-
 export default MessageDetailLayout;
