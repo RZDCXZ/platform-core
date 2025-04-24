@@ -38,7 +38,7 @@ export const deleteVoiceById = makeAction(
   },
 );
 
-export const createVoiceWithBaseInfo = makeAction(
+export const createVoiceAction = makeAction(
   async (dto: CreateVoiceDto) => {
     const created = await createVoice(dto);
     revalidatePath(routes.apps.dce.voice.index.path);

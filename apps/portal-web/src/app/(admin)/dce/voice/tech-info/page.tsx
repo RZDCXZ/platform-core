@@ -6,12 +6,12 @@ import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
-import { listAllTTSModels, listAllVoices } from "./action";
-import { VoiceProvider } from "./use-voice";
-import { VoiceTable } from "./voice-table";
+import { listAllTTSModels, listAllVoices } from "../action";
+import { VoiceProvider } from "../use-voice";
+import { VoiceTechInfoTable } from "./tech-info-table";
 
 export const metadata: Metadata = {
-  title: "数字内容编辑 - Portal",
+  title: "技术信息 - 数字内容编辑 - Portal",
 };
 
 const toQuery = (searchParams: SearchParamsType): ListVoiceQuery => {
@@ -24,7 +24,7 @@ const toQuery = (searchParams: SearchParamsType): ListVoiceQuery => {
   };
 };
 
-export default async function VoicePage({
+export default async function VoiceTechInfoPage({
   searchParams,
 }: {
   searchParams: SearchParamsType;
@@ -54,7 +54,7 @@ export default async function VoicePage({
         voices={voiceRes.data?.result || []}
       >
         <div className="flex flex-col flex-grow overflow-hidden">
-          <VoiceTable />
+          <VoiceTechInfoTable />
         </div>
       </VoiceProvider>
     </div>

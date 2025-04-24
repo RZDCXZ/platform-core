@@ -125,6 +125,14 @@ export const routes = {
           path: "/dce/voice",
           permissions: [permissions.dce.view],
         },
+        baseInfo: {
+          path: "/dce/voice/base-info",
+          permissions: [permissions.dce.view],
+        },
+        techInfo: {
+          path: "/dce/voice/tech-info",
+          permissions: [permissions.dce.view],
+        },
         edit: {
           path: "/dce/voice/edit",
           permissions: [permissions.dce.edit],

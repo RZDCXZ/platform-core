@@ -12,10 +12,10 @@ import type { TtsModel, Voice } from "@/features/voice";
 import { generateQueryString, sortingStateToString } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions, checkPermission } from "@/lib/route";
+import { checkPermission, permissions } from "@/lib/route";
 
 import {
-  createVoiceWithBaseInfo,
+  createVoiceAction,
   deleteVoiceById,
   updateVoiceAction,
 } from "./action";
@@ -146,7 +146,7 @@ const useHook = ({
 
   const handleCreateVoice = handleSubmit(async (data) => {
     setIsLoading(true);
-    const response = await createVoiceWithBaseInfo(data);
+    const response = await createVoiceAction(data);
     if (response.success) {
       toaster.success("声音创建成功");
       reset();

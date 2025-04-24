@@ -5,25 +5,21 @@ import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
   EditableCellTextarea,
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { Voice } from "@/features/voice";
-
-import { editVoiceSchema } from "./schema";
+import { editVoiceBaseInfoSchema } from "../schema";
 
 const columnHelper = createColumnHelper<Voice>();
-export const getVoiceColumns = ({
+export const getVoiceBaseInfoColumns = ({
   handleUpdate,
-  ttsModelOptions,
   onDelete,
   canDelete,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
-  ttsModelOptions: { label: string; value: string }[];
   onDelete: (id: string) => void;
   canDelete: boolean;
 }) => [
@@ -33,7 +29,7 @@ export const getVoiceColumns = ({
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
-        schema={editVoiceSchema.shape.name}
+        schema={editVoiceBaseInfoSchema.shape.name}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -45,7 +41,7 @@ export const getVoiceColumns = ({
       <EditableCellInput
         columnId="voicer"
         rowIndex={row.index}
-        schema={editVoiceSchema.shape.voicer}
+        schema={editVoiceBaseInfoSchema.shape.voicer}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -64,37 +60,8 @@ export const getVoiceColumns = ({
           dir: "portal/voice",
         }}
         rowIndex={row.index}
-        schema={editVoiceSchema.shape.avatar}
+        schema={editVoiceBaseInfoSchema.shape.avatar}
         updateField={handleUpdate}
-      />
-    ),
-  }),
-  columnHelper.accessor("ttsModel.name", {
-    header: "声音模型",
-    cell: ({ row }) => (
-      <EditableCellSelect
-        columnId="ttsModelId"
-        editorProps={{
-          options: ttsModelOptions,
-          className: "w-full !min-w-24",
-        }}
-        rowIndex={row.index}
-        schema={editVoiceSchema.shape.ttsModelId}
-        updateField={handleUpdate}
-        value={row.original.ttsModel.id}
-      />
-    ),
-  }),
-  columnHelper.accessor("parameter", {
-    header: "参数配置",
-    cell: ({ row, getValue }) => (
-      <EditableCellTextarea
-        columnId="parameter"
-        rowIndex={row.index}
-        schema={editVoiceSchema.shape.parameter}
-        title="参数配置"
-        updateField={handleUpdate}
-        value={getValue()}
       />
     ),
   }),
@@ -106,7 +73,7 @@ export const getVoiceColumns = ({
         columnId="showcase"
         editTrigger="text"
         rowIndex={row.index}
-        schema={editVoiceSchema.shape.showcase}
+        schema={editVoiceBaseInfoSchema.shape.showcase}
         title="演示文本"
         updateField={handleUpdate}
         value={getValue()}
@@ -129,7 +96,7 @@ export const getVoiceColumns = ({
           dir: "portal/voice",
         }}
         rowIndex={row.index}
-        schema={editVoiceSchema.shape.showcaseAudio}
+        schema={editVoiceBaseInfoSchema.shape.showcaseAudio}
         updateField={handleUpdate}
       />
     ),
@@ -150,7 +117,7 @@ export const getVoiceColumns = ({
           dir: "portal/voice",
         }}
         rowIndex={row.index}
-        schema={editVoiceSchema.shape.originalVoice}
+        schema={editVoiceBaseInfoSchema.shape.originalVoice}
         updateField={handleUpdate}
       />
     ),

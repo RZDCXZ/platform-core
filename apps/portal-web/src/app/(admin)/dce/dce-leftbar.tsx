@@ -47,7 +47,7 @@ export function DceLeftbar() {
       <PrimaryMenuItem
         isActive={isMenuActive(routes.apps.dce.voice.index.path)}
         item="声音编辑"
-        path={routes.apps.dce.voice.index.path}
+        path={routes.apps.dce.voice.baseInfo.path}
       />
       <PrimaryMenuItem
         isActive={isMenuActive(routes.apps.dce.chatTopic.index.path)}
