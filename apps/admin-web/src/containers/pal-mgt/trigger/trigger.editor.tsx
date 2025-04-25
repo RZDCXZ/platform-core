@@ -4,6 +4,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
+import { MultiSourceUploader } from 'src/components/uploader';
+import MediaUploaderGroup from 'src/features/media/media-upload-group';
 import { apiErrorMap, TriggerSelect, useTrigger } from 'src/features/trigger';
 import { useApi } from 'src/lib/react-api';
 import { validateMongoId } from 'src/lib/validate';
@@ -61,6 +63,7 @@ const TriggerEditor: React.FC = () => {
 
   const loading = createState.loading || updateState.loading;
   const initialValue = isEdit ? { ...trigger } : {};
+
   return (
     <>
       <Header>
@@ -88,6 +91,33 @@ const TriggerEditor: React.FC = () => {
             rules={[{ required: true, validator: validateMongoId, message: '请输入有效的目标 ID' }]}
           >
             <Input placeholder="请输入目标 ID" allowClear />
+          </Form.Item>
+          <Form.Item label="触发器描述:" name="description">
+            <Input placeholder="请输入触发器描述" allowClear />
+          </Form.Item>
+          <MediaUploaderGroup
+            label="头像:"
+            fieldName={['websiteSettings', 'h201', 'avatar']}
+            mediaAssetsKey="avatar"
+            form={form}
+            mediaAssets={trigger?.websiteSettings?.h201}
+          />
+          <MediaUploaderGroup
+            label="签名:"
+            fieldName={['websiteSettings', 'h201', 'signature']}
+            mediaAssetsKey="signature"
+            form={form}
+            mediaAssets={trigger?.websiteSettings?.h201?.signature}
+          />
+          <Form.Item label="展示音频" name={['websiteSettings', 'h201', 'audioUrl']}>
+            <MultiSourceUploader fileType="file" dir="trigger" maxFiles={1} />
+          </Form.Item>
+
+          <Form.Item label="购买链接:" name={['websiteSettings', 'h201', 'buyLink']}>
+            <Input placeholder="请输入购买链接" allowClear />
+          </Form.Item>
+          <Form.Item label="跳转链接:" name={['websiteSettings', 'redirectTo']}>
+            <Input placeholder="请输入跳转链接" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

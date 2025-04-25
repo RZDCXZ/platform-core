@@ -26,8 +26,10 @@ export const useTrigger = (triggerId: string) => {
  * 类型
  */
 export const triggerUiList = [
-  { value: TriggerType.CHARACTER_SKIN, text: '毛绒角色' },
-  { value: TriggerType.CHARACTER, text: '角色' },
+  { value: TriggerType.CHARACTER_SKIN, text: '角色皮肤' },
+  { value: TriggerType.CHARACTER_AD, text: '角色织唛' },
+  { value: TriggerType.CHARACTER, text: '角色切换' },
+  // { value: TriggerType.ALBUM, text: '专辑' },
   { value: TriggerType.CHAT_TOPIC, text: '聊天主题' },
 ];
 export const toTriggerText = (source) => triggerUiList.find((item) => item.value === source)?.text;
