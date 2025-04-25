@@ -119,7 +119,7 @@ export const routes = {
           path: "/dce/character/tech-info",
           permissions: [permissions.dce.view],
         },
-        TriggerInfo: {
+        triggerInfo: {
           path: "/dce/character/trigger-info",
           permissions: [permissions.dce.view],
         },

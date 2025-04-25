@@ -21,7 +21,7 @@ const tabItems: TabItem[] = [
   },
   {
     label: "触发器信息",
-    url: routes.apps.dce.character.TriggerInfo.path,
+    url: routes.apps.dce.character.triggerInfo.path,
   },
 ];
 

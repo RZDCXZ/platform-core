@@ -33,3 +33,7 @@ export const resellerErrCodes: Record<string, string> = {
   "DUPLICATE_NAME,BU": "经销商名已存在,请重新输入",
 };
 export const SESSION_TOKEN_THRESHOLD = 30; // 在 token 过期前多少分钟
+
+export const triggerErrCodes: Record<string, string> = {
+  "DUPLICATE_KEY": "唯一 KEY 已存在",
+};

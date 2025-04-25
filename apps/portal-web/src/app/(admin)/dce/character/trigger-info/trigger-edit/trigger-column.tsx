@@ -1,0 +1,173 @@
+import { toTriggerTypeText, Trigger, TriggerType } from "@/features/trigger";
+import { createColumnHelper, EditableCellInput, EditableCellSelect, UpdateFieldDto } from "@repo/ui/data-table";
+import { editTriggerInfoSchema } from "../../schema";
+import { TriggerWebsiteSettingEditCell } from "./trigger-website-setting-cell";
+import { Button } from "@repo/ui/button";
+import { Trash } from "@repo/ui/icons";
+
+const columnHelper = createColumnHelper<Trigger>();
+
+export const getTriggerEditColumns = ({
+  handleUpdate,
+  onDelete,
+  canDelete,
+  triggerOptions,
+}: {
+  handleUpdate: (props: UpdateFieldDto) => void;
+  onDelete: (id: string) => void;
+  canDelete: boolean;
+  triggerOptions: {
+    label: string;
+    value: Partial<TriggerType>;
+  }[];
+}) => [
+  columnHelper.accessor("description", {
+    header: "触发器描述",
+    cell: ({ cell, row }) => (
+      <EditableCellInput
+        columnId="description"
+        rowIndex={row.index}
+        schema={editTriggerInfoSchema.shape.description}
+        updateField={handleUpdate}
+        value={cell.getValue()}
+      />
+    ),
+  }),
+  columnHelper.accessor("key", {
+    header: "*唯一 KEY",
+    cell: ({ cell, row }) => (
+      <EditableCellInput
+        columnId="key"
+        rowIndex={row.index}
+        schema={editTriggerInfoSchema.shape.key}
+        updateField={handleUpdate}
+        value={cell.getValue()}
+      />
+    ),
+  }),
+  columnHelper.accessor("type", {
+    header: "*触发器类型",
+    cell: ({ row, cell }) => (
+      <EditableCellSelect
+        columnId="type"
+        editorProps={{
+          options: triggerOptions,
+          className: "w-full !min-w-24",
+          placeholder: "请选择触发器类型",
+          menuPosition: "absolute",
+        }}
+        rowIndex={row.index}
+        schema={editTriggerInfoSchema.shape.type}
+        updateField={handleUpdate}
+        value={cell.getValue()}
+      />
+    ),
+  }),
+  columnHelper.accessor("websiteSettings", {
+    header: "触发弹出页内容",
+    cell: ({ row }) => (
+      <TriggerWebsiteSettingEditCell
+        setting={row.original.websiteSettings}
+        id={row.original.id}
+      />
+    ),
+  }),
+  ...(canDelete
+    ? [
+        columnHelper.display({
+          id: "actions",
+          header: "操作",
+          cell: ({ row }) => (
+            <div className="inline-flex w-fit space-x-2">
+              <Button
+                aria-label="Dummy delete partner"
+                className="!text-error/70 hover:!bg-error/20"
+                color="ghost"
+                data-cy="partner-delete-button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onDelete(row.original.id);
+                }}
+                shape="square"
+                size="sm"
+              >
+                <Trash size={16} />
+              </Button>
+            </div>
+          ),
+        }),
+      ]
+    : []),
+];
+
+export const triggerExportColumns = [
+    columnHelper.accessor("description", {
+      header: "触发器描述",
+    }),
+    columnHelper.accessor("key", {
+      header: "唯一 KEY",
+    }),
+    columnHelper.accessor((row) => toTriggerTypeText(row.type), {
+      id: "type",
+      header: "触发器类型",
+    }),
+    columnHelper.accessor(
+      (row) => row.websiteSettings?.h201?.avatar?.image?.url,
+      {
+        id: "avatarImage",
+        header: "头像图片",
+      },
+    ),
+    columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.gif?.url, {
+      id: "avatarGif",
+      header: "头像GIF",
+    }),
+    columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.riv?.url, {
+      id: "avatarRiv",
+      header: "头像RIV",
+    }),
+    columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.mp4?.url, {
+      id: "avatarMp4",
+      header: "头像视频",
+    }),
+    columnHelper.accessor(
+      (row) => row.websiteSettings?.h201?.signature?.image?.url,
+      {
+        id: "signatureImage",
+        header: "签名图片",
+      },
+    ),
+    columnHelper.accessor(
+      (row) => row.websiteSettings?.h201?.signature?.gif?.url,
+      {
+        id: "signatureGif",
+        header: "签名GIF",
+      },
+    ),
+    columnHelper.accessor(
+      (row) => row.websiteSettings?.h201?.signature?.riv?.url,
+      {
+        id: "signatureRiv",
+        header: "签名RIV",
+      },
+    ),
+    columnHelper.accessor(
+      (row) => row.websiteSettings?.h201?.signature?.mp4?.url,
+      {
+        id: "signatureMp4",
+        header: "签名视频",
+      },
+    ),
+    columnHelper.accessor((row) => row.websiteSettings?.h201?.audioUrl, {
+      id: "audioUrl",
+      header: "展示音频",
+    }),
+    columnHelper.accessor((row) => row.websiteSettings?.h201?.buyLink, {
+      id: "buyLink",
+      header: "购买链接",
+    }),
+    columnHelper.accessor((row) => row.websiteSettings?.redirectTo, {
+      id: "redirectTo",
+      header: "跳转链接",
+    }),
+  ];

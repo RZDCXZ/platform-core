@@ -55,6 +55,81 @@ export const editCharacterAuthorInfoSchema = z.object({
     .optional(),
 });
 
+export const editTriggerInfoSchema = z.object({
+  description: z.string().optional(),
+  key: z.string().min(1, "KEY 不能为空"),
+  type: z.enum(["CHARACTER_SKIN", "CHARACTER_AD", "CHARACTER"]),
+});
+
+export const triggerMediaAssetsSchema = z.object({
+  avatar: z
+    .object({
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+    })
+    .optional(),
+  signature: z
+    .object({
+      image: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      mp4: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      riv: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+      gif: z
+        .object({
+          url: z.string(),
+          mimeType: z.string(),
+        })
+        .optional(),
+    })
+    .optional(),
+});
+
+export const triggerWebsiteSettingsSchema = z.object({
+  h201: z
+    .object({
+      audioUrl: z.string().optional(),
+      buyLink: z.string().optional(),
+    })
+    .optional(),
+  redirectTo: z.string().optional(),
+});
+
 export const editCharacterMediaAssetsSchema = z.object({
   avatar: z
     .object({
@@ -181,4 +256,14 @@ export type EditCharacterAuthorInfoSchemaType = z.infer<
 
 export type EditCharacterMediaAssetsSchemaType = z.infer<
   typeof editCharacterMediaAssetsSchema
+>;
+
+export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;
+
+export type TriggerWebsiteSettingsSchemaType = z.infer<
+  typeof triggerWebsiteSettingsSchema
+>;
+
+export type TriggerMediaAssetsSchemaType = z.infer<
+  typeof triggerMediaAssetsSchema
 >;

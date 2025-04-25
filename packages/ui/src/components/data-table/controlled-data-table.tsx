@@ -105,7 +105,7 @@ const ControlledDataTable = forwardRef(
           overlayText="加载中..."
         >
           <div
-            className={cn("", {
+            className={cn("ui-h-full", {
               "ui-overflow-x-auto": tableScroll,
             })}
           >

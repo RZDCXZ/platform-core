@@ -1,0 +1,47 @@
+import { pal } from "src/lib/sdk";
+
+import { IResponsePaginated } from "@/types/actions";
+import { toTrigger } from "./dto";
+import {
+  CreateTriggerDto,
+  ListTriggersQuery,
+  Trigger,
+  UpdateTriggerDto,
+} from "./types";
+
+export async function listTriggers(
+  query: ListTriggersQuery = {},
+): Promise<IResponsePaginated<Trigger>> {
+  const { limit, offset, sort, ...filter } = query;
+  const res = await pal.listTriggers({
+    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+  });
+  const _total = res.response.headers.get("x-total-count");
+  return {
+    result: res.data.map(toTrigger),
+    total: _total !== null ? Number(_total) : 0,
+  };
+}
+
+export async function updateTrigger(triggerId: string, dto: UpdateTriggerDto) {
+  const res = await pal.updateTrigger({
+    path: { triggerId },
+    body: dto,
+  });
+  return res.data;
+}
+
+export async function createTrigger(dto: CreateTriggerDto): Promise<Trigger> {
+  const res = await pal.createTrigger({ body: dto });
+  return toTrigger(res.data);
+}
+
+export async function deleteTrigger(triggerId: string): Promise<void> {
+  const res = await pal.deleteTrigger({ path: { triggerId } });
+  return res.data;
+}
+
+export async function getTrigger(triggerId: string): Promise<Trigger> {
+  const res = await pal.getTrigger({ path: { triggerId } });
+  return toTrigger(res.data);
+}

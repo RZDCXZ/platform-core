@@ -5,7 +5,7 @@ import FileZipIcon from 'src/assets/file-zip.svg';
 import VideoIcon from 'src/assets/video.svg';
 
 export const parseFileTypeFromUrl = (url: string) => {
-  const extension = url.split('.').pop()?.toLowerCase();
+  const extension = url?.split('.').pop()?.toLowerCase();
   switch (extension) {
     // 音频文件
     case 'mp3':

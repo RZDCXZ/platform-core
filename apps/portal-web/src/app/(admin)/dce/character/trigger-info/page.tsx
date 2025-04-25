@@ -1,9 +1,7 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import type { Metadata } from "next";
 
-import {
-  listAllCharacters,
-} from "@/app/(admin)/dce/character/action";
+import { listAllCharacters } from "@/app/(admin)/dce/character/action";
 import { CharacterProvider } from "@/app/(admin)/dce/character/use-character";
 import { PageTitle } from "@/components/page-title";
 import {
@@ -12,8 +10,10 @@ import {
 } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
+import TriggerInfoDrawer from "./trigger-edit/trigger-edit-drawer";
 import TriggerInfoSearchBar from "./trigger-info-search";
 import { TriggerInfoTable } from "./trigger-info-table";
+import { TriggerProvider } from "./use-trigger";
 
 export const metadata: Metadata = {
   title: "触发器信息 - 数字内容编辑 - Portal",
@@ -58,10 +58,13 @@ export default async function InfoPage({
         }
         total={characterRes.data?.total || 0}
       >
-        <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
-          <TriggerInfoSearchBar />
-          <TriggerInfoTable />
-        </div>
+        <TriggerProvider>
+          <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
+            <TriggerInfoSearchBar />
+            <TriggerInfoTable />
+            <TriggerInfoDrawer />
+          </div>
+        </TriggerProvider>
       </CharacterProvider>
     </div>
   );

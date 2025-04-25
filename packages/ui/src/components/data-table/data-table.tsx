@@ -36,6 +36,7 @@ export type DataTableProps<TData, TValue> = TableProps & {
   data: TData[];
   loading?: boolean;
   showPagination?: boolean;
+  allowScroll?: boolean;
 };
 
 export interface TableInstaceProps<TData> {
@@ -50,6 +51,7 @@ const DataTable = forwardRef(
       loading = false,
       className,
       showPagination = true,
+      allowScroll = true,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The DataTable component is generic and can accept any type of data.
     }: DataTableProps<any, any>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The DataTable component is generic and can accept any type of data.
@@ -90,7 +92,7 @@ const DataTable = forwardRef(
           overlayClassName="!ui-bg-white/50"
           overlayText="加载中..."
         >
-          <div className="ui-overflow-x-auto">
+          <div className={cn("", {"ui-overflow-x-auto": allowScroll})}>
             <Table className="ui-rounded-box">
               <TableHeader className="ui-bg-black/5">
                 {table.getHeaderGroups().map((headerGroup) => (

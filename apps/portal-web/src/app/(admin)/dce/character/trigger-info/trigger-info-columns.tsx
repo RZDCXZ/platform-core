@@ -14,10 +14,14 @@ export const getTriggerInfoColumns = ({
   handleUpdate,
   onDelete,
   canDelete,
+  setCharacter,
+  setOpenDrawer,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
   canDelete: boolean;
+  setCharacter: (character: Character) => void;
+  setOpenDrawer: (open: boolean) => void;
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
@@ -33,7 +37,19 @@ export const getTriggerInfoColumns = ({
   }),
   columnHelper.accessor("triggerCount", {
     header: "触发器总数",
-    cell: ({ cell }) => <span>{cell.getValue()}</span>,
+    cell: ({ cell, row }) => {
+      return (
+        <Button
+          variant="link"
+          onClick={() => {
+            setCharacter(row.original);
+            setOpenDrawer(true);
+          }}
+        >
+          {cell.getValue()}
+        </Button>
+      );
+    },
   }),
   ...(canDelete
     ? [

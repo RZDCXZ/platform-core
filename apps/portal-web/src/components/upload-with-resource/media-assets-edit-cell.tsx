@@ -94,7 +94,7 @@ export type MediaAssetsFormData = Partial<
 >;
 
 // 将表单数据转换为媒体资源类型
-const formDataToMediaAssets = (
+export const formDataToMediaAssets = (
   schema: MediaAssetsSchema,
   data: MediaAssetsFormData,
 ): MediaAssetsRecord => {
@@ -125,7 +125,7 @@ const formDataToMediaAssets = (
 };
 
 // 将媒体资源类型转换为表单数据
-const mediaAssetsToFormData = (
+export const mediaAssetsToFormData = (
   schema: MediaAssetsSchema,
   mediaAssets?: MediaAssetsRecord,
 ): MediaAssetsFormData => {
@@ -246,7 +246,7 @@ function MediaCell({
 }
 
 // 定义表格列配置
-const getColumns = (
+export const getMediaAssetsColumns = (
   control: Control<MediaAssetsFormData>,
   setValue: UseFormSetValue<MediaAssetsFormData>,
   mediaAssets?: MediaAssetsRecord,
@@ -367,7 +367,12 @@ export function MediaAssetsEditCell<T = MediaAssetsRecord>({
     })();
   };
 
-  const columns = getColumns(control, setValue, mediaAssetsRecord, dir);
+  const columns = getMediaAssetsColumns(
+    control,
+    setValue,
+    mediaAssetsRecord,
+    dir,
+  );
 
   return (
     <EditableCellCustomForm

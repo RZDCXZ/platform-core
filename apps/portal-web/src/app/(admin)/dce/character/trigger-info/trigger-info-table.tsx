@@ -3,8 +3,8 @@
 import { useMemo } from "react";
 
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
-import { getTriggerInfoColumns } from "./trigger-info-columns";
 import { CharacterTable } from "../character-table";
+import { getTriggerInfoColumns } from "./trigger-info-columns";
 
 export function TriggerInfoTable() {
   const {
@@ -12,6 +12,8 @@ export function TriggerInfoTable() {
     canDelete,
     handleUpdateCharacter,
     tagOptions,
+    setCharacter,
+    setOpenDrawer,
   } = useCharacter();
 
   const columns = useMemo(() => {
@@ -19,10 +21,10 @@ export function TriggerInfoTable() {
       handleUpdate: handleUpdateCharacter,
       canDelete,
       onDelete: showDeleteConfirm,
+      setCharacter,
+      setOpenDrawer,
     });
   }, [canDelete, handleUpdateCharacter, showDeleteConfirm, tagOptions]);
 
-  return (
-    <CharacterTable columns={columns} />
-  );
+  return <CharacterTable columns={columns} />;
 }

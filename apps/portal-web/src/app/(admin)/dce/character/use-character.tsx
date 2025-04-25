@@ -68,6 +68,8 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<Character>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [character, setCharacter] = useState<Character | undefined>(undefined);
+  const [openDrawer, setOpenDrawer] = useState<boolean>(false);
   const genderOptions = useMemo(
     () => [
       { label: toGenderName("FEMALE"), value: "FEMALE" },
@@ -160,8 +162,6 @@ const useHook = ({
     columnId,
     value,
   }: UpdateFieldDto) => {
-    // eslint-disable-next-line no-console -- ss
-    console.log(rowIndex, columnId, value);
     setIsLoading(true);
     const character = characters[rowIndex];
     try {
@@ -303,6 +303,10 @@ const useHook = ({
     handleDelete,
     seriesOptions,
     handleUpdateCharacterAuthorInfo,
+    character,
+    setCharacter,
+    openDrawer,
+    setOpenDrawer,
   };
 };
 

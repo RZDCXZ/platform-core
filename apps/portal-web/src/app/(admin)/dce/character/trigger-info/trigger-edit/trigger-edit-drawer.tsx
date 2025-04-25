@@ -1,0 +1,77 @@
+"use client";
+
+import { PermissionGuard } from "@/components/permission-guard";
+import { ExportModal } from "@/components/xlsx-export-modal";
+import dayjs from "@/dayjs-config";
+import { permissions } from "@/lib/route";
+import { Button } from "@repo/ui/button";
+import { Drawer } from "@repo/ui/drawer";
+import { Download, Plus } from "@repo/ui/icons";
+import { useCharacter } from "../../use-character";
+import { CreateTriggerModal } from "./create-trigger";
+import { DeleteTriggerModal } from "./delete-trigger";
+import { TriggerEditTable } from "./trigger-edit-table";
+import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
+import { triggerExportColumns } from "./trigger-column";
+
+export default function TriggerInfoDrawer() {
+  const { openDrawer, setOpenDrawer, character } = useCharacter();
+  const { createTriggerRef, exportVisible, setExportVisible, handleExport } =
+    useTrigger();
+
+  const side = (
+    <div className="flex flex-col h-full bg-white p-6 w-[666px] text-[14px] gap-6">
+      <div className="flex-none font-semibold">{`${character?.name} 的触发器`}</div>
+      <div className="flex justify-start items-center gap-6">
+        <PermissionGuard requiredPermissions={[permissions.dce.create]}>
+          <Button
+            className="flex justify-center items-center gap-[10px]"
+            onClick={() => createTriggerRef.current?.showModal()}
+            size="sm"
+          >
+            <Plus />
+            新建
+          </Button>
+        </PermissionGuard>
+
+        <Button
+          className="flex justify-center items-center gap-[10px]"
+          onClick={() => {
+            setExportVisible(true);
+          }}
+          size="sm"
+        >
+          <Download />
+          导出
+        </Button>
+      </div>
+      <TriggerEditTable />
+    </div>
+  );
+
+  return (
+    <Drawer
+      end
+      side={side}
+      open={openDrawer}
+      className="!w-fit z-50"
+      onClickOverlay={() => {
+        setOpenDrawer(false);
+      }}
+    >
+      <CreateTriggerModal />
+      <DeleteTriggerModal />
+      {exportVisible ? (
+        <ExportModal
+          api={handleExport}
+          columns={triggerExportColumns}
+          filename={`角色${character?.name}下的触发器${dayjs().format("YYYY-MM-DD")}.xlsx`}
+          onClose={() => {
+            setExportVisible(false);
+          }}
+          title="触发器导出"
+        />
+      ) : null}
+    </Drawer>
+  );
+}

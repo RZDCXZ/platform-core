@@ -38,7 +38,6 @@ export function EditableCellSelect({
 }: EditableCellSelectProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
-
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
@@ -58,7 +57,7 @@ export function EditableCellSelect({
     setValue(initialValue);
   }, [initialValue]);
 
-  const { className, options, isMulti, ...rest } = editorProps || {};
+  const { className, options, isMulti, menuPosition, ...rest } = editorProps || {};
 
   let displayContent: React.ReactNode = null;
 
@@ -99,7 +98,7 @@ export function EditableCellSelect({
             className,
           )}
           isMulti={isMulti}
-          menuPosition="fixed"
+          menuPosition={ menuPosition || "fixed" }
           onBlur={(e) => {
             e.preventDefault();
             validateAndUpdate(value);
