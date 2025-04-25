@@ -57,8 +57,10 @@ import { LogoutSessionDto } from "src/session/dto/logout-session.dto";
 import { UserService } from "src/user";
 import { CreateUserDto } from "src/user/dto/create-user.dto";
 import { Identity, UserDocument } from "src/user/entities/user.entity";
+import { PhoneQuickAuthService } from "src/user/phone-quick-auth.service";
 import { VerifyIdentityService } from "src/user/verify-identity.service";
 
+import { LoginByPhoneQuickAuthDto } from "./dto/login-by-phone-quick-auth.dto";
 import {
   RegisterUserByEmailDto,
   RegisterUserByPhoneDto,
@@ -97,6 +99,7 @@ export class MeController {
     private readonly sessionService: SessionService,
     private jwtService: JwtService,
     private readonly verifyIdentityService: VerifyIdentityService,
+    private readonly phoneQuickAuthService: PhoneQuickAuthService,
   ) {}
 
   private async sessionForLogon(
@@ -579,6 +582,70 @@ export class MeController {
       const user = await this.userService.create({
         email,
         ns: scope,
+        roles: namespace?.registerDefaultRoles || [],
+        ...(clientIp && {
+          lastLoginIp: clientIp,
+          lastSeenAt: new Date(),
+          registerIp: clientIp,
+        }),
+      });
+      userId = user.id;
+    } else if (clientIp) {
+      // 更新最后登录IP
+      await this.userService.updateIp(userId, clientIp);
+    }
+
+    const user = await this.userService.findByIdWithPassword(userId);
+    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
+  }
+
+  /**
+   * 手机号一键登录
+   *
+   * @param req
+   * @param LoginSessionByEmailDto
+   * @returns session
+   */
+  @ApiOperation({ operationId: "loginByPhoneQuickAuth" })
+  @ApiCreatedResponse({
+    description: "The session which is created by login.",
+    type: SessionWithToken,
+  })
+  @Public()
+  @Post("@loginByPhoneQuickAuth")
+  @HttpCode(200)
+  async loginByPhoneQuickAuth(
+    @Request() req: RequestWithPassport,
+    @Body() body: LoginByPhoneQuickAuthDto,
+  ): Promise<SessionWithToken> {
+    const namespace = await this.namespaceService.getByFullPath(body.scope);
+    if (!namespace) {
+      throw new NotFoundException({
+        code: errCodes.NAMESPACE_NOT_FOUND,
+        message: `Namespace ${body.scope} not found.`,
+        details: [
+          {
+            message: `Namespace ${body.scope} not found.`,
+            field: "scope",
+          },
+        ],
+      });
+    }
+
+    const phone = await this.phoneQuickAuthService.verifyToken(
+      body,
+      namespace.phoneQuickAuth,
+    );
+
+    let userId = lodash.get(req, "user.subject");
+    const clientIp = lodash.get(req, "user.clientIp");
+
+    if (!userId) {
+      // 需要创建用户
+      const user = await this.userService.create({
+        phone,
+        ns: body.scope,
+        dialingPrefix: "+86",
         roles: namespace?.registerDefaultRoles || [],
         ...(clientIp && {
           lastLoginIp: clientIp,

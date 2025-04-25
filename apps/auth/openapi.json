@@ -1,5 +1,5 @@
 {
-  "hash": "25091ec0be62dedbcbee7521fa341de61c8cd0f8ba795789ec2b5b1ccc410860",
+  "hash": "f6541982a261d164a79bcf6753cd05e980ff049391402b939a5ab1346be90675",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
@@ -1719,6 +1719,54 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginSessionByEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionWithToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The session which is created by login.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionWithToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "me"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/v1/me/@loginByPhoneQuickAuth": {
+      "post": {
+        "operationId": "loginByPhoneQuickAuth",
+        "summary": "",
+        "description": "手机号一键登录",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginByPhoneQuickAuthDto"
               }
             }
           }
@@ -3666,6 +3714,23 @@
         "required": [
           "email",
           "code",
+          "scope"
+        ]
+      },
+      "LoginByPhoneQuickAuthDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "提供商证返回的token"
+          },
+          "scope": {
+            "type": "string",
+            "description": "命名空间/域"
+          }
+        },
+        "required": [
+          "token",
           "scope"
         ]
       },

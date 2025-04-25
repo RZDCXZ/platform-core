@@ -351,6 +351,17 @@ export type Identity = {
  */
 export type IdentityType = 'ID';
 
+export type LoginByPhoneQuickAuthDto = {
+    /**
+     * 提供商证返回的token
+     */
+    token: string;
+    /**
+     * 命名空间/域
+     */
+    scope: string;
+};
+
 export type LoginSessionByEmailDto = {
     /**
      * 邮箱
@@ -1789,6 +1800,14 @@ export type LoginByEmailData = {
 export type LoginByEmailResponse = (SessionWithToken);
 
 export type LoginByEmailError = unknown;
+
+export type LoginByPhoneQuickAuthData = {
+    body: LoginByPhoneQuickAuthDto;
+};
+
+export type LoginByPhoneQuickAuthResponse = (SessionWithToken);
+
+export type LoginByPhoneQuickAuthError = unknown;
 
 export type UpdateMyEmailData = {
     body: UpdateMyEmailDto;
