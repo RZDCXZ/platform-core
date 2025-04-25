@@ -8,6 +8,7 @@ import { MessageChannelTypeSelect, messageChannelUiList } from 'src/features/pus
 
 import AppPushForm from './message.app-push.form';
 import EmailForm from './message.email.form';
+import InboxForm from './message.inbox.form';
 import SMSForm from './message.sms.form';
 
 const MessageChannelsForm: React.FC<{ form: FormInstance }> = ({ form }: { form: FormInstance }) => {
@@ -53,6 +54,7 @@ const subForm: Partial<Record<MessageChannel, React.FC<SubFormProps>>> = {
   SMS: SMSForm,
   APP_PUSH: AppPushForm,
   EMAIL: EmailForm,
+  INBOX: InboxForm,
 };
 
 interface FormContentProps {

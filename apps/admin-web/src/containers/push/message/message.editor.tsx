@@ -191,10 +191,10 @@ const MessageEditor: React.FC = () => {
             <div>
               <MessageSendModal
                 isModalVisible={isModalVisible}
-                onOk={() => handleOk(data.id)}
+                onOk={() => handleOk(data?.id)}
                 onCancel={handleCancel}
-                messageTitle={data.title}
-                sendTime={dayjs(data.scheduledAt)?.format('YYYY-MM-DD  HH:mm:ss').toString()}
+                messageTitle={data?.title}
+                sendTime={dayjs(data?.scheduledAt)?.format('YYYY-MM-DD  HH:mm:ss').toString()}
               />
             </div>
           </Form.Item>

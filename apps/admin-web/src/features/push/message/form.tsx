@@ -1,7 +1,7 @@
 import { DownOutlined } from '@ant-design/icons';
 import { Button, Dropdown, MenuProps, Radio, RadioGroupProps, Select, Space } from 'antd';
 
-import { appPushActionUiList, messageStatusUiList } from './dto';
+import { appPushActionUiList, isPinnedUiList, messageStatusUiList } from './dto';
 
 export function MessageStatusSelect({ ...props }) {
   return (
@@ -20,7 +20,7 @@ const ERROR_MESSAGES = {
   MESSAGE_SCHEDULED_BEFORE_NOW: '消息的发送时间不能早于当前时间，请调整时间后重试。',
   MESSAGE_EXPIRES_BEFORE_SCHEDULED: '消息的过期时间不能早于发送时间，请调整时间后重试。',
   DUPLICATE: '数据重复',
-  CASTERROR: '数据类型抓换错误',
+  CASTERROR: '数据类型转换错误',
   VALIDATE_FAILED: '数据校验失败',
   PROJECT_NOT_FOUND: '项目未找到',
   SMS_TEMPLATE_NOT_FOUND: '短信模版未找到',
@@ -48,6 +48,18 @@ export function AppPushActionRadio(props: RadioGroupProps) {
     <Radio.Group {...props}>
       {appPushActionUiList.map((item) => (
         <Radio key={item.value} value={item.value}>
+          {item.text}
+        </Radio>
+      ))}
+    </Radio.Group>
+  );
+}
+
+export function IsPinnedRadio(props: RadioGroupProps) {
+  return (
+    <Radio.Group {...props}>
+      {isPinnedUiList.map((item) => (
+        <Radio key={item.text} value={item.value}>
           {item.text}
         </Radio>
       ))}

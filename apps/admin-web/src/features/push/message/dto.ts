@@ -9,7 +9,7 @@ export function toMessage(message: BaseMessage): Message {
     status: message.status,
     projectId: message.projectId,
     title: message.title,
-    // contents: message.contents
+    contents: message.contents,
     tags: message.tags,
     statusSummary: message.statusSummary,
     scheduledAt: message.scheduledAt,
@@ -59,6 +59,11 @@ export const toMessageChannel = (field: string) => messageChannelFields.find((it
 export const appPushActionUiList: { value: MessagePushActionEnum; text: string }[] = [
   { value: 'URL', text: 'URL' },
   { value: 'INTERNAL_ACTION', text: '内部动作' },
+];
+
+export const isPinnedUiList: { value: boolean; text: string }[] = [
+  { value: true, text: '是' },
+  { value: false, text: '否' },
 ];
 
 export const toAppPushActionText = (action: MessagePushActionEnum | undefined) =>

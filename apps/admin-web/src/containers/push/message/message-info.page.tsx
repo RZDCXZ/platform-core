@@ -133,6 +133,28 @@ function MessageInfoPage() {
           ))}
         </Card>
       ) : null}
+      {message.contents?.inbox ? (
+        <Card
+          title={`渠道: 应用内消息(ID:${message.contents.inbox.channel?.id ?? '--'})`}
+          style={{ height: '100%', width: 'calc((100% - 24px)/2)' }}
+        >
+          {message.contents.inbox.languageItems.map((e, index) => (
+            <div key={index}>
+              <Descriptions column={1}>
+                <Descriptions.Item label="语言">{e?.languageCode ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="标题">{e?.title ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="内容">{e?.content ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="HTML内容">{e?.html ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="动作类型">{toAppPushActionText(e?.action?.type) ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="动作值">{e?.action?.value ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="是否置顶">{e?.isPinned ? '是' : '否'}</Descriptions.Item>
+                <Descriptions.Item label="过期时间">{e?.expireAfter ?? '--'}</Descriptions.Item>
+              </Descriptions>
+              {index !== message.contents.inbox.languageItems.length - 1 && <Divider />}
+            </div>
+          ))}
+        </Card>
+      ) : null}
     </Flex>
   );
 }
