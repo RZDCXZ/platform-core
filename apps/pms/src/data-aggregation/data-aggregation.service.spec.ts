@@ -639,8 +639,6 @@ describe("DataAggregationService", () => {
       }
 
       await stockSnapshotModel.insertMany(snapshots);
-
-      console.log(`insert ${snapshots.length} stock snapshot data`);
     });
 
     it("should handle large dataset efficiently", async () => {
@@ -664,11 +662,6 @@ describe("DataAggregationService", () => {
 
       // 验证执行时间
       expect(executionTime).toBeLessThan(5000); // 假设期望执行时间小于5秒
-
-      // 记录性能指标
-      console.log(
-        `Execution time: ${executionTime}ms, Results: ${result.length}`,
-      );
     });
 
     it("should perform well with different time ranges", async () => {
@@ -680,25 +673,20 @@ describe("DataAggregationService", () => {
 
       for (const testCase of testCases) {
         const startTime = process.hrtime();
-
-        const result =
-          await dataAggregationService.getStockSnapshotDailyTimeline({
-            startTime: "2025-01-01",
-            endTime: dayjs
-              .tz("2025-01-01", "UTC")
-              .add(testCase.days - 1, "day")
-              .format("YYYY-MM-DD"),
-            timezone: "UTC",
-            mfrNo: [1],
-            sellerNo: [1],
-          });
+        await dataAggregationService.getStockSnapshotDailyTimeline({
+          startTime: "2025-01-01",
+          endTime: dayjs
+            .tz("2025-01-01", "UTC")
+            .add(testCase.days - 1, "day")
+            .format("YYYY-MM-DD"),
+          timezone: "UTC",
+          mfrNo: [1],
+          sellerNo: [1],
+        });
 
         const diff = process.hrtime(startTime);
         const executionTime = (diff[0] * 1e9 + diff[1]) / 1e6;
 
-        console.log(
-          `${testCase.description} - Execution time: ${executionTime}ms, Results: ${result.length}`,
-        );
         expect(executionTime).toBeLessThan(testCase.days * 1000); // 假设每天数据处理时间不超过1秒
       }
     });
@@ -726,20 +714,16 @@ describe("DataAggregationService", () => {
       for (const testCase of testCases) {
         const startTime = process.hrtime();
 
-        const result =
-          await dataAggregationService.getStockSnapshotDailyTimeline({
-            startTime: "2025-01-01",
-            endTime: "2025-01-07",
-            timezone: "UTC",
-            ...testCase.filters,
-          });
+        await dataAggregationService.getStockSnapshotDailyTimeline({
+          startTime: "2025-01-01",
+          endTime: "2025-01-07",
+          timezone: "UTC",
+          ...testCase.filters,
+        });
 
         const diff = process.hrtime(startTime);
         const executionTime = (diff[0] * 1e9 + diff[1]) / 1e6;
 
-        console.log(
-          `${testCase.description} - Execution time: ${executionTime}ms, Results: ${result.length}`,
-        );
         expect(executionTime).toBeLessThan(3000); // 假设期望执行时间小于3秒
       }
     });

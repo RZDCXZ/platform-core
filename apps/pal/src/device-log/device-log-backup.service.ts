@@ -136,14 +136,11 @@ export class DeviceLogBackupService {
     if (batch.length > 0) {
       await this.insertBatch(batch);
     }
-
-    console.log(`Backup completed.`);
   }
 
   private async insertBatch(batch: any[]): Promise<void> {
     try {
       await this.deviceLogBackupModel.insertMany(batch, { ordered: false });
-      console.log(`Inserted ${batch.length} logs.`);
     } catch (error: any) {
       if (error.writeErrors) {
         const duplicateCount = error.writeErrors.filter(

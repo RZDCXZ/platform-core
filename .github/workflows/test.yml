@@ -3,28 +3,52 @@ name: TEST
 on:
   workflow_call:
 
+env:
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_API: http://localhost:3000
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: mock-env
     services:
       mongodb:
         image: mongo
         ports:
           - 27017:27017
+
       memcached:
         image: memcached:1.6
         ports:
           - 11211:11211
+
       emqx:
         image: emqx/emqx:4.3.0
         ports:
           - 1883:1883
           - 8083:8083
           - 18083:18083
+  
       redis:
         image: redis/redis-stack-server
         ports:
           - 6379:6379
+      
+      turbo_cache:
+        image: ducktors/turborepo-remote-cache
+        env:
+          NODE_ENV: production
+          PORT: 3000
+          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+          STORAGE_PROVIDER: minio
+          S3_ENDPOINT: ${{ secrets.OSS_ENDPOINT }}
+          STORAGE_PATH: ${{ secrets.OSS_BUCKET }}
+          AWS_REGION: ${{ secrets.OSS_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+          LOG_LEVEL: trace
+        ports:
+          - 3000:3000
 
     steps:
       - name: Extract env from pr body
@@ -76,7 +100,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Package
-        run:  turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/*
+        run:  TURBO_LOG_LEVEL=trace turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/* --force
 
       - name: Eslint
         run: turbo lint --concurrency=10

@@ -252,15 +252,12 @@ export class MembershipController {
     });
     let redeemableSn: string;
     let virtualDeviceId: string;
-    console.log("redeemByCode uid", uid);
     for (const vd of virtualDevices.filter((vd) => Boolean(vd.deviceSn))) {
-      console.log("vd.deviceSn", vd.deviceSn);
       const cards = await this.deviceGiftCardService.list({
         sn_exists: true,
         sn: vd.deviceSn,
       });
       if (cards.length === 0) {
-        console.log("redeemableSn", vd.deviceSn);
         redeemableSn = vd.deviceSn;
         virtualDeviceId = vd.id;
         break;
