@@ -34,7 +34,7 @@ NODE_ENV=development p start
 或者
 
 ```sh
-pnpm build --filter='@haivivi/auth'
-cd apps/auth
+pnpm build --filter='@haivivi/portal'
+cd apps/portal
 node ./bin/generate-openapi.js
 ```

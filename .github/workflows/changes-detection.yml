@@ -40,32 +40,48 @@ on:
         description: "Whether ui files changed"
         value: ${{ jobs.changes.outputs.ui }}
 
-
 jobs:
   changes:
     runs-on: contabo-hosted
     outputs:
-      aiot: ${{ steps.paths-filter.outputs.aiot }}
-      auth: ${{ steps.paths-filter.outputs.auth }}
-      pal: ${{ steps.paths-filter.outputs.pal }}
-      palapp: ${{ steps.paths-filter.outputs.palapp }}
-      pms: ${{ steps.paths-filter.outputs.pms }}
-      portal: ${{ steps.paths-filter.outputs.portal }}
-      push: ${{ steps.paths-filter.outputs.push }}
-      www_com: ${{ steps.paths-filter.outputs.www_com }}
-      www_web: ${{ steps.paths-filter.outputs.www_web }}
-      admin_web: ${{ steps.paths-filter.outputs.admin_web }}
-      portal_web: ${{ steps.paths-filter.outputs.portal_web }}
-      ui: ${{ steps.paths-filter.outputs.ui }}
+      aiot: ${{ steps.changed-files-yaml.outputs.aiot_any_changed }}
+      auth: ${{ steps.changed-files-yaml.outputs.auth_any_changed }}
+      pal: ${{ steps.changed-files-yaml.outputs.pal_any_changed }}
+      palapp: ${{ steps.changed-files-yaml.outputs.palapp_any_changed }}
+      pms: ${{ steps.changed-files-yaml.outputs.pms_any_changed }}
+      portal: ${{ steps.changed-files-yaml.outputs.portal_any_changed }}
+      push: ${{ steps.changed-files-yaml.outputs.push_any_changed }}
+      www_com: ${{ steps.changed-files-yaml.outputs.www_com_any_changed }}
+      www_web: ${{ steps.changed-files-yaml.outputs.www_web_any_changed }}
+      admin_web: ${{ steps.changed-files-yaml.outputs.admin_web_any_changed }}
+      portal_web: ${{ steps.changed-files-yaml.outputs.portal_web_any_changed }}
+      ui: ${{ steps.changed-files-yaml.outputs.ui_any_changed }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       
-      - uses: dorny/paths-filter@v2
-        id: paths-filter
+      - name: Determine comparison base
+        id: determine-base
+        run: |
+          if [ "${{ github.event_name == 'pull_request' && github.event.action == 'opened' }}" = "true" ]; then
+            echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
+          else
+            if [ -z "${{ github.event.before }}" ]; then
+              echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
+            elif git merge-base --is-ancestor "${{ github.event.before }}" "${{ github.event.after }}"; then
+              echo "base_sha=${{ github.event.before }}" >> $GITHUB_OUTPUT
+            else
+              echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
+            fi
+          fi
+      
+      - name: Get changed files
+        id: changed-files-yaml
+        uses: tj-actions/changed-files@v46
         with:
-          filters: |
+          base_sha: ${{ steps.determine-base.outputs.base_sha }}
+          files_yaml: |
             aiot:
               - 'apps/aiot/**'
               - 'packages/aiot-sdk-ts/**'

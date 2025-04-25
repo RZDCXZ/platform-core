@@ -26,6 +26,7 @@ jobs:
 
   changes-detection:
     uses: ./.github/workflows/changes-detection.yml
+    secrets: inherit
 
   aiot:
     needs: [changes-detection, test]

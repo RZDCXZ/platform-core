@@ -96,3 +96,18 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## 生成 openapi.json
+
+```sh
+## 启动一下工程就会自动生成 openapi.json 文件
+NODE_ENV=development p start
+```
+
+或者
+
+```sh
+pnpm build --filter='@haivivi/push'
+cd apps/push
+node ./bin/generate-openapi.js
+```
