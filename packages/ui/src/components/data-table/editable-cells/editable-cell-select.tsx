@@ -99,6 +99,7 @@ export function EditableCellSelect({
             className,
           )}
           isMulti={isMulti}
+          menuPosition="fixed"
           onBlur={(e) => {
             e.preventDefault();
             validateAndUpdate(value);

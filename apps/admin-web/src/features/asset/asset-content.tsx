@@ -56,9 +56,7 @@ export const AssetContent: React.FC<AssetContentProps> = ({ file, preview, thumb
       // 新增视频预览逻辑
       return (
         <Modal open={previewVideoVisible} footer={null} onCancel={() => setPreviewVideoVisible(false)} destroyOnClose>
-          <video controls style={{ width: '100%' }} autoPlay>
-            <source src={file.url} type={file.type} />
-          </video>
+          <video controls style={{ width: '100%' }} src={file.url} autoPlay />
         </Modal>
       );
     } else if (previewRiveVisible) {

@@ -112,11 +112,11 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
     sort,
     enablePopulate: true,
   });
-
-  const characters = policies.result.map((policy) =>
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 这里确定 character 一定有值
-    toCharacter(policy.character!),
-  );
+  const characters = policies.result
+    .filter(
+      (policy) => policy.character !== undefined && policy.character !== null,
+    )
+    .map((policy) => toCharacter(policy.character!));
   return {
     result: characters,
     total: policies.total,

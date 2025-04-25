@@ -2,7 +2,7 @@ import AudioIcon from 'src/assets/audio-icon.svg';
 import FileIcon from 'src/assets/file-icon.svg';
 import FilePdfIcon from 'src/assets/file-pdf.svg';
 import FileZipIcon from 'src/assets/file-zip.svg';
-import Mp4Icon from 'src/assets/mp4.svg';
+import VideoIcon from 'src/assets/video.svg';
 
 export const parseFileTypeFromUrl = (url: string) => {
   const extension = url.split('.').pop()?.toLowerCase();
@@ -31,6 +31,14 @@ export const parseFileTypeFromUrl = (url: string) => {
     // 视频文件
     case 'mp4':
       return 'video/mp4';
+    case 'mov':
+      return 'video/quicktime';
+    case 'avi':
+      return 'video/avi';
+    case 'webm':
+      return 'video/webm';
+    case 'wmv':
+      return 'video/x-ms-wmv';
 
     // 文档文件
     case 'doc':
@@ -69,7 +77,7 @@ export const getFileThumbUrl = (file) => {
     return FilePdfIcon;
   }
   if (fileType.startsWith('video/')) {
-    return Mp4Icon;
+    return VideoIcon;
   }
   if (fileType.includes('zip') || fileType.includes('rar')) {
     return FileZipIcon;

@@ -132,8 +132,15 @@ export function Topbar({
 function NestedMenuItem({ item }: { item: PortalMenuItem }) {
   if (item.children && item.children.length > 0) {
     return (
-      <MenuItem>
-        <MenuDetails className="font-medium" label={item.title}>
+      <MenuItem >
+        <MenuDetails
+        className="font-medium"
+          label={
+            <Link href={item.url} className="ui-whitespace-nowrap">
+              {item.title}
+            </Link>
+          }
+        >
           {item.children.map((child, index) => (
             <NestedMenuItem item={child} key={`${index + 1}`} />
           ))}

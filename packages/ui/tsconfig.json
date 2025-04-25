@@ -4,6 +4,7 @@
     "baseUrl": "./",
     "paths": {
       "src/*": ["./src/*"],
+      "@repo/ts-utils": ["../ts-utils/src/index"],
     }
   },
   "include": ["."],

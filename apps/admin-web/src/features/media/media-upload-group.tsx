@@ -67,10 +67,10 @@ const MediaUploaderGroup = ({
                   : type === 'riv'
                     ? ['.riv']
                     : type === 'mp4'
-                      ? ['.mp4']
+                      ? ['.mp4', '.avi', '.mov', '.MOV', '.webm']
                       : undefined
             }
-            uploadButtonText={type.toUpperCase()}
+            uploadButtonText={type === 'mp4' ? '视频' : type.toUpperCase()}
           />
         </Form.Item>
       ))}
