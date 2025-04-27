@@ -4,20 +4,20 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppFeedbackDoc } from '../entities/feedback.entity';
+import { PalAppFeedbackDoc } from "../entities/feedback.entity";
 
 const sortParams = getSortParams(PalAppFeedbackDoc);
 
 export class PalAppFeedbackQuery extends IntersectionType(
-  PickType(PartialType(PalAppFeedbackDoc), ['type'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(PartialType(PalAppFeedbackDoc), ["type"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 创建时间大于等于该时间

@@ -1,5 +1,5 @@
-import { Type } from 'class-transformer';
-import { IsNumber, IsOptional, IsString } from 'class-validator';
+import { Transform, Type } from "class-transformer";
+import { IsBoolean, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class QueryDto {
   /**
@@ -23,4 +23,12 @@ export class QueryDto {
   @IsOptional()
   @IsString()
   _sort?: string;
+
+  /**
+   * 是否查询总数
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Transform(({ value }) => value !== "false")
+  _count?: boolean = true;
 }

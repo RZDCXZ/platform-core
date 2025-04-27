@@ -1,17 +1,17 @@
-import { Membership } from '@haivivi/pal-sdk-ts-fetch';
-import { Prop } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+import { Membership } from "@haivivi/pal-sdk-ts-fetch";
+import { Prop } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { MongoEntity } from 'src/mongo';
+import { MongoEntity } from "src/mongo";
 
 export class PalAppMembershipDoc {
   /**
@@ -32,7 +32,7 @@ export class PalAppMembershipDoc {
   /**
    * 激活状态
    */
-  @ApiProperty({ type: 'boolean' })
+  @ApiProperty({ type: "boolean" })
   active: boolean;
 
   /**

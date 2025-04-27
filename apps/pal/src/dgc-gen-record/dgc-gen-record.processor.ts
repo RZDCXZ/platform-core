@@ -1,24 +1,24 @@
-import { Process, Processor } from '@nestjs/bull';
-import { Job } from 'bull';
+import { Process, Processor } from "@nestjs/bull";
+import { Job } from "bull";
 
-import { CampaignService } from 'src/campaign';
-import { JobResult } from 'src/common/job-result';
+import { CampaignService } from "src/campaign";
+import { JobResult } from "src/common/job-result";
 import {
   JOB_DGC_GEN_RECORD,
   ACTION_DGC_GEN_RECORD,
-} from 'src/config/constants';
-import { DeviceGiftCardService } from 'src/device-gift-card';
+} from "src/config/constants";
+import { DeviceGiftCardService } from "src/device-gift-card";
 
-import { DgcGenRecordService } from './dgc-gen-record.service';
-import { DgcGenRecordStatus } from './entities/dgc-gen-record.entity';
+import { DgcGenRecordService } from "./dgc-gen-record.service";
+import { DgcGenRecordStatus } from "./entities/dgc-gen-record.entity";
 
 const generateCode = (length = 12, timeLength = 4) => {
-  const set = '3456789ABCDEFGHJKMNPQRSTUVWXY';
+  const set = "3456789ABCDEFGHJKMNPQRSTUVWXY";
   const setLen = set.length;
 
   const now = Date.now().toString();
 
-  let code = '';
+  let code = "";
 
   for (let j = 0; j < length - timeLength; j++) {
     const p = Math.floor(Math.random() * setLen);
@@ -44,13 +44,13 @@ export class DgcGenRecordProcessor {
   async handleCreateDgc(job: Job): Promise<JobResult> {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     const recordId = job.data;
     const record = await this.dgcGenRecordService.get(recordId);
 
     try {
-      job.log('job started');
+      job.log("job started");
       const campaign = await this.campaignService.get(record.campaign?.id);
 
       if (!campaign) {
@@ -79,7 +79,7 @@ export class DgcGenRecordProcessor {
       }
 
       record.status = DgcGenRecordStatus.DONE;
-      job.log('job finished');
+      job.log("job finished");
     } catch (error) {
       result.success = false;
       result.message = (error as any).message;

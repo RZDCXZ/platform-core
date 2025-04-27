@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsMongoId,
@@ -9,29 +9,29 @@ import {
   IsOptional,
   IsString,
   Min,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { Campaign } from 'src/campaign';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { Campaign } from "src/campaign";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum DgcGenRecordStatus {
   /**
    * 正在生成
    */
-  DOING = 'DOING',
+  DOING = "DOING",
 
   /**
    * 生成完成
    */
-  DONE = 'DONE',
+  DONE = "DONE",
 
   /**
    * 生成失败
    */
-  ERROR = 'ERROR',
+  ERROR = "ERROR",
 }
 
 @Schema()
@@ -64,7 +64,7 @@ export class DgcGenRecordDoc {
 
   @IsOptional()
   @IsEnum(DgcGenRecordStatus)
-  @ApiProperty({ enum: DgcGenRecordStatus, enumName: 'DgcGenRecordStatus' })
+  @ApiProperty({ enum: DgcGenRecordStatus, enumName: "DgcGenRecordStatus" })
   @Prop({ default: DgcGenRecordStatus.DOING })
   status?: string;
 }

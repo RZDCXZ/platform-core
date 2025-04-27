@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,20 +19,20 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreateMarkdownContentDto } from './dto/create-markdown-content.dto';
-import { ListMarkdownContentQuery } from './dto/list-markdown-content.dto';
-import { UpdateMarkdownContentDto } from './dto/update-markdown-content.dto';
-import { MarkdownContent } from './entities/markdown-content.entity';
-import { MarkdownContentService } from './markdown-content.service';
+import { CreateMarkdownContentDto } from "./dto/create-markdown-content.dto";
+import { ListMarkdownContentQuery } from "./dto/list-markdown-content.dto";
+import { UpdateMarkdownContentDto } from "./dto/update-markdown-content.dto";
+import { MarkdownContent } from "./entities/markdown-content.entity";
+import { MarkdownContentService } from "./markdown-content.service";
 
-@ApiTags('markdown-content')
+@ApiTags("markdown-content")
 @ApiBearerAuth()
-@Controller('markdown-contents')
+@Controller("markdown-contents")
 export class MarkdownContentController {
   constructor(
     private readonly markdownContentService: MarkdownContentService,
@@ -41,9 +41,9 @@ export class MarkdownContentController {
   /**
    * Create markdown content
    */
-  @ApiOperation({ operationId: 'createMarkdownContent' })
+  @ApiOperation({ operationId: "createMarkdownContent" })
   @ApiCreatedResponse({
-    description: 'The markdown content has been successfully created.',
+    description: "The markdown content has been successfully created.",
     type: MarkdownContent,
   })
   @Post()
@@ -54,29 +54,35 @@ export class MarkdownContentController {
   /**
    * List markdown contents
    */
-  @ApiOperation({ operationId: 'listMarkdownContents' })
+  @ApiOperation({ operationId: "listMarkdownContents" })
   @ApiOkResponse({
-    description: 'A paged array of markdown content.',
+    description: "A paged array of markdown content.",
     type: [MarkdownContent],
   })
   @Get()
   async list(@Query() query: ListMarkdownContentQuery, @Res() res: Response) {
-    const count = await this.markdownContentService.count(query);
     const data = await this.markdownContentService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.markdownContentService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find markdown content by id
    */
-  @ApiOperation({ operationId: 'getMarkdownContent' })
+  @ApiOperation({ operationId: "getMarkdownContent" })
   @ApiOkResponse({
-    description: 'The markdown content with expected id.',
+    description: "The markdown content with expected id.",
     type: MarkdownContent,
   })
-  @Get(':markdownContentId')
-  async get(@Param('markdownContentId') markdownContentId: string) {
+  @Get(":markdownContentId")
+  async get(@Param("markdownContentId") markdownContentId: string) {
     const markdownContent =
       await this.markdownContentService.get(markdownContentId);
     if (!markdownContent)
@@ -86,7 +92,7 @@ export class MarkdownContentController {
         details: [
           {
             message: `Markdown content ${markdownContentId} not found.`,
-            field: 'markdownContentId',
+            field: "markdownContentId",
           },
         ],
       });
@@ -96,14 +102,14 @@ export class MarkdownContentController {
   /**
    * Update markdown content
    */
-  @ApiOperation({ operationId: 'updateMarkdownContent' })
+  @ApiOperation({ operationId: "updateMarkdownContent" })
   @ApiOkResponse({
-    description: 'The markdown content has been updated.',
+    description: "The markdown content has been updated.",
     type: MarkdownContent,
   })
-  @Patch(':markdownContentId')
+  @Patch(":markdownContentId")
   async update(
-    @Param('markdownContentId') markdownContentId: string,
+    @Param("markdownContentId") markdownContentId: string,
     @Body() updateDto: UpdateMarkdownContentDto,
   ) {
     const markdownContent = await this.markdownContentService.update(
@@ -117,7 +123,7 @@ export class MarkdownContentController {
         details: [
           {
             message: `Markdown content ${markdownContentId} not found.`,
-            field: 'markdownContentId',
+            field: "markdownContentId",
           },
         ],
       });
@@ -127,11 +133,11 @@ export class MarkdownContentController {
   /**
    * Delete markdown content
    */
-  @ApiOperation({ operationId: 'deleteMarkdownContent' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteMarkdownContent" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':markdownContentId')
-  async delete(@Param('markdownContentId') markdownContentId: string) {
+  @Delete(":markdownContentId")
+  async delete(@Param("markdownContentId") markdownContentId: string) {
     await this.markdownContentService.delete(markdownContentId);
   }
 }

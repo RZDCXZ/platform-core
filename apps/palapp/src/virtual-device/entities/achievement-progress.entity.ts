@@ -1,8 +1,8 @@
-import { AchievementProgress, ProgressStatus } from '@haivivi/pal-sdk-ts-fetch';
-import { Prop } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+import { AchievementProgress, ProgressStatus } from "@haivivi/pal-sdk-ts-fetch";
+import { Prop } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsMongoId,
@@ -11,22 +11,22 @@ import {
   IsOptional,
   Max,
   Min,
-} from 'class-validator';
+} from "class-validator";
 
-import { PalAppAchievement } from 'src/achievement';
-import { PalAppAchievementType } from 'src/achievement-type';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { PalAppAchievement } from "src/achievement";
+import { PalAppAchievementType } from "src/achievement-type";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
-import { PalAppVirtualDevice } from './virtual-device.entity';
+import { PalAppVirtualDevice } from "./virtual-device.entity";
 
 export const ProgressStatusEnum: { [K in ProgressStatus]: K } = {
-  UNFINISHED: 'UNFINISHED',
-  FINISHED: 'FINISHED',
-  SEALED: 'SEALED',
+  UNFINISHED: "UNFINISHED",
+  FINISHED: "FINISHED",
+  SEALED: "SEALED",
 };
 
-@SortFields(['displayOrder'])
+@SortFields(["displayOrder"])
 export class PalAppAchievementProgressDoc {
   /**
    * 用户ID
@@ -71,7 +71,7 @@ export class PalAppAchievementProgressDoc {
    */
   @IsOptional()
   @IsEnum(ProgressStatusEnum)
-  @ApiProperty({ enum: ProgressStatusEnum, enumName: 'ProgressStatus' })
+  @ApiProperty({ enum: ProgressStatusEnum, enumName: "ProgressStatus" })
   @Prop()
   status: ProgressStatus;
 }

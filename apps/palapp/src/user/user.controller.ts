@@ -10,35 +10,35 @@ import {
   Request,
   Res,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { seconds, Throttle } from '@nestjs/throttler';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { seconds, Throttle } from "@nestjs/throttler";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
-import { UserThrottlerGuard } from 'src/common/user-throttler.guard';
+import { RequestWithPassport } from "src/auth";
+import { UserThrottlerGuard } from "src/common/user-throttler.guard";
 
-import { PalAppListPaymentQuery } from './dto/list-payment.dto';
-import { PalAppListPointBalanceChangeQuery } from './dto/list-point-balance-change.dto';
-import { ListPalAppUserCheckInRecordQuery } from './dto/list-user-check-in-record.dto';
-import { UpdateDgcByRedeem } from './dto/update-dgc-by-redeem.dto';
-import { PalAppMembership } from './entities/membership.entity';
-import { PalAppOnlyToken } from './entities/only-token.entity';
-import { PalAppPayment } from './entities/payment.entity';
-import { PalAppPointBalanceChange } from './entities/point-balance-change.entity';
-import { PalAppRedeemByCodeResult } from './entities/redeem-by-code.entity';
-import { PalAppUserCheckInRecord } from './entities/user-check-in-record.entity';
-import { PalAppUser } from './entities/user.entity';
-import { UserService } from './user.service';
+import { PalAppListPaymentQuery } from "./dto/list-payment.dto";
+import { PalAppListPointBalanceChangeQuery } from "./dto/list-point-balance-change.dto";
+import { ListPalAppUserCheckInRecordQuery } from "./dto/list-user-check-in-record.dto";
+import { UpdateDgcByRedeem } from "./dto/update-dgc-by-redeem.dto";
+import { PalAppMembership } from "./entities/membership.entity";
+import { PalAppOnlyToken } from "./entities/only-token.entity";
+import { PalAppPayment } from "./entities/payment.entity";
+import { PalAppPointBalanceChange } from "./entities/point-balance-change.entity";
+import { PalAppRedeemByCodeResult } from "./entities/redeem-by-code.entity";
+import { PalAppUserCheckInRecord } from "./entities/user-check-in-record.entity";
+import { PalAppUser } from "./entities/user.entity";
+import { UserService } from "./user.service";
 
 @ApiBearerAuth()
-@ApiTags('user')
+@ApiTags("user")
 @Controller()
 export class UserController {
   constructor(private userService: UserService) {}
@@ -49,12 +49,12 @@ export class UserController {
    * @param req
    * @returns user
    */
-  @ApiOperation({ operationId: 'getMyMembership' })
+  @ApiOperation({ operationId: "getMyMembership" })
   @ApiOkResponse({
-    description: 'User membership of current logged-in user',
+    description: "User membership of current logged-in user",
     type: PalAppMembership,
   })
-  @Get('membership')
+  @Get("membership")
   @HttpCode(200)
   async membership(
     @Request() req: RequestWithPassport,
@@ -68,14 +68,14 @@ export class UserController {
    * @param req
    * @returns user
    */
-  @ApiOperation({ operationId: 'getUserProfile' })
+  @ApiOperation({ operationId: "getUserProfile" })
   @ApiOkResponse({
-    description: 'User profile with expect user id',
+    description: "User profile with expect user id",
     type: PalAppUser,
   })
-  @Get('user-profiles/:userId')
+  @Get("user-profiles/:userId")
   @HttpCode(200)
-  async profile(@Param('userId') userId: string): Promise<PalAppUser> {
+  async profile(@Param("userId") userId: string): Promise<PalAppUser> {
     return this.userService.getUserProfile(userId);
   }
 
@@ -87,12 +87,12 @@ export class UserController {
    * @param req
    * @returns PalAppOnlyToken
    */
-  @ApiOperation({ operationId: 'restrictToken' })
+  @ApiOperation({ operationId: "restrictToken" })
   @ApiCreatedResponse({
-    description: 'The restricted token.',
+    description: "The restricted token.",
     type: PalAppOnlyToken,
   })
-  @Post('sign-push-token')
+  @Post("sign-push-token")
   @HttpCode(200)
   async restictToken(
     @Request() req: RequestWithPassport,
@@ -103,12 +103,12 @@ export class UserController {
   /**
    * List payments
    */
-  @ApiOperation({ operationId: 'listMembershipChanges' })
+  @ApiOperation({ operationId: "listMembershipChanges" })
   @ApiOkResponse({
-    description: 'A paged array of membership changes.',
+    description: "A paged array of membership changes.",
     type: [PalAppPayment],
   })
-  @Get('membership-changes')
+  @Get("membership-changes")
   async listMembershipChanges(
     @Request() req: RequestWithPassport,
     @Query() query: PalAppListPaymentQuery,
@@ -118,22 +118,26 @@ export class UserController {
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 
   /**
    * Find payment by id
    */
-  @ApiOperation({ operationId: 'getMembershipChange' })
+  @ApiOperation({ operationId: "getMembershipChange" })
   @ApiOkResponse({
-    description: 'The membership change with expected id.',
+    description: "The membership change with expected id.",
     type: PalAppPayment,
   })
-  @Get('membership-changes/:paymentId')
+  @Get("membership-changes/:paymentId")
   async getPayment(
     @Request() req: RequestWithPassport,
-    @Param('paymentId') paymentId: string,
+    @Param("paymentId") paymentId: string,
   ) {
     const payment = await this.userService.getPayment(paymentId);
     return this.userService.canViewPayment(req.user.subject, payment);
@@ -144,13 +148,13 @@ export class UserController {
    */
   @UseGuards(UserThrottlerGuard)
   @Throttle({ default: { ttl: seconds(60), limit: 2 } })
-  @ApiOperation({ operationId: 'redeemByCode' })
+  @ApiOperation({ operationId: "redeemByCode" })
   @ApiOkResponse({
-    description: 'The code has been redeemed successfully',
+    description: "The code has been redeemed successfully",
     type: PalAppRedeemByCodeResult,
   })
   @HttpCode(HttpStatus.OK)
-  @Post('memberships/@redeemByCode')
+  @Post("memberships/@redeemByCode")
   async redeemByCode(
     @Request() req: RequestWithPassport,
     @Body() body: UpdateDgcByRedeem,
@@ -161,12 +165,12 @@ export class UserController {
   /**
    * appCheckIn
    */
-  @ApiOperation({ operationId: 'appCheckIn' })
+  @ApiOperation({ operationId: "appCheckIn" })
   @ApiCreatedResponse({
-    description: 'app has checked in successfully',
+    description: "app has checked in successfully",
     type: PalAppUserCheckInRecord,
   })
-  @Post('app-check-in')
+  @Post("app-check-in")
   appCheckIn(@Request() req: RequestWithPassport) {
     return this.userService.appCheckIn(req.user.subject);
   }
@@ -174,12 +178,12 @@ export class UserController {
   /**
    * List userCheckInRecords
    */
-  @ApiOperation({ operationId: 'listUserCheckInRecords' })
+  @ApiOperation({ operationId: "listUserCheckInRecords" })
   @ApiOkResponse({
-    description: 'A paged array of userCheckInRecords.',
+    description: "A paged array of userCheckInRecords.",
     type: [PalAppUserCheckInRecord],
   })
-  @Get('user-check-in-records')
+  @Get("user-check-in-records")
   async listUserCheckInRecords(
     @Request() req: RequestWithPassport,
     @Query() query: ListPalAppUserCheckInRecordQuery,
@@ -189,19 +193,23 @@ export class UserController {
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 
   /**
    * List pointBalanceChanges
    */
-  @ApiOperation({ operationId: 'listPointBalanceChanges' })
+  @ApiOperation({ operationId: "listPointBalanceChanges" })
   @ApiOkResponse({
-    description: 'A paged array of pointBalanceChanges.',
+    description: "A paged array of pointBalanceChanges.",
     type: [PalAppPointBalanceChange],
   })
-  @Get('point-balance-changes')
+  @Get("point-balance-changes")
   async listPointBalanceChanges(
     @Request() req: RequestWithPassport,
     @Query() query: PalAppListPointBalanceChangeQuery,
@@ -211,7 +219,11 @@ export class UserController {
       req.user.subject,
       query,
     );
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 }

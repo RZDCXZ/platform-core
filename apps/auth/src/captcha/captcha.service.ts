@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreateCaptchaDto, UpsertCaptchaDto } from './dto/create-captcha.dto';
-import { getCaptchaByKeyDto } from './dto/get-captcha.dto';
-import { UpdateCaptchaDto } from './dto/update-captcha.dto';
-import { Captcha, CaptchaDocument } from './entities/captcha.entity';
+import { CreateCaptchaDto, UpsertCaptchaDto } from "./dto/create-captcha.dto";
+import { getCaptchaByKeyDto } from "./dto/get-captcha.dto";
+import { UpdateCaptchaDto } from "./dto/update-captcha.dto";
+import { Captcha, CaptchaDocument } from "./entities/captcha.entity";
 
 @Injectable()
 export class CaptchaService {
@@ -29,7 +29,7 @@ export class CaptchaService {
         {
           ...upsertDto,
           expireAt: dayjs()
-            .add(settings.captcha.expiresInSec, 'second')
+            .add(settings.captcha.expiresInSec, "second")
             .toDate(),
         },
         { upsert: true, new: true },
@@ -67,10 +67,10 @@ export class CaptchaService {
   }
 
   generateCaptcha(length: number) {
-    const set = '0123456789';
+    const set = "0123456789";
     const setLen = set.length;
 
-    let code = '';
+    let code = "";
     for (let i = 0; i < length; i++) {
       const p = Math.floor(Math.random() * setLen);
       code += set[p];

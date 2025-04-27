@@ -1,6 +1,6 @@
-import { IsBoolean, IsNotEmpty } from 'class-validator';
+import { IsBoolean, IsNotEmpty } from "class-validator";
 
-import { User } from 'src/user';
+import { User } from "src/user";
 
 export class MyInfo extends User {
   /**

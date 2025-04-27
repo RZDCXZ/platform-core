@@ -4,21 +4,21 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { ProjectDoc } from '../entities/project.entity';
+import { ProjectDoc } from "../entities/project.entity";
 
-import { CreateProjectDto } from './create-project.dto';
+import { CreateProjectDto } from "./create-project.dto";
 
 const sortParams = getSortParams(ProjectDoc);
 export class ListProjectsQuery extends IntersectionType(
-  PartialType(PickType(CreateProjectDto, ['name', 'key'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(CreateProjectDto, ["name", "key"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * id

@@ -1,21 +1,21 @@
-import { faker } from '@faker-js/faker';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { lodash } from '@repo/ts-utils/lodash';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { lodash } from "@repo/ts-utils/lodash";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreatePartnerDto } from './dto/create-partner.dto';
-import { UpdatePartnerDto } from './dto/update-partner.dto';
+import { CreatePartnerDto } from "./dto/create-partner.dto";
+import { UpdatePartnerDto } from "./dto/update-partner.dto";
 import {
   OutboundType,
   Partner,
   PartnerSchema,
   WarehouseType,
-} from './entities/partner.entity';
-import { PartnerService } from './partner.service';
+} from "./entities/partner.entity";
+import { PartnerService } from "./partner.service";
 
 const mockPartner = (name?: string): CreatePartnerDto => ({
   name: name || faker.company.name(),
@@ -41,7 +41,7 @@ const mockPartner = (name?: string): CreatePartnerDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-portal-partner-test`;
 
-describe('PartnerService', () => {
+describe("PartnerService", () => {
   let partnerService: PartnerService;
   let mongoConnection: Connection;
   let partnerModel: Model<Partner>;
@@ -77,18 +77,18 @@ describe('PartnerService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(partnerModel).toBeDefined();
     expect(partnerService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createPartner', () => {
-    it('should create a partner', async () => {
+  describe("createPartner", () => {
+    it("should create a partner", async () => {
       const toBeCreated = mockPartner();
       const partner = await partnerService.create(toBeCreated);
       expect(partner).toBeDefined();
@@ -96,12 +96,12 @@ describe('PartnerService', () => {
     });
   });
 
-  describe('updatePartner', () => {
-    it('should update a partner', async () => {
+  describe("updatePartner", () => {
+    it("should update a partner", async () => {
       const toBeCreated = mockPartner();
       const partner = await partnerService.create(toBeCreated);
       const updateDoc = {
-        name: 'Test Partner Update name',
+        name: "Test Partner Update name",
         acl: {
           roles: faker.helpers.arrayElements(
             lodash.range(10).map(() => faker.internet.domainWord()),
@@ -113,7 +113,7 @@ describe('PartnerService', () => {
       expect(updated).toMatchObject(updateDoc);
     });
 
-    it('should update syncConfigWdtWeiWaiXuLie of partner', async () => {
+    it("should update syncConfigWdtWeiWaiXuLie of partner", async () => {
       const toBeCreated = mockPartner();
       const partner = await partnerService.create(toBeCreated);
       // 更新仓库
@@ -122,11 +122,11 @@ describe('PartnerService', () => {
           warehouse: [
             {
               type: WarehouseType.NORMAL,
-              name: 'warehouse1',
+              name: "warehouse1",
             },
             {
               type: WarehouseType.AFTER_SALE,
-              name: 'warehouse2',
+              name: "warehouse2",
             },
           ],
         },
@@ -141,12 +141,12 @@ describe('PartnerService', () => {
             {
               outboundType: OutboundType.WHOLESALE,
               reseller: new ObjectId().toString(),
-              name: 'store1',
+              name: "store1",
             },
             {
               outboundType: OutboundType.RETAIL,
               reseller: new ObjectId().toString(),
-              name: 'store2',
+              name: "store2",
             },
           ],
         },
@@ -157,58 +157,58 @@ describe('PartnerService', () => {
     });
   });
 
-  describe('listPartner', () => {
-    it('should list partners', async () => {
-      await partnerService.create(mockPartner('partner 1'));
-      await partnerService.create(mockPartner('partner 2'));
-      await partnerService.create(mockPartner('partner 3'));
+  describe("listPartner", () => {
+    it("should list partners", async () => {
+      await partnerService.create(mockPartner("partner 1"));
+      await partnerService.create(mockPartner("partner 2"));
+      await partnerService.create(mockPartner("partner 3"));
       const partner = await partnerService.list({});
       expect(partner).toBeDefined();
       expect(partner).toHaveLength(3);
     });
   });
 
-  describe('countPartner', () => {
-    it('should count partners', async () => {
-      await partnerService.create(mockPartner('partner 1'));
-      await partnerService.create(mockPartner('partner 2'));
-      await partnerService.create(mockPartner('partner 3'));
+  describe("countPartner", () => {
+    it("should count partners", async () => {
+      await partnerService.create(mockPartner("partner 1"));
+      await partnerService.create(mockPartner("partner 2"));
+      await partnerService.create(mockPartner("partner 3"));
       const count = await partnerService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getPartner', () => {
-    it('should get a partner with id', async () => {
+  describe("getPartner", () => {
+    it("should get a partner with id", async () => {
       const toBeCreated = mockPartner();
       const partner = await partnerService.create(toBeCreated);
       const found = await partnerService.get(partner.id);
       expect(found).toBeDefined();
       expect(found).toMatchObject(toBeCreated);
     });
-    it('should get a partner with email domain', async () => {
+    it("should get a partner with email domain", async () => {
       const toBeCreated = mockPartner();
       const partner = await partnerService.create(toBeCreated);
       const found = await partnerService.get(
-        'loginEmailDomain:' + partner.loginEmailDomain,
+        "loginEmailDomain:" + partner.loginEmailDomain,
       );
       expect(found).toBeDefined();
       expect(found).toMatchObject(toBeCreated);
     });
 
-    it('should not get a partner with wrong search criteria', async () => {
+    it("should not get a partner with wrong search criteria", async () => {
       const toBeCreated = mockPartner();
       const partner = await partnerService.create(toBeCreated);
       const found = await partnerService.get(
-        'loginEmailDomain' + partner.loginEmailDomain,
+        "loginEmailDomain" + partner.loginEmailDomain,
       );
       expect(found).toBeNull();
     });
   });
 
-  describe('deletePartner', () => {
-    it('should delete a partner', async () => {
+  describe("deletePartner", () => {
+    it("should delete a partner", async () => {
       const toBeCreated = mockPartner();
       const partner = await partnerService.create(toBeCreated);
       const deleted = await partnerService.delete(partner.id);

@@ -1,34 +1,41 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { isObjectIdOrHexString, Model } from 'mongoose';
+import { BadRequestException, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { isObjectIdOrHexString, Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateNamespaceDto } from './dto/create-namespace.dto';
-import { ListNamespaceQuery } from './dto/list-namespace.dto';
-import { RestrictNamespaceRolesDto } from './dto/restrict-namespace-roles.dto';
-import { UpdateNamespaceDto } from './dto/update-namespace.dto';
-import { EmailStatus } from './entities/email.entity';
-import { Namespace, NamespaceDocument } from './entities/namespace.entity';
-import { SmsStatus } from './entities/sms.entity';
+import { CreateNamespaceDto } from "./dto/create-namespace.dto";
+import { ListNamespaceQuery } from "./dto/list-namespace.dto";
+import { RestrictNamespaceRolesDto } from "./dto/restrict-namespace-roles.dto";
+import { UpdateNamespaceDto } from "./dto/update-namespace.dto";
+import { EmailStatus } from "./entities/email.entity";
+import { Namespace, NamespaceDocument } from "./entities/namespace.entity";
+import { PhoneQuickAuthStatus } from "./entities/phone-quick-auth.entity";
+import { SmsStatus } from "./entities/sms.entity";
 
 const changeUpdateDto = (updateDto: UpdateNamespaceDto) => {
   const unsetFields: any = {};
   if (updateDto?.email?.status === EmailStatus.CLOSED) {
     updateDto.email = undefined;
-    updateDto['email.status'] = EmailStatus.CLOSED;
-    unsetFields['email.transporter'] = '';
-    unsetFields['email.nodemailer'] = '';
-    unsetFields['email.postmark'] = '';
+    updateDto["email.status"] = EmailStatus.CLOSED;
+    unsetFields["email.transporter"] = "";
+    unsetFields["email.nodemailer"] = "";
+    unsetFields["email.postmark"] = "";
   }
   if (updateDto?.sms?.status === SmsStatus.CLOSED) {
     updateDto.sms = undefined;
-    updateDto['sms.status'] = SmsStatus.CLOSED;
-    unsetFields['sms.transporter'] = '';
-    unsetFields['sms.aliyun'] = '';
-    unsetFields['sms.volc'] = '';
+    updateDto["sms.status"] = SmsStatus.CLOSED;
+    unsetFields["sms.transporter"] = "";
+    unsetFields["sms.aliyun"] = "";
+    unsetFields["sms.volc"] = "";
+  }
+  if (updateDto?.phoneQuickAuth?.status === PhoneQuickAuthStatus.CLOSED) {
+    updateDto.phoneQuickAuth = undefined;
+    updateDto["phoneQuickAuth.status"] = SmsStatus.CLOSED;
+    unsetFields["phoneQuickAuth.transporter"] = "";
+    unsetFields["phoneQuickAuth.jiGuang"] = "";
   }
   return { $set: updateDto, $unset: unsetFields };
 };
@@ -82,7 +89,7 @@ export class NamespaceService {
   upsert(namespace: CreateNamespaceDto) {
     const filter = { key: namespace.key };
     if (namespace.parent) {
-      filter['parent'] = namespace.parent;
+      filter["parent"] = namespace.parent;
     }
     return this.namespaceModel
       .findOneAndUpdate(filter, namespace, { upsert: true, new: true })
@@ -96,7 +103,7 @@ export class NamespaceService {
   getByFullPath(path: string): Promise<NamespaceDocument> {
     let ns = path;
     let parent = null;
-    const index = path.lastIndexOf('/');
+    const index = path.lastIndexOf("/");
     if (index >= 0) {
       parent = path.substring(0, index);
       ns = path.substring(index + 1);
@@ -115,11 +122,11 @@ export class NamespaceService {
     if (!regexp.test(password)) {
       throw new BadRequestException({
         code: errCodes.WEAK_PASSWORD,
-        message: 'Password do not match the regex',
+        message: "Password do not match the regex",
         details: [
           {
             message: `Password do not match the regex`,
-            field: field || 'password',
+            field: field || "password",
           },
         ],
       });
@@ -128,7 +135,7 @@ export class NamespaceService {
 
   async restrictRoles(id: string, dto: RestrictNamespaceRolesDto) {
     // 准备过滤条件
-    let filterCondition: any = { $in: ['$$role', dto.roles] };
+    let filterCondition: any = { $in: ["$$role", dto.roles] };
 
     // 如果提供了保留角色的正则表达式
     if (dto.retainRoleRegexes && dto.retainRoleRegexes.length > 0) {
@@ -137,7 +144,7 @@ export class NamespaceService {
         $or: [
           filterCondition,
           ...dto.retainRoleRegexes.map((regex) => ({
-            $regexMatch: { input: '$$role', regex },
+            $regexMatch: { input: "$$role", regex },
           })),
         ],
       };
@@ -151,8 +158,8 @@ export class NamespaceService {
           $set: {
             registerDefaultRoles: {
               $filter: {
-                input: '$registerDefaultRoles',
-                as: 'role',
+                input: "$registerDefaultRoles",
+                as: "role",
                 cond: filterCondition,
               },
             },
@@ -162,13 +169,13 @@ export class NamespaceService {
           $set: {
             registerDefaultRoles: {
               $concatArrays: [
-                '$registerDefaultRoles',
+                "$registerDefaultRoles",
                 {
                   $filter: {
                     input: dto.roles,
-                    as: 'role',
+                    as: "role",
                     cond: {
-                      $not: { $in: ['$$role', '$registerDefaultRoles'] },
+                      $not: { $in: ["$$role", "$registerDefaultRoles"] },
                     },
                   },
                 },
@@ -191,13 +198,13 @@ export class NamespaceService {
             $set: {
               registerDefaultRoles: {
                 $filter: {
-                  input: '$registerDefaultRoles',
-                  as: 'role',
+                  input: "$registerDefaultRoles",
+                  as: "role",
                   cond: {
                     $or: [
-                      { $in: ['$$role', dto.roles] },
+                      { $in: ["$$role", dto.roles] },
                       ...(dto.retainRoleRegexes?.map((regex) => ({
-                        $regexMatch: { input: '$$role', regex },
+                        $regexMatch: { input: "$$role", regex },
                       })) || []),
                     ],
                   },

@@ -1,5 +1,5 @@
 {
-  "hash": "efe63b7b15be4a9b7ad643535fac53e0c70eefe3706b6443da392badef5c4b20",
+  "hash": "bb4c609dba8d421d5d4e77132249c0337ee6a7efb55b20d1408b916a9e65b7f1",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -82,6 +82,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -303,6 +313,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -441,6 +461,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -578,6 +608,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -1321,6 +1361,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -1648,6 +1698,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -1916,11 +1976,119 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
           "200": {
             "description": "logs of a virtual device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/logs/{deviceLogId}": {
+      "get": {
+        "operationId": "getVirtualDeviceLog",
+        "summary": "",
+        "description": "Get virtualDevice log",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The virtualDevice log with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/logs/backups/{deviceLogBackupId}/logs/{deviceLogId}": {
+      "get": {
+        "operationId": "getVirtualDeviceLogFromBackup",
+        "summary": "",
+        "description": "Get virtualDevice log from backup",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogBackupId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The virtualDevice log with expected id.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2150,6 +2318,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -2337,6 +2515,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -2457,6 +2645,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -2562,6 +2760,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -2655,6 +2863,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -2879,6 +3097,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -3094,6 +3322,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -3178,6 +3416,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -3336,9 +3584,7 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt",
-                "createAt",
-                "-createAt"
+                "-updateAt"
               ],
               "type": "string"
             }
@@ -3399,6 +3645,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],

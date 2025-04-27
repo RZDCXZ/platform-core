@@ -4,32 +4,32 @@ import {
   Controller,
   NotFoundException,
   Post,
-} from '@nestjs/common';
-import { ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Captcha } from 'captcha.gif';
+} from "@nestjs/common";
+import { ApiCreatedResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { Captcha } from "captcha.gif";
 
-import { errCodes, Public } from 'src/common';
-import { settings } from 'src/config';
-import { EmailService } from 'src/email';
-import { NamespaceService } from 'src/namespace';
-import { SendCaptchaSmsDto } from 'src/sms/dto/sms.dto';
-import { SmsService } from 'src/sms/sms.service';
+import { errCodes, Public } from "src/common";
+import { settings } from "src/config";
+import { EmailService } from "src/email";
+import { NamespaceService } from "src/namespace";
+import { SendCaptchaSmsDto } from "src/sms/dto/sms.dto";
+import { SmsService } from "src/sms/sms.service";
 
-import { CaptchaService } from './captcha.service';
+import { CaptchaService } from "./captcha.service";
 import {
   CreateCaptchaByEmailDto,
   CreateCaptchaByPhotoDto,
   CreateCaptchaBySmsDto,
-} from './dto/create-captcha.dto';
+} from "./dto/create-captcha.dto";
 import {
   CaptchaByEmailResult,
   CaptchaByPhotoResult,
   CaptchaBySmsResult,
-} from './entities/captcha-result.entity';
+} from "./entities/captcha-result.entity";
 
-@ApiTags('captcha')
+@ApiTags("captcha")
 @Public()
-@Controller('captchas')
+@Controller("captchas")
 export class CaptchaController {
   private readonly imgCaptcha: Captcha;
 
@@ -45,12 +45,12 @@ export class CaptchaController {
   /**
    * Create captcha by sms
    */
-  @ApiOperation({ operationId: 'createCaptchaBySms' })
+  @ApiOperation({ operationId: "createCaptchaBySms" })
   @ApiCreatedResponse({
-    description: 'The captcha by sms has been successfully created.',
+    description: "The captcha by sms has been successfully created.",
     type: CaptchaBySmsResult,
   })
-  @Post('/@createCaptchaBySms')
+  @Post("/@createCaptchaBySms")
   async createBySms(@Body() createDto: CreateCaptchaBySmsDto) {
     const captchaCfg = settings.captcha;
 
@@ -69,7 +69,7 @@ export class CaptchaController {
         details: [
           {
             message: `Namespace ${scope} not found.`,
-            field: 'scope',
+            field: "scope",
           },
         ],
       });
@@ -100,7 +100,7 @@ export class CaptchaController {
           details: [
             {
               message: JSON.stringify(e),
-              field: 'captcha-sms',
+              field: "captcha-sms",
             },
           ],
         });
@@ -112,12 +112,12 @@ export class CaptchaController {
   /**
    * Create captcha by email
    */
-  @ApiOperation({ operationId: 'createCaptchaByEmail' })
+  @ApiOperation({ operationId: "createCaptchaByEmail" })
   @ApiCreatedResponse({
-    description: 'The captcha by email has been successfully created.',
+    description: "The captcha by email has been successfully created.",
     type: CaptchaByEmailResult,
   })
-  @Post('/@createCaptchaByEmail')
+  @Post("/@createCaptchaByEmail")
   async createByEmail(@Body() createDto: CreateCaptchaByEmailDto) {
     const captchaCfg = settings.captcha;
 
@@ -136,7 +136,7 @@ export class CaptchaController {
         details: [
           {
             message: `Namespace ${scope} not found.`,
-            field: 'scope',
+            field: "scope",
           },
         ],
       });
@@ -160,7 +160,7 @@ export class CaptchaController {
           details: [
             {
               message: JSON.stringify(e),
-              field: 'email',
+              field: "email",
             },
           ],
         });
@@ -172,12 +172,12 @@ export class CaptchaController {
   /**
    * Create captcha by photo
    */
-  @ApiOperation({ operationId: 'createCaptchaByPhoto' })
+  @ApiOperation({ operationId: "createCaptchaByPhoto" })
   @ApiCreatedResponse({
-    description: 'The captcha by photo has been successfully created.',
+    description: "The captcha by photo has been successfully created.",
     type: CaptchaByPhotoResult,
   })
-  @Post('/@createCaptchaByPhoto')
+  @Post("/@createCaptchaByPhoto")
   async createByPhoto(@Body() createDto: CreateCaptchaByPhotoDto) {
     const { token, buffer } = this.imgCaptcha.generate(4);
 
@@ -191,7 +191,7 @@ export class CaptchaController {
         details: [
           {
             message: `Namespace ${scope} not found.`,
-            field: 'scope',
+            field: "scope",
           },
         ],
       });
@@ -203,7 +203,7 @@ export class CaptchaController {
     });
     return {
       ...createDto,
-      capchaGifHex: `data:image/gif;base64,${buffer.toString('base64')}`,
+      capchaGifHex: `data:image/gif;base64,${buffer.toString("base64")}`,
       expireAt: captcha.expireAt,
     };
   }

@@ -1,73 +1,73 @@
-import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
-import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getQueueToken } from '@nestjs/bull';
-import { EventEmitterModule } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { getNamespace, getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getQueueToken } from "@nestjs/bull";
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
 import {
   Character,
   CharacterSchema,
   CharacterService,
   CharacterType,
-} from 'src/character';
-import { CreateCharacterDto } from 'src/character/dto/create-character.dto';
-import { ChatTopic, ChatTopicSchema, ChatTopicService } from 'src/chat-topic';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
-import { Order, OrderDocument, OrderSchema, OrderService } from 'src/order';
-import { Plan, PlanSchema, PlanService } from 'src/plan';
-import { TagService, Tag, TagSchema } from 'src/tag';
-import { TunedLLMService, TunedLLM, TunedLLMSchema } from 'src/tuned-llm';
-import { UserService } from 'src/user';
+} from "src/character";
+import { CreateCharacterDto } from "src/character/dto/create-character.dto";
+import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
+import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
+import { Plan, PlanSchema, PlanService } from "src/plan";
+import { TagService, Tag, TagSchema } from "src/tag";
+import { TunedLLMService, TunedLLM, TunedLLMSchema } from "src/tuned-llm";
+import { UserService } from "src/user";
 import {
   VirtualDevice,
   VirtualDeviceSchema,
   VirtualDeviceService,
-} from 'src/virtual-device';
-import { VoiceService, Voice, VoiceSchema } from 'src/voice';
+} from "src/virtual-device";
+import { VoiceService, Voice, VoiceSchema } from "src/voice";
 
-import { AccessPolicyScheduleService } from './access-policy.schedule.service';
-import { AccessPolicyService } from './access-policy.service';
+import { AccessPolicyScheduleService } from "./access-policy.schedule.service";
+import { AccessPolicyService } from "./access-policy.service";
 import {
   AccessPolicy,
   AccessPolicySchema,
   ResourceType,
   ScopeLevel,
-} from './entities/access-policy.entity';
+} from "./entities/access-policy.entity";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-access-policy-schedule-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getNamespace: jest.fn(),
   getUser: jest.fn(),
 }));
 
-jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   getProjectGear: jest.fn(),
 }));
 
 const mockCharacter = (name: string, tagIds: string[]): CreateCharacterDto => ({
   type: CharacterType.IP,
-  animator: { name: 'Test character animator' },
-  bgColor: '#fff',
-  designer: { name: 'Test character designer' },
-  avatar: 'https://picsum.photos/200',
+  animator: { name: "Test character animator" },
+  bgColor: "#fff",
+  designer: { name: "Test character designer" },
+  avatar: "https://picsum.photos/200",
   name: name,
   gender: Gender.FEMALE,
-  intro: 'Test character intro',
+  intro: "Test character intro",
   voiceId: new ObjectId().toString(),
   tunedLLMId: new ObjectId().toString(),
-  prompt: 'Test preset prompts',
-  parameter: 'Test Character parameter',
-  portraitPhotoUrl: 'https://picsum.photos/200',
-  story: 'Test character story',
+  prompt: "Test preset prompts",
+  parameter: "Test Character parameter",
+  portraitPhotoUrl: "https://picsum.photos/200",
+  story: "Test character story",
   tagIds: tagIds,
   series: [],
 });
 
-describe('AccessPolicyScheduleService', () => {
+describe("AccessPolicyScheduleService", () => {
   let accessPolicyScheduleService: AccessPolicyScheduleService;
   let accessPolicyService: AccessPolicyService;
   let characterService: CharacterService;
@@ -119,7 +119,7 @@ describe('AccessPolicyScheduleService', () => {
           useValue: accessPolicyModel,
         },
         {
-          provide: getQueueToken('access-policy-sync-processor'),
+          provide: getQueueToken("access-policy-sync-processor"),
           useValue: {
             add: jest.fn(),
           },
@@ -180,7 +180,7 @@ describe('AccessPolicyScheduleService', () => {
       data: {
         id: new ObjectId().toString(),
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
       response: {
         status: 200,
@@ -214,30 +214,30 @@ describe('AccessPolicyScheduleService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(accessPolicyModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('syncFilterData ', () => {
-    it('should sync filter data', async () => {
-      const tag1 = await tagService.create({ name: 'tag-1', color: '#ffffff' });
-      const tag2 = await tagService.create({ name: 'tag-2', color: '#ffffff' });
+  describe("syncFilterData ", () => {
+    it("should sync filter data", async () => {
+      const tag1 = await tagService.create({ name: "tag-1", color: "#ffffff" });
+      const tag2 = await tagService.create({ name: "tag-2", color: "#ffffff" });
       const characterTagIds = [tag1.id.toString(), tag2.id.toString()];
 
       const character = await characterService.create(
-        mockCharacter('character-name-1', characterTagIds),
+        mockCharacter("character-name-1", characterTagIds),
       );
 
       const accessPolicy = await accessPolicyService.create({
-        title: 'access-policy',
-        displayName: 'displayName',
+        title: "access-policy",
+        displayName: "displayName",
         scopeLevel: ScopeLevel.NAMESPACE,
-        scope: 'key',
+        scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character.id,
         displayOrder: 1,

@@ -1,14 +1,14 @@
-import { Inject, Module } from '@nestjs/common';
-import { createClient, RedisClientType } from 'redis';
+import { Inject, Module } from "@nestjs/common";
+import { createClient, RedisClientType } from "redis";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
 const { host } = settings.redis;
 
 @Module({
   providers: [
     {
-      provide: 'REDIS_CLIENT',
+      provide: "REDIS_CLIENT",
       useFactory: async () => {
         const client = createClient({
           url: `redis://${host}`,
@@ -18,11 +18,11 @@ const { host } = settings.redis;
       },
     },
   ],
-  exports: ['REDIS_CLIENT'],
+  exports: ["REDIS_CLIENT"],
 })
 export class RedisModule {
   constructor(
-    @Inject('REDIS_CLIENT') private readonly redis: RedisClientType,
+    @Inject("REDIS_CLIENT") private readonly redis: RedisClientType,
   ) {}
 
   async onModuleDestroy() {

@@ -4,10 +4,10 @@ import {
   CreateUserDto,
   login,
   Namespace,
-} from '@haivivi/auth-sdk-ts-fetch';
-import { plainToClass } from 'class-transformer';
+} from "@haivivi/auth-sdk-ts-fetch";
+import { plainToClass } from "class-transformer";
 
-import { PalUser } from 'src/user/entities/user.entity';
+import { PalUser } from "src/user/entities/user.entity";
 
 export const mockUser = async (
   withToken?: boolean,
@@ -21,7 +21,7 @@ export const mockUser = async (
   const namespace = (
     await createNamespace({
       body: {
-        name: 'test',
+        name: "test",
         key: namespaceKey,
       },
     })
@@ -29,7 +29,7 @@ export const mockUser = async (
 
   const mockUser: CreateUserDto = {
     username: `mock-${Math.random().toString(36).substring(4)}`,
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: namespaceKey,
   };
   const userCreateResp = await createUser({ body: mockUser });

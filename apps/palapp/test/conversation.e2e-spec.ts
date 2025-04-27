@@ -1,4 +1,4 @@
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createDeviceLog,
   createVirtualDevice,
@@ -6,47 +6,47 @@ import {
   deleteVirtualDevice,
   DeviceLogSource,
   DeviceLogType,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
-import { PalAppUser } from 'src/user/entities/user.entity';
-import { PalAppConversation, PalAppVirtualDevice } from 'src/virtual-device';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
+import { PalAppUser } from "src/user/entities/user.entity";
+import { PalAppConversation, PalAppVirtualDevice } from "src/virtual-device";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
 export const DeviceLogSourceEnum: { [K in DeviceLogSource]: K } = {
-  User: 'User',
-  AIOT: 'AIOT',
-  system: 'system',
+  User: "User",
+  AIOT: "AIOT",
+  system: "system",
 };
 
 export const DeviceLogTypeEnum: { [K in DeviceLogType]: K } = {
-  VD_BINDING_CHANGED: 'VD_BINDING_CHANGED',
-  VD_UPDATED: 'VD_UPDATED',
-  VD_INVITATION: 'VD_INVITATION',
-  VD_CREATED: 'VD_CREATED',
-  VD_DELETED: 'VD_DELETED',
-  VD_REPORT_CREATED: 'VD_REPORT_CREATED',
-  VD_MIT_UPDATED: 'VD_MIT_UPDATED',
-  VD_JT_UPDATED: 'VD_JT_UPDATED',
-  VD_EPITHET_UPDATED: 'VD_EPITHET_UPDATED',
-  VD_ACHIEVEMENT_UPDATED: 'VD_ACHIEVEMENT_UPDATED',
-  AIOT_INPUT_MESSAGE: 'AIOT_INPUT_MESSAGE',
-  AITO_OUTPUT_MESSAGE: 'AITO_OUTPUT_MESSAGE',
-  AITO_INPUT_COMMAND: 'AITO_INPUT_COMMAND',
-  AITO_OUTPUT_COMMAND: 'AITO_OUTPUT_COMMAND',
-  USER_POINT_ADDED: 'USER_POINT_ADDED',
-  USER_POINT_SUBTRACTED: 'USER_POINT_SUBTRACTED',
+  VD_BINDING_CHANGED: "VD_BINDING_CHANGED",
+  VD_UPDATED: "VD_UPDATED",
+  VD_INVITATION: "VD_INVITATION",
+  VD_CREATED: "VD_CREATED",
+  VD_DELETED: "VD_DELETED",
+  VD_REPORT_CREATED: "VD_REPORT_CREATED",
+  VD_MIT_UPDATED: "VD_MIT_UPDATED",
+  VD_JT_UPDATED: "VD_JT_UPDATED",
+  VD_EPITHET_UPDATED: "VD_EPITHET_UPDATED",
+  VD_ACHIEVEMENT_UPDATED: "VD_ACHIEVEMENT_UPDATED",
+  AIOT_INPUT_MESSAGE: "AIOT_INPUT_MESSAGE",
+  AITO_OUTPUT_MESSAGE: "AITO_OUTPUT_MESSAGE",
+  AITO_INPUT_COMMAND: "AITO_INPUT_COMMAND",
+  AITO_OUTPUT_COMMAND: "AITO_OUTPUT_COMMAND",
+  USER_POINT_ADDED: "USER_POINT_ADDED",
+  USER_POINT_SUBTRACTED: "USER_POINT_SUBTRACTED",
 };
 
-describe('Conversation (e2e)', () => {
+describe("Conversation (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let otherUser: PalAppUser;
@@ -137,9 +137,9 @@ describe('Conversation (e2e)', () => {
     // 获取对话列表(无数据)
     const listConversationResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice1.id}/conversations`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const conversationList = listConversationResp.body;
     expect(conversationList).toBeDefined();
@@ -148,9 +148,9 @@ describe('Conversation (e2e)', () => {
     // 获取对话列表
     const listConversationResp1 = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/conversations`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const conversationList1 = listConversationResp1.body;
     expect(conversationList1).toBeDefined();
@@ -159,9 +159,9 @@ describe('Conversation (e2e)', () => {
     // 获取对话列表失败（无权限）
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/conversations`)
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
   });
 
@@ -171,9 +171,9 @@ describe('Conversation (e2e)', () => {
       .get(
         `/virtual-devices/${virtualDevice.id}/conversations/${conversation.id}`,
       )
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const conversationFounded = conversationResp.body;
     expect(conversationFounded).toBeDefined();
@@ -184,9 +184,9 @@ describe('Conversation (e2e)', () => {
       .get(
         `/virtual-devices/${virtualDevice1.id}/conversations/${conversation.id}`,
       )
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(404);
 
     // 获取对话(无权限)
@@ -194,9 +194,9 @@ describe('Conversation (e2e)', () => {
       .get(
         `/virtual-devices/${virtualDevice.id}/conversations/${conversation.id}`,
       )
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
   });
 });

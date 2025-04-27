@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,21 +19,21 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { PartnerService } from 'src/partner';
+import { errCodes } from "src/common";
+import { PartnerService } from "src/partner";
 
-import { CreateResourceLabelDto } from './dto/create-resource-label.dto';
-import { ListResourceLabelQuery } from './dto/list-resource-label.dto';
-import { UpdateResourceLabelDto } from './dto/update-resource-label.dto';
-import { ResourceLabel } from './entities/resource-label.entity';
-import { ResourceLabelService } from './resource-label.service';
+import { CreateResourceLabelDto } from "./dto/create-resource-label.dto";
+import { ListResourceLabelQuery } from "./dto/list-resource-label.dto";
+import { UpdateResourceLabelDto } from "./dto/update-resource-label.dto";
+import { ResourceLabel } from "./entities/resource-label.entity";
+import { ResourceLabelService } from "./resource-label.service";
 
-@ApiTags('resource-label')
+@ApiTags("resource-label")
 @ApiBearerAuth()
-@Controller('resource-labels')
+@Controller("resource-labels")
 export class ResourceLabelController {
   constructor(
     private readonly resourceLabelService: ResourceLabelService,
@@ -43,9 +43,9 @@ export class ResourceLabelController {
   /**
    * Create resource label
    */
-  @ApiOperation({ operationId: 'createResourceLabel' })
+  @ApiOperation({ operationId: "createResourceLabel" })
   @ApiCreatedResponse({
-    description: 'The resource label has been successfully created.',
+    description: "The resource label has been successfully created.",
     type: ResourceLabel,
   })
   @Post()
@@ -57,7 +57,7 @@ export class ResourceLabelController {
         message: `Partner ${createDto.partnerId} not found.`,
         details: [
           {
-            field: 'partnerId',
+            field: "partnerId",
             message: `Partner ${createDto.partnerId} not found.`,
           },
         ],
@@ -69,38 +69,44 @@ export class ResourceLabelController {
   /**
    * List resource labels
    */
-  @ApiOperation({ operationId: 'listResourceLabel' })
+  @ApiOperation({ operationId: "listResourceLabel" })
   @ApiOkResponse({
-    description: 'A paged array of resource labels.',
+    description: "A paged array of resource labels.",
     type: [ResourceLabel],
   })
   @Get()
   async list(@Query() query: ListResourceLabelQuery, @Res() res: Response) {
-    const count = await this.resourceLabelService.count(query);
     const data = await this.resourceLabelService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.resourceLabelService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find resource label by id
    */
-  @ApiOperation({ operationId: 'getResourceLabel' })
+  @ApiOperation({ operationId: "getResourceLabel" })
   @ApiOkResponse({
-    description: 'The resource label with expected id.',
+    description: "The resource label with expected id.",
     type: ResourceLabel,
   })
-  @Get(':searchCriteria')
-  async get(@Param('searchCriteria') searchCriteria: string) {
-    const resourceLabel = await this.resourceLabelService.get(searchCriteria);
+  @Get(":labelId")
+  async get(@Param("labelId") labelId: string) {
+    const resourceLabel = await this.resourceLabelService.get(labelId);
     if (!resourceLabel)
       throw new NotFoundException({
         code: errCodes.RESOURCE_LABEL_NOT_FOUND,
-        message: `Resource label ${searchCriteria} not found.`,
+        message: `Resource label ${labelId} not found.`,
         details: [
           {
-            field: 'searchCriteria',
-            message: `Resource label ${searchCriteria} not found.`,
+            field: "labelId",
+            message: `Resource label ${labelId} not found.`,
           },
         ],
       });
@@ -110,14 +116,14 @@ export class ResourceLabelController {
   /**
    * Update resource label
    */
-  @ApiOperation({ operationId: 'updateResourceLabel' })
+  @ApiOperation({ operationId: "updateResourceLabel" })
   @ApiOkResponse({
-    description: 'The resource label updated.',
+    description: "The resource label updated.",
     type: ResourceLabel,
   })
-  @Patch(':searchCriteria')
+  @Patch(":labelId")
   async update(
-    @Param('searchCriteria') searchCriteria: string,
+    @Param("labelId") labelId: string,
     @Body() updateDto: UpdateResourceLabelDto,
   ) {
     if (updateDto.partnerId) {
@@ -128,7 +134,7 @@ export class ResourceLabelController {
           message: `Partner ${updateDto.partnerId} not found.`,
           details: [
             {
-              field: 'partnerId',
+              field: "partnerId",
               message: `Partner ${updateDto.partnerId} not found.`,
             },
           ],
@@ -136,17 +142,17 @@ export class ResourceLabelController {
       }
     }
     const resourceLabel = await this.resourceLabelService.update(
-      searchCriteria,
+      labelId,
       updateDto,
     );
     if (!resourceLabel)
       throw new NotFoundException({
         code: errCodes.RESOURCE_LABEL_NOT_FOUND,
-        message: `Resource label ${searchCriteria} not found.`,
+        message: `Resource label ${labelId} not found.`,
         details: [
           {
-            field: 'searchCriteria',
-            message: `Resource label ${searchCriteria} not found.`,
+            field: "labelId",
+            message: `Resource label ${labelId} not found.`,
           },
         ],
       });
@@ -156,11 +162,11 @@ export class ResourceLabelController {
   /**
    * Delete resource label
    */
-  @ApiOperation({ operationId: 'deleteResourceLabel' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteResourceLabel" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':labelId')
-  async delete(@Param('labelId') labelId: string) {
+  @Delete(":labelId")
+  async delete(@Param("labelId") labelId: string) {
     await this.resourceLabelService.delete(labelId);
   }
 }

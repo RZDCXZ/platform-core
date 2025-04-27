@@ -1,13 +1,13 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from "@nestjs/swagger";
 import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { FamilyMemberRelationship } from 'src/virtual-device';
+import { FamilyMemberRelationship } from "src/virtual-device";
 
 export class AcceptInvitationDto {
   /**
@@ -31,7 +31,7 @@ export class AcceptInvitationDto {
   @IsEnum(FamilyMemberRelationship)
   @ApiProperty({
     enum: FamilyMemberRelationship,
-    enumName: 'FamilyMemberRelationship',
+    enumName: "FamilyMemberRelationship",
   })
   relationship?: FamilyMemberRelationship;
 

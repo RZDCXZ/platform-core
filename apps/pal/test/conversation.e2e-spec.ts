@@ -1,21 +1,21 @@
-import { faker } from '@faker-js/faker';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection, Types } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection, Types } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
-import { ConversationType } from 'src/conversation/dto/create-conversation.dto';
-import { AiotMessageEmotion } from 'src/device-log/entities/payload-aiot-input-message.entity';
-import { PalUser } from 'src/user/entities/user.entity';
-import { VirtualDevice, VirtualDeviceService } from 'src/virtual-device';
+import { AppModule } from "src/app.module";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
+import { ConversationType } from "src/conversation/dto/create-conversation.dto";
+import { AiotMessageEmotion } from "src/device-log/entities/payload-aiot-input-message.entity";
+import { PalUser } from "src/user/entities/user.entity";
+import { VirtualDevice, VirtualDeviceService } from "src/virtual-device";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('conversation (e2e)', () => {
+describe("conversation (e2e)", () => {
   let app: INestApplication;
   let virtualDeviceService: VirtualDeviceService;
   let user: PalUser;
@@ -44,10 +44,10 @@ describe('conversation (e2e)', () => {
 
     virtualDevice = await virtualDeviceService.create({
       uid: user.id,
-      name: 'character name',
-      avatar: 'character avatar',
+      name: "character name",
+      avatar: "character avatar",
       gender: Gender.FEMALE,
-      story: 'character story',
+      story: "character story",
     });
   });
 
@@ -68,16 +68,16 @@ describe('conversation (e2e)', () => {
           messageId: faker.string.uuid(),
           text: faker.lorem.sentence(),
           emotion: AiotMessageEmotion.ANGRY,
-          deviceVersion: '1',
-          agentVersion: '1',
+          deviceVersion: "1",
+          agentVersion: "1",
           gearId: new Types.ObjectId().toString(),
           virtualDeviceId: virtualDevice.id,
           durationMilliSec: 10000,
         }),
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     const vdUpdated = await virtualDeviceService.get(virtualDevice.id);
@@ -93,16 +93,16 @@ describe('conversation (e2e)', () => {
           messageId: faker.string.uuid(),
           text: faker.lorem.sentence(),
           emotion: AiotMessageEmotion.ANGRY,
-          deviceVersion: '1',
-          agentVersion: '1',
+          deviceVersion: "1",
+          agentVersion: "1",
           gearId: new Types.ObjectId().toString(),
           virtualDeviceId: virtualDevice.id,
           durationMilliSec: 2567,
         }),
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     const vdUpdated1 = await virtualDeviceService.get(virtualDevice.id);

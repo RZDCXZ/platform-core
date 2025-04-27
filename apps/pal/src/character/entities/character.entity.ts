@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsHexColor,
@@ -11,32 +11,63 @@ import {
   IsOptional,
   IsString,
   Min,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { Gender, Person } from 'src/common/person';
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
-import { Tag } from 'src/tag';
-import { TunedLLM } from 'src/tuned-llm';
-import { Voice } from 'src/voice';
+import { MediaAssets } from "src/common/media-assets.entity";
+import { Gender, Person } from "src/common/person";
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
+import { Tag } from "src/tag";
+import { TunedLLM } from "src/tuned-llm";
+import { Voice } from "src/voice";
 
 export enum CharacterType {
-  IP = 'IP',
-  PRESET = 'PRESET',
+  IP = "IP",
+  PRESET = "PRESET",
+}
+
+export class CharacterMediaAssets {
+  /**
+   * 头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  avatar?: MediaAssets;
+
+  /**
+   * 广告头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  advertiseAvatar?: MediaAssets;
+
+  /**
+   * 肖像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  portrait?: MediaAssets;
+
+  /**
+   * 背景
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  background?: MediaAssets;
 }
 
 @Schema()
-@SortFields(['deviceNum', 'displayOrder'])
+@SortFields(["deviceNum", "displayOrder"])
 export class CharacterDoc {
   /**
    * 类型
    */
   @IsNotEmpty()
   @IsEnum(CharacterType)
-  @ApiProperty({ enum: CharacterType, enumName: 'CharacterType' })
+  @ApiProperty({ enum: CharacterType, enumName: "CharacterType" })
   @Prop()
   type: CharacterType;
 
@@ -98,7 +129,7 @@ export class CharacterDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: 'Gender' })
+  @ApiProperty({ enum: Gender, enumName: "Gender" })
   @Prop()
   gender?: Gender;
 
@@ -200,6 +231,13 @@ export class CharacterDoc {
   keywords?: string;
 
   /**
+   * 媒体资源
+   */
+  @IsOptional()
+  @Prop({ type: CharacterMediaAssets })
+  mediaAssets?: CharacterMediaAssets;
+
+  /**
    * 布局
    */
   @IsOptional()
@@ -222,6 +260,15 @@ export class CharacterDoc {
   @IsString()
   @Prop()
   genderString?: string;
+
+  /**
+   * 触发器总数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop({ default: 0 })
+  triggerCount?: number;
 }
 
 export const CharacterSchema = helper(

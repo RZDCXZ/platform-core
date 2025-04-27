@@ -1,19 +1,19 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
+import { PalAppUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('virtual device (e2e)', () => {
+describe("virtual device (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let otherUser: PalAppUser;
@@ -67,9 +67,9 @@ describe('virtual device (e2e)', () => {
       .send({
         uid: user.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const virtualDevice = createResp.body;
     expect(virtualDevice).toBeDefined();
@@ -78,9 +78,9 @@ describe('virtual device (e2e)', () => {
     // 获取虚拟设备列表
     const listResp = await request(app.getHttpServer())
       .get(`/virtual-devices`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const list = listResp.body;
     expect(list).toBeDefined();
@@ -90,9 +90,9 @@ describe('virtual device (e2e)', () => {
     // 获取虚拟设备详情(owner)
     const vdResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const vdFounded = vdResp.body;
     expect(vdFounded).toBeDefined();
@@ -101,9 +101,9 @@ describe('virtual device (e2e)', () => {
     // 获取虚拟设备详情(其他人)
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}`)
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
 
     // 更新虚拟设备
@@ -112,9 +112,9 @@ describe('virtual device (e2e)', () => {
       .send({
         name: faker.person.firstName(),
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     await request(app.getHttpServer())
@@ -122,24 +122,24 @@ describe('virtual device (e2e)', () => {
       .send({
         name: faker.person.firstName(),
       })
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
 
     // 删除虚拟设备
     await request(app.getHttpServer())
       .delete(`/virtual-devices/${virtualDevice.id}`)
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
 
     await request(app.getHttpServer())
       .delete(`/virtual-devices/${virtualDevice.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
   });
 });

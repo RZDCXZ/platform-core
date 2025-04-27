@@ -1,52 +1,52 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
 export enum ScopeLevel {
-  NAMESPACE = 'NAMESPACE',
-  USER = 'USER',
-  VIRTUAL_DEVICE = 'VIRTUAL_DEVICE',
-  DEVICE_SERIES = 'DEVICE_SERIES',
-  DEVICE = 'DEVICE',
-  CHARACTER = 'CHARACTER',
+  NAMESPACE = "NAMESPACE",
+  USER = "USER",
+  VIRTUAL_DEVICE = "VIRTUAL_DEVICE",
+  DEVICE_SERIES = "DEVICE_SERIES",
+  DEVICE = "DEVICE",
+  CHARACTER = "CHARACTER",
 }
 
 export const ScopeLevelText = {
-  [ScopeLevel.NAMESPACE]: '域名',
-  [ScopeLevel.USER]: '用户',
-  [ScopeLevel.VIRTUAL_DEVICE]: '虚拟设备',
-  [ScopeLevel.DEVICE]: '设备',
-  [ScopeLevel.DEVICE_SERIES]: '设备系列',
-  [ScopeLevel.CHARACTER]: '角色',
+  [ScopeLevel.NAMESPACE]: "域名",
+  [ScopeLevel.USER]: "用户",
+  [ScopeLevel.VIRTUAL_DEVICE]: "虚拟设备",
+  [ScopeLevel.DEVICE]: "设备",
+  [ScopeLevel.DEVICE_SERIES]: "设备系列",
+  [ScopeLevel.CHARACTER]: "角色",
 };
 
 // 角色/声音
 export enum ResourceType {
-  CHARACTER = 'CHARACTER',
-  VOICE = 'VOICE',
-  CHAT_TOPIC = 'CHAT_TOPIC',
+  CHARACTER = "CHARACTER",
+  VOICE = "VOICE",
+  CHAT_TOPIC = "CHAT_TOPIC",
 }
 
 export const ResourceTypeText = {
-  [ResourceType.CHARACTER]: '角色',
-  [ResourceType.VOICE]: '声音',
-  [ResourceType.CHAT_TOPIC]: '聊天主题',
+  [ResourceType.CHARACTER]: "角色",
+  [ResourceType.VOICE]: "声音",
+  [ResourceType.CHAT_TOPIC]: "聊天主题",
 };
 
 @Schema()
-@SortFields(['displayOrder'])
+@SortFields(["displayOrder"])
 export class AccessPolicyDoc {
   /**
    * 显示名称
@@ -69,7 +69,7 @@ export class AccessPolicyDoc {
    */
   @IsNotEmpty()
   @IsEnum(ScopeLevel)
-  @ApiProperty({ enum: ScopeLevel, enumName: 'ScopeLevel' })
+  @ApiProperty({ enum: ScopeLevel, enumName: "ScopeLevel" })
   @Prop()
   scopeLevel: ScopeLevel;
 
@@ -86,7 +86,7 @@ export class AccessPolicyDoc {
    */
   @IsNotEmpty()
   @IsEnum(ResourceType)
-  @ApiProperty({ enum: ResourceType, enumName: 'ResourceType' })
+  @ApiProperty({ enum: ResourceType, enumName: "ResourceType" })
   @Prop()
   resourceType: ResourceType;
 

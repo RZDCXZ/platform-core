@@ -20,10 +20,6 @@ test-results/
 playwright/.cache/
 playwright-report/
 
-
-# Turbo
-.turbo
-
 # Vercel
 .vercel
 
@@ -62,4 +58,6 @@ pnpm-debug.log*
 .DS_Store
 *.pem
 
-
+# ui
+dist/
+storybook-static

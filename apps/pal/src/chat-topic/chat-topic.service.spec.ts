@@ -1,44 +1,81 @@
-import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { EventEmitter2, EventEmitterModule } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   EVENT_CHAT_TOPIC_CREATED,
   EVENT_CHAT_TOPIC_DELETED,
   EVENT_CHAT_TOPIC_UPDATED,
-} from 'src/config/constants';
-import { TunedLLM, TunedLLMSchema, TunedLLMService } from 'src/tuned-llm';
+} from "src/config/constants";
+import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 
 import {
   ChatTopicCreatedEvent,
   ChatTopicDeletedEvent,
   ChatTopicUpdatedEvent,
-} from './chat-topic.events';
-import { ChatTopicListener } from './chat-topic.listener';
-import { ChatTopicService } from './chat-topic.service';
-import { CreateChatTopicDto } from './dto/create-chat-topic.dto';
-import { UpdateChatTopicDto } from './dto/update-chat-topic.dto';
-import { ChatTopic, ChatTopicSchema } from './entities/chat-topic.entity';
+} from "./chat-topic.events";
+import { ChatTopicListener } from "./chat-topic.listener";
+import { ChatTopicService } from "./chat-topic.service";
+import { CreateChatTopicDto } from "./dto/create-chat-topic.dto";
+import { UpdateChatTopicDto } from "./dto/update-chat-topic.dto";
+import { ChatTopic, ChatTopicSchema } from "./entities/chat-topic.entity";
 
 const mockChatTopic = (
   title: string,
   tunedLLMId?: string,
 ): CreateChatTopicDto => ({
   title,
-  subtitle: 'subtitle',
-  avatarUrl: 'avatarUrl',
-  coverImageUrl: 'coverImageUrl',
-  description: 'description',
-  prompt: 'Test chatTopic prompt',
+  subtitle: "subtitle",
+  avatarUrl: "avatarUrl",
+  coverImageUrl: "coverImageUrl",
+  description: "description",
+  prompt: "Test chatTopic prompt",
   tunedLLMId: tunedLLMId || new ObjectId().toString(),
+  themeColor: "#00ff00",
+  mediaAssets: {
+    avatar: {
+      image: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      mp4: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      gif: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+    },
+    cover: {
+      image: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      mp4: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      gif: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+    },
+  },
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-chat-topic-test`;
 
-describe('ChatTopicService', () => {
+describe("ChatTopicService", () => {
   let chatTopicService: ChatTopicService;
   let tunedLLMService: TunedLLMService;
   let mongoConnection: Connection;
@@ -72,7 +109,7 @@ describe('ChatTopicService', () => {
           useValue: tunedLLMModel,
         },
         {
-          provide: 'MQTT_CLIENT',
+          provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
           },
@@ -103,23 +140,23 @@ describe('ChatTopicService', () => {
     jest.clearAllMocks();
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(chatTopicModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createChatTopic', () => {
-    it('should create a chatTopic and trigger event handler', async () => {
-      const toBeCreated = mockChatTopic('title1');
+  describe("createChatTopic", () => {
+    it("should create a chatTopic and trigger event handler", async () => {
+      const toBeCreated = mockChatTopic("title1");
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleCreatedSpy = jest.spyOn(
         chatTopicListener,
-        'handleChatTopicCreatedEvent',
+        "handleChatTopicCreatedEvent",
       );
 
       const chatTopic = await chatTopicService.create(toBeCreated);
@@ -139,16 +176,16 @@ describe('ChatTopicService', () => {
     });
   });
 
-  describe('updateChatTopic', () => {
-    it('should update a chatTopic and trigger event handler', async () => {
-      const toBeCreated = mockChatTopic('title1');
+  describe("updateChatTopic", () => {
+    it("should update a chatTopic and trigger event handler", async () => {
+      const toBeCreated = mockChatTopic("title1");
       const chatTopic = await chatTopicService.create(toBeCreated);
-      const updateDoc: UpdateChatTopicDto = { title: 'title2' };
+      const updateDoc: UpdateChatTopicDto = { title: "title2" };
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleUpdatedSpy = jest.spyOn(
         chatTopicListener,
-        'handleChatTopicUpdatedEvent',
+        "handleChatTopicUpdatedEvent",
       );
 
       const updated = await chatTopicService.update(chatTopic.id, updateDoc);
@@ -169,31 +206,31 @@ describe('ChatTopicService', () => {
     });
   });
 
-  describe('listChatTopic', () => {
-    it('should list chatTopics', async () => {
-      await chatTopicService.create(mockChatTopic('title1'));
-      await chatTopicService.create(mockChatTopic('title2'));
-      await chatTopicService.create(mockChatTopic('title3'));
+  describe("listChatTopic", () => {
+    it("should list chatTopics", async () => {
+      await chatTopicService.create(mockChatTopic("title1"));
+      await chatTopicService.create(mockChatTopic("title2"));
+      await chatTopicService.create(mockChatTopic("title3"));
       const chatTopics = await chatTopicService.list({});
       expect(chatTopics).toBeDefined();
       expect(chatTopics).toHaveLength(3);
     });
   });
 
-  describe('countChatTopic', () => {
-    it('should count chatTopics', async () => {
-      await chatTopicService.create(mockChatTopic('title1'));
-      await chatTopicService.create(mockChatTopic('title2'));
-      await chatTopicService.create(mockChatTopic('title3'));
+  describe("countChatTopic", () => {
+    it("should count chatTopics", async () => {
+      await chatTopicService.create(mockChatTopic("title1"));
+      await chatTopicService.create(mockChatTopic("title2"));
+      await chatTopicService.create(mockChatTopic("title3"));
       const count = await chatTopicService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getChatTopic', () => {
-    it('should get a chatTopic', async () => {
-      const toBeCreated = mockChatTopic('title1');
+  describe("getChatTopic", () => {
+    it("should get a chatTopic", async () => {
+      const toBeCreated = mockChatTopic("title1");
       const chatTopic = await chatTopicService.create(toBeCreated);
       const found = await chatTopicService.get(chatTopic.id);
       expect(found).toBeDefined();
@@ -205,15 +242,15 @@ describe('ChatTopicService', () => {
     });
   });
 
-  describe('deleteChatTopic', () => {
-    it('should delete a chatTopic and trigger event handler', async () => {
-      const toBeCreated = mockChatTopic('title1');
+  describe("deleteChatTopic", () => {
+    it("should delete a chatTopic and trigger event handler", async () => {
+      const toBeCreated = mockChatTopic("title1");
       const chatTopic = await chatTopicService.create(toBeCreated);
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleDeletedSpy = jest.spyOn(
         chatTopicListener,
-        'handleChatTopicDeletedEvent',
+        "handleChatTopicDeletedEvent",
       );
 
       const deleted = await chatTopicService.delete(chatTopic.id);

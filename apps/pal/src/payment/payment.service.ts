@@ -1,30 +1,30 @@
-import { Injectable } from '@nestjs/common';
-import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { ObjectId } from 'mongodb';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { EventEmitter2, OnEvent } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { ObjectId } from "mongodb";
+import { Model } from "mongoose";
 
 import {
   MembershipRenewedEvent,
   OrderCreatedEvent,
   SubscriptionCreatedRenewedEvent,
-} from 'src/events';
+} from "src/events";
 import {
   MEMBERSHIP_RENEWED,
   ORDER_CREATED,
   SUBSCRIPTION_CREATED_RENEWED,
-} from 'src/events/constants';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { OrderService } from 'src/order';
-import { SubscriptionService } from 'src/subscription';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+} from "src/events/constants";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { OrderService } from "src/order";
+import { SubscriptionService } from "src/subscription";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreatePaymentDto } from './dto/create-payment.dto';
-import { ListPaymentQuery } from './dto/list-payment.dto';
-import { UpdatePaymentDto } from './dto/update-payment.dto';
-import { Payment, PaymentDocument } from './entities/payment.entity';
+import { CreatePaymentDto } from "./dto/create-payment.dto";
+import { ListPaymentQuery } from "./dto/list-payment.dto";
+import { UpdatePaymentDto } from "./dto/update-payment.dto";
+import { Payment, PaymentDocument } from "./entities/payment.entity";
 
 const changeDto = (
   dto: CreatePaymentDto | UpdatePaymentDto | ListPaymentQuery,
@@ -57,7 +57,7 @@ export class PaymentService {
       user = await this.userService.get(createDto.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during payment creation:',
+        "Error retrieving user scope during payment creation:",
         error,
       );
     }
@@ -123,11 +123,11 @@ export class PaymentService {
     try {
       if (updateDto.uid) {
         const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
+        updateDto["userScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during payment update:',
+        "Error retrieving user scope during payment update:",
         error,
       );
     }

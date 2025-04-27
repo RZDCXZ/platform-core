@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
+import { getLoginUserInfo } from "@/app/action";
+import { PageContainer } from "@/components/page-container";
+import { routes } from "@/lib/route";
+
+import { CreateUser } from "./create-user";
+import { CreateUserProvider } from "./use-create-user";
+
+export const metadata: Metadata = {
+  title: "新建用户",
+};
+
+async function CreateUserPage({
+  searchParams,
+}: {
+  searchParams: Record<string, string | undefined>;
+}) {
+  if (!searchParams.ns) {
+    return notFound();
+  }
+
+  const { data: myInfo } = await getLoginUserInfo();
+  if (!myInfo) {
+    return notFound();
+  }
+  const { data: scope } = await getNamespaceByIdOrNs(myInfo.scope);
+
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: "我的企业", active: true },
+        { label: "用户管理", path: routes.apps.partnerProfile.user.view.path },
+        { label: "新建用户", active: true },
+      ]}
+      title="创建用户"
+    >
+      <CreateUserProvider
+        ns={searchParams.ns}
+        roles={scope?.registerDefaultRoles || []}
+      >
+        <CreateUser />
+      </CreateUserProvider>
+    </PageContainer>
+  );
+}
+
+export default CreateUserPage;

@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsEmail,
@@ -9,17 +9,17 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
 export enum EmailStatus {
-  OPEN = 'OPEN',
-  PAUSE = 'PAUSE',
-  CLOSED = 'CLOSED',
+  OPEN = "OPEN",
+  PAUSE = "PAUSE",
+  CLOSED = "CLOSED",
 }
 
 export enum EmailTransporter {
-  NODEMAILER = 'NODEMAILER',
-  POSTMARK = 'POSTMARK',
+  NODEMAILER = "NODEMAILER",
+  POSTMARK = "POSTMARK",
 }
 
 @Schema({ _id: false })
@@ -61,7 +61,7 @@ export class EmailNodemailerDoc {
    */
   @IsNotEmpty()
   @IsEmail()
-  @ApiProperty({ type: String, format: 'email' })
+  @ApiProperty({ type: String, format: "email" })
   @Prop()
   from: string;
 
@@ -108,7 +108,7 @@ export class EmailPostmarkDoc {
    */
   @IsNotEmpty()
   @IsEmail()
-  @ApiProperty({ type: String, format: 'email' })
+  @ApiProperty({ type: String, format: "email" })
   @Prop()
   from: string;
 
@@ -131,7 +131,7 @@ export class EmailDoc {
    */
   @IsOptional()
   @IsEnum(EmailStatus)
-  @ApiProperty({ enum: EmailStatus, enumName: 'EmailStatus' })
+  @ApiProperty({ enum: EmailStatus, enumName: "EmailStatus" })
   @Prop({ default: EmailStatus.CLOSED })
   status?: EmailStatus;
 
@@ -140,7 +140,7 @@ export class EmailDoc {
    */
   @IsOptional()
   @IsEnum(EmailTransporter)
-  @ApiProperty({ enum: EmailTransporter, enumName: 'EmailTransporter' })
+  @ApiProperty({ enum: EmailTransporter, enumName: "EmailTransporter" })
   @Prop()
   transporter?: EmailTransporter;
 

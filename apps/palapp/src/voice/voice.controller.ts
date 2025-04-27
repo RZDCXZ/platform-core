@@ -1,34 +1,34 @@
-import { Controller, Get, Param, Query, Request, Res } from '@nestjs/common';
+import { Controller, Get, Param, Query, Request, Res } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
+import { RequestWithPassport } from "src/auth";
 
-import { PalAppListVoiceQuery as PalAppListVoiceQueryByPolicy } from './dto/list-voice-by-policy.dto';
-import { PalAppListVoiceQuery } from './dto/list-voice.dto';
-import { PalAppVoice } from './entities/voice.entity';
-import { VoiceService } from './voice.service';
+import { PalAppListVoiceQuery as PalAppListVoiceQueryByPolicy } from "./dto/list-voice-by-policy.dto";
+import { PalAppListVoiceQuery } from "./dto/list-voice.dto";
+import { PalAppVoice } from "./entities/voice.entity";
+import { VoiceService } from "./voice.service";
 
-@ApiTags('voices')
+@ApiTags("voices")
 @ApiBearerAuth()
-@Controller('voices')
+@Controller("voices")
 export class VoiceController {
   constructor(private readonly voiceService: VoiceService) {}
 
   /**
    * List voices with policy
    */
-  @ApiOperation({ operationId: 'listVoicesByPolicy' })
+  @ApiOperation({ operationId: "listVoicesByPolicy" })
   @ApiOkResponse({
-    description: 'A paged array of voices.',
+    description: "A paged array of voices.",
     type: [PalAppVoice],
   })
-  @Get('@byPolicy')
+  @Get("@byPolicy")
   async listByPolicy(
     @Query() query: PalAppListVoiceQueryByPolicy,
     @Request() req: RequestWithPassport,
@@ -36,35 +36,43 @@ export class VoiceController {
   ) {
     const ns = req.user.ns;
     const { count, list } = await this.voiceService.listByPolicy(query, ns);
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 
   /**
    * List voices
    */
-  @ApiOperation({ operationId: 'listVoices' })
+  @ApiOperation({ operationId: "listVoices" })
   @ApiOkResponse({
-    description: 'A paged array of voices.',
+    description: "A paged array of voices.",
     type: [PalAppVoice],
   })
   @Get()
   async list(@Query() query: PalAppListVoiceQuery, @Res() res: Response) {
     const { count, list } = await this.voiceService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(list);
+    if (query._count) {
+      res.set({ "X-Total-Count": count.toString() }).json(list);
+    } else {
+      res.json(list);
+    }
     return list;
   }
 
   /**
    * Find voice by id
    */
-  @ApiOperation({ operationId: 'getVoice' })
+  @ApiOperation({ operationId: "getVoice" })
   @ApiOkResponse({
-    description: 'The Voice with expected id.',
+    description: "The Voice with expected id.",
     type: PalAppVoice,
   })
-  @Get(':voiceId')
-  async get(@Param('voiceId') voiceId: string) {
+  @Get(":voiceId")
+  async get(@Param("voiceId") voiceId: string) {
     return await this.voiceService.get(voiceId);
   }
 }

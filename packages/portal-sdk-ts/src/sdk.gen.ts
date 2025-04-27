@@ -143,7 +143,7 @@ export const getPartner = <ThrowOnError extends boolean = true>(options: Options
 export const updatePartner = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdatePartnerData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdatePartnerResponse, UpdatePartnerError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/partners/{partnerId}',
+        url: '/portal/v1/partners/{searchCriteria}',
         responseTransformer: UpdatePartnerResponseTransformer
     });
 };
@@ -154,7 +154,7 @@ export const updatePartner = <ThrowOnError extends boolean = true>(options: Opti
 export const deletePartner = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<DeletePartnerData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeletePartnerResponse, DeletePartnerError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/partners/{partnerId}'
+        url: '/portal/v1/partners/{searchCriteria}'
     });
 };
 
@@ -186,7 +186,7 @@ export const listResourceLabel = <ThrowOnError extends boolean = true>(options?:
 export const getResourceLabel = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetResourceLabelData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetResourceLabelResponse, GetResourceLabelError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/resource-labels/{searchCriteria}',
+        url: '/portal/v1/resource-labels/{labelId}',
         responseTransformer: GetResourceLabelResponseTransformer
     });
 };
@@ -197,7 +197,7 @@ export const getResourceLabel = <ThrowOnError extends boolean = true>(options: O
 export const updateResourceLabel = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateResourceLabelData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateResourceLabelResponse, UpdateResourceLabelError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/resource-labels/{searchCriteria}',
+        url: '/portal/v1/resource-labels/{labelId}',
         responseTransformer: UpdateResourceLabelResponseTransformer
     });
 };

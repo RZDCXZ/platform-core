@@ -1,26 +1,26 @@
-import { getProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
-import { getNamespace, getUser } from '@haivivi/auth-sdk-ts-fetch';
+import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { getNamespace, getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
   HttpStatus,
   Injectable,
   NotFoundException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { isObjectIdOrHexString, Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { isObjectIdOrHexString, Model } from "mongoose";
 
-import { CharacterService } from 'src/character';
-import { ChatTopicService } from 'src/chat-topic';
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { VirtualDeviceService } from 'src/virtual-device';
-import { VoiceService } from 'src/voice';
+import { CharacterService } from "src/character";
+import { ChatTopicService } from "src/chat-topic";
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { VirtualDeviceService } from "src/virtual-device";
+import { VoiceService } from "src/voice";
 
-import { AccessPolicyListResult } from './dto/access-policy-list-result.dto';
-import { CreateAccessPolicyDto } from './dto/create-access-policy.dto';
-import { ListAccessPolicyQuery } from './dto/list-access-policy.dto';
-import { UpdateAccessPolicyDto } from './dto/update-access-policy.dto';
+import { AccessPolicyListResult } from "./dto/access-policy-list-result.dto";
+import { CreateAccessPolicyDto } from "./dto/create-access-policy.dto";
+import { ListAccessPolicyQuery } from "./dto/list-access-policy.dto";
+import { UpdateAccessPolicyDto } from "./dto/update-access-policy.dto";
 import {
   AccessPolicy,
   AccessPolicyDocument,
@@ -28,7 +28,7 @@ import {
   ResourceTypeText,
   ScopeLevel,
   ScopeLevelText,
-} from './entities/access-policy.entity';
+} from "./entities/access-policy.entity";
 
 const buildFiltersQuery = (filters: string) => {
   if (!filters) return {};
@@ -77,11 +77,11 @@ export class AccessPolicyService {
         if (isObjectIdOrHexString(scope)) {
           throw new BadRequestException({
             code: errCodes.VALIDATE_FAILED,
-            message: 'Invalid scope data',
+            message: "Invalid scope data",
             details: [
               {
-                field: 'scope',
-                message: 'scope should not be objectId',
+                field: "scope",
+                message: "scope should not be objectId",
               },
             ],
           });
@@ -95,7 +95,7 @@ export class AccessPolicyService {
             message: `Scope ${scope} not found.`,
             details: [
               {
-                field: 'scope',
+                field: "scope",
                 message: `Scope ${scope} not found.`,
               },
             ],
@@ -107,11 +107,11 @@ export class AccessPolicyService {
         if (!isObjectIdOrHexString(scope)) {
           throw new BadRequestException({
             code: errCodes.VALIDATE_FAILED,
-            message: 'Invalid scope data',
+            message: "Invalid scope data",
             details: [
               {
-                field: 'scope',
-                message: 'scope should be objectId',
+                field: "scope",
+                message: "scope should be objectId",
               },
             ],
           });
@@ -125,7 +125,7 @@ export class AccessPolicyService {
             message: `Scope ${scope} not found.`,
             details: [
               {
-                field: 'scope',
+                field: "scope",
                 message: `Scope ${scope} not found.`,
               },
             ],
@@ -137,11 +137,11 @@ export class AccessPolicyService {
         if (!isObjectIdOrHexString(scope)) {
           throw new BadRequestException({
             code: errCodes.VALIDATE_FAILED,
-            message: 'Invalid scope data',
+            message: "Invalid scope data",
             details: [
               {
-                field: 'scope',
-                message: 'scope should be objectId',
+                field: "scope",
+                message: "scope should be objectId",
               },
             ],
           });
@@ -153,7 +153,7 @@ export class AccessPolicyService {
             message: `Scope ${scope} not found.`,
             details: [
               {
-                field: 'scope',
+                field: "scope",
                 message: `Scope ${scope} not found.`,
               },
             ],
@@ -165,11 +165,11 @@ export class AccessPolicyService {
         if (!isObjectIdOrHexString(scope)) {
           throw new BadRequestException({
             code: errCodes.VALIDATE_FAILED,
-            message: 'Invalid scope data',
+            message: "Invalid scope data",
             details: [
               {
-                field: 'scope',
-                message: 'scope should be objectId',
+                field: "scope",
+                message: "scope should be objectId",
               },
             ],
           });
@@ -186,7 +186,7 @@ export class AccessPolicyService {
             message: `Scope ${scope} not found.`,
             details: [
               {
-                field: 'scope',
+                field: "scope",
                 message: `Scope ${scope} not found.`,
               },
             ],
@@ -198,11 +198,11 @@ export class AccessPolicyService {
         if (!isObjectIdOrHexString(scope)) {
           throw new BadRequestException({
             code: errCodes.VALIDATE_FAILED,
-            message: 'Invalid scope data',
+            message: "Invalid scope data",
             details: [
               {
-                field: 'scope',
-                message: 'scope should be objectId',
+                field: "scope",
+                message: "scope should be objectId",
               },
             ],
           });
@@ -214,7 +214,7 @@ export class AccessPolicyService {
             message: `Scope ${scope} not found.`,
             details: [
               {
-                field: 'scope',
+                field: "scope",
                 message: `Scope ${scope} not found.`,
               },
             ],
@@ -243,7 +243,7 @@ export class AccessPolicyService {
           message: `Character ${resourceId} not found.`,
           details: [
             {
-              field: 'resource',
+              field: "resource",
               message: `Character ${resourceId} not found.`,
             },
           ],
@@ -261,7 +261,7 @@ export class AccessPolicyService {
           message: `Voice ${resourceId} not found.`,
           details: [
             {
-              field: 'resource',
+              field: "resource",
               message: `Voice ${resourceId} not found.`,
             },
           ],
@@ -276,7 +276,7 @@ export class AccessPolicyService {
           message: `ChatTopic ${resourceId} not found.`,
           details: [
             {
-              field: 'resource',
+              field: "resource",
               message: `ChatTopic ${resourceId} not found.`,
             },
           ],
@@ -404,7 +404,7 @@ export class AccessPolicyService {
         message: `AccessPolicy ${id} not found.`,
         details: [
           {
-            field: 'accessPolicyId',
+            field: "accessPolicyId",
             message: `AccessPolicy ${id} not found.`,
           },
         ],
@@ -421,7 +421,7 @@ export class AccessPolicyService {
     ]);
 
     // displayName 为空的时候自动生成
-    if (updateDto.displayName === '') {
+    if (updateDto.displayName === "") {
       const scopeLevel = updateDto.scopeLevel || accessPolicy.scopeLevel;
       const scope = updateDto.scope || accessPolicy.scope;
       const resourceType = updateDto.resourceType || accessPolicy.resourceType;
@@ -436,7 +436,7 @@ export class AccessPolicyService {
     }
 
     // titile 为空的时候自动生成
-    if (updateDto.title === '') {
+    if (updateDto.title === "") {
       updateDto.title = resourceName;
     }
 
@@ -458,7 +458,7 @@ export class AccessPolicyService {
         message: `AccessPolicy ${id} not found.`,
         details: [
           {
-            field: 'accessPolicyId',
+            field: "accessPolicyId",
             message: `AccessPolicy ${id} not found.`,
           },
         ],

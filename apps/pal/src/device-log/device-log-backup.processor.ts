@@ -1,14 +1,14 @@
-import { InjectQueue, Process, Processor } from '@nestjs/bull';
-import { Injectable, OnModuleInit } from '@nestjs/common';
-import { Job, Queue } from 'bull';
+import { InjectQueue, Process, Processor } from "@nestjs/bull";
+import { Injectable, OnModuleInit } from "@nestjs/common";
+import { Job, Queue } from "bull";
 
-import { JobResult } from 'src/common/job-result';
+import { JobResult } from "src/common/job-result";
 import {
   ACTION_DEVICE_LOG_BACKUP,
   CRON_DEVICE_LOG_BACKUP,
-} from 'src/config/constants';
+} from "src/config/constants";
 
-import { DeviceLogBackupScheduleService } from './device-log-backup.schedule.service';
+import { DeviceLogBackupScheduleService } from "./device-log-backup.schedule.service";
 
 @Processor(CRON_DEVICE_LOG_BACKUP)
 @Injectable()
@@ -24,7 +24,7 @@ export class DeviceLogBackupProcessor implements OnModuleInit {
     await this.queue.add(
       ACTION_DEVICE_LOG_BACKUP,
       {},
-      { repeat: { cron: '0 2 * * *' } },
+      { repeat: { cron: "0 2 * * *" } },
     );
   }
 
@@ -32,13 +32,13 @@ export class DeviceLogBackupProcessor implements OnModuleInit {
   async handleDeviceLogBackup(job: Job) {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     try {
-      job.log('job started');
+      job.log("job started");
       await this.deviceLogBackupScheduleService.generateAndSaveToDisk();
-      job.log('generateAndSaveToDisk executed');
-      job.log('job finished');
+      job.log("generateAndSaveToDisk executed");
+      job.log("job finished");
     } catch (e) {
       result.success = false;
       result.message = (e as any).message;

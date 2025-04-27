@@ -1,21 +1,21 @@
-import { Injectable, NotImplementedException } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import { ObjectId } from 'mongodb';
-import { Model } from 'mongoose';
+import { Injectable, NotImplementedException } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import { ObjectId } from "mongodb";
+import { Model } from "mongoose";
 
-import { EXTERNAL_TEST } from 'src/config/constants';
-import { OrderCreatedEvent } from 'src/events';
-import { ORDER_CREATED } from 'src/events/constants';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { PlanChannel, PlanService } from 'src/plan';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { EXTERNAL_TEST } from "src/config/constants";
+import { OrderCreatedEvent } from "src/events";
+import { ORDER_CREATED } from "src/events/constants";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { PlanChannel, PlanService } from "src/plan";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateOrderDto } from './dto/create-order.dto';
-import { ListOrderQuery } from './dto/list-order.dto';
-import { UpdateOrderDto } from './dto/update-order.dto';
-import { Order, OrderDocument, OrderStatus } from './entities/order.entity';
+import { CreateOrderDto } from "./dto/create-order.dto";
+import { ListOrderQuery } from "./dto/list-order.dto";
+import { UpdateOrderDto } from "./dto/update-order.dto";
+import { Order, OrderDocument, OrderStatus } from "./entities/order.entity";
 
 @Injectable()
 export class OrderService {
@@ -33,7 +33,7 @@ export class OrderService {
       user = await this.userService.get(uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during order creation:',
+        "Error retrieving user scope during order creation:",
         error,
       );
     }
@@ -83,10 +83,10 @@ export class OrderService {
     try {
       if (updateDto.uid) {
         const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
+        updateDto["userScope"] = user.scope;
       }
     } catch (error) {
-      console.error('Error retrieving user scope during order update:', error);
+      console.error("Error retrieving user scope during order update:", error);
     }
     const { planId, ...rest } = updateDto;
     return this.OrderModel.findByIdAndUpdate(
@@ -107,10 +107,10 @@ export class OrderService {
     try {
       if (updateDto.uid) {
         const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
+        updateDto["userScope"] = user.scope;
       }
     } catch (error) {
-      console.error('Error retrieving user scope during order update:', error);
+      console.error("Error retrieving user scope during order update:", error);
     }
     return this.OrderModel.findOneAndUpdate({ _id: id, status }, updateDto, {
       new: true,

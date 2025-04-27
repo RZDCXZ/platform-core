@@ -1,7 +1,7 @@
-import { BadRequestException } from '@nestjs/common';
-import { ValidationError } from 'class-validator';
+import { BadRequestException } from "@nestjs/common";
+import { ValidationError } from "class-validator";
 
-import { errCodes } from './err-code';
+import { errCodes } from "./err-code";
 
 export type ValidationErrorDetail = {
   message: string;
@@ -13,13 +13,13 @@ export type ValidationErrorDetail = {
 const buildErrorDetail = (
   errors: ValidationError[],
   details: ValidationErrorDetail[],
-  propertyBasePath = '',
+  propertyBasePath = "",
 ) => {
   errors.forEach((error) => {
     if (error.constraints) {
       const constraints = Object.values(error.constraints);
       details.push({
-        message: constraints[0] || '验证错误',
+        message: constraints[0] || "验证错误",
         field: propertyBasePath + error.property,
         value: error.value,
         constraints: constraints,
@@ -41,7 +41,7 @@ export const exceptionFactory = (errors: ValidationError[]) => {
   return new BadRequestException({
     status: 400,
     code: errCodes.VALIDATE_FAILED,
-    message: 'Invalid data',
+    message: "Invalid data",
     details: details.length ? details : undefined,
   });
 };

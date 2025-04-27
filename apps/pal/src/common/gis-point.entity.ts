@@ -1,6 +1,6 @@
-import { Prop, Schema } from '@nestjs/mongoose';
-import { Type } from 'class-transformer';
-import { IsNumber } from 'class-validator';
+import { Prop, Schema } from "@nestjs/mongoose";
+import { Type } from "class-transformer";
+import { IsNumber } from "class-validator";
 
 @Schema()
 export class GisPoint {

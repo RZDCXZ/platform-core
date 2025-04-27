@@ -12,8 +12,8 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
+} from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -21,24 +21,24 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
-import { addShortTimeSpan } from '@repo/ts-utils/helpers';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
+import { addShortTimeSpan } from "@repo/ts-utils/helpers";
+import { Response } from "express";
 
-import { JwtPayload } from 'src/auth';
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
+import { JwtPayload } from "src/auth";
+import { errCodes } from "src/common";
+import { settings } from "src/config";
 
-import { CreateSessionDto } from './dto/create-session.dto';
-import { ListSessionQuery } from './dto/list-session.dto';
-import { RestrictTokenDto } from './dto/restrict-token.dto';
-import { UpdateSessionDto } from './dto/update-session.dto';
-import { OnlyToken, Session } from './entities/session.entity';
-import { SessionService } from './session.service';
+import { CreateSessionDto } from "./dto/create-session.dto";
+import { ListSessionQuery } from "./dto/list-session.dto";
+import { RestrictTokenDto } from "./dto/restrict-token.dto";
+import { UpdateSessionDto } from "./dto/update-session.dto";
+import { OnlyToken, Session } from "./entities/session.entity";
+import { SessionService } from "./session.service";
 
-@ApiTags('session')
-@Controller('sessions')
+@ApiTags("session")
+@Controller("sessions")
 export class SessionController {
   constructor(
     private sessionService: SessionService,
@@ -49,9 +49,9 @@ export class SessionController {
    * Create session
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'createSession' })
+  @ApiOperation({ operationId: "createSession" })
   @ApiCreatedResponse({
-    description: 'The session has been successfully created.',
+    description: "The session has been successfully created.",
     type: Session,
   })
   @Post()
@@ -63,9 +63,9 @@ export class SessionController {
    * List sessions
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'listSessions' })
+  @ApiOperation({ operationId: "listSessions" })
   @ApiOkResponse({
-    description: 'A paged array of sessions.',
+    description: "A paged array of sessions.",
     type: [Session],
   })
   @Get()
@@ -73,9 +73,15 @@ export class SessionController {
     @Query() query: ListSessionQuery,
     @Res() res: Response,
   ): Promise<Session[]> {
-    const count = await this.sessionService.count(query);
     const data = await this.sessionService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.sessionService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
@@ -83,13 +89,13 @@ export class SessionController {
    * Find session by id
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'getSession' })
+  @ApiOperation({ operationId: "getSession" })
   @ApiOkResponse({
-    description: 'The session with expected id.',
+    description: "The session with expected id.",
     type: Session,
   })
-  @Get(':sessionId')
-  async get(@Param('sessionId') sessionId: string): Promise<Session> {
+  @Get(":sessionId")
+  async get(@Param("sessionId") sessionId: string): Promise<Session> {
     const session = await this.sessionService.get(sessionId);
     if (!session)
       throw new NotFoundException({
@@ -98,7 +104,7 @@ export class SessionController {
         details: [
           {
             message: `Session ${sessionId} not found.`,
-            field: 'sessionId',
+            field: "sessionId",
           },
         ],
       });
@@ -109,14 +115,14 @@ export class SessionController {
    * Update session
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'updateSession' })
+  @ApiOperation({ operationId: "updateSession" })
   @ApiOkResponse({
-    description: 'The session updated.',
+    description: "The session updated.",
     type: Session,
   })
-  @Patch(':sessionId')
+  @Patch(":sessionId")
   async update(
-    @Param('sessionId') sessionId: string,
+    @Param("sessionId") sessionId: string,
     @Body() updateDto: UpdateSessionDto,
   ): Promise<Session> {
     const session = await this.sessionService.update(sessionId, updateDto);
@@ -127,7 +133,7 @@ export class SessionController {
         details: [
           {
             message: `Session ${sessionId} not found.`,
-            field: 'sessionId',
+            field: "sessionId",
           },
         ],
       });
@@ -138,11 +144,11 @@ export class SessionController {
    * Delete session
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'deleteSession' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteSession" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':sessionId')
-  async delete(@Param('sessionId') sessionId: string) {
+  @Delete(":sessionId")
+  async delete(@Param("sessionId") sessionId: string) {
     await this.sessionService.delete(sessionId);
   }
 
@@ -155,12 +161,12 @@ export class SessionController {
    * @returns session
    */
   @ApiBearerAuth()
-  @ApiOperation({ operationId: 'restrictToken' })
+  @ApiOperation({ operationId: "restrictToken" })
   @ApiCreatedResponse({
-    description: 'The restricted token.',
+    description: "The restricted token.",
     type: OnlyToken,
   })
-  @Post('@restrictToken')
+  @Post("@restrictToken")
   @HttpCode(200)
   async restrict(@Body() restrictDto: RestrictTokenDto): Promise<OnlyToken> {
     const session = await this.sessionService.findByKey(restrictDto.key);
@@ -171,7 +177,7 @@ export class SessionController {
         details: [
           {
             message: `key ${restrictDto.key} not found.`,
-            field: 'key',
+            field: "key",
           },
         ],
       });
@@ -179,7 +185,7 @@ export class SessionController {
     if (session.expireAt.getTime() < Date.now()) {
       throw new ForbiddenException({
         code: errCodes.SESSION_EXPIRED,
-        message: 'Session has expired.',
+        message: "Session has expired.",
       });
     }
 
@@ -195,7 +201,7 @@ export class SessionController {
     };
     if (settings.jwt.manual) {
       jwtpayload.iat = dayjs()
-        .subtract(settings.jwt.manualIatSec, 'second')
+        .subtract(settings.jwt.manualIatSec, "second")
         .unix();
     }
 
@@ -206,7 +212,7 @@ export class SessionController {
     const tokenExpireAt = addShortTimeSpan(
       restrictDto.expiresIn,
       settings.jwt.manual
-        ? dayjs().subtract(settings.jwt.manualIatSec, 'second').toDate()
+        ? dayjs().subtract(settings.jwt.manualIatSec, "second").toDate()
         : undefined,
     );
 

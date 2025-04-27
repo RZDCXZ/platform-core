@@ -1,34 +1,34 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { delay } from '@repo/ts-utils/helpers';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { delay } from "@repo/ts-utils/helpers";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
+import { AppModule } from "src/app.module";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
 import {
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
-import { VdInvitationType } from 'src/device-log/entities/payload-vd-invitation.entity';
-import { InvitationStatus } from 'src/invitation';
-import { TtsModel, TtsModelService } from 'src/tts-model';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+} from "src/device-log";
+import { VdInvitationType } from "src/device-log/entities/payload-vd-invitation.entity";
+import { InvitationStatus } from "src/invitation";
+import { TtsModel, TtsModelService } from "src/tts-model";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 import {
   FamilyMemberRelationship,
   VirtualDeviceService,
-} from 'src/virtual-device';
-import { Voice, VoiceService } from 'src/voice';
+} from "src/virtual-device";
+import { Voice, VoiceService } from "src/voice";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('Virtual device share (e2e)', () => {
+describe("Virtual device share (e2e)", () => {
   let app: INestApplication;
   let userService: UserService;
   let virtualDeviceService: VirtualDeviceService;
@@ -65,18 +65,18 @@ describe('Virtual device share (e2e)', () => {
     token = userMocked.token;
 
     ttsModel = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     voice = await voiceService.create({
-      name: 'Test voice name',
-      voicer: 'Test voicer',
+      name: "Test voice name",
+      voicer: "Test voicer",
       ttsModelId: ttsModel.id,
-      parameter: 'Test voice parameter',
-      showcase: 'Test voice showcase',
+      parameter: "Test voice parameter",
+      showcase: "Test voice showcase",
     });
   });
 
@@ -90,18 +90,18 @@ describe('Virtual device share (e2e)', () => {
   it(`device invite family member and accept`, async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
-      name: 'character name',
-      avatar: 'character avatar',
+      name: "character name",
+      avatar: "character avatar",
       gender: Gender.FEMALE,
       voiceId: voice.id,
-      story: 'character story',
+      story: "character story",
       child: {
-        name: 'Kid name',
+        name: "Kid name",
         calcAge: 3,
-        birthday: dayjs('2020-03-12').toDate(),
+        birthday: dayjs("2020-03-12").toDate(),
         gender: Gender.FEMALE,
         calcGender: Gender.FEMALE,
-        relationship: 'Relationship with kids',
+        relationship: "Relationship with kids",
       },
     });
 
@@ -111,9 +111,9 @@ describe('Virtual device share (e2e)', () => {
       .send({
         virtualDeviceId: virtualDevice.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(invitationResp.statusCode).toBe(201);
     let invitation = invitationResp.body;
@@ -125,7 +125,7 @@ describe('Virtual device share (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
@@ -143,14 +143,14 @@ describe('Virtual device share (e2e)', () => {
     invitationResp = await request(app.getHttpServer())
       .post(`/invitations/${invitation.id}/@accept`)
       .send({
-        code: 'xxxj',
+        code: "xxxj",
         uid: user.id,
         relationship: FamilyMemberRelationship.BROTHER,
-        phone: 'xxxx',
+        phone: "xxxx",
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(invitationResp.statusCode).toBe(400);
 
     // 接受邀请, 使用正确code
@@ -161,11 +161,11 @@ describe('Virtual device share (e2e)', () => {
         code: invitation.code,
         uid: memberUser.id,
         relationship: FamilyMemberRelationship.BROTHER,
-        phone: 'xxxx',
+        phone: "xxxx",
       })
-      .set('Authorization', `Bearer ${memberToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${memberToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(invitationResp.statusCode).toBe(200);
     invitation = invitationResp.body;
     expect(invitation).toBeDefined();
@@ -176,7 +176,7 @@ describe('Virtual device share (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: memberUser.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(logs[0]).toMatchObject({
       userIds: [memberUser.id],
@@ -187,16 +187,16 @@ describe('Virtual device share (e2e)', () => {
         virtualDeviceId: virtualDevice.id,
         invitationId: invitation.id,
         type: VdInvitationType.ACCEPT,
-        familyMemberId: invitationResp.headers['family-member-id'],
+        familyMemberId: invitationResp.headers["family-member-id"],
       }),
     );
 
     //查看家庭成员列表
     const familyMemberListResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(familyMemberListResp.statusCode).toBe(200);
     const familyMemberList = familyMemberListResp.body;
@@ -210,18 +210,18 @@ describe('Virtual device share (e2e)', () => {
   it(`device invite family member and cancel`, async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
-      name: 'character name',
-      avatar: 'character avatar',
+      name: "character name",
+      avatar: "character avatar",
       gender: Gender.FEMALE,
       voiceId: voice.id,
-      story: 'character story',
+      story: "character story",
       child: {
-        name: 'Kid name',
+        name: "Kid name",
         calcAge: 3,
-        birthday: dayjs('2020-03-12').toDate(),
+        birthday: dayjs("2020-03-12").toDate(),
         gender: Gender.FEMALE,
         calcGender: Gender.FEMALE,
-        relationship: 'Relationship with kids',
+        relationship: "Relationship with kids",
       },
     });
 
@@ -231,9 +231,9 @@ describe('Virtual device share (e2e)', () => {
       .send({
         virtualDeviceId: virtualDevice.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(invitationResp.statusCode).toBe(201);
     const invitation = invitationResp.body;
@@ -245,7 +245,7 @@ describe('Virtual device share (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
@@ -262,9 +262,9 @@ describe('Virtual device share (e2e)', () => {
     // 取消邀请
     invitationResp = await request(app.getHttpServer())
       .delete(`/invitations/${invitation.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(invitationResp.statusCode).toBe(204);
     await delay(1000);
     //校验日志, 有取消的日志
@@ -272,7 +272,7 @@ describe('Virtual device share (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
@@ -289,9 +289,9 @@ describe('Virtual device share (e2e)', () => {
     // 查询家庭成员列表为0
     const familyMemberListResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(familyMemberListResp.statusCode).toBe(200);
     const familyMemberList = familyMemberListResp.body;
@@ -303,18 +303,18 @@ describe('Virtual device share (e2e)', () => {
   it(`device invite family member and reject`, async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
-      name: 'character name',
-      avatar: 'character avatar',
+      name: "character name",
+      avatar: "character avatar",
       gender: Gender.FEMALE,
       voiceId: voice.id,
-      story: 'character story',
+      story: "character story",
       child: {
-        name: 'Kid name',
+        name: "Kid name",
         calcAge: 3,
-        birthday: dayjs('2020-03-12').toDate(),
+        birthday: dayjs("2020-03-12").toDate(),
         gender: Gender.FEMALE,
         calcGender: Gender.FEMALE,
-        relationship: 'Relationship with kids',
+        relationship: "Relationship with kids",
       },
     });
 
@@ -324,9 +324,9 @@ describe('Virtual device share (e2e)', () => {
       .send({
         virtualDeviceId: virtualDevice.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(invitationResp.statusCode).toBe(201);
     let invitation = invitationResp.body;
@@ -338,7 +338,7 @@ describe('Virtual device share (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
@@ -358,9 +358,9 @@ describe('Virtual device share (e2e)', () => {
       .send({
         code: invitation.code,
       })
-      .set('Authorization', `Bearer ${memberToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${memberToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(invitationResp.statusCode).toBe(200);
     invitation = invitationResp.body;
     expect(invitation).toBeDefined();
@@ -371,7 +371,7 @@ describe('Virtual device share (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: memberUser.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
       userIds: [memberUser.id],
@@ -388,9 +388,9 @@ describe('Virtual device share (e2e)', () => {
     // 查询家庭成员列表为0
     const familyMemberListResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     expect(familyMemberListResp.statusCode).toBe(200);
     const familyMemberList = familyMemberListResp.body;

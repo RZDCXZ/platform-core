@@ -1,19 +1,19 @@
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
+import { PalAppUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('AppCheckIn (e2e)', () => {
+describe("AppCheckIn (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let token: string;
@@ -54,15 +54,15 @@ describe('AppCheckIn (e2e)', () => {
 
   it(`app checkIn`, async () => {
     const expectResult = {
-      type: 'DAILY_APP_CHECK_IN',
-      checkInAt: dayjs().tz().startOf('day').toISOString(),
+      type: "DAILY_APP_CHECK_IN",
+      checkInAt: dayjs().tz().startOf("day").toISOString(),
       userId: user.id,
     };
     const appCheckInResp = await request(app.getHttpServer())
       .post(`/app-check-in`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const appCheckInResult = appCheckInResp.body;
 
@@ -71,9 +71,9 @@ describe('AppCheckIn (e2e)', () => {
 
     const userCheckInRecordsResp = await request(app.getHttpServer())
       .get(`/user-check-in-records?_sort=-createAt`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     const userCheckInRecords = userCheckInRecordsResp.body;
@@ -82,19 +82,19 @@ describe('AppCheckIn (e2e)', () => {
 
     const pointBalanceChangesResp = await request(app.getHttpServer())
       .get(`/point-balance-changes?_sort=-createAt`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     const pointBalanceChanges = pointBalanceChangesResp.body;
     expect(pointBalanceChanges).toBeDefined();
     expect(pointBalanceChanges[0]).toMatchObject({
-      source: 'system',
-      type: 'USER_POINT_ADDED',
+      source: "system",
+      type: "USER_POINT_ADDED",
       payload: JSON.stringify({
         userId: user.id,
-        type: 'USER_CHECK_IN',
+        type: "USER_CHECK_IN",
         userCheckInRecordId: userCheckInRecords[0].id,
       }),
     });

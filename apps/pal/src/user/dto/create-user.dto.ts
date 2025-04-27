@@ -1,5 +1,5 @@
-import { CreateUserDto } from '@repo/shared-module/user/dto/create-user.dto';
-import { IsOptional, IsString } from 'class-validator';
+import { CreateUserDto } from "@repo/shared-module/user/dto/create-user.dto";
+import { IsOptional, IsString } from "class-validator";
 
 export class CreatePalUserDto extends CreateUserDto {
   /**

@@ -3,27 +3,27 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBooleanString,
   IsMongoId,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { VoiceDoc } from '../entities/voice.entity';
+import { VoiceDoc } from "../entities/voice.entity";
 
-import { UpdateVoiceDto } from './update-voice.dto';
+import { UpdateVoiceDto } from "./update-voice.dto";
 
 const sortParams = getSortParams(VoiceDoc);
 export class ListVoiceQuery extends IntersectionType(
-  PickType(UpdateVoiceDto, ['name', 'ttsModelId', 'voicer'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateVoiceDto, ["name", "ttsModelId", "voicer"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

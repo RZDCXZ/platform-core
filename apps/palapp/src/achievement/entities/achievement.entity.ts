@@ -1,20 +1,20 @@
-import { Achievement } from '@haivivi/pal-sdk-ts-fetch';
-import { IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+import { Achievement } from "@haivivi/pal-sdk-ts-fetch";
+import { IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsMongoId,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { PalAppAchievementType } from 'src/achievement-type';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { PalAppAchievementType } from "src/achievement-type";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
-@SortFields(['displayOrder'])
+@SortFields(["displayOrder"])
 export class PalAppAchievementDoc {
   /**
    * 成就名

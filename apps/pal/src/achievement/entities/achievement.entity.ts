@@ -1,23 +1,23 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsMongoId,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { AchievementType } from 'src/achievement-type';
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { AchievementType } from "src/achievement-type";
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
 @Schema()
-@SortFields(['displayOrder'])
+@SortFields(["displayOrder"])
 export class AchievementDoc {
   /**
    * 成就名

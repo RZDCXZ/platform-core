@@ -1,14 +1,14 @@
-import { InjectQueue, Process, Processor } from '@nestjs/bull';
-import { Injectable, OnModuleInit } from '@nestjs/common';
-import { Job, Queue } from 'bull';
+import { InjectQueue, Process, Processor } from "@nestjs/bull";
+import { Injectable, OnModuleInit } from "@nestjs/common";
+import { Job, Queue } from "bull";
 
-import { JobResult } from 'src/common/job-result';
+import { JobResult } from "src/common/job-result";
 import {
   ACTION_ACCESS_POLICY_SYNC,
   CRON_ACCESS_POLICY_SYNC,
-} from 'src/config/constants';
+} from "src/config/constants";
 
-import { AccessPolicyScheduleService } from './access-policy.schedule.service';
+import { AccessPolicyScheduleService } from "./access-policy.schedule.service";
 
 @Processor(CRON_ACCESS_POLICY_SYNC)
 @Injectable()
@@ -24,7 +24,7 @@ export class AccessPolicySyncProcessor implements OnModuleInit {
       ACTION_ACCESS_POLICY_SYNC,
       {},
       {
-        repeat: { cron: '0 * * * *' },
+        repeat: { cron: "0 * * * *" },
       },
     ); // 每小时执行一次
   }
@@ -33,13 +33,13 @@ export class AccessPolicySyncProcessor implements OnModuleInit {
   async syncAccessPolicyAction(job: Job): Promise<JobResult> {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     try {
-      job.log('job started');
+      job.log("job started");
       await this.accessPolicyScheduleService.syncAccessPolicyData();
-      job.log('syncAccessPolicyData executed');
-      job.log('job finished');
+      job.log("syncAccessPolicyData executed");
+      job.log("job finished");
     } catch (e) {
       result.success = false;
       result.message = (e as any).message;

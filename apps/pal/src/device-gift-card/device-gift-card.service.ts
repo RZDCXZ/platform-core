@@ -1,21 +1,21 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
 
 import {
   CreateDeviceGiftCardByGenDto,
   CreateDeviceGiftCardDto,
-} from './dto/create-device-gift-card.dto';
-import { ListDeviceGiftCardQuery } from './dto/list-device-gift-card.dto';
-import { UpdateDeviceGiftCardDto } from './dto/update-device-gift-card.dto';
-import { UpdateDgcByRedeemDto } from './dto/update-dgc-by-redeem.dto';
+} from "./dto/create-device-gift-card.dto";
+import { ListDeviceGiftCardQuery } from "./dto/list-device-gift-card.dto";
+import { UpdateDeviceGiftCardDto } from "./dto/update-device-gift-card.dto";
+import { UpdateDgcByRedeemDto } from "./dto/update-dgc-by-redeem.dto";
 import {
   DeviceGiftCard,
   DeviceGiftCardDocument,
-} from './entities/device-gift-card.entity';
+} from "./entities/device-gift-card.entity";
 
 const changeDto = (obj: CreateDeviceGiftCardDto | UpdateDeviceGiftCardDto) => {
   const { campaignId, ...rest } = obj;
@@ -112,11 +112,11 @@ export class DeviceGiftCardService {
     try {
       if (updateDgcByRedeem.uid) {
         const user = await this.userService.get(updateDgcByRedeem.uid);
-        updateDgcByRedeem['userScope'] = user.scope;
+        updateDgcByRedeem["userScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during device gift card update by redeem:',
+        "Error retrieving user scope during device gift card update by redeem:",
         error,
       );
     }

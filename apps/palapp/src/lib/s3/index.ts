@@ -5,10 +5,10 @@ import {
   HeadObjectCommand,
   HeadObjectCommandOutput,
   S3Client,
-} from '@aws-sdk/client-s3';
-import { Upload as s3Upload } from '@aws-sdk/lib-storage';
+} from "@aws-sdk/client-s3";
+import { Upload as s3Upload } from "@aws-sdk/lib-storage";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
 /** minio配置
  *  [accessKeyId] {String}：通过minio控制台创建的AccessKey。
@@ -28,18 +28,18 @@ const client = new S3Client({
 });
 
 const setContentType = (type: string) => {
-  if (type.indexOf('.bmp') !== -1) {
-    return 'image/bmp';
-  } else if (type.indexOf('.gif') !== -1) {
-    return 'image/gif';
+  if (type.indexOf(".bmp") !== -1) {
+    return "image/bmp";
+  } else if (type.indexOf(".gif") !== -1) {
+    return "image/gif";
   } else if (
-    type.indexOf('.jpeg') !== -1 ||
-    type.indexOf('.jpg') !== -1 ||
-    type.indexOf('.png') !== -1
+    type.indexOf(".jpeg") !== -1 ||
+    type.indexOf(".jpg") !== -1 ||
+    type.indexOf(".png") !== -1
   ) {
-    return 'image/jpg';
+    return "image/jpg";
   }
-  return 'application/octet-stream';
+  return "application/octet-stream";
 };
 /**
  *  上传文件，大小不能超过10M
@@ -84,7 +84,7 @@ export const mutiload = async ({
       },
     });
 
-    parallelUploads3.on('httpUploadProgress', (progress: any) => {
+    parallelUploads3.on("httpUploadProgress", (progress: any) => {
       // 统计上传进度
       onProgress?.({
         percent: Math.round((progress.loaded / progress.total) * 100).toFixed(
@@ -125,7 +125,7 @@ export const getFileNameUUID = () => {
 
 export const getFileSuffix = (fileName: string) => {
   const obj = fileName;
-  const index = obj.lastIndexOf('.');
+  const index = obj.lastIndexOf(".");
   return obj.substring(index, obj.length);
 };
 
@@ -144,7 +144,7 @@ export const deleteObject = async (fileUrl: string) => {
       }),
     );
   } catch (err) {
-    console.error('Error deleting object:', err);
+    console.error("Error deleting object:", err);
   }
 };
 
@@ -165,6 +165,6 @@ export const getObjectMetadata = async (
       }),
     );
   } catch (err) {
-    console.error('Error deleting object:', err);
+    console.error("Error deleting object:", err);
   }
 };

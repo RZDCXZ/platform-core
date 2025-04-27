@@ -13,7 +13,7 @@ import {
   Query,
   Request,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -21,29 +21,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
-import { errCodes } from 'src/common';
-import { EXTERNAL_DISCOUNT_ORDER_TICKET } from 'src/config/constants';
-import { OrderService } from 'src/order';
-import { PlanChannel } from 'src/plan';
-import { UserService } from 'src/user';
+import { RequestWithPassport } from "src/auth";
+import { errCodes } from "src/common";
+import { EXTERNAL_DISCOUNT_ORDER_TICKET } from "src/config/constants";
+import { OrderService } from "src/order";
+import { PlanChannel } from "src/plan";
+import { UserService } from "src/user";
 
-import { DiscountOrderTicketService } from './discount-order-ticket.service';
-import { CreateDiscountOrderTicketDto } from './dto/create-discount-order-ticket.dto';
-import { ListDiscountOrderTicketQuery } from './dto/list-discount-order-ticket.dto';
-import { DOTOperationDto } from './dto/operate-discount-order-ticket.dto';
-import { UpdateDiscountOrderTicketDto } from './dto/update-discount-order-ticket.dto';
+import { DiscountOrderTicketService } from "./discount-order-ticket.service";
+import { CreateDiscountOrderTicketDto } from "./dto/create-discount-order-ticket.dto";
+import { ListDiscountOrderTicketQuery } from "./dto/list-discount-order-ticket.dto";
+import { DOTOperationDto } from "./dto/operate-discount-order-ticket.dto";
+import { UpdateDiscountOrderTicketDto } from "./dto/update-discount-order-ticket.dto";
 import {
   DiscountOrderTicket,
   DOTStatus,
-} from './entities/discount-order-ticket.entity';
+} from "./entities/discount-order-ticket.entity";
 
-@ApiTags('discount-order-tickets')
+@ApiTags("discount-order-tickets")
 @ApiBearerAuth()
-@Controller('discount-order-tickets')
+@Controller("discount-order-tickets")
 export class DiscountOrderTicketController {
   constructor(
     private readonly dotService: DiscountOrderTicketService,
@@ -54,9 +54,9 @@ export class DiscountOrderTicketController {
   /**
    * Create discount order ticket
    */
-  @ApiOperation({ operationId: 'createDiscountOrderTicket' })
+  @ApiOperation({ operationId: "createDiscountOrderTicket" })
   @ApiCreatedResponse({
-    description: 'The discount order ticket has been successfully created.',
+    description: "The discount order ticket has been successfully created.",
     type: DiscountOrderTicket,
   })
   @Post()
@@ -72,9 +72,9 @@ export class DiscountOrderTicketController {
   /**
    * List discount order tickets
    */
-  @ApiOperation({ operationId: 'listDiscountOrderTickets' })
+  @ApiOperation({ operationId: "listDiscountOrderTickets" })
   @ApiOkResponse({
-    description: 'A paged array of discount order tickets.',
+    description: "A paged array of discount order tickets.",
     type: [DiscountOrderTicket],
   })
   @Get()
@@ -82,22 +82,28 @@ export class DiscountOrderTicketController {
     @Query() query: ListDiscountOrderTicketQuery,
     @Res() res: Response,
   ) {
-    const count = await this.dotService.count(query);
     const data = await this.dotService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.dotService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find discount order ticket by id
    */
-  @ApiOperation({ operationId: 'getDiscountOrderTicket' })
+  @ApiOperation({ operationId: "getDiscountOrderTicket" })
   @ApiOkResponse({
-    description: 'The discount order ticket with expected id.',
+    description: "The discount order ticket with expected id.",
     type: DiscountOrderTicket,
   })
-  @Get(':discountOrderTicketId')
-  async get(@Param('discountOrderTicketId') discountOrderTicketId: string) {
+  @Get(":discountOrderTicketId")
+  async get(@Param("discountOrderTicketId") discountOrderTicketId: string) {
     const discountOrderTicket = await this.dotService.get(
       discountOrderTicketId,
     );
@@ -107,7 +113,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} not found.`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} not found.`,
           },
         ],
@@ -118,14 +124,14 @@ export class DiscountOrderTicketController {
   /**
    * Update discount order ticket
    */
-  @ApiOperation({ operationId: 'updateDiscountOrderTicket' })
+  @ApiOperation({ operationId: "updateDiscountOrderTicket" })
   @ApiOkResponse({
-    description: 'The discount order ticket updated.',
+    description: "The discount order ticket updated.",
     type: DiscountOrderTicket,
   })
-  @Patch(':discountOrderTicketId')
+  @Patch(":discountOrderTicketId")
   async update(
-    @Param('discountOrderTicketId') discountOrderTicketId: string,
+    @Param("discountOrderTicketId") discountOrderTicketId: string,
     @Body() updateDto: UpdateDiscountOrderTicketDto,
   ) {
     const discountOrderTicket = await this.dotService.update(
@@ -138,7 +144,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} not found.`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} not found.`,
           },
         ],
@@ -149,27 +155,27 @@ export class DiscountOrderTicketController {
   /**
    * Delete discount order ticket
    */
-  @ApiOperation({ operationId: 'deleteDiscountOrderTicket' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDiscountOrderTicket" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':discountOrderTicketId')
-  async delete(@Param('discountOrderTicketId') discountOrderTicketId: string) {
+  @Delete(":discountOrderTicketId")
+  async delete(@Param("discountOrderTicketId") discountOrderTicketId: string) {
     await this.dotService.delete(discountOrderTicketId);
   }
 
   /**
    * approve discount order ticket
    */
-  @ApiOperation({ operationId: 'approveDiscountOrderTicket' })
+  @ApiOperation({ operationId: "approveDiscountOrderTicket" })
   @ApiOkResponse({
-    description: 'The discount order ticket approved.',
+    description: "The discount order ticket approved.",
     type: DiscountOrderTicket,
   })
-  @Post(':discountOrderTicketId/@approve')
+  @Post(":discountOrderTicketId/@approve")
   @HttpCode(HttpStatus.OK)
   async approveDiscountOrderTicket(
     @Request() req: RequestWithPassport,
-    @Param('discountOrderTicketId') discountOrderTicketId: string,
+    @Param("discountOrderTicketId") discountOrderTicketId: string,
     @Body() operationDto: DOTOperationDto,
   ) {
     const operatorId = req.user.subject;
@@ -184,7 +190,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} not found.`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} not found.`,
           },
         ],
@@ -197,7 +203,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} is already approved or rejected`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} is already approved or rejected`,
           },
         ],
@@ -230,16 +236,16 @@ export class DiscountOrderTicketController {
   /**
    * reject discount order ticket
    */
-  @ApiOperation({ operationId: 'rejectDiscountOrderTicket' })
+  @ApiOperation({ operationId: "rejectDiscountOrderTicket" })
   @ApiOkResponse({
-    description: 'The discount order ticket rejected.',
+    description: "The discount order ticket rejected.",
     type: DiscountOrderTicket,
   })
-  @Post(':discountOrderTicketId/@reject')
+  @Post(":discountOrderTicketId/@reject")
   @HttpCode(HttpStatus.OK)
   async rejectDiscountOrderTicket(
     @Request() req: RequestWithPassport,
-    @Param('discountOrderTicketId') discountOrderTicketId: string,
+    @Param("discountOrderTicketId") discountOrderTicketId: string,
     @Body() operationDto: DOTOperationDto,
   ) {
     const operatorId = req.user.subject;
@@ -254,7 +260,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} not found.`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} not found.`,
           },
         ],
@@ -267,7 +273,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} is already approved or rejected`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} is already approved or rejected`,
           },
         ],
@@ -284,16 +290,16 @@ export class DiscountOrderTicketController {
   /**
    * reopen discount order ticket
    */
-  @ApiOperation({ operationId: 'reopenDiscountOrderTicket' })
+  @ApiOperation({ operationId: "reopenDiscountOrderTicket" })
   @ApiOkResponse({
-    description: 'The discount order ticket reopened.',
+    description: "The discount order ticket reopened.",
     type: DiscountOrderTicket,
   })
-  @Post(':discountOrderTicketId/@reopen')
+  @Post(":discountOrderTicketId/@reopen")
   @HttpCode(HttpStatus.OK)
   async reopenDiscountOrderTicket(
     @Request() req: RequestWithPassport,
-    @Param('discountOrderTicketId') discountOrderTicketId: string,
+    @Param("discountOrderTicketId") discountOrderTicketId: string,
     @Body() operationDto: DOTOperationDto,
   ) {
     const operatorId = req.user.subject;
@@ -308,7 +314,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} not found.`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} not found.`,
           },
         ],
@@ -321,7 +327,7 @@ export class DiscountOrderTicketController {
         message: `Discount order ticket ${discountOrderTicketId} is not rejected`,
         details: [
           {
-            field: 'discountOrderTicketId',
+            field: "discountOrderTicketId",
             message: `Discount order ticket ${discountOrderTicketId} is not rejected`,
           },
         ],

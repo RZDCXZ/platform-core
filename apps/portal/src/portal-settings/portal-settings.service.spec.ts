@@ -1,33 +1,33 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 import {
   getConnectionToken,
   MongooseModule,
   MongooseModuleOptions,
-} from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
+} from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
 import {
   UpsertPortalAdDto,
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
-} from './dto/upsert.dto';
-import { PortalAd, PortalAdSchema } from './entities/ad.entity';
-import { PortalAppLisSchema, PortalAppList } from './entities/app.entity';
+} from "./dto/upsert.dto";
+import { PortalAd, PortalAdSchema } from "./entities/ad.entity";
+import { PortalAppLisSchema, PortalAppList } from "./entities/app.entity";
 import {
   PortalBaseInfo,
   PortalBaseInfoSchema,
-} from './entities/base-info.entity';
-import { PortalMenu, PortalMenuSchema } from './entities/menu.entity';
+} from "./entities/base-info.entity";
+import { PortalMenu, PortalMenuSchema } from "./entities/menu.entity";
 import {
   PortalSettings,
   PortalSettingsKey,
   PortalSettingsSchema,
-} from './entities/portal-settings.entity';
-import { PortalSettingsService } from './portal-settings.service';
+} from "./entities/portal-settings.entity";
+import { PortalSettingsService } from "./portal-settings.service";
 
 const mockPortalBaseInfo = (): UpsertPortalBaseInfoDto => ({
   logo: faker.image.url(),
@@ -92,7 +92,7 @@ const mockPortalAppList = (): UpsertPortalAppListDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-portal-portal-settings-test`;
 
-describe('PortalSettingsService', () => {
+describe("PortalSettingsService", () => {
   let portalSettingsService: PortalSettingsService;
   let testModule: TestingModule;
   let mongoConnection: Connection;
@@ -164,17 +164,17 @@ describe('PortalSettingsService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(portalSettingsService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('getPortalBaseInfo', () => {
-    it('should get base info', async () => {
+  describe("getPortalBaseInfo", () => {
+    it("should get base info", async () => {
       const dto = mockPortalBaseInfo();
       await portalSettingsService.upsertBaseInfo(dto);
       const find = await portalSettingsService.getBaseInfo();
@@ -182,22 +182,22 @@ describe('PortalSettingsService', () => {
     });
   });
 
-  describe('upsertPortalBaseInfo', () => {
-    it('should upsert base info', async () => {
+  describe("upsertPortalBaseInfo", () => {
+    it("should upsert base info", async () => {
       const dto = mockPortalBaseInfo();
       await portalSettingsService.upsertBaseInfo(dto);
       const origin = await portalSettingsService.getBaseInfo();
       expect(origin).toMatchObject(dto);
 
-      dto.welcomeMessage = 'test';
+      dto.welcomeMessage = "test";
       await portalSettingsService.upsertBaseInfo(dto);
       const upserted = await portalSettingsService.getBaseInfo();
       expect(upserted).toMatchObject(dto);
     });
   });
 
-  describe('getMenu', () => {
-    it('should get menu', async () => {
+  describe("getMenu", () => {
+    it("should get menu", async () => {
       const dto = mockPortalMenu();
       await portalSettingsService.upsertMenu(dto);
       const find = await portalSettingsService.getMenu();
@@ -206,16 +206,16 @@ describe('PortalSettingsService', () => {
     });
   });
 
-  describe('upsertMenu', () => {
-    it('should upsert menu', async () => {
+  describe("upsertMenu", () => {
+    it("should upsert menu", async () => {
       const dto = mockPortalMenu();
       await portalSettingsService.upsertMenu(dto);
       const origin = await portalSettingsService.getMenu();
       expect(origin?.items.length).toEqual(dto.items.length);
 
       dto.items[0] = {
-        title: 'test',
-        url: 'test',
+        title: "test",
+        url: "test",
       };
       await portalSettingsService.upsertMenu(dto);
       const upserted = await portalSettingsService.getMenu();
@@ -223,8 +223,8 @@ describe('PortalSettingsService', () => {
     });
   });
 
-  describe('getAd', () => {
-    it('should get ad', async () => {
+  describe("getAd", () => {
+    it("should get ad", async () => {
       const dto = mockPortalAd();
       await portalSettingsService.upsertAd(dto);
       const find = await portalSettingsService.getAd();
@@ -233,8 +233,8 @@ describe('PortalSettingsService', () => {
     });
   });
 
-  describe('upsertAd', () => {
-    it('should upsert ad', async () => {
+  describe("upsertAd", () => {
+    it("should upsert ad", async () => {
       const dto = mockPortalAd();
       await portalSettingsService.upsertAd(dto);
       const origin = await portalSettingsService.getAd();
@@ -247,8 +247,8 @@ describe('PortalSettingsService', () => {
     });
   });
 
-  describe('getAppList', () => {
-    it('should get app list', async () => {
+  describe("getAppList", () => {
+    it("should get app list", async () => {
       const dto = mockPortalAppList();
       await portalSettingsService.upsertAppList(dto);
       const find = await portalSettingsService.getAppList();
@@ -257,8 +257,8 @@ describe('PortalSettingsService', () => {
     });
   });
 
-  describe('upsertAppList', () => {
-    it('should upsert applist', async () => {
+  describe("upsertAppList", () => {
+    it("should upsert applist", async () => {
       const dto = mockPortalAppList();
       await portalSettingsService.upsertAppList(dto);
       const origin = await portalSettingsService.getAppList();

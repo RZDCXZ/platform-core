@@ -5,20 +5,20 @@ import {
   ForbiddenException,
   Injectable,
   UseGuards,
-} from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Observable } from 'rxjs';
+} from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Observable } from "rxjs";
 
-import { PassportAuth } from 'src/auth';
+import { PassportAuth } from "src/auth";
 
-import { errCodes } from './err-code';
+import { errCodes } from "./err-code";
 
 export enum Role {
-  ADMIN = 'ADMIN',
-  AUTH_MANAGER = 'AUTH_MANAGER',
-  USER_MANAGER = 'USER_MANAGER',
-  NS_MANAGER = 'NS_MANAGER',
-  SESSION_MANAGER = 'SESSION_MANAGER',
+  ADMIN = "ADMIN",
+  AUTH_MANAGER = "AUTH_MANAGER",
+  USER_MANAGER = "USER_MANAGER",
+  NS_MANAGER = "NS_MANAGER",
+  SESSION_MANAGER = "SESSION_MANAGER",
 }
 
 @Injectable()
@@ -43,7 +43,7 @@ class RoleGuard implements CanActivate {
     }
 
     throw new ForbiddenException({
-      message: `Should have any role of: ${this.roles.join(', ')}`,
+      message: `Should have any role of: ${this.roles.join(", ")}`,
       code: errCodes.USER_ROLE_REQUIRED,
     });
   }

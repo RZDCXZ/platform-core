@@ -1,6 +1,6 @@
-import { OmitType } from '@nestjs/swagger';
+import { OmitType } from "@nestjs/swagger";
 
-import { HourlyAggregationDoc } from '../entities/hourly-aggregation.entity';
+import { HourlyAggregationDoc } from "../entities/hourly-aggregation.entity";
 
 export class CreateHourlyAggregationDto extends OmitType(
   HourlyAggregationDoc,

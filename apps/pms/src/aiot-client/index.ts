@@ -1,1 +1,1 @@
-export * from './aiot-client.module';
+export * from "./aiot-client.module";

@@ -11,33 +11,33 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { DataAggregationScheduleService } from './data-aggregation.schedule.service';
-import { DataAggregationService } from './data-aggregation.service';
-import { CreateStockSnapshotDto } from './dto/create-stock-snapshot.dto';
-import { ListStockSnapshotQuery } from './dto/list-stock-snapshot.query.dto';
-import { StockSnapshotDailyTimelineQuery } from './dto/stock-snapshot-daily-timeline.query.dto';
-import { UpdateStockSnapshotDto } from './dto/update-stock-snapshot.dto';
-import { StockTrend } from './entities/stock-snapshot-daily-timeline.result.entity';
+import { DataAggregationScheduleService } from "./data-aggregation.schedule.service";
+import { DataAggregationService } from "./data-aggregation.service";
+import { CreateStockSnapshotDto } from "./dto/create-stock-snapshot.dto";
+import { ListStockSnapshotQuery } from "./dto/list-stock-snapshot.query.dto";
+import { StockSnapshotDailyTimelineQuery } from "./dto/stock-snapshot-daily-timeline.query.dto";
+import { UpdateStockSnapshotDto } from "./dto/update-stock-snapshot.dto";
+import { StockTrend } from "./entities/stock-snapshot-daily-timeline.result.entity";
 import {
   StockSnapshot,
   StockSnapshotDocument,
-} from './entities/stock-snapshot.entity';
+} from "./entities/stock-snapshot.entity";
 
-@ApiTags('data-aggregation')
+@ApiTags("data-aggregation")
 @ApiBearerAuth()
-@Controller('data-aggregation')
+@Controller("data-aggregation")
 export class DataAggregationController {
   constructor(
     private readonly dataAggregationService: DataAggregationService,
@@ -49,12 +49,12 @@ export class DataAggregationController {
    * @param query The query parameters for retrieving stock stats.
    * @returns Stock stats result.
    */
-  @ApiOperation({ operationId: 'getStockSnapshotDailyTimeline' })
+  @ApiOperation({ operationId: "getStockSnapshotDailyTimeline" })
   @ApiOkResponse({
-    description: 'Stock statistics result.',
+    description: "Stock statistics result.",
     type: [StockTrend],
   })
-  @Get('stock-snapshots/@dailyTimeline')
+  @Get("stock-snapshots/@dailyTimeline")
   async getStockSnapshotDailyTimeline(
     @Query() query: StockSnapshotDailyTimelineQuery,
   ): Promise<StockTrend[]> {
@@ -64,63 +64,68 @@ export class DataAggregationController {
   /**
    * Aggregate stock hourly snapshot data.
    */
-  @ApiOperation({ operationId: 'takeStockSnapshot' })
+  @ApiOperation({ operationId: "takeStockSnapshot" })
   @ApiOkResponse({
-    description: 'Stock statistics result.',
+    description: "Stock statistics result.",
     type: StockTrend,
   })
-  @Post('stock-snapshots/@takeSnapshot')
+  @Post("stock-snapshots/@takeSnapshot")
   async takeStockSnapshot(): Promise<StockTrend> {
     return this.dataAggregationScheduleService.takeStockSnapshot(true, true);
   }
 
-  @ApiOperation({ operationId: 'previewStockSnapshot' })
+  @ApiOperation({ operationId: "previewStockSnapshot" })
   @ApiOkResponse({
-    description: 'Stock statistics result preview.',
+    description: "Stock statistics result preview.",
     type: StockTrend,
   })
-  @Get('stock-snapshots/@previewSnapshot')
+  @Get("stock-snapshots/@previewSnapshot")
   async previewStockSnapshot(): Promise<StockTrend> {
     return this.dataAggregationScheduleService.takeStockSnapshot(true, false);
   }
 
-  @ApiOperation({ operationId: 'createStockSnapshot' })
+  @ApiOperation({ operationId: "createStockSnapshot" })
   @ApiOkResponse({
-    description: 'Created stock snapshot.',
+    description: "Created stock snapshot.",
     type: StockSnapshot,
   })
-  @Post('stock-snapshots')
+  @Post("stock-snapshots")
   async createStockSnapshot(
     @Body() createDto: CreateStockSnapshotDto,
   ): Promise<StockSnapshotDocument> {
     return this.dataAggregationService.createStockSnapshot(createDto);
   }
 
-  @ApiOperation({ operationId: 'listStockSnapshot' })
+  @ApiOperation({ operationId: "listStockSnapshot" })
   @ApiOkResponse({
-    description: 'List stock snapshots.',
+    description: "List stock snapshots.",
     type: [StockSnapshot],
   })
-  @Get('stock-snapshots')
+  @Get("stock-snapshots")
   async listStockSnapshot(
     @Query() query: ListStockSnapshotQuery,
     @Res() res: Response,
   ): Promise<StockSnapshotDocument[]> {
-    const count = await this.dataAggregationService.countStockSnapshot(query);
     const data = await this.dataAggregationService.listStockSnapshot(query);
 
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+    if (query._count) {
+      const count = await this.dataAggregationService.countStockSnapshot(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
-  @ApiOperation({ operationId: 'getStockSnapshot' })
+  @ApiOperation({ operationId: "getStockSnapshot" })
   @ApiOkResponse({
-    description: 'Get stock snapshot.',
+    description: "Get stock snapshot.",
     type: StockSnapshot,
   })
-  @Get('stock-snapshots/:id')
+  @Get("stock-snapshots/:id")
   async getStockSnapshot(
-    @Param('id') id: string,
+    @Param("id") id: string,
   ): Promise<StockSnapshotDocument> {
     const snapshot = await this.dataAggregationService.getStockSnapshot(id);
     if (!snapshot) {
@@ -129,7 +134,7 @@ export class DataAggregationController {
         message: `Stock snapshot ${id} not found`,
         details: [
           {
-            field: 'id',
+            field: "id",
             message: `Stock snapshot ${id} not found`,
           },
         ],
@@ -138,14 +143,14 @@ export class DataAggregationController {
     return snapshot;
   }
 
-  @ApiOperation({ operationId: 'updateStockSnapshot' })
+  @ApiOperation({ operationId: "updateStockSnapshot" })
   @ApiOkResponse({
-    description: 'Updated stock snapshot.',
+    description: "Updated stock snapshot.",
     type: StockSnapshot,
   })
-  @Patch('stock-snapshots/:id')
+  @Patch("stock-snapshots/:id")
   async updateStockSnapshot(
-    @Param('id') id: string,
+    @Param("id") id: string,
     @Body() updateDto: UpdateStockSnapshotDto,
   ): Promise<StockSnapshotDocument> {
     const snapshot = await this.dataAggregationService.updateStockSnapshot(
@@ -158,7 +163,7 @@ export class DataAggregationController {
         message: `Stock snapshot ${id} not found`,
         details: [
           {
-            field: 'id',
+            field: "id",
             message: `Stock snapshot ${id} not found`,
           },
         ],
@@ -167,11 +172,11 @@ export class DataAggregationController {
     return snapshot;
   }
 
-  @ApiOperation({ operationId: 'deleteSnapshot' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteSnapshot" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete('stock-snapshots/:id')
-  async delete(@Param('id') id: string): Promise<void> {
+  @Delete("stock-snapshots/:id")
+  async delete(@Param("id") id: string): Promise<void> {
     await this.dataAggregationService.deleteStockSnapshot(id);
   }
 }

@@ -1,21 +1,21 @@
-import { Process, Processor } from '@nestjs/bull';
-import { Job } from 'bull';
-import { nanoid } from 'nanoid';
+import { Process, Processor } from "@nestjs/bull";
+import { Job } from "bull";
+import { nanoid } from "nanoid";
 
-import { JobResult } from 'src/common/job-result';
+import { JobResult } from "src/common/job-result";
 import {
   ACTION_DEVICE_GEN_RECORD,
   JOB_DEVICE_GEN_RECORD,
-} from 'src/config/constants';
-import { DeviceMfrService } from 'src/device-mfr';
-import { DeviceSellerService } from 'src/device-seller';
-import { DeviceSeriesService } from 'src/device-series';
+} from "src/config/constants";
+import { DeviceMfrService } from "src/device-mfr";
+import { DeviceSellerService } from "src/device-seller";
+import { DeviceSeriesService } from "src/device-series";
 // eslint-disable-next-line import/order
-import { DeviceService } from 'src/device/device.service';
+import { DeviceService } from "src/device/device.service";
 
-import { DeviceGenRecordService } from './device-gen-record.service';
-import { DeviceGenRecordStatus } from './entities/device-gen-record.entity';
-import { BatchOptions, SerialNumber } from './utilities/sn';
+import { DeviceGenRecordService } from "./device-gen-record.service";
+import { DeviceGenRecordStatus } from "./entities/device-gen-record.entity";
+import { BatchOptions, SerialNumber } from "./utilities/sn";
 
 @Processor(JOB_DEVICE_GEN_RECORD)
 export class DeviceGenRecordProcessor {
@@ -31,7 +31,7 @@ export class DeviceGenRecordProcessor {
   async handleCreateDevice(job: Job): Promise<JobResult> {
     const result = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     const recordId = job.data;
     const record = await this.deviceGenRecordService.get(recordId);
@@ -60,7 +60,7 @@ export class DeviceGenRecordProcessor {
 
       for (let i = 0; i < serials.length; i++) {
         await this.deviceService.create({
-          name: 'BubblePal',
+          name: "BubblePal",
           eid: nanoid(16),
           sn: serials[i].crockfordString,
           mfrId: mfr.id,

@@ -3,27 +3,27 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
+} from "@nestjs/swagger";
 import {
   IsBooleanString,
   IsEnum,
   IsMongoId,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { MaterialDoc, MaterialType } from '../entities/material.entity';
+import { MaterialDoc, MaterialType } from "../entities/material.entity";
 
-import { UpdateMaterialDto } from './update-material.dto';
+import { UpdateMaterialDto } from "./update-material.dto";
 
 const sortParams = getSortParams(MaterialDoc);
 
 export class ListMaterialQuery extends IntersectionType(
-  PickType(UpdateMaterialDto, ['name'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateMaterialDto, ["name"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -51,7 +51,7 @@ export class ListMaterialQuery extends IntersectionType(
    */
   @IsOptional()
   @IsEnum(MaterialType)
-  @ApiProperty({ enum: MaterialType, enumName: 'MaterialType' })
+  @ApiProperty({ enum: MaterialType, enumName: "MaterialType" })
   type?: MaterialType;
 
   /**

@@ -1,7 +1,7 @@
-import { PickType } from '@nestjs/swagger';
+import { PickType } from "@nestjs/swagger";
 
-import { OutboundDeviceDto } from './outbound-device.dto';
+import { OutboundDeviceDto } from "./outbound-device.dto";
 
 export class InboundDeviceDto extends PickType(OutboundDeviceDto, [
-  'notes',
+  "notes",
 ] as const) {}

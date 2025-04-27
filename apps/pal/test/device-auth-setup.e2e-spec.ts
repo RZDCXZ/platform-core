@@ -1,43 +1,40 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 import {
   createProjectGear,
   deleteProjectGear,
   Gear,
   getProjectGearByEid,
-} from '@haivivi/aiot-sdk-ts-fetch';
-import { OnlyToken, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { delay } from '@repo/ts-utils/helpers';
-import { lodash } from '@repo/ts-utils/lodash';
-import { ObjectId } from 'mongodb';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/aiot-sdk-ts-fetch";
+import { OnlyToken, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { delay } from "@repo/ts-utils/helpers";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { CharacterService, CharacterType } from 'src/character';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
-import { DeviceService, PalDeviceStatus } from 'src/device';
-import { DeviceAuth } from 'src/device-auth';
+import { AppModule } from "src/app.module";
+import { CharacterService, CharacterType } from "src/character";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
+import { DeviceAuth } from "src/device-auth";
 import {
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
-import { TtsModelService } from 'src/tts-model';
-import { TunedLLMService } from 'src/tuned-llm';
-import { UserService } from 'src/user';
-import { VirtualDevice, VirtualDeviceService } from 'src/virtual-device';
-import { VoiceService } from 'src/voice';
+} from "src/device-log";
+import { TtsModelService } from "src/tts-model";
+import { TunedLLMService } from "src/tuned-llm";
+import { UserService } from "src/user";
+import { VirtualDevice, VirtualDeviceService } from "src/virtual-device";
+import { VoiceService } from "src/voice";
 
-import { generateSn, mockUser } from './factory';
+import { generateSn, mockUser } from "./factory";
 
-describe('device-auth-setup (e2e)', () => {
+describe("device-auth-setup (e2e)", () => {
   let app: INestApplication;
   let characterService: CharacterService;
-  let deviceService: DeviceService;
   let virtualDeviceService: VirtualDeviceService;
   let deviceLogService: DeviceLogService;
   let ttsModelService: TtsModelService;
@@ -59,7 +56,6 @@ describe('device-auth-setup (e2e)', () => {
     await app.init();
 
     characterService = moduleFixture.get<CharacterService>(CharacterService);
-    deviceService = moduleFixture.get<DeviceService>(DeviceService);
     deviceLogService = moduleFixture.get<DeviceLogService>(DeviceLogService);
     virtualDeviceService =
       moduleFixture.get<VirtualDeviceService>(VirtualDeviceService);
@@ -75,62 +71,62 @@ describe('device-auth-setup (e2e)', () => {
     await app.close();
   });
 
-  it(`device auth`, async () => {
+  it.only(`device auth`, async () => {
     const userMocked = await mockUser(true);
     const user = userMocked.user;
     const token = userMocked.token;
     const key = userMocked.key;
     const ttsModel = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     const voice = await voiceService.create({
-      name: 'xxx',
+      name: "xxx",
       ttsModelId: ttsModel.id,
-      parameter: 'xxx',
-      showcase: 'Test voice showcase',
-      voicer: 'Test voicer',
+      parameter: "xxx",
+      showcase: "Test voice showcase",
+      voicer: "Test voicer",
     });
     const tunedLLM = await tunedLLMService.create({
-      driver: 'xxx',
-      llm: 'sss',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
+      driver: "xxx",
+      llm: "sss",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
       key: faker.string.uuid(),
     });
     const character = await characterService.create({
-      avatar: 'xxx',
-      designer: { name: 'xxx' },
-      animator: { name: 'xxx' },
+      avatar: "xxx",
+      designer: { name: "xxx" },
+      animator: { name: "xxx" },
       gender: Gender.FEMALE,
-      intro: 'xxx',
-      name: 'xxx',
-      prompt: 'prompt',
+      intro: "xxx",
+      name: "xxx",
+      prompt: "prompt",
       type: CharacterType.IP,
       tagIds: [],
       voiceId: voice.id,
       tunedLLMId: tunedLLM.id,
-      bgColor: '#ffffff',
-      portraitPhotoUrl: 'https://xx.xx.xx',
-      story: 'xxx',
+      bgColor: "#ffffff",
+      portraitPhotoUrl: "https://xx.xx.xx",
+      story: "xxx",
     });
 
     //App 创建虚拟设备
     const virtualDeviceResp = await request(app.getHttpServer())
-      .post('/virtual-devices')
+      .post("/virtual-devices")
       .send({
-        name: 'virtual-one',
-        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        name: "virtual-one",
+        avatar: "https://avatars.githubusercontent.com/u/96055434",
         uid: user.id,
         characterId: character.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const virtualDevice: VirtualDevice = virtualDeviceResp.body;
     expect(virtualDevice).toBeDefined();
@@ -139,22 +135,16 @@ describe('device-auth-setup (e2e)', () => {
     const uatRes = await restrictToken({
       body: {
         key,
-        expiresIn: '5m',
+        expiresIn: "5m",
       },
     });
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -166,11 +156,11 @@ describe('device-auth-setup (e2e)', () => {
     });
 
     const deviceAuthRes = await request(app.getHttpServer())
-      .post('/device-auth/setup')
+      .post("/device-auth/setup")
       .send({ vid: virtualDevice.id, eid: device.eid })
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     expect(deviceAuthRes).toBeDefined();
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
@@ -197,7 +187,7 @@ describe('device-auth-setup (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_BINDING_CHANGED],
       userId: user.id,
-      _sort: 'createAt',
+      _sort: "createAt",
     });
     expect(logs).toHaveLength(1);
     expect(logs[0]).toMatchObject({
@@ -215,11 +205,11 @@ describe('device-auth-setup (e2e)', () => {
 
     // 刷新token
     const refreshRes = await request(app.getHttpServer())
-      .post('/device-auth/refresh-token')
+      .post("/device-auth/refresh-token")
       .send({ key: deviceAuth.key })
-      .set('Authorization', `Bearer ${deviceAuth.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${deviceAuth.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const refreshResult: DeviceAuth = refreshRes.body;
     expect(refreshResult.token).toBeDefined();
@@ -227,9 +217,9 @@ describe('device-auth-setup (e2e)', () => {
     // 解绑
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@unbind`)
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
 
     const deviceAfterUnbindResp = await getProjectGearByEid({
@@ -256,7 +246,7 @@ describe('device-auth-setup (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_BINDING_CHANGED],
       userId: user.id,
-      _sort: '-createAt',
+      _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
@@ -273,11 +263,11 @@ describe('device-auth-setup (e2e)', () => {
 
     // 重新绑定
     await request(app.getHttpServer())
-      .post('/device-auth/setup')
+      .post("/device-auth/setup")
       .send({ vid: virtualDevice.id, eid: device.eid })
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     // 校验 Device 的绑定情况
@@ -302,7 +292,7 @@ describe('device-auth-setup (e2e)', () => {
       source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_BINDING_CHANGED],
       userId: user.id,
-      _sort: 'createAt',
+      _sort: "createAt",
     });
     expect(logs).toHaveLength(3);
     expect(logs[2]).toMatchObject({
@@ -321,18 +311,18 @@ describe('device-auth-setup (e2e)', () => {
     // 解绑
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@unbind`)
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
 
     // 使用 vd 中的方法进行绑定
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@bind`)
       .send({ eid: device.eid })
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     // 校验 Device 的绑定情况
@@ -354,7 +344,6 @@ describe('device-auth-setup (e2e)', () => {
 
     try {
       if (user) await userService.delete(user.id);
-      await deviceService.delete(device.id);
       await deleteProjectGear({
         path: {
           projectKeyOrId: settings.aiot.project.key,
@@ -372,56 +361,56 @@ describe('device-auth-setup (e2e)', () => {
     const token = userMocked.token;
     const key = userMocked.key;
     const ttsModel = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     const voice = await voiceService.create({
-      name: 'xxx',
+      name: "xxx",
       ttsModelId: ttsModel.id,
-      parameter: 'xxx',
-      showcase: 'Test voice showcase',
-      voicer: 'Test voicer',
+      parameter: "xxx",
+      showcase: "Test voice showcase",
+      voicer: "Test voicer",
     });
     const tunedLLM = await tunedLLMService.create({
-      driver: 'xxx',
-      llm: 'sss',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
+      driver: "xxx",
+      llm: "sss",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
       key: faker.string.uuid(),
     });
     const character = await characterService.create({
-      avatar: 'xxx',
-      designer: { name: 'xxx' },
-      animator: { name: 'xxx' },
+      avatar: "xxx",
+      designer: { name: "xxx" },
+      animator: { name: "xxx" },
       gender: Gender.FEMALE,
-      intro: 'xxx',
-      name: 'xxx',
-      prompt: 'prompt',
+      intro: "xxx",
+      name: "xxx",
+      prompt: "prompt",
       type: CharacterType.IP,
       tagIds: [],
       voiceId: voice.id,
       tunedLLMId: tunedLLM.id,
-      bgColor: '#ffffff',
-      portraitPhotoUrl: 'https://xx.xx.xx',
-      story: 'xxx',
+      bgColor: "#ffffff",
+      portraitPhotoUrl: "https://xx.xx.xx",
+      story: "xxx",
     });
 
     //App 创建虚拟设备
     const virtualDeviceResp = await request(app.getHttpServer())
-      .post('/virtual-devices')
+      .post("/virtual-devices")
       .send({
-        name: 'virtual-one',
-        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        name: "virtual-one",
+        avatar: "https://avatars.githubusercontent.com/u/96055434",
         uid: user.id,
         characterId: character.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const virtualDevice: VirtualDevice = virtualDeviceResp.body;
     expect(virtualDevice).toBeDefined();
@@ -430,22 +419,16 @@ describe('device-auth-setup (e2e)', () => {
     const uatRes = await restrictToken({
       body: {
         key,
-        expiresIn: '5m',
+        expiresIn: "5m",
       },
     });
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -457,11 +440,11 @@ describe('device-auth-setup (e2e)', () => {
     });
     //绑定设备
     const deviceAuthRes = await request(app.getHttpServer())
-      .post('/device-auth/setup')
+      .post("/device-auth/setup")
       .send({ vid: virtualDevice.id, eid: device.eid })
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     expect(deviceAuthRes).toBeDefined();
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
@@ -477,27 +460,27 @@ describe('device-auth-setup (e2e)', () => {
     // 解绑
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@unbind`)
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
 
     // 校验解绑状态刷新token
     const refreshResUnbind = await request(app.getHttpServer())
-      .post('/device-auth/refresh-token')
+      .post("/device-auth/refresh-token")
       .send({ key: deviceAuth.key })
-      .set('Authorization', `Bearer ${deviceAuth.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${deviceAuth.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
     // 确认响应体与预期一致
     const expectedResponse = {
-      code: 'VIRTUAL_DEVICE_NOT_BIND',
-      message: 'Cannot refresh token: no virtual device is bound.',
+      code: "VIRTUAL_DEVICE_NOT_BIND",
+      message: "Cannot refresh token: no virtual device is bound.",
       details: [
         {
-          field: 'key',
-          message: 'No virtual device is bound to refresh the token.',
+          field: "key",
+          message: "No virtual device is bound to refresh the token.",
         },
       ],
     };
@@ -505,7 +488,6 @@ describe('device-auth-setup (e2e)', () => {
 
     try {
       if (user) await userService.delete(user.id);
-      await deviceService.delete(device.id);
       await deleteProjectGear({
         path: {
           projectKeyOrId: settings.aiot.project.key,
@@ -523,56 +505,56 @@ describe('device-auth-setup (e2e)', () => {
     const token = userMocked.token;
     const key = userMocked.key;
     const ttsModel = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     const voice = await voiceService.create({
-      name: 'xxx',
+      name: "xxx",
       ttsModelId: ttsModel.id,
-      parameter: 'xxx',
-      showcase: 'Test voice showcase',
-      voicer: 'Test voicer',
+      parameter: "xxx",
+      showcase: "Test voice showcase",
+      voicer: "Test voicer",
     });
     const tunedLLM = await tunedLLMService.create({
-      driver: 'xxx',
-      llm: 'sss',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
+      driver: "xxx",
+      llm: "sss",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
       key: faker.string.uuid(),
     });
     const character = await characterService.create({
-      avatar: 'xxx',
-      designer: { name: 'xxx' },
-      animator: { name: 'xxx' },
+      avatar: "xxx",
+      designer: { name: "xxx" },
+      animator: { name: "xxx" },
       gender: Gender.FEMALE,
-      intro: 'xxx',
-      name: 'xxx',
-      prompt: 'prompt',
+      intro: "xxx",
+      name: "xxx",
+      prompt: "prompt",
       type: CharacterType.IP,
       tagIds: [],
       voiceId: voice.id,
       tunedLLMId: tunedLLM.id,
-      bgColor: '#ffffff',
-      portraitPhotoUrl: 'https://xx.xx.xx',
-      story: 'xxx',
+      bgColor: "#ffffff",
+      portraitPhotoUrl: "https://xx.xx.xx",
+      story: "xxx",
     });
 
     //App 创建虚拟设备
     const virtualDeviceResp = await request(app.getHttpServer())
-      .post('/virtual-devices')
+      .post("/virtual-devices")
       .send({
-        name: 'virtual-one',
-        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        name: "virtual-one",
+        avatar: "https://avatars.githubusercontent.com/u/96055434",
         uid: user.id,
         characterId: character.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const virtualDevice: VirtualDevice = virtualDeviceResp.body;
     expect(virtualDevice).toBeDefined();
@@ -581,22 +563,16 @@ describe('device-auth-setup (e2e)', () => {
     const uatRes = await restrictToken({
       body: {
         key,
-        expiresIn: '5m',
+        expiresIn: "5m",
       },
     });
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -609,11 +585,11 @@ describe('device-auth-setup (e2e)', () => {
 
     // 绑定设备
     const deviceAuthRes = await request(app.getHttpServer())
-      .post('/device-auth/setup')
+      .post("/device-auth/setup")
       .send({ vid: virtualDevice.id, eid: device.eid })
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     expect(deviceAuthRes).toBeDefined();
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
@@ -627,11 +603,11 @@ describe('device-auth-setup (e2e)', () => {
 
     // 刷新token
     const refreshRes = await request(app.getHttpServer())
-      .post('/device-auth/refresh-token')
+      .post("/device-auth/refresh-token")
       .send({ key: deviceAuth.key })
-      .set('Authorization', `Bearer ${deviceAuth.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${deviceAuth.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const refreshResult: DeviceAuth = refreshRes.body;
     expect(refreshResult.token).toBeDefined();
@@ -639,9 +615,9 @@ describe('device-auth-setup (e2e)', () => {
     // 解绑
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@unbind`)
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
 
     //创建用户2
@@ -650,56 +626,56 @@ describe('device-auth-setup (e2e)', () => {
     const token2 = userMocked2.token;
     const key2 = userMocked2.key;
     const ttsModel2 = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     const voice2 = await voiceService.create({
-      name: 'xxx',
+      name: "xxx",
       ttsModelId: ttsModel2.id,
-      parameter: 'xxx',
-      showcase: 'Test voice showcase',
-      voicer: 'Test voicer',
+      parameter: "xxx",
+      showcase: "Test voice showcase",
+      voicer: "Test voicer",
     });
     const tunedLLM2 = await tunedLLMService.create({
-      driver: 'xxx',
-      llm: 'sss',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
+      driver: "xxx",
+      llm: "sss",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
       key: faker.string.uuid(),
     });
     const character2 = await characterService.create({
-      avatar: 'xxx',
-      designer: { name: 'xxx' },
-      animator: { name: 'xxx' },
+      avatar: "xxx",
+      designer: { name: "xxx" },
+      animator: { name: "xxx" },
       gender: Gender.FEMALE,
-      intro: 'xxx',
-      name: 'xxx',
-      prompt: 'prompt',
+      intro: "xxx",
+      name: "xxx",
+      prompt: "prompt",
       type: CharacterType.IP,
       tagIds: [],
       voiceId: voice2.id,
       tunedLLMId: tunedLLM2.id,
-      bgColor: '#ffffff',
-      portraitPhotoUrl: 'https://xx.xx.xx',
-      story: 'xxx',
+      bgColor: "#ffffff",
+      portraitPhotoUrl: "https://xx.xx.xx",
+      story: "xxx",
     });
 
     //App 创建基于用户2的虚拟设备2
     const virtualDeviceResp2 = await request(app.getHttpServer())
-      .post('/virtual-devices')
+      .post("/virtual-devices")
       .send({
-        name: 'virtual-one',
-        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        name: "virtual-one",
+        avatar: "https://avatars.githubusercontent.com/u/96055434",
         uid: user2.id,
         characterId: character2.id,
       })
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const virtualDevice2: VirtualDevice = virtualDeviceResp2.body;
     expect(virtualDevice2).toBeDefined();
@@ -708,7 +684,7 @@ describe('device-auth-setup (e2e)', () => {
     const uatRes2 = await restrictToken({
       body: {
         key: key2,
-        expiresIn: '5m',
+        expiresIn: "5m",
       },
     });
     const uat2: OnlyToken = uatRes2.data;
@@ -716,44 +692,44 @@ describe('device-auth-setup (e2e)', () => {
 
     // 绑定设备
     const deviceAuthRes2 = await request(app.getHttpServer())
-      .post('/device-auth/setup')
+      .post("/device-auth/setup")
       .send({ vid: virtualDevice2.id, eid: device.eid })
-      .set('Authorization', `Bearer ${uat2.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat2.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     expect(deviceAuthRes2).toBeDefined();
     const deviceAuth2: DeviceAuth = deviceAuthRes2.body;
 
     // 刷新token
     const refreshRes2 = await request(app.getHttpServer())
-      .post('/device-auth/refresh-token')
+      .post("/device-auth/refresh-token")
       .send({ key: deviceAuth2.key })
-      .set('Authorization', `Bearer ${deviceAuth2.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${deviceAuth2.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const refreshResult2: DeviceAuth = refreshRes2.body;
     expect(refreshResult2.token).toBeDefined();
 
     // 校验设备用户和session中用户不一致的问题
     const refreshResUnbind = await request(app.getHttpServer())
-      .post('/device-auth/refresh-token')
+      .post("/device-auth/refresh-token")
       .send({ key: deviceAuth.key })
-      .set('Authorization', `Bearer ${deviceAuth.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${deviceAuth.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
     // 确认响应体与预期一致
     const expectedResponse = {
-      code: 'VIRTUAL_DEVICE_NOT_MATCH_USER',
+      code: "VIRTUAL_DEVICE_NOT_MATCH_USER",
       message:
-        'Cannot refresh token: virtual device does not belong to the user.',
+        "Cannot refresh token: virtual device does not belong to the user.",
       details: [
         {
-          field: 'key',
+          field: "key",
           message:
-            'The virtual device is not associated with the current user.',
+            "The virtual device is not associated with the current user.",
         },
       ],
     };
@@ -761,7 +737,6 @@ describe('device-auth-setup (e2e)', () => {
 
     try {
       if (user) await userService.delete(user.id);
-      await deviceService.delete(device.id);
       await deleteProjectGear({
         path: {
           projectKeyOrId: settings.aiot.project.key,

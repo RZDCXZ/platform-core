@@ -3,10 +3,10 @@ import {
   PlanChannel,
   PlanPeriod,
   PlanType,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsDefined,
@@ -15,29 +15,29 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator";
 
-import { MongoEntity } from 'src/mongo';
+import { MongoEntity } from "src/mongo";
 
 export const PlanChannelEnum: { [K in PlanChannel]: K } = {
-  APP_STORE: 'APP_STORE',
-  WECHAT: 'WECHAT',
-  ALIPAY: 'ALIPAY',
-  TEST: 'TEST',
-  DISCOUNT_ORDER_TICKET: 'DISCOUNT_ORDER_TICKET',
-  DEVICE_GIFT_CARD: 'DEVICE_GIFT_CARD',
-  DEVICE_FIRST_BIND: 'DEVICE_FIRST_BIND',
+  APP_STORE: "APP_STORE",
+  WECHAT: "WECHAT",
+  ALIPAY: "ALIPAY",
+  TEST: "TEST",
+  DISCOUNT_ORDER_TICKET: "DISCOUNT_ORDER_TICKET",
+  DEVICE_GIFT_CARD: "DEVICE_GIFT_CARD",
+  DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
 };
 
 export const PlanPeriodEnum: { [K in PlanPeriod]: K } = {
-  MONTH: 'MONTH',
-  QUARTER: 'QUARTER',
-  YEAR: 'YEAR',
+  MONTH: "MONTH",
+  QUARTER: "QUARTER",
+  YEAR: "YEAR",
 };
 
 export const PlanTypeEnum: { [K in PlanType]: K } = {
-  ONE_TIME: 'ONE_TIME',
-  SUBSCRIPTION: 'SUBSCRIPTION',
+  ONE_TIME: "ONE_TIME",
+  SUBSCRIPTION: "SUBSCRIPTION",
 };
 
 export class PalAppPlanChannelItem {
@@ -46,7 +46,7 @@ export class PalAppPlanChannelItem {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannelEnum)
-  @ApiProperty({ enum: PlanChannelEnum, enumName: 'PlanChannel' })
+  @ApiProperty({ enum: PlanChannelEnum, enumName: "PlanChannel" })
   channel: PlanChannel;
 
   /**
@@ -72,7 +72,7 @@ export class PalAppPlanDoc {
   @IsString({ each: true })
   @ApiProperty({
     enum: PlanChannelEnum,
-    enumName: 'PlanChannel',
+    enumName: "PlanChannel",
     isArray: true,
   })
   channels: PlanChannel[];
@@ -91,7 +91,7 @@ export class PalAppPlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanTypeEnum)
-  @ApiProperty({ enum: PlanTypeEnum, enumName: 'PlanType' })
+  @ApiProperty({ enum: PlanTypeEnum, enumName: "PlanType" })
   type: PlanType;
 
   /**
@@ -99,7 +99,7 @@ export class PalAppPlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanPeriodEnum)
-  @ApiProperty({ enum: PlanPeriodEnum, enumName: 'PlanPeriod' })
+  @ApiProperty({ enum: PlanPeriodEnum, enumName: "PlanPeriod" })
   period: PlanPeriod;
 
   /**

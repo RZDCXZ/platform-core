@@ -1,0 +1,119 @@
+"use client";
+
+import { useRef } from "react";
+
+import { UploadUrlInput } from "@rpldy/upload-url-input";
+import { useUploady } from "@rpldy/uploady";
+import { LinkIcon, PlusIcon, UploadIcon, X } from "lucide-react";
+
+import { cn } from "../../../helpers";
+import { Button } from "../../button";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
+import type { UploadMediaCustomAction } from "../types";
+
+export function UploadMedia({
+  className,
+  customActions,
+}: {
+  className?: string;
+  customActions?: UploadMediaCustomAction[];
+}) {
+  const { upload, showFileUpload } = useUploady();
+  const urlInputModalRef = useRef<HTMLDialogElement | null>(null);
+  const urlUploadRef = useRef(null);
+
+  const handleClickUpload = () => {
+    showFileUpload();
+  };
+
+  const handleUrlUpload = () => {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- uploadRef 可能为 null
+    if (urlUploadRef?.current) {
+      // @ts-expect-error -- UploadUrlInput 的内部逻辑
+      urlUploadRef.current(); //initiate upload
+      urlInputModalRef.current?.close();
+    }
+  };
+
+  const appendToList = (files: string[], download?: boolean) => {
+    upload(files, { params: { download: download ?? false } });
+  };
+  return (
+    <>
+      <div
+        className={cn(
+          "ui-relative ui-flex ui-flex-col ui-items-center ui-justify-center ui-w-24 ui-h-24 ui-border-2 ui-border-dashed ui-border-gray-300 ui-rounded-lg ui-cursor-pointer hover:ui-border-none ui-text-gray-400 ui-transition-colors ui-duration-200",
+          className,
+        )}
+      >
+        <PlusIcon className="ui-mb-1" size={24} />
+        <span className="ui-text-sm">上传</span>
+
+        {/* 蒙板 */}
+        <div className="ui-absolute ui-top-0 ui-left-0 ui-w-full ui-h-full ui-bg-black/50 ui-rounded-lg ui-opacity-0 hover:ui-opacity-100 ui-transition-opacity ui-duration-300">
+          <div className="ui-flex ui-h-full ui-items-center ui-justify-center">
+            <div className="ui-flex ui-flex-col ui-gap-2 ui-items-start ui-text-sm ui-text-white">
+              <div
+                className="hover:ui-text-primary ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                onClick={handleClickUpload}
+              >
+                <UploadIcon size={18} />
+                文件
+              </div>
+              <div
+                className="hover:ui-text-primary ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                onClick={() => {
+                  urlInputModalRef.current?.showModal();
+                }}
+              >
+                <LinkIcon size={18} />
+                URL
+              </div>
+              {customActions?.map((action, idx) => (
+                <div
+                  className="hover:ui-text-primary ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                  key={`${idx + 1}`}
+                  onClick={() => {
+                    action.onClick(appendToList);
+                  }}
+                >
+                  {action.icon}
+                  {action.label}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <Modal ref={urlInputModalRef}>
+        <form method="dialog">
+          <Button
+            aria-label="Close modal"
+            className="ui-absolute ui-right-2 ui-top-2"
+            color="ghost"
+            shape="circle"
+            size="sm"
+          >
+            <X className="ui-h-4" />
+          </Button>
+        </form>
+        <ModalHeader className="!ui-text-base -ui-mt-2">请输入 URL</ModalHeader>
+        <ModalBody>
+          <UploadUrlInput
+            className="ui-w-full ui-file-input ui-file-input-bordered ui-transition-all focus:!ui-outline-offset-0 ui-input-sm focus:!outline-0"
+            placeholder="请输入 URL"
+            uploadRef={urlUploadRef}
+          />
+        </ModalBody>
+        <ModalActions>
+          <form method="dialog">
+            <Button size="sm">取消</Button>
+          </form>
+          <Button color="primary" onClick={handleUrlUpload} size="sm">
+            确定
+          </Button>
+        </ModalActions>
+      </Modal>
+    </>
+  );
+}

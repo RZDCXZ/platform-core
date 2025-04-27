@@ -2,11 +2,11 @@ import {
   DailyDurationDoc as PalDailyDurationDoc,
   Report,
   ReportStatus,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Prop } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Prop } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsArray,
   IsDate,
@@ -18,17 +18,17 @@ import {
   IsOptional,
   IsString,
   Min,
-} from 'class-validator';
+} from "class-validator";
 
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
-import { PalAppVirtualDevice } from 'src/virtual-device';
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
+import { PalAppVirtualDevice } from "src/virtual-device";
 
 export const ReportStatusEnum: { [K in ReportStatus]: K } = {
-  CREATED: 'CREATED',
-  GENERATED: 'GENERATED',
-  SKIPPED: 'SKIPPED',
-  RELEASED: 'RELEASED',
+  CREATED: "CREATED",
+  GENERATED: "GENERATED",
+  SKIPPED: "SKIPPED",
+  RELEASED: "RELEASED",
 };
 
 /**
@@ -128,7 +128,7 @@ class HighlightWordDoc {
   percent: number;
 }
 
-@SortFields(['startAt'])
+@SortFields(["startAt"])
 export class PalAppReportDoc {
   /**
    * 标题
@@ -181,7 +181,7 @@ export class PalAppReportDoc {
    */
   @IsOptional()
   @IsEnum(ReportStatusEnum)
-  @ApiProperty({ enum: ReportStatusEnum, enumName: 'ReportStatus' })
+  @ApiProperty({ enum: ReportStatusEnum, enumName: "ReportStatus" })
   status?: ReportStatus;
 
   /**

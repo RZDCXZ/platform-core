@@ -1,21 +1,21 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser } from '@haivivi/auth-sdk-ts-fetch';
-import { deleteFeedback, Feedback } from '@haivivi/pal-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
+import { deleteFeedback, Feedback } from "@haivivi/pal-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
-import { FeedbackTypeEnum, PalAppFeedback } from 'src/feedback';
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
+import { FeedbackTypeEnum, PalAppFeedback } from "src/feedback";
+import { PalAppUser } from "src/user/entities/user.entity";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
-describe('Feedbacks (e2e)', () => {
+describe("Feedbacks (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let otheruser: PalAppUser;
@@ -70,16 +70,16 @@ describe('Feedbacks (e2e)', () => {
     await app.close();
   });
 
-  it('should create and list a wish feedback', async () => {
+  it("should create and list a wish feedback", async () => {
     const createResp = await request(app.getHttpServer())
-      .post('/feedbacks')
+      .post("/feedbacks")
       .send({
         content: faker.lorem.sentence(),
         type: FeedbackTypeEnum.APP_WISH_LIST,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     feedback = PalAppFeedback.transToInstance(createResp.body);
@@ -87,14 +87,14 @@ describe('Feedbacks (e2e)', () => {
     expect(feedback.uid).toBe(user.id);
 
     const otherCreateResp = await request(app.getHttpServer())
-      .post('/feedbacks')
+      .post("/feedbacks")
       .send({
         content: faker.lorem.sentence(),
         type: FeedbackTypeEnum.APP_WISH_LIST,
       })
-      .set('Authorization', `Bearer ${otherToken}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     otherFeedback = PalAppFeedback.transToInstance(otherCreateResp.body);
@@ -103,10 +103,10 @@ describe('Feedbacks (e2e)', () => {
 
     // list withour other user
     const listResp = await request(app.getHttpServer())
-      .get('/feedbacks')
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/feedbacks")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     const wishes = listResp.body;

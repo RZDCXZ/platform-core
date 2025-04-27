@@ -1,4 +1,4 @@
-import { Voice } from './entities/voice.entity';
+import { Voice } from "./entities/voice.entity";
 
 export class VoiceCreatedEvent {
   constructor(public readonly data: Voice) {}

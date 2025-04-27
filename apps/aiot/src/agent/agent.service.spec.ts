@@ -1,15 +1,15 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model, Types } from 'mongoose';
-import { createClient, RedisClientType } from 'redis';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model, Types } from "mongoose";
+import { createClient, RedisClientType } from "redis";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { AgentService } from './agent.service';
-import { AgentStateDto } from './dto/agent-state.dto';
-import { CreateAgentDto } from './dto/create-agent.dto';
-import { Agent, AgentSchema } from './entities/agent.entity';
+import { AgentService } from "./agent.service";
+import { AgentStateDto } from "./dto/agent-state.dto";
+import { CreateAgentDto } from "./dto/create-agent.dto";
+import { Agent, AgentSchema } from "./entities/agent.entity";
 
 const { host } = settings.redis;
 
@@ -23,7 +23,7 @@ const mockAgent = (gearId: string): CreateAgentDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-agent-service-test`;
 
-describe('AgentService', () => {
+describe("AgentService", () => {
   let service: AgentService;
 
   let mongoConnection: Connection;
@@ -42,7 +42,7 @@ describe('AgentService', () => {
       providers: [
         AgentService,
         {
-          provide: 'REDIS_CLIENT',
+          provide: "REDIS_CLIENT",
           useValue: redisClient,
         },
         {
@@ -72,21 +72,21 @@ describe('AgentService', () => {
     await mongoConnection.close();
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(service).toBeDefined();
     expect(redisClient).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createAgent', () => {
-    it('should create a agent', async () => {
+  describe("createAgent", () => {
+    it("should create a agent", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
-      const toBeCreatedDto = mockAgent('gearId');
+      const toBeCreatedDto = mockAgent("gearId");
       const agent = await service.create(projectId, createBy, toBeCreatedDto);
       expect(agent).toBeDefined();
       expect(agent).toMatchObject(toBeCreatedDto);
@@ -101,23 +101,23 @@ describe('AgentService', () => {
     });
   });
 
-  describe('count', () => {
-    it('should return 0 when no agent', async () => {
+  describe("count", () => {
+    it("should return 0 when no agent", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
-      await service.create(projectId, createBy, mockAgent('gearId'));
+      await service.create(projectId, createBy, mockAgent("gearId"));
       expect(await service.count(projectId, {})).toBe(1);
     });
   });
 
-  describe('list', () => {
-    it('should list agents', async () => {
+  describe("list", () => {
+    it("should list agents", async () => {
       const createBy = new Types.ObjectId().toString();
       const projectId1 = new Types.ObjectId().toString();
-      await service.create(projectId1, createBy, mockAgent('gearId'));
+      await service.create(projectId1, createBy, mockAgent("gearId"));
 
       const projectId2 = new Types.ObjectId().toString();
-      await service.create(projectId2, createBy, mockAgent('gearId'));
+      await service.create(projectId2, createBy, mockAgent("gearId"));
 
       let agents = await service.list(projectId1, {});
 
@@ -125,31 +125,31 @@ describe('AgentService', () => {
 
       // list with updateAt
       agents = await service.list(projectId1, {
-        updateAt_gte: dayjs().subtract(2, 'hour').toDate(),
-        updateAt_lte: dayjs().subtract(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(2, "hour").toDate(),
+        updateAt_lte: dayjs().subtract(1, "hour").toDate(),
       });
 
       expect(agents).toHaveLength(0);
 
       agents = await service.list(projectId1, {
-        updateAt_gte: dayjs().subtract(1, 'hour').toDate(),
-        updateAt_lte: dayjs().add(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(1, "hour").toDate(),
+        updateAt_lte: dayjs().add(1, "hour").toDate(),
       });
 
       expect(agents).toHaveLength(1);
     });
   });
 
-  describe('get', () => {
-    it('should return null when no agent', async () => {
+  describe("get", () => {
+    it("should return null when no agent", async () => {
       const notExistId = new Types.ObjectId();
       expect(await service.get(notExistId.toString())).toBeNull();
     });
 
-    it('should return agent when there is one', async () => {
+    it("should return agent when there is one", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
-      const toBeCreate = mockAgent('gearId');
+      const toBeCreate = mockAgent("gearId");
       const agent = await service.create(projectId, createBy, toBeCreate);
 
       const found = await service.get(agent.id);
@@ -158,21 +158,21 @@ describe('AgentService', () => {
     });
   });
 
-  describe('update', () => {
-    it('should update agent', async () => {
+  describe("update", () => {
+    it("should update agent", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const agent = await service.create(
         projectId,
         createBy,
-        mockAgent('gearId'),
+        mockAgent("gearId"),
       );
       const agent2 = await service.create(
         projectId,
         createBy,
-        mockAgent('xxxx'),
+        mockAgent("xxxx"),
       );
-      const updateDto = { data: 'data' };
+      const updateDto = { data: "data" };
       const updated = await service.update(agent.id, updateDto);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDto);
@@ -183,11 +183,11 @@ describe('AgentService', () => {
     });
   });
 
-  describe('upsert', () => {
-    it('should create agent when not exist', async () => {
+  describe("upsert", () => {
+    it("should create agent when not exist", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
-      const gearId = 'gearId';
+      const gearId = "gearId";
       const agent = await service.upsert(
         projectId,
         createBy,
@@ -198,11 +198,11 @@ describe('AgentService', () => {
       expect(agent.createBy).toBe(createBy);
     });
 
-    it('should update agent when exist', async () => {
+    it("should update agent when exist", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const createBy1 = new Types.ObjectId().toString();
-      const gearId = 'gearId';
+      const gearId = "gearId";
       const agent = await service.upsert(
         projectId,
         createBy,
@@ -212,53 +212,53 @@ describe('AgentService', () => {
 
       const updated = await service.upsert(projectId, createBy1, {
         ...mockAgent(gearId),
-        data: '1234',
+        data: "1234",
       });
       expect(updated.createBy).toBe(createBy);
-      expect(updated.data).toBe('1234');
+      expect(updated.data).toBe("1234");
     });
   });
 
-  describe('delete', () => {
-    it('should delete agent', async () => {
+  describe("delete", () => {
+    it("should delete agent", async () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const agent = await service.create(
         projectId,
         createBy,
-        mockAgent('gearId'),
+        mockAgent("gearId"),
       );
       await service.delete(agent.id);
       expect(await service.get(agent.id)).toBeNull();
     });
   });
 
-  describe('saveAgentState', () => {
-    it('should create agent state', async () => {
+  describe("saveAgentState", () => {
+    it("should create agent state", async () => {
       const stateDto = mockAgentStateDto();
-      await service.saveAgentState('123', stateDto);
-      expect(await service.getAgentState('123')).toMatchObject(stateDto);
+      await service.saveAgentState("123", stateDto);
+      expect(await service.getAgentState("123")).toMatchObject(stateDto);
     });
 
-    it('should update agent state', async () => {
+    it("should update agent state", async () => {
       const stateDto = mockAgentStateDto();
-      await service.saveAgentState('1234', stateDto);
-      const beatAt = dayjs().add(10, 'minutes').valueOf();
-      await service.saveAgentState('1234', { beatAt });
-      expect(await service.getAgentState('1234')).toMatchObject({ beatAt });
+      await service.saveAgentState("1234", stateDto);
+      const beatAt = dayjs().add(10, "minutes").valueOf();
+      await service.saveAgentState("1234", { beatAt });
+      expect(await service.getAgentState("1234")).toMatchObject({ beatAt });
     });
   });
 
-  describe('getAgentState', () => {
-    it('should get agent state to be null', async () => {
-      const state = await service.getAgentState('1234');
+  describe("getAgentState", () => {
+    it("should get agent state to be null", async () => {
+      const state = await service.getAgentState("1234");
       expect(state).toBeNull();
     });
 
-    it('should get agent state to be real', async () => {
+    it("should get agent state to be real", async () => {
       const stateDto = mockAgentStateDto();
-      await service.saveAgentState('123', stateDto);
-      expect(await service.getAgentState('123')).toMatchObject(stateDto);
+      await service.saveAgentState("123", stateDto);
+      expect(await service.getAgentState("123")).toMatchObject(stateDto);
     });
   });
 });

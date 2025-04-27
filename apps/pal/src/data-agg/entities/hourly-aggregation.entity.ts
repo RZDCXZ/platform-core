@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsMongoId,
@@ -8,15 +8,15 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum HourlyAggregationType {
-  HOURLY_EVENT = 'HOURLY_EVENT',
-  GEAR_ACTIVE = 'GEAR_ACTIVE',
+  HOURLY_EVENT = "HOURLY_EVENT",
+  GEAR_ACTIVE = "GEAR_ACTIVE",
 }
 
 @Schema()
@@ -36,7 +36,7 @@ export class HourlyAggregationDoc {
   @IsEnum(HourlyAggregationType)
   @ApiProperty({
     enum: HourlyAggregationType,
-    enumName: 'HourlyAggregationType',
+    enumName: "HourlyAggregationType",
   })
   @Prop()
   type: HourlyAggregationType;

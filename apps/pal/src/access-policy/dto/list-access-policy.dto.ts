@@ -3,33 +3,33 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Transform, Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Transform, Type } from "class-transformer";
 import {
   IsBoolean,
   IsMongoId,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { AccessPolicyDoc } from '../entities/access-policy.entity';
+import { AccessPolicyDoc } from "../entities/access-policy.entity";
 
-import { UpdateAccessPolicyDto } from './update-access-policy.dto';
+import { UpdateAccessPolicyDto } from "./update-access-policy.dto";
 
 const sortParams = getSortParams(AccessPolicyDoc);
 
 export class ListAccessPolicyQuery extends IntersectionType(
   PickType(UpdateAccessPolicyDto, [
-    'title',
-    'resource',
-    'resourceType',
-    'scopeLevel',
+    "title",
+    "resource",
+    "resourceType",
+    "scopeLevel",
   ] as const),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -72,7 +72,7 @@ export class ListAccessPolicyQuery extends IntersectionType(
    * 是否对resource进行populate
    */
   @IsOptional()
-  @Transform(({ value }) => value === 'true')
+  @Transform(({ value }) => value === "true")
   @IsBoolean()
   enablePopulate?: boolean;
 }

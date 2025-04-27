@@ -1,0 +1,95 @@
+"use server";
+
+import { portal } from "src/lib/sdk";
+
+import { toPortalAd, toPortalApp, toPortalBaseInfo, toPortalMenu } from "./dto";
+import type {
+  PortalAd,
+  PortalApp,
+  PortalBaseInfo,
+  PortalMenu,
+  UpsertPortalAdDto,
+  UpsertPortalAppListDto,
+  UpsertPortalBaseInfoDto,
+  UpsertPortalMenuDto,
+} from "./types";
+
+/**
+ * 获取基本信息
+ * @returns portal 基本信息
+ */
+export async function getPortalBaseInfo(): Promise<PortalBaseInfo> {
+  const res = await portal.getPortalBaseinfo();
+  return toPortalBaseInfo(res.data);
+}
+
+/**
+ * 修改基本信息
+ * @returns portal 基本信息
+ */
+export async function upsertPortalBaseInfo(
+  dto: UpsertPortalBaseInfoDto,
+): Promise<PortalBaseInfo> {
+  const res = await portal.upsertPortalBaseinfo({ body: dto });
+  return toPortalBaseInfo(res.data);
+}
+
+/**
+ * 获取菜单
+ * @returns portal 菜单
+ */
+export async function getPortalMenu(): Promise<PortalMenu> {
+  const res = await portal.getPortalMenu();
+  return toPortalMenu(res.data);
+}
+
+/**
+ * 修改菜单
+ * @returns portal 菜单
+ */
+export async function upsertPortalMenu(
+  dto: UpsertPortalMenuDto,
+): Promise<PortalMenu> {
+  const res = await portal.upsertPortalMenu({ body: dto });
+  return toPortalMenu(res.data);
+}
+
+/**
+ * 获取广告图片
+ * @returns portal 广告图片
+ */
+export async function getPortalAd(): Promise<PortalAd> {
+  const res = await portal.getPortalAd();
+  return toPortalAd(res.data);
+}
+
+/**
+ * 修改广告图片
+ * @returns portal 广告图片
+ */
+export async function upsertPortalAd(
+  dto: UpsertPortalAdDto,
+): Promise<PortalAd> {
+  const res = await portal.upsertPortalAd({ body: dto });
+  return toPortalAd(res.data);
+}
+
+/**
+ * 获取 app 列表
+ * @returns portal app 列表
+ */
+export async function getPortalAppList(): Promise<PortalApp[]> {
+  const res = await portal.getPortalAppList();
+  return res.data.items.map(toPortalApp);
+}
+
+/**
+ * 修改 app 列表
+ * @returns portal app 列表
+ */
+export async function upsertPortalAppList(
+  dto: UpsertPortalAppListDto,
+): Promise<PortalApp[]> {
+  const res = await portal.upsertPortalAppList({ body: dto });
+  return res.data.items.map(toPortalApp);
+}

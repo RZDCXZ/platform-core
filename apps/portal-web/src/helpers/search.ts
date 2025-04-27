@@ -1,0 +1,160 @@
+import { lodash } from "@repo/ts-utils/lodash";
+import type { SortingState } from "@repo/ui/data-table";
+import { parse, stringify } from "qs";
+
+import type { SearchParamsType } from "@/types/search";
+
+/**
+ * 解析 URL 参数并填充表单
+ * @param searchParams - URLSearchParams 对象
+ * @param setValue - React Hook Form 的 setValue 方法
+ * @param watch - React Hook Form 的 watch 方法，用于判断默认值类型
+ */
+export function parseAndSetFormValues<TSchema>(
+  searchParams: URLSearchParams,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的 value 是根据 TSchema 的类型变化的
+  setValue: (key: keyof TSchema, value: any) => void,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的 value 是根据 TSchema 的类型变化的
+  watch: (key: keyof TSchema) => any,
+) {
+  const parsedParams = parse(searchParams.toString(), {
+    ignoreQueryPrefix: true,
+  });
+
+  Object.entries(parsedParams).forEach(([key, value]) => {
+    const typedKey = key as keyof TSchema;
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 这里的 value 是根据 TSchema 的类型变化的
+    const defaultValue = watch(typedKey); // 获取表单字段的默认值
+
+    let newValue: string[] | undefined;
+
+    if (Array.isArray(value)) {
+      newValue = value.filter((v): v is string => typeof v === "string");
+    } else if (typeof value === "string") {
+      newValue = [value];
+    } else {
+      newValue = undefined;
+    }
+
+    // 根据 watch 判断字段类型
+    if (Array.isArray(defaultValue)) {
+      setValue(typedKey, newValue ?? []);
+    } else {
+      setValue(typedKey, newValue?.[0] ?? undefined);
+    }
+  });
+}
+
+/**
+ * 生成查询字符串
+ *
+ * 该函数将表单数据过滤掉值为空或为空数组的字段，并使用 `qs.stringify` 生成
+ * 一个格式化的查询字符串。它支持数组格式的参数，并跳过值为 `null` 的字段。
+ *
+ * @param data - 需要转换为查询字符串的对象。对象的键值对将会被处理并转换成查询字符串。
+ *               数据的每个值可以是一个字符串、数组或其他类型。
+ * @returns 生成的查询字符串。比如：`?key=value&arr=val1&arr=val2`
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的 data 是 Record<string, any>
+export function generateQueryString<TData extends Record<string, any>>(
+  data: TData,
+): string {
+  // 过滤数据，删除值为空或为空数组的字段
+  const filteredData = Object.fromEntries(
+    Object.entries(data).filter(([_, value]) => {
+      if (lodash.isArray(value)) {
+        return value.length > 0; // 只保留非空数组
+      }
+      if (typeof value === "string") {
+        return value.trim() !== ""; // 对字符串类型，去除空字符串
+      }
+      if (typeof value === "object" && value !== null) {
+        // 处理嵌套对象参数
+        const nestedValues = Object.values(value as Record<string, unknown>);
+        return nestedValues.some((v) =>
+          typeof v === "string" ? v.trim() !== "" : Boolean(v),
+        );
+      }
+      return Boolean(value); // 其他类型使用 Boolean 转换
+    }),
+  );
+
+  // 使用 qs.stringify 生成查询字符串，跳过 null 值，并采用 "repeat" 数组格式
+  return stringify(filteredData, {
+    skipNulls: true, // 跳过值为 null 的字段
+    arrayFormat: "repeat", // 对数组采用重复格式，例如 key=val1&key=val2
+    allowDots: true, // 允许使用点号表示嵌套对象
+  });
+}
+
+/**
+ * 根据分页索引 (pageIndex) 和每页数量 (pageSize) 计算数据库查询的 limit 和 offset。
+ *
+ * @param pageIndex - 当前页索引，从 0 开始。
+ * @param pageSize - 每页的记录数。
+ * @returns 一个包含 `limit` 和 `offset` 的对象，用于数据库查询分页。
+ *
+ * @example
+ * ```typescript
+ * const { limit, offset } = getLimitAndOffset(2, 10);
+ * console.log(limit, offset); // 输出: 10 20
+ * ```
+ */
+export function getLimitAndOffset(
+  pageIndex: number,
+  pageSize: number,
+): { limit: number; offset: number } {
+  const limit = pageSize;
+  const offset = pageIndex * pageSize;
+  return { limit, offset };
+}
+
+/**
+ * 根据 URLSearchParams 对象解析分页参数，计算数据库查询的 limit 和 offset。
+ *
+ * @param searchParams - URL 查询参数对象。
+ * @returns 一个包含 `limit` 和 `offset` 的对象，用于数据库查询分页。
+ *
+ * @example
+ * ```typescript
+ * const searchParams: SearchParamsType = { pageIndex: "2", pageSize: "10" };
+ * const { limit, offset } = parsePaginationParams(searchParams);
+ * console.log(limit, offset); // 输出: 10 20
+ * ```
+ */
+export function parsePaginationParams(searchParams: SearchParamsType): {
+  limit: number;
+  offset: number;
+} {
+  const pageIndex = Number(searchParams.pageIndex) || 0;
+  const pageSize = Number(searchParams.pageSize) || 10;
+
+  return getLimitAndOffset(pageIndex, pageSize);
+}
+
+/**
+ * 将 SortingState 转换为 "createdAt -createdAt" 格式
+ * @param sortingState - SortingState 数组
+ * @returns string 格式的排序规则
+ */
+export function sortingStateToString(sortingState: SortingState): string {
+  return sortingState
+    .map(({ id, desc }) => `${desc ? "-" : ""}${id}`)
+    .join(", ");
+}
+
+/**
+ * 将 "createdAt -createdAt" 格式转换为 SortingState
+ * @param sortingStr - 排序字符串
+ * @returns SortingState 数组
+ */
+export function stringToSortingState(sortingStr: string): SortingState {
+  return sortingStr
+    .split(", ")
+    .filter(Boolean) // 移除空字符串
+    .map((part) => {
+      const desc = part.startsWith("-");
+      const id = desc ? part.slice(1) : part; // 如果是降序，去掉 "-"
+      return { id, desc };
+    });
+}

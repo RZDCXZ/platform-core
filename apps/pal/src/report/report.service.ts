@@ -2,20 +2,20 @@ import {
   Injectable,
   NotFoundException,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { errCodes } from 'src/common';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
-import { VirtualDeviceService } from 'src/virtual-device';
+import { errCodes } from "src/common";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { CreateReportDto } from './dto/create-report.dto';
-import { ListReportQuery } from './dto/list-report.dto';
-import { UpdateReportDto } from './dto/update-report.dto';
-import { Report, ReportDocument, ReportStatus } from './entities/report.entity';
+import { CreateReportDto } from "./dto/create-report.dto";
+import { ListReportQuery } from "./dto/list-report.dto";
+import { UpdateReportDto } from "./dto/update-report.dto";
+import { Report, ReportDocument, ReportStatus } from "./entities/report.entity";
 
 const changeDto = (obj: CreateReportDto | ListReportQuery) => {
   const { virtualDeviceId, ...rest } = obj;
@@ -44,7 +44,7 @@ export class ReportService {
         message: `Virtual device ${createDto.virtualDeviceId} not found`,
         details: [
           {
-            field: 'virtualDeviceId',
+            field: "virtualDeviceId",
             message: `Virtual device ${createDto.virtualDeviceId} not found`,
           },
         ],
@@ -55,7 +55,7 @@ export class ReportService {
       user = await this.userService.get(virtualDevice.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during report creation:',
+        "Error retrieving user scope during report creation:",
         error,
       );
     }
@@ -122,7 +122,7 @@ export class ReportService {
         message: `Report ${id} not found or not in generated status`,
         details: [
           {
-            field: 'reportId',
+            field: "reportId",
             message: `Report ${id} not found or not in generated status`,
           },
         ],

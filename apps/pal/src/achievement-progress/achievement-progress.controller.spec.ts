@@ -1,23 +1,23 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test, TestingModule } from "@nestjs/testing";
 
-import { errCodes } from 'src/common';
-import { DeviceLogService } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
+import { errCodes } from "src/common";
+import { DeviceLogService } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 
-import { AchievementProgressController } from './achievement-progress.controller';
-import { AchievementProgressService } from './achievement-progress.service';
-import { CreateAchievementProgressDto } from './dto/create-achievement-progress.dto';
+import { AchievementProgressController } from "./achievement-progress.controller";
+import { AchievementProgressService } from "./achievement-progress.service";
+import { CreateAchievementProgressDto } from "./dto/create-achievement-progress.dto";
 import {
   AchievementProgress,
   ProgressStatus,
-} from './entities/achievement-progress.entity';
+} from "./entities/achievement-progress.entity";
 
 const mockAchievementProgress = (
   id: string,
   status = null,
 ): AchievementProgress => ({
   id: id,
-  uid: 'uid',
+  uid: "uid",
   virtualDevice: null,
   achievement: null,
   achievementType: null,
@@ -37,7 +37,7 @@ const toCreateAchievementProgress = (
   };
 };
 
-describe('AchievementProgressController', () => {
+describe("AchievementProgressController", () => {
   let controller: AchievementProgressController;
   let response: any;
 
@@ -51,34 +51,34 @@ describe('AchievementProgressController', () => {
             list: jest
               .fn()
               .mockResolvedValue([
-                mockAchievementProgress('AchievementProgress-id'),
+                mockAchievementProgress("AchievementProgress-id"),
               ]),
             count: jest.fn().mockResolvedValue(1),
             create: jest
               .fn()
               .mockResolvedValue(
-                mockAchievementProgress('AchievementProgress-id'),
+                mockAchievementProgress("AchievementProgress-id"),
               ),
             get: jest
               .fn()
               .mockResolvedValue(
-                mockAchievementProgress('AchievementProgress-id'),
+                mockAchievementProgress("AchievementProgress-id"),
               ),
             update: jest
               .fn()
               .mockResolvedValue(
-                mockAchievementProgress('AchievementProgress-id'),
+                mockAchievementProgress("AchievementProgress-id"),
               ),
             upsert: jest
               .fn()
               .mockResolvedValue(
-                mockAchievementProgress('AchievementProgress-id'),
+                mockAchievementProgress("AchievementProgress-id"),
               ),
             delete: jest.fn().mockResolvedValue(undefined),
             seal: jest
               .fn()
               .mockResolvedValue(
-                mockAchievementProgress('AchievementProgress-id'),
+                mockAchievementProgress("AchievementProgress-id"),
               ),
           },
         },
@@ -93,20 +93,23 @@ describe('AchievementProgressController', () => {
       ],
     }).compile();
 
-    response = { set: jest.fn(() => ({ json: jest.fn() })) };
+    response = {
+      set: jest.fn().mockReturnThis(),
+      json: jest.fn().mockReturnThis(),
+    };
     controller = module.get<AchievementProgressController>(
       AchievementProgressController,
     );
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(controller).toBeDefined();
   });
 
-  describe('createAchievementProgress', () => {
-    it('should create a AchievementProgress', async () => {
+  describe("createAchievementProgress", () => {
+    it("should create a AchievementProgress", async () => {
       const toBeCreated = toCreateAchievementProgress(
-        mockAchievementProgress('AchievementProgress-id'),
+        mockAchievementProgress("AchievementProgress-id"),
       );
       const achievementProgress = await controller.create(toBeCreated);
 
@@ -119,21 +122,21 @@ describe('AchievementProgressController', () => {
     });
   });
 
-  describe('listAchievementProgress', () => {
-    it('should list AchievementProgress', async () => {
+  describe("listAchievementProgress", () => {
+    it("should list AchievementProgress", async () => {
       const achievementProgress = await controller.list({} as any, response);
       expect(achievementProgress).toBeDefined();
       expect(achievementProgress).toHaveLength(1);
     });
   });
 
-  describe('updateAchievementProgress', () => {
-    it('should update a AchievementProgress', async () => {
+  describe("updateAchievementProgress", () => {
+    it("should update a AchievementProgress", async () => {
       const toBeUpdated = toCreateAchievementProgress(
-        mockAchievementProgress('AchievementProgress-id'),
+        mockAchievementProgress("AchievementProgress-id"),
       );
       const updated = await controller.update(
-        'AchievementProgress-id',
+        "AchievementProgress-id",
         toBeUpdated,
       );
 
@@ -146,39 +149,39 @@ describe('AchievementProgressController', () => {
     });
   });
 
-  describe('deleteAchievementProgress', () => {
-    it('should delete a AchievementProgress', async () => {
-      const deleted = await controller.delete('AchievementProgress-id');
+  describe("deleteAchievementProgress", () => {
+    it("should delete a AchievementProgress", async () => {
+      const deleted = await controller.delete("AchievementProgress-id");
       expect(deleted).toBeUndefined();
     });
   });
 
-  describe('getAchievementProgress', () => {
-    it('should get a AchievementProgress', async () => {
+  describe("getAchievementProgress", () => {
+    it("should get a AchievementProgress", async () => {
       const achievementProgress = await controller.get(
-        'AchievementProgress-id',
+        "AchievementProgress-id",
       );
       expect(achievementProgress).toBeDefined();
       expect(achievementProgress).toMatchObject(
-        mockAchievementProgress('AchievementProgress-id'),
+        mockAchievementProgress("AchievementProgress-id"),
       );
     });
   });
 
-  describe('sealAchievementProgress', () => {
-    it('should seal a AchievementProgress', async () => {
+  describe("sealAchievementProgress", () => {
+    it("should seal a AchievementProgress", async () => {
       const achievementProgress = await controller.seal(
-        'AchievementProgress-id',
+        "AchievementProgress-id",
       );
       expect(achievementProgress).toBeDefined();
       expect(achievementProgress).toMatchObject(
-        mockAchievementProgress('AchievementProgress-id'),
+        mockAchievementProgress("AchievementProgress-id"),
       );
     });
   });
 });
 
-describe('AchievementProgressController with update a sealed entity', () => {
+describe("AchievementProgressController with update a sealed entity", () => {
   let controller: AchievementProgressController;
 
   beforeAll(async () => {
@@ -192,14 +195,14 @@ describe('AchievementProgressController with update a sealed entity', () => {
               .fn()
               .mockResolvedValue(
                 mockAchievementProgress(
-                  'AchievementProgress-id',
+                  "AchievementProgress-id",
                   ProgressStatus.SEALED,
                 ),
               ),
             update: jest
               .fn()
               .mockResolvedValue(
-                mockAchievementProgress('AchievementProgress-id'),
+                mockAchievementProgress("AchievementProgress-id"),
               ),
           },
         },
@@ -219,14 +222,14 @@ describe('AchievementProgressController with update a sealed entity', () => {
     );
   });
 
-  describe('updateAchievementProgress', () => {
-    it('should not update a AchievementProgress with sealed status', async () => {
+  describe("updateAchievementProgress", () => {
+    it("should not update a AchievementProgress with sealed status", async () => {
       const toBeUpdated = toCreateAchievementProgress(
-        mockAchievementProgress('Updated-id'),
+        mockAchievementProgress("Updated-id"),
       );
 
       await controller
-        .update('AchievementProgress-id', toBeUpdated)
+        .update("AchievementProgress-id", toBeUpdated)
         .catch((error) => {
           expect(error.status).toBe(412);
           expect(error.response.code).toBe(

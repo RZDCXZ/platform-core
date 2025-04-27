@@ -1,18 +1,18 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { JwtPayload } from 'src/auth';
-import { errCodes, Role } from 'src/common';
-import { settings } from 'src/config/settings';
-import { MongoErrorsInterceptor } from 'src/mongo';
-import { IdentityType, User, UserService } from 'src/user';
+import { AppModule } from "src/app.module";
+import { JwtPayload } from "src/auth";
+import { errCodes, Role } from "src/common";
+import { settings } from "src/config/settings";
+import { MongoErrorsInterceptor } from "src/mongo";
+import { IdentityType, User, UserService } from "src/user";
 
-describe('Verify Identity (e2e)', () => {
+describe("Verify Identity (e2e)", () => {
   let app: INestApplication;
   let userService: UserService;
   let jwtService: JwtService;
@@ -35,12 +35,12 @@ describe('Verify Identity (e2e)', () => {
     userService = moduleFixture.get<UserService>(UserService);
     jwtService = moduleFixture.get<JwtService>(JwtService);
 
-    user = await userService.upsert({ username: 'xxxxx', ns: 'xxx' });
+    user = await userService.upsert({ username: "xxxxx", ns: "xxx" });
     const jwtpayload: JwtPayload = {
       roles: [Role.ADMIN],
-      ns: '',
+      ns: "",
     };
-    token = jwtService.sign(jwtpayload, { expiresIn: '10s', subject: user.id });
+    token = jwtService.sign(jwtpayload, { expiresIn: "10s", subject: user.id });
   });
 
   afterEach(async () => {
@@ -49,20 +49,20 @@ describe('Verify Identity (e2e)', () => {
   });
 
   it(`Verify identity success`, async () => {
-    const name = '张三';
-    const identity = '888888888888888888';
+    const name = "张三";
+    const identity = "888888888888888888";
     const type = IdentityType.ID;
 
     const response = await request(app.getHttpServer())
-      .post('/me/@verifyIdentity')
+      .post("/me/@verifyIdentity")
       .send({
         name,
         identity,
         type,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     expect(response.body.name).toBe(name);
@@ -72,8 +72,8 @@ describe('Verify Identity (e2e)', () => {
   });
 
   it(`Verify identity duplicate`, async () => {
-    const name = '张三';
-    const identity = '888888888888888888';
+    const name = "张三";
+    const identity = "888888888888888888";
     const type = IdentityType.ID;
 
     await userService.updateIdentity(user.id, {
@@ -82,41 +82,41 @@ describe('Verify Identity (e2e)', () => {
     });
 
     const response = await request(app.getHttpServer())
-      .post('/me/@verifyIdentity')
+      .post("/me/@verifyIdentity")
       .send({
         name,
         identity,
         type,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(409);
 
     expect(response.body.code).toBe(errCodes.IDENTITY_ALREADY_VERIFIED);
   });
 
   it(`Verify identity failed`, async () => {
-    const name = '张三';
-    const identity = '000000000000000000';
+    const name = "张三";
+    const identity = "000000000000000000";
     const type = IdentityType.ID;
 
     const response = await request(app.getHttpServer())
-      .post('/me/@verifyIdentity')
+      .post("/me/@verifyIdentity")
       .send({
         name,
         identity,
         type,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
     expect(response.body.code).toBe(errCodes.IDENTITY_VERIFY_FAILED);
   });
 
   it(`Get info will response identity`, async () => {
-    const name = '张三';
+    const name = "张三";
     const type = IdentityType.ID;
 
     await userService.updateIdentity(user.id, {
@@ -125,10 +125,10 @@ describe('Verify Identity (e2e)', () => {
     });
 
     const response = await request(app.getHttpServer())
-      .get('/me/info')
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/me/info")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     expect(response.body.identity.name).toBe(name);

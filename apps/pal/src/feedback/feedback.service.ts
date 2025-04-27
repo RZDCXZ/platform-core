@@ -1,15 +1,15 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateFeedbackDto } from './dto/create-feedback.dto';
-import { ListFeedbackQuery } from './dto/list-feedback.dto';
-import { UpdateFeedbackDto } from './dto/update-feedback.dto';
-import { Feedback, FeedbackDocument } from './entities/feedback.entity';
+import { CreateFeedbackDto } from "./dto/create-feedback.dto";
+import { ListFeedbackQuery } from "./dto/list-feedback.dto";
+import { UpdateFeedbackDto } from "./dto/update-feedback.dto";
+import { Feedback, FeedbackDocument } from "./entities/feedback.entity";
 
 @Injectable()
 export class FeedbackService {
@@ -25,7 +25,7 @@ export class FeedbackService {
       user = await this.userService.get(createDto.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during feedback creation:',
+        "Error retrieving user scope during feedback creation:",
         error,
       );
     }
@@ -63,11 +63,11 @@ export class FeedbackService {
     try {
       if (updateDto.uid) {
         const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
+        updateDto["userScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during feedback update:',
+        "Error retrieving user scope during feedback update:",
         error,
       );
     }

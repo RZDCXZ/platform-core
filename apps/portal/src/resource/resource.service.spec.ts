@@ -1,20 +1,20 @@
-import { faker } from '@faker-js/faker';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Partner, PartnerSchema } from 'src/partner';
-import { ResourceLabelService } from 'src/resource-label';
+import { settings } from "src/config";
+import { Partner, PartnerSchema } from "src/partner";
+import { ResourceLabelService } from "src/resource-label";
 import {
   ResourceLabel,
   ResourceLabelSchema,
-} from 'src/resource-label/entities/resource-label.entity';
+} from "src/resource-label/entities/resource-label.entity";
 
-import { CreateResourceDto } from './dto/create-resource.dto';
-import { Resource, ResourceSchema } from './entities/resource.entity';
-import { ResourceService } from './resource.service';
+import { CreateResourceDto } from "./dto/create-resource.dto";
+import { Resource, ResourceSchema } from "./entities/resource.entity";
+import { ResourceService } from "./resource.service";
 
 // 模拟合作伙伴数据
 const mockPartner = () => ({
@@ -41,7 +41,7 @@ const mockResourceLabel = (id: string, key?: string) => ({
   resourceCount: 0,
 });
 
-describe('ResourceService', () => {
+describe("ResourceService", () => {
   let resourceService: ResourceService;
   let mongoConnection: Connection;
   let resourceModel: Model<Resource>;
@@ -115,15 +115,15 @@ describe('ResourceService', () => {
   });
 
   // 验证服务和模型是否正确定义
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(resourceModel).toBeDefined();
     expect(resourceLabelModel).toBeDefined();
     expect(resourceService).toBeDefined();
     expect(resourceLabelService).toBeDefined();
   });
 
-  describe('createResource', () => {
-    it('should create a resource and update label counts', async () => {
+  describe("createResource", () => {
+    it("should create a resource and update label counts", async () => {
       // 创建合作伙伴
       const partner = await partnerModel.create(mockPartner());
 
@@ -158,8 +158,8 @@ describe('ResourceService', () => {
     });
   });
 
-  describe('updateResource', () => {
-    it('should update resource and adjust label counts', async () => {
+  describe("updateResource", () => {
+    it("should update resource and adjust label counts", async () => {
       // 创建初始资源和标签
       const toBeCreated = mockResource();
       await Promise.all(
@@ -190,8 +190,8 @@ describe('ResourceService', () => {
     });
   });
 
-  describe('deleteResource', () => {
-    it('should delete resource and decrease label counts', async () => {
+  describe("deleteResource", () => {
+    it("should delete resource and decrease label counts", async () => {
       // 创建资源和标签
       const toBeCreated = mockResource();
       await Promise.all(
@@ -216,8 +216,8 @@ describe('ResourceService', () => {
     });
   });
 
-  describe('listResource', () => {
-    it('should list resources with populated labels', async () => {
+  describe("listResource", () => {
+    it("should list resources with populated labels", async () => {
       // 创建测试数据
       const partner = await partnerModel.create(mockPartner());
       const toBeCreated = mockResource(partner.id);
@@ -247,16 +247,16 @@ describe('ResourceService', () => {
       );
     });
 
-    it('should filter resources by contentType', async () => {
+    it("should filter resources by contentType", async () => {
       // 创建不同内容类型的资源
-      const contentType = 'image/jpeg';
+      const contentType = "image/jpeg";
       await resourceService.create({
         ...mockResource(),
         contentType,
       });
       await resourceService.create({
         ...mockResource(),
-        contentType: 'video/mp4',
+        contentType: "video/mp4",
       });
 
       // 按内容类型过滤
@@ -267,29 +267,29 @@ describe('ResourceService', () => {
       });
     });
 
-    it('should filter resources by contentType_start', async () => {
+    it("should filter resources by contentType_start", async () => {
       // 创建测试数据
       await resourceService.create({
         ...mockResource(),
-        contentType: 'image/jpeg',
+        contentType: "image/jpeg",
       });
       await resourceService.create({
         ...mockResource(),
-        contentType: 'image/png',
+        contentType: "image/png",
       });
       await resourceService.create({
         ...mockResource(),
-        contentType: 'video/mp4',
+        contentType: "video/mp4",
       });
 
       await resourceService.create({
         ...mockResource(),
-        contentType: 'custom/type',
+        contentType: "custom/type",
       });
 
       // 测试前缀匹配
       const resources = await resourceService.list({
-        contentType_start: ['image/', 'video/'],
+        contentType_start: ["image/", "video/"],
       });
       expect(resources).toHaveLength(3);
       resources.forEach((resource) => {
@@ -298,7 +298,7 @@ describe('ResourceService', () => {
 
       // 测试前缀不匹配
       const _resources = await resourceService.list({
-        contentType_not_start: ['image/', 'video/'],
+        contentType_not_start: ["image/", "video/"],
       });
       expect(_resources).toHaveLength(1);
       _resources.forEach((resource) => {
@@ -307,8 +307,8 @@ describe('ResourceService', () => {
     });
   });
 
-  describe('countResource', () => {
-    it('should count resources', async () => {
+  describe("countResource", () => {
+    it("should count resources", async () => {
       // 创建测试数据
       await resourceService.create(mockResource());
       await resourceService.create(mockResource());
@@ -321,8 +321,8 @@ describe('ResourceService', () => {
     });
   });
 
-  describe('getResource', () => {
-    it('should get a resource with populated labels', async () => {
+  describe("getResource", () => {
+    it("should get a resource with populated labels", async () => {
       // 创建资源和标签
       const toBeCreated = mockResource();
       await Promise.all(
@@ -342,8 +342,8 @@ describe('ResourceService', () => {
     });
   });
 
-  describe('removeLabel', () => {
-    it('should remove label from all resources', async () => {
+  describe("removeLabel", () => {
+    it("should remove label from all resources", async () => {
       // 创建测试标签
       const labelId1 = new ObjectId().toString();
       await resourceLabelModel.create(mockResourceLabel(labelId1));
@@ -391,7 +391,7 @@ describe('ResourceService', () => {
       );
     });
 
-    it('should handle non-existent label', async () => {
+    it("should handle non-existent label", async () => {
       const toBeCreated = mockResource();
       await Promise.all(
         toBeCreated.labelIds!.map((id) =>

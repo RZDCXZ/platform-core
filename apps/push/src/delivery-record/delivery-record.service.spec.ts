@@ -1,0 +1,671 @@
+import { faker } from "@faker-js/faker";
+import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { getUser, listUsers } from "@haivivi/auth-sdk-ts-fetch";
+import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
+
+import { ChannelService } from "src/channel/channel.service";
+import { Channel, ChannelSchema } from "src/channel/entities/channel.entity";
+import { settings } from "src/config";
+import { CreateMessageDto } from "src/message/dto/create-message.dto";
+import {
+  Message,
+  MessageChannel,
+  MessagePushActionEnum,
+  MessageSchema,
+  MessageStatus,
+} from "src/message/entities/message.entity";
+import { MessageService } from "src/message/message.service";
+import { mockChannel } from "src/message/message.service.spec";
+import { CreateProjectDto } from "src/project/dto/create-project.dto";
+import {
+  Project,
+  ProjectSchema,
+  ProjectStatus,
+} from "src/project/entities/project.entity";
+import { ProjectService } from "src/project/project.service";
+import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
+import {
+  Provider,
+  ProviderSchema,
+  ProviderStatus,
+  ProviderType,
+} from "src/provider/entities/provider.entity";
+import { ProviderService } from "src/provider/provider.service";
+import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";
+import {
+  Recipient,
+  RecipientSchema,
+} from "src/recipient/entities/recipient.entity";
+import { RecipientService } from "src/recipient/recipient.service";
+
+import { DeliveryRecordService } from "./delivery-record.service";
+import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
+import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
+import {
+  DeliveryRecord,
+  DeliveryRecordSchema,
+  DeliveryStatus,
+} from "./entities/delivery-record.entity";
+
+const mockProject = (projectKey: string): CreateProjectDto => ({
+  projectKey,
+  partner: "haivivi.cn",
+  name: faker.string.alphanumeric(),
+  icon: faker.string.alphanumeric(),
+  description: faker.string.alphanumeric(),
+  status: ProjectStatus.ENABLED,
+  createBy: new ObjectId().toString(),
+});
+
+const mockProvider = (projectId: string): CreateProviderDto => ({
+  projectId,
+  status: ProviderStatus.ACTIVE,
+  name: faker.string.alphanumeric(),
+  type: faker.helpers.arrayElement([
+    ProviderType.JIGUANG,
+    ProviderType.UMENG,
+    ProviderType.HUOSHAN,
+  ]),
+  code: faker.string.alphanumeric(),
+  auth: {
+    appKey: faker.string.alphanumeric(),
+    appSecret: faker.string.alphanumeric(),
+    appId: faker.string.alphanumeric(),
+    masterSecret: faker.string.alphanumeric(),
+    accessKeyId: faker.string.alphanumeric(),
+    accessKeySecret: faker.string.alphanumeric(),
+  },
+  createBy: new ObjectId().toString(),
+});
+
+const mockUsers = [
+  {
+    id: new ObjectId().toString(),
+  },
+  {
+    id: new ObjectId().toString(),
+  },
+];
+
+const mockRecipient = (projectId: string): CreateRecipientDto => ({
+  userId: new ObjectId().toString(),
+  projectId,
+  email: faker.internet.email(),
+  phone: faker.phone.number(),
+  language: [],
+  tags: [faker.string.alphanumeric()],
+  preferences: {
+    notification: {
+      allowedNotificationTags: ["a"],
+      blockedNotificationTags: ["b"],
+      doNotDisturbStart: faker.date.past(),
+      doNotDisturbEnd: faker.date.future(),
+      doNotDisturbTimeZone: "Asia/Shanghai",
+    },
+  },
+  createBy: new ObjectId().toString(),
+});
+
+const mockMessage = (
+  projectId: string,
+  appPushChannelId: string,
+): CreateMessageDto => ({
+  projectId,
+  status: MessageStatus.DRAFT,
+  title: faker.string.alphanumeric(),
+  contents: {
+    appPush: {
+      channelId: appPushChannelId,
+      languageItems: [
+        {
+          languageCode: "zh-CN",
+          title: faker.string.alphanumeric(),
+          body: faker.string.alphanumeric(),
+          icon: faker.string.alphanumeric(),
+          imageUrl: faker.string.alphanumeric(),
+          sound: faker.string.alphanumeric(),
+          badge: faker.number.int({ min: 0, max: 100 }),
+          action: {
+            type: MessagePushActionEnum.INTERNAL_ACTION,
+            value: "action",
+          },
+          displayType: "type",
+          displayStyle: "style",
+        },
+      ],
+    },
+  },
+  scheduledAt: dayjs().add(1, "d").toDate(),
+  expiresAt: dayjs().add(3, "d").toDate(),
+  createBy: new ObjectId().toString(),
+});
+
+const mockDeliveryRecord = (
+  projectId: string,
+  messageId: string,
+  providerId: string,
+  recipientId: string,
+): CreateDeliveryRecordDto => ({
+  projectId,
+  providerId,
+  messageId,
+  channel: MessageChannel.APP_PUSH,
+  language: "zh-CN",
+  status: DeliveryStatus.PENDING,
+  userId: new ObjectId().toString(),
+  recipientId,
+  deviceId: new ObjectId().toString(),
+  platform: "iOS",
+  createBy: new ObjectId().toString(),
+});
+
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
+  getUser: jest.fn(),
+  listUsers: jest.fn(),
+}));
+
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
+  getProjectGear: jest.fn(),
+}));
+
+jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
+  getPartner: jest.fn(),
+}));
+
+describe("DeliveryRecordService", () => {
+  let deliveryRecordService: DeliveryRecordService;
+  let projectService: ProjectService;
+  let providerService: ProviderService;
+  let messageService: MessageService;
+  let channelService: ChannelService;
+  let recipientService: RecipientService;
+  let mongoConnection: Connection;
+  let deliveryRecordModel: Model<DeliveryRecord>;
+  let projectModel: Model<Project>;
+  let providerModel: Model<Provider>;
+  let messageModel: Model<Message>;
+  let channelModel: Model<Channel>;
+  let recipientModel: Model<Recipient>;
+
+  const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-delivery-record-test`;
+
+  // 测试前的准备工作
+  beforeAll(async () => {
+    // 连接测试数据库
+    mongoConnection = (await connect(mongoUrl)).connection;
+    deliveryRecordModel = mongoConnection.model<DeliveryRecord>(
+      DeliveryRecord.name,
+      DeliveryRecordSchema,
+    );
+    projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
+    providerModel = mongoConnection.model<Provider>(
+      Provider.name,
+      ProviderSchema,
+    );
+    messageModel = mongoConnection.model<Message>(Message.name, MessageSchema);
+    channelModel = mongoConnection.model<Channel>(Channel.name, ChannelSchema);
+    recipientModel = mongoConnection.model<Recipient>(
+      Recipient.name,
+      RecipientSchema,
+    );
+
+    // 创建测试模块
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        ProjectService,
+        {
+          provide: getModelToken(Project.name),
+          useValue: projectModel,
+        },
+        ProviderService,
+        {
+          provide: getModelToken(Provider.name),
+          useValue: providerModel,
+        },
+        DeliveryRecordService,
+        {
+          provide: getModelToken(DeliveryRecord.name),
+          useValue: deliveryRecordModel,
+        },
+        MessageService,
+        {
+          provide: getModelToken(Message.name),
+          useValue: messageModel,
+        },
+        ChannelService,
+        {
+          provide: getModelToken(Channel.name),
+          useValue: channelModel,
+        },
+        RecipientService,
+        {
+          provide: getModelToken(Recipient.name),
+          useValue: recipientModel,
+        },
+      ],
+    }).compile();
+
+    deliveryRecordService = module.get<DeliveryRecordService>(
+      DeliveryRecordService,
+    );
+    projectService = module.get<ProjectService>(ProjectService);
+    providerService = module.get<ProviderService>(ProviderService);
+    messageService = module.get<MessageService>(MessageService);
+    channelService = module.get<ChannelService>(ChannelService);
+    recipientService = module.get<RecipientService>(RecipientService);
+    (getUser as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+    (getProjectGear as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+    (listUsers as jest.Mock).mockResolvedValue({
+      data: mockUsers,
+      response: {
+        status: 200,
+      },
+    });
+    (getPartner as jest.Mock).mockResolvedValue({
+      data: {},
+      response: {
+        status: 200,
+      },
+    });
+  });
+
+  // 所有测试完成后清理数据库连接
+  afterAll(async () => {
+    await mongoConnection.dropDatabase();
+    await mongoConnection.close();
+  });
+
+  // 每个测试用例后清理数据
+  afterEach(async () => {
+    const collections = mongoConnection.collections;
+    for (const key in collections) {
+      const collection = collections[key];
+      await collection?.deleteMany({});
+    }
+  });
+
+  // 验证服务和模型是否正确定义
+  it("should be defined", () => {
+    expect(deliveryRecordModel).toBeDefined();
+    expect(deliveryRecordService).toBeDefined();
+  });
+
+  describe("createDeliveryRecord", () => {
+    it("should create a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const toBeCreated = mockDeliveryRecord(
+        project.id,
+        message.id,
+        provider.id,
+        recipient.id,
+      );
+      const deliveryRecord = await deliveryRecordService.create(toBeCreated);
+
+      expect(deliveryRecord).toBeDefined();
+      expect(deliveryRecord).toMatchObject(toBeCreated);
+    });
+  });
+
+  describe("updateDeliveryRecord", () => {
+    it("should update a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        await mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      const updateDto: UpdateDeliveryRecordDto = {
+        language: "en-US",
+      };
+      const updated = await deliveryRecordService.update(
+        deliveryRecord.id,
+        updateDto,
+      );
+
+      expect(updated).toBeDefined();
+      expect(updated?.language).toBe(updateDto.language);
+    });
+  });
+
+  describe("listDeliveryRecord", () => {
+    it("should list delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+
+      const deliveryRecords = await deliveryRecordService.list({});
+      expect(deliveryRecords).toBeDefined();
+      expect(deliveryRecords).toHaveLength(3);
+    });
+
+    it("should list channel include deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const deliveryRecord1 = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+
+      let deliveryRecords = await deliveryRecordService.list({});
+      expect(deliveryRecords).toBeDefined();
+      expect(deliveryRecords).toHaveLength(3);
+
+      await deliveryRecordService.delete(deliveryRecord1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      deliveryRecords = await deliveryRecordService.list({});
+      expect(deliveryRecords).toHaveLength(2);
+
+      deliveryRecords = await deliveryRecordService.list({ withDeleted: true });
+      expect(deliveryRecords).toHaveLength(3);
+    });
+
+    it("should list delivery record only deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const deliveryRecord1 = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+
+      let deliveryRecords = await deliveryRecordService.list({});
+      expect(deliveryRecords).toBeDefined();
+      expect(deliveryRecords).toHaveLength(3);
+
+      await deliveryRecordService.delete(deliveryRecord1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      deliveryRecords = await deliveryRecordService.list({});
+      expect(deliveryRecords).toHaveLength(2);
+
+      deliveryRecords = await deliveryRecordService.list({ onlyDeleted: true });
+      expect(deliveryRecords).toHaveLength(1);
+    });
+  });
+
+  describe("countDeliveryRecord", () => {
+    it("should count delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+
+      const count = await deliveryRecordService.count({});
+      expect(count).toBeDefined();
+      expect(count).toBe(3);
+    });
+  });
+
+  describe("getDeliveryRecord", () => {
+    it("should get a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const created = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      const found = await deliveryRecordService.get(created.id);
+
+      expect(found).toBeDefined();
+      expect(found?.id).toBe(created.id);
+    });
+
+    it("should return null for non-existent delivery record", async () => {
+      const found = await deliveryRecordService.get(
+        faker.database.mongodbObjectId(),
+      );
+      expect(found).toBeNull();
+    });
+  });
+
+  describe("deleteDeliveryRecord", () => {
+    it("should delete a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.delete(deliveryRecord.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const deleted = await deliveryRecordModel.findById(deliveryRecord.id);
+      expect(deleted?.deleteAt).toBeDefined();
+    });
+  });
+
+  describe("restoreDeliveryRecord", () => {
+    it("should restore a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      await deliveryRecordService.delete(deliveryRecord.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const deleted = await deliveryRecordModel.findById(deliveryRecord.id);
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBeDefined();
+
+      const restored = await deliveryRecordService.restore(deliveryRecord.id);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
+    });
+  });
+
+  describe("recallDeliveryRecord", () => {
+    it("should recall a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+
+      const recalled = await deliveryRecordService.recall(deliveryRecord.id);
+      expect(recalled).toBeDefined();
+      expect(recalled?.status).toBe(DeliveryStatus.RECALLED);
+    });
+
+    it("should throw NotFoundException when recalling non-existent delivery record", async () => {
+      const nonExistentId = new ObjectId().toString();
+      await expect(deliveryRecordService.recall(nonExistentId)).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERY_RECORD_NOT_FOUND",
+          }),
+        }),
+      );
+    });
+  });
+
+  describe("recallByMessageId", () => {
+    it("should recall all delivery records for a message", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
+      // 创建多个投递记录
+      const deliveryRecord1 = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+      const deliveryRecord2 = await deliveryRecordService.create(
+        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+      );
+
+      // 调用recallByMessageId
+      const result = await deliveryRecordService.recallByMessageId(message.id);
+      expect(result.modifiedCount).toBe(2);
+
+      // 验证所有投递记录的状态都已更新
+      const updatedRecord1 = await deliveryRecordModel.findById(
+        deliveryRecord1.id,
+      );
+      const updatedRecord2 = await deliveryRecordModel.findById(
+        deliveryRecord2.id,
+      );
+
+      expect(updatedRecord1?.status).toBe(DeliveryStatus.RECALLED);
+      expect(updatedRecord2?.status).toBe(DeliveryStatus.RECALLED);
+    });
+
+    it("should handle message with no delivery records", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(
+        mockMessage(project.id, appPushChannel.id),
+      );
+
+      // 调用recallByMessageId
+      const result = await deliveryRecordService.recallByMessageId(message.id);
+      expect(result.modifiedCount).toBe(0);
+    });
+  });
+});

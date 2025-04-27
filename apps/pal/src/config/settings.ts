@@ -1,98 +1,98 @@
-import { env } from './env';
+import { env } from "./env";
 
 export const settings = env({
   port: 9527,
-  prefix: '/pal/v1',
+  prefix: "/pal/v1",
   mqtt: {
-    url: 'mqtt://localhost:1883',
-    username: 'admin',
-    password: 'admin',
-    group: 'haivivi',
-    prefix: 'haivivi/',
-    clientId: 'pal_server_' + Math.random().toString(16).substring(2, 10),
+    url: "mqtt://localhost:1883",
+    username: "admin",
+    password: "admin",
+    group: "haivivi",
+    prefix: "haivivi/",
+    clientId: "pal_server_" + Math.random().toString(16).substring(2, 10),
     keepalive: 20,
     reconnectPeriod: 1000,
     resubscribe: true,
     virtualDeviceModified: {
-      topic: 'svc-push/pal/virtual-device',
+      topic: "svc-push/pal/virtual-device",
       enabled: false,
     },
     voiceModified: {
-      topic: 'svc-push/pal/voice',
+      topic: "svc-push/pal/voice",
       enabled: false,
     },
     characterModified: {
-      topic: 'svc-push/pal/character',
+      topic: "svc-push/pal/character",
       enabled: false,
     },
     chatTopicModified: {
-      topic: 'svc-push/pal/chat-topic',
+      topic: "svc-push/pal/chat-topic",
       enabled: false,
     },
   },
   mongo: {
-    url: 'mongodb://localhost:27017/haivivi-local',
-    testBaseUrl: 'mongodb://localhost:27017',
+    url: "mongodb://localhost:27017/haivivi-local",
+    testBaseUrl: "mongodb://localhost:27017",
   },
   memcached: {
-    url: 'localhost:11211',
+    url: "localhost:11211",
   },
   redis: {
-    host: 'localhost',
+    host: "localhost",
   },
   redisLru: {
-    host: 'localhost',
+    host: "localhost",
   },
   swagger: {
-    username: 'admin',
-    password: 'Hai12345',
+    username: "admin",
+    password: "Hai12345",
   },
   oss: {
-    domain: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat',
-    endpoint: 'https://minio-api.z-ctyun-stage.36node.com',
-    accessKeyId: 'X5stX43sF6CcCofpv0oa',
-    accessKeySecret: 'CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH',
-    bucket: 'haivivi-uat',
-    region: 'cn',
+    domain: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat",
+    endpoint: "https://minio-api.z-ctyun-stage.36node.com",
+    accessKeyId: "X5stX43sF6CcCofpv0oa",
+    accessKeySecret: "CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH",
+    bucket: "haivivi-uat",
+    region: "cn",
     forcePathStyle: true,
     requestTimeout: 3000,
     maxSockets: 3000,
   },
   init: {
     namespace: {
-      name: 'bubblepal',
-      key: 'bubblepal.haivivi.cn',
+      name: "bubblepal",
+      key: "bubblepal.haivivi.cn",
     },
     device: {
-      bu: 'bubblepal',
+      bu: "bubblepal",
     },
   },
   subscription: {
     triggerBufferTime: 3 * 24, // 订阅触发缓冲时间 单位：小时
   },
   auth: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: "http://localhost:9527",
   },
   pms: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: "http://localhost:9530",
   },
   aiot: {
-    endpoint: 'https://api.v18.uat.haivivi.com',
+    endpoint: "http://localhost:9528",
     project: {
-      key: 'bubblepal.haivivi.cn',
+      key: "bubblepal.haivivi.cn",
     },
   },
   authentication: {
-    key: 'root-session-key',
+    key: "root-session-key",
   },
   access: {
     control: {
-      file: 'access.yaml',
+      file: "access.yaml",
       watch: false,
     },
   },
   json: {
-    limit: '200kb',
+    limit: "200kb",
   },
   checkInPoint: 5,
 });

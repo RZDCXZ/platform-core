@@ -2,26 +2,26 @@ import {
   BadRequestException,
   Injectable,
   UnauthorizedException,
-} from '@nestjs/common';
-import { PassportStrategy } from '@nestjs/passport';
-import { lodash } from '@repo/ts-utils/lodash';
-import { validateOrReject } from 'class-validator';
-import { Request } from 'express';
-import { Strategy } from 'passport-local';
+} from "@nestjs/common";
+import { PassportStrategy } from "@nestjs/passport";
+import { lodash } from "@repo/ts-utils/lodash";
+import { validateOrReject } from "class-validator";
+import { Request } from "express";
+import { Strategy } from "passport-local";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { LoginSessionByPhoneDto } from 'src/session/dto/login-session.dto';
-import { UserService } from 'src/user';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { LoginSessionByPhoneDto } from "src/session/dto/login-session.dto";
+import { UserService } from "src/user";
 
-import { PassportAuth } from './dto/passport-request.dto';
+import { PassportAuth } from "./dto/passport-request.dto";
 
 @Injectable()
-export class PhoneStrategy extends PassportStrategy(Strategy, 'phone') {
+export class PhoneStrategy extends PassportStrategy(Strategy, "phone") {
   constructor(private userService: UserService) {
     super({
-      usernameField: 'phone',
-      passwordField: 'code',
+      usernameField: "phone",
+      passwordField: "code",
       passReqToCallback: true,
     });
   }
@@ -37,7 +37,7 @@ export class PhoneStrategy extends PassportStrategy(Strategy, 'phone') {
     dto.scope = request.body.scope;
     dto.dialingPrefix = request.body.dialingPrefix;
 
-    const clientIp = lodash.get(request, 'headers.x-client-ip', '') as string;
+    const clientIp = lodash.get(request, "headers.x-client-ip", "") as string;
 
     try {
       await validateOrReject(dto);
@@ -64,8 +64,8 @@ export class PhoneStrategy extends PassportStrategy(Strategy, 'phone') {
       }
 
       throw new UnauthorizedException({
-        message: 'User phone wrong',
-        code: 'USER_PHONE_WRONG',
+        message: "User phone wrong",
+        code: "USER_PHONE_WRONG",
       });
     }
 

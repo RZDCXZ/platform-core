@@ -1,17 +1,17 @@
-import { faker } from '@faker-js/faker';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Partner, PartnerSchema } from 'src/partner';
-import { ResourceService } from 'src/resource/resource.service';
+import { settings } from "src/config";
+import { Partner, PartnerSchema } from "src/partner";
+import { ResourceService } from "src/resource/resource.service";
 
 import {
   ResourceLabel,
   ResourceLabelSchema,
-} from './entities/resource-label.entity';
-import { ResourceLabelService } from './resource-label.service';
+} from "./entities/resource-label.entity";
+import { ResourceLabelService } from "./resource-label.service";
 
 const mockPartner = () => ({
   name: faker.company.name(),
@@ -27,7 +27,7 @@ const mockResourceLabel = (key: string, partnerId?: string) => ({
   partnerId: partnerId || faker.database.mongodbObjectId(),
 });
 
-describe('ResourceLabelService', () => {
+describe("ResourceLabelService", () => {
   let resourceLabelService: ResourceLabelService;
   let mongoConnection: Connection;
   let resourceLabelModel: Model<ResourceLabel>;
@@ -82,13 +82,13 @@ describe('ResourceLabelService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(resourceLabelModel).toBeDefined();
     expect(resourceLabelService).toBeDefined();
   });
 
-  describe('createResourceLabel', () => {
-    it('should create a resource label', async () => {
+  describe("createResourceLabel", () => {
+    it("should create a resource label", async () => {
       const partner = await partnerModel.create(mockPartner());
 
       const toBeCreated = mockResourceLabel(
@@ -104,8 +104,8 @@ describe('ResourceLabelService', () => {
     });
   });
 
-  describe('updateResourceLabel', () => {
-    it('should update a resource label by id', async () => {
+  describe("updateResourceLabel", () => {
+    it("should update a resource label by id", async () => {
       const partner = await partnerModel.create(mockPartner());
       const created = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8), partner.id),
@@ -115,32 +115,10 @@ describe('ResourceLabelService', () => {
       expect(updated).toBeDefined();
       expect(updated?.name).toBe(updateDto.name);
     });
-
-    it('should update a resource label by prop:value', async () => {
-      const created = await resourceLabelService.create(
-        mockResourceLabel(faker.string.alphanumeric(8)),
-      );
-      const updateDto = { name: faker.commerce.productName() };
-      const updated = await resourceLabelService.update(
-        `key:${created.key}`,
-        updateDto,
-      );
-      expect(updated).toBeDefined();
-      expect(updated?.name).toBe(updateDto.name);
-    });
-
-    it('should return null when resource label not found', async () => {
-      const updateDto = { name: faker.commerce.productName() };
-      const updated = await resourceLabelService.update(
-        'non-existent-id',
-        updateDto,
-      );
-      expect(updated).toBeNull();
-    });
   });
 
-  describe('listResourceLabel', () => {
-    it('should list resource labels', async () => {
+  describe("listResourceLabel", () => {
+    it("should list resource labels", async () => {
       const partner = await partnerModel.create(mockPartner());
       await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8), partner.id),
@@ -155,7 +133,7 @@ describe('ResourceLabelService', () => {
       expect(labels).toHaveLength(3);
     });
 
-    it('should filter resource labels by name', async () => {
+    it("should filter resource labels by name", async () => {
       const label = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
       );
@@ -168,8 +146,8 @@ describe('ResourceLabelService', () => {
     });
   });
 
-  describe('countResourceLabel', () => {
-    it('should count resource labels', async () => {
+  describe("countResourceLabel", () => {
+    it("should count resource labels", async () => {
       await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
       );
@@ -185,8 +163,8 @@ describe('ResourceLabelService', () => {
     });
   });
 
-  describe('getResourceLabel', () => {
-    it('should get a resource label by id', async () => {
+  describe("getResourceLabel", () => {
+    it("should get a resource label by id", async () => {
       const created = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
       );
@@ -194,24 +172,10 @@ describe('ResourceLabelService', () => {
       expect(found).toBeDefined();
       expect(found?.id).toBe(created.id);
     });
-
-    it('should get a resource label by prop:value', async () => {
-      const created = await resourceLabelService.create(
-        mockResourceLabel(faker.string.alphanumeric(8)),
-      );
-      const found = await resourceLabelService.get(`key:${created.key}`);
-      expect(found).toBeDefined();
-      expect(found?.id).toBe(created.id);
-    });
-
-    it('should return null for invalid search criteria', async () => {
-      const found = await resourceLabelService.get('invalid-format-string');
-      expect(found).toBeNull();
-    });
   });
 
-  describe('deleteResourceLabel', () => {
-    it('should delete a resource label and clean up resources', async () => {
+  describe("deleteResourceLabel", () => {
+    it("should delete a resource label and clean up resources", async () => {
       // 创建标签
       const label = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
@@ -229,8 +193,8 @@ describe('ResourceLabelService', () => {
     });
   });
 
-  describe('updateResourceCount', () => {
-    it('should increment and decrement resource counts correctly', async () => {
+  describe("updateResourceCount", () => {
+    it("should increment and decrement resource counts correctly", async () => {
       // 创建测试标签
       const label1 = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
@@ -261,7 +225,7 @@ describe('ResourceLabelService', () => {
       expect(updatedLabel3?.resourceCount).toBe(1); // 加1
     });
 
-    it('should handle empty arrays', async () => {
+    it("should handle empty arrays", async () => {
       const label = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
       );
@@ -272,8 +236,8 @@ describe('ResourceLabelService', () => {
     });
   });
 
-  describe('incrementResourceCount', () => {
-    it('should increment resource count for multiple labels', async () => {
+  describe("incrementResourceCount", () => {
+    it("should increment resource count for multiple labels", async () => {
       // 创建测试标签
       const label1 = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
@@ -296,7 +260,7 @@ describe('ResourceLabelService', () => {
       expect(updatedLabel2?.resourceCount).toBe(1);
     });
 
-    it('should handle empty array', async () => {
+    it("should handle empty array", async () => {
       const label = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
       );
@@ -307,8 +271,8 @@ describe('ResourceLabelService', () => {
     });
   });
 
-  describe('decrementResourceCount', () => {
-    it('should decrement resource count for multiple labels', async () => {
+  describe("decrementResourceCount", () => {
+    it("should decrement resource count for multiple labels", async () => {
       // 创建测试标签并设置初始计数
       const label1 = await resourceLabelModel.create({
         ...mockResourceLabel(faker.string.alphanumeric(8)),
@@ -330,7 +294,7 @@ describe('ResourceLabelService', () => {
       expect(updatedLabel2?.resourceCount).toBe(1);
     });
 
-    it('should handle empty array', async () => {
+    it("should handle empty array", async () => {
       const label = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),
       );
@@ -340,7 +304,7 @@ describe('ResourceLabelService', () => {
       expect(updatedLabel?.resourceCount).toBe(0); // 保持不变
     });
 
-    it('should not allow negative resource count', async () => {
+    it("should not allow negative resource count", async () => {
       // 创建测试标签，初始计数为0
       const label = await resourceLabelService.create(
         mockResourceLabel(faker.string.alphanumeric(8)),

@@ -1,24 +1,24 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model, Query, Types } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model, Query, Types } from "mongoose";
 
-import { settings } from 'src/config';
-import { Counter, CounterSchema, CounterService } from 'src/counter';
+import { settings } from "src/config";
+import { Counter, CounterSchema, CounterService } from "src/counter";
 
-import { CreateProjectDto } from './dto/create-project.dto';
-import { Project, ProjectSchema } from './entities/project.entity';
-import { ProjectService } from './project.service';
+import { CreateProjectDto } from "./dto/create-project.dto";
+import { Project, ProjectSchema } from "./entities/project.entity";
+import { ProjectService } from "./project.service";
 
 const mockProject: CreateProjectDto = {
-  name: 'mock',
-  key: 'mock',
-  desc: '123456',
+  name: "mock",
+  key: "mock",
+  desc: "123456",
 };
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-project-server-test`;
 
-describe('ProjectService', () => {
+describe("ProjectService", () => {
   let mongoConnection: Connection;
   let service: ProjectService;
   let projectModel: Model<Project>;
@@ -62,30 +62,30 @@ describe('ProjectService', () => {
     }
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createProject', () => {
-    it('should create a project', async () => {
+  describe("createProject", () => {
+    it("should create a project", async () => {
       const owner = new Types.ObjectId().toString();
       const project = await service.create(owner, mockProject);
 
       expect(project).toBeDefined();
       expect(project).toMatchObject({ ...mockProject, owner });
 
-      await service.create(owner, { key: 'test-counter1' });
+      await service.create(owner, { key: "test-counter1" });
       const counterProject = await service.create(owner, {
-        key: 'test-counter2',
+        key: "test-counter2",
       });
       expect(counterProject).toBeDefined();
-      expect(counterProject.name).toBe('项目2');
+      expect(counterProject.name).toBe("项目2");
     });
   });
 
-  describe('countProject', () => {
-    it('should count projects', async () => {
+  describe("countProject", () => {
+    it("should count projects", async () => {
       const owner = new Types.ObjectId().toString();
       await service.create(owner, mockProject);
 
@@ -94,14 +94,14 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('listProjects', () => {
-    it('should list projects', async () => {
+  describe("listProjects", () => {
+    it("should list projects", async () => {
       const owner1 = new Types.ObjectId().toString();
       const owner2 = new Types.ObjectId().toString();
       await service.create(owner1, mockProject);
       await service.create(owner2, {
         ...mockProject,
-        key: 'mock2',
+        key: "mock2",
         collaborators: [owner1],
       });
 
@@ -110,21 +110,21 @@ describe('ProjectService', () => {
 
       // list with updateAt filter
       projects = await service.list({
-        updateAt_gte: dayjs().subtract(2, 'hour').toDate(),
-        updateAt_lte: dayjs().subtract(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(2, "hour").toDate(),
+        updateAt_lte: dayjs().subtract(1, "hour").toDate(),
       });
       expect(projects).toHaveLength(0);
 
       projects = await service.list({
-        updateAt_gte: dayjs().subtract(1, 'hour').toDate(),
-        updateAt_lte: dayjs().add(1, 'hour').toDate(),
+        updateAt_gte: dayjs().subtract(1, "hour").toDate(),
+        updateAt_lte: dayjs().add(1, "hour").toDate(),
       });
       expect(projects).toHaveLength(2);
     });
   });
 
-  describe('getProject', () => {
-    it('should get a project', async () => {
+  describe("getProject", () => {
+    it("should get a project", async () => {
       const owner = new Types.ObjectId().toString();
       const project = await service.create(owner, mockProject);
       const found = await service.get(project.id);
@@ -134,8 +134,8 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('getProjectByKeyOrId', () => {
-    it('should get a project', async () => {
+  describe("getProjectByKeyOrId", () => {
+    it("should get a project", async () => {
       const owner = new Types.ObjectId().toString();
       const project = await service.create(owner, mockProject);
       const foundById = await service.getByKeyOrId(project.id);
@@ -150,34 +150,34 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('updateProject', () => {
-    it('should update a project', async () => {
+  describe("updateProject", () => {
+    it("should update a project", async () => {
       const owner = new Types.ObjectId().toString();
       const project = await service.create(owner, mockProject);
-      const updateDoc = { name: 'updated name' };
+      const updateDoc = { name: "updated name" };
       const updated = await service.update(project.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('upsertProject', () => {
-    it.only('should upsert a project', async () => {
+  describe("upsertProject", () => {
+    it.only("should upsert a project", async () => {
       const owner = new Types.ObjectId().toString();
-      const key = 'test-upsert';
-      const project = await service.upsert(owner, { key, desc: '11' });
+      const key = "test-upsert";
+      const project = await service.upsert(owner, { key, desc: "11" });
 
       expect(project).toBeDefined();
-      expect(project).toMatchObject({ key, desc: '11' });
+      expect(project).toMatchObject({ key, desc: "11" });
 
-      const project1 = await service.upsert(owner, { key, desc: '22' });
+      const project1 = await service.upsert(owner, { key, desc: "22" });
       expect(project1.id).toBe(project.id);
-      expect(project1.desc).toBe('22');
+      expect(project1.desc).toBe("22");
     });
   });
 
-  describe('deleteProject', () => {
-    it('should delete a project', async () => {
+  describe("deleteProject", () => {
+    it("should delete a project", async () => {
       const owner = new Types.ObjectId().toString();
       const project = await service.create(owner, mockProject);
       await service.delete(project.id);
@@ -186,10 +186,10 @@ describe('ProjectService', () => {
     });
   });
 
-  describe('generateShortId', () => {
-    it('should generate a unique shortId', async () => {
+  describe("generateShortId", () => {
+    it("should generate a unique shortId", async () => {
       jest
-        .spyOn(projectModel, 'findOne')
+        .spyOn(projectModel, "findOne")
         .mockReturnThis()
         .mockReturnValue({
           exec: jest.fn().mockResolvedValueOnce({}),
@@ -205,12 +205,12 @@ describe('ProjectService', () => {
       expect(shortId).toHaveLength(length);
     });
 
-    it('should throw an error if unable to generate a unique shortId', async () => {
+    it("should throw an error if unable to generate a unique shortId", async () => {
       jest
-        .spyOn(projectModel, 'findOne')
+        .spyOn(projectModel, "findOne")
         .mockReturnThis()
         .mockReturnValue({
-          exec: jest.fn().mockResolvedValue({ key: '1' }),
+          exec: jest.fn().mockResolvedValue({ key: "1" }),
         } as unknown as Query<Project, any>);
 
       const length = 6;

@@ -1,7 +1,7 @@
-import { PartialType } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { PartialType } from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
-import { CreateCharacterDto } from './create-character.dto';
+import { CreateCharacterDto } from "./create-character.dto";
 
 export class UpdateCharacterDto extends PartialType(CreateCharacterDto) {
   /**
@@ -9,26 +9,26 @@ export class UpdateCharacterDto extends PartialType(CreateCharacterDto) {
    */
   @IsOptional()
   @IsString()
-  'designer.name'?: string;
+  "designer.name"?: string;
 
   /**
    * 设计者头像
    */
   @IsOptional()
   @IsString()
-  'designer.avatar'?: string;
+  "designer.avatar"?: string;
 
   /**
    * 动画作者姓名
    */
   @IsOptional()
   @IsString()
-  'animator.name'?: string;
+  "animator.name"?: string;
 
   /**
    * 动画作者头像
    */
   @IsOptional()
   @IsString()
-  'animator.avatar'?: string;
+  "animator.avatar"?: string;
 }

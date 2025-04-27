@@ -1,5 +1,5 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import {
   IsArray,
   IsEnum,
@@ -7,28 +7,28 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 import {
   MessageResource,
   MessageType,
   PublishMessage,
-} from 'src/publish-message/entities/publish-message.entity';
+} from "src/publish-message/entities/publish-message.entity";
 
 export enum InboxMessageStatus {
   /**
    * 已读
    */
-  READ = 'READ',
+  READ = "READ",
 
   /**
    * 未读
    */
-  UNREAD = 'UNREAD',
+  UNREAD = "UNREAD",
 }
 
 @Schema()
@@ -60,7 +60,7 @@ export class InboxMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(InboxMessageStatus)
-  @ApiProperty({ enum: InboxMessageStatus, enumName: 'InboxMessageStatus' })
+  @ApiProperty({ enum: InboxMessageStatus, enumName: "InboxMessageStatus" })
   @Prop({ default: InboxMessageStatus.UNREAD })
   status: InboxMessageStatus;
 
@@ -69,7 +69,7 @@ export class InboxMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageType)
-  @ApiProperty({ enum: MessageType, enumName: 'MessageType' })
+  @ApiProperty({ enum: MessageType, enumName: "MessageType" })
   @Prop()
   type: MessageType;
 

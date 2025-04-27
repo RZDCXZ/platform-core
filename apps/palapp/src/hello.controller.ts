@@ -1,38 +1,38 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get } from "@nestjs/common";
 import {
   ApiOkResponse,
   ApiOperation,
   ApiProperty,
   ApiTags,
-} from '@nestjs/swagger';
+} from "@nestjs/swagger";
 
-import { Public } from './auth';
+import { Public } from "./auth";
 
 class HealthCheckResult {
   @ApiProperty({
-    name: 'message',
-    type: 'string',
+    name: "message",
+    type: "string",
   })
   message: string;
 }
 
 @Public()
-@ApiTags('health')
-@Controller('/hello')
+@ApiTags("health")
+@Controller("/hello")
 export class HelloController {
   /**
    * health check
    */
   @ApiOperation({
-    operationId: 'hello',
-    summary: 'Retrieve a message for health check.',
+    operationId: "hello",
+    summary: "Retrieve a message for health check.",
   })
   @ApiOkResponse({
-    description: 'Returns a health check result with a greeting message.',
+    description: "Returns a health check result with a greeting message.",
     type: HealthCheckResult,
   })
   @Get()
   getHello(): HealthCheckResult {
-    return { message: 'Hello World!' };
+    return { message: "Hello World!" };
   }
 }

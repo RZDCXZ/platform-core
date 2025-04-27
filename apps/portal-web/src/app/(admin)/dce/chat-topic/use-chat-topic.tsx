@@ -1,0 +1,242 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
+
+import { useAuthContext } from "@/contexts/auth";
+import { type TunedLLM } from "@/features/character";
+import type { ChatTopic } from "@/features/chat-topics";
+import {
+  generateQueryString,
+  parseAndSetFormValues,
+  sortingStateToString,
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { permissions, checkPermission } from "@/lib/route";
+
+import {
+  createCharacterAction,
+  deleteChatTopicsAction,
+  updateChatTopicAction,
+} from "./action";
+import { createChatTopicSchema, searchDceChatTopicSchema } from "./schema";
+import type {
+  CreateChatTopicSchemaType,
+  SearchDceChatTopicSchemaType,
+} from "./schema";
+
+interface HookProp {
+  pageSize: number;
+  pageIndex: number;
+  sorting?: string;
+  total: number;
+  tunedLlms?: TunedLLM[];
+  chatTopics: ChatTopic[];
+}
+
+const useHook = ({
+  pageIndex,
+  pageSize,
+  sorting,
+  total,
+  tunedLlms,
+  chatTopics,
+}: HookProp) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const toaster = useToast();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const createRef = useRef<HTMLDialogElement>(null);
+  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [toBeDelete, setToBeDelete] = useState<ChatTopic>();
+  const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
+  const [openDrawer, setOpenDrawer] = useState<boolean>(false);
+
+  const tunedLlmOptions = useMemo(
+    () =>
+      tunedLlms &&
+      tunedLlms.map((item) => ({ label: item.name, value: item.id })),
+    [tunedLlms],
+  );
+
+  const {
+    control: filterControl,
+    handleSubmit,
+    reset,
+    watch,
+    setValue,
+  } = useForm<SearchDceChatTopicSchemaType>({
+    resolver: zodResolver(searchDceChatTopicSchema),
+    defaultValues: {
+      title_like: "",
+      tunedLLMId: "",
+    },
+  });
+
+  useEffect(() => {
+    parseAndSetFormValues<SearchDceChatTopicSchemaType>(
+      searchParams,
+      setValue,
+      watch,
+    );
+  }, [searchParams, setValue, watch]);
+
+  const handleSearch = handleSubmit((data) => {
+    const queryString = generateQueryString({
+      ...data,
+      pageIndex: 0,
+      pageSize,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  });
+
+  const handlePageChange = (index: number, size: number) => {
+    const queryString = generateQueryString({
+      ...watch(),
+      pageIndex: index,
+      pageSize: size,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  };
+
+  const handleSortChange = (sortingState: SortingState) => {
+    const queryString = generateQueryString({
+      ...watch(),
+      pageIndex: 0,
+      pageSize,
+      sort: sortingStateToString(sortingState),
+    });
+    router.push(`?${queryString}`);
+  };
+
+  const handleUpdateChatTopic = async ({
+    rowIndex,
+    columnId,
+    value,
+  }: UpdateFieldDto) => {
+    setIsLoading(true);
+    const chatTopic = chatTopics[rowIndex];
+    try {
+      const response = await updateChatTopicAction(chatTopic.id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("聊天主题列表已更新");
+      } else {
+        toaster.error(response.message || "聊天主题列表更新失败");
+      }
+    } catch (error) {
+      toaster.error("更新失败，请重试");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const {
+    control: createControl,
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = useForm<CreateChatTopicSchemaType>({
+    resolver: zodResolver(createChatTopicSchema),
+    defaultValues: {
+      title: "",
+      subtitle: "subtitle",
+    },
+  });
+
+  const handleCreateChatTopic = handleSubmitCreate(async (data) => {
+    setIsLoading(true);
+    const response = await createCharacterAction({
+      ...data,
+    });
+    if (response.success) {
+      toaster.success("聊天主题创建成功");
+      resetCreate();
+      reset();
+      createRef.current?.close();
+    } else if (response.errors) {
+      Object.entries(response.errors).forEach(([key, value]) => {
+        setErrorCreate(key as keyof CreateChatTopicSchemaType, {
+          message: value,
+        });
+      });
+    } else {
+      toaster.error(response.message || "聊天主题创建失败");
+    }
+    setIsLoading(false);
+  });
+
+  const {
+    state: { user },
+  } = useAuthContext();
+
+  useEffect(() => {
+    const deletePermission = checkPermission({
+      requiredPermissions: [permissions.dce.delete],
+      userPermissions: user?.permissions || [],
+    });
+    setCanDelete(deletePermission);
+  }, [user?.permissions]);
+
+  const showDeleteConfirm = (id: ChatTopic["id"]) => {
+    deleteConfirmRef.current?.showModal();
+    setToBeDelete(chatTopics.find(({ id: cid }) => cid === id));
+  };
+
+  const handleDelete = async () => {
+    if (toBeDelete) {
+      try {
+        const response = await deleteChatTopicsAction(toBeDelete.id);
+        if (response.success) {
+          toaster.success("聊天主题删除成功");
+        } else {
+          toaster.error(response.message || "聊天主题删除失败");
+        }
+      } catch (error) {
+        toaster.error("删除失败，请重试");
+      } finally {
+        setIsLoading(false);
+      }
+    }
+  };
+
+  return {
+    pageIndex,
+    pageSize,
+    sorting,
+    total,
+    filterControl,
+    handleSearch,
+    reset,
+    tunedLlmOptions,
+    chatTopics,
+    handleSortChange,
+    handlePageChange,
+    handleUpdateChatTopic,
+    createControl,
+    handleCreateChatTopic,
+    createRef,
+    isLoading,
+    deleteConfirmRef,
+    canDelete,
+    toBeDelete,
+    showDeleteConfirm,
+    handleDelete,
+    chatTopic,
+    setChatTopic,
+    openDrawer,
+    setOpenDrawer,
+  };
+};
+
+const [useChatTopic, ChatTopicProvider] = createHookedContext(useHook);
+export { ChatTopicProvider, useChatTopic };

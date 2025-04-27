@@ -4,28 +4,28 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { StockTxnDoc } from '../entities/stock-txn.entity';
+import { StockTxnDoc } from "../entities/stock-txn.entity";
 
 const sortParams = getSortParams(StockTxnDoc);
 
 export class ListStockTxnQuery extends IntersectionType(
   PartialType(
     PickType(StockTxnDoc, [
-      'method',
-      'type',
-      'completeAt',
-      'uid',
-      'status',
+      "method",
+      "type",
+      "completeAt",
+      "uid",
+      "status",
     ] as const),
   ),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * ID精确查询

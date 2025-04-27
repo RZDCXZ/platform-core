@@ -1,13 +1,13 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from "@nestjs/swagger";
 import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { StockTxnOutboundType } from 'src/stock-txn';
+import { StockTxnOutboundType } from "src/stock-txn";
 
 export class OutboundDeviceDto {
   /**
@@ -15,7 +15,7 @@ export class OutboundDeviceDto {
    */
   @IsNotEmpty()
   @IsEnum(StockTxnOutboundType)
-  @ApiProperty({ enum: StockTxnOutboundType, enumName: 'StockTxnOutboundType' })
+  @ApiProperty({ enum: StockTxnOutboundType, enumName: "StockTxnOutboundType" })
   outboundType: StockTxnOutboundType;
 
   /**

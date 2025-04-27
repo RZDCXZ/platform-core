@@ -1,4 +1,4 @@
-import { InjectQueue } from '@nestjs/bull';
+import { InjectQueue } from "@nestjs/bull";
 import {
   Body,
   Controller,
@@ -8,31 +8,31 @@ import {
   Query,
   Request,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Queue } from 'bull';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Queue } from "bull";
+import { Response } from "express";
 
-import { RequestWithPassport } from 'src/auth';
+import { RequestWithPassport } from "src/auth";
 import {
   ACTION_PUBLISH_MSG_FOLLOW_UP,
   JOB_PUBLISH_MSG_FOLLOW_UP,
-} from 'src/config/constants';
+} from "src/config/constants";
 
-import { CreatePublishMessageDto } from './dto/create-publish-message.dto';
-import { ListPublishMessageQuery } from './dto/list-publish-message.dto';
-import { PublishMessage } from './entities/publish-message.entity';
-import { PublishMessageService } from './publish-message.service';
+import { CreatePublishMessageDto } from "./dto/create-publish-message.dto";
+import { ListPublishMessageQuery } from "./dto/list-publish-message.dto";
+import { PublishMessage } from "./entities/publish-message.entity";
+import { PublishMessageService } from "./publish-message.service";
 
-@ApiTags('publish-messages')
+@ApiTags("publish-messages")
 @ApiBearerAuth()
-@Controller('publish-messages')
+@Controller("publish-messages")
 export class PublishMessageController {
   constructor(
     private readonly publishMessageService: PublishMessageService,
@@ -43,9 +43,9 @@ export class PublishMessageController {
   /**
    * Create publish message
    */
-  @ApiOperation({ operationId: 'createPublishMessage' })
+  @ApiOperation({ operationId: "createPublishMessage" })
   @ApiCreatedResponse({
-    description: 'The publish message has been successfully created.',
+    description: "The publish message has been successfully created.",
     type: PublishMessage,
   })
   @Post()
@@ -68,29 +68,35 @@ export class PublishMessageController {
   /**
    * List publish messages
    */
-  @ApiOperation({ operationId: 'listPublishMessages' })
+  @ApiOperation({ operationId: "listPublishMessages" })
   @ApiOkResponse({
-    description: 'A paged array of publish messages.',
+    description: "A paged array of publish messages.",
     type: [PublishMessage],
   })
   @Get()
   async list(@Query() query: ListPublishMessageQuery, @Res() res: Response) {
-    const count = await this.publishMessageService.count(query);
     const data = await this.publishMessageService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.publishMessageService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find publish message by id
    */
-  @ApiOperation({ operationId: 'getPublishMessage' })
+  @ApiOperation({ operationId: "getPublishMessage" })
   @ApiOkResponse({
-    description: 'The publish message with expected id.',
+    description: "The publish message with expected id.",
     type: PublishMessage,
   })
-  @Get(':publishMessageId')
-  async get(@Param('publishMessageId') publishMessageId: string) {
+  @Get(":publishMessageId")
+  async get(@Param("publishMessageId") publishMessageId: string) {
     return this.publishMessageService.get(publishMessageId);
   }
 }

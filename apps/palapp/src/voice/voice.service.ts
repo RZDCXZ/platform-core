@@ -5,19 +5,19 @@ import {
   ListAccessPolicyData,
   listVoices,
   ListVoicesData,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 
-import { errCodes } from 'src/common';
-import { SerialNumber } from 'src/device';
+import { errCodes } from "src/common";
+import { SerialNumber } from "src/device";
 
-import { PalAppListVoiceQuery as PalAppListVoiceQueryByPolicy } from './dto/list-voice-by-policy.dto';
-import { PalAppListVoiceQuery } from './dto/list-voice.dto';
-import { PalAppVoice } from './entities/voice.entity';
+import { PalAppListVoiceQuery as PalAppListVoiceQueryByPolicy } from "./dto/list-voice-by-policy.dto";
+import { PalAppListVoiceQuery } from "./dto/list-voice.dto";
+import { PalAppVoice } from "./entities/voice.entity";
 
 export type ListVoiceResult = {
   list: PalAppVoice[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -29,7 +29,7 @@ export class VoiceService {
     const { name_like: title, virtualDeviceId, ...rest } = query;
     const listQuery = {
       title,
-      resourceType: 'VOICE',
+      resourceType: "VOICE",
       enablePopulate: true,
       ...rest,
     };
@@ -44,7 +44,7 @@ export class VoiceService {
           message: `VirtualDevice ${virtualDeviceId} not found.`,
           details: [
             {
-              field: 'virtualDeviceId',
+              field: "virtualDeviceId",
               message: `VirtualDevice ${virtualDeviceId} not found.`,
             },
           ],
@@ -60,7 +60,7 @@ export class VoiceService {
           listAccessPolicy({
             query: {
               scope: [gearId],
-              scopeLevel: 'DEVICE',
+              scopeLevel: "DEVICE",
               _limit: 1,
             },
           }),
@@ -68,17 +68,17 @@ export class VoiceService {
           listAccessPolicy({
             query: {
               scope: [SerialNumber.decodeSn(deviceSn).model.toString()],
-              scopeLevel: 'DEVICE_SERIES',
+              scopeLevel: "DEVICE_SERIES",
               _limit: 1,
             },
           }),
         ]);
         if (gp.data.length > 0) {
-          listQuery['scope'] = gearId;
-          listQuery['scopeLevel'] = 'DEVICE';
+          listQuery["scope"] = gearId;
+          listQuery["scopeLevel"] = "DEVICE";
         } else if (sp.data.length > 0) {
-          listQuery['scope'] = SerialNumber.decodeSn(deviceSn).model.toString();
-          listQuery['scopeLevel'] = 'DEVICE_SERIES';
+          listQuery["scope"] = SerialNumber.decodeSn(deviceSn).model.toString();
+          listQuery["scopeLevel"] = "DEVICE_SERIES";
         } else {
           hasDevicePolicy = false;
         }
@@ -86,13 +86,13 @@ export class VoiceService {
 
       if (!hasDevicePolicy) {
         // 使用当前用户的scope过滤
-        listQuery['scope'] = ns;
-        listQuery['scopeLevel'] = 'NAMESPACE';
+        listQuery["scope"] = ns;
+        listQuery["scopeLevel"] = "NAMESPACE";
       }
     } else {
       // 使用当前用户的scope过滤
-      listQuery['scope'] = ns;
-      listQuery['scopeLevel'] = 'NAMESPACE';
+      listQuery["scope"] = ns;
+      listQuery["scopeLevel"] = "NAMESPACE";
     }
 
     const res = await listAccessPolicy({
@@ -101,8 +101,11 @@ export class VoiceService {
     const list = res.data.map(({ voice }) =>
       PalAppVoice.transToInstance(voice),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async list(query: PalAppListVoiceQuery): Promise<ListVoiceResult> {
@@ -110,8 +113,11 @@ export class VoiceService {
       query: { ...query },
     } as ListVoicesData);
     const list = res.data.map((voice) => PalAppVoice.transToInstance(voice));
-    const count = Number(res.response.headers.get('x-total-count'));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalAppVoice> {

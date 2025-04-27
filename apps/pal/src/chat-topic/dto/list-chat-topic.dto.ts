@@ -3,21 +3,21 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { ChatTopicDoc } from '../entities/chat-topic.entity';
+import { ChatTopicDoc } from "../entities/chat-topic.entity";
 
-import { UpdateChatTopicDto } from './update-chat-topic.dto';
+import { UpdateChatTopicDto } from "./update-chat-topic.dto";
 
 const sortParams = getSortParams(ChatTopicDoc);
 export class ListChatTopicQuery extends IntersectionType(
-  PickType(UpdateChatTopicDto, ['tunedLLMId'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateChatTopicDto, ["tunedLLMId"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

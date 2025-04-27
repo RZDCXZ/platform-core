@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 import {
   createNamespace,
   createUser,
@@ -6,19 +6,19 @@ import {
   login,
   Namespace,
   User,
-} from '@haivivi/auth-sdk-ts-fetch';
+} from "@haivivi/auth-sdk-ts-fetch";
 
 const createNamespaceDto = {
-  name: 'haivivi',
-  key: 'haivivi.com',
+  name: "haivivi",
+  key: "haivivi.com",
 };
 
 const createUserDto = {
   username: faker.internet.userName(),
-  password: 'hai#S1234',
-  name: '管理员',
-  ns: 'haivivi.com',
-  roles: ['sys:root'],
+  password: "hai#S1234",
+  name: "管理员",
+  ns: "haivivi.com",
+  roles: ["sys:root"],
 };
 
 export const mockUser = async (

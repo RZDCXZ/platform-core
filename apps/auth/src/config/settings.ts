@@ -1,84 +1,84 @@
-import { env } from './env';
+import { env } from "./env";
 
 export const settings = env({
   port: 9527,
-  prefix: '/auth/v1',
+  prefix: "/auth/v1",
   mqtt: {
-    url: 'mqtt://localhost:1883',
-    username: 'admin',
-    password: 'admin',
-    group: 'haivivi',
-    prefix: 'haivivi/',
-    clientId: 'auth_server_' + Math.random().toString(16).substring(2, 10),
+    url: "mqtt://localhost:1883",
+    username: "admin",
+    password: "admin",
+    group: "haivivi",
+    prefix: "haivivi/",
+    clientId: "auth_server_" + Math.random().toString(16).substring(2, 10),
     keepalive: 20,
     reconnectPeriod: 1000,
     resubscribe: true,
   },
   mongo: {
-    url: 'mongodb://localhost:27017/haivivi-local',
-    testBaseUrl: 'mongodb://localhost:27017',
+    url: "mongodb://localhost:27017/haivivi-local",
+    testBaseUrl: "mongodb://localhost:27017",
   },
   memcached: {
-    url: 'localhost:11211',
+    url: "localhost:11211",
   },
   redis: {
-    host: 'localhost',
+    host: "localhost",
   },
   swagger: {
-    username: 'admin',
-    password: 'Hai12345',
+    username: "admin",
+    password: "Hai12345",
   },
   registerOnLogin: true,
   email: {
-    transporter: 'nodemailer',
+    transporter: "nodemailer",
     fallback: true,
     nodemailer: {
-      host: 'smtp.qq.com',
+      host: "smtp.qq.com",
       port: 465,
       secure: true,
       authorize: false,
-      username: 'haivivi',
-      password: 'haivivi',
-      from: 'haivivi@qq.com',
+      username: "haivivi",
+      password: "haivivi",
+      from: "haivivi@qq.com",
     },
     postmark: {
-      token: 'POSTMARK_API_TOKEN',
-      from: 'haivivi@qq.com',
+      token: "POSTMARK_API_TOKEN",
+      from: "haivivi@qq.com",
     },
   },
   sms: {
-    transporter: 'aliyun',
+    transporter: "aliyun",
     fallback: true,
     aliyun: {
-      accessKeyId: 'accessKeyId',
-      secretAccessKey: 'secretAccessKey',
-      sign: 'sign',
-      intlSign: 'intlSign',
-      template: 'template',
-      intlTemplate: 'intlTemplate',
+      accessKeyId: "accessKeyId",
+      secretAccessKey: "secretAccessKey",
+      sign: "sign",
+      intlSign: "intlSign",
+      template: "template",
+      intlTemplate: "intlTemplate",
     },
     volc: {
-      smsAccount: 'SmsAccount',
-      accessKeyId: 'AccessKeyId',
-      secretKey: 'SecretKey',
-      sign: 'sign',
-      intlSign: 'intlSign',
-      template: 'template',
-      intlTemplate: 'intlTemplate',
-      encryptName: 'EncryptName',
-      encryptType: 'AES256',
-      encryptSecret: 'EncryptSecret',
-      encryptSalt: 'EncryptSalt',
+      smsAccount: "SmsAccount",
+      accessKeyId: "AccessKeyId",
+      secretKey: "SecretKey",
+      sign: "sign",
+      intlSign: "intlSign",
+      template: "template",
+      intlTemplate: "intlTemplate",
+      encryptName: "EncryptName",
+      encryptType: "AES256",
+      encryptSecret: "EncryptSecret",
+      encryptSalt: "EncryptSalt",
     },
   },
   captcha: {
     fake: true,
-    fake_code: '123456',
+    fake_code: "123456",
     expiresInSec: 600, // 600s
     length: 6, // 长度
     email: {
-      subject: '验证码', // 邮件主题
-      templatePath: 'templates/email.txt',
+      subject: "验证码", // 邮件主题
+      templatePath: "templates/email.txt",
     },
   },
   jwt: {
@@ -87,56 +87,56 @@ export const settings = env({
   },
   init: {
     namespace: {
-      name: 'root',
-      key: 'root',
+      name: "root",
+      key: "root",
     },
     user: {
-      username: 'root',
-      password: 'Hai12345',
-      name: '超级管理员',
+      username: "root",
+      password: "Hai12345",
+      name: "超级管理员",
       super: true,
     },
-    key: 'root-session-key',
+    key: "root-session-key",
   },
   preset: {
     enabled: false,
     namespace: {
-      name: 'haivivi.cn',
-      key: 'haivivi.cn',
-      registerDefaultRoles: ['biz:user'],
+      name: "haivivi.cn",
+      key: "haivivi.cn",
+      registerDefaultRoles: ["biz:user"],
     },
     users: [
       {
-        username: 'admin',
-        password: 'Hai12345',
-        name: 'Haivivi 系统管理员',
-        ns: 'haivivi.cn',
-        roles: ['sys:service', 'sys:root'],
+        username: "admin",
+        password: "Hai12345",
+        name: "Haivivi 系统管理员",
+        ns: "haivivi.cn",
+        roles: ["sys:service", "sys:root"],
       },
     ],
   },
   access: {
     control: {
-      file: 'access.yaml',
+      file: "access.yaml",
       watch: false,
     },
   },
   identityVerify: {
     fake: true,
-    fakeName: '张三',
-    fakeIdentity: '888888888888888888',
-    appCode: 'appCode',
+    fakeName: "张三",
+    fakeIdentity: "888888888888888888",
+    appCode: "appCode",
   },
   // Include a combination of three out of the following: uppercase letters, lowercase letters, numbers, and special characters. Additionally, its length must be between 8 to 64 characters.
   // 包含 大写字母、小写字母、数字、特殊字符 中的三种组合，长度在 8-64 之间
   passwordRegExpString:
-    '^(?:(?=(.*\\d))(?=(.*[A-Z]))(?=(.*[a-z]))|(?=(.*\\d))(?=(.*[A-Z]))(?=(.*[\\W_]))|(?=(.*\\d))(?=(.*[a-z]))(?=(.*[\\W_]))|(?=(.*[A-Z]))(?=(.*[a-z]))(?=(.*[\\W_]))).{8,64}$',
+    "^(?:(?=(.*\\d))(?=(.*[A-Z]))(?=(.*[a-z]))|(?=(.*\\d))(?=(.*[A-Z]))(?=(.*[\\W_]))|(?=(.*\\d))(?=(.*[a-z]))(?=(.*[\\W_]))|(?=(.*[A-Z]))(?=(.*[a-z]))(?=(.*[\\W_]))).{8,64}$",
   crypto: {
     // encryptSecret 必须是16位、24位或32位字符,否则不能正确解密
-    secret: 'EncryptSecretAES',
-    salt: 'EncryptSalt',
+    secret: "EncryptSecretAES",
+    salt: "EncryptSalt",
   },
   json: {
-    limit: '200kb',
+    limit: "200kb",
   },
 });

@@ -1,0 +1,55 @@
+"use client";
+
+import { useState } from "react";
+
+import { useDebounce } from "react-use";
+import type { z } from "zod";
+
+import type { UpdateFieldDto } from "../types";
+
+interface FieldValidatorProps {
+  schema: z.ZodTypeAny;
+  columnId: string;
+  rowIndex: number;
+  onValid: (props: UpdateFieldDto) => void;
+  initialError?: string;
+}
+
+export function useFieldValidator({
+  schema,
+  columnId,
+  rowIndex,
+  onValid,
+  initialError,
+}: FieldValidatorProps) {
+  const [error, setError] = useState<string | null>(initialError || null);
+  const [debouncedValue, setDebouncedValue] = useState<unknown>(undefined);
+  const [touched, setTouched] = useState(false);
+
+  useDebounce(
+    () => {
+      if (!touched) return;
+      const result = schema.safeParse(debouncedValue);
+      if (result.success) {
+        setError(null);
+        onValid({ rowIndex, columnId, value: result.data });
+      } else {
+        setError(result.error.errors[0]?.message ?? "Invalid");
+      }
+    },
+    300,
+    [debouncedValue, touched],
+  );
+
+  const validateAndUpdate = (value: unknown) => {
+    setTouched(true);
+    setDebouncedValue(value);
+  };
+
+  const reset = () => {
+    setTouched(false);
+    setError(null);
+  };
+
+  return { validateAndUpdate, error, reset };
+}

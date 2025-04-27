@@ -1,0 +1,29 @@
+"use server";
+
+import { cookies } from "next/headers";
+
+const cookieKey = "__HAIVIVI_PORTAL__AUTHENTICATED__";
+
+export const updateAuthCookie = async (
+  data: { token: string; },
+  expires: Date,
+) => {
+  if (!data) {
+    cookies().delete(cookieKey);
+    return;
+  }
+  cookies().set({ name: cookieKey, value: JSON.stringify(data), expires });
+};
+
+export const clearAuthCookie = async () => {
+  cookies().delete(cookieKey);
+};
+
+export const getAuthCookie = async (): Promise<
+  { token: string; roles: string[] } | undefined
+> => {
+  const authCookie = cookies().get(cookieKey);
+  if (authCookie) {
+    return JSON.parse(authCookie.value);
+  }
+};

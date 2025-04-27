@@ -1,27 +1,28 @@
-import { countNamespaces, getNamespace } from '@haivivi/auth-sdk-ts-fetch';
-import { countDeviceSeries, countProduct } from '@haivivi/pms-sdk-ts-fetch';
-import { HttpStatus, Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { isValidObjectId, Model } from 'mongoose';
+import { countNamespaces, getNamespace } from "@haivivi/auth-sdk-ts-fetch";
+import { countDeviceSeries, countProduct } from "@haivivi/pms-sdk-ts-fetch";
+import { HttpStatus, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { lodash } from "@repo/ts-utils/lodash";
+import { isValidObjectId, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreatePartnerDto } from './dto/create-partner.dto';
-import { ListPartnerQuery } from './dto/list-partner.dto';
-import { UpdatePartnerDto } from './dto/update-partner.dto';
-import { Partner, PartnerDocument } from './entities/partner.entity';
+import { CreatePartnerDto } from "./dto/create-partner.dto";
+import { ListPartnerQuery } from "./dto/list-partner.dto";
+import { UpdatePartnerDto } from "./dto/update-partner.dto";
+import { Partner, PartnerDocument } from "./entities/partner.entity";
 
 const changeUpdateDto = (dto: UpdatePartnerDto) => {
   const { syncConfigWdtWeiWaiXuLie, ...rest } = dto;
   const updateDto = { ...rest };
   if (syncConfigWdtWeiWaiXuLie) {
     if (syncConfigWdtWeiWaiXuLie.store) {
-      updateDto['syncConfigWdtWeiWaiXuLie.store'] =
+      updateDto["syncConfigWdtWeiWaiXuLie.store"] =
         syncConfigWdtWeiWaiXuLie.store;
     }
     if (syncConfigWdtWeiWaiXuLie.warehouse) {
-      updateDto['syncConfigWdtWeiWaiXuLie.warehouse'] =
+      updateDto["syncConfigWdtWeiWaiXuLie.warehouse"] =
         syncConfigWdtWeiWaiXuLie.warehouse;
     }
   }
@@ -60,7 +61,7 @@ export class PartnerService {
       return this.PartnerModel.findById(searchCriteria).exec();
     } else {
       // 检查是否符合 prop:value 格式
-      const parts = searchCriteria.split(':');
+      const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value }; // 构造查询条件
@@ -72,20 +73,52 @@ export class PartnerService {
   }
 
   update(
-    id: string,
+    searchCriteria: string,
     updateDto: UpdatePartnerDto,
   ): Promise<PartnerDocument | null> {
-    return this.PartnerModel.findByIdAndUpdate(
-      id,
-      { $set: changeUpdateDto(updateDto) },
-      {
-        new: true,
-      },
-    ).exec();
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isValidObjectId(searchCriteria)) {
+      return this.PartnerModel.findByIdAndUpdate(
+        searchCriteria,
+        { $set: changeUpdateDto(updateDto) },
+        {
+          new: true,
+        },
+      ).exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.PartnerModel.findOneAndUpdate(
+          query,
+          { $set: changeUpdateDto(updateDto) },
+          {
+            new: true,
+          },
+        ).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
-  delete(id: string) {
-    return this.PartnerModel.findByIdAndDelete(id).exec();
+  delete(searchCriteria: string): Promise<PartnerDocument | null> {
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isValidObjectId(searchCriteria)) {
+      return this.PartnerModel.findByIdAndDelete(searchCriteria).exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.PartnerModel.findOneAndDelete(query).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
   async checkScope(scope: string): Promise<boolean> {
@@ -101,8 +134,10 @@ export class PartnerService {
   checkRoles(roles: string[]): boolean {
     return roles.every((role) =>
       settings.roles
-        .split(',')
-        .filter((role) => role.startsWith('pt:'))
+        .split(",")
+        .filter(
+          (role) => role.startsWith("pt:") || lodash.trim(role) === "biz:user",
+        )
         .includes(role),
     );
   }

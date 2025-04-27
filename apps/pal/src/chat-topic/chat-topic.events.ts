@@ -1,4 +1,4 @@
-import { ChatTopic } from './entities/chat-topic.entity';
+import { ChatTopic } from "./entities/chat-topic.entity";
 
 export class ChatTopicCreatedEvent {
   constructor(public readonly data: ChatTopic) {}

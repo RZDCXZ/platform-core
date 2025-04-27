@@ -1,6 +1,6 @@
-import CryptoJS from 'crypto-js';
+import CryptoJS from "crypto-js";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
 const secret = CryptoJS.enc.Utf8.parse(settings.crypto.secret);
 const iv = CryptoJS.enc.Utf8.parse(settings.crypto.secret.substring(0, 16));
@@ -38,7 +38,7 @@ export function aesDecrypt(ciphertext: string) {
     );
     return decryptedValue;
   } catch (err) {
-    console.log('解密失败:', err);
+    console.log("解密失败:", err);
     return null;
   }
 }

@@ -3,21 +3,21 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { MembershipDoc } from '../entities/membership.entity';
+import { MembershipDoc } from "../entities/membership.entity";
 
-import { UpdateMembershipDto } from './update-membership.dto';
+import { UpdateMembershipDto } from "./update-membership.dto";
 
 const sortParams = getSortParams(MembershipDoc);
 export class ListMembershipQuery extends IntersectionType(
-  PickType(UpdateMembershipDto, ['uid'] as const),
-  OmitType(QueryDto, ['_sort']),
-  PickType(MembershipDoc, ['userScope'] as const),
+  PickType(UpdateMembershipDto, ["uid"] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(MembershipDoc, ["userScope"] as const),
 ) {
   /**
    * 过期时间大于等于

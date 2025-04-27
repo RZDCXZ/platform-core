@@ -4,21 +4,21 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { InboxMessageDoc } from '../entities/inbox-message.entity';
+import { InboxMessageDoc } from "../entities/inbox-message.entity";
 
 const sortParams = getSortParams(InboxMessageDoc);
 export class ListInboxMessageQuery extends IntersectionType(
   PartialType(
-    PickType(InboxMessageDoc, ['type', 'uid', 'status', 'userScope'] as const),
+    PickType(InboxMessageDoc, ["type", "uid", "status", "userScope"] as const),
   ),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 通知id

@@ -1,20 +1,20 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 import {
   getConnectionToken,
   getModelToken,
   MongooseModule,
   MongooseModuleOptions,
-} from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { Connection, Model } from 'mongoose';
+} from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   MarkdownContent,
   MarkdownContentSchema,
   MarkdownContentService,
-} from 'src/markdown-content';
+} from "src/markdown-content";
 
 import {
   UpsertAboutUsPageDto,
@@ -26,40 +26,40 @@ import {
   UpsertProductDetailPageDto,
   UpsertShopDto,
   UpsertUserAgreementPageDto,
-} from './dto/upsert.dto';
+} from "./dto/upsert.dto";
 import {
   AboutUsPage,
   AboutUsPageSchema,
-} from './entities/about-us-page.entity';
+} from "./entities/about-us-page.entity";
 import {
   ApplicationPage,
   ApplicationPageSchema,
-} from './entities/application-page.entity';
-import { FaqPage, FaqPageSchema } from './entities/faq-page.entity';
+} from "./entities/application-page.entity";
+import { FaqPage, FaqPageSchema } from "./entities/faq-page.entity";
 import {
   GiztoyApplicationPage,
   GiztoyApplicationPageSchema,
-} from './entities/giztoy-application-page.entity';
-import { HomePage, HomePageSchema } from './entities/home-page.entity';
+} from "./entities/giztoy-application-page.entity";
+import { HomePage, HomePageSchema } from "./entities/home-page.entity";
 import {
   PrivacyPolicyPage,
   PrivacyPolicyPageSchema,
-} from './entities/privacy-policy-page.entity';
+} from "./entities/privacy-policy-page.entity";
 import {
   ProductDetailPage,
   ProductDetailPageSchema,
-} from './entities/product-detail-page.entity';
-import { Shop, ShopSchema } from './entities/shop.entity';
+} from "./entities/product-detail-page.entity";
+import { Shop, ShopSchema } from "./entities/shop.entity";
 import {
   UserAgreementPage,
   UserAgreementPageSchema,
-} from './entities/user-agreement-page.entity';
+} from "./entities/user-agreement-page.entity";
 import {
   WebsiteContent,
   WebsiteContentKey,
   WebsiteContentSchema,
-} from './entities/website-content.entity';
-import { WebsiteContentService } from './website-content.service';
+} from "./entities/website-content.entity";
+import { WebsiteContentService } from "./website-content.service";
 
 const mockAboutUsPage = (): UpsertAboutUsPageDto => ({
   image: {
@@ -83,17 +83,17 @@ const mockGiztoyApplicationPage = (): UpsertGiztoyApplicationPageDto => ({
     androidUrl: faker.image.url(),
     iosUrl: faker.image.url(),
   },
-  slogan: 'slogan',
+  slogan: "slogan",
 });
 
 const mockFaqPage = (): UpsertFaqPageDto => ({
   content: [
     {
-      title: '11',
+      title: "11",
       items: [
         {
-          question: 'question',
-          answer: 'answer',
+          question: "question",
+          answer: "answer",
         },
       ],
     },
@@ -112,9 +112,9 @@ const mockHomePage = (): UpsertHomePageDto => ({
   },
   comments: [
     {
-      type: 'type',
-      name: 'name',
-      content: 'content',
+      type: "type",
+      name: "name",
+      content: "content",
       imageUrl: faker.image.url(),
     },
   ],
@@ -136,7 +136,7 @@ const mockShop = (): UpsertShopDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-website-content-test`;
 
-describe('WebsiteContentService', () => {
+describe("WebsiteContentService", () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   let websiteContentModule: Model<WebsiteContent>;
   let websiteContentService: WebsiteContentService;
@@ -244,344 +244,344 @@ describe('WebsiteContentService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(websiteContentService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('getAboutUsPage', () => {
-    it('should get an about us page', async () => {
-      let chnPage = await websiteContentService.getAboutUsPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("getAboutUsPage", () => {
+    it("should get an about us page", async () => {
+      let chnPage = await websiteContentService.getAboutUsPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.image).toBeUndefined();
 
       const dto = mockAboutUsPage();
-      await websiteContentService.upsertAboutUsPage('chn', dto);
+      await websiteContentService.upsertAboutUsPage("chn", dto);
 
-      chnPage = await websiteContentService.getAboutUsPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      chnPage = await websiteContentService.getAboutUsPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('upsertAboutUsPage', () => {
-    it('should upsert an about us page', async () => {
+  describe("upsertAboutUsPage", () => {
+    it("should upsert an about us page", async () => {
       const dto = mockAboutUsPage();
-      await websiteContentService.upsertAboutUsPage('chn', dto);
-      let chnPage = await websiteContentService.getAboutUsPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      await websiteContentService.upsertAboutUsPage("chn", dto);
+      let chnPage = await websiteContentService.getAboutUsPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.image.webUrl = 'test';
-      await websiteContentService.upsertAboutUsPage('chn', dto);
-      chnPage = await websiteContentService.getAboutUsPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      dto.image.webUrl = "test";
+      await websiteContentService.upsertAboutUsPage("chn", dto);
+      chnPage = await websiteContentService.getAboutUsPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('getApplicationPage', () => {
-    it('should get an application page', async () => {
-      let chnPage = await websiteContentService.getApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("getApplicationPage", () => {
+    it("should get an application page", async () => {
+      let chnPage = await websiteContentService.getApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.qr).toBeUndefined();
 
       const dto = mockApplicationPage();
-      await websiteContentService.upsertApplicationPage('chn', dto);
+      await websiteContentService.upsertApplicationPage("chn", dto);
 
-      chnPage = await websiteContentService.getApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      chnPage = await websiteContentService.getApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('upsertApplicationPage', () => {
-    it('should upsert an application page', async () => {
+  describe("upsertApplicationPage", () => {
+    it("should upsert an application page", async () => {
       const dto = mockApplicationPage();
-      await websiteContentService.upsertApplicationPage('chn', dto);
-      let chnPage = await websiteContentService.getApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      await websiteContentService.upsertApplicationPage("chn", dto);
+      let chnPage = await websiteContentService.getApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.qr.download = 'test';
-      await websiteContentService.upsertApplicationPage('chn', dto);
-      chnPage = await websiteContentService.getApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      dto.qr.download = "test";
+      await websiteContentService.upsertApplicationPage("chn", dto);
+      chnPage = await websiteContentService.getApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('getFaqPage', () => {
-    it('should get a faq page', async () => {
-      let chnPage = await websiteContentService.getFaqPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("getFaqPage", () => {
+    it("should get a faq page", async () => {
+      let chnPage = await websiteContentService.getFaqPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.content).toEqual([]);
 
       const dto = mockFaqPage();
-      await websiteContentService.upsertFaqPage('chn', dto);
+      await websiteContentService.upsertFaqPage("chn", dto);
 
-      chnPage = await websiteContentService.getFaqPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      chnPage = await websiteContentService.getFaqPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('upsertFaqPage', () => {
-    it('should upsert a faq page', async () => {
+  describe("upsertFaqPage", () => {
+    it("should upsert a faq page", async () => {
       const dto = mockFaqPage();
-      await websiteContentService.upsertFaqPage('chn', dto);
-      let chnPage = await websiteContentService.getFaqPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      await websiteContentService.upsertFaqPage("chn", dto);
+      let chnPage = await websiteContentService.getFaqPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.content[0].title = 'test';
-      await websiteContentService.upsertFaqPage('chn', dto);
-      chnPage = await websiteContentService.getFaqPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      dto.content[0].title = "test";
+      await websiteContentService.upsertFaqPage("chn", dto);
+      chnPage = await websiteContentService.getFaqPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('getHomePage', () => {
-    it('should get a home page', async () => {
-      let chnPage = await websiteContentService.getHomePage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("getHomePage", () => {
+    it("should get a home page", async () => {
+      let chnPage = await websiteContentService.getHomePage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.hero).toBeUndefined();
 
       const dto = mockHomePage();
-      await websiteContentService.upsertHomePage('chn', dto);
+      await websiteContentService.upsertHomePage("chn", dto);
 
-      chnPage = await websiteContentService.getHomePage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      chnPage = await websiteContentService.getHomePage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('upsertHomePage', () => {
-    it('should upsert a home page', async () => {
+  describe("upsertHomePage", () => {
+    it("should upsert a home page", async () => {
       const dto = mockHomePage();
-      await websiteContentService.upsertHomePage('chn', dto);
-      let chnPage = await websiteContentService.getHomePage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      await websiteContentService.upsertHomePage("chn", dto);
+      let chnPage = await websiteContentService.getHomePage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.hero.videoUrl = 'test';
-      await websiteContentService.upsertHomePage('chn', dto);
-      chnPage = await websiteContentService.getHomePage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      dto.hero.videoUrl = "test";
+      await websiteContentService.upsertHomePage("chn", dto);
+      chnPage = await websiteContentService.getHomePage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('getProductDetailPage', () => {
-    it('should get a product detail page', async () => {
-      let chnPage = await websiteContentService.getProductDetailPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("getProductDetailPage", () => {
+    it("should get a product detail page", async () => {
+      let chnPage = await websiteContentService.getProductDetailPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.hero).toBeUndefined();
 
       const dto = mockProductDetailPage();
-      await websiteContentService.upsertProductDetailPage('chn', dto);
+      await websiteContentService.upsertProductDetailPage("chn", dto);
 
-      chnPage = await websiteContentService.getProductDetailPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      chnPage = await websiteContentService.getProductDetailPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('upsertProductDetailPage', () => {
-    it('should upsert a product detail page', async () => {
+  describe("upsertProductDetailPage", () => {
+    it("should upsert a product detail page", async () => {
       const dto = mockProductDetailPage();
-      await websiteContentService.upsertProductDetailPage('chn', dto);
-      let chnPage = await websiteContentService.getProductDetailPage('chn');
+      await websiteContentService.upsertProductDetailPage("chn", dto);
+      let chnPage = await websiteContentService.getProductDetailPage("chn");
 
-      expect(chnPage.langCode).toEqual('chn');
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.hero.videoUrl = 'test';
-      await websiteContentService.upsertProductDetailPage('chn', dto);
-      chnPage = await websiteContentService.getProductDetailPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      dto.hero.videoUrl = "test";
+      await websiteContentService.upsertProductDetailPage("chn", dto);
+      chnPage = await websiteContentService.getProductDetailPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('privacyPolicyPage', () => {
-    it('should get and upsert privacy policy page', async () => {
-      let chnPage = await websiteContentService.getPrivacyPolicyPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("privacyPolicyPage", () => {
+    it("should get and upsert privacy policy page", async () => {
+      let chnPage = await websiteContentService.getPrivacyPolicyPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
 
       const markdown = await markdownService.create({
-        name: 'markdown1',
-        content: 'test',
+        name: "markdown1",
+        content: "test",
       });
 
       const dto: UpsertPrivacyPolicyPageDto = {
         markdownContentId: markdown.id,
       };
 
-      await websiteContentService.upsertPrivacyPagePolicy('chn', dto);
+      await websiteContentService.upsertPrivacyPagePolicy("chn", dto);
 
-      chnPage = await websiteContentService.getPrivacyPolicyPage('chn');
+      chnPage = await websiteContentService.getPrivacyPolicyPage("chn");
 
-      expect(chnPage.langCode).toEqual('chn');
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.markdownContent.id).toBe(markdown.id);
       expect(chnPage.markdownContent.name).toBe(markdown.name);
       expect(chnPage.markdownContent.content).toBe(markdown.content);
     });
   });
 
-  describe('userAgreementPage', () => {
-    it('should get and upsert user agreement page', async () => {
-      let chnPage = await websiteContentService.getUserAgreementPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("userAgreementPage", () => {
+    it("should get and upsert user agreement page", async () => {
+      let chnPage = await websiteContentService.getUserAgreementPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
 
       const markdown = await markdownService.create({
-        name: 'markdown1',
-        content: 'test',
+        name: "markdown1",
+        content: "test",
       });
 
       const dto: UpsertUserAgreementPageDto = {
         markdownContentId: markdown.id,
       };
 
-      await websiteContentService.upsertUserAgreementPage('chn', dto);
+      await websiteContentService.upsertUserAgreementPage("chn", dto);
 
-      chnPage = await websiteContentService.getUserAgreementPage('chn');
+      chnPage = await websiteContentService.getUserAgreementPage("chn");
 
-      expect(chnPage.langCode).toEqual('chn');
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.markdownContent.id).toBe(markdown.id);
       expect(chnPage.markdownContent.name).toBe(markdown.name);
       expect(chnPage.markdownContent.content).toBe(markdown.content);
     });
   });
 
-  describe('upsertShop', () => {
-    it('should upsert a shop', async () => {
+  describe("upsertShop", () => {
+    it("should upsert a shop", async () => {
       const dto = mockShop();
-      await websiteContentService.upsertShop('chn', dto);
-      let chnPage = await websiteContentService.getShop('chn');
+      await websiteContentService.upsertShop("chn", dto);
+      let chnPage = await websiteContentService.getShop("chn");
 
-      expect(chnPage.langCode).toEqual('chn');
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.tikTokCommand = 'test';
-      await websiteContentService.upsertShop('chn', dto);
-      chnPage = await websiteContentService.getShop('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      dto.tikTokCommand = "test";
+      await websiteContentService.upsertShop("chn", dto);
+      chnPage = await websiteContentService.getShop("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('getGiztoyApplicationPage', () => {
-    it('should get an giztoy application page', async () => {
-      let chnPage = await websiteContentService.getGiztoyApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+  describe("getGiztoyApplicationPage", () => {
+    it("should get an giztoy application page", async () => {
+      let chnPage = await websiteContentService.getGiztoyApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.qr).toBeUndefined();
 
       const dto = mockGiztoyApplicationPage();
-      await websiteContentService.upsertGiztoyApplicationPage('chn', dto);
+      await websiteContentService.upsertGiztoyApplicationPage("chn", dto);
 
-      chnPage = await websiteContentService.getGiztoyApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      chnPage = await websiteContentService.getGiztoyApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('upsertGiztoyApplicationPage', () => {
-    it('should upsert an giztoy application page', async () => {
+  describe("upsertGiztoyApplicationPage", () => {
+    it("should upsert an giztoy application page", async () => {
       const dto = mockGiztoyApplicationPage();
-      await websiteContentService.upsertGiztoyApplicationPage('chn', dto);
-      let chnPage = await websiteContentService.getGiztoyApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      await websiteContentService.upsertGiztoyApplicationPage("chn", dto);
+      let chnPage = await websiteContentService.getGiztoyApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.qr.download = 'test';
-      dto.slogan = 'test_slogan';
-      await websiteContentService.upsertGiztoyApplicationPage('chn', dto);
-      chnPage = await websiteContentService.getGiztoyApplicationPage('chn');
-      expect(chnPage.langCode).toEqual('chn');
+      dto.qr.download = "test";
+      dto.slogan = "test_slogan";
+      await websiteContentService.upsertGiztoyApplicationPage("chn", dto);
+      chnPage = await websiteContentService.getGiztoyApplicationPage("chn");
+      expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
     });
   });
 
-  describe('listContents', () => {
-    it('should list contents correctly', async () => {
-      await websiteContentService.upsertAboutUsPage('1', mockAboutUsPage());
+  describe("listContents", () => {
+    it("should list contents correctly", async () => {
+      await websiteContentService.upsertAboutUsPage("1", mockAboutUsPage());
 
       await websiteContentService.upsertApplicationPage(
-        '1',
+        "1",
         mockApplicationPage(),
       );
       await websiteContentService.upsertApplicationPage(
-        '2',
+        "2",
         mockApplicationPage(),
       );
 
-      await websiteContentService.upsertFaqPage('1', mockFaqPage());
-      await websiteContentService.upsertFaqPage('2', mockFaqPage());
-      await websiteContentService.upsertFaqPage('3', mockFaqPage());
+      await websiteContentService.upsertFaqPage("1", mockFaqPage());
+      await websiteContentService.upsertFaqPage("2", mockFaqPage());
+      await websiteContentService.upsertFaqPage("3", mockFaqPage());
 
-      await websiteContentService.upsertHomePage('1', mockHomePage());
-      await websiteContentService.upsertHomePage('2', mockHomePage());
-      await websiteContentService.upsertHomePage('3', mockHomePage());
-      await websiteContentService.upsertHomePage('4', mockHomePage());
+      await websiteContentService.upsertHomePage("1", mockHomePage());
+      await websiteContentService.upsertHomePage("2", mockHomePage());
+      await websiteContentService.upsertHomePage("3", mockHomePage());
+      await websiteContentService.upsertHomePage("4", mockHomePage());
 
       await websiteContentService.upsertProductDetailPage(
-        '1',
+        "1",
         mockProductDetailPage(),
       );
       await websiteContentService.upsertProductDetailPage(
-        '2',
+        "2",
         mockProductDetailPage(),
       );
       await websiteContentService.upsertProductDetailPage(
-        '3',
+        "3",
         mockProductDetailPage(),
       );
       await websiteContentService.upsertProductDetailPage(
-        '4',
+        "4",
         mockProductDetailPage(),
       );
       await websiteContentService.upsertProductDetailPage(
-        '5',
+        "5",
         mockProductDetailPage(),
       );
 
       await websiteContentService.upsertGiztoyApplicationPage(
-        '1',
+        "1",
         mockGiztoyApplicationPage(),
       );
       await websiteContentService.upsertGiztoyApplicationPage(
-        '2',
+        "2",
         mockGiztoyApplicationPage(),
       );
 
-      await websiteContentService.upsertPrivacyPagePolicy('1', {
+      await websiteContentService.upsertPrivacyPagePolicy("1", {
         markdownContentId: new ObjectId().toString(),
       });
-      await websiteContentService.upsertPrivacyPagePolicy('2', {
+      await websiteContentService.upsertPrivacyPagePolicy("2", {
         markdownContentId: new ObjectId().toString(),
       });
-      await websiteContentService.upsertPrivacyPagePolicy('3', {
-        markdownContentId: new ObjectId().toString(),
-      });
-
-      await websiteContentService.upsertUserAgreementPage('1', {
-        markdownContentId: new ObjectId().toString(),
-      });
-      await websiteContentService.upsertUserAgreementPage('2', {
-        markdownContentId: new ObjectId().toString(),
-      });
-      await websiteContentService.upsertUserAgreementPage('3', {
+      await websiteContentService.upsertPrivacyPagePolicy("3", {
         markdownContentId: new ObjectId().toString(),
       });
 
-      await websiteContentService.upsertShop('1', mockShop());
-      await websiteContentService.upsertShop('2', mockShop());
+      await websiteContentService.upsertUserAgreementPage("1", {
+        markdownContentId: new ObjectId().toString(),
+      });
+      await websiteContentService.upsertUserAgreementPage("2", {
+        markdownContentId: new ObjectId().toString(),
+      });
+      await websiteContentService.upsertUserAgreementPage("3", {
+        markdownContentId: new ObjectId().toString(),
+      });
+
+      await websiteContentService.upsertShop("1", mockShop());
+      await websiteContentService.upsertShop("2", mockShop());
 
       const aboutUsContents = await websiteContentService.listAboutUsPage();
       expect(aboutUsContents).toBeDefined();

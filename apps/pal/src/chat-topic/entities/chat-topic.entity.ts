@@ -1,18 +1,44 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
+  IsHexColor,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { TunedLLM } from 'src/tuned-llm';
+import { MediaAssets } from "src/common/media-assets.entity";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { TunedLLM } from "src/tuned-llm";
+
+export class ChatTopicMediaAssets {
+  /**
+   * 头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  avatar?: MediaAssets;
+
+  /**
+   * 广告头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  advertiseAvatar?: MediaAssets;
+
+  /**
+   * 封面
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  cover?: MediaAssets;
+}
 
 @Schema()
 export class ChatTopicDoc {
@@ -79,6 +105,30 @@ export class ChatTopicDoc {
   @IsMongoId()
   @Prop({ type: String, ref: TunedLLM.name, autopopulate: true })
   tunedLLM?: TunedLLM;
+
+  /**
+   * 媒体资源
+   */
+  @IsOptional()
+  @Prop({ type: ChatTopicMediaAssets })
+  mediaAssets?: ChatTopicMediaAssets;
+
+  /**
+   * 主题颜色
+   */
+  @IsOptional()
+  @IsHexColor()
+  @Prop()
+  themeColor?: string;
+
+  /**
+   * 触发器总数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop({ default: 0 })
+  triggerCount?: number;
 }
 
 export const ChatTopicSchema = helper(

@@ -1,57 +1,110 @@
-import { faker } from '@faker-js/faker/locale/af_ZA';
-import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker/locale/af_ZA";
+import { EventEmitter2, EventEmitterModule } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
 import {
   EVENT_CHARACTER_CREATED,
   EVENT_CHARACTER_DELETED,
   EVENT_CHARACTER_UPDATED,
-} from 'src/config/constants';
-import { Tag, TagSchema, TagService } from 'src/tag';
-import { TunedLLM, TunedLLMSchema, TunedLLMService } from 'src/tuned-llm';
-import { Voice, VoiceSchema, VoiceService } from 'src/voice';
+} from "src/config/constants";
+import { Tag, TagSchema, TagService } from "src/tag";
+import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
+import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
 import {
   CharacterCreatedEvent,
   CharacterDeletedEvent,
   CharacterUpdatedEvent,
-} from './character.events';
-import { CharacterListener } from './character.listener';
-import { CharacterService } from './character.service';
-import { CreateCharacterDto } from './dto/create-character.dto';
+} from "./character.events";
+import { CharacterListener } from "./character.listener";
+import { CharacterService } from "./character.service";
+import { CreateCharacterDto } from "./dto/create-character.dto";
 import {
   Character,
   CharacterSchema,
   CharacterType,
-} from './entities/character.entity';
+} from "./entities/character.entity";
 
 const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   type: CharacterType.IP,
-  animator: { name: 'Test character animator' },
-  bgColor: '#fff',
-  designer: { name: 'Test character designer' },
-  avatar: 'https://picsum.photos/200',
+  animator: { name: "Test character animator" },
+  bgColor: "#fff",
+  designer: { name: "Test character designer" },
+  avatar: "https://picsum.photos/200",
   name: name,
   gender: Gender.FEMALE,
-  intro: 'Test character intro',
+  intro: "Test character intro",
   voiceId: new ObjectId().toString(),
   tunedLLMId: new ObjectId().toString(),
-  prompt: 'Test preset prompts',
-  parameter: 'Test Character parameter',
-  portraitPhotoUrl: 'https://picsum.photos/200',
-  story: 'Test character story',
+  prompt: "Test preset prompts",
+  parameter: "Test Character parameter",
+  portraitPhotoUrl: "https://picsum.photos/200",
+  story: "Test character story",
   tagIds: [],
   series: series,
+  mediaAssets: {
+    avatar: {
+      image: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      mp4: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      gif: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+    },
+    background: {
+      image: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      mp4: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      gif: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+    },
+    portrait: {
+      image: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      mp4: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+      gif: {
+        mimeType: "mime_type",
+        url: "http://localhost",
+        settings: "settings",
+      },
+    },
+  },
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-character-test`;
 
-describe('CharacterService', () => {
+describe("CharacterService", () => {
   let characterService: CharacterService;
   let voiceService: VoiceService;
   let tunedLLMService: TunedLLMService;
@@ -103,7 +156,7 @@ describe('CharacterService', () => {
           useValue: tagModel,
         },
         {
-          provide: 'MQTT_CLIENT',
+          provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
           },
@@ -136,28 +189,28 @@ describe('CharacterService', () => {
     jest.clearAllMocks();
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(characterModel).toBeDefined();
     expect(voiceModel).toBeDefined();
     expect(tunedLLMModel).toBeDefined();
     expect(tagModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createCharacter', () => {
-    it('should create a character and trigger event handler', async () => {
-      const toBeCreated = mockCharacter('character-name');
-      const tag = await tagService.create({ name: 'tag-name', color: 'red' });
+  describe("createCharacter", () => {
+    it("should create a character and trigger event handler", async () => {
+      const toBeCreated = mockCharacter("character-name");
+      const tag = await tagService.create({ name: "tag-name", color: "red" });
       toBeCreated.tagIds = [tag.id];
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleCreatedSpy = jest.spyOn(
         characterListener,
-        'handleCharacterCreatedEvent',
+        "handleCharacterCreatedEvent",
       );
 
       const character = await characterService.create(toBeCreated);
@@ -181,16 +234,16 @@ describe('CharacterService', () => {
     }, 30000);
   });
 
-  describe('updateCharacter', () => {
-    it('should update a character and trigger event handler', async () => {
-      const toBeCreated = mockCharacter('character-name');
+  describe("updateCharacter", () => {
+    it("should update a character and trigger event handler", async () => {
+      const toBeCreated = mockCharacter("character-name");
       const character = await characterService.create(toBeCreated);
-      const updateDoc = { name: 'updated name' };
+      const updateDoc = { name: "updated name" };
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleUpdatedSpy = jest.spyOn(
         characterListener,
-        'handleCharacterUpdatedEvent',
+        "handleCharacterUpdatedEvent",
       );
 
       const updated = await characterService.update(character.id, updateDoc);
@@ -213,11 +266,11 @@ describe('CharacterService', () => {
     });
   });
 
-  describe('listCharacter', () => {
-    it('should list characters', async () => {
-      await characterService.create(mockCharacter('character-name-1'));
-      await characterService.create(mockCharacter('character-name-2'));
-      await characterService.create(mockCharacter('character-name-3'));
+  describe("listCharacter", () => {
+    it("should list characters", async () => {
+      await characterService.create(mockCharacter("character-name-1"));
+      await characterService.create(mockCharacter("character-name-2"));
+      await characterService.create(mockCharacter("character-name-3"));
       let characters = await characterService.list({});
       expect(characters).toBeDefined();
       expect(characters).toHaveLength(3);
@@ -226,7 +279,7 @@ describe('CharacterService', () => {
       const series2 = faker.number.int({ min: 1, max: 500 });
 
       // list by seriesId
-      const toBeCreated = mockCharacter('character-name-4', [series1, series2]);
+      const toBeCreated = mockCharacter("character-name-4", [series1, series2]);
 
       await characterService.create(toBeCreated);
 
@@ -235,9 +288,9 @@ describe('CharacterService', () => {
       expect(characters).toHaveLength(1);
     });
 
-    it('should list characters with _ne', async () => {
-      const mockCharacter1 = mockCharacter('character-name-1', [100, 200]);
-      const mockCharacter2 = mockCharacter('character-name-2', [300, 400]);
+    it("should list characters with _ne", async () => {
+      const mockCharacter1 = mockCharacter("character-name-1", [100, 200]);
+      const mockCharacter2 = mockCharacter("character-name-2", [300, 400]);
       await characterService.create(mockCharacter1);
       await characterService.create(mockCharacter2);
 
@@ -254,18 +307,18 @@ describe('CharacterService', () => {
       expect(characters).toHaveLength(1);
     });
 
-    it('should list characters with _nin', async () => {
-      const tag1 = await tagService.create({ name: 'tag1', color: 'red' });
-      const tag2 = await tagService.create({ name: 'tag2', color: 'blue' });
-      const tag3 = await tagService.create({ name: 'tag3', color: 'green' });
+    it("should list characters with _nin", async () => {
+      const tag1 = await tagService.create({ name: "tag1", color: "red" });
+      const tag2 = await tagService.create({ name: "tag2", color: "blue" });
+      const tag3 = await tagService.create({ name: "tag3", color: "green" });
 
       await characterService.create({
-        ...mockCharacter('character-name-1', [100, 200]),
+        ...mockCharacter("character-name-1", [100, 200]),
         tagIds: [tag1.id, tag2.id],
       });
 
       await characterService.create({
-        ...mockCharacter('character-name-2', [300, 400]),
+        ...mockCharacter("character-name-2", [300, 400]),
         tagIds: [tag3.id],
       });
 
@@ -294,11 +347,11 @@ describe('CharacterService', () => {
     });
   });
 
-  describe('countCharacter', () => {
-    it('should count characters', async () => {
-      await characterService.create(mockCharacter('character-name-1'));
-      await characterService.create(mockCharacter('character-name-2'));
-      await characterService.create(mockCharacter('character-name-3'));
+  describe("countCharacter", () => {
+    it("should count characters", async () => {
+      await characterService.create(mockCharacter("character-name-1"));
+      await characterService.create(mockCharacter("character-name-2"));
+      await characterService.create(mockCharacter("character-name-3"));
 
       const count = await characterService.count({});
       expect(count).toBeDefined();
@@ -306,9 +359,9 @@ describe('CharacterService', () => {
     });
   });
 
-  describe('getCharacter', () => {
-    it('should get a character', async () => {
-      const toBeCreated = mockCharacter('character-name-1');
+  describe("getCharacter", () => {
+    it("should get a character", async () => {
+      const toBeCreated = mockCharacter("character-name-1");
       const character = await characterService.create(toBeCreated);
       const found = await characterService.get(character.id);
       expect(found).toBeDefined();
@@ -322,15 +375,15 @@ describe('CharacterService', () => {
     });
   });
 
-  describe('deleteCharacter', () => {
-    it('should delete a character and trigger event handler ', async () => {
-      const toBeCreated = mockCharacter('character-name-1');
+  describe("deleteCharacter", () => {
+    it("should delete a character and trigger event handler ", async () => {
+      const toBeCreated = mockCharacter("character-name-1");
       const character = await characterService.create(toBeCreated);
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleDeletedSpy = jest.spyOn(
         characterListener,
-        'handleCharacterDeletedEvent',
+        "handleCharacterDeletedEvent",
       );
 
       const deleted = await characterService.delete(character.id);
@@ -353,9 +406,9 @@ describe('CharacterService', () => {
     });
   });
 
-  describe('updateDeviceNum', () => {
-    it('should update device num', async () => {
-      const toBeCreated = mockCharacter('111');
+  describe("updateDeviceNum", () => {
+    it("should update device num", async () => {
+      const toBeCreated = mockCharacter("111");
       const character = await characterService.create(toBeCreated);
       const updated = await characterService.updateDeviceNum(character.id, 10);
       expect(updated).toBeDefined();

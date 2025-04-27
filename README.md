@@ -45,3 +45,44 @@ pnpm dev --filter [package-name]
 pnpm dev --filter @haivivi/aiot
 ```
 
+## 本地后端环境启动与连接
+
+1. 环境准备
+   在 auth 项目的根目录下新建一个 .env 文件，并添加以下内容：
+
+```
+PRESET_ENABLED=true
+
+```
+
+2. 启动 Docker 容器
+   根目录执行以下命令以启动调试所需的 Docker 容器：
+
+```sh
+docker-compose up -d
+```
+
+3. 启动后端服务
+   如果某个服务依赖其他服务，请先启动被依赖的服务。
+
+```sh
+pal: PORT=9529 pnpm run dev
+pms: PORT=9530 pnpm run dev
+auth: PORT=9527 pnpm run dev
+aiot: PORT=9528 pnpm run dev
+portal: PORT=9531 pnpm run dev
+push: PORT=9532 pnpm run dev
+palapp: PORT=9534 pnpm run dev
+```
+
+每个服务启动成功后会输出 successfully 字样。
+
+4. 前端 Mock 数据
+   如果在前端mock数据时出现 NAMESPACE_NOT_FOUND 错误，请按照以下步骤操作：
+
+   - 4.1 清空数据库
+
+   - 4.2 调用初始化接口
+     访问以下地址以调用 auth 服务中的 init 接口，初始化命名空间：
+     http://localhost:9527/auth/v1/openapi?open_in_browser=true#/init/init
+     完成上述步骤后，在前端重新加载 Mock 数据

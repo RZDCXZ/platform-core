@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsEnum,
   IsNotEmpty,
@@ -8,13 +8,13 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { Partner } from 'src/partner';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { Partner } from "src/partner";
 
 /**
  * 同步来源
@@ -23,7 +23,7 @@ export enum SyncSource {
   /**
    * 旺店通
    */
-  WDT = 'WDT',
+  WDT = "WDT",
 }
 
 /**
@@ -33,19 +33,19 @@ export enum SyncStatus {
   /**
    * 待同步
    */
-  PENDING = 'PENDING',
+  PENDING = "PENDING",
   /**
    * 同步中
    */
-  SYNCING = 'SYNCING',
+  SYNCING = "SYNCING",
   /**
    * 同步成功
    */
-  SUCCESS = 'SUCCESS',
+  SUCCESS = "SUCCESS",
   /**
    * 同步失败
    */
-  FAILED = 'FAILED',
+  FAILED = "FAILED",
 }
 
 /**
@@ -100,7 +100,7 @@ export class ERPSyncRecordDoc {
    */
   @IsNotEmpty()
   @IsEnum(SyncSource)
-  @ApiProperty({ enum: SyncSource, enumName: 'SyncSource' })
+  @ApiProperty({ enum: SyncSource, enumName: "SyncSource" })
   @Prop()
   source!: SyncSource;
 
@@ -109,7 +109,7 @@ export class ERPSyncRecordDoc {
    */
   @IsOptional()
   @IsEnum(SyncStatus)
-  @ApiProperty({ enum: SyncStatus, enumName: 'SyncStatus' })
+  @ApiProperty({ enum: SyncStatus, enumName: "SyncStatus" })
   @Prop({ default: SyncStatus.PENDING })
   status?: SyncStatus;
 

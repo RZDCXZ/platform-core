@@ -630,6 +630,10 @@ export type UpsertProjectError = unknown;
 export type ListProjectsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -762,6 +766,10 @@ export type ListProjectGearsData = {
         projectKeyOrId: string;
     };
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -1134,6 +1142,10 @@ export type ListProjectAgentsData = {
         projectKeyOrId: string;
     };
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */

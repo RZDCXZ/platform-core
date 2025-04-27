@@ -1,32 +1,32 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
 import {
   AchievementType,
   AchievementTypeSchema,
   AchievementTypeService,
-} from 'src/achievement-type';
-import { settings } from 'src/config';
+} from "src/achievement-type";
+import { settings } from "src/config";
 
-import { AchievementService } from './achievement.service';
-import { CreateAchievementDto } from './dto/create-achievement.dto';
-import { Achievement, AchievementSchema } from './entities/achievement.entity';
+import { AchievementService } from "./achievement.service";
+import { CreateAchievementDto } from "./dto/create-achievement.dto";
+import { Achievement, AchievementSchema } from "./entities/achievement.entity";
 
 const mockAchievement = (): CreateAchievementDto => ({
   achievementTypeId: new ObjectId().toString(),
-  name: 'Achievement1',
-  matchingPrompt: 'matchingPrompt1',
-  summary: 'summary1',
-  detail: 'detail1',
-  badge: 'badge1',
-  badgeInactive: 'badge1',
+  name: "Achievement1",
+  matchingPrompt: "matchingPrompt1",
+  summary: "summary1",
+  detail: "detail1",
+  badge: "badge1",
+  badgeInactive: "badge1",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-achievement-test`;
 
-describe('AchievementService', () => {
+describe("AchievementService", () => {
   let achievementService: AchievementService;
   let achievementTypeService: AchievementTypeService;
   let mongoConnection: Connection;
@@ -79,18 +79,18 @@ describe('AchievementService', () => {
     }
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(achievementModel).toBeDefined();
     expect(achievementTypeModel).toBeDefined();
   });
 
-  describe('createAchievement', () => {
-    it('should create a achievement', async () => {
+  describe("createAchievement", () => {
+    it("should create a achievement", async () => {
       const toBeCreated = mockAchievement();
       const achievement = await achievementService.create(toBeCreated);
 
@@ -105,11 +105,11 @@ describe('AchievementService', () => {
     });
   });
 
-  describe('updateAchievement', () => {
-    it('should update a achievement', async () => {
+  describe("updateAchievement", () => {
+    it("should update a achievement", async () => {
       const toBeCreated = mockAchievement();
       const achievement = await achievementService.create(toBeCreated);
-      const updateDoc = { name: 'name_2' };
+      const updateDoc = { name: "name_2" };
       const updated = await achievementService.update(
         achievement.id,
         updateDoc,
@@ -125,8 +125,8 @@ describe('AchievementService', () => {
     });
   });
 
-  describe('listAchievement', () => {
-    it('should list achievements', async () => {
+  describe("listAchievement", () => {
+    it("should list achievements", async () => {
       await achievementService.create(mockAchievement());
       await achievementService.create(mockAchievement());
       await achievementService.create(mockAchievement());
@@ -136,8 +136,8 @@ describe('AchievementService', () => {
     });
   });
 
-  describe('countAchievement', () => {
-    it('should count achievements', async () => {
+  describe("countAchievement", () => {
+    it("should count achievements", async () => {
       await achievementService.create(mockAchievement());
       await achievementService.create(mockAchievement());
       await achievementService.create(mockAchievement());
@@ -147,8 +147,8 @@ describe('AchievementService', () => {
     });
   });
 
-  describe('getAchievement', () => {
-    it('should get a achievement', async () => {
+  describe("getAchievement", () => {
+    it("should get a achievement", async () => {
       const toBeCreated = mockAchievement();
       const achievement = await achievementService.create(toBeCreated);
       const found = await achievementService.get(achievement.id);
@@ -163,8 +163,8 @@ describe('AchievementService', () => {
     });
   });
 
-  describe('deleteAchievement', () => {
-    it('should delete a achievement', async () => {
+  describe("deleteAchievement", () => {
+    it("should delete a achievement", async () => {
       const toBeCreated = mockAchievement();
       const achievement = await achievementService.create(toBeCreated);
       const deleted = await achievementService.delete(achievement.id);
@@ -179,12 +179,12 @@ describe('AchievementService', () => {
     });
   });
 
-  describe('aggregate', () => {
-    it('should return empty array when no device', async () => {
+  describe("aggregate", () => {
+    it("should return empty array when no device", async () => {
       expect(await achievementService.aggregate({}, {})).toEqual([]);
     });
 
-    it('should return array of devices', async () => {
+    it("should return array of devices", async () => {
       await achievementService.create(mockAchievement());
       await achievementService.create(mockAchievement());
       const aggResult = await achievementService.aggregate({}, {});

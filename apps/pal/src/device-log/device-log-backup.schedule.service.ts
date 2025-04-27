@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import dayjs from '@repo/ts-utils/dayjs';
+import { Injectable } from "@nestjs/common";
+import dayjs from "@repo/ts-utils/dayjs";
 
-import { DeviceLogBackupService } from './device-log-backup.service';
-import { DeviceLogBackupStatus } from './entities/device-log-backup.entity';
+import { DeviceLogBackupService } from "./device-log-backup.service";
+import { DeviceLogBackupStatus } from "./entities/device-log-backup.entity";
 
 @Injectable()
 export class DeviceLogBackupScheduleService {
@@ -11,8 +11,8 @@ export class DeviceLogBackupScheduleService {
   ) {}
 
   async generateAndSaveToDisk() {
-    const start = dayjs().subtract(1, 'week').startOf('day').toDate();
-    const end = dayjs().subtract(1, 'day').endOf('day').toDate();
+    const start = dayjs().subtract(1, "week").startOf("day").toDate();
+    const end = dayjs().subtract(1, "day").endOf("day").toDate();
     await this.deviceLogBackupService.generate(start, end);
     const limit = 100;
     let offset = 0;

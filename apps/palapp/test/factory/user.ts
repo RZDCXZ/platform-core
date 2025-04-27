@@ -1,13 +1,13 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 import {
   createNamespace,
   createUser,
   CreateUserDto,
   login,
   Namespace,
-} from '@haivivi/auth-sdk-ts-fetch';
+} from "@haivivi/auth-sdk-ts-fetch";
 
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { PalAppUser } from "src/user/entities/user.entity";
 
 export const mockUser = async (
   withToken?: boolean,
@@ -21,7 +21,7 @@ export const mockUser = async (
   const namespace = (
     await createNamespace({
       body: {
-        name: 'test',
+        name: "test",
         key: namespaceKey,
       },
     })
@@ -29,7 +29,7 @@ export const mockUser = async (
 
   const mockUser: CreateUserDto = {
     username: faker.internet.userName(),
-    password: 'Hai12345',
+    password: "Hai12345",
     ns: namespace.key,
   };
   const userCreateResp = await createUser({ body: mockUser });

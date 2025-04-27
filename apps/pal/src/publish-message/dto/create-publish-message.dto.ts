@@ -1,9 +1,9 @@
-import { OmitType } from '@nestjs/swagger';
+import { OmitType } from "@nestjs/swagger";
 
-import { PublishMessageDoc } from '../entities/publish-message.entity';
+import { PublishMessageDoc } from "../entities/publish-message.entity";
 
 export class CreatePublishMessageDto extends OmitType(PublishMessageDoc, [
-  'status',
-  'uid',
-  'userScope',
+  "status",
+  "uid",
+  "userScope",
 ] as const) {}

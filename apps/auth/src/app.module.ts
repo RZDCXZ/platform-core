@@ -1,32 +1,32 @@
-import fs from 'fs';
+import fs from "fs";
 
-import { BullModule } from '@nestjs/bull';
-import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
-import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD, Reflector } from '@nestjs/core';
-import { EventEmitterModule } from '@nestjs/event-emitter';
-import { JwtModule } from '@nestjs/jwt';
-import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import memcachedStore from 'cache-manager-memcached-store';
-import MemCache from 'memcache-pp';
+import { BullModule } from "@nestjs/bull";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
+import { Inject, MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { JwtModule } from "@nestjs/jwt";
+import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
 
-import { AccessControlModule, AuthAccessControlGuard } from './access-control';
-import { AuthModule, JwtAuthGuard } from './auth';
-import { BaseDataModule } from './base-data';
-import { CaptchaModule } from './captcha';
-import { FieldNullMiddleware } from './common/field-null.middleware';
-import { RouteLoggerMiddleware } from './common/route-logger.middleware';
-import { settings } from './config';
-import { EmailModule } from './email';
-import { HelloController } from './hello.controller';
-import { InitModule } from './init';
-import { MeModule } from './me';
-import { NamespaceModule } from './namespace';
-import { RedisModule } from './redis';
-import { SessionModule } from './session';
-import { SmsModule } from './sms';
-import { UserModule } from './user';
+import { AccessControlModule, AuthAccessControlGuard } from "./access-control";
+import { AuthModule, JwtAuthGuard } from "./auth";
+import { BaseDataModule } from "./base-data";
+import { CaptchaModule } from "./captcha";
+import { FieldNullMiddleware } from "./common/field-null.middleware";
+import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
+import { settings } from "./config";
+import { EmailModule } from "./email";
+import { HelloController } from "./hello.controller";
+import { InitModule } from "./init";
+import { MeModule } from "./me";
+import { NamespaceModule } from "./namespace";
+import { RedisModule } from "./redis";
+import { SessionModule } from "./session";
+import { SmsModule } from "./sms";
+import { UserModule } from "./user";
 
 @Module({
   imports: [
@@ -45,11 +45,11 @@ import { UserModule } from './user';
     }),
     JwtModule.register({
       global: true,
-      privateKey: fs.readFileSync('ssl/private.key', 'utf-8'),
+      privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
       signOptions: {
         allowInsecureKeySizes: true,
-        algorithm: 'RS256',
-        expiresIn: '60d',
+        algorithm: "RS256",
+        expiresIn: "60d",
       },
     }),
     AccessControlModule,
@@ -85,8 +85,8 @@ export class AppModule implements NestModule {
   constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
 
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
-    consumer.apply(FieldNullMiddleware).forRoutes('*');
+    consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(FieldNullMiddleware).forRoutes("*");
   }
 
   async onModuleDestroy() {

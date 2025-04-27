@@ -1,5 +1,5 @@
 {
-  "hash": "3d827a71f6f30d8b8f9f806f8b1490fc86eb7c44e6541f2a9b4a6a571e09e60d",
+  "hash": "8242d718ef24aed02f041f2b58903c1a4cc95402b6a5533eb723604f7a671f9e",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -130,6 +130,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -472,6 +482,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -777,6 +797,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "requestBody": {
@@ -971,6 +1001,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -1451,6 +1491,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "userScope",
             "required": false,
             "in": "query",
@@ -1710,6 +1760,16 @@
             "description": "分页大小",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -2113,6 +2173,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -3016,6 +3086,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -3314,6 +3394,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -3639,6 +3729,16 @@
             "description": "分页大小",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -4026,6 +4126,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -4123,6 +4233,16 @@
             "description": "用户 scope",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -4931,6 +5051,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "userScope",
             "required": false,
             "in": "query",
@@ -5208,6 +5338,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -5487,6 +5627,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -5878,6 +6028,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -5981,44 +6141,6 @@
         },
         "tags": [
           "inbox-messages"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/leads": {
-      "post": {
-        "operationId": "createLeads",
-        "summary": "",
-        "description": "Create leads",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateLeadsDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "The leads has been successfully created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Leads"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "leads"
         ],
         "security": [
           {
@@ -6145,6 +6267,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -6675,6 +6807,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "userScope",
             "required": false,
             "in": "query",
@@ -7066,6 +7208,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -7368,6 +7520,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -7765,6 +7927,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "userScope",
             "required": false,
             "in": "query",
@@ -8052,6 +8224,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -8346,6 +8528,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -8674,6 +8866,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -8914,6 +9116,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -9192,6 +9404,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -9575,6 +9797,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -9876,6 +10108,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "customerScope",
             "required": false,
             "in": "query",
@@ -10161,294 +10403,6 @@
         ]
       }
     },
-    "/pal/v1/customer-complaint/devices": {
-      "get": {
-        "operationId": "listCustomerComplaintDevices",
-        "summary": "",
-        "description": "list devices",
-        "parameters": [
-          {
-            "name": "sn",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of customer complaint devices",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ListCustomerComplaintDevice"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "customer-complaint"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/customer-complaint/devices/{deviceSn}": {
-      "get": {
-        "operationId": "getCustomerComplaintDevice",
-        "summary": "",
-        "description": "get device",
-        "parameters": [
-          {
-            "name": "deviceSn",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Get customer complaint device",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetCustomerComplaintDevice"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "customer-complaint"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/customer-complaint/devices/{sn}/logs": {
-      "get": {
-        "operationId": "listCustomerComplaintDeviceLogs",
-        "summary": "",
-        "description": "list device logs",
-        "parameters": [
-          {
-            "name": "sn",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "发生时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "发生时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "发生时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "发生时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序字段",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of customer complaint device logs",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ListCustomerComplaintDeviceLog"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "customer-complaint"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/customer-complaint/devices/{sn}/user": {
-      "get": {
-        "operationId": "getCustomerComplaintUser",
-        "summary": "",
-        "description": "get device id user",
-        "parameters": [
-          {
-            "name": "sn",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Get customer complaint user",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetCustomerComplaintUser"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "customer-complaint"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/customer-complaint/devices/{sn}/payments": {
-      "get": {
-        "operationId": "listCustomerComplaintPayments",
-        "summary": "",
-        "description": "list payments",
-        "parameters": [
-          {
-            "name": "sn",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序字段",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of customer complaint payments",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ListCustomerComplaintPayment"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "customer-complaint"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/pal/v1/invitations": {
       "post": {
         "operationId": "createInvitation",
@@ -10579,6 +10533,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -10966,6 +10930,16 @@
             }
           },
           {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
             "name": "userScope",
             "required": false,
             "in": "query",
@@ -11253,6 +11227,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -11390,346 +11374,6 @@
         ]
       }
     },
-    "/pal/v1/website-content/about-us-page": {
-      "get": {
-        "operationId": "listAboutUsContents",
-        "summary": "",
-        "description": "List about us contents",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "A paged array of about us contents.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AboutUsPage"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/about-us-page/{langCode}": {
-      "get": {
-        "operationId": "getAboutUsContent",
-        "summary": "",
-        "description": "get website content about us page",
-        "parameters": [
-          {
-            "name": "langCode",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The website content about us page.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AboutUsPage"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/application-page": {
-      "get": {
-        "operationId": "listApplicationContents",
-        "summary": "",
-        "description": "List application contents",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "A paged array of application contents.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ApplicationPage"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/application-page/{langCode}": {
-      "get": {
-        "operationId": "getApplicationContent",
-        "summary": "",
-        "description": "get website content application page",
-        "parameters": [
-          {
-            "name": "langCode",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The website content application page.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApplicationPage"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/faq-page": {
-      "get": {
-        "operationId": "listFaqContents",
-        "summary": "",
-        "description": "List faq contents",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "A paged array of faq contents.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/FaqPage"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/faq-page/{langCode}": {
-      "get": {
-        "operationId": "getFaqContent",
-        "summary": "",
-        "description": "get website content faq page",
-        "parameters": [
-          {
-            "name": "langCode",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The website content faq page.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FaqPage"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/home-page": {
-      "get": {
-        "operationId": "listHomeContents",
-        "summary": "",
-        "description": "List home contents",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "A paged array of home contents.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/HomePage"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/home-page/{langCode}": {
-      "get": {
-        "operationId": "getHomeContent",
-        "summary": "",
-        "description": "get website content home page",
-        "parameters": [
-          {
-            "name": "langCode",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The website content home page.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HomePage"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/product-detail-page": {
-      "get": {
-        "operationId": "listProductDetailContents",
-        "summary": "",
-        "description": "List product detail contents",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "A paged array of product detail contents.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ProductDetailPage"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/website-content/product-detail-page/{langCode}": {
-      "get": {
-        "operationId": "getProductDetailContent",
-        "summary": "",
-        "description": "get website content product detail page",
-        "parameters": [
-          {
-            "name": "langCode",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The website content product detail page.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProductDetailPage"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "website-content"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/pal/v1/data-aggregations/hourly-char-agg": {
       "post": {
         "operationId": "createHourlyCharAgg",
@@ -11803,6 +11447,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -12132,6 +11786,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -12763,6 +12427,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -12978,7 +12652,10 @@
             "in": "query",
             "description": "类型",
             "schema": {
-              "$ref": "#/components/schemas/TriggerType"
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/TriggerType"
+              }
             }
           },
           {
@@ -13009,10 +12686,28 @@
             }
           },
           {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "触发器描述 模糊筛选",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "target",
             "required": false,
             "in": "query",
             "description": "目标角色",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "唯一key",
             "schema": {
               "type": "string"
             }
@@ -13033,6 +12728,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -13325,6 +13030,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -13595,6 +13310,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -15472,6 +15197,97 @@
           "avatar"
         ]
       },
+      "Asset": {
+        "type": "object",
+        "properties": {
+          "mimeType": {
+            "type": "string",
+            "description": "类型"
+          },
+          "url": {
+            "type": "string",
+            "description": "地址"
+          },
+          "settings": {
+            "type": "string",
+            "description": "配置"
+          }
+        }
+      },
+      "MediaAssets": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "description": "图片",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "mp4": {
+            "description": "mp4",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "riv": {
+            "description": "riv",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "gif": {
+            "description": "gif",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          }
+        }
+      },
+      "CharacterMediaAssets": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "advertiseAvatar": {
+            "description": "广告头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "portrait": {
+            "description": "肖像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "background": {
+            "description": "背景",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
       "CreateCharacterDto": {
         "type": "object",
         "properties": {
@@ -15562,6 +15378,14 @@
           "keywords": {
             "type": "string",
             "description": "关键词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
           },
           "layout": {
             "type": "string",
@@ -15929,6 +15753,14 @@
             "type": "string",
             "description": "关键词"
           },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
+          },
           "layout": {
             "type": "string",
             "description": "布局"
@@ -15940,6 +15772,10 @@
           "genderString": {
             "type": "string",
             "description": "性别 字符串"
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数"
           },
           "id": {
             "type": "string",
@@ -16061,6 +15897,14 @@
           "keywords": {
             "type": "string",
             "description": "关键词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
           },
           "layout": {
             "type": "string",
@@ -16783,6 +16627,7 @@
       },
       "PlanPeriod": {
         "type": "string",
+        "description": "时长",
         "enum": [
           "MONTH",
           "QUARTER",
@@ -17076,6 +16921,35 @@
           }
         }
       },
+      "ChatTopicMediaAssets": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "advertiseAvatar": {
+            "description": "广告头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
       "CreateChatTopicDto": {
         "type": "object",
         "properties": {
@@ -17110,6 +16984,18 @@
           "prompt": {
             "type": "string",
             "description": "用于聊天主题模型的提示词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
           }
         },
         "required": [
@@ -17155,6 +17041,22 @@
                 "$ref": "#/components/schemas/TunedLLM"
               }
             ]
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数"
           },
           "id": {
             "type": "string",
@@ -17215,6 +17117,18 @@
           "prompt": {
             "type": "string",
             "description": "用于聊天主题模型的提示词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
           },
           "tunedLLMId": {
             "type": "string",
@@ -17486,49 +17400,6 @@
           "publishMessage",
           "title",
           "subtitle",
-          "id"
-        ]
-      },
-      "CreateLeadsDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "description": "邮箱"
-          }
-        }
-      },
-      "Leads": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "description": "邮箱"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
           "id"
         ]
       },
@@ -19284,272 +19155,6 @@
           }
         }
       },
-      "ListCustomerComplaintDevice": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "sn": {
-            "type": "string",
-            "description": "SN"
-          }
-        },
-        "required": [
-          "id",
-          "sn"
-        ]
-      },
-      "PalDeviceMfr": {
-        "type": "object",
-        "properties": {
-          "mfrName": {
-            "type": "string",
-            "description": "生产商名称"
-          },
-          "mfrNo": {
-            "type": "number",
-            "description": "生产商编号"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "mfrName",
-          "mfrNo",
-          "id"
-        ]
-      },
-      "PalDeviceSeller": {
-        "type": "object",
-        "properties": {
-          "sellerName": {
-            "type": "string",
-            "description": "销售渠道名称"
-          },
-          "sellerNo": {
-            "type": "number",
-            "description": "销售渠道编号"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "sellerName",
-          "sellerNo",
-          "id"
-        ]
-      },
-      "PalDeviceStatus": {
-        "type": "string",
-        "description": "设备状态",
-        "enum": [
-          "WAITING",
-          "SHIPPED",
-          "RETURNED",
-          "DESTROYED"
-        ]
-      },
-      "GetCustomerComplaintDevice": {
-        "type": "object",
-        "properties": {
-          "mfr": {
-            "description": "生产商",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalDeviceMfr"
-              }
-            ]
-          },
-          "seller": {
-            "description": "销售渠道",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalDeviceSeller"
-              }
-            ]
-          },
-          "status": {
-            "$ref": "#/components/schemas/PalDeviceStatus"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "sn": {
-            "type": "string",
-            "description": "SN"
-          },
-          "sku": {
-            "type": "string",
-            "description": "SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码"
-          },
-          "statUpdDesc": {
-            "type": "string",
-            "description": "设备状态变更说明"
-          },
-          "lastSeenAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          }
-        },
-        "required": [
-          "status",
-          "id",
-          "sn",
-          "sku"
-        ]
-      },
-      "ListCustomerComplaintDeviceLog": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/DeviceLogType"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ]
-      },
-      "GetCustomerComplaintUser": {
-        "type": "object",
-        "properties": {
-          "language": {
-            "type": "string",
-            "description": "使用语言"
-          },
-          "lastSeenAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
-          },
-          "nickname": {
-            "type": "string",
-            "description": "昵称"
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号"
-          },
-          "membershipExpireAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "会员有效期"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          }
-        },
-        "required": [
-          "id"
-        ]
-      },
-      "ListCustomerComplaintPayment": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "planPeriod": {
-            "$ref": "#/components/schemas/PlanPeriod"
-          },
-          "planName": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "planId": {
-            "type": "string",
-            "description": "套餐ID"
-          },
-          "amount": {
-            "type": "string",
-            "description": "购买金额"
-          },
-          "purchaseAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "购买时间"
-          },
-          "data": {
-            "type": "string",
-            "description": "支付额外信息"
-          }
-        },
-        "required": [
-          "planPeriod",
-          "planName",
-          "id",
-          "planId",
-          "amount",
-          "purchaseAt"
-        ]
-      },
       "CreateInvitationDto": {
         "type": "object",
         "properties": {
@@ -19876,408 +19481,6 @@
             "description": "促销Id"
           }
         }
-      },
-      "AboutUsImage": {
-        "type": "object",
-        "properties": {
-          "webUrl": {
-            "type": "string",
-            "description": "配图-图片地址-网页端"
-          },
-          "mobileUrl": {
-            "type": "string",
-            "description": "配图-图片地址-移动端"
-          }
-        }
-      },
-      "AboutUsPage": {
-        "type": "object",
-        "properties": {
-          "image": {
-            "description": "配图",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AboutUsImage"
-              }
-            ]
-          },
-          "langCode": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "langCode",
-          "id"
-        ]
-      },
-      "ApplicationQr": {
-        "type": "object",
-        "properties": {
-          "download": {
-            "type": "string",
-            "description": "扫描二维码-图片"
-          },
-          "downloadUrl": {
-            "type": "string",
-            "description": "扫描二维码-图片地址"
-          }
-        }
-      },
-      "ApplicationDownload": {
-        "type": "object",
-        "properties": {
-          "androidUrl": {
-            "type": "string",
-            "description": "下载地址-android"
-          },
-          "iosUrl": {
-            "type": "string",
-            "description": "下载地址-ios"
-          }
-        }
-      },
-      "ApplicationMaterial": {
-        "type": "object",
-        "properties": {
-          "appImageWebUrl": {
-            "type": "string",
-            "description": "app图片素材-图片地址-网页端"
-          },
-          "appImageMobileUrl": {
-            "type": "string",
-            "description": "app图片素材-图片地址-移动端"
-          }
-        }
-      },
-      "ApplicationImage": {
-        "type": "object",
-        "properties": {
-          "progressImageWebUrl": {
-            "type": "string",
-            "description": "配图-右上图片地址-网页端"
-          },
-          "progressImageMobileUrl": {
-            "type": "string",
-            "description": "配图-右上图片地址-移动端"
-          },
-          "conversationImageWebUrl": {
-            "type": "string",
-            "description": "配图-左下图片地址-网页端"
-          },
-          "conversationImageMobileUrl": {
-            "type": "string",
-            "description": "配图-左下图片地址-网页端"
-          }
-        }
-      },
-      "ApplicationPage": {
-        "type": "object",
-        "properties": {
-          "qr": {
-            "description": "扫描二维码",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ApplicationQr"
-              }
-            ]
-          },
-          "download": {
-            "description": "下载地址",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ApplicationDownload"
-              }
-            ]
-          },
-          "material": {
-            "description": "app图片素材",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ApplicationMaterial"
-              }
-            ]
-          },
-          "image": {
-            "description": "配图",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ApplicationImage"
-              }
-            ]
-          },
-          "langCode": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "langCode",
-          "id"
-        ]
-      },
-      "FaqItem": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string"
-          },
-          "answer": {
-            "type": "string"
-          }
-        }
-      },
-      "FaqSection": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FaqItem"
-            }
-          }
-        }
-      },
-      "FaqPage": {
-        "type": "object",
-        "properties": {
-          "content": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FaqSection"
-            }
-          },
-          "langCode": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "langCode",
-          "id"
-        ]
-      },
-      "HomeHero": {
-        "type": "object",
-        "properties": {
-          "videoUrl": {
-            "type": "string"
-          }
-        }
-      },
-      "HomeFeature": {
-        "type": "object",
-        "properties": {
-          "imageWebUrls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "imageMobileUrls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "HomeApp": {
-        "type": "object",
-        "properties": {
-          "imageWebUrls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "imageMobileUrls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "HomeComment": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "content": {
-            "type": "string"
-          },
-          "imageUrl": {
-            "type": "string"
-          },
-          "imageCircle": {
-            "type": "boolean"
-          }
-        }
-      },
-      "HomePage": {
-        "type": "object",
-        "properties": {
-          "hero": {
-            "$ref": "#/components/schemas/HomeHero"
-          },
-          "feature": {
-            "$ref": "#/components/schemas/HomeFeature"
-          },
-          "app": {
-            "$ref": "#/components/schemas/HomeApp"
-          },
-          "comments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HomeComment"
-            }
-          },
-          "langCode": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "langCode",
-          "id"
-        ]
-      },
-      "ProductDetail": {
-        "type": "object",
-        "properties": {
-          "videoUrl": {
-            "type": "string"
-          }
-        }
-      },
-      "ProductDetailPage": {
-        "type": "object",
-        "properties": {
-          "hero": {
-            "$ref": "#/components/schemas/ProductDetail"
-          },
-          "langCode": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "langCode",
-          "id"
-        ]
       },
       "HourlyCharAggType": {
         "type": "string",
@@ -21116,9 +20319,52 @@
         "description": "类型",
         "enum": [
           "CHARACTER_SKIN",
+          "CHARACTER_AD",
           "CHARACTER",
+          "ALBUM",
           "CHAT_TOPIC"
         ]
+      },
+      "H201TriggerWebsite": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "signature": {
+            "description": "签名",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "audioUrl": {
+            "type": "string",
+            "description": "展示音频"
+          },
+          "buyLink": {
+            "type": "string",
+            "description": "购买链接"
+          }
+        }
+      },
+      "TriggerWebsiteSettings": {
+        "type": "object",
+        "properties": {
+          "h201": {
+            "$ref": "#/components/schemas/H201TriggerWebsite"
+          },
+          "redirectTo": {
+            "type": "string",
+            "description": "跳转链接"
+          }
+        }
       },
       "CreateTriggerDto": {
         "type": "object",
@@ -21133,6 +20379,18 @@
           "target": {
             "type": "string",
             "description": "目标角色"
+          },
+          "description": {
+            "type": "string",
+            "description": "触发器描述"
+          },
+          "websiteSettings": {
+            "description": "弹出网页设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
           }
         },
         "required": [
@@ -21154,6 +20412,18 @@
           "target": {
             "type": "string",
             "description": "目标角色"
+          },
+          "description": {
+            "type": "string",
+            "description": "触发器描述"
+          },
+          "websiteSettings": {
+            "description": "弹出网页设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -21198,6 +20468,18 @@
           "target": {
             "type": "string",
             "description": "目标角色"
+          },
+          "description": {
+            "type": "string",
+            "description": "触发器描述"
+          },
+          "websiteSettings": {
+            "description": "弹出网页设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
           }
         }
       },

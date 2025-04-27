@@ -1,38 +1,38 @@
-import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { EventEmitter2, EventEmitterModule } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   EVENT_VOICE_CREATED,
   EVENT_VOICE_DELETED,
   EVENT_VOICE_UPDATED,
-} from 'src/config/constants';
-import { TtsModel, TtsModelSchema, TtsModelService } from 'src/tts-model';
+} from "src/config/constants";
+import { TtsModel, TtsModelSchema, TtsModelService } from "src/tts-model";
 
-import { CreateVoiceDto } from './dto/create-voice.dto';
-import { Voice, VoiceSchema } from './entities/voice.entity';
+import { CreateVoiceDto } from "./dto/create-voice.dto";
+import { Voice, VoiceSchema } from "./entities/voice.entity";
 import {
   VoiceCreatedEvent,
   VoiceDeletedEvent,
   VoiceUpdatedEvent,
-} from './voice.events';
-import { VoiceListener } from './voice.listener';
-import { VoiceService } from './voice.service';
+} from "./voice.events";
+import { VoiceListener } from "./voice.listener";
+import { VoiceService } from "./voice.service";
 
 const mockVoice = (name: string): CreateVoiceDto => ({
   name: name,
-  voicer: 'Test voicer',
+  voicer: "Test voicer",
   ttsModelId: new ObjectId().toString(),
-  parameter: 'Test voice parameter',
-  showcase: 'Test voice showcase',
+  parameter: "Test voice parameter",
+  showcase: "Test voice showcase",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-voice-test`;
 
-describe('voiceService', () => {
+describe("voiceService", () => {
   let voiceService: VoiceService;
   let ttsModelService: TtsModelService;
   let mongoConnection: Connection;
@@ -65,7 +65,7 @@ describe('voiceService', () => {
           useValue: ttsModelModel,
         },
         {
-          provide: 'MQTT_CLIENT',
+          provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
           },
@@ -96,23 +96,23 @@ describe('voiceService', () => {
     jest.clearAllMocks();
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(voiceModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createVoice', () => {
-    it('should create a Voice and trigger event handler', async () => {
-      const toBeCreated = mockVoice('voice-name');
+  describe("createVoice", () => {
+    it("should create a Voice and trigger event handler", async () => {
+      const toBeCreated = mockVoice("voice-name");
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleCreatedSpy = jest.spyOn(
         voiceListener,
-        'handleVoiceCreatedEvent',
+        "handleVoiceCreatedEvent",
       );
 
       const voice = await voiceService.create(toBeCreated);
@@ -132,16 +132,16 @@ describe('voiceService', () => {
     });
   });
 
-  describe('updateVoice', () => {
-    it('should update a Voice and trigger event handler', async () => {
-      const toBeCreated = mockVoice('voice-name');
+  describe("updateVoice", () => {
+    it("should update a Voice and trigger event handler", async () => {
+      const toBeCreated = mockVoice("voice-name");
       const voice = await voiceService.create(toBeCreated);
-      const updateDoc = { name: 'updated name' };
+      const updateDoc = { name: "updated name" };
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleUpdatedSpy = jest.spyOn(
         voiceListener,
-        'handleVoiceUpdatedEvent',
+        "handleVoiceUpdatedEvent",
       );
 
       const updated = await voiceService.update(voice.id, updateDoc);
@@ -162,31 +162,31 @@ describe('voiceService', () => {
     });
   });
 
-  describe('listVoice', () => {
-    it('should list Voices', async () => {
-      await voiceService.create(mockVoice('voice-name-1'));
-      await voiceService.create(mockVoice('voice-name-2'));
-      await voiceService.create(mockVoice('voice-name-3'));
+  describe("listVoice", () => {
+    it("should list Voices", async () => {
+      await voiceService.create(mockVoice("voice-name-1"));
+      await voiceService.create(mockVoice("voice-name-2"));
+      await voiceService.create(mockVoice("voice-name-3"));
       const voices = await voiceService.list({});
       expect(voices).toBeDefined();
       expect(voices).toHaveLength(3);
     });
   });
 
-  describe('countVoice', () => {
-    it('should count Voices', async () => {
-      await voiceService.create(mockVoice('voice-name-1'));
-      await voiceService.create(mockVoice('voice-name-2'));
-      await voiceService.create(mockVoice('voice-name-3'));
+  describe("countVoice", () => {
+    it("should count Voices", async () => {
+      await voiceService.create(mockVoice("voice-name-1"));
+      await voiceService.create(mockVoice("voice-name-2"));
+      await voiceService.create(mockVoice("voice-name-3"));
       const count = await voiceService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getVoice', () => {
-    it('should get a Voice', async () => {
-      const toBeCreated = mockVoice('voice-name-1');
+  describe("getVoice", () => {
+    it("should get a Voice", async () => {
+      const toBeCreated = mockVoice("voice-name-1");
       const voice = await voiceService.create(toBeCreated);
       const found = await voiceService.get(voice.id);
       expect(found).toBeDefined();
@@ -198,15 +198,15 @@ describe('voiceService', () => {
     });
   });
 
-  describe('deleteVoice', () => {
-    it('should delete a Voice and trigger event handler', async () => {
-      const toBeCreated = mockVoice('voice-name-1');
+  describe("deleteVoice", () => {
+    it("should delete a Voice and trigger event handler", async () => {
+      const toBeCreated = mockVoice("voice-name-1");
       const voice = await voiceService.create(toBeCreated);
 
-      const emitSpy = jest.spyOn(eventEmitter, 'emit');
+      const emitSpy = jest.spyOn(eventEmitter, "emit");
       const handleDeletedSpy = jest.spyOn(
         voiceListener,
-        'handleVoiceDeletedEvent',
+        "handleVoiceDeletedEvent",
       );
 
       const deleted = await voiceService.delete(voice.id);

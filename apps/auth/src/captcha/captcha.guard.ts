@@ -6,19 +6,19 @@ import {
   Injectable,
   SetMetadata,
   UseGuards,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { getScope } from '@repo/ts-utils/helpers';
-import { lodash } from '@repo/ts-utils/lodash';
+} from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { getScope } from "@repo/ts-utils/helpers";
+import { lodash } from "@repo/ts-utils/lodash";
 
-import { PassportAuth } from 'src/auth';
-import { errCodes } from 'src/common';
+import { PassportAuth } from "src/auth";
+import { errCodes } from "src/common";
 
-import { CaptchaService } from './captcha.service';
-import { CaptchaPurpose, CaptchaScopeSource } from './entities/captcha.entity';
+import { CaptchaService } from "./captcha.service";
+import { CaptchaPurpose, CaptchaScopeSource } from "./entities/captcha.entity";
 
-export const CAPTCHA_GUARD_KEY = 'CaptchaGuardKey';
-const CAPTCHA_GUARD_SCOPE_SOURCE = 'CaptchaGuardScopeSource';
+export const CAPTCHA_GUARD_KEY = "CaptchaGuardKey";
+const CAPTCHA_GUARD_SCOPE_SOURCE = "CaptchaGuardScopeSource";
 
 @Injectable()
 export class CaptchaGuard implements CanActivate {
@@ -38,29 +38,29 @@ export class CaptchaGuard implements CanActivate {
     );
 
     const request = context.switchToHttp().getRequest();
-    const code = lodash.get(request, 'body.code');
+    const code = lodash.get(request, "body.code");
     const scope =
       scopeSource === CaptchaScopeSource.BODY
-        ? lodash.get(request, 'body.scope')
+        ? lodash.get(request, "body.scope")
         : getScope((request.user as PassportAuth).ns);
 
     let key: string;
 
     // 如果是用手机号，则需要补齐区号
-    if (lodash.get(request, 'body.phone')) {
-      const dialingPrefix = lodash.get(request, 'body.dialingPrefix');
+    if (lodash.get(request, "body.phone")) {
+      const dialingPrefix = lodash.get(request, "body.dialingPrefix");
 
       if (!dialingPrefix) {
         throw new BadRequestException({
           code: errCodes.CAPTCHA_NEED_DIALING_PREFIX,
-          message: 'Need dialing prefix.',
+          message: "Need dialing prefix.",
         });
       }
 
-      key = `${dialingPrefix}${lodash.get(request, 'body.phone')}`;
+      key = `${dialingPrefix}${lodash.get(request, "body.phone")}`;
     } else {
       key =
-        lodash.get(request, 'body.email') || lodash.get(request, 'body.key');
+        lodash.get(request, "body.email") || lodash.get(request, "body.key");
     }
 
     if (!code || !key) {

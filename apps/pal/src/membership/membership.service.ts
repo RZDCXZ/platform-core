@@ -1,25 +1,25 @@
-import { Injectable } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { OnEvent } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { MembershipRenewedEvent } from 'src/events';
-import { MEMBERSHIP_RENEWED } from 'src/events/constants';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { OrderService, OrderStatus } from 'src/order';
-import { PaymentDocument, PaymentService } from 'src/payment';
-import { Plan, PlanPeriod } from 'src/plan';
-import { SubscriptionService, SubscriptionStatus } from 'src/subscription';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { settings } from "src/config";
+import { MembershipRenewedEvent } from "src/events";
+import { MEMBERSHIP_RENEWED } from "src/events/constants";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { OrderService, OrderStatus } from "src/order";
+import { PaymentDocument, PaymentService } from "src/payment";
+import { Plan, PlanPeriod } from "src/plan";
+import { SubscriptionService, SubscriptionStatus } from "src/subscription";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { AddSubtractPointDto } from './dto/add-subtract-point.dto';
-import { CreateMembershipDto } from './dto/create-membership.dto';
-import { ListMembershipQuery } from './dto/list-membership.dto';
-import { UpdateMembershipDto } from './dto/update-membership.dto';
-import { Membership, MembershipDocument } from './entities/membership.entity';
+import { AddSubtractPointDto } from "./dto/add-subtract-point.dto";
+import { CreateMembershipDto } from "./dto/create-membership.dto";
+import { ListMembershipQuery } from "./dto/list-membership.dto";
+import { UpdateMembershipDto } from "./dto/update-membership.dto";
+import { Membership, MembershipDocument } from "./entities/membership.entity";
 
 @Injectable()
 export class MembershipService {
@@ -38,7 +38,7 @@ export class MembershipService {
       user = await this.userService.get(createDto.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during membership creation:',
+        "Error retrieving user scope during membership creation:",
         error,
       );
     }
@@ -79,11 +79,11 @@ export class MembershipService {
     try {
       if (updateDto.uid) {
         const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
+        updateDto["userScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during membership update:',
+        "Error retrieving user scope during membership update:",
         error,
       );
     }
@@ -106,7 +106,7 @@ export class MembershipService {
       user = await this.userService.get(createDto.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during membership upsert:',
+        "Error retrieving user scope during membership upsert:",
         error,
       );
     }
@@ -125,10 +125,10 @@ export class MembershipService {
   ): Promise<MembershipDocument> {
     try {
       const user = await this.userService.get(query.uid);
-      update['userScope'] = user.scope;
+      update["userScope"] = user.scope;
     } catch (error) {
       console.error(
-        'Error retrieving user scope during membership get or create:',
+        "Error retrieving user scope during membership get or create:",
         error,
       );
     }
@@ -214,12 +214,12 @@ export class MembershipService {
 
       // 下次订阅时间
       const nextRenewAt = dayjs()
-        .add(periodDays * 24 - settings.subscription.triggerBufferTime, 'h')
+        .add(periodDays * 24 - settings.subscription.triggerBufferTime, "h")
         .toDate();
 
       let status = SubscriptionStatus.VALID;
       const { externalId } = payment;
-      const renewCount = externalId.split('/')[1];
+      const renewCount = externalId.split("/")[1];
       const nextRenewCount = +(renewCount || 0);
 
       if (

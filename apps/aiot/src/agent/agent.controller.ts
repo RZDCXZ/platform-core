@@ -1,21 +1,21 @@
-import { Controller } from '@nestjs/common';
+import { Controller } from "@nestjs/common";
 import {
   Ctx,
   MessagePattern,
   MqttContext,
   Payload,
-} from '@nestjs/microservices';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import dayjs from '@repo/ts-utils/dayjs';
+} from "@nestjs/microservices";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { AgentService } from './agent.service';
-import { AgentStateDto } from './dto/agent-state.dto';
+import { AgentService } from "./agent.service";
+import { AgentStateDto } from "./dto/agent-state.dto";
 
-@ApiTags('agent')
+@ApiTags("agent")
 @ApiBearerAuth()
-@Controller('agents')
+@Controller("agents")
 export class AgentController {
   constructor(private readonly agentService: AgentService) {}
 

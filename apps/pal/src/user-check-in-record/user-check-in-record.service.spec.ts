@@ -1,44 +1,44 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getQueueToken } from '@nestjs/bull';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getQueueToken } from "@nestjs/bull";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { Campaign, CampaignSchema } from 'src/campaign';
-import { settings } from 'src/config';
-import { DeviceGiftCard, DeviceGiftCardSchema } from 'src/device-gift-card';
+import { Campaign, CampaignSchema } from "src/campaign";
+import { settings } from "src/config";
+import { DeviceGiftCard, DeviceGiftCardSchema } from "src/device-gift-card";
 import {
   Membership,
   MembershipSchema,
   MembershipService,
-} from 'src/membership';
-import { Order, OrderSchema, OrderService } from 'src/order';
-import { Payment, PaymentSchema, PaymentService } from 'src/payment';
-import { Plan, PlanSchema, PlanService } from 'src/plan';
+} from "src/membership";
+import { Order, OrderSchema, OrderService } from "src/order";
+import { Payment, PaymentSchema, PaymentService } from "src/payment";
+import { Plan, PlanSchema, PlanService } from "src/plan";
 import {
   Subscription,
   SubscriptionSchema,
   SubscriptionService,
-} from 'src/subscription';
-import { UserService } from 'src/user/user.service';
+} from "src/subscription";
+import { UserService } from "src/user/user.service";
 
-import { CreateUserCheckInRecordDto } from './dto/create-user-check-in-record.dto';
+import { CreateUserCheckInRecordDto } from "./dto/create-user-check-in-record.dto";
 import {
   UserCheckInRecord,
   UserCheckInRecordSchema,
   UserCheckInType,
-} from './entities/user-check-in-record.entity';
-import { UserCheckInRecordService } from './user-check-in-record.service';
+} from "./entities/user-check-in-record.entity";
+import { UserCheckInRecordService } from "./user-check-in-record.service";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-user-check-in-record-test`;
 
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('UserCheckInRecordService', () => {
+describe("UserCheckInRecordService", () => {
   let userCheckInRecordService: UserCheckInRecordService;
   let membershipService: MembershipService;
 
@@ -112,7 +112,7 @@ describe('UserCheckInRecordService', () => {
           useValue: subscriptionModel,
         },
         {
-          provide: getQueueToken('pending-renew-subscription-actions'),
+          provide: getQueueToken("pending-renew-subscription-actions"),
           useValue: {
             add: jest.fn(),
           },
@@ -135,9 +135,9 @@ describe('UserCheckInRecordService', () => {
     membershipService = module.get<MembershipService>(MembershipService);
     (getUser as jest.Mock).mockResolvedValue({
       data: {
-        id: '6711f5e3e7868fc9830285f5',
+        id: "6711f5e3e7868fc9830285f5",
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -156,21 +156,21 @@ describe('UserCheckInRecordService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(userCheckInRecordService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createUserCheckInRecord', () => {
-    it('should create a userCheckInRecord', async () => {
+  describe("createUserCheckInRecord", () => {
+    it("should create a userCheckInRecord", async () => {
       const toBeCreated: CreateUserCheckInRecordDto = {
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       };
       const userCheckInRecord =
         await userCheckInRecordService.create(toBeCreated);
@@ -184,22 +184,22 @@ describe('UserCheckInRecordService', () => {
     });
   });
 
-  describe('listUserCheckInRecord', () => {
-    it('should list userCheckInRecords', async () => {
+  describe("listUserCheckInRecord", () => {
+    it("should list userCheckInRecords", async () => {
       await userCheckInRecordService.create({
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       });
       await userCheckInRecordService.create({
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       });
       await userCheckInRecordService.create({
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       });
       const userCheckInRecords = await userCheckInRecordService.list({});
       expect(userCheckInRecords).toBeDefined();
@@ -207,34 +207,34 @@ describe('UserCheckInRecordService', () => {
     });
   });
 
-  describe('countUserCheckInRecord', () => {
-    it('should count userCheckInRecord', async () => {
+  describe("countUserCheckInRecord", () => {
+    it("should count userCheckInRecord", async () => {
       await userCheckInRecordService.create({
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       });
       await userCheckInRecordService.create({
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       });
       await userCheckInRecordService.create({
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       });
       const count = await userCheckInRecordService.count({});
       expect(count).toBe(3);
     });
   });
 
-  describe('getUserCheckInRecord', () => {
-    it('should get a userCheckInRecord', async () => {
+  describe("getUserCheckInRecord", () => {
+    it("should get a userCheckInRecord", async () => {
       const toBeCreated: CreateUserCheckInRecordDto = {
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       };
       const userCheckInRecord =
         await userCheckInRecordService.create(toBeCreated);
@@ -244,12 +244,12 @@ describe('UserCheckInRecordService', () => {
     });
   });
 
-  describe('deleteUserCheckInRecord', () => {
-    it('should delete a userCheckInRecord', async () => {
+  describe("deleteUserCheckInRecord", () => {
+    it("should delete a userCheckInRecord", async () => {
       const toBeCreated: CreateUserCheckInRecordDto = {
         type: UserCheckInType.DAILY_APP_CHECK_IN,
         userId: new ObjectId().toString(),
-        checkInAt: new Date('2025-01-01T00:00:00.000Z'),
+        checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       };
       const userCheckInRecord =
         await userCheckInRecordService.create(toBeCreated);

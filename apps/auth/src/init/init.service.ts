@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common';
-import dayjs from '@repo/ts-utils/dayjs';
+import { Injectable } from "@nestjs/common";
+import dayjs from "@repo/ts-utils/dayjs";
 
-import { settings } from 'src/config';
-import { NamespaceDocument, NamespaceService } from 'src/namespace';
-import { SessionService } from 'src/session';
-import { UserService } from 'src/user';
-import { UserDocument } from 'src/user/entities/user.entity';
+import { settings } from "src/config";
+import { NamespaceDocument, NamespaceService } from "src/namespace";
+import { SessionService } from "src/session";
+import { UserService } from "src/user";
+import { UserDocument } from "src/user/entities/user.entity";
 
 @Injectable()
 export class InitService {
@@ -44,7 +44,7 @@ export class InitService {
     if (settings.init.key) {
       await this.sessionService.upsertByKey(settings.init.key, {
         uid: initUser?.id,
-        expireAt: dayjs().add(100, 'year').toDate(),
+        expireAt: dayjs().add(100, "year").toDate(),
       });
     }
 

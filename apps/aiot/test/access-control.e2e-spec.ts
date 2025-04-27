@@ -1,17 +1,17 @@
-import { INestApplication } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import { Types, Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { Types, Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { ProjectService } from 'src/project';
+import { AppModule } from "src/app.module";
+import { ProjectService } from "src/project";
 
-import { settings } from '../src/config/settings';
+import { settings } from "../src/config/settings";
 
-describe('Access control (e2e)', () => {
+describe("Access control (e2e)", () => {
   let app: INestApplication;
   let jwtService: JwtService;
   let projectService: ProjectService;
@@ -26,11 +26,11 @@ describe('Access control (e2e)', () => {
         factory: () => {
           const accessControlService = new AccessControlService();
           jest
-            .spyOn(accessControlService, 'loadAccessRouteMap')
+            .spyOn(accessControlService, "loadAccessRouteMap")
             .mockReturnValue({
-              '*, *': 'sys:root,sys:service,aiot:admin',
-              'GET, /projects/*': 'aiot:project_manager',
-              'GET, /projects': '!aiot:user',
+              "*, *": "sys:root,sys:service,aiot:admin",
+              "GET, /projects/*": "aiot:project_manager",
+              "GET, /projects": "!aiot:user",
             });
           return accessControlService;
         },
@@ -54,9 +54,9 @@ describe('Access control (e2e)', () => {
 
   it(`access control for public api`, async () => {
     await request(app.getHttpServer())
-      .get('/hello')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/hello")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
   });
 
@@ -64,28 +64,28 @@ describe('Access control (e2e)', () => {
     const project = await projectService.create(
       new Types.ObjectId().toString(),
       {
-        name: 'test',
-        key: 'key',
+        name: "test",
+        key: "key",
       },
     );
 
     // 认证失败
     await request(app.getHttpServer())
-      .get('/projects')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/projects")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(401);
 
     // super 用户
     await request(app.getHttpServer())
-      .get('/projects')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/projects")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
+        "Authorization",
         `Bearer ${jwtService.sign(
           { super: true },
-          { expiresIn: '10s', subject: new Types.ObjectId().toString() },
+          { expiresIn: "10s", subject: new Types.ObjectId().toString() },
         )}`,
       )
       .expect(200);
@@ -94,28 +94,28 @@ describe('Access control (e2e)', () => {
     await request(app.getHttpServer())
       .patch(`/projects/${project.id}`)
       .send({
-        name: 'project',
+        name: "project",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
+        "Authorization",
         `Bearer ${jwtService.sign(
-          { roles: ['aiot:project_manager'] },
-          { expiresIn: '10s', subject: 'xxxx' },
+          { roles: ["aiot:project_manager"] },
+          { expiresIn: "10s", subject: "xxxx" },
         )}`,
       )
       .expect(403);
 
     await request(app.getHttpServer())
       .get(`/projects/${project.id}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
+        "Authorization",
         `Bearer ${jwtService.sign(
-          { roles: ['aiot:project_manager'] },
-          { expiresIn: '10s', subject: 'xxxx' },
+          { roles: ["aiot:project_manager"] },
+          { expiresIn: "10s", subject: "xxxx" },
         )}`,
       )
       .expect(200);
@@ -123,22 +123,22 @@ describe('Access control (e2e)', () => {
     // 无权限 (正向)
     await request(app.getHttpServer())
       .get(`/projects/${project.id}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['user'] }, { expiresIn: '10s', subject: 'xxxx' })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
       )
       .expect(403);
 
     // 无权限 (反向)
     await request(app.getHttpServer())
-      .get('/projects')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .get("/projects")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .set(
-        'Authorization',
-        `Bearer ${jwtService.sign({ roles: ['aiot:user'] }, { expiresIn: '10s', subject: 'xxxx' })}`,
+        "Authorization",
+        `Bearer ${jwtService.sign({ roles: ["aiot:user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
       )
       .expect(403);
   });

@@ -1,28 +1,36 @@
 {
   "name": "@haivivi/platform-core",
-  "version": "0.0.0",
+  "version": "1.50.0",
   "private": true,
   "description": "",
   "author": "",
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "turbo dev --ui tui --concurrency=14",
-    "build": "turbo build --ui tui --concurrency=14",
-    "build:sdk": "turbo build --ui tui --concurrency=14 --filter=@haivivi/auth-sdk-ts-fetch --filter=@haivivi/aiot-sdk-ts-fetch --filter=@haivivi/pms-sdk-ts-fetch --filter=@haivivi/pal-sdk-ts-fetch --filter=@haivivi/palapp-sdk-ts-fetch --filter=@haivivi/portal-sdk-ts-fetch",
+    "dev": "turbo dev --ui tui --concurrency=5",
+    "build": "turbo build --ui tui --concurrency=5",
+    "build:sdk": "turbo build --ui tui --concurrency=5 --filter=@haivivi/auth-sdk-ts-fetch --filter=@haivivi/aiot-sdk-ts-fetch --filter=@haivivi/pms-sdk-ts-fetch --filter=@haivivi/pal-sdk-ts-fetch --filter=@haivivi/palapp-sdk-ts-fetch --filter=@haivivi/portal-sdk-ts-fetch --filter=@haivivi/push-sdk-ts-fetch",
     "build:docker:auth": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-auth:main -f apps/auth/Dockerfile .",
     "build:docker:aiot": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-aiot:main -f apps/aiot/Dockerfile .",
-    "test": "turbo test --ui tui --concurrency=1",
-    "test:e2e": "turbo test:e2e --ui tui --concurrency=1",
-    "lint": "turbo lint --ui tui --concurrency=1",
+    "build:docker:www-com": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www-com:main -f apps/www-com/Dockerfile .",
+    "build:docker:www-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www-web:main -f apps/www-web/Dockerfile .",
+    "build:docker:admin-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-admin-web:main -f apps/admin-web/Dockerfile .",
+    "build:docker:portal-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-portal-web:main -f apps/portal-web/Dockerfile .",
+    "build:docker:storybook": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-storybook:main -f packages/ui/.storybook/Dockerfile .",
+    "test": "turbo test --ui tui --concurrency=5",
+    "test:e2e": "turbo test:e2e --ui tui --concurrency=5",
+    "lint": "turbo lint --ui tui --concurrency=5",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky",
-    "gen:sdk": "turbo gen:sdk"
+    "gen:sdk": "turbo gen:sdk --ui tui --concurrency=5",
+    "storybook": "turbo run storybook --filter=@repo/ui",
+    "build-storybook": "turbo run build-storybook --filter=@repo/ui"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",
     "@commitlint/config-conventional": "^19.6.0",
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "dotenv": "^16.3.1",
     "husky": "^9.1.7",
     "prettier": "^3.2.5",
     "turbo": "^2.3.2"
@@ -33,7 +41,6 @@
   },
   "pnpm": {
     "overrides": {
-      "axios": "1.6.7",
       "@nestjs/common": "9.4.3",
       "@nestjs/core": "9.4.3",
       "@nestjs/microservices": "9.4.3",
@@ -41,8 +48,45 @@
       "@nestjs/platform-express": "9.4.3",
       "@nestjs/cli": "9.5.0",
       "@nestjs/schematics": "9.2.0",
+      "axios": "1.6.7",
+      "chokidar": "3.5.3",
+      "eslint": "8.57.1",
       "reflect-metadata": "0.1.14",
       "typescript": "5.5.4"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {},
+      "ignoreMissing": [
+        "@babel/*",
+        "@eslint/*",
+        "react-is",
+        "react-refresh",
+        "require-from-string"
+      ]
     }
+  },
+  "peerDependencies": {
+    "eslint-plugin-import": "^2.28.1"
+  },
+  "patchedDependencies": {
+    "@testboxlab/react-bubble-chart-d3@2.2.1": "apps/admin-web/patches/@testboxlab__react-bubble-chart-d3@2.2.1.patch"
+  },
+  "lingui": {
+    "locales": [
+      "en",
+      "zh"
+    ],
+    "sourceLocale": "zh",
+    "catalogs": [
+      {
+        "path": "<rootDir>/packages/i18n/locales/{locale}/messages",
+        "include": [
+          "<rootDir>"
+        ],
+        "exclude": [
+          "**/node_modules/**"
+        ]
+      }
+    ]
   }
 }

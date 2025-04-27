@@ -1,32 +1,32 @@
-import { countProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { Model } from 'mongoose';
+import { countProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { Model } from "mongoose";
 
 import {
   Character,
   CharacterDocument,
-} from 'src/character/entities/character.entity';
-import { settings } from 'src/config';
-import { DeviceLog, DeviceLogDocument, DeviceLogType } from 'src/device-log';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+} from "src/character/entities/character.entity";
+import { settings } from "src/config";
+import { DeviceLog, DeviceLogDocument, DeviceLogType } from "src/device-log";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CharacterAggResult } from './dto/char-agg-result.dto';
-import { CharDailyRankAggQuery } from './dto/char-daily-rank.dto';
-import { CreateHourlyCharAggDto } from './dto/create-hourly-character-aggregate.dto';
-import { DailyTimelineAggQuery } from './dto/daily-timeline.dto';
-import { GearAggResult } from './dto/gear-agg-result.dto';
-import { HourlyTimelineAggQuery } from './dto/hourly-timeline.dto';
-import { ListHourlyCharAggQuery } from './dto/list-hourly-character-aggregate.dto';
-import { CharRankAggResult } from './entities/char-rank.result.entity';
-import { DailyTimelineAggResult } from './entities/daily-timeline.result.entity';
+import { CharacterAggResult } from "./dto/char-agg-result.dto";
+import { CharDailyRankAggQuery } from "./dto/char-daily-rank.dto";
+import { CreateHourlyCharAggDto } from "./dto/create-hourly-character-aggregate.dto";
+import { DailyTimelineAggQuery } from "./dto/daily-timeline.dto";
+import { GearAggResult } from "./dto/gear-agg-result.dto";
+import { HourlyTimelineAggQuery } from "./dto/hourly-timeline.dto";
+import { ListHourlyCharAggQuery } from "./dto/list-hourly-character-aggregate.dto";
+import { CharRankAggResult } from "./entities/char-rank.result.entity";
+import { DailyTimelineAggResult } from "./entities/daily-timeline.result.entity";
 import {
   HourlyCharAgg,
   HourlyCharAggDocument,
   HourlyCharAggType,
-} from './entities/hourly-character-aggregate.entity';
-import { HourlyTimelineAggResult } from './entities/hourly-timeline.result.entity';
+} from "./entities/hourly-character-aggregate.entity";
+import { HourlyTimelineAggResult } from "./entities/hourly-timeline.result.entity";
 
 @Injectable()
 export class DataAggregationService {
@@ -91,15 +91,15 @@ export class DataAggregationService {
   // 12:30 - 14:15, 取 [13:00]
   // 12:00 - 13:59, 取 [12:00,13:00]
   getStartOfHour(startTime: Date, endTime: Date): Date[] {
-    const startOfHour = dayjs(startTime).startOf('hour');
+    const startOfHour = dayjs(startTime).startOf("hour");
 
     const result: Date[] = [];
     for (
       let start = startOfHour;
       start.isBefore(endTime);
-      start = dayjs(start).add(1, 'hour')
+      start = dayjs(start).add(1, "hour")
     ) {
-      const end = dayjs(start).endOf('hour');
+      const end = dayjs(start).endOf("hour");
       if (
         (start.isAfter(startTime) || start.isSame(startTime)) &&
         (end.isBefore(endTime) || end.isSame(endTime))
@@ -112,8 +112,8 @@ export class DataAggregationService {
   }
 
   async generateHourlyCharAggData(startTime: Date) {
-    const start = dayjs(startTime).startOf('hour');
-    const end = dayjs(startTime).endOf('hour');
+    const start = dayjs(startTime).startOf("hour");
+    const end = dayjs(startTime).endOf("hour");
 
     const deviceLogResult = await this.deviceLogModel
       .aggregate([
@@ -126,12 +126,12 @@ export class DataAggregationService {
           },
         },
         {
-          $unwind: '$characterIds',
+          $unwind: "$characterIds",
         },
         {
           $group: {
-            _id: '$characterIds',
-            onlineDevices: { $push: '$gearIds' },
+            _id: "$characterIds",
+            onlineDevices: { $push: "$gearIds" },
             aiOutputWordsTotal: {
               $sum: {
                 $function: {
@@ -142,8 +142,8 @@ export class DataAggregationService {
                     const parsed = JSON.parse(str);
                     return ((parsed && parsed.text) || '').length;
                   }`,
-                  args: ['$payload', '$type'],
-                  lang: 'js',
+                  args: ["$payload", "$type"],
+                  lang: "js",
                 },
               },
             },
@@ -157,8 +157,8 @@ export class DataAggregationService {
                     const parsed = JSON.parse(str);
                     return ((parsed && parsed.text) || '').length;
                   }`,
-                  args: ['$payload', '$type'],
-                  lang: 'js',
+                  args: ["$payload", "$type"],
+                  lang: "js",
                 },
               },
             },
@@ -168,11 +168,11 @@ export class DataAggregationService {
                 $cond: [
                   {
                     $and: [
-                      { $ne: ['payload', null] },
-                      { $ne: ['payload', ''] },
+                      { $ne: ["payload", null] },
+                      { $ne: ["payload", ""] },
                       {
                         $in: [
-                          '$type',
+                          "$type",
                           [
                             DeviceLogType.AIOT_INPUT_MESSAGE,
                             DeviceLogType.AITO_OUTPUT_MESSAGE,
@@ -190,18 +190,18 @@ export class DataAggregationService {
         },
         {
           $project: {
-            characterId: '$_id',
+            characterId: "$_id",
             onlineDevices: {
               // gearId去重
               $reduce: {
-                input: { $concatArrays: '$onlineDevices' },
+                input: { $concatArrays: "$onlineDevices" },
                 initialValue: [],
-                in: { $setUnion: ['$$value', '$$this'] },
+                in: { $setUnion: ["$$value", "$$this"] },
               },
             },
-            aiOutputWordsTotal: '$aiOutputWordsTotal',
-            humanInputWordsTotal: '$humanInputWordsTotal',
-            conversationCount: '$conversationCount',
+            aiOutputWordsTotal: "$aiOutputWordsTotal",
+            humanInputWordsTotal: "$humanInputWordsTotal",
+            conversationCount: "$conversationCount",
           },
         },
       ])
@@ -265,18 +265,18 @@ export class DataAggregationService {
   }
 
   async getCharDailyRank(query: CharDailyRankAggQuery) {
-    const { timezone = 'UTC', startTime, endTime } = query;
+    const { timezone = "UTC", startTime, endTime } = query;
     const characterMatch = {};
     const gearMatch = {};
     if (startTime) {
       const startTimeUTC = dayjs.tz(startTime, timezone).toDate();
-      characterMatch['startTime'] = { $gte: startTimeUTC };
+      characterMatch["startTime"] = { $gte: startTimeUTC };
     }
     if (endTime) {
-      const endTimeUTC = dayjs.tz(endTime, timezone).endOf('d').toDate();
-      characterMatch['endTime'] = { $lte: endTimeUTC };
+      const endTimeUTC = dayjs.tz(endTime, timezone).endOf("d").toDate();
+      characterMatch["endTime"] = { $lte: endTimeUTC };
       // 每个日期分组需要获取之前的所有数据，过滤条件只过滤结束日期之前的数据
-      gearMatch['endTime'] = { $lte: endTimeUTC };
+      gearMatch["endTime"] = { $lte: endTimeUTC };
     }
 
     const result = await this.hourlyCharAggModel
@@ -297,55 +297,55 @@ export class DataAggregationService {
           // 先按照characterId和date分组，之后计算characterId每天的平均值
           $group: {
             _id: {
-              characterId: '$characterId',
+              characterId: "$characterId",
               date: {
                 $dateToString: {
-                  format: '%Y-%m-%d',
-                  date: '$startTime',
+                  format: "%Y-%m-%d",
+                  date: "$startTime",
                   timezone,
                 },
               },
             },
-            onlineDevices: { $push: '$onlineDevices' },
-            dailyHumanInputWords: { $sum: '$humanInputWordsTotal' },
-            dailyAIOutputWords: { $sum: '$aiOutputWordsTotal' },
-            dailyConversationCount: { $sum: '$conversationCount' },
+            onlineDevices: { $push: "$onlineDevices" },
+            dailyHumanInputWords: { $sum: "$humanInputWordsTotal" },
+            dailyAIOutputWords: { $sum: "$aiOutputWordsTotal" },
+            dailyConversationCount: { $sum: "$conversationCount" },
           },
         },
         {
           // 处理在线设备数据
           $project: {
-            _id: '$_id',
+            _id: "$_id",
             dailyOnlineDevices: {
               $size: {
                 $reduce: {
-                  input: { $concatArrays: '$onlineDevices' },
+                  input: { $concatArrays: "$onlineDevices" },
                   initialValue: [],
-                  in: { $setUnion: ['$$value', '$$this'] },
+                  in: { $setUnion: ["$$value", "$$this"] },
                 },
               },
             },
-            dailyHumanInputWords: '$dailyHumanInputWords',
-            dailyAIOutputWords: '$dailyAIOutputWords',
-            dailyConversationCount: '$dailyConversationCount',
+            dailyHumanInputWords: "$dailyHumanInputWords",
+            dailyAIOutputWords: "$dailyAIOutputWords",
+            dailyConversationCount: "$dailyConversationCount",
           },
         },
         {
           $group: {
-            _id: '$_id.characterId',
-            dailyOnlineDevices: { $avg: '$dailyOnlineDevices' },
-            dailyHumanInputWords: { $avg: '$dailyHumanInputWords' },
-            dailyAIOutputWords: { $avg: '$dailyAIOutputWords' },
-            dailyConversationCount: { $avg: '$dailyConversationCount' },
+            _id: "$_id.characterId",
+            dailyOnlineDevices: { $avg: "$dailyOnlineDevices" },
+            dailyHumanInputWords: { $avg: "$dailyHumanInputWords" },
+            dailyAIOutputWords: { $avg: "$dailyAIOutputWords" },
+            dailyConversationCount: { $avg: "$dailyConversationCount" },
           },
         },
         {
           $project: {
-            characterId: '$_id',
-            dailyHumanWordsAgg: '$dailyHumanInputWords',
-            dailyAIWordsAgg: '$dailyAIOutputWords',
-            dailyOnlineDevicesAgg: '$dailyOnlineDevices',
-            dailyConversationCountAgg: '$dailyConversationCount',
+            characterId: "$_id",
+            dailyHumanWordsAgg: "$dailyHumanInputWords",
+            dailyAIWordsAgg: "$dailyAIOutputWords",
+            dailyOnlineDevicesAgg: "$dailyOnlineDevices",
+            dailyConversationCountAgg: "$dailyConversationCount",
           },
         },
       ])
@@ -386,22 +386,22 @@ export class DataAggregationService {
         {
           $group: {
             _id: null,
-            totalDeviceNum: { $sum: '$deviceNum' }, // 计算总数
+            totalDeviceNum: { $sum: "$deviceNum" }, // 计算总数
             characters: {
               $push: {
-                id: '$_id',
-                name: '$name',
-                deviceNum: '$deviceNum',
+                id: "$_id",
+                name: "$name",
+                deviceNum: "$deviceNum",
               },
             },
           },
         },
-        { $unwind: '$characters' }, // 拆解数组元素
+        { $unwind: "$characters" }, // 拆解数组元素
         {
           $project: {
-            characterId: '$characters.id',
-            characterName: '$characters.name',
-            deviceNum: '$characters.deviceNum',
+            characterId: "$characters.id",
+            characterName: "$characters.name",
+            deviceNum: "$characters.deviceNum",
             totalDeviceNum: 1,
           },
         },
@@ -421,7 +421,7 @@ export class DataAggregationService {
   aggCharacterAndGearByTime(
     characterData: CharacterAggResult[],
     gearData: GearAggResult[],
-    unit: 'd' | 'h',
+    unit: "d" | "h",
   ) {
     const characterDataMap = new Map(
       characterData.map((v) => [v.startTime, v]),
@@ -454,7 +454,7 @@ export class DataAggregationService {
           ? +((onlineDevicesCount / totalActivatedDevices) * 100).toFixed(2)
           : 0,
       };
-      if (unit === 'd') {
+      if (unit === "d") {
         const item: DailyTimelineAggResult = {
           ...data,
           cutoffDate: date,
@@ -499,28 +499,28 @@ export class DataAggregationService {
           },
           {
             $group: {
-              _id: { $dateToString: { format, date: '$startTime', timezone } },
-              onlineDevices: { $push: '$onlineDevices' },
-              humanInputWordsTotal: { $sum: '$humanInputWordsTotal' },
-              aiOutputWordsTotal: { $sum: '$aiOutputWordsTotal' },
-              conversationCount: { $sum: '$conversationCount' },
+              _id: { $dateToString: { format, date: "$startTime", timezone } },
+              onlineDevices: { $push: "$onlineDevices" },
+              humanInputWordsTotal: { $sum: "$humanInputWordsTotal" },
+              aiOutputWordsTotal: { $sum: "$aiOutputWordsTotal" },
+              conversationCount: { $sum: "$conversationCount" },
             },
           },
           {
             $project: {
-              startTime: '$_id',
+              startTime: "$_id",
               onlineDevicesCount: {
                 $size: {
                   $reduce: {
-                    input: { $concatArrays: '$onlineDevices' },
+                    input: { $concatArrays: "$onlineDevices" },
                     initialValue: [],
-                    in: { $setUnion: ['$$value', '$$this'] },
+                    in: { $setUnion: ["$$value", "$$this"] },
                   },
                 },
               },
-              humanInputWordsTotal: '$humanInputWordsTotal',
-              aiOutputWordsTotal: '$aiOutputWordsTotal',
-              conversationCount: { $sum: '$conversationCount' },
+              humanInputWordsTotal: "$humanInputWordsTotal",
+              aiOutputWordsTotal: "$aiOutputWordsTotal",
+              conversationCount: { $sum: "$conversationCount" },
             },
           },
         ])
@@ -532,8 +532,8 @@ export class DataAggregationService {
           },
           {
             $group: {
-              _id: { $dateToString: { format, date: '$startTime', timezone } },
-              activatedDevicesCount: { $sum: '$activatedDevicesCount' },
+              _id: { $dateToString: { format, date: "$startTime", timezone } },
+              activatedDevicesCount: { $sum: "$activatedDevicesCount" },
             },
           },
           {
@@ -541,8 +541,8 @@ export class DataAggregationService {
           },
           {
             $project: {
-              startTime: '$_id',
-              activatedDevicesCount: '$activatedDevicesCount',
+              startTime: "$_id",
+              activatedDevicesCount: "$activatedDevicesCount",
             },
           },
         ])
@@ -573,23 +573,23 @@ export class DataAggregationService {
   }
 
   async getDailyTimeline(query: DailyTimelineAggQuery) {
-    const { timezone = 'UTC', startTime, endTime, characterId } = query;
+    const { timezone = "UTC", startTime, endTime, characterId } = query;
     const characterMatch = {};
     const gearMatch = {};
     if (startTime) {
       const startTimeUTC = dayjs.tz(startTime, timezone).toDate();
-      characterMatch['startTime'] = { $gte: startTimeUTC };
+      characterMatch["startTime"] = { $gte: startTimeUTC };
     }
     if (endTime) {
-      const endTimeUTC = dayjs.tz(endTime, timezone).endOf('d').toDate();
-      characterMatch['endTime'] = { $lte: endTimeUTC };
+      const endTimeUTC = dayjs.tz(endTime, timezone).endOf("d").toDate();
+      characterMatch["endTime"] = { $lte: endTimeUTC };
       // 每个日期分组需要获取之前的所有数据，过滤条件只过滤结束日期之前的数据
-      gearMatch['endTime'] = { $lte: endTimeUTC };
+      gearMatch["endTime"] = { $lte: endTimeUTC };
     }
     if (characterId) {
-      characterMatch['characterId'] = characterId;
+      characterMatch["characterId"] = characterId;
     }
-    const format = '%Y-%m-%d';
+    const format = "%Y-%m-%d";
 
     const { characterData, filteredGearData } =
       await this.getAggCharAndGearFromMongodb({
@@ -600,25 +600,25 @@ export class DataAggregationService {
         gearMatch,
       });
 
-    return this.aggCharacterAndGearByTime(characterData, filteredGearData, 'd');
+    return this.aggCharacterAndGearByTime(characterData, filteredGearData, "d");
   }
 
   async getHourlyTimeline(query: HourlyTimelineAggQuery) {
-    const { timezone = 'UTC', startTime, endTime } = query;
+    const { timezone = "UTC", startTime, endTime } = query;
     const characterMatch = {};
     const gearMatch = {};
     if (startTime) {
       const startTimeUTC = dayjs.tz(startTime, timezone).toDate();
-      characterMatch['startTime'] = { $gte: startTimeUTC };
+      characterMatch["startTime"] = { $gte: startTimeUTC };
     }
     if (endTime) {
-      const endTimeUTC = dayjs.tz(endTime, timezone).endOf('h').toDate();
-      characterMatch['endTime'] = { $lte: endTimeUTC };
+      const endTimeUTC = dayjs.tz(endTime, timezone).endOf("h").toDate();
+      characterMatch["endTime"] = { $lte: endTimeUTC };
       // 每个日期分组需要获取之前的所有数据，过滤条件只过滤结束日期之前的数据
-      gearMatch['endTime'] = { $lte: endTimeUTC };
+      gearMatch["endTime"] = { $lte: endTimeUTC };
     }
 
-    const format = '%Y-%m-%d %H';
+    const format = "%Y-%m-%d %H";
 
     const { characterData, filteredGearData } =
       await this.getAggCharAndGearFromMongodb({
@@ -629,6 +629,6 @@ export class DataAggregationService {
         gearMatch,
       });
 
-    return this.aggCharacterAndGearByTime(characterData, filteredGearData, 'h');
+    return this.aggCharacterAndGearByTime(characterData, filteredGearData, "h");
   }
 }

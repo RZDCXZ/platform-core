@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -8,15 +8,15 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { Order } from 'src/order';
-import { PlanChannel } from 'src/plan';
-import { Subscription } from 'src/subscription';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { Order } from "src/order";
+import { PlanChannel } from "src/plan";
+import { Subscription } from "src/subscription";
 
 @Schema()
 export class PaymentDoc {
@@ -42,7 +42,7 @@ export class PaymentDoc {
   @IsOptional()
   @IsMongoId()
   // FIXME: 这里用 Subscription.name test 时会报错，是forwardRef 导致的,暂时用字符串这种方式解决了
-  @Prop({ type: String, ref: 'Subscription', autopopulate: true })
+  @Prop({ type: String, ref: "Subscription", autopopulate: true })
   subscription?: Subscription;
 
   /**
@@ -125,7 +125,7 @@ export class PaymentDoc {
    */
   @IsOptional()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel' })
+  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
   @Prop()
   channel?: PlanChannel;
 

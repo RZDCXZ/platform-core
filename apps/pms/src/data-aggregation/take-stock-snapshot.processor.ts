@@ -1,14 +1,14 @@
-import { InjectQueue, Process, Processor } from '@nestjs/bull';
-import { Injectable, OnModuleInit } from '@nestjs/common';
-import { Job, Queue } from 'bull';
+import { InjectQueue, Process, Processor } from "@nestjs/bull";
+import { Injectable, OnModuleInit } from "@nestjs/common";
+import { Job, Queue } from "bull";
 
-import { JobResult } from 'src/common/job-result';
+import { JobResult } from "src/common/job-result";
 import {
   ACTION_TAKE_STOCK_SNAPSHOT,
   CRON_TAKE_STOCK_SNAPSHOT,
-} from 'src/config/constants';
+} from "src/config/constants";
 
-import { DataAggregationScheduleService } from './data-aggregation.schedule.service';
+import { DataAggregationScheduleService } from "./data-aggregation.schedule.service";
 
 @Processor(CRON_TAKE_STOCK_SNAPSHOT)
 @Injectable()
@@ -24,7 +24,7 @@ export class TakeStockSnapshotProcessor implements OnModuleInit {
       ACTION_TAKE_STOCK_SNAPSHOT,
       {},
       {
-        repeat: { cron: '0 * * * *' },
+        repeat: { cron: "0 * * * *" },
       },
     ); // 每小时执行一次
   }
@@ -33,13 +33,13 @@ export class TakeStockSnapshotProcessor implements OnModuleInit {
   async taskStockSnapshot(job: Job): Promise<JobResult> {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     try {
-      job.log('job started');
+      job.log("job started");
       await this.dataAggregationScheduleService.takeStockSnapshot();
-      job.log('takeStockSnapshot executed');
-      job.log('job finished');
+      job.log("takeStockSnapshot executed");
+      job.log("job finished");
     } catch (e) {
       result.success = false;
       result.message = (e as any).message;

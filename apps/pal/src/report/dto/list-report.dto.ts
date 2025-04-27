@@ -4,25 +4,25 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { ReportDoc } from '../entities/report.entity';
+import { ReportDoc } from "../entities/report.entity";
 
-import { CreateReportDto } from './create-report.dto';
+import { CreateReportDto } from "./create-report.dto";
 
 const sortParams = getSortParams(ReportDoc);
 
 export class ListReportQuery extends IntersectionType(
   PartialType(
-    PickType(CreateReportDto, ['virtualDeviceId', 'status'] as const),
+    PickType(CreateReportDto, ["virtualDeviceId", "status"] as const),
   ),
-  OmitType(QueryDto, ['_sort']),
-  PickType(ReportDoc, ['userScope', 'uid', 'startAt', 'endAt'] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(ReportDoc, ["userScope", "uid", "startAt", "endAt"] as const),
 ) {
   /**
    * 按id筛选

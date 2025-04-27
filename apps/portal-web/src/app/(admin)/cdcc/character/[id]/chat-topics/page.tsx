@@ -1,0 +1,85 @@
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+
+import { PageContainer } from "@/components/page-container";
+import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
+import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
+import type { SearchParamsType } from "@/types/search";
+
+import {
+  getCharacterName,
+  listAccessPoliciesWithCharacter,
+  listAllChatTopicWithPolicy,
+} from "./action";
+import { ChatTopicTable } from "./chat-topics-table";
+import ChatTopicSearchBar from "./chat-topics.search";
+import { ChatTopicProvider } from "./use-chat-topics";
+
+export const metadata: Metadata = {
+  title: "角色管理 - Portal",
+};
+const toQuery = (
+  scope: string[],
+  searchParams: SearchParamsType,
+): ListChatTopicWithAccessPolicyQuery => {
+  const { limit, offset } = parsePaginationParams(searchParams);
+  return {
+    offset,
+    limit,
+    ...searchParams,
+    scope,
+  };
+};
+
+async function ChatTopicListPage({
+  params,
+  searchParams,
+}: {
+  params: Record<string, string>;
+  searchParams: SearchParamsType;
+}) {
+  const chatTopicResp = await listAllChatTopicWithPolicy(
+    toQuery([params.id], searchParams),
+  );
+  const { data: characterName = "" } = await getCharacterName(params.id);
+
+  const { data: accessPolicies = [] } = await listAccessPoliciesWithCharacter([
+    params.id,
+  ]);
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: "角色数字内容配置", active: true },
+        {
+          label: "角色列表",
+          path: routes.apps.cdcc.index.path,
+        },
+        { label: "聊天主题配置", active: true },
+      ]}
+      title="聊天主题配置"
+    >
+      <ChatTopicProvider
+        accessPolicies={accessPolicies}
+        characterName={characterName}
+        chatTopics={chatTopicResp.data?.result || []}
+        chatTopicsId={params.id}
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        sorting={
+          lodash.isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
+        }
+        total={chatTopicResp.data?.total || 0}
+      >
+        <div className="space-y-6 pt-4">
+          <ChatTopicSearchBar />
+          <ChatTopicTable />
+        </div>
+      </ChatTopicProvider>
+    </PageContainer>
+  );
+}
+
+export default ChatTopicListPage;

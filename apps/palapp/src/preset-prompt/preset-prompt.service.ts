@@ -2,15 +2,15 @@ import {
   getPresetPrompt,
   listPresetPrompts,
   ListPresetPromptsData,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
 
-import { PalAppListPresetPromptQuery } from './dto/list-preset-prompt.dto';
-import { PalAppPresetPrompt } from './entities/preset-prompt.entity';
+import { PalAppListPresetPromptQuery } from "./dto/list-preset-prompt.dto";
+import { PalAppPresetPrompt } from "./entities/preset-prompt.entity";
 
 export type ListPresetPromptResult = {
   list: PalAppPresetPrompt[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -24,8 +24,11 @@ export class PresetPromptService {
     const list = res.data.map((presetPrompt) =>
       PalAppPresetPrompt.transToInstance(presetPrompt),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalAppPresetPrompt> {

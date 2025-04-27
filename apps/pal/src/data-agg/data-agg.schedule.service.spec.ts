@@ -1,37 +1,37 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 import {
   countProjectGearsByScope,
   listProjectGears,
-} from '@haivivi/aiot-sdk-ts-fetch';
-import { getQueueToken } from '@nestjs/bull';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { lodash } from '@repo/ts-utils/lodash';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+} from "@haivivi/aiot-sdk-ts-fetch";
+import { getQueueToken } from "@nestjs/bull";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { lodash } from "@repo/ts-utils/lodash";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   DeviceLog,
   DeviceLogSchema,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
+} from "src/device-log";
 
-import { DataAggScheduleService } from './data-agg.schedule.service';
+import { DataAggScheduleService } from "./data-agg.schedule.service";
 import {
   HourlyAggregation,
   HourlyAggregationSchema,
-} from './entities/hourly-aggregation.entity';
+} from "./entities/hourly-aggregation.entity";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-agg-schedule-service-test`;
-jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   listProjectGears: jest.fn(),
   countProjectGearsByScope: jest.fn(),
 }));
 
-describe('DataAggScheduleService', () => {
+describe("DataAggScheduleService", () => {
   let dataAggScheduleService: DataAggScheduleService;
   let mongoConnection: Connection;
   let hourlyAggregationModel: Model<HourlyAggregation>;
@@ -60,13 +60,13 @@ describe('DataAggScheduleService', () => {
           useValue: deviceLogModel,
         },
         {
-          provide: getQueueToken('hourly-aggregation-processor'),
+          provide: getQueueToken("hourly-aggregation-processor"),
           useValue: {
             add: jest.fn(),
           },
         },
         {
-          provide: 'AIOT_CLIENT',
+          provide: "AIOT_CLIENT",
           useValue: {},
         },
       ],
@@ -80,8 +80,8 @@ describe('DataAggScheduleService', () => {
       response: {
         headers: {
           get: (header: string) => {
-            if (header === 'x-total-count') {
-              return '3';
+            if (header === "x-total-count") {
+              return "3";
             }
             return null;
           },
@@ -90,24 +90,24 @@ describe('DataAggScheduleService', () => {
       data: [
         {
           id: new ObjectId().toString(),
-          userScope: 'scope',
-          sn: '7G096XG0036R03BQ',
+          userScope: "scope",
+          sn: "7G096XG0036R03BQ",
         },
         {
           id: new ObjectId().toString(),
-          userScope: 'scope',
-          sn: '4R09DH000360023A',
+          userScope: "scope",
+          sn: "4R09DH000360023A",
         },
         {
           id: new ObjectId().toString(),
-          userScope: 'scope',
-          sn: '7R092N00036M024Q',
+          userScope: "scope",
+          sn: "7R092N00036M024Q",
         },
       ],
     });
 
     (countProjectGearsByScope as jest.Mock).mockResolvedValue({
-      data: [{ userScope: 'scope', count: 3 }],
+      data: [{ userScope: "scope", count: 3 }],
     });
   });
 
@@ -125,18 +125,18 @@ describe('DataAggScheduleService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(hourlyAggregationModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('aggregateDataFromDeviceLog ', () => {
-    const fromTime = '2024-01-01';
-    const toTime = '2024-01-03';
+  describe("aggregateDataFromDeviceLog ", () => {
+    const fromTime = "2024-01-01";
+    const toTime = "2024-01-03";
     const generateDeviceLogs = async () => {
       const users = Array.from({
         length: faker.number.int({ min: 100, max: 200 }),
@@ -209,7 +209,7 @@ describe('DataAggScheduleService', () => {
             `${v.userScope}:${v.characterIds}:${v.deviceSeries}:${v.chatTopicIds}`,
         )
         .mapValues((v, k) => {
-          const [userScope, characterId, series, chatTopicId] = k.split(':');
+          const [userScope, characterId, series, chatTopicId] = k.split(":");
           const onlineDevices = new Set();
           let aiOutputWordsTotal = 0;
           let humanInputWordsTotal = 0;
@@ -246,11 +246,11 @@ describe('DataAggScheduleService', () => {
       return aggregatedData;
     };
 
-    it('should aggregate data from device log', async () => {
+    it("should aggregate data from device log", async () => {
       await generateDeviceLogs();
       const startTime = faker.date.between({ from: fromTime, to: toTime });
-      const start = dayjs(startTime).startOf('hour');
-      const end = dayjs(startTime).endOf('hour');
+      const start = dayjs(startTime).startOf("hour");
+      const end = dayjs(startTime).endOf("hour");
       await dataAggScheduleService.aggregateDataFromDeviceLog(
         start.toDate(),
         end.toDate(),
@@ -258,7 +258,7 @@ describe('DataAggScheduleService', () => {
       const result = await hourlyAggregationModel
         .find({})
         .select(
-          '-_id userScope characterId chatTopicId series onlineDevices onlineDevicesCount aiOutputWordsTotal humanInputWordsTotal conversationCount',
+          "-_id userScope characterId chatTopicId series onlineDevices onlineDevicesCount aiOutputWordsTotal humanInputWordsTotal conversationCount",
         )
         .lean();
       const deviceLogs = await deviceLogModel

@@ -1,25 +1,25 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsOptional } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsOptional } from "class-validator";
 
-import { PalAppGearBattery } from './gear-battery.entity';
-import { PalAppGearSystemCpu } from './gear-system-cpu.entity';
-import { PalAppGearSystemDisk } from './gear-system-disk.entity';
-import { PalAppGearSystemMem } from './gear-system-mem.entity';
-import { PalAppGearSystemVersion } from './gear-system-version.entity';
-import { PalAppGearVolume } from './gear-volume.entity ';
-import { PalAppGearWifiNetwork } from './gear-wifi-network.entity';
-import { PalAppGearWifiScan } from './gear-wifi-scan.entity';
-import { PalAppGearWifiStore } from './gear-wifi-store.entity';
+import { PalAppGearBattery } from "./gear-battery.entity";
+import { PalAppGearSystemCpu } from "./gear-system-cpu.entity";
+import { PalAppGearSystemDisk } from "./gear-system-disk.entity";
+import { PalAppGearSystemMem } from "./gear-system-mem.entity";
+import { PalAppGearSystemVersion } from "./gear-system-version.entity";
+import { PalAppGearVolume } from "./gear-volume.entity ";
+import { PalAppGearWifiNetwork } from "./gear-wifi-network.entity";
+import { PalAppGearWifiScan } from "./gear-wifi-scan.entity";
+import { PalAppGearWifiStore } from "./gear-wifi-store.entity";
 
 export class PalAppGearStats {
   /**
    * 更新时间: int64 milliseconds since Unix epoch
    */
   @ApiProperty({
-    name: 'time',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "time",
+    type: "number",
+    format: "epoch-millis",
   })
   @IsOptional()
   time?: number;
@@ -28,9 +28,9 @@ export class PalAppGearStats {
    * 上次的系统重置时间戳: int64 milliseconds since Unix epoch
    */
   @ApiProperty({
-    name: 'last_reset_at',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "last_reset_at",
+    type: "number",
+    format: "epoch-millis",
   })
   @IsOptional()
   last_reset_at?: number;

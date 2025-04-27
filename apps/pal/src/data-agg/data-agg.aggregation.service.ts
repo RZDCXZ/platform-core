@@ -1,27 +1,27 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import dayjs from '@repo/ts-utils/dayjs';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Model } from "mongoose";
 
-import { Character, CharacterDocument } from 'src/character';
+import { Character, CharacterDocument } from "src/character";
 
-import { CharRankQuery } from './dto/char-rank.dto';
-import { CharStatsQuery } from './dto/char-stats.dto';
-import { DailyTimelineQuery } from './dto/daily-timeline.dto';
-import { HourlyTimelineQuery } from './dto/hourly-timeline.dto';
-import { WeeklyTimelineQuery } from './dto/weekly-timeline.dto';
-import { CharRankResult } from './entities/char-rank.result.entity';
-import { DailyTimelineResult } from './entities/daily-timeline.result.entity';
-import { GearAggResult } from './entities/gear-agg-result.entiry';
-import { HourlyAggResult } from './entities/hourly-agg-result.entity';
+import { CharRankQuery } from "./dto/char-rank.dto";
+import { CharStatsQuery } from "./dto/char-stats.dto";
+import { DailyTimelineQuery } from "./dto/daily-timeline.dto";
+import { HourlyTimelineQuery } from "./dto/hourly-timeline.dto";
+import { WeeklyTimelineQuery } from "./dto/weekly-timeline.dto";
+import { CharRankResult } from "./entities/char-rank.result.entity";
+import { DailyTimelineResult } from "./entities/daily-timeline.result.entity";
+import { GearAggResult } from "./entities/gear-agg-result.entiry";
+import { HourlyAggResult } from "./entities/hourly-agg-result.entity";
 import {
   HourlyAggregation,
   HourlyAggregationDocument,
   HourlyAggregationType,
-} from './entities/hourly-aggregation.entity';
-import { HourlyTimelineResult } from './entities/hourly-timeline.result.entity';
-import { WeeklyTimelineAggResult } from './entities/weekly-timeline.result.entity';
+} from "./entities/hourly-aggregation.entity";
+import { HourlyTimelineResult } from "./entities/hourly-timeline.result.entity";
+import { WeeklyTimelineAggResult } from "./entities/weekly-timeline.result.entity";
 
 @Injectable()
 export class DataAggAggregationService {
@@ -37,7 +37,7 @@ export class DataAggAggregationService {
    */
   buildFilter(
     dto: {
-      unit: 'd' | 'h' | 'w';
+      unit: "d" | "h" | "w";
     } & CharStatsQuery &
       DailyTimelineQuery &
       HourlyTimelineQuery &
@@ -60,45 +60,45 @@ export class DataAggAggregationService {
     const gearActiveMatch = {};
     if (startTime) {
       const startTimeUTC = dayjs.tz(startTime, timezone).toDate();
-      hourlyEventMatch['startTime'] = { $gte: startTimeUTC };
+      hourlyEventMatch["startTime"] = { $gte: startTimeUTC };
     }
-    if (endTime && unit !== 'w') {
+    if (endTime && unit !== "w") {
       const endTimeUTC = dayjs.tz(endTime, timezone).endOf(unit).toDate();
-      hourlyEventMatch['endTime'] = { $lte: endTimeUTC };
+      hourlyEventMatch["endTime"] = { $lte: endTimeUTC };
       // 每个日期分组需要获取之前的所有数据，过滤条件只过滤结束日期之前的数据
-      gearActiveMatch['endTime'] = { $lte: endTimeUTC };
+      gearActiveMatch["endTime"] = { $lte: endTimeUTC };
     }
 
     // 按照周统计的话，直接用日期结束的那天
-    if (endTime && unit === 'w') {
-      const endTimeUTC = dayjs.tz(endTime, timezone).endOf('d').toDate();
-      hourlyEventMatch['endTime'] = { $lte: endTimeUTC };
+    if (endTime && unit === "w") {
+      const endTimeUTC = dayjs.tz(endTime, timezone).endOf("d").toDate();
+      hourlyEventMatch["endTime"] = { $lte: endTimeUTC };
       // 每个日期分组需要获取之前的所有数据，过滤条件只过滤结束日期之前的数据
-      gearActiveMatch['endTime'] = { $lte: endTimeUTC };
+      gearActiveMatch["endTime"] = { $lte: endTimeUTC };
     }
 
     if (characterId) {
-      hourlyEventMatch['characterId'] = characterId;
+      hourlyEventMatch["characterId"] = characterId;
     }
 
     if (chatTopicId) {
-      hourlyEventMatch['chatTopicId'] = chatTopicId;
+      hourlyEventMatch["chatTopicId"] = chatTopicId;
     }
 
     if (userScopes) {
-      hourlyEventMatch['userScope'] = lodash.isArray(userScopes)
+      hourlyEventMatch["userScope"] = lodash.isArray(userScopes)
         ? { $in: userScopes }
         : userScopes;
-      gearActiveMatch['userScope'] = lodash.isArray(userScopes)
+      gearActiveMatch["userScope"] = lodash.isArray(userScopes)
         ? { $in: userScopes }
         : userScopes;
     }
 
     if (series) {
-      hourlyEventMatch['series'] = lodash.isArray(series)
+      hourlyEventMatch["series"] = lodash.isArray(series)
         ? { $in: series }
         : series;
-      gearActiveMatch['series'] = lodash.isArray(series)
+      gearActiveMatch["series"] = lodash.isArray(series)
         ? { $in: series }
         : series;
     }
@@ -108,11 +108,11 @@ export class DataAggAggregationService {
 
   // 获取角色状态统计数据
   async getCharStats(query: CharStatsQuery) {
-    const { timezone = 'UTC' } = query;
+    const { timezone = "UTC" } = query;
     const { hourlyEventMatch } = this.buildFilter({
       ...query,
       timezone,
-      unit: 'd',
+      unit: "d",
     });
     const result = await this.hourlyAggregationModel
       .aggregate<{
@@ -132,55 +132,55 @@ export class DataAggAggregationService {
           // 先按照characterId和date分组，之后计算characterId每天的平均值
           $group: {
             _id: {
-              characterId: '$characterId',
+              characterId: "$characterId",
               date: {
                 $dateToString: {
-                  format: '%Y-%m-%d',
-                  date: '$startTime',
+                  format: "%Y-%m-%d",
+                  date: "$startTime",
                   timezone,
                 },
               },
             },
-            onlineDevices: { $push: '$onlineDevices' },
-            dailyHumanInputWords: { $sum: '$humanInputWordsTotal' },
-            dailyAIOutputWords: { $sum: '$aiOutputWordsTotal' },
-            dailyConversationCount: { $sum: '$conversationCount' },
+            onlineDevices: { $push: "$onlineDevices" },
+            dailyHumanInputWords: { $sum: "$humanInputWordsTotal" },
+            dailyAIOutputWords: { $sum: "$aiOutputWordsTotal" },
+            dailyConversationCount: { $sum: "$conversationCount" },
           },
         },
         {
           // 处理在线设备数据
           $project: {
-            _id: '$_id',
+            _id: "$_id",
             dailyOnlineDevices: {
               $size: {
                 $reduce: {
-                  input: { $concatArrays: '$onlineDevices' },
+                  input: { $concatArrays: "$onlineDevices" },
                   initialValue: [],
-                  in: { $setUnion: ['$$value', '$$this'] },
+                  in: { $setUnion: ["$$value", "$$this"] },
                 },
               },
             },
-            dailyHumanInputWords: '$dailyHumanInputWords',
-            dailyAIOutputWords: '$dailyAIOutputWords',
-            dailyConversationCount: '$dailyConversationCount',
+            dailyHumanInputWords: "$dailyHumanInputWords",
+            dailyAIOutputWords: "$dailyAIOutputWords",
+            dailyConversationCount: "$dailyConversationCount",
           },
         },
         {
           $group: {
-            _id: '$_id.characterId',
-            dailyOnlineDevices: { $avg: '$dailyOnlineDevices' },
-            dailyHumanInputWords: { $avg: '$dailyHumanInputWords' },
-            dailyAIOutputWords: { $avg: '$dailyAIOutputWords' },
-            dailyConversationCount: { $avg: '$dailyConversationCount' },
+            _id: "$_id.characterId",
+            dailyOnlineDevices: { $avg: "$dailyOnlineDevices" },
+            dailyHumanInputWords: { $avg: "$dailyHumanInputWords" },
+            dailyAIOutputWords: { $avg: "$dailyAIOutputWords" },
+            dailyConversationCount: { $avg: "$dailyConversationCount" },
           },
         },
         {
           $project: {
-            characterId: '$_id',
-            dailyHumanWordsAgg: '$dailyHumanInputWords',
-            dailyAIWordsAgg: '$dailyAIOutputWords',
-            dailyOnlineDevicesAgg: '$dailyOnlineDevices',
-            dailyConversationCountAgg: '$dailyConversationCount',
+            characterId: "$_id",
+            dailyHumanWordsAgg: "$dailyHumanInputWords",
+            dailyAIWordsAgg: "$dailyAIOutputWords",
+            dailyOnlineDevicesAgg: "$dailyOnlineDevices",
+            dailyConversationCountAgg: "$dailyConversationCount",
           },
         },
       ])
@@ -216,7 +216,7 @@ export class DataAggAggregationService {
   async getCharRank(query: CharRankQuery): Promise<CharRankResult[]> {
     const match = {};
     if (query.series) {
-      match['series'] = lodash.isArray(query.series)
+      match["series"] = lodash.isArray(query.series)
         ? { $in: query.series }
         : query.series;
     }
@@ -231,22 +231,22 @@ export class DataAggAggregationService {
         {
           $group: {
             _id: null,
-            totalDeviceNum: { $sum: '$deviceNum' }, // 计算总数
+            totalDeviceNum: { $sum: "$deviceNum" }, // 计算总数
             characters: {
               $push: {
-                id: '$_id',
-                name: '$name',
-                deviceNum: '$deviceNum',
+                id: "$_id",
+                name: "$name",
+                deviceNum: "$deviceNum",
               },
             },
           },
         },
-        { $unwind: '$characters' }, // 拆解数组元素
+        { $unwind: "$characters" }, // 拆解数组元素
         {
           $project: {
-            characterId: '$characters.id',
-            characterName: '$characters.name',
-            deviceNum: '$characters.deviceNum',
+            characterId: "$characters.id",
+            characterName: "$characters.name",
+            deviceNum: "$characters.deviceNum",
             totalDeviceNum: 1,
           },
         },
@@ -339,41 +339,41 @@ export class DataAggAggregationService {
               {
                 $group: {
                   _id: {
-                    $dateToString: { format, date: '$startTime', timezone },
+                    $dateToString: { format, date: "$startTime", timezone },
                   },
-                  humanInputWordsTotal: { $sum: '$humanInputWordsTotal' },
-                  aiOutputWordsTotal: { $sum: '$aiOutputWordsTotal' },
-                  conversationCount: { $sum: '$conversationCount' },
+                  humanInputWordsTotal: { $sum: "$humanInputWordsTotal" },
+                  aiOutputWordsTotal: { $sum: "$aiOutputWordsTotal" },
+                  conversationCount: { $sum: "$conversationCount" },
                 },
               },
             ],
             // 处理唯一设备计数
             deviceCounts: [
-              { $unwind: '$onlineDevices' },
+              { $unwind: "$onlineDevices" },
               // 按日期和设备ID分组去重
               {
                 $group: {
                   _id: {
                     date: {
-                      $dateToString: { format, date: '$startTime', timezone },
+                      $dateToString: { format, date: "$startTime", timezone },
                     },
-                    device: '$onlineDevices',
+                    device: "$onlineDevices",
                   },
                 },
               },
               // 按日期计算唯一设备数
               {
                 $group: {
-                  _id: '$_id.date',
+                  _id: "$_id.date",
                   uniqueCount: { $sum: 1 },
                 },
               },
             ],
           },
         },
-        { $unwind: '$aggregations' },
+        { $unwind: "$aggregations" },
         {
-          $unwind: { path: '$deviceCounts', preserveNullAndEmptyArrays: true },
+          $unwind: { path: "$deviceCounts", preserveNullAndEmptyArrays: true },
         },
         {
           $match: {
@@ -382,7 +382,7 @@ export class DataAggAggregationService {
               { deviceCounts: { $exists: false } },
               {
                 $expr: {
-                  $eq: ['$aggregations._id', '$deviceCounts._id'],
+                  $eq: ["$aggregations._id", "$deviceCounts._id"],
                 },
               },
             ],
@@ -390,11 +390,11 @@ export class DataAggAggregationService {
         },
         {
           $project: {
-            startTime: '$aggregations._id',
-            onlineDevicesCount: '$deviceCounts.uniqueCount',
-            humanInputWordsTotal: '$aggregations.humanInputWordsTotal',
-            aiOutputWordsTotal: '$aggregations.aiOutputWordsTotal',
-            conversationCount: '$aggregations.conversationCount',
+            startTime: "$aggregations._id",
+            onlineDevicesCount: "$deviceCounts.uniqueCount",
+            humanInputWordsTotal: "$aggregations.humanInputWordsTotal",
+            aiOutputWordsTotal: "$aggregations.aiOutputWordsTotal",
+            conversationCount: "$aggregations.conversationCount",
           },
         },
       ])
@@ -421,8 +421,8 @@ export class DataAggAggregationService {
         },
         {
           $group: {
-            _id: { $dateToString: { format, date: '$startTime', timezone } },
-            activatedDevicesCount: { $sum: '$activatedDevicesCount' },
+            _id: { $dateToString: { format, date: "$startTime", timezone } },
+            activatedDevicesCount: { $sum: "$activatedDevicesCount" },
           },
         },
         {
@@ -430,8 +430,8 @@ export class DataAggAggregationService {
         },
         {
           $project: {
-            startTime: '$_id',
-            activatedDevicesCount: '$activatedDevicesCount',
+            startTime: "$_id",
+            activatedDevicesCount: "$activatedDevicesCount",
           },
         },
       ])
@@ -490,17 +490,17 @@ export class DataAggAggregationService {
   async getDailyTimeline(
     query: DailyTimelineQuery,
   ): Promise<DailyTimelineResult[]> {
-    const { timezone = 'UTC', startTime } = query;
+    const { timezone = "UTC", startTime } = query;
     const { hourlyEventMatch, gearActiveMatch } = this.buildFilter({
       ...query,
       timezone,
-      unit: 'd',
+      unit: "d",
     });
 
     const { hourlyEventData, gearActiveData } = await this.aggregateTimeline({
       startTime,
       timezone,
-      format: '%Y-%m-%d',
+      format: "%Y-%m-%d",
       hourlyEventMatch,
       gearActiveMatch,
     });
@@ -513,17 +513,17 @@ export class DataAggAggregationService {
   async getHourlyTimeline(
     query: HourlyTimelineQuery,
   ): Promise<HourlyTimelineResult[]> {
-    const { timezone = 'UTC', startTime } = query;
+    const { timezone = "UTC", startTime } = query;
     const { hourlyEventMatch, gearActiveMatch } = this.buildFilter({
       ...query,
       timezone,
-      unit: 'h',
+      unit: "h",
     });
 
     const { hourlyEventData, gearActiveData } = await this.aggregateTimeline({
       startTime,
       timezone,
-      format: '%Y-%m-%d %H',
+      format: "%Y-%m-%d %H",
       hourlyEventMatch,
       gearActiveMatch,
     });
@@ -535,17 +535,17 @@ export class DataAggAggregationService {
   async getWeeklyTimeline(
     query: HourlyTimelineQuery,
   ): Promise<WeeklyTimelineAggResult[]> {
-    const { timezone = 'UTC', startTime, endTime } = query;
+    const { timezone = "UTC", startTime, endTime } = query;
     const { hourlyEventMatch, gearActiveMatch } = this.buildFilter({
       ...query,
       timezone,
-      unit: 'w',
+      unit: "w",
     });
 
     const { hourlyEventData, gearActiveData } = await this.aggregateTimeline({
       startTime,
       timezone,
-      format: '%G-%V',
+      format: "%G-%V",
       hourlyEventMatch,
       gearActiveMatch,
     });
@@ -555,33 +555,33 @@ export class DataAggAggregationService {
     const result = items
       .map(({ date, ...rest }) => {
         // date 的格式是 %G-%V, 转换成 Date
-        const [yearStr, weekStr] = date.split('-');
+        const [yearStr, weekStr] = date.split("-");
 
         const year = Number(yearStr);
         const week = Number(weekStr);
 
-        const weekStart = dayjs().year(year).isoWeek(week).startOf('isoWeek');
+        const weekStart = dayjs().year(year).isoWeek(week).startOf("isoWeek");
 
-        let begin = weekStart.format('YYYY-MM-DD');
+        let begin = weekStart.format("YYYY-MM-DD");
         if (begin > endTime) return null;
         if (startTime) {
           begin = dayjs
             .max(dayjs(begin), dayjs(startTime))
-            .format('YYYY-MM-DD');
+            .format("YYYY-MM-DD");
         }
 
-        let end = weekStart.add(6, 'day').format('YYYY-MM-DD');
+        let end = weekStart.add(6, "day").format("YYYY-MM-DD");
         if (end < startTime) return null;
         if (endTime) {
-          end = dayjs.min(dayjs(end), dayjs(endTime)).format('YYYY-MM-DD');
+          end = dayjs.min(dayjs(end), dayjs(endTime)).format("YYYY-MM-DD");
         }
 
         return { ...rest, cutoffTime: `${begin}_${end}` };
       })
       .filter(Boolean)
       .sort((a, b) => {
-        const aStart = a.cutoffTime.split('_')[0];
-        const bStart = b.cutoffTime.split('_')[0];
+        const aStart = a.cutoffTime.split("_")[0];
+        const bStart = b.cutoffTime.split("_")[0];
         return aStart.localeCompare(bStart);
       });
 

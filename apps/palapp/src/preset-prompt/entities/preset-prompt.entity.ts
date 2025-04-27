@@ -1,13 +1,13 @@
-import { PresetPrompt } from '@haivivi/pal-sdk-ts-fetch';
-import { IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import { PresetPrompt } from "@haivivi/pal-sdk-ts-fetch";
+import { IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
-@SortFields(['displayOrder'])
+@SortFields(["displayOrder"])
 export class PalAppPresetPromptDoc {
   /**
    * 提示词标题

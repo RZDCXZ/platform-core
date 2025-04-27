@@ -1,21 +1,21 @@
 import {
   UserCheckInRecord,
   UserCheckInRecordType,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Schema } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { IsMongoId, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Schema } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
 export const UserCheckInTypeEnum: { [K in UserCheckInRecordType]: K } = {
-  DAILY_APP_CHECK_IN: 'DAILY_APP_CHECK_IN',
+  DAILY_APP_CHECK_IN: "DAILY_APP_CHECK_IN",
 };
 
 @Schema()
-@SortFields(['day'])
+@SortFields(["day"])
 export class PalAppUserCheckInRecordDoc {
   /**
    * 用户ID
@@ -30,7 +30,7 @@ export class PalAppUserCheckInRecordDoc {
   @IsNotEmpty()
   @ApiProperty({
     enum: UserCheckInTypeEnum,
-    enumName: 'UserCheckInRecordType',
+    enumName: "UserCheckInRecordType",
   })
   type: UserCheckInRecordType;
 

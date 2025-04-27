@@ -1,4 +1,4 @@
-import { VirtualDevice } from './entities/virtual-device.entity';
+import { VirtualDevice } from "./entities/virtual-device.entity";
 
 export class VirtualDeviceCreatedEvent {
   constructor(public readonly data: VirtualDevice) {}

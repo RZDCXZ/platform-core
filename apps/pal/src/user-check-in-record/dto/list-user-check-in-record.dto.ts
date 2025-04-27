@@ -1,17 +1,17 @@
-import { ApiProperty, IntersectionType, OmitType } from '@nestjs/swagger';
-import { IsEnum, IsMongoId, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { IsEnum, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
 import {
   UserCheckInRecordDoc,
   UserCheckInType,
-} from '../entities/user-check-in-record.entity';
+} from "../entities/user-check-in-record.entity";
 
 const sortParams = getSortParams(UserCheckInRecordDoc);
 export class ListUserCheckInRecordQuery extends IntersectionType(
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
@@ -34,7 +34,7 @@ export class ListUserCheckInRecordQuery extends IntersectionType(
   @IsEnum(UserCheckInType)
   @ApiProperty({
     enum: UserCheckInType,
-    enumName: 'UserCheckInRecordType',
+    enumName: "UserCheckInRecordType",
   })
   type?: string;
 

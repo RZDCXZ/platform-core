@@ -1,66 +1,60 @@
-import { BullModule } from '@nestjs/bull';
-import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
-import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD, Reflector } from '@nestjs/core';
-import { EventEmitterModule } from '@nestjs/event-emitter';
-import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
-import { ScheduleModule } from '@nestjs/schedule';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import memcachedStore from 'cache-manager-memcached-store';
-import MemCache from 'memcache-pp';
+import { BullModule } from "@nestjs/bull";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
+import { Inject, MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
+import { ScheduleModule } from "@nestjs/schedule";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
 
-import { AccessControlModule, PalAccessControlGuard } from './access-control';
-import { AccessPolicyModule } from './access-policy';
-import { AchievementModule } from './achievement';
-import { AchievementProgressModule } from './achievement-progress/achievement-progress.module';
-import { AchievementTypeModule } from './achievement-type';
-import { AiotClientModule } from './aiot-client';
-import { AuthModule, JwtAuthGuard } from './auth';
-import { AuthClientModule } from './auth-client';
-import { CampaignModule } from './campaign';
-import { CharacterModule } from './character/character.module';
-import { ChatTopicModule } from './chat-topic';
-import { RouteLoggerMiddleware } from './common/route-logger.middleware';
-import { settings } from './config';
-import { ConversationModule } from './conversation';
-import { CustomerComplaintModule } from './customer-complaint/customer-complaint.module';
-import { DataAggModule } from './data-agg';
-import { DataAggregationModule } from './data-aggregation';
-import { DeviceAuthModule } from './device-auth/device-auth.module';
-import { DeviceGiftCardModule } from './device-gift-card';
-import { DeviceModule } from './device/device.module'; // eslint-disable-line
-
-import { DeviceLogModule } from './device-log';
-import { DgcGenRecordModule } from './dgc-gen-record';
-import { DiscountOrderTicketModule } from './discount-order-ticket';
-import { FeedbackModule } from './feedback';
-import { GearCheckInRecordModule } from './gear-check-in-record/gear-check-in-record.module';
-import { HelloController } from './hello.controller';
-import { InboxMessageModule } from './inbox-message';
-import { InvitationModule } from './invitation';
-import { LeadsModule } from './leads';
-import { MembershipModule } from './membership';
-import { MqttModule } from './mqtt';
-import { OrderModule } from './order';
-import { PaymentModule } from './payment';
-import { PlanModule } from './plan';
-import { PmsClientModule } from './pms-client';
-import { PresetPromptModule } from './preset-prompt/preset-prompt.module';
-import { PublishMessageModule } from './publish-message';
-import { RedisModule } from './redis';
-import { RedisLruModule } from './redis-lru';
-import { ReportModule } from './report';
-import { SubscriptionModule } from './subscription';
-import { TagModule } from './tag/tag.module';
-import { TriggerModule } from './trigger/trigger.module';
-import { TtsModelModule } from './tts-model';
-import { TunedLLMModule } from './tuned-llm';
-import { UploaderModule } from './uploader';
-import { UserModule } from './user/user.module';
-import { UserCheckInRecordModule } from './user-check-in-record/user-check-in-record.module';
-import { VirtualDeviceModule } from './virtual-device/virtual-device.module';
-import { VoiceModule } from './voice';
-import { WebsiteContentModule } from './website-content';
+import { AccessControlModule, PalAccessControlGuard } from "./access-control";
+import { AccessPolicyModule } from "./access-policy";
+import { AchievementModule } from "./achievement";
+import { AchievementProgressModule } from "./achievement-progress/achievement-progress.module";
+import { AchievementTypeModule } from "./achievement-type";
+import { AiotClientModule } from "./aiot-client";
+import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthClientModule } from "./auth-client";
+import { CampaignModule } from "./campaign";
+import { CharacterModule } from "./character/character.module";
+import { ChatTopicModule } from "./chat-topic";
+import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
+import { settings } from "./config";
+import { ConversationModule } from "./conversation";
+import { DataAggModule } from "./data-agg";
+import { DataAggregationModule } from "./data-aggregation";
+import { DeviceAuthModule } from "./device-auth/device-auth.module";
+import { DeviceGiftCardModule } from "./device-gift-card";
+import { DeviceLogModule } from "./device-log";
+import { DgcGenRecordModule } from "./dgc-gen-record";
+import { DiscountOrderTicketModule } from "./discount-order-ticket";
+import { FeedbackModule } from "./feedback";
+import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-record.module";
+import { HelloController } from "./hello.controller";
+import { InboxMessageModule } from "./inbox-message";
+import { InvitationModule } from "./invitation";
+import { MembershipModule } from "./membership";
+import { MqttModule } from "./mqtt";
+import { OrderModule } from "./order";
+import { PaymentModule } from "./payment";
+import { PlanModule } from "./plan";
+import { PresetPromptModule } from "./preset-prompt/preset-prompt.module";
+import { PublishMessageModule } from "./publish-message";
+import { RedisModule } from "./redis";
+import { RedisLruModule } from "./redis-lru";
+import { ReportModule } from "./report";
+import { SubscriptionModule } from "./subscription";
+import { TagModule } from "./tag/tag.module";
+import { TriggerModule } from "./trigger/trigger.module";
+import { TtsModelModule } from "./tts-model";
+import { TunedLLMModule } from "./tuned-llm";
+import { UploaderModule } from "./uploader";
+import { UserModule } from "./user/user.module";
+import { UserCheckInRecordModule } from "./user-check-in-record/user-check-in-record.module";
+import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
+import { VoiceModule } from "./voice";
 
 @Module({
   imports: [
@@ -89,16 +83,13 @@ import { WebsiteContentModule } from './website-content';
     PresetPromptModule,
     ConversationModule,
     DeviceAuthModule,
-    DeviceModule,
     DeviceLogModule,
     EventEmitterModule.forRoot(),
     InboxMessageModule,
-    LeadsModule,
     MembershipModule,
     OrderModule,
     PaymentModule,
     PlanModule,
-    PmsClientModule,
     PublishMessageModule,
     RedisModule,
     ReportModule,
@@ -113,13 +104,11 @@ import { WebsiteContentModule } from './website-content';
     VirtualDeviceModule,
     VoiceModule,
     DiscountOrderTicketModule,
-    CustomerComplaintModule,
     InvitationModule,
     FeedbackModule,
     CampaignModule,
     DeviceGiftCardModule,
     DgcGenRecordModule,
-    WebsiteContentModule,
     DataAggregationModule,
     DataAggModule,
     AccessPolicyModule,
@@ -148,7 +137,7 @@ export class AppModule implements NestModule {
   constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
 
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
+    consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
   }
 
   async onModuleDestroy() {

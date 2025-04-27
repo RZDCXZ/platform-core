@@ -1,26 +1,26 @@
-import fs from 'fs';
+import fs from "fs";
 
-import { Module } from '@nestjs/common';
-import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
+import { Module } from "@nestjs/common";
+import { JwtModule } from "@nestjs/jwt";
+import { PassportModule } from "@nestjs/passport";
 
-import { UserModule } from 'src/user';
+import { UserModule } from "src/user";
 
-import { JwtStrategy } from './jwt.strategy';
+import { JwtStrategy } from "./jwt.strategy";
 
 @Module({
   imports: [
     UserModule,
     PassportModule.register({
-      defaultStrategy: 'jwt',
+      defaultStrategy: "jwt",
       session: false,
     }),
     JwtModule.register({
-      privateKey: fs.readFileSync('ssl/private.key', 'utf-8'),
+      privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
       signOptions: {
         allowInsecureKeySizes: true,
-        algorithm: 'RS256',
-        expiresIn: '60d',
+        algorithm: "RS256",
+        expiresIn: "60d",
       },
     }),
   ],

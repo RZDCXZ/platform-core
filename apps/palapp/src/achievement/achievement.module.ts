@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 
-import { PalClientModule } from 'src/pal-client';
+import { PalClientModule } from "src/pal-client";
 
-import { AchievementController } from './achievement.controller';
-import { AchievementService } from './achievement.service';
+import { AchievementController } from "./achievement.controller";
+import { AchievementService } from "./achievement.service";
 
 @Module({
   imports: [PalClientModule],

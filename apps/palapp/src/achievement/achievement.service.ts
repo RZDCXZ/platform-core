@@ -2,15 +2,15 @@ import {
   getAchievement,
   listAchievements,
   ListAchievementsData,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
 
-import { PalAppListAchievementQuery } from './dto/list-achievement.dto';
-import { PalAppAchievement } from './entities/achievement.entity';
+import { PalAppListAchievementQuery } from "./dto/list-achievement.dto";
+import { PalAppAchievement } from "./entities/achievement.entity";
 
 export type ListAchievementResult = {
   list: PalAppAchievement[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -24,8 +24,11 @@ export class AchievementService {
     const list = res.data.map((achievement) =>
       PalAppAchievement.transToInstance(achievement),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalAppAchievement> {

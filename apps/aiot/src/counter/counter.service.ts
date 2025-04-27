@@ -1,9 +1,9 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { IncrementCounterDto } from './dto/increment-counter.dto';
-import { Counter, CounterDocument } from './entities/counter.entity';
+import { IncrementCounterDto } from "./dto/increment-counter.dto";
+import { Counter, CounterDocument } from "./entities/counter.entity";
 
 @Injectable()
 export class CounterService {

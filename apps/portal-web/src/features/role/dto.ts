@@ -1,0 +1,38 @@
+/**
+ * portal app和名称对应列表
+ */
+export const ptAppTextList = [
+  { value: "hvv.pwc", text: "Portal 配置" },
+  { value: "hvv.pp", text: "企业档案" },
+  { value: "hvv.pm", text: "合作伙伴管理" },
+  { value: "hvv.sm", text: "库存管理" },
+  { value: "hvv.sl", text: "SN 查询" },
+  { value: "hvv.rm", text: "资源库管理" },
+  { value: "hvv.dcpam", text: "数字内容企业访问权限管理" },
+  { value: "hvv.dcps", text: "数字内容企业自管理" },
+  { value: "hvv.dce", text: "数字内容编辑" },
+  { value: "hvv.cdcc", text: "角色数字内容配置" },
+];
+
+/**
+ * 获取portal角色对应的中文
+ * @param roleId - 完整角色id，如pt:hvv.rm:editor
+ * @returns
+ */
+export const getRoleText = (roleId: string) => {
+  if (roleId && roleId.startsWith("pt:")) {
+    const firstIndex = roleId.indexOf(":");
+    const secondIndex = roleId.indexOf(":", firstIndex + 1);
+
+    if (secondIndex !== -1) {
+      const ptApp = roleId.slice(firstIndex + 1, secondIndex);
+      const operateRole = roleId.slice(secondIndex + 1);
+
+      const foundItem = ptAppTextList.find((item) => item.value === ptApp);
+      if (foundItem) {
+        return `${foundItem.text}/${operateRole}`;
+      }
+    }
+  }
+  return roleId;
+};

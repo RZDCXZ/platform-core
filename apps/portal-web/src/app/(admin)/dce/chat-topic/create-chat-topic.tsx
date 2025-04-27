@@ -1,0 +1,60 @@
+"use client";
+
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { Button } from "@repo/ui/button";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput } from "@repo/ui/forms";
+import { X } from "@repo/ui/icons";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { useChatTopic } from "./use-chat-topic";
+
+export function CreateChatTopicModal() {
+  const {
+    createRef,
+    createControl,
+    handleCreateChatTopic
+  } = useChatTopic();
+  return (
+    <Modal backdrop ref={createRef}>
+      <form method="dialog">
+        <Button
+          aria-label="Close modal"
+          className="absolute right-2 top-2"
+          color="ghost"
+          shape="circle"
+          size="sm"
+        >
+          <X className="h-4" />
+        </Button>
+      </form>
+      <ModalHeader className="font-bold">创建聊天主题</ModalHeader>
+      <ModalBody>
+        <FormLayout>
+            <FormContainer className="gap-8">
+              <FormItem>
+                <FormLabel htmlFor="title" title="聊天主题标题" />
+                <FormInput
+                  className="w-full !border-0 focus:!outline-0"
+                  control={createControl}
+                  id="title"
+                  name="title"
+                  placeholder="聊天主题标题"
+                  size="sm"
+                />
+              </FormItem>
+            </FormContainer>
+        </FormLayout>
+      </ModalBody>
+      <ModalActions>
+        <form method="dialog">
+          <Button color="error" data-cy="delete-confirmation-cancel" size="sm">
+            取消
+          </Button>
+        </form>
+        <Button color="primary" onClick={handleCreateChatTopic} size="sm">
+          确定
+        </Button>
+      </ModalActions>
+    </Modal>
+  );
+}

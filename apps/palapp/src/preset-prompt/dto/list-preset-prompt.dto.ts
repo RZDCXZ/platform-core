@@ -4,20 +4,20 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsNumber, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppPresetPromptDoc } from '../entities/preset-prompt.entity';
+import { PalAppPresetPromptDoc } from "../entities/preset-prompt.entity";
 
 const sortParams = getSortParams(PalAppPresetPromptDoc);
 
 export class PalAppListPresetPromptQuery extends IntersectionType(
-  PartialType(PickType(PalAppPresetPromptDoc, ['title'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(PalAppPresetPromptDoc, ["title"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   @ApiProperty({ required: false })
   @IsOptional()

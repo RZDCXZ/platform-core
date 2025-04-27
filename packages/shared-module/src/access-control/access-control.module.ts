@@ -1,6 +1,6 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 
-import { AccessControlService } from './access-control.service';
+import { AccessControlService } from "./access-control.service";
 
 @Module({
   imports: [],

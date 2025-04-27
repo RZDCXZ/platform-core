@@ -1,23 +1,23 @@
-import { Controller } from '@nestjs/common';
+import { Controller } from "@nestjs/common";
 import {
   Ctx,
   MessagePattern,
   MqttContext,
   Payload,
-} from '@nestjs/microservices';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { isObjectIdOrHexString } from 'mongoose';
+} from "@nestjs/microservices";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
+import { isObjectIdOrHexString } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { ClientConnectedDto } from './dto/client-connected.dto';
-import { GearStateDto } from './dto/gear-state.dto';
-import { GearStatsDto } from './dto/gear-stats.dto';
-import { GearService } from './gear.service';
+import { ClientConnectedDto } from "./dto/client-connected.dto";
+import { GearStateDto } from "./dto/gear-state.dto";
+import { GearStatsDto } from "./dto/gear-stats.dto";
+import { GearService } from "./gear.service";
 
-@ApiTags('gears')
+@ApiTags("gears")
 @ApiBearerAuth()
-@Controller('gears')
+@Controller("gears")
 export class GearController {
   constructor(private readonly gearService: GearService) {}
 
@@ -39,7 +39,7 @@ export class GearController {
     return this.gearService.saveGearStats(match[1], payload as GearStatsDto);
   }
 
-  @MessagePattern('$SYS/brokers/+/clients/+/connected')
+  @MessagePattern("$SYS/brokers/+/clients/+/connected")
   subscribeClientOnOffEvents(@Payload() payload: any) {
     const conn = payload as ClientConnectedDto;
     if (isObjectIdOrHexString(conn.username)) {

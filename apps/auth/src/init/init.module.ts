@@ -1,11 +1,11 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 
-import { NamespaceModule } from 'src/namespace';
-import { SessionModule } from 'src/session';
-import { UserModule } from 'src/user';
+import { NamespaceModule } from "src/namespace";
+import { SessionModule } from "src/session";
+import { UserModule } from "src/user";
 
-import { InitController } from './init.controller';
-import { InitService } from './init.service';
+import { InitController } from "./init.controller";
+import { InitService } from "./init.service";
 
 @Module({
   imports: [NamespaceModule, SessionModule, UserModule],

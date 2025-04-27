@@ -1,23 +1,23 @@
-import { faker } from '@faker-js/faker';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { getConnectionToken, MongooseModule } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { CaptchaPurpose, CaptchaService } from 'src/captcha';
-import { settings } from 'src/config';
-import { MongoErrorsInterceptor } from 'src/mongo';
-import { NamespaceService } from 'src/namespace';
-import { SessionWithToken } from 'src/session';
-import { UserService } from 'src/user';
+import { AppModule } from "src/app.module";
+import { CaptchaPurpose, CaptchaService } from "src/captcha";
+import { settings } from "src/config";
+import { MongoErrorsInterceptor } from "src/mongo";
+import { NamespaceService } from "src/namespace";
+import { SessionWithToken } from "src/session";
+import { UserService } from "src/user";
 
-const scope = 'test';
-const phone = '12345678910';
-const email = 'test@test.com';
+const scope = "test";
+const phone = "12345678910";
+const email = "test@test.com";
 
-describe('Captcha workflow (e2e)', () => {
+describe("Captcha workflow (e2e)", () => {
   let app: INestApplication;
   let namespaceService: NamespaceService;
   let captchaService: CaptchaService;
@@ -57,46 +57,46 @@ describe('Captcha workflow (e2e)', () => {
     await namespaceService.create({
       name: faker.company.name(),
       key: scope,
-      registerDefaultRoles: ['mock'],
+      registerDefaultRoles: ["mock"],
     });
 
     // 获取手机验证码
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.REGISTER,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.REGISTER,
     });
-    expect(captcha.key).toBe('+55' + phone);
+    expect(captcha.key).toBe("+55" + phone);
     expect(captcha.purpose).toBe(CaptchaPurpose.REGISTER);
-    expect(captcha.dialingPrefix).toBe('+55');
+    expect(captcha.dialingPrefix).toBe("+55");
     expect(captcha.expireAt).toBeDefined();
     expect(captcha.scope).toBe(scope);
 
     // 通过手机号、验证码注册用户
     // 错误的验证码
     await request(app.getHttpServer())
-      .post('/me/@registerByPhone')
-      .send({ phone, code: '000000', scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@registerByPhone")
+      .send({ phone, code: "000000", scope })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
 
     await captchaService.update(captcha.id, { purpose: CaptchaPurpose.LOGIN });
     // 正确的验证码，但是验证码用途错误
     await request(app.getHttpServer())
-      .post('/me/@registerByPhone')
+      .post("/me/@registerByPhone")
       .send({ phone, code: captcha.code, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
     await captchaService.update(captcha.id, {
       purpose: CaptchaPurpose.REGISTER,
@@ -104,39 +104,39 @@ describe('Captcha workflow (e2e)', () => {
 
     // 错误的 scope
     await request(app.getHttpServer())
-      .post('/me/@registerByPhone')
-      .send({ phone, code: captcha.code, dialingPrefix: '+55', scope: 'error' })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@registerByPhone")
+      .send({ phone, code: captcha.code, dialingPrefix: "+55", scope: "error" })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
 
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.REGISTER,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
-    const captcha1 = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha1 = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.REGISTER,
     });
 
     const userResp = await request(app.getHttpServer())
-      .post('/me/@registerByPhone')
-      .send({ phone, code: captcha1.code, dialingPrefix: '+55', scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@registerByPhone")
+      .send({ phone, code: captcha1.code, dialingPrefix: "+55", scope })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const sessionWithToken = userResp.body;
     const { user, token } = sessionWithToken;
     expect(user.phone).toBe(phone);
-    expect(user.dialingPrefix).toBe('+55');
-    expect(user.roles).toStrictEqual(['mock']);
+    expect(user.dialingPrefix).toBe("+55");
+    expect(user.roles).toStrictEqual(["mock"]);
     expect(token).toBeDefined();
     expect(user.hasPassword).toBe(false);
 
@@ -145,77 +145,77 @@ describe('Captcha workflow (e2e)', () => {
 
     // 通过手机号、验证码登录
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.LOGIN,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha2 = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha2 = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.LOGIN,
     });
     // 错误的手机号，测试 phone strategy，这里需要调整验证码的phone，使验证码能通过校验，且手机号的用户不存在
-    await captchaService.update(captcha2.id, { key: '+5511111111111' });
+    await captchaService.update(captcha2.id, { key: "+5511111111111" });
     await request(app.getHttpServer())
-      .post('/me/@loginByPhone')
+      .post("/me/@loginByPhone")
       .send({
         scope,
-        phone: '11111111111',
+        phone: "11111111111",
         code: captcha2.code,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(401);
     // 此时验证码已失效
     expect(await captchaService.get(captcha2.id)).toBeNull();
 
     // 正确的验证码，错误的区号
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.LOGIN,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha4 = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha4 = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.LOGIN,
     });
     await request(app.getHttpServer())
-      .post('/me/@loginByPhone')
-      .send({ scope, phone, code: captcha4.code, dialingPrefix: '+86' })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@loginByPhone")
+      .send({ scope, phone, code: captcha4.code, dialingPrefix: "+86" })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
 
     // 正确登录
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.LOGIN,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha3 = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha3 = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.LOGIN,
     });
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@loginByPhone')
-      .send({ scope, phone, code: captcha3.code, dialingPrefix: '+55' })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@loginByPhone")
+      .send({ scope, phone, code: captcha3.code, dialingPrefix: "+55" })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     // 登录成功
@@ -231,15 +231,15 @@ describe('Captcha workflow (e2e)', () => {
     await namespaceService.create({
       name: faker.company.name(),
       key: scope,
-      registerDefaultRoles: ['mock'],
+      registerDefaultRoles: ["mock"],
     });
 
     // 获取邮箱验证码
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaByEmail')
+      .post("/captchas/@createCaptchaByEmail")
       .send({ email, purpose: CaptchaPurpose.REGISTER, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const captcha = await captchaService.getByKey(email, scope, {
       purpose: CaptchaPurpose.REGISTER,
@@ -252,19 +252,19 @@ describe('Captcha workflow (e2e)', () => {
     // 通过邮箱、验证码注册用户
     // 错误的验证码
     await request(app.getHttpServer())
-      .post('/me/@registerByEmail')
-      .send({ email, code: '000000', scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@registerByEmail")
+      .send({ email, code: "000000", scope })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
 
     await captchaService.update(captcha.id, { purpose: CaptchaPurpose.LOGIN });
     // 正确的验证码，但是验证码用途错误
     await request(app.getHttpServer())
-      .post('/me/@registerByEmail')
+      .post("/me/@registerByEmail")
       .send({ email, code: captcha.code, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
     await captchaService.update(captcha.id, {
       purpose: CaptchaPurpose.REGISTER,
@@ -272,10 +272,10 @@ describe('Captcha workflow (e2e)', () => {
 
     // 错误的 scope
     await request(app.getHttpServer())
-      .post('/me/@registerByEmail')
-      .send({ email, code: captcha.code, scope: 'error' })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@registerByEmail")
+      .send({ email, code: captcha.code, scope: "error" })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(400);
 
     const captcha1 = await captchaService.upsertByKey(email, scope, {
@@ -284,15 +284,15 @@ describe('Captcha workflow (e2e)', () => {
     });
 
     const userResp = await request(app.getHttpServer())
-      .post('/me/@registerByEmail')
+      .post("/me/@registerByEmail")
       .send({ email, code: captcha1.code, scope })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const sessionWithToken = userResp.body;
     const { user, token } = sessionWithToken;
     expect(user.email).toBe(email);
-    expect(user.roles).toStrictEqual(['mock']);
+    expect(user.roles).toStrictEqual(["mock"]);
     expect(token).toBeDefined();
     expect(user.hasPassword).toBe(false);
 
@@ -305,12 +305,12 @@ describe('Captcha workflow (e2e)', () => {
       purpose: CaptchaPurpose.LOGIN,
     });
     // 错误的邮箱，测试 email strategy，这里需要调整验证码的email，使验证码能通过校验，且邮箱的用户不存在
-    await captchaService.update(captcha2.id, { key: 'test1@test.com' });
+    await captchaService.update(captcha2.id, { key: "test1@test.com" });
     await request(app.getHttpServer())
-      .post('/me/@loginByEmail')
-      .send({ scope, email: 'test1@test.com', code: captcha2.code })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@loginByEmail")
+      .send({ scope, email: "test1@test.com", code: captcha2.code })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(401);
     // 此时验证码已失效
     expect(await captchaService.get(captcha2.id)).toBeNull();
@@ -320,10 +320,10 @@ describe('Captcha workflow (e2e)', () => {
       purpose: CaptchaPurpose.LOGIN,
     });
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@loginByEmail')
+      .post("/me/@loginByEmail")
       .send({ scope, email, code: captcha3.code })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     // 登录成功
@@ -340,29 +340,29 @@ describe('Captcha workflow (e2e)', () => {
     await namespaceService.create({ name: faker.company.name(), key: scope });
 
     await request(app.getHttpServer())
-      .post('/captchas/@createCaptchaBySms')
+      .post("/captchas/@createCaptchaBySms")
       .send({
         phone,
         purpose: CaptchaPurpose.LOGIN,
-        dialingPrefix: '+55',
+        dialingPrefix: "+55",
         scope,
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
-    const captcha = await captchaService.getByKey('+55' + phone, scope, {
+    const captcha = await captchaService.getByKey("+55" + phone, scope, {
       purpose: CaptchaPurpose.LOGIN,
     });
 
     expect(
-      await userService.list({ phone, dialingPrefix: '+55' }),
+      await userService.list({ phone, dialingPrefix: "+55" }),
     ).toHaveLength(0);
 
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@loginByPhone')
-      .send({ scope, phone, code: captcha.code, dialingPrefix: '+55' })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/me/@loginByPhone")
+      .send({ scope, phone, code: captcha.code, dialingPrefix: "+55" })
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     // 登录成功
@@ -370,7 +370,7 @@ describe('Captcha workflow (e2e)', () => {
     expect(session).toBeDefined();
 
     expect(
-      await userService.list({ phone, dialingPrefix: '+55' }),
+      await userService.list({ phone, dialingPrefix: "+55" }),
     ).toHaveLength(1);
   });
 
@@ -389,10 +389,10 @@ describe('Captcha workflow (e2e)', () => {
     expect(await userService.list({ email })).toHaveLength(0);
 
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@loginByEmail')
+      .post("/me/@loginByEmail")
       .send({ scope, email, code: captcha.code })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     // 登录成功

@@ -3,12 +3,12 @@ name: CI
 on:
   push:
     branches:
-      - 'main'
+      - "main"
   pull_request:
     types: [opened, reopened, edited, synchronize]
     branches:
-      - 'main'
-      - 'milestone/*'
+      - "main"
+      - "milestone/*"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,19 +20,12 @@ env:
   CLUSTER_DIR: ~/Workspace/z-ctyun-stage
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    secrets: inherit
+
   changes-detection:
     uses: ./.github/workflows/changes-detection.yml
-
-  test:
-    needs: changes-detection
-    uses: ./.github/workflows/test.yml
-    with:
-      aiot_changed: ${{ needs.changes-detection.outputs.aiot == 'true' }}
-      auth_changed: ${{ needs.changes-detection.outputs.auth == 'true' }}
-      pal_changed: ${{ needs.changes-detection.outputs.pal == 'true' }}
-      palapp_changed: ${{ needs.changes-detection.outputs.palapp == 'true' }}
-      pms_changed: ${{ needs.changes-detection.outputs.pms == 'true' }}
-      portal_changed: ${{ needs.changes-detection.outputs.portal == 'true' }}
     secrets: inherit
 
   aiot:
@@ -41,10 +34,10 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: aiot_tag
-      axios_sdk: '@haivivi/aiot-sdk-ts'
-      fetch_sdk: '@haivivi/aiot-sdk-ts-fetch'
+      axios_sdk: "@haivivi/aiot-sdk-ts"
       docker_image: haivivi-aiot
       app_name: aiot
+      dockerfile_path: ./apps/aiot/Dockerfile
     secrets: inherit
 
   auth:
@@ -53,10 +46,10 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: auth_tag
-      axios_sdk: '@haivivi/auth-sdk-ts'
-      fetch_sdk: '@haivivi/auth-sdk-ts-fetch'
+      axios_sdk: "@haivivi/auth-sdk-ts"
       docker_image: haivivi-auth
       app_name: auth
+      dockerfile_path: ./apps/auth/Dockerfile
     secrets: inherit
 
   pal:
@@ -65,10 +58,10 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pal_tag
-      axios_sdk: '@haivivi/pal-sdk-ts'
-      fetch_sdk: '@haivivi/pal-sdk-ts-fetch'
+      axios_sdk: "@haivivi/pal-sdk-ts"
       docker_image: haivivi-pal
       app_name: pal
+      dockerfile_path: ./apps/pal/Dockerfile
     secrets: inherit
 
   palapp:
@@ -77,10 +70,10 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: palapp_tag
-      axios_sdk: '@haivivi/palapp-sdk-ts'
-      fetch_sdk: '@haivivi/palapp-sdk-ts-fetch'
+      axios_sdk: "@haivivi/palapp-sdk-ts"
       docker_image: haivivi-palapp
       app_name: palapp
+      dockerfile_path: ./apps/palapp/Dockerfile
     secrets: inherit
 
   pms:
@@ -89,10 +82,10 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: pms_tag
-      axios_sdk: '@haivivi/pms-sdk-ts'
-      fetch_sdk: '@haivivi/pms-sdk-ts-fetch'
+      axios_sdk: "@haivivi/pms-sdk-ts"
       docker_image: haivivi-pms
       app_name: pms
+      dockerfile_path: ./apps/pms/Dockerfile
     secrets: inherit
 
   portal:
@@ -101,15 +94,96 @@ jobs:
     uses: ./.github/workflows/ci-app.yml
     with:
       tag_name: portal_tag
-      fetch_sdk: '@haivivi/portal-sdk-ts-fetch'
       docker_image: haivivi-portal
       app_name: portal
+      dockerfile_path: ./apps/portal/Dockerfile
+    secrets: inherit
+
+  push:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.push == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: push_tag
+      docker_image: haivivi-push
+      app_name: push
+      dockerfile_path: ./apps/push/Dockerfile
+    secrets: inherit
+
+  www-web:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.www_web == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      app_name: www-web
+      tag_name: www_tag
+      docker_image: haivivi-www
+      dockerfile_path: ./apps/www-web/Dockerfile
+    secrets: inherit
+
+  www-com:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.www_com == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      app_name: www-com
+      tag_name: www_com_tag
+      docker_image: haivivi-www-com
+      dockerfile_path: ./apps/www-com/Dockerfile
+    secrets: inherit
+
+  admin-web:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.admin_web == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      app_name: admin-web
+      tag_name: admin_web_tag
+      docker_image: haivivi-admin-web
+      dockerfile_path: ./apps/admin-web/Dockerfile
+    secrets: inherit
+
+  portal-web:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.portal_web == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      app_name: portal-web
+      tag_name: portal_web_tag
+      docker_image: haivivi-portal-web
+      dockerfile_path: ./apps/portal-web/Dockerfile
+    secrets: inherit
+
+  storybook:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.ui == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      app_name: ui
+      tag_name: storybook_tag
+      docker_image: haivivi-storybook
+      dockerfile_path: packages/ui/.storybook/Dockerfile
     secrets: inherit
 
   deploy:
-    needs: [aiot, auth, pal, palapp, pms, portal, test]
+    needs:
+      [
+        aiot,
+        auth,
+        pal,
+        palapp,
+        pms,
+        portal,
+        push,
+        www-web,
+        www-com,
+        admin-web,
+        portal-web,
+        storybook,
+        test,
+      ]
     if: |
-      always() && 
+      always() &&
       needs.test.result == 'success'
     runs-on: contabo-hosted
     steps:
@@ -118,7 +192,7 @@ jobs:
         id: pr-env
         uses: 36node/action-pr-env@v1.0.0
         with:
-          text: '${{ github.event.pull_request.body }}'
+          text: "${{ github.event.pull_request.body }}"
 
       - name: Assemble Tag
         id: assemble_tag
@@ -166,6 +240,48 @@ jobs:
             fi
           fi
 
+          # Push Service
+          if [[ "${{ needs.push.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.push.outputs.docker_image_tag }}" != "" && "${{ needs.push.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG push_tag=${{ needs.push.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # WWW Web Service
+          if [[ "${{ needs.www-web.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.www-web.outputs.docker_image_tag }}" != "" && "${{ needs.www-web.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG www_tag=${{ needs.www-web.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # WWW Com Service
+          if [[ "${{ needs.www-com.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.www-com.outputs.docker_image_tag }}" != "" && "${{ needs.www-com.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG www_com_tag=${{ needs.www-com.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # Admin Web Service
+          if [[ "${{ needs.admin-web.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.admin-web.outputs.docker_image_tag }}" != "" && "${{ needs.admin-web.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG admin_web_tag=${{ needs.admin-web.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # Portal Web Service
+          if [[ "${{ needs.portal-web.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.portal-web.outputs.docker_image_tag }}" != "" && "${{ needs.portal-web.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG portal_web_tag=${{ needs.portal-web.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # Storybook Service
+          if [[ "${{ needs.storybook.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.storybook.outputs.docker_image_tag }}" != "" && "${{ needs.storybook.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG storybook_tag=${{ needs.storybook.outputs.docker_image_tag }}"
+            fi
+          fi
+
           echo "tag=$TAG" >> $GITHUB_OUTPUT
 
       - name: Deploy PR
@@ -180,7 +296,7 @@ jobs:
           script: |
             cd ${{ env.CLUSTER_DIR }}
             source .envrc
-            EXPORT_COMMANDS=$(echo '${{ toJson(steps.pr-env.outputs.env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
+            EXPORT_COMMANDS=$(echo '${{ toJson(env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
             echo "$EXPORT_COMMANDS"
             eval "$EXPORT_COMMANDS"
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }} deploy=${{ env.DEPLOY }}"
@@ -196,6 +312,7 @@ jobs:
           ENDPOINT="${ENDPOINT}<br>🌐 Palapp service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/palapp/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Pms service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/pms/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Portal service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/portal/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Push service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/push/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Bull Board: https://bull-board.${{ env.DEPLOY }}.uat.haivivi.com"
 
           ENDPOINT="${ENDPOINT}<br><br>Frontend Services:"
@@ -203,6 +320,7 @@ jobs:
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Web: https://www.${{ env.DEPLOY }}.uat.haivivi.com"
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Com: https://www-com.${{ env.DEPLOY }}.uat.haivivi.com"
           ENDPOINT="${ENDPOINT}<br>🌐 Portal Web: https://portal.${{ env.DEPLOY }}.uat.haivivi.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 Storybook: https://storybook.${{ env.DEPLOY }}.uat.haivivi.com"
 
           echo "endpoint=$ENDPOINT" >> $GITHUB_OUTPUT
 
@@ -255,18 +373,19 @@ jobs:
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
 
   notify-for-sdk:
-    needs: [aiot, auth, pal, palapp, pms, portal, test]
+    needs: [aiot, auth, pal, palapp, pms, portal, push, test]
     if: |
-      always() && 
-      needs.test.result == 'success' && 
+      always() &&
+      needs.test.result == 'success' &&
       github.event_name == 'pull_request' &&
       (
-        (needs.aiot.outputs.new_axios_sdk == 'true' || needs.aiot.outputs.new_fetch_sdk == 'true') ||
-        (needs.auth.outputs.new_axios_sdk == 'true' || needs.auth.outputs.new_fetch_sdk == 'true') ||
-        (needs.pal.outputs.new_axios_sdk == 'true' || needs.pal.outputs.new_fetch_sdk == 'true') ||
-        (needs.palapp.outputs.new_axios_sdk == 'true' || needs.palapp.outputs.new_fetch_sdk == 'true') ||
-        (needs.pms.outputs.new_axios_sdk == 'true' || needs.pms.outputs.new_fetch_sdk == 'true') ||
-        (needs.portal.outputs.new_axios_sdk == 'true' || needs.portal.outputs.new_fetch_sdk == 'true')
+        (needs.aiot.outputs.new_axios_sdk == 'true') ||
+        (needs.auth.outputs.new_axios_sdk == 'true') ||
+        (needs.pal.outputs.new_axios_sdk == 'true') ||
+        (needs.palapp.outputs.new_axios_sdk == 'true') ||
+        (needs.pms.outputs.new_axios_sdk == 'true') ||
+        (needs.portal.outputs.new_axios_sdk == 'true') ||
+        (needs.push.outputs.new_axios_sdk == 'true')
       )
     runs-on: contabo-hosted
     steps:
@@ -278,20 +397,12 @@ jobs:
             local module_name=$1
             local axios_sdk_name=$2
             local new_axios_sdk=$3
-            local fetch_sdk_name=$4
-            local new_fetch_sdk=$5
 
             local message=""
             if [[ "$axios_sdk_name" != "" ]]; then
               message="📦 New $module_name axios SDK is available: $axios_sdk_name"
             elif [[ "$new_axios_sdk" == "true" ]]; then
               message="❌ $module_name axios SDK publish failed"
-            fi
-
-            if [[ "$fetch_sdk_name" != "" ]]; then
-              message="${message:+$message;}📦 New $module_name fetch SDK is available: $fetch_sdk_name"
-            elif [[ "$new_fetch_sdk" == "true" ]]; then
-              message="${message:+$message;}❌ $module_name fetch SDK publish failed"
             fi
 
             echo "$message"
@@ -301,23 +412,20 @@ jobs:
           MESSAGES=()
 
           # 生成各模块消息
-          AIOT_MESSAGE=$(assemble_message "AIoT" "${{ needs.aiot.outputs.axios_sdk_name }}" "${{ needs.aiot.outputs.new_axios_sdk }}" "${{ needs.aiot.outputs.fetch_sdk_name }}" "${{ needs.aiot.outputs.new_fetch_sdk }}")
+          AIOT_MESSAGE=$(assemble_message "AIoT" "${{ needs.aiot.outputs.axios_sdk_name }}" "${{ needs.aiot.outputs.new_axios_sdk }}")
           [[ ! -z "$AIOT_MESSAGE" ]] && MESSAGES+=("$AIOT_MESSAGE")
 
-          AUTH_MESSAGE=$(assemble_message "Auth" "${{ needs.auth.outputs.axios_sdk_name }}" "${{ needs.auth.outputs.new_axios_sdk }}" "${{ needs.auth.outputs.fetch_sdk_name }}" "${{ needs.auth.outputs.new_fetch_sdk }}")
+          AUTH_MESSAGE=$(assemble_message "Auth" "${{ needs.auth.outputs.axios_sdk_name }}" "${{ needs.auth.outputs.new_axios_sdk }}")
           [[ ! -z "$AUTH_MESSAGE" ]] && MESSAGES+=("$AUTH_MESSAGE")
 
-          PAL_MESSAGE=$(assemble_message "Pal" "${{ needs.pal.outputs.axios_sdk_name }}" "${{ needs.pal.outputs.new_axios_sdk }}" "${{ needs.pal.outputs.fetch_sdk_name }}" "${{ needs.pal.outputs.new_fetch_sdk }}")
+          PAL_MESSAGE=$(assemble_message "Pal" "${{ needs.pal.outputs.axios_sdk_name }}" "${{ needs.pal.outputs.new_axios_sdk }}")
           [[ ! -z "$PAL_MESSAGE" ]] && MESSAGES+=("$PAL_MESSAGE")
 
-          PALAPP_MESSAGE=$(assemble_message "Palapp" "${{ needs.palapp.outputs.axios_sdk_name }}" "${{ needs.palapp.outputs.new_axios_sdk }}" "${{ needs.palapp.outputs.fetch_sdk_name }}" "${{ needs.palapp.outputs.new_fetch_sdk }}")
+          PALAPP_MESSAGE=$(assemble_message "Palapp" "${{ needs.palapp.outputs.axios_sdk_name }}" "${{ needs.palapp.outputs.new_axios_sdk }}")
           [[ ! -z "$PALAPP_MESSAGE" ]] && MESSAGES+=("$PALAPP_MESSAGE")
 
-          PMS_MESSAGE=$(assemble_message "Pms" "${{ needs.pms.outputs.axios_sdk_name }}" "${{ needs.pms.outputs.new_axios_sdk }}" "${{ needs.pms.outputs.fetch_sdk_name }}" "${{ needs.pms.outputs.new_fetch_sdk }}")
+          PMS_MESSAGE=$(assemble_message "Pms" "${{ needs.pms.outputs.axios_sdk_name }}" "${{ needs.pms.outputs.new_axios_sdk }}")
           [[ ! -z "$PMS_MESSAGE" ]] && MESSAGES+=("$PMS_MESSAGE")
-
-          PORTAL_MESSAGE=$(assemble_message "Portal" "${{ needs.portal.outputs.axios_sdk_name }}" "${{ needs.portal.outputs.new_axios_sdk }}" "${{ needs.portal.outputs.fetch_sdk_name }}" "${{ needs.portal.outputs.new_fetch_sdk }}")
-          [[ ! -z "$PORTAL_MESSAGE" ]] && MESSAGES+=("$PORTAL_MESSAGE")
 
           # 组装最终消息
           FINAL_MESSAGE=$(IFS=$';'; echo "${MESSAGES[*]}")

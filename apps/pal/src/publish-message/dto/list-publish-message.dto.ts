@@ -3,28 +3,28 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
   IsMongoId,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
 import {
   MessageType,
   PublishMessageDoc,
-} from '../entities/publish-message.entity';
+} from "../entities/publish-message.entity";
 
 const sortParams = getSortParams(PublishMessageDoc);
 export class ListPublishMessageQuery extends IntersectionType(
-  OmitType(QueryDto, ['_sort']),
-  PickType(PublishMessageDoc, ['userScope'] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(PublishMessageDoc, ["userScope"] as const),
 ) {
   /**
    * 按id筛选
@@ -45,7 +45,7 @@ export class ListPublishMessageQuery extends IntersectionType(
    */
   @IsOptional()
   @IsEnum(MessageType)
-  @ApiProperty({ enum: MessageType, enumName: 'MessageType' })
+  @ApiProperty({ enum: MessageType, enumName: "MessageType" })
   type?: MessageType;
 
   /**

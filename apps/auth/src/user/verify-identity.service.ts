@@ -2,12 +2,12 @@ import {
   BadRequestException,
   Injectable,
   InternalServerErrorException,
-} from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
-import axios from 'axios';
+} from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
+import axios from "axios";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
 
 @Injectable()
 export class VerifyIdentityService {
@@ -26,7 +26,7 @@ export class VerifyIdentityService {
       identifyNum: identity,
     };
     const response = await axios.get(
-      'http://id2meta.market.alicloudapi.com/id2meta',
+      "http://id2meta.market.alicloudapi.com/id2meta",
       {
         params,
         headers: {
@@ -35,20 +35,20 @@ export class VerifyIdentityService {
       },
     );
 
-    if (lodash.get(response.data, 'code') === '200') {
-      return lodash.get(response.data, 'data.bizCode') === '1';
+    if (lodash.get(response.data, "code") === "200") {
+      return lodash.get(response.data, "data.bizCode") === "1";
     }
-    console.error('Failed to verify identity', {
+    console.error("Failed to verify identity", {
       params,
       response: response.data || response,
     });
-    if (lodash.get(response.data, 'code') === '401') {
+    if (lodash.get(response.data, "code") === "401") {
       const field = lodash.includes(
-        lodash.get(response.data, 'message', ''),
-        'userName',
+        lodash.get(response.data, "message", ""),
+        "userName",
       )
-        ? 'name'
-        : 'identity';
+        ? "name"
+        : "identity";
       throw new BadRequestException({
         code: errCodes.VALIDATE_FAILED,
         message: `${field} invalid`,

@@ -1,10 +1,10 @@
-import { PartialType, PickType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+import { PartialType, PickType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { DeviceGiftCardDoc } from '../entities/device-gift-card.entity';
+import { DeviceGiftCardDoc } from "../entities/device-gift-card.entity";
 
 export class UpdateDgcByRedeemDto extends PartialType(
-  PickType(DeviceGiftCardDoc, ['sn', 'uid', 'useAt']),
+  PickType(DeviceGiftCardDoc, ["sn", "uid", "useAt"]),
 ) {
   /**
    * 订单 ID

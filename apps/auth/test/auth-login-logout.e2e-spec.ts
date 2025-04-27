@@ -1,19 +1,19 @@
-import { faker } from '@faker-js/faker';
-import { INestApplication } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { INestApplication } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { Role } from 'src/common';
-import { settings } from 'src/config/settings';
-import { NamespaceService } from 'src/namespace';
-import { SessionWithToken } from 'src/session';
-import { UserService } from 'src/user';
-import { UserDocument } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { Role } from "src/common";
+import { settings } from "src/config/settings";
+import { NamespaceService } from "src/namespace";
+import { SessionWithToken } from "src/session";
+import { UserService } from "src/user";
+import { UserDocument } from "src/user/entities/user.entity";
 
-describe('Web auth (e2e)', () => {
+describe("Web auth (e2e)", () => {
   let app: INestApplication;
   let userService: UserService;
   let user: UserDocument;
@@ -33,17 +33,17 @@ describe('Web auth (e2e)', () => {
     namespaceService = moduleFixture.get<NamespaceService>(NamespaceService);
 
     user = await userService.upsert({
-      username: 'test-user',
-      ns: 'test-ns',
+      username: "test-user",
+      ns: "test-ns",
       roles: [Role.AUTH_MANAGER],
     });
-    user.password = 'test123';
+    user.password = "test123";
     await user.save();
 
     await namespaceService.create({
       name: faker.company.name(),
-      key: 'test-ns',
-      registerDefaultRoles: ['mock'],
+      key: "test-ns",
+      registerDefaultRoles: ["mock"],
     });
   });
 
@@ -52,66 +52,66 @@ describe('Web auth (e2e)', () => {
     await app.close();
   });
 
-  it('Register user by username and password', async () => {
+  it("Register user by username and password", async () => {
     const registerResp = await request(app.getHttpServer())
-      .post('/me/@register')
+      .post("/me/@register")
       .send({
-        scope: 'test-ns',
-        username: 'test-user2',
-        password: 'Test_1234_Test2',
+        scope: "test-ns",
+        username: "test-user2",
+        password: "Test_1234_Test2",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
 
     const session = registerResp.body;
 
-    expect(session.user.username).toBe('test-user2');
+    expect(session.user.username).toBe("test-user2");
     expect(session.user.hasPassword).toBe(true);
   });
 
   it(`Login failed via local strategy`, async () => {
     await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
-        scope: 'test-ns',
+        scope: "test-ns",
         login: user.username,
-        password: 'xxxx',
+        password: "xxxx",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(401);
 
     await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
-        scope: '1111',
+        scope: "1111",
         login: user.username,
-        password: 'test123',
+        password: "test123",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(401);
   });
 
   it(`login success via local strategy`, async () => {
     // 访问受限资源失败
     let productListResp = await request(app.getHttpServer())
-      .get('/users')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .get("/users")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(productListResp.statusCode).toBe(401);
 
     // 登录成功
     const sessionResp = await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
-        scope: 'test-ns',
+        scope: "test-ns",
         login: user.username,
-        password: 'test123',
+        password: "test123",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
 
     const session: SessionWithToken = sessionResp.body;
     expect(sessionResp.statusCode).toBe(200);
@@ -120,29 +120,29 @@ describe('Web auth (e2e)', () => {
 
     // 访问受限资源成功
     productListResp = await request(app.getHttpServer())
-      .get('/users')
-      .set('Authorization', `Bearer ${session.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .get("/users")
+      .set("Authorization", `Bearer ${session.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(productListResp.statusCode).toBe(200);
 
     // 刷新token
     let refreshTokenResp = await request(app.getHttpServer())
-      .post('/me/@refresh')
+      .post("/me/@refresh")
       .send({ key: session.key })
-      .set('Authorization', `Bearer ${session.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${session.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(refreshTokenResp.statusCode).toBe(200);
     const refreshToken: SessionWithToken = refreshTokenResp.body;
     expect(refreshToken).toBeDefined();
 
     // 新token访问受限资源成功
     productListResp = await request(app.getHttpServer())
-      .get('/users')
-      .set('Authorization', `Bearer ${refreshToken.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .get("/users")
+      .set("Authorization", `Bearer ${refreshToken.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(productListResp.statusCode).toBe(200);
 
     // 快过期的 session 会自动轮换
@@ -151,11 +151,11 @@ describe('Web auth (e2e)', () => {
       () => new Date(session.expireAt).getTime() - 100 * 1000,
     );
     const shouldRotateRes = await request(app.getHttpServer())
-      .post('/me/@refresh')
+      .post("/me/@refresh")
       .send({ key: session.key })
-      .set('Authorization', `Bearer ${session.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${session.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(shouldRotateRes.statusCode).toBe(200);
     const rotateSession: SessionWithToken = shouldRotateRes.body;
     expect(rotateSession).toBeDefined();
@@ -167,29 +167,29 @@ describe('Web auth (e2e)', () => {
       () => new Date(session.expireAt).getTime() + 100 * 1000,
     );
     const expiredRes = await request(app.getHttpServer())
-      .post('/me/@refresh')
+      .post("/me/@refresh")
       .send({ key: session.key })
-      .set('Authorization', `Bearer ${session.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${session.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(expiredRes.statusCode).toBe(403);
     global.Date.now = RealDate;
 
     // 退出登录
     await request(app.getHttpServer())
       .delete(`/sessions/${session.id}`)
-      .set('Authorization', `Bearer ${refreshToken.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${refreshToken.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(productListResp.statusCode).toBe(200);
 
     // 刷新token失败
     refreshTokenResp = await request(app.getHttpServer())
-      .post('/me/@refresh')
+      .post("/me/@refresh")
       .send({ key: session.key })
-      .set('Authorization', `Bearer ${session.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${session.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     expect(refreshTokenResp.statusCode).toBe(404);
   });
 });

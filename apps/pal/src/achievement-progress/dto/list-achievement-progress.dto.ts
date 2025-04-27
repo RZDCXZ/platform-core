@@ -3,33 +3,33 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsMongoId, IsNumber, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
 import {
   AchievementProgress,
   AchievementProgressDoc,
-} from '../entities/achievement-progress.entity';
+} from "../entities/achievement-progress.entity";
 
-import { UpdateAchievementProgressDto } from './update-achievement-progress.dto';
+import { UpdateAchievementProgressDto } from "./update-achievement-progress.dto";
 
 const sortParams = getSortParams(AchievementProgress);
 
 export class ListAchievementProgressQuery extends IntersectionType(
   PickType(UpdateAchievementProgressDto, [
-    'uid',
-    'achievementTypeId',
-    'achievementId',
-    'progress',
-    'virtualDeviceId',
-    'status',
+    "uid",
+    "achievementTypeId",
+    "achievementId",
+    "progress",
+    "virtualDeviceId",
+    "status",
   ] as const),
-  OmitType(QueryDto, ['_sort']),
-  PickType(AchievementProgressDoc, ['userScope'] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(AchievementProgressDoc, ["userScope"] as const),
 ) {
   /**
    * 按id筛选

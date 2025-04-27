@@ -1,6 +1,6 @@
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString } from "class-validator";
 
-import { Acl } from 'src/auth';
+import { Acl } from "src/auth";
 
 export class RestrictTokenDto {
   /**

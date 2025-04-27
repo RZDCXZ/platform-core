@@ -1,22 +1,22 @@
-import fs from 'fs';
+import fs from "fs";
 
-import { ValidationPipe } from '@nestjs/common';
-import { HttpAdapterHost, NestFactory } from '@nestjs/core';
-import { MicroserviceOptions, Transport } from '@nestjs/microservices';
-import { NestExpressApplication } from '@nestjs/platform-express';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { json } from 'body-parser';
-import compression from 'compression';
-import { SHA256 } from 'crypto-js';
-import basicAuth from 'express-basic-auth';
-import * as sourceMapSupport from 'source-map-support';
+import { ValidationPipe } from "@nestjs/common";
+import { HttpAdapterHost, NestFactory } from "@nestjs/core";
+import { MicroserviceOptions, Transport } from "@nestjs/microservices";
+import { NestExpressApplication } from "@nestjs/platform-express";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { json } from "body-parser";
+import compression from "compression";
+import { SHA256 } from "crypto-js";
+import basicAuth from "express-basic-auth";
+import * as sourceMapSupport from "source-map-support";
 
-import { settings } from 'src/config';
-import { MongoErrorsInterceptor } from 'src/mongo';
+import { settings } from "src/config";
+import { MongoErrorsInterceptor } from "src/mongo";
 
-import { AppModule } from './app.module';
-import { AllExceptionsFilter } from './common/all-exceptions.filter';
-import { exceptionFactory } from './common/exception-factory';
+import { AppModule } from "./app.module";
+import { AllExceptionsFilter } from "./common/all-exceptions.filter";
+import { exceptionFactory } from "./common/exception-factory";
 
 const openapiPath = `openapi.json`;
 
@@ -24,21 +24,21 @@ async function bootstrap() {
   sourceMapSupport.install();
 
   // 添加未捕获的 Promise 异常处理
-  process.on('unhandledRejection', (reason, promise) => {
-    console.error('未处理的 Promise 异常:', promise, '原因:', reason);
+  process.on("unhandledRejection", (reason, promise) => {
+    console.error("未处理的 Promise 异常:", promise, "原因:", reason);
   });
 
   // 添加未捕获的异常处理
-  process.on('uncaughtException', (error) => {
-    console.error('未捕获的异常:', error);
+  process.on("uncaughtException", (error) => {
+    console.error("未捕获的异常:", error);
   });
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    cors: { exposedHeaders: ['Link', 'X-Total-Count'] },
+    cors: { exposedHeaders: ["Link", "X-Total-Count"] },
     // 开启所有日志级别，保留原有日志配置
-    logger: ['error', 'warn', 'log', 'debug', 'verbose'],
+    logger: ["error", "warn", "log", "debug", "verbose"],
   });
-  app.set('trust proxy', true);
+  app.set("trust proxy", true);
   app.setGlobalPrefix(settings.prefix);
 
   app.use(
@@ -51,9 +51,9 @@ async function bootstrap() {
     }),
   );
   const config = new DocumentBuilder()
-    .setTitle('Haivivi API Server')
-    .setDescription('Haivivi API for pms service')
-    .setVersion('1.0')
+    .setTitle("Haivivi API Server")
+    .setDescription("Haivivi API for pms service")
+    .setVersion("1.0")
     .addBearerAuth()
     .build();
   const document = SwaggerModule.createDocument(app, config);
@@ -80,7 +80,7 @@ async function bootstrap() {
   await app.listen(settings.port);
 
   // write openapi.json
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === "development") {
     const documentWithSha = {
       hash: SHA256(JSON.stringify(document, null, 2)).toString(),
       ...document,

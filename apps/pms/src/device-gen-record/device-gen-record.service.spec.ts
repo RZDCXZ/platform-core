@@ -1,33 +1,33 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Counter, CounterSchema, CounterService } from 'src/counter';
-import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from 'src/device-mfr';
+import { settings } from "src/config";
+import { Counter, CounterSchema, CounterService } from "src/counter";
+import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from "src/device-mfr";
 import {
   DeviceSeller,
   DeviceSellerSchema,
   DeviceSellerService,
-} from 'src/device-seller';
+} from "src/device-seller";
 import {
   DeviceSeries,
   DeviceSeriesSchema,
   DeviceSeriesService,
-} from 'src/device-series';
+} from "src/device-series";
 
-import { DeviceGenRecordService } from './device-gen-record.service';
-import { CreateDeviceGenRecordDto } from './dto/create-device-gen-record.dto';
+import { DeviceGenRecordService } from "./device-gen-record.service";
+import { CreateDeviceGenRecordDto } from "./dto/create-device-gen-record.dto";
 import {
   DeviceGenRecord,
   DeviceGenRecordSchema,
-} from './entities/device-gen-record.entity';
+} from "./entities/device-gen-record.entity";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-gen-record-test`;
 
-describe('DeviceGenRecordService', () => {
+describe("DeviceGenRecordService", () => {
   let deviceGenRecordService: DeviceGenRecordService;
   let deviceMfrService: DeviceMfrService;
   let deviceSellerService: DeviceSellerService;
@@ -46,7 +46,7 @@ describe('DeviceGenRecordService', () => {
     mfrId: new ObjectId().toString(),
     seriesId: new ObjectId().toString(),
     sellerId: new ObjectId().toString(),
-    mfrWeek: dayjs().format('YYYYWW'),
+    mfrWeek: dayjs().format("YYYYWW"),
     sku,
     quantity,
   });
@@ -125,21 +125,21 @@ describe('DeviceGenRecordService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deviceGenRecordService).toBeDefined();
     expect(deviceMfrService).toBeDefined();
     expect(deviceSellerService).toBeDefined();
     expect(deviceSeriesService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDeviceGenRecord', () => {
-    it('should create a device gen record', async () => {
-      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+  describe("createDeviceGenRecord", () => {
+    it("should create a device gen record", async () => {
+      const toBeCreated = mockDeviceGenRecord("sku1", 10);
       const deviceGenRecord = await deviceGenRecordService.create(toBeCreated);
 
       const { seriesId, sellerId, mfrId, ...rest } = toBeCreated;
@@ -153,11 +153,11 @@ describe('DeviceGenRecordService', () => {
     });
   });
 
-  describe('updateDeviceGenRecord', () => {
-    it('should update a device manufacture', async () => {
-      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+  describe("updateDeviceGenRecord", () => {
+    it("should update a device manufacture", async () => {
+      const toBeCreated = mockDeviceGenRecord("sku1", 10);
       const DeviceGenRecord = await deviceGenRecordService.create(toBeCreated);
-      const updateDoc = { sku: 'new_sku' };
+      const updateDoc = { sku: "new_sku" };
       const updated = await deviceGenRecordService.update(
         DeviceGenRecord.id,
         updateDoc,
@@ -168,31 +168,31 @@ describe('DeviceGenRecordService', () => {
     });
   });
 
-  describe('listDeviceGenRecord', () => {
-    it('should list device manufacture', async () => {
-      await deviceGenRecordService.create(mockDeviceGenRecord('sku1', 10));
-      await deviceGenRecordService.create(mockDeviceGenRecord('sku2', 10));
-      await deviceGenRecordService.create(mockDeviceGenRecord('sku3', 10));
+  describe("listDeviceGenRecord", () => {
+    it("should list device manufacture", async () => {
+      await deviceGenRecordService.create(mockDeviceGenRecord("sku1", 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord("sku2", 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord("sku3", 10));
       const DeviceGenRecords = await deviceGenRecordService.list({});
       expect(DeviceGenRecords).toBeDefined();
       expect(DeviceGenRecords).toHaveLength(3);
     });
   });
 
-  describe('countDeviceGenRecord', () => {
-    it('should count device manufacture', async () => {
-      await deviceGenRecordService.create(mockDeviceGenRecord('sku1', 10));
-      await deviceGenRecordService.create(mockDeviceGenRecord('sku2', 10));
-      await deviceGenRecordService.create(mockDeviceGenRecord('sku3', 10));
+  describe("countDeviceGenRecord", () => {
+    it("should count device manufacture", async () => {
+      await deviceGenRecordService.create(mockDeviceGenRecord("sku1", 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord("sku2", 10));
+      await deviceGenRecordService.create(mockDeviceGenRecord("sku3", 10));
       const count = await deviceGenRecordService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getDeviceGenRecord', () => {
-    it('should get a device manufacture', async () => {
-      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+  describe("getDeviceGenRecord", () => {
+    it("should get a device manufacture", async () => {
+      const toBeCreated = mockDeviceGenRecord("sku1", 10);
       const DeviceGenRecord = await deviceGenRecordService.create(toBeCreated);
       const found = await deviceGenRecordService.get(DeviceGenRecord.id);
       expect(found).toBeDefined();
@@ -208,9 +208,9 @@ describe('DeviceGenRecordService', () => {
     });
   });
 
-  describe('deleteDeviceGenRecord', () => {
-    it('should delete a device manufacture', async () => {
-      const toBeCreated = mockDeviceGenRecord('sku1', 10);
+  describe("deleteDeviceGenRecord", () => {
+    it("should delete a device manufacture", async () => {
+      const toBeCreated = mockDeviceGenRecord("sku1", 10);
       const DeviceGenRecord = await deviceGenRecordService.create(toBeCreated);
       const deleted = await deviceGenRecordService.delete(DeviceGenRecord.id);
       expect(deleted).toBeDefined();

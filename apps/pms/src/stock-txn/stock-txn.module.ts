@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { StockTxn, StockTxnSchema } from './entities/stock-txn.entity';
-import { StockTxnController } from './stock-txn.controller';
-import { StockTxnService } from './stock-txn.service';
+import { StockTxn, StockTxnSchema } from "./entities/stock-txn.entity";
+import { StockTxnController } from "./stock-txn.controller";
+import { StockTxnService } from "./stock-txn.service";
 
 @Module({
   imports: [

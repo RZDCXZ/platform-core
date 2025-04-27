@@ -1,24 +1,24 @@
-import { Injectable } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
 import {
   EVENT_CHARACTER_CREATED,
   EVENT_CHARACTER_DELETED,
   EVENT_CHARACTER_UPDATED,
-} from 'src/config/constants';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+} from "src/config/constants";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import {
   CharacterCreatedEvent,
   CharacterDeletedEvent,
   CharacterUpdatedEvent,
-} from './character.events';
-import { CreateCharacterDto } from './dto/create-character.dto';
-import { ListCharacterQuery } from './dto/list-character.dto';
-import { UpdateCharacterDto } from './dto/update-character.dto';
-import { Character, CharacterDocument } from './entities/character.entity';
+} from "./character.events";
+import { CreateCharacterDto } from "./dto/create-character.dto";
+import { ListCharacterQuery } from "./dto/list-character.dto";
+import { UpdateCharacterDto } from "./dto/update-character.dto";
+import { Character, CharacterDocument } from "./entities/character.entity";
 
 const changeDto = (
   obj: CreateCharacterDto | UpdateCharacterDto | ListCharacterQuery,
@@ -123,6 +123,18 @@ export class CharacterService {
   updateDeviceNum(id: string, count: number) {
     return this.characterModel
       .findByIdAndUpdate(id, { $inc: { deviceNum: count } }, { new: true })
+      .exec();
+  }
+
+  /**
+   * 更新触发器数量
+   * @param id
+   * @param count
+   * @returns
+   */
+  updateTriggerCount(id: string, count: number) {
+    return this.characterModel
+      .findByIdAndUpdate(id, { $inc: { triggerCount: count } }, { new: true })
       .exec();
   }
 }

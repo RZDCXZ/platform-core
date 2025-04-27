@@ -13,7 +13,7 @@ import {
   Query,
   Res,
   UseInterceptors,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -21,26 +21,26 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
-import { DeviceLogType } from 'src/device-log';
-import { DeviceLogInterceptor } from 'src/device-log/device-log.interceptor';
-import { LogRecord } from 'src/lib/log';
+import { errCodes } from "src/common";
+import { DeviceLogType } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { LogRecord } from "src/lib/log";
 
-import { AchievementProgressService } from './achievement-progress.service';
-import { CreateAchievementProgressDto } from './dto/create-achievement-progress.dto';
-import { ListAchievementProgressQuery } from './dto/list-achievement-progress.dto';
-import { UpdateAchievementProgressDto } from './dto/update-achievement-progress.dto';
+import { AchievementProgressService } from "./achievement-progress.service";
+import { CreateAchievementProgressDto } from "./dto/create-achievement-progress.dto";
+import { ListAchievementProgressQuery } from "./dto/list-achievement-progress.dto";
+import { UpdateAchievementProgressDto } from "./dto/update-achievement-progress.dto";
 import {
   AchievementProgress,
   ProgressStatus,
-} from './entities/achievement-progress.entity';
+} from "./entities/achievement-progress.entity";
 
-@ApiTags('achievement-progresses')
+@ApiTags("achievement-progresses")
 @ApiBearerAuth()
-@Controller('achievement-progresses')
+@Controller("achievement-progresses")
 @UseInterceptors(DeviceLogInterceptor)
 export class AchievementProgressController {
   constructor(
@@ -50,9 +50,9 @@ export class AchievementProgressController {
   /**
    * Create AchievementProgress
    */
-  @ApiOperation({ operationId: 'createAchievementProgress' })
+  @ApiOperation({ operationId: "createAchievementProgress" })
   @ApiCreatedResponse({
-    description: 'The AchievementProgress has been successfully created.',
+    description: "The AchievementProgress has been successfully created.",
     type: AchievementProgress,
   })
   @Post()
@@ -64,9 +64,9 @@ export class AchievementProgressController {
   /**
    * List AchievementProgress
    */
-  @ApiOperation({ operationId: 'listAchievementProgress' })
+  @ApiOperation({ operationId: "listAchievementProgress" })
   @ApiOkResponse({
-    description: 'A paged array of AchievementProgress.',
+    description: "A paged array of AchievementProgress.",
     type: [AchievementProgress],
   })
   @Get()
@@ -74,22 +74,28 @@ export class AchievementProgressController {
     @Query() query: ListAchievementProgressQuery,
     @Res() res: Response,
   ) {
-    const count = await this.achievementProgressService.count(query);
     const data = await this.achievementProgressService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.achievementProgressService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find AchievementProgress by id
    */
-  @ApiOperation({ operationId: 'getAchievementProgress' })
+  @ApiOperation({ operationId: "getAchievementProgress" })
   @ApiOkResponse({
-    description: 'The AchievementProgress with expected id.',
+    description: "The AchievementProgress with expected id.",
     type: AchievementProgress,
   })
-  @Get(':achievementProgressId')
-  async get(@Param('achievementProgressId') achievementProgressId: string) {
+  @Get(":achievementProgressId")
+  async get(@Param("achievementProgressId") achievementProgressId: string) {
     const AchievementProgress = await this.achievementProgressService.get(
       achievementProgressId,
     );
@@ -99,7 +105,7 @@ export class AchievementProgressController {
         message: `AchievementProgress ${achievementProgressId} not found.`,
         details: [
           {
-            field: 'achievementProgressId',
+            field: "achievementProgressId",
             message: `AchievementProgress ${achievementProgressId} not found.`,
           },
         ],
@@ -110,14 +116,14 @@ export class AchievementProgressController {
   /**
    * Update AchievementProgress
    */
-  @ApiOperation({ operationId: 'updateAchievementProgress' })
+  @ApiOperation({ operationId: "updateAchievementProgress" })
   @ApiOkResponse({
-    description: 'The AchievementProgress updated.',
+    description: "The AchievementProgress updated.",
     type: AchievementProgress,
   })
-  @Patch(':achievementProgressId')
+  @Patch(":achievementProgressId")
   async update(
-    @Param('achievementProgressId') achievementProgressId: string,
+    @Param("achievementProgressId") achievementProgressId: string,
     @Body() updateDto: UpdateAchievementProgressDto,
   ) {
     const achievementProgress = await this.achievementProgressService.get(
@@ -130,7 +136,7 @@ export class AchievementProgressController {
         message: `AchievementProgress ${achievementProgressId} not found.`,
         details: [
           {
-            field: 'achievementProgressId',
+            field: "achievementProgressId",
             message: `AchievementProgress ${achievementProgressId} not found.`,
           },
         ],
@@ -144,7 +150,7 @@ export class AchievementProgressController {
         message: `AchievementProgress ${achievementProgressId} is sealed, cannot update.`,
         details: [
           {
-            field: 'achievementProgressId',
+            field: "achievementProgressId",
             message: `AchievementProgress ${achievementProgressId} is sealed, cannot update.`,
           },
         ],
@@ -160,25 +166,25 @@ export class AchievementProgressController {
   /**
    * Delete AchievementProgress
    */
-  @ApiOperation({ operationId: 'deleteAchievementProgress' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteAchievementProgress" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':achievementProgressId')
-  async delete(@Param('achievementProgressId') achievementProgressId: string) {
+  @Delete(":achievementProgressId")
+  async delete(@Param("achievementProgressId") achievementProgressId: string) {
     await this.achievementProgressService.delete(achievementProgressId);
   }
 
   /**
    * seal achievement progress
    */
-  @ApiOperation({ operationId: 'sealAchievementProgress' })
+  @ApiOperation({ operationId: "sealAchievementProgress" })
   @ApiOkResponse({
-    description: 'The AchievementProgress sealed.',
+    description: "The AchievementProgress sealed.",
     type: AchievementProgress,
   })
-  @Post(':achievementProgressId/@seal')
+  @Post(":achievementProgressId/@seal")
   @HttpCode(HttpStatus.OK)
-  async seal(@Param('achievementProgressId') achievementProgressId: string) {
+  async seal(@Param("achievementProgressId") achievementProgressId: string) {
     const achievementProgress = await this.achievementProgressService.seal(
       achievementProgressId,
     );
@@ -189,7 +195,7 @@ export class AchievementProgressController {
         message: `AchievementProgress ${achievementProgressId} not found.`,
         details: [
           {
-            field: 'achievementProgressId',
+            field: "achievementProgressId",
             message: `AchievementProgress ${achievementProgressId} not found.`,
           },
         ],

@@ -2,23 +2,23 @@ import {
   BadRequestException,
   Injectable,
   UnauthorizedException,
-} from '@nestjs/common';
-import { PassportStrategy } from '@nestjs/passport';
-import { lodash } from '@repo/ts-utils/lodash';
-import { validateOrReject } from 'class-validator';
-import { Request } from 'express';
-import { Strategy } from 'passport-local';
+} from "@nestjs/common";
+import { PassportStrategy } from "@nestjs/passport";
+import { lodash } from "@repo/ts-utils/lodash";
+import { validateOrReject } from "class-validator";
+import { Request } from "express";
+import { Strategy } from "passport-local";
 
-import { errCodes } from 'src/common';
-import { LoginSessionDto } from 'src/session/dto/login-session.dto';
-import { UserService } from 'src/user';
+import { errCodes } from "src/common";
+import { LoginSessionDto } from "src/session/dto/login-session.dto";
+import { UserService } from "src/user";
 
-import { PassportAuth } from './dto/passport-request.dto';
+import { PassportAuth } from "./dto/passport-request.dto";
 
 @Injectable()
 export class LocalStrategy extends PassportStrategy(Strategy) {
   constructor(private userService: UserService) {
-    super({ usernameField: 'login', passReqToCallback: true });
+    super({ usernameField: "login", passReqToCallback: true });
   }
 
   async validate(
@@ -31,7 +31,7 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
     dto.password = password;
     dto.scope = request.body.scope;
 
-    const clientIp = lodash.get(request, 'headers.x-client-ip', '') as string;
+    const clientIp = lodash.get(request, "headers.x-client-ip", "") as string;
 
     try {
       await validateOrReject(dto);
@@ -53,8 +53,8 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
     );
     if (!user || !(await user.checkPassword(password))) {
       throw new UnauthorizedException({
-        message: 'User or password wrong',
-        code: 'USER_PASSWORD_WRONG',
+        message: "User or password wrong",
+        code: "USER_PASSWORD_WRONG",
       });
     }
 

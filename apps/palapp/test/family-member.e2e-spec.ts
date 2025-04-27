@@ -1,27 +1,27 @@
-import { faker } from '@faker-js/faker';
-import { deleteUser, updateUser } from '@haivivi/auth-sdk-ts-fetch';
+import { faker } from "@faker-js/faker";
+import { deleteUser, updateUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createInvitation,
   createVirtualDevice,
   deleteInvitation,
   deleteVirtualDevice,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection, Types } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection, Types } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { AuthClientService } from 'src/auth-client/auth-client.service';
-import { settings } from 'src/config';
-import { PalAppUser } from 'src/user/entities/user.entity';
+import { AppModule } from "src/app.module";
+import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
+import { PalAppUser } from "src/user/entities/user.entity";
 import {
   FamilyMemberRelationshipEnum,
   PalAppVirtualDevice,
-} from 'src/virtual-device';
+} from "src/virtual-device";
 
-import { mockUser } from './factory/user';
+import { mockUser } from "./factory/user";
 
 const invitationData = {
   vdAvatar: faker.image.avatar(),
@@ -29,7 +29,7 @@ const invitationData = {
   creatorName: faker.person.fullName(),
 };
 
-describe('Family member (e2e)', () => {
+describe("Family member (e2e)", () => {
   let app: INestApplication;
   let user: PalAppUser;
   let virtualDevice: PalAppVirtualDevice;
@@ -98,9 +98,9 @@ describe('Family member (e2e)', () => {
     // 邀请家庭成员
     const inviteResp1 = await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/family-members/@invite`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const invitation = inviteResp1.body;
     expect(invitation).toBeDefined();
@@ -112,8 +112,8 @@ describe('Family member (e2e)', () => {
 
     const getInviteResp = await request(app.getHttpServer())
       .get(`/invitations/${invitation.invitationId}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const getInvite = getInviteResp.body;
     expect(getInvite).toBeDefined();
@@ -129,9 +129,9 @@ describe('Family member (e2e)', () => {
     // 查看家庭成员
     const membersResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const members = membersResp.body;
     expect(members).toBeDefined();
@@ -140,23 +140,23 @@ describe('Family member (e2e)', () => {
     // 访问虚拟设备
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}`)
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
     // 访问虚拟设备家庭成员
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
 
     const membersResp1 = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const members1 = membersResp1.body;
     expect(members1).toBeDefined();
@@ -169,9 +169,9 @@ describe('Family member (e2e)', () => {
         code: invitation.code,
         invitationId: invitation.invitationId,
       })
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const acceptMember = acceptResp.body;
     expect(acceptMember).toBeDefined();
@@ -181,9 +181,9 @@ describe('Family member (e2e)', () => {
 
     const membersResp2 = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const members2 = membersResp2.body;
     expect(members2).toBeDefined();
@@ -192,16 +192,16 @@ describe('Family member (e2e)', () => {
     // 访问虚拟设备
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}`)
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     // 访问虚拟设备家庭成员
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     // 邀请家庭成员
     await request(app.getHttpServer())
@@ -210,9 +210,9 @@ describe('Family member (e2e)', () => {
         phone: faker.phone.number(),
         uid: new Types.ObjectId().toString(),
       })
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
 
     // 拒绝邀请
@@ -229,16 +229,16 @@ describe('Family member (e2e)', () => {
         invitationId: invitation2.id,
         code: invitation2.code,
       })
-      .set('Authorization', `Bearer ${token3}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token3}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
 
     const membersResp3 = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const members3 = membersResp3.body;
     expect(members3).toBeDefined();
@@ -252,9 +252,9 @@ describe('Family member (e2e)', () => {
       .send({
         relationship: FamilyMemberRelationshipEnum.BROTHER,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const updated = updatedRes.body;
     expect(updated).toBeDefined();
@@ -269,9 +269,9 @@ describe('Family member (e2e)', () => {
       .send({
         relationship: FamilyMemberRelationshipEnum.DAD,
       })
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
 
     // owner 删除家庭成员
@@ -279,16 +279,16 @@ describe('Family member (e2e)', () => {
       .delete(
         `/virtual-devices/${virtualDevice.id}/family-members/${acceptMember.id}`,
       )
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
 
     const membersResp4 = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/family-members`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     const members4 = membersResp4.body;
     expect(members4).toBeDefined();
@@ -299,9 +299,9 @@ describe('Family member (e2e)', () => {
       .delete(
         `/virtual-devices/${virtualDevice.id}/family-members/${acceptMember.id}`,
       )
-      .set('Authorization', `Bearer ${token2}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token2}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(403);
 
     try {

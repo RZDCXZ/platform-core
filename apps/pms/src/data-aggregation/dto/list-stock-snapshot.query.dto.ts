@@ -4,22 +4,22 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { StockSnapshotDoc } from '../entities/stock-snapshot.entity';
+import { StockSnapshotDoc } from "../entities/stock-snapshot.entity";
 
-import { CreateStockSnapshotDto } from './create-stock-snapshot.dto';
+import { CreateStockSnapshotDto } from "./create-stock-snapshot.dto";
 
 const sortParams = getSortParams(StockSnapshotDoc);
 
 export class ListStockSnapshotQuery extends IntersectionType(
-  PartialType(PickType(CreateStockSnapshotDto, ['cutoffTime'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(CreateStockSnapshotDto, ["cutoffTime"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 排序参数
@@ -27,49 +27,49 @@ export class ListStockSnapshotQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 
   /**
    * 制造商编号
    */
   @IsOptional()
   @IsString({ each: true })
-  'mfrNo'?: string[];
+  "mfrNo"?: string[];
 
   /**
    * IoT编号
    */
   @IsOptional()
   @IsString({ each: true })
-  'lotNo'?: string[];
+  "lotNo"?: string[];
 
   /**
    * 销售商编号
    */
   @IsOptional()
   @IsString({ each: true })
-  'sellerNo'?: string[];
+  "sellerNo"?: string[];
 
   /**
    * 系列编号
    */
   @IsOptional()
   @IsString({ each: true })
-  'seriesNo'?: string[];
+  "seriesNo"?: string[];
 
   /**
    * SKU
    */
   @IsOptional()
   @IsString({ each: true })
-  'sku'?: string[];
+  "sku"?: string[];
 
   /**
    * 经销商
    */
   @IsOptional()
   @IsString({ each: true })
-  'reseller'?: string[];
+  "reseller"?: string[];
 
   /**
    * 截止时间大于等于该时间
@@ -77,7 +77,7 @@ export class ListStockSnapshotQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'cutoffTime_gte'?: Date;
+  "cutoffTime_gte"?: Date;
 
   /**
    * 截止时间小于等于该时间
@@ -85,5 +85,5 @@ export class ListStockSnapshotQuery extends IntersectionType(
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  'cutoffTime_lte'?: Date;
+  "cutoffTime_lte"?: Date;
 }

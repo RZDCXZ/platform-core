@@ -5,13 +5,13 @@ import {
   ForbiddenException,
   Injectable,
   UseGuards,
-} from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Observable } from 'rxjs';
+} from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Observable } from "rxjs";
 
-import { PassportAuth } from 'src/auth';
+import { PassportAuth } from "src/auth";
 
-const defaultNsFields = ['query.ns_scope', 'query.ns', 'params.ns', 'body.ns'];
+const defaultNsFields = ["query.ns_scope", "query.ns", "params.ns", "body.ns"];
 
 @Injectable()
 export class NsGuard implements CanActivate {

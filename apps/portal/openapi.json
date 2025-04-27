@@ -1,5 +1,5 @@
 {
-  "hash": "236f56fff1d67d29d0783f86f810b62ffa6d376745fc742daa4e96065ee9c1b2",
+  "hash": "ad62ff8673dd999efbecc7526fb94dff1a9927ea29fc693efa653e83eb4074f6",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -438,6 +438,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -500,16 +510,14 @@
             "bearer": []
           }
         ]
-      }
-    },
-    "/portal/v1/partners/{partnerId}": {
+      },
       "patch": {
         "operationId": "updatePartner",
         "summary": "",
         "description": "Update partner",
         "parameters": [
           {
-            "name": "partnerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -554,7 +562,7 @@
         "description": "Delete partner",
         "parameters": [
           {
-            "name": "partnerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -680,6 +688,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -707,14 +725,14 @@
         ]
       }
     },
-    "/portal/v1/resource-labels/{searchCriteria}": {
+    "/portal/v1/resource-labels/{labelId}": {
       "get": {
         "operationId": "getResourceLabel",
         "summary": "",
         "description": "Find resource label by id",
         "parameters": [
           {
-            "name": "searchCriteria",
+            "name": "labelId",
             "required": true,
             "in": "path",
             "schema": {
@@ -749,7 +767,7 @@
         "description": "Update resource label",
         "parameters": [
           {
-            "name": "searchCriteria",
+            "name": "labelId",
             "required": true,
             "in": "path",
             "schema": {
@@ -787,9 +805,7 @@
             "bearer": []
           }
         ]
-      }
-    },
-    "/portal/v1/resource-labels/{labelId}": {
+      },
       "delete": {
         "operationId": "deleteResourceLabel",
         "summary": "",
@@ -975,6 +991,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -1194,6 +1220,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],

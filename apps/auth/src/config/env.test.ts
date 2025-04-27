@@ -1,15 +1,15 @@
-import { env } from './env';
+import { env } from "./env";
 
-describe('array contain', () => {
-  it('should read settings from env', () => {
-    process.env.MQTT_URL = 'some-url';
+describe("array contain", () => {
+  it("should read settings from env", () => {
+    process.env.MQTT_URL = "some-url";
     const settings = {
       mqtt: {
-        url: 'mqtt://localhost:1883',
-        username: 'admin',
-        password: 'admin',
+        url: "mqtt://localhost:1883",
+        username: "admin",
+        password: "admin",
       },
     };
-    expect(env(settings).mqtt.url).toBe('some-url');
+    expect(env(settings).mqtt.url).toBe("some-url");
   });
 });

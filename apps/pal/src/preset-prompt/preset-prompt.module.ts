@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
 import {
   PresetPrompt,
   PresetPromptSchema,
-} from './entities/preset-prompt.entity';
-import { PresetPromptController } from './preset-prompt.controller';
-import { PresetPromptService } from './preset-prompt.service';
+} from "./entities/preset-prompt.entity";
+import { PresetPromptController } from "./preset-prompt.controller";
+import { PresetPromptService } from "./preset-prompt.service";
 
 @Module({
   imports: [

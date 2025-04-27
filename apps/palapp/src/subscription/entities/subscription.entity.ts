@@ -2,10 +2,10 @@ import {
   PlanChannel,
   Subscription,
   SubscriptionStatus,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { removeUndefinedProperties } from '@repo/ts-utils/helpers';
-import { Type } from 'class-transformer';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -13,25 +13,25 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { MongoEntity } from 'src/mongo';
-import { PalAppPlan } from 'src/plan';
+import { MongoEntity } from "src/mongo";
+import { PalAppPlan } from "src/plan";
 
 export const SubscriptionStatusEnum: { [K in SubscriptionStatus]: K } = {
-  CREATED: 'CREATED',
-  VALID: 'VALID',
-  CANCELLED: 'CANCELLED',
+  CREATED: "CREATED",
+  VALID: "VALID",
+  CANCELLED: "CANCELLED",
 };
 
 export const PlanChannelEnum: { [K in PlanChannel]: K } = {
-  APP_STORE: 'APP_STORE',
-  WECHAT: 'WECHAT',
-  ALIPAY: 'ALIPAY',
-  TEST: 'TEST',
-  DISCOUNT_ORDER_TICKET: 'DISCOUNT_ORDER_TICKET',
-  DEVICE_GIFT_CARD: 'DEVICE_GIFT_CARD',
-  DEVICE_FIRST_BIND: 'DEVICE_FIRST_BIND',
+  APP_STORE: "APP_STORE",
+  WECHAT: "WECHAT",
+  ALIPAY: "ALIPAY",
+  TEST: "TEST",
+  DISCOUNT_ORDER_TICKET: "DISCOUNT_ORDER_TICKET",
+  DEVICE_GIFT_CARD: "DEVICE_GIFT_CARD",
+  DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
 };
 
 export class PalAppSubscriptionDoc {
@@ -80,7 +80,7 @@ export class PalAppSubscriptionDoc {
   /**
    * 续订状态
    */
-  @ApiProperty({ enum: SubscriptionStatusEnum, enumName: 'SubscriptionStatus' })
+  @ApiProperty({ enum: SubscriptionStatusEnum, enumName: "SubscriptionStatus" })
   status: SubscriptionStatus;
 
   /**
@@ -88,7 +88,7 @@ export class PalAppSubscriptionDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannelEnum)
-  @ApiProperty({ enum: PlanChannelEnum, enumName: 'PlanChannel' })
+  @ApiProperty({ enum: PlanChannelEnum, enumName: "PlanChannel" })
   channel: PlanChannel;
 
   /**

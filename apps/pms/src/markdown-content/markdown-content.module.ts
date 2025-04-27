@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
 import {
   MarkdownContent,
   MarkdownContentSchema,
-} from './entities/markdown-content.entity';
-import { MarkdownContentController } from './markdown-content.controller';
-import { MarkdownContentService } from './markdown-content.service';
+} from "./entities/markdown-content.entity";
+import { MarkdownContentController } from "./markdown-content.controller";
+import { MarkdownContentService } from "./markdown-content.service";
 
 @Module({
   imports: [

@@ -1,0 +1,171 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import { X } from "lucide-react";
+
+import { cn } from "../../../helpers";
+import { Button } from "../../button";
+import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
+import { Textarea, type TextareaProps } from "../../textarea";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
+
+import { useFieldValidator } from "./use-field-validator";
+
+interface EditableCellTextareaProps extends EditableCellProps {
+  editorProps?: Pick<TextareaProps, "className">;
+  editTrigger?: "text" | "button";
+  title: string;
+}
+
+export function EditableCellTextarea({
+  columnId,
+  rowIndex,
+  value: initialValue,
+  schema,
+  updateField,
+  valueTransForm,
+  editorProps,
+  error: initialError,
+  editTrigger = "button",
+  title,
+}: EditableCellTextareaProps) {
+  const [value, setValue] = useState<string>(initialValue as string);
+  const detailModelRef = useRef<HTMLDialogElement>(null);
+  const editModalRef = useRef<HTMLDialogElement>(null);
+
+  const { validateAndUpdate, error, reset } = useFieldValidator({
+    schema,
+    columnId,
+    rowIndex,
+    onValid: (props: UpdateFieldDto) => {
+      updateField(
+        valueTransForm
+          ? { ...props, value: valueTransForm(props.value) }
+          : props,
+      );
+      editModalRef.current?.close();
+    },
+    initialError,
+  });
+
+  useEffect(() => {
+    setValue(initialValue as string);
+  }, [initialValue]);
+
+  const { className, ...rest } = editorProps || {};
+
+  return (
+    <>
+      <div className="ui-w-full ui-h-full">
+        {editTrigger === "button" ? (
+          <div className="ui-flex ui-items-center ui-justify-start ui-gap-1">
+            <Button
+              onClick={() => detailModelRef.current?.showModal()}
+              variant="link"
+            >
+              查看
+            </Button>
+            <Button
+              onClick={() => {
+                reset();
+                editModalRef.current?.showModal();
+              }}
+              variant="link"
+            >
+              编辑
+            </Button>
+          </div>
+        ) : (
+          <div
+            className="ui-w-full ui-px-2 ui-min-h-6 ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-max-w-[250px] ui-whitespace-pre-line ui-overflow-hidden ui-text-ellipsis"
+            onClick={() => {
+              reset();
+              editModalRef.current?.showModal();
+            }}
+          >
+            <span>{String(value)}</span>
+          </div>
+        )}
+      </div>
+      <Modal
+        backdrop
+        className="!ui-w-[800px] !ui-max-w-[800px]"
+        ref={detailModelRef}
+      >
+        <form method="dialog">
+          <Button
+            aria-label="Close modal"
+            className="ui-absolute ui-right-2 ui-top-2"
+            color="ghost"
+            shape="circle"
+            size="sm"
+          >
+            <X className="ui-h-4" />
+          </Button>
+        </form>
+        <ModalHeader className="ui-font-bold ui-sticky">{title}</ModalHeader>
+        <ModalBody className="ui-whitespace-pre-line">{value}</ModalBody>
+      </Modal>
+      <Modal
+        backdrop
+        className="!ui-w-[800px] !ui-max-w-[800px]"
+        ref={editModalRef}
+      >
+        <form method="dialog">
+          <Button
+            aria-label="Close modal"
+            className="ui-absolute ui-right-2 ui-top-2"
+            color="ghost"
+            shape="circle"
+            size="sm"
+          >
+            <X className="ui-h-4" />
+          </Button>
+        </form>
+        <ModalHeader className="ui-font-bold">编辑{title}</ModalHeader>
+        <ModalBody>
+          <Textarea
+            {...rest}
+            className={cn(
+              "ui-border ui-p-2 ui-w-full focus:ui-outline-0",
+              className,
+            )}
+            onChange={(e) => {
+              setValue(e.target.value);
+            }}
+            rows={10}
+            size="sm"
+            value={value as TextareaProps["value"]}
+          />
+          {error ? (
+            <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+              {error}
+            </div>
+          ) : null}
+        </ModalBody>
+        <ModalActions>
+          <form method="dialog">
+            <Button
+              color="error"
+              data-cy="delete-confirmation-cancel"
+              size="sm"
+            >
+              取消
+            </Button>
+          </form>
+          <Button
+            color="primary"
+            data-cy="delete-confirmation"
+            onClick={() => {
+              validateAndUpdate(value);
+            }}
+            size="sm"
+          >
+            确定
+          </Button>
+        </ModalActions>
+      </Modal>
+    </>
+  );
+}

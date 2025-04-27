@@ -1,7 +1,7 @@
-import { OmitType } from '@nestjs/swagger';
+import { OmitType } from "@nestjs/swagger";
 
-import { FeedbackDoc } from '../entities/feedback.entity';
+import { FeedbackDoc } from "../entities/feedback.entity";
 
 export class CreateFeedbackDto extends OmitType(FeedbackDoc, [
-  'userScope',
+  "userScope",
 ] as const) {}

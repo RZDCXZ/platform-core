@@ -1,11 +1,11 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { UserModule } from 'src/user';
+import { UserModule } from "src/user";
 
-import { Feedback, FeedbackSchema } from './entities/feedback.entity';
-import { FeedbackController } from './feedback.controller';
-import { FeedbackService } from './feedback.service';
+import { Feedback, FeedbackSchema } from "./entities/feedback.entity";
+import { FeedbackController } from "./feedback.controller";
+import { FeedbackService } from "./feedback.service";
 
 @Module({
   imports: [

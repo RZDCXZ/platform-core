@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateTtsModelDto } from './dto/create-tts-model.dto';
-import { ListTtsModelQuery } from './dto/list-tts-model.dto';
-import { UpdateTtsModelDto } from './dto/update-tts-model.dto';
-import { TtsModel, TtsModelDocument } from './entities/tts-model.entity';
+import { CreateTtsModelDto } from "./dto/create-tts-model.dto";
+import { ListTtsModelQuery } from "./dto/list-tts-model.dto";
+import { UpdateTtsModelDto } from "./dto/update-tts-model.dto";
+import { TtsModel, TtsModelDocument } from "./entities/tts-model.entity";
 
 @Injectable()
 export class TtsModelService {
@@ -41,7 +41,7 @@ export class TtsModelService {
   }
 
   getWithSecrets(id: string): Promise<TtsModelDocument> {
-    return this.ttsModelModel.findById(id).select('+secrets').exec();
+    return this.ttsModelModel.findById(id).select("+secrets").exec();
   }
 
   update(id: string, updateDto: UpdateTtsModelDto): Promise<TtsModelDocument> {

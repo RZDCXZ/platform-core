@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { CharacterModule } from 'src/character';
-import { ChatTopicModule } from 'src/chat-topic';
+import { CharacterModule } from "src/character";
+import { ChatTopicModule } from "src/chat-topic";
 
-import { Trigger, TriggerSchema } from './entities/trigger.entity';
-import { TriggerController } from './trigger.controller';
-import { TriggerService } from './trigger.service';
+import { Trigger, TriggerSchema } from "./entities/trigger.entity";
+import { TriggerController } from "./trigger.controller";
+import { TriggerService } from "./trigger.service";
 
 @Module({
   imports: [

@@ -1,25 +1,25 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
 import {
   UpsertPortalAdDto,
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
-} from './dto/upsert.dto';
-import { PortalAd, PortalAdDocument } from './entities/ad.entity';
-import { PortalAppList, PortalAppListDocument } from './entities/app.entity';
+} from "./dto/upsert.dto";
+import { PortalAd, PortalAdDocument } from "./entities/ad.entity";
+import { PortalAppList, PortalAppListDocument } from "./entities/app.entity";
 import {
   PortalBaseInfo,
   PortalBaseInfoDocument,
-} from './entities/base-info.entity';
-import { PortalMenu, PortalMenuDocument } from './entities/menu.entity';
+} from "./entities/base-info.entity";
+import { PortalMenu, PortalMenuDocument } from "./entities/menu.entity";
 import {
   PortalSettings,
   PortalSettingsDocument,
   PortalSettingsKey,
-} from './entities/portal-settings.entity';
+} from "./entities/portal-settings.entity";
 
 @Injectable()
 export class PortalSettingsService {

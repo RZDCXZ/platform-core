@@ -1,18 +1,18 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateManyInboxMessageDto } from './dto/create-many-inbox-message.dto';
-import { ListInboxMessageQuery } from './dto/list-inbox-message.dto';
+import { CreateManyInboxMessageDto } from "./dto/create-many-inbox-message.dto";
+import { ListInboxMessageQuery } from "./dto/list-inbox-message.dto";
 import {
   InboxMessage,
   InboxMessageDocument,
   InboxMessageStatus,
-} from './entities/inbox-message.entity';
+} from "./entities/inbox-message.entity";
 
 @Injectable()
 export class InboxMessageService {
@@ -31,7 +31,7 @@ export class InboxMessageService {
           user = await this.userService.get(item.uid);
         } catch (error) {
           console.error(
-            'Error retrieving user scope during inbox message creation:',
+            "Error retrieving user scope during inbox message creation:",
             error,
           );
         }

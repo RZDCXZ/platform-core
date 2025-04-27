@@ -1,14 +1,14 @@
-import dayjs from '@repo/ts-utils/dayjs';
+import dayjs from "@repo/ts-utils/dayjs";
 import {
   registerDecorator,
   ValidationArguments,
   ValidationOptions,
-} from 'class-validator';
+} from "class-validator";
 
 export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
   return (object: any, propertyName: string) => {
     registerDecorator({
-      name: 'IsNonPrimitiveArray',
+      name: "IsNonPrimitiveArray",
       target: object.constructor,
       propertyName,
       constraints: [],
@@ -18,7 +18,7 @@ export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
           return (
             Array.isArray(value) &&
             value.reduce(
-              (a, b) => a && typeof b === 'object' && !Array.isArray(b),
+              (a, b) => a && typeof b === "object" && !Array.isArray(b),
               true,
             )
           );
@@ -31,7 +31,7 @@ export function IsNonPrimitiveArray(validationOptions?: ValidationOptions) {
 export function IsValidTimezone(validationOptions?: ValidationOptions) {
   return (object: any, propertyName: string) => {
     registerDecorator({
-      name: 'IsValidTimezone',
+      name: "IsValidTimezone",
       target: object.constructor,
       propertyName,
       constraints: [],
@@ -39,7 +39,7 @@ export function IsValidTimezone(validationOptions?: ValidationOptions) {
       validator: {
         validate(value: any) {
           if (!Intl || !Intl.DateTimeFormat().resolvedOptions().timeZone) {
-            throw new Error('Time zones are not available in this environment');
+            throw new Error("Time zones are not available in this environment");
           }
 
           try {
@@ -60,14 +60,14 @@ export function IsValidDateString(
 ) {
   return (object: any, propertyName: string) => {
     registerDecorator({
-      name: 'IsValidDateString',
+      name: "IsValidDateString",
       target: object.constructor,
       propertyName,
       constraints: [format],
       options: validationOptions,
       validator: {
         validate(value: any, args: ValidationArguments) {
-          if (typeof value !== 'string') {
+          if (typeof value !== "string") {
             return false;
           }
           const [format] = args.constraints;

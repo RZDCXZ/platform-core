@@ -1,0 +1,248 @@
+// 定义权限标识
+export const permissions = {
+  // Portal 配置
+  portalWebsiteConfig: {
+    view: "pwc:view",
+    edit: "pwc:edit",
+    create: "pwc:create",
+    delete: "pwc:delete",
+  },
+  // cdcc 角色数字内容配置
+  cdcc: {
+    view: "cdcc:view",
+    sort: "cdcc:sort",
+    publish: "cdcc:publish",
+  },
+  // dce 数字内容编辑
+  dce: {
+    view: "dce:view",
+    edit: "dce:edit",
+    create: "dce:create",
+    delete: "dce:delete",
+  },
+  // 数字内容企业访问权限管理
+  dcpam: {
+    view: "dcpam:view",
+    edit: "dcpam:edit",
+    delete: "dcpam:delete",
+  },
+  // 数字内容企业自管理
+  dcps: {
+    view: "dcps:view",
+    edit: "dcps:edit",
+    create: "dcps:create",
+    delete: "dcps:delete",
+  },
+  // 企业档案
+  partnerProfile: {
+    view: "pp:view",
+    edit: "pp:edit",
+    create: "pp:create",
+    delete: "pp:delete",
+  },
+  // 合作伙伴
+  partner: {
+    view: "pt:hvv.pm:viewer",
+    edit: "pt:hvv.pm:editor",
+    create: "pt:hvv.pm:admin",
+    delete: "pt:hvv.pm:admin",
+  },
+  resource: {
+    view: "rm:view",
+    edit: "rm:edit",
+    create: "rm:create",
+    delete: "rm:delete",
+  },
+  resourceLabels: {
+    view: "rm:view",
+    edit: "rm:edit",
+    create: "rm:create",
+    delete: "rm:delete",
+  },
+  reseller: {
+    view: "sm:view",
+    edit: "sm:edit",
+    create: "sm:create",
+    delete: "sm:delete",
+  },
+  erpSync: {
+    view: "sm:viewer",
+    edit: "sm:editor",
+    create: "sm:create",
+    delete: "sm:delete",
+  },
+  wdt: {
+    view: "pp:viewer",
+    edit: "pp:editor",
+    create: "pp:create",
+    delete: "pp:delete",
+  },
+  sn: {
+    view: "sl:viewer",
+  },
+  stock: {
+    view: "sm:viewer",
+    orderSync: "sm:order-sync",
+    updateStatus: "sm:update-status",
+    updateStockStatus: "sm:update-stock-status",
+  },
+};
+
+// 定义权限所需的角色
+const permissionRoles: Record<string, string[]> = {
+  [permissions.portalWebsiteConfig.view]: [
+    "pt:hvv.pwc:admin",
+    "pt:hvv.pwc:editor",
+    "pt:hvv.pwc:viewer",
+  ],
+  [permissions.portalWebsiteConfig.edit]: [
+    "pt:hvv.pwc:admin",
+    "pt:hvv.pwc:editor",
+  ],
+  [permissions.portalWebsiteConfig.create]: ["pt:hvv.pwc:admin"],
+  [permissions.portalWebsiteConfig.delete]: ["pt:hvv.pwc:admin"],
+  [permissions.cdcc.view]: [
+    "pt:hvv.cdcc:admin",
+    "pt:hvv.cdcc:editor",
+    "pt:hvv.cdcc:viewer",
+  ],
+  [permissions.cdcc.sort]: ["pt:hvv.cdcc:admin", "pt:hvv.cdcc:editor"],
+  [permissions.cdcc.publish]: ["pt:hvv.cdcc:admin"],
+  [permissions.dce.view]: [
+    "pt:hvv.dce:admin",
+    "pt:hvv.dce:editor",
+    "pt:hvv.dce:viewer",
+  ],
+  [permissions.dce.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
+  [permissions.dce.create]: ["pt:hvv.dce:admin"],
+  [permissions.dce.delete]: ["pt:hvv.dce:admin"],
+  [permissions.dcpam.view]: [
+    "pt:hvv.dcpam:admin",
+    "pt:hvv.dcpam:editor",
+    "pt:hvv.dcpam:viewer",
+  ],
+  [permissions.dcpam.edit]: ["pt:hvv.dcpam:admin", "pt:hvv.dcpam:editor"],
+  [permissions.dcpam.delete]: ["pt:hvv.dcpam:admin"],
+  [permissions.dcps.view]: [
+    "pt:hvv.dcps:admin",
+    "pt:hvv.dcps:editor",
+    "pt:hvv.dcps:viewer",
+  ],
+  [permissions.dcps.edit]: ["pt:hvv.dcps:admin", "pt:hvv.dcps:editor"],
+  [permissions.dcps.create]: ["pt:hvv.dcps:admin"],
+  [permissions.dcps.delete]: ["pt:hvv.dcps:admin"],
+  [permissions.partnerProfile.view]: [
+    "pt:hvv.pp:admin",
+    "pt:hvv.pp:editor",
+    "pt:hvv.pp:viewer",
+  ],
+  [permissions.partnerProfile.edit]: ["pt:hvv.pp:admin", "pt:hvv.pp:editor"],
+  [permissions.partnerProfile.create]: ["pt:hvv.pp:admin"],
+  [permissions.partnerProfile.delete]: ["pt:hvv.pp:admin"],
+  [permissions.partner.view]: [
+    "pt:hvv.pm:admin",
+    "pt:hvv.pm:editor",
+    "pt:hvv.pm:viewer",
+  ],
+  [permissions.partner.edit]: ["pt:hvv.pm:admin", "pt:hvv.pm:editor"],
+  [permissions.partner.create]: ["pt:hvv.pm:admin"],
+  [permissions.partner.delete]: ["pt:hvv.pm:admin"],
+  [permissions.resource.view]: [
+    "pt:hvv.rm:admin",
+    "pt:hvv.rm:editor",
+    "pt:hvv.rm:viewer",
+  ],
+  [permissions.resource.edit]: ["pt:hvv.rm:admin", "pt:hvv.rm:editor"],
+  [permissions.resource.create]: ["pt:hvv.rm:admin", "pt:hvv.rm:editor"],
+  [permissions.resource.delete]: ["pt:hvv.rm:admin", "pt:hvv.rm:editor"],
+  [permissions.resourceLabels.view]: [
+    "pt:hvv.rm:admin",
+    "pt:hvv.rm:editor",
+    "pt:hvv.rm:viewer",
+  ],
+  [permissions.resourceLabels.edit]: ["pt:hvv.rm:admin", "pt:hvv.rm:editor"],
+  [permissions.resourceLabels.create]: ["pt:hvv.rm:admin", "pt:hvv.rm:editor"],
+  [permissions.resourceLabels.delete]: ["pt:hvv.rm:admin", "pt:hvv.rm:editor"],
+  [permissions.reseller.view]: [
+    "pt:hvv.sm:admin",
+    "pt:hvv.sm:editor",
+    "pt:hvv.sm:viewer",
+  ],
+  [permissions.reseller.edit]: ["pt:hvv.sm:admin", "pt:hvv.sm:editor"],
+  [permissions.reseller.create]: ["pt:hvv.sm:admin"],
+  [permissions.reseller.delete]: ["pt:hvv.sm:admin"],
+  [permissions.erpSync.view]: [
+    "pt:hvv.sm:admin",
+    "pt:hvv.sm:editor",
+    "pt:hvv.sm:viewer",
+  ],
+  [permissions.erpSync.edit]: ["pt:hvv.sm:admin", "pt:hvv.sm:editor"],
+  [permissions.erpSync.create]: ["pt:hvv.sm:admin", "pt:hvv.sm:editor"],
+  [permissions.erpSync.delete]: ["pt:hvv.sm:admin"],
+  [permissions.wdt.view]: [
+    "pt:hvv.pp:admin",
+    "pt:hvv.pp:editor",
+    "pt:hvv.pp:viewer",
+  ],
+  [permissions.wdt.edit]: ["pt:hvv.pp:admin", "pt:hvv.pp:editor"],
+  [permissions.wdt.create]: ["pt:hvv.pp:admin"],
+  [permissions.wdt.delete]: ["pt:hvv.pp:admin"],
+  [permissions.sn.view]: [
+    "pt:hvv.sl:admin",
+    "pt:hvv.sl:editor",
+    "pt:hvv.sl:viewer",
+    "pt:hvv.sl:cs",
+  ],
+  [permissions.stock.view]: [
+    "pt:hvv.sm:admin",
+    "pt:hvv.sm:editor",
+    "pt:hvv.sm:viewer",
+    "pt:hvv.sm:erp-op",
+  ],
+  [permissions.stock.orderSync]: ["pt:hvv.sm:admin", "pt:hvv.sm:editor"],
+  [permissions.stock.updateStatus]: ["pt:hvv.sm:admin"],
+  [permissions.stock.updateStockStatus]: ["pt:hvv.sm:admin"],
+};
+
+// 工具函数：根据角色列表获取权限列表
+export function getPermissionsByRoles(roles: string[]): string[] {
+  const permissionsSet = new Set<string>();
+
+  for (const [permission, requiredRoles] of Object.entries(permissionRoles)) {
+    if (roles.some((role) => requiredRoles.includes(role))) {
+      permissionsSet.add(permission);
+    }
+  }
+
+  return Array.from(permissionsSet);
+}
+
+export interface PermissionCheckDto {
+  requiredPermissions: string[]; // 权限要求的权限数组
+  userPermissions: string[]; // 用户权限数组
+  matchAll?: boolean; // 是否需要全部匹配，默认为 false：任意匹配即可
+}
+// 工具函数，判断用户是否拥有权限
+export const checkPermission = ({
+  requiredPermissions,
+  userPermissions,
+  matchAll = false,
+}: PermissionCheckDto): boolean => {
+  if (!requiredPermissions) {
+    return false; // 如果没有要求的权限，默认不通过
+  }
+  if (!requiredPermissions || requiredPermissions.length === 0) {
+    return true; // 如果没有要求的权限，默认通过
+  }
+
+  // 检查权限匹配
+  const hasPermission = matchAll
+    ? requiredPermissions.every((permission) =>
+        userPermissions.includes(permission),
+      )
+    : requiredPermissions.some((permission) =>
+        userPermissions.includes(permission),
+      );
+
+  return hasPermission;
+};

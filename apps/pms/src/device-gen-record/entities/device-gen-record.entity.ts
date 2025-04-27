@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -10,31 +10,31 @@ import {
   IsOptional,
   IsString,
   Min,
-} from 'class-validator';
-import { Document } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { DeviceMfr } from 'src/device-mfr';
-import { DeviceSeller } from 'src/device-seller';
-import { DeviceSeries } from 'src/device-series';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { DeviceMfr } from "src/device-mfr";
+import { DeviceSeller } from "src/device-seller";
+import { DeviceSeries } from "src/device-series";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum DeviceGenRecordStatus {
   /**
    * 正在生成
    */
-  DOING = 'DOING',
+  DOING = "DOING",
 
   /**
    * 生成完成
    */
-  DONE = 'DONE',
+  DONE = "DONE",
 
   /**
    * 生成失败
    */
-  ERROR = 'ERROR',
+  ERROR = "ERROR",
 }
 
 @Schema()
@@ -102,7 +102,7 @@ export class DeviceGenRecordDoc {
   @IsEnum(DeviceGenRecordStatus)
   @ApiProperty({
     enum: DeviceGenRecordStatus,
-    enumName: 'DeviceGenRecordStatus',
+    enumName: "DeviceGenRecordStatus",
   })
   @Prop({ default: DeviceGenRecordStatus.DOING })
   status?: string;

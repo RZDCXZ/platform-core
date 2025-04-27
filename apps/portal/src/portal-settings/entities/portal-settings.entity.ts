@@ -1,30 +1,30 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { IsEnum, IsNotEmpty } from 'class-validator';
-import { Document } from 'mongoose';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { IsEnum, IsNotEmpty } from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum PortalSettingsKey {
-  BASE_INFO = 'BASE_INFO',
-  MENU = 'MENU',
-  AD = 'AD',
-  APP_LIST = 'APP_LIST',
+  BASE_INFO = "BASE_INFO",
+  MENU = "MENU",
+  AD = "AD",
+  APP_LIST = "APP_LIST",
 }
 
 export const ListQueryKey = {
-  'base-info': PortalSettingsKey.BASE_INFO,
+  "base-info": PortalSettingsKey.BASE_INFO,
   menu: PortalSettingsKey.MENU,
   ad: PortalSettingsKey.AD,
-  'app-list': PortalSettingsKey.APP_LIST,
+  "app-list": PortalSettingsKey.APP_LIST,
 };
 
-@Schema({ discriminatorKey: 'key', strict: false })
+@Schema({ discriminatorKey: "key", strict: false })
 export class PortalSettingsDoc {
   @IsNotEmpty()
   @IsEnum(PortalSettingsKey)
-  @ApiProperty({ enum: PortalSettingsKey, enumName: 'PortalSettingsKey' })
+  @ApiProperty({ enum: PortalSettingsKey, enumName: "PortalSettingsKey" })
   @Prop({ unique: true })
   key!: string;
 }

@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsDefined,
@@ -10,12 +10,12 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
 @Schema({ _id: false, timestamps: false })
 export class FreePlanDoc {
@@ -37,7 +37,7 @@ export const FreePlanSchema = SchemaFactory.createForClass(FreePlanDoc);
 export class FreePlan extends FreePlanDoc {}
 
 @Schema()
-@SortFields(['expireAt'])
+@SortFields(["expireAt"])
 export class CampaignDoc {
   @IsString({ each: true })
   @IsOptional()

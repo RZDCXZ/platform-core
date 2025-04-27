@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { DeviceSellerService } from './device-seller.service';
-import { CreateDeviceSellerDto } from './dto/create-device-seller.dto';
-import { ListDeviceSellerQuery } from './dto/list-device-seller.dto';
-import { UpdateDeviceSellerDto } from './dto/update-device-seller.dto';
-import { DeviceSeller } from './entities/device-seller.entity';
+import { DeviceSellerService } from "./device-seller.service";
+import { CreateDeviceSellerDto } from "./dto/create-device-seller.dto";
+import { ListDeviceSellerQuery } from "./dto/list-device-seller.dto";
+import { UpdateDeviceSellerDto } from "./dto/update-device-seller.dto";
+import { DeviceSeller } from "./entities/device-seller.entity";
 
-@ApiTags('device')
+@ApiTags("device")
 @ApiBearerAuth()
-@Controller('device-sellers')
+@Controller("device-sellers")
 export class DeviceSellerController {
   constructor(private readonly deviceSellerService: DeviceSellerService) {}
 
   /**
    * Create device seller
    */
-  @ApiOperation({ operationId: 'createDeviceSeller' })
+  @ApiOperation({ operationId: "createDeviceSeller" })
   @ApiCreatedResponse({
-    description: 'The device seller has been successfully created.',
+    description: "The device seller has been successfully created.",
     type: DeviceSeller,
   })
   @Post()
@@ -52,38 +52,44 @@ export class DeviceSellerController {
   /**
    * List device sellers
    */
-  @ApiOperation({ operationId: 'listDeviceSellers' })
+  @ApiOperation({ operationId: "listDeviceSellers" })
   @ApiOkResponse({
-    description: 'A paged array of device seller.',
+    description: "A paged array of device seller.",
     type: [DeviceSeller],
   })
   @Get()
   async list(@Query() query: ListDeviceSellerQuery, @Res() res: Response) {
-    const count = await this.deviceSellerService.count(query);
     const data = await this.deviceSellerService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.deviceSellerService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find device seller by id
    */
-  @ApiOperation({ operationId: 'getDeviceSeller' })
+  @ApiOperation({ operationId: "getDeviceSeller" })
   @ApiOkResponse({
-    description: 'The device seller with expected id.',
+    description: "The device seller with expected id.",
     type: DeviceSeller,
   })
-  @Get(':deviceSellerId')
-  async get(@Param('deviceSellerId') deviceSellerId: string) {
-    const deviceSeller = await this.deviceSellerService.get(deviceSellerId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const deviceSeller = await this.deviceSellerService.get(searchCriteria);
     if (!deviceSeller)
       throw new NotFoundException({
         code: errCodes.DEVICE_SELLER_NOT_FOUND,
-        message: `Device seller ${deviceSellerId} not found.`,
+        message: `Device seller ${searchCriteria} not found.`,
         details: [
           {
-            message: `Device seller ${deviceSellerId} not found.`,
-            field: 'deviceSellerId',
+            message: `Device seller ${searchCriteria} not found.`,
+            field: "searchCriteria",
           },
         ],
       });
@@ -93,28 +99,28 @@ export class DeviceSellerController {
   /**
    * Update device seller
    */
-  @ApiOperation({ operationId: 'updateDeviceSeller' })
+  @ApiOperation({ operationId: "updateDeviceSeller" })
   @ApiOkResponse({
-    description: 'The device seller updated.',
+    description: "The device seller updated.",
     type: DeviceSeller,
   })
-  @Patch(':deviceSellerId')
+  @Patch(":searchCriteria")
   async update(
-    @Param('deviceSellerId') deviceSellerId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateDeviceSellerDto,
   ) {
     const deviceSeller = await this.deviceSellerService.update(
-      deviceSellerId,
+      searchCriteria,
       updateDto,
     );
     if (!deviceSeller)
       throw new NotFoundException({
         code: errCodes.DEVICE_SELLER_NOT_FOUND,
-        message: `Device seller ${deviceSellerId} not found.`,
+        message: `Device seller ${searchCriteria} not found.`,
         details: [
           {
-            message: `Device seller ${deviceSellerId} not found.`,
-            field: 'deviceSellerId',
+            message: `Device seller ${searchCriteria} not found.`,
+            field: "searchCriteria",
           },
         ],
       });
@@ -124,11 +130,11 @@ export class DeviceSellerController {
   /**
    * Delete device seller
    */
-  @ApiOperation({ operationId: 'deleteDeviceSeller' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteDeviceSeller" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':deviceSellerId')
-  async delete(@Param('deviceSellerId') deviceSellerId: string) {
-    await this.deviceSellerService.delete(deviceSellerId);
+  @Delete(":searchCriteria")
+  async delete(@Param("searchCriteria") searchCriteria: string) {
+    await this.deviceSellerService.delete(searchCriteria);
   }
 }

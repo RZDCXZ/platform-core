@@ -1,11 +1,11 @@
-import { IntersectionType, PickType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+import { IntersectionType, PickType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { UpdateGearDto } from './update-gear.dto';
+import { UpdateGearDto } from "./update-gear.dto";
 
 export class CountGearsQuery extends IntersectionType(
-  PickType(UpdateGearDto, ['bindTo', 'userScope'] as const),
+  PickType(UpdateGearDto, ["bindTo", "userScope"] as const),
 ) {
   /**
    * id

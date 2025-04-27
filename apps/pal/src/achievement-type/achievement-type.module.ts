@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { AchievementTypeController } from './achievement-type.controller';
-import { AchievementTypeService } from './achievement-type.service';
+import { AchievementTypeController } from "./achievement-type.controller";
+import { AchievementTypeService } from "./achievement-type.service";
 import {
   AchievementType,
   AchievementTypeSchema,
-} from './entities/achievement-type.entity';
+} from "./entities/achievement-type.entity";
 
 @Module({
   imports: [

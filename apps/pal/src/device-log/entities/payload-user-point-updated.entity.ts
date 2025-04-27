@@ -1,16 +1,16 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from "@nestjs/swagger";
 import {
   IsNotEmpty,
   IsMongoId,
   IsEnum,
   IsOptional,
   IsNumber,
-} from 'class-validator';
+} from "class-validator";
 
 export enum UserPointUpdateType {
-  USER_CHECK_IN = 'USER_CHECK_IN',
-  GEAR_CHECK_IN = 'GEAR_CHECK_IN',
-  ADJUST = 'ADJUST',
+  USER_CHECK_IN = "USER_CHECK_IN",
+  GEAR_CHECK_IN = "GEAR_CHECK_IN",
+  ADJUST = "ADJUST",
 }
 
 export class DeviceLogPayloadUserPointUpdated {
@@ -26,7 +26,7 @@ export class DeviceLogPayloadUserPointUpdated {
    */
   @IsNotEmpty()
   @IsEnum(UserPointUpdateType)
-  @ApiProperty({ enum: UserPointUpdateType, enumName: 'UserPointUpdateType' })
+  @ApiProperty({ enum: UserPointUpdateType, enumName: "UserPointUpdateType" })
   type: string;
 
   /**

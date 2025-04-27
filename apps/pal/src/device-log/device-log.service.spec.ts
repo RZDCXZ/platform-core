@@ -1,71 +1,71 @@
-import { listProjectGears } from '@haivivi/aiot-sdk-ts-fetch';
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { NotFoundException, PreconditionFailedException } from '@nestjs/common';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model, Types } from 'mongoose';
-import { createClient, RedisClientType } from 'redis';
+import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { NotFoundException, PreconditionFailedException } from "@nestjs/common";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model, Types } from "mongoose";
+import { createClient, RedisClientType } from "redis";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { UserService } from 'src/user';
-import { VirtualDevice } from 'src/virtual-device';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { UserService } from "src/user";
+import { VirtualDevice } from "src/virtual-device";
 
-import { DeviceLogBackupService } from './device-log-backup.service';
-import { DeviceLogService } from './device-log.service';
-import { CreateDeviceLogAiotInputCommandDto } from './dto/create-device-aiot-input-command.dto';
-import { CreateDeviceLogAiotInputMessageDto } from './dto/create-device-aiot-input-message.dto';
-import { CreateDeviceLogAiotOutputCommandDto } from './dto/create-device-aiot-output-command.dto';
-import { CreateDeviceLogAiotOutputMessageDto } from './dto/create-device-aiot-output-message.dto';
-import { CreateDeviceLogVdAchievementUpdatedDto } from './dto/create-device-log-vd-achievement-updated.dto';
-import { CreateDeviceLogVdBindingChangedDto } from './dto/create-device-log-vd-binding-changed.dto';
-import { CreateDeviceLogVdCreatedDto } from './dto/create-device-log-vd-created.dto';
-import { CreateDeviceLogVdDeletedDto } from './dto/create-device-log-vd-deleted.dto';
-import { CreateDeviceLogVdEpithetUpdatedDto } from './dto/create-device-log-vd-epithet-updated.dto';
-import { CreateDeviceLogVdUInvitationDto } from './dto/create-device-log-vd-invitation.dto';
-import { CreateDeviceLogVdJungTheoryUpdatedDto } from './dto/create-device-log-vd-jung-theory-updated.dto';
-import { CreateDeviceLogVdMitUpdatedDto } from './dto/create-device-log-vd-mit-updated.dto';
-import { CreateDeviceLogVdReportCreatedDto } from './dto/create-device-log-vd-report-created.dto';
-import { CreateDeviceLogVdUpdatedDto } from './dto/create-device-log-vd-updated.dto';
-import { CreateDeviceLogDto } from './dto/create-device-log.dto';
-import { Sort } from './dto/list-device-log-by-timeline.dto';
+import { DeviceLogBackupService } from "./device-log-backup.service";
+import { DeviceLogService } from "./device-log.service";
+import { CreateDeviceLogAiotInputCommandDto } from "./dto/create-device-aiot-input-command.dto";
+import { CreateDeviceLogAiotInputMessageDto } from "./dto/create-device-aiot-input-message.dto";
+import { CreateDeviceLogAiotOutputCommandDto } from "./dto/create-device-aiot-output-command.dto";
+import { CreateDeviceLogAiotOutputMessageDto } from "./dto/create-device-aiot-output-message.dto";
+import { CreateDeviceLogVdAchievementUpdatedDto } from "./dto/create-device-log-vd-achievement-updated.dto";
+import { CreateDeviceLogVdBindingChangedDto } from "./dto/create-device-log-vd-binding-changed.dto";
+import { CreateDeviceLogVdCreatedDto } from "./dto/create-device-log-vd-created.dto";
+import { CreateDeviceLogVdDeletedDto } from "./dto/create-device-log-vd-deleted.dto";
+import { CreateDeviceLogVdEpithetUpdatedDto } from "./dto/create-device-log-vd-epithet-updated.dto";
+import { CreateDeviceLogVdUInvitationDto } from "./dto/create-device-log-vd-invitation.dto";
+import { CreateDeviceLogVdJungTheoryUpdatedDto } from "./dto/create-device-log-vd-jung-theory-updated.dto";
+import { CreateDeviceLogVdMitUpdatedDto } from "./dto/create-device-log-vd-mit-updated.dto";
+import { CreateDeviceLogVdReportCreatedDto } from "./dto/create-device-log-vd-report-created.dto";
+import { CreateDeviceLogVdUpdatedDto } from "./dto/create-device-log-vd-updated.dto";
+import { CreateDeviceLogDto } from "./dto/create-device-log.dto";
+import { Sort } from "./dto/list-device-log-by-timeline.dto";
 import {
   DeviceLogBackup,
   DeviceLogBackupSchema,
   DeviceLogBackupStatus,
-} from './entities/device-log-backup.entity';
+} from "./entities/device-log-backup.entity";
 import {
   DeviceLog,
   DeviceLogSchema,
   DeviceLogSource,
   DeviceLogType,
-} from './entities/device-log.entity';
-import { AiotMessageEmotion } from './entities/payload-aiot-input-message.entity';
-import { VdInvitationType } from './entities/payload-vd-invitation.entity';
+} from "./entities/device-log.entity";
+import { AiotMessageEmotion } from "./entities/payload-aiot-input-message.entity";
+import { VdInvitationType } from "./entities/payload-vd-invitation.entity";
 
 const mockDeviceLog = (): CreateDeviceLogDto => ({
   source: DeviceLogSource.USER,
   type: DeviceLogType.VD_CREATED,
-  userId: '659602f51c6b08c9d3f4ef43',
+  userId: "659602f51c6b08c9d3f4ef43",
 });
 
 const mockAnotherDeviceLog = (): CreateDeviceLogDto => ({
   source: DeviceLogSource.SYSTEM,
   type: DeviceLogType.VD_CREATED,
-  userId: '659602f51c6b08c9d3f4ef43',
+  userId: "659602f51c6b08c9d3f4ef43",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-device-log-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
-jest.mock('@haivivi/aiot-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   listProjectGears: jest.fn(),
 }));
 
 const { host } = settings.redisLru;
-describe('DeviceLogService', () => {
+describe("DeviceLogService", () => {
   let deviceLogBackupService: DeviceLogBackupService;
   let deviceLogService: DeviceLogService;
   let mongoConnection: Connection;
@@ -99,11 +99,11 @@ describe('DeviceLogService', () => {
         },
         UserService,
         {
-          provide: 'AIOT_CLIENT',
+          provide: "AIOT_CLIENT",
           useValue: {},
         },
         {
-          provide: 'REDIS_LRU_CLIENT',
+          provide: "REDIS_LRU_CLIENT",
           useValue: redisLruClient,
         },
       ],
@@ -115,16 +115,16 @@ describe('DeviceLogService', () => {
     );
     (getUser as jest.Mock).mockResolvedValue({
       data: {
-        id: '659602f51c6b08c9d3f4ef43',
+        id: "659602f51c6b08c9d3f4ef43",
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
 
     (listProjectGears as jest.Mock).mockResolvedValue({
       data: [
         {
-          sn: '4G08260002RC02J8',
+          sn: "4G08260002RC02J8",
         },
       ],
     });
@@ -147,33 +147,33 @@ describe('DeviceLogService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deviceLogService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDeviceLog', () => {
-    it('should create a device log', async () => {
+  describe("createDeviceLog", () => {
+    it("should create a device log", async () => {
       const toBeCreated = mockDeviceLog();
       const deviceLog = await deviceLogService.create(toBeCreated);
       expect(deviceLog).toBeDefined();
       expect(deviceLog).toMatchObject(toBeCreated);
     });
 
-    it('should create a aiot input command log', async () => {
+    it("should create a aiot input command log", async () => {
       const toBeCreated: CreateDeviceLogAiotInputCommandDto = {
         source: DeviceLogSource.AIOT,
         userId: new Types.ObjectId().toString(),
         payload: {
           gearId: new Types.ObjectId().toString(),
           virtualDeviceId: new Types.ObjectId().toString(),
-          text: 'message text',
-          deviceVersion: 'deviceVersion',
-          agentVersion: 'agentVersion',
+          text: "message text",
+          deviceVersion: "deviceVersion",
+          agentVersion: "agentVersion",
         },
       };
       const deviceLog =
@@ -186,16 +186,16 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.AITO_INPUT_COMMAND);
     });
 
-    it('should create a aiot output command log', async () => {
+    it("should create a aiot output command log", async () => {
       const toBeCreated: CreateDeviceLogAiotOutputCommandDto = {
         source: DeviceLogSource.AIOT,
         userId: new Types.ObjectId().toString(),
         payload: {
           gearId: new Types.ObjectId().toString(),
           virtualDeviceId: new Types.ObjectId().toString(),
-          text: 'message text',
+          text: "message text",
           responseToMessageId: new Types.UUID().toString(),
-          agentVersion: 'agentVersion',
+          agentVersion: "agentVersion",
         },
       };
       const deviceLog =
@@ -208,17 +208,17 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.AITO_OUTPUT_COMMAND);
     });
 
-    it('should create a aiot input message log', async () => {
+    it("should create a aiot input message log", async () => {
       const toBeCreated: CreateDeviceLogAiotInputMessageDto = {
         source: DeviceLogSource.AIOT,
         userId: new Types.ObjectId().toString(),
         payload: {
           messageId: new Types.UUID().toString(),
-          text: 'message text',
-          audioUrl: 'message audioUrl',
+          text: "message text",
+          audioUrl: "message audioUrl",
           emotion: AiotMessageEmotion.ANGRY,
-          deviceVersion: 'deviceVersion',
-          agentVersion: 'agentVersion',
+          deviceVersion: "deviceVersion",
+          agentVersion: "agentVersion",
           gearId: new Types.ObjectId().toString(),
           virtualDeviceId: new Types.ObjectId().toString(),
         },
@@ -233,17 +233,17 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.AIOT_INPUT_MESSAGE);
     });
 
-    it('should create a aiot output message log', async () => {
+    it("should create a aiot output message log", async () => {
       const toBeCreated: CreateDeviceLogAiotOutputMessageDto = {
         source: DeviceLogSource.AIOT,
         userId: new Types.ObjectId().toString(),
         payload: {
           messageId: new Types.UUID().toString(),
-          text: 'message text',
-          audioUrl: 'message audioUrl',
+          text: "message text",
+          audioUrl: "message audioUrl",
           emotion: AiotMessageEmotion.ANGRY,
           responseToMessageId: new Types.UUID().toString(),
-          agentVersion: 'agentVersion',
+          agentVersion: "agentVersion",
           gearId: new Types.ObjectId().toString(),
           virtualDeviceId: new Types.ObjectId().toString(),
           virtualDeviceSnapshot: {} as VirtualDevice,
@@ -259,7 +259,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.AITO_OUTPUT_MESSAGE);
     });
 
-    it('should create a virtual device achievement updated log', async () => {
+    it("should create a virtual device achievement updated log", async () => {
       const toBeCreated: CreateDeviceLogVdAchievementUpdatedDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -278,7 +278,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_ACHIEVEMENT_UPDATED);
     });
 
-    it('should create a virtual device bingding updated log', async () => {
+    it("should create a virtual device bingding updated log", async () => {
       const toBeCreated: CreateDeviceLogVdBindingChangedDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -297,7 +297,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_BINDING_CHANGED);
     });
 
-    it('should create a virtual device created log', async () => {
+    it("should create a virtual device created log", async () => {
       const toBeCreated: CreateDeviceLogVdCreatedDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -315,7 +315,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_CREATED);
     });
 
-    it('should create a virtual device deleted log', async () => {
+    it("should create a virtual device deleted log", async () => {
       const toBeCreated: CreateDeviceLogVdDeletedDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -332,7 +332,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_DELETED);
     });
 
-    it('should create a virtual device invitation log', async () => {
+    it("should create a virtual device invitation log", async () => {
       const toBeCreated: CreateDeviceLogVdUInvitationDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -353,7 +353,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_INVITATION);
     });
 
-    it('should create a virtual device multiple intelligence theory score updated log', async () => {
+    it("should create a virtual device multiple intelligence theory score updated log", async () => {
       const toBeCreated: CreateDeviceLogVdMitUpdatedDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -369,7 +369,7 @@ describe('DeviceLogService', () => {
             introspective: 0,
             naturalistic: 0,
             existential: 0,
-            calculationState: 'test',
+            calculationState: "test",
           },
         },
       };
@@ -383,7 +383,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_MIT_UPDATED);
     });
 
-    it('should create a virtual device jung theory score updated log', async () => {
+    it("should create a virtual device jung theory score updated log", async () => {
       const toBeCreated: CreateDeviceLogVdJungTheoryUpdatedDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -398,7 +398,7 @@ describe('DeviceLogService', () => {
             introSensing: 0,
             extraIntuition: 0,
             introIntuition: 0,
-            calculationState: 'test',
+            calculationState: "test",
           },
         },
       };
@@ -412,16 +412,16 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_JT_UPDATED);
     });
 
-    it('should create a virtual device epithet updated log', async () => {
+    it("should create a virtual device epithet updated log", async () => {
       const toBeCreated: CreateDeviceLogVdEpithetUpdatedDto = {
         source: DeviceLogSource.SYSTEM,
         userId: new Types.ObjectId().toString(),
         payload: {
           virtualDeviceId: new Types.ObjectId().toString(),
           epithet: {
-            title: 'title',
-            description: 'description',
-            calculationState: 'test',
+            title: "title",
+            description: "description",
+            calculationState: "test",
           },
         },
       };
@@ -435,7 +435,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_EPITHET_UPDATED);
     });
 
-    it('should create a virtual device report created log', async () => {
+    it("should create a virtual device report created log", async () => {
       const toBeCreated: CreateDeviceLogVdReportCreatedDto = {
         source: DeviceLogSource.SYSTEM,
         userId: new Types.ObjectId().toString(),
@@ -454,7 +454,7 @@ describe('DeviceLogService', () => {
       expect(deviceLog.type).toBe(DeviceLogType.VD_REPORT_CREATED);
     });
 
-    it('should create a virtual device updated log', async () => {
+    it("should create a virtual device updated log", async () => {
       const toBeCreated: CreateDeviceLogVdUpdatedDto = {
         source: DeviceLogSource.USER,
         userId: new Types.ObjectId().toString(),
@@ -462,11 +462,11 @@ describe('DeviceLogService', () => {
           virtualDeviceId: new Types.ObjectId().toString(),
           updateReq: {
             characterId: new Types.ObjectId().toString(),
-            story: 'xxxx',
+            story: "xxxx",
           },
           virtualDevice: {
             characterId: new Types.ObjectId().toString(),
-            story: 'xxxx',
+            story: "xxxx",
           },
         },
       };
@@ -480,8 +480,8 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('updateDeviceLog', () => {
-    it('should update a device log', async () => {
+  describe("updateDeviceLog", () => {
+    it("should update a device log", async () => {
       const toBeCreated = mockDeviceLog();
       const deviceLog = await deviceLogService.create(toBeCreated);
       const updateDoc = { source: DeviceLogSource.SYSTEM };
@@ -491,12 +491,12 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('listByTimeline', () => {
-    it('should list device logs from both backup and database', async () => {
+  describe("listByTimeline", () => {
+    it("should list device logs from both backup and database", async () => {
       const deviceLog = await deviceLogService.create(mockDeviceLog());
       await deviceLogBackupService.generate(
-        dayjs().startOf('day').toDate(),
-        dayjs().endOf('day').toDate(),
+        dayjs().startOf("day").toDate(),
+        dayjs().endOf("day").toDate(),
       );
       await deviceLogService.delete(deviceLog.id);
       const backup = await deviceLogBackupService.list({});
@@ -509,7 +509,7 @@ describe('DeviceLogService', () => {
       await deviceLogService.create(mockAnotherDeviceLog());
 
       jest
-        .spyOn(deviceLogService, 'getJsonl')
+        .spyOn(deviceLogService, "getJsonl")
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .mockImplementation(async (backupId) => {
           return JSON.stringify(deviceLog);
@@ -533,8 +533,8 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('listDeviceLog', () => {
-    it('should list device log', async () => {
+  describe("listDeviceLog", () => {
+    it("should list device log", async () => {
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog());
@@ -544,8 +544,8 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('countDeviceLog', () => {
-    it('should count device log', async () => {
+  describe("countDeviceLog", () => {
+    it("should count device log", async () => {
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog());
       await deviceLogService.create(mockDeviceLog());
@@ -555,8 +555,8 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('getDeviceLog', () => {
-    it('should get a device log', async () => {
+  describe("getDeviceLog", () => {
+    it("should get a device log", async () => {
       const toBeCreated = mockDeviceLog();
       const deviceLog = await deviceLogService.create(toBeCreated);
       const found = await deviceLogService.get(deviceLog.id);
@@ -565,8 +565,8 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('deleteDeviceLog', () => {
-    it('should delete a device log', async () => {
+  describe("deleteDeviceLog", () => {
+    it("should delete a device log", async () => {
       const toBeCreated = mockDeviceLog();
       const deviceLog = await deviceLogService.create(toBeCreated);
       const deleted = await deviceLogService.delete(deviceLog.id);
@@ -574,8 +574,8 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('setDeviceLogModeration', () => {
-    it('should set a device log moderation', async () => {
+  describe("setDeviceLogModeration", () => {
+    it("should set a device log moderation", async () => {
       const toBeCreated = mockDeviceLog();
       const deviceLog = await deviceLogService.create(toBeCreated);
       expect(deviceLog.moderation).toBeUndefined();
@@ -593,17 +593,17 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('listRecordsByBackupId', () => {
-    it('should throw error', async () => {
+  describe("listRecordsByBackupId", () => {
+    it("should throw error", async () => {
       await expect(
-        deviceLogService.listRecordsByBackupId('659602f51c6b08c9d3f4ef43'),
+        deviceLogService.listRecordsByBackupId("659602f51c6b08c9d3f4ef43"),
       ).rejects.toThrow(
         new NotFoundException({
           code: errCodes.DEVICE_LOG_BACKUP_NOT_FOUND,
           message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
           details: [
             {
-              field: 'deviceLogBackupId',
+              field: "deviceLogBackupId",
               message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
             },
           ],
@@ -612,8 +612,8 @@ describe('DeviceLogService', () => {
 
       await deviceLogService.create(mockDeviceLog());
       await deviceLogBackupService.generate(
-        dayjs().startOf('day').toDate(),
-        dayjs().endOf('day').toDate(),
+        dayjs().startOf("day").toDate(),
+        dayjs().endOf("day").toDate(),
       );
       const backup = await deviceLogBackupService.list({});
       const id = backup[0].id;
@@ -626,11 +626,11 @@ describe('DeviceLogService', () => {
       );
     });
 
-    it('should list device logs from backup', async () => {
+    it("should list device logs from backup", async () => {
       const deviceLog = await deviceLogService.create(mockDeviceLog());
       await deviceLogBackupService.generate(
-        dayjs().startOf('day').toDate(),
-        dayjs().endOf('day').toDate(),
+        dayjs().startOf("day").toDate(),
+        dayjs().endOf("day").toDate(),
       );
       await deviceLogService.delete(deviceLog.id);
       const backup = await deviceLogBackupService.list({});
@@ -639,7 +639,7 @@ describe('DeviceLogService', () => {
         status: DeviceLogBackupStatus.CLOSE,
       });
       jest
-        .spyOn(deviceLogService, 'getJsonl')
+        .spyOn(deviceLogService, "getJsonl")
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .mockImplementation(async (id) => {
           return JSON.stringify(deviceLog);
@@ -655,12 +655,12 @@ describe('DeviceLogService', () => {
     });
   });
 
-  describe('getRecordByBackupId', () => {
-    it('should throw error', async () => {
+  describe("getRecordByBackupId", () => {
+    it("should throw error", async () => {
       await expect(
         deviceLogService.getRecordByBackupId(
-          '659602f51c6b08c9d3f4ef43',
-          '659602f51c6b08c9d3f4ef43',
+          "659602f51c6b08c9d3f4ef43",
+          "659602f51c6b08c9d3f4ef43",
         ),
       ).rejects.toThrow(
         new NotFoundException({
@@ -668,7 +668,7 @@ describe('DeviceLogService', () => {
           message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
           details: [
             {
-              field: 'deviceLogBackupId',
+              field: "deviceLogBackupId",
               message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
             },
           ],
@@ -677,15 +677,15 @@ describe('DeviceLogService', () => {
 
       const deviceLog = await deviceLogService.create(mockDeviceLog());
       await deviceLogBackupService.generate(
-        dayjs().startOf('day').toDate(),
-        dayjs().endOf('day').toDate(),
+        dayjs().startOf("day").toDate(),
+        dayjs().endOf("day").toDate(),
       );
       await deviceLogService.delete(deviceLog.id);
       const backup = await deviceLogBackupService.list({});
       const id = backup[0].id;
 
       await expect(
-        deviceLogService.getRecordByBackupId(id, '659602f51c6b08c9d3f4ef43'),
+        deviceLogService.getRecordByBackupId(id, "659602f51c6b08c9d3f4ef43"),
       ).rejects.toThrow(
         new PreconditionFailedException({
           code: errCodes.BACKUP_STATUS_ERROR,
@@ -696,20 +696,20 @@ describe('DeviceLogService', () => {
         status: DeviceLogBackupStatus.CLOSE,
       });
       jest
-        .spyOn(deviceLogService, 'getJsonl')
+        .spyOn(deviceLogService, "getJsonl")
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .mockImplementation(async (id) => {
           return JSON.stringify(deviceLog);
         });
       await expect(
-        deviceLogService.getRecordByBackupId(id, '659602f51c6b08c9d3f4ef43'),
+        deviceLogService.getRecordByBackupId(id, "659602f51c6b08c9d3f4ef43"),
       ).rejects.toThrow(
         new NotFoundException({
           code: errCodes.DEVICE_LOG_NOT_FOUND,
           message: `Device log 659602f51c6b08c9d3f4ef43 not found in backup ${id}`,
           details: [
             {
-              field: 'deviceLogId',
+              field: "deviceLogId",
               message: `Device log 659602f51c6b08c9d3f4ef43 not found in backup ${id}`,
             },
           ],
@@ -717,11 +717,11 @@ describe('DeviceLogService', () => {
       );
     });
 
-    it('should get device logs from backup', async () => {
+    it("should get device logs from backup", async () => {
       const createdLog = await deviceLogService.create(mockDeviceLog());
       await deviceLogBackupService.generate(
-        dayjs().startOf('day').toDate(),
-        dayjs().endOf('day').toDate(),
+        dayjs().startOf("day").toDate(),
+        dayjs().endOf("day").toDate(),
       );
       await deviceLogService.delete(createdLog.id);
       const backup = await deviceLogBackupService.list({});
@@ -730,14 +730,14 @@ describe('DeviceLogService', () => {
         status: DeviceLogBackupStatus.CLOSE,
       });
       jest
-        .spyOn(deviceLogService, 'getJsonl')
+        .spyOn(deviceLogService, "getJsonl")
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .mockImplementation(async (id) => {
           return JSON.stringify(createdLog);
         });
 
       const deviceLogs = await deviceLogService.listRecordsByBackupId(id);
-      const deviceLogId = deviceLogs[0].id.split('device-logs/')[1];
+      const deviceLogId = deviceLogs[0].id.split("device-logs/")[1];
       const deviceLog = await deviceLogService.getRecordByBackupId(
         id,
         deviceLogId,

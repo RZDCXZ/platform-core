@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CharacterService } from './character.service';
-import { CreateCharacterDto } from './dto/create-character.dto';
-import { ListCharacterQuery } from './dto/list-character.dto';
-import { UpdateCharacterDto } from './dto/update-character.dto';
-import { Character } from './entities/character.entity';
+import { CharacterService } from "./character.service";
+import { CreateCharacterDto } from "./dto/create-character.dto";
+import { ListCharacterQuery } from "./dto/list-character.dto";
+import { UpdateCharacterDto } from "./dto/update-character.dto";
+import { Character } from "./entities/character.entity";
 
-@ApiTags('characters')
+@ApiTags("characters")
 @ApiBearerAuth()
-@Controller('characters')
+@Controller("characters")
 export class CharacterController {
   constructor(private readonly characterService: CharacterService) {}
 
   /**
    * Create character
    */
-  @ApiOperation({ operationId: 'createCharacter' })
+  @ApiOperation({ operationId: "createCharacter" })
   @ApiCreatedResponse({
-    description: 'The character has been successfully created.',
+    description: "The character has been successfully created.",
     type: Character,
   })
   @Post()
@@ -52,29 +52,35 @@ export class CharacterController {
   /**
    * List characters
    */
-  @ApiOperation({ operationId: 'listCharacters' })
+  @ApiOperation({ operationId: "listCharacters" })
   @ApiOkResponse({
-    description: 'A paged array of characters.',
+    description: "A paged array of characters.",
     type: [Character],
   })
   @Get()
   async list(@Query() query: ListCharacterQuery, @Res() res: Response) {
-    const count = await this.characterService.count(query);
     const data = await this.characterService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.characterService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find character by id
    */
-  @ApiOperation({ operationId: 'getCharacter' })
+  @ApiOperation({ operationId: "getCharacter" })
   @ApiOkResponse({
-    description: 'The character with expected id.',
+    description: "The character with expected id.",
     type: Character,
   })
-  @Get(':characterId')
-  async get(@Param('characterId') characterId: string) {
+  @Get(":characterId")
+  async get(@Param("characterId") characterId: string) {
     const character = await this.characterService.get(characterId);
     if (!character)
       throw new NotFoundException({
@@ -82,7 +88,7 @@ export class CharacterController {
         message: `Character ${characterId} not found.`,
         details: [
           {
-            field: 'characterId',
+            field: "characterId",
             message: `Character ${characterId} not found.`,
           },
         ],
@@ -93,14 +99,14 @@ export class CharacterController {
   /**
    * Update character
    */
-  @ApiOperation({ operationId: 'updateCharacter' })
+  @ApiOperation({ operationId: "updateCharacter" })
   @ApiOkResponse({
-    description: 'The character updated.',
+    description: "The character updated.",
     type: Character,
   })
-  @Patch(':characterId')
+  @Patch(":characterId")
   async update(
-    @Param('characterId') characterId: string,
+    @Param("characterId") characterId: string,
     @Body() updateDto: UpdateCharacterDto,
   ) {
     const character = await this.characterService.update(
@@ -113,7 +119,7 @@ export class CharacterController {
         message: `Character ${characterId} not found.`,
         details: [
           {
-            field: 'characterId',
+            field: "characterId",
             message: `Character ${characterId} not found.`,
           },
         ],
@@ -124,11 +130,11 @@ export class CharacterController {
   /**
    * Delete character
    */
-  @ApiOperation({ operationId: 'deleteCharacter' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteCharacter" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':characterId')
-  async delete(@Param('characterId') characterId: string) {
+  @Delete(":characterId")
+  async delete(@Param("characterId") characterId: string) {
     await this.characterService.delete(characterId);
   }
 }

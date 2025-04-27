@@ -1,0 +1,40 @@
+import { Badge } from "@repo/ui/badge";
+import { Card, CardBody } from "@repo/ui/cards";
+import {
+  Description,
+  DescriptionContent,
+  DescriptionItem,
+} from "@repo/ui/description";
+
+import type { Namespace } from "@/features/namespace";
+import { getRoleText } from "@/features/role";
+
+function NamesapceDetail({ namespace }: { namespace: Namespace }) {
+  return (
+    <Card>
+      <CardBody>
+        <Description>
+          <DescriptionContent className="lg:grid-cols-2">
+            <DescriptionItem key="1" label="ID:">
+              {namespace.key || "--"}
+            </DescriptionItem>
+            <DescriptionItem key="2" label="默认角色:">
+              {namespace.registerDefaultRoles?.length
+                ? namespace.registerDefaultRoles.map((role, index) => (
+                    <Badge
+                      className="!text-base-content/80 mr-2"
+                      key={`role-${index + 1}`}
+                    >
+                      {getRoleText(role)}
+                    </Badge>
+                  ))
+                : "--"}
+            </DescriptionItem>
+          </DescriptionContent>
+        </Description>
+      </CardBody>
+    </Card>
+  );
+}
+
+export { NamesapceDetail };

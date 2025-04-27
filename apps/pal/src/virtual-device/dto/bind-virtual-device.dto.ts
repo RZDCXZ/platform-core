@@ -1,4 +1,4 @@
-import { IsDate, IsMongoId, IsNotEmpty, IsString } from 'class-validator';
+import { IsDate, IsMongoId, IsNotEmpty, IsString } from "class-validator";
 
 export class BindVirtualDeviceDto {
   /**

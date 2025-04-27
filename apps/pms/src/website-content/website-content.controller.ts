@@ -1,12 +1,12 @@
-import { Body, Controller, Get, Param, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, Put } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
+} from "@nestjs/swagger";
 
-import { Public } from 'src/auth';
+import { Public } from "src/auth";
 
 import {
   UpsertAboutUsPageDto,
@@ -18,34 +18,34 @@ import {
   UpsertProductDetailPageDto,
   UpsertShopDto,
   UpsertUserAgreementPageDto,
-} from './dto/upsert.dto';
-import { AboutUsPage } from './entities/about-us-page.entity';
-import { ApplicationPage } from './entities/application-page.entity';
-import { FaqPage } from './entities/faq-page.entity';
-import { GiztoyApplicationPage } from './entities/giztoy-application-page.entity';
-import { HomePage } from './entities/home-page.entity';
-import { PrivacyPolicyPage } from './entities/privacy-policy-page.entity';
-import { ProductDetailPage } from './entities/product-detail-page.entity';
-import { Shop } from './entities/shop.entity';
-import { UserAgreementPage } from './entities/user-agreement-page.entity';
-import { WebsiteContentService } from './website-content.service';
+} from "./dto/upsert.dto";
+import { AboutUsPage } from "./entities/about-us-page.entity";
+import { ApplicationPage } from "./entities/application-page.entity";
+import { FaqPage } from "./entities/faq-page.entity";
+import { GiztoyApplicationPage } from "./entities/giztoy-application-page.entity";
+import { HomePage } from "./entities/home-page.entity";
+import { PrivacyPolicyPage } from "./entities/privacy-policy-page.entity";
+import { ProductDetailPage } from "./entities/product-detail-page.entity";
+import { Shop } from "./entities/shop.entity";
+import { UserAgreementPage } from "./entities/user-agreement-page.entity";
+import { WebsiteContentService } from "./website-content.service";
 
-@ApiTags('website-content')
+@ApiTags("website-content")
 @ApiBearerAuth()
-@Controller('website-content')
+@Controller("website-content")
 export class WebsiteContentController {
   constructor(private readonly websiteContentService: WebsiteContentService) {}
 
   /**
    * List about us contents
    */
-  @ApiOperation({ operationId: 'listAboutUsContents' })
+  @ApiOperation({ operationId: "listAboutUsContents" })
   @ApiOkResponse({
-    description: 'A paged array of about us contents.',
+    description: "A paged array of about us contents.",
     type: [AboutUsPage],
   })
   @Public()
-  @Get('/about-us-page')
+  @Get("/about-us-page")
   listAboutUsContents(): Promise<AboutUsPage[]> {
     return this.websiteContentService.listAboutUsPage();
   }
@@ -53,28 +53,28 @@ export class WebsiteContentController {
   /**
    * get website content about us page
    */
-  @ApiOperation({ operationId: 'getAboutUsContent' })
+  @ApiOperation({ operationId: "getAboutUsContent" })
   @ApiOkResponse({
-    description: 'The website content about us page.',
+    description: "The website content about us page.",
     type: AboutUsPage,
   })
   @Public()
-  @Get('/about-us-page/:langCode')
-  getAboutUsPage(@Param('langCode') langCode: string): Promise<AboutUsPage> {
+  @Get("/about-us-page/:langCode")
+  getAboutUsPage(@Param("langCode") langCode: string): Promise<AboutUsPage> {
     return this.websiteContentService.getAboutUsPage(langCode);
   }
 
   /**
    * Upsert website content about us page
    */
-  @ApiOperation({ operationId: 'upsertAboutUsContent' })
+  @ApiOperation({ operationId: "upsertAboutUsContent" })
   @ApiOkResponse({
-    description: 'The website content about us page upserted.',
+    description: "The website content about us page upserted.",
     type: AboutUsPage,
   })
-  @Put('/about-us-page/:langCode')
+  @Put("/about-us-page/:langCode")
   upsertAboutUsPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertAboutUsPageDto,
   ): Promise<AboutUsPage> {
     return this.websiteContentService.upsertAboutUsPage(langCode, dto);
@@ -83,13 +83,13 @@ export class WebsiteContentController {
   /**
    * List application contents
    */
-  @ApiOperation({ operationId: 'listApplicationContents' })
+  @ApiOperation({ operationId: "listApplicationContents" })
   @ApiOkResponse({
-    description: 'A paged array of application contents.',
+    description: "A paged array of application contents.",
     type: [ApplicationPage],
   })
   @Public()
-  @Get('/application-page')
+  @Get("/application-page")
   listApplicationContents(): Promise<ApplicationPage[]> {
     return this.websiteContentService.listApplicationPage();
   }
@@ -97,15 +97,15 @@ export class WebsiteContentController {
   /**
    * get website content application page
    */
-  @ApiOperation({ operationId: 'getApplicationContent' })
+  @ApiOperation({ operationId: "getApplicationContent" })
   @ApiOkResponse({
-    description: 'The website content application page.',
+    description: "The website content application page.",
     type: ApplicationPage,
   })
   @Public()
-  @Get('/application-page/:langCode')
+  @Get("/application-page/:langCode")
   getApplicationPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
   ): Promise<ApplicationPage> {
     return this.websiteContentService.getApplicationPage(langCode);
   }
@@ -113,14 +113,14 @@ export class WebsiteContentController {
   /**
    * Upsert website content application page
    */
-  @ApiOperation({ operationId: 'upsertApplicationContent' })
+  @ApiOperation({ operationId: "upsertApplicationContent" })
   @ApiOkResponse({
-    description: 'The website content application page upserted.',
+    description: "The website content application page upserted.",
     type: ApplicationPage,
   })
-  @Put('/application-page/:langCode')
+  @Put("/application-page/:langCode")
   upsertApplicationPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertApplicationPageDto,
   ): Promise<ApplicationPage> {
     return this.websiteContentService.upsertApplicationPage(langCode, dto);
@@ -129,13 +129,13 @@ export class WebsiteContentController {
   /**
    * List faq contents
    */
-  @ApiOperation({ operationId: 'listFaqContents' })
+  @ApiOperation({ operationId: "listFaqContents" })
   @ApiOkResponse({
-    description: 'A paged array of faq contents.',
+    description: "A paged array of faq contents.",
     type: [FaqPage],
   })
   @Public()
-  @Get('/faq-page')
+  @Get("/faq-page")
   listFaqContents(): Promise<FaqPage[]> {
     return this.websiteContentService.listFaqPage();
   }
@@ -143,28 +143,28 @@ export class WebsiteContentController {
   /**
    * get website content faq page
    */
-  @ApiOperation({ operationId: 'getFaqContent' })
+  @ApiOperation({ operationId: "getFaqContent" })
   @ApiOkResponse({
-    description: 'The website content faq page.',
+    description: "The website content faq page.",
     type: FaqPage,
   })
   @Public()
-  @Get('/faq-page/:langCode')
-  getFaqPage(@Param('langCode') langCode: string): Promise<FaqPage> {
+  @Get("/faq-page/:langCode")
+  getFaqPage(@Param("langCode") langCode: string): Promise<FaqPage> {
     return this.websiteContentService.getFaqPage(langCode);
   }
 
   /**
    * Upsert website content faq page
    */
-  @ApiOperation({ operationId: 'upsertFaqContent' })
+  @ApiOperation({ operationId: "upsertFaqContent" })
   @ApiOkResponse({
-    description: 'The website content faq page upserted.',
+    description: "The website content faq page upserted.",
     type: FaqPage,
   })
-  @Put('/faq-page/:langCode')
+  @Put("/faq-page/:langCode")
   upsertFaqPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertFaqPageDto,
   ): Promise<FaqPage> {
     return this.websiteContentService.upsertFaqPage(langCode, dto);
@@ -173,13 +173,13 @@ export class WebsiteContentController {
   /**
    * List home contents
    */
-  @ApiOperation({ operationId: 'listHomeContents' })
+  @ApiOperation({ operationId: "listHomeContents" })
   @ApiOkResponse({
-    description: 'A paged array of home contents.',
+    description: "A paged array of home contents.",
     type: [HomePage],
   })
   @Public()
-  @Get('/home-page')
+  @Get("/home-page")
   listHomeContents(): Promise<HomePage[]> {
     return this.websiteContentService.listHomePage();
   }
@@ -187,28 +187,28 @@ export class WebsiteContentController {
   /**
    * get website content home page
    */
-  @ApiOperation({ operationId: 'getHomeContent' })
+  @ApiOperation({ operationId: "getHomeContent" })
   @ApiOkResponse({
-    description: 'The website content home page.',
+    description: "The website content home page.",
     type: HomePage,
   })
   @Public()
-  @Get('/home-page/:langCode')
-  getHomePage(@Param('langCode') langCode: string): Promise<HomePage> {
+  @Get("/home-page/:langCode")
+  getHomePage(@Param("langCode") langCode: string): Promise<HomePage> {
     return this.websiteContentService.getHomePage(langCode);
   }
 
   /**
    * Upsert website content home page
    */
-  @ApiOperation({ operationId: 'upsertHomeContent' })
+  @ApiOperation({ operationId: "upsertHomeContent" })
   @ApiOkResponse({
-    description: 'The website content home page upserted.',
+    description: "The website content home page upserted.",
     type: HomePage,
   })
-  @Put('/home-page/:langCode')
+  @Put("/home-page/:langCode")
   upsertHomePage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertHomePageDto,
   ): Promise<HomePage> {
     return this.websiteContentService.upsertHomePage(langCode, dto);
@@ -217,13 +217,13 @@ export class WebsiteContentController {
   /**
    * List product detail contents
    */
-  @ApiOperation({ operationId: 'listProductDetailContents' })
+  @ApiOperation({ operationId: "listProductDetailContents" })
   @ApiOkResponse({
-    description: 'A paged array of product detail contents.',
+    description: "A paged array of product detail contents.",
     type: [ProductDetailPage],
   })
   @Public()
-  @Get('/product-detail-page')
+  @Get("/product-detail-page")
   async listProductDetailContents(): Promise<ProductDetailPage[]> {
     return this.websiteContentService.listProductDetailPage();
   }
@@ -231,15 +231,15 @@ export class WebsiteContentController {
   /**
    * get website content product detail page
    */
-  @ApiOperation({ operationId: 'getProductDetailContent' })
+  @ApiOperation({ operationId: "getProductDetailContent" })
   @ApiOkResponse({
-    description: 'The website content product detail page.',
+    description: "The website content product detail page.",
     type: ProductDetailPage,
   })
   @Public()
-  @Get('/product-detail-page/:langCode')
+  @Get("/product-detail-page/:langCode")
   getProductDetailPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
   ): Promise<ProductDetailPage> {
     return this.websiteContentService.getProductDetailPage(langCode);
   }
@@ -247,14 +247,14 @@ export class WebsiteContentController {
   /**
    * Upsert website content product detail page
    */
-  @ApiOperation({ operationId: 'upsertProductDetailContent' })
+  @ApiOperation({ operationId: "upsertProductDetailContent" })
   @ApiOkResponse({
-    description: 'The website content product detail page upserted.',
+    description: "The website content product detail page upserted.",
     type: ProductDetailPage,
   })
-  @Put('/product-detail-page/:langCode')
+  @Put("/product-detail-page/:langCode")
   upsertProductDetailPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertProductDetailPageDto,
   ): Promise<ProductDetailPage> {
     return this.websiteContentService.upsertProductDetailPage(langCode, dto);
@@ -263,13 +263,13 @@ export class WebsiteContentController {
   /**
    * List privacy policy contents
    */
-  @ApiOperation({ operationId: 'listPrivacyPolicyContents' })
+  @ApiOperation({ operationId: "listPrivacyPolicyContents" })
   @ApiOkResponse({
-    description: 'A paged array of privacy policy contents.',
+    description: "A paged array of privacy policy contents.",
     type: [PrivacyPolicyPage],
   })
   @Public()
-  @Get('/privacy-policy-page')
+  @Get("/privacy-policy-page")
   listPrivacyPolicyContents(): Promise<PrivacyPolicyPage[]> {
     return this.websiteContentService.listPrivacyPolicyPage();
   }
@@ -277,15 +277,15 @@ export class WebsiteContentController {
   /**
    * get website content privacy policy page
    */
-  @ApiOperation({ operationId: 'getPrivacyPolicyContent' })
+  @ApiOperation({ operationId: "getPrivacyPolicyContent" })
   @ApiOkResponse({
-    description: 'The website content privacy policy page.',
+    description: "The website content privacy policy page.",
     type: PrivacyPolicyPage,
   })
   @Public()
-  @Get('/privacy-policy-page/:langCode')
+  @Get("/privacy-policy-page/:langCode")
   getPrivacyPolicyPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
   ): Promise<PrivacyPolicyPage> {
     return this.websiteContentService.getPrivacyPolicyPage(langCode);
   }
@@ -293,14 +293,14 @@ export class WebsiteContentController {
   /**
    * Upsert website content privacy policy page
    */
-  @ApiOperation({ operationId: 'upsertPrivacyPolicyContent' })
+  @ApiOperation({ operationId: "upsertPrivacyPolicyContent" })
   @ApiOkResponse({
-    description: 'The website content privacy policy page upserted.',
+    description: "The website content privacy policy page upserted.",
     type: PrivacyPolicyPage,
   })
-  @Put('/privacy-policy-page/:langCode')
+  @Put("/privacy-policy-page/:langCode")
   upsertPrivacyPolicyPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertPrivacyPolicyPageDto,
   ): Promise<PrivacyPolicyPage> {
     return this.websiteContentService.upsertPrivacyPagePolicy(langCode, dto);
@@ -309,13 +309,13 @@ export class WebsiteContentController {
   /**
    * List user agreement contents
    */
-  @ApiOperation({ operationId: 'listUserAgreementContents' })
+  @ApiOperation({ operationId: "listUserAgreementContents" })
   @ApiOkResponse({
-    description: 'A paged array of user agreement contents.',
+    description: "A paged array of user agreement contents.",
     type: [UserAgreementPage],
   })
   @Public()
-  @Get('/user-agreement-page')
+  @Get("/user-agreement-page")
   listUserAgreementContents(): Promise<UserAgreementPage[]> {
     return this.websiteContentService.listUserAgreementPage();
   }
@@ -323,15 +323,15 @@ export class WebsiteContentController {
   /**
    * get website content user agreement page
    */
-  @ApiOperation({ operationId: 'getUserAgreementContent' })
+  @ApiOperation({ operationId: "getUserAgreementContent" })
   @ApiOkResponse({
-    description: 'The website content user agreement page.',
+    description: "The website content user agreement page.",
     type: UserAgreementPage,
   })
   @Public()
-  @Get('/user-agreement-page/:langCode')
+  @Get("/user-agreement-page/:langCode")
   getUserAgreementPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
   ): Promise<UserAgreementPage> {
     return this.websiteContentService.getUserAgreementPage(langCode);
   }
@@ -339,14 +339,14 @@ export class WebsiteContentController {
   /**
    * Upsert website content user agreement page
    */
-  @ApiOperation({ operationId: 'upsertUserAgreementContent' })
+  @ApiOperation({ operationId: "upsertUserAgreementContent" })
   @ApiOkResponse({
-    description: 'The website content user agreement page upserted.',
+    description: "The website content user agreement page upserted.",
     type: UserAgreementPage,
   })
-  @Put('/user-agreement-page/:langCode')
+  @Put("/user-agreement-page/:langCode")
   upsertUserAgreementPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertUserAgreementPageDto,
   ): Promise<UserAgreementPage> {
     return this.websiteContentService.upsertUserAgreementPage(langCode, dto);
@@ -355,13 +355,13 @@ export class WebsiteContentController {
   /**
    * List shops
    */
-  @ApiOperation({ operationId: 'listShops' })
+  @ApiOperation({ operationId: "listShops" })
   @ApiOkResponse({
-    description: 'A paged array of shops.',
+    description: "A paged array of shops.",
     type: [Shop],
   })
   @Public()
-  @Get('/shop')
+  @Get("/shop")
   listShops(): Promise<Shop[]> {
     return this.websiteContentService.listShops();
   }
@@ -369,28 +369,28 @@ export class WebsiteContentController {
   /**
    * get website content shop
    */
-  @ApiOperation({ operationId: 'getShop' })
+  @ApiOperation({ operationId: "getShop" })
   @ApiOkResponse({
-    description: 'The website content shop.',
+    description: "The website content shop.",
     type: Shop,
   })
   @Public()
-  @Get('/shop/:langCode')
-  getShop(@Param('langCode') langCode: string): Promise<Shop> {
+  @Get("/shop/:langCode")
+  getShop(@Param("langCode") langCode: string): Promise<Shop> {
     return this.websiteContentService.getShop(langCode);
   }
 
   /**
    * Upsert website content shop
    */
-  @ApiOperation({ operationId: 'upsertShop' })
+  @ApiOperation({ operationId: "upsertShop" })
   @ApiOkResponse({
-    description: 'The website content shop upserted.',
+    description: "The website content shop upserted.",
     type: Shop,
   })
-  @Put('/shop/:langCode')
+  @Put("/shop/:langCode")
   upsertShop(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertShopDto,
   ): Promise<Shop> {
     return this.websiteContentService.upsertShop(langCode, dto);
@@ -399,13 +399,13 @@ export class WebsiteContentController {
   /**
    * List giztoy application contents
    */
-  @ApiOperation({ operationId: 'listGiztoyApplicationContents' })
+  @ApiOperation({ operationId: "listGiztoyApplicationContents" })
   @ApiOkResponse({
-    description: 'A paged array of giztoy application contents.',
+    description: "A paged array of giztoy application contents.",
     type: [GiztoyApplicationPage],
   })
   @Public()
-  @Get('/giztoy-application-page')
+  @Get("/giztoy-application-page")
   listGiztoyApplicationContents(): Promise<GiztoyApplicationPage[]> {
     return this.websiteContentService.listGiztoyApplicationPage();
   }
@@ -413,15 +413,15 @@ export class WebsiteContentController {
   /**
    * get website content giztoy application page
    */
-  @ApiOperation({ operationId: 'getGiztoyApplicationContent' })
+  @ApiOperation({ operationId: "getGiztoyApplicationContent" })
   @ApiOkResponse({
-    description: 'The website content giztoy application page.',
+    description: "The website content giztoy application page.",
     type: GiztoyApplicationPage,
   })
   @Public()
-  @Get('/giztoy-application-page/:langCode')
+  @Get("/giztoy-application-page/:langCode")
   getGiztoyApplicationPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
   ): Promise<GiztoyApplicationPage> {
     return this.websiteContentService.getGiztoyApplicationPage(langCode);
   }
@@ -429,14 +429,14 @@ export class WebsiteContentController {
   /**
    * Upsert website content giztoy application page
    */
-  @ApiOperation({ operationId: 'upsertGiztoyApplicationContent' })
+  @ApiOperation({ operationId: "upsertGiztoyApplicationContent" })
   @ApiOkResponse({
-    description: 'The website content giztoy application page upserted.',
+    description: "The website content giztoy application page upserted.",
     type: GiztoyApplicationPage,
   })
-  @Put('/giztoy-application-page/:langCode')
+  @Put("/giztoy-application-page/:langCode")
   upsertGiztoyApplicationPage(
-    @Param('langCode') langCode: string,
+    @Param("langCode") langCode: string,
     @Body() dto: UpsertGiztoyApplicationPageDto,
   ): Promise<GiztoyApplicationPage> {
     return this.websiteContentService.upsertGiztoyApplicationPage(

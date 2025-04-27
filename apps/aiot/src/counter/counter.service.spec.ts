@@ -1,16 +1,16 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { lodash } from '@repo/ts-utils/lodash';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { lodash } from "@repo/ts-utils/lodash";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CounterService } from './counter.service';
-import { Counter, CounterSchema } from './entities/counter.entity';
+import { CounterService } from "./counter.service";
+import { Counter, CounterSchema } from "./entities/counter.entity";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-aiot-counter-server-test`;
 
-describe('CounterService', () => {
+describe("CounterService", () => {
   let counterService: CounterService;
   let mongoConnection: Connection;
   let CounterModel: Model<Counter>;
@@ -46,34 +46,34 @@ describe('CounterService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(counterService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('incrementCounter', () => {
-    it('should create a new counter', async () => {
+  describe("incrementCounter", () => {
+    it("should create a new counter", async () => {
       const count = await counterService.incrementCounter({
-        name: 'model-name',
+        name: "model-name",
       });
       expect(count).toBeDefined();
       expect(count).toBe(1);
     });
 
-    it('should increment a counter', async () => {
+    it("should increment a counter", async () => {
       await Promise.all(
         lodash
           .range(100)
           .map(async () =>
-            counterService.incrementCounter({ name: 'model-name' }),
+            counterService.incrementCounter({ name: "model-name" }),
           ),
       );
       const count = await counterService.incrementCounter({
-        name: 'model-name',
+        name: "model-name",
       });
       expect(count).toBeDefined();
       expect(count).toBe(101);

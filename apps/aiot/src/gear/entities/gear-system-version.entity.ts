@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional } from 'class-validator';
+import { ApiProperty } from "@nestjs/swagger";
+import { IsOptional } from "class-validator";
 
 export class GearSystemVersion {
   /**
@@ -19,9 +19,9 @@ export class GearSystemVersion {
    */
   @IsOptional()
   @ApiProperty({
-    name: 'update_at',
-    type: 'number',
-    format: 'epoch-millis',
+    name: "update_at",
+    type: "number",
+    format: "epoch-millis",
   })
   update_at?: number;
 

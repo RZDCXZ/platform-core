@@ -1,29 +1,29 @@
-import { Injectable, NotImplementedException } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable, NotImplementedException } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { SubscriptionCreatedRenewedEvent } from 'src/events';
-import { SUBSCRIPTION_CREATED_RENEWED } from 'src/events/constants';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
-import { PlanChannel, PlanService } from 'src/plan';
-import { UserService } from 'src/user';
-import { PalUser } from 'src/user/entities/user.entity';
+import { SubscriptionCreatedRenewedEvent } from "src/events";
+import { SUBSCRIPTION_CREATED_RENEWED } from "src/events/constants";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { PlanChannel, PlanService } from "src/plan";
+import { UserService } from "src/user";
+import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateSubscriptionDto } from './dto/create-subscription.dto';
-import { ListSubscriptionQuery } from './dto/list-subscription.dto';
-import { UpdateSubscriptionDto } from './dto/update-subscription.dto';
+import { CreateSubscriptionDto } from "./dto/create-subscription.dto";
+import { ListSubscriptionQuery } from "./dto/list-subscription.dto";
+import { UpdateSubscriptionDto } from "./dto/update-subscription.dto";
 import {
   Subscription,
   SubscriptionDocument,
   SubscriptionStatus,
-} from './entities/subscription.entity';
+} from "./entities/subscription.entity";
 
 const changeListDto = (dto: ListSubscriptionQuery) => {
   const { planId, ...rest } = dto;
   return {
     ...rest,
-    ...(planId && { 'plan._id': planId }),
+    ...(planId && { "plan._id": planId }),
   };
 };
 @Injectable()
@@ -43,7 +43,7 @@ export class SubscriptionService {
       user = await this.userService.get(rest.uid);
     } catch (error) {
       console.error(
-        'Error retrieving user scope during subscription creation:',
+        "Error retrieving user scope during subscription creation:",
         error,
       );
     }
@@ -104,11 +104,11 @@ export class SubscriptionService {
     try {
       if (updateDto.uid) {
         const user = await this.userService.get(updateDto.uid);
-        updateDto['userScope'] = user.scope;
+        updateDto["userScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during subscription update:',
+        "Error retrieving user scope during subscription update:",
         error,
       );
     }
@@ -135,11 +135,11 @@ export class SubscriptionService {
     try {
       if (rest.uid) {
         const user = await this.userService.get(rest.uid);
-        rest['userScope'] = user.scope;
+        rest["userScope"] = user.scope;
       }
     } catch (error) {
       console.error(
-        'Error retrieving user scope during subscription update:',
+        "Error retrieving user scope during subscription update:",
         error,
       );
     }

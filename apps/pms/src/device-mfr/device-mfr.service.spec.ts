@@ -1,13 +1,13 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Counter, CounterSchema, CounterService } from 'src/counter';
+import { settings } from "src/config";
+import { Counter, CounterSchema, CounterService } from "src/counter";
 
-import { DeviceMfrService } from './device-mfr.service';
-import { CreateDeviceMfrDto } from './dto/create-device-mfr.dto';
-import { DeviceMfr, DeviceMfrSchema } from './entities/device-mfr.entity';
+import { DeviceMfrService } from "./device-mfr.service";
+import { CreateDeviceMfrDto } from "./dto/create-device-mfr.dto";
+import { DeviceMfr, DeviceMfrSchema } from "./entities/device-mfr.entity";
 
 const mockDeviceMfr = (mfrName: string): CreateDeviceMfrDto => ({
   mfrName,
@@ -15,7 +15,7 @@ const mockDeviceMfr = (mfrName: string): CreateDeviceMfrDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-mfr-test`;
 
-describe('DeviceMfrService', () => {
+describe("DeviceMfrService", () => {
   let deviceMfrService: DeviceMfrService;
   let mongoConnection: Connection;
   let deviceMfrModel: Model<DeviceMfr>;
@@ -61,70 +61,70 @@ describe('DeviceMfrService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deviceMfrService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDeviceMfr', () => {
-    it('should create a device manufacture', async () => {
-      const toBeCreated = mockDeviceMfr('manufacture-no-1');
+  describe("createDeviceMfr", () => {
+    it("should create a device manufacture", async () => {
+      const toBeCreated = mockDeviceMfr("manufacture-no-1");
       const deviceMfr = await deviceMfrService.create(toBeCreated);
       expect(deviceMfr).toBeDefined();
       expect(deviceMfr).toMatchObject(toBeCreated);
     });
 
-    it('should create a device manufacture with increment mfrNo', async () => {
+    it("should create a device manufacture with increment mfrNo", async () => {
       for (let i = 1; i <= 30; i++) {
-        await deviceMfrService.create(mockDeviceMfr('manufacture-no'));
+        await deviceMfrService.create(mockDeviceMfr("manufacture-no"));
       }
       const deviceMfr = await deviceMfrService.create(
-        mockDeviceMfr('manufacture-no'),
+        mockDeviceMfr("manufacture-no"),
       );
       expect(deviceMfr.mfrNo).toBe(31);
     });
   });
 
-  describe('updateDeviceMfr', () => {
-    it('should update a device manufacture', async () => {
-      const toBeCreated = mockDeviceMfr('manufacture-no-1');
+  describe("updateDeviceMfr", () => {
+    it("should update a device manufacture", async () => {
+      const toBeCreated = mockDeviceMfr("manufacture-no-1");
       const deviceMfr = await deviceMfrService.create(toBeCreated);
-      const updateDoc = { mfrName: 'updated manufacture name' };
+      const updateDoc = { mfrName: "updated manufacture name" };
       const updated = await deviceMfrService.update(deviceMfr.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
   });
 
-  describe('listDeviceMfr', () => {
-    it('should list device manufacture', async () => {
-      await deviceMfrService.create(mockDeviceMfr('manufacture-no-1'));
-      await deviceMfrService.create(mockDeviceMfr('manufacture-no-2'));
-      await deviceMfrService.create(mockDeviceMfr('manufacture-no-3'));
+  describe("listDeviceMfr", () => {
+    it("should list device manufacture", async () => {
+      await deviceMfrService.create(mockDeviceMfr("manufacture-no-1"));
+      await deviceMfrService.create(mockDeviceMfr("manufacture-no-2"));
+      await deviceMfrService.create(mockDeviceMfr("manufacture-no-3"));
       const deviceMfrs = await deviceMfrService.list({});
       expect(deviceMfrs).toBeDefined();
       expect(deviceMfrs).toHaveLength(3);
     });
   });
 
-  describe('countDeviceMfr', () => {
-    it('should count device manufacture', async () => {
-      await deviceMfrService.create(mockDeviceMfr('manufacture-no-1'));
-      await deviceMfrService.create(mockDeviceMfr('manufacture-no-2'));
-      await deviceMfrService.create(mockDeviceMfr('manufacture-no-3'));
+  describe("countDeviceMfr", () => {
+    it("should count device manufacture", async () => {
+      await deviceMfrService.create(mockDeviceMfr("manufacture-no-1"));
+      await deviceMfrService.create(mockDeviceMfr("manufacture-no-2"));
+      await deviceMfrService.create(mockDeviceMfr("manufacture-no-3"));
       const count = await deviceMfrService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getDeviceMfr', () => {
-    it('should get a device manufacture', async () => {
-      const toBeCreated = mockDeviceMfr('manufacture-no-1');
+  describe("getDeviceMfr", () => {
+    it("should get a device manufacture", async () => {
+      const toBeCreated = mockDeviceMfr("manufacture-no-1");
       const deviceMfr = await deviceMfrService.create(toBeCreated);
       const found = await deviceMfrService.get(deviceMfr.id);
       expect(found).toBeDefined();
@@ -132,9 +132,9 @@ describe('DeviceMfrService', () => {
     });
   });
 
-  describe('deleteDeviceMfr', () => {
-    it('should delete a device manufacture', async () => {
-      const toBeCreated = mockDeviceMfr('manufacture-no-1');
+  describe("deleteDeviceMfr", () => {
+    it("should delete a device manufacture", async () => {
+      const toBeCreated = mockDeviceMfr("manufacture-no-1");
       const deviceMfr = await deviceMfrService.create(toBeCreated);
       const deleted = await deviceMfrService.delete(deviceMfr.id);
       expect(deleted).toBeDefined();

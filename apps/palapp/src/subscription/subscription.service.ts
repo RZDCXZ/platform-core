@@ -2,18 +2,18 @@ import {
   getSubscription,
   listSubscriptions,
   ListSubscriptionsData,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { ForbiddenException, Injectable } from '@nestjs/common';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { ForbiddenException, Injectable } from "@nestjs/common";
 
-import { errCodes } from 'src/common';
-import { ResourceRole } from 'src/common/resource-role';
+import { errCodes } from "src/common";
+import { ResourceRole } from "src/common/resource-role";
 
-import { PalAppListSubscriptionQuery } from './dto/list-subscription.dto';
-import { PalAppSubscription } from './entities/subscription.entity';
+import { PalAppListSubscriptionQuery } from "./dto/list-subscription.dto";
+import { PalAppSubscription } from "./entities/subscription.entity";
 
 export type ListSubscriptionResult = {
   list: PalAppSubscription[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -31,8 +31,11 @@ export class SubscriptionService {
     const list = res.data.map((subscription) =>
       PalAppSubscription.transToInstance(subscription),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async get(id: string): Promise<PalAppSubscription> {
@@ -76,11 +79,11 @@ export class SubscriptionService {
         details: [
           {
             message: `The user ${userId} has no permission to view the subscription ${subscription.id}.`,
-            field: 'userId',
+            field: "userId",
           },
           {
             message: `The user ${userId} has no permission to view the subscription ${subscription.id}.`,
-            field: 'subscriptionId',
+            field: "subscriptionId",
           },
         ],
       });

@@ -1,25 +1,25 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { SortFields } from 'src/lib/sort';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
+import { MongoEntity } from "src/mongo";
 
 export enum GearCheckInType {
-  DAILY_FIRST_CHAT = 'DAILY_FIRST_CHAT',
-  DAILY_CHAT_30MIN = 'DAILY_CHAT_30MIN',
+  DAILY_FIRST_CHAT = "DAILY_FIRST_CHAT",
+  DAILY_CHAT_30MIN = "DAILY_CHAT_30MIN",
 }
 
 @Schema()
-@SortFields(['checkInAt'])
+@SortFields(["checkInAt"])
 export class GearCheckInRecordDoc {
   /**
    * 设备id
@@ -36,7 +36,7 @@ export class GearCheckInRecordDoc {
   @IsEnum(GearCheckInType)
   @ApiProperty({
     enum: GearCheckInType,
-    enumName: 'GearCheckInType',
+    enumName: "GearCheckInType",
   })
   @Prop()
   type: string;

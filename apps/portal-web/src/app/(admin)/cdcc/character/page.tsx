@@ -1,0 +1,70 @@
+import { lodash } from "@repo/ts-utils/lodash";
+import type { Metadata } from "next";
+
+import { PageContainer } from "@/components/page-container";
+import type { Character } from "@/features/character";
+import type { ListPartnerQuery } from "@/features/partner";
+import { parsePaginationParams } from "@/helpers/search";
+import type { SearchParamsType } from "@/types/search";
+
+import {
+  listCharactersWithDigitalContents,
+  listAllTags,
+  listAllChatTopics,
+} from "./action";
+import CharacterSearchBar from "./character-search";
+import { CharacterTable } from "./character-table";
+import { CharactersProvider } from "./use-character";
+
+export const metadata: Metadata = {
+  title: "角色数字内容配置 - Portal",
+};
+const toQuery = (searchParams: SearchParamsType): ListPartnerQuery => {
+  const { limit, offset } = parsePaginationParams(searchParams);
+  return {
+    offset,
+    limit,
+    ...searchParams,
+  };
+};
+
+async function CharacterListPage({
+  searchParams,
+}: {
+  searchParams: SearchParamsType;
+}) {
+  const charactersResp = await listCharactersWithDigitalContents(
+    toQuery(searchParams),
+  );
+  const { data: tags = [] } = await listAllTags({});
+  const { data: chatTopics = [] } = await listAllChatTopics({});
+
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: "角色数字内容配置", active: true },
+        { label: "角色列表", active: true },
+      ]}
+      title="角色列表"
+    >
+      <CharactersProvider
+        characters={charactersResp.data?.result as Character[]}
+        chatTopics={chatTopics}
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        sorting={
+          lodash.isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
+        }
+        tags={tags}
+        total={charactersResp.data?.total || 0}
+      >
+        <CharacterSearchBar />
+        <CharacterTable />
+      </CharactersProvider>
+    </PageContainer>
+  );
+}
+
+export default CharacterListPage;

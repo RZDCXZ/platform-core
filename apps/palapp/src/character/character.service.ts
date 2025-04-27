@@ -6,17 +6,17 @@ import {
   ListAccessPolicyData,
   listCharacters,
   ListCharactersData,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 
-import { ChatTopicService, PalAppChatTopic } from 'src/chat-topic';
-import { errCodes } from 'src/common';
-import { SerialNumber } from 'src/device';
-import { VirtualDeviceService } from 'src/virtual-device';
+import { ChatTopicService, PalAppChatTopic } from "src/chat-topic";
+import { errCodes } from "src/common";
+import { SerialNumber } from "src/device";
+import { VirtualDeviceService } from "src/virtual-device";
 
-import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from './dto/list-character-by-policy.dto';
-import { PalAppListCharacterQuery } from './dto/list-character.dto';
-import { PalAppCharacter } from './entities/character.entity';
+import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from "./dto/list-character-by-policy.dto";
+import { PalAppListCharacterQuery } from "./dto/list-character.dto";
+import { PalAppCharacter } from "./entities/character.entity";
 
 export type ListCharacterResult = {
   list: PalAppCharacter[];
@@ -34,10 +34,10 @@ const buildFiltersQuery = (type: CharacterType, tagIds: string[]) => {
   }
   const filters = {};
   if (type) {
-    filters['$all'] = `type:${type}`;
+    filters["$all"] = `type:${type}`;
   }
   if (tagIds) {
-    filters['$in'] = Array.isArray(tagIds)
+    filters["$in"] = Array.isArray(tagIds)
       ? tagIds.map((tagId) => `tagId:${tagId}`)
       : `tagId:${tagIds}`;
   }
@@ -66,7 +66,7 @@ export class CharacterService {
     const listQuery = {
       title,
       filters,
-      resourceType: 'CHARACTER',
+      resourceType: "CHARACTER",
       enablePopulate: true,
       ...rest,
     };
@@ -81,7 +81,7 @@ export class CharacterService {
           message: `VirtualDevice ${virtualDeviceId} not found.`,
           details: [
             {
-              field: 'virtualDeviceId',
+              field: "virtualDeviceId",
               message: `VirtualDevice ${virtualDeviceId} not found.`,
             },
           ],
@@ -98,7 +98,7 @@ export class CharacterService {
           listAccessPolicy({
             query: {
               scope: [gearId],
-              scopeLevel: 'DEVICE',
+              scopeLevel: "DEVICE",
               _limit: 1,
             },
           }),
@@ -106,17 +106,17 @@ export class CharacterService {
           listAccessPolicy({
             query: {
               scope: [SerialNumber.decodeSn(deviceSn).model.toString()],
-              scopeLevel: 'DEVICE_SERIES',
+              scopeLevel: "DEVICE_SERIES",
               _limit: 1,
             },
           }),
         ]);
         if (gp.data.length > 0) {
-          listQuery['scope'] = gearId;
-          listQuery['scopeLevel'] = 'DEVICE';
+          listQuery["scope"] = gearId;
+          listQuery["scopeLevel"] = "DEVICE";
         } else if (sp.data.length > 0) {
-          listQuery['scope'] = SerialNumber.decodeSn(deviceSn).model.toString();
-          listQuery['scopeLevel'] = 'DEVICE_SERIES';
+          listQuery["scope"] = SerialNumber.decodeSn(deviceSn).model.toString();
+          listQuery["scopeLevel"] = "DEVICE_SERIES";
         } else {
           hasDevicePolicy = false;
         }
@@ -124,17 +124,17 @@ export class CharacterService {
 
       if (!hasDevicePolicy) {
         // 使用当前用户的scope过滤
-        listQuery['scope'] = ns;
-        listQuery['scopeLevel'] = 'NAMESPACE';
+        listQuery["scope"] = ns;
+        listQuery["scopeLevel"] = "NAMESPACE";
       }
     } else if (series) {
       // 使用查询参数中的series过滤
-      listQuery['scope'] = series;
-      listQuery['scopeLevel'] = 'DEVICE_SERIES';
+      listQuery["scope"] = series;
+      listQuery["scopeLevel"] = "DEVICE_SERIES";
     } else {
       // 使用当前用户的scope过滤
-      listQuery['scope'] = ns;
-      listQuery['scopeLevel'] = 'NAMESPACE';
+      listQuery["scope"] = ns;
+      listQuery["scopeLevel"] = "NAMESPACE";
     }
 
     const res = await listAccessPolicy({
@@ -143,7 +143,7 @@ export class CharacterService {
     const list = res.data.map(({ character }) =>
       PalAppCharacter.transToInstance(character),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -158,7 +158,7 @@ export class CharacterService {
     const list = res.data.map((character) =>
       PalAppCharacter.transToInstance(character),
     );
-    const count = Number(res.response.headers.get('x-total-count'));
+    const count = Number(res.response.headers.get("x-total-count"));
     return { list, count };
   }
 
@@ -177,15 +177,15 @@ export class CharacterService {
     const accessPoliciesRes = await listAccessPolicy({
       query: {
         scope: [id],
-        scopeLevel: 'CHARACTER',
-        resourceType: 'CHAT_TOPIC',
+        scopeLevel: "CHARACTER",
+        resourceType: "CHAT_TOPIC",
         enablePopulate: true,
       },
     });
 
     const list = accessPoliciesRes.data.map(({ chatTopic }) => chatTopic);
     const count = Number(
-      accessPoliciesRes.response.headers.get('x-total-count'),
+      accessPoliciesRes.response.headers.get("x-total-count"),
     );
     return { list, count };
   }

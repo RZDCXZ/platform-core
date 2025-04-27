@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,30 +19,30 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { Public } from 'src/auth';
-import { errCodes } from 'src/common';
+import { Public } from "src/auth";
+import { errCodes } from "src/common";
 
-import { CreateLeadsDto } from './dto/create-leads.dto';
-import { ListLeadsQuery } from './dto/list-leads.dto';
-import { UpdateLeadsDto } from './dto/update-leads.dto';
-import { Leads } from './entities/leads.entity';
-import { LeadsService } from './leads.service';
+import { CreateLeadsDto } from "./dto/create-leads.dto";
+import { ListLeadsQuery } from "./dto/list-leads.dto";
+import { UpdateLeadsDto } from "./dto/update-leads.dto";
+import { Leads } from "./entities/leads.entity";
+import { LeadsService } from "./leads.service";
 
-@ApiTags('leads')
+@ApiTags("leads")
 @ApiBearerAuth()
-@Controller('leads')
+@Controller("leads")
 export class LeadsController {
   constructor(private readonly leadsService: LeadsService) {}
 
   /**
    * Create leads
    */
-  @ApiOperation({ operationId: 'createLeads' })
+  @ApiOperation({ operationId: "createLeads" })
   @ApiCreatedResponse({
-    description: 'The leads has been successfully created.',
+    description: "The leads has been successfully created.",
     type: Leads,
   })
   @Post()
@@ -54,29 +54,35 @@ export class LeadsController {
   /**
    * List leadss
    */
-  @ApiOperation({ operationId: 'listLeads' })
+  @ApiOperation({ operationId: "listLeads" })
   @ApiOkResponse({
-    description: 'A paged array of leads.',
+    description: "A paged array of leads.",
     type: [Leads],
   })
   @Get()
   async list(@Query() query: ListLeadsQuery, @Res() res: Response) {
-    const count = await this.leadsService.count(query);
     const data = await this.leadsService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.leadsService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find leads by id
    */
-  @ApiOperation({ operationId: 'getLeads' })
+  @ApiOperation({ operationId: "getLeads" })
   @ApiOkResponse({
-    description: 'The leads with expected id.',
+    description: "The leads with expected id.",
     type: Leads,
   })
-  @Get(':leadsId')
-  async get(@Param('leadsId') leadsId: string) {
+  @Get(":leadsId")
+  async get(@Param("leadsId") leadsId: string) {
     const Leads = await this.leadsService.get(leadsId);
     if (!Leads)
       throw new NotFoundException({
@@ -84,7 +90,7 @@ export class LeadsController {
         message: `Leads ${leadsId} not found.`,
         details: [
           {
-            field: 'leadsId',
+            field: "leadsId",
             message: `Leads ${leadsId} not found.`,
           },
         ],
@@ -95,14 +101,14 @@ export class LeadsController {
   /**
    * Update leads
    */
-  @ApiOperation({ operationId: 'updateLeads' })
+  @ApiOperation({ operationId: "updateLeads" })
   @ApiOkResponse({
-    description: 'The leads updated.',
+    description: "The leads updated.",
     type: Leads,
   })
-  @Patch(':leadsId')
+  @Patch(":leadsId")
   async update(
-    @Param('leadsId') leadsId: string,
+    @Param("leadsId") leadsId: string,
     @Body() updateDto: UpdateLeadsDto,
   ) {
     const leads = await this.leadsService.update(leadsId, updateDto);
@@ -112,7 +118,7 @@ export class LeadsController {
         message: `Leads ${leadsId} not found.`,
         details: [
           {
-            field: 'leadsId',
+            field: "leadsId",
             message: `Leads ${leadsId} not found.`,
           },
         ],
@@ -123,11 +129,11 @@ export class LeadsController {
   /**
    * Delete leads
    */
-  @ApiOperation({ operationId: 'deleteLeads' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteLeads" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':leadsId')
-  async delete(@Param('leadsId') leadsId: string) {
+  @Delete(":leadsId")
+  async delete(@Param("leadsId") leadsId: string) {
     await this.leadsService.delete(leadsId);
   }
 }

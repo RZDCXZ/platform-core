@@ -3,22 +3,22 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsMongoId, IsNumber, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { AchievementTypeDoc } from '../entities/achievement-type.entity';
+import { AchievementTypeDoc } from "../entities/achievement-type.entity";
 
-import { UpdateAchievementTypeDto } from './update-achievement-type.dto';
+import { UpdateAchievementTypeDto } from "./update-achievement-type.dto";
 
 const sortParams = getSortParams(AchievementTypeDoc);
 
 export class ListAchievementTypeQuery extends IntersectionType(
-  PickType(UpdateAchievementTypeDto, ['name'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateAchievementTypeDto, ["name"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

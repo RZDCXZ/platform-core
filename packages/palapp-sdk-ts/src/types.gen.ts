@@ -2010,6 +2010,10 @@ export type HelloError = unknown;
 export type ListAchievementTypeData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2048,6 +2052,10 @@ export type GetAchievementTypeError = unknown;
 
 export type ListAchievementsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2128,6 +2136,10 @@ export type GetAchievementError = unknown;
 export type ListCharactersByPolicyData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2164,6 +2176,10 @@ export type ListCharactersByPolicyError = unknown;
 
 export type ListCharactersData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2388,6 +2404,10 @@ export type ListConversationsData = {
     };
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2450,6 +2470,10 @@ export type ListReportsData = {
         virtualDeviceId: string;
     };
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2581,6 +2605,10 @@ export type ListVirtualDeviceLogsData = {
     };
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2610,6 +2638,29 @@ export type ListVirtualDeviceLogsData = {
 export type ListVirtualDeviceLogsResponse = (PalAppVirtualDeviceLog);
 
 export type ListVirtualDeviceLogsError = unknown;
+
+export type GetVirtualDeviceLogData = {
+    path: {
+        deviceLogId: string;
+        virtualDeviceId: string;
+    };
+};
+
+export type GetVirtualDeviceLogResponse = (PalAppVirtualDeviceLog);
+
+export type GetVirtualDeviceLogError = unknown;
+
+export type GetVirtualDeviceLogFromBackupData = {
+    path: {
+        deviceLogBackupId: string;
+        deviceLogId: string;
+        virtualDeviceId: string;
+    };
+};
+
+export type GetVirtualDeviceLogFromBackupResponse = (PalAppVirtualDeviceLog);
+
+export type GetVirtualDeviceLogFromBackupError = unknown;
 
 export type GetChatTopicData = {
     path: {
@@ -2647,6 +2698,10 @@ export type GetGearSettingsBySnError = unknown;
 
 export type ListPlansData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2698,6 +2753,10 @@ export type GetPlanError = unknown;
 
 export type ListPresetPromptsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2757,6 +2816,10 @@ export type GetPresetPromptError = unknown;
 export type ListSubscriptionsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2796,6 +2859,10 @@ export type GetSubscriptionError = unknown;
 export type ListVoicesByPolicyData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2820,6 +2887,10 @@ export type ListVoicesByPolicyError = unknown;
 
 export type ListVoicesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -2882,6 +2953,10 @@ export type RestrictTokenError = unknown;
 export type ListMembershipChangesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2933,6 +3008,10 @@ export type AppCheckInError = unknown;
 export type ListUserCheckInRecordsData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -2973,6 +3052,10 @@ export type ListUserCheckInRecordsError = unknown;
 
 export type ListPointBalanceChangesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -3028,6 +3111,10 @@ export type CreateFeedbackError = unknown;
 
 export type ListFeedbacksData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -3430,6 +3517,20 @@ export const PalAppVirtualDeviceLogModelResponseTransformer: PalAppVirtualDevice
 };
 
 export const ListVirtualDeviceLogsResponseTransformer: ListVirtualDeviceLogsResponseTransformer = async (data) => {
+    PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetVirtualDeviceLogResponseTransformer = (data: any) => Promise<GetVirtualDeviceLogResponse>;
+
+export const GetVirtualDeviceLogResponseTransformer: GetVirtualDeviceLogResponseTransformer = async (data) => {
+    PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetVirtualDeviceLogFromBackupResponseTransformer = (data: any) => Promise<GetVirtualDeviceLogFromBackupResponse>;
+
+export const GetVirtualDeviceLogFromBackupResponseTransformer: GetVirtualDeviceLogFromBackupResponseTransformer = async (data) => {
     PalAppVirtualDeviceLogModelResponseTransformer(data);
     return data;
 };

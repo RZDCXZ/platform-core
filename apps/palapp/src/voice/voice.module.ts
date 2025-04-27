@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 
-import { PalClientModule } from 'src/pal-client';
+import { PalClientModule } from "src/pal-client";
 
-import { VoiceController } from './voice.controller';
-import { VoiceService } from './voice.service';
+import { VoiceController } from "./voice.controller";
+import { VoiceService } from "./voice.service";
 
 @Module({
   imports: [PalClientModule],

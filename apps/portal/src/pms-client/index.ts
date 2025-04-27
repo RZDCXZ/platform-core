@@ -1,1 +1,1 @@
-export * from './pms-client.module';
+export * from "./pms-client.module";

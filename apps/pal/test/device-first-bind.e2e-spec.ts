@@ -1,33 +1,30 @@
-import { faker } from '@faker-js/faker';
-import { createProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
-import { OnlyToken, restrictToken } from '@haivivi/auth-sdk-ts-fetch';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { delay } from '@repo/ts-utils/helpers';
-import { ObjectId } from 'mongodb';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { OnlyToken, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { delay } from "@repo/ts-utils/helpers";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { CharacterService, CharacterType } from 'src/character';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
-import { DeviceService, PalDeviceStatus } from 'src/device';
-import { OrderService } from 'src/order';
-import { PaymentService } from 'src/payment';
-import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
-import { TtsModelService } from 'src/tts-model';
-import { TunedLLMService } from 'src/tuned-llm';
-import { VirtualDevice, VirtualDeviceService } from 'src/virtual-device';
-import { VoiceService } from 'src/voice';
+import { AppModule } from "src/app.module";
+import { CharacterService, CharacterType } from "src/character";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
+import { OrderService } from "src/order";
+import { PaymentService } from "src/payment";
+import { PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
+import { TtsModelService } from "src/tts-model";
+import { TunedLLMService } from "src/tuned-llm";
+import { VirtualDevice, VirtualDeviceService } from "src/virtual-device";
+import { VoiceService } from "src/voice";
 
-import { generateSn, mockUser } from './factory';
+import { generateSn, mockUser } from "./factory";
 
-describe('device-first-bind (e2e)', () => {
+describe("device-first-bind (e2e)", () => {
   let app: INestApplication;
   let characterService: CharacterService;
-  let deviceService: DeviceService;
   let virtualDeviceService: VirtualDeviceService;
   let ttsModelService: TtsModelService;
   let tunedLLMService: TunedLLMService;
@@ -50,7 +47,6 @@ describe('device-first-bind (e2e)', () => {
     await app.init();
 
     characterService = moduleFixture.get<CharacterService>(CharacterService);
-    deviceService = moduleFixture.get<DeviceService>(DeviceService);
     virtualDeviceService =
       moduleFixture.get<VirtualDeviceService>(VirtualDeviceService);
     ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
@@ -67,73 +63,73 @@ describe('device-first-bind (e2e)', () => {
     await app.close();
   });
 
-  it('bind device', async () => {
+  it("bind device", async () => {
     const userMocked = await mockUser(true);
     const user = userMocked.user;
     const token = userMocked.token;
     const key = userMocked.key;
 
     const ttsModel = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     const voice = await voiceService.create({
-      name: 'xxx',
+      name: "xxx",
       ttsModelId: ttsModel.id,
-      parameter: 'xxx',
-      showcase: 'Test voice showcase',
-      voicer: 'Test voicer',
+      parameter: "xxx",
+      showcase: "Test voice showcase",
+      voicer: "Test voicer",
     });
     const tunedLLM = await tunedLLMService.create({
-      driver: 'xxx',
-      llm: 'sss',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
+      driver: "xxx",
+      llm: "sss",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
       key: faker.string.uuid(),
     });
     const character = await characterService.create({
-      avatar: 'xxx',
-      designer: { name: 'xxx' },
-      animator: { name: 'xxx' },
+      avatar: "xxx",
+      designer: { name: "xxx" },
+      animator: { name: "xxx" },
       gender: Gender.FEMALE,
-      intro: 'xxx',
-      name: 'xxx',
-      prompt: 'prompt',
+      intro: "xxx",
+      name: "xxx",
+      prompt: "prompt",
       type: CharacterType.IP,
       tagIds: [],
       voiceId: voice.id,
       tunedLLMId: tunedLLM.id,
-      bgColor: '#ffffff',
-      portraitPhotoUrl: 'https://xx.xx.xx',
-      story: 'xxx',
+      bgColor: "#ffffff",
+      portraitPhotoUrl: "https://xx.xx.xx",
+      story: "xxx",
     });
     const plan = await planService.create({
-      name: 'test plan name',
-      channelItems: [{ channel: PlanChannel.DEVICE_FIRST_BIND, config: 'sss' }],
+      name: "test plan name",
+      channelItems: [{ channel: PlanChannel.DEVICE_FIRST_BIND, config: "sss" }],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
-      originalPrice: '20',
-      discountPrice: '18.9',
-      firsttimePrice: '10.9',
+      originalPrice: "20",
+      discountPrice: "18.9",
+      firsttimePrice: "10.9",
       enableFirsttimePrice: true,
     });
 
     //App 创建虚拟设备
     const virtualDeviceResp = await request(app.getHttpServer())
-      .post('/virtual-devices')
+      .post("/virtual-devices")
       .send({
-        name: 'virtual-one',
-        avatar: 'https://avatars.githubusercontent.com/u/96055434',
+        name: "virtual-one",
+        avatar: "https://avatars.githubusercontent.com/u/96055434",
         uid: user.id,
         characterId: character.id,
       })
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(201);
     const virtualDevice: VirtualDevice = virtualDeviceResp.body;
     expect(virtualDevice).toBeDefined();
@@ -142,22 +138,16 @@ describe('device-first-bind (e2e)', () => {
     const uatRes = await restrictToken({
       body: {
         key,
-        expiresIn: '5m',
+        expiresIn: "5m",
       },
     });
     const uat: OnlyToken = uatRes.data;
     expect(uat).toBeDefined();
     // Device 初始化
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -172,9 +162,9 @@ describe('device-first-bind (e2e)', () => {
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@bind`)
       .send({ eid: device.eid })
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     const virtualDeviceFirstBind = await virtualDeviceService.get(
@@ -205,18 +195,18 @@ describe('device-first-bind (e2e)', () => {
     // 解绑
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@unbind`)
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(204);
 
     // 再次绑定
     await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@bind`)
       .send({ eid: device.eid })
-      .set('Authorization', `Bearer ${uat.token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${uat.token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     // 查看order, 不增加

@@ -1,14 +1,14 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { isObjectIdOrHexString, Model } from 'mongoose';
+import { Injectable, InternalServerErrorException } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { isObjectIdOrHexString, Model } from "mongoose";
 
-import { CounterService } from 'src/counter';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { CounterService } from "src/counter";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateProjectDto } from './dto/create-project.dto';
-import { ListProjectsQuery } from './dto/list-projects.dto';
-import { UpdateProjectDto } from './dto/update-project.dto';
-import { Project, ProjectDocument } from './entities/project.entity';
+import { CreateProjectDto } from "./dto/create-project.dto";
+import { ListProjectsQuery } from "./dto/list-projects.dto";
+import { UpdateProjectDto } from "./dto/update-project.dto";
+import { Project, ProjectDocument } from "./entities/project.entity";
 
 const TIMES = 3;
 
@@ -103,10 +103,10 @@ export class ProjectService {
 
   async generateShortId(length: number) {
     const set =
-      '0123456789abcdefghijklmnopqurstuvwxyzABCDEFGHIJKLMNOPQURSTUVWXYZ_-';
+      "0123456789abcdefghijklmnopqurstuvwxyzABCDEFGHIJKLMNOPQURSTUVWXYZ_-";
     const setLen = set.length;
 
-    let shortId = '';
+    let shortId = "";
     for (let i = 0; i < TIMES; i++) {
       for (let j = 0; j < length; j++) {
         const p = Math.floor(Math.random() * setLen);
@@ -120,9 +120,9 @@ export class ProjectService {
         return shortId;
       }
 
-      shortId = '';
+      shortId = "";
     }
 
-    throw new InternalServerErrorException('Generate shortId failed');
+    throw new InternalServerErrorException("Generate shortId failed");
   }
 }

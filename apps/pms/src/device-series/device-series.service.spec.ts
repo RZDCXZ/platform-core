@@ -1,25 +1,25 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { Counter, CounterSchema, CounterService } from 'src/counter';
+import { settings } from "src/config";
+import { Counter, CounterSchema, CounterService } from "src/counter";
 
-import { DeviceSeriesService } from './device-series.service';
-import { CreateDeviceSeriesDto } from './dto/create-device-series.dto';
+import { DeviceSeriesService } from "./device-series.service";
+import { CreateDeviceSeriesDto } from "./dto/create-device-series.dto";
 import {
   DeviceSeries,
   DeviceSeriesSchema,
-} from './entities/device-series.entity';
+} from "./entities/device-series.entity";
 
 const mockDeviceSeries = (seriesName: string): CreateDeviceSeriesDto => ({
   seriesName,
-  bu: 'Test device series business unit',
+  bu: "Test device series business unit",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-device-series-test`;
 
-describe('DeviceSeriesService', () => {
+describe("DeviceSeriesService", () => {
   let deviceSeriesService: DeviceSeriesService;
   let mongoConnection: Connection;
   let deviceSeriesModel: Model<DeviceSeries>;
@@ -66,39 +66,39 @@ describe('DeviceSeriesService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(deviceSeriesService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createDeviceSeries', () => {
-    it('should create a device series', async () => {
-      const toBeCreated = mockDeviceSeries('series-name-1');
+  describe("createDeviceSeries", () => {
+    it("should create a device series", async () => {
+      const toBeCreated = mockDeviceSeries("series-name-1");
       const deviceSeries = await deviceSeriesService.create(toBeCreated);
       expect(deviceSeries).toBeDefined();
       expect(deviceSeries).toMatchObject(toBeCreated);
     });
 
-    it('should create a device seller with increment mfrNo', async () => {
+    it("should create a device seller with increment mfrNo", async () => {
       for (let i = 1; i <= 30; i++) {
-        await deviceSeriesService.create(mockDeviceSeries('series-name'));
+        await deviceSeriesService.create(mockDeviceSeries("series-name"));
       }
       const deviceSeries = await deviceSeriesService.create(
-        mockDeviceSeries('series-name'),
+        mockDeviceSeries("series-name"),
       );
       expect(deviceSeries.seriesNo).toBe(31);
     });
   });
 
-  describe('updateDeviceSeries', () => {
-    it('should update a device series', async () => {
-      const toBeCreated = mockDeviceSeries('series-name-1');
+  describe("updateDeviceSeries", () => {
+    it("should update a device series", async () => {
+      const toBeCreated = mockDeviceSeries("series-name-1");
       const deviceSeries = await deviceSeriesService.create(toBeCreated);
-      const updateDoc = { seriesName: 'updated series name' };
+      const updateDoc = { seriesName: "updated series name" };
       const updated = await deviceSeriesService.update(
         deviceSeries.id,
         updateDoc,
@@ -108,38 +108,38 @@ describe('DeviceSeriesService', () => {
     });
   });
 
-  describe('listDeviceSeries', () => {
-    it('should list device series', async () => {
-      await deviceSeriesService.create(mockDeviceSeries('series-name-1'));
-      await deviceSeriesService.create(mockDeviceSeries('series-name-2'));
-      await deviceSeriesService.create(mockDeviceSeries('series-name-3'));
+  describe("listDeviceSeries", () => {
+    it("should list device series", async () => {
+      await deviceSeriesService.create(mockDeviceSeries("series-name-1"));
+      await deviceSeriesService.create(mockDeviceSeries("series-name-2"));
+      await deviceSeriesService.create(mockDeviceSeries("series-name-3"));
       const deviceSeriess = await deviceSeriesService.list({});
       expect(deviceSeriess).toBeDefined();
       expect(deviceSeriess).toHaveLength(3);
     });
   });
 
-  describe('countDeviceSeries', () => {
-    it('should count device series', async () => {
-      await deviceSeriesService.create(mockDeviceSeries('series-name-1'));
-      await deviceSeriesService.create(mockDeviceSeries('series-name-2'));
-      await deviceSeriesService.create(mockDeviceSeries('series-name-3'));
+  describe("countDeviceSeries", () => {
+    it("should count device series", async () => {
+      await deviceSeriesService.create(mockDeviceSeries("series-name-1"));
+      await deviceSeriesService.create(mockDeviceSeries("series-name-2"));
+      await deviceSeriesService.create(mockDeviceSeries("series-name-3"));
       const count = await deviceSeriesService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
 
-    it('should count device series by series no', async () => {
-      await deviceSeriesService.create(mockDeviceSeries('series-name-1'));
-      await deviceSeriesService.create(mockDeviceSeries('series-name-2'));
-      await deviceSeriesService.create(mockDeviceSeries('series-name-3'));
+    it("should count device series by series no", async () => {
+      await deviceSeriesService.create(mockDeviceSeries("series-name-1"));
+      await deviceSeriesService.create(mockDeviceSeries("series-name-2"));
+      await deviceSeriesService.create(mockDeviceSeries("series-name-3"));
       expect(await deviceSeriesService.count({ seriesNo: [1, 3] })).toBe(2);
     });
   });
 
-  describe('getDeviceSeries', () => {
-    it('should get a device series', async () => {
-      const toBeCreated = mockDeviceSeries('series-name-1');
+  describe("getDeviceSeries", () => {
+    it("should get a device series", async () => {
+      const toBeCreated = mockDeviceSeries("series-name-1");
       const deviceSeries = await deviceSeriesService.create(toBeCreated);
       const found = await deviceSeriesService.get(deviceSeries.id);
       expect(found).toBeDefined();
@@ -147,9 +147,9 @@ describe('DeviceSeriesService', () => {
     });
   });
 
-  describe('deleteDeviceSeries', () => {
-    it('should delete a device series', async () => {
-      const toBeCreated = mockDeviceSeries('series-name-1');
+  describe("deleteDeviceSeries", () => {
+    it("should delete a device series", async () => {
+      const toBeCreated = mockDeviceSeries("series-name-1");
       const deviceSeries = await deviceSeriesService.create(toBeCreated);
       const deleted = await deviceSeriesService.delete(deviceSeries.id);
       expect(deleted).toBeDefined();

@@ -1,2 +1,2 @@
-export * from './settings';
-export * from './storage';
+export * from "./settings";
+export * from "./storage";

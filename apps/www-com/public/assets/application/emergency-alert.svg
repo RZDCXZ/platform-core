@@ -1,0 +1,20 @@
+<svg width="136" height="85" viewBox="0 0 136 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path
+    d="M50.2771 12.1321C46.8802 6.91346 29.2796 15.9229 28.8412 20.4662C27.2239 28.3071 46.9851 67.1577 54.7614 64.0659C62.5377 60.9742 53.6739 17.3508 50.2771 12.1321Z"
+    fill="#FFE55E" />
+  <circle cx="58.4361" cy="73.9401" r="7.18925" transform="rotate(-16.8599 58.4361 73.9401)" fill="#FFE55E" />
+  <rect x="71.7344" y="73.4004" width="50.8778" height="11.0604" rx="5" transform="rotate(-3.15191 71.7344 73.4004)"
+    fill="#B8DCFF" />
+  <path
+    d="M77.5007 38.5771C78.0871 27.5975 87.4633 19.1721 98.4429 19.7585C109.422 20.3449 117.848 29.721 117.261 40.7007L116.053 63.3194C115.906 66.0769 113.551 68.1929 110.794 68.0456L81.019 66.4554C78.2615 66.3082 76.1455 63.9534 76.2927 61.1959L77.5007 38.5771Z"
+    fill="#B8DCFF" />
+  <path d="M108.286 16.4845L110.498 8.74219" stroke="#FFE55E" stroke-width="2" stroke-linecap="round" />
+  <path
+    d="M94.4608 26.9917C92.2487 27.5447 87.3821 29.5356 85.6125 33.0749C83.8428 36.6142 83.4004 41.5545 83.4004 43.5823"
+    stroke="white" stroke-width="2" stroke-linecap="round" />
+  <path d="M82.8467 48.0068V53.537" stroke="white" stroke-width="2" stroke-linecap="round" />
+  <path d="M113.816 19.8027L134.278 1" stroke="#FFE55E" stroke-width="2" stroke-linecap="round" />
+  <path d="M117.134 25.8857L124.323 23.1206" stroke="#FFE55E" stroke-width="2" stroke-linecap="round" />
+  <path d="M23.1211 60.1729L34.1815 67.3621" stroke="#FFE55E" stroke-width="2" stroke-linecap="round" />
+  <path d="M1 68.4683L34.1812 73.9985" stroke="#FFE55E" stroke-width="2" stroke-linecap="round" />
+</svg>

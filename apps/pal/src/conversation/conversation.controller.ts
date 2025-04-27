@@ -9,7 +9,7 @@ import {
   Param,
   Post,
   Query,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -17,28 +17,28 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { lodash } from '@repo/ts-utils/lodash';
+} from "@nestjs/swagger";
+import { lodash } from "@repo/ts-utils/lodash";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 import {
   DeviceLog,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
-} from 'src/device-log';
-import { Sort } from 'src/device-log/dto/list-device-log-by-timeline.dto';
-import { VirtualDeviceService } from 'src/virtual-device';
+} from "src/device-log";
+import { Sort } from "src/device-log/dto/list-device-log-by-timeline.dto";
+import { VirtualDeviceService } from "src/virtual-device";
 
 import {
   ConversationType,
   CreateConversationDto,
-} from './dto/create-conversation.dto';
-import { ListConversationQuery } from './dto/list-conversation.dto';
+} from "./dto/create-conversation.dto";
+import { ListConversationQuery } from "./dto/list-conversation.dto";
 
-@ApiTags('conversations')
+@ApiTags("conversations")
 @ApiBearerAuth()
-@Controller('conversations')
+@Controller("conversations")
 export class ConversationController {
   constructor(
     private readonly deviceLogService: DeviceLogService,
@@ -48,9 +48,9 @@ export class ConversationController {
   /**
    * Create conversation
    */
-  @ApiOperation({ operationId: 'createConversation' })
+  @ApiOperation({ operationId: "createConversation" })
   @ApiCreatedResponse({
-    description: 'The conversation has been successfully created.',
+    description: "The conversation has been successfully created.",
     type: DeviceLog,
   })
   @Post()
@@ -67,12 +67,12 @@ export class ConversationController {
     ) {
       try {
         const payloadObj = JSON.parse(createDto.payload);
-        const vid = lodash.get(payloadObj, 'virtualDeviceId');
-        const durationMilliSec = lodash.get(payloadObj, 'durationMilliSec');
+        const vid = lodash.get(payloadObj, "virtualDeviceId");
+        const durationMilliSec = lodash.get(payloadObj, "durationMilliSec");
         if (vid) {
           await this.virtualDeviceService.updateChatStatistics(
             vid,
-            durationMilliSec && typeof durationMilliSec === 'number'
+            durationMilliSec && typeof durationMilliSec === "number"
               ? durationMilliSec
               : 0,
           );
@@ -87,9 +87,9 @@ export class ConversationController {
   /**
    * List conversations
    */
-  @ApiOperation({ operationId: 'listConversations' })
+  @ApiOperation({ operationId: "listConversations" })
   @ApiOkResponse({
-    description: 'A paged array of conversation.',
+    description: "A paged array of conversation.",
     type: [DeviceLog],
   })
   @Get()
@@ -113,13 +113,13 @@ export class ConversationController {
   /**
    * Find conversation by id
    */
-  @ApiOperation({ operationId: 'getConversation' })
+  @ApiOperation({ operationId: "getConversation" })
   @ApiOkResponse({
-    description: 'The conversation with expected id.',
+    description: "The conversation with expected id.",
     type: DeviceLog,
   })
-  @Get(':conversationId')
-  async get(@Param('conversationId') conversationId: string) {
+  @Get(":conversationId")
+  async get(@Param("conversationId") conversationId: string) {
     const conversation = await this.deviceLogService.get(conversationId);
     if (!conversation || conversation.source !== DeviceLogSource.AIOT)
       throw new NotFoundException({
@@ -127,7 +127,7 @@ export class ConversationController {
         message: `conversation ${conversationId} not found.`,
         details: [
           {
-            field: 'conversationId',
+            field: "conversationId",
             message: `conversation ${conversationId} not found.`,
           },
         ],
@@ -138,15 +138,15 @@ export class ConversationController {
   /**
    * Find conversation from backup
    */
-  @ApiOperation({ operationId: 'getConversationFromBackup' })
+  @ApiOperation({ operationId: "getConversationFromBackup" })
   @ApiOkResponse({
-    description: 'The conversation from backup with expected id.',
+    description: "The conversation from backup with expected id.",
     type: DeviceLog,
   })
-  @Get('backups/:deviceLogBackupId/device-logs/:deviceLogId')
+  @Get("backups/:deviceLogBackupId/device-logs/:deviceLogId")
   async getFromBackup(
-    @Param('deviceLogBackupId') deviceLogBackupId: string,
-    @Param('deviceLogId') deviceLogId: string,
+    @Param("deviceLogBackupId") deviceLogBackupId: string,
+    @Param("deviceLogId") deviceLogId: string,
   ) {
     const conversation = await this.deviceLogService.getRecordByBackupId(
       deviceLogBackupId,
@@ -158,11 +158,11 @@ export class ConversationController {
         message: `conversation ${deviceLogId} from backups ${deviceLogBackupId} not found.`,
         details: [
           {
-            field: 'deviceLogBackupId',
+            field: "deviceLogBackupId",
             message: `conversation ${deviceLogId} from backups ${deviceLogBackupId} not found.`,
           },
           {
-            field: 'deviceLogId',
+            field: "deviceLogId",
             message: `conversation ${deviceLogId} from backups ${deviceLogBackupId} not found.`,
           },
         ],
@@ -173,11 +173,11 @@ export class ConversationController {
   /**
    * Delete conversation
    */
-  @ApiOperation({ operationId: 'deleteConversation' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteConversation" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':conversationId')
-  async delete(@Param('conversationId') conversationId: string) {
+  @Delete(":conversationId")
+  async delete(@Param("conversationId") conversationId: string) {
     const conversation = await this.deviceLogService.get(conversationId);
     if (!conversation || conversation.source !== DeviceLogSource.AIOT)
       throw new NotFoundException({
@@ -185,7 +185,7 @@ export class ConversationController {
         message: `conversation ${conversationId} not found.`,
         details: [
           {
-            field: 'conversationId',
+            field: "conversationId",
             message: `conversation ${conversationId} not found.`,
           },
         ],

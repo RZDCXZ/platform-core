@@ -1,10 +1,10 @@
-import fs from 'fs';
-import * as path from 'path';
+import fs from "fs";
+import * as path from "path";
 
-import { Injectable } from '@nestjs/common';
-import yaml from 'js-yaml';
-import { endsWith, intersection } from 'lodash';
-import pathToRegexp from 'path-to-regexp';
+import { Injectable } from "@nestjs/common";
+import yaml from "js-yaml";
+import { endsWith, intersection } from "lodash";
+import pathToRegexp from "path-to-regexp";
 
 export interface AccessRouteObject {
   method: string;
@@ -23,11 +23,11 @@ export class AccessControlService {
     if (!fs.existsSync(filePath)) {
       return null;
     }
-    if (endsWith(filePath, 'json')) {
+    if (endsWith(filePath, "json")) {
       return require(path.resolve(filePath));
     }
-    if (endsWith(filePath, 'yaml') || endsWith(filePath, 'yml')) {
-      const fData = fs.readFileSync(filePath, 'utf8');
+    if (endsWith(filePath, "yaml") || endsWith(filePath, "yml")) {
+      const fData = fs.readFileSync(filePath, "utf8");
       const accessMap = yaml.load(fData) as Record<string, string>;
       return accessMap;
     }
@@ -36,8 +36,8 @@ export class AccessControlService {
 
   getAccessRouteObject(routeMap: Record<string, string>): AccessRouteObject[] {
     return Object.entries(routeMap).map(([key, value]) => {
-      const [method = '', path = ''] = key
-        .split(',')
+      const [method = "", path = ""] = key
+        .split(",")
         .map((item) => item.trim());
       const roles = value;
       return { method, path, roles };
@@ -63,8 +63,8 @@ export class AccessControlService {
         return;
       }
 
-      if (item.method !== '*') {
-        const passMethods = item.method.split('|');
+      if (item.method !== "*") {
+        const passMethods = item.method.split("|");
         if (!passMethods.includes(method)) {
           return;
         }
@@ -84,15 +84,15 @@ export class AccessControlService {
    */
   checkRole(expectedRoles: string, actualRoles: string[]): boolean | null {
     let pass: boolean | null = null;
-    if (expectedRoles.startsWith('!')) {
+    if (expectedRoles.startsWith("!")) {
       // 反向权限控制, 包含这些角色的用户均不能访问
-      const deniedRoles = expectedRoles.substring(1).split(',');
+      const deniedRoles = expectedRoles.substring(1).split(",");
       if (intersection(deniedRoles, actualRoles).length > 0) {
         pass = false;
       }
     } else {
       // 正向权限控制, 包含这些角色的用户可以访问
-      const passRoles = expectedRoles.split(',');
+      const passRoles = expectedRoles.split(",");
       if (intersection(passRoles, actualRoles).length > 0) {
         pass = true;
       }

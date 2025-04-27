@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { PassportModule } from '@nestjs/passport';
+import { Module } from "@nestjs/common";
+import { PassportModule } from "@nestjs/passport";
 
-import { JwtStrategy } from './jwt.strategy';
+import { JwtStrategy } from "./jwt.strategy";
 
 @Module({
   imports: [
     PassportModule.register({
-      defaultStrategy: 'jwt',
+      defaultStrategy: "jwt",
       session: false,
     }),
   ],

@@ -1,16 +1,16 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateERPSyncRecordDto } from './dto/create-erp-sync-record.dto';
-import { ListERPSyncRecordQuery } from './dto/list-erp-sync-record.dto';
-import { UpdateERPSyncRecordDto } from './dto/update-erp-sync-record.dto';
+import { CreateERPSyncRecordDto } from "./dto/create-erp-sync-record.dto";
+import { ListERPSyncRecordQuery } from "./dto/list-erp-sync-record.dto";
+import { UpdateERPSyncRecordDto } from "./dto/update-erp-sync-record.dto";
 import {
   ERPSyncRecord,
   ERPSyncRecordDocument,
-} from './entities/erp-sync-record.entity';
+} from "./entities/erp-sync-record.entity";
 
 @Injectable()
 export class ERPSyncRecordService {

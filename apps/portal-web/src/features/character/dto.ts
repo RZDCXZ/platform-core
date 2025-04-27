@@ -1,0 +1,78 @@
+import type {
+  Character as BaseCharacter,
+  Tag as BaseTag,
+  TunedLLM as BaseTunedLLM,
+} from "@haivivi/pal-sdk-ts-fetch";
+
+import type { Character, Gender, Tag, TunedLLM } from "./types";
+
+const genderName: Record<Gender, string> = {
+  FEMALE: "Girl",
+  MALE: "Boy",
+  UNKNOWN: "Unknown",
+};
+
+export const toGenderName = (gender: Gender) => genderName[gender];
+
+export function toTag(tag: BaseTag): Tag {
+  return {
+    id: tag.id,
+    name: tag.name,
+    color: tag.color,
+    createAt: tag.createAt,
+    updateAt: tag.updateAt,
+    createBy: tag.createBy,
+    updateBy: tag.updateBy,
+  };
+}
+
+export function toTunedLLM(tunedLLM: BaseTunedLLM): TunedLLM {
+  return {
+    secrets: tunedLLM.secrets,
+    name: tunedLLM.name,
+    key: tunedLLM.key,
+    llm: tunedLLM.llm,
+    driver: tunedLLM.driver,
+    parameter: tunedLLM.parameter,
+    id: tunedLLM.id,
+    createAt: tunedLLM.createAt,
+    updateAt: tunedLLM.updateAt,
+    createBy: tunedLLM.createBy,
+    updateBy: tunedLLM.updateBy,
+  };
+}
+
+export function toCharacter(character: BaseCharacter): Character {
+  return {
+    type: character.type,
+    gender: character.gender,
+    age: character.age,
+    animator: character.animator,
+    avatar: character.avatar,
+    bgColor: character.bgColor,
+    designer: character.designer,
+    deviceNum: character.deviceNum,
+    intro: character.intro,
+    name: character.name,
+    parameter: character.parameter,
+    portraitPhotoUrl: character.portraitPhotoUrl,
+    prompt: character.prompt,
+    story: character.story,
+    tags: character.tags?.map(toTag),
+    tunedLLM: character.tunedLLM,
+    voice: character.voice,
+    displayOrder: character.displayOrder,
+    series: character.series,
+    keywords: character.keywords,
+    mediaAssets: character.mediaAssets,
+    layout: character.layout,
+    ageString: character.ageString,
+    genderString: character.genderString,
+    triggerCount: character.triggerCount,
+    id: character.id,
+    createAt: character.createAt,
+    updateAt: character.updateAt,
+    createBy: character.createBy,
+    updateBy: character.updateBy,
+  };
+}

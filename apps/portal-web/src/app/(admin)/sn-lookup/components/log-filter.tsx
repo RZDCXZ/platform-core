@@ -1,0 +1,89 @@
+"use client";
+
+import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { Button } from "@repo/ui/button";
+import { Card, CardBody } from "@repo/ui/cards";
+import { DatePicker } from "@repo/ui/date-picker";
+import { FormSelect } from "@repo/ui/forms";
+import { Bug } from "@repo/ui/icons";
+import { Tooltip } from "@repo/ui/tooltip";
+
+import { useLog } from "@/app/(admin)/sn-lookup/use-log";
+import type { DeviceLogType } from "@/features/device-logs";
+import { deviceLogTypeUiList } from "@/features/device-logs";
+import { useToast } from "@/hooks/use-toast";
+
+export function LogFilter() {
+  const {
+    currentTime,
+    hasNextPage,
+    canPrevPage,
+    onPrevPage,
+    onNextPage,
+    onTypeChange,
+    onTimeChange,
+    generateLogUrl,
+    control,
+    selectedTypes,
+  } = useLog();
+
+  const toaster = useToast();
+
+  return (
+    <Card className="mb-6 py-3 px-6">
+      <CardBody className="flex !flex-row items-center justify-between !p-0">
+        <div className="flex items-center text-sm">
+          <div className="w-14">类别：</div>
+          <FormSelect
+            className="border-0 text-base w-[200px]"
+            control={control}
+            id="type"
+            instanceId="type"
+            isMulti
+            name="type"
+            onChange={(selectedValues) => {
+              onTypeChange(selectedValues as DeviceLogType[]);
+            }}
+            options={deviceLogTypeUiList}
+            placeholder="请选择"
+            showClear
+            size="sm"
+            value={selectedTypes}
+          />
+        </div>
+        <div className="flex items-center">
+          <Button disabled={!canPrevPage} onClick={onPrevPage} size="sm">
+            上一页
+          </Button>
+          <div className="mx-2">
+            <DatePicker
+              className="w-[200px] h-[32px]"
+              dateFormat="yyyy-MM-dd HH:mm"
+              onConfirm={onTimeChange}
+              selected={currentTime}
+              showIcon
+              showTimeSelect
+            />
+          </div>
+          <Button disabled={!hasNextPage} onClick={onNextPage} size="sm">
+            下一页
+          </Button>
+
+          <Tooltip
+            dataTheme="light"
+            message="复制内容并发送给工程师检查"
+            position="top"
+          >
+            <Bug
+              className="cursor-pointer w-5 h-5 ml-2"
+              onClick={() => {
+                copyToClipboard(generateLogUrl());
+                toaster.success("链接已复制到剪贴板");
+              }}
+            />
+          </Tooltip>
+        </div>
+      </CardBody>
+    </Card>
+  );
+}

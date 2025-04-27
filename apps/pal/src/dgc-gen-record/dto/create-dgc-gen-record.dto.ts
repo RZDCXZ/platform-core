@@ -1,11 +1,11 @@
-import { PickType } from '@nestjs/swagger';
-import { IsMongoId, IsNotEmpty } from 'class-validator';
+import { PickType } from "@nestjs/swagger";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
-import { DgcGenRecordDoc } from '../entities/dgc-gen-record.entity';
+import { DgcGenRecordDoc } from "../entities/dgc-gen-record.entity";
 
 export class CreateDgcGenRecordDto extends PickType(DgcGenRecordDoc, [
-  'tags',
-  'quantity',
+  "tags",
+  "quantity",
 ]) {
   /**
    * 促销Id

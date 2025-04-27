@@ -15,10 +15,6 @@ on:
         description: "Axios SDK name without version"
         type: string
         required: false
-      fetch_sdk:
-        description: "Fetch SDK name without version"
-        type: string
-        required: true
       docker_image:
         description: "Docker image"
         type: string
@@ -31,17 +27,14 @@ on:
       axios_sdk_name:
         description: "New app axios sdk name"
         value: ${{ jobs.gen-axios-sdk-ts.outputs.sdk_name }}
-      fetch_sdk_name:
-        description: "New app fetch sdk name "
-        value: ${{ jobs.gen-fetch-sdk-ts.outputs.sdk_name }}
       docker_image_tag:
         description: "Docker image tag"
         value:  ${{ jobs.build.outputs.docker_image_tag }}
-    
+
 env:
   DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/${{ inputs.docker_image }}
 
-jobs:  
+jobs:
   build:
     runs-on: contabo-hosted
     outputs:
@@ -54,7 +47,7 @@ jobs:
         id: app-version
         uses: martinbeentjes/npm-get-version-action@v1.3.1
         with:
-          path: apps/${{ inputs.app_name }}
+          path: .
 
       - name: Docker meta
         id: meta
@@ -90,66 +83,6 @@ jobs:
       - name: Set docker image tag
         id: docker-image-tag
         run: echo "docker_image_tag=v${{ steps.app-version.outputs.current-version }}" >> $GITHUB_OUTPUT
-
-  gen-fetch-sdk-ts:
-    runs-on: contabo-hosted
-    if: ${{ inputs.should_publish_sdk }}
-    outputs:
-      sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - uses: pnpm/action-setup@v3
-        name: Install pnpm
-        with:
-          version: 9.6.0
-          run_install: false
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: |
-          echo "PNPM_STORE_PATH=$($(pnpm store path) | base64)" >> $GITHUB_OUTPUT
-
-      - name: Setup pnpm cache for github runner
-        uses: actions/cache@v4
-        with:
-          path: $(${{ steps.pnpm-cache.outputs.PNPM_STORE_PATH }} | base64 -d)
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build Package
-        run:  pnpm build --filter=@haivivi/${{ inputs.app_name }}-sdk-ts-fetch
-
-      - name: get-npm-version
-        id: package-version
-        uses: martinbeentjes/npm-get-version-action@v1.3.1
-        with:
-          path: packages/${{ inputs.app_name }}-sdk-ts
-
-      - name: Publish SDK
-        run: |
-          cd packages/${{ inputs.app_name }}-sdk-ts
-          npm publish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set sdk name
-        id: sdk-name
-        run: |
-          echo "sdk_name=${{ inputs.fetch_sdk }}@${{ steps.package-version.outputs.current-version }}" >> $GITHUB_OUTPUT
 
   gen-axios-sdk-ts:
     if: ${{ inputs.should_publish_sdk && inputs.axios_sdk }}

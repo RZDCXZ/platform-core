@@ -1,25 +1,25 @@
-import { Process, Processor } from '@nestjs/bull';
-import { forwardRef, Inject } from '@nestjs/common';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Job } from 'bull';
+import { Process, Processor } from "@nestjs/bull";
+import { forwardRef, Inject } from "@nestjs/common";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Job } from "bull";
 
-import { AchievementProgressService } from 'src/achievement-progress';
-import { JobResult } from 'src/common/job-result';
+import { AchievementProgressService } from "src/achievement-progress";
+import { JobResult } from "src/common/job-result";
 import {
   ACTION_PUBLISH_MSG_FOLLOW_UP,
   JOB_PUBLISH_MSG_FOLLOW_UP,
-} from 'src/config/constants';
-import { InboxMessageService } from 'src/inbox-message';
-import { ReportService } from 'src/report';
-import { UserService } from 'src/user';
+} from "src/config/constants";
+import { InboxMessageService } from "src/inbox-message";
+import { ReportService } from "src/report";
+import { UserService } from "src/user";
 
 import {
   MessageResourceType,
   MessageType,
   PublishMessage,
   PublishMessageStatus,
-} from './entities/publish-message.entity';
-import { PublishMessageService } from './publish-message.service';
+} from "./entities/publish-message.entity";
+import { PublishMessageService } from "./publish-message.service";
 
 @Processor(JOB_PUBLISH_MSG_FOLLOW_UP)
 export class PublishMessageProcessor {
@@ -38,10 +38,10 @@ export class PublishMessageProcessor {
   ): Promise<JobResult> {
     const result: JobResult = {
       success: true,
-      message: 'ok',
+      message: "ok",
     };
     try {
-      job.log('job started');
+      job.log("job started");
       const publishMessage = job.data as PublishMessage;
       await this.publishMessageService.updateStatus(
         publishMessage.id,
@@ -52,7 +52,7 @@ export class PublishMessageProcessor {
         publishMessage.id,
         PublishMessageStatus.DELIVERED,
       );
-      job.log('job finished');
+      job.log("job finished");
     } catch (e) {
       job.log(`job failed: ${e}`);
       result.success = false;

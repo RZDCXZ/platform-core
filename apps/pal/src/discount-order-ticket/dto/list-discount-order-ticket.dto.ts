@@ -4,36 +4,36 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
   IsMongoId,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
 import {
   DiscountOrderTicketDoc,
   DOTStatus,
-} from '../entities/discount-order-ticket.entity';
+} from "../entities/discount-order-ticket.entity";
 
-import { CreateDiscountOrderTicketDto } from './create-discount-order-ticket.dto';
+import { CreateDiscountOrderTicketDto } from "./create-discount-order-ticket.dto";
 
 const sortParams = getSortParams(DiscountOrderTicketDoc);
 
 export class ListDiscountOrderTicketQuery extends IntersectionType(
   PickType(PartialType(CreateDiscountOrderTicketDto), [
-    'customerId',
-    'planId',
-    'deviceSn',
+    "customerId",
+    "planId",
+    "deviceSn",
   ] as const),
-  OmitType(QueryDto, ['_sort']),
-  PickType(DiscountOrderTicketDoc, ['customerScope'] as const),
+  OmitType(QueryDto, ["_sort"]),
+  PickType(DiscountOrderTicketDoc, ["customerScope"] as const),
 ) {
   @IsOptional()
   @IsMongoId()

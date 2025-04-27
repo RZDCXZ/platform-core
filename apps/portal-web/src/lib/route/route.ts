@@ -1,0 +1,446 @@
+import { permissions } from "./permission";
+// @ts-ignore express 引用 0.1.7 版本
+import pathToRegexp from "path-to-regexp";
+
+export const routes = {
+  home: {
+    index: {
+      path: "/",
+    },
+  },
+  pages: {
+    auth: {
+      login: "/auth/login",
+      register: "/auth/register",
+      forgotPassword: "/auth/forgot-password",
+      resetPassword: "/auth/reset-password",
+    },
+    dashboard: {
+      path: "/dashboard",
+    },
+  },
+  apps: {
+    personal: {
+      index: {
+        path: "/personal/profile",
+      },
+      profile: {
+        index: {
+          path: "/personal/profile",
+        },
+        edit: {
+          path: "/personal/profile/edit",
+        },
+      },
+      password: {
+        index: {
+          path: "/personal/password",
+        },
+      },
+    },
+    portalWebsiteConfig: {
+      index: {
+        path: "/portal-website-config/base-info",
+      },
+      baseInfo: {
+        index: {
+          path: "/portal-website-config/base-info",
+          permissions: [permissions.portalWebsiteConfig.view],
+        },
+        edit: {
+          path: "/portal-website-config/base-info/edit",
+          permissions: [permissions.portalWebsiteConfig.edit],
+        },
+      },
+      menu: {
+        index: {
+          path: "/portal-website-config/menu",
+          permissions: [permissions.portalWebsiteConfig.view],
+        },
+        edit: {
+          path: "/portal-website-config/menu/edit",
+          permissions: [permissions.portalWebsiteConfig.edit],
+        },
+      },
+      ad: {
+        index: {
+          path: "/portal-website-config/ad",
+          permissions: [permissions.portalWebsiteConfig.view],
+        },
+        edit: {
+          path: "/portal-website-config/ad/edit",
+          permissions: [permissions.portalWebsiteConfig.edit],
+        },
+      },
+      app: {
+        index: {
+          path: "/portal-website-config/app",
+          permissions: [permissions.portalWebsiteConfig.view],
+        },
+        edit: {
+          path: "/portal-website-config/app/edit",
+          permissions: [permissions.portalWebsiteConfig.edit],
+        },
+      },
+    },
+    cdcc: {
+      index: {
+        path: "/cdcc/character",
+        permissions: [permissions.cdcc.view],
+      },
+      chatTopics: {
+        show: {
+          path: "/cdcc/character",
+          permissions: [permissions.cdcc.view],
+        },
+        character: {
+          view: {
+            path: (chatTopics: string): string =>
+              `/cdcc/character/${chatTopics}/chat-topics`,
+            permissions: [permissions.cdcc.view],
+          },
+        },
+      },
+    },
+    dce: {
+      index: {
+        path: "/dce/character/base-info",
+        permissions: [permissions.dce.view],
+      },
+      character: {
+        index: {
+          path: "/dce/character",
+        },
+        baseInfo: {
+          path: "/dce/character/base-info",
+          permissions: [permissions.dce.view],
+        },
+        techInfo: {
+          path: "/dce/character/tech-info",
+          permissions: [permissions.dce.view],
+        },
+        triggerInfo: {
+          path: "/dce/character/trigger-info",
+          permissions: [permissions.dce.view],
+        },
+      },
+      voice: {
+        index: {
+          path: "/dce/voice",
+          permissions: [permissions.dce.view],
+        },
+        baseInfo: {
+          path: "/dce/voice/base-info",
+          permissions: [permissions.dce.view],
+        },
+        techInfo: {
+          path: "/dce/voice/tech-info",
+          permissions: [permissions.dce.view],
+        },
+        edit: {
+          path: "/dce/voice/edit",
+          permissions: [permissions.dce.edit],
+        },
+      },
+      chatTopic: {
+        index: {
+          path: "/dce/chat-topic",
+        },
+        baseInfo: {
+          path: "/dce/chat-topic/base-info",
+          permissions: [permissions.dce.view],
+        },
+        techInfo: {
+          path: "/dce/chat-topic/tech-info",
+          permissions: [permissions.dce.view],
+        },
+        triggerInfo: {
+          path: "/dce/chat-topic/trigger-info",
+          permissions: [permissions.dce.view],
+        },
+      },
+    },
+    dcpam: {
+      index: {
+        path: "/dcpam/partners",
+        permission: permissions.dcpam.view,
+      },
+      partner: {
+        show: {
+          path: "/dcpam/partners",
+          permission: permissions.dcpam.view,
+        },
+        character: {
+          view: {
+            path: (partrner: string): string =>
+              `/dcpam/partners/${partrner}/characters`,
+            permission: permissions.dcpam.view,
+          },
+        },
+      },
+    },
+    dcps: {
+      index: {
+        path: "/dcps/series",
+        permission: permissions.dcps.view,
+      },
+      series: {
+        show: {
+          path: "/dcps/series",
+          permission: permissions.dcps.view,
+        },
+        character: {
+          view: {
+            path: (series: string): string =>
+              `/dcps/series/${series}/characters`,
+            permission: permissions.dcps.view,
+          },
+        },
+      },
+    },
+    partnerProfile: {
+      index: {
+        path: "/partner-profile/info",
+        permissions: [permissions.partnerProfile.view],
+      },
+      info: {
+        path: "/partner-profile/info",
+        permissions: [permissions.partnerProfile.view],
+      },
+      user: {
+        show: {
+          path: (id: string) => `/partner-profile/user-mgt/users/${id}`,
+          permissions: [permissions.partnerProfile.view],
+        },
+        create: {
+          path: "/partner-profile/user-mgt/users/create",
+          permissions: [permissions.partnerProfile.create],
+        },
+        edit: {
+          path: (id: string) => `/partner-profile/user-mgt/users/${id}/edit`,
+          permissions: [permissions.partnerProfile.edit],
+        },
+        view: {
+          path: "/partner-profile/user-mgt",
+          permissions: [permissions.partnerProfile.view],
+        },
+      },
+      namespace: {
+        show: {
+          path: (id: string) => `/partner-profile/user-mgt/namespaces/${id}`,
+          permissions: [permissions.partnerProfile.view],
+        },
+        create: {
+          path: "/partner-profile/user-mgt/namespaces/create",
+          permissions: [permissions.partnerProfile.create],
+        },
+        edit: {
+          path: (id: string) =>
+            `/partner-profile/user-mgt/namespaces/${id}/edit`,
+          permissions: [permissions.partnerProfile.edit],
+        },
+      },
+      wdt: {
+        warehouse: {
+          index: {
+            path: "/partner-profile/wdt/warehouse",
+            permissions: [permissions.wdt.view],
+          },
+          edit: {
+            path: "/partner-profile/wdt/warehouse/edit",
+            permissions: [permissions.wdt.edit],
+          },
+        },
+        store: {
+          index: {
+            path: "/partner-profile/wdt/store",
+            permissions: [permissions.wdt.view],
+          },
+          edit: {
+            path: "/partner-profile/wdt/store/edit",
+            permissions: [permissions.wdt.edit],
+          },
+        },
+      },
+    },
+    partner: {
+      index: {
+        path: "/partners",
+        permissions: [permissions.partner.view],
+      },
+      show: {
+        path: (id: string) => `/partners/${id}`,
+        permissions: [permissions.partner.view],
+      },
+      create: {
+        path: "/partners/create",
+        permissions: [permissions.partner.create],
+      },
+      edit: {
+        path: (id: string) => `/partners/${id}/edit`,
+        permissions: [permissions.partner.edit],
+      },
+    },
+    resource: {
+      index: {
+        path: "/resources",
+        permissions: [permissions.resource.view],
+      },
+      create: {
+        path: "/resources/create",
+        permissions: [permissions.resource.create],
+      },
+      show: {
+        path: (id: string) => `/resources/${id}`,
+        permissions: [permissions.resource.view],
+      },
+      edit: {
+        path: (id: string) => `/resources/${id}/edit`,
+        permissions: [permissions.resource.edit],
+      },
+    },
+    resourceLabels: {
+      index: {
+        path: "/resources/labels",
+        permissions: [permissions.resourceLabels.view],
+      },
+      show: {
+        path: (id: string) => `/resources/labels/${id}`,
+        permissions: [permissions.resourceLabels.view],
+      },
+      create: {
+        path: "/resources/labels/create",
+        permissions: [permissions.resourceLabels.create],
+      },
+      edit: {
+        path: (id: string) => `/resources/labels/${id}/edit`,
+        permissions: [permissions.resourceLabels.edit],
+      },
+      bulkCreateResource: {
+        path: (id: string) => `/resources/labels/${id}/bulk-create-resource`,
+        permissions: [permissions.resource.create],
+      },
+    },
+    stock: {
+      index: {
+        path: "/stock/stats",
+        permissions: [permissions.stock.view],
+      },
+      stats: {
+        path: "/stock/stats",
+        permissions: [permissions.stock.view],
+      },
+      items: {
+        path: "/stock/items",
+        permissions: [permissions.stock.view],
+      },
+      reseller: {
+        index: {
+          path: "/stock/reseller",
+          permissions: [permissions.reseller.view],
+        },
+        create: {
+          path: "/stock/reseller/create",
+          permissions: [permissions.reseller.create],
+        },
+        show: {
+          path: (id: string) => `/stock/reseller/${id}`,
+          permissions: [permissions.reseller.view],
+        },
+        edit: {
+          path: (id: string) => `/stock/reseller/${id}/edit`,
+          permissions: [permissions.reseller.edit],
+        },
+      },
+      erpSync: {
+        index: {
+          path: "/stock/erp-sync",
+          permissions: [permissions.erpSync.view],
+        },
+        create: {
+          path: "/stock/erp-sync",
+          permissions: [permissions.erpSync.create],
+        },
+      },
+    },
+    snLookup: {
+      index: {
+        path: "/sn-lookup/sn",
+        permissions: [permissions.sn.view],
+      },
+      sn: {
+        index: {
+          path: "/sn-lookup/sn",
+          permissions: [permissions.sn.view],
+        },
+        baseInfo: {
+          path: (sn: string) => `/sn-lookup/sn/${sn}/base-info`,
+          permissions: [permissions.sn.view],
+        },
+        log: {
+          path: (sn: string) => `/sn-lookup/sn/${sn}/log`,
+          permissions: [permissions.sn.view],
+        },
+      },
+      order: {
+        index: {
+          path: "/sn-lookup/order",
+          permissions: [permissions.sn.view],
+        },
+        snList: {
+          path: (order: string) => `/sn-lookup/order/${order}`,
+          permissions: [permissions.sn.view],
+        },
+        sn: {
+          baseInfo: {
+            path: (order: string, sn: string) =>
+              `/sn-lookup/order/${order}/sn/${sn}/base-info`,
+            permissions: [permissions.sn.view],
+          },
+          log: {
+            path: (order: string, sn: string) =>
+              `/sn-lookup/order/${order}/sn/${sn}/log`,
+            permissions: [permissions.sn.view],
+          },
+        },
+      },
+    },
+  },
+};
+
+// 用来查找页面权限的函数
+export const findPermissionForPath = (pathName: string): string[] | null => {
+  // 递归查找路径并返回权限
+  const findInRoutes = (routeObject: any): string[] | null => {
+    for (const key in routeObject) {
+      const route = routeObject[key];
+
+      // 路径是一个字符串
+      if (typeof route === "object" && route.path) {
+        // 如果是直接的路径匹配
+        if (route.path === pathName) {
+          return route.permissions ? route.permissions : null;
+        }
+
+        // 如果路径是函数，尝试用正则匹配
+        if (typeof route.path === "function") {
+          const dynamicPath = route.path(":id");
+          // 使用 path-to-regexp 将路径模板转为正则表达式
+          const pathRegex = pathToRegexp(dynamicPath);
+          if (pathRegex.test(pathName)) {
+            return route.permissions ? route.permissions : null;
+          }
+        }
+      }
+
+      // 如果有子路由，递归查找
+      if (typeof route === "object") {
+        const result = findInRoutes(route);
+        if (result) return result;
+      }
+    }
+    return null; // 没有找到权限
+  };
+
+  return findInRoutes(routes);
+};

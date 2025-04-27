@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,31 +19,31 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CountProductDto } from './dto/count-product.dto';
-import { CreateProductDto } from './dto/create-product.dto';
-import { ListProductQuery } from './dto/list-product.dto';
-import { UpdateProductDto } from './dto/update-product.dto';
-import { ProductCountResult } from './entities/product-count.result.entity';
-import { Product } from './entities/product.entity';
-import { ProductService } from './product.service';
+import { CountProductDto } from "./dto/count-product.dto";
+import { CreateProductDto } from "./dto/create-product.dto";
+import { ListProductQuery } from "./dto/list-product.dto";
+import { UpdateProductDto } from "./dto/update-product.dto";
+import { ProductCountResult } from "./entities/product-count.result.entity";
+import { Product } from "./entities/product.entity";
+import { ProductService } from "./product.service";
 
-@ApiTags('product')
+@ApiTags("product")
 @ApiBearerAuth()
-@Controller('products')
+@Controller("products")
 export class ProductController {
   constructor(private readonly productService: ProductService) {}
 
   /**
    * Create Product
    */
-  @ApiOperation({ operationId: 'createProduct' })
+  @ApiOperation({ operationId: "createProduct" })
   @ApiCreatedResponse({
-    description: 'The Product has been successfully created.',
+    description: "The Product has been successfully created.",
     type: Product,
   })
   @Post()
@@ -54,28 +54,34 @@ export class ProductController {
   /**
    * List Product
    */
-  @ApiOperation({ operationId: 'listProducts' })
+  @ApiOperation({ operationId: "listProducts" })
   @ApiOkResponse({
-    description: 'A paged array of Product.',
+    description: "A paged array of Product.",
     type: [Product],
   })
   @Get()
   async list(@Query() query: ListProductQuery, @Res() res: Response) {
-    const count = await this.productService.count(query);
     const data = await this.productService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.productService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * count product
    */
-  @ApiOperation({ operationId: 'countProduct' })
+  @ApiOperation({ operationId: "countProduct" })
   @ApiOkResponse({
-    description: 'The total number of product',
+    description: "The total number of product",
     type: ProductCountResult,
   })
-  @Get('@count')
+  @Get("@count")
   async countProduct(@Query() query: CountProductDto) {
     const count = await this.productService.count(query);
     return { count };
@@ -84,13 +90,13 @@ export class ProductController {
   /**
    * Find Product by id
    */
-  @ApiOperation({ operationId: 'getProduct' })
+  @ApiOperation({ operationId: "getProduct" })
   @ApiOkResponse({
-    description: 'The Product with expected id.',
+    description: "The Product with expected id.",
     type: Product,
   })
-  @Get(':productId')
-  async get(@Param('productId') productId: string) {
+  @Get(":productId")
+  async get(@Param("productId") productId: string) {
     const product = await this.productService.get(productId);
     if (!product)
       throw new NotFoundException({
@@ -99,7 +105,7 @@ export class ProductController {
         details: [
           {
             message: `Product ${productId} not found.`,
-            field: 'productId',
+            field: "productId",
           },
         ],
       });
@@ -109,14 +115,14 @@ export class ProductController {
   /**
    * Update Product
    */
-  @ApiOperation({ operationId: 'updateProduct' })
+  @ApiOperation({ operationId: "updateProduct" })
   @ApiOkResponse({
-    description: 'The Product updated.',
+    description: "The Product updated.",
     type: Product,
   })
-  @Patch(':productId')
+  @Patch(":productId")
   async update(
-    @Param('productId') productId: string,
+    @Param("productId") productId: string,
     @Body() updateDto: UpdateProductDto,
   ) {
     const product = await this.productService.update(productId, updateDto);
@@ -127,7 +133,7 @@ export class ProductController {
         details: [
           {
             message: `Product ${productId} not found.`,
-            field: 'productId',
+            field: "productId",
           },
         ],
       });
@@ -137,11 +143,11 @@ export class ProductController {
   /**
    * Delete Product
    */
-  @ApiOperation({ operationId: 'deleteProduct' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteProduct" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':productId')
-  async delete(@Param('productId') productId: string) {
+  @Delete(":productId")
+  async delete(@Param("productId") productId: string) {
     await this.productService.delete(productId);
   }
 }

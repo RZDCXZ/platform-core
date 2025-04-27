@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreateSubscriptionDto } from './dto/create-subscription.dto';
-import { ListSubscriptionQuery } from './dto/list-subscription.dto';
-import { UpdateSubscriptionDto } from './dto/update-subscription.dto';
-import { Subscription } from './entities/subscription.entity';
-import { SubscriptionService } from './subscription.service';
+import { CreateSubscriptionDto } from "./dto/create-subscription.dto";
+import { ListSubscriptionQuery } from "./dto/list-subscription.dto";
+import { UpdateSubscriptionDto } from "./dto/update-subscription.dto";
+import { Subscription } from "./entities/subscription.entity";
+import { SubscriptionService } from "./subscription.service";
 
-@ApiTags('subscriptions')
+@ApiTags("subscriptions")
 @ApiBearerAuth()
-@Controller('subscriptions')
+@Controller("subscriptions")
 export class SubscriptionController {
   constructor(private readonly subscriptionService: SubscriptionService) {}
 
   /**
    * Create Subscription
    */
-  @ApiOperation({ operationId: 'createSubscription' })
+  @ApiOperation({ operationId: "createSubscription" })
   @ApiCreatedResponse({
-    description: 'The subscription has been successfully created.',
+    description: "The subscription has been successfully created.",
     type: Subscription,
   })
   @Post()
@@ -52,29 +52,35 @@ export class SubscriptionController {
   /**
    * List Subscriptions
    */
-  @ApiOperation({ operationId: 'listSubscriptions' })
+  @ApiOperation({ operationId: "listSubscriptions" })
   @ApiOkResponse({
-    description: 'A paged array of subscription.',
+    description: "A paged array of subscription.",
     type: [Subscription],
   })
   @Get()
   async list(@Query() query: ListSubscriptionQuery, @Res() res: Response) {
-    const count = await this.subscriptionService.count(query);
     const data = await this.subscriptionService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.subscriptionService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find Subscription by id
    */
-  @ApiOperation({ operationId: 'getSubscription' })
+  @ApiOperation({ operationId: "getSubscription" })
   @ApiOkResponse({
-    description: 'The subscription with expected id.',
+    description: "The subscription with expected id.",
     type: Subscription,
   })
-  @Get(':subscriptionId')
-  async get(@Param('subscriptionId') subscriptionId: string) {
+  @Get(":subscriptionId")
+  async get(@Param("subscriptionId") subscriptionId: string) {
     const Subscription = await this.subscriptionService.get(subscriptionId);
     if (!Subscription)
       throw new NotFoundException({
@@ -82,7 +88,7 @@ export class SubscriptionController {
         message: `Subscription ${subscriptionId} not found.`,
         details: [
           {
-            field: 'subscriptionId',
+            field: "subscriptionId",
             message: `Subscription ${subscriptionId} not found.`,
           },
         ],
@@ -93,14 +99,14 @@ export class SubscriptionController {
   /**
    * Update Subscription
    */
-  @ApiOperation({ operationId: 'updateSubscription' })
+  @ApiOperation({ operationId: "updateSubscription" })
   @ApiOkResponse({
-    description: 'The subscription updated.',
+    description: "The subscription updated.",
     type: Subscription,
   })
-  @Patch(':subscriptionId')
+  @Patch(":subscriptionId")
   async update(
-    @Param('subscriptionId') subscriptionId: string,
+    @Param("subscriptionId") subscriptionId: string,
     @Body() updateDto: UpdateSubscriptionDto,
   ) {
     const Subscription = await this.subscriptionService.update(
@@ -113,7 +119,7 @@ export class SubscriptionController {
         message: `Subscription ${subscriptionId} not found.`,
         details: [
           {
-            field: 'subscriptionId',
+            field: "subscriptionId",
             message: `Subscription ${subscriptionId} not found.`,
           },
         ],
@@ -124,11 +130,11 @@ export class SubscriptionController {
   /**
    * Delete Subscription
    */
-  @ApiOperation({ operationId: 'deleteSubscription' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteSubscription" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':subscriptionId')
-  async delete(@Param('subscriptionId') subscriptionId: string) {
+  @Delete(":subscriptionId")
+  async delete(@Param("subscriptionId") subscriptionId: string) {
     await this.subscriptionService.delete(subscriptionId);
   }
 }

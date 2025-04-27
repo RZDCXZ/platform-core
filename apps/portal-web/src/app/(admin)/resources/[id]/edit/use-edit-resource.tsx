@@ -1,0 +1,87 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+
+import { updqateResourceById } from "@/app/(admin)/resources/action";
+import type { EditResourceSchemaType } from "@/app/(admin)/resources/schema";
+import { editResourceSchema } from "@/app/(admin)/resources/schema";
+import type { Resource } from "@/features/resource";
+import type { ResourceLabel } from "@/features/resource-label";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/route";
+
+interface HookProp {
+  resource: Resource;
+  labels: ResourceLabel[];
+  id: string;
+}
+const useHook = ({ resource, labels, id }: HookProp) => {
+  const toaster = useToast();
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const labelOptions = useMemo(
+    () =>
+      labels
+        .filter((item) => item.id)
+
+        .map((label) => ({ label: label.name, value: label.id })),
+    [labels],
+  );
+  const { control, handleSubmit, setValue, setError, formState } =
+    useForm<EditResourceSchemaType>({
+      resolver: zodResolver(editResourceSchema),
+      defaultValues: {
+        name: resource.name,
+        url: resource.url,
+        labelIds: (resource.labels || []).map((label) => label.id),
+        key: resource.key,
+        contentType: resource.contentType || "",
+        partnerId: id,
+      },
+    });
+
+  const setErrors = (errors: Record<string, string>) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+    Object.entries(errors).forEach(([key, value]: any[]) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-assignment -- 这里受到返回值的问题，只能是 any
+      setError(key, { message: value });
+    });
+  };
+
+  const onSubmit = handleSubmit(async (data) => {
+    setIsLoading(true);
+    const response = await updqateResourceById(resource.id, data);
+    if (response.success) {
+      toaster.success("资源已更新");
+      router.push(routes.apps.resource.index.path);
+    } else if (response.errors) {
+      setErrors(response.errors);
+    } else {
+      toaster.error(response.message || "资源更新失败");
+    }
+    setIsLoading(false);
+  });
+
+  const handleCancel = () => {
+    router.back();
+  };
+
+  return {
+    control,
+    setValue,
+    onSubmit,
+    handleCancel,
+    resource,
+    isLoading,
+    labelOptions,
+    formState,
+  };
+};
+
+const [useEditResource, EditResourceProvider] = createHookedContext(useHook);
+export { EditResourceProvider, useEditResource };

@@ -1,24 +1,24 @@
-import { Injectable } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
 import {
   EVENT_VOICE_CREATED,
   EVENT_VOICE_DELETED,
   EVENT_VOICE_UPDATED,
-} from 'src/config/constants';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+} from "src/config/constants";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateVoiceDto } from './dto/create-voice.dto';
-import { ListVoiceQuery } from './dto/list-voice.dto';
-import { UpdateVoiceDto } from './dto/update-voice.dto';
-import { Voice, VoiceDocument } from './entities/voice.entity';
+import { CreateVoiceDto } from "./dto/create-voice.dto";
+import { ListVoiceQuery } from "./dto/list-voice.dto";
+import { UpdateVoiceDto } from "./dto/update-voice.dto";
+import { Voice, VoiceDocument } from "./entities/voice.entity";
 import {
   VoiceCreatedEvent,
   VoiceDeletedEvent,
   VoiceUpdatedEvent,
-} from './voice.events';
+} from "./voice.events";
 
 const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
   const { ttsModelId, ...rest } = obj;
@@ -73,8 +73,8 @@ export class VoiceService {
   async update(id: string, updateDto: UpdateVoiceDto): Promise<VoiceDocument> {
     // 判断 `showcaseAudio` 是否为 null 或空字符串
     const updateData: any = { $set: changeDto(updateDto) };
-    if (updateDto.showcaseAudio === null || updateDto.showcaseAudio === '') {
-      updateData['$unset'] = { showcaseAudio: '' }; // 使用 `$unset` 移除 `showcaseAudio` 字段
+    if (updateDto.showcaseAudio === null || updateDto.showcaseAudio === "") {
+      updateData["$unset"] = { showcaseAudio: "" }; // 使用 `$unset` 移除 `showcaseAudio` 字段
       delete (updateData.$set as any).showcaseAudio; // 删除原始的 `showcaseAudio` 字段以避免冲突
     }
     const updatedVoice = await this.VoiceModel.findByIdAndUpdate(

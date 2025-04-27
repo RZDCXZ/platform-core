@@ -1,16 +1,16 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateAchievementTypeDto } from './dto/create-achievement-type.dto';
-import { ListAchievementTypeQuery } from './dto/list-achievement-type.dto';
-import { UpdateAchievementTypeDto } from './dto/update-achievement-type.dto';
+import { CreateAchievementTypeDto } from "./dto/create-achievement-type.dto";
+import { ListAchievementTypeQuery } from "./dto/list-achievement-type.dto";
+import { UpdateAchievementTypeDto } from "./dto/update-achievement-type.dto";
 import {
   AchievementType,
   AchievementTypeDocument,
-} from './entities/achievement-type.entity';
+} from "./entities/achievement-type.entity";
 
 @Injectable()
 export class AchievementTypeService {

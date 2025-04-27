@@ -1,32 +1,32 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
-import { UserService } from 'src/user';
+import { settings } from "src/config";
+import { UserService } from "src/user";
 
-import { CreatePublishMessageDto } from './dto/create-publish-message.dto';
+import { CreatePublishMessageDto } from "./dto/create-publish-message.dto";
 import {
   MessageType,
   PublishMessage,
   PublishMessageSchema,
-} from './entities/publish-message.entity';
-import { PublishMessageService } from './publish-message.service';
+} from "./entities/publish-message.entity";
+import { PublishMessageService } from "./publish-message.service";
 
-const mockUid = 'test-uid-1';
+const mockUid = "test-uid-1";
 const mockPublishMessage = (): CreatePublishMessageDto => ({
-  title: 'test-tile-1',
+  title: "test-tile-1",
   type: MessageType.VD_REPORT_CREATED,
-  subtitle: 'test-subtitle-1',
+  subtitle: "test-subtitle-1",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-publish-message-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('PublishMessageService', () => {
+describe("PublishMessageService", () => {
   let publishMessageService: PublishMessageService;
   let mongoConnection: Connection;
   let publishMessageModel: Model<PublishMessage>;
@@ -56,7 +56,7 @@ describe('PublishMessageService', () => {
       data: {
         id: mockUid,
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -75,17 +75,17 @@ describe('PublishMessageService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(publishMessageService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createPublishMessage', () => {
-    it('should create a publish message', async () => {
+  describe("createPublishMessage", () => {
+    it("should create a publish message", async () => {
       const toBeCreated = mockPublishMessage();
       const publishMessage = await publishMessageService.create(
         toBeCreated,
@@ -96,8 +96,8 @@ describe('PublishMessageService', () => {
     });
   });
 
-  describe('listPublishMessage', () => {
-    it('should list array of publish messages', async () => {
+  describe("listPublishMessage", () => {
+    it("should list array of publish messages", async () => {
       await publishMessageService.create(mockPublishMessage(), mockUid);
       await publishMessageService.create(mockPublishMessage(), mockUid);
       await publishMessageService.create(mockPublishMessage(), mockUid);
@@ -107,8 +107,8 @@ describe('PublishMessageService', () => {
     });
   });
 
-  describe('countPublishMessage', () => {
-    it('should return count of publish messages', async () => {
+  describe("countPublishMessage", () => {
+    it("should return count of publish messages", async () => {
       await publishMessageService.create(mockPublishMessage(), mockUid);
       await publishMessageService.create(mockPublishMessage(), mockUid);
       await publishMessageService.create(mockPublishMessage(), mockUid);
@@ -118,8 +118,8 @@ describe('PublishMessageService', () => {
     });
   });
 
-  describe('getPublishMessage', () => {
-    it('should return device when there is one', async () => {
+  describe("getPublishMessage", () => {
+    it("should return device when there is one", async () => {
       const toBeCreated = mockPublishMessage();
       const publishMessage = await publishMessageService.create(
         toBeCreated,

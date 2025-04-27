@@ -1,6 +1,6 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 
-import { SerialNumber } from './sn';
+import { SerialNumber } from "./sn";
 
 const checkSnStr = (str: string): boolean => {
   if (str.length !== 16) {
@@ -18,14 +18,14 @@ const checkSnStr = (str: string): boolean => {
     }
   }
 
-  if (str.includes('=')) {
+  if (str.includes("=")) {
     return false;
   }
 
   return true;
 };
-describe('sn', () => {
-  it('should generate crypto serial number', () => {
+describe("sn", () => {
+  it("should generate crypto serial number", () => {
     for (let index = 0; index < 1000; index++) {
       const testCase = {
         manufacturer: faker.number.int({ min: 1, max: 1023 }),
@@ -48,19 +48,19 @@ describe('sn', () => {
       expect(decodeSn.year).toBe(testCase.year);
 
       // 校验可读字符串
-      const arr = sn.readableString.split('-');
-      expect(arr[0]).toBe('YS1');
+      const arr = sn.readableString.split("-");
+      expect(arr[0]).toBe("YS1");
       expect(arr[1]).toBe(
-        testCase.model.toString(16).padStart(5, '0').toUpperCase(),
+        testCase.model.toString(16).padStart(5, "0").toUpperCase(),
       );
       expect(arr[2]).toBe(
-        testCase.manufacturer.toString(16).padStart(3, '0').toUpperCase(),
+        testCase.manufacturer.toString(16).padStart(3, "0").toUpperCase(),
       );
       expect(arr[3]).toBe(
-        testCase.salesChannel.toString(16).padStart(3, '0').toUpperCase(),
+        testCase.salesChannel.toString(16).padStart(3, "0").toUpperCase(),
       );
       expect(arr[4]).toBe(
-        `${testCase.year.toString().substring(2)}${testCase.week.toString().padStart(2, '0')}`,
+        `${testCase.year.toString().substring(2)}${testCase.week.toString().padStart(2, "0")}`,
       );
       expect(arr[5].length).toBe(8);
     }

@@ -2,22 +2,22 @@ import {
   Inject,
   Injectable,
   PreconditionFailedException,
-} from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { plainToInstance } from 'class-transformer';
-import { Model } from 'mongoose';
-import { RedisClientType } from 'redis';
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { plainToInstance } from "class-transformer";
+import { Model } from "mongoose";
+import { RedisClientType } from "redis";
 
-import { errCodes } from 'src/common';
-import { settings } from 'src/config';
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { errCodes } from "src/common";
+import { settings } from "src/config";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { AgentStateDto } from './dto/agent-state.dto';
-import { CreateAgentDto } from './dto/create-agent.dto';
-import { ListAgentQuery } from './dto/list-agent.dto';
-import { UpdateAgentDto } from './dto/update-agent.dto';
-import { AgentState } from './entities/agent-state.entity';
-import { Agent, AgentDocument } from './entities/agent.entity';
+import { AgentStateDto } from "./dto/agent-state.dto";
+import { CreateAgentDto } from "./dto/create-agent.dto";
+import { ListAgentQuery } from "./dto/list-agent.dto";
+import { UpdateAgentDto } from "./dto/update-agent.dto";
+import { AgentState } from "./entities/agent-state.entity";
+import { Agent, AgentDocument } from "./entities/agent.entity";
 
 function wrapFilter(projectId: string, filter: any) {
   return {
@@ -30,7 +30,7 @@ function wrapFilter(projectId: string, filter: any) {
 export class AgentService {
   constructor(
     @InjectModel(Agent.name) private readonly agentModel: Model<AgentDocument>,
-    @Inject('REDIS_CLIENT') private readonly redisClient: RedisClientType,
+    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType,
   ) {}
 
   private getRedisKey(agentId: string) {

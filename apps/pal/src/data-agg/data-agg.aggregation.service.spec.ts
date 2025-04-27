@@ -1,37 +1,37 @@
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { EventEmitter2 } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
 import {
   Character,
   CharacterSchema,
   CharacterService,
   CharacterType,
-} from 'src/character';
-import { settings } from 'src/config';
-import { Tag, TagSchema } from 'src/tag';
+} from "src/character";
+import { settings } from "src/config";
+import { Tag, TagSchema } from "src/tag";
 
-import { DataAggAggregationService } from './data-agg.aggregation.service';
-import { DataAggService } from './data-agg.service';
-import { CreateHourlyAggregationDto } from './dto/create-hourly-aggregation.dto';
+import { DataAggAggregationService } from "./data-agg.aggregation.service";
+import { DataAggService } from "./data-agg.service";
+import { CreateHourlyAggregationDto } from "./dto/create-hourly-aggregation.dto";
 import {
   HourlyAggregation,
   HourlyAggregationSchema,
   HourlyAggregationType,
-} from './entities/hourly-aggregation.entity';
+} from "./entities/hourly-aggregation.entity";
 
 const characterId1 = new ObjectId().toString();
 const characterId2 = new ObjectId().toString();
 const gearId1 = new ObjectId().toString();
 const gearId2 = new ObjectId().toString();
-const userScope1 = 'user scope 1';
-const userScope2 = 'user scope 2';
+const userScope1 = "user scope 1";
+const userScope2 = "user scope 2";
 const series1 = 1;
 const series2 = 2;
-const expectTimezone = 'Asia/Shanghai';
+const expectTimezone = "Asia/Shanghai";
 const chatTopicId1 = new ObjectId().toString();
 const chatTopicId2 = new ObjectId().toString();
 
@@ -40,14 +40,14 @@ const mockCharactersData = () => {
     {
       _id: characterId1,
       type: CharacterType.IP,
-      name: 'Test Character 1',
+      name: "Test Character 1",
       series: [series1],
       deviceNum: 5,
     },
     {
       _id: characterId2,
       type: CharacterType.PRESET,
-      name: 'Test Character 2',
+      name: "Test Character 2",
       series: [series1, series2],
       deviceNum: 10,
     },
@@ -59,8 +59,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     {
       characterId: characterId1,
       type: HourlyAggregationType.HOURLY_EVENT,
-      startTime: dayjs.tz('2024-01-01 12:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-01 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-01 12:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-01 12:59:59", expectTimezone).toDate(),
       onlineDevices: [gearId1],
       userScope: userScope1,
       series: series1,
@@ -71,8 +71,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     },
     {
       type: HourlyAggregationType.GEAR_ACTIVE,
-      startTime: dayjs.tz('2024-01-01 12:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-01 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-01 12:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-01 12:59:59", expectTimezone).toDate(),
       activatedDevicesCount: 10,
       userScope: userScope1,
       series: series1,
@@ -80,8 +80,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     {
       characterId: characterId1,
       type: HourlyAggregationType.HOURLY_EVENT,
-      startTime: dayjs.tz('2024-01-01 14:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-01 14:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-01 14:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-01 14:59:59", expectTimezone).toDate(),
       onlineDevices: [gearId2],
       userScope: userScope2,
       series: series2,
@@ -92,8 +92,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     },
     {
       type: HourlyAggregationType.GEAR_ACTIVE,
-      startTime: dayjs.tz('2024-01-01 14:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-01 14:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-01 14:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-01 14:59:59", expectTimezone).toDate(),
       activatedDevicesCount: 13,
       userScope: userScope2,
       series: series2,
@@ -101,8 +101,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     {
       characterId: characterId1,
       type: HourlyAggregationType.HOURLY_EVENT,
-      startTime: dayjs.tz('2024-01-02 12:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-02 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-02 12:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-02 12:59:59", expectTimezone).toDate(),
       onlineDevices: [gearId1],
       userScope: userScope1,
       series: series1,
@@ -113,8 +113,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     },
     {
       type: HourlyAggregationType.GEAR_ACTIVE,
-      startTime: dayjs.tz('2024-01-02 12:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-02 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-02 12:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-02 12:59:59", expectTimezone).toDate(),
       activatedDevicesCount: 20,
       userScope: userScope1,
       series: series1,
@@ -122,8 +122,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     {
       characterId: characterId2,
       type: HourlyAggregationType.HOURLY_EVENT,
-      startTime: dayjs.tz('2024-01-02 12:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-02 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-02 12:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-02 12:59:59", expectTimezone).toDate(),
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
@@ -134,8 +134,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     },
     {
       type: HourlyAggregationType.GEAR_ACTIVE,
-      startTime: dayjs.tz('2024-01-02 12:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-02 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-02 12:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-02 12:59:59", expectTimezone).toDate(),
       activatedDevicesCount: 34,
       userScope: userScope2,
       series: series2,
@@ -143,8 +143,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     {
       characterId: characterId2,
       type: HourlyAggregationType.HOURLY_EVENT,
-      startTime: dayjs.tz('2024-01-03 12:00:00', expectTimezone).tz().toDate(),
-      endTime: dayjs.tz('2024-01-03 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-03 12:00:00", expectTimezone).tz().toDate(),
+      endTime: dayjs.tz("2024-01-03 12:59:59", expectTimezone).toDate(),
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
@@ -155,8 +155,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     },
     {
       type: HourlyAggregationType.GEAR_ACTIVE,
-      startTime: dayjs.tz('2024-01-03 12:00:00', expectTimezone).toDate(),
-      endTime: dayjs.tz('2024-01-03 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-03 12:00:00", expectTimezone).toDate(),
+      endTime: dayjs.tz("2024-01-03 12:59:59", expectTimezone).toDate(),
       activatedDevicesCount: 0,
       userScope: userScope2,
       series: series2,
@@ -164,8 +164,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     {
       characterId: characterId2,
       type: HourlyAggregationType.HOURLY_EVENT,
-      startTime: dayjs.tz('2024-01-08 12:00:00', expectTimezone).tz().toDate(),
-      endTime: dayjs.tz('2024-01-08 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-08 12:00:00", expectTimezone).tz().toDate(),
+      endTime: dayjs.tz("2024-01-08 12:59:59", expectTimezone).toDate(),
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
@@ -178,8 +178,8 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
     {
       characterId: characterId2,
       type: HourlyAggregationType.HOURLY_EVENT,
-      startTime: dayjs.tz('2024-01-09 12:00:00', expectTimezone).tz().toDate(),
-      endTime: dayjs.tz('2024-01-09 12:59:59', expectTimezone).toDate(),
+      startTime: dayjs.tz("2024-01-09 12:00:00", expectTimezone).tz().toDate(),
+      endTime: dayjs.tz("2024-01-09 12:59:59", expectTimezone).toDate(),
       onlineDevices: [gearId1, gearId2],
       userScope: userScope2,
       series: series2,
@@ -193,7 +193,7 @@ const mockHourlyAggData = (): CreateHourlyAggregationDto[] => {
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-data-agg-aggregation-service-test`;
 
-describe('DataAggAggregationService', () => {
+describe("DataAggAggregationService", () => {
   let dataAggAggregationService: DataAggAggregationService;
   let dataAggService: DataAggService;
   let characterService: CharacterService;
@@ -273,21 +273,21 @@ describe('DataAggAggregationService', () => {
     await mongoConnection.close();
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(hourlyAggregationModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('getCharStats', () => {
-    it('should get character stats', async () => {
+  describe("getCharStats", () => {
+    it("should get character stats", async () => {
       // 真实计算结果
       const actualResult = await dataAggAggregationService.getCharStats({
-        startTime: '2024-01-01',
-        endTime: '2024-01-03',
+        startTime: "2024-01-01",
+        endTime: "2024-01-03",
         timezone: expectTimezone,
       });
       // 预期计算结果
@@ -316,21 +316,21 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
     });
 
-    it('should get character stats by time', async () => {
+    it("should get character stats by time", async () => {
       // 真实计算结果
       const actualResult = await dataAggAggregationService.getCharStats({
-        startTime: '2024-02-01',
-        endTime: '2024-03-03',
+        startTime: "2024-02-01",
+        endTime: "2024-03-03",
         timezone: expectTimezone,
       });
       expect(actualResult.length).toEqual(0);
     });
 
-    it('should get character stats by character', async () => {
+    it("should get character stats by character", async () => {
       // 真实计算结果
       const actualResult = await dataAggAggregationService.getCharStats({
-        startTime: '2024-01-01',
-        endTime: '2024-01-03',
+        startTime: "2024-01-01",
+        endTime: "2024-01-03",
         timezone: expectTimezone,
         characterId: characterId1,
       });
@@ -350,11 +350,11 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
     });
 
-    it('should get character stats by user scope', async () => {
+    it("should get character stats by user scope", async () => {
       // 真实计算结果
       const actualResult = await dataAggAggregationService.getCharStats({
-        startTime: '2024-01-01',
-        endTime: '2024-01-03',
+        startTime: "2024-01-01",
+        endTime: "2024-01-03",
         timezone: expectTimezone,
         userScopes: [userScope1],
       });
@@ -374,11 +374,11 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
     });
 
-    it('should get character stats by series', async () => {
+    it("should get character stats by series", async () => {
       // 真实计算结果
       const actualResult = await dataAggAggregationService.getCharStats({
-        startTime: '2024-01-01',
-        endTime: '2024-01-03',
+        startTime: "2024-01-01",
+        endTime: "2024-01-03",
         timezone: expectTimezone,
         series: [series2],
       });
@@ -409,50 +409,50 @@ describe('DataAggAggregationService', () => {
     });
   });
 
-  describe('getCharRank', () => {
-    it('should get character rank', async () => {
+  describe("getCharRank", () => {
+    it("should get character rank", async () => {
       const actualResult = await dataAggAggregationService.getCharRank({});
       const expectedResult = [
         {
           rank: 1,
-          characterName: 'Test Character 2',
+          characterName: "Test Character 2",
           deviceNum: 10,
           deviceRatio: 66.67,
         },
         {
           rank: 2,
-          characterName: 'Test Character 1',
+          characterName: "Test Character 1",
           deviceNum: 5,
           deviceRatio: 33.33,
         },
       ];
       expect(actualResult.length).toEqual(expectedResult.length);
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[0]['characterId']).toBeTruthy();
+      expect(actualResult[0]["characterId"]).toBeTruthy();
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[1]['characterId']).toBeTruthy();
+      expect(actualResult[1]["characterId"]).toBeTruthy();
     });
 
-    it('should get character rank by series', async () => {
+    it("should get character rank by series", async () => {
       const actualResult = await dataAggAggregationService.getCharRank({
         series: [series2],
       });
       const expectedResult = [
         {
           rank: 1,
-          characterName: 'Test Character 2',
+          characterName: "Test Character 2",
           deviceNum: 10,
           deviceRatio: 100,
         },
       ];
       expect(actualResult.length).toEqual(expectedResult.length);
       expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[0]['characterId']).toBeTruthy();
+      expect(actualResult[0]["characterId"]).toBeTruthy();
     });
   });
 
-  describe('getDailyTimeline', () => {
-    it('should get daily timeline', async () => {
+  describe("getDailyTimeline", () => {
+    it("should get daily timeline", async () => {
       const actualResult = await dataAggAggregationService.getDailyTimeline({
         timezone: expectTimezone,
       });
@@ -465,7 +465,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 15,
           totalActivatedDevices: 23,
           onlineRate: 8.7,
-          cutoffDate: '2024-01-01',
+          cutoffDate: "2024-01-01",
         },
         {
           onlineDevicesCount: 2,
@@ -475,7 +475,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffDate: '2024-01-02',
+          cutoffDate: "2024-01-02",
         },
         {
           onlineDevicesCount: 2,
@@ -485,7 +485,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffDate: '2024-01-03',
+          cutoffDate: "2024-01-03",
         },
         {
           onlineDevicesCount: 2,
@@ -495,7 +495,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffDate: '2024-01-08',
+          cutoffDate: "2024-01-08",
         },
         {
           onlineDevicesCount: 2,
@@ -505,7 +505,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffDate: '2024-01-09',
+          cutoffDate: "2024-01-09",
         },
       ];
 
@@ -517,9 +517,9 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[4]).toMatchObject(expectedResult[4]);
     });
 
-    it('should get daily timeline by time', async () => {
+    it("should get daily timeline by time", async () => {
       const actualResult = await dataAggAggregationService.getDailyTimeline({
-        startTime: '2024-01-02',
+        startTime: "2024-01-02",
         timezone: expectTimezone,
       });
       const expectedResult = [
@@ -531,7 +531,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffDate: '2024-01-02',
+          cutoffDate: "2024-01-02",
         },
         {
           onlineDevicesCount: 2,
@@ -541,7 +541,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffDate: '2024-01-03',
+          cutoffDate: "2024-01-03",
         },
         {
           onlineDevicesCount: 2,
@@ -551,7 +551,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffDate: '2024-01-08',
+          cutoffDate: "2024-01-08",
         },
         {
           onlineDevicesCount: 2,
@@ -561,7 +561,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffDate: '2024-01-09',
+          cutoffDate: "2024-01-09",
         },
       ];
 
@@ -572,7 +572,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[3]).toMatchObject(expectedResult[3]);
     });
 
-    it('should get daily timeline by characterId', async () => {
+    it("should get daily timeline by characterId", async () => {
       const actualResult = await dataAggAggregationService.getDailyTimeline({
         characterId: characterId1,
         timezone: expectTimezone,
@@ -586,7 +586,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 15,
           totalActivatedDevices: 23,
           onlineRate: 8.7,
-          cutoffDate: '2024-01-01',
+          cutoffDate: "2024-01-01",
         },
         {
           onlineDevicesCount: 1,
@@ -596,7 +596,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 77,
           onlineRate: 1.3,
-          cutoffDate: '2024-01-02',
+          cutoffDate: "2024-01-02",
         },
         {
           onlineDevicesCount: 0,
@@ -606,7 +606,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 0,
           totalActivatedDevices: 77,
           onlineRate: 0,
-          cutoffDate: '2024-01-03',
+          cutoffDate: "2024-01-03",
         },
       ];
 
@@ -616,7 +616,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[2]).toMatchObject(expectedResult[2]);
     });
 
-    it('should get daily timeline by chatTopicId', async () => {
+    it("should get daily timeline by chatTopicId", async () => {
       const actualResult = await dataAggAggregationService.getDailyTimeline({
         chatTopicId: chatTopicId1,
         timezone: expectTimezone,
@@ -630,7 +630,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 15,
           totalActivatedDevices: 23,
           onlineRate: 8.7,
-          cutoffDate: '2024-01-01',
+          cutoffDate: "2024-01-01",
         },
         {
           onlineDevicesCount: 1,
@@ -640,7 +640,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 77,
           onlineRate: 1.3,
-          cutoffDate: '2024-01-02',
+          cutoffDate: "2024-01-02",
         },
         {
           onlineDevicesCount: 0,
@@ -650,7 +650,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 0,
           totalActivatedDevices: 77,
           onlineRate: 0,
-          cutoffDate: '2024-01-03',
+          cutoffDate: "2024-01-03",
         },
       ];
 
@@ -660,7 +660,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[2]).toMatchObject(expectedResult[2]);
     });
 
-    it('should get daily timeline by user scope', async () => {
+    it("should get daily timeline by user scope", async () => {
       const actualResult = await dataAggAggregationService.getDailyTimeline({
         userScopes: [userScope1],
         timezone: expectTimezone,
@@ -674,7 +674,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 10,
           onlineRate: 10,
-          cutoffDate: '2024-01-01',
+          cutoffDate: "2024-01-01",
         },
         {
           onlineDevicesCount: 1,
@@ -684,7 +684,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 30,
           onlineRate: 3.33,
-          cutoffDate: '2024-01-02',
+          cutoffDate: "2024-01-02",
         },
       ];
 
@@ -693,7 +693,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
     });
 
-    it('should get daily timeline by series', async () => {
+    it("should get daily timeline by series", async () => {
       const actualResult = await dataAggAggregationService.getDailyTimeline({
         series: [series1],
         timezone: expectTimezone,
@@ -707,7 +707,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 10,
           onlineRate: 10,
-          cutoffDate: '2024-01-01',
+          cutoffDate: "2024-01-01",
         },
         {
           onlineDevicesCount: 1,
@@ -717,7 +717,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 30,
           onlineRate: 3.33,
-          cutoffDate: '2024-01-02',
+          cutoffDate: "2024-01-02",
         },
       ];
 
@@ -727,8 +727,8 @@ describe('DataAggAggregationService', () => {
     });
   });
 
-  describe('getHourlyTimeline', () => {
-    it('should get hourly timeline', async () => {
+  describe("getHourlyTimeline", () => {
+    it("should get hourly timeline", async () => {
       const actualResult = await dataAggAggregationService.getHourlyTimeline({
         timezone: expectTimezone,
       });
@@ -741,7 +741,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 10,
           onlineRate: 10,
-          cutoffTime: '2024-01-01 12',
+          cutoffTime: "2024-01-01 12",
         },
         {
           onlineDevicesCount: 1,
@@ -751,7 +751,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 23,
           onlineRate: 4.35,
-          cutoffTime: '2024-01-01 14',
+          cutoffTime: "2024-01-01 14",
         },
         {
           onlineDevicesCount: 2,
@@ -761,7 +761,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffTime: '2024-01-02 12',
+          cutoffTime: "2024-01-02 12",
         },
         {
           onlineDevicesCount: 2,
@@ -771,7 +771,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffTime: '2024-01-03 12',
+          cutoffTime: "2024-01-03 12",
         },
         {
           onlineDevicesCount: 2,
@@ -781,7 +781,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-08 12',
+          cutoffTime: "2024-01-08 12",
         },
         {
           onlineDevicesCount: 2,
@@ -791,7 +791,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-09 12',
+          cutoffTime: "2024-01-09 12",
         },
       ];
 
@@ -804,9 +804,9 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[5]).toMatchObject(expectedResult[5]);
     });
 
-    it('should get hourly timeline by time', async () => {
+    it("should get hourly timeline by time", async () => {
       const actualResult = await dataAggAggregationService.getHourlyTimeline({
-        startTime: '2024-01-02 12',
+        startTime: "2024-01-02 12",
         timezone: expectTimezone,
       });
       const expectedResult = [
@@ -818,7 +818,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffTime: '2024-01-02 12',
+          cutoffTime: "2024-01-02 12",
         },
         {
           onlineDevicesCount: 2,
@@ -828,7 +828,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffTime: '2024-01-03 12',
+          cutoffTime: "2024-01-03 12",
         },
         {
           onlineDevicesCount: 2,
@@ -838,7 +838,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-08 12',
+          cutoffTime: "2024-01-08 12",
         },
         {
           onlineDevicesCount: 2,
@@ -848,7 +848,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-09 12',
+          cutoffTime: "2024-01-09 12",
         },
       ];
 
@@ -859,7 +859,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[3]).toMatchObject(expectedResult[3]);
     });
 
-    it('should get hourly timeline by characterId', async () => {
+    it("should get hourly timeline by characterId", async () => {
       const actualResult = await dataAggAggregationService.getHourlyTimeline({
         characterId: characterId1,
         timezone: expectTimezone,
@@ -873,7 +873,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 10,
           onlineRate: 10,
-          cutoffTime: '2024-01-01 12',
+          cutoffTime: "2024-01-01 12",
         },
         {
           onlineDevicesCount: 1,
@@ -883,7 +883,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 23,
           onlineRate: 4.35,
-          cutoffTime: '2024-01-01 14',
+          cutoffTime: "2024-01-01 14",
         },
         {
           onlineDevicesCount: 1,
@@ -893,7 +893,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 77,
           onlineRate: 1.3,
-          cutoffTime: '2024-01-02 12',
+          cutoffTime: "2024-01-02 12",
         },
         {
           onlineDevicesCount: 0,
@@ -903,7 +903,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 0,
           totalActivatedDevices: 77,
           onlineRate: 0,
-          cutoffTime: '2024-01-03 12',
+          cutoffTime: "2024-01-03 12",
         },
       ];
 
@@ -914,7 +914,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[3]).toMatchObject(expectedResult[3]);
     });
 
-    it('should get hourly timeline by chatTopicId', async () => {
+    it("should get hourly timeline by chatTopicId", async () => {
       const actualResult = await dataAggAggregationService.getHourlyTimeline({
         chatTopicId: chatTopicId1,
         timezone: expectTimezone,
@@ -928,7 +928,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 10,
           onlineRate: 10,
-          cutoffTime: '2024-01-01 12',
+          cutoffTime: "2024-01-01 12",
         },
         {
           onlineDevicesCount: 1,
@@ -938,7 +938,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 23,
           onlineRate: 4.35,
-          cutoffTime: '2024-01-01 14',
+          cutoffTime: "2024-01-01 14",
         },
         {
           onlineDevicesCount: 1,
@@ -948,7 +948,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 77,
           onlineRate: 1.3,
-          cutoffTime: '2024-01-02 12',
+          cutoffTime: "2024-01-02 12",
         },
         {
           onlineDevicesCount: 0,
@@ -958,7 +958,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 0,
           totalActivatedDevices: 77,
           onlineRate: 0,
-          cutoffTime: '2024-01-03 12',
+          cutoffTime: "2024-01-03 12",
         },
       ];
 
@@ -969,7 +969,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[3]).toMatchObject(expectedResult[3]);
     });
 
-    it('should get hourly timeline by user scope', async () => {
+    it("should get hourly timeline by user scope", async () => {
       const actualResult = await dataAggAggregationService.getHourlyTimeline({
         userScopes: [userScope1],
         timezone: expectTimezone,
@@ -983,7 +983,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 10,
           onlineRate: 10,
-          cutoffTime: '2024-01-01 12',
+          cutoffTime: "2024-01-01 12",
         },
         {
           onlineDevicesCount: 1,
@@ -993,7 +993,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 30,
           onlineRate: 3.33,
-          cutoffTime: '2024-01-02 12',
+          cutoffTime: "2024-01-02 12",
         },
       ];
 
@@ -1002,7 +1002,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[1]).toMatchObject(expectedResult[1]);
     });
 
-    it('should get hourly timeline by series', async () => {
+    it("should get hourly timeline by series", async () => {
       const actualResult = await dataAggAggregationService.getHourlyTimeline({
         series: [series2],
         timezone: expectTimezone,
@@ -1016,7 +1016,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 10,
           totalActivatedDevices: 13,
           onlineRate: 7.69,
-          cutoffTime: '2024-01-01 14',
+          cutoffTime: "2024-01-01 14",
         },
         {
           onlineDevicesCount: 2,
@@ -1026,7 +1026,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 15,
           totalActivatedDevices: 47,
           onlineRate: 4.26,
-          cutoffTime: '2024-01-02 12',
+          cutoffTime: "2024-01-02 12",
         },
         {
           onlineDevicesCount: 2,
@@ -1036,7 +1036,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 47,
           onlineRate: 4.26,
-          cutoffTime: '2024-01-03 12',
+          cutoffTime: "2024-01-03 12",
         },
         {
           onlineDevicesCount: 2,
@@ -1046,7 +1046,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-08 12',
+          cutoffTime: "2024-01-08 12",
         },
         {
           onlineDevicesCount: 2,
@@ -1056,7 +1056,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-09 12',
+          cutoffTime: "2024-01-09 12",
         },
       ];
 
@@ -1069,8 +1069,8 @@ describe('DataAggAggregationService', () => {
     });
   });
 
-  describe('getWeeklyTimeline', () => {
-    it('should get weekly timeline', async () => {
+  describe("getWeeklyTimeline", () => {
+    it("should get weekly timeline", async () => {
       const actualResult = await dataAggAggregationService.getWeeklyTimeline({
         timezone: expectTimezone,
       });
@@ -1084,7 +1084,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 55,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffTime: '2024-01-01_2024-01-07',
+          cutoffTime: "2024-01-01_2024-01-07",
         },
         {
           onlineDevicesCount: 2,
@@ -1094,7 +1094,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 40,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-08_2024-01-14',
+          cutoffTime: "2024-01-08_2024-01-14",
         },
       ];
 
@@ -1103,10 +1103,10 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[1]).toMatchObject(expectResult[1]);
     });
 
-    it('should get weekly timeline by time', async () => {
+    it("should get weekly timeline by time", async () => {
       const actualResult = await dataAggAggregationService.getWeeklyTimeline({
-        startTime: '2024-01-03',
-        endTime: '2024-01-10',
+        startTime: "2024-01-03",
+        endTime: "2024-01-10",
         timezone: expectTimezone,
       });
 
@@ -1119,7 +1119,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-03_2024-01-07',
+          cutoffTime: "2024-01-03_2024-01-07",
         },
         {
           onlineDevicesCount: 2,
@@ -1129,7 +1129,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 40,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-08_2024-01-10',
+          cutoffTime: "2024-01-08_2024-01-10",
         },
       ];
 
@@ -1138,7 +1138,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[1]).toMatchObject(expectResult[1]);
     });
 
-    it('should get weekly timeline by characterId', async () => {
+    it("should get weekly timeline by characterId", async () => {
       const actualResult = await dataAggAggregationService.getWeeklyTimeline({
         characterId: characterId1,
         timezone: expectTimezone,
@@ -1153,7 +1153,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffTime: '2024-01-01_2024-01-07',
+          cutoffTime: "2024-01-01_2024-01-07",
         },
       ];
 
@@ -1161,7 +1161,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[0]).toMatchObject(expectResult[0]);
     });
 
-    it('should get weekly timeline by chatTopicId', async () => {
+    it("should get weekly timeline by chatTopicId", async () => {
       const actualResult = await dataAggAggregationService.getWeeklyTimeline({
         chatTopicId: chatTopicId1,
         timezone: expectTimezone,
@@ -1176,7 +1176,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 20,
           totalActivatedDevices: 77,
           onlineRate: 2.6,
-          cutoffTime: '2024-01-01_2024-01-07',
+          cutoffTime: "2024-01-01_2024-01-07",
         },
       ];
 
@@ -1184,7 +1184,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[0]).toMatchObject(expectResult[0]);
     });
 
-    it('should get weekly timeline by user scope', async () => {
+    it("should get weekly timeline by user scope", async () => {
       const actualResult = await dataAggAggregationService.getWeeklyTimeline({
         userScopes: [userScope1],
         timezone: expectTimezone,
@@ -1199,7 +1199,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 30,
           totalActivatedDevices: 30,
           onlineRate: 3.33,
-          cutoffTime: '2024-01-01_2024-01-07',
+          cutoffTime: "2024-01-01_2024-01-07",
         },
       ];
 
@@ -1207,7 +1207,7 @@ describe('DataAggAggregationService', () => {
       expect(actualResult[0]).toMatchObject(expectResult[0]);
     });
 
-    it('should get weekly timeline by series', async () => {
+    it("should get weekly timeline by series", async () => {
       const actualResult = await dataAggAggregationService.getWeeklyTimeline({
         series: [series2],
         timezone: expectTimezone,
@@ -1222,7 +1222,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 40,
           totalActivatedDevices: 47,
           onlineRate: 4.26,
-          cutoffTime: '2024-01-01_2024-01-07',
+          cutoffTime: "2024-01-01_2024-01-07",
         },
         {
           onlineDevicesCount: 2,
@@ -1232,7 +1232,7 @@ describe('DataAggAggregationService', () => {
           averageConversationRounds: 40,
           totalActivatedDevices: 0,
           onlineRate: 0,
-          cutoffTime: '2024-01-08_2024-01-14',
+          cutoffTime: "2024-01-08_2024-01-14",
         },
       ];
 

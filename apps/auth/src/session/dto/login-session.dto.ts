@@ -1,5 +1,5 @@
-import { PickType } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { PickType } from "@nestjs/swagger";
+import { IsEmail, IsNotEmpty, IsString } from "class-validator";
 
 export class LoginSessionDto {
   /**
@@ -25,7 +25,7 @@ export class LoginSessionDto {
 }
 
 export class LoginSessionByPhoneDto extends PickType(LoginSessionDto, [
-  'scope',
+  "scope",
 ] as const) {
   /**
    * 手机号
@@ -50,7 +50,7 @@ export class LoginSessionByPhoneDto extends PickType(LoginSessionDto, [
 }
 
 export class LoginSessionByEmailDto extends PickType(LoginSessionDto, [
-  'scope',
+  "scope",
 ] as const) {
   /**
    * 邮箱

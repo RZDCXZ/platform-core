@@ -1,4 +1,4 @@
-import { ThrottlerGuard } from '@nestjs/throttler';
+import { ThrottlerGuard } from "@nestjs/throttler";
 
 export class UserThrottlerGuard extends ThrottlerGuard {
   protected getTracker(req: Record<string, any>): Promise<string> {

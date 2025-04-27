@@ -1,7 +1,7 @@
-import { OutboundType } from '@haivivi/portal-sdk-ts-fetch';
-import { IsMongoId, IsNotEmpty } from 'class-validator';
+import { OutboundType } from "@haivivi/portal-sdk-ts-fetch";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
-import { DeviceStatus, DeviceStockStatus } from '../entities/device.entity';
+import { DeviceStatus, DeviceStockStatus } from "../entities/device.entity";
 
 export type OutboundData = {
   sn: string;

@@ -24,7 +24,6 @@ To learn more about NestJs, take a look at the following resources:
 - [Official NestJS Courses](https://courses.nestjs.com) - Learn everything you need to master NestJS and tackle modern backend applications at any scale.
 - [GitHub Repo](https://github.com/nestjs/nest)
 
-
 ## 生成 openapi.json
 
 ```sh
@@ -35,7 +34,7 @@ NODE_ENV=development p start
 或者
 
 ```sh
-pnpm build --filter='@haivivi/auth'
-cd apps/auth
+pnpm build --filter='@haivivi/portal'
+cd apps/portal
 node ./bin/generate-openapi.js
 ```

@@ -1,6 +1,6 @@
-import { Prop, Schema } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsDate,
@@ -9,9 +9,9 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { IsUsername } from '../../common/validate';
+import { IsUsername } from "../../common/validate";
 
 @Schema()
 export class UserBaseDoc {
@@ -27,7 +27,7 @@ export class UserBaseDoc {
   @IsNotEmpty()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '所属命名空间' })
+  @ApiProperty({ type: String, description: "所属命名空间" })
   ns!: string;
 
   /**
@@ -36,7 +36,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '头像', required: false })
+  @ApiProperty({ type: String, description: "头像", required: false })
   avatar?: string;
 
   /**
@@ -45,7 +45,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '简介', required: false })
+  @ApiProperty({ type: String, description: "简介", required: false })
   intro?: string;
 
   /**
@@ -54,7 +54,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '额外数据', required: false })
+  @ApiProperty({ type: String, description: "额外数据", required: false })
   data?: string;
 
   /**
@@ -64,7 +64,7 @@ export class UserBaseDoc {
   @IsString()
   @IsEmail()
   @Prop()
-  @ApiProperty({ type: String, description: '邮箱', required: false })
+  @ApiProperty({ type: String, description: "邮箱", required: false })
   email?: string;
 
   /**
@@ -73,7 +73,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '使用语言', required: false })
+  @ApiProperty({ type: String, description: "使用语言", required: false })
   language?: string;
 
   /**
@@ -83,7 +83,7 @@ export class UserBaseDoc {
   @IsDate()
   @Type(() => Date)
   @Prop()
-  @ApiProperty({ type: Date, description: '最后活跃时间', required: false })
+  @ApiProperty({ type: Date, description: "最后活跃时间", required: false })
   lastSeenAt?: Date;
 
   /**
@@ -92,7 +92,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsIP()
   @Prop()
-  @ApiProperty({ type: String, description: '最后登录 IP', required: false })
+  @ApiProperty({ type: String, description: "最后登录 IP", required: false })
   lastLoginIp?: string;
 
   /**
@@ -101,7 +101,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '昵称', required: false })
+  @ApiProperty({ type: String, description: "昵称", required: false })
   nickname?: string;
 
   /**
@@ -119,7 +119,7 @@ export class UserBaseDoc {
   @IsString()
   @ApiProperty({
     type: String,
-    description: '密码',
+    description: "密码",
     writeOnly: true,
     required: false,
   })
@@ -130,7 +130,7 @@ export class UserBaseDoc {
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ type: String, description: '手机号', required: false })
+  @ApiProperty({ type: String, description: "手机号", required: false })
   phone?: string;
 
   /**
@@ -139,7 +139,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsIP()
   @Prop()
-  @ApiProperty({ type: String, description: '注册 IP', required: false })
+  @ApiProperty({ type: String, description: "注册 IP", required: false })
   registerIp?: string;
 
   /**
@@ -150,7 +150,7 @@ export class UserBaseDoc {
   @Prop()
   @ApiProperty({
     type: String,
-    description: '注册地区，存地区编号',
+    description: "注册地区，存地区编号",
     required: false,
   })
   registerRegion?: string;
@@ -161,7 +161,7 @@ export class UserBaseDoc {
   @IsOptional()
   @IsString({ each: true })
   @Prop()
-  @ApiProperty({ type: [String], description: '角色', required: false })
+  @ApiProperty({ type: [String], description: "角色", required: false })
   roles?: string[];
 
   /**
@@ -172,7 +172,7 @@ export class UserBaseDoc {
   @Prop()
   @ApiProperty({
     type: Boolean,
-    description: '是否超级管理员',
+    description: "是否超级管理员",
     required: false,
   })
   super?: boolean;
@@ -184,7 +184,7 @@ export class UserBaseDoc {
   @IsString()
   @IsUsername()
   @Prop()
-  @ApiProperty({ type: String, description: '用户名', required: false })
+  @ApiProperty({ type: String, description: "用户名", required: false })
   username?: string;
 
   /**
@@ -193,6 +193,6 @@ export class UserBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '区号', required: false })
+  @ApiProperty({ type: String, description: "区号", required: false })
   dialingPrefix?: string;
 }

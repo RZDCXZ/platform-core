@@ -1,64 +1,64 @@
-import { getUser } from '@haivivi/auth-sdk-ts-fetch';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model, Types } from 'mongoose';
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model, Types } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   MessageType,
   PublishMessage,
   PublishMessageSchema,
   PublishMessageStatus,
-} from 'src/publish-message';
-import { UserService } from 'src/user';
+} from "src/publish-message";
+import { UserService } from "src/user";
 
-import { CreateManyInboxMessageDto } from './dto/create-many-inbox-message.dto';
+import { CreateManyInboxMessageDto } from "./dto/create-many-inbox-message.dto";
 import {
   InboxMessage,
   InboxMessageSchema,
   InboxMessageStatus,
-} from './entities/inbox-message.entity';
-import { InboxMessageService } from './inbox-message.service';
+} from "./entities/inbox-message.entity";
+import { InboxMessageService } from "./inbox-message.service";
 
 const mockPublishMessageId = new Types.ObjectId().toString();
 const mockManyInboxMessage = (): CreateManyInboxMessageDto => [
   {
-    uid: 'test-uid-1',
+    uid: "test-uid-1",
     type: MessageType.VD_REPORT_CREATED,
-    title: 'start9',
-    subtitle: 'sub start',
+    title: "start9",
+    subtitle: "sub start",
     publishMessage: mockPublishMessageId,
   },
   {
-    uid: 'test-uid-2',
+    uid: "test-uid-2",
     type: MessageType.VD_REPORT_CREATED,
-    title: 'start9',
-    subtitle: 'sub start',
+    title: "start9",
+    subtitle: "sub start",
     publishMessage: mockPublishMessageId,
   },
   {
-    uid: 'test-uid-3',
+    uid: "test-uid-3",
     type: MessageType.VD_REPORT_CREATED,
-    title: 'start9',
-    subtitle: 'sub start',
+    title: "start9",
+    subtitle: "sub start",
     publishMessage: mockPublishMessageId,
   },
 ];
 
 const mockPublishMessage = (): PublishMessage => ({
   id: mockPublishMessageId,
-  title: 'test-tile-1',
+  title: "test-tile-1",
   type: MessageType.VD_REPORT_CREATED,
-  subtitle: 'test-subtitle-1',
+  subtitle: "test-subtitle-1",
   status: PublishMessageStatus.CREATED,
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-inbox-message-service-test`;
-jest.mock('@haivivi/auth-sdk-ts-fetch', () => ({
+jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 
-describe('InboxMessageService', () => {
+describe("InboxMessageService", () => {
   let inboxMessageService: InboxMessageService;
   let mongoConnection: Connection;
   let inboxMessageModel: Model<InboxMessage>;
@@ -89,9 +89,9 @@ describe('InboxMessageService', () => {
     inboxMessageService = module.get<InboxMessageService>(InboxMessageService);
     (getUser as jest.Mock).mockResolvedValue({
       data: {
-        id: 'test-uid-1',
+        id: "test-uid-1",
         ns: settings.init.namespace.key,
-        scope: 'scope',
+        scope: "scope",
       },
     });
   });
@@ -110,17 +110,17 @@ describe('InboxMessageService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(inboxMessageService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createByPublishMessage', () => {
-    it('should create inbox message', async () => {
+  describe("createByPublishMessage", () => {
+    it("should create inbox message", async () => {
       publishMessageModel.create(mockPublishMessage());
       await inboxMessageService.createMany(mockManyInboxMessage());
       const inboxMessages = await inboxMessageService.list({});
@@ -129,8 +129,8 @@ describe('InboxMessageService', () => {
     });
   });
 
-  describe('listInboxMessage', () => {
-    it('should list array of inbox messages', async () => {
+  describe("listInboxMessage", () => {
+    it("should list array of inbox messages", async () => {
       publishMessageModel.create(mockPublishMessage());
       await inboxMessageService.createMany(mockManyInboxMessage());
       const inboxMessages = await inboxMessageService.list({});
@@ -139,8 +139,8 @@ describe('InboxMessageService', () => {
     });
   });
 
-  describe('countInboxMessage', () => {
-    it('should return count of inbox messages', async () => {
+  describe("countInboxMessage", () => {
+    it("should return count of inbox messages", async () => {
       publishMessageModel.create(mockPublishMessage());
       await inboxMessageService.createMany(mockManyInboxMessage());
       const count = await inboxMessageService.count({});
@@ -149,8 +149,8 @@ describe('InboxMessageService', () => {
     });
   });
 
-  describe('getInboxMessage', () => {
-    it('should return inbox message when there is one', async () => {
+  describe("getInboxMessage", () => {
+    it("should return inbox message when there is one", async () => {
       const toBeCreated = mockManyInboxMessage();
       publishMessageModel.create(mockPublishMessage());
       await inboxMessageService.createMany(mockManyInboxMessage());
@@ -162,8 +162,8 @@ describe('InboxMessageService', () => {
     });
   });
 
-  describe('readInboxMessage', () => {
-    it('should read inbox message when there is one', async () => {
+  describe("readInboxMessage", () => {
+    it("should read inbox message when there is one", async () => {
       publishMessageModel.create(mockPublishMessage());
       await inboxMessageService.createMany(mockManyInboxMessage());
       const inboxMessages = await inboxMessageService.list({});

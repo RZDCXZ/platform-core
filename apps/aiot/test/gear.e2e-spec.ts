@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker';
+import { faker } from "@faker-js/faker";
 import {
   createNamespace,
   createUser,
@@ -9,35 +9,35 @@ import {
   login,
   deleteUser,
   client,
-} from '@haivivi/auth-sdk-ts-fetch/src';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { Connection, Types } from 'mongoose';
-import request from 'supertest';
+} from "@haivivi/auth-sdk-ts-fetch/src";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { Connection, Types } from "mongoose";
+import request from "supertest";
 
-import { JwtPayload } from 'src/auth';
-import { GearService } from 'src/gear';
-import { MongoErrorsInterceptor } from 'src/mongo';
-import { CreateProjectDto, ProjectService } from 'src/project';
+import { JwtPayload } from "src/auth";
+import { GearService } from "src/gear";
+import { MongoErrorsInterceptor } from "src/mongo";
+import { CreateProjectDto, ProjectService } from "src/project";
 
-import { AppModule } from '../src/app.module';
-import { settings } from '../src/config/settings';
+import { AppModule } from "../src/app.module";
+import { settings } from "../src/config/settings";
 
-const ns = 'pal';
+const ns = "pal";
 
-const mockProject = (key = 'key'): CreateProjectDto => ({
+const mockProject = (key = "key"): CreateProjectDto => ({
   name: faker.lorem.words(),
   key,
 });
 
 const defaultJwtpayload: JwtPayload = {
   roles: [],
-  ns: '',
+  ns: "",
 };
 
-describe('Gear crud (e2e)', () => {
+describe("Gear crud (e2e)", () => {
   let app: INestApplication;
   let gearService: GearService;
   let projectService: ProjectService;
@@ -72,7 +72,7 @@ describe('Gear crud (e2e)', () => {
         super: true,
       },
       {
-        expiresIn: '10s',
+        expiresIn: "10s",
         subject: superUser,
       },
     );
@@ -94,7 +94,7 @@ describe('Gear crud (e2e)', () => {
       namespace = (
         await createNamespace({
           body: {
-            name: 'pal',
+            name: "pal",
             key: ns,
           },
         })
@@ -103,8 +103,8 @@ describe('Gear crud (e2e)', () => {
 
     const mockUser: CreateUserDto = {
       username: faker.internet.userName(),
-      password: 'Hai12345',
-      roles: ['sys:root'],
+      password: "Hai12345",
+      roles: ["sys:root"],
       ns,
     };
     const userResp = await createUser({ body: mockUser });
@@ -143,20 +143,20 @@ describe('Gear crud (e2e)', () => {
     // bindTo 不存在时，返回 412
     await request(app.getHttpServer())
       .post(`/projects/${project.key}/gears/${gear.id}/@sign-token`)
-      .set('Authorization', `Bearer ${token}`)
+      .set("Authorization", `Bearer ${token}`)
       .expect(412);
 
     // 绑定用户
     await gearService.update(gear.id, { bindTo: user.id });
     const resp = await request(app.getHttpServer())
       .post(`/projects/${project.key}/gears/${gear.id}/@sign-token`)
-      .set('Authorization', `Bearer ${token}`)
+      .set("Authorization", `Bearer ${token}`)
       .expect(201);
 
     expect(resp.body.keyId).toEqual(gear.id);
-    expect(resp.body).toHaveProperty('key');
-    expect(resp.body).toHaveProperty('token');
-    expect(resp.body).toHaveProperty('expiryUnixSec');
+    expect(resp.body).toHaveProperty("key");
+    expect(resp.body).toHaveProperty("token");
+    expect(resp.body).toHaveProperty("expiryUnixSec");
   });
 
   it(`Get gear state`, async () => {
@@ -168,7 +168,7 @@ describe('Gear crud (e2e)', () => {
       sn: faker.lorem.words(),
     });
     const time = new Date().getTime();
-    const state = 'ready';
+    const state = "ready";
     await gearService.saveGearState(gear.id, {
       v: 1,
       t: time,
@@ -177,9 +177,9 @@ describe('Gear crud (e2e)', () => {
     });
     const resp = await request(app.getHttpServer())
       .get(`/projects/${project.key}/gears/${gear.id}/state`)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
     expect(resp.body?.state?.time).toEqual(time);
     expect(resp.body?.state?.state).toEqual(state);

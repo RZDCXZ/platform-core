@@ -1,11 +1,11 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { RedisModule } from 'src/redis';
+import { RedisModule } from "src/redis";
 
-import { AgentController } from './agent.controller';
-import { AgentService } from './agent.service';
-import { Agent, AgentSchema } from './entities/agent.entity';
+import { AgentController } from "./agent.controller";
+import { AgentService } from "./agent.service";
+import { Agent, AgentSchema } from "./entities/agent.entity";
 
 @Module({
   imports: [

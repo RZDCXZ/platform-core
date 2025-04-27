@@ -1,0 +1,18 @@
+diff --git a/lib/module.js b/lib/module.js
+index 886b9befe4fdf77e189b5af4377ccb0abfafd51c..54f00fda6f39c56520acd8a0ef55d25827cc67bd 100644
+--- a/lib/module.js
++++ b/lib/module.js
+@@ -125,6 +125,13 @@ class $df21b5b58bbd6a03$export$2e2bcd8739ae039 extends (0, $zIto6$Component) {
+             var text = $zIto6$select(this);
+             var words = splitByFirstSpace(text.text());
+             text.text("");
++
++            if (d.data.unicodeIcon) {
++                words.unshift(d.data.unicodeIcon);
++            }else if (d.data.iconUrl) {
++                text.append('image').attr('href', d.data.iconUrl);
++            }
++            
+             for(var i = 0; i < words.length; i++){
+                 var tspan = text.append("tspan").text(words[i]);
+                 if (i >= 0) tspan.attr("x", 0).attr("dy", "15");

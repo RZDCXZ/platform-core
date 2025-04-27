@@ -1,30 +1,30 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import dayjs from '@repo/ts-utils/dayjs';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 import {
   Device,
   DeviceSchema,
   DeviceStatus,
   DeviceStockStatus,
-} from 'src/device';
-import { DeviceMfr, DeviceMfrSchema } from 'src/device-mfr';
-import { DeviceSeller, DeviceSellerSchema } from 'src/device-seller';
-import { DeviceSeries, DeviceSeriesSchema } from 'src/device-series';
-import { Reseller, ResellerSchema } from 'src/reseller';
-import { StockTxn, StockTxnSchema } from 'src/stock-txn';
+} from "src/device";
+import { DeviceMfr, DeviceMfrSchema } from "src/device-mfr";
+import { DeviceSeller, DeviceSellerSchema } from "src/device-seller";
+import { DeviceSeries, DeviceSeriesSchema } from "src/device-series";
+import { Reseller, ResellerSchema } from "src/reseller";
+import { StockTxn, StockTxnSchema } from "src/stock-txn";
 
-import { DataAggregationScheduleService } from './data-aggregation.schedule.service';
-import { DataAggregationService } from './data-aggregation.service';
+import { DataAggregationScheduleService } from "./data-aggregation.schedule.service";
+import { DataAggregationService } from "./data-aggregation.service";
 import {
   StockSnapshot,
   StockSnapshotSchema,
-} from './entities/stock-snapshot.entity';
+} from "./entities/stock-snapshot.entity";
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-stock-hourly-snapshot-test`;
-describe('DataAggregationService', () => {
+describe("DataAggregationService", () => {
   let mongoConnection: Connection;
   let dataAggregationService: DataAggregationService;
   let dataAggregationScheduleService: DataAggregationScheduleService;
@@ -89,11 +89,11 @@ describe('DataAggregationService', () => {
           useValue: stockTxnModel,
         },
         {
-          provide: 'AIOT_CLIENT',
+          provide: "AIOT_CLIENT",
           useValue: {},
         },
         {
-          provide: 'PAL_CLIENT',
+          provide: "PAL_CLIENT",
           useValue: {},
         },
         {
@@ -129,64 +129,64 @@ describe('DataAggregationService', () => {
     }
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
   const createDevices = async () => {
     const deviceMfr1 = await deviceMfrModel.create({
-      mfrName: 'mfr-1',
+      mfrName: "mfr-1",
       mfrNo: 1,
     });
     const deviceMfr2 = await deviceMfrModel.create({
-      mfrName: 'mfr-2',
+      mfrName: "mfr-2",
       mfrNo: 2,
     });
     const deviceMfr = [deviceMfr1.id, deviceMfr2.id];
 
     const deviceSeller1 = await deviceSellerModel.create({
-      sellerName: 'seller-1',
+      sellerName: "seller-1",
       sellerNo: 1,
     });
     const deviceSeller2 = await deviceSellerModel.create({
-      sellerName: 'seller-2',
+      sellerName: "seller-2",
       sellerNo: 2,
     });
     const deviceSeller = [deviceSeller1.id, deviceSeller2.id];
 
     const deviceSeries1 = await deviceSeriesModel.create({
-      seriesName: 'series-1',
+      seriesName: "series-1",
       seriesNo: 1,
-      bu: 'bu-1',
+      bu: "bu-1",
     });
     const deviceSeries2 = await deviceSeriesModel.create({
-      seriesName: 'series-2',
+      seriesName: "series-2",
       seriesNo: 2,
-      bu: 'bu-2',
+      bu: "bu-2",
     });
 
     const deviceSeries = [deviceSeries1.id, deviceSeries2.id];
     const reseller1 = await resellerModel.create({
-      name: 'reseller-1',
-      bu: 'bu-1',
+      name: "reseller-1",
+      bu: "bu-1",
     });
     const reseller2 = await resellerModel.create({
-      name: 'reseller-2',
-      bu: 'bu-2',
+      name: "reseller-2",
+      bu: "bu-2",
     });
     const reseller = [reseller1.id, reseller2.id];
     const devicesDocs = [
       // 可销售数量：数值取自销售状态中的可销售（WAITING）+IN_STOCK
       {
-        name: '1',
-        eid: 'eid-1',
-        sn: 'sn-1',
-        sku: 'sku-1',
+        name: "1",
+        eid: "eid-1",
+        sn: "sn-1",
+        sku: "sku-1",
         mfr: deviceMfr[0],
         series: deviceSeries[0],
         seller: deviceSeller[0],
-        mfrWeek: 'mfr-week-1',
+        mfrWeek: "mfr-week-1",
         status: DeviceStatus.WAITING,
         stockState: {
           status: DeviceStockStatus.IN_STOCK,
@@ -195,14 +195,14 @@ describe('DataAggregationService', () => {
       },
       //待销毁数量：数值取自销售状态中的待销毁（RETURNED）+IN_STOCK
       {
-        name: '2',
-        eid: 'eid-2',
-        sn: 'sn-2',
-        sku: 'sku-2',
+        name: "2",
+        eid: "eid-2",
+        sn: "sn-2",
+        sku: "sku-2",
         mfr: deviceMfr[0],
         series: deviceSeries[0],
         seller: deviceSeller[0],
-        mfrWeek: 'mfr-week-2',
+        mfrWeek: "mfr-week-2",
         status: DeviceStatus.RETURNED,
         stockState: {
           status: DeviceStockStatus.IN_STOCK,
@@ -211,27 +211,27 @@ describe('DataAggregationService', () => {
       },
       //已经销毁数量：数值取自销售状态中的已销毁（DESTROYED）
       {
-        name: '3',
-        eid: 'eid-3',
-        sn: 'sn-3',
-        sku: 'sku-3',
+        name: "3",
+        eid: "eid-3",
+        sn: "sn-3",
+        sku: "sku-3",
         mfr: deviceMfr[0],
         series: deviceSeries[0],
         seller: deviceSeller[0],
-        mfrWeek: 'mfr-week-1',
+        mfrWeek: "mfr-week-1",
         status: DeviceStatus.DESTROYED,
       },
       // 已经销毁数量：数值取自销售状态中的已销毁（DESTROYED）
       // 仅退款数量：数值取自销售状态中的已销毁（DESTROYED）+STOCK_OUT
       {
-        name: '4',
-        eid: 'eid-4',
-        sn: 'sn-4',
-        sku: 'sku-4',
+        name: "4",
+        eid: "eid-4",
+        sn: "sn-4",
+        sku: "sku-4",
         mfr: deviceMfr[0],
         series: deviceSeries[0],
         seller: deviceSeller[0],
-        mfrWeek: 'mfr-week-2',
+        mfrWeek: "mfr-week-2",
         status: DeviceStatus.DESTROYED,
         stockState: {
           status: DeviceStockStatus.STOCK_OUT,
@@ -242,17 +242,17 @@ describe('DataAggregationService', () => {
       // 已经销毁数量：数值取自销售状态中的已销毁（DESTROYED）
       //销毁后仍在使用数量：数值取自lastSeenAt>destroyAt
       {
-        name: '5',
-        eid: 'eid-5',
-        sn: 'sn-5',
-        sku: 'sku-5',
+        name: "5",
+        eid: "eid-5",
+        sn: "sn-5",
+        sku: "sku-5",
         mfr: deviceMfr[1],
         series: deviceSeries[1],
         seller: deviceSeller[1],
-        mfrWeek: 'mfr-week-1',
+        mfrWeek: "mfr-week-1",
         status: DeviceStatus.DESTROYED,
-        lastSeenAt: dayjs().subtract(1, 'hour').toDate(),
-        destroyAt: dayjs().subtract(2, 'hour').toDate(),
+        lastSeenAt: dayjs().subtract(1, "hour").toDate(),
+        destroyAt: dayjs().subtract(2, "hour").toDate(),
         stockState: {
           status: DeviceStockStatus.STOCK_OUT,
           reseller: reseller[1],
@@ -260,14 +260,14 @@ describe('DataAggregationService', () => {
       },
       // 待收货数量：数值取自销售状态中的已退款（RETURNED） + STOCK_OUT
       {
-        name: '6',
-        eid: 'eid-6',
-        sn: 'sn-6',
-        sku: 'sku-6',
+        name: "6",
+        eid: "eid-6",
+        sn: "sn-6",
+        sku: "sku-6",
         mfr: deviceMfr[1],
         series: deviceSeries[1],
         seller: deviceSeller[1],
-        mfrWeek: 'mfr-week-2',
+        mfrWeek: "mfr-week-2",
         status: DeviceStatus.RETURNED,
         stockState: {
           status: DeviceStockStatus.STOCK_OUT,
@@ -276,14 +276,14 @@ describe('DataAggregationService', () => {
       },
       // 异常出货数量：数值取自有"异常类型"的物理设备（WAITING）+STOCK_OUT
       {
-        name: '7',
-        eid: 'eid-7',
-        sn: 'sn-7',
-        sku: 'sku-7',
+        name: "7",
+        eid: "eid-7",
+        sn: "sn-7",
+        sku: "sku-7",
         mfr: deviceMfr[1],
         series: deviceSeries[1],
         seller: deviceSeller[1],
-        mfrWeek: 'mfr-week-1',
+        mfrWeek: "mfr-week-1",
         status: DeviceStatus.WAITING,
         stockState: {
           status: DeviceStockStatus.STOCK_OUT,
@@ -292,14 +292,14 @@ describe('DataAggregationService', () => {
       },
       // 待发货数量：数值取自销售状态中的已售出（SHIPPED）+IN_STOCK
       {
-        name: '8',
-        eid: 'eid-8',
-        sn: 'sn-8',
-        sku: 'sku-8',
+        name: "8",
+        eid: "eid-8",
+        sn: "sn-8",
+        sku: "sku-8",
         mfr: deviceMfr[1],
         series: deviceSeries[1],
         seller: deviceSeller[1],
-        mfrWeek: 'mfr-week-2',
+        mfrWeek: "mfr-week-2",
         status: DeviceStatus.SHIPPED,
         stockState: {
           status: DeviceStockStatus.IN_STOCK,
@@ -311,7 +311,7 @@ describe('DataAggregationService', () => {
     await deviceModel.insertMany(devicesDocs);
   };
 
-  it('should get stock stats', async () => {
+  it("should get stock stats", async () => {
     await createDevices();
 
     await dataAggregationScheduleService.takeStockSnapshot();
@@ -334,18 +334,18 @@ describe('DataAggregationService', () => {
     ]);
   });
 
-  it('should return data with correct time points', async () => {
-    const timezone = 'UTC';
+  it("should return data with correct time points", async () => {
+    const timezone = "UTC";
     // 创建测试数据：跨越多天，包含零点和非零点数据
     const snapshots = [
       {
-        cutoffTime: dayjs.tz('2025-03-01 16:00', timezone).toDate(),
+        cutoffTime: dayjs.tz("2025-03-01 16:00", timezone).toDate(),
         mfrNo: 1,
-        lotNo: 'mfr-week-1',
+        lotNo: "mfr-week-1",
         sellerNo: 1,
         seriesNo: 1,
-        sku: 'sku-1',
-        reseller: 'reseller-1',
+        sku: "sku-1",
+        reseller: "reseller-1",
         availableStock: 10,
         toBeDestroyed: 2,
         destroyed: 1,
@@ -356,13 +356,13 @@ describe('DataAggregationService', () => {
         usedAfterDestroyed: 0,
       },
       {
-        cutoffTime: dayjs.tz('2025-03-01 00:00', timezone).toDate(),
+        cutoffTime: dayjs.tz("2025-03-01 00:00", timezone).toDate(),
         mfrNo: 1,
-        lotNo: 'mfr-week-1',
+        lotNo: "mfr-week-1",
         sellerNo: 1,
         seriesNo: 1,
-        sku: 'sku-1',
-        reseller: 'reseller-1',
+        sku: "sku-1",
+        reseller: "reseller-1",
         availableStock: 8,
         toBeDestroyed: 3,
         destroyed: 1,
@@ -373,13 +373,13 @@ describe('DataAggregationService', () => {
         usedAfterDestroyed: 0,
       },
       {
-        cutoffTime: dayjs.tz('2025-02-28 15:00', timezone).toDate(),
+        cutoffTime: dayjs.tz("2025-02-28 15:00", timezone).toDate(),
         mfrNo: 1,
-        lotNo: 'mfr-week-1',
+        lotNo: "mfr-week-1",
         sellerNo: 1,
         seriesNo: 1,
-        sku: 'sku-1',
-        reseller: 'reseller-1',
+        sku: "sku-1",
+        reseller: "reseller-1",
         availableStock: 6,
         toBeDestroyed: 4,
         destroyed: 1,
@@ -390,13 +390,13 @@ describe('DataAggregationService', () => {
         usedAfterDestroyed: 0,
       },
       {
-        cutoffTime: dayjs.tz('2025-02-22 22:00', timezone).toDate(),
+        cutoffTime: dayjs.tz("2025-02-22 22:00", timezone).toDate(),
         mfrNo: 1,
-        lotNo: 'mfr-week-1',
+        lotNo: "mfr-week-1",
         sellerNo: 1,
         seriesNo: 1,
-        sku: 'sku-1',
-        reseller: 'reseller-1',
+        sku: "sku-1",
+        reseller: "reseller-1",
         availableStock: 4,
         toBeDestroyed: 1,
         destroyed: 1,
@@ -411,31 +411,31 @@ describe('DataAggregationService', () => {
     await stockSnapshotModel.insertMany(snapshots);
 
     const result = await dataAggregationService.getStockSnapshotDailyTimeline({
-      startTime: '2025-02-22',
-      endTime: '2025-03-01',
+      startTime: "2025-02-22",
+      endTime: "2025-03-01",
       timezone,
       mfrNo: [1],
       sellerNo: [1],
-      lotNo: ['mfr-week-1'],
+      lotNo: ["mfr-week-1"],
       seriesNo: [1],
-      sku: ['sku-1'],
-      reseller: ['reseller-1'],
+      sku: ["sku-1"],
+      reseller: ["reseller-1"],
     });
 
     // 验证返回数据的时间点
     expect(result).toHaveLength(4);
     expect(
-      dayjs.tz(result[0].cutoffTime, timezone).format('YYYY-MM-DD HH:mm'),
-    ).toBe('2025-03-01 16:00'); // 最近记录
+      dayjs.tz(result[0].cutoffTime, timezone).format("YYYY-MM-DD HH:mm"),
+    ).toBe("2025-03-01 16:00"); // 最近记录
     expect(
-      dayjs.tz(result[1].cutoffTime, timezone).format('YYYY-MM-DD HH:mm'),
-    ).toBe('2025-03-01 00:00'); // 零点数据
+      dayjs.tz(result[1].cutoffTime, timezone).format("YYYY-MM-DD HH:mm"),
+    ).toBe("2025-03-01 00:00"); // 零点数据
     expect(
-      dayjs.tz(result[2].cutoffTime, timezone).format('YYYY-MM-DD HH:mm'),
-    ).toBe('2025-02-28 00:00'); // 插值数据
+      dayjs.tz(result[2].cutoffTime, timezone).format("YYYY-MM-DD HH:mm"),
+    ).toBe("2025-02-28 00:00"); // 插值数据
     expect(
-      dayjs.tz(result[3].cutoffTime, timezone).format('YYYY-MM-DD HH:mm'),
-    ).toBe('2025-02-22 22:00'); // 最早记录
+      dayjs.tz(result[3].cutoffTime, timezone).format("YYYY-MM-DD HH:mm"),
+    ).toBe("2025-02-22 22:00"); // 最早记录
 
     // 验证插值计算结果（2月28日的数据应该是15:00的数据和前一条数据的平均值）
     const interpolatedData = result[2];
@@ -443,15 +443,15 @@ describe('DataAggregationService', () => {
     expect(interpolatedData.toBeDestroyed).toBe(3); // (4 + 1) / 2
   });
 
-  it('should create stock snapshot', async () => {
+  it("should create stock snapshot", async () => {
     const createDto = {
       cutoffTime: new Date(),
       mfrNo: 1,
-      lotNo: 'mfr-week-1',
+      lotNo: "mfr-week-1",
       sellerNo: 1,
       seriesNo: 1,
-      sku: 'test-sku',
-      reseller: 'test-reseller',
+      sku: "test-sku",
+      reseller: "test-reseller",
       availableStock: 10,
       toBeDestroyed: 2,
       destroyed: 1,
@@ -471,16 +471,16 @@ describe('DataAggregationService', () => {
     expect(snapshot.availableStock).toBe(createDto.availableStock);
   });
 
-  it('should list all stock snapshots', async () => {
+  it("should list all stock snapshots", async () => {
     const snapshots = [
       {
         cutoffTime: new Date(),
         mfrNo: 1,
-        lotNo: 'mfr-week-1',
+        lotNo: "mfr-week-1",
         sellerNo: 1,
         seriesNo: 1,
-        sku: 'sku-1',
-        reseller: 'reseller-1',
+        sku: "sku-1",
+        reseller: "reseller-1",
         availableStock: 10,
         toBeDestroyed: 2,
         destroyed: 1,
@@ -493,11 +493,11 @@ describe('DataAggregationService', () => {
       {
         cutoffTime: new Date(),
         mfrNo: 2,
-        lotNo: 'mfr-week-2',
+        lotNo: "mfr-week-2",
         sellerNo: 2,
         seriesNo: 2,
-        sku: 'sku-2',
-        reseller: 'reseller-2',
+        sku: "sku-2",
+        reseller: "reseller-2",
         availableStock: 5,
         toBeDestroyed: 1,
         destroyed: 0,
@@ -514,19 +514,19 @@ describe('DataAggregationService', () => {
     const result = await dataAggregationService.listStockSnapshot({});
 
     expect(result).toHaveLength(2);
-    expect(result[0].sku).toBe('sku-1');
-    expect(result[1].sku).toBe('sku-2');
+    expect(result[0].sku).toBe("sku-1");
+    expect(result[1].sku).toBe("sku-2");
   });
 
-  it('should get stock snapshot by id', async () => {
+  it("should get stock snapshot by id", async () => {
     const snapshot = await stockSnapshotModel.create({
       cutoffTime: new Date(),
       mfrNo: 1,
-      lotNo: 'mfr-week-1',
+      lotNo: "mfr-week-1",
       sellerNo: 1,
       seriesNo: 1,
-      sku: 'test-sku',
-      reseller: 'test-reseller',
+      sku: "test-sku",
+      reseller: "test-reseller",
       availableStock: 10,
       toBeDestroyed: 2,
       destroyed: 1,
@@ -541,18 +541,18 @@ describe('DataAggregationService', () => {
 
     expect(result).toBeDefined();
     expect(result.id).toBe(snapshot.id);
-    expect(result.sku).toBe('test-sku');
+    expect(result.sku).toBe("test-sku");
   });
 
-  it('should update stock snapshot', async () => {
+  it("should update stock snapshot", async () => {
     const snapshot = await stockSnapshotModel.create({
       cutoffTime: new Date(),
       mfrNo: 1,
-      lotNo: 'mfr-week-1',
+      lotNo: "mfr-week-1",
       sellerNo: 1,
       seriesNo: 1,
-      sku: 'test-sku',
-      reseller: 'test-reseller',
+      sku: "test-sku",
+      reseller: "test-reseller",
       availableStock: 10,
       toBeDestroyed: 2,
       destroyed: 1,
@@ -579,15 +579,15 @@ describe('DataAggregationService', () => {
     expect(updated.toBeDestroyed).toBe(3);
   });
 
-  it('should delete stock snapshot', async () => {
+  it("should delete stock snapshot", async () => {
     const snapshot = await stockSnapshotModel.create({
       cutoffTime: new Date(),
       mfrNo: 1,
-      lotNo: 'mfr-week-1',
+      lotNo: "mfr-week-1",
       sellerNo: 1,
       seriesNo: 1,
-      sku: 'test-sku',
-      reseller: 'test-reseller',
+      sku: "test-sku",
+      reseller: "test-reseller",
       availableStock: 10,
       toBeDestroyed: 2,
       destroyed: 1,
@@ -604,10 +604,10 @@ describe('DataAggregationService', () => {
     expect(deleted).toBeNull();
   });
 
-  describe('getStockSnapshotDailyTimeline performance', () => {
+  describe("getStockSnapshotDailyTimeline performance", () => {
     beforeEach(async () => {
       // 生成大量测试数据
-      const baseTime = dayjs.tz('2025-01-01', 'UTC');
+      const baseTime = dayjs.tz("2025-01-01", "UTC");
       const snapshots = [];
 
       // 生成30天的数据，每天24个时间点
@@ -617,7 +617,7 @@ describe('DataAggregationService', () => {
           for (let mfr = 1; mfr <= 5; mfr++) {
             for (let seller = 1; seller <= 3; seller++) {
               snapshots.push({
-                cutoffTime: baseTime.add(day, 'day').add(hour, 'hour').toDate(),
+                cutoffTime: baseTime.add(day, "day").add(hour, "hour").toDate(),
                 mfrNo: mfr,
                 lotNo: `mfr-week-${mfr}`,
                 sellerNo: seller,
@@ -639,18 +639,16 @@ describe('DataAggregationService', () => {
       }
 
       await stockSnapshotModel.insertMany(snapshots);
-
-      console.log(`insert ${snapshots.length} stock snapshot data`);
     });
 
-    it('should handle large dataset efficiently', async () => {
+    it("should handle large dataset efficiently", async () => {
       const startTime = process.hrtime();
 
       const result = await dataAggregationService.getStockSnapshotDailyTimeline(
         {
-          startTime: '2025-01-01',
-          endTime: '2025-01-30',
-          timezone: 'UTC',
+          startTime: "2025-01-01",
+          endTime: "2025-01-30",
+          timezone: "UTC",
           mfrNo: [1, 2],
           sellerNo: [1, 2],
         },
@@ -664,61 +662,51 @@ describe('DataAggregationService', () => {
 
       // 验证执行时间
       expect(executionTime).toBeLessThan(5000); // 假设期望执行时间小于5秒
-
-      // 记录性能指标
-      console.log(
-        `Execution time: ${executionTime}ms, Results: ${result.length}`,
-      );
     });
 
-    it('should perform well with different time ranges', async () => {
+    it("should perform well with different time ranges", async () => {
       const testCases = [
-        { days: 1, description: 'Single day' },
-        { days: 7, description: 'Week' },
-        { days: 30, description: 'Month' },
+        { days: 1, description: "Single day" },
+        { days: 7, description: "Week" },
+        { days: 30, description: "Month" },
       ];
 
       for (const testCase of testCases) {
         const startTime = process.hrtime();
-
-        const result =
-          await dataAggregationService.getStockSnapshotDailyTimeline({
-            startTime: '2025-01-01',
-            endTime: dayjs
-              .tz('2025-01-01', 'UTC')
-              .add(testCase.days - 1, 'day')
-              .format('YYYY-MM-DD'),
-            timezone: 'UTC',
-            mfrNo: [1],
-            sellerNo: [1],
-          });
+        await dataAggregationService.getStockSnapshotDailyTimeline({
+          startTime: "2025-01-01",
+          endTime: dayjs
+            .tz("2025-01-01", "UTC")
+            .add(testCase.days - 1, "day")
+            .format("YYYY-MM-DD"),
+          timezone: "UTC",
+          mfrNo: [1],
+          sellerNo: [1],
+        });
 
         const diff = process.hrtime(startTime);
         const executionTime = (diff[0] * 1e9 + diff[1]) / 1e6;
 
-        console.log(
-          `${testCase.description} - Execution time: ${executionTime}ms, Results: ${result.length}`,
-        );
         expect(executionTime).toBeLessThan(testCase.days * 1000); // 假设每天数据处理时间不超过1秒
       }
     });
 
-    it('should perform well with different filter combinations', async () => {
+    it("should perform well with different filter combinations", async () => {
       const testCases = [
         {
-          description: 'Single mfr and seller',
+          description: "Single mfr and seller",
           filters: { mfrNo: [1], sellerNo: [1] },
         },
         {
-          description: 'Multiple mfrs',
+          description: "Multiple mfrs",
           filters: { mfrNo: [1, 2, 3], sellerNo: [1] },
         },
         {
-          description: 'Multiple sellers',
+          description: "Multiple sellers",
           filters: { mfrNo: [1], sellerNo: [1, 2, 3] },
         },
         {
-          description: 'Multiple mfrs and sellers',
+          description: "Multiple mfrs and sellers",
           filters: { mfrNo: [1, 2, 3], sellerNo: [1, 2, 3] },
         },
       ];
@@ -726,20 +714,16 @@ describe('DataAggregationService', () => {
       for (const testCase of testCases) {
         const startTime = process.hrtime();
 
-        const result =
-          await dataAggregationService.getStockSnapshotDailyTimeline({
-            startTime: '2025-01-01',
-            endTime: '2025-01-07',
-            timezone: 'UTC',
-            ...testCase.filters,
-          });
+        await dataAggregationService.getStockSnapshotDailyTimeline({
+          startTime: "2025-01-01",
+          endTime: "2025-01-07",
+          timezone: "UTC",
+          ...testCase.filters,
+        });
 
         const diff = process.hrtime(startTime);
         const executionTime = (diff[0] * 1e9 + diff[1]) / 1e6;
 
-        console.log(
-          `${testCase.description} - Execution time: ${executionTime}ms, Results: ${result.length}`,
-        );
         expect(executionTime).toBeLessThan(3000); // 假设期望执行时间小于3秒
       }
     });

@@ -1,12 +1,12 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { MqttModule } from 'src/mqtt';
+import { MqttModule } from "src/mqtt";
 
-import { CharacterController } from './character.controller';
-import { CharacterListener } from './character.listener';
-import { CharacterService } from './character.service';
-import { Character, CharacterSchema } from './entities/character.entity';
+import { CharacterController } from "./character.controller";
+import { CharacterListener } from "./character.listener";
+import { CharacterService } from "./character.service";
+import { Character, CharacterSchema } from "./entities/character.entity";
 
 @Module({
   imports: [

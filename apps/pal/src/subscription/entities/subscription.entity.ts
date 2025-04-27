@@ -1,6 +1,6 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
@@ -8,26 +8,26 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { Plan, PlanChannel, PlanSchema } from 'src/plan';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { Plan, PlanChannel, PlanSchema } from "src/plan";
 
 export enum SubscriptionStatus {
   /**
    * 已创建
    */
-  CREATED = 'CREATED',
+  CREATED = "CREATED",
   /**
    * 有效
    */
-  VALID = 'VALID',
+  VALID = "VALID",
   /**
    * 已取消
    */
-  CANCELLED = 'CANCELLED',
+  CANCELLED = "CANCELLED",
 }
 
 @Schema()
@@ -85,7 +85,7 @@ export class SubscriptionDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop({ default: '0' })
+  @Prop({ default: "0" })
   paidTotal?: string;
 
   /**
@@ -93,7 +93,7 @@ export class SubscriptionDoc {
    */
   @IsNotEmpty()
   @IsEnum(SubscriptionStatus)
-  @ApiProperty({ enum: SubscriptionStatus, enumName: 'SubscriptionStatus' })
+  @ApiProperty({ enum: SubscriptionStatus, enumName: "SubscriptionStatus" })
   @Prop({ default: SubscriptionStatus.CREATED })
   status: SubscriptionStatus;
 
@@ -102,7 +102,7 @@ export class SubscriptionDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: 'PlanChannel' })
+  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
   @Prop()
   channel: PlanChannel;
 

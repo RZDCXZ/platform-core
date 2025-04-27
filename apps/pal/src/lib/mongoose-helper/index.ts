@@ -1,13 +1,13 @@
-import { lodash } from '@repo/ts-utils/lodash';
-import mongoose, { Schema } from 'mongoose';
-import mongooseHidden from 'mongoose-hidden';
+import { lodash } from "@repo/ts-utils/lodash";
+import mongoose, { Schema } from "mongoose";
+import mongooseHidden from "mongoose-hidden";
 
 export function helper(schema: Schema): Schema {
-  schema.set('toJSON', { virtuals: true });
-  schema.set('toObject', { virtuals: true });
-  schema.set('timestamps', {
-    createdAt: 'createAt',
-    updatedAt: 'updateAt',
+  schema.set("toJSON", { virtuals: true });
+  schema.set("toObject", { virtuals: true });
+  schema.set("timestamps", {
+    createdAt: "createAt",
+    updatedAt: "updateAt",
   });
   schema.plugin(
     mongooseHidden({
@@ -26,18 +26,18 @@ function wrapValue(val, isRegex, isNin = false) {
     return { $in: val.map((i) => wrapValue(i, isRegex)) };
   }
 
-  if (lodash.isNil(val) || typeof val !== 'string') return val;
+  if (lodash.isNil(val) || typeof val !== "string") return val;
   val = val.trim();
   if (val && isRegex) {
     // eslint-disable-next-line no-useless-escape
-    return new RegExp(val.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'i');
+    return new RegExp(val.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"), "i");
   }
 
   switch (val.toLowerCase()) {
-    case '*':
+    case "*":
       val = { $ne: [] };
       break;
-    case 'none':
+    case "none":
       val = { $eq: [] };
       break;
     default:
@@ -67,15 +67,15 @@ export function buildMongooseQuery(query) {
     if (val === undefined) return acc;
 
     // 处理一下布尔值
-    if (val === 'false') val = false;
-    if (val === 'true') val = true;
+    if (val === "false") val = false;
+    if (val === "true") val = true;
 
-    let path = key === 'id' ? '_id' : [key];
+    let path = key === "id" ? "_id" : [key];
     let isRegex = false;
 
     // `_exists`
-    if (key.endsWith('_exists')) {
-      path = [key.slice(0, -7), '$exists'];
+    if (key.endsWith("_exists")) {
+      path = [key.slice(0, -7), "$exists"];
     }
 
     // `_like _not`
@@ -107,8 +107,8 @@ export function buildMongooseQuery(query) {
       if (!lodash.isArray(val)) val = [val];
     }
 
-    if (key === 'q') {
-      path = '$text';
+    if (key === "q") {
+      path = "$text";
       val = { $search: val };
     }
 
@@ -118,7 +118,7 @@ export function buildMongooseQuery(query) {
   return {
     limit: limit ? Number(limit) : limit,
     offset: offset ? Number(offset) : offset,
-    sort: sort && !sort.includes('updateAt') ? `${sort} -updateAt` : sort,
+    sort: sort && !sort.includes("updateAt") ? `${sort} -updateAt` : sort,
     populate: [].concat(embed).concat(expand) as string[],
     select,
     group,
@@ -129,18 +129,18 @@ export function buildMongooseQuery(query) {
 
 const getDateGroupId = (field, scope) => {
   switch (scope) {
-    case 'year':
-      return { year: { $year: { date: `$${field}`, timezone: '+08:00' } } };
-    case 'month':
-      return { month: { $month: { date: `$${field}`, timezone: '+08:00' } } };
-    case 'week':
-      return { week: { $week: { date: `$${field}`, timezone: '+08:00' } } };
-    case 'day':
+    case "year":
+      return { year: { $year: { date: `$${field}`, timezone: "+08:00" } } };
+    case "month":
+      return { month: { $month: { date: `$${field}`, timezone: "+08:00" } } };
+    case "week":
+      return { week: { $week: { date: `$${field}`, timezone: "+08:00" } } };
+    case "day":
       return {
-        day: { $dayOfMonth: { date: `$${field}`, timezone: '+08:00' } },
+        day: { $dayOfMonth: { date: `$${field}`, timezone: "+08:00" } },
       };
-    case 'hour':
-      return { hour: { $hour: { date: `$${field}`, timezone: '+08:00' } } };
+    case "hour":
+      return { hour: { $hour: { date: `$${field}`, timezone: "+08:00" } } };
   }
 };
 
@@ -166,8 +166,8 @@ export const genAggGroupId = (group = []) =>
      *
      * `user.name` => `{ user: { name: '$user.name' } }`
      */
-    if (cur.includes('.')) {
-      const [suc, des] = cur.split('.');
+    if (cur.includes(".")) {
+      const [suc, des] = cur.split(".");
       return { ...acc, [suc]: { [des]: `$${cur}` } };
     }
 
@@ -196,7 +196,7 @@ export const genSort = (sort: string | string[]): Record<string, 1 | -1> => {
   }
 
   const sortStr = sort as string;
-  if (sortStr.startsWith('-')) {
+  if (sortStr.startsWith("-")) {
     return { [sortStr.slice(1)]: -1 };
   }
   return { [sortStr]: 1 };

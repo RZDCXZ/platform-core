@@ -1,6 +1,6 @@
-import { IsMongoId, IsNotEmpty, IsObject } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsObject } from "class-validator";
 
-import { EpithetDoc } from 'src/virtual-device';
+import { EpithetDoc } from "src/virtual-device";
 
 export class DeviceLogPayloadVdEpithetUpdated {
   /**

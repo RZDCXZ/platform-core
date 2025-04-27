@@ -1,0 +1,67 @@
+import { Tab, Tabs } from "@repo/ui/tabs";
+import type { Metadata } from "next";
+
+import { getAllCardInfo } from "@/app/(admin)/sn-lookup/action";
+import { AIoTStateCard } from "@/app/(admin)/sn-lookup/components/aiot-state.card";
+import { AIoTCard } from "@/app/(admin)/sn-lookup/components/aiot.card";
+import { CharacterCard } from "@/app/(admin)/sn-lookup/components/character.card";
+import { DeviceGiftCard } from "@/app/(admin)/sn-lookup/components/device-gift-card";
+import { DeviceCard } from "@/app/(admin)/sn-lookup/components/device.card";
+import { PaymentCard } from "@/app/(admin)/sn-lookup/components/payment.card";
+import { ProductCard } from "@/app/(admin)/sn-lookup/components/product.card";
+import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
+import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
+import { PageContainer } from "@/components/page-container";
+import { routes } from "@/lib/route";
+
+export const metadata: Metadata = {
+  title: "SN 检索 - Portal",
+};
+
+async function SnBaseInfoPage({ params }: { params: { sn: string } }) {
+  const { data } = await getAllCardInfo(params.sn);
+
+  const {
+    deviceInfo,
+    gearInfo,
+    productInfo,
+    gearStateResult,
+    charactorInfo,
+    paymentsInfo,
+    userInfo,
+    snInfo,
+    deviceGiftCardInfo,
+  } = data || {};
+
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: "SN 检索", path: routes.apps.snLookup.sn.index.path },
+        { label: `设备 ${params.sn.slice(-6)}`, active: true },
+        { label: "基本信息", active: true },
+      ]}
+      contentClassName="bg-[#F2F5F8] !p-0"
+      title={`设备 SN: ${params.sn}`}
+    >
+      <div className="space-y-6">
+        <Tabs className="w-fit !bg-white !p-0" variant="boxed">
+          <Tab active>基本信息</Tab>
+          <Tab href={routes.apps.snLookup.sn.log.path(params.sn)}>日志</Tab>
+        </Tabs>
+        <div className="flex items-start gap-6 flex-wrap">
+          <SnCard snInfo={snInfo} />
+          <DeviceCard deviceInfo={deviceInfo} />
+          <AIoTCard gearInfo={gearInfo} />
+          <AIoTStateCard gearStateResult={gearStateResult} />
+          <ProductCard productInfo={productInfo} />
+          <UserCard userInfo={userInfo} />
+          <CharacterCard virtualDeviceWithChar={charactorInfo} />
+          <PaymentCard payments={paymentsInfo} />
+          <DeviceGiftCard deviceGiftCardInfo={deviceGiftCardInfo} />
+        </div>
+      </div>
+    </PageContainer>
+  );
+}
+
+export default SnBaseInfoPage;

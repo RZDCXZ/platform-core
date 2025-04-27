@@ -135,6 +135,10 @@ export type CreateNamespaceDto = {
      * 邮箱相关配置
      */
     email?: (Email);
+    /**
+     * 一键登录相关配置
+     */
+    phoneQuickAuth?: (PhoneQuickAuth);
 };
 
 export type CreateSessionDto = {
@@ -347,6 +351,17 @@ export type Identity = {
  */
 export type IdentityType = 'ID';
 
+export type LoginByPhoneQuickAuthDto = {
+    /**
+     * 提供商证返回的token
+     */
+    token: string;
+    /**
+     * 命名空间/域
+     */
+    scope: string;
+};
+
 export type LoginSessionByEmailDto = {
     /**
      * 邮箱
@@ -553,6 +568,10 @@ export type Namespace = {
      */
     email?: (Email);
     /**
+     * 一键登录相关配置
+     */
+    phoneQuickAuth?: (PhoneQuickAuth);
+    /**
      * Entity id
      */
     id: string;
@@ -588,6 +607,44 @@ export type OnlyToken = {
      */
     tokenExpireAt: Date;
 };
+
+export type PhoneQuickAuth = {
+    status?: PhoneQuickAuthStatus;
+    transporter?: PhoneQuickAuthTransporter;
+    /**
+     * 极光一键登录配置
+     */
+    jiGuang?: (PhoneQuickAuthJiGuang);
+};
+
+export type PhoneQuickAuthJiGuang = {
+    /**
+     * appKey
+     */
+    appKey: string;
+    /**
+     * masterSecret
+     */
+    masterSecret: string;
+    /**
+     * 公钥
+     */
+    publicKey: string;
+    /**
+     * 私钥
+     */
+    privateKey: string;
+};
+
+/**
+ * 一键登录配置状态
+ */
+export type PhoneQuickAuthStatus = 'OPEN' | 'PAUSE' | 'CLOSED';
+
+/**
+ * 一键登录渠道
+ */
+export type PhoneQuickAuthTransporter = 'JIGUANG';
 
 export type RefreshSessionDto = {
     key: string;
@@ -1020,6 +1077,10 @@ export type UpdateNamespaceDto = {
      * 邮箱相关配置
      */
     email?: (Email);
+    /**
+     * 一键登录相关配置
+     */
+    phoneQuickAuth?: (PhoneQuickAuth);
 };
 
 export type UpdateSessionDto = {
@@ -1367,6 +1428,10 @@ export type CreateNamespaceError = unknown;
 export type ListNamespacesData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -1407,6 +1472,10 @@ export type ListNamespacesError = unknown;
 
 export type CountNamespacesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * ns 单个或者批量查询
          */
@@ -1470,6 +1539,10 @@ export type DeleteNamespaceError = unknown;
 
 export type ListScopesData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -1550,6 +1623,10 @@ export type CreateSessionError = unknown;
 
 export type ListSessionsData = {
     query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
         /**
          * 分页大小
          */
@@ -1723,6 +1800,14 @@ export type LoginByEmailData = {
 export type LoginByEmailResponse = (SessionWithToken);
 
 export type LoginByEmailError = unknown;
+
+export type LoginByPhoneQuickAuthData = {
+    body: LoginByPhoneQuickAuthDto;
+};
+
+export type LoginByPhoneQuickAuthResponse = (SessionWithToken);
+
+export type LoginByPhoneQuickAuthError = unknown;
 
 export type UpdateMyEmailData = {
     body: UpdateMyEmailDto;

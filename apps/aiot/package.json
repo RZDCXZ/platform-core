@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/aiot",
-  "version": "1.44.2",
+  "version": "1.50.0",
   "description": "Haivivi aiot service",
   "author": "",
   "private": true,
@@ -11,6 +11,7 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "gen:sdk": "openapi-ts && pnpm fix:heyapi",
     "fix:heyapi": "find ../../packages/aiot-sdk-ts/src -type f | xargs perl -pi -e 's/ThrowOnError extends boolean = false/ThrowOnError extends boolean = true/'",
+    "predev": "node ../../scripts/startup-dependency.js aiot",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",

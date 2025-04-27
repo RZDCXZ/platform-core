@@ -1,35 +1,32 @@
-import { faker } from '@faker-js/faker';
-import { createProjectGear } from '@haivivi/aiot-sdk-ts-fetch';
-import { BullModule } from '@nestjs/bull';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { delay } from '@repo/ts-utils/helpers';
-import { ObjectId } from 'mongodb';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { faker } from "@faker-js/faker";
+import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
+import { BullModule } from "@nestjs/bull";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { delay } from "@repo/ts-utils/helpers";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { CampaignService } from 'src/campaign';
-import { CharacterService, CharacterType } from 'src/character';
-import { errCodes } from 'src/common';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
-import { DeviceService, PalDeviceStatus } from 'src/device';
-import { DeviceGiftCard, DeviceGiftCardService } from 'src/device-gift-card';
-import { RedeemByCodeDto } from 'src/membership/dto/redeem-by-code.dto';
-import { PlanChannel, PlanPeriod, PlanService, PlanType } from 'src/plan';
-import { TtsModelService } from 'src/tts-model';
-import { TunedLLMService } from 'src/tuned-llm';
-import { VirtualDeviceService } from 'src/virtual-device';
-import { VoiceService } from 'src/voice';
+import { AppModule } from "src/app.module";
+import { CampaignService } from "src/campaign";
+import { CharacterService, CharacterType } from "src/character";
+import { errCodes } from "src/common";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
+import { DeviceGiftCard, DeviceGiftCardService } from "src/device-gift-card";
+import { RedeemByCodeDto } from "src/membership/dto/redeem-by-code.dto";
+import { PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
+import { TtsModelService } from "src/tts-model";
+import { TunedLLMService } from "src/tuned-llm";
+import { VirtualDeviceService } from "src/virtual-device";
+import { VoiceService } from "src/voice";
 
-import { generateSn, mockUser } from './factory';
+import { generateSn, mockUser } from "./factory";
 
-describe('redeem by code (e2e)', () => {
+describe("redeem by code (e2e)", () => {
   let app: INestApplication;
   let uid: string;
-  let deviceService: DeviceService;
   let token: string;
   let virtualDeviceService: VirtualDeviceService;
   let planService: PlanService;
@@ -49,18 +46,18 @@ describe('redeem by code (e2e)', () => {
     campaignExpireAt?: Date,
   ) => {
     const plan = await planService.create({
-      name: 'device gift card',
-      channelItems: [{ channel: PlanChannel.DEVICE_GIFT_CARD, config: 'sss' }],
+      name: "device gift card",
+      channelItems: [{ channel: PlanChannel.DEVICE_GIFT_CARD, config: "sss" }],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
-      originalPrice: '10',
-      discountPrice: '9',
-      firsttimePrice: '8',
+      originalPrice: "10",
+      discountPrice: "9",
+      firsttimePrice: "8",
       enableFirsttimePrice: false,
     });
     const campaign = await campaignService.create({
-      gtmLabels: ['App store'],
-      name: 'redeem by code',
+      gtmLabels: ["App store"],
+      name: "redeem by code",
       expireAt: campaignExpireAt ?? expireAt,
       planId: plan.id,
       quantity: 5,
@@ -68,7 +65,7 @@ describe('redeem by code (e2e)', () => {
     deviceGiftCard = await deviceGiftCardService.create(
       {
         code,
-        tags: ['device gift card'],
+        tags: ["device gift card"],
         campaignId: campaign.id,
       },
       expireAt,
@@ -78,46 +75,46 @@ describe('redeem by code (e2e)', () => {
 
   const mockVirtualDevice = async () => {
     const ttsModel = await ttsModelService.create({
-      driver: 'xxx',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
-      vendor: 'xxx',
+      driver: "xxx",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
+      vendor: "xxx",
     });
     const voice = await voiceService.create({
-      name: 'xxx',
+      name: "xxx",
       ttsModelId: ttsModel.id,
-      parameter: 'xxx',
-      showcase: 'Test voice showcase',
-      voicer: 'Test voicer',
+      parameter: "xxx",
+      showcase: "Test voice showcase",
+      voicer: "Test voicer",
     });
     const tunedLLM = await tunedLLMService.create({
-      driver: 'xxx',
-      llm: 'sss',
-      name: 'xxx',
-      parameter: 'xxx',
-      secrets: 'xxx',
+      driver: "xxx",
+      llm: "sss",
+      name: "xxx",
+      parameter: "xxx",
+      secrets: "xxx",
       key: faker.string.uuid(),
     });
     const character = await characterService.create({
-      avatar: 'xxx',
-      designer: { name: 'xxx' },
-      animator: { name: 'xxx' },
+      avatar: "xxx",
+      designer: { name: "xxx" },
+      animator: { name: "xxx" },
       gender: Gender.FEMALE,
-      intro: 'xxx',
-      name: 'xxx',
-      prompt: 'prompt',
+      intro: "xxx",
+      name: "xxx",
+      prompt: "prompt",
       type: CharacterType.IP,
       tagIds: [],
       voiceId: voice.id,
       tunedLLMId: tunedLLM.id,
-      bgColor: '#ffffff',
-      portraitPhotoUrl: 'https://xx.xx.xx',
-      story: 'xxx',
+      bgColor: "#ffffff",
+      portraitPhotoUrl: "https://xx.xx.xx",
+      story: "xxx",
     });
     const virtualDevice = await virtualDeviceService.create({
-      name: 'virtual-one',
-      avatar: 'https://avatars.githubusercontent.com/u/96055434',
+      name: "virtual-one",
+      avatar: "https://avatars.githubusercontent.com/u/96055434",
       uid: uid,
       characterId: character.id,
     });
@@ -130,7 +127,7 @@ describe('redeem by code (e2e)', () => {
         MongooseModule.forRoot(mongoUrl),
         AppModule,
         BullModule.forRoot({ redis: settings.redis }),
-        BullModule.registerQueue({ name: 'payment-follow-up-actions' }),
+        BullModule.registerQueue({ name: "payment-follow-up-actions" }),
       ],
     }).compile();
 
@@ -142,7 +139,6 @@ describe('redeem by code (e2e)', () => {
 
     planService = moduleFixture.get<PlanService>(PlanService);
     voiceService = moduleFixture.get<VoiceService>(VoiceService);
-    deviceService = moduleFixture.get<DeviceService>(DeviceService);
     ttsModelService = moduleFixture.get<TtsModelService>(TtsModelService);
     tunedLLMService = moduleFixture.get<TunedLLMService>(TunedLLMService);
     campaignService = moduleFixture.get<CampaignService>(CampaignService);
@@ -166,13 +162,13 @@ describe('redeem by code (e2e)', () => {
     await app.close();
   });
 
-  it('Device gift card not found', async () => {
+  it("Device gift card not found", async () => {
     const resp = await request(app.getHttpServer())
-      .post('/memberships/@redeemByCode')
-      .send({ code: '123', uid } as RedeemByCodeDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .post("/memberships/@redeemByCode")
+      .send({ code: "123", uid } as RedeemByCodeDto)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(412);
 
     expect(resp.body).toMatchObject({
@@ -180,22 +176,22 @@ describe('redeem by code (e2e)', () => {
       message: `Device gift card not found.`,
       details: [
         {
-          field: 'code',
+          field: "code",
           message: `The device gift card with code 123 was not found.`,
         },
       ],
     });
   });
 
-  it('Device gift card has expired', async () => {
-    deviceGiftCard = await mockDeviceGiftCard('111111', faker.date.past());
+  it("Device gift card has expired", async () => {
+    deviceGiftCard = await mockDeviceGiftCard("111111", faker.date.past());
 
     const resp = await request(app.getHttpServer())
-      .post('/memberships/@redeemByCode')
+      .post("/memberships/@redeemByCode")
       .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(412);
 
     expect(resp.body).toMatchObject({
@@ -203,25 +199,25 @@ describe('redeem by code (e2e)', () => {
       message: `Device gift card has expired.`,
       details: [
         {
-          field: 'code',
+          field: "code",
           message: `The device gift card with code ${deviceGiftCard.code} has expired.`,
         },
       ],
     });
   });
 
-  it('Device gift card has been used.', async () => {
-    deviceGiftCard = await mockDeviceGiftCard('111111', faker.date.future());
+  it("Device gift card has been used.", async () => {
+    deviceGiftCard = await mockDeviceGiftCard("111111", faker.date.future());
     await deviceGiftCardService.updateByRedeem(deviceGiftCard.id, {
       sn: generateSn(),
     });
 
     const resp = await request(app.getHttpServer())
-      .post('/memberships/@redeemByCode')
+      .post("/memberships/@redeemByCode")
       .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(412);
 
     expect(resp.body).toMatchObject({
@@ -229,22 +225,22 @@ describe('redeem by code (e2e)', () => {
       message: `Device gift card has been used.`,
       details: [
         {
-          field: 'code',
+          field: "code",
           message: `The device gift card with code ${deviceGiftCard.code} has been used.`,
         },
       ],
     });
   });
 
-  it('Redeemable virtual device not found (No available virtual device).', async () => {
-    deviceGiftCard = await mockDeviceGiftCard('111111', faker.date.future());
+  it("Redeemable virtual device not found (No available virtual device).", async () => {
+    deviceGiftCard = await mockDeviceGiftCard("111111", faker.date.future());
 
     const resp = await request(app.getHttpServer())
-      .post('/memberships/@redeemByCode')
+      .post("/memberships/@redeemByCode")
       .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(412);
 
     expect(resp.body).toMatchObject({
@@ -252,25 +248,19 @@ describe('redeem by code (e2e)', () => {
       message: `Redeemable virtual device not found.`,
       details: [
         {
-          field: 'uid',
+          field: "uid",
           message: `Redeemable virtual device with uid ${uid} not found.`,
         },
       ],
     });
   });
 
-  it('Redeemable virtual device not found (All virtual devices has been redeemed).', async () => {
+  it("Redeemable virtual device not found (All virtual devices has been redeemed).", async () => {
     const virtualDevice = await mockVirtualDevice();
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -284,11 +274,11 @@ describe('redeem by code (e2e)', () => {
     await virtualDeviceService.bindDevice(virtualDevice.id, device.eid);
 
     const deviceGiftCard1 = await mockDeviceGiftCard(
-      '111111',
+      "111111",
       faker.date.future(),
     );
     const deviceGiftCard2 = await mockDeviceGiftCard(
-      '222222',
+      "222222",
       faker.date.future(),
     );
     await deviceGiftCardService.updateByRedeem(deviceGiftCard2.id, {
@@ -296,11 +286,11 @@ describe('redeem by code (e2e)', () => {
     });
 
     const resp = await request(app.getHttpServer())
-      .post('/memberships/@redeemByCode')
+      .post("/memberships/@redeemByCode")
       .send({ code: deviceGiftCard1.code, uid } as RedeemByCodeDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(412);
 
     expect(resp.body).toMatchObject({
@@ -308,25 +298,19 @@ describe('redeem by code (e2e)', () => {
       message: `Redeemable virtual device not found.`,
       details: [
         {
-          field: 'uid',
+          field: "uid",
           message: `Redeemable virtual device with uid ${uid} not found.`,
         },
       ],
     });
   });
 
-  it('Successfully redeem by code', async () => {
+  it("Successfully redeem by code", async () => {
     const virtualDevice = await mockVirtualDevice();
-    const device = await deviceService.create({
+    const device = {
       eid: faker.string.uuid(),
-      name: 'xxxx',
-      sku: faker.string.uuid(),
       sn: generateSn(),
-      mfrId: new ObjectId().toString(),
-      sellerId: new ObjectId().toString(),
-      seriesId: new ObjectId().toString(),
-      status: PalDeviceStatus.WAITING,
-    });
+    };
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -337,13 +321,13 @@ describe('redeem by code (e2e)', () => {
       },
     });
     await virtualDeviceService.bindDevice(virtualDevice.id, device.eid);
-    deviceGiftCard = await mockDeviceGiftCard('111111', faker.date.future());
+    deviceGiftCard = await mockDeviceGiftCard("111111", faker.date.future());
     await request(app.getHttpServer())
-      .post('/memberships/@redeemByCode')
+      .post("/memberships/@redeemByCode")
       .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
-      .set('Authorization', `Bearer ${token}`)
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json');
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
     // @redeemByCode会创建ONE_TIME类型的plan，之后创建订单，触发ORDER_CREATED事件，创建payment，触发MEMBERSHIP_RENEWED事件，需要等待一段时间
     await delay(2000);
 

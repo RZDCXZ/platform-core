@@ -1,13 +1,13 @@
-import { BadRequestException } from '@nestjs/common';
-import { defaultService } from '@volcengine/openapi/lib/services/sms';
-import CryptoJS from 'crypto-js';
+import { BadRequestException } from "@nestjs/common";
+import { defaultService } from "@volcengine/openapi/lib/services/sms";
+import CryptoJS from "crypto-js";
 
-import { errCodes } from 'src/common';
-import { phoneIsCN } from 'src/lib/other';
-import { SmsVolc } from 'src/namespace/entities/sms.entity';
+import { errCodes } from "src/common";
+import { phoneIsCN } from "src/lib/other";
+import { SmsVolc } from "src/namespace/entities/sms.entity";
 
-import { SendCaptchaSmsDto } from './dto/sms.dto';
-import { SmsFactory } from './sms.factory';
+import { SendCaptchaSmsDto } from "./dto/sms.dto";
+import { SmsFactory } from "./sms.factory";
 
 export class VolcSmsClient extends SmsFactory {
   private sms: SmsVolc;
@@ -58,7 +58,7 @@ export class VolcSmsClient extends SmsFactory {
       TemplateID: templateCode,
       PhoneNumbers: this.encryptPhoneNumber(phoneNumbers),
       TemplateParam: code,
-      Tag: 'tag',
+      Tag: "tag",
       encryptName: this.sms.encryptName,
     });
 
@@ -69,7 +69,7 @@ export class VolcSmsClient extends SmsFactory {
         details: [
           {
             message: JSON.stringify(ret),
-            field: 'sms',
+            field: "sms",
           },
         ],
       });

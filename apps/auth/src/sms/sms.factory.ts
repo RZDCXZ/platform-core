@@ -1,6 +1,6 @@
-import { SmsTransporter } from 'src/namespace/entities/sms.entity';
+import { SmsTransporter } from "src/namespace/entities/sms.entity";
 
-import { SendCaptchaSmsDto } from './dto/sms.dto';
+import { SendCaptchaSmsDto } from "./dto/sms.dto";
 
 export abstract class SmsFactory {
   protected transporter: SmsTransporter;

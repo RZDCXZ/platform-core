@@ -1,16 +1,16 @@
-import { INestApplication } from '@nestjs/common';
-import { MongooseModule, getConnectionToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { lodash } from '@repo/ts-utils/lodash';
-import { Connection } from 'mongoose';
-import request from 'supertest';
+import { INestApplication } from "@nestjs/common";
+import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { lodash } from "@repo/ts-utils/lodash";
+import { Connection } from "mongoose";
+import request from "supertest";
 
-import { AppModule } from 'src/app.module';
-import { settings } from 'src/config/settings';
-import { SessionService } from 'src/session';
-import { UserService } from 'src/user';
+import { AppModule } from "src/app.module";
+import { settings } from "src/config/settings";
+import { SessionService } from "src/session";
+import { UserService } from "src/user";
 
-describe('Delete me (e2e)', () => {
+describe("Delete me (e2e)", () => {
   let app: INestApplication;
   let userService: UserService;
   let sessionService: SessionService;
@@ -36,24 +36,24 @@ describe('Delete me (e2e)', () => {
 
   it(`clear user`, async () => {
     const user = await userService.upsert({
-      username: 'test-user',
-      ns: 'test-ns',
-      email: 'test@test.com',
-      phone: '1234567890',
-      roles: ['user', 'role2'],
+      username: "test-user",
+      ns: "test-ns",
+      email: "test@test.com",
+      phone: "1234567890",
+      roles: ["user", "role2"],
     });
-    user.password = 'test123';
+    user.password = "test123";
     await user.save();
 
     const loginResp = await request(app.getHttpServer())
-      .post('/me/@login')
+      .post("/me/@login")
       .send({
-        scope: 'test-ns',
+        scope: "test-ns",
         login: user.username,
-        password: 'test123',
+        password: "test123",
       })
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
       .expect(200);
 
     const token = loginResp.body.token;
@@ -62,10 +62,10 @@ describe('Delete me (e2e)', () => {
     expect(sessions.length).toBe(1);
 
     await request(app.getHttpServer())
-      .delete('/me')
-      .set('Content-Type', 'application/json')
-      .set('Accept', 'application/json')
-      .set('Authorization', `Bearer ${token}`)
+      .delete("/me")
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .set("Authorization", `Bearer ${token}`)
       .expect(204);
 
     const userCleared = await userService.get(user.id);
@@ -74,8 +74,8 @@ describe('Delete me (e2e)', () => {
     expect(userCleared.phone).toBeUndefined();
     expect(userCleared.dialingPrefix).toBeUndefined();
     expect(userCleared.roles.length).toBe(0);
-    expect(lodash.startsWith(userCleared.username, 'deleted_')).toBe(true);
-    expect(userCleared.nickname).toBe('deleted_test@test.com');
+    expect(lodash.startsWith(userCleared.username, "deleted_")).toBe(true);
+    expect(userCleared.nickname).toBe("deleted_test@test.com");
 
     sessions = await sessionService.listByUser(user.id);
     expect(sessions.length).toBe(0);

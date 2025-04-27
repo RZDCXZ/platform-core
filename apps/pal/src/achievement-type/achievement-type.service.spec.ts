@@ -1,23 +1,23 @@
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { AchievementTypeService } from './achievement-type.service';
-import { CreateAchievementTypeDto } from './dto/create-achievement-type.dto';
+import { AchievementTypeService } from "./achievement-type.service";
+import { CreateAchievementTypeDto } from "./dto/create-achievement-type.dto";
 import {
   AchievementType,
   AchievementTypeSchema,
-} from './entities/achievement-type.entity';
+} from "./entities/achievement-type.entity";
 
 const mockAchievementType = (): CreateAchievementTypeDto => ({
-  name: 'AchievementType1',
+  name: "AchievementType1",
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-achievement-type-test`;
 
-describe('AchievementTypeService', () => {
+describe("AchievementTypeService", () => {
   let achievementTypeService: AchievementTypeService;
   let mongoConnection: Connection;
   let achievementTypeModel: Model<AchievementType>;
@@ -58,17 +58,17 @@ describe('AchievementTypeService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(achievementTypeModel).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createAchievementType', () => {
-    it('should create a achievementType', async () => {
+  describe("createAchievementType", () => {
+    it("should create a achievementType", async () => {
       const toBeCreated = mockAchievementType();
       const achievementType = await achievementTypeService.create(toBeCreated);
 
@@ -77,11 +77,11 @@ describe('AchievementTypeService', () => {
     });
   });
 
-  describe('updateAchievementType', () => {
-    it('should update a achievementType', async () => {
+  describe("updateAchievementType", () => {
+    it("should update a achievementType", async () => {
       const toBeCreated = mockAchievementType();
       const achievementType = await achievementTypeService.create(toBeCreated);
-      const updateDoc = { name: 'name2' };
+      const updateDoc = { name: "name2" };
       const updated = await achievementTypeService.update(
         achievementType.id,
         updateDoc,
@@ -91,8 +91,8 @@ describe('AchievementTypeService', () => {
     });
   });
 
-  describe('listAchievementType', () => {
-    it('should list achievementType', async () => {
+  describe("listAchievementType", () => {
+    it("should list achievementType", async () => {
       await achievementTypeService.create(mockAchievementType());
       await achievementTypeService.create(mockAchievementType());
       await achievementTypeService.create(mockAchievementType());
@@ -102,8 +102,8 @@ describe('AchievementTypeService', () => {
     });
   });
 
-  describe('countAchievementType', () => {
-    it('should count achievementType', async () => {
+  describe("countAchievementType", () => {
+    it("should count achievementType", async () => {
       await achievementTypeService.create(mockAchievementType());
       await achievementTypeService.create(mockAchievementType());
       await achievementTypeService.create(mockAchievementType());
@@ -113,8 +113,8 @@ describe('AchievementTypeService', () => {
     });
   });
 
-  describe('getAchievementType', () => {
-    it('should get a achievementType', async () => {
+  describe("getAchievementType", () => {
+    it("should get a achievementType", async () => {
       const toBeCreated = mockAchievementType();
       const achievementType = await achievementTypeService.create(toBeCreated);
       const found = await achievementTypeService.get(achievementType.id);
@@ -123,8 +123,8 @@ describe('AchievementTypeService', () => {
     });
   });
 
-  describe('deleteAchievementType', () => {
-    it('should delete a achievementType', async () => {
+  describe("deleteAchievementType", () => {
+    it("should delete a achievementType", async () => {
       const toBeCreated = mockAchievementType();
       const achievementType = await achievementTypeService.create(toBeCreated);
       const deleted = await achievementTypeService.delete(achievementType.id);

@@ -1,8 +1,8 @@
-import { PickType } from '@nestjs/swagger';
+import { PickType } from "@nestjs/swagger";
 
-import { DeviceDoc } from '../entities/device.entity';
+import { DeviceDoc } from "../entities/device.entity";
 
 export class UpdateStatusDto extends PickType(DeviceDoc, [
-  'status',
-  'statUpdDesc',
+  "status",
+  "statUpdDesc",
 ] as const) {}

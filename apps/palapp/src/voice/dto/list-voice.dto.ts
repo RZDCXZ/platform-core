@@ -4,19 +4,19 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsNumber, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsNumber, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppVoiceDoc } from '../entities/voice.entity';
+import { PalAppVoiceDoc } from "../entities/voice.entity";
 
 const sortParams = getSortParams(PalAppVoiceDoc);
 export class PalAppListVoiceQuery extends IntersectionType(
-  PartialType(PickType(PalAppVoiceDoc, ['name'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(PalAppVoiceDoc, ["name"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 名称 模糊查询

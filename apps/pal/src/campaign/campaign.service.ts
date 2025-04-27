@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateCampaignDto } from './dto/create-campaign.dto';
-import { ListCampaignQuery } from './dto/list-campaigns.dto';
-import { UpdateCampaignDto } from './dto/update-campaign.dto';
-import { Campaign, CampaignDocument } from './entities/campaign.entity';
+import { CreateCampaignDto } from "./dto/create-campaign.dto";
+import { ListCampaignQuery } from "./dto/list-campaigns.dto";
+import { UpdateCampaignDto } from "./dto/update-campaign.dto";
+import { Campaign, CampaignDocument } from "./entities/campaign.entity";
 
 @Injectable()
 export class CampaignService {
@@ -56,8 +56,8 @@ export class CampaignService {
         {
           $set: {
             ...rest,
-            'freePlan.quantity': quantity,
-            'freePlan.id': planId,
+            "freePlan.quantity": quantity,
+            "freePlan.id": planId,
           },
         },
         {

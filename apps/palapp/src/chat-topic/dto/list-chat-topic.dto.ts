@@ -1,15 +1,15 @@
-import { ApiProperty, IntersectionType, OmitType } from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppChatTopicDoc } from '../entities/chat-topic.entity';
+import { PalAppChatTopicDoc } from "../entities/chat-topic.entity";
 
 const sortParams = getSortParams(PalAppChatTopicDoc);
 
 export class PalAppListChatTopicQuery extends IntersectionType(
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选

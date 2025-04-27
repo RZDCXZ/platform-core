@@ -1,0 +1,159 @@
+import type { Message as BaseMessage } from '@haivivi/push-sdk-ts-fetch';
+
+import { pushClient } from 'src/lib/sdk';
+import { IResponsePaginated } from 'src/types/actions';
+
+import { toMessage } from './dto';
+import { CreateMessageDto, ListMessageQuery, Message, UpdateMessageDto } from './types';
+
+/**
+ * 列出消息
+ * @param query - 查询条件
+ * @returns 消息列表
+ */
+export async function listMessages(query: ListMessageQuery = {}): Promise<IResponsePaginated<Message>> {
+  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const res = await pushClient.get<BaseMessage[]>({
+    url: '/messages',
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
+  });
+  const _total = res.response.headers.get('x-total-count');
+  const data = res.data as BaseMessage[];
+  return {
+    result: data.map(toMessage),
+    total: _total !== null ? Number(_total) : 0,
+  };
+}
+
+/**
+ * 创建消息
+ * @param dto - 消息属性
+ */
+export async function createMessage(dto: CreateMessageDto): Promise<Message> {
+  try {
+    const res = await pushClient.post<BaseMessage>({
+      url: `/messages`,
+      body: dto as unknown as Record<string, unknown>,
+    });
+    return toMessage(res.data);
+  } catch (error) {
+    console.error('Failed to create message:', error);
+    throw error;
+  }
+}
+
+/**
+ * 删除消息
+ * @param id - ID
+ */
+export async function deleteMessage(id: string): Promise<void> {
+  try {
+    await pushClient.delete({
+      url: `/messages/${id}`,
+      path: {
+        messageId: id,
+      },
+    });
+    console.log(`Message with ID ${id} deleted successfully.`);
+  } catch (error) {
+    console.error('Failed to delete message:', error);
+    throw error;
+  }
+}
+/**
+ * 恢复删除消息
+ * @param id - ID
+ */
+export async function restoreMessage(id: string): Promise<void> {
+  try {
+    await pushClient.post({
+      url: `/messages/${id}/@restore`,
+      path: {
+        messageId: id,
+      },
+    });
+    console.log(`Message with ID ${id} restore successfully.`);
+  } catch (error) {
+    console.error('Failed to restore message:', error);
+    throw error;
+  }
+}
+
+/**
+ * 撤回消息
+ * @param id - ID
+ */
+export async function recallMessage(id: string): Promise<void> {
+  try {
+    await pushClient.post({
+      url: `/messages/${id}/@recall`,
+      path: {
+        messageId: id,
+      },
+    });
+    console.log(`Message with ID ${id} recalled successfully.`);
+  } catch (error) {
+    console.error('Failed to recall message:', error);
+    throw error;
+  }
+}
+
+/**
+ * 发布消息
+ * @param id - ID
+ */
+export async function sendMessage(id: string): Promise<void> {
+  try {
+    await pushClient.post({
+      url: `/messages/${id}/@send`,
+      path: {
+        messageId: id,
+      },
+    });
+    console.log(`Message with ID ${id} send successfully.`);
+  } catch (error) {
+    console.error('Failed to send message:', error);
+    throw error;
+  }
+}
+
+/**
+ * 更新消息
+ * @param id - ID
+ * @param dto - 消息属性
+ */
+export async function updateMessage(id: string, dto: UpdateMessageDto): Promise<Message> {
+  try {
+    const res = await pushClient.patch<BaseMessage>({
+      url: `/messages/${id}`,
+      path: {
+        messageId: id,
+      },
+      body: dto as Record<string, unknown>,
+    });
+    return toMessage(res.data);
+  } catch (error) {
+    console.error('Failed to update message:', error);
+    throw error;
+  }
+}
+
+/**
+ * 获取消息详情
+ * @param id - ID
+ * @returns 消息详情
+ */
+export async function getMessage(id: string): Promise<Message | undefined> {
+  const res = await pushClient.get<BaseMessage>({
+    url: `/messages/${id}`,
+    path: {
+      messageId: id,
+    },
+  });
+  return toMessage(res.data);
+}

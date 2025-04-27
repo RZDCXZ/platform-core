@@ -1,0 +1,68 @@
+import { toShortMongoId } from "@repo/ts-utils/helpers";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import {
+  getPartnerById,
+  listAllNamespaces,
+  listAllProducts,
+  listAllScopes,
+} from "@/app/(admin)/partners/action";
+import { PageTitle } from "@/components/page-title/page-title";
+import { settings } from "@/config";
+import type { Partner } from "@/features/partner";
+import { routes } from "@/lib/route";
+
+import { EditPartner } from "./edit-partner";
+import { EditPartnerProvider } from "./use-edit-partner";
+
+export const metadata: Metadata = {
+  title: "编辑合作伙伴",
+};
+
+async function EditPartnerPage({ params }: { params: { id: string } }) {
+  let partner: Partner | null = null;
+  const rPartner = await getPartnerById(params.id);
+
+  if (rPartner.success && rPartner.data) {
+    partner = rPartner.data;
+  } else {
+    notFound();
+  }
+
+  const roles = settings.roles
+    .split(",")
+    .filter((role) => role.startsWith("pt:"));
+  const { data: scopes = [] } = await listAllScopes();
+  const { data: namespaces = [] } = await listAllNamespaces();
+  const { data: products = [] } = await listAllProducts();
+
+  return (
+    <div>
+      <PageTitle
+        breadCrumbItems={[
+          { label: "合作伙伴管理", path: routes.apps.partner.index.path },
+          {
+            label: toShortMongoId(params.id),
+            path: routes.apps.partner.show.path(params.id),
+          },
+          { label: "编辑", active: true },
+        ]}
+        title="编辑合作伙伴"
+      />
+      <div className="mt-5">
+        <EditPartnerProvider
+          namespaces={namespaces}
+          partner={partner}
+          products={products}
+          roles={roles}
+          scopes={scopes}
+        >
+          <EditPartner />
+        </EditPartnerProvider>
+      </div>
+    </div>
+  );
+}
+
+export default EditPartnerPage;

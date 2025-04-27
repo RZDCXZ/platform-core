@@ -2,11 +2,11 @@ import {
   registerDecorator,
   ValidationArguments,
   ValidationOptions,
-} from 'class-validator';
+} from "class-validator";
 
 export function isUserName(value: any): boolean {
   const regex = /^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/;
-  return typeof value === 'string' && regex.test(value);
+  return typeof value === "string" && regex.test(value);
 }
 
 /**
@@ -17,7 +17,7 @@ export function isUserName(value: any): boolean {
 export function IsUsername(validationOptions?: ValidationOptions) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'isUsername',
+      name: "isUsername",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,

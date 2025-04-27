@@ -1,19 +1,19 @@
-import { faker } from '@faker-js/faker';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { connect, Connection, Model } from 'mongoose';
+import { faker } from "@faker-js/faker";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
 
-import { settings } from 'src/config';
+import { settings } from "src/config";
 
-import { CreateStockTxnDto } from './dto/create-stock-txn.dto';
+import { CreateStockTxnDto } from "./dto/create-stock-txn.dto";
 import {
   StockTxn,
   StockTxnMethod,
   StockTxnSchema,
   StockTxnStatus,
   StockTxnType,
-} from './entities/stock-txn.entity';
-import { StockTxnService } from './stock-txn.service';
+} from "./entities/stock-txn.entity";
+import { StockTxnService } from "./stock-txn.service";
 
 const mockStockTxn = (uid: string): CreateStockTxnDto => ({
   method: StockTxnMethod.DIRECT,
@@ -27,7 +27,7 @@ const mockStockTxn = (uid: string): CreateStockTxnDto => ({
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-stock-txn-test`;
 
-describe('StockTxnService', () => {
+describe("StockTxnService", () => {
   let stockTxnService: StockTxnService;
   let mongoConnection: Connection;
   let stockTxnModel: Model<StockTxn>;
@@ -66,49 +66,49 @@ describe('StockTxnService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(stockTxnService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createStockTxn', () => {
-    it('should create a StockTxn', async () => {
-      const toBeCreated = mockStockTxn('StockTxn-uid-1');
+  describe("createStockTxn", () => {
+    it("should create a StockTxn", async () => {
+      const toBeCreated = mockStockTxn("StockTxn-uid-1");
       const StockTxn = await stockTxnService.create(toBeCreated);
       expect(StockTxn).toBeDefined();
       expect(StockTxn).toMatchObject(toBeCreated);
     });
   });
 
-  describe('listStockTxn', () => {
-    it('should list StockTxn', async () => {
-      await stockTxnService.create(mockStockTxn('StockTxn-uid-1'));
-      await stockTxnService.create(mockStockTxn('StockTxn-uid-2'));
-      await stockTxnService.create(mockStockTxn('StockTxn-uid-3'));
+  describe("listStockTxn", () => {
+    it("should list StockTxn", async () => {
+      await stockTxnService.create(mockStockTxn("StockTxn-uid-1"));
+      await stockTxnService.create(mockStockTxn("StockTxn-uid-2"));
+      await stockTxnService.create(mockStockTxn("StockTxn-uid-3"));
       const StockTxns = await stockTxnService.list({});
       expect(StockTxns).toBeDefined();
       expect(StockTxns).toHaveLength(3);
     });
   });
 
-  describe('countStockTxn', () => {
-    it('should count StockTxn', async () => {
-      await stockTxnService.create(mockStockTxn('StockTxn-uid-1'));
-      await stockTxnService.create(mockStockTxn('StockTxn-uid-2'));
-      await stockTxnService.create(mockStockTxn('StockTxn-uid-3'));
+  describe("countStockTxn", () => {
+    it("should count StockTxn", async () => {
+      await stockTxnService.create(mockStockTxn("StockTxn-uid-1"));
+      await stockTxnService.create(mockStockTxn("StockTxn-uid-2"));
+      await stockTxnService.create(mockStockTxn("StockTxn-uid-3"));
       const count = await stockTxnService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
     });
   });
 
-  describe('getStockTxn', () => {
-    it('should get a StockTxn', async () => {
-      const toBeCreated = mockStockTxn('StockTxn-uid-1');
+  describe("getStockTxn", () => {
+    it("should get a StockTxn", async () => {
+      const toBeCreated = mockStockTxn("StockTxn-uid-1");
       const StockTxn = await stockTxnService.create(toBeCreated);
       const found = await stockTxnService.get(StockTxn.id);
       expect(found).toBeDefined();

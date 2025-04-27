@@ -1,11 +1,11 @@
-import { PickType } from '@nestjs/swagger';
+import { PickType } from "@nestjs/swagger";
 
-import { UserCheckInRecordDoc } from '../entities/user-check-in-record.entity';
+import { UserCheckInRecordDoc } from "../entities/user-check-in-record.entity";
 
 export class CreateUserCheckInRecordDto extends PickType(UserCheckInRecordDoc, [
-  'userId',
-  'type',
-  'checkInAt',
-  'userAgent',
-  'checkInIp',
+  "userId",
+  "type",
+  "checkInAt",
+  "userAgent",
+  "checkInIp",
 ] as const) {}

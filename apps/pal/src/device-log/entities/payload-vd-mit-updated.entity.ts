@@ -1,6 +1,6 @@
-import { IsMongoId, IsNotEmpty, IsObject } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsObject } from "class-validator";
 
-import { MITheoryDoc } from 'src/virtual-device';
+import { MITheoryDoc } from "src/virtual-device";
 
 export class DeviceLogPayloadVdMitUpdated {
   /**

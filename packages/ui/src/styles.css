@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.ui-chat-start {
+  place-items: start;
+  grid-template-columns: auto 1fr;
+}
+
+.ui-chat-end {
+  place-items: end;
+  grid-template-columns: 1fr auto;
+}
+
+@media (min-width: 431px) {
+  .customDesktop\:ui-mb-\[18px\] {
+    margin-bottom: 18px;
+  }
+
+  .customDesktop\:ui-h-\[102px\] {
+    height: 102px;
+  }
+}
+
+/*Override for xs size*/
+.react-select.react-select__size-xs .react-select__control {
+  min-height: 1.5rem;
+  border-width: 1px;
+  padding: 0;
+}
+
+.react-select.react-select__size-xs .react-select__value-container {
+  font-size: 0.7rem;
+  padding: 0 6px;
+}
+
+.react-select.react-select__size-xs .react-select__menu-list {
+  font-size: 0.7rem;
+}
+
+.react-select.react-select__size-xs .react-select__input-container {
+  padding: 0px;
+}
+
+.react-select.react-select__size-xs .react-select__indicator {
+  padding: 3px 6px 3px 6px;
+}
+
+.react-select.react-select__size-xs .react-select__indicators {
+  height: 1.5rem;
+}
+
+/*Override for sm size*/
+.react-select.react-select__size-sm .react-select__control {
+  min-height: 2rem;
+  border-width: 1px;
+  padding: 0;
+}
+
+.react-select.react-select__size-sm .react-select__value-container {
+  font-size: 0.875rem;
+  padding: 0 8px;
+}
+
+.react-select.react-select__size-sm .react-select__menu-list {
+  font-size: 0.875rem;
+}
+
+.react-select.react-select__size-sm .react-select__input-container {
+  padding: 0px;
+}
+
+.react-select.react-select__size-sm .react-select__indicator {
+  padding: 5px 8px 6px 8px;
+}
+
+.react-select.react-select__size-sm .react-select__indicators {
+  height: 2rem;
+}
+
+/*Override for md size*/
+.react-select.react-select__size-md .react-select__control {
+  min-height: 2.5rem;
+  border-width: 1px;
+  padding: 0;
+}
+
+.react-select.react-select__size-md .react-select__value-container {
+  font-size: 0.925rem;
+  padding: 0 8px;
+}
+
+.react-select.react-select__size-md .react-select__menu-list {
+  font-size: 0.925rem;
+}
+
+.react-select.react-select__size-md .react-select__input-container {
+  padding: 0px;
+}
+
+.react-select.react-select__size-md .react-select__indicator {
+  padding: 5px 8px 6px 8px;
+}
+
+.react-select.react-select__size-md .react-select__indicators {
+  height: 2.5rem;
+}
+
+/*Override for lg size*/
+.react-select.react-select__size-lg .react-select__control {
+  min-height: 3rem;
+  border-width: 1px;
+  padding: 0;
+}
+
+.react-select.react-select__size-lg .react-select__value-container {
+  font-size: 1rem;
+  padding: 0 8px;
+}
+
+.react-select.react-select__size-lg .react-select__menu-list {
+  font-size: 1rem;
+}
+
+.react-select.react-select__size-lg .react-select__input-container {
+  padding: 0px;
+}
+
+.react-select.react-select__size-lg .react-select__indicator {
+  padding: 5px 8px 6px 8px;
+}
+
+.react-select.react-select__size-lg .react-select__indicators {
+  height: 3rem;
+}

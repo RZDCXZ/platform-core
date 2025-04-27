@@ -4,39 +4,39 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { VirtualDeviceDoc } from '../entities/virtual-device.entity';
+import { VirtualDeviceDoc } from "../entities/virtual-device.entity";
 
-import { UpdateVirtualDeviceDto } from './update-virtual-device.dto';
+import { UpdateVirtualDeviceDto } from "./update-virtual-device.dto";
 
 const sortParams = getSortParams(VirtualDeviceDoc);
 export class ListVirtualDeviceQuery extends IntersectionType(
   PickType(UpdateVirtualDeviceDto, [
-    'presetPromptIds',
-    'characterId',
-    'chatTopicId',
+    "presetPromptIds",
+    "characterId",
+    "chatTopicId",
   ] as const),
   PartialType(
     PickType(VirtualDeviceDoc, [
-      'gearId',
-      'deviceSn',
-      'uid',
-      'userScope',
+      "gearId",
+      "deviceSn",
+      "uid",
+      "userScope",
     ] as const),
   ),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 名称 模糊查询
    */
   @IsOptional()
   @IsString()
-  'name_like'?: string;
+  "name_like"?: string;
 
   /**
    * 家庭成员 uid
@@ -44,7 +44,7 @@ export class ListVirtualDeviceQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   @IsMongoId()
-  'familyMembers.uid'?: string;
+  "familyMembers.uid"?: string;
 
   /**
    * 排序参数
@@ -52,5 +52,5 @@ export class ListVirtualDeviceQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 }

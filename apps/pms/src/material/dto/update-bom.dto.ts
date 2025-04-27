@@ -1,7 +1,7 @@
-import { OmitType, PartialType } from '@nestjs/swagger';
+import { OmitType, PartialType } from "@nestjs/swagger";
 
-import { AddBomDto } from './add-bom.dto';
+import { AddBomDto } from "./add-bom.dto";
 
 export class UpdateBomDto extends PartialType(
-  OmitType(AddBomDto, ['materialId'] as const),
+  OmitType(AddBomDto, ["materialId"] as const),
 ) {}

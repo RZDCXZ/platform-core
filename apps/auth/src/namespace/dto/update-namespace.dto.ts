@@ -1,6 +1,6 @@
-import { OmitType, PartialType } from '@nestjs/swagger';
+import { OmitType, PartialType } from "@nestjs/swagger";
 
-import { CreateNamespaceDto } from './create-namespace.dto';
+import { CreateNamespaceDto } from "./create-namespace.dto";
 
 /**
  * Update namespace
@@ -10,5 +10,5 @@ import { CreateNamespaceDto } from './create-namespace.dto';
  */
 
 export class UpdateNamespaceDto extends PartialType(
-  OmitType(CreateNamespaceDto, ['key', 'parent']),
+  OmitType(CreateNamespaceDto, ["key", "parent"]),
 ) {}

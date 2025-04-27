@@ -1,0 +1,249 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { SortingState } from "@repo/ui/data-table";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
+import { useForm } from "react-hook-form";
+
+import { useAuthContext } from "@/contexts/auth";
+import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
+import {
+  generateQueryString,
+  parseAndSetFormValues,
+  sortingStateToString,
+} from "@/helpers/search";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { permissions, checkPermission } from "@/lib/route";
+
+import {
+  setAccessPolicyInCharacters,
+  setAllAccessPoliciesInCharacters,
+  setDisplayOrder,
+} from "./action";
+import type { SearchChatTopicSchemaType } from "./schema";
+import { searchChatTopicSchema } from "./schema";
+
+interface HookProp {
+  chatTopics: ChatTopicWithAccessPolicy[];
+  accessPolicies: AccessPolicyListResult[];
+  chatTopicsId: string;
+  characterName: string;
+  total: number;
+  pageSize: number;
+  pageIndex: number;
+  sorting?: string;
+}
+
+const useHook = ({
+  chatTopics,
+  chatTopicsId,
+  characterName,
+  pageSize,
+  pageIndex,
+  sorting,
+  total,
+  accessPolicies,
+}: HookProp) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const [chatTopicInfo, setChatTopicInfo] =
+    useState<ChatTopicWithAccessPolicy>();
+  const chatTopicInfoRef = useRef<HTMLDialogElement>(null);
+  const accessPolicyOperationRef = useRef<HTMLDialogElement>(null);
+  const allAccessPolicyOperationRef = useRef<HTMLDialogElement>(null);
+  const sortChatTopicRef = useRef<HTMLDialogElement>(null);
+  const [amount, setAmount] = useState(0);
+  const [sortList, setSortList] =
+    useState<AccessPolicyListResult[]>(accessPolicies);
+  const [isAllListed, setIsAllListed] = useState<boolean>(false);
+  const [isAllUnlisted, setIsAllUnlisted] = useState<boolean>(false);
+
+  const [listedCount, setListedCount] = useState<number>(0);
+  const [canPublish, setCanPublish] = useState<boolean>(false);
+
+  useEffect(() => {
+    const listed = chatTopics.filter((char) => char.accessPolicy).length;
+    const unlisted = chatTopics.filter((char) => !char.accessPolicy).length;
+
+    setListedCount(listed);
+    setIsAllListed(listed === chatTopics.length || !chatTopics.length);
+    setIsAllUnlisted(unlisted === chatTopics.length || !chatTopics.length);
+  }, [chatTopics]);
+  useEffect(() => {
+    setSortList(accessPolicies);
+  }, [accessPolicies]);
+
+  const {
+    state: { user },
+  } = useAuthContext();
+  useEffect(() => {
+    const requiredPermissions = [permissions.cdcc.publish];
+    const userRoles = user?.permissions ?? [];
+    const hasPermission = checkPermission({
+      requiredPermissions,
+      userPermissions: userRoles,
+    });
+    setCanPublish(hasPermission);
+  }, [user]);
+  const tableInstance =
+    useRef<TableInstaceProps<ChatTopicWithAccessPolicy>>(null);
+
+  const [batchOperationType, setBatchOperationType] = useState<
+    "put" | "remove" | undefined
+  >(undefined);
+
+  const showChatTopicInfo = (chatTopic: ChatTopicWithAccessPolicy) => {
+    chatTopicInfoRef.current?.showModal();
+    setChatTopicInfo(chatTopic);
+  };
+
+  const showAccessPolicyOperation = (chatTopic: ChatTopicWithAccessPolicy) => {
+    if (!canPublish) {
+      return;
+    }
+    accessPolicyOperationRef.current?.showModal();
+    setChatTopicInfo(chatTopic);
+  };
+
+  const showSortChatTopicModal = () => {
+    sortChatTopicRef.current?.showModal();
+  };
+
+  const resetSortList = () => {
+    setSortList(accessPolicies);
+  };
+
+  const showAllAccessPolicyOperation = (operation: "put" | "remove") => {
+    setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
+    setBatchOperationType(operation);
+    allAccessPolicyOperationRef.current?.showModal();
+  };
+
+  const handleSetPolicy = async () => {
+    if (!chatTopicInfo) {
+      return;
+    }
+    await setAccessPolicyInCharacters(chatTopicInfo, chatTopicsId);
+  };
+
+  const handleSetDisplayOrder = async () => {
+    const ids = sortList.map((item) => item.id ?? "");
+    await setDisplayOrder(ids, chatTopicsId);
+  };
+
+  const handleSetAllPolicies = async () => {
+    const currentPageData = tableInstance.current
+      ? tableInstance.current.table
+          .getRowModel()
+          .rows.map((row) => row.original)
+      : [];
+    if (currentPageData.length && batchOperationType) {
+      await setAllAccessPoliciesInCharacters(
+        { chatTopics: currentPageData, chatTopicsId },
+        batchOperationType,
+      );
+    }
+    setBatchOperationType(undefined);
+  };
+
+  const statusOptions = [
+    { label: "已上架", value: "put" },
+    { label: "已下架", value: "remove" },
+  ];
+
+  const {
+    control: filterControl,
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+  } = useForm<SearchChatTopicSchemaType>({
+    resolver: zodResolver(searchChatTopicSchema),
+    defaultValues: {
+      id: "",
+      title_like: "",
+      status: undefined,
+    },
+  });
+
+  useEffect(() => {
+    parseAndSetFormValues<SearchChatTopicSchemaType>(
+      searchParams,
+      setValue,
+      watch,
+    );
+  }, [searchParams, setValue, watch]);
+
+  const handleSearch = handleSubmit((data) => {
+    const queryString = generateQueryString({
+      ...data,
+      pageIndex: 0,
+      pageSize,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  });
+  const handlePageChange = (index: number, size: number) => {
+    const queryString = generateQueryString({
+      ...watch(),
+      pageIndex: index,
+      pageSize: size,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  };
+
+  const handleSortChange = (sortingState: SortingState) => {
+    const queryString = generateQueryString({
+      ...watch(),
+      pageIndex: 0,
+      pageSize,
+      sort: sortingStateToString(sortingState),
+    });
+    router.push(`?${queryString}`);
+  };
+
+  return {
+    characterName,
+    chatTopics,
+    sortList,
+    setSortList,
+    filterControl,
+    statusOptions,
+    reset,
+    handleSearch,
+    handlePageChange,
+    handleSortChange,
+    total,
+    pageIndex,
+    pageSize,
+    sorting,
+    chatTopicInfoRef,
+    showChatTopicInfo,
+    chatTopicInfo,
+    accessPolicyOperationRef,
+    showAccessPolicyOperation,
+    handleSetPolicy,
+    handleSetAllPolicies,
+    showAllAccessPolicyOperation,
+    allAccessPolicyOperationRef,
+    batchOperationType,
+    tableInstance,
+    amount,
+    sortChatTopicRef,
+    showSortChatTopicModal,
+    resetSortList,
+    handleSetDisplayOrder,
+    isAllListed,
+    isAllUnlisted,
+    listedCount,
+    canPublish,
+  };
+};
+
+const [useChatTopic, ChatTopicProvider] = createHookedContext(useHook);
+export { ChatTopicProvider, useChatTopic };

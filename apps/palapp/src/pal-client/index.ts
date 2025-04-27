@@ -1,1 +1,1 @@
-export * from './pal-client.module';
+export * from "./pal-client.module";

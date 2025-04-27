@@ -1,4 +1,4 @@
-import { IsMongoId, IsNotEmpty, IsOptional } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 export class DeviceLogPayloadVdBindingChanged {
   /**

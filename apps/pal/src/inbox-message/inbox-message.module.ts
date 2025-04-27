@@ -1,14 +1,14 @@
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
+import { Module } from "@nestjs/common";
+import { MongooseModule } from "@nestjs/mongoose";
 
-import { UserModule } from 'src/user';
+import { UserModule } from "src/user";
 
 import {
   InboxMessage,
   InboxMessageSchema,
-} from './entities/inbox-message.entity';
-import { InboxMessageController } from './inbox-message.controller';
-import { InboxMessageService } from './inbox-message.service';
+} from "./entities/inbox-message.entity";
+import { InboxMessageController } from "./inbox-message.controller";
+import { InboxMessageService } from "./inbox-message.service";
 
 @Module({
   imports: [

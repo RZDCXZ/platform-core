@@ -1,21 +1,25 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBoolean,
   IsNotEmpty,
   IsOptional,
   IsString,
   ValidateNested,
-} from 'class-validator';
-import { Document } from 'mongoose';
+} from "class-validator";
+import { Document } from "mongoose";
 
-import { IsNs as IsNskey, IsRegExp } from 'src/common/validate';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { IsNs as IsNskey, IsRegExp } from "src/common/validate";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
-import { Email, EmailSchema } from './email.entity';
-import { Sms, SmsSchema } from './sms.entity';
+import { Email, EmailSchema } from "./email.entity";
+import {
+  PhoneQuickAuth,
+  PhoneQuickAuthSchema,
+} from "./phone-quick-auth.entity";
+import { Sms, SmsSchema } from "./sms.entity";
 
 @Schema()
 export class NamespaceDoc {
@@ -119,6 +123,15 @@ export class NamespaceDoc {
   @Type(() => Email)
   @Prop({ type: EmailSchema })
   email?: Email;
+
+  /**
+   * 一键登录相关配置
+   */
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => PhoneQuickAuth)
+  @Prop({ type: PhoneQuickAuthSchema })
+  phoneQuickAuth?: PhoneQuickAuth;
 }
 
 export const NamespaceSchema = helper(
@@ -127,13 +140,13 @@ export const NamespaceSchema = helper(
 export class Namespace extends IntersectionType(NamespaceDoc, MongoEntity) {}
 export type NamespaceDocument = Namespace & Document;
 
-NamespaceSchema.virtual('isScope').get(function (): boolean {
+NamespaceSchema.virtual("isScope").get(function (): boolean {
   return this.parent ? false : true;
 });
 
-NamespaceSchema.virtual('ns').get(function (): string {
-  const parent = this.parent || '';
-  const sep = parent ? '/' : '';
+NamespaceSchema.virtual("ns").get(function (): string {
+  const parent = this.parent || "";
+  const sep = parent ? "/" : "";
   return `${parent}${sep}${this.key}`;
 });
 

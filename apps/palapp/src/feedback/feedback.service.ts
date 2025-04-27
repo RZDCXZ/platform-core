@@ -3,16 +3,16 @@ import {
   CreateFeedbackDto,
   listFeedback,
   ListFeedbackData,
-} from '@haivivi/pal-sdk-ts-fetch';
-import { Injectable } from '@nestjs/common';
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
 
-import { PalAppCreateFeedbackDto } from './dto/create-feedback.dto';
-import { PalAppFeedbackQuery } from './dto/list-feedback.dto';
-import { PalAppFeedback } from './entities/feedback.entity';
+import { PalAppCreateFeedbackDto } from "./dto/create-feedback.dto";
+import { PalAppFeedbackQuery } from "./dto/list-feedback.dto";
+import { PalAppFeedback } from "./entities/feedback.entity";
 
 export type ListFeedbackResult = {
   list: PalAppFeedback[];
-  count: number;
+  count?: number;
 };
 
 @Injectable()
@@ -32,9 +32,11 @@ export class FeedbackService {
     } as ListFeedbackData);
 
     const list = res.data.map((item) => PalAppFeedback.transToInstance(item));
-    const count = Number(res.response.headers.get('x-total-count'));
-
-    return { list, count };
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return { list, count };
+    }
+    return { list };
   }
 
   async create(

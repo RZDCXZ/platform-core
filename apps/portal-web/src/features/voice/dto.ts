@@ -1,0 +1,40 @@
+import type {
+  TtsModel as BaseTtsModel,
+  Voice as BaseVoice,
+} from "@haivivi/pal-sdk-ts-fetch";
+
+import type { TtsModel, Voice } from "./types";
+
+export function toVoice(voice: BaseVoice): Voice {
+  return {
+    showcaseAudioWaveSamples: voice.showcaseAudioWaveSamples,
+    avatar: voice.avatar,
+    name: voice.name,
+    voicer: voice.voicer,
+    ttsModel: voice.ttsModel,
+    parameter: voice.parameter,
+    showcase: voice.showcase,
+    showcaseAudio: voice.showcaseAudio,
+    displayOrder: voice.displayOrder,
+    originalVoice: voice.originalVoice,
+    showcaseAudioDurationMilliSec: voice.showcaseAudioDurationMilliSec,
+    id: voice.id,
+    createAt: voice.createAt,
+    updateAt: voice.updateAt,
+  };
+}
+
+export function toTTSModel(ttsModel: BaseTtsModel): TtsModel {
+  return {
+    secrets: ttsModel.secrets,
+    name: ttsModel.name,
+    vendor: ttsModel.vendor,
+    driver: ttsModel.driver,
+    parameter: ttsModel.parameter,
+    id: ttsModel.id,
+    createAt: ttsModel.createAt,
+    updateAt: ttsModel.updateAt,
+    createBy: ttsModel.createBy,
+    updateBy: ttsModel.updateBy,
+  };
+}

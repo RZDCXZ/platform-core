@@ -1,0 +1,58 @@
+import type { IMenuItem } from "@/types/layout/admin";
+
+const findItem = (menuItems: IMenuItem[], url: string): IMenuItem | null => {
+  let closestMatch: IMenuItem | null = null;
+
+  for (const item of menuItems) {
+    if (item.url && url.startsWith(item.url)) {
+      closestMatch = item; // 记录最接近的匹配项
+    }
+    if (item.url === url) {
+      return item; // 完全匹配，直接返回
+    }
+    if (item.children) {
+      const found = findItem(item.children, url);
+      if (found) return found;
+    }
+  }
+  return closestMatch;
+};
+
+const getActivatedItemParentKeys = (
+  menuItems: IMenuItem[],
+  url: string,
+): string[] => {
+  const menuItem = findItem(menuItems, url);
+
+  if (!menuItem) return [];
+  const list = [];
+
+  for (const item of menuItems) {
+    if (item.key === menuItem.key) {
+      list.push(item.key);
+    }
+    if (item.children) {
+      for (const iItem of item.children) {
+        if (iItem.key === menuItem.key) {
+          list.push(item.key);
+          list.push(iItem.key);
+        }
+
+        if (iItem.children) {
+          for (const i2Item of iItem.children) {
+            if (i2Item.key === menuItem.key) {
+              list.push(item.key);
+              list.push(iItem.key);
+              list.push(i2Item.key);
+            }
+          }
+        }
+      }
+    }
+  }
+  return list;
+};
+
+export const menuHelper = {
+  getActivatedItemParentKeys,
+};

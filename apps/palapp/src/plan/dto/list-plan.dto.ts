@@ -4,18 +4,18 @@ import {
   OmitType,
   PartialType,
   PickType,
-} from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppPlanDoc } from '../entities/plan.entity';
+import { PalAppPlanDoc } from "../entities/plan.entity";
 
 const sortParams = getSortParams(PalAppPlanDoc);
 export class PalAppListPlanQuery extends IntersectionType(
-  PartialType(PickType(PalAppPlanDoc, ['name', 'type', 'period'] as const)),
-  OmitType(QueryDto, ['_sort']),
+  PartialType(PickType(PalAppPlanDoc, ["name", "type", "period"] as const)),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 套餐名 模糊查询

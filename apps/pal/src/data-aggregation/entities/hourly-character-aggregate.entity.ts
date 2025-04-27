@@ -1,14 +1,14 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty, IntersectionType } from '@nestjs/swagger';
-import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from 'class-validator';
-import { Document } from 'mongoose';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
+import { Document } from "mongoose";
 
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
 
 export enum HourlyCharAggType {
-  CHARACTER_EVENT = 'CHARACTER_EVENT',
-  GEAR_ACTIVE = 'GEAR_ACTIVE',
+  CHARACTER_EVENT = "CHARACTER_EVENT",
+  GEAR_ACTIVE = "GEAR_ACTIVE",
 }
 
 @Schema()
@@ -26,7 +26,7 @@ export class HourlyCharAggDoc {
   // 类型
   @IsNotEmpty()
   @IsEnum(HourlyCharAggType)
-  @ApiProperty({ enum: HourlyCharAggType, enumName: 'HourlyCharAggType' })
+  @ApiProperty({ enum: HourlyCharAggType, enumName: "HourlyCharAggType" })
   @Prop()
   type: HourlyCharAggType;
 

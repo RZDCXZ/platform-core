@@ -1,7 +1,7 @@
-import { defineConfig } from '@hey-api/openapi-ts';
-import sharedConfig from '@repo/hey-api-config/openapi-ts.config';
+import { defineConfig } from "@hey-api/openapi-ts";
+import sharedConfig from "@repo/hey-api-config/openapi-ts.config";
 
 export default defineConfig({
   ...sharedConfig,
-  output: '../../packages/pal-sdk-ts/src',
+  output: "../../packages/pal-sdk-ts/src",
 });

@@ -1,48 +1,48 @@
-import { EventEmitterModule } from '@nestjs/event-emitter';
-import { getModelToken } from '@nestjs/mongoose';
-import { Test, TestingModule } from '@nestjs/testing';
-import { ObjectId } from 'mongodb';
-import { connect, Connection, Model } from 'mongoose';
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
+import { connect, Connection, Model } from "mongoose";
 
 import {
   Character,
   CharacterSchema,
   CharacterService,
   CharacterType,
-} from 'src/character';
-import { CreateCharacterDto } from 'src/character/dto/create-character.dto';
-import { ChatTopic, ChatTopicSchema, ChatTopicService } from 'src/chat-topic';
-import { Gender } from 'src/common/person';
-import { settings } from 'src/config';
-import { Tag, TagSchema, TagService } from 'src/tag';
-import { TunedLLM, TunedLLMSchema, TunedLLMService } from 'src/tuned-llm';
-import { Voice, VoiceSchema, VoiceService } from 'src/voice';
+} from "src/character";
+import { CreateCharacterDto } from "src/character/dto/create-character.dto";
+import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
+import { Gender } from "src/common/person";
+import { settings } from "src/config";
+import { Tag, TagSchema, TagService } from "src/tag";
+import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
+import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
-import { Trigger, TriggerSchema, TriggerType } from './entities/trigger.entity';
-import { TriggerService } from './trigger.service';
+import { Trigger, TriggerSchema, TriggerType } from "./entities/trigger.entity";
+import { TriggerService } from "./trigger.service";
 
 const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   type: CharacterType.IP,
-  animator: { name: 'Test character animator' },
-  bgColor: '#fff',
-  designer: { name: 'Test character designer' },
-  avatar: 'https://picsum.photos/200',
+  animator: { name: "Test character animator" },
+  bgColor: "#fff",
+  designer: { name: "Test character designer" },
+  avatar: "https://picsum.photos/200",
   name: name,
   gender: Gender.FEMALE,
-  intro: 'Test character intro',
+  intro: "Test character intro",
   voiceId: new ObjectId().toString(),
   tunedLLMId: new ObjectId().toString(),
-  prompt: 'Test preset prompts',
-  parameter: 'Test Character parameter',
-  portraitPhotoUrl: 'https://picsum.photos/200',
-  story: 'Test character story',
+  prompt: "Test preset prompts",
+  parameter: "Test Character parameter",
+  portraitPhotoUrl: "https://picsum.photos/200",
+  story: "Test character story",
   tagIds: [],
   series: series,
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-trigger-service-test`;
 
-describe('TriggerService', () => {
+describe("TriggerService", () => {
   let triggerService: TriggerService;
   let characterService: CharacterService;
   let mongoConnection: Connection;
@@ -125,22 +125,22 @@ describe('TriggerService', () => {
     }
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(triggerService).toBeDefined();
   });
 
-  it('should connect to mongo', () => {
+  it("should connect to mongo", () => {
     const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
     expect(connectedUrl).toEqual(mongoUrl);
   });
 
-  describe('createTrigger', () => {
-    it('should create a trigger', async () => {
+  describe("createTrigger", () => {
+    it("should create a trigger", async () => {
       const character = await characterService.create(
-        mockCharacter('character-name-1'),
+        mockCharacter("character-name-1"),
       );
       const toBeCreated = {
-        key: 'trigger-key-1',
+        key: "trigger-key-1",
         type: TriggerType.CHARACTER,
         target: character.id,
       };
@@ -150,23 +150,23 @@ describe('TriggerService', () => {
     });
   });
 
-  describe('updateTrigger', () => {
-    it('should update a trigger', async () => {
+  describe("updateTrigger", () => {
+    it("should update a trigger", async () => {
       const character1 = await characterService.create(
-        mockCharacter('character-name-1'),
+        mockCharacter("character-name-1"),
       );
       const toBeCreated = {
-        key: 'trigger-key-1',
+        key: "trigger-key-1",
         type: TriggerType.CHARACTER,
         target: character1.id,
       };
       const trigger = await triggerService.create(toBeCreated);
 
       const character2 = await characterService.create(
-        mockCharacter('character-name-2'),
+        mockCharacter("character-name-2"),
       );
       const updateDoc = {
-        key: 'trigger-key-2',
+        key: "trigger-key-2",
         type: TriggerType.CHARACTER,
         target: character2.id,
       };
@@ -176,30 +176,30 @@ describe('TriggerService', () => {
     });
   });
 
-  describe('listTrigger', () => {
-    it('should list trigger', async () => {
+  describe("listTrigger", () => {
+    it("should list trigger", async () => {
       const character1 = await characterService.create(
-        mockCharacter('character-name-1'),
+        mockCharacter("character-name-1"),
       );
       const character2 = await characterService.create(
-        mockCharacter('character-name-2'),
+        mockCharacter("character-name-2"),
       );
       const character3 = await characterService.create(
-        mockCharacter('character-name-3'),
+        mockCharacter("character-name-3"),
       );
 
       await triggerService.create({
-        key: 'trigger-key-1',
+        key: "trigger-key-1",
         type: TriggerType.CHARACTER,
         target: character1.id,
       });
       await triggerService.create({
-        key: 'trigger-key-2',
+        key: "trigger-key-2",
         type: TriggerType.CHARACTER,
         target: character2.id,
       });
       await triggerService.create({
-        key: 'trigger-key-3',
+        key: "trigger-key-3",
         type: TriggerType.CHARACTER,
         target: character3.id,
       });
@@ -209,13 +209,13 @@ describe('TriggerService', () => {
     });
   });
 
-  describe('getTrigger', () => {
-    it('should get a trigger', async () => {
+  describe("getTrigger", () => {
+    it("should get a trigger", async () => {
       const character = await characterService.create(
-        mockCharacter('character-name-1'),
+        mockCharacter("character-name-1"),
       );
       const toBeCreated = {
-        key: 'trigger-key-1',
+        key: "trigger-key-1",
         type: TriggerType.CHARACTER,
         target: character.id,
       };
@@ -226,13 +226,13 @@ describe('TriggerService', () => {
     });
   });
 
-  describe('deleteTrigger', () => {
-    it('should delete a trigger', async () => {
+  describe("deleteTrigger", () => {
+    it("should delete a trigger", async () => {
       const character = await characterService.create(
-        mockCharacter('character-name-1'),
+        mockCharacter("character-name-1"),
       );
       const toBeCreated = {
-        key: 'trigger-key-1',
+        key: "trigger-key-1",
         type: TriggerType.CHARACTER,
         target: character.id,
       };

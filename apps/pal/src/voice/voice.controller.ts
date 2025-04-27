@@ -11,7 +11,7 @@ import {
   Post,
   Query,
   Res,
-} from '@nestjs/common';
+} from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -19,29 +19,29 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
-} from '@nestjs/swagger';
-import { Response } from 'express';
+} from "@nestjs/swagger";
+import { Response } from "express";
 
-import { errCodes } from 'src/common';
+import { errCodes } from "src/common";
 
-import { CreateVoiceDto } from './dto/create-voice.dto';
-import { ListVoiceQuery } from './dto/list-voice.dto';
-import { UpdateVoiceDto } from './dto/update-voice.dto';
-import { Voice } from './entities/voice.entity';
-import { VoiceService } from './voice.service';
+import { CreateVoiceDto } from "./dto/create-voice.dto";
+import { ListVoiceQuery } from "./dto/list-voice.dto";
+import { UpdateVoiceDto } from "./dto/update-voice.dto";
+import { Voice } from "./entities/voice.entity";
+import { VoiceService } from "./voice.service";
 
-@ApiTags('voices')
+@ApiTags("voices")
 @ApiBearerAuth()
-@Controller('voices')
+@Controller("voices")
 export class VoiceController {
   constructor(private readonly voiceService: VoiceService) {}
 
   /**
    * Create voice
    */
-  @ApiOperation({ operationId: 'createVoice' })
+  @ApiOperation({ operationId: "createVoice" })
   @ApiCreatedResponse({
-    description: 'The voice has been successfully created.',
+    description: "The voice has been successfully created.",
     type: Voice,
   })
   @Post()
@@ -52,29 +52,35 @@ export class VoiceController {
   /**
    * List voices
    */
-  @ApiOperation({ operationId: 'listVoices' })
+  @ApiOperation({ operationId: "listVoices" })
   @ApiOkResponse({
-    description: 'A paged array of voices.',
+    description: "A paged array of voices.",
     type: [Voice],
   })
   @Get()
   async list(@Query() query: ListVoiceQuery, @Res() res: Response) {
-    const count = await this.voiceService.count(query);
     const data = await this.voiceService.list(query);
-    res.set({ 'X-Total-Count': count.toString() }).json(data);
+
+    if (query._count) {
+      const count = await this.voiceService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
     return data;
   }
 
   /**
    * Find voice by id
    */
-  @ApiOperation({ operationId: 'getVoice' })
+  @ApiOperation({ operationId: "getVoice" })
   @ApiOkResponse({
-    description: 'The Voice with expected id.',
+    description: "The Voice with expected id.",
     type: Voice,
   })
-  @Get(':voiceId')
-  async get(@Param('voiceId') voiceId: string) {
+  @Get(":voiceId")
+  async get(@Param("voiceId") voiceId: string) {
     const voice = await this.voiceService.get(voiceId);
     if (!voice)
       throw new NotFoundException({
@@ -82,7 +88,7 @@ export class VoiceController {
         message: `Voice ${voiceId} not found.`,
         details: [
           {
-            field: 'voiceId',
+            field: "voiceId",
             message: `Voice ${voiceId} not found.`,
           },
         ],
@@ -93,14 +99,14 @@ export class VoiceController {
   /**
    * Update voice
    */
-  @ApiOperation({ operationId: 'updateVoice' })
+  @ApiOperation({ operationId: "updateVoice" })
   @ApiOkResponse({
-    description: 'The voice updated.',
+    description: "The voice updated.",
     type: Voice,
   })
-  @Patch(':voiceId')
+  @Patch(":voiceId")
   async update(
-    @Param('voiceId') voiceId: string,
+    @Param("voiceId") voiceId: string,
     @Body() updateDto: UpdateVoiceDto,
   ) {
     const voice = await this.voiceService.update(voiceId, updateDto);
@@ -110,7 +116,7 @@ export class VoiceController {
         message: `Voice ${voiceId} not found.`,
         details: [
           {
-            field: 'voiceId',
+            field: "voiceId",
             message: `Voice ${voiceId} not found.`,
           },
         ],
@@ -121,11 +127,11 @@ export class VoiceController {
   /**
    * Delete Voice
    */
-  @ApiOperation({ operationId: 'deleteVoice' })
-  @ApiNoContentResponse({ description: 'No content.' })
+  @ApiOperation({ operationId: "deleteVoice" })
+  @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(':voiceId')
-  async delete(@Param('voiceId') voiceId: string) {
+  @Delete(":voiceId")
+  async delete(@Param("voiceId") voiceId: string) {
     await this.voiceService.delete(voiceId);
   }
 }

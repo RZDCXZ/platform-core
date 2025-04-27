@@ -3,33 +3,33 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+} from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBooleanString,
   IsDate,
   IsMongoId,
   IsOptional,
   IsString,
-} from 'class-validator';
+} from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { DeviceGiftCardDoc } from '../entities/device-gift-card.entity';
+import { DeviceGiftCardDoc } from "../entities/device-gift-card.entity";
 
-import { UpdateDeviceGiftCardDto } from './update-device-gift-card.dto';
+import { UpdateDeviceGiftCardDto } from "./update-device-gift-card.dto";
 
 const sortParams = getSortParams(DeviceGiftCardDoc);
 export class ListDeviceGiftCardQuery extends IntersectionType(
-  OmitType(UpdateDeviceGiftCardDto, ['expireAt'] as const),
+  OmitType(UpdateDeviceGiftCardDto, ["expireAt"] as const),
   PickType(DeviceGiftCardDoc, [
-    'uid',
-    'sn',
-    'genRecordId',
-    'userScope',
+    "uid",
+    "sn",
+    "genRecordId",
+    "userScope",
   ] as const),
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 促销Id

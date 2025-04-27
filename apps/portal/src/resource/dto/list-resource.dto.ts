@@ -3,57 +3,57 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsMongoId, IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { UpdateResourceDto } from './update-resource.dto';
+import { UpdateResourceDto } from "./update-resource.dto";
 
 const sortParams = getSortParams({});
 
 export class ListResourceQuery extends IntersectionType(
-  PickType(UpdateResourceDto, ['name', 'contentType', 'labelIds']),
-  OmitType(QueryDto, ['_sort']),
+  PickType(UpdateResourceDto, ["name", "contentType", "labelIds"]),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 按id筛选
    */
   @IsOptional()
   @IsMongoId({ each: true })
-  'id'?: string[];
+  "id"?: string[];
 
   /**
    * 内容类型 前缀匹配
    */
   @IsOptional()
   @IsString({ each: true })
-  'contentType_start'?: string[];
+  "contentType_start"?: string[];
 
   /**
    * 内容类型 前缀不匹配
    */
   @IsOptional()
   @IsString({ each: true })
-  'contentType_not_start'?: string[];
+  "contentType_not_start"?: string[];
 
   /**
    * 合作伙伴id
    */
   @IsOptional()
   @IsMongoId()
-  'partnerId'?: string;
+  "partnerId"?: string;
 
   /**
    * 名称模糊搜索
    */
   @IsOptional()
   @IsString()
-  'name_like'?: string;
+  "name_like"?: string;
 
   @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
-  '_sort'?: (typeof sortParams)[number];
+  "_sort"?: (typeof sortParams)[number];
 }

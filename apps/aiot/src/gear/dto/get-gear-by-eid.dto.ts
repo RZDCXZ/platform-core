@@ -1,5 +1,5 @@
-import { PickType } from '@nestjs/swagger';
+import { PickType } from "@nestjs/swagger";
 
-import { GearDoc } from '../entities/gear.entity';
+import { GearDoc } from "../entities/gear.entity";
 
-export class GetGearByEidDto extends PickType(GearDoc, ['eid']) {}
+export class GetGearByEidDto extends PickType(GearDoc, ["eid"]) {}

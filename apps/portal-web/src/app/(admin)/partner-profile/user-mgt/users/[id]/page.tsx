@@ -1,0 +1,55 @@
+import { PencilLine } from "@repo/ui/icons";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { getUserById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import { PageContainer } from "@/components/page-container";
+import { PermissionGuard } from "@/components/permission-guard";
+import type { User } from "@/features/user";
+import { routes } from "@/lib/route";
+
+import { UserDetail } from "./user-detail";
+
+export const metadata: Metadata = {
+  title: "用户详情 - Portal",
+};
+
+async function UserDetailPage({ params }: { params: { id: string } }) {
+  let user: User | null = null;
+  const rUser = await getUserById(params.id);
+
+  if (rUser.success && rUser.data) {
+    user = rUser.data;
+  } else {
+    notFound();
+  }
+
+  return (
+    <PageContainer
+      breadCrumbItems={[
+        { label: "我的企业", active: true },
+        { label: "用户管理", path: routes.apps.partnerProfile.index.path },
+        { label: "用户详情", active: true },
+      ]}
+      title={
+        <div className="flex items-center justify-start gap-2">
+          <div>用户：{user.nickname}</div>{" "}
+          <PermissionGuard
+            requiredPermissions={
+              routes.apps.partnerProfile.user.edit.permissions
+            }
+          >
+            <Link href={routes.apps.partnerProfile.user.edit.path(params.id)}>
+              <PencilLine className="text-2xl text-[#1677FF]" />
+            </Link>
+          </PermissionGuard>
+        </div>
+      }
+    >
+      <UserDetail user={user} />
+    </PageContainer>
+  );
+}
+
+export default UserDetailPage;

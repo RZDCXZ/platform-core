@@ -1,0 +1,20 @@
+import { beforeAll } from "vitest";
+import { setProjectAnnotations } from "@storybook/experimental-nextjs-vite";
+import * as projectAnnotations from "./preview";
+
+import ApexCharts from "apexcharts";
+
+declare global {
+  interface Window {
+    ApexCharts: typeof ApexCharts;
+  }
+}
+
+// 解决测试环境 ApexCharts is not defined 的问题
+window.ApexCharts = ApexCharts;
+
+// This is an important step to apply the right configuration when testing your stories.
+// More info at: https://storybook.js.org/docs/api/portable-stories/portable-stories-vitest#setprojectannotations
+const project = setProjectAnnotations([projectAnnotations]);
+
+beforeAll(project.beforeAll);

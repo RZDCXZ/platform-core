@@ -1,10 +1,10 @@
-import * as XLSX from 'xlsx';
+import * as XLSX from "xlsx";
 
 export async function downloadAndParseExcel(fileUrl: string) {
   // 下载文件
   const response = await fetch(fileUrl);
   if (!response.ok) {
-    console.error('Failed to download the file: ' + fileUrl);
+    console.error("Failed to download the file: " + fileUrl);
     return;
   }
 
@@ -13,7 +13,7 @@ export async function downloadAndParseExcel(fileUrl: string) {
   const buffer = Buffer.from(arrayBuffer);
 
   // 读取 Excel 文件
-  const workbook = XLSX.read(buffer, { type: 'buffer' });
+  const workbook = XLSX.read(buffer, { type: "buffer" });
 
   // 假设我们只解析第一个工作表
   const sheetName = workbook.SheetNames[0];

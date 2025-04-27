@@ -1,21 +1,21 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { IntersectionType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
   IsString,
-} from 'class-validator';
-import { Document, SchemaTypes } from 'mongoose';
-import autopopulate from 'mongoose-autopopulate';
+} from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
+import autopopulate from "mongoose-autopopulate";
 
-import { Campaign } from 'src/campaign';
-import { helper } from 'src/lib/mongoose-helper';
-import { MongoEntity } from 'src/mongo';
-import { Order } from 'src/order';
-import { VirtualDevice } from 'src/virtual-device';
+import { Campaign } from "src/campaign";
+import { helper } from "src/lib/mongoose-helper";
+import { MongoEntity } from "src/mongo";
+import { Order } from "src/order";
+import { VirtualDevice } from "src/virtual-device";
 
 @Schema()
 export class DeviceGiftCardDoc {
@@ -120,7 +120,7 @@ export class DeviceGiftCardDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: SchemaTypes.ObjectId, ref: 'Subscription', autopopulate: true })
+  @Prop({ type: SchemaTypes.ObjectId, ref: "Subscription", autopopulate: true })
   subscription?: string;
 }
 

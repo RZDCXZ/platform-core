@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
 
-import { buildMongooseQuery } from 'src/lib/mongoose-helper';
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreateTagDto } from './dto/create-tag.dto';
-import { ListTagQuery } from './dto/list-tag.dto';
-import { UpdateTagDto } from './dto/update-tag.dto';
-import { Tag, TagDocument } from './entities/tag.entity';
+import { CreateTagDto } from "./dto/create-tag.dto";
+import { ListTagQuery } from "./dto/list-tag.dto";
+import { UpdateTagDto } from "./dto/update-tag.dto";
+import { Tag, TagDocument } from "./entities/tag.entity";
 
 @Injectable()
 export class TagService {

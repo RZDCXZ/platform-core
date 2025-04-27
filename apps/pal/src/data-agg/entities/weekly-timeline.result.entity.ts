@@ -1,4 +1,4 @@
-import { IsNotEmpty } from 'class-validator';
+import { IsNotEmpty } from "class-validator";
 
 export class WeeklyTimelineAggResult {
   // 开始时间_结束时间

@@ -1,1 +1,1 @@
-export * from './portal-client.module';
+export * from "./portal-client.module";

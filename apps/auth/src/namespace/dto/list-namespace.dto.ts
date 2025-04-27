@@ -3,19 +3,19 @@ import {
   IntersectionType,
   OmitType,
   PickType,
-} from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+} from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { NamespaceDoc } from '../entities/namespace.entity';
+import { NamespaceDoc } from "../entities/namespace.entity";
 
 const sortParams = getSortParams(NamespaceDoc);
 
 export class ListNamespaceQuery extends IntersectionType(
-  PickType(NamespaceDoc, ['labels'] as const),
-  OmitType(QueryDto, ['_sort']),
+  PickType(NamespaceDoc, ["labels"] as const),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * ns 单个或者批量查询
@@ -36,7 +36,7 @@ export class ListNamespaceQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString({ each: true })
-  @ApiProperty({ description: 'parent' })
+  @ApiProperty({ description: "parent" })
   parent?: string[];
 
   /**
@@ -44,7 +44,7 @@ export class ListNamespaceQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString({ each: true })
-  @ApiProperty({ description: 'parent scope' })
+  @ApiProperty({ description: "parent scope" })
   parent_scope?: string[];
 
   /**

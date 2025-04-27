@@ -1,6 +1,6 @@
-import { IsMongoId, IsNotEmpty, IsObject } from 'class-validator';
+import { IsMongoId, IsNotEmpty, IsObject } from "class-validator";
 
-import { DeviceLogPayloadVdThinSnapshot } from './payload-vd-updated.entity';
+import { DeviceLogPayloadVdThinSnapshot } from "./payload-vd-updated.entity";
 
 export class DeviceLogPayloadVdCreated {
   /**

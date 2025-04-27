@@ -1,6 +1,6 @@
-const RFC4648 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-const RFC4648_HEX = '0123456789ABCDEFGHIJKLMNOPQRSTUV';
-const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const RFC4648 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+const RFC4648_HEX = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
+const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 export default function toDataView(data) {
   if (
@@ -16,7 +16,7 @@ export default function toDataView(data) {
   }
 
   throw new TypeError(
-    'Expected `data` to be an ArrayBuffer, Buffer, Int8Array, Uint8Array or Uint8ClampedArray',
+    "Expected `data` to be an ArrayBuffer, Buffer, Int8Array, Uint8Array or Uint8ClampedArray",
   );
 }
 
@@ -25,21 +25,21 @@ export function base32Encode(data, variant, options) {
   let alphabet, defaultPadding;
 
   switch (variant) {
-    case 'RFC3548':
-    case 'RFC4648':
+    case "RFC3548":
+    case "RFC4648":
       alphabet = RFC4648;
       defaultPadding = true;
       break;
-    case 'RFC4648-HEX':
+    case "RFC4648-HEX":
       alphabet = RFC4648_HEX;
       defaultPadding = true;
       break;
-    case 'Crockford':
+    case "Crockford":
       alphabet = CROCKFORD;
       defaultPadding = false;
       break;
     default:
-      throw new Error('Unknown base32 variant: ' + variant);
+      throw new Error("Unknown base32 variant: " + variant);
   }
 
   const padding =
@@ -48,7 +48,7 @@ export function base32Encode(data, variant, options) {
 
   let bits = 0;
   let value = 0;
-  let output = '';
+  let output = "";
 
   for (let i = 0; i < view.byteLength; i++) {
     value = (value << 8) | view.getUint8(i);
@@ -66,7 +66,7 @@ export function base32Encode(data, variant, options) {
 
   if (padding) {
     while (output.length % 8 !== 0) {
-      output += '=';
+      output += "=";
     }
   }
 

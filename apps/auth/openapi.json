@@ -1,5 +1,5 @@
 {
-  "hash": "9c38ba733a575226278492889bc372d0e787fc47ad1de641f9949da2e5d9e480",
+  "hash": "f6541982a261d164a79bcf6753cd05e980ff049391402b939a5ab1346be90675",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
@@ -500,6 +500,16 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -567,6 +577,16 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -787,6 +807,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {
@@ -1086,6 +1116,16 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -1679,6 +1719,54 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginSessionByEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionWithToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The session which is created by login.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionWithToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "me"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/v1/me/@loginByPhoneQuickAuth": {
+      "post": {
+        "operationId": "loginByPhoneQuickAuth",
+        "summary": "",
+        "description": "手机号一键登录",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginByPhoneQuickAuthDto"
               }
             }
           }
@@ -2538,6 +2626,68 @@
           }
         }
       },
+      "PhoneQuickAuthStatus": {
+        "type": "string",
+        "description": "一键登录配置状态",
+        "enum": [
+          "OPEN",
+          "PAUSE",
+          "CLOSED"
+        ]
+      },
+      "PhoneQuickAuthTransporter": {
+        "type": "string",
+        "description": "一键登录渠道",
+        "enum": [
+          "JIGUANG"
+        ]
+      },
+      "PhoneQuickAuthJiGuang": {
+        "type": "object",
+        "properties": {
+          "appKey": {
+            "type": "string",
+            "description": "appKey"
+          },
+          "masterSecret": {
+            "type": "string",
+            "description": "masterSecret"
+          },
+          "publicKey": {
+            "type": "string",
+            "description": "公钥"
+          },
+          "privateKey": {
+            "type": "string",
+            "description": "私钥"
+          }
+        },
+        "required": [
+          "appKey",
+          "masterSecret",
+          "publicKey",
+          "privateKey"
+        ]
+      },
+      "PhoneQuickAuth": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/PhoneQuickAuthStatus"
+          },
+          "transporter": {
+            "$ref": "#/components/schemas/PhoneQuickAuthTransporter"
+          },
+          "jiGuang": {
+            "description": "极光一键登录配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuthJiGuang"
+              }
+            ]
+          }
+        }
+      },
       "CreateNamespaceDto": {
         "type": "object",
         "properties": {
@@ -2592,6 +2742,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/Email"
+              }
+            ]
+          },
+          "phoneQuickAuth": {
+            "description": "一键登录相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuth"
               }
             ]
           }
@@ -2663,6 +2821,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/Email"
+              }
+            ]
+          },
+          "phoneQuickAuth": {
+            "description": "一键登录相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuth"
               }
             ]
           },
@@ -2754,6 +2920,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/Email"
+              }
+            ]
+          },
+          "phoneQuickAuth": {
+            "description": "一键登录相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhoneQuickAuth"
               }
             ]
           }
@@ -3540,6 +3714,23 @@
         "required": [
           "email",
           "code",
+          "scope"
+        ]
+      },
+      "LoginByPhoneQuickAuthDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "提供商证返回的token"
+          },
+          "scope": {
+            "type": "string",
+            "description": "命名空间/域"
+          }
+        },
+        "required": [
+          "token",
           "scope"
         ]
       },

@@ -6,10 +6,10 @@ export const toFixed =
 export const toPercent =
   (precision = 1) =>
   (x: number | string) =>
-    (Number.parseFloat(x as string) * 100).toFixed(precision) + '%';
+    (Number.parseFloat(x as string) * 100).toFixed(precision) + "%";
 
 export function isNumber(value?: string | number): boolean {
-  return value != null && value !== '' && !isNaN(Number(value.toString()));
+  return value != null && value !== "" && !isNaN(Number(value.toString()));
 }
 
 export function countTailZero(value: number): number {

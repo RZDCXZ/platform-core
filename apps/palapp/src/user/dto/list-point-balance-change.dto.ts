@@ -1,16 +1,16 @@
-import { ApiProperty, IntersectionType, OmitType } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsDate, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from 'src/common';
-import { getSortParams } from 'src/lib/sort';
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { PalAppPointBalanceChangeDoc } from '../entities/point-balance-change.entity';
+import { PalAppPointBalanceChangeDoc } from "../entities/point-balance-change.entity";
 
 const sortParams = getSortParams(PalAppPointBalanceChangeDoc);
 
 export class PalAppListPointBalanceChangeQuery extends IntersectionType(
-  OmitType(QueryDto, ['_sort']),
+  OmitType(QueryDto, ["_sort"]),
 ) {
   /**
    * 发生时间小于该时间

@@ -1,41 +1,41 @@
-import { BullModule } from '@nestjs/bull';
-import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
-import { Inject, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_GUARD, Reflector } from '@nestjs/core';
-import { MongooseModule } from '@nestjs/mongoose/dist/mongoose.module';
-import { ScheduleModule } from '@nestjs/schedule';
-import { seconds, ThrottlerModule } from '@nestjs/throttler';
-import { AccessControlService } from '@repo/shared-module/access-control/access-control.service';
-import memcachedStore from 'cache-manager-memcached-store';
-import MemCache from 'memcache-pp';
-import { ThrottlerStorageRedisService } from 'nestjs-throttler-storage-redis';
+import { BullModule } from "@nestjs/bull";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
+import { Inject, MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
+import { ScheduleModule } from "@nestjs/schedule";
+import { seconds, ThrottlerModule } from "@nestjs/throttler";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
+import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
 
-import { AccessControlModule } from './access-control';
-import { PalappAccessControlGuard } from './access-control/access-control.guard';
-import { AchievementModule } from './achievement';
-import { AchievementTypeModule } from './achievement-type';
-import { AiotClientModule } from './aiot-client';
-import { AuthModule, JwtAuthGuard } from './auth';
-import { AuthClientModule } from './auth-client';
-import { CharacterModule } from './character';
-import { ChatTopicModule } from './chat-topic';
-import { FieldNullMiddleware } from './common/field-null.middleware';
-import { RouteLoggerMiddleware } from './common/route-logger.middleware';
-import { settings } from './config';
-import { FeedbackModule } from './feedback';
-import { HelloController } from './hello.controller';
-import { InvitationModule } from './invitation';
-import { PalClientModule } from './pal-client';
-import { PlanModule } from './plan';
-import { PmsClientModule } from './pms-client';
-import { PresetPromptModule } from './preset-prompt';
-import { RedisModule } from './redis';
-import { SettingsModule } from './settings/settings.module';
-import { SubscriptionModule } from './subscription';
-import { UploaderModule } from './uploader';
-import { UserModule } from './user';
-import { VirtualDeviceModule } from './virtual-device/virtual-device.module';
-import { VoiceModule } from './voice';
+import { AccessControlModule } from "./access-control";
+import { PalappAccessControlGuard } from "./access-control/access-control.guard";
+import { AchievementModule } from "./achievement";
+import { AchievementTypeModule } from "./achievement-type";
+import { AiotClientModule } from "./aiot-client";
+import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthClientModule } from "./auth-client";
+import { CharacterModule } from "./character";
+import { ChatTopicModule } from "./chat-topic";
+import { FieldNullMiddleware } from "./common/field-null.middleware";
+import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
+import { settings } from "./config";
+import { FeedbackModule } from "./feedback";
+import { HelloController } from "./hello.controller";
+import { InvitationModule } from "./invitation";
+import { PalClientModule } from "./pal-client";
+import { PlanModule } from "./plan";
+import { PmsClientModule } from "./pms-client";
+import { PresetPromptModule } from "./preset-prompt";
+import { RedisModule } from "./redis";
+import { SettingsModule } from "./settings/settings.module";
+import { SubscriptionModule } from "./subscription";
+import { UploaderModule } from "./uploader";
+import { UserModule } from "./user";
+import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
+import { VoiceModule } from "./voice";
 
 @Module({
   imports: [
@@ -104,8 +104,8 @@ export class AppModule implements NestModule {
   constructor(@Inject(CACHE_MANAGER) private readonly cacheManager: any) {}
 
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RouteLoggerMiddleware).exclude('/hello').forRoutes('*');
-    consumer.apply(FieldNullMiddleware).forRoutes('*');
+    consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(FieldNullMiddleware).forRoutes("*");
   }
 
   async onModuleDestroy() {
