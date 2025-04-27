@@ -19,6 +19,10 @@ const tabItems: TabItem[] = [
     label: "技术信息",
     url: routes.apps.dce.chatTopic.techInfo.path,
   },
+  {
+    label: "触发器信息",
+    url: routes.apps.dce.chatTopic.triggerInfo.path,
+  },
 ];
 
 export default function ChatTopicTab() {

@@ -14,6 +14,7 @@ export function toChatTopic(chatTopic: BaseChatTopic): ChatTopic {
     tunedLLM: chatTopic.tunedLLM,
     mediaAssets: chatTopic.mediaAssets,
     themeColor: chatTopic.themeColor,
+    triggerCount: chatTopic.triggerCount,
     id: chatTopic.id,
     createAt: chatTopic.createAt,
     updateAt: chatTopic.updateAt,

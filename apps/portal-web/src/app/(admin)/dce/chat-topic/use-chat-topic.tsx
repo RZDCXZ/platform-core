@@ -55,9 +55,13 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<ChatTopic>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
+  const [openDrawer, setOpenDrawer] = useState<boolean>(false);
 
   const tunedLlmOptions = useMemo(
-    () => tunedLlms && tunedLlms.map((item) => ({ label: item.name, value: item.id })),
+    () =>
+      tunedLlms &&
+      tunedLlms.map((item) => ({ label: item.name, value: item.id })),
     [tunedLlms],
   );
 
@@ -227,6 +231,10 @@ const useHook = ({
     toBeDelete,
     showDeleteConfirm,
     handleDelete,
+    chatTopic,
+    setChatTopic,
+    openDrawer,
+    setOpenDrawer,
   };
 };
 

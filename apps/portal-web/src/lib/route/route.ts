@@ -154,6 +154,10 @@ export const routes = {
           path: "/dce/chat-topic/tech-info",
           permissions: [permissions.dce.view],
         },
+        triggerInfo: {
+          path: "/dce/chat-topic/trigger-info",
+          permissions: [permissions.dce.view],
+        },
       },
     },
     dcpam: {

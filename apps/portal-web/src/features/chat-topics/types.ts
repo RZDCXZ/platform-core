@@ -44,6 +44,7 @@ export interface ChatTopic {
   tunedLLM?: TunedLLM;
   mediaAssets?: ChatTopicMediaAssets;
   themeColor?: string;
+  triggerCount?: number;
   id: string;
   createAt?: Date;
   updateAt?: Date;

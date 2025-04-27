@@ -17,6 +17,15 @@ import {
 } from "@/features/chat-topics";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+import {
+  createTrigger,
+  CreateTriggerDto,
+  deleteTrigger,
+  listTriggers,
+  updateTrigger,
+  UpdateTriggerDto,
+} from "@/features/trigger";
+import { triggerErrCodes } from "@/constants";
 
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
@@ -68,5 +77,53 @@ export const updateChatTopicAction = makeAction(
     permission: {
       requiredPermissions: [permissions.dce.edit],
     },
+  },
+);
+
+export const listTriggersAction = makeAction(
+  async (target: string) => {
+    const res = await listTriggers({ target, limit: 10000 });
+    return res.result;
+  },
+  { permission: { requiredPermissions: [permissions.dce.edit] } },
+);
+
+export const deleteTriggerAction = makeAction(
+  async (id: string) => {
+    await deleteTrigger(id);
+    revalidatePath(routes.apps.dce.chatTopic.triggerInfo.path, "layout");
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.delete],
+    },
+  },
+);
+
+export const updateTriggerAction = makeAction(
+  async (id: string, dto: UpdateTriggerDto) => {
+    const updated = await updateTrigger(id, dto);
+    revalidatePath(routes.apps.dce.chatTopic.triggerInfo.path, "layout");
+    return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+    customErrorCodes: triggerErrCodes,
+  },
+);
+
+export const createTriggerAction = makeAction(
+  async (dto: CreateTriggerDto) => {
+    const created = await createTrigger(dto);
+    revalidatePath(routes.apps.dce.chatTopic.triggerInfo.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.create],
+    },
+    customErrorCodes: triggerErrCodes,
   },
 );
