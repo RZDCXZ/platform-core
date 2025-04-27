@@ -23,6 +23,10 @@ pnpm install
 - `pal`： pal service
 - `palapp`： palapp service
 - `pms`： pms service
+- `www-web`： 国内官网
+- `www-com`： 海外官网
+- `admin-web`： 管理员运营后台
+- `portal-web`： 合作伙伴运营后台
 
 ### packages
 
@@ -30,6 +34,8 @@ pnpm install
 - `@repo/jest-config`:jest 配置
 - `@repo/shared-module`：共享的 NestJS 资源
 - `@repo/typescript-config`:typescript 配置
+- `@repo/ts-utils`: 工具函数
+- `@repo/ui`: UI 组件库
 
 ## 开发
 
