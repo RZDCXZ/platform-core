@@ -1,12 +1,16 @@
+import { Readable } from "stream";
+
 import {
   AbortMultipartUploadCommandOutput,
   CompleteMultipartUploadCommandOutput,
   DeleteObjectCommand,
+  GetObjectCommand,
   HeadObjectCommand,
   HeadObjectCommandOutput,
   S3Client,
 } from "@aws-sdk/client-s3";
 import { Upload as s3Upload } from "@aws-sdk/lib-storage";
+import { lodash } from "@repo/ts-utils/lodash";
 
 import { settings } from "src/config";
 
@@ -20,6 +24,11 @@ import { settings } from "src/config";
 const client = new S3Client({
   forcePathStyle: settings.oss.forcePathStyle,
   endpoint: settings.oss.endpoint,
+  requestHandler: {
+    requestTimeout: settings.oss.requestTimeout,
+    httpAgent: { maxSockets: settings.oss.maxSockets },
+    httpsAgent: { maxSockets: settings.oss.maxSockets },
+  },
   credentials: {
     accessKeyId: settings.oss.accessKeyId,
     secretAccessKey: settings.oss.accessKeySecret,
@@ -63,12 +72,18 @@ export const mutiload = async ({
   file,
   onProgress,
   originalname,
+  md5,
 }: {
   objName: string;
   file: any;
   onProgress?: any;
   originalname?: string;
+  md5?: string;
 }): Promise<MutiResult> => {
+  const prefix = settings.oss.prefix || "";
+  const fullObjName = [prefix ? lodash.trim(prefix, "/") : null, objName]
+    .filter(Boolean)
+    .join("/");
   try {
     const parallelUploads3 = new s3Upload({
       client: client,
@@ -77,10 +92,11 @@ export const mutiload = async ({
       leavePartsOnError: false,
       params: {
         Bucket: settings.oss.bucket,
-        Key: objName,
+        Key: fullObjName,
         Body: file,
         ContentType: setContentType(objName),
         ...(originalname && { Metadata: { originalname } }),
+        ...(md5 && { ContentMD5: md5 }),
       },
     });
 
@@ -166,5 +182,35 @@ export const getObjectMetadata = async (
     );
   } catch (err) {
     console.error("Error deleting object:", err);
+  }
+};
+
+/**
+ * 获取文件
+ * @param fileUrl 文件url
+ */
+export const getObject = async (fileUrl: string): Promise<Buffer> => {
+  const bucket = settings.oss.bucket;
+  const [, key] = fileUrl.split(bucket);
+  try {
+    const command = new GetObjectCommand({
+      Bucket: bucket,
+      Key: lodash.trim(key, "/"),
+    });
+
+    const response = await client.send(command);
+    const stream = response.Body;
+    if (!stream) {
+      throw new Error("Response body is empty");
+    }
+
+    const chucks: Uint8Array[] = [];
+    for await (const chuck of stream as Readable) {
+      chucks.push(chuck);
+    }
+
+    return Buffer.concat(chucks);
+  } catch (err) {
+    console.error("Error get file:", err);
   }
 };

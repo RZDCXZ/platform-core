@@ -41,6 +41,7 @@ export const settings = env({
     forcePathStyle: true,
     requestTimeout: 3000,
     maxSockets: 3000,
+    prefix: ""
   },
   resource: {
     presetLabels:

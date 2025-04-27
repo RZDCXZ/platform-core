@@ -14,6 +14,7 @@ import { Upload as s3Upload } from "@aws-sdk/lib-storage";
 import { settings } from "src/config";
 
 import { setContentType } from "./helper";
+import { lodash } from "@repo/ts-utils/lodash";
 
 /** minio配置
  *  [accessKeyId] {String}：通过minio控制台创建的AccessKey。
@@ -60,6 +61,11 @@ export const mutiload = async ({
   onProgress?: any;
   originalname?: string;
 }): Promise<MutiResult> => {
+  const prefix = settings.oss.prefix || "";
+  const fullObjName = [
+    prefix ? lodash.trim(prefix, "/") : null,
+    objName,
+  ].filter(Boolean).join("/");
   try {
     const parallelUploads3 = new s3Upload({
       client: client,
@@ -68,7 +74,7 @@ export const mutiload = async ({
       leavePartsOnError: false,
       params: {
         Bucket: settings.oss.bucket,
-        Key: objName,
+        Key: fullObjName,
         Body: file,
         ChecksumAlgorithm: "CRC32",
         ContentType: setContentType(objName),
