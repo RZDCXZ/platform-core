@@ -2,19 +2,19 @@ import { env } from "./env";
 
 export const settings = env({
   auth: {
-    endpoint: "https://api.v19.uat.haivivi.com",
+    endpoint: "http://localhost:9527",
   },
   pms: {
-    endpoint: "https://api.v19.uat.haivivi.com",
+    endpoint: "http://localhost:9530",
   },
   portal: {
-    endpoint: "https://api.v19.uat.haivivi.com",
+    endpoint: "http://localhost:9531",
   },
   pal: {
-    endpoint: "https://api.v19.uat.haivivi.com",
+    endpoint: "http://localhost:9529",
   },
   aiot: {
-    endpoint: "https://api.v19.uat.haivivi.com",
+    endpoint: "http://localhost:9528",
     project: {
       key: "bubblepal.haivivi.cn",
     },

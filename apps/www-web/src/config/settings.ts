@@ -3,16 +3,16 @@ import { env } from "./env";
 export const settings = env({
   prefix: "",
   pms: {
-    endpoint: "https://v13.uat.haivivi.com",
+    endpoint: "http://localhost:9530",
   },
   pal: {
-    endpoint: "https://v13.uat.haivivi.com",
+    endpoint: "http://localhost:9529",
   },
   auth: {
-    endpoint: "https://v13.uat.haivivi.com",
+    endpoint: "http://localhost:9527",
   },
   palapp: {
-    endpoint: "https://v13.uat.haivivi.com",
+    endpoint: "http://localhost:9534",
   },
   scope: "bubblepal.haivivi.cn",
   static: {
