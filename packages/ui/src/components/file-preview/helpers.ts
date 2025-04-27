@@ -48,30 +48,6 @@ export const getFileTypeFromFile = (file: string | Blob): FileTypes => {
   return FileTypes.OTHER;
 };
 
-// 获取文件的 MIME 类型
-export const getMimeType = (file: string | Blob): string => {
-  if (file instanceof Blob) {
-    return file.type || getDefaultMimeType(file);
-  }
-
-  if (file.endsWith(".mp4")) return "video/mp4";
-  if (file.endsWith(".webm")) return "video/webm";
-  if (file.endsWith(".mov")) return "video/quicktime";
-  if (file.endsWith(".avi")) return "video/x-msvideo";
-  if (file.endsWith(".mp3")) return "audio/mp3";
-  if (file.endsWith(".wav")) return "audio/wav";
-  if (file.endsWith(".ogg")) return "audio/ogg";
-  if (file.endsWith(".flac")) return "audio/flac";
-
-  return getDefaultMimeType(file);
-};
-
-// 获取默认的 MIME 类型
-const getDefaultMimeType = (file: string | Blob): string => {
-  const fileType = getFileTypeFromFile(file);
-  return fileType === FileTypes.VIDEO ? "video/mp4" : "audio/mp3";
-};
-
 // 视频缩略图提取函数
 export const extractVideoThumbnail = (
   videoFile: string | Blob,

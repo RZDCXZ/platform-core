@@ -61,13 +61,13 @@ const MediaUploaderGroup = ({
             maxFiles={1}
             accept={
               type === 'image'
-                ? ['.png', '.jpg', '.jpeg']
+                ? ['.png', '.jpg', '.jpeg', '.PNG', '.JPG', '.JPEG']
                 : type === 'gif'
-                  ? ['.gif']
+                  ? ['.gif', '.GIF']
                   : type === 'riv'
-                    ? ['.riv']
+                    ? ['.riv', '.RIV']
                     : type === 'mp4'
-                      ? ['.mp4', '.avi', '.mov', '.MOV', '.webm']
+                      ? ['.mp4', '.avi', '.mov', '.MOV', '.webm', '.MP4', '.AVI', '.WEBM']
                       : undefined
             }
             uploadButtonText={type === 'mp4' ? '视频' : type.toUpperCase()}

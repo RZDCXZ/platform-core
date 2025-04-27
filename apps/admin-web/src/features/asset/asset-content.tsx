@@ -22,7 +22,7 @@ export const AssetContent: React.FC<AssetContentProps> = ({ file, preview, thumb
   const [previewRiveVisible, setPreviewRiveVisible] = useState(false);
 
   // 判断是否为 rive 文件 - 由于浏览器无法识别riv文件的类型导致mimeType为空，因此需要通过文件后缀名来判断
-  const isRiveFile = file.url?.endsWith('.riv');
+  const isRiveFile = file.url?.endsWith('.riv') || file.url?.endsWith('.RIV');
 
   const handlePreview = () => {
     if (file.type.startsWith('audio/')) {
