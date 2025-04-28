@@ -23,7 +23,11 @@ import {
 import { ProviderService } from "src/provider/provider.service";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
-import { SMSTemplate, SMSTemplateSchema } from "./entities/sms-template.entity";
+import {
+  SMSTemplate,
+  SMSTemplateSchema,
+  SMSTemplateType,
+} from "./entities/sms-template.entity";
 import { SMSTemplateService } from "./sms-template.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
@@ -61,6 +65,7 @@ const mockSMSTemplate = (
   projectId: string,
   providerId: string,
 ): CreateSMSTemplateDto => ({
+  type: SMSTemplateType.CAPTCHA,
   projectId,
   providerId,
   providerTemplateId: faker.string.alphanumeric(),

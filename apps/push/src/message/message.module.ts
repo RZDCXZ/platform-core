@@ -8,6 +8,7 @@ import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordModule } from "src/delivery-record/delivery-record.module";
 import { ProjectModule } from "src/project/project.module";
 import { ProviderModule } from "src/provider/provider.module";
+import { SMSTemplateModule } from "src/sms-template/sms-template.module";
 
 import { Message, MessageSchema } from "./entities/message.entity";
 import { MessageController } from "./message.controller";
@@ -22,6 +23,7 @@ import { SendMessageScheduleService } from "./send-message.schedule.service";
     ProviderModule,
     AuthClientModule,
     ChannelModule,
+    SMSTemplateModule,
     forwardRef(() => DeliveryRecordModule),
     BullModule.registerQueue({
       name: JOB_SEND_MESSAGE,

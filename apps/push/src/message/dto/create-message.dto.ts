@@ -12,7 +12,7 @@ import {
   EmailContentDoc,
   InboxContentDoc,
   MessageDoc,
-  SMSContentDoc,
+  SMSContentLanguageItemDoc,
 } from "../entities/message.entity";
 
 export class CreateAppPushContentDto extends OmitType(AppPushContentDoc, [
@@ -37,13 +37,30 @@ export class CreateInboxContentDto extends OmitType(InboxContentDoc, [
   channelId!: string;
 }
 
-export class CreateSMSContentDto extends OmitType(SMSContentDoc, ["channel"]) {
+export class CreateSMSContentLanguageItem extends OmitType(
+  SMSContentLanguageItemDoc,
+  ["template"],
+) {
+  /**
+   * 短信模板ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  templateId!: string;
+}
+
+export class CreateSMSContentDto {
   /**
    * 渠道 ID
    */
   @IsNotEmpty()
   @IsMongoId()
   channelId!: string;
+
+  @IsNotEmpty()
+  @Type(() => CreateSMSContentLanguageItem)
+  @ValidateNested({ each: true })
+  languageItems!: CreateSMSContentLanguageItem[];
 }
 
 export class CreateEmailContentDto extends OmitType(EmailContentDoc, [

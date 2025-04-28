@@ -4,10 +4,12 @@ import {
   OmitType,
   PickType,
 } from "@nestjs/swagger";
-import { IsMongoId, IsOptional, IsString } from "class-validator";
+import { IsEnum, IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
+
+import { SMSTemplateType } from "../entities/sms-template.entity";
 
 import { UpdateSMSTemplateDto } from "./update-sms-template.dto";
 
@@ -28,6 +30,18 @@ export class ListSMSTemplateQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId({ each: true })
   id?: string[];
+
+  /**
+   * 类型
+   */
+  @IsOptional()
+  @IsEnum(SMSTemplateType, { each: true })
+  @ApiProperty({
+    enum: SMSTemplateType,
+    enumName: "SMSTemplateType",
+    isArray: true,
+  })
+  type?: SMSTemplateType[];
 
   /**
    * 模板名称 模糊查询
