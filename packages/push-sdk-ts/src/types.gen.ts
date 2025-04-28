@@ -479,17 +479,13 @@ export type CreateDeliveryRecordSMSContentDto = {
      */
     languageCode: string;
     /**
-     * 短信内容
-     */
-    content: string;
-    /**
      * 短信签名
      */
     signature: string;
     /**
-     * 短信模板ID
+     * 短信模板
      */
-    templateId?: string;
+    template: (SMSTemplate);
     /**
      * 模板变量
      */
@@ -657,6 +653,10 @@ export type CreateSMSContentDto = {
 
 export type CreateSMSContentLanguageItem = {
     /**
+     * 短信模板ID
+     */
+    templateId: string;
+    /**
      * 语言
      */
     languageCode: string;
@@ -664,10 +664,6 @@ export type CreateSMSContentLanguageItem = {
      * 短信签名
      */
     signature: string;
-    /**
-     * 短信模板ID
-     */
-    templateId?: string;
     /**
      * 模板变量
      */
@@ -940,17 +936,13 @@ export type DeliveryRecordSMSContent = {
      */
     languageCode: string;
     /**
-     * 短信内容
-     */
-    content: string;
-    /**
      * 短信签名
      */
     signature: string;
     /**
-     * 短信模板ID
+     * 短信模板
      */
-    templateId?: string;
+    template: (SMSTemplate);
     /**
      * 模板变量
      */
@@ -1724,17 +1716,13 @@ export type SMSContentLanguageItem = {
      */
     languageCode: string;
     /**
-     * 短信内容
-     */
-    content: string;
-    /**
      * 短信签名
      */
     signature: string;
     /**
-     * 短信模板ID
+     * 短信模板
      */
-    templateId?: string;
+    template: (SMSTemplate);
     /**
      * 模板变量
      */

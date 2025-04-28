@@ -33,10 +33,7 @@ import {
   MessageStatus,
 } from "./entities/message.entity";
 
-const changeDto = (
-  dto: CreateMessageDto | UpdateMessageDto,
-  smsTemplateContentMap: Map<string, string>,
-) => {
+const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
   const { contents, ...rest } = dto;
   return {
     ...rest,
@@ -48,7 +45,7 @@ const changeDto = (
             (item) => {
               return {
                 ...item,
-                content: smsTemplateContentMap.get(item.templateId!),
+                template: item.templateId,
               };
             },
           );
@@ -76,9 +73,7 @@ export class MessageService {
     private readonly smsTemplateService: SMSTemplateService,
   ) {}
 
-  async checkParams(
-    dto: CreateMessageDto | UpdateMessageDto,
-  ): Promise<Map<string, string>> {
+  async checkParams(dto: CreateMessageDto | UpdateMessageDto) {
     if (dto.projectId) {
       const project = await this.projectService.get(dto.projectId);
       if (!project) {
@@ -113,7 +108,6 @@ export class MessageService {
       }
     }
 
-    const smsTemplateContentMap = new Map<string, string>();
     if (dto.contents) {
       for (const key of Object.keys(dto.contents)) {
         if (!dto.contents[key]) {
@@ -163,20 +157,14 @@ export class MessageService {
               ],
             });
           }
-          for (const template of templates) {
-            smsTemplateContentMap.set(template.id!, template.content || "");
-          }
         }
       }
     }
-    return smsTemplateContentMap;
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
-    const smsTemplateContentMap = await this.checkParams(createDto);
-    const created = new this.MessageModel(
-      changeDto(createDto, smsTemplateContentMap),
-    );
+    await this.checkParams(createDto);
+    const created = new this.MessageModel(changeDto(createDto));
     return created.save();
   }
 
@@ -202,14 +190,10 @@ export class MessageService {
     id: string,
     updateDto: UpdateMessageDto,
   ): Promise<MessageDocument | null> {
-    const smsTemplateContentMap = await this.checkParams(updateDto);
-    return this.MessageModel.findByIdAndUpdate(
-      id,
-      changeDto(updateDto, smsTemplateContentMap),
-      {
-        new: true,
-      },
-    ).exec();
+    await this.checkParams(updateDto);
+    return this.MessageModel.findByIdAndUpdate(id, changeDto(updateDto), {
+      new: true,
+    }).exec();
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {

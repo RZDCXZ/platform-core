@@ -39,8 +39,15 @@ export class CreateInboxContentDto extends OmitType(InboxContentDoc, [
 
 export class CreateSMSContentLanguageItem extends OmitType(
   SMSContentLanguageItemDoc,
-  ["content"],
-) {}
+  ["template"],
+) {
+  /**
+   * 短信模板ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  templateId!: string;
+}
 
 export class CreateSMSContentDto {
   /**

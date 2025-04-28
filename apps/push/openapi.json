@@ -1,5 +1,5 @@
 {
-  "hash": "278eed37e7c7cf7837b924f8cfdeda563e05c47cceeef4d6a4a6b9a8c00b2e7e",
+  "hash": "8803d82febfb3963667a42cd5ecf7764d2358c8395cdba8a0aaeef16965a3c6e",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5660,6 +5660,10 @@
       "CreateSMSContentLanguageItem": {
         "type": "object",
         "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "短信模板ID"
+          },
           "languageCode": {
             "type": "string",
             "description": "语言"
@@ -5668,16 +5672,13 @@
             "type": "string",
             "description": "短信签名"
           },
-          "templateId": {
-            "type": "string",
-            "description": "短信模板ID"
-          },
           "variables": {
             "type": "string",
             "description": "模板变量"
           }
         },
         "required": [
+          "templateId",
           "languageCode",
           "signature"
         ]
@@ -6033,17 +6034,17 @@
             "type": "string",
             "description": "语言"
           },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
           "signature": {
             "type": "string",
             "description": "短信签名"
           },
-          "templateId": {
-            "type": "string",
-            "description": "短信模板ID"
+          "template": {
+            "description": "短信模板",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSTemplate"
+              }
+            ]
           },
           "variables": {
             "type": "string",
@@ -6052,8 +6053,8 @@
         },
         "required": [
           "languageCode",
-          "content",
-          "signature"
+          "signature",
+          "template"
         ]
       },
       "SMSContent": {
@@ -6396,17 +6397,17 @@
             "type": "string",
             "description": "语言"
           },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
           "signature": {
             "type": "string",
             "description": "短信签名"
           },
-          "templateId": {
-            "type": "string",
-            "description": "短信模板ID"
+          "template": {
+            "description": "短信模板",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSTemplate"
+              }
+            ]
           },
           "variables": {
             "type": "string",
@@ -6416,8 +6417,8 @@
         "required": [
           "channelId",
           "languageCode",
-          "content",
-          "signature"
+          "signature",
+          "template"
         ]
       },
       "CreateDeliveryRecordEmailContentDto": {
@@ -6710,17 +6711,17 @@
             "type": "string",
             "description": "语言"
           },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
           "signature": {
             "type": "string",
             "description": "短信签名"
           },
-          "templateId": {
-            "type": "string",
-            "description": "短信模板ID"
+          "template": {
+            "description": "短信模板",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSTemplate"
+              }
+            ]
           },
           "variables": {
             "type": "string",
@@ -6737,8 +6738,8 @@
         },
         "required": [
           "languageCode",
-          "content",
           "signature",
+          "template",
           "channel"
         ]
       },

@@ -20,6 +20,7 @@ import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { SMSTemplate } from "src/sms-template/entities/sms-template.entity";
 
 // 消息渠道枚举
 export enum MessageChannel {
@@ -194,14 +195,6 @@ export class SMSContentLanguageItemDoc {
   languageCode!: string;
 
   /**
-   * 短信内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  content!: string;
-
-  /**
    * 短信签名
    */
   @IsNotEmpty()
@@ -210,12 +203,12 @@ export class SMSContentLanguageItemDoc {
   signature!: string;
 
   /**
-   * 短信模板ID
+   * 短信模板
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  templateId?: string;
+  @Prop({ type: String, ref: "SMSTemplate", autopopulate: true })
+  template!: SMSTemplate;
 
   /**
    * 模板变量
