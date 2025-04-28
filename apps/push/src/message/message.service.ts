@@ -39,7 +39,6 @@ const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
     ...rest,
     ...(contents && {
       contents: Object.keys(contents).reduce((acc, key) => {
-        // 根据模板ID得到短信内容
         if (key === "sms") {
           contents[key]!.languageItems = contents[key]!.languageItems.map(
             (item) => {
