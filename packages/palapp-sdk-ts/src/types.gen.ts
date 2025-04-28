@@ -896,6 +896,10 @@ export type PalAppMembership = {
      */
     gtmLabels?: Array<(string)>;
     /**
+     * 积分余额
+     */
+    pointsBalance?: number;
+    /**
      * Entity id
      */
     id: string;

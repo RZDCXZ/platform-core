@@ -1,5 +1,4 @@
 import { Membership } from "@haivivi/pal-sdk-ts-fetch";
-import { Prop } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { Type } from "class-transformer";
@@ -7,6 +6,7 @@ import {
   IsDate,
   IsMongoId,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
 } from "class-validator";
@@ -40,8 +40,15 @@ export class PalAppMembershipDoc {
    */
   @IsOptional()
   @IsString({ each: true })
-  @Prop()
   gtmLabels?: string[];
+
+  /**
+   * 积分余额
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  pointsBalance?: number;
 }
 
 export class PalAppMembership extends IntersectionType(
@@ -60,6 +67,7 @@ export class PalAppMembership extends IntersectionType(
     palappMembership.uid = membership.uid;
     palappMembership.updateAt = membership.updateAt;
     palappMembership.updateBy = membership.updateBy;
+    palappMembership.pointsBalance = membership.pointBalance;
     return removeUndefinedProperties(palappMembership);
   }
 }
