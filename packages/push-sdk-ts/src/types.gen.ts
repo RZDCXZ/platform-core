@@ -492,6 +492,33 @@ export type CreateDeliveryRecordSMSContentDto = {
     variables?: string;
 };
 
+export type CreateDeviceDto = {
+    /**
+     * 项目ID
+     */
+    projectId: string;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 提供商ID
+     */
+    providerId: string;
+    /**
+     * 推送令牌 如极光RID
+     */
+    deviceToken: string;
+    /**
+     * 设备平台，如"iOS"、"Android"、"HarmonyOS"
+     */
+    platform: string;
+    /**
+     * 设备型号信息
+     */
+    deviceModel: string;
+};
+
 export type CreateEmailContentDto = {
     /**
      * 渠道 ID
@@ -954,6 +981,65 @@ export type DeliveryRecordSMSContent = {
 };
 
 export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
+
+export type Device = {
+    /**
+     * 项目ID
+     */
+    projectId: string;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 提供商ID
+     */
+    providerId: string;
+    /**
+     * 推送令牌 如极光RID
+     */
+    deviceToken: string;
+    /**
+     * 设备平台，如"iOS"、"Android"、"HarmonyOS"
+     */
+    platform: string;
+    /**
+     * 设备型号信息
+     */
+    deviceModel: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+};
 
 export type EmailAttachment = {
     /**
@@ -1886,6 +1972,33 @@ export type UpdateDeliveryRecordDto = {
      * 渠道特定内容
      */
     contents?: (CreateDeliveryRecordContentDto);
+};
+
+export type UpdateDeviceDto = {
+    /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
+     * 用户ID
+     */
+    userId?: string;
+    /**
+     * 提供商ID
+     */
+    providerId?: string;
+    /**
+     * 推送令牌 如极光RID
+     */
+    deviceToken?: string;
+    /**
+     * 设备平台，如"iOS"、"Android"、"HarmonyOS"
+     */
+    platform?: string;
+    /**
+     * 设备型号信息
+     */
+    deviceModel?: string;
 };
 
 export type UpdateMessageDto = {
@@ -3371,6 +3484,152 @@ export type RecallDeliveryRecordResponse = (DeliveryRecord | {
 
 export type RecallDeliveryRecordError = unknown;
 
+export type CreateDeviceData = {
+    body: CreateDeviceDto;
+};
+
+export type CreateDeviceResponse = (Device);
+
+export type CreateDeviceError = unknown;
+
+export type ListDevicesData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
+        /**
+         * 项目ID
+         */
+        projectId?: string;
+        /**
+         * 提供商ID
+         */
+        providerId?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 用户ID
+         */
+        userId?: string;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
+    };
+};
+
+export type ListDevicesResponse = (Array<Device>);
+
+export type ListDevicesError = unknown;
+
+export type GetDeviceData = {
+    path: {
+        deviceId: string;
+    };
+};
+
+export type GetDeviceResponse = (Device);
+
+export type GetDeviceError = unknown;
+
+export type UpdateDeviceData = {
+    body: UpdateDeviceDto;
+    path: {
+        deviceId: string;
+    };
+};
+
+export type UpdateDeviceResponse = (Device);
+
+export type UpdateDeviceError = unknown;
+
+export type DeleteDeviceData = {
+    body: BaseDeleteDto;
+    path: {
+        deviceId: string;
+    };
+};
+
+export type DeleteDeviceResponse = (void);
+
+export type DeleteDeviceError = unknown;
+
+export type RestoreDeviceData = {
+    path: {
+        deviceId: string;
+    };
+};
+
+export type RestoreDeviceResponse = (Device | {
+    [key: string]: unknown;
+});
+
+export type RestoreDeviceError = unknown;
+
 export type CreateProjectResponseTransformer = (data: any) => Promise<CreateProjectResponse>;
 
 export type ProjectModelResponseTransformer = (data: any) => Project;
@@ -3704,5 +3963,53 @@ export type UpdateDeliveryRecordResponseTransformer = (data: any) => Promise<Upd
 
 export const UpdateDeliveryRecordResponseTransformer: UpdateDeliveryRecordResponseTransformer = async (data) => {
     DeliveryRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateDeviceResponseTransformer = (data: any) => Promise<CreateDeviceResponse>;
+
+export type DeviceModelResponseTransformer = (data: any) => Device;
+
+export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = data => {
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
+    return data;
+};
+
+export const CreateDeviceResponseTransformer: CreateDeviceResponseTransformer = async (data) => {
+    DeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDevicesResponseTransformer = (data: any) => Promise<ListDevicesResponse>;
+
+export const ListDevicesResponseTransformer: ListDevicesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDeviceResponseTransformer = (data: any) => Promise<GetDeviceResponse>;
+
+export const GetDeviceResponseTransformer: GetDeviceResponseTransformer = async (data) => {
+    DeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDeviceResponseTransformer = (data: any) => Promise<UpdateDeviceResponse>;
+
+export const UpdateDeviceResponseTransformer: UpdateDeviceResponseTransformer = async (data) => {
+    DeviceModelResponseTransformer(data);
     return data;
 };
