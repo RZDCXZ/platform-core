@@ -42,6 +42,11 @@ import {
   RecipientSchema,
 } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import {
+  SMSTemplate,
+  SMSTemplateSchema,
+} from "src/sms-template/entities/sms-template.entity";
+import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { DeliveryRecordService } from "./delivery-record.service";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
@@ -191,6 +196,7 @@ describe("DeliveryRecordService", () => {
   let messageModel: Model<Message>;
   let channelModel: Model<Channel>;
   let recipientModel: Model<Recipient>;
+  let smsTemplateModel: Model<SMSTemplate>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-delivery-record-test`;
 
@@ -212,6 +218,10 @@ describe("DeliveryRecordService", () => {
     recipientModel = mongoConnection.model<Recipient>(
       Recipient.name,
       RecipientSchema,
+    );
+    smsTemplateModel = mongoConnection.model<SMSTemplate>(
+      SMSTemplate.name,
+      SMSTemplateSchema,
     );
 
     // 创建测试模块
@@ -246,6 +256,11 @@ describe("DeliveryRecordService", () => {
         {
           provide: getModelToken(Recipient.name),
           useValue: recipientModel,
+        },
+        SMSTemplateService,
+        {
+          provide: getModelToken(SMSTemplate.name),
+          useValue: smsTemplateModel,
         },
       ],
     }).compile();

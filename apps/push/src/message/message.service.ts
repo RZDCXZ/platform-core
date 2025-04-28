@@ -21,6 +21,7 @@ import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery
 import { DeliveryStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
+import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageQuery } from "./dto/list-message.dto";
@@ -32,12 +33,26 @@ import {
   MessageStatus,
 } from "./entities/message.entity";
 
-const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
+const changeDto = (
+  dto: CreateMessageDto | UpdateMessageDto,
+  smsTemplateContentMap: Map<string, string>,
+) => {
   const { contents, ...rest } = dto;
   return {
     ...rest,
     ...(contents && {
       contents: Object.keys(contents).reduce((acc, key) => {
+        // 根据模板ID得到短信内容
+        if (key === "sms") {
+          contents[key]!.languageItems = contents[key]!.languageItems.map(
+            (item) => {
+              return {
+                ...item,
+                content: smsTemplateContentMap.get(item.templateId!),
+              };
+            },
+          );
+        }
         return {
           ...acc,
           [key]: contents[key] && {
@@ -58,9 +73,12 @@ export class MessageService {
     private readonly deliveryRecordService: DeliveryRecordService,
     private readonly projectService: ProjectService,
     private readonly channelService: ChannelService,
+    private readonly smsTemplateService: SMSTemplateService,
   ) {}
 
-  async checkParams(dto: CreateMessageDto | UpdateMessageDto) {
+  async checkParams(
+    dto: CreateMessageDto | UpdateMessageDto,
+  ): Promise<Map<string, string>> {
     if (dto.projectId) {
       const project = await this.projectService.get(dto.projectId);
       if (!project) {
@@ -95,48 +113,70 @@ export class MessageService {
       }
     }
 
+    const smsTemplateContentMap = new Map<string, string>();
     if (dto.contents) {
       for (const key of Object.keys(dto.contents)) {
         if (!dto.contents[key]) {
           continue;
         }
-        for (let i = 0; i < dto.contents[key].length; i++) {
-          const content = dto.contents[key][i];
-          const channelId = content.channelId;
-          const channel = await this.channelService.get(channelId);
-          if (!channel) {
+        const { channelId, languageItems } = dto.contents[key];
+        const channel = await this.channelService.get(channelId);
+        if (!channel) {
+          throw new BadRequestException({
+            code: errCodes.CHANNEL_NOT_FOUND,
+            message: `Channel ${channelId} not found.`,
+            details: [
+              {
+                field: `contents.${key}.channelId`,
+                message: `Channel ${channelId} not found.`,
+              },
+            ],
+          });
+        }
+
+        if (channel.type.toString() !== toUpperSnakeCase(key)) {
+          throw new BadRequestException({
+            code: errCodes.CHANNEL_TYPE_NOT_MATCH,
+            message: `Channel type ${channel.type} not match with message content type ${key}`,
+            details: [
+              {
+                field: `contents.${key}.channelId`,
+                message: `Channel type ${channel.type} not match with message content type ${key}`,
+              },
+            ],
+          });
+        }
+        if (key === "sms") {
+          const templateIds = languageItems.map((item) => item.templateId!);
+          const templates = await this.smsTemplateService.list({
+            id: templateIds,
+          });
+          if (templates.length !== templateIds.length) {
             throw new BadRequestException({
-              code: errCodes.CHANNEL_NOT_FOUND,
-              message: `Channel ${channelId} not found.`,
+              code: errCodes.SMS_TEMPLATE_NOT_FOUND,
+              message: `SMS template ${templateIds.join(",")} not found.`,
               details: [
                 {
-                  field: `contents.${key}[${i}].channelId`,
-                  message: `Channel ${channelId} not found.`,
+                  field: `contents.${key}.languageItems.templateId`,
+                  message: `SMS template ${templateIds.join(",")} not found.`,
                 },
               ],
             });
           }
-
-          if (channel.type.toString() !== toUpperSnakeCase(key)) {
-            throw new BadRequestException({
-              code: errCodes.CHANNEL_TYPE_NOT_MATCH,
-              message: `Channel type ${channel.type} not match with message content type ${key}`,
-              details: [
-                {
-                  field: `contents.${key}[${i}].channelId`,
-                  message: `Channel type ${channel.type} not match with message content type ${key}`,
-                },
-              ],
-            });
+          for (const template of templates) {
+            smsTemplateContentMap.set(template.id!, template.content || "");
           }
         }
       }
     }
+    return smsTemplateContentMap;
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
-    await this.checkParams(createDto);
-    const created = new this.MessageModel(changeDto(createDto));
+    const smsTemplateContentMap = await this.checkParams(createDto);
+    const created = new this.MessageModel(
+      changeDto(createDto, smsTemplateContentMap),
+    );
     return created.save();
   }
 
@@ -162,10 +202,14 @@ export class MessageService {
     id: string,
     updateDto: UpdateMessageDto,
   ): Promise<MessageDocument | null> {
-    await this.checkParams(updateDto);
-    return this.MessageModel.findByIdAndUpdate(id, changeDto(updateDto), {
-      new: true,
-    }).exec();
+    const smsTemplateContentMap = await this.checkParams(updateDto);
+    return this.MessageModel.findByIdAndUpdate(
+      id,
+      changeDto(updateDto, smsTemplateContentMap),
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {

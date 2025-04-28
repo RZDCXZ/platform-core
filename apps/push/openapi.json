@@ -1,5 +1,5 @@
 {
-  "hash": "f78cc783f726cbd264e46cafec3c99dcde16c2cdebe0fecc57d05d50aca2c10f",
+  "hash": "278eed37e7c7cf7837b924f8cfdeda563e05c47cceeef4d6a4a6b9a8c00b2e7e",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -551,6 +551,18 @@
         "summary": "",
         "description": "List smsTemplates",
         "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SMSTemplateType"
+              }
+            }
+          },
           {
             "name": "_sort",
             "required": false,
@@ -4063,9 +4075,21 @@
         "type": "object",
         "properties": {}
       },
+      "SMSTemplateType": {
+        "type": "string",
+        "description": "模板类型",
+        "enum": [
+          "CAPTCHA",
+          "NOTICE",
+          "MARKETING"
+        ]
+      },
       "CreateSMSTemplateDto": {
         "type": "object",
         "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -4085,9 +4109,14 @@
           "description": {
             "type": "string",
             "description": "模板描述"
+          },
+          "content": {
+            "type": "string",
+            "description": "短信内容"
           }
         },
         "required": [
+          "type",
           "projectId",
           "providerId",
           "providerTemplateId",
@@ -4098,6 +4127,9 @@
       "SMSTemplate": {
         "type": "object",
         "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -4117,6 +4149,10 @@
           "description": {
             "type": "string",
             "description": "模板描述"
+          },
+          "content": {
+            "type": "string",
+            "description": "短信内容"
           },
           "id": {
             "type": "string",
@@ -4151,6 +4187,7 @@
           }
         },
         "required": [
+          "type",
           "projectId",
           "providerId",
           "providerTemplateId",
@@ -4162,6 +4199,9 @@
       "UpdateSMSTemplateDto": {
         "type": "object",
         "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -4181,6 +4221,10 @@
           "description": {
             "type": "string",
             "description": "模板描述"
+          },
+          "content": {
+            "type": "string",
+            "description": "短信内容"
           }
         }
       },
@@ -5613,16 +5657,12 @@
           "languageItems"
         ]
       },
-      "SMSContentLanguageItem": {
+      "CreateSMSContentLanguageItem": {
         "type": "object",
         "properties": {
           "languageCode": {
             "type": "string",
             "description": "语言"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
           },
           "signature": {
             "type": "string",
@@ -5639,7 +5679,6 @@
         },
         "required": [
           "languageCode",
-          "content",
           "signature"
         ]
       },
@@ -5653,7 +5692,7 @@
           "languageItems": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/SMSContentLanguageItem"
+              "$ref": "#/components/schemas/CreateSMSContentLanguageItem"
             }
           }
         },
@@ -5985,6 +6024,36 @@
         "required": [
           "channel",
           "languageItems"
+        ]
+      },
+      "SMSContentLanguageItem": {
+        "type": "object",
+        "properties": {
+          "languageCode": {
+            "type": "string",
+            "description": "语言"
+          },
+          "content": {
+            "type": "string",
+            "description": "短信内容"
+          },
+          "signature": {
+            "type": "string",
+            "description": "短信签名"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "短信模板ID"
+          },
+          "variables": {
+            "type": "string",
+            "description": "模板变量"
+          }
+        },
+        "required": [
+          "languageCode",
+          "content",
+          "signature"
         ]
       },
       "SMSContent": {

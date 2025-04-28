@@ -1,9 +1,30 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { IntersectionType } from "@nestjs/swagger";
-import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import {
+  IsEnum,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+
+export enum SMSTemplateType {
+  /**
+   * 验证码类
+   */
+  CAPTCHA = "CAPTCHA",
+  /**
+   * 通知类
+   */
+  NOTICE = "NOTICE",
+  /**
+   * 营销类
+   */
+  MARKETING = "MARKETING",
+}
 
 @Schema({ collection: "push_smstemplates" })
 export class SMSTemplateDoc extends MongoBaseDoc {
@@ -46,6 +67,23 @@ export class SMSTemplateDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   description!: string;
+
+  /**
+   * 模板类型
+   */
+  @IsNotEmpty()
+  @IsEnum(SMSTemplateType)
+  @ApiProperty({ enum: SMSTemplateType, enumName: "SMSTemplateType" })
+  @Prop()
+  type!: SMSTemplateType;
+
+  /**
+   * 短信内容
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  content?: string;
 }
 
 export const SMSTemplateSchema = helper(

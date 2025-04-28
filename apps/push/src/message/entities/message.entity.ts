@@ -213,7 +213,7 @@ export class SMSContentLanguageItemDoc {
    * 短信模板ID
    */
   @IsOptional()
-  @IsString()
+  @IsMongoId()
   @Prop()
   templateId?: string;
 

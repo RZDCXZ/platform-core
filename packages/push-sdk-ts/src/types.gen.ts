@@ -652,10 +652,30 @@ export type CreateSMSContentDto = {
      * 渠道 ID
      */
     channelId: string;
-    languageItems: Array<SMSContentLanguageItem>;
+    languageItems: Array<CreateSMSContentLanguageItem>;
+};
+
+export type CreateSMSContentLanguageItem = {
+    /**
+     * 语言
+     */
+    languageCode: string;
+    /**
+     * 短信签名
+     */
+    signature: string;
+    /**
+     * 短信模板ID
+     */
+    templateId?: string;
+    /**
+     * 模板变量
+     */
+    variables?: string;
 };
 
 export type CreateSMSTemplateDto = {
+    type: SMSTemplateType;
     /**
      * 项目ID
      */
@@ -676,6 +696,10 @@ export type CreateSMSTemplateDto = {
      * 模板描述
      */
     description: string;
+    /**
+     * 短信内容
+     */
+    content?: string;
 };
 
 export type DeliveryRecord = {
@@ -1718,6 +1742,7 @@ export type SMSContentLanguageItem = {
 };
 
 export type SMSTemplate = {
+    type: SMSTemplateType;
     /**
      * 项目ID
      */
@@ -1738,6 +1763,10 @@ export type SMSTemplate = {
      * 模板描述
      */
     description: string;
+    /**
+     * 短信内容
+     */
+    content?: string;
     /**
      * Entity id
      */
@@ -1767,6 +1796,11 @@ export type SMSTemplate = {
      */
     deleteBy?: string;
 };
+
+/**
+ * 模板类型
+ */
+export type SMSTemplateType = 'CAPTCHA' | 'NOTICE' | 'MARKETING';
 
 export type UpdateChannelDto = {
     type?: MessageChannel;
@@ -1995,6 +2029,7 @@ export type UpdateRecipientDto = {
 };
 
 export type UpdateSMSTemplateDto = {
+    type?: SMSTemplateType;
     /**
      * 项目ID
      */
@@ -2015,6 +2050,10 @@ export type UpdateSMSTemplateDto = {
      * 模板描述
      */
     description?: string;
+    /**
+     * 短信内容
+     */
+    content?: string;
 };
 
 export type UserPreference = {
@@ -2311,6 +2350,10 @@ export type ListSmsTemplatesData = {
          * 提供商侧的模板ID
          */
         providerTemplateId?: string;
+        /**
+         * 类型
+         */
+        type?: Array<SMSTemplateType>;
         /**
          * 更新时间大于该时间
          */
