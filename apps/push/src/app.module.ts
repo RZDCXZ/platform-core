@@ -19,6 +19,7 @@ import { ChannelModule } from "./channel/channel.module";
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { DeliveryRecordModule } from "./delivery-record/delivery-record.module";
+import { DeviceModule } from "./device/device.module";
 import { HelloController } from "./hello.controller";
 import { MessageModule } from "./message/message.module";
 import { PortalClientModule } from "./portal-client";
@@ -64,6 +65,7 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     MessageModule,
     DeliveryRecordModule,
     PortalClientModule,
+    DeviceModule,
   ],
   controllers: [HelloController],
   providers: [
