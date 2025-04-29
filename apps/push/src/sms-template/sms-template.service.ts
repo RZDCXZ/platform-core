@@ -30,7 +30,10 @@ export class SMSTemplateService {
     private readonly providerService: ProviderService,
   ) {}
 
-  async checkParams(dto: CreateSMSTemplateDto | UpdateSMSTemplateDto) {
+  async checkParams(
+    dto: CreateSMSTemplateDto | UpdateSMSTemplateDto,
+    id?: string,
+  ) {
     if (dto.projectId) {
       const project = await this.projectService.get(dto.projectId);
       if (!project) {
@@ -47,6 +50,12 @@ export class SMSTemplateService {
       }
     }
 
+    let projectId = dto.projectId;
+    if (id && !projectId) {
+      const smsTemplate = await this.get(id);
+      projectId = smsTemplate?.projectId;
+    }
+
     if (dto.providerId) {
       const provider = await this.providerService.get(dto.providerId);
       if (!provider) {
@@ -57,6 +66,18 @@ export class SMSTemplateService {
             {
               field: "providerId",
               message: `Provider ${dto.providerId} not found.`,
+            },
+          ],
+        });
+      }
+      if (provider.projectId !== projectId) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_NOT_MATCH,
+          message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with smsTemplate's projectId ${projectId}`,
+          details: [
+            {
+              field: "providerId",
+              message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with smsTemplate's projectId ${projectId}`,
             },
           ],
         });
@@ -92,7 +113,7 @@ export class SMSTemplateService {
     id: string,
     updateDto: UpdateSMSTemplateDto,
   ): Promise<SMSTemplateDocument | null> {
-    await this.checkParams(updateDto);
+    await this.checkParams(updateDto, id);
     return this.SMSTemplateModel.findByIdAndUpdate(id, updateDto, {
       new: true,
     }).exec();

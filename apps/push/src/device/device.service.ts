@@ -75,11 +75,11 @@ export class DeviceService {
       if (projectId !== provider.projectId) {
         throw new BadRequestException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Provider ${dto.providerId} with projectId ${provider.projectId} not match with device's projectId ${projectId}`,
+          message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with device's projectId ${projectId}`,
           details: [
             {
               field: "providerId",
-              message: `Provider ${dto.providerId} with projectId ${provider.projectId} not match with device's projectId ${projectId}`,
+              message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with device's projectId ${projectId}`,
             },
           ],
         });
@@ -118,11 +118,11 @@ export class DeviceService {
       if (recipient.projectId !== projectId) {
         throw new BadRequestException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Recipient user ${recipient.userId} with projectId ${recipient.projectId} not match with device's projectId ${projectId}`,
+          message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.projectId} not match with device's projectId ${projectId}`,
           details: [
             {
               field: "userId",
-              message: `Recipient user ${recipient.userId} with projectId ${recipient.projectId} not match with device's projectId ${projectId}`,
+              message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.projectId} not match with device's projectId ${projectId}`,
             },
           ],
         });

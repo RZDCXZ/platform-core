@@ -101,9 +101,7 @@ export class RecipientService {
     id: string,
     updateDto: UpdateRecipientDto,
   ): Promise<RecipientDocument | null> {
-    if (updateDto.projectId) {
-      await this.checkParams(updateDto);
-    }
+    await this.checkParams(updateDto);
     return this.RecipientModel.findByIdAndUpdate(id, updateDto, {
       new: true,
     }).exec();

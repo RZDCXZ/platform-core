@@ -37,7 +37,7 @@ export class ChannelService {
     private readonly providerService: ProviderService,
   ) {}
 
-  async checkParams(dto: CreateChannelDto | UpdateChannelDto) {
+  async checkParams(dto: CreateChannelDto | UpdateChannelDto, id?: string) {
     if (dto.projectId) {
       const project = await this.projectService.get(dto.projectId);
       if (!project) {
@@ -67,6 +67,12 @@ export class ChannelService {
       }
     }
 
+    let projectId = dto.projectId;
+    if (id && !projectId) {
+      const channel = await this.get(id);
+      projectId = channel?.projectId;
+    }
+
     if (dto.providerIds) {
       const providers = await this.providerService.list({
         id: dto.providerIds,
@@ -85,6 +91,21 @@ export class ChannelService {
             },
           ],
         });
+      }
+
+      for (const provider of providers) {
+        if (projectId !== provider.projectId) {
+          throw new BadRequestException({
+            code: errCodes.PROJECT_NOT_MATCH,
+            message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with channel's projectId ${projectId}`,
+            details: [
+              {
+                field: "providerIds",
+                message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with channel's projectId ${projectId}`,
+              },
+            ],
+          });
+        }
       }
     }
   }
@@ -117,7 +138,7 @@ export class ChannelService {
     id: string,
     updateDto: UpdateChannelDto,
   ): Promise<ChannelDocument | null> {
-    await this.checkParams(updateDto);
+    await this.checkParams(updateDto, id);
     return this.ChannelModel.findByIdAndUpdate(id, changeDto(updateDto), {
       new: true,
     }).exec();

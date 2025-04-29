@@ -39,6 +39,9 @@ const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
     ...rest,
     ...(contents && {
       contents: Object.keys(contents).reduce((acc, key) => {
+        if (!contents[key]) {
+          return acc;
+        }
         if (key === "sms") {
           contents[key]!.languageItems = contents[key]!.languageItems.map(
             (item) => {
@@ -72,7 +75,7 @@ export class MessageService {
     private readonly smsTemplateService: SMSTemplateService,
   ) {}
 
-  async checkParams(dto: CreateMessageDto | UpdateMessageDto) {
+  async checkParams(dto: CreateMessageDto | UpdateMessageDto, id?: string) {
     if (dto.projectId) {
       const project = await this.projectService.get(dto.projectId);
       if (!project) {
@@ -88,6 +91,13 @@ export class MessageService {
         });
       }
     }
+
+    let projectId = dto.projectId;
+    if (id && !projectId) {
+      const message = await this.get(id);
+      projectId = message?.projectId;
+    }
+
     if (dto.recipients?.userIds) {
       const users = await listUsers({ query: { id: dto.recipients.userIds } });
       const notFountUsers = dto.recipients?.userIds.filter(
@@ -127,6 +137,19 @@ export class MessageService {
           });
         }
 
+        if (channel.projectId !== projectId) {
+          throw new BadRequestException({
+            code: errCodes.PROJECT_NOT_MATCH,
+            message: `Channel(channelId: ${channelId})'s projectId ${channel.projectId} is not match with message's projectId ${projectId}`,
+            details: [
+              {
+                field: `contents.${key}.channelId`,
+                message: `Channel(channelId: ${channelId})'s projectId ${channel.projectId} is not match with message's projectId ${projectId}`,
+              },
+            ],
+          });
+        }
+
         if (channel.type.toString() !== toUpperSnakeCase(key)) {
           throw new BadRequestException({
             code: errCodes.CHANNEL_TYPE_NOT_MATCH,
@@ -155,6 +178,20 @@ export class MessageService {
                 },
               ],
             });
+          }
+          for (const template of templates) {
+            if (template.projectId !== projectId) {
+              throw new BadRequestException({
+                code: errCodes.PROJECT_NOT_MATCH,
+                message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.projectId} is not match with message's projectId ${projectId}`,
+                details: [
+                  {
+                    field: `contents.${key}.languageItems.templateId`,
+                    message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.projectId} is not match with message's projectId ${projectId}`,
+                  },
+                ],
+              });
+            }
           }
         }
       }
@@ -189,7 +226,7 @@ export class MessageService {
     id: string,
     updateDto: UpdateMessageDto,
   ): Promise<MessageDocument | null> {
-    await this.checkParams(updateDto);
+    await this.checkParams(updateDto, id);
     return this.MessageModel.findByIdAndUpdate(id, changeDto(updateDto), {
       new: true,
     }).exec();
