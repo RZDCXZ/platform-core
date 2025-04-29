@@ -12,6 +12,7 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
 import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
@@ -23,6 +24,7 @@ import {
   SMSContentLanguageItem,
 } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 
 // 投递状态枚举
 export enum DeliveryStatus {
@@ -132,12 +134,12 @@ export class DeliveryRecordContent extends DeliveryRecordContentDoc {}
 @Schema({ collection: "push_deliveryrecords" })
 export class DeliveryRecordDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({ type: String, ref: "Project", autopopulate: true })
+  project!: Project;
 
   /**
    * 消息ID
@@ -312,3 +314,4 @@ DeliveryRecordSchema.index(
   { messageId: 1, userId: 1, channel: 1 },
   { unique: true },
 );
+DeliveryRecordSchema.plugin(autopopulate);

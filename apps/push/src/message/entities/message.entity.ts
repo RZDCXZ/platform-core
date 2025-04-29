@@ -20,6 +20,7 @@ import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 import { SMSTemplate } from "src/sms-template/entities/sms-template.entity";
 
 // 消息渠道枚举
@@ -633,13 +634,12 @@ export class MessageRecipients extends MessageRecipientsDoc {}
 @SortFields(["scheduledAt", "expiresAt"])
 export class MessageDoc extends MongoBaseDoc {
   /**
-   * 所属项目的ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
-
+  @Prop({ type: String, ref: "Project", autopopulate: true })
+  project!: Project;
   /**
    * 消息标题
    */

@@ -10,9 +10,11 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 
 @Schema({ _id: false })
 export class NotificationDoc {
@@ -83,12 +85,12 @@ export class RecipientDoc extends MongoBaseDoc {
   userId!: string;
 
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({ type: String, ref: "Project", autopopulate: true })
+  project!: Project;
 
   /**
    * 电子邮箱
@@ -138,3 +140,5 @@ export const RecipientSchema = helper(
 
 export class Recipient extends IntersectionType(RecipientDoc, MongoEntity) {}
 export type RecipientDocument = Recipient & Document;
+
+RecipientSchema.plugin(autopopulate);

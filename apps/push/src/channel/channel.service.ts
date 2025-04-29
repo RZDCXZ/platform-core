@@ -9,6 +9,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
@@ -23,7 +24,7 @@ const changeDto = (
 ) => {
   const { providerIds, ...rest } = dto;
   return {
-    ...rest,
+    ...changeProjectDto(rest),
     ...(providerIds && { providers: providerIds }),
   };
 };
@@ -70,7 +71,7 @@ export class ChannelService {
     let projectId = dto.projectId;
     if (id && !projectId) {
       const channel = await this.get(id);
-      projectId = channel?.projectId;
+      projectId = channel?.project.id;
     }
 
     if (dto.providerIds) {
@@ -94,14 +95,14 @@ export class ChannelService {
       }
 
       for (const provider of providers) {
-        if (projectId !== provider.projectId) {
+        if (projectId !== provider.project.id) {
           throw new BadRequestException({
             code: errCodes.PROJECT_NOT_MATCH,
-            message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with channel's projectId ${projectId}`,
+            message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with channel's projectId ${projectId}`,
             details: [
               {
                 field: "providerIds",
-                message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with channel's projectId ${projectId}`,
+                message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with channel's projectId ${projectId}`,
               },
             ],
           });

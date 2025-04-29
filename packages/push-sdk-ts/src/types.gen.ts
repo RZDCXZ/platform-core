@@ -164,9 +164,9 @@ export type Channel = {
     type: MessageChannel;
     status: ChannelStatus;
     /**
-     * 项目ID
+     * 项目
      */
-    projectId: string;
+    project: (Project);
     /**
      * 渠道名称
      */
@@ -245,13 +245,13 @@ export type CreateChannelDto = {
     type: MessageChannel;
     status: ChannelStatus;
     /**
-     * 提供商ID数组
-     */
-    providerIds?: Array<(string)>;
-    /**
      * 项目ID
      */
     projectId: string;
+    /**
+     * 提供商ID数组
+     */
+    providerIds?: Array<(string)>;
     /**
      * 渠道名称
      */
@@ -321,13 +321,13 @@ export type CreateDeliveryRecordDto = {
     channel: MessageChannel;
     status: DeliveryStatus;
     /**
-     * 渠道特定内容
-     */
-    contents?: (CreateDeliveryRecordContentDto);
-    /**
      * 项目ID
      */
     projectId: string;
+    /**
+     * 渠道特定内容
+     */
+    contents?: (CreateDeliveryRecordContentDto);
     /**
      * 消息ID
      */
@@ -545,13 +545,13 @@ export type CreateMessageContentDto = {
 export type CreateMessageDto = {
     status: MessageStatus;
     /**
+     * 项目ID
+     */
+    projectId: string;
+    /**
      * 渠道特定内容
      */
     contents?: (CreateMessageContentDto);
-    /**
-     * 所属项目的ID
-     */
-    projectId: string;
     /**
      * 消息标题
      */
@@ -641,13 +641,13 @@ export type CreateProviderDto = {
 
 export type CreateRecipientDto = {
     /**
-     * 用户ID
-     */
-    userId: string;
-    /**
      * 项目ID
      */
     projectId: string;
+    /**
+     * 用户ID
+     */
+    userId: string;
     /**
      * 电子邮箱
      */
@@ -729,9 +729,9 @@ export type DeliveryRecord = {
     channel: MessageChannel;
     status: DeliveryStatus;
     /**
-     * 项目ID
+     * 项目
      */
-    projectId: string;
+    project: (Project);
     /**
      * 消息ID
      */
@@ -984,9 +984,9 @@ export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'REA
 
 export type Device = {
     /**
-     * 项目ID
+     * 项目
      */
-    projectId: string;
+    project: (Project);
     /**
      * 用户ID
      */
@@ -1308,9 +1308,9 @@ export type LastActiveTime = {
 export type Message = {
     status: MessageStatus;
     /**
-     * 所属项目的ID
+     * 项目
      */
-    projectId: string;
+    project: (Project);
     /**
      * 消息标题
      */
@@ -1508,9 +1508,9 @@ export type Provider = {
     type: ProviderType;
     status: ProviderStatus;
     /**
-     * 项目ID
+     * 项目
      */
-    projectId: string;
+    project: (Project);
     /**
      * 提供商名称
      */
@@ -1671,9 +1671,9 @@ export type Recipient = {
      */
     userId: string;
     /**
-     * 项目ID
+     * 项目
      */
-    projectId: string;
+    project: (Project);
     /**
      * 电子邮箱
      */
@@ -1818,9 +1818,9 @@ export type SMSContentLanguageItem = {
 export type SMSTemplate = {
     type: SMSTemplateType;
     /**
-     * 项目ID
+     * 项目
      */
-    projectId: string;
+    project: (Project);
     /**
      * 提供商ID
      */
@@ -1880,10 +1880,6 @@ export type UpdateChannelDto = {
     type?: MessageChannel;
     status?: ChannelStatus;
     /**
-     * 项目ID
-     */
-    projectId?: string;
-    /**
      * 渠道名称
      */
     name?: string;
@@ -1891,6 +1887,10 @@ export type UpdateChannelDto = {
      * 渠道状态描述信息
      */
     statusMessage?: string;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
     /**
      * 提供商ID数组
      */
@@ -1900,10 +1900,6 @@ export type UpdateChannelDto = {
 export type UpdateDeliveryRecordDto = {
     channel?: MessageChannel;
     status?: DeliveryStatus;
-    /**
-     * 项目ID
-     */
-    projectId?: string;
     /**
      * 消息ID
      */
@@ -1969,16 +1965,16 @@ export type UpdateDeliveryRecordDto = {
      */
     extras?: string;
     /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
      * 渠道特定内容
      */
     contents?: (CreateDeliveryRecordContentDto);
 };
 
 export type UpdateDeviceDto = {
-    /**
-     * 项目ID
-     */
-    projectId?: string;
     /**
      * 用户ID
      */
@@ -1999,14 +1995,14 @@ export type UpdateDeviceDto = {
      * 设备型号信息
      */
     deviceModel?: string;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
 };
 
 export type UpdateMessageDto = {
     status?: MessageStatus;
-    /**
-     * 所属项目的ID
-     */
-    projectId?: string;
     /**
      * 消息标题
      */
@@ -2031,6 +2027,10 @@ export type UpdateMessageDto = {
      */
     recipients?: (MessageRecipients);
     extras?: string;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
     /**
      * 渠道特定内容
      */
@@ -2065,10 +2065,6 @@ export type UpdateProviderDto = {
     type?: ProviderType;
     status?: ProviderStatus;
     /**
-     * 项目ID
-     */
-    projectId?: string;
-    /**
      * 提供商名称
      */
     name?: string;
@@ -2096,6 +2092,10 @@ export type UpdateProviderDto = {
      * 配额信息
      */
     quotas?: (ProviderQuotas);
+    /**
+     * 项目ID
+     */
+    projectId?: string;
 };
 
 export type UpdateRecipientDto = {
@@ -2103,10 +2103,6 @@ export type UpdateRecipientDto = {
      * 用户ID
      */
     userId?: string;
-    /**
-     * 项目ID
-     */
-    projectId?: string;
     /**
      * 电子邮箱
      */
@@ -2127,14 +2123,14 @@ export type UpdateRecipientDto = {
      * 偏好设置
      */
     preferences?: (UserPreference);
-};
-
-export type UpdateSMSTemplateDto = {
-    type?: SMSTemplateType;
     /**
      * 项目ID
      */
     projectId?: string;
+};
+
+export type UpdateSMSTemplateDto = {
+    type?: SMSTemplateType;
     /**
      * 提供商ID
      */
@@ -2155,6 +2151,10 @@ export type UpdateSMSTemplateDto = {
      * 短信内容
      */
     content?: string;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
 };
 
 export type UserPreference = {
@@ -3088,7 +3088,7 @@ export type ListMessagesData = {
          */
         onlyDeleted?: boolean;
         /**
-         * 所属项目的ID
+         * 项目ID
          */
         projectId?: string;
         /**

@@ -11,6 +11,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
@@ -55,7 +56,7 @@ export class DeviceService {
     let projectId = dto.projectId;
     if (id && !projectId) {
       const device = await this.get(id);
-      projectId = device?.projectId;
+      projectId = device?.project.id;
     }
     if (dto.providerId) {
       const provider = await this.providerService.get(dto.providerId);
@@ -72,14 +73,14 @@ export class DeviceService {
         });
       }
 
-      if (projectId !== provider.projectId) {
+      if (projectId !== provider.project.id) {
         throw new BadRequestException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with device's projectId ${projectId}`,
+          message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with device's projectId ${projectId}`,
           details: [
             {
               field: "providerId",
-              message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with device's projectId ${projectId}`,
+              message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with device's projectId ${projectId}`,
             },
           ],
         });
@@ -115,14 +116,14 @@ export class DeviceService {
         });
       }
 
-      if (recipient.projectId !== projectId) {
+      if (recipient.project.id !== projectId) {
         throw new BadRequestException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.projectId} not match with device's projectId ${projectId}`,
+          message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with device's projectId ${projectId}`,
           details: [
             {
               field: "userId",
-              message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.projectId} not match with device's projectId ${projectId}`,
+              message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with device's projectId ${projectId}`,
             },
           ],
         });
@@ -132,7 +133,7 @@ export class DeviceService {
 
   async create(createDto: CreateDeviceDto): Promise<DeviceDocument> {
     await this.checkParams(createDto);
-    const created = new this.DeviceModel(createDto);
+    const created = new this.DeviceModel(changeProjectDto(createDto));
     return created.save();
   }
 
@@ -159,7 +160,7 @@ export class DeviceService {
     updateDto: UpdateDeviceDto,
   ): Promise<DeviceDocument | null> {
     await this.checkParams(updateDto, id);
-    return this.DeviceModel.findByIdAndUpdate(id, updateDto, {
+    return this.DeviceModel.findByIdAndUpdate(id, changeProjectDto(updateDto), {
       new: true,
     }).exec();
   }

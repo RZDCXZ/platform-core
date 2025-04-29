@@ -348,9 +348,11 @@ describe("DeliveryRecordService", () => {
         mockUsers[0]!.id,
       );
       const deliveryRecord = await deliveryRecordService.create(toBeCreated);
+      const { projectId, ...rest } = toBeCreated;
 
       expect(deliveryRecord).toBeDefined();
-      expect(deliveryRecord).toMatchObject(toBeCreated);
+      expect(deliveryRecord).toMatchObject(rest);
+      expect(deliveryRecord.project.id).toBe(projectId);
     });
   });
 

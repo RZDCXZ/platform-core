@@ -14,6 +14,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MessageService } from "src/message/message.service";
@@ -37,7 +38,7 @@ import { DeliveryStatus } from "./entities/delivery-record.entity";
 const changeDto = (dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) => {
   const { contents, ...rest } = dto;
   return {
-    ...rest,
+    ...changeProjectDto(rest),
     ...(contents && {
       contents: Object.keys(contents).reduce((acc, key) => {
         return {
@@ -87,7 +88,7 @@ export class DeliveryRecordService {
     let projectId = dto.projectId;
     if (id && !projectId) {
       const deliveryRecord = await this.get(id);
-      projectId = deliveryRecord?.projectId;
+      projectId = deliveryRecord?.project.id;
     }
 
     if (dto.messageId) {
@@ -105,14 +106,14 @@ export class DeliveryRecordService {
         });
       }
 
-      if (message.projectId !== projectId) {
+      if (message.project.id !== projectId) {
         throw new NotFoundException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Message(messageId: ${message.id})'s projectId ${message.projectId} not match with deliveryRecord's projectId ${projectId}.`,
+          message: `Message(messageId: ${message.id})'s projectId ${message.project.id} not match with deliveryRecord's projectId ${projectId}.`,
           details: [
             {
               field: "messageId",
-              message: `Message(messageId: ${message.id})'s projectId ${message.projectId} not match with deliveryRecord's projectId ${projectId}.`,
+              message: `Message(messageId: ${message.id})'s projectId ${message.project.id} not match with deliveryRecord's projectId ${projectId}.`,
             },
           ],
         });
@@ -148,14 +149,14 @@ export class DeliveryRecordService {
         });
       }
 
-      if (recipient.projectId !== projectId) {
+      if (recipient.project.id !== projectId) {
         throw new BadRequestException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.projectId} not match with deliveryRecord's projectId ${projectId}`,
+          message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
           details: [
             {
               field: "userId",
-              message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.projectId} not match with deliveryRecord's projectId ${projectId}`,
+              message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
             },
           ],
         });
@@ -189,14 +190,14 @@ export class DeliveryRecordService {
         });
       }
 
-      if (projectId !== provider.projectId) {
+      if (projectId !== provider.project.id) {
         throw new BadRequestException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with deliveryRecord's projectId ${projectId}`,
+          message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with deliveryRecord's projectId ${projectId}`,
           details: [
             {
               field: "providerId",
-              message: `Provider(providerId: ${provider.id})'s projectId ${provider.projectId} is not match with deliveryRecord's projectId ${projectId}`,
+              message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with deliveryRecord's projectId ${projectId}`,
             },
           ],
         });
@@ -239,14 +240,14 @@ export class DeliveryRecordService {
         });
       }
 
-      if (recipient.projectId !== projectId) {
+      if (recipient.project.id !== projectId) {
         throw new BadRequestException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Recipient(recipientId: ${recipient.id})'s projectId ${recipient.projectId} not match with deliveryRecord's projectId ${projectId}`,
+          message: `Recipient(recipientId: ${recipient.id})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
           details: [
             {
               field: "userId",
-              message: `Recipient(recipientId: ${recipient.id})'s projectId ${recipient.projectId} not match with deliveryRecord's projectId ${projectId}`,
+              message: `Recipient(recipientId: ${recipient.id})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
             },
           ],
         });

@@ -16,6 +16,7 @@ import { Model } from "mongoose";
 import { ChannelService } from "src/channel/channel.service";
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import { DeliveryStatus } from "src/delivery-record/entities/delivery-record.entity";
@@ -36,7 +37,7 @@ import {
 const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
   const { contents, ...rest } = dto;
   return {
-    ...rest,
+    ...changeProjectDto(rest),
     ...(contents && {
       contents: Object.keys(contents).reduce((acc, key) => {
         if (!contents[key]) {
@@ -95,7 +96,7 @@ export class MessageService {
     let projectId = dto.projectId;
     if (id && !projectId) {
       const message = await this.get(id);
-      projectId = message?.projectId;
+      projectId = message?.project.id;
     }
 
     if (dto.recipients?.userIds) {
@@ -137,14 +138,14 @@ export class MessageService {
           });
         }
 
-        if (channel.projectId !== projectId) {
+        if (channel.project.id !== projectId) {
           throw new BadRequestException({
             code: errCodes.PROJECT_NOT_MATCH,
-            message: `Channel(channelId: ${channelId})'s projectId ${channel.projectId} is not match with message's projectId ${projectId}`,
+            message: `Channel(channelId: ${channelId})'s projectId ${channel.project.id} is not match with message's projectId ${projectId}`,
             details: [
               {
                 field: `contents.${key}.channelId`,
-                message: `Channel(channelId: ${channelId})'s projectId ${channel.projectId} is not match with message's projectId ${projectId}`,
+                message: `Channel(channelId: ${channelId})'s projectId ${channel.project.id} is not match with message's projectId ${projectId}`,
               },
             ],
           });
@@ -180,14 +181,14 @@ export class MessageService {
             });
           }
           for (const template of templates) {
-            if (template.projectId !== projectId) {
+            if (template.project.id !== projectId) {
               throw new BadRequestException({
                 code: errCodes.PROJECT_NOT_MATCH,
-                message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.projectId} is not match with message's projectId ${projectId}`,
+                message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.project.id} is not match with message's projectId ${projectId}`,
                 details: [
                   {
                     field: `contents.${key}.languageItems.templateId`,
-                    message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.projectId} is not match with message's projectId ${projectId}`,
+                    message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.project.id} is not match with message's projectId ${projectId}`,
                   },
                 ],
               });
@@ -313,7 +314,12 @@ export class MessageService {
         ],
       });
     }
-    const { projectId, scheduledAt, expiresAt, status } = message;
+    const {
+      project: { id: projectId },
+      scheduledAt,
+      expiresAt,
+      status,
+    } = message;
     if (status !== MessageStatus.DRAFT) {
       throw new BadRequestException({
         code: errCodes.MESSAGE_STATUS_NOT_DRAFT,

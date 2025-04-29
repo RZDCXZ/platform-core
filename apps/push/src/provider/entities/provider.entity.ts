@@ -11,9 +11,11 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 
 import {
   AppPushChannelConfig,
@@ -208,12 +210,12 @@ export class ProviderQuotas extends ProviderQuotasDoc {}
 @Schema({ collection: "push_providers" })
 export class ProviderDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({ type: String, ref: "Project", autopopulate: true })
+  project!: Project;
 
   /**
    * 提供商名称
@@ -298,3 +300,4 @@ export const ProviderSchema = helper(SchemaFactory.createForClass(ProviderDoc));
 
 export class Provider extends IntersectionType(ProviderDoc, MongoEntity) {}
 export type ProviderDocument = Provider & Document;
+ProviderSchema.plugin(autopopulate);

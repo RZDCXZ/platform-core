@@ -161,7 +161,7 @@ describe("ChannelService", () => {
       const toBeCreated = mockChannel(project.id, [provider.id]);
       const channel = await channelService.create(toBeCreated);
 
-      const { providerIds, ...rest } = toBeCreated;
+      const { providerIds, projectId, ...rest } = toBeCreated;
 
       expect(channel).toBeDefined();
       expect(channel).toMatchObject(rest);
@@ -169,6 +169,7 @@ describe("ChannelService", () => {
       channel.providers.forEach((provider) => {
         expect(providerIds).toContain(provider.id);
       });
+      expect(channel.project.id).toBe(projectId);
     });
   });
 

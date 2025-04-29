@@ -373,12 +373,13 @@ describe("MessageService", () => {
       const toBeCreated = mockMessage(project.id, appPushChannel.id);
       const message = await messageService.create(toBeCreated);
 
-      const { contents, ...rest } = toBeCreated;
+      const { contents, projectId, ...rest } = toBeCreated;
       expect(message).toMatchObject(rest);
       expect(message.contents!.appPush?.languageItems).toHaveLength(1);
       expect(message!.contents!.appPush?.channel.id).toEqual(
         contents!.appPush!.channelId,
       );
+      expect(message.project.id).toBe(projectId);
     });
   });
 
