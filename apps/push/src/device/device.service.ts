@@ -138,12 +138,17 @@ export class DeviceService {
   }
 
   count(query: ListDeviceQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeProjectDto(query));
     return this.DeviceModel.countDocuments(filter).exec();
   }
 
   list(query: ListDeviceQuery): Promise<DeviceDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeProjectDto(query));
     return this.DeviceModel.find(filter)
       .sort(sort)
       .skip(offset)

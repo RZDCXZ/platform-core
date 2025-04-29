@@ -264,12 +264,17 @@ export class DeliveryRecordService {
   }
 
   count(query: ListDeliveryRecordQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeProjectDto(query));
     return this.DeliveryRecordModel.countDocuments(filter).exec();
   }
 
   list(query: ListDeliveryRecordQuery): Promise<DeliveryRecordDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeProjectDto(query));
     return this.DeliveryRecordModel.find(filter)
       .sort(sort)
       .skip(offset)

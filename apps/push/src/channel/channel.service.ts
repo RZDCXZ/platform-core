@@ -118,12 +118,17 @@ export class ChannelService {
   }
 
   count(query: ListChannelQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeDto(query));
     return this.ChannelModel.countDocuments(filter).exec();
   }
 
   list(query: ListChannelQuery): Promise<ChannelDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeDto(query));
     return this.ChannelModel.find(filter)
       .sort(sort)
       .skip(offset)
