@@ -7,19 +7,21 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 
 @Schema({ collection: "push_devices" })
 export class DeviceDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({ type: String, ref: "Project", autopopulate: true })
+  project!: Project;
 
   /**
    * 用户ID
@@ -73,3 +75,4 @@ export const DeviceSchema = helper(SchemaFactory.createForClass(DeviceDoc));
 
 export class Device extends IntersectionType(DeviceDoc, MongoEntity) {}
 export type DeviceDocument = Device & Document;
+DeviceSchema.plugin(autopopulate);

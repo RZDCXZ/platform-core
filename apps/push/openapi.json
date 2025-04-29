@@ -1,5 +1,5 @@
 {
-  "hash": "5cf26720c78204e2c0dd73eff545625e72c3124debadd5fa86e460f4b9872bd9",
+  "hash": "0f22a438a63f7c1ae6513a598db16a80f02765363c4ab3b87a01a9426ed312d7",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2662,7 +2662,7 @@
             "name": "projectId",
             "required": false,
             "in": "query",
-            "description": "所属项目的ID",
+            "description": "项目ID",
             "schema": {
               "type": "string"
             }
@@ -4584,9 +4584,13 @@
           "type": {
             "$ref": "#/components/schemas/SMSTemplateType"
           },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "providerId": {
             "type": "string",
@@ -4642,7 +4646,7 @@
         },
         "required": [
           "type",
-          "projectId",
+          "project",
           "providerId",
           "providerTemplateId",
           "name",
@@ -4655,10 +4659,6 @@
         "properties": {
           "type": {
             "$ref": "#/components/schemas/SMSTemplateType"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           },
           "providerId": {
             "type": "string",
@@ -4679,6 +4679,10 @@
           "content": {
             "type": "string",
             "description": "短信内容"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
           }
         }
       },
@@ -5424,9 +5428,13 @@
           "status": {
             "$ref": "#/components/schemas/ProviderStatus"
           },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -5507,7 +5515,7 @@
         "required": [
           "type",
           "status",
-          "projectId",
+          "project",
           "name",
           "code",
           "auth",
@@ -5522,10 +5530,6 @@
           },
           "status": {
             "$ref": "#/components/schemas/ProviderStatus"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           },
           "name": {
             "type": "string",
@@ -5570,6 +5574,10 @@
                 "$ref": "#/components/schemas/ProviderQuotas"
               }
             ]
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
           }
         }
       },
@@ -5600,16 +5608,16 @@
           "status": {
             "$ref": "#/components/schemas/ChannelStatus"
           },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
           "providerIds": {
             "description": "提供商ID数组",
             "type": "array",
             "items": {
               "type": "string"
             }
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           },
           "name": {
             "type": "string",
@@ -5636,9 +5644,13 @@
           "status": {
             "$ref": "#/components/schemas/ChannelStatus"
           },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "name": {
             "type": "string",
@@ -5690,7 +5702,7 @@
         "required": [
           "type",
           "status",
-          "projectId",
+          "project",
           "name",
           "providers",
           "id"
@@ -5705,10 +5717,6 @@
           "status": {
             "$ref": "#/components/schemas/ChannelStatus"
           },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
-          },
           "name": {
             "type": "string",
             "description": "渠道名称"
@@ -5716,6 +5724,10 @@
           "statusMessage": {
             "type": "string",
             "description": "渠道状态描述信息"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
           },
           "providerIds": {
             "description": "提供商ID数组",
@@ -5771,13 +5783,13 @@
       "CreateRecipientDto": {
         "type": "object",
         "properties": {
-          "userId": {
-            "type": "string",
-            "description": "用户ID"
-          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
           },
           "email": {
             "type": "string",
@@ -5811,8 +5823,8 @@
           }
         },
         "required": [
-          "userId",
           "projectId",
+          "userId",
           "language",
           "preferences"
         ]
@@ -5824,9 +5836,13 @@
             "type": "string",
             "description": "用户ID"
           },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "email": {
             "type": "string",
@@ -5892,7 +5908,7 @@
         },
         "required": [
           "userId",
-          "projectId",
+          "project",
           "language",
           "preferences",
           "id"
@@ -5904,10 +5920,6 @@
           "userId": {
             "type": "string",
             "description": "用户ID"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           },
           "email": {
             "type": "string",
@@ -5938,6 +5950,10 @@
                 "$ref": "#/components/schemas/UserPreference"
               }
             ]
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
           }
         }
       },
@@ -6381,6 +6397,10 @@
           "status": {
             "$ref": "#/components/schemas/MessageStatus"
           },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
           "contents": {
             "description": "渠道特定内容",
             "allOf": [
@@ -6388,10 +6408,6 @@
                 "$ref": "#/components/schemas/CreateMessageContentDto"
               }
             ]
-          },
-          "projectId": {
-            "type": "string",
-            "description": "所属项目的ID"
           },
           "title": {
             "type": "string",
@@ -6580,9 +6596,13 @@
           "status": {
             "$ref": "#/components/schemas/MessageStatus"
           },
-          "projectId": {
-            "type": "string",
-            "description": "所属项目的ID"
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "title": {
             "type": "string",
@@ -6661,7 +6681,7 @@
         },
         "required": [
           "status",
-          "projectId",
+          "project",
           "title",
           "id"
         ]
@@ -6671,10 +6691,6 @@
         "properties": {
           "status": {
             "$ref": "#/components/schemas/MessageStatus"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "所属项目的ID"
           },
           "title": {
             "type": "string",
@@ -6710,6 +6726,10 @@
           },
           "extras": {
             "type": "string"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
           },
           "contents": {
             "description": "渠道特定内容",
@@ -6952,6 +6972,10 @@
           "status": {
             "$ref": "#/components/schemas/DeliveryStatus"
           },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
           "contents": {
             "description": "渠道特定内容",
             "allOf": [
@@ -6959,10 +6983,6 @@
                 "$ref": "#/components/schemas/CreateDeliveryRecordContentDto"
               }
             ]
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           },
           "messageId": {
             "type": "string",
@@ -7278,9 +7298,13 @@
           "status": {
             "$ref": "#/components/schemas/DeliveryStatus"
           },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "messageId": {
             "type": "string",
@@ -7388,7 +7412,7 @@
         "required": [
           "channel",
           "status",
-          "projectId",
+          "project",
           "messageId",
           "userId",
           "recipientId",
@@ -7405,10 +7429,6 @@
           },
           "status": {
             "$ref": "#/components/schemas/DeliveryStatus"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           },
           "messageId": {
             "type": "string",
@@ -7478,6 +7498,10 @@
             "type": "string",
             "description": "元数据"
           },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
           "contents": {
             "description": "渠道特定内容",
             "allOf": [
@@ -7528,9 +7552,13 @@
       "Device": {
         "type": "object",
         "properties": {
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "userId": {
             "type": "string",
@@ -7590,7 +7618,7 @@
           }
         },
         "required": [
-          "projectId",
+          "project",
           "userId",
           "providerId",
           "deviceToken",
@@ -7602,10 +7630,6 @@
       "UpdateDeviceDto": {
         "type": "object",
         "properties": {
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
-          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -7625,6 +7649,10 @@
           "deviceModel": {
             "type": "string",
             "description": "设备型号信息"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
           }
         }
       }

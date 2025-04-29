@@ -131,6 +131,7 @@ const mockDeliveryRecord = (
   messageId: string,
   providerId: string,
   recipientId: string,
+  userId: string,
 ): CreateDeliveryRecordDto => ({
   projectId,
   providerId,
@@ -138,7 +139,7 @@ const mockDeliveryRecord = (
   channel: MessageChannel.APP_PUSH,
   language: "zh-CN",
   status: DeliveryStatus.PENDING,
-  userId: new ObjectId().toString(),
+  userId,
   recipientId,
   deviceId: new ObjectId().toString(),
   platform: "iOS",
@@ -150,8 +151,11 @@ jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   listUsers: jest.fn(),
 }));
 
-export const mockRecipient = (projectId: string): CreateRecipientDto => ({
-  userId: new ObjectId().toString(),
+export const mockRecipient = (
+  projectId: string,
+  userId: string,
+): CreateRecipientDto => ({
+  userId,
   projectId,
   email: faker.internet.email(),
   phone: faker.phone.number(),
@@ -369,12 +373,13 @@ describe("MessageService", () => {
       const toBeCreated = mockMessage(project.id, appPushChannel.id);
       const message = await messageService.create(toBeCreated);
 
-      const { contents, ...rest } = toBeCreated;
+      const { contents, projectId, ...rest } = toBeCreated;
       expect(message).toMatchObject(rest);
       expect(message.contents!.appPush?.languageItems).toHaveLength(1);
       expect(message!.contents!.appPush?.channel.id).toEqual(
         contents!.appPush!.channelId,
       );
+      expect(message.project.id).toBe(projectId);
     });
   });
 
@@ -568,12 +573,18 @@ describe("MessageService", () => {
       );
 
       const recipient = await recipientService.create(
-        mockRecipient(project.id),
+        mockRecipient(project.id, mockUsers[0]!.id),
       );
 
       // 创建投递记录
       const deliveryRecord = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          mockUsers[0]!.id,
+        ),
       );
 
       // 调用recall方法

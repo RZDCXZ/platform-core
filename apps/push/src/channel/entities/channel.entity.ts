@@ -13,6 +13,7 @@ import autopopulate from "mongoose-autopopulate";
 import { helper } from "src/lib/mongoose-helper";
 import { MessageChannel } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
 
 export enum ChannelStatus {
@@ -23,12 +24,12 @@ export enum ChannelStatus {
 @Schema({ collection: "push_channels" })
 export class ChannelDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({ type: String, ref: "Project", autopopulate: true })
+  project!: Project;
 
   /**
    * 渠道类型

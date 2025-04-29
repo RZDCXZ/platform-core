@@ -97,11 +97,19 @@ export class CreateMessageContentDto {
 }
 
 export class CreateMessageDto extends OmitType(MessageDoc, [
+  "project",
   "contents",
   "updateBy",
   "deleteAt",
   "deleteBy",
 ]) {
+  /**
+   * 项目ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  projectId!: string;
+
   /**
    * 渠道特定内容
    */

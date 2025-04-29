@@ -9,6 +9,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
@@ -23,7 +24,7 @@ const changeDto = (
 ) => {
   const { providerIds, ...rest } = dto;
   return {
-    ...rest,
+    ...changeProjectDto(rest),
     ...(providerIds && { providers: providerIds }),
   };
 };
@@ -37,7 +38,7 @@ export class ChannelService {
     private readonly providerService: ProviderService,
   ) {}
 
-  async checkParams(dto: CreateChannelDto | UpdateChannelDto) {
+  async checkParams(dto: CreateChannelDto | UpdateChannelDto, id?: string) {
     if (dto.projectId) {
       const project = await this.projectService.get(dto.projectId);
       if (!project) {
@@ -67,6 +68,12 @@ export class ChannelService {
       }
     }
 
+    let projectId = dto.projectId;
+    if (id && !projectId) {
+      const channel = await this.get(id);
+      projectId = channel?.project.id;
+    }
+
     if (dto.providerIds) {
       const providers = await this.providerService.list({
         id: dto.providerIds,
@@ -85,6 +92,21 @@ export class ChannelService {
             },
           ],
         });
+      }
+
+      for (const provider of providers) {
+        if (projectId !== provider.project.id) {
+          throw new BadRequestException({
+            code: errCodes.PROJECT_NOT_MATCH,
+            message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with channel's projectId ${projectId}`,
+            details: [
+              {
+                field: "providerIds",
+                message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with channel's projectId ${projectId}`,
+              },
+            ],
+          });
+        }
       }
     }
   }
@@ -117,7 +139,7 @@ export class ChannelService {
     id: string,
     updateDto: UpdateChannelDto,
   ): Promise<ChannelDocument | null> {
-    await this.checkParams(updateDto);
+    await this.checkParams(updateDto, id);
     return this.ChannelModel.findByIdAndUpdate(id, changeDto(updateDto), {
       new: true,
     }).exec();

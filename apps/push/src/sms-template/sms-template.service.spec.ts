@@ -164,8 +164,10 @@ describe("SMSTemplateService", () => {
       const toBeCreated = mockSMSTemplate(project.id, provider.id);
       const smsTemplate = await smsTemplateService.create(toBeCreated);
 
+      const { projectId, ...rest } = toBeCreated;
       expect(smsTemplate).toBeDefined();
-      expect(smsTemplate).toMatchObject(toBeCreated);
+      expect(smsTemplate).toMatchObject(rest);
+      expect(smsTemplate.project.id).toBe(projectId);
     });
   });
 

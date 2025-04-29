@@ -145,8 +145,10 @@ describe("RecipientService", () => {
       const project = await projectService.create(mockProject("key"));
       const toBeCreated = mockRecipient(project.id);
       const recipient = await recipientService.create(toBeCreated);
+      const { projectId, ...rest } = toBeCreated;
       expect(recipient).toBeDefined();
-      expect(recipient).toMatchObject(toBeCreated);
+      expect(recipient).toMatchObject(rest);
+      expect(recipient.project.id).toBe(projectId);
     });
   });
 

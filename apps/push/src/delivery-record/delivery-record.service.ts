@@ -1,6 +1,7 @@
 import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
+  BadRequestException,
   forwardRef,
   HttpStatus,
   Inject,
@@ -13,6 +14,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MessageService } from "src/message/message.service";
@@ -36,7 +38,7 @@ import { DeliveryStatus } from "./entities/delivery-record.entity";
 const changeDto = (dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) => {
   const { contents, ...rest } = dto;
   return {
-    ...rest,
+    ...changeProjectDto(rest),
     ...(contents && {
       contents: Object.keys(contents).reduce((acc, key) => {
         return {
@@ -63,7 +65,10 @@ export class DeliveryRecordService {
     private readonly recipientService: RecipientService,
   ) {}
 
-  async checkParams(dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) {
+  async checkParams(
+    dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto,
+    id?: string,
+  ) {
     if (dto.projectId) {
       const project = await this.projectService.get(dto.projectId);
       if (!project) {
@@ -80,6 +85,12 @@ export class DeliveryRecordService {
       }
     }
 
+    let projectId = dto.projectId;
+    if (id && !projectId) {
+      const deliveryRecord = await this.get(id);
+      projectId = deliveryRecord?.project.id;
+    }
+
     if (dto.messageId) {
       const message = await this.messageService.get(dto.messageId);
       if (!message) {
@@ -90,6 +101,19 @@ export class DeliveryRecordService {
             {
               field: "messageId",
               message: `Message ${dto.messageId} not found.`,
+            },
+          ],
+        });
+      }
+
+      if (message.project.id !== projectId) {
+        throw new NotFoundException({
+          code: errCodes.PROJECT_NOT_MATCH,
+          message: `Message(messageId: ${message.id})'s projectId ${message.project.id} not match with deliveryRecord's projectId ${projectId}.`,
+          details: [
+            {
+              field: "messageId",
+              message: `Message(messageId: ${message.id})'s projectId ${message.project.id} not match with deliveryRecord's projectId ${projectId}.`,
             },
           ],
         });
@@ -110,6 +134,46 @@ export class DeliveryRecordService {
           ],
         });
       }
+
+      const recipient = await this.recipientService.get(`userId:${dto.userId}`);
+      if (!recipient) {
+        throw new BadRequestException({
+          code: errCodes.RECIPIENT_NOT_FOUND,
+          message: `Recipient with userId:${dto.userId} not found.`,
+          details: [
+            {
+              field: "userId",
+              message: `Recipient with userId:${dto.userId} not found.`,
+            },
+          ],
+        });
+      }
+
+      if (recipient.project.id !== projectId) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_NOT_MATCH,
+          message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
+          details: [
+            {
+              field: "userId",
+              message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
+            },
+          ],
+        });
+      }
+
+      if (recipient.id !== dto.recipientId) {
+        throw new BadRequestException({
+          code: errCodes.RECIPIENT_NOT_MATCH,
+          message: `Recipient ${recipient.id} not match with deliveryRecord's recipientId ${dto.recipientId}`,
+          details: [
+            {
+              field: "userId",
+              message: `Recipient ${recipient.id} not match with deliveryRecord's recipientId ${dto.recipientId}`,
+            },
+          ],
+        });
+      }
     }
     if (dto.providerId) {
       const provider = await this.providerService.get(dto.providerId);
@@ -121,6 +185,19 @@ export class DeliveryRecordService {
             {
               field: "providerId",
               message: `Provider ${dto.providerId} not found.`,
+            },
+          ],
+        });
+      }
+
+      if (projectId !== provider.project.id) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_NOT_MATCH,
+          message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with deliveryRecord's projectId ${projectId}`,
+          details: [
+            {
+              field: "providerId",
+              message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with deliveryRecord's projectId ${projectId}`,
             },
           ],
         });
@@ -162,6 +239,19 @@ export class DeliveryRecordService {
           ],
         });
       }
+
+      if (recipient.project.id !== projectId) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_NOT_MATCH,
+          message: `Recipient(recipientId: ${recipient.id})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
+          details: [
+            {
+              field: "userId",
+              message: `Recipient(recipientId: ${recipient.id})'s projectId ${recipient.project.id} not match with deliveryRecord's projectId ${projectId}`,
+            },
+          ],
+        });
+      }
     }
   }
 
@@ -195,7 +285,7 @@ export class DeliveryRecordService {
     id: string,
     updateDto: UpdateDeliveryRecordDto,
   ): Promise<DeliveryRecordDocument | null> {
-    await this.checkParams(updateDto);
+    await this.checkParams(updateDto, id);
     return this.DeliveryRecordModel.findByIdAndUpdate(
       id,
       changeDto(updateDto),

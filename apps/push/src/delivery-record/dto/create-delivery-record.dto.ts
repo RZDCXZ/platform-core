@@ -86,11 +86,19 @@ export class CreateDeliveryRecordContentDto {
 }
 
 export class CreateDeliveryRecordDto extends OmitType(DeliveryRecordDoc, [
+  "project",
   "contents",
   "updateBy",
   "deleteAt",
   "deleteBy",
 ]) {
+  /**
+   * 项目ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  projectId!: string;
+
   /**
    * 渠道特定内容
    */

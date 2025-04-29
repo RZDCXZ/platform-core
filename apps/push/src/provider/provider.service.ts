@@ -9,6 +9,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
 
@@ -43,7 +44,7 @@ export class ProviderService {
 
   async create(createDto: CreateProviderDto): Promise<ProviderDocument> {
     await this.checkProject(createDto.projectId);
-    const created = new this.ProviderModel(createDto);
+    const created = new this.ProviderModel(changeProjectDto(createDto));
     return created.save();
   }
 
@@ -72,9 +73,13 @@ export class ProviderService {
     if (updateDto.projectId) {
       await this.checkProject(updateDto.projectId);
     }
-    return this.ProviderModel.findByIdAndUpdate(id, updateDto, {
-      new: true,
-    }).exec();
+    return this.ProviderModel.findByIdAndUpdate(
+      id,
+      changeProjectDto(updateDto),
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {

@@ -130,9 +130,11 @@ describe("ProviderService", () => {
       const project = await projectService.create(mockProject("key"));
       const toBeCreated = mockProvider(project.id);
       const provider = await providerService.create(toBeCreated);
+      const { projectId, ...rest } = toBeCreated;
 
       expect(provider).toBeDefined();
-      expect(provider).toMatchObject(toBeCreated);
+      expect(provider).toMatchObject(rest);
+      expect(provider.project.id).toBe(projectId);
     });
   });
 

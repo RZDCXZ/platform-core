@@ -212,9 +212,10 @@ describe("DeviceService", () => {
       await recipientService.create(mockRecipient(project.id));
       const toBeCreated = mockDevice(project.id, provider.id);
       const device = await deviceService.create(toBeCreated);
-
+      const { projectId, ...rest } = toBeCreated;
       expect(device).toBeDefined();
-      expect(device).toMatchObject(toBeCreated);
+      expect(device).toMatchObject(rest);
+      expect(device.project.id).toBe(projectId);
     });
   });
 

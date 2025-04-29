@@ -10,6 +10,7 @@ import { isValidObjectId, Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
 
@@ -62,7 +63,7 @@ export class RecipientService {
 
   async create(createDto: CreateRecipientDto): Promise<RecipientDocument> {
     await this.checkParams(createDto);
-    const created = new this.RecipientModel(createDto);
+    const created = new this.RecipientModel(changeProjectDto(createDto));
     return created.save();
   }
 
@@ -101,12 +102,14 @@ export class RecipientService {
     id: string,
     updateDto: UpdateRecipientDto,
   ): Promise<RecipientDocument | null> {
-    if (updateDto.projectId) {
-      await this.checkParams(updateDto);
-    }
-    return this.RecipientModel.findByIdAndUpdate(id, updateDto, {
-      new: true,
-    }).exec();
+    await this.checkParams(updateDto);
+    return this.RecipientModel.findByIdAndUpdate(
+      id,
+      changeProjectDto(updateDto),
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {

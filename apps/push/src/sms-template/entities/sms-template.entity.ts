@@ -7,9 +7,11 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 
 export enum SMSTemplateType {
   /**
@@ -29,12 +31,12 @@ export enum SMSTemplateType {
 @Schema({ collection: "push_smstemplates" })
 export class SMSTemplateDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({ type: String, ref: "Project", autopopulate: true })
+  project!: Project;
 
   /**
    * 提供商ID
@@ -95,3 +97,4 @@ export class SMSTemplate extends IntersectionType(
   MongoEntity,
 ) {}
 export type SMSTemplateDocument = SMSTemplate & Document;
+SMSTemplateSchema.plugin(autopopulate);
