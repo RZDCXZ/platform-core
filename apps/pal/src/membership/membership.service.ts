@@ -15,10 +15,10 @@ import { SubscriptionService, SubscriptionStatus } from "src/subscription";
 import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
-import { AddSubtractPointDto } from "./dto/add-subtract-point.dto";
 import { CreateMembershipDto } from "./dto/create-membership.dto";
 import { ListMembershipQuery } from "./dto/list-membership.dto";
 import { UpdateMembershipDto } from "./dto/update-membership.dto";
+import { UpdatePointDto } from "./dto/update-point.dto";
 import { Membership, MembershipDocument } from "./entities/membership.entity";
 
 @Injectable()
@@ -339,7 +339,7 @@ export class MembershipService {
     });
   }
 
-  async addPoint(membershipId: string, dto: AddSubtractPointDto) {
+  async addPoint(membershipId: string, dto: Pick<UpdatePointDto, "amount">) {
     const { amount } = dto;
     return this.membershipModel
       .findByIdAndUpdate(
@@ -352,7 +352,10 @@ export class MembershipService {
       .exec();
   }
 
-  async subtractPoint(membershipId: string, dto: AddSubtractPointDto) {
+  async subtractPoint(
+    membershipId: string,
+    dto: Pick<UpdatePointDto, "amount">,
+  ) {
     const { amount } = dto;
     return this.membershipModel
       .findByIdAndUpdate(

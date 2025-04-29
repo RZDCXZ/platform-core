@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
@@ -22,6 +27,7 @@ export class UserCheckInRecordService {
     @InjectModel(UserCheckInRecord.name)
     private readonly userCheckInRecordModel: Model<UserCheckInRecordDocument>,
     private readonly userService: UserService,
+    @Inject(forwardRef(() => MembershipService))
     private readonly membershipService: MembershipService,
   ) {}
 

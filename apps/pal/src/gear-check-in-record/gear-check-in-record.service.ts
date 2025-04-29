@@ -1,6 +1,8 @@
 import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import {
   BadRequestException,
+  forwardRef,
+  Inject,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -28,6 +30,7 @@ export class GearCheckInRecordService {
     @InjectModel(GearCheckInRecord.name)
     private readonly gearCheckInRecordModel: Model<GearCheckInRecordDocument>,
     private readonly userService: UserService,
+    @Inject(forwardRef(() => MembershipService))
     private readonly membershipService: MembershipService,
     private readonly virtualDeviceService: VirtualDeviceService,
   ) {}

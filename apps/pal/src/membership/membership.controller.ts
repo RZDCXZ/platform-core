@@ -1,10 +1,13 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
+  forwardRef,
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   NotFoundException,
   Param,
   Patch,
@@ -31,13 +34,15 @@ import { DeviceGiftCardService } from "src/device-gift-card";
 import { UpdateDgcByRedeemDto } from "src/device-gift-card/dto/update-dgc-by-redeem.dto";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
+import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
 import { LogRecord, LogRecordAction } from "src/lib/log";
 import { OrderService } from "src/order";
 import { PlanChannel, PlanService, PlanType } from "src/plan";
 import { SubscriptionService } from "src/subscription";
+import { UserCheckInRecordService } from "src/user-check-in-record/user-check-in-record.service";
 import { VirtualDeviceService } from "src/virtual-device";
 
-import { AddSubtractPointDto } from "./dto/add-subtract-point.dto";
 import {
   CreateMembershipDto,
   GetMembershipByUserDto,
@@ -45,6 +50,7 @@ import {
 import { ListMembershipQuery } from "./dto/list-membership.dto";
 import { RedeemByCodeDto } from "./dto/redeem-by-code.dto";
 import { UpdateMembershipDto } from "./dto/update-membership.dto";
+import { UpdatePointDto } from "./dto/update-point.dto";
 import { Membership } from "./entities/membership.entity";
 import { RedeemByCodeResult } from "./entities/redeem-by-code.entity";
 import { MembershipService } from "./membership.service";
@@ -61,6 +67,10 @@ export class MembershipController {
     private readonly orderService: OrderService,
     private readonly planService: PlanService,
     private readonly subscriptionService: SubscriptionService,
+    @Inject(forwardRef(() => UserCheckInRecordService))
+    private readonly userCheckInRecordService: UserCheckInRecordService,
+    @Inject(forwardRef(() => GearCheckInRecordService))
+    private readonly gearCheckInRecordService: GearCheckInRecordService,
   ) {}
 
   /**
@@ -348,6 +358,74 @@ export class MembershipController {
     };
   }
 
+  protected async validatePointUpdateDto(dto: UpdatePointDto): Promise<{
+    virtualDeviceId?: string;
+    gearId?: string;
+  }> {
+    const { type, userCheckInRecordId, gearCheckInRecordId } = dto;
+    let virtualDeviceId: string = "";
+    let gearId: string = "";
+    if (type === UserPointUpdateType.GEAR_CHECK_IN) {
+      if (!gearCheckInRecordId) {
+        throw new BadRequestException({
+          code: errCodes.GEAR_CHECK_IN_RECORD_REQUIRED,
+          message: `Gear check in record id is required while type is GEAR_CHECK_IN.`,
+          details: [
+            {
+              field: "gearCheckInRecordId",
+              message: `Gear check in record id is required while type is GEAR_CHECK_IN.`,
+            },
+          ],
+        });
+      }
+      const record =
+        await this.gearCheckInRecordService.get(gearCheckInRecordId);
+      if (!record || !record.id) {
+        throw new BadRequestException({
+          code: errCodes.GEAR_CHECK_IN_RECORD_NOT_FOUND,
+          message: `Gear check in record ${gearCheckInRecordId} not found.`,
+          details: [
+            {
+              field: "gearCheckInRecordId",
+              message: `Gear check in record ${gearCheckInRecordId} not found.`,
+            },
+          ],
+        });
+      }
+      virtualDeviceId = record.virtualDeviceId;
+      gearId = record.gearId;
+    }
+    if (type === UserPointUpdateType.USER_CHECK_IN) {
+      if (!userCheckInRecordId) {
+        throw new BadRequestException({
+          code: errCodes.USER_CHECK_IN_RECORD_REQUIRED,
+          message: `User check in record id is required while type is GEAR_CHECK_IN.`,
+          details: [
+            {
+              field: "userCheckInRecordId",
+              message: `User check in record id is required while type is GEAR_CHECK_IN.`,
+            },
+          ],
+        });
+      }
+      const record =
+        await this.userCheckInRecordService.get(userCheckInRecordId);
+      if (!record || !record.id) {
+        throw new BadRequestException({
+          code: errCodes.USER_CHECK_IN_RECORD_NOT_FOUND,
+          message: `User check in record ${userCheckInRecordId} not found.`,
+          details: [
+            {
+              field: "userCheckInRecordId",
+              message: `User check in record ${userCheckInRecordId} not found.`,
+            },
+          ],
+        });
+      }
+    }
+    return { virtualDeviceId, gearId };
+  }
+
   /**
    * Add points to membership
    */
@@ -362,11 +440,20 @@ export class MembershipController {
     type: DeviceLogType.USER_POINT_ADDED,
     action: LogRecordAction.ADJUST,
   })
-  addPoint(
+  async addPoint(
     @Param("membershipId") membershipId: string,
-    @Body() dto: AddSubtractPointDto,
+    @Body() dto: UpdatePointDto,
+    @Res() res: Response,
   ) {
-    return this.membershipService.addPoint(membershipId, dto);
+    const { virtualDeviceId, gearId } = await this.validatePointUpdateDto(dto);
+    const data = await this.membershipService.addPoint(membershipId, dto);
+    res
+      .set({
+        "gear-id": gearId,
+        "virtual-device-id": virtualDeviceId,
+      })
+      .json(data);
+    return data;
   }
 
   /**
@@ -383,10 +470,19 @@ export class MembershipController {
     type: DeviceLogType.USER_POINT_SUBTRACTED,
     action: LogRecordAction.ADJUST,
   })
-  subtractPoint(
+  async subtractPoint(
     @Param("membershipId") membershipId: string,
-    @Body() dto: AddSubtractPointDto,
+    @Body() dto: UpdatePointDto,
+    @Res() res: Response,
   ) {
-    return this.membershipService.subtractPoint(membershipId, dto);
+    const { virtualDeviceId, gearId } = await this.validatePointUpdateDto(dto);
+    const data = await this.membershipService.subtractPoint(membershipId, dto);
+    res
+      .set({
+        "gear-id": gearId,
+        "virtual-device-id": virtualDeviceId,
+      })
+      .json(data);
+    return data;
   }
 }

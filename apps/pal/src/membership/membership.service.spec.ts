@@ -34,7 +34,6 @@ import {
 } from "src/subscription";
 import { UserService } from "src/user";
 
-import { AddSubtractPointDto } from "./dto/add-subtract-point.dto";
 import { CreateMembershipDto } from "./dto/create-membership.dto";
 import { Membership, MembershipSchema } from "./entities/membership.entity";
 import { MembershipService } from "./membership.service";
@@ -485,19 +484,15 @@ describe("MembershipService", () => {
       const membership = await membershipService.create(
         mockMembership(undefined, "id_1"),
       );
-      const addDto: AddSubtractPointDto = {
+
+      let result = await membershipService.addPoint(membership.id, {
         amount: 100,
-      };
-      let result = await membershipService.addPoint(membership.id, addDto);
+      });
       expect(result.pointBalance).toBe(100);
 
-      const subtractDto: AddSubtractPointDto = {
+      result = await membershipService.subtractPoint(membership.id, {
         amount: 50,
-      };
-      result = await membershipService.subtractPoint(
-        membership.id,
-        subtractDto,
-      );
+      });
       expect(result.pointBalance).toBe(50);
     });
   });
