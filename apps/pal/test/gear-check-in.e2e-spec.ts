@@ -14,6 +14,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipService } from "src/membership";
 import { PalUser } from "src/user/entities/user.entity";
 import { VirtualDeviceService } from "src/virtual-device";
@@ -121,6 +122,57 @@ describe("gear check in (e2e)", () => {
         gearId: gear.id,
         virtualDeviceId: virtualDevice.id,
         gearCheckInRecordId: createResult.id,
+        amount: settings.checkInPoint,
+      }),
+    );
+
+    // 通过 membership 接口调整积分
+    const addPointDto = {
+      amount: 100,
+      type: UserPointUpdateType.GEAR_CHECK_IN,
+    };
+    // 缺少 gearCheckInRecordId
+    await request(app.getHttpServer())
+      .post(`/memberships/${membership.id}/@addPoint`)
+      .send(addPointDto)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(400);
+    // gearCheckInRecord 不存在
+    await request(app.getHttpServer())
+      .post(`/memberships/${membership.id}/@addPoint`)
+      .send({ ...addPointDto, gearCheckInRecordId: "123" })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(400);
+    const addResp = await request(app.getHttpServer())
+      .post(`/memberships/${membership.id}/@addPoint`)
+      .send({ ...addPointDto, gearCheckInRecordId: createResult.id })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    expect(addResp.statusCode).toBe(200);
+    const addResult = addResp.body;
+    expect(addResult).toBeDefined();
+    expect(addResult.pointBalance).toStrictEqual(settings.checkInPoint + 100);
+    await delay(1000);
+    // 校验Log
+    logs = await deviceLogService.list({
+      source: DeviceLogSource.SYSTEM,
+      type: [DeviceLogType.USER_POINT_ADDED],
+      userId: user.id,
+      _sort: "-createAt",
+    });
+    expect(logs[0].payload).toBe(
+      JSON.stringify({
+        userId: user.id,
+        type: "GEAR_CHECK_IN",
+        gearCheckInRecordId: createResult.id,
+        gearId: gear.id,
+        virtualDeviceId: virtualDevice.id,
+        amount: 100,
       }),
     );
 
@@ -133,7 +185,7 @@ describe("gear check in (e2e)", () => {
     expect(deleteResp.statusCode).toBe(200);
 
     membershipResult = await membershipService.get(membership.id);
-    expect(membershipResult.pointBalance).toStrictEqual(0);
+    expect(membershipResult.pointBalance).toStrictEqual(100);
 
     await delay(1000);
     // 校验Log
@@ -150,6 +202,7 @@ describe("gear check in (e2e)", () => {
         gearId: gear.id,
         virtualDeviceId: virtualDevice.id,
         gearCheckInRecordId: createResult.id,
+        amount: settings.checkInPoint,
       }),
     );
   });

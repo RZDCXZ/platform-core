@@ -96,6 +96,7 @@ describe("AppCheckIn (e2e)", () => {
         userId: user.id,
         type: "USER_CHECK_IN",
         userCheckInRecordId: userCheckInRecords[0].id,
+        amount: settings.checkInPoint,
       }),
     });
   });

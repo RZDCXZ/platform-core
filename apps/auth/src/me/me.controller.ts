@@ -637,12 +637,16 @@ export class MeController {
       namespace.phoneQuickAuth,
     );
 
-    let userId = lodash.get(req, "user.subject");
+    let user = await this.userService.findByLoginWithPhone(
+      phone,
+      "+86",
+      body.scope,
+    );
     const clientIp = lodash.get(req, "user.clientIp");
 
-    if (!userId) {
+    if (!user) {
       // 需要创建用户
-      const user = await this.userService.create({
+      user = await this.userService.create({
         phone,
         ns: body.scope,
         dialingPrefix: "+86",
@@ -653,14 +657,16 @@ export class MeController {
           registerIp: clientIp,
         }),
       });
-      userId = user.id;
     } else if (clientIp) {
       // 更新最后登录IP
-      await this.userService.updateIp(userId, clientIp);
+      await this.userService.updateIp(user.id, clientIp);
     }
 
-    const user = await this.userService.findByIdWithPassword(userId);
-    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
+    user = await this.userService.findByIdWithPassword(user.id);
+    return this.sessionForLogon(
+      user.id,
+      Boolean(lodash.get(user, "_password")),
+    );
   }
 
   /**

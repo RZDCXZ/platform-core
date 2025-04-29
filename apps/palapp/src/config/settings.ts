@@ -80,4 +80,5 @@ export const settings = env({
       ttl: 5,
     },
   },
+  checkInPoint: 5,
 });

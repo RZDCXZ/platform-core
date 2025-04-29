@@ -62,5 +62,5 @@ export class DeviceLogPayloadUserPointUpdated {
    */
   @IsOptional()
   @IsNumber()
-  amount?: number;
+  amount: number;
 }
