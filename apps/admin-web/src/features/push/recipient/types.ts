@@ -1,3 +1,5 @@
+import { PushProject } from '../project';
+
 export interface Notification {
   /**
    * 勿扰开始时间
@@ -24,9 +26,9 @@ export interface Recipient {
    */
   userId: string;
   /**
-   * 项目ID
+   * 项目
    */
-  projectId: string;
+  project: PushProject;
   /**
    * 电子邮箱
    */

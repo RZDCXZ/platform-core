@@ -5,7 +5,6 @@ import React, { useEffect } from 'react';
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
 import { ListDeliveryRecordQuery, listDeliveryRecords, PushDeliveryRecord } from 'src/features/push/delivery-record';
-import { getPushProject } from 'src/features/push/project';
 import { useSearch } from 'src/hook/search';
 
 import { getDeliveryRecordsColumns, ListRequest, SearchValues } from './delivery-record.column';
@@ -87,10 +86,8 @@ const DeliveryRecordListPage: React.FC = () => {
     // 并行处理每条记录的 projectName
     const reswithProject = await Promise.all(
       res?.result.map(async (record) => {
-        const project = await getPushProject(record.projectId);
         return {
           ...record,
-          projectName: project?.name || '', // 将 projectName 添加到每条记录中
           channelId: record.channelId || '', //将channelId添加到每条记录中
         };
       })

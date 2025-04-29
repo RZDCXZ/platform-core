@@ -6,7 +6,7 @@ export function toChannel(channel: BaseChannel): Channel {
   return {
     type: channel.type,
     status: channel.status,
-    projectId: channel.projectId,
+    project: channel.project,
     name: channel.name,
     providers: channel.providers,
     statusMessage: channel.statusMessage,

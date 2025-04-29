@@ -1,0 +1,32 @@
+import { Card, Descriptions } from 'antd';
+import { Link, useOutletContext } from 'react-router-dom';
+
+import { toSMSTemplateTypeText } from 'src/features/push/sms-template';
+
+import { OutletContextData } from './type';
+
+function SMSTemplateInfoPage() {
+  const { smsTemplate } = useOutletContext<OutletContextData>();
+  return (
+    <>
+      <Card title="基本信息">
+        <Descriptions column={1}>
+          <Descriptions.Item label="模版 ID">{smsTemplate.id ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="所属项目">
+            <Link to={`/push/projects/${smsTemplate?.project?.id}/info`}>{smsTemplate?.project?.name}</Link>
+          </Descriptions.Item>
+          <Descriptions.Item label="提供商 ID">{smsTemplate.providerId ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="提供商模版 ID">{smsTemplate.providerTemplateId ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="模版描述">{smsTemplate.description ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="模版类型">{toSMSTemplateTypeText(smsTemplate.type)}</Descriptions.Item>
+          <Descriptions.Item label="短信内容">{smsTemplate.content ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="创建人">{smsTemplate.createBy ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="更新人">{smsTemplate.updateBy ?? '--'}</Descriptions.Item>
+          {smsTemplate.deleteBy && <Descriptions.Item label="删除人">{smsTemplate.deleteBy}</Descriptions.Item>}
+        </Descriptions>
+      </Card>
+    </>
+  );
+}
+
+export default SMSTemplateInfoPage;

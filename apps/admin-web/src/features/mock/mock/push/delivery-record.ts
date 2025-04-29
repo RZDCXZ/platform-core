@@ -23,19 +23,35 @@ export const cookDeliveryRecords = async (count: number = 30) => {
     EMAIL = 'EMAIL',
     INBOX = 'INBOX',
   }
+
   const { result: projects } = await listPushProjects({ limit: 1000 });
   const { result: messages } = await listMessages({ limit: 1000 });
   const { result: providers } = await listProviders({ limit: 1000 });
 
-  const projectIds = projects.map((project) => project.id);
-  const messageIds = messages.map((message) => message.id);
-  const providerIds = providers.map((provider) => provider.id);
-
   const users = await getUsersWithToken();
   const userRecipientMap = new Map<string, Recipient>();
-  // 串行为每个用户创建 recipient，避免并发冲突
+
+  // 构建 project => messages 映射
+  const messagesByProjectId = new Map<string, typeof messages>();
+  for (const msg of messages) {
+    if (!messagesByProjectId.has(msg.project.id)) {
+      messagesByProjectId.set(msg.project.id, []);
+    }
+    messagesByProjectId.get(msg.project.id)!.push(msg);
+  }
+
+  // 构建 project => providers 映射
+  const providersByProjectId = new Map<string, typeof providers>();
+  for (const provider of providers) {
+    if (!providersByProjectId.has(provider.project.id)) {
+      providersByProjectId.set(provider.project.id, []);
+    }
+    providersByProjectId.get(provider.project.id)!.push(provider);
+  }
+
+  // 串行创建 recipient，确保 projectId 记录正确
   for (const user of users) {
-    const projectId = faker.helpers.arrayElement(projectIds);
+    const projectId = faker.helpers.arrayElement(projects).id;
     const recipient = await createRecipient({
       userId: user.id,
       projectId,
@@ -51,25 +67,37 @@ export const cookDeliveryRecords = async (count: number = 30) => {
     userRecipientMap.set(user.id, recipient);
   }
 
-  const allCombos: Array<[string, string, MessageChannel]> = [];
+  const allCombos: Array<[string, MessageChannel]> = [];
 
-  for (const messageId of messageIds) {
-    for (const user of users) {
-      for (const channel of Object.values(MessageChannel)) {
-        allCombos.push([messageId, user.id, channel]);
-      }
+  for (const user of users) {
+    for (const channel of Object.values(MessageChannel)) {
+      allCombos.push([user.id, channel]);
     }
   }
+
   faker.helpers.shuffle(allCombos); // 打乱顺序
+
   await Promise.all(
-    allCombos.slice(0, count).map(async ([messageId, userId, channel]) => {
+    allCombos.slice(0, count).map(async ([userId, channel]) => {
       const recipient = userRecipientMap.get(userId);
+      if (!recipient) return;
+
+      const { project } = recipient;
+      const projectId = project.id;
+      const projectMessages = messagesByProjectId.get(projectId) || [];
+      const projectProviders = providersByProjectId.get(projectId) || [];
+
+      if (projectMessages.length === 0 || projectProviders.length === 0) return;
+
+      const messageId = faker.helpers.arrayElement(projectMessages).id;
+      const providerId = faker.helpers.arrayElement(projectProviders).id;
+
       const dto: CreateDeliveryRecordDto = {
         messageId,
         userId,
-        recipientId: recipient!.id,
-        projectId: faker.helpers.arrayElement(projectIds),
-        providerId: faker.helpers.arrayElement(providerIds),
+        recipientId: recipient.id,
+        projectId,
+        providerId,
         channel,
         language: 'zh-CN',
         status: faker.helpers.arrayElement(Object.values(DeliveryStatus)),
@@ -83,6 +111,7 @@ export const cookDeliveryRecords = async (count: number = 30) => {
         createdAt: faker.date.past(),
         updatedAt: faker.date.past(),
       };
+
       await createPushDeliveryRecord(dto);
     })
   );

@@ -1,4 +1,5 @@
 import { AppPushContent, EmailContent, InboxContent, SMSContent } from '../message/types';
+import { PushProject } from '../project';
 
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKT_SMS' | 'MKT_EMAIL';
 export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
@@ -12,15 +13,13 @@ export type DeliveryRecordContent = {
 };
 
 export interface PushDeliveryRecord {
-  projectName?: string;
   id?: string;
   messageId: string;
-  projectId: string;
+  project: PushProject;
   userId: string;
   recipientId: string;
   channel?: MessageChannel;
   channelId?: string;
-
   language: string;
   contents?: DeliveryRecordContent;
   providerId: string;

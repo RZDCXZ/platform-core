@@ -140,6 +140,7 @@ const MessageEditor: React.FC = () => {
           channelType: toMessageChannel(key),
           channelId: values.channel.id,
         })),
+        projectId: data.project.id,
       }
     : {};
 

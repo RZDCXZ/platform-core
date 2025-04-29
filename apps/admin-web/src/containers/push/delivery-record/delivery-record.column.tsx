@@ -29,7 +29,7 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
     {
       title: '所属项目',
       dataIndex: 'projectId',
-      render: (id, record) => <Link to={`/push/projects/${record.projectId}/info`}>{record.projectName}</Link>,
+      render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
     },
     {
       title: '接收用户 ID',

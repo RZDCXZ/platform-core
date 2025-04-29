@@ -28,6 +28,11 @@ import ProviderListPage from 'src/containers/push/provider/provider-list.page';
 import ProviderStatus from 'src/containers/push/provider/provider-status.page';
 import ProviderDetailLayout from 'src/containers/push/provider/provider.detail.layout';
 import ProviderEditor from 'src/containers/push/provider/provider.editor';
+import SMSTemplateDebugPage from 'src/containers/push/sms-template/sms-template-debug.page';
+import SMSTemplateInfoPage from 'src/containers/push/sms-template/sms-template-info.page';
+import SMSTemplateListPage from 'src/containers/push/sms-template/sms-template-list.page';
+import SMSTemplateDetailLayout from 'src/containers/push/sms-template/sms-template.detail.layout';
+import SMSTemplateEditor from 'src/containers/push/sms-template/sms-template.editor';
 import { Entry } from 'src/lib/react-sitemap';
 
 const pushProjectEntries: Entry[] = [
@@ -54,6 +59,11 @@ const providerEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ProviderInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ProviderDebugPage /> },
+];
+const smsTemplateEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <SMSTemplateInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <SMSTemplateDebugPage /> },
 ];
 
 export const pushEntries: Entry[] = [
@@ -334,6 +344,51 @@ export const pushEntries: Entry[] = [
             ],
             element: <ProviderDetailLayout entities={providerEntries} />,
             children: providerEntries,
+          },
+        ],
+      },
+      {
+        title: '短信模版',
+        path: 'sms-templates',
+        isLeaf: true,
+        children: [
+          { index: true, element: <SMSTemplateListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <SMSTemplateEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <SMSTemplateEditor />,
+              },
+            ],
+          },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <SMSTemplateDetailLayout entities={smsTemplateEntries} />,
+            children: smsTemplateEntries,
           },
         ],
       },

@@ -131,6 +131,7 @@ const ProviderEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
+        projectId: data.project.id,
       }
     : {};
 

@@ -14,7 +14,7 @@ function ChannelInfoPage() {
         <Descriptions column={1}>
           <Descriptions.Item label="渠道 ID">{channel.id ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="所属项目">
-            <Link to={`/push/projects/${channel.projectId}/info`}>{channel.projectId}</Link>
+            <Link to={`/push/projects/${channel?.project?.id}/info`}>{channel?.project?.name}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="渠道类型">{toChannelTypeText(channel.type)}</Descriptions.Item>
           <Descriptions.Item label="渠道名称">{channel.name ?? '--'}</Descriptions.Item>

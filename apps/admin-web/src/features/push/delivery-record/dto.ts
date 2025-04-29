@@ -5,7 +5,7 @@ import { DeliveryStatus, PushDeliveryRecord } from './types';
 export function toDeliveryRecord(deliveryRecord: BaseDeliveryRecord): PushDeliveryRecord {
   return {
     id: deliveryRecord.id,
-    projectId: deliveryRecord.projectId,
+    project: deliveryRecord.project,
     messageId: deliveryRecord.messageId,
     userId: deliveryRecord.userId,
     channel: deliveryRecord.channel,

@@ -3,7 +3,7 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 import { listPushProjects } from 'src/features/push/project';
 import { createProvider, CreateProviderDto } from 'src/features/push/provider';
 
-export const cookPushProviders = async (count: number = 5) => {
+export const cookPushProviders = async (count: number = 20) => {
   const { result: projects } = await listPushProjects({ limit: 1000 });
   const projectIds = projects.map((project) => project.id);
   await Promise.all(

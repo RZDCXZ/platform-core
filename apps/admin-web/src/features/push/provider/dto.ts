@@ -6,7 +6,7 @@ export function toProvider(provider: BaseProvider): Provider {
   return {
     type: provider.type,
     status: provider.status,
-    projectId: provider.projectId,
+    project: provider.project,
     name: provider.name,
     code: provider.code,
     auth: provider.auth,

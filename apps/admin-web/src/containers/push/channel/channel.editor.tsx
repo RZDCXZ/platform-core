@@ -87,6 +87,7 @@ const ChannelEditor: React.FC = () => {
     ? {
         ...data,
         providerIds: data.providers.map((item) => item.id).join(','),
+        projectId: data.project.id,
       }
     : {};
 

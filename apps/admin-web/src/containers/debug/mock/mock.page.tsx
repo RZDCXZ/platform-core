@@ -56,6 +56,7 @@ import { cookDeliveryRecords } from 'src/features/mock/mock/push/delivery-record
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
 import { cookPushProjects } from 'src/features/mock/mock/push/project';
 import { cookPushProviders } from 'src/features/mock/mock/push/provider';
+import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
 import { cookResource } from 'src/features/mock/mock/resource';
 import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
 import { useSlice } from 'src/lib/react-slice';
@@ -215,6 +216,12 @@ const initState: State = {
       name: '初始化 PUSH 消息',
       status: 'waiting',
       handle: cookPushMessages,
+    },
+    {
+      id: 'init-push-sms-templates',
+      name: '初始化 PUSH 短信模版',
+      status: 'waiting',
+      handle: cookSMSTemplates,
     },
     {
       id: 'init-push-delivery-records',

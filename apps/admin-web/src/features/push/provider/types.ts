@@ -1,3 +1,5 @@
+import { PushProject } from '../project';
+
 export type ProviderStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
 export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN';
 export type Environment = 'DEVELOPMENT' | 'PRODUCTION';
@@ -149,7 +151,7 @@ export type ProviderQuotas = {
 export type Provider = {
   type: ProviderType;
   status: ProviderStatus;
-  projectId: string;
+  project: PushProject;
   name: string;
   code: string;
   auth: ProviderAuth;

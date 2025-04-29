@@ -17,7 +17,7 @@ function MessageInfoPage() {
         <Descriptions column={1}>
           <Descriptions.Item label="消息 ID">{message.id ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="所属项目">
-            <Link to={`/push/projects/${message.projectId}/info`}>{message.projectId}</Link>
+            <Link to={`/push/projects/${message?.project?.id}/info`}>{message?.project?.name}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="消息标签">
             {isArray(message.tags) ? message.tags.join(', ') : '--'}
@@ -89,9 +89,9 @@ function MessageInfoPage() {
             <div key={index}>
               <Descriptions column={1}>
                 <Descriptions.Item label="语言">{s.languageCode ?? '--'}</Descriptions.Item>
-                <Descriptions.Item label="短信内容">{s.content ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="短信内容">{s.template.content ?? '--'}</Descriptions.Item>
                 <Descriptions.Item label="短信签名">{s.signature ?? '--'}</Descriptions.Item>
-                <Descriptions.Item label="短信模版 ID">{s.templateId ?? '--'}</Descriptions.Item>
+                <Descriptions.Item label="短信模版 ID">{s.template.id ?? '--'}</Descriptions.Item>
                 <Descriptions.Item label="模版变量">{s.variables ?? '--'}</Descriptions.Item>
               </Descriptions>
               {index !== message.contents.sms.languageItems.length - 1 && <Divider />}

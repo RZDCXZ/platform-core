@@ -77,6 +77,7 @@ export class ChannelService {
     if (dto.providerIds) {
       const providers = await this.providerService.list({
         id: dto.providerIds,
+        _limit: dto.providerIds.length,
       });
       const notFoundProviderIds = dto.providerIds.filter(
         (id) => !providers.find((provider) => provider.id === id),

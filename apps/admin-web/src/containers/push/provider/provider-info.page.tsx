@@ -105,7 +105,7 @@ function ProviderInfoPage() {
             <Descriptions column={1}>
               <Descriptions.Item label="提供商 ID">{provider.id ?? '--'}</Descriptions.Item>
               <Descriptions.Item label="所属项目">
-                <Link to={`/push/projects/${provider.projectId}/info`}>{provider.projectId}</Link>
+                <Link to={`/push/projects/${provider?.project?.id}/info`}>{provider?.project?.name}</Link>
               </Descriptions.Item>
               <Descriptions.Item label="提供商类型">{toProviderTypeText(provider.type)}</Descriptions.Item>
               <Descriptions.Item label="提供商代码">{provider.code}</Descriptions.Item>
