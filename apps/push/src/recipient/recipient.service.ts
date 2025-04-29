@@ -68,12 +68,17 @@ export class RecipientService {
   }
 
   count(query: ListRecipientQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeProjectDto(query));
     return this.RecipientModel.countDocuments(filter).exec();
   }
 
   list(query: ListRecipientQuery): Promise<RecipientDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeProjectDto(query));
     return this.RecipientModel.find(filter)
       .sort(sort)
       .skip(offset)

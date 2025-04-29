@@ -206,12 +206,17 @@ export class MessageService {
   }
 
   count(query: ListMessageQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeProjectDto(query));
     return this.MessageModel.countDocuments(filter).exec();
   }
 
   list(query: ListMessageQuery): Promise<MessageDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeProjectDto(query));
     return this.MessageModel.find(filter)
       .sort(sort)
       .skip(offset)

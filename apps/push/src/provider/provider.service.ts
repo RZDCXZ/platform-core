@@ -49,12 +49,17 @@ export class ProviderService {
   }
 
   count(query: ListProviderQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeProjectDto(query));
     return this.ProviderModel.countDocuments(filter).exec();
   }
 
   list(query: ListProviderQuery): Promise<ProviderDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeProjectDto(query));
     return this.ProviderModel.find(filter)
       .sort(sort)
       .skip(offset)

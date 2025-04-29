@@ -93,12 +93,17 @@ export class SMSTemplateService {
   }
 
   count(query: ListSMSTemplateQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeProjectDto(query));
     return this.SMSTemplateModel.countDocuments(filter).exec();
   }
 
   list(query: ListSMSTemplateQuery): Promise<SMSTemplateDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeProjectDto(query));
     return this.SMSTemplateModel.find(filter)
       .sort(sort)
       .skip(offset)

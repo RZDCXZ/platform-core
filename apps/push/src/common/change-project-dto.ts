@@ -1,6 +1,7 @@
 export const changeProjectDto = (dto: { projectId?: string }) => {
+  const { projectId, ...rest } = dto;
   return {
-    ...dto,
-    ...(dto.projectId && { project: dto.projectId }),
+    ...rest,
+    ...(projectId && { project: projectId }),
   };
 };
