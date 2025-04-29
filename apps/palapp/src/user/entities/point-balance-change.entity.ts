@@ -122,6 +122,7 @@ export class PalAppPointBalanceChange extends IntersectionType(
   static transToInstance(deviceLog: DeviceLog) {
     if (!deviceLog) return null;
     const palAppVirtualDeviceLog = new PalAppPointBalanceChange();
+    palAppVirtualDeviceLog.id = deviceLog.id;
     palAppVirtualDeviceLog.source = deviceLog.source;
     palAppVirtualDeviceLog.type = deviceLog.type;
     if (deviceLog.virtualDeviceIds?.length) {
