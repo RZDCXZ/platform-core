@@ -1,5 +1,5 @@
 import { UserOutlined } from '@ant-design/icons';
-import { DeviceLogType } from '@haivivi/pal-sdk-ts';
+import { DeviceLogType, PointUpdateType } from '@haivivi/pal-sdk-ts';
 import { Avatar, Form, InputNumber, Modal } from 'antd';
 import { Spin } from 'antd/lib';
 import { useState } from 'react';
@@ -59,6 +59,7 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
             membershipId: membership.id,
             body: {
               amount: values.amount,
+              type: PointUpdateType.ADJUST,
             },
           });
         } else {
@@ -66,6 +67,7 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
             membershipId: membership.id,
             body: {
               amount: values.amount,
+              type: PointUpdateType.ADJUST,
             },
           });
         }

@@ -12,6 +12,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipService } from "src/membership";
 import { PalUser } from "src/user/entities/user.entity";
 
@@ -92,6 +93,57 @@ describe("user check in (e2e)", () => {
         userId: user.id,
         type: "USER_CHECK_IN",
         userCheckInRecordId: createResult.id,
+        amount: settings.checkInPoint,
+      }),
+    );
+
+    // 通过 membership 接口调整积分
+    const subtractPointDto = {
+      amount: 100,
+      type: UserPointUpdateType.USER_CHECK_IN,
+    };
+    // 缺少 userCheckInRecordId
+    await request(app.getHttpServer())
+      .post(`/memberships/${membership.id}/@subtractPoint`)
+      .send(subtractPointDto)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(400);
+    // userCheckInRecordId 不存在
+    await request(app.getHttpServer())
+      .post(`/memberships/${membership.id}/@subtractPoint`)
+      .send({ ...subtractPointDto, userCheckInRecordId: "123" })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(400);
+    const subtractResp = await request(app.getHttpServer())
+      .post(`/memberships/${membership.id}/@subtractPoint`)
+      .send({ ...subtractPointDto, userCheckInRecordId: createResult.id })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    expect(subtractResp.statusCode).toBe(200);
+    const subtractResult = subtractResp.body;
+    expect(subtractResult).toBeDefined();
+    expect(subtractResult.pointBalance).toStrictEqual(
+      settings.checkInPoint - 100,
+    );
+    await delay(1000);
+    // 校验Log
+    logs = await deviceLogService.list({
+      source: DeviceLogSource.SYSTEM,
+      type: [DeviceLogType.USER_POINT_SUBTRACTED],
+      userId: user.id,
+      _sort: "-createAt",
+    });
+    expect(logs[0].payload).toBe(
+      JSON.stringify({
+        userId: user.id,
+        type: "USER_CHECK_IN",
+        userCheckInRecordId: createResult.id,
+        amount: 100,
       }),
     );
 
@@ -104,7 +156,7 @@ describe("user check in (e2e)", () => {
     expect(deleteResp.statusCode).toBe(200);
 
     membershipResult = await membershipService.get(membership.id);
-    expect(membershipResult.pointBalance).toStrictEqual(0);
+    expect(membershipResult.pointBalance).toStrictEqual(-100);
 
     await delay(1000);
     // 校验Log
@@ -119,6 +171,7 @@ describe("user check in (e2e)", () => {
         userId: user.id,
         type: "USER_CHECK_IN",
         userCheckInRecordId: createResult.id,
+        amount: settings.checkInPoint,
       }),
     );
   });

@@ -61,26 +61,26 @@ jobs:
         with:
           fetch-depth: 0
       
-      - name: Determine comparison base
-        id: determine-base
-        run: |
-          if [ "${{ github.event_name == 'pull_request' && github.event.action == 'opened' }}" = "true" ]; then
-            echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
-          else
-            if [ -z "${{ github.event.before }}" ]; then
-              echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
-            elif git merge-base --is-ancestor "${{ github.event.before }}" "${{ github.event.after }}"; then
-              echo "base_sha=${{ github.event.before }}" >> $GITHUB_OUTPUT
-            else
-              echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
-            fi
-          fi
+      # - name: Determine comparison base
+      #   id: determine-base
+      #   run: |
+      #     if [ "${{ github.event_name == 'pull_request' && github.event.action == 'opened' }}" = "true" ]; then
+      #       echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
+      #     else
+      #       if [ -z "${{ github.event.before }}" ]; then
+      #         echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
+      #       elif git merge-base --is-ancestor "${{ github.event.before }}" "${{ github.event.after }}"; then
+      #         echo "base_sha=${{ github.event.before }}" >> $GITHUB_OUTPUT
+      #       else
+      #         echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
+      #       fi
+      #     fi
       
       - name: Get changed files
         id: changed-files-yaml
         uses: tj-actions/changed-files@v46
         with:
-          base_sha: ${{ steps.determine-base.outputs.base_sha }}
+          # base_sha: ${{ steps.determine-base.outputs.base_sha }}
           files_yaml: |
             aiot:
               - 'apps/aiot/**'

@@ -8,6 +8,7 @@ import { Reflector } from "@nestjs/core";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Observable, map as rxjsMap, tap } from "rxjs";
 
+import { settings } from "src/config";
 import {
   LogRecordAction,
   LogRecordOptions,
@@ -315,14 +316,26 @@ export class DeviceLogInterceptor implements NestInterceptor {
   private buildDtoForUserPointAdjustUpdated({
     request,
     responseBody,
+    response,
   }: RecordLogDto): CreateDeviceLogUserPointUpdatedDto {
+    const gearId = response.getHeader("gear-id");
+    const virtualDeviceId = response.getHeader("virtual-device-id");
+
     return {
       userId: responseBody.uid,
       source: DeviceLogSource.SYSTEM,
       userIds: [responseBody.uid],
       payload: {
         userId: responseBody.uid,
-        type: UserPointUpdateType.ADJUST,
+        type: request.body.type,
+        ...(request.body.userCheckInRecordId && {
+          userCheckInRecordId: request.body.userCheckInRecordId,
+        }),
+        ...(request.body.gearCheckInRecordId && {
+          gearCheckInRecordId: request.body.gearCheckInRecordId,
+        }),
+        ...(gearId && { gearId }),
+        ...(virtualDeviceId && { virtualDeviceId }),
         amount: request.body.amount,
       },
     };
@@ -339,6 +352,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
         userId: responseBody.userId,
         type: UserPointUpdateType.USER_CHECK_IN,
         userCheckInRecordId: responseBody.id,
+        amount: settings.checkInPoint,
       },
     };
   }
@@ -358,6 +372,7 @@ export class DeviceLogInterceptor implements NestInterceptor {
         gearId: responseBody.gearId,
         virtualDeviceId: responseBody.virtualDeviceId,
         gearCheckInRecordId: responseBody.id,
+        amount: settings.checkInPoint,
       },
     };
   }

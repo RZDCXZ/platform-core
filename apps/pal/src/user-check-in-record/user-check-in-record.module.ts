@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { DeviceLogModule } from "src/device-log";
@@ -18,7 +18,7 @@ import { UserCheckInRecordService } from "./user-check-in-record.service";
       { name: UserCheckInRecord.name, schema: UserCheckInRecordSchema },
     ]),
     UserModule,
-    MembershipModule,
+    forwardRef(() => MembershipModule),
     DeviceLogModule,
   ],
   controllers: [UserCheckInRecordController],

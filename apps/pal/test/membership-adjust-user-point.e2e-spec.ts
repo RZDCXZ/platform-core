@@ -12,6 +12,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipService } from "src/membership";
 import { PalUser } from "src/user/entities/user.entity";
 
@@ -56,7 +57,7 @@ describe("membership adjust user point (e2e)", () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
-    const addPointDto = { amount: 100 };
+    const addPointDto = { amount: 100, type: UserPointUpdateType.ADJUST };
     const addResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@addPoint`)
       .send(addPointDto)
@@ -83,7 +84,7 @@ describe("membership adjust user point (e2e)", () => {
       }),
     );
 
-    const subtractPointDto = { amount: 50 };
+    const subtractPointDto = { amount: 50, type: UserPointUpdateType.ADJUST };
     const subtractResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@subtractPoint`)
       .send(subtractPointDto)
