@@ -399,11 +399,11 @@ export class MembershipController {
       if (!userCheckInRecordId) {
         throw new BadRequestException({
           code: errCodes.USER_CHECK_IN_RECORD_REQUIRED,
-          message: `User check in record id is required while type is GEAR_CHECK_IN.`,
+          message: `User check in record id is required while type is USER_CHECK_IN.`,
           details: [
             {
               field: "userCheckInRecordId",
-              message: `User check in record id is required while type is GEAR_CHECK_IN.`,
+              message: `User check in record id is required while type is USER_CHECK_IN.`,
             },
           ],
         });
