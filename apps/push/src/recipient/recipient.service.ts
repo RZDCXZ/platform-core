@@ -1,5 +1,6 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
+  BadRequestException,
   HttpStatus,
   Injectable,
   NotFoundException,
@@ -38,6 +39,19 @@ export class RecipientService {
             {
               field: "projectId",
               message: `Project ${dto.projectId} not found.`,
+            },
+          ],
+        });
+      }
+
+      if (project.deleteAt) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_DELETED,
+          message: `Project ${dto.projectId} is deleted`,
+          details: [
+            {
+              field: "projectId",
+              message: `Project ${dto.projectId} is deleted`,
             },
           ],
         });

@@ -47,6 +47,19 @@ export class DeviceService {
           ],
         });
       }
+
+      if (project.deleteAt) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_DELETED,
+          message: `Project ${dto.projectId} is deleted`,
+          details: [
+            {
+              field: "projectId",
+              message: `Project ${dto.projectId} is deleted`,
+            },
+          ],
+        });
+      }
     }
 
     /**
