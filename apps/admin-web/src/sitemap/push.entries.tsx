@@ -33,6 +33,10 @@ import ProviderListPage from 'src/containers/push/provider/provider-list.page';
 import ProviderStatus from 'src/containers/push/provider/provider-status.page';
 import ProviderDetailLayout from 'src/containers/push/provider/provider.detail.layout';
 import ProviderEditor from 'src/containers/push/provider/provider.editor';
+import RecipientDebugPage from 'src/containers/push/recipient/recipient-debug.page';
+import RecipientInfoPage from 'src/containers/push/recipient/recipient-info.page';
+import RecipientListPage from 'src/containers/push/recipient/recipient-list.page';
+import RecipientDetailLayout from 'src/containers/push/recipient/recipient.detail.layout';
 import SMSTemplateDebugPage from 'src/containers/push/sms-template/sms-template-debug.page';
 import SMSTemplateInfoPage from 'src/containers/push/sms-template/sms-template-info.page';
 import SMSTemplateListPage from 'src/containers/push/sms-template/sms-template-list.page';
@@ -59,6 +63,11 @@ const deviceEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DeviceInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeviceDebugPage /> },
+];
+const recipientEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <RecipientInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <RecipientDebugPage /> },
 ];
 const messageEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
@@ -444,6 +453,28 @@ export const pushEntries: Entry[] = [
             ],
             element: <DeviceDetailLayout entities={deviceEntries} />,
             children: deviceEntries,
+          },
+        ],
+      },
+      {
+        title: '收件人管理',
+        path: 'recipients',
+        isLeaf: true,
+        children: [
+          { index: true, element: <RecipientListPage /> },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <RecipientDetailLayout entities={recipientEntries} />,
+            children: recipientEntries,
           },
         ],
       },

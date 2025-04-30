@@ -57,6 +57,7 @@ import { cookPushDevices } from 'src/features/mock/mock/push/device';
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
 import { cookPushProjects } from 'src/features/mock/mock/push/project';
 import { cookPushProviders } from 'src/features/mock/mock/push/provider';
+import { cookRecipients } from 'src/features/mock/mock/push/recipient';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
 import { cookResource } from 'src/features/mock/mock/resource';
 import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
@@ -235,6 +236,12 @@ const initState: State = {
       name: '初始化 PUSH 用户设备',
       status: 'waiting',
       handle: cookPushDevices,
+    },
+    {
+      id: 'init-push-devices',
+      name: '初始化 PUSH 收件人',
+      status: 'waiting',
+      handle: cookRecipients,
     },
   ],
   status: 'waiting',

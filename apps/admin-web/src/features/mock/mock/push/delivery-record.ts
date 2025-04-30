@@ -4,7 +4,7 @@ import { CreateDeliveryRecordDto, createPushDeliveryRecord } from 'src/features/
 import { listMessages } from 'src/features/push/message';
 import { listPushProjects } from 'src/features/push/project';
 import { listProviders } from 'src/features/push/provider';
-import { createRecipient, Recipient } from 'src/features/push/recipient';
+import { createRecipient, listRecipients, Recipient } from 'src/features/push/recipient';
 
 import { getUsersWithToken } from '../..';
 
@@ -49,21 +49,10 @@ export const cookDeliveryRecords = async (count: number = 30) => {
     providersByProjectId.get(provider.project.id)!.push(provider);
   }
 
-  // 串行创建 recipient，确保 projectId 记录正确
   for (const user of users) {
     const projectId = faker.helpers.arrayElement(projects).id;
-    const recipient = await createRecipient({
-      userId: user.id,
-      projectId,
-      email: user.email,
-      phone: user.phone,
-      language: user.language ? [user.language] : ['zh-CN'],
-      preferences: {
-        notification: {
-          blockedNotificationTags: ['test'],
-        },
-      },
-    });
+    const { result: recipients } = await listRecipients({ projectId, limit: 1000 });
+    const recipient = recipients.find((recipient) => recipient.userId === user.id);
     userRecipientMap.set(user.id, recipient);
   }
 

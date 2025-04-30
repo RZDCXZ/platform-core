@@ -24,7 +24,7 @@ export async function createRecipient(dto: CreateRecipientDto): Promise<Recipien
 }
 
 /**
- * 查询收件人 for mock data
+ * 查询收件人
  * @param dto - 收件人属性
  */
 export async function listRecipients(query: ListRecipientQuery = {}): Promise<IResponsePaginated<BaseRecipient>> {
@@ -40,18 +40,23 @@ export async function listRecipients(query: ListRecipientQuery = {}): Promise<IR
   });
   const _total = res.response.headers.get('x-total-count');
   const data = res.data as Recipient[];
-  // 判断 data 中是否包含 project，并生成新数组
-  const processedData = data
-    .map((item) => {
-      if ('project' in item) {
-        return item; // 如果包含 project，直接返回
-      } else {
-        return null; // 如果不包含 project，返回 null
-      }
-    })
-    .filter((item) => item !== null); // 过滤掉 null 值（即不包含 project 的对象）
   return {
-    result: processedData.map(toRecipient),
+    result: data.map(toRecipient),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+/**
+ * 获取收件人详情
+ * @param id - ID
+ * @returns 项目详情
+ */
+export async function getRecipient(id: string): Promise<Recipient | undefined> {
+  const res = await pushClient.get<Recipient>({
+    url: `/recipients/${id}`,
+    path: {
+      searchCriteria: id,
+    },
+  });
+  return toRecipient(res.data);
 }

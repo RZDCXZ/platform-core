@@ -19,7 +19,7 @@ function DeliveryRecordInfoPage() {
             <Link to={`/pal/users/${deliveryRecord.userId}/info`}>{deliveryRecord.userId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="收件人 ID">
-            <Link to={`/pal/users/${deliveryRecord.recipientId}/info`}>{deliveryRecord.recipientId}</Link>
+            <Link to={`/push/recipients/${deliveryRecord.recipientId}/info`}>{deliveryRecord.recipientId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="消息 ID">
             <Link to={`/push/messages/${deliveryRecord.messageId}/info`}>{deliveryRecord.projectId}</Link>
@@ -28,7 +28,7 @@ function DeliveryRecordInfoPage() {
             <Link to={`/push/channels/${deliveryRecord.channelId}/info`}>{deliveryRecord.channelId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
-            <Link to={`/push/channels/${deliveryRecord.providerId}/info`}>{deliveryRecord.providerId}</Link>
+            <Link to={`/push/providers/${deliveryRecord.providerId}/info`}>{deliveryRecord.providerId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="投递状态">{toDeliverfyRecordsStatusText(deliveryRecord.status)}</Descriptions.Item>
           <Descriptions.Item label="设备 ID">{deliveryRecord.deviceId ?? '--'}</Descriptions.Item>
