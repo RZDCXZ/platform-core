@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
 import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
@@ -22,7 +23,7 @@ const defaultQuery: ListRequest = {
 };
 
 const toQuery = (props: SearchValues): ListDeviceQuery => {
-  const { createdAt, updatedAt, ...rest } = props;
+  const { createdAt, updatedAt, isDeleted, ...rest } = props;
 
   if (createdAt && isArray(createdAt) && createdAt[0] && createdAt[1]) {
     rest.createAt_gt = dayjs(props.createdAt[0].toISOString()).startOf('minute').toISOString();
@@ -35,10 +36,13 @@ const toQuery = (props: SearchValues): ListDeviceQuery => {
   return {
     ...defaultQuery,
     ...rest,
+    ...(isDeleted === true && { onlyDeleted: true }),
+    ...(isDeleted === undefined && { withDeleted: true }),
   };
 };
 
 const DeviceListPage: React.FC = () => {
+  const nav = useNavigate();
   const [search, setSearch] = useSearch<ListRequest>({
     sort: '-createAt',
   });
@@ -65,7 +69,9 @@ const DeviceListPage: React.FC = () => {
     setSearch({ ...search, offset: 0, ...props });
     setShouldFetch(true);
   };
-
+  const handleOpenEditor = () => {
+    nav(`/push/devices/new`);
+  };
   const columns = getDevicesColumns({ search });
 
   return (
@@ -80,6 +86,7 @@ const DeviceListPage: React.FC = () => {
         title="用户设备管理"
         columns={columns}
         loading={loading}
+        onAddNew={handleOpenEditor}
         scroll={{ x: 'max-content' }}
         dataSource={data}
         onChange={(props) => {

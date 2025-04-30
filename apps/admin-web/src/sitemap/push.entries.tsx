@@ -15,6 +15,7 @@ import DeviceDebugPage from 'src/containers/push/device/device-debug.page';
 import DeviceInfoPage from 'src/containers/push/device/device-info.page';
 import DeviceListPage from 'src/containers/push/device/device-list.page';
 import DeviceDetailLayout from 'src/containers/push/device/device.detail.layout';
+import DeviceEditor from 'src/containers/push/device/device.editor';
 import MessageDebugPage from 'src/containers/push/message/message-debug.page';
 import MessageInfoPage from 'src/containers/push/message/message-info.page';
 import MessageListPage from 'src/containers/push/message/message-list.page';
@@ -407,6 +408,29 @@ export const pushEntries: Entry[] = [
         isLeaf: true,
         children: [
           { index: true, element: <DeviceListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <DeviceEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <DeviceEditor />,
+              },
+            ],
+          },
           {
             path: ':id',
             crumbRender: (params) => [

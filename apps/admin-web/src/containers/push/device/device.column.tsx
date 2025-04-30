@@ -9,6 +9,7 @@ export type ListRequest = ListDeviceQuery;
 export type SearchValues = {
   createdAt?: any;
   updatedAt?: any;
+  isDeleted?: boolean;
 } & ListRequest;
 
 type DeviceColumnsProps = {

@@ -1,6 +1,7 @@
 import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
+import { DeleteStatusSelect } from 'src/features/push/common';
 import { ProjectSelect } from 'src/features/push/project/form';
 import { validateMongoId } from 'src/lib/validate';
 
@@ -28,6 +29,12 @@ export const pushDeviceSearchItems: SearchFormItem[] = [
     name: 'providerId',
     element: <Input placeholder="请输入提供商 ID" allowClear />,
     rules: [{ validator: validateMongoId, message: '请输入有效的提供商 ID' }],
+  },
+
+  {
+    label: '是否删除',
+    name: 'isDeleted',
+    element: <DeleteStatusSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },
 
   {

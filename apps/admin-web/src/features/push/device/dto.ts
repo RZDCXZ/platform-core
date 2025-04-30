@@ -12,6 +12,7 @@ export function toDevice(device: BaseDevice): PushDevice {
     deviceModel: device.deviceModel,
     lastActiveTime: device.lastActiveTime,
     deleteAt: device.deleteAt,
+    deleteBy: device.deleteBy,
     createAt: device.createAt,
     updateAt: device.updateAt,
     createby: device.createBy,

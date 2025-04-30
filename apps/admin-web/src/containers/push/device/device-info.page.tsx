@@ -17,7 +17,7 @@ export function DeviceInfoPage() {
             <Link to={`/pal/users/${device.userId}/info`}>{device.userId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
-            <Link to={`/push/channels/${device.providerId}/info`}>{device.providerId}</Link>
+            <Link to={`/push/providers/${device.providerId}/info`}>{device.providerId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="推送令牌">{device.deviceToken ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="设备平台">{device.platform ?? '--'}</Descriptions.Item>
@@ -28,6 +28,7 @@ export function DeviceInfoPage() {
           <Descriptions.Item label="更新人">
             <Link to={`/pal/users/${device.updateBy}/info`}>{device.updateBy}</Link>
           </Descriptions.Item>
+          {device.deleteBy && <Descriptions.Item label="删除人">{device.deleteBy}</Descriptions.Item>}
         </Descriptions>
       </Card>
     </>

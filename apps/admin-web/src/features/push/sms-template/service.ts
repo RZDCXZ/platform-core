@@ -125,6 +125,9 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     providerId: '提供商 ID 无效',
   },
   PROJECT_NOT_MATCH: {
-    providerId: '提供商ID不属于短信模版的所属项目',
+    providerId: '提供商与项目不匹配',
+  },
+  PROJECT_DELETED: {
+    projectId: '所属项目已被删除',
   },
 };

@@ -10,6 +10,7 @@ export interface PushDevice {
   deviceModel?: string;
   lastActiveTime?: Date;
   deleteAt?: Date;
+  deleteBy?: string;
   createAt: Date;
   updateAt: Date;
   createby: string;
@@ -46,3 +47,11 @@ export interface CreateDeviceDto {
   lastActiveTime?: Date;
   deleteAt?: Date;
 }
+export type UpdateDeviceDto = {
+  userId?: string;
+  providerId?: string;
+  deviceToken?: string;
+  platform?: string;
+  deviceModel?: string;
+  projectId?: string;
+};

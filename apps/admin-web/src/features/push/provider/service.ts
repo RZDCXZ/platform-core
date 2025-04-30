@@ -123,4 +123,7 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     'channelConfig.appPush.ios.environment': '推送环境值是 DEVELOPMENT 或 PRODUCTION ',
     'channelConfig.email.smtp.port': '端口号必须是数字',
   },
+  PROJECT_DELETED: {
+    projectId: '所属项目已被删除',
+  },
 };
