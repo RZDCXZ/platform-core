@@ -10,6 +10,7 @@ export type ListRequest = ListRecipientQuery;
 export type SearchValues = {
   createdAt?: any;
   updatedAt?: any;
+  isDeleted?: boolean;
 } & ListRequest;
 
 type RecipientColumnsProps = {
@@ -47,6 +48,11 @@ export const getRecipientsColumns = (props: RecipientColumnsProps): AdColumnsTyp
       title: '主要语言',
       dataIndex: 'language',
       render: (val) => val || '--',
+    },
+    {
+      title: '是否删除',
+      dataIndex: 'deleteAt',
+      render: (val) => (val ? '是' : '否'),
     },
     {
       title: '创建时间',

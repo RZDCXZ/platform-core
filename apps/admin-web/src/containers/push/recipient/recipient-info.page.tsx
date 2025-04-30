@@ -39,6 +39,7 @@ export function RecipientInfoPage() {
           <Descriptions.Item label="更新人">
             <Link to={`/pal/users/${recipient.updateBy}/info`}>{recipient.updateBy}</Link>
           </Descriptions.Item>
+          {recipient.deleteBy && <Descriptions.Item label="删除人">{recipient.deleteBy}</Descriptions.Item>}
         </Descriptions>
       </Card>
     </>

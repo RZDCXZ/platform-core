@@ -128,4 +128,8 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',
   },
+  VALIDATE_FAILED: {
+    userId: '用户 ID 无效',
+    providerId: '提供商 ID 无效',
+  },
 };

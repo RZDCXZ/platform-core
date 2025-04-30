@@ -100,3 +100,12 @@ export interface ListRecipientQuery {
   offset?: number;
   sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
 }
+export type UpdateRecipientDto = {
+  userId?: string;
+  email?: string;
+  phone?: string;
+  language?: Array<string>;
+  tags?: Array<string>;
+  preferences?: UserPreference;
+  projectId?: string;
+};

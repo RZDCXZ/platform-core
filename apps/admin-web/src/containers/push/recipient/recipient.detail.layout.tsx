@@ -1,9 +1,9 @@
-import { Spin } from 'antd';
+import { message, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
 
-import DetailLayout from 'src/components/detail-layout';
-import { getRecipient, Recipient } from 'src/features/push/recipient';
+import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
+import { deleteRecipient, getRecipient, Recipient, restoreRecipient } from 'src/features/push/recipient';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 
@@ -14,6 +14,7 @@ type PushRecipientDetailLayoutProps = {
 const RecipientDetailLayout: React.FC<PushRecipientDetailLayoutProps> = ({ entities }) => {
   const matches = useMatches() as UIMatch<any, RouteHandle>[];
   const { id } = useParams();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(true);
 
   const [data, setData] = useState<Recipient>();
@@ -31,7 +32,25 @@ const RecipientDetailLayout: React.FC<PushRecipientDetailLayoutProps> = ({ entit
 
   // 请求未结束
   if (loading) return <Spin />;
-
+  const handleAction = async (id: string) => {
+    if (data.deleteAt) {
+      await restoreRecipient(id);
+      message.success('恢复删除成功');
+    } else {
+      await deleteRecipient(id);
+      message.success('删除成功');
+    }
+    navigate('/push/recipients');
+  };
+  const operators: OperatorProps[] = [
+    {
+      url: `/push/recipients/edit/${id}`,
+      label: '编辑',
+    },
+    {
+      customOp: <DeleteOperator func={() => handleAction(id)} isDeleted={data.deleteAt ? true : false} />,
+    },
+  ];
   return (
     <>
       <DetailLayout
@@ -42,7 +61,9 @@ const RecipientDetailLayout: React.FC<PushRecipientDetailLayoutProps> = ({ entit
         time={{
           createAt: data.createAt && ymdhms(data.createAt),
           updateAt: data.updateAt && ymdhms(data.updateAt),
+          deleteAt: data.deleteAt && ymdhms(data.deleteAt),
         }}
+        operators={operators}
       />
       <div style={{ marginTop: 24 }} />
       <Outlet context={{ recipient: data }} />

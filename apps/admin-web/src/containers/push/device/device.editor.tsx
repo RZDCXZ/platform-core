@@ -5,7 +5,6 @@ import { styled } from 'styled-components';
 
 import { apiErrorMap, createPushDDevice, getDevice, PushDevice, updateDevice } from 'src/features/push/device';
 import { ProjectSelect } from 'src/features/push/project';
-import { validateMongoId } from 'src/lib/validate';
 import { ApiError, passPushApiErrors } from 'src/services';
 
 const DeviceEditor: React.FC = () => {
@@ -17,14 +16,14 @@ const DeviceEditor: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const isEdit = !location.pathname.endsWith('new');
 
-  const getSMSTemplatesDetail = async () => {
+  const getDeviceDetail = async () => {
     setLoading(true);
     const res = await getDevice(params.id);
     setData(res);
     setLoading(false);
   };
   useEffect(() => {
-    isEdit && getSMSTemplatesDetail();
+    isEdit && getDeviceDetail();
   }, []);
   const onSuccess = () => {
     message.success(isEdit ? '编辑成功' : '创建成功');
@@ -95,18 +94,10 @@ const DeviceEditor: React.FC = () => {
           <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
             <ProjectSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item
-            label="用户 ID"
-            name="userId"
-            rules={[{ required: true, validator: validateMongoId, message: '请输入有效的用户 ID' }]}
-          >
+          <Form.Item label="用户 ID" name="userId" rules={[{ required: true, message: '请输入用户 ID' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item
-            label="提供商 ID"
-            name="providerId"
-            rules={[{ required: true, validator: validateMongoId, message: '请输入有效的提供商 ID' }]}
-          >
+          <Form.Item label="提供商 ID" name="providerId" rules={[{ required: true, message: '请输入提供商 ID' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="推送令牌" name="deviceToken" rules={[{ required: true, message: '请输入推送令牌' }]}>

@@ -37,6 +37,7 @@ import RecipientDebugPage from 'src/containers/push/recipient/recipient-debug.pa
 import RecipientInfoPage from 'src/containers/push/recipient/recipient-info.page';
 import RecipientListPage from 'src/containers/push/recipient/recipient-list.page';
 import RecipientDetailLayout from 'src/containers/push/recipient/recipient.detail.layout';
+import RecipientEditor from 'src/containers/push/recipient/recipient.editor';
 import SMSTemplateDebugPage from 'src/containers/push/sms-template/sms-template-debug.page';
 import SMSTemplateInfoPage from 'src/containers/push/sms-template/sms-template-info.page';
 import SMSTemplateListPage from 'src/containers/push/sms-template/sms-template-list.page';
@@ -462,6 +463,29 @@ export const pushEntries: Entry[] = [
         isLeaf: true,
         children: [
           { index: true, element: <RecipientListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <RecipientEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <RecipientEditor />,
+              },
+            ],
+          },
           {
             path: ':id',
             crumbRender: (params) => [
