@@ -1,5 +1,5 @@
 {
-  "hash": "035a700e11070aa8f46466cbbc6d319f747af9ee6b88c898f8d6dabe138940ea",
+  "hash": "ea51571491ec5e50de79ade1bfb97b5c37496d23b6ef051773e5e557bf975ec7",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -6638,6 +6638,17 @@
             "type": "string",
             "description": "商业单位（business unit）"
           },
+          "sku": {
+            "type": "string",
+            "description": "SKU"
+          },
+          "capatibilities": {
+            "description": "功能列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -6832,6 +6843,17 @@
           "bu": {
             "type": "string",
             "description": "商业单位（business unit）"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU"
+          },
+          "capatibilities": {
+            "description": "功能列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -6860,6 +6882,17 @@
           "bu": {
             "type": "string",
             "description": "商业单位（business unit）"
+          },
+          "sku": {
+            "type": "string",
+            "description": "SKU"
+          },
+          "capatibilities": {
+            "description": "功能列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -8025,6 +8058,113 @@
           }
         }
       },
+      "Asset": {
+        "type": "object",
+        "properties": {
+          "mimeType": {
+            "type": "string",
+            "description": "类型"
+          },
+          "url": {
+            "type": "string",
+            "description": "地址"
+          },
+          "settings": {
+            "type": "string",
+            "description": "配置"
+          }
+        }
+      },
+      "MediaAssets": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "description": "图片",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "mp4": {
+            "description": "mp4",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "riv": {
+            "description": "riv",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "gif": {
+            "description": "gif",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          }
+        }
+      },
+      "ProductMediaAssets": {
+        "type": "object",
+        "properties": {
+          "focusIcon": {
+            "description": "聚焦图标",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "icon": {
+            "description": "图标",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "greyIcon": {
+            "description": "灰色图标",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "portrait": {
+            "description": "正面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "portraitAlt": {
+            "description": "45º 角",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "pairing": {
+            "description": "配对",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
       "CreateProductDto": {
         "type": "object",
         "properties": {
@@ -8055,6 +8195,29 @@
           "picture": {
             "type": "string",
             "description": "商品图片"
+          },
+          "bu": {
+            "type": "string",
+            "description": "商业单位（business unit）"
+          },
+          "themeCssColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "capatibilities": {
+            "description": "功能列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "media": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProductMediaAssets"
+              }
+            ]
           }
         },
         "required": [
@@ -8092,6 +8255,29 @@
           "picture": {
             "type": "string",
             "description": "商品图片"
+          },
+          "bu": {
+            "type": "string",
+            "description": "商业单位（business unit）"
+          },
+          "themeCssColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "capatibilities": {
+            "description": "功能列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "media": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProductMediaAssets"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -8163,6 +8349,29 @@
           "picture": {
             "type": "string",
             "description": "商品图片"
+          },
+          "bu": {
+            "type": "string",
+            "description": "商业单位（business unit）"
+          },
+          "themeCssColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "capatibilities": {
+            "description": "功能列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "media": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProductMediaAssets"
+              }
+            ]
           }
         }
       },

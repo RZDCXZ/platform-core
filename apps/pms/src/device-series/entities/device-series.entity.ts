@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsNotEmpty, IsNumber, IsString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
@@ -33,6 +33,22 @@ export class DeviceSeriesDoc {
   @IsString()
   @Prop()
   bu: string;
+
+  /**
+   * SKU
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  sku?: string;
+
+  /**
+   * 功能列表
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop()
+  capatibilities?: string[];
 }
 
 export const DeviceSeriesSchema = helper(
