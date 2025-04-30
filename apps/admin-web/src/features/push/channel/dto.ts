@@ -8,7 +8,10 @@ export function toChannel(channel: BaseChannel): Channel {
     status: channel.status,
     project: channel.project,
     name: channel.name,
-    providers: channel.providers,
+    providers: channel.providers.map((provider) => ({
+      ...provider,
+      projectId: channel.project.id,
+    })),
     statusMessage: channel.statusMessage,
     id: channel.id,
     createAt: channel.createAt,

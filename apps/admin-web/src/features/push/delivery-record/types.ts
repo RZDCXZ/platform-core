@@ -45,6 +45,7 @@ export interface ListDeliveryRecordQuery {
   id?: string;
   messageId?: string;
   projectId?: string;
+  project?: PushProject;
   userId?: string;
   recipientId?: string;
   channelId?: MessageChannel;

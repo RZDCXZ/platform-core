@@ -88,3 +88,15 @@ export interface CreateRecipientDto {
   tags?: string;
   preferences: UserPreference;
 }
+
+export interface ListRecipientQuery {
+  createAt_gt?: string;
+  createAt_gte?: string;
+  createAt_lt?: string;
+  createAt_lte?: string;
+  id?: string[];
+  projectId?: string;
+  limit?: number;
+  offset?: number;
+  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+}

@@ -13,7 +13,7 @@ function DeliveryRecordInfoPage() {
         <Descriptions column={1}>
           <Descriptions.Item label="投递记录 ID">{deliveryRecord.id ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="所属项目">
-            <Link to={`/push/projects/${deliveryRecord.projectId}/info`}>{deliveryRecord.projectName}</Link>
+            <Link to={`/push/projects/${deliveryRecord.project?.id}/info`}>{deliveryRecord.project?.name}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="接收用户 ID">
             <Link to={`/pal/users/${deliveryRecord.userId}/info`}>{deliveryRecord.userId}</Link>

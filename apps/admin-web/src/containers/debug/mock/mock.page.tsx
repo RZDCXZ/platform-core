@@ -53,6 +53,7 @@ import { cookPartner } from 'src/features/mock/mock/partner';
 import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
 import { cookPushChannels } from 'src/features/mock/mock/push/channels';
 import { cookDeliveryRecords } from 'src/features/mock/mock/push/delivery-record';
+import { cookPushDevices } from 'src/features/mock/mock/push/device';
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
 import { cookPushProjects } from 'src/features/mock/mock/push/project';
 import { cookPushProviders } from 'src/features/mock/mock/push/provider';
@@ -228,6 +229,12 @@ const initState: State = {
       name: '初始化 PUSH 投递记录',
       status: 'waiting',
       handle: cookDeliveryRecords,
+    },
+    {
+      id: 'init-push-devices',
+      name: '初始化 PUSH 用户设备',
+      status: 'waiting',
+      handle: cookPushDevices,
     },
   ],
   status: 'waiting',

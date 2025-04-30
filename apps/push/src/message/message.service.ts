@@ -167,6 +167,7 @@ export class MessageService {
           const templateIds = languageItems.map((item) => item.templateId!);
           const templates = await this.smsTemplateService.list({
             id: templateIds,
+            _limit: templateIds.length,
           });
           if (templates.length !== templateIds.length) {
             throw new BadRequestException({

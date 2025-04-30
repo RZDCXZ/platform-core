@@ -11,6 +11,10 @@ import DeliveryRecordDebugPage from 'src/containers/push/delivery-record/deliver
 import DeliveryRecordInfoPage from 'src/containers/push/delivery-record/delivery-record-info.page';
 import DeliveryRecordListPage from 'src/containers/push/delivery-record/delivery-record-list.page';
 import DeliveryRecordDetailLayout from 'src/containers/push/delivery-record/delivery-record.detail.layout';
+import DeviceDebugPage from 'src/containers/push/device/device-debug.page';
+import DeviceInfoPage from 'src/containers/push/device/device-info.page';
+import DeviceListPage from 'src/containers/push/device/device-list.page';
+import DeviceDetailLayout from 'src/containers/push/device/device.detail.layout';
 import MessageDebugPage from 'src/containers/push/message/message-debug.page';
 import MessageInfoPage from 'src/containers/push/message/message-info.page';
 import MessageListPage from 'src/containers/push/message/message-list.page';
@@ -49,6 +53,11 @@ const deliveryRecordEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DeliveryRecordInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeliveryRecordDebugPage /> },
+];
+const deviceEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DeviceInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeviceDebugPage /> },
 ];
 const messageEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
@@ -389,6 +398,28 @@ export const pushEntries: Entry[] = [
             ],
             element: <SMSTemplateDetailLayout entities={smsTemplateEntries} />,
             children: smsTemplateEntries,
+          },
+        ],
+      },
+      {
+        title: '用户设备管理',
+        path: 'devices',
+        isLeaf: true,
+        children: [
+          { index: true, element: <DeviceListPage /> },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <DeviceDetailLayout entities={deviceEntries} />,
+            children: deviceEntries,
           },
         ],
       },
