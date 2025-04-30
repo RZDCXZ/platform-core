@@ -1,5 +1,4 @@
 import { DatePicker, Input } from 'antd';
-import { isEAN } from 'class-validator';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
 import { ProjectSelect } from 'src/features/push/project/form';

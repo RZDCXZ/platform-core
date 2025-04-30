@@ -49,13 +49,13 @@ export async function listRecipients(query: ListRecipientQuery = {}): Promise<IR
 /**
  * 获取收件人详情
  * @param id - ID
- * @returns 项目详情
+ * @returns 收件人详情
  */
-export async function getRecipient(id: string): Promise<Recipient | undefined> {
+export async function getRecipient(searchCriteria: string): Promise<Recipient | undefined> {
   const res = await pushClient.get<Recipient>({
-    url: `/recipients/${id}`,
+    url: `/recipients/${searchCriteria}`,
     path: {
-      searchCriteria: id,
+      searchCriteria: searchCriteria,
     },
   });
   return toRecipient(res.data);

@@ -238,7 +238,7 @@ const initState: State = {
       handle: cookPushDevices,
     },
     {
-      id: 'init-push-devices',
+      id: 'init-push-recipients',
       name: '初始化 PUSH 收件人',
       status: 'waiting',
       handle: cookRecipients,

@@ -4,7 +4,7 @@ import { CreateDeliveryRecordDto, createPushDeliveryRecord } from 'src/features/
 import { listMessages } from 'src/features/push/message';
 import { listPushProjects } from 'src/features/push/project';
 import { listProviders } from 'src/features/push/provider';
-import { createRecipient, listRecipients, Recipient } from 'src/features/push/recipient';
+import { getRecipient, Recipient } from 'src/features/push/recipient';
 
 import { getUsersWithToken } from '../..';
 
@@ -51,8 +51,12 @@ export const cookDeliveryRecords = async (count: number = 30) => {
 
   for (const user of users) {
     const projectId = faker.helpers.arrayElement(projects).id;
-    const { result: recipients } = await listRecipients({ projectId, limit: 1000 });
-    const recipient = recipients.find((recipient) => recipient.userId === user.id);
+    const userId = user.id;
+    const recipient = await getRecipient('userId:' + userId);
+
+    if (!recipient || recipient.project?.id !== projectId) {
+      return;
+    }
     userRecipientMap.set(user.id, recipient);
   }
 
