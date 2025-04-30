@@ -130,121 +130,6 @@ export const triggerWebsiteSettingsSchema = z.object({
   redirectTo: z.string().optional(),
 });
 
-export const editCharacterMediaAssetsSchema = z.object({
-  avatar: z
-    .object({
-      image: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      mp4: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      riv: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      gif: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-    })
-    .optional(),
-  advertiseAvatar: z
-    .object({
-      image: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      mp4: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      riv: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      gif: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-    })
-    .optional(),
-  portrait: z
-    .object({
-      image: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      mp4: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      riv: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      gif: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-    })
-    .optional(),
-  background: z
-    .object({
-      image: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      mp4: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      riv: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      gif: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-    })
-    .optional(),
-});
-
 export type SearchDceCharacterSchemaType = z.infer<
   typeof searchDceCharacterSchema
 >;
@@ -252,10 +137,6 @@ export type CreateCharacterSchemaType = z.infer<typeof createCharacterSchema>;
 
 export type EditCharacterAuthorInfoSchemaType = z.infer<
   typeof editCharacterAuthorInfoSchema
->;
-
-export type EditCharacterMediaAssetsSchemaType = z.infer<
-  typeof editCharacterMediaAssetsSchema
 >;
 
 export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;

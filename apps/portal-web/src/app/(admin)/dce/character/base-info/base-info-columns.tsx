@@ -16,10 +16,7 @@ import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-ass
 import type { Character } from "@/features/character";
 
 import { AuthorInfoEditCell } from "./author-edit-cell";
-import {
-  editCharacterBaseInfoSchema,
-  editCharacterMediaAssetsSchema,
-} from "../schema";
+import { editCharacterBaseInfoSchema } from "../schema";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -255,20 +252,34 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("mediaAssets", {
     header: "多媒体资源",
     cell: ({ row }) => {
-      // 定义媒体资源字段(展示的行)
-      const mediaAssetFields = [
-        { type: "头像", field: "avatar" },
-        { type: "广告头像", field: "advertiseAvatar" },
-        { type: "肖像图", field: "portrait" },
-        { type: "背景", field: "background" },
+      const mediaAssets = [
+        {
+          label: "头像",
+          field: "avatar",
+          mediaAssets: row.original.mediaAssets?.avatar || {},
+        },
+        {
+          label: "广告头像",
+          field: "advertiseAvatar",
+          mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
+        },
+        {
+          label: "肖像图",
+          field: "portrait",
+          mediaAssets: row.original.mediaAssets?.portrait || {},
+        },
+        {
+          label: "背景",
+          field: "background",
+          mediaAssets: row.original.mediaAssets?.background || {},
+        },
       ];
 
       return (
         <MediaAssetsEditCell
           dir="portal/character"
-          fields={mediaAssetFields}
+          mediaAssets={mediaAssets}
           id={row.original.id}
-          mediaAssets={row.original.mediaAssets}
           onUpdate={(data) => {
             handleUpdate({
               rowIndex: row.index,
@@ -276,7 +287,6 @@ export const getBaseInfoColumns = ({
               value: data.mediaAssets,
             });
           }}
-          schema={editCharacterMediaAssetsSchema}
         />
       );
     },

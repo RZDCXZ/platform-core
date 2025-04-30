@@ -12,7 +12,7 @@ import { Trash } from "@repo/ui/icons";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { ChatTopic } from "@/features/chat-topics";
-import { editChatTopicBaseInfoSchema, editChatTopicMediaAssetsSchema } from "../schema";
+import { editChatTopicBaseInfoSchema } from "../schema";
 
 const columnHelper = createColumnHelper<ChatTopic>();
 
@@ -105,19 +105,29 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("mediaAssets", {
     header: "多媒体资源",
     cell: ({ row }) => {
-      // 定义媒体资源字段(展示的行)
-      const mediaAssetFields = [
-        { type: "头像", field: "avatar" },
-        { type: "广告头像", field: "advertiseAvatar" },
-        { type: "封面图", field: "cover" },
+      const mediaAssets = [
+        {
+          label: "头像",
+          field: "avatar",
+          mediaAssets: row.original.mediaAssets?.avatar || {},
+        },
+        {
+          label: "广告头像",
+          field: "advertiseAvatar",
+          mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
+        },
+        {
+          label: "封面图",
+          field: "cover",
+          mediaAssets: row.original.mediaAssets?.cover || {},
+        },
       ];
 
       return (
         <MediaAssetsEditCell
           dir="portal/chat-topic"
-          fields={mediaAssetFields}
           id={row.original.id}
-          mediaAssets={row.original.mediaAssets}
+          mediaAssets={mediaAssets}
           onUpdate={(data) => {
             handleUpdate({
               rowIndex: row.index,
@@ -125,7 +135,6 @@ export const getBaseInfoColumns = ({
               value: data.mediaAssets,
             });
           }}
-          schema={editChatTopicMediaAssetsSchema}
         />
       );
     },
@@ -157,5 +166,3 @@ export const getBaseInfoColumns = ({
       ]
     : []),
 ];
-
-
