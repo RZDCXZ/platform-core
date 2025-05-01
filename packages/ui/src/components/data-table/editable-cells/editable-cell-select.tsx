@@ -21,6 +21,7 @@ interface EditableCellSelectProps extends EditableCellProps {
     | "menuPosition"
     | "placeholder"
     | "onlyNumbers"
+    | "canCreate"
   >;
   renderType?: "tag" | "text";
 }
@@ -57,19 +58,25 @@ export function EditableCellSelect({
     setValue(initialValue);
   }, [initialValue]);
 
-  const { className, options, isMulti, menuPosition, ...rest } = editorProps || {};
+  const { className, options, isMulti, menuPosition, ...rest } =
+    editorProps || {};
 
   let displayContent: React.ReactNode = null;
 
   if (isMulti && value) {
     const valueArr = lodash.isArray(value) ? value : [value];
-    const selectedOptions = options?.filter((opt) =>
-      valueArr.includes(opt.value),
-    );
+    const selectedOptionsFromList =
+      options?.filter((opt) => valueArr.includes(opt.value)) || [];
+    const createdOptions = valueArr
+      .filter((val) => !options?.some((opt) => opt.value === val))
+      .map((val) => ({ value: val as string | number, label: val as string }));
+    // 合并选中的选项和新建的选项
+    const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
+
     displayContent =
       renderType === "tag" ? (
         <div className="ui-flex ui-flex-wrap ui-gap-1">
-          {selectedOptions?.map((opt) => (
+          {allSelectedOptions.map((opt) => (
             <Badge
               className="!text-base-content/80"
               key={`role-${opt.value}`}
@@ -80,7 +87,7 @@ export function EditableCellSelect({
           ))}
         </div>
       ) : (
-        selectedOptions?.map((opt) => opt.label).join("；")
+        allSelectedOptions.map((opt) => opt.label).join("；")
       );
   } else {
     const label =
@@ -98,7 +105,7 @@ export function EditableCellSelect({
             className,
           )}
           isMulti={isMulti}
-          menuPosition={ menuPosition || "fixed" }
+          menuPosition={menuPosition || "fixed"}
           onBlur={(e) => {
             e.preventDefault();
             validateAndUpdate(value);

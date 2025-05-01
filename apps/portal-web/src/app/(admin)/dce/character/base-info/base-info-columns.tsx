@@ -94,6 +94,7 @@ export const getBaseInfoColumns = ({
         columnId="series"
         editorProps={{
           options: seriesOptions,
+          canCreate: true,
           className: "w-full !min-w-24",
           isMulti: true,
           menuPosition: "fixed",

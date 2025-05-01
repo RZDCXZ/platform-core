@@ -160,6 +160,12 @@ export const routes = {
         },
       },
     },
+    dppm: {
+      index: {
+        path: "/dppm/product",
+        permission: permissions.dppm.view,
+      },
+    },
     dcpam: {
       index: {
         path: "/dcpam/partners",

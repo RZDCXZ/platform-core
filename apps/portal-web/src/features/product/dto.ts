@@ -16,8 +16,30 @@ export function toProduct(product: BaseProduct): Product {
     model: product.model,
     barcode: product.barcode,
     picture: product.picture,
+    bu: product.bu,
+    themeCssColor: product.themeCssColor,
+    capatibilities: product.capatibilities,
+    media: product.media,
     id: product.id,
     createAt: product.createAt,
     updateAt: product.updateAt,
+    createBy: product.createBy,
+    updateBy: product.updateBy,
   };
 }
+
+// 功能列表默认选项
+export const capabilitiesOptions: { label: string; value: string }[] = [
+  {
+    label: "亮度",
+    value: "brightness",
+  },
+  {
+    label: "发光模式",
+    value: "light_mode",
+  },
+  {
+    label: "音量",
+    value: "volume",
+  },
+];

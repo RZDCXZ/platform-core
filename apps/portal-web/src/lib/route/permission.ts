@@ -20,6 +20,12 @@ export const permissions = {
     create: "dce:create",
     delete: "dce:delete",
   },
+  dppm: {
+    view: "dppm:view",
+    edit: "dppm:edit",
+    create: "dppm:create",
+    delete: "dppm:delete",
+  },
   // 数字内容企业访问权限管理
   dcpam: {
     view: "dcpam:view",
@@ -42,10 +48,10 @@ export const permissions = {
   },
   // 合作伙伴
   partner: {
-    view: "pt:hvv.pm:viewer",
-    edit: "pt:hvv.pm:editor",
-    create: "pt:hvv.pm:admin",
-    delete: "pt:hvv.pm:admin",
+    view: "pm:viewer",
+    edit: "pm:editor",
+    create: "pm:admin",
+    delete: "pm:admin",
   },
   resource: {
     view: "rm:view",
@@ -116,6 +122,14 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
+  [permissions.dppm.view]: [
+    "pt:hvv.dppm:viewer",
+    "pt:hvv.dppm:editor",
+    "pt:hvv.dppm:admin",
+  ],
+  [permissions.dppm.edit]: ["pt:hvv.dppm:editor", "pt:hvv.dppm:admin"],
+  [permissions.dppm.create]: ["pt:hvv.dppm:admin"],
+  [permissions.dppm.delete]: ["pt:hvv.dppm:admin"],
   [permissions.dcpam.view]: [
     "pt:hvv.dcpam:admin",
     "pt:hvv.dcpam:editor",
