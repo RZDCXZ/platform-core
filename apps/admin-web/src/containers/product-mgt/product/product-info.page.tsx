@@ -21,7 +21,7 @@ const ProductInfoPage = () => {
   }
 
   if (error) {
-    return <ErrorBoundary error={error} resourceName="商品" />;
+    return <ErrorBoundary error={error} resourceName="产品" />;
   }
 
   const handleDelete = (id: string) => {
@@ -61,8 +61,8 @@ const ProductInfoPage = () => {
 
       <Card title="基本信息">
         <InfoDescriptions column={1}>
-          <Descriptions.Item label="商品 ID">{product?.id}</Descriptions.Item>
-          <Descriptions.Item label="商品名">{product?.name}</Descriptions.Item>
+          <Descriptions.Item label="产品 ID">{product?.id}</Descriptions.Item>
+          <Descriptions.Item label="产品名">{product?.name}</Descriptions.Item>
           <Descriptions.Item label="SPU"> {product?.spu}</Descriptions.Item>
           <Descriptions.Item label="SKU"> {product?.sku}</Descriptions.Item>
           <Descriptions.Item label="物料号"> {product?.code}</Descriptions.Item>

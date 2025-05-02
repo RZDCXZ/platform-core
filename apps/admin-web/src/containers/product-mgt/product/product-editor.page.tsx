@@ -77,7 +77,7 @@ const ProductEditorPage = () => {
     if (!fetched) return <Spin />;
     // 请求结束但没有数据
     if (error) {
-      return <ErrorBoundary error={error} resourceName="商品" />;
+      return <ErrorBoundary error={error} resourceName="产品" />;
     }
   }
 
@@ -87,7 +87,7 @@ const ProductEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑商品' : '新建商品'}</div>
+        <div className="title">{isEdit ? '编辑产品' : '新建产品'}</div>
       </Header>
       <Body>
         <Form
@@ -99,8 +99,8 @@ const ProductEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="商品名" name="name" rules={[{ required: true, message: '请填写商品名' }]}>
-            <Input placeholder="请填写商品名" />
+          <Form.Item label="产品名" name="name" rules={[{ required: true, message: '请填写产品名' }]}>
+            <Input placeholder="请填写产品名" />
           </Form.Item>
 
           <Form.Item label="SPU" name="spu">
@@ -123,7 +123,7 @@ const ProductEditorPage = () => {
             <Input placeholder="请填写条形编码" />
           </Form.Item>
 
-          <Form.Item label="商品图片" name="picture">
+          <Form.Item label="产品图片" name="picture">
             <CommonUploader dir="product" maxFiles={1} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>

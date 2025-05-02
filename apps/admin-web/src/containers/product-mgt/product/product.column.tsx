@@ -7,12 +7,12 @@ import { AdColumnsType } from 'src/components/antd/ad-table';
 
 export const getProductColumns: AdColumnsType<Product> = [
   {
-    title: '商品id',
+    title: '产品id',
     dataIndex: 'id',
     render: (value) => <Link to={`info/${value}`}>{value.slice(-6)}</Link>,
   },
   {
-    title: '商品名',
+    title: '产品名',
     dataIndex: 'name',
     fixed: 'left',
     render: (name, Product) => (

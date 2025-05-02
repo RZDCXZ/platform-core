@@ -5,15 +5,15 @@ import { validateMongoId } from 'src/lib/validate';
 
 export const productSearchItems: SearchFormItem[] = [
   {
-    label: '商品 ID',
+    label: '产品 ID',
     name: 'id',
-    element: <Input placeholder="请输入商品 ID" allowClear />,
-    rules: [{ validator: validateMongoId, message: '请输入有效的商品 ID' }],
+    element: <Input placeholder="请输入产品 ID" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效的产品 ID' }],
   },
   {
-    label: '商品名',
+    label: '产品名',
     name: 'name_like',
-    element: <Input placeholder="请输入商品名" allowClear />,
+    element: <Input placeholder="请输入产品名" allowClear />,
   },
   {
     label: 'SKU',
