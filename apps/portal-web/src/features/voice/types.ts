@@ -14,10 +14,10 @@ export interface Voice {
   showcaseAudioWaveSamples?: number[];
   avatar?: string;
   name: string;
-  voicer: string;
-  ttsModel: TtsModel;
-  parameter: string;
-  showcase: string;
+  voicer?: string;
+  ttsModel?: TtsModel;
+  parameter?: string;
+  showcase?: string;
   showcaseAudio?: string;
   displayOrder?: number;
   originalVoice?: string;
