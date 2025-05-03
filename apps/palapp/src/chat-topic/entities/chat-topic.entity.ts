@@ -34,7 +34,7 @@ export class PalAppChatTopicDoc {
    */
   @IsNotEmpty()
   @IsString()
-  subtitle: string;
+  subtitle?: string;
 
   /**
    * 聊天主题简介
