@@ -33,16 +33,16 @@ export class PalAppVoiceDoc {
   /**
    * 声优
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  voicer: string;
+  voicer?: string;
 
   /**
    * 演示文本
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  showcase: string;
+  showcase?: string;
 
   /**
    * 演示音频
