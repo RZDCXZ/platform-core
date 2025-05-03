@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
 import ErrorBoundary from 'src/components/error-boundary';
 import { InfoDescriptions } from 'src/components/info-descriptions';
-import { AssetContent } from 'src/features/asset';
+import { MediaAssetsDisplay } from 'src/components/uploader';
 import { toProductCapatibilityText, useProduct } from 'src/features/product';
 import { ymdhms } from 'src/lib/lang/time';
 import { pms } from 'src/services';
@@ -89,76 +89,22 @@ const ProductInfoPage = () => {
             )}
           </Descriptions.Item>
           <Descriptions.Item label="聚焦图标">
-            {product.media && product.media.focusIcon ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = product.media.focusIcon[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={product.media.focusIcon} />
           </Descriptions.Item>
           <Descriptions.Item label="图标">
-            {product.media && product.media.icon ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = product.media.icon[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={product.media.icon} />
           </Descriptions.Item>
           <Descriptions.Item label="灰色图标">
-            {product.media && product.media.greyIcon ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = product.media.greyIcon[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={product.media.greyIcon} />
           </Descriptions.Item>
           <Descriptions.Item label="正面">
-            {product.media && product.media.portrait ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = product.media.portrait[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={product.media.portrait} />
           </Descriptions.Item>
           <Descriptions.Item label="45°角">
-            {product.media && product.media.portraitAlt ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = product.media.portraitAlt[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={product.media.portraitAlt} />
           </Descriptions.Item>
           <Descriptions.Item label="配对">
-            {product.media && product.media.pairing ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = product.media.pairing[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={product.media.pairing} />
           </Descriptions.Item>
         </InfoDescriptions>
       </Card>

@@ -87,7 +87,7 @@ importers:
         specifier: 1.50.0-pr-215-52e2533941
         version: 1.50.0-pr-215-52e2533941
       '@haivivi/pal-sdk-ts':
-        specifier: 1.50.0-pr-287-9f800c949e
+        specifier: '1.50.0-pr-287-9f800c949e '
         version: 1.50.0-pr-287-9f800c949e
       '@haivivi/pms-sdk-ts':
         specifier: 1.50.0-pr-269-ea51571491

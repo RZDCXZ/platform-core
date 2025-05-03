@@ -5,8 +5,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader';
-import MediaUploaderGroup from 'src/features/media/media-upload-group';
+import { CommonUploader, MediaAssetsUploader } from 'src/components/uploader';
 import { productApiErrorMap, ProductCapatibilitySelect, useProduct } from 'src/features/product';
 import { useApi } from 'src/lib/react-api';
 import { ApiError, passPalApiErrors, pms } from 'src/services';
@@ -60,17 +59,16 @@ const ProductEditorPage = () => {
   const [updateState, updateProduct] = useApi(pms.updateProduct, { onSuccess, onFailure });
 
   const handleFinished = (values: CreateProductDto) => {
-    console.log(values);
-    // if (isEdit) {
-    //   updateProduct({
-    //     productId: params.id,
-    //     body: { ...values },
-    //   });
-    // } else {
-    //   createProduct({
-    //     body: { ...values },
-    //   });
-    // }
+    if (isEdit) {
+      updateProduct({
+        productId: params.id,
+        body: { ...values },
+      });
+    } else {
+      createProduct({
+        body: { ...values },
+      });
+    }
   };
 
   const [form] = Form.useForm();
@@ -138,48 +136,12 @@ const ProductEditorPage = () => {
           <Form.Item label="功能列表" name="capabilities">
             <ProductCapatibilitySelect placeholder="功能列表" />
           </Form.Item>
-          <MediaUploaderGroup
-            label="聚焦图标"
-            fieldName={['media', 'focusIcon']}
-            mediaAssetsKey="focusIcon"
-            form={form}
-            mediaAssets={product.media}
-          />
-          <MediaUploaderGroup
-            label="图标"
-            fieldName={['media', 'icon']}
-            mediaAssetsKey="icon"
-            form={form}
-            mediaAssets={product.media}
-          />
-          <MediaUploaderGroup
-            label="灰色图标"
-            fieldName={['media', 'greyIcon']}
-            mediaAssetsKey="greyIcon"
-            form={form}
-            mediaAssets={product.media}
-          />
-          <MediaUploaderGroup
-            label="正面"
-            fieldName={['media', 'portrait']}
-            mediaAssetsKey="portrait"
-            form={form}
-            mediaAssets={product.media}
-          />
-          <MediaUploaderGroup
-            label="45°角"
-            fieldName={['media', 'portraitAlt']}
-            mediaAssetsKey="portraitAlt"
-            form={form}
-            mediaAssets={product.media}
-          />
-          <MediaUploaderGroup
-            label="配对"
-            fieldName={['media', 'pairing']}
-            mediaAssetsKey="pairing"
-            form={form}
-            mediaAssets={product.media}
-          />
+          <MediaAssetsUploader label="聚焦图标" fieldName={['media', 'focusIcon']} form={form} />
+          <MediaAssetsUploader label="图标" fieldName={['media', 'icon']} form={form} />
+          <MediaAssetsUploader label="灰色图标" fieldName={['media', 'greyIcon']} form={form} />
+          <MediaAssetsUploader label="正面" fieldName={['media', 'portrait']} form={form} />
+          <MediaAssetsUploader label="45°角" fieldName={['media', 'portraitAlt']} form={form} />
+          <MediaAssetsUploader label="配对" fieldName={['media', 'pairing']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>
