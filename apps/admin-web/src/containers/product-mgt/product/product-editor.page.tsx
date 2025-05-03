@@ -1,11 +1,13 @@
 import { CreateProductDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
+import { Button, ColorPicker, Form, Input, message, Space, Spin } from 'antd';
+import { Color } from 'antd/es/color-picker';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
 import { CommonUploader } from 'src/components/uploader';
-import { productApiErrorMap, useProduct } from 'src/features/product';
+import MediaUploaderGroup from 'src/features/media/media-upload-group';
+import { productApiErrorMap, ProductCapatibilitySelect, useProduct } from 'src/features/product';
 import { useApi } from 'src/lib/react-api';
 import { ApiError, passPalApiErrors, pms } from 'src/services';
 
@@ -58,16 +60,17 @@ const ProductEditorPage = () => {
   const [updateState, updateProduct] = useApi(pms.updateProduct, { onSuccess, onFailure });
 
   const handleFinished = (values: CreateProductDto) => {
-    if (isEdit) {
-      updateProduct({
-        productId: params.id,
-        body: { ...values },
-      });
-    } else {
-      createProduct({
-        body: { ...values },
-      });
-    }
+    console.log(values);
+    // if (isEdit) {
+    //   updateProduct({
+    //     productId: params.id,
+    //     body: { ...values },
+    //   });
+    // } else {
+    //   createProduct({
+    //     body: { ...values },
+    //   });
+    // }
   };
 
   const [form] = Form.useForm();
@@ -126,6 +129,57 @@ const ProductEditorPage = () => {
           <Form.Item label="产品图片" name="picture">
             <CommonUploader dir="product" maxFiles={1} />
           </Form.Item>
+          <Form.Item label="主题颜色" name="themeCssColor">
+            <ColorPicker
+              onChange={(color: Color) => form.setFieldValue('themeCssColor', color.toHexString())}
+              showText
+            />
+          </Form.Item>
+          <Form.Item label="功能列表" name="capabilities">
+            <ProductCapatibilitySelect placeholder="功能列表" />
+          </Form.Item>
+          <MediaUploaderGroup
+            label="聚焦图标"
+            fieldName={['media', 'focusIcon']}
+            mediaAssetsKey="focusIcon"
+            form={form}
+            mediaAssets={product.media}
+          />
+          <MediaUploaderGroup
+            label="图标"
+            fieldName={['media', 'icon']}
+            mediaAssetsKey="icon"
+            form={form}
+            mediaAssets={product.media}
+          />
+          <MediaUploaderGroup
+            label="灰色图标"
+            fieldName={['media', 'greyIcon']}
+            mediaAssetsKey="greyIcon"
+            form={form}
+            mediaAssets={product.media}
+          />
+          <MediaUploaderGroup
+            label="正面"
+            fieldName={['media', 'portrait']}
+            mediaAssetsKey="portrait"
+            form={form}
+            mediaAssets={product.media}
+          />
+          <MediaUploaderGroup
+            label="45°角"
+            fieldName={['media', 'portraitAlt']}
+            mediaAssetsKey="portraitAlt"
+            form={form}
+            mediaAssets={product.media}
+          />
+          <MediaUploaderGroup
+            label="配对"
+            fieldName={['media', 'pairing']}
+            mediaAssetsKey="pairing"
+            form={form}
+            mediaAssets={product.media}
+          />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

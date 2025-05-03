@@ -23,3 +23,11 @@ export const useProduct = (productId: string) => {
   const [state, getProduct] = useQuery(pms.getProduct, { productId });
   return [state, getProduct] as const;
 };
+
+export const productCapatibilityUiList = [
+  { value: 'brightness', text: '亮度' },
+  { value: 'light_mode', text: '发光模式' },
+  { value: 'volume', text: '音量' },
+];
+export const toProductCapatibilityText = (bility: string) =>
+  productCapatibilityUiList.find((item) => item.value === bility)?.text || bility;
