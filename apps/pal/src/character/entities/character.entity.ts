@@ -11,7 +11,6 @@ import {
   IsOptional,
   IsString,
   Min,
-  ValidateNested,
 } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
@@ -35,7 +34,6 @@ export class CharacterMediaAssets {
    * 头像
    */
   @IsOptional()
-  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   avatar?: MediaAssets;
 
@@ -43,7 +41,6 @@ export class CharacterMediaAssets {
    * 广告头像
    */
   @IsOptional()
-  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   advertiseAvatar?: MediaAssets;
 
@@ -51,7 +48,6 @@ export class CharacterMediaAssets {
    * 肖像
    */
   @IsOptional()
-  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   portrait?: MediaAssets;
 
@@ -59,7 +55,6 @@ export class CharacterMediaAssets {
    * 背景
    */
   @IsOptional()
-  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   background?: MediaAssets;
 }
@@ -239,7 +234,6 @@ export class CharacterDoc {
    * 媒体资源
    */
   @IsOptional()
-  @ValidateNested()
   @Prop({ type: CharacterMediaAssets })
   mediaAssets?: CharacterMediaAssets;
 

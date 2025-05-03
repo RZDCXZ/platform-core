@@ -2,7 +2,7 @@ import { Card, Descriptions, Divider, Flex, Image, Space } from 'antd';
 import { isArray } from 'lodash';
 import { Link, useOutletContext } from 'react-router-dom';
 
-import { AssetContent } from 'src/features/asset';
+import { AssetDisplay } from 'src/components/uploader';
 import { toAppPushActionText, toMessageStatusText } from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 
@@ -117,7 +117,7 @@ function MessageInfoPage() {
                     <Space align="start">
                       {e.attachments.map((a, index) => (
                         <Flex key={index} vertical align="center" style={{ maxWidth: 100 }}>
-                          <AssetContent file={{ type: a?.contentType, url: a?.content }} preview={true} />
+                          <AssetDisplay file={{ type: a?.contentType, url: a?.content }} preview={true} />
                           <span>{a.name}</span>
                         </Flex>
                       ))}

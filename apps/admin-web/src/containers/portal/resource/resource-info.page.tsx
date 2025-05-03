@@ -1,7 +1,7 @@
 import { Card, Descriptions, Flex } from 'antd';
 import { useOutletContext } from 'react-router-dom';
 
-import { AssetContent } from 'src/features/asset';
+import { AssetDisplay } from 'src/components/uploader';
 
 import { OutletContextData } from './type';
 
@@ -39,7 +39,7 @@ function ResourceInfoPage() {
                 key: '1',
                 label: '内容',
                 children: resource?.url ? (
-                  <AssetContent file={{ type: resource?.contentType, url: resource?.url }} preview={true} />
+                  <AssetDisplay file={{ type: resource?.contentType, url: resource?.url }} preview={true} />
                 ) : (
                   <>--</>
                 ),
