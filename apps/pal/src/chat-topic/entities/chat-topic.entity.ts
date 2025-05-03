@@ -8,6 +8,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  ValidateNested,
 } from "class-validator";
 import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
@@ -22,6 +23,7 @@ export class ChatTopicMediaAssets {
    * 头像
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   avatar?: MediaAssets;
 
@@ -29,6 +31,7 @@ export class ChatTopicMediaAssets {
    * 广告头像
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   advertiseAvatar?: MediaAssets;
 
@@ -36,6 +39,7 @@ export class ChatTopicMediaAssets {
    * 封面
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   cover?: MediaAssets;
 }
@@ -110,6 +114,7 @@ export class ChatTopicDoc {
    * 媒体资源
    */
   @IsOptional()
+  @ValidateNested()
   @Prop({ type: ChatTopicMediaAssets })
   mediaAssets?: ChatTopicMediaAssets;
 

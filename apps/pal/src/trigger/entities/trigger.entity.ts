@@ -30,6 +30,7 @@ export class H201TriggerWebsiteDoc {
    * 头像
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   @Prop()
   avatar?: MediaAssets;
@@ -38,6 +39,7 @@ export class H201TriggerWebsiteDoc {
    * 签名
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: MediaAssets })
   @Prop()
   signature?: MediaAssets;

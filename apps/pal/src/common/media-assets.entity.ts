@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsOptional, IsString } from "class-validator";
+import { IsOptional, IsString, ValidateNested } from "class-validator";
 
 export class Asset {
   /**
@@ -32,6 +32,7 @@ export class MediaAssets {
    * 图片
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: Asset })
   image?: Asset;
 
@@ -39,6 +40,7 @@ export class MediaAssets {
    * mp4
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: Asset })
   mp4?: Asset;
 
@@ -46,6 +48,7 @@ export class MediaAssets {
    * riv
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: Asset })
   riv?: Asset;
 
@@ -53,6 +56,7 @@ export class MediaAssets {
    * gif
    */
   @IsOptional()
+  @ValidateNested()
   @ApiProperty({ type: Asset })
   gif?: Asset;
 }
