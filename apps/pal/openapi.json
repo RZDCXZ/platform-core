@@ -1,5 +1,5 @@
 {
-  "hash": "a0136c308719520ab1c42bf49ec83db495cf8f9f521393806f84f623cd2e0133",
+  "hash": "b40e84b174c7d5e7acf09b12c38f483811931a5a08be5220f0efa9cac1d7d52e",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15643,10 +15643,6 @@
         },
         "required": [
           "name",
-          "voicer",
-          "ttsModel",
-          "parameter",
-          "showcase",
           "id"
         ]
       },
@@ -16999,8 +16995,7 @@
           }
         },
         "required": [
-          "title",
-          "subtitle"
+          "title"
         ]
       },
       "ChatTopic": {
@@ -17083,7 +17078,6 @@
         },
         "required": [
           "title",
-          "subtitle",
           "id"
         ]
       },
@@ -19121,11 +19115,7 @@
           }
         },
         "required": [
-          "ttsModelId",
-          "name",
-          "voicer",
-          "parameter",
-          "showcase"
+          "name"
         ]
       },
       "UpdateVoiceDto": {

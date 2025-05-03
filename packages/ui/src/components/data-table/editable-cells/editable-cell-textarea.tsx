@@ -21,7 +21,7 @@ interface EditableCellTextareaProps extends EditableCellProps {
 export function EditableCellTextarea({
   columnId,
   rowIndex,
-  value: initialValue,
+  value: initialValue = "",
   schema,
   updateField,
   valueTransForm,

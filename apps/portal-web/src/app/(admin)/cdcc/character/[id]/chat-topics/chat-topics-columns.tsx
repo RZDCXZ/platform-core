@@ -42,7 +42,7 @@ export const getChatTopicColumns = ({
     columnHelper.accessor("subtitle", {
       header: "副标题",
       cell: ({ row }) => (
-        <TextTruncate maxLength={15} text={row.original.subtitle} />
+        <TextTruncate maxLength={15} text={row.original.subtitle || ""} />
       ),
     }),
     columnHelper.accessor("accessPolicy", {

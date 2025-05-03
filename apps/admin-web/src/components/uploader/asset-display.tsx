@@ -4,46 +4,45 @@ import { Image, Modal } from 'antd';
 import React, { useState } from 'react';
 
 import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import { getFileThumbUrl } from 'src/lib/file/file-thumb';
+import { getFileThumbUrl, getFileType } from 'src/lib/file/file-thumb';
 
-interface AssetContentProps {
+interface AssetDisplayProps {
   file: {
     url: string;
-    type: string;
+    type?: string; // type 可选，可能为空
   };
   preview: boolean;
   thumbnailFit?: 'contain' | 'cover'; // 适应方式
 }
 
-export const AssetContent: React.FC<AssetContentProps> = ({ file, preview, thumbnailFit = 'cover' }) => {
+export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumbnailFit = 'cover' }) => {
   const [previewImageVisible, setPreviewImageVisible] = useState(false);
   const [previewAudioVisible, setPreviewAudioVisible] = useState(false);
   const [previewVideoVisible, setPreviewVideoVisible] = useState(false);
   const [previewRiveVisible, setPreviewRiveVisible] = useState(false);
 
-  // 判断是否为 rive 文件 - 由于浏览器无法识别riv文件的类型导致mimeType为空，因此需要通过文件后缀名来判断
-  const isRiveFile = file.url?.endsWith('.riv') || file.url?.endsWith('.RIV');
+  const fileType = getFileType({ file });
 
   const handlePreview = () => {
-    if (file.type.startsWith('audio/')) {
-      setPreviewAudioVisible(true);
-    } else if (
-      file.type.startsWith('image/') ||
-      file.type.includes('png') ||
-      file.type.includes('jpg') ||
-      file.type.includes('jpeg') ||
-      file.type.includes('gif')
-    ) {
-      setPreviewImageVisible(true);
-    } else if (file.type.startsWith('video/')) {
-      // 新增视频类型检查
-      setPreviewVideoVisible(true);
-    } else if (isRiveFile) {
-      setPreviewRiveVisible(true);
+    switch (fileType) {
+      case 'audio':
+        setPreviewAudioVisible(true);
+        break;
+      case 'image':
+        setPreviewImageVisible(true);
+        break;
+      case 'video':
+        setPreviewVideoVisible(true);
+        break;
+      case 'rive':
+        setPreviewRiveVisible(true);
+        break;
+      default:
+        break;
     }
   };
 
-  const imageRender = () => {
+  const renderPreviewModal = () => {
     if (previewAudioVisible) {
       return <AudioPlayerModal url={file.url} onClose={() => setPreviewAudioVisible(false)} />;
     } else if (previewImageVisible) {
@@ -53,7 +52,6 @@ export const AssetContent: React.FC<AssetContentProps> = ({ file, preview, thumb
         </Modal>
       );
     } else if (previewVideoVisible) {
-      // 新增视频预览逻辑
       return (
         <Modal open={previewVideoVisible} footer={null} onCancel={() => setPreviewVideoVisible(false)} destroyOnClose>
           <video controls style={{ width: '100%' }} src={file.url} autoPlay />
@@ -73,30 +71,13 @@ export const AssetContent: React.FC<AssetContentProps> = ({ file, preview, thumb
           </div>
         </Modal>
       );
-    } else {
-      return null;
     }
-  };
-
-  const renderPreview = () => {
-    return {
-      destroyOnClose: true,
-      visible: previewImageVisible || previewAudioVisible || previewVideoVisible || previewRiveVisible,
-      imageRender,
-      onVisibleChange: (visible: boolean) => {
-        if (!visible) {
-          setPreviewImageVisible(false);
-          setPreviewAudioVisible(false);
-          setPreviewVideoVisible(false);
-          setPreviewRiveVisible(false);
-        }
-      },
-    };
+    return null;
   };
 
   return (
     <>
-      {isRiveFile ? (
+      {fileType === 'rive' ? (
         <div
           style={{
             width: preview ? 100 : 30,
@@ -135,14 +116,30 @@ export const AssetContent: React.FC<AssetContentProps> = ({ file, preview, thumb
             <span style={{ fontSize: '14px', color: 'white', marginLeft: '4px' }}>预览</span>
           </div>
 
-          {imageRender()}
+          {renderPreviewModal()}
         </div>
       ) : (
         <Image
           width={preview ? 100 : 30}
           height={preview ? 100 : 30}
           className={thumbnailFit === 'contain' ? 'fit-contain' : 'fit-cover'}
-          preview={preview ? renderPreview() : false}
+          preview={
+            preview
+              ? {
+                  destroyOnClose: true,
+                  visible: previewImageVisible || previewAudioVisible || previewVideoVisible || previewRiveVisible,
+                  imageRender: renderPreviewModal,
+                  onVisibleChange: (visible: boolean) => {
+                    if (!visible) {
+                      setPreviewImageVisible(false);
+                      setPreviewAudioVisible(false);
+                      setPreviewVideoVisible(false);
+                      setPreviewRiveVisible(false);
+                    }
+                  },
+                }
+              : false
+          }
           src={getFileThumbUrl(file)}
           onClick={handlePreview}
         />

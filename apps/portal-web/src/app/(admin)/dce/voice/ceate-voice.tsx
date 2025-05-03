@@ -13,7 +13,6 @@ export function CreateVoiceModal() {
     createRef,
     control,
     handleCreateVoice,
-    ttsModelOptions,
   } = useVoice();
   return (
     <Modal backdrop ref={createRef}>
@@ -40,54 +39,6 @@ export function CreateVoiceModal() {
                 id="name"
                 name="name"
                 placeholder="声音名称"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="voicer" title="声音作者" />
-              <FormInput
-                className="w-full !border-0 focus:!outline-0"
-                control={control}
-                id="voicer"
-                name="voicer"
-                placeholder="声音作者"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="notes" title="配置参数" />
-              <FormTextarea
-                className="w-full focus:!outline-0"
-                control={control}
-                id="parameter"
-                name="parameter"
-                placeholder="配置参数"
-                rows={5}
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="runParams" title="演示文本" />
-              <FormTextarea
-                className="w-full focus:!outline-0"
-                control={control}
-                id="showcase"
-                name="showcase"
-                placeholder="演示文本"
-                rows={5}
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="ttsModelId" title="声音模型" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={control}
-                id="ttsModelId"
-                instanceId="ttsModelId"
-                name="ttsModelId"
-                options={ttsModelOptions}
-                placeholder="请选择声音模型"
                 size="sm"
               />
             </FormItem>

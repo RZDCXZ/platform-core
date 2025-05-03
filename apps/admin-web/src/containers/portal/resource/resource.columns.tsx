@@ -2,7 +2,7 @@ import { Flex } from 'antd';
 import { Link } from 'react-router-dom';
 
 import { AdColumnsType } from 'src/components/antd/ad-editable-table';
-import { AssetContent } from 'src/features/asset';
+import { AssetDisplay } from 'src/components/uploader';
 import { ListResourceQuery, Resource } from 'src/features/resource';
 import { ymdhms } from 'src/lib/lang/time';
 
@@ -29,7 +29,7 @@ export const getResourceColumns = (props: ResourceColumnsProps): AdColumnsType<R
       dataIndex: 'name',
       render: (name, resource) => (
         <Flex wrap="nowrap" align="center" gap="small">
-          {resource.url && <AssetContent file={{ type: resource.contentType, url: resource.url }} preview={false} />}
+          {resource.url && <AssetDisplay file={{ type: resource.contentType, url: resource.url }} preview={false} />}
           {name}
         </Flex>
       ),

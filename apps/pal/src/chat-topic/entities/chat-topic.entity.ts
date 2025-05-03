@@ -69,10 +69,10 @@ export class ChatTopicDoc {
   /**
    * 副标题
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  subtitle: string;
+  subtitle?: string;
 
   /**
    * 聊天主题简介

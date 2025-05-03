@@ -9,5 +9,5 @@ export class CreateVoiceDto extends OmitType(VoiceDoc, ["ttsModel"] as const) {
    */
   @IsOptional()
   @IsMongoId()
-  ttsModelId: string;
+  ttsModelId?: string;
 }

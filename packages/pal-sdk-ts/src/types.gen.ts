@@ -563,7 +563,7 @@ export type ChatTopic = {
     /**
      * 副标题
      */
-    subtitle: string;
+    subtitle?: string;
     /**
      * 聊天主题简介
      */
@@ -872,7 +872,7 @@ export type CreateChatTopicDto = {
     /**
      * 副标题
      */
-    subtitle: string;
+    subtitle?: string;
     /**
      * 聊天主题简介
      */
@@ -1656,7 +1656,7 @@ export type CreateVoiceDto = {
     /**
      * 声音模型Id
      */
-    ttsModelId: string;
+    ttsModelId?: string;
     /**
      * 头像
      */
@@ -1668,15 +1668,15 @@ export type CreateVoiceDto = {
     /**
      * 声优
      */
-    voicer: string;
+    voicer?: string;
     /**
      * 配置参数
      */
-    parameter: string;
+    parameter?: string;
     /**
      * 演示文本
      */
-    showcase: string;
+    showcase?: string;
     /**
      * 演示音频
      */
@@ -4721,19 +4721,19 @@ export type Voice = {
     /**
      * 声优
      */
-    voicer: string;
+    voicer?: string;
     /**
      * 声音模型
      */
-    ttsModel: (TtsModel);
+    ttsModel?: (TtsModel);
     /**
      * 配置参数
      */
-    parameter: string;
+    parameter?: string;
     /**
      * 演示文本
      */
-    showcase: string;
+    showcase?: string;
     /**
      * 演示音频
      */

@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 
 import defaultPicture from 'src/assets/no-image.png';
 import { InfoDescriptions } from 'src/components/info-descriptions';
-import { AssetContent } from 'src/features/asset';
+import { MediaAssetsDisplay } from 'src/components/uploader';
 import { toCharacterTypeText } from 'src/features/character';
 import { GenderTag } from 'src/features/gender';
 
@@ -161,52 +161,16 @@ function CharacterInfoPage() {
       <Card title="多媒体资源" style={{ marginTop: 24 }}>
         <Descriptions column={1}>
           <Descriptions.Item label="头像">
-            {character.mediaAssets && character.mediaAssets.avatar ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = character.mediaAssets.avatar[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={character.mediaAssets?.avatar} />
           </Descriptions.Item>
           <Descriptions.Item label="广告头像">
-            {character.mediaAssets && character.mediaAssets.advertiseAvatar ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = character.mediaAssets.advertiseAvatar[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={character.mediaAssets?.advertiseAvatar} />
           </Descriptions.Item>
           <Descriptions.Item label="肖像图">
-            {character.mediaAssets && character.mediaAssets.portrait ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = character.mediaAssets.portrait[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={character.mediaAssets?.portrait} />
           </Descriptions.Item>
           <Descriptions.Item label="背景">
-            {character.mediaAssets && character.mediaAssets.background ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = character.mediaAssets.background[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={character.mediaAssets?.background} />
           </Descriptions.Item>
         </Descriptions>
       </Card>
