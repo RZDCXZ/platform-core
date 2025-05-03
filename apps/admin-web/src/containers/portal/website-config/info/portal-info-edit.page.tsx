@@ -2,7 +2,7 @@ import { Button, Form, Input, message, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { MultiSourceUploader } from 'src/features/asset/uploader';
+import { MultiSourceUploader } from 'src/components/uploader';
 import { getPortalBaseInfo, upsertPortalBaseInfo, UpsertPortalBaseInfoDto } from 'src/features/portal-website-config';
 
 const PortalInfoEditPage = () => {

@@ -4,8 +4,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
-import { MultiSourceUploader } from 'src/components/uploader';
-import MediaUploaderGroup from 'src/features/media/media-upload-group';
+import { MediaAssetsUploader, MultiSourceUploader } from 'src/components/uploader';
 import { apiErrorMap, TriggerSelect, useTrigger } from 'src/features/trigger';
 import { useApi } from 'src/lib/react-api';
 import { validateMongoId } from 'src/lib/validate';
@@ -95,20 +94,8 @@ const TriggerEditor: React.FC = () => {
           <Form.Item label="触发器描述:" name="description">
             <Input placeholder="请输入触发器描述" allowClear />
           </Form.Item>
-          <MediaUploaderGroup
-            label="头像:"
-            fieldName={['websiteSettings', 'h201', 'avatar']}
-            mediaAssetsKey="avatar"
-            form={form}
-            mediaAssets={trigger?.websiteSettings?.h201}
-          />
-          <MediaUploaderGroup
-            label="签名:"
-            fieldName={['websiteSettings', 'h201', 'signature']}
-            mediaAssetsKey="signature"
-            form={form}
-            mediaAssets={trigger?.websiteSettings?.h201}
-          />
+          <MediaAssetsUploader label="头像:" fieldName={['websiteSettings', 'h201', 'avatar']} form={form} />
+          <MediaAssetsUploader label="签名:" fieldName={['websiteSettings', 'h201', 'signature']} form={form} />
           <Form.Item label="展示音频" name={['websiteSettings', 'h201', 'audioUrl']}>
             <MultiSourceUploader fileType="file" dir="trigger" maxFiles={1} />
           </Form.Item>

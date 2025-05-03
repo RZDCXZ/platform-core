@@ -1,1 +1,1 @@
-export * from './asset-content';
+export * from '../../components/uploader/asset-display';

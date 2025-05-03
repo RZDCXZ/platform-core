@@ -126,6 +126,7 @@ const RiveContainer = styled.div`
 
 export interface MultiSourceUploadFile extends PalUploadFile {
   type?: string;
+  mineType?: string;
 }
 const getBase64 = (file: RcFile): Promise<string> =>
   new Promise((resolve, reject) => {
@@ -234,6 +235,7 @@ export function MultiSourceUploader({
 
   useEffect(() => {
     if (value) {
+      console.log('value', value);
       const newFileList = (isArray(value) ? value : [value]).map(
         (file, i) =>
           ({
@@ -241,7 +243,7 @@ export function MultiSourceUploader({
             name: typeof file === 'string' ? file : file.name,
             status: 'done',
             url: typeof file === 'string' ? file : file.url,
-            type: typeof file === 'string' ? parseFileTypeFromUrl(file) : file.type,
+            type: typeof file === 'string' ? parseFileTypeFromUrl(file) : file.type || file.mineType,
           }) as UploadFile
       );
       setInternalFileList(newFileList);
@@ -380,10 +382,10 @@ export function MultiSourceUploader({
       const files = successFileList.map((file) => file.url);
       return onChange(maxFiles <= 1 ? files[files.length - 1] : files);
     }
-    const PalUploadFiles = successFileList.map(
+    const palUploadFiles = successFileList.map(
       (file) => ({ name: file.name, url: file.url, type: file.type }) as MultiSourceUploadFile
     );
-    return onChange(maxFiles <= 1 ? PalUploadFiles[PalUploadFiles.length - 1] : PalUploadFiles);
+    return onChange(maxFiles <= 1 ? palUploadFiles[palUploadFiles.length - 1] : palUploadFiles);
   };
 
   const debounceTimeout = 800;

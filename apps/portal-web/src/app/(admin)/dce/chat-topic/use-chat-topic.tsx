@@ -149,7 +149,6 @@ const useHook = ({
     resolver: zodResolver(createChatTopicSchema),
     defaultValues: {
       title: "",
-      subtitle: "subtitle",
     },
   });
 

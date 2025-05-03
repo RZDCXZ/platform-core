@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { PermissionControl } from 'src/components/permission-control';
-import { MultiSourceUploader } from 'src/features/asset/uploader';
+import { MultiSourceUploader } from 'src/components/uploader';
 import {
   getPortalAppList,
   PortalApp,

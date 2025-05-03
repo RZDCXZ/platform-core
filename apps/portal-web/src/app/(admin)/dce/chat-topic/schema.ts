@@ -7,20 +7,19 @@ export const searchDceChatTopicSchema = z.object({
 
 export const createChatTopicSchema = z.object({
   title: z.string().min(1, "标题不能为空"),
-  subtitle: z.string().min(1, "副标题不能为空"),
 });
 
 export const editChatTopicBaseInfoSchema = z.object({
   title: z.string().min(1, "标题不能为空"),
-  subtitle: z.string().min(1, "副标题不能为空"),
-  avatarUrl: z.string(),
+  subtitle: z.string().optional(),
+  avatarUrl: z.string().optional(),
   coverImageUrl: z.string().optional(),
   description: z.string().optional(),
 });
 
 export const editChatTopicTechInfoSchema = z.object({
   title: z.string().min(1, "标题不能为空"),
-  subtitle: z.string().min(1, "副标题不能为空"),
+  subtitle: z.string().optional(),
   tunedLLMId: z.string().optional(),
   prompt: z.string().optional(),
 });

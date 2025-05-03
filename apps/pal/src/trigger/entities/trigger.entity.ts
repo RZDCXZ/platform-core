@@ -8,7 +8,6 @@ import {
   IsOptional,
   IsString,
   IsUrl,
-  ValidateNested,
 } from "class-validator";
 import { Document } from "mongoose";
 
@@ -68,7 +67,6 @@ class TriggerWebsiteSettingsDoc {
   @IsOptional()
   @Type(() => H201TriggerWebsite)
   @Prop({ type: H201TriggerWebsiteSchema })
-  @ValidateNested()
   h201?: H201TriggerWebsite;
 
   /**
@@ -124,7 +122,6 @@ export class TriggerDoc {
   @IsOptional()
   @Type(() => TriggerWebsiteSettings)
   @Prop({ type: TriggerWebsiteSettingsSchema })
-  @ValidateNested()
   websiteSettings?: TriggerWebsiteSettings;
 }
 

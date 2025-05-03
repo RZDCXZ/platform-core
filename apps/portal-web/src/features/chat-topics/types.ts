@@ -37,7 +37,7 @@ export interface ChatTopic {
   avatarUrl?: string;
   coverImageUrl?: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   description?: string;
   virtualDeviceCount?: number;
   prompt?: string;
@@ -66,7 +66,7 @@ export interface CreateChatTopicDto {
   avatarUrl?: string;
   coverImageUrl?: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   description?: string;
   virtualDeviceCount?: number;
   prompt?: string;

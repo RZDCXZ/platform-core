@@ -43,7 +43,7 @@ export class VoiceDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  voicer: string;
+  voicer?: string;
 
   /**
    * 声音模型
@@ -51,7 +51,7 @@ export class VoiceDoc {
   @IsOptional()
   @IsMongoId()
   @Prop({ type: String, ref: TtsModel.name, autopopulate: true })
-  ttsModel: TtsModel;
+  ttsModel?: TtsModel;
 
   /**
    * 配置参数
@@ -59,7 +59,7 @@ export class VoiceDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  parameter: string;
+  parameter?: string;
 
   /**
    * 演示文本
@@ -67,7 +67,7 @@ export class VoiceDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  showcase: string;
+  showcase?: string;
 
   /**
    * 演示音频

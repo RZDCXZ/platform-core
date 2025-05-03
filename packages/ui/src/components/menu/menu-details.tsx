@@ -21,7 +21,7 @@ const MenuDetails = forwardRef<HTMLDetailsElement, MenuDetailsProps>(
       label,
       open: controlledOpen,
       subMenuCloseDelay = 330,
-      triggerSubMenuAction = "hover",
+      triggerSubMenuAction = "click",
       children,
       ...props
     },

@@ -131,10 +131,6 @@ const useHook = ({
       resolver: zodResolver(createVoiceSchema),
       defaultValues: {
         name: "",
-        voicer: "",
-        parameter: "",
-        showcase: "",
-        ttsModelId: "",
       },
     });
 

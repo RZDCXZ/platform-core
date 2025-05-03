@@ -6,11 +6,10 @@ import styled from 'styled-components';
 
 import EditModal, { EditFormItem, EditModalInput } from 'src/components/edit-modal';
 import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader';
+import { CommonUploader, MediaAssetsUploader } from 'src/components/uploader';
 import { characterApiErrorMap, CharacterTagSelect, CharacterTypeSelect, useCharacter } from 'src/features/character';
 import { DeviceSeriesNoSelect } from 'src/features/device-series';
 import { GenderRadio } from 'src/features/gender';
-import MediaUploaderGroup from 'src/features/media/media-upload-group';
 import { TunedLLMSelect } from 'src/features/tuned-llm';
 import { VoiceSelect } from 'src/features/voice';
 import { useApi } from 'src/lib/react-api';
@@ -251,36 +250,10 @@ const CharacterEditorPage = () => {
           <Form.Item label="展示顺序" name="displayOrder">
             <InputNumber style={{ minWidth: 150 }} placeholder="请填写展示顺序" />
           </Form.Item>
-          <MediaUploaderGroup
-            label="头像"
-            fieldName={['mediaAssets', 'avatar']}
-            mediaAssetsKey="avatar"
-            form={form}
-            mediaAssets={character?.mediaAssets}
-          />
-
-          <MediaUploaderGroup
-            label="广告头像"
-            fieldName={['mediaAssets', 'advertiseAvatar']}
-            mediaAssetsKey="advertiseAvatar"
-            form={form}
-            mediaAssets={character?.mediaAssets}
-          />
-
-          <MediaUploaderGroup
-            label="肖像图"
-            fieldName={['mediaAssets', 'portrait']}
-            mediaAssetsKey="portrait"
-            form={form}
-            mediaAssets={character?.mediaAssets}
-          />
-          <MediaUploaderGroup
-            label="背景"
-            fieldName={['mediaAssets', 'background']}
-            mediaAssetsKey="background"
-            form={form}
-            mediaAssets={character?.mediaAssets}
-          />
+          <MediaAssetsUploader label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
+          <MediaAssetsUploader label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
+          <MediaAssetsUploader label="肖像图" fieldName={['mediaAssets', 'portrait']} form={form} />
+          <MediaAssetsUploader label="背景" fieldName={['mediaAssets', 'background']} form={form} />
           <Form.Item label="布局" name="layout">
             <Input placeholder="请填写布局信息" />
           </Form.Item>

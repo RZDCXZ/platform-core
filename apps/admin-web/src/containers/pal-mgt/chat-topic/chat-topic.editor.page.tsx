@@ -5,9 +5,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
-import { MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
+import { MediaAssetsUploader, MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
 import { chatTopicApiErrorMap, useChatTopic } from 'src/features/chat-topic';
-import MediaUploaderGroup from 'src/features/media/media-upload-group';
 import { TunedLLMSelect } from 'src/features/tuned-llm';
 import { useApi } from 'src/lib/react-api';
 import { ApiError, pal, passPalApiErrors } from 'src/services';
@@ -165,29 +164,9 @@ const ChatTopicEditorPage = () => {
           <Form.Item label="主题颜色" name="themeColor">
             <ColorPicker onChange={(color: Color) => form.setFieldValue('themeColor', color.toHexString())} showText />
           </Form.Item>
-          <MediaUploaderGroup
-            label="头像"
-            fieldName={['mediaAssets', 'avatar']}
-            mediaAssetsKey="avatar"
-            form={form}
-            mediaAssets={chatTopic?.mediaAssets}
-          />
-
-          <MediaUploaderGroup
-            label="广告头像"
-            fieldName={['mediaAssets', 'advertiseAvatar']}
-            mediaAssetsKey="advertiseAvatar"
-            form={form}
-            mediaAssets={chatTopic?.mediaAssets}
-          />
-
-          <MediaUploaderGroup
-            label="封面图"
-            fieldName={['mediaAssets', 'cover']}
-            mediaAssetsKey="cover"
-            form={form}
-            mediaAssets={chatTopic?.mediaAssets}
-          />
+          <MediaAssetsUploader label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
+          <MediaAssetsUploader label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
+          <MediaAssetsUploader label="封面图" fieldName={['mediaAssets', 'cover']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

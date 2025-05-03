@@ -2,7 +2,7 @@ import { Card, ColorPicker, Descriptions, Image } from 'antd';
 import { useOutletContext } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { AssetContent } from 'src/features/asset';
+import { MediaAssetsDisplay } from 'src/components/uploader';
 
 import { OutletContextData } from './type';
 
@@ -45,40 +45,13 @@ const ChatTopicInfoPage: React.FC = () => {
             <ColorPicker defaultValue={chatTopic.themeColor} showText disabled />
           </Descriptions.Item>
           <Descriptions.Item label="头像">
-            {chatTopic.mediaAssets && chatTopic.mediaAssets.avatar ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = chatTopic.mediaAssets.avatar[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={chatTopic.mediaAssets?.avatar} />
           </Descriptions.Item>
           <Descriptions.Item label="广告头像">
-            {chatTopic.mediaAssets && chatTopic.mediaAssets.advertiseAvatar ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = chatTopic.mediaAssets.advertiseAvatar[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={chatTopic.mediaAssets?.advertiseAvatar} />
           </Descriptions.Item>
           <Descriptions.Item label="封面图">
-            {chatTopic.mediaAssets && chatTopic.mediaAssets.cover ? (
-              <div style={{ display: 'flex', gap: 10 }}>
-                {['image', 'gif', 'riv', 'mp4'].map((type) => {
-                  const asset = chatTopic.mediaAssets.cover[type];
-                  return asset ? <AssetContent file={{ type: asset.mimeType, url: asset.url }} preview={true} /> : null;
-                })}
-              </div>
-            ) : (
-              <div>无</div>
-            )}
+            <MediaAssetsDisplay assets={chatTopic.mediaAssets?.cover} />
           </Descriptions.Item>
         </Descriptions>
       </Card>
