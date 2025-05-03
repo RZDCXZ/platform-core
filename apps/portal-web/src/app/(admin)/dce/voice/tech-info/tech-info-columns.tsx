@@ -50,7 +50,7 @@ export const getVoiceTechInfoColumns = ({
         rowIndex={row.index}
         schema={editVoiceTechInfoSchema.shape.ttsModelId}
         updateField={handleUpdate}
-        value={row.original.ttsModel.id}
+        value={row.original.ttsModel?.id}
       />
     ),
   }),
