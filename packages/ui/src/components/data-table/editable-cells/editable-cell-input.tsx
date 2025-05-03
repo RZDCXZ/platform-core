@@ -18,7 +18,7 @@ interface EditableCellInputProps extends EditableCellProps {
 export function EditableCellInput({
   columnId,
   rowIndex,
-  value: initialValue,
+  value: initialValue = "",
   schema,
   updateField,
   valueTransForm,

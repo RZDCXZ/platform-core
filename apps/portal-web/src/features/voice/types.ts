@@ -49,12 +49,12 @@ export interface ListVoiceQuery {
 }
 export interface CreateVoiceDto {
   showcaseAudioWaveSamples?: number[];
-  ttsModelId: string;
+  ttsModelId?: string;
   avatar?: string;
   name: string;
-  voicer: string;
-  parameter: string;
-  showcase: string;
+  voicer?: string;
+  parameter?: string;
+  showcase?: string;
   showcaseAudio?: string;
   displayOrder?: number;
   originalVoice?: string;

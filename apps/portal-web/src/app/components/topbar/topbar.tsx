@@ -135,6 +135,7 @@ function NestedMenuItem({ item }: { item: PortalMenuItem }) {
       <MenuItem >
         <MenuDetails
         className="font-medium"
+        triggerSubMenuAction="hover"
           label={
             <Link href={item.url} className="ui-whitespace-nowrap">
               {item.title}
