@@ -357,7 +357,7 @@ export type PalAppChatTopic = {
     /**
      * 副标题
      */
-    subtitle: string;
+    subtitle?: string;
     /**
      * 聊天主题简介
      */
@@ -1855,11 +1855,11 @@ export type PalAppVoice = {
     /**
      * 声优
      */
-    voicer: string;
+    voicer?: string;
     /**
      * 演示文本
      */
-    showcase: string;
+    showcase?: string;
     /**
      * 演示音频
      */

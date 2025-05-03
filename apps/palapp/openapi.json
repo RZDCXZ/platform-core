@@ -1,5 +1,5 @@
 {
-  "hash": "dbb6a1d0abb9cb470e6e811034af37cac518cdd6ecba5b954cf5056246ea2584",
+  "hash": "946400cc64c49c42ac6f92b54adc25ed4b5390a053fd8bdcdf8ff50090f722c5",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3954,8 +3954,6 @@
         },
         "required": [
           "name",
-          "voicer",
-          "showcase",
           "id"
         ]
       },
@@ -4143,7 +4141,6 @@
         },
         "required": [
           "title",
-          "subtitle",
           "id"
         ]
       },
