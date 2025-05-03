@@ -23,9 +23,6 @@ export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumb
 
   const fileType = getFileType({ file });
 
-  console.log('fileType', fileType);
-  console.log('file', file);
-
   const handlePreview = () => {
     switch (fileType) {
       case 'audio':

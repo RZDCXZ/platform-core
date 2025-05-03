@@ -38,7 +38,7 @@ export const MediaAssetsUploader: React.FC<MediaAssetsUploaderProps> = ({ label,
       // 上传操作
       form.setFieldValue(field, {
         url: newValue.url,
-        mineType: newValue.type,
+        mineType: newValue.type || newValue.mineType,
       });
     }
   };
