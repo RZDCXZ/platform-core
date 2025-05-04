@@ -44,7 +44,6 @@ const useHook = ({
   total,
   products = [],
 }: HookProp) => {
-  console.log(products);
   const router = useRouter();
   const searchParams = useSearchParams();
   const toaster = useToast();

@@ -12,6 +12,7 @@ import { editProductSchema } from "./schema";
 import { Button } from "@repo/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { Trash } from "@repo/ui/icons";
+import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 
 const columnHelper = createColumnHelper<Product>();
 
@@ -127,6 +128,58 @@ export const getProductColumns = ({
         value={row.original.capatibilities}
       />
     ),
+  }),
+  columnHelper.accessor("media", {
+    header: "多媒体资源",
+    cell: ({ row }) => {
+      const mediaAssets = [
+        {
+          label: "聚焦图标",
+          field: "focusIcon",
+          mediaAssets: row.original.media?.focusIcon || {},
+        },
+        {
+          label: "图标",
+          field: "icon",
+          mediaAssets: row.original.media?.icon || {},
+        },
+        {
+          label: "灰色图标",
+          field: "greyIcon",
+          mediaAssets: row.original.media?.greyIcon || {},
+        },
+        {
+          label: "正面",
+          field: "portrait",
+          mediaAssets: row.original.media?.portrait || {},
+        },
+        {
+          label: "45°角",
+          field: "portraitAlt",
+          mediaAssets: row.original.media?.portraitAlt || {},
+        },
+        {
+          label: "配对",
+          field: "pairing",
+          mediaAssets: row.original.media?.pairing || {},
+        },
+      ];
+
+      return (
+        <MediaAssetsEditCell
+          dir="portal/product"
+          mediaAssets={mediaAssets}
+          id={row.original.id}
+          onUpdate={(data) => {
+            handleUpdate({
+              rowIndex: row.index,
+              columnId: "media",
+              value: data.mediaAssets,
+            });
+          }}
+        />
+      );
+    },
   }),
   ...(canDelete
     ? [
