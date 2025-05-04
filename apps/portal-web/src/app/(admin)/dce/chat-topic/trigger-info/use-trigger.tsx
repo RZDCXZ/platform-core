@@ -42,7 +42,6 @@ const useHook = () => {
   }: UpdateFieldDto) => {
     setIsLoading(true);
     const trigger = triggers[rowIndex];
-    console.log(columnId, value);
     try {
       const response = await updateTriggerAction(trigger.id, {
         [columnId]: value,

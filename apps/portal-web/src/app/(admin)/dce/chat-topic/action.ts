@@ -82,7 +82,7 @@ export const updateChatTopicAction = makeAction(
 
 export const listTriggersAction = makeAction(
   async (target: string) => {
-    const res = await listTriggers({ target, limit: 10000 });
+    const res = await listTriggers({ target, limit: 1000, type: ["CHAT_TOPIC"] });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.edit] } },

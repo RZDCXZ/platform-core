@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  ControlledDataTable,
+  DataTable,
 } from "@repo/ui/data-table";
 import { useMemo } from "react";
 import { useCharacter } from "../../use-character";
@@ -28,12 +28,11 @@ export const TriggerEditTable = () => {
 
   return (
     <div className="flex-1 overflow-auto">
-      <ControlledDataTable
+      <DataTable
         className="h-full"
         columns={columns}
         data={triggers}
         loading={isLoading}
-        showPagination={false}
       />
     </div>
   );

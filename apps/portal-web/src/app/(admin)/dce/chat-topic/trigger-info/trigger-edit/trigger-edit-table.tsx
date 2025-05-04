@@ -25,7 +25,6 @@ export const TriggerEditTable = () => {
         columns={columns}
         data={triggers}
         loading={isLoading}
-        showPagination={false}
       />
     </div>
   );

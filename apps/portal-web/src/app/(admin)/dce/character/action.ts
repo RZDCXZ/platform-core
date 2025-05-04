@@ -112,7 +112,7 @@ export const listAllSeries = makeAction(
 
 export const listTriggersAction = makeAction(
   async (target: string) => {
-    const res = await listTriggers({ target, limit: 10000 });
+    const res = await listTriggers({ target, limit: 1000, type: ["CHARACTER", "CHARACTER_AD", "CHARACTER_SKIN"] });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.edit] } },
