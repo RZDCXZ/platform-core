@@ -20,9 +20,19 @@ function SMSTemplateInfoPage() {
           <Descriptions.Item label="模版描述">{smsTemplate.description ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="模版类型">{toSMSTemplateTypeText(smsTemplate.type)}</Descriptions.Item>
           <Descriptions.Item label="短信内容">{smsTemplate.content ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="创建人">{smsTemplate.createBy ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="更新人">{smsTemplate.updateBy ?? '--'}</Descriptions.Item>
-          {smsTemplate.deleteBy && <Descriptions.Item label="删除人">{smsTemplate.deleteBy}</Descriptions.Item>}
+          <Descriptions.Item label="创建人">
+            <Link to={`/organization/user/${smsTemplate.createBy}/info`}>{smsTemplate.createBy}</Link>
+          </Descriptions.Item>
+          {smsTemplate.updateBy && (
+            <Descriptions.Item label="更新人">
+              <Link to={`/organization/user/${smsTemplate.updateBy}/info`}>{smsTemplate.updateBy}</Link>
+            </Descriptions.Item>
+          )}
+          {smsTemplate.deleteBy && (
+            <Descriptions.Item label="删除人">
+              <Link to={`/organization/user/${smsTemplate.deleteBy}/info`}>{smsTemplate.deleteBy}</Link>
+            </Descriptions.Item>
+          )}
         </Descriptions>
       </Card>
     </>

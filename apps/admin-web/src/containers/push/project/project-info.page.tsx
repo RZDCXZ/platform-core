@@ -1,5 +1,5 @@
 import { Card, Descriptions, Image } from 'antd';
-import { useOutletContext } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 
 import { toPushProjectStatusText } from 'src/features/push/project';
 
@@ -23,9 +23,19 @@ function PushProjectInfoPage() {
             )}
           </Descriptions.Item>
           <Descriptions.Item label="项目状态">{toPushProjectStatusText(project.status)}</Descriptions.Item>
-          <Descriptions.Item label="创建人">{project.createBy ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="更新人">{project.updateBy ?? '--'}</Descriptions.Item>
-          {project.deleteBy && <Descriptions.Item label="删除人">{project.deleteBy}</Descriptions.Item>}
+          <Descriptions.Item label="创建人">
+            <Link to={`/organization/user/${project.createBy}/info`}>{project.createBy}</Link>
+          </Descriptions.Item>
+          {project.updateBy && (
+            <Descriptions.Item label="更新人">
+              <Link to={`/organization/user/${project.updateBy}/info`}>{project.updateBy}</Link>
+            </Descriptions.Item>
+          )}
+          {project.deleteBy && (
+            <Descriptions.Item label="删除人">
+              <Link to={`/organization/user/${project.deleteBy}/info`}>{project.deleteBy}</Link>
+            </Descriptions.Item>
+          )}
         </Descriptions>
       </Card>
     </>

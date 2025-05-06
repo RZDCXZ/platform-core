@@ -14,7 +14,7 @@ export function RecipientInfoPage() {
             <Link to={`/push/projects/${recipient.project?.id}/info`}>{recipient.project?.name}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="用户 ID">
-            <Link to={`/pal/users/${recipient.userId}/info`}>{recipient.userId}</Link>
+            <Link to={`/organization/user/${recipient.userId}/info`}>{recipient.userId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="电子邮箱">{recipient.email ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="手机号码">{recipient.phone ?? '--'}</Descriptions.Item>
@@ -34,12 +34,18 @@ export function RecipientInfoPage() {
           </Descriptions.Item>
 
           <Descriptions.Item label="创建人">
-            <Link to={`/pal/users/${recipient.createBy}/info`}>{recipient.createBy}</Link>
+            <Link to={`/organization/user/${recipient.createBy}/info`}>{recipient.createBy}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="更新人">
-            <Link to={`/pal/users/${recipient.updateBy}/info`}>{recipient.updateBy}</Link>
-          </Descriptions.Item>
-          {recipient.deleteBy && <Descriptions.Item label="删除人">{recipient.deleteBy}</Descriptions.Item>}
+          {recipient.updateBy && (
+            <Descriptions.Item label="更新人">
+              <Link to={`/organization/user/${recipient.updateBy}/info`}>{recipient.updateBy}</Link>
+            </Descriptions.Item>
+          )}
+          {recipient.deleteBy && (
+            <Descriptions.Item label="删除人">
+              <Link to={`/organization/user/${recipient.deleteBy}/info`}>{recipient.deleteBy}</Link>
+            </Descriptions.Item>
+          )}
         </Descriptions>
       </Card>
     </>

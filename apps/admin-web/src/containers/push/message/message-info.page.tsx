@@ -25,9 +25,19 @@ function MessageInfoPage() {
           <Descriptions.Item label="状态">{toMessageStatusText(message.status)}</Descriptions.Item>
           <Descriptions.Item label="计划发送时间">{ymdhms(message.scheduledAt) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="过期时间">{ymdhms(message.expiresAt) ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="创建人">{message.createBy ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="更新人">{message.updateBy ?? '--'}</Descriptions.Item>
-          {message.deleteBy && <Descriptions.Item label="删除人">{message.deleteBy}</Descriptions.Item>}
+          <Descriptions.Item label="创建人">
+            <Link to={`/organization/user/${message.createBy}/info`}>{message.createBy}</Link>
+          </Descriptions.Item>
+          {message.updateBy && (
+            <Descriptions.Item label="更新人">
+              <Link to={`/organization/user/${message.updateBy}/info`}>{message.updateBy}</Link>
+            </Descriptions.Item>
+          )}
+          {message.deleteBy && (
+            <Descriptions.Item label="删除人">
+              <Link to={`/organization/user/${message.deleteBy}/info`}>{message.deleteBy}</Link>
+            </Descriptions.Item>
+          )}
         </Descriptions>
       </Card>
 

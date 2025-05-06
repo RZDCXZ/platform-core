@@ -23,9 +23,19 @@ function ChannelInfoPage() {
           </Descriptions.Item>
           <Descriptions.Item label="状态">{toChannelStatusText(channel.status)}</Descriptions.Item>
           <Descriptions.Item label="状态描述信息">{channel.statusMessage}</Descriptions.Item>
-          <Descriptions.Item label="创建人">{channel.createBy ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="更新人">{channel.updateBy ?? '--'}</Descriptions.Item>
-          {channel.deleteBy && <Descriptions.Item label="删除人">{channel.deleteBy}</Descriptions.Item>}
+          <Descriptions.Item label="创建人">
+            <Link to={`/organization/user/${channel.createBy}/info`}>{channel.createBy}</Link>
+          </Descriptions.Item>
+          {channel.updateBy && (
+            <Descriptions.Item label="更新人">
+              <Link to={`/organization/user/${channel.updateBy}/info`}>{channel.updateBy}</Link>
+            </Descriptions.Item>
+          )}
+          {channel.deleteBy && (
+            <Descriptions.Item label="删除人">
+              <Link to={`/organization/user/${channel.deleteBy}/info`}>{channel.deleteBy}</Link>
+            </Descriptions.Item>
+          )}
         </Descriptions>
       </Card>
     </>

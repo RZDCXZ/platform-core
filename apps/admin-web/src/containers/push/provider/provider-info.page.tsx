@@ -110,9 +110,19 @@ function ProviderInfoPage() {
               <Descriptions.Item label="提供商类型">{toProviderTypeText(provider.type)}</Descriptions.Item>
               <Descriptions.Item label="提供商代码">{provider.code}</Descriptions.Item>
               <Descriptions.Item label="通道状态">{toProviderStatusText(provider.status)}</Descriptions.Item>
-              <Descriptions.Item label="创建人">{provider.createBy ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="更新人">{provider.updateBy ?? '--'}</Descriptions.Item>
-              {provider.deleteBy && <Descriptions.Item label="删除人">{provider.deleteBy}</Descriptions.Item>}
+              <Descriptions.Item label="创建人">
+                <Link to={`/organization/user/${provider.createBy}/info`}>{provider.createBy}</Link>
+              </Descriptions.Item>
+              {provider.updateBy && (
+                <Descriptions.Item label="更新人">
+                  <Link to={`/organization/user/${provider.updateBy}/info`}>{provider.updateBy}</Link>
+                </Descriptions.Item>
+              )}
+              {provider.deleteBy && (
+                <Descriptions.Item label="删除人">
+                  <Link to={`/organization/user/${provider.deleteBy}/info`}>{provider.deleteBy}</Link>
+                </Descriptions.Item>
+              )}
             </Descriptions>
           </Card>
         </Col>
