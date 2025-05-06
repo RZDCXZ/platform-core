@@ -16,7 +16,11 @@ import { CreateCharacterModal } from "./create-character";
 import { DeleteCharacterModal } from "./delete-character";
 import { Character } from "@/features/character";
 
-export function CharacterTable({ columns }: { columns: ColumnDef<Character, any>[] }) {
+export function CharacterTable({
+  columns,
+}: {
+  columns: ColumnDef<Character, any>[];
+}) {
   const {
     characters,
     handlePageChange,
@@ -37,7 +41,7 @@ export function CharacterTable({ columns }: { columns: ColumnDef<Character, any>
             <CharacterTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline "
+                className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"

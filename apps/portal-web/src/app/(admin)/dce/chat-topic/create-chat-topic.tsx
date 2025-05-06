@@ -9,27 +9,26 @@ import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { useChatTopic } from "./use-chat-topic";
 
 export function CreateChatTopicModal() {
-  const {
-    createRef,
-    createControl,
-    handleCreateChatTopic
-  } = useChatTopic();
+  const { createRef, createControl, handleCreateChatTopic, isLoading } =
+    useChatTopic();
+
   return (
     <Modal backdrop ref={createRef}>
-      <form method="dialog">
-        <Button
-          aria-label="Close modal"
-          className="absolute right-2 top-2"
-          color="ghost"
-          shape="circle"
-          size="sm"
-        >
-          <X className="h-4" />
-        </Button>
-      </form>
-      <ModalHeader className="font-bold">创建聊天主题</ModalHeader>
-      <ModalBody>
-        <FormLayout>
+      <form onSubmit={handleCreateChatTopic}>
+        <form method="dialog">
+          <Button
+            aria-label="Close modal"
+            className="absolute right-2 top-2 !outline-none"
+            color="ghost"
+            shape="circle"
+            size="sm"
+          >
+            <X className="h-4" />
+          </Button>
+        </form>
+        <ModalHeader className="font-bold">创建聊天主题</ModalHeader>
+        <ModalBody>
+          <FormLayout>
             <FormContainer className="gap-8">
               <FormItem>
                 <FormLabel htmlFor="title" title="聊天主题标题" />
@@ -43,18 +42,23 @@ export function CreateChatTopicModal() {
                 />
               </FormItem>
             </FormContainer>
-        </FormLayout>
-      </ModalBody>
-      <ModalActions>
-        <form method="dialog">
-          <Button color="error" data-cy="delete-confirmation-cancel" size="sm">
-            取消
+          </FormLayout>
+        </ModalBody>
+        <ModalActions>
+          <form method="dialog">
+            <Button
+              color="error"
+              data-cy="delete-confirmation-cancel"
+              size="sm"
+            >
+              取消
+            </Button>
+          </form>
+          <Button color="primary" disabled={isLoading} size="sm" type="submit">
+            确定
           </Button>
-        </form>
-        <Button color="primary" onClick={handleCreateChatTopic} size="sm">
-          确定
-        </Button>
-      </ModalActions>
+        </ModalActions>
+      </form>
     </Modal>
   );
 }

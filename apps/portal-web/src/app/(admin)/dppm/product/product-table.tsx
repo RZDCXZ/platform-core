@@ -42,7 +42,7 @@ export function ProductTable() {
           <div className="flex justify-between items-center flex-none">
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline ml-auto"
+                className="!no-underline ml-auto !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"

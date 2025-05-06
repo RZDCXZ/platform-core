@@ -47,7 +47,7 @@ export function EditPortalStoreList() {
               requiredPermissions={[permissions.partnerProfile.create]}
             >
               <Button
-                className="!no-underline "
+                className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"
@@ -106,86 +106,87 @@ export function EditPortalStoreList() {
           </form>
         </ModalActions>
       </Modal>
-      <Modal backdrop ref={createRef} className="!overflow-visible" >
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">创建店铺</ModalHeader>
-        <ModalBody>
-          <FormLayout>
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="name" title="店铺名" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="name"
-                  name="name"
-                  placeholder="店铺名"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="reseller" title="经销商" />
-                <FormSelect
-                  className="w-full border-0 text-base"
-                  control={control}
-                  id="reseller"
-                  instanceId="reseller"
-                  name="reseller"
-                  options={resellers}
-                  placeholder="经销商"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="outboundType" title="销售类型" />
-                <FormSelect
-                  className="w-full border-0 text-base"
-                  control={control}
-                  id="outboundType"
-                  instanceId="outboundType"
-                  name="outboundType"
-                  options={[
-                    { label: "零售", value: "RETAIL" },
-                    { label: "批发", value: "WHOLESALE" },
-                  ]}
-                  placeholder="销售类型"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-          </FormLayout>
-        </ModalBody>
-        <ModalActions>
+      <Modal backdrop ref={createRef} className="!overflow-visible">
+        <form onSubmit={handleCreateStore}>
           <form method="dialog">
             <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
+              aria-label="Close modal"
+              className="absolute right-2 top-2 !outline-none"
+              color="ghost"
+              shape="circle"
               size="sm"
             >
-              取消
+              <X className="h-4" />
             </Button>
           </form>
-          <form method="dialog">
+          <ModalHeader className="font-bold">创建店铺</ModalHeader>
+          <ModalBody>
+            <FormLayout>
+              <FormContainer className="gap-8">
+                <FormItem>
+                  <FormLabel htmlFor="name" title="店铺名" />
+                  <FormInput
+                    className="w-full !border-0 focus:!outline-0"
+                    control={control}
+                    id="name"
+                    name="name"
+                    placeholder="店铺名"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="reseller" title="经销商" />
+                  <FormSelect
+                    className="w-full border-0 text-base"
+                    control={control}
+                    id="reseller"
+                    instanceId="reseller"
+                    name="reseller"
+                    options={resellers}
+                    placeholder="经销商"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="outboundType" title="销售类型" />
+                  <FormSelect
+                    className="w-full border-0 text-base"
+                    control={control}
+                    id="outboundType"
+                    instanceId="outboundType"
+                    name="outboundType"
+                    options={[
+                      { label: "零售", value: "RETAIL" },
+                      { label: "批发", value: "WHOLESALE" },
+                    ]}
+                    placeholder="销售类型"
+                    size="sm"
+                  />
+                </FormItem>
+              </FormContainer>
+            </FormLayout>
+          </ModalBody>
+          <ModalActions>
+            <form method="dialog">
+              <Button
+                color="error"
+                data-cy="delete-confirmation-cancel"
+                size="sm"
+              >
+                取消
+              </Button>
+            </form>
             <Button
               color="primary"
               data-cy="delete-confirmation"
-              onClick={handleCreateStore}
+              disabled={isLoading}
               size="sm"
+              type="submit"
             >
               确定
             </Button>
-          </form>
-        </ModalActions>
+          </ModalActions>
+        </form>
       </Modal>
     </>
   );

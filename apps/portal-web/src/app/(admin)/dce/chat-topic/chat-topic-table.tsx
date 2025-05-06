@@ -14,7 +14,11 @@ import { DeleteChatTopicModal } from "./delete-chat-topic";
 import { useChatTopic } from "./use-chat-topic";
 import ChatTopicTab from "./chat-topic-tab";
 
-export function ChatTopicTable({ columns }: { columns: ColumnDef<ChatTopic, any>[] }) {
+export function ChatTopicTable({
+  columns,
+}: {
+  columns: ColumnDef<ChatTopic, any>[];
+}) {
   const {
     chatTopics,
     handlePageChange,
@@ -35,7 +39,7 @@ export function ChatTopicTable({ columns }: { columns: ColumnDef<ChatTopic, any>
             <ChatTopicTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline "
+                className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"

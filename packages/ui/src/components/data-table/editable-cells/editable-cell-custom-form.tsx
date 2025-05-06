@@ -71,43 +71,47 @@ export function EditableCellCustomForm({
         className="!ui-w-[800px] !ui-max-w-[800px]"
         ref={editModalRef}
       >
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="ui-absolute ui-right-2 ui-top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="ui-h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="ui-font-bold">编辑{title}</ModalHeader>
-        <ModalBody>{renderEdit()}</ModalBody>
-        <ModalActions>
+        <form
+          onSubmit={async () => {
+            const shouldClose = await onSubmit();
+            if (shouldClose) {
+              editModalRef.current?.close();
+            }
+          }}
+        >
           <form method="dialog">
             <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
+              aria-label="Close modal"
+              className="ui-absolute ui-right-2 ui-top-2"
+              color="ghost"
+              shape="circle"
               size="sm"
             >
-              取消
+              <X className="ui-h-4" />
             </Button>
           </form>
-          <Button
-            color="primary"
-            data-cy="delete-confirmation"
-            onClick={async () => {
-              const shouldClose = await onSubmit();
-              if (shouldClose) {
-                editModalRef.current?.close();
-              }
-            }}
-            size="sm"
-          >
-            确定
-          </Button>
-        </ModalActions>
+          <ModalHeader className="ui-font-bold">编辑{title}</ModalHeader>
+          <ModalBody>{renderEdit()}</ModalBody>
+          <ModalActions>
+            <form method="dialog">
+              <Button
+                color="error"
+                data-cy="delete-confirmation-cancel"
+                size="sm"
+              >
+                取消
+              </Button>
+            </form>
+            <Button
+              color="primary"
+              data-cy="delete-confirmation"
+              size="sm"
+              type="submit"
+            >
+              确定
+            </Button>
+          </ModalActions>
+        </form>
       </Modal>
     </>
   );

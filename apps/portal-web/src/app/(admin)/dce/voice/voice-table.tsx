@@ -35,7 +35,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
             <VoiceTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline "
+                className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"

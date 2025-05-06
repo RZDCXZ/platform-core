@@ -19,67 +19,71 @@ import { useCreatePartner } from "./use-create-partner";
 
 function CreatePartner() {
   const { control, onSubmit, isLoading, scopeOptions } = useCreatePartner();
+
   return (
     <Card>
       <CardBody>
-        <FormLayout className="lg:grid-cols-4">
-          <FormContainer className="gap-8">
-            <FormItem>
-              <FormLabel htmlFor="name" title="名称" />
-              <FormInput
-                className="w-full !border-0 focus:!outline-0"
-                control={control}
-                data-cy="partner-name"
-                id="name"
-                name="name"
-                placeholder="名称"
+        <form onSubmit={onSubmit}>
+          <FormLayout className="lg:grid-cols-4">
+            <FormContainer className="gap-8">
+              <FormItem>
+                <FormLabel htmlFor="name" title="名称" />
+                <FormInput
+                  className="w-full !border-0 focus:!outline-0"
+                  control={control}
+                  data-cy="partner-name"
+                  id="name"
+                  name="name"
+                  placeholder="名称"
+                  size="sm"
+                />
+              </FormItem>
+              <FormItem>
+                <FormLabel htmlFor="loginNsKey" title="Login Ns Key" />
+                <FormSelect
+                  className="w-full border-0 text-base"
+                  control={control}
+                  data-cy="partner-login-ns-key"
+                  id="loginNsKey"
+                  instanceId="loginNsKey"
+                  name="loginNsKey"
+                  options={scopeOptions}
+                  placeholder="Login Ns Key"
+                  size="sm"
+                />
+              </FormItem>
+              <FormItem>
+                <FormLabel
+                  htmlFor="loginEmailDomain"
+                  title="Login Email Domain"
+                />
+                <FormInput
+                  className="w-full !border-0 focus:!outline-0"
+                  control={control}
+                  data-cy="partner-login-email-domain"
+                  id="loginEmailDomain"
+                  name="loginEmailDomain"
+                  placeholder="Login Email Domain"
+                  size="sm"
+                />
+              </FormItem>
+            </FormContainer>
+            <FormAction className="justify-start">
+              <Button
+                className="w-full lg:w-[calc(25%-44px)]"
+                color="primary"
+                data-cy="save-button"
+                disabled={isLoading}
+                loading={isLoading}
                 size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="loginNsKey" title="Login Ns Key" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={control}
-                data-cy="partner-login-ns-key"
-                id="loginNsKey"
-                instanceId="loginNsKey"
-                name="loginNsKey"
-                options={scopeOptions}
-                placeholder="Login Ns Key"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel
-                htmlFor="loginEmailDomain"
-                title="Login Email Domain"
-              />
-              <FormInput
-                className="w-full !border-0 focus:!outline-0"
-                control={control}
-                data-cy="partner-login-email-domain"
-                id="loginEmailDomain"
-                name="loginEmailDomain"
-                placeholder="Login Email Domain"
-                size="sm"
-              />
-            </FormItem>
-          </FormContainer>
-          <FormAction className="justify-start">
-            <Button
-              className="w-full lg:w-[calc(25%-44px)]"
-              color="primary"
-              data-cy="save-button"
-              loading={isLoading}
-              onClick={onSubmit}
-              size="sm"
-              startIcon={<Check size={18} />}
-            >
-              保存
-            </Button>
-          </FormAction>
-        </FormLayout>
+                startIcon={<Check size={18} />}
+                type="submit"
+              >
+                保存
+              </Button>
+            </FormAction>
+          </FormLayout>
+        </form>
       </CardBody>
     </Card>
   );
