@@ -36,11 +36,13 @@ const PhoneQuickAuthOperator: React.FC<PhoneQuickAuthOperatorProps> = ({ value, 
   }, [phoneQuickAuth]);
 
   const changeStatus = (status: PhoneQuickAuthStatus) => {
-    const newPhoneQuickAuth = {
-      ...phoneQuickAuth,
-      status,
-    };
-    setPhoneQuickAuth(newPhoneQuickAuth);
+    setPhoneQuickAuth((phoneQuickAuth) => {
+      const newPhoneQuickAuth = {
+        ...phoneQuickAuth,
+        status,
+      };
+      return newPhoneQuickAuth;
+    });
   };
 
   const menuItems = React.useMemo(() => {
