@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { listAllResellers } from "@/app/(admin)/partner-profile/wdt/action";
+import { listResellerByPartner } from "@/app/(admin)/partner-profile/wdt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
 import type { User } from "@/features/user";
@@ -26,7 +26,7 @@ async function EditPortalStorelicationPage() {
   }));
   const id = result?.id || "";
   // 经销商
-  const { data: resultData = [] } = await listAllResellers();
+  const { data: resultData = [] } = await listResellerByPartner({bu:result?.loginNsKey});
   const resellers = resultData.map((item) => ({
     value: item.id,
     label: item.name,

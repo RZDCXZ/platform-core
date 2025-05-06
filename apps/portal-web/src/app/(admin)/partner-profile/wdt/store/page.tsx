@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { listAllResellers } from "@/app/(admin)/partner-profile/wdt/action";
+import {  listResellerByPartner } from "@/app/(admin)/partner-profile/wdt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -21,7 +21,7 @@ async function PortalStorelicationPage() {
   const { data: result } = await getwdt(user.scope);
   const storeList = result?.syncConfigWdtWeiWaiXuLie?.store || [];
   // 经销商
-  const { data: resellers = [] } = await listAllResellers();
+  const { data: resellers = [] } = await listResellerByPartner({bu:result?.loginNsKey});
   return (
     <PageContainer
       breadCrumbItems={[
