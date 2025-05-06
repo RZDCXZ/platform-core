@@ -103,7 +103,7 @@ export function EditPortalAppList() {
           </form>
         </ModalActions>
       </Modal>
-      <Modal backdrop ref={createRef}>
+      <Modal backdrop ref={createRef} className="!overflow-visible">
         <form method="dialog">
           <Button
             aria-label="Close modal"

@@ -9,7 +9,7 @@ import { useTrigger } from "@/app/(admin)/dce/chat-topic/trigger-info/use-trigge
 export function CreateTriggerModal() {
   const { createTriggerRef, createControl, handleCreateTrigger } = useTrigger();
   return (
-    <Modal backdrop ref={createTriggerRef} className="overflow-visible">
+    <Modal backdrop ref={createTriggerRef} className="!overflow-visible">
       <form method="dialog">
         <Button
           aria-label="Close modal"

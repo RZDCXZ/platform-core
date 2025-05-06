@@ -14,7 +14,7 @@ export function CreateTriggerModal() {
     triggerOptions,
   } = useTrigger();
   return (
-    <Modal backdrop ref={createTriggerRef} className="overflow-visible">
+    <Modal backdrop ref={createTriggerRef} className="!overflow-visible">
       <form method="dialog">
         <Button
           aria-label="Close modal"
