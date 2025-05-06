@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -11,7 +10,6 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
@@ -23,40 +21,9 @@ export class ProviderService {
   constructor(
     @InjectModel(Provider.name)
     private readonly ProviderModel: Model<ProviderDocument>,
-    private readonly projectService: ProjectService,
   ) {}
 
-  async checkProject(projectId: string) {
-    const project = await this.projectService.get(projectId);
-    if (!project) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_NOT_FOUND,
-        message: `Project ${projectId} not found.`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${projectId} not found.`,
-          },
-        ],
-      });
-    }
-
-    if (project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${projectId} is deleted`,
-          },
-        ],
-      });
-    }
-  }
-
   async create(createDto: CreateProviderDto): Promise<ProviderDocument> {
-    await this.checkProject(createDto.projectId);
     const created = new this.ProviderModel(changeProjectDto(createDto));
     return created.save();
   }
@@ -88,9 +55,6 @@ export class ProviderService {
     id: string,
     updateDto: UpdateProviderDto,
   ): Promise<ProviderDocument | null> {
-    if (updateDto.projectId) {
-      await this.checkProject(updateDto.projectId);
-    }
     return this.ProviderModel.findByIdAndUpdate(
       id,
       changeProjectDto(updateDto),

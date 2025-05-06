@@ -1,6 +1,5 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
-  BadRequestException,
   HttpStatus,
   Injectable,
   NotFoundException,
@@ -13,7 +12,6 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
 
 import { CreateRecipientDto } from "./dto/create-recipient.dto";
 import { ListRecipientQuery } from "./dto/list-recipient.dto";
@@ -25,39 +23,9 @@ export class RecipientService {
   constructor(
     @InjectModel(Recipient.name)
     private readonly RecipientModel: Model<RecipientDocument>,
-    private readonly projectService: ProjectService,
   ) {}
 
   async checkParams(dto: CreateRecipientDto | UpdateRecipientDto) {
-    if (dto.projectId) {
-      const project = await this.projectService.get(dto.projectId);
-      if (!project) {
-        throw new NotFoundException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${dto.projectId} not found.`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} not found.`,
-            },
-          ],
-        });
-      }
-
-      if (project.deleteAt) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_DELETED,
-          message: `Project ${dto.projectId} is deleted`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} is deleted`,
-            },
-          ],
-        });
-      }
-    }
-
     if (dto.userId) {
       const user = await getUser({ path: { userId: dto.userId } });
       if (!user) {

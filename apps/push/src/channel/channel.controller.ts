@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -10,6 +11,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -20,10 +22,12 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { Project } from "src/project/entities/project.entity";
 
 import { ChannelService } from "./channel.service";
 import { CreateChannelDto } from "./dto/create-channel.dto";
@@ -46,7 +50,20 @@ export class ChannelController {
     type: Channel,
   })
   @Post()
-  async create(@Body() createDto: CreateChannelDto) {
+  async create(@Req() req: Request, @Body() createDto: CreateChannelDto) {
+    const project = lodash.get(req, "state.project") as unknown as Project;
+    if (project.deleteAt) {
+      throw new BadRequestException({
+        code: errCodes.PROJECT_DELETED,
+        message: `Project ${createDto.projectId} is deleted`,
+        details: [
+          {
+            field: "projectId",
+            message: `Project ${createDto.projectId} is deleted`,
+          },
+        ],
+      });
+    }
     const channel = await this.channelService.create(createDto);
     return channel;
   }
@@ -108,9 +125,23 @@ export class ChannelController {
   })
   @Patch(":channelId")
   async update(
+    @Req() req: Request,
     @Param("channelId") channelId: string,
     @Body() updateDto: UpdateChannelDto,
   ) {
+    const project = lodash.get(req, "state.project") as unknown as Project;
+    if (project && project.deleteAt) {
+      throw new BadRequestException({
+        code: errCodes.PROJECT_DELETED,
+        message: `Project ${updateDto.projectId} is deleted`,
+        details: [
+          {
+            field: "projectId",
+            message: `Project ${updateDto.projectId} is deleted`,
+          },
+        ],
+      });
+    }
     const channel = await this.channelService.update(channelId, updateDto);
     if (!channel)
       throw new NotFoundException({

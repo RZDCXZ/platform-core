@@ -13,7 +13,6 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
 import { RecipientService } from "src/recipient/recipient.service";
 
@@ -27,41 +26,11 @@ export class DeviceService {
   constructor(
     @InjectModel(Device.name)
     private readonly DeviceModel: Model<DeviceDocument>,
-    private readonly projectService: ProjectService,
     private readonly providerService: ProviderService,
     private readonly recipientService: RecipientService,
   ) {}
 
   async checkParams(dto: CreateDeviceDto | UpdateDeviceDto, id?: string) {
-    if (dto.projectId) {
-      const project = await this.projectService.get(dto.projectId);
-      if (!project) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${dto.projectId} not found.`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} not found.`,
-            },
-          ],
-        });
-      }
-
-      if (project.deleteAt) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_DELETED,
-          message: `Project ${dto.projectId} is deleted`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} is deleted`,
-            },
-          ],
-        });
-      }
-    }
-
     /**
      * update接口可能未传projectId，需要根据deviceId来获取projectId
      * 用于判断provider和userId对应的recipient的projectId是否与device的projectId一致

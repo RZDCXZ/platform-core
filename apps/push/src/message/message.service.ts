@@ -77,22 +77,6 @@ export class MessageService {
   ) {}
 
   async checkParams(dto: CreateMessageDto | UpdateMessageDto, id?: string) {
-    if (dto.projectId) {
-      const project = await this.projectService.get(dto.projectId);
-      if (!project) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${dto.projectId} not found.`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} not found.`,
-            },
-          ],
-        });
-      }
-    }
-
     let projectId = dto.projectId;
     if (id && !projectId) {
       const message = await this.get(id);

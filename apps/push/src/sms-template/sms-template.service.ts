@@ -11,7 +11,6 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
@@ -27,7 +26,6 @@ export class SMSTemplateService {
   constructor(
     @InjectModel(SMSTemplate.name)
     private readonly SMSTemplateModel: Model<SMSTemplateDocument>,
-    private readonly projectService: ProjectService,
     private readonly providerService: ProviderService,
   ) {}
 
@@ -35,35 +33,6 @@ export class SMSTemplateService {
     dto: CreateSMSTemplateDto | UpdateSMSTemplateDto,
     id?: string,
   ) {
-    if (dto.projectId) {
-      const project = await this.projectService.get(dto.projectId);
-      if (!project) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${dto.projectId} not found.`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} not found.`,
-            },
-          ],
-        });
-      }
-
-      if (project.deleteAt) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_DELETED,
-          message: `Project ${dto.projectId} is deleted`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} is deleted`,
-            },
-          ],
-        });
-      }
-    }
-
     let projectId = dto.projectId;
     if (id && !projectId) {
       const smsTemplate = await this.get(id);
@@ -133,7 +102,6 @@ export class SMSTemplateService {
     updateDto: UpdateSMSTemplateDto,
   ): Promise<SMSTemplateDocument | null> {
     await this.checkParams(updateDto, id);
-    console.log(changeProjectDto(updateDto));
     return this.SMSTemplateModel.findByIdAndUpdate(
       id,
       changeProjectDto(updateDto),

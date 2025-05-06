@@ -23,6 +23,7 @@ import { DeviceModule } from "./device/device.module";
 import { HelloController } from "./hello.controller";
 import { MessageModule } from "./message/message.module";
 import { PortalClientModule } from "./portal-client";
+import { LoadProjectMiddleware } from "./project/project-load.middleware";
 import { ProjectModule } from "./project/project.module";
 import { ProviderModule } from "./provider/provider.module";
 import { RecipientModule } from "./recipient/recipient.module";
@@ -87,6 +88,7 @@ export class AppModule implements NestModule {
 
   configure(consumer: MiddlewareConsumer): void {
     consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadProjectMiddleware).exclude("/hello").forRoutes("*");
   }
 
   async onModuleDestroy() {

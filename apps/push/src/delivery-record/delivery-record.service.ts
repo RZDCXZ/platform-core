@@ -18,7 +18,6 @@ import { changeProjectDto } from "src/common/change-project-dto";
 import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MessageService } from "src/message/message.service";
-import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
 import { RecipientService } from "src/recipient/recipient.service";
 
@@ -58,7 +57,6 @@ export class DeliveryRecordService {
   constructor(
     @InjectModel(DeliveryRecord.name)
     private readonly DeliveryRecordModel: Model<DeliveryRecordDocument>,
-    private readonly projectService: ProjectService,
     private readonly providerService: ProviderService,
     @Inject(forwardRef(() => MessageService))
     private readonly messageService: MessageService,
@@ -69,22 +67,6 @@ export class DeliveryRecordService {
     dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto,
     id?: string,
   ) {
-    if (dto.projectId) {
-      const project = await this.projectService.get(dto.projectId);
-      if (!project) {
-        throw new NotFoundException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${dto.projectId} not found.`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} not found.`,
-            },
-          ],
-        });
-      }
-    }
-
     let projectId = dto.projectId;
     if (id && !projectId) {
       const deliveryRecord = await this.get(id);
