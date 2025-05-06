@@ -1,20 +1,20 @@
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
-import { Types, Connection } from "mongoose";
+import { Connection, Types } from "mongoose";
 import request from "supertest";
 
 import { AgentService } from "src/agent";
-import { JwtPayload } from "src/auth";
+import { AuthModule, JwtAuthGuard, JwtPayload } from "src/auth";
 import { CreateGearDto, GearService } from "src/gear";
 import { MongoErrorsInterceptor } from "src/mongo";
-import { CreateProjectDto, ProjectService } from "src/project";
+import { CreateProjectDto, ProjectModule, ProjectService } from "src/project";
 import { RedisModule } from "src/redis";
 
-import { AppModule } from "../src/app.module";
 import { settings } from "../src/config/settings";
 const mockProject = (key = "key"): CreateProjectDto => ({
   name: faker.lorem.words(),
@@ -44,7 +44,18 @@ describe("Project crud (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule, RedisModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        ProjectModule,
+        RedisModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();

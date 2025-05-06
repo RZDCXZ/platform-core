@@ -1,14 +1,23 @@
+import fs from "fs";
+
 import { INestApplication } from "@nestjs/common";
-import { JwtService } from "@nestjs/jwt";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { JwtModule, JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import {
+  AccessControlModule,
+  AuthAccessControlGuard,
+} from "src/access-control";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config/settings";
-import { UserDocument, UserService } from "src/user";
+import { MeModule } from "src/me";
+import { SessionModule } from "src/session";
+import { UserDocument, UserModule, UserService } from "src/user";
 
 describe("Access control (e2e)", () => {
   let app: INestApplication;
@@ -20,7 +29,36 @@ describe("Access control (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AccessControlModule,
+        AuthModule,
+        UserModule,
+        MeModule,
+        SessionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+        {
+          provide: APP_GUARD,
+          useFactory: (reflector, accessControlService) => {
+            return new AuthAccessControlGuard(reflector, accessControlService);
+          },
+          inject: [Reflector, AccessControlService],
+        },
+      ],
     })
       .overrideProvider(AccessControlService)
       .useFactory({

@@ -1,17 +1,22 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import { INestApplication } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { CaptchaPurpose, CaptchaService } from "src/captcha";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { CaptchaModule, CaptchaPurpose, CaptchaService } from "src/captcha";
 import { Role } from "src/common";
 import { settings } from "src/config/settings";
-import { NamespaceService } from "src/namespace";
+import { MeModule } from "src/me";
+import { NamespaceModule, NamespaceService } from "src/namespace";
 import { SessionWithToken } from "src/session";
-import { UserService } from "src/user";
+import { UserModule, UserService } from "src/user";
 import { UserDocument } from "src/user/entities/user.entity";
 
 const scope = "test3";
@@ -30,7 +35,29 @@ describe("reset password (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AuthModule,
+        UserModule,
+        NamespaceModule,
+        CaptchaModule,
+        MeModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();

@@ -1,18 +1,21 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { JwtService } from "@nestjs/jwt";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule, JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { JwtPayload } from "src/auth";
+import { AuthModule, JwtAuthGuard, JwtPayload } from "src/auth";
 import { Role } from "src/common";
 import { settings } from "src/config/settings";
+import { MeModule } from "src/me";
 import { MongoErrorsInterceptor } from "src/mongo";
-import { NamespaceService } from "src/namespace";
-import { UserService } from "src/user";
+import { NamespaceModule, NamespaceService } from "src/namespace";
+import { UserModule, UserService } from "src/user";
 
 describe("User crud (e2e)", () => {
   let app: INestApplication;
@@ -25,7 +28,28 @@ describe("User crud (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AuthModule,
+        UserModule,
+        NamespaceModule,
+        MeModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();

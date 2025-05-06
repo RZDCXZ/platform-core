@@ -1,28 +1,27 @@
 import { faker } from "@faker-js/faker";
 import {
+  client,
   createNamespace,
   createUser,
-  getNamespace,
-  User,
-  Namespace,
   CreateUserDto,
-  login,
   deleteUser,
-  client,
+  getNamespace,
+  login,
+  Namespace,
+  User,
 } from "@haivivi/auth-sdk-ts-fetch/src";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection, Types } from "mongoose";
 import request from "supertest";
 
-import { JwtPayload } from "src/auth";
+import { AuthModule, JwtPayload } from "src/auth";
 import { GearService } from "src/gear";
 import { MongoErrorsInterceptor } from "src/mongo";
-import { CreateProjectDto, ProjectService } from "src/project";
+import { CreateProjectDto, ProjectModule, ProjectService } from "src/project";
 
-import { AppModule } from "../src/app.module";
 import { settings } from "../src/config/settings";
 
 const ns = "pal";
@@ -51,7 +50,7 @@ describe("Gear crud (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AuthModule, ProjectModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();

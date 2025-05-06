@@ -1,15 +1,24 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import { deleteUser, User } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule } from "@nestjs/jwt";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
-import { Device, DeviceService, DeviceStockStatus } from "src/device";
-import { Reseller, ResellerService } from "src/reseller";
+import {
+  Device,
+  DeviceModule,
+  DeviceService,
+  DeviceStockStatus,
+} from "src/device";
+import { Reseller, ResellerModule, ResellerService } from "src/reseller";
 import { StockTxnOutboundType, StockTxnStatus } from "src/stock-txn";
 
 import { mockUser } from "./factory";
@@ -27,7 +36,27 @@ describe("create-report (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        DeviceModule,
+        ResellerModule,
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
