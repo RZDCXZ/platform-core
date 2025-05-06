@@ -33,7 +33,7 @@ export const getDeviceGenRecordsColumns = (props): AdColumnsType<DeviceGenRecord
     {
       title: '系列',
       dataIndex: 'series',
-      compute: (series) => series.seriesName,
+      compute: (series) => series?.seriesName,
     },
     {
       title: '生产批次',
