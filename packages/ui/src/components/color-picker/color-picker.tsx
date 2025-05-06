@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes, ReactElement } from "react";
-import { forwardRef, useState, useRef, useEffect, useCallback } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 
 import type { ColorResult } from "react-color";
 import { ChromePicker } from "react-color";
@@ -32,6 +32,7 @@ export type ColorPickerProps = Omit<
     showAlpha?: boolean;
     placeholder?: string;
     onChange?: (color: string) => void;
+    onChangeComplete?: (color: string) => void;
   };
 
 export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
@@ -53,13 +54,13 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       showAlpha = false,
       placeholder = "请选择颜色",
       onChange,
+      onChangeComplete,
     },
     ref,
   ): ReactElement => {
     const [isOpen, setIsOpen] = useState(false);
-    const [currentColor, setCurrentColor] = useState(
-      value || defaultValue || "",
-    );
+    const initColor = value || defaultValue || "";
+    const [currentColor, setCurrentColor] = useState(initColor);
     const pickerRef = useRef<HTMLDivElement>(null);
 
     const classes = cn(
@@ -95,6 +96,12 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         document.removeEventListener("mousedown", handleClickOutside);
       };
     }, []);
+
+    useEffect(() => {
+      if (!isOpen && onChangeComplete && currentColor !== initColor) {
+        onChangeComplete(currentColor);
+      }
+    }, [isOpen, onChangeComplete, currentColor, initColor]);
 
     const handleColorChange = useCallback(
       (colorResult: ColorResult) => {
