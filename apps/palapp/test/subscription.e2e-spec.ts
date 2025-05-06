@@ -7,13 +7,15 @@ import {
   deleteSubscription,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import {
@@ -22,7 +24,7 @@ import {
   PlanPeriodEnum,
   PlanTypeEnum,
 } from "src/plan";
-import { PalAppSubscription } from "src/subscription";
+import { PalAppSubscription, SubscriptionModule } from "src/subscription";
 import { PalAppUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -40,7 +42,18 @@ describe("Subscription (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        SubscriptionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();

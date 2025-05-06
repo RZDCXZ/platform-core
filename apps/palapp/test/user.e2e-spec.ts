@@ -11,13 +11,17 @@ import {
   deleteSubscription,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { ThrottlerModule, seconds } from "@nestjs/throttler";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
+import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import {
@@ -27,6 +31,7 @@ import {
   PlanTypeEnum,
 } from "src/plan";
 import { PalAppSubscription } from "src/subscription";
+import { UserModule } from "src/user";
 import { PalAppMembership } from "src/user/entities/membership.entity";
 import { PalAppPayment } from "src/user/entities/payment.entity";
 import { PalAppUser } from "src/user/entities/user.entity";
@@ -49,7 +54,26 @@ describe("User (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        UserModule,
+        ThrottlerModule.forRootAsync({
+          useFactory: () => {
+            return {
+              throttlers: [{ ttl: seconds(60), limit: 10 }],
+              storage: new ThrottlerStorageRedisService(settings.redis),
+            };
+          },
+        }),
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();

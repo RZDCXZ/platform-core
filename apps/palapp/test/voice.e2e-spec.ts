@@ -9,16 +9,17 @@ import {
   TtsModel,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
-import { PalAppVoice } from "src/voice";
+import { PalAppVoice, VoiceModule } from "src/voice";
 
 import { mockUser } from "./factory/user";
 
@@ -33,7 +34,12 @@ describe("Voice (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        VoiceModule,
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();

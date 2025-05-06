@@ -1,5 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { INestApplication } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
 import { JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
@@ -7,8 +8,15 @@ import { AccessControlService } from "@repo/shared-module/access-control/access-
 import { Types, Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import {
+  AccessControlModule,
+  PalappAccessControlGuard,
+} from "src/access-control";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { settings } from "src/config";
+import { SettingsModule } from "src/settings/settings.module";
+import { VirtualDeviceModule } from "src/virtual-device";
 
 describe("Access control (e2e)", () => {
   let app: INestApplication;
@@ -18,7 +26,30 @@ describe("Access control (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AccessControlModule,
+        AuthModule,
+        AuthClientModule,
+        VirtualDeviceModule,
+        SettingsModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+        {
+          provide: APP_GUARD,
+          useFactory: (reflector, accessControlService) => {
+            return new PalappAccessControlGuard(
+              reflector,
+              accessControlService,
+            );
+          },
+          inject: [Reflector, AccessControlService],
+        },
+      ],
     })
       .overrideProvider(AccessControlService)
       .useFactory({

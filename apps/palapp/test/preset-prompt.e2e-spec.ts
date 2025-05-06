@@ -10,10 +10,11 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
-import { PalAppPresetPrompt } from "src/preset-prompt";
+import { PalAppPresetPrompt, PresetPromptModule } from "src/preset-prompt";
 import { PalAppUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -28,7 +29,12 @@ describe("Preset prompt (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        PresetPromptModule,
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();

@@ -7,19 +7,23 @@ import {
   deleteVirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { Types, Connection } from "mongoose";
+import { Connection, Types } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
+import { FieldNullMiddleware } from "src/common/field-null.middleware";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
 import {
   PalAppAchievementProgress,
   PalAppVirtualDevice,
   ProgressStatusEnum,
+  VirtualDeviceModule,
 } from "src/virtual-device";
 
 import { mockUser } from "./factory/user";
@@ -38,10 +42,22 @@ describe("Achievement progress (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        VirtualDeviceModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
+    app.use(new FieldNullMiddleware().use);
     app.useGlobalPipes(
       new ValidationPipe({ transform: true, whitelist: true }),
     );
@@ -141,7 +157,6 @@ describe("Achievement progress (e2e)", () => {
     const AchievementProgressList1 = listAchievementProgressResp1.body;
     expect(AchievementProgressList1).toBeDefined();
     expect(AchievementProgressList1).toHaveLength(1);
-
     expect(AchievementProgressList1[0].achievement).toBeUndefined();
     expect(AchievementProgressList1[0].achievementType).toBeUndefined();
 
