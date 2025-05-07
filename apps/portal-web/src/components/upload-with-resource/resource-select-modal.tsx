@@ -18,7 +18,7 @@ import {
   listResourceByPartner,
 } from "@/app/(admin)/action";
 import type { Resource } from "@/features/resource";
-import type { ResourceLabel } from "@/features/resource-label";
+import type { PresetLabelKey, ResourceLabel } from "@/features/resource-label";
 
 export type ResourceSelectType =
   | "image/"
@@ -61,11 +61,13 @@ export function ResourceSelectModal({
   onSelcted,
   onClose,
   allowedTypes,
+  presetLabelKeys = [],
 }: {
   open: boolean;
   onClose?: () => void;
   onSelcted: ((url: string) => void) | undefined;
   allowedTypes?: ResourceSelectType[]; // ✅ 使用约束类型
+  presetLabelKeys?: PresetLabelKey[];
 }) {
   const modalRef = useRef<HTMLDialogElement | null>(null);
   const [labels, setLabels] = useState<ResourceLabel[]>([]);
@@ -83,9 +85,11 @@ export function ResourceSelectModal({
 
   useEffect(() => {
     setLoading(true);
-    listPresetResourceLabelByPartner()
+    listPresetResourceLabelByPartner(presetLabelKeys)
       .then((res) => {
-        setLabels(res.data ?? []);
+        const labels = res.data ?? [];
+        setLabels(labels);
+        setSelectedLabelIds(labels.map((label) => label.id) ?? []);
       })
       .catch((err) => {
         // eslint-disable-next-line no-console -- 错误日志

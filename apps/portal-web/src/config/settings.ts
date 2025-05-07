@@ -43,8 +43,4 @@ export const settings = env({
     maxSockets: 3000,
     prefix: ""
   },
-  resource: {
-    presetLabels:
-      "character_avatar,author_avatar,character_image,original_voice",
-  },
 });

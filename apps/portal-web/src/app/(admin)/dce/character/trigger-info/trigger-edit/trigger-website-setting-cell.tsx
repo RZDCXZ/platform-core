@@ -12,18 +12,18 @@ import {
 } from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
 
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
-import { FormUploadWithResource } from "@/components/upload-with-resource";
-import { EditableCellCustomForm } from "@repo/ui/data-table";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
-import { useForm } from "react-hook-form";
 import {
   triggerMediaAssetsSchema,
   triggerWebsiteSettingsSchema,
   TriggerWebsiteSettingsSchemaType,
 } from "@/app/(admin)/dce/character/schema";
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
+import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormUploadWithResource } from "@/components/upload-with-resource";
+import { EditableCellCustomForm } from "@repo/ui/data-table";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput } from "@repo/ui/forms";
+import { useForm } from "react-hook-form";
 
 export function TriggerWebsiteSettingView({
   setting,

@@ -16,6 +16,7 @@ import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import type { Character } from "@/features/character";
 
+import { PresetLabelKey } from "@/features/resource-label";
 import type { EditCharacterAuthorInfoSchemaType } from "../schema";
 import { editCharacterAuthorInfoSchema } from "../schema";
 import { useCharacter } from "../use-character";
@@ -131,6 +132,7 @@ export function AuthorInfoEditCell({
                 listType="media"
                 mode="media"
                 name="designer.avatar"
+                presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
               />
             </FormItem>
             <FormItem>
@@ -155,6 +157,7 @@ export function AuthorInfoEditCell({
                 listType="media"
                 mode="media"
                 name="animator.avatar"
+                presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
               />
             </FormItem>
           </FormContainer>

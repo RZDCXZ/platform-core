@@ -6,14 +6,16 @@ import { FormUpload, type FormUploadProps } from "@repo/ui/forms";
 import { Package } from "@repo/ui/icons";
 import type { FieldPath, FieldValues } from "react-hook-form";
 
-import { ResourceSelectModal } from "./resource-select-modal";
+import { PresetLabelKey } from "@/features/resource-label";
 import type { ResourceSelectType } from "./resource-select-modal";
+import { ResourceSelectModal } from "./resource-select-modal";
 
 type FormUploadWithResourceProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > = Omit<FormUploadProps<TFieldValues, TName>, "uploadMediaCustomActions"> & {
   allowedResourceTypes?: ResourceSelectType[];
+  presetLabelKeys?: PresetLabelKey[];
 };
 
 export function FormUploadWithResource<
@@ -21,6 +23,7 @@ export function FormUploadWithResource<
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
   allowedResourceTypes,
+  presetLabelKeys,
   ...rest
 }: FormUploadWithResourceProps<TFieldValues, TName>) {
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
@@ -48,6 +51,7 @@ export function FormUploadWithResource<
       {showResourceSelectModal ? (
         <ResourceSelectModal
           allowedTypes={allowedResourceTypes}
+          presetLabelKeys={presetLabelKeys}
           onClose={() => {
             setShowResourceSelectModal(false);
           }}

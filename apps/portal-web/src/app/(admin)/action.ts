@@ -1,12 +1,16 @@
 "use server";
 
-import { settings } from "@/config";
 import { getMyInfo } from "@/features/auth";
 import { getPartner } from "@/features/partner";
 import type { ListResourceQuery } from "@/features/resource";
 import { listResource } from "@/features/resource";
-import { listResourceLabel } from "@/features/resource-label";
+import {
+  createResourceLabel,
+  listResourceLabel,
+  toPresetLabels,
+} from "@/features/resource-label";
 import { makeAction } from "@/lib/action";
+import { lodash } from "@repo/ts-utils/lodash";
 
 export const getLoginUserInfo = makeAction(async () => {
   return getMyInfo();
@@ -32,15 +36,34 @@ export const listResourceByPartner = makeAction(
   },
 );
 
-export const listPresetResourceLabelByPartner = makeAction(async () => {
-  const partnerResp = await getPartnerByCurrentUser();
-  if (partnerResp.data) {
-    const res = await listResourceLabel({
-      partnerId: partnerResp.data.id,
+export const listPresetResourceLabelByPartner = makeAction(
+  async (presetLabelKeys: string[]) => {
+    const partnerResp = await getPartnerByCurrentUser();
+    if (!partnerResp.data) return [];
+    const partnerId = partnerResp.data.id;
+
+    const { result: existingLabels } = await listResourceLabel({
+      partnerId,
       limit: 1000,
-      key: settings.resource.presetLabels.split(","),
+      key: presetLabelKeys,
     });
-    return res.result;
-  }
-  return [];
-});
+
+    const existingKeys = lodash.uniq(existingLabels.map((label) => label.key));
+    const missingKeys = presetLabelKeys.filter(
+      (key) => !existingKeys.includes(key),
+    );
+
+    if (missingKeys.length) {
+      const newLabelsData = toPresetLabels(missingKeys);
+
+      const newLabels = await Promise.all(
+        newLabelsData.map((label) =>
+          createResourceLabel({ ...label, partnerId }),
+        ),
+      );
+
+      existingLabels.push(...newLabels);
+    }
+    return existingLabels;
+  },
+);
