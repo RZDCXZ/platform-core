@@ -38,7 +38,7 @@ export function EditableCellColorPicker({
   const { className, ...rest } = editorProps || {};
 
   return (
-    <div className="ui-w-full ui-h-full">
+    <div className="ui-w-full ui-h-full ui-relative">
       <ColorPicker
         {...rest}
         className={cn(
@@ -56,7 +56,7 @@ export function EditableCellColorPicker({
         size="sm"
       />
       {error ? (
-        <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+       <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

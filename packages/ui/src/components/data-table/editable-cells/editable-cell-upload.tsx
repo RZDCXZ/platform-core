@@ -35,8 +35,9 @@ export function EditableCellUpload({
   });
 
   return (
-    <div className="ui-w-full ui-h-full">
+    <div className="ui-w-full ui-h-full ui-relative ui-py-3">
       <FileUpload
+      className="!ui-gap-0"
         {...editorProps}
         listType="media"
         mode="media"
@@ -52,7 +53,7 @@ export function EditableCellUpload({
         }}
       />
       {error ? (
-        <div className="ui-text-sm ui-text-error ui-whitespace-nowrap">
+        <div className="ui-text-sm ui-absolute ui-bottom-[-10px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

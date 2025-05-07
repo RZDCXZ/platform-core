@@ -78,7 +78,7 @@ export function EditableCellSelect({
         <div className="ui-flex ui-flex-wrap ui-gap-1">
           {allSelectedOptions.map((opt) => (
             <Badge
-              className="!text-base-content/80"
+              className="!text-base-content/80 ui-my-1"
               key={`role-${opt.value}`}
               size="md"
             >
@@ -87,7 +87,14 @@ export function EditableCellSelect({
           ))}
         </div>
       ) : (
-        allSelectedOptions.map((opt) => opt.label).join("；")
+        allSelectedOptions.map((opt) => (
+          <span
+           className="ui-inline-block ui-w-[30px] ui-pt-1"
+           key={`series-${opt.value}`}
+          >
+          {(opt.label)} ;
+          </span>
+        ))
       );
   } else {
     const label =
@@ -96,7 +103,7 @@ export function EditableCellSelect({
   }
 
   return (
-    <div className="ui-w-full ui-h-full">
+    <div className="ui-w-full ui-h-full ui-relative">
       {isEditing ? (
         <Select
           {...rest}
@@ -118,7 +125,7 @@ export function EditableCellSelect({
         />
       ) : (
         <div
-          className="ui-w-full ui-min-h-6 ui-px-2 ui-py-1 hover:ui-border hover:ui-cursor-pointer"
+          className="ui-w-full ui-min-h-[35px] ui-px-2 ui-m-2 hover:ui-border hover:ui-cursor-pointer ui-rounded-[4px] ui-grid ui-grid-cols-3 ui-gap-2 ui-items-center"
           onClick={() => {
             reset();
             setIsEditing(true);
@@ -128,7 +135,7 @@ export function EditableCellSelect({
         </div>
       )}
       {error ? (
-        <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+       <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

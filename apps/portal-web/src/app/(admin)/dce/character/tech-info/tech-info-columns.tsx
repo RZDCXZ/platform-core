@@ -33,6 +33,7 @@ export const getTechInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
+    size: 200,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"
@@ -45,12 +46,13 @@ export const getTechInfoColumns = ({
   }),
   columnHelper.accessor("voice", {
     header: "声音资源",
+    size: 400,
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="voiceId"
         editorProps={{
           options: voiceOptions,
-          className: "w-full !min-w-24",
+          className: "w-full !w-[400px]",
           placeholder: "请选择声音",
         }}
         rowIndex={row.index}
@@ -75,12 +77,13 @@ export const getTechInfoColumns = ({
   }),
   columnHelper.accessor("tunedLLM", {
     header: "预训练大模型",
+    size: 400,
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="tunedLLMId"
         editorProps={{
           options: tunedLlmOptions,
-          className: "w-full !min-w-24",
+          className: "w-full !w-[400px]",
           placeholder: "请选择预训练大模型",
         }}
         rowIndex={row.index}

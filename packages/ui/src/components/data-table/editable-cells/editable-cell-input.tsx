@@ -91,12 +91,12 @@ export function EditableCellInput({
   );
 
   return (
-    <div className="ui-w-full ui-h-full">
+    <div className="ui-w-full ui-h-full ui-relative">
       {isEditing ? (
         inputComponent
       ) : (
         <div
-          className="ui-w-full ui-px-2 ui-h-6 ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer"
+        className="ui-w-full ui-px-2 ui-h-[34px] ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-whitespace-nowrap ui-overflow-hidden ui-text-ellipsis"
           onClick={() => {
             reset();
             setIsEditing(true);
@@ -106,7 +106,7 @@ export function EditableCellInput({
         </div>
       )}
       {error ? (
-        <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+        <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

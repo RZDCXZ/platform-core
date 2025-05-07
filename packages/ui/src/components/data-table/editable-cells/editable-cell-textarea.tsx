@@ -124,7 +124,7 @@ export function EditableCellTextarea({
           </Button>
         </form>
         <ModalHeader className="ui-font-bold">编辑{title}</ModalHeader>
-        <ModalBody>
+        <ModalBody className="ui-relative" >
           <Textarea
             {...rest}
             className={cn(
@@ -139,7 +139,7 @@ export function EditableCellTextarea({
             value={value as TextareaProps["value"]}
           />
           {error ? (
-            <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+           <div className="ui-text-sm ui-absolute ui-bottom-[-20px] ui-text-error ui-whitespace-nowrap">
               {error}
             </div>
           ) : null}

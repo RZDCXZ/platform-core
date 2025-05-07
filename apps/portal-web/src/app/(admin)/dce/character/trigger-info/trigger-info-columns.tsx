@@ -25,6 +25,7 @@ export const getTriggerInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
+    size: 300,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"

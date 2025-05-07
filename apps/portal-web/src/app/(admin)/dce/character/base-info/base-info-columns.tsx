@@ -37,6 +37,7 @@ export const getBaseInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
+    size: 200,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"
@@ -89,13 +90,14 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("series", {
     header: "系列",
+    size: 220,
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="series"
         editorProps={{
           options: seriesOptions,
           canCreate: true,
-          className: "w-full !min-w-24",
+          className: "w-full",
           isMulti: true,
           menuPosition: "fixed",
           onlyNumbers: true,
@@ -111,12 +113,13 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("gender", {
     header: "角色性别",
+    size: 170,
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="gender"
         editorProps={{
           options: genderOptions,
-          className: "w-full !min-w-24",
+          className: "w-full",
           placeholder: "请选择角色性别",
         }}
         rowIndex={row.index}
@@ -128,11 +131,12 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("age", {
     header: "角色年龄",
+    size: 100,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="age"
         editorProps={{
-          className: "w-full !min-w-24",
+          className: "w-full",
         }}
         onlyNumber
         rowIndex={row.index}
@@ -148,7 +152,7 @@ export const getBaseInfoColumns = ({
       <EditableCellInput
         columnId="genderString"
         editorProps={{
-          className: "w-full !min-w-24",
+          className: "w-full",
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.genderString}
@@ -163,7 +167,7 @@ export const getBaseInfoColumns = ({
       <EditableCellInput
         columnId="ageString"
         editorProps={{
-          className: "w-full !min-w-24",
+          className: "w-full",
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.ageString}
@@ -186,12 +190,13 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("tags", {
     header: "角色标签",
+    size: 220,
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="tagIds"
         editorProps={{
           options: tagOptions,
-          className: "w-full !min-w-24",
+          className: "w-full",
           isMulti: true,
           placeholder: "请选择标签",
         }}

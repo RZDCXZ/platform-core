@@ -25,6 +25,7 @@ export const getVoiceBaseInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "声音名称",
+    size: 200,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"
@@ -37,6 +38,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("voicer", {
     header: "声音作者",
+    size: 200,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="voicer"

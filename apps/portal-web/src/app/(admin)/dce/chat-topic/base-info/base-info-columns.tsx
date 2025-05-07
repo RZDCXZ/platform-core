@@ -27,6 +27,7 @@ export const getBaseInfoColumns = ({
 }) => [
   columnHelper.accessor("title", {
     header: "标题",
+    size: 200,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="title"
@@ -39,6 +40,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("subtitle", {
     header: "副标题",
+    size: 500,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="subtitle"

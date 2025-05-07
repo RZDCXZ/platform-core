@@ -45,6 +45,7 @@ export const getPortalAppEditColumns = ({
     }),
     columnHelper.accessor("name", {
       header: "APP 名称",
+      size: 260,
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="name"
@@ -57,6 +58,7 @@ export const getPortalAppEditColumns = ({
     }),
     columnHelper.accessor("appId", {
       header: "APP ID",
+      size: 400,
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="appId"
@@ -69,6 +71,7 @@ export const getPortalAppEditColumns = ({
     }),
     columnHelper.accessor("notes", {
       header: "备注",
+      size: 300,
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="notes"
@@ -81,6 +84,7 @@ export const getPortalAppEditColumns = ({
     }),
     columnHelper.accessor("runParams", {
       header: "APP Run Params",
+      size: 300,
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="runParams"
@@ -93,6 +97,7 @@ export const getPortalAppEditColumns = ({
     }),
     columnHelper.accessor("appPermId", {
       header: "APP Permission ID",
+      size: 150,
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="appPermId"
@@ -105,6 +110,7 @@ export const getPortalAppEditColumns = ({
     }),
     columnHelper.accessor("showInList", {
       header: "是否上线",
+      size: 100,
       cell: ({ cell, row }) => (
         <EditableCellSelect
           columnId="showInList"
@@ -113,7 +119,7 @@ export const getPortalAppEditColumns = ({
               { label: "是", value: "true" },
               { label: "否", value: "false" },
             ],
-            className: "w-full !min-w-24",
+            className: "w-full !w-[100px]",
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.showInList}

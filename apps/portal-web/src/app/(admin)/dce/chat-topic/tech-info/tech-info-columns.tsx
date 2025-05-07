@@ -32,6 +32,7 @@ export const getTechInfoColumns = ({
 }) => [
   columnHelper.accessor("title", {
     header: "标题",
+    size: 300,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="title"
@@ -57,12 +58,13 @@ export const getTechInfoColumns = ({
   }),
   columnHelper.accessor("tunedLLM", {
     header: "预训练大模型",
+    size: 400,
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="tunedLLMId"
         editorProps={{
           options: tunedLlmOptions,
-          className: "w-full !min-w-24",
+          className: "w-full !w-[400px]",
           placeholder: "请选择预训练大模型",
         }}
         rowIndex={row.index}

@@ -30,6 +30,7 @@ export const getEditStoreColumns = ({
   return [
     columnHelper.accessor("name", {
       header: "店铺名",
+      size: 260,
       cell: ({ cell, row }) => (
         <EditableCellInput
           columnId="name"
@@ -42,12 +43,13 @@ export const getEditStoreColumns = ({
     }),
     columnHelper.accessor("reseller", {
       header: "经销商",
+      size: 500,
       cell: ({ row }) => (
         <EditableCellSelect
           columnId="reseller"
           editorProps={{
             options: resellers,
-            className: "w-full !min-w-24",
+            className: "w-full !w-[500px]",
           }}
           rowIndex={row.index}
           schema={wdtStoreEditSchema.shape.reseller}
@@ -58,6 +60,7 @@ export const getEditStoreColumns = ({
     }),
     columnHelper.accessor("outboundType", {
       header: "销售类型",
+      size: 500,
       cell: ({ row }) => (
         <EditableCellSelect
           columnId="outboundType"
@@ -66,7 +69,7 @@ export const getEditStoreColumns = ({
               { label: "零售", value: "RETAIL" },
               { label: "批发", value: "WHOLESALE" },
             ],
-            className: "w-full !min-w-24",
+            className: "w-full !w-[500px]",
           }}
           rowIndex={row.index}
           schema={wdtStoreEditSchema.shape.outboundType}

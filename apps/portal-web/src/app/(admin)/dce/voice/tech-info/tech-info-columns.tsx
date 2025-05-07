@@ -27,6 +27,7 @@ export const getVoiceTechInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "声音名称",
+    size: 200,
     cell: ({ cell, row }) => (
       <EditableCellInput
         columnId="name"
@@ -40,12 +41,13 @@ export const getVoiceTechInfoColumns = ({
 
   columnHelper.accessor("ttsModel.name", {
     header: "声音模型",
+    size: 400,
     cell: ({ row }) => (
       <EditableCellSelect
         columnId="ttsModelId"
         editorProps={{
           options: ttsModelOptions,
-          className: "w-full !min-w-24",
+          className: "w-full !w-[400px]",
         }}
         rowIndex={row.index}
         schema={editVoiceTechInfoSchema.shape.ttsModelId}
