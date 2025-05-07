@@ -60,7 +60,7 @@ import {
 import { AppModule } from "../src/app.module";
 import { settings } from "../src/config/settings";
 
-const ns = "push";
+const ns = "push-project-load";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
@@ -263,7 +263,6 @@ describe("Load project middleware (e2e)", () => {
         })
       )?.data;
     } catch (error) {}
-
     if (!namespace) {
       namespace = (
         await createNamespace({
@@ -306,7 +305,7 @@ describe("Load project middleware (e2e)", () => {
           body: {
             name: "push",
             loginNsKey: ns,
-            loginEmailDomain: "push@test.com",
+            loginEmailDomain: "push-load@test.com",
           },
         })
       )?.data;

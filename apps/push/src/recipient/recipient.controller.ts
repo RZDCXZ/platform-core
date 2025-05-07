@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -11,7 +10,6 @@ import {
   Patch,
   Post,
   Query,
-  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -22,12 +20,14 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { Project } from "src/project/entities/project.entity";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { CreateRecipientDto } from "./dto/create-recipient.dto";
 import { ListRecipientQuery } from "./dto/list-recipient.dto";
@@ -49,21 +49,9 @@ export class RecipientController {
     description: "Create recipient.",
     type: Recipient,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.RECIPIENT })
   @Post()
-  async create(@Req() req: Request, @Body() createDto: CreateRecipientDto) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${createDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${createDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
+  async create(@Body() createDto: CreateRecipientDto) {
     const recipient = await this.recipientService.create(createDto);
     return recipient;
   }
@@ -122,26 +110,12 @@ export class RecipientController {
     description: "Update recipient.",
     type: Recipient,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.RECIPIENT })
   @Patch(":recipientId")
   async update(
-    @Req() req: Request,
     @Param("recipientId") recipientId: string,
     @Body() updateDto: UpdateRecipientDto,
   ) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project && project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${updateDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${updateDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
-
     const recipient = await this.recipientService.update(
       recipientId,
       updateDto,

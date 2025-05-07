@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -11,7 +10,6 @@ import {
   Patch,
   Post,
   Query,
-  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -22,12 +20,14 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { Project } from "src/project/entities/project.entity";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { DeviceService } from "./device.service";
 import { CreateDeviceDto } from "./dto/create-device.dto";
@@ -49,21 +49,9 @@ export class DeviceController {
     description: "Create device.",
     type: Device,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.DEVICE })
   @Post()
-  async create(@Req() req: Request, @Body() createDto: CreateDeviceDto) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${createDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${createDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
+  async create(@Body() createDto: CreateDeviceDto) {
     const device = await this.deviceService.create(createDto);
     return device;
   }
@@ -123,25 +111,12 @@ export class DeviceController {
     description: "Update device.",
     type: Device,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.DEVICE })
   @Patch(":deviceId")
   async update(
-    @Req() req: Request,
     @Param("deviceId") deviceId: string,
     @Body() updateDto: UpdateDeviceDto,
   ) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project && project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${updateDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${updateDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
     const device = await this.deviceService.update(deviceId, updateDto);
     if (!device)
       throw new NotFoundException({

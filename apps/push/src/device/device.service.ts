@@ -13,7 +13,6 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProviderService } from "src/provider/provider.service";
 import { RecipientService } from "src/recipient/recipient.service";
 
 import { CreateDeviceDto } from "./dto/create-device.dto";
@@ -26,7 +25,6 @@ export class DeviceService {
   constructor(
     @InjectModel(Device.name)
     private readonly DeviceModel: Model<DeviceDocument>,
-    private readonly providerService: ProviderService,
     private readonly recipientService: RecipientService,
   ) {}
 
@@ -39,34 +37,6 @@ export class DeviceService {
     if (id && !projectId) {
       const device = await this.get(id);
       projectId = device?.project.id;
-    }
-    if (dto.providerId) {
-      const provider = await this.providerService.get(dto.providerId);
-      if (!provider) {
-        throw new BadRequestException({
-          code: errCodes.PROVIDER_NOT_FOUND,
-          message: `Provider ${dto.providerId} not found.`,
-          details: [
-            {
-              field: "providerId",
-              message: `Provider ${dto.providerId} not found.`,
-            },
-          ],
-        });
-      }
-
-      if (projectId !== provider.project.id) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_MATCH,
-          message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with device's projectId ${projectId}`,
-          details: [
-            {
-              field: "providerId",
-              message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with device's projectId ${projectId}`,
-            },
-          ],
-        });
-      }
     }
 
     if (dto.userId) {

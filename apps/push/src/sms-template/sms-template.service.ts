@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -11,7 +10,6 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProviderService } from "src/provider/provider.service";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
 import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
@@ -26,50 +24,9 @@ export class SMSTemplateService {
   constructor(
     @InjectModel(SMSTemplate.name)
     private readonly SMSTemplateModel: Model<SMSTemplateDocument>,
-    private readonly providerService: ProviderService,
   ) {}
 
-  async checkParams(
-    dto: CreateSMSTemplateDto | UpdateSMSTemplateDto,
-    id?: string,
-  ) {
-    let projectId = dto.projectId;
-    if (id && !projectId) {
-      const smsTemplate = await this.get(id);
-      projectId = smsTemplate?.project.id;
-    }
-
-    if (dto.providerId) {
-      const provider = await this.providerService.get(dto.providerId);
-      if (!provider) {
-        throw new BadRequestException({
-          code: errCodes.PROVIDER_NOT_FOUND,
-          message: `Provider ${dto.providerId} not found.`,
-          details: [
-            {
-              field: "providerId",
-              message: `Provider ${dto.providerId} not found.`,
-            },
-          ],
-        });
-      }
-      if (provider.project.id !== projectId) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_MATCH,
-          message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with smsTemplate's projectId ${projectId}`,
-          details: [
-            {
-              field: "providerId",
-              message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with smsTemplate's projectId ${projectId}`,
-            },
-          ],
-        });
-      }
-    }
-  }
-
   async create(createDto: CreateSMSTemplateDto): Promise<SMSTemplateDocument> {
-    await this.checkParams(createDto);
     const created = new this.SMSTemplateModel(changeProjectDto(createDto));
     return created.save();
   }
@@ -101,7 +58,6 @@ export class SMSTemplateService {
     id: string,
     updateDto: UpdateSMSTemplateDto,
   ): Promise<SMSTemplateDocument | null> {
-    await this.checkParams(updateDto, id);
     return this.SMSTemplateModel.findByIdAndUpdate(
       id,
       changeProjectDto(updateDto),

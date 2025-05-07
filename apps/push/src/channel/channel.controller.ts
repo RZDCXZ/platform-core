@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -11,7 +10,6 @@ import {
   Patch,
   Post,
   Query,
-  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -22,12 +20,14 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { Project } from "src/project/entities/project.entity";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { ChannelService } from "./channel.service";
 import { CreateChannelDto } from "./dto/create-channel.dto";
@@ -49,21 +49,9 @@ export class ChannelController {
     description: "Create channel.",
     type: Channel,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.CHANNEL })
   @Post()
-  async create(@Req() req: Request, @Body() createDto: CreateChannelDto) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${createDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${createDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
+  async create(@Body() createDto: CreateChannelDto) {
     const channel = await this.channelService.create(createDto);
     return channel;
   }
@@ -123,25 +111,12 @@ export class ChannelController {
     description: "Update channel.",
     type: Channel,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.CHANNEL })
   @Patch(":channelId")
   async update(
-    @Req() req: Request,
     @Param("channelId") channelId: string,
     @Body() updateDto: UpdateChannelDto,
   ) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project && project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${updateDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${updateDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
     const channel = await this.channelService.update(channelId, updateDto);
     if (!channel)
       throw new NotFoundException({

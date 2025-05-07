@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -22,12 +21,14 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { Project } from "src/project/entities/project.entity";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
 import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
@@ -48,22 +49,9 @@ export class SMSTemplateController {
     description: "Create smsTemplate.",
     type: SMSTemplate,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.SMS_TEMPLATE })
   @Post()
   async create(@Req() req: Request, @Body() createDto: CreateSMSTemplateDto) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${createDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${createDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
-
     const smsTemplate = await this.smsTemplateService.create(createDto);
     return smsTemplate;
   }
@@ -123,26 +111,12 @@ export class SMSTemplateController {
     description: "Update smsTemplate.",
     type: SMSTemplate,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.SMS_TEMPLATE })
   @Patch(":smsTemplateId")
   async update(
-    @Req() req: Request,
     @Param("smsTemplateId") smsTemplateId: string,
     @Body() updateDto: UpdateSMSTemplateDto,
   ) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project && project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${updateDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${updateDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
-
     const smsTemplate = await this.smsTemplateService.update(
       smsTemplateId,
       updateDto,

@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -11,7 +10,6 @@ import {
   Patch,
   Post,
   Query,
-  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -22,12 +20,14 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { Project } from "src/project/entities/project.entity";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
@@ -49,21 +49,9 @@ export class ProviderController {
     description: "Create provider.",
     type: Provider,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.PROVIDER })
   @Post()
-  async create(@Req() req: Request, @Body() createDto: CreateProviderDto) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${createDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${createDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
+  async create(@Body() createDto: CreateProviderDto) {
     const provider = await this.providerService.create(createDto);
     return provider;
   }
@@ -123,25 +111,12 @@ export class ProviderController {
     description: "Update provider.",
     type: Provider,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.PROVIDER })
   @Patch(":providerId")
   async update(
-    @Req() req: Request,
     @Param("providerId") providerId: string,
     @Body() updateDto: UpdateProviderDto,
   ) {
-    const project = lodash.get(req, "state.project") as unknown as Project;
-    if (project && project.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${updateDto.projectId} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${updateDto.projectId} is deleted`,
-          },
-        ],
-      });
-    }
     const provider = await this.providerService.update(providerId, updateDto);
     if (!provider)
       throw new NotFoundException({
