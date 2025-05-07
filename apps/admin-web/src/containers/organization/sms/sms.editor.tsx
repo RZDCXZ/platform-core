@@ -20,13 +20,13 @@ const SmsEditor = (props: SmsEditorProps) => {
 
   const handleSubmit = async () => {
     try {
+      const newStatus = initialSms?.status === SmsStatus.CLOSED || !initialSms ? SmsStatus.OPEN : initialSms?.status; // 动态设置 status
       if (transporter === SmsTransporter.ALIYUN) {
         const aliyunSms = await formAliyun.validateFields();
-
         props.onFinish &&
           props.onFinish({
             transporter: SmsTransporter.ALIYUN,
-            status: SmsStatus.OPEN,
+            status: newStatus,
             aliyun: aliyunSms,
           });
       } else if (transporter === SmsTransporter.VOLC) {
@@ -35,7 +35,7 @@ const SmsEditor = (props: SmsEditorProps) => {
         props.onFinish &&
           props.onFinish({
             transporter: SmsTransporter.VOLC,
-            status: SmsStatus.OPEN,
+            status: newStatus,
             volc: volcSms,
           });
       }
