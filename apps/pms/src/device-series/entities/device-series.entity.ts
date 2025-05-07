@@ -54,6 +54,10 @@ export class DeviceSeriesDoc {
 export const DeviceSeriesSchema = helper(
   SchemaFactory.createForClass(DeviceSeriesDoc),
 );
+
+// 添加 seriesName 和 bu 的联合唯一索引
+DeviceSeriesSchema.index({ seriesName: 1, bu: 1 }, { unique: true });
+
 export class DeviceSeries extends IntersectionType(
   DeviceSeriesDoc,
   MongoEntity,
