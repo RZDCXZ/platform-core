@@ -1,26 +1,48 @@
 import { faker } from "@faker-js/faker";
 import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
-import { BullModule } from "@nestjs/bull";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { CampaignService } from "src/campaign";
-import { CharacterService, CharacterType } from "src/character";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { CampaignModule, CampaignService } from "src/campaign";
+import {
+  CharacterModule,
+  CharacterService,
+  CharacterType,
+} from "src/character";
 import { errCodes } from "src/common";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
-import { DeviceGiftCard, DeviceGiftCardService } from "src/device-gift-card";
+import {
+  DeviceGiftCard,
+  DeviceGiftCardModule,
+  DeviceGiftCardService,
+} from "src/device-gift-card";
+import { DeviceLogModule } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { MembershipModule } from "src/membership";
 import { RedeemByCodeDto } from "src/membership/dto/redeem-by-code.dto";
-import { PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
-import { TtsModelService } from "src/tts-model";
-import { TunedLLMService } from "src/tuned-llm";
-import { VirtualDeviceService } from "src/virtual-device";
-import { VoiceService } from "src/voice";
+import {
+  PlanChannel,
+  PlanModule,
+  PlanPeriod,
+  PlanService,
+  PlanType,
+} from "src/plan";
+import { PresetPromptModule } from "src/preset-prompt";
+import { SubscriptionModule } from "src/subscription";
+import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
+import { TagModule } from "src/tag";
+import { TtsModelModule, TtsModelService } from "src/tts-model";
+import { TunedLLMModule, TunedLLMService } from "src/tuned-llm";
+import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
+import { VoiceModule, VoiceService } from "src/voice";
 
 import { generateSn, mockUser } from "./factory";
 
@@ -125,11 +147,49 @@ describe("redeem by code (e2e)", () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [
         MongooseModule.forRoot(mongoUrl),
-        AppModule,
-        BullModule.forRoot({ redis: settings.redis }),
-        BullModule.registerQueue({ name: "payment-follow-up-actions" }),
+        AuthModule,
+        PlanModule,
+        VoiceModule,
+        TtsModelModule,
+        TunedLLMModule,
+        CampaignModule,
+        CharacterModule,
+        VirtualDeviceModule,
+        DeviceLogModule,
+        EventEmitterModule.forRoot(),
+        DeviceGiftCardModule,
+        MembershipModule,
+        TagModule,
+        PresetPromptModule,
+        SubscriptionModule,
       ],
-    }).compile();
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .overrideProvider(PendingRenewSubscriptionProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new PendingRenewSubscriptionProcessor(
+            service,
+            queue,
+          );
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(

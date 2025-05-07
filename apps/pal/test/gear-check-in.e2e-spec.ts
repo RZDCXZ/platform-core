@@ -1,23 +1,31 @@
 import { faker } from "@faker-js/faker";
 import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
-import { MembershipService } from "src/membership";
+import { GearCheckInRecordModule } from "src/gear-check-in-record/gear-check-in-record.module";
+import { MembershipModule, MembershipService } from "src/membership";
+import { PresetPromptModule } from "src/preset-prompt";
+import { SubscriptionModule } from "src/subscription";
+import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDeviceService } from "src/virtual-device";
+import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
 
 import { generateSn } from "./factory";
 import { mockUser } from "./factory/user";
@@ -33,8 +41,44 @@ describe("gear check in (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        EventEmitterModule.forRoot(),
+        MembershipModule,
+        DeviceLogModule,
+        VirtualDeviceModule,
+        GearCheckInRecordModule,
+        PresetPromptModule,
+        SubscriptionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .overrideProvider(PendingRenewSubscriptionProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new PendingRenewSubscriptionProcessor(
+            service,
+            queue,
+          );
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(

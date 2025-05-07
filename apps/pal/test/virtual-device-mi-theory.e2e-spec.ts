@@ -1,5 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -7,18 +9,21 @@ import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
-import { TtsModel, TtsModelService } from "src/tts-model";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { PresetPromptModule } from "src/preset-prompt";
+import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDeviceService } from "src/virtual-device";
-import { Voice, VoiceService } from "src/voice";
+import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
+import { Voice, VoiceModule, VoiceService } from "src/voice";
 
 import { mockUser } from "./factory/user";
 
@@ -37,8 +42,32 @@ describe("virtual device multiple intelligence theory (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        VirtualDeviceModule,
+        DeviceLogModule,
+        TtsModelModule,
+        VoiceModule,
+        EventEmitterModule.forRoot(),
+        PresetPromptModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(

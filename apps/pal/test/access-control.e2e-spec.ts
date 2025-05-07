@@ -1,4 +1,6 @@
 import { INestApplication } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
@@ -6,9 +8,13 @@ import { AccessControlService } from "@repo/shared-module/access-control/access-
 import { Connection, Types } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AccessControlModule, PalAccessControlGuard } from "src/access-control";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
-import { InvitationService } from "src/invitation";
+import { DeviceLogModule } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { HelloController } from "src/hello.controller";
+import { InvitationModule, InvitationService } from "src/invitation";
 
 import { mockUser } from "./factory";
 
@@ -21,8 +27,37 @@ describe("Access control (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AccessControlModule,
+        AuthModule,
+        InvitationModule,
+        EventEmitterModule.forRoot(),
+        DeviceLogModule,
+      ],
+      controllers: [HelloController],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+        {
+          provide: APP_GUARD,
+          useFactory: (reflector, accessControlService) => {
+            return new PalAccessControlGuard(reflector, accessControlService);
+          },
+          inject: [Reflector, AccessControlService],
+        },
+      ],
     })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
       .overrideProvider(AccessControlService)
       .useFactory({
         factory: () => {

@@ -7,6 +7,8 @@ import {
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { OnlyToken, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { delay } from "@repo/ts-utils/helpers";
@@ -14,21 +16,33 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { CharacterService, CharacterType } from "src/character";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import {
+  CharacterModule,
+  CharacterService,
+  CharacterType,
+} from "src/character";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
-import { DeviceAuth } from "src/device-auth";
+import { DeviceAuth, DeviceAuthModule } from "src/device-auth";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
-import { TtsModelService } from "src/tts-model";
-import { TunedLLMService } from "src/tuned-llm";
-import { UserService } from "src/user";
-import { VirtualDevice, VirtualDeviceService } from "src/virtual-device";
-import { VoiceService } from "src/voice";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { PresetPromptModule } from "src/preset-prompt";
+import { TagModule } from "src/tag";
+import { TtsModelModule, TtsModelService } from "src/tts-model";
+import { TunedLLMModule, TunedLLMService } from "src/tuned-llm";
+import { UserModule, UserService } from "src/user";
+import {
+  VirtualDevice,
+  VirtualDeviceModule,
+  VirtualDeviceService,
+} from "src/virtual-device";
+import { VoiceModule, VoiceService } from "src/voice";
 
 import { generateSn, mockUser } from "./factory";
 
@@ -46,8 +60,37 @@ describe("device-auth-setup (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        CharacterModule,
+        DeviceLogModule,
+        VirtualDeviceModule,
+        TtsModelModule,
+        TunedLLMModule,
+        VoiceModule,
+        UserModule,
+        EventEmitterModule.forRoot(),
+        TagModule,
+        PresetPromptModule,
+        DeviceAuthModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
