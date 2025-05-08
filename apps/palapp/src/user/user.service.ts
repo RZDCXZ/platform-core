@@ -5,7 +5,7 @@ import {
   getMembershipByUser,
   getPayment,
   getUser,
-  listDeviceLogs,
+  listDeviceLogsByTimeline,
   ListDeviceLogsData,
   listPayments,
   ListPaymentsData,
@@ -247,7 +247,7 @@ export class UserService {
     uid: string,
     query: PalAppListPointBalanceChangeQuery,
   ): Promise<ListPointBalanceChangeResult> {
-    const res = await listDeviceLogs({
+    const res = await listDeviceLogsByTimeline({
       query: {
         source: PalAppDeviceLogSource.SYSTEM,
         type: [

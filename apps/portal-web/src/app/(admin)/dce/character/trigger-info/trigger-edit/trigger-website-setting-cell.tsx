@@ -24,6 +24,7 @@ import { EditableCellCustomForm } from "@repo/ui/data-table";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 
 export function TriggerWebsiteSettingView({
   setting,
@@ -100,7 +101,8 @@ export function TriggerWebsiteSettingEditCell({
     },
   });
 
-  const { control, handleSubmit, formState } =
+  const [formKey, setFormKey] = useState(0);
+  const { control, handleSubmit, reset, formState } =
     useForm<TriggerWebsiteSettingsSchemaType>({
       resolver: zodResolver(triggerWebsiteSettingsSchema),
       defaultValues: {
@@ -126,9 +128,14 @@ export function TriggerWebsiteSettingEditCell({
     };
     await handleUpdateWebsiteSettingInfo({ id, setting: dto });
   });
-
+  // 每次编辑时重置表单并刷新key
+  const handleEdit = () => {
+    reset();
+    setFormKey((k) => k + 1);
+  };
   return (
     <EditableCellCustomForm
+      onEdit={handleEdit}
       title="触发弹出页内容"
       renderView={() => <TriggerWebsiteSettingView setting={setting} />}
       onSubmit={async () => {
@@ -150,6 +157,7 @@ export function TriggerWebsiteSettingEditCell({
               <FormLabel htmlFor="h201AudioUrl" title="展示音频" />
               <FormUploadWithResource
                 accept="audio/*"
+                key={formKey + "-designer"} // 强制重置
                 allowedResourceTypes={["audio/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={

@@ -149,6 +149,10 @@ export function EditableCellTextarea({
             <Button
               color="error"
               data-cy="delete-confirmation-cancel"
+              onClick={() => {
+                setValue(initialValue as string);
+                reset();
+              }}
               size="sm"
             >
               取消

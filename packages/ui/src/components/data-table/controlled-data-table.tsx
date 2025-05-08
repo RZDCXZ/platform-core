@@ -105,7 +105,8 @@ const ControlledDataTable = forwardRef(
           overlayText="加载中..."
         >
           <div
-            className={cn("ui-h-full", {
+            className={cn("", {
+              "ui-h-full": table.getRowCount() > 0,
               "ui-overflow-x-auto": tableScroll,
             })}
           >
@@ -191,10 +192,10 @@ const ControlledDataTable = forwardRef(
             </Table>
           </div>
           {table.getRowCount() === 0 && (
-            <div className="ui-h-20 ui-flex ui-justify-center ui-items-center">
-              暂无数据
-            </div>
-          )}
+        <div className="ui-h-20 ui-flex ui-justify-center ui-items-center ">
+          暂无数据
+        </div>
+      )}
         </LoadingOverlay>
         {showPagination ? (
           <Pagination
