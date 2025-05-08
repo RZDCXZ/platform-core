@@ -21,18 +21,17 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Queue } from "bull";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
+import { JOB_SEND_MESSAGE } from "src/config/constants";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageQuery } from "./dto/list-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
-import { Message } from "./entities/message.entity";
+import { Message, MessageDocument } from "./entities/message.entity";
 import { MessageService } from "./message.service";
 
 @ApiTags("message")
@@ -55,7 +54,10 @@ export class MessageController {
   })
   @Post()
   async create(@Body() createDto: CreateMessageDto) {
-    const message = await this.messageService.create(createDto);
+    let message = await this.messageService.create(createDto);
+    if (createDto.publish) {
+      message = (await this.messageService.publish(message)) as MessageDocument;
+    }
     return message;
   }
 
@@ -119,8 +121,8 @@ export class MessageController {
     @Param("messageId") messageId: string,
     @Body() updateDto: UpdateMessageDto,
   ) {
-    const message = await this.messageService.update(messageId, updateDto);
-    if (!message)
+    let message = await this.messageService.update(messageId, updateDto);
+    if (!message) {
       throw new NotFoundException({
         code: errCodes.MESSAGE_NOT_FOUND,
         message: `message ${messageId} not found.`,
@@ -131,6 +133,12 @@ export class MessageController {
           },
         ],
       });
+    }
+
+    if (updateDto.publish) {
+      message = await this.messageService.publish(message);
+    }
+
     return message;
   }
 
@@ -172,22 +180,5 @@ export class MessageController {
   @Post(":messageId/@recall")
   async recall(@Param("messageId") messageId: string) {
     return this.messageService.recall(messageId);
-  }
-
-  /**
-   * send message
-   */
-  @ApiOperation({ operationId: "sendMessage" })
-  @ApiOkResponse({
-    description: "Send message.",
-    type: Message,
-  })
-  @Post(":messageId/@send")
-  async send(@Param("messageId") messageId: string) {
-    const message = await this.messageService.send(messageId);
-    await this.sendMessageQueue.add(ACTION_SEND_MESSAGE, messageId, {
-      delay: dayjs(message?.scheduledAt).diff(dayjs(), "ms"),
-    });
-    return message;
   }
 }

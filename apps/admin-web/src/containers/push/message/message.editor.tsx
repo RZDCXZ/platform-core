@@ -5,14 +5,12 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import { apiErrorMap } from 'src/features/push/channel';
 import {
+  apiErrorMap,
   createMessage,
-  getErrorMessage,
   getMessage,
   Message,
   MessageContent,
-  sendMessage,
   toMessageChannel,
   toMessageChannelFields,
   updateMessage,
@@ -42,8 +40,8 @@ const MessageEditor: React.FC = () => {
   useEffect(() => {
     isEdit && getMessagesDetail();
   }, []);
-  const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+  const onSuccess = (publish?: boolean) => {
+    message.success(publish ? '发布成功' : isEdit ? '编辑成功' : '创建成功');
     if (isEdit) {
       navigate(`/push/messages/${params.id}/info`, { replace: true });
     } else {
@@ -56,20 +54,9 @@ const MessageEditor: React.FC = () => {
     setIsModalVisible(true);
   };
 
-  const handleOk = async (id: string) => {
-    try {
-      // 执行异步操作
-      await sendMessage(id);
-      // 发送成功后显示成功提示
-      message.success('发送成功');
-    } catch (error) {
-      const translatedErrors = getErrorMessage(error.code || '');
-      message.error(translatedErrors || '发送失败，请重试');
-      // console.error(translatedErrors);
-    } finally {
-      // 无论成功或失败，都关闭弹窗
-      setIsModalVisible(false);
-    }
+  const handleOk = async () => {
+    await handleFinished(form.getFieldsValue(), true);
+    setIsModalVisible(false);
   };
 
   // 取消按钮回调
@@ -87,7 +74,8 @@ const MessageEditor: React.FC = () => {
       message.error(ne.message as string);
     }
   };
-  const handleFinished = async (values: any) => {
+
+  const handleFinished = async (values: any, publish?: boolean) => {
     let contents: MessageContent = {};
     const { contents: originalContents, ...rest } = values;
 
@@ -110,15 +98,16 @@ const MessageEditor: React.FC = () => {
     };
     if (isEdit) {
       try {
-        await updateMessage(params.id, { ...processedValues });
-        onSuccess();
+        await updateMessage(params.id, { ...processedValues, publish });
+        onSuccess(publish);
       } catch (error) {
+        console.log('onFailure', error);
         onFailure(error as ApiError);
       }
     } else {
       try {
-        await createMessage({ ...processedValues, status: 'DRAFT' });
-        onSuccess();
+        await createMessage({ ...processedValues, publish, status: 'DRAFT' });
+        onSuccess(publish);
       } catch (error) {
         onFailure(error as ApiError);
       }
@@ -192,10 +181,10 @@ const MessageEditor: React.FC = () => {
             <div>
               <MessageSendModal
                 isModalVisible={isModalVisible}
-                onOk={() => handleOk(data?.id)}
+                onOk={() => handleOk()}
                 onCancel={handleCancel}
-                messageTitle={data?.title}
-                sendTime={dayjs(data?.scheduledAt)?.format('YYYY-MM-DD  HH:mm:ss').toString()}
+                messageTitle={form.getFieldValue('title')}
+                sendTime={dayjs(form.getFieldValue('scheduledAt'))?.format('YYYY-MM-DD  HH:mm:ss').toString()}
               />
             </div>
           </Form.Item>

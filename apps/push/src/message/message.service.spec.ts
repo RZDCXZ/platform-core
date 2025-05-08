@@ -381,6 +381,22 @@ describe("MessageService", () => {
       );
       expect(message.project.id).toBe(projectId);
     });
+
+    it("should create a message and publish", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const toBeCreated = mockMessage(project.id, appPushChannel.id);
+      const message = await messageService.create({
+        ...toBeCreated,
+        publish: true,
+      });
+      const published = await messageService.publish(message);
+
+      expect(published!.status).toBe(MessageStatus.PENDING);
+    });
   });
 
   describe("updateMessage", () => {
@@ -400,6 +416,25 @@ describe("MessageService", () => {
 
       expect(updated).toBeDefined();
       expect(updated?.title).toBe(updateDto.title);
+    });
+
+    it("should update a message and publish", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const toBeCreated = mockMessage(project.id, appPushChannel.id);
+      const message = await messageService.create(toBeCreated);
+      const updateDto: UpdateMessageDto = {
+        title: "title",
+        updateBy: new ObjectId().toString(),
+        publish: true,
+      };
+      const updated = await messageService.update(message.id, updateDto);
+      const published = await messageService.publish(updated!);
+
+      expect(published!.status).toBe(MessageStatus.PENDING);
     });
   });
 
@@ -610,24 +645,6 @@ describe("MessageService", () => {
           }),
         }),
       );
-    });
-  });
-
-  describe("sendMessage", () => {
-    it("should send message", async () => {
-      const project = await projectService.create(mockProject("key"));
-      const provider = await providerService.create(mockProvider(project.id));
-      const appPushChannel = await channelService.create(
-        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
-      );
-      const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
-      );
-      const result = await messageService.send(message.id);
-      expect(result?.status).toBe(MessageStatus.PENDING);
-      const deliveryRecordsCount = await deliveryRecordService.count({});
-      // 1个渠道，2个用户
-      expect(deliveryRecordsCount).toBe(1 * 2);
     });
   });
 });

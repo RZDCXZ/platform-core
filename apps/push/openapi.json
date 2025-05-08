@@ -1,5 +1,5 @@
 {
-  "hash": "0f22a438a63f7c1ae6513a598db16a80f02765363c4ab3b87a01a9426ed312d7",
+  "hash": "48cd9295110ace2391157b181ff783b8da0a15c8da40a8c52e726d7b7106defb",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3056,53 +3056,6 @@
         "responses": {
           "200": {
             "description": "Recall message.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Message"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "message"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/push/v1/messages/{messageId}/@send": {
-      "post": {
-        "operationId": "sendMessage",
-        "summary": "",
-        "description": "send message",
-        "parameters": [
-          {
-            "name": "messageId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Send message.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6401,6 +6354,10 @@
             "type": "string",
             "description": "项目ID"
           },
+          "publish": {
+            "type": "boolean",
+            "description": "发布消息"
+          },
           "contents": {
             "description": "渠道特定内容",
             "allOf": [
@@ -6730,6 +6687,10 @@
           "projectId": {
             "type": "string",
             "description": "项目ID"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "发布消息"
           },
           "contents": {
             "description": "渠道特定内容",

@@ -172,6 +172,7 @@ export type CreateMessageDto = {
   expiresAt?: Date;
   recipients?: MessageRecipients;
   extras?: string;
+  publish?: boolean;
 };
 
 export type UpdateMessageDto = {
@@ -185,4 +186,5 @@ export type UpdateMessageDto = {
   expiresAt?: Date;
   recipients?: MessageRecipients;
   extras?: string;
+  publish?: boolean;
 };

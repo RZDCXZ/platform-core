@@ -1,6 +1,7 @@
 import { OmitType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
+  IsBoolean,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
@@ -109,6 +110,13 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsNotEmpty()
   @IsMongoId()
   projectId!: string;
+
+  /**
+   * 发布消息
+   */
+  @IsOptional()
+  @IsBoolean()
+  publish?: boolean;
 
   /**
    * 渠道特定内容

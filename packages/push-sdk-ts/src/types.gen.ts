@@ -549,6 +549,10 @@ export type CreateMessageDto = {
      */
     projectId: string;
     /**
+     * 发布消息
+     */
+    publish?: boolean;
+    /**
      * 渠道特定内容
      */
     contents?: (CreateMessageContentDto);
@@ -2032,6 +2036,10 @@ export type UpdateMessageDto = {
      */
     projectId?: string;
     /**
+     * 发布消息
+     */
+    publish?: boolean;
+    /**
      * 渠道特定内容
      */
     contents?: (CreateMessageContentDto);
@@ -3201,18 +3209,6 @@ export type RecallMessageResponse = (Message | {
 });
 
 export type RecallMessageError = unknown;
-
-export type SendMessageData = {
-    path: {
-        messageId: string;
-    };
-};
-
-export type SendMessageResponse = (Message | {
-    [key: string]: unknown;
-});
-
-export type SendMessageError = unknown;
 
 export type CreateDeliveryRecordData = {
     body: CreateDeliveryRecordDto;

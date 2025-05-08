@@ -104,25 +104,6 @@ export async function recallMessage(id: string): Promise<void> {
 }
 
 /**
- * 发布消息
- * @param id - ID
- */
-export async function sendMessage(id: string): Promise<void> {
-  try {
-    await pushClient.post({
-      url: `/messages/${id}/@send`,
-      path: {
-        messageId: id,
-      },
-    });
-    console.log(`Message with ID ${id} send successfully.`);
-  } catch (error) {
-    console.error('Failed to send message:', error);
-    throw error;
-  }
-}
-
-/**
  * 更新消息
  * @param id - ID
  * @param dto - 消息属性
@@ -157,3 +138,15 @@ export async function getMessage(id: string): Promise<Message | undefined> {
   });
   return toMessage(res.data);
 }
+
+export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
+  PROJECT_DELETED: {
+    projectId: '所属项目已被删除',
+  },
+  MESSAGE_EXPIRES_BEFORE_SCHEDULED: {
+    expiresAt: '消息的过期时间不能早于发送时间，请调整时间后重试。',
+  },
+  MESSAGE_SCHEDULED_BEFORE_NOW: {
+    scheduledAt: '消息的发送时间不能早于当前时间，请调整时间后重试。',
+  },
+};

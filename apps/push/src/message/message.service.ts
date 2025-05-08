@@ -10,7 +10,6 @@ import {
 import { InjectModel } from "@nestjs/mongoose";
 import dayjs from "@repo/ts-utils/dayjs";
 import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
-import { ObjectId } from "mongodb";
 import { Model } from "mongoose";
 
 import { ChannelService } from "src/channel/channel.service";
@@ -18,10 +17,7 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
-import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
-import { DeliveryStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
 import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
@@ -29,7 +25,6 @@ import { ListMessageQuery } from "./dto/list-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   Message,
-  MessageChannel,
   MessageDocument,
   MessageStatus,
 } from "./entities/message.entity";
@@ -71,7 +66,6 @@ export class MessageService {
     private readonly MessageModel: Model<MessageDocument>,
     @Inject(forwardRef(() => DeliveryRecordService))
     private readonly deliveryRecordService: DeliveryRecordService,
-    private readonly projectService: ProjectService,
     private readonly channelService: ChannelService,
     private readonly smsTemplateService: SMSTemplateService,
   ) {}
@@ -153,6 +147,7 @@ export class MessageService {
             id: templateIds,
             _limit: templateIds.length,
           });
+
           if (templates.length !== templateIds.length) {
             throw new BadRequestException({
               code: errCodes.SMS_TEMPLATE_NOT_FOUND,
@@ -290,47 +285,16 @@ export class MessageService {
     ).exec();
   }
 
-  async send(messageId: string) {
-    const message = await this.MessageModel.findById(messageId);
-    if (!message) {
-      throw new NotFoundException({
-        code: errCodes.MESSAGE_NOT_FOUND,
-        message: `Message ${messageId} not found.`,
-        details: [
-          {
-            field: "messageId",
-            message: `Message ${messageId} not found.`,
-          },
-        ],
-      });
-    }
-    const {
-      project: { id: projectId },
-      scheduledAt,
-      expiresAt,
-      status,
-    } = message;
+  async publish(message: MessageDocument): Promise<MessageDocument | null> {
+    const { project, scheduledAt, expiresAt, status } = message;
     if (status !== MessageStatus.DRAFT) {
       throw new BadRequestException({
         code: errCodes.MESSAGE_STATUS_NOT_DRAFT,
-        message: `Message ${messageId} status is not in draft.`,
+        message: `Message ${message.id} status is not in draft.`,
         details: [
           {
             field: "messageId",
-            message: `Message ${messageId} status is not in draft.`,
-          },
-        ],
-      });
-    }
-
-    const project = await this.projectService.get(projectId);
-    if (!project) {
-      throw new NotFoundException({
-        code: errCodes.PROJECT_NOT_FOUND,
-        message: `Project ${projectId} not found.`,
-        details: [
-          {
-            message: `Project ${projectId} not found.`,
+            message: `Message ${message.id} status is not in draft.`,
           },
         ],
       });
@@ -340,10 +304,11 @@ export class MessageService {
     if (project?.deleteAt) {
       throw new BadRequestException({
         code: errCodes.PROJECT_DELETED,
-        message: `Project ${projectId} is deleted`,
+        message: `Project ${project.id} is deleted`,
         details: [
           {
-            message: `Project ${projectId} is deleted`,
+            field: "projectId",
+            message: `Project ${project.id} is deleted`,
           },
         ],
       });
@@ -353,11 +318,11 @@ export class MessageService {
     if (expiresAt && dayjs(expiresAt).isBefore(scheduledAt || dayjs())) {
       throw new BadRequestException({
         code: errCodes.MESSAGE_EXPIRES_BEFORE_SCHEDULED,
-        message: `Message ${messageId} expiresAt before scheduledAt`,
+        message: `Message ${message.id} expiresAt before scheduledAt`,
         details: [
           {
-            field: "messageId",
-            message: `Message ${messageId} expiresAt before scheduledAt`,
+            field: "expiresAt",
+            message: `Message ${message.id} expiresAt before scheduledAt`,
           },
         ],
       });
@@ -367,63 +332,18 @@ export class MessageService {
     if (scheduledAt && dayjs(scheduledAt).isBefore(dayjs())) {
       throw new BadRequestException({
         code: errCodes.MESSAGE_SCHEDULED_BEFORE_NOW,
-        message: `Message ${messageId} scheduledAt before now`,
+        message: `Message ${message.id} scheduledAt before now`,
         details: [
           {
-            field: "messageId",
-            message: `Message ${messageId} scheduledAt before now`,
+            field: "scheduledAt",
+            message: `Message ${message.id} scheduledAt before now`,
           },
         ],
       });
     }
 
-    const contents = message.toObject().contents;
-    const batchSize = 1000;
-    let page = 1;
-    // 暂时采用user全量数据
-    let users = await listUsers({
-      query: { _limit: batchSize, _offset: (page - 1) * batchSize },
-    });
-
-    while (users.data.length > 0) {
-      const deliveryRecordsData: CreateDeliveryRecordDto[] = [];
-      for (const user of users.data) {
-        contents &&
-          Object.keys(contents).forEach((key) => {
-            if (contents[key]) {
-              deliveryRecordsData.push({
-                status: DeliveryStatus.PENDING,
-                projectId,
-                messageId,
-                userId: user.id,
-                // 由于现在使用的是全量userId，不一定有对应的recipient，暂时随机
-                recipientId: new ObjectId().toString(),
-                channel: toUpperSnakeCase(key) as MessageChannel,
-                language: contents[key].languageItems[0].languageCode,
-                contents: {
-                  [key]: {
-                    ...contents[key].languageItems[0],
-                    channel: contents[key].channel.id,
-                  },
-                },
-                // 取渠道的第一个提供商
-                providerId: contents[key].channel.providers[0].id,
-                createBy: message.createBy,
-              });
-            }
-          });
-      }
-
-      deliveryRecordsData.length &&
-        (await this.deliveryRecordService.batchCreate(deliveryRecordsData));
-      page++;
-      users = await listUsers({
-        query: { _limit: batchSize, _offset: (page - 1) * batchSize },
-      });
-    }
-
     return this.MessageModel.findByIdAndUpdate(
-      messageId,
+      message.id,
       {
         status: MessageStatus.PENDING,
         scheduledAt: scheduledAt || new Date(),
