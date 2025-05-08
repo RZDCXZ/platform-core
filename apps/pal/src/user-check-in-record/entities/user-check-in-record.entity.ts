@@ -82,6 +82,10 @@ export class UserCheckInRecord extends IntersectionType(
 export type UserCheckInRecordDocument = UserCheckInRecordDoc & Document;
 
 UserCheckInRecordSchema.index(
-  { userId: 1, type: 1, checkInAt: 1 },
+  {
+    userId: 1,
+    type: 1,
+    checkInAt: 1,
+  },
   { unique: true },
 );

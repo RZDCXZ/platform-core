@@ -6,9 +6,9 @@ interface ComponentProps {
 
 export default function ApplicationCards({ lang }: ComponentProps) {
   return (
-    <div className="flex flex-col justify-center items-center w-full bg-white text-black">
-      <div className="h-[54px] flex-shrink-0" />
-      <div className=" flex justify-center items-center space-x-[84px] w-[1416px] h-[320px]">
+    <div className="flex w-full flex-col items-center justify-center bg-white text-black">
+      <div className="h-[54px] shrink-0" />
+      <div className="flex h-[320px] w-[1416px] items-center justify-center space-x-[84px]">
         <Card
           image="/assets/application/multi-character.svg"
           lang={lang}
@@ -44,9 +44,9 @@ export function Card({
   lang: string;
 }) {
   return (
-    <div className="w-[416px] h-[320px] rounded-[30px] bg-[#F9F9F9] flex flex-col justify-end items-center flex-shrink-0">
+    <div className="flex h-[320px] w-[416px] shrink-0 flex-col items-center justify-end rounded-[30px] bg-[#F9F9F9]">
       <div
-        className=" w-[200px] h-[150px] flex-shrink-0"
+        className="h-[150px] w-[200px] shrink-0"
         style={{
           backgroundImage: `url(${image})`,
           backgroundSize: "cover",
@@ -54,17 +54,17 @@ export function Card({
           backgroundPosition: "center",
         }}
       />
-      <div className="h-5 flex-shrink-0" />
-      <div className="font-bold text-[24px] leading-[42px] text-center w-full relative h-5">
+      <div className="h-5 shrink-0" />
+      <div className="relative h-5 w-full text-center text-[24px] font-bold leading-[42px]">
         {title}
       </div>
-      <div className="h-6 flex-shrink-0" />
+      <div className="h-6 shrink-0" />
       <div
-        className={`${lang === "en" ? "font-light" : "font-normal"} text-center text-[20px] leading-[26px] w-full`}
+        className={`${lang === "en" ? "font-light" : "font-normal"} w-full text-center text-[20px] leading-[26px]`}
       >
         {subtitle}
       </div>
-      <div className="h-10 flex-shrink-0" />
+      <div className="h-10 shrink-0" />
     </div>
   );
 }

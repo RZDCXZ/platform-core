@@ -1,5 +1,4 @@
 import Image from "next/image";
-
 import { cn } from "src/lib/utils";
 
 import { ExternalLink } from "../external-link";
@@ -29,23 +28,23 @@ export function ApplicationDownload({
 }: ApplicationDownloadProps) {
   return (
     <div
-      className={cn("flex justify-between items-center", containerClassName)}
+      className={cn("flex items-center justify-between", containerClassName)}
     >
       <div
-        className={cn("relative flex items-center group", {
+        className={cn("group relative flex items-center", {
           "cursor-pointer": Boolean(qrCodeUrl),
         })}
         style={{ width: qrSize, height: qrSize }}
       >
         <Image
           alt="qrcode"
-          className="w-full h-full"
+          className="size-full"
           height={qrSize}
           src="/assets/mobile/qrcode-new.svg"
           width={qrSize}
         />
         {qrCodeUrl ? (
-          <div className="hidden group-hover:block absolute screenMobile:left-0 -left-[38px] -top-[146px] bg-white p-4 w-[136px] h-[136px] rounded-md cancelDownload shadow">
+          <div className="screenMobile:left-0 cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-4 shadow group-hover:block">
             <Image
               alt="qrcode-download"
               className="fill-[#2CADE4]"
@@ -53,7 +52,7 @@ export function ApplicationDownload({
               src={qrCodeUrl}
               width={104}
             />
-            <div className="absolute left-[56px] bottom-[-6px] w-5 h-5 bg-white rotate-45" />
+            <div className="absolute bottom-[-6px] left-[56px] size-5 rotate-45 bg-white" />
           </div>
         ) : null}
       </div>

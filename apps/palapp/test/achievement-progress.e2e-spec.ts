@@ -59,7 +59,10 @@ describe("Achievement progress (e2e)", () => {
     app = moduleFixture.createNestApplication();
     app.use(new FieldNullMiddleware().use);
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -96,7 +99,10 @@ describe("Achievement progress (e2e)", () => {
         achievementTypeId: new Types.ObjectId().toString(),
         virtualDeviceId: virtualDevice.id,
         uid: user.id,
-        progress: faker.number.int({ min: 0, max: 100 }),
+        progress: faker.number.int({
+          min: 0,
+          max: 100,
+        }),
         status: ProgressStatusEnum.FINISHED,
       },
     });
@@ -135,7 +141,7 @@ describe("Achievement progress (e2e)", () => {
     await app.close();
   });
 
-  it(`List achievement progress`, async () => {
+  it("List achievement progress", async () => {
     // 获取成就进度列表(无数据)
     const listAchievementProgressResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice1.id}/achievements`)
@@ -169,7 +175,7 @@ describe("Achievement progress (e2e)", () => {
       .expect(403);
   });
 
-  it(`Get achievement progress`, async () => {
+  it("Get achievement progress", async () => {
     // 获取成就进度(成功)
     const achievementProgressResp = await request(app.getHttpServer())
       .get(

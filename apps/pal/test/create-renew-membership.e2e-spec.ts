@@ -114,7 +114,10 @@ describe("create or renew membership (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -143,10 +146,15 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 开通会员
-  it(`Create membership`, async () => {
+  it("Create membership", async () => {
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "20",
@@ -186,7 +194,7 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 续费有效期内的会员
-  it(`Renew valid membership`, async () => {
+  it("Renew valid membership", async () => {
     const validMembership = await membershipService.create({
       uid: user.id,
     });
@@ -194,7 +202,12 @@ describe("create or renew membership (e2e)", () => {
     await validMembership.save();
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.QUARTER,
       originalPrice: "20",
@@ -220,7 +233,7 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 续费过期会员
-  it(`Renew overdue membership`, async () => {
+  it("Renew overdue membership", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
@@ -228,7 +241,12 @@ describe("create or renew membership (e2e)", () => {
     await membership.save();
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.YEAR,
       originalPrice: "20",
@@ -252,7 +270,7 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 已有payment情况下续费
-  it(`Renew membership when payment created`, async () => {
+  it("Renew membership when payment created", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
@@ -260,7 +278,12 @@ describe("create or renew membership (e2e)", () => {
     await membership.save();
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.YEAR,
       originalPrice: "20",

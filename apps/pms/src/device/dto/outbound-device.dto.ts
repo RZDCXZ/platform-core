@@ -15,7 +15,10 @@ export class OutboundDeviceDto {
    */
   @IsNotEmpty()
   @IsEnum(StockTxnOutboundType)
-  @ApiProperty({ enum: StockTxnOutboundType, enumName: "StockTxnOutboundType" })
+  @ApiProperty({
+    enum: StockTxnOutboundType,
+    enumName: "StockTxnOutboundType",
+  })
   outboundType: StockTxnOutboundType;
 
   /**

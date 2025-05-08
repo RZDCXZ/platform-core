@@ -18,7 +18,9 @@ export async function downloadFile(fileName: string, filePath: string) {
     a.remove();
     window.URL.revokeObjectURL(url);
   } else {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略
     const data = await response.json();
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略
     throw new Error(data.error || "下载失败");
   }
 }

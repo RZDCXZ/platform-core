@@ -39,7 +39,10 @@ describe("Preset prompt (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -74,10 +77,10 @@ describe("Preset prompt (e2e)", () => {
     await app.close();
   });
 
-  it(`List preset prompts`, async () => {
+  it("List preset prompts", async () => {
     // 获取声音预设提示词列表
     const listPresetPromptResp = await request(app.getHttpServer())
-      .get(`/preset-prompts`)
+      .get("/preset-prompts")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -87,7 +90,7 @@ describe("Preset prompt (e2e)", () => {
     expect(presetPromptList1.length).toBeGreaterThanOrEqual(1);
   });
 
-  it(`Get preset prompt`, async () => {
+  it("Get preset prompt", async () => {
     // 获取声音预设提示词(成功)
     const presetPromptResp = await request(app.getHttpServer())
       .get(`/preset-prompts/${presetPrompt.id}`)

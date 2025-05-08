@@ -22,7 +22,7 @@ export const stockItemColumns = [
       id: "abnormalStates",
       header: "异常状态",
       cell: ({ row }) => (
-        <div className="flex gap-3 flex-wrap">
+        <div className="flex flex-wrap gap-3">
           {row.original.abnormalStates?.map((item, index) => (
             <Badge
               className="!text-base-content/80"

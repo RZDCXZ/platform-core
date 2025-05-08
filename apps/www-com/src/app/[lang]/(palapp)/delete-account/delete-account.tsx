@@ -1,16 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-
 import Image from "next/image";
-
+import React, { useState } from "react";
 import { PalappLogin } from "src/components/palapp/login";
-import type { Region } from "src/features/auth";
-
-import type { LoginData } from "../actions";
 
 import { DeleteComplete } from "./complete";
 import { DeleteMe } from "./delete";
+
+import type { LoginData } from "../actions";
+import type { Region } from "src/features/auth";
 
 interface DeleteAccountProps {
   lang: string;
@@ -56,7 +54,7 @@ export default function DeleteAccount({
       <div className="mx-auto max-w-[480px]">
         <Image
           alt="logo"
-          className="mt-[78px] mx-auto"
+          className="mx-auto mt-[78px]"
           height={24}
           src="/assets/logo.svg"
           width={110}
@@ -84,6 +82,7 @@ export default function DeleteAccount({
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题
   if (stage === "complete") {
     return <DeleteComplete dict={dict} />;
   }

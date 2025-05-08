@@ -38,7 +38,10 @@ export class PalAppCharacterDoc {
    */
   @IsNotEmpty()
   @IsEnum(CharacterTypeEnum)
-  @ApiProperty({ enum: CharacterTypeEnum, enumName: "CharacterType" })
+  @ApiProperty({
+    enum: CharacterTypeEnum,
+    enumName: "CharacterType",
+  })
   type: CharacterType;
 
   /**
@@ -87,7 +90,10 @@ export class PalAppCharacterDoc {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
+  @ApiProperty({
+    enum: GenderEnum,
+    enumName: "Gender",
+  })
   gender?: Gender;
 
   /**

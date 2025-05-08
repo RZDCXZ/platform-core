@@ -1,12 +1,13 @@
 import { pal } from "src/lib/sdk";
 
-import { IResponsePaginated } from "@/types/actions";
+import { type IResponsePaginated } from "@/types/actions";
+
 import { toTrigger } from "./dto";
 import {
-  CreateTriggerDto,
-  ListTriggersQuery,
-  Trigger,
-  UpdateTriggerDto,
+  type CreateTriggerDto,
+  type ListTriggersQuery,
+  type Trigger,
+  type UpdateTriggerDto,
 } from "./types";
 
 export async function listTriggers(
@@ -14,7 +15,12 @@ export async function listTriggers(
 ): Promise<IResponsePaginated<Trigger>> {
   const { limit, offset, sort, ...filter } = query;
   const res = await pal.listTriggers({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {

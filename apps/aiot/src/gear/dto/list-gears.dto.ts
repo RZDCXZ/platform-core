@@ -10,9 +10,8 @@ import { IsDate, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { GearDoc } from "../entities/gear.entity";
-
 import { UpdateGearDto } from "./update-gear.dto";
+import { GearDoc } from "../entities/gear.entity";
 
 const sortParams = getSortParams(GearDoc);
 export class ListGearsQuery extends IntersectionType(

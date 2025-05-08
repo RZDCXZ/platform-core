@@ -29,7 +29,11 @@ export const listAllChatTopicWithPolicy = makeAction(
 
     // 获取所有角色和访问策略
     const [chatTopicRes, policiesRes] = await Promise.all([
-      listChatTopics({ ...rest, limit: 1000, offset: 0 }),
+      listChatTopics({
+        ...rest,
+        limit: 1000,
+        offset: 0,
+      }),
       listAccessPolicies({
         scope,
         scopeLevel: ScopeLevelEnum.CHARACTER,
@@ -51,7 +55,10 @@ export const listAllChatTopicWithPolicy = makeAction(
         accessPolicy: policyMap.get(char.id),
       }));
       const paginatedResult = result.slice(offset, offset + limit);
-      return { result: paginatedResult, total: result.length };
+      return {
+        result: paginatedResult,
+        total: result.length,
+      };
     }
     // 根据状态筛选
     const filteredChatTopics = chatTopicRes.result
@@ -66,7 +73,10 @@ export const listAllChatTopicWithPolicy = makeAction(
     // 处理分页逻辑
     const paginatedResult = filteredChatTopics.slice(offset, offset + limit);
 
-    return { result: paginatedResult, total: filteredChatTopics.length };
+    return {
+      result: paginatedResult,
+      total: filteredChatTopics.length,
+    };
   },
   {
     permission: {

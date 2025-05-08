@@ -51,8 +51,8 @@ export const getFileTypeFromFile = (file: string | Blob): FileTypes => {
 // 视频缩略图提取函数
 export const extractVideoThumbnail = (
   videoFile: string | Blob,
-): Promise<string> => {
-  return new Promise((resolve, reject) => {
+): Promise<string> =>
+  new Promise((resolve, reject) => {
     try {
       const video = document.createElement("video");
       video.preload = "metadata";
@@ -114,4 +114,3 @@ export const extractVideoThumbnail = (
       reject(new Error("Failed to load video"));
     }
   });
-};

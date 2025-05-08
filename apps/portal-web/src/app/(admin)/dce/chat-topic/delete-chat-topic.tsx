@@ -3,14 +3,11 @@
 import { Button } from "@repo/ui/button";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+
 import { useChatTopic } from "./use-chat-topic";
 
 export function DeleteChatTopicModal() {
-  const {
-    deleteConfirmRef,
-    toBeDelete,
-    handleDelete,
-  } = useChatTopic();
+  const { deleteConfirmRef, toBeDelete, handleDelete } = useChatTopic();
   return (
     <Modal backdrop ref={deleteConfirmRef}>
       <form method="dialog">

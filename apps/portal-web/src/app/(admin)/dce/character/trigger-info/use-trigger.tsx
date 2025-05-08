@@ -1,23 +1,27 @@
 "use client";
-import {
-  Trigger,
-  TriggerType,
-  TriggerWebsiteSettings,
-} from "@/features/trigger";
-import { createHookedContext } from "@/hooks/create-hooked-context";
-import { useToast } from "@/hooks/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UpdateFieldDto } from "@repo/ui/data-table";
+import { type UpdateFieldDto } from "@repo/ui/data-table";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+
 import {
   createTriggerAction,
   deleteTriggerAction,
   listTriggersAction,
   updateTriggerAction,
-} from "../action";
-import { editTriggerInfoSchema, EditTriggerInfoSchemaType } from "../schema";
-import { useCharacter } from "../use-character";
+} from "@/app/(admin)/dce/character/action";
+import {
+  editTriggerInfoSchema,
+  type EditTriggerInfoSchemaType,
+} from "@/app/(admin)/dce/character/schema";
+import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import {
+  type Trigger,
+  type TriggerType,
+  type TriggerWebsiteSettings,
+} from "@/features/trigger";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
 const useHook = () => {
   const { character } = useCharacter();
@@ -36,16 +40,28 @@ const useHook = () => {
       const { data = [] } = await listTriggersAction(id);
       setTriggers(data);
     };
-    fetchTrigger();
-  }, [character]);
+    fetchTrigger().catch((error) => {
+      console.error("Error fetching triggers:", error);
+      toaster.error("获取触发器列表失败");
+    });
+  }, [character, toaster]);
 
   const triggerOptions: {
     label: string;
     value: Partial<TriggerType>;
   }[] = [
-    { label: "角色", value: "CHARACTER" },
-    { label: "角色皮肤", value: "CHARACTER_SKIN" },
-    { label: "角色织唛", value: "CHARACTER_AD" },
+    {
+      label: "角色",
+      value: "CHARACTER",
+    },
+    {
+      label: "角色皮肤",
+      value: "CHARACTER_SKIN",
+    },
+    {
+      label: "角色织唛",
+      value: "CHARACTER_AD",
+    },
   ];
 
   const handleUpdateTrigger = async ({
@@ -55,7 +71,7 @@ const useHook = () => {
   }: UpdateFieldDto) => {
     setIsLoading(true);
     const trigger = triggers[rowIndex];
-    console.log(columnId, value);
+
     try {
       const response = await updateTriggerAction(trigger.id, {
         [columnId]: value,
@@ -64,15 +80,15 @@ const useHook = () => {
 
       if (response.success) {
         const newTrigger = response.data;
-        setTriggers((pre) => {
-          return pre.map((t) => {
+        setTriggers((pre) =>
+          pre.map((t) => {
             if (t.id === newTrigger?.id) return newTrigger;
             return t;
-          });
-        });
+          }),
+        );
       } else if (response.errors && Object.keys(response.errors).length > 0) {
-        Object.entries(response.errors).forEach(([_key, value]) => {
-          toaster.error(`触发器列表更新失败: ${value}`);
+        Object.entries(response.errors).forEach(([_key, _value]) => {
+          toaster.error(`触发器列表更新失败: ${_value}`);
         });
       } else {
         toaster.error("触发器列表更新失败");
@@ -103,13 +119,14 @@ const useHook = () => {
     setIsLoading(true);
     const response = await createTriggerAction({
       ...data,
-      target: character?.id,
+      target: character.id,
     });
     if (response.success) {
       toaster.success("触发器创建成功");
       resetCreate();
       createTriggerRef.current?.close();
-      setTriggers((pre) => [...pre, response.data as Trigger]);
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+      setTriggers((pre) => [...pre, response.data!]);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof EditTriggerInfoSchemaType, {
@@ -159,12 +176,12 @@ const useHook = () => {
       });
       if (response.success) {
         const newTrigger = response.data;
-        setTriggers((pre) => {
-          return pre.map((t) => {
+        setTriggers((pre) =>
+          pre.map((t) => {
             if (t.id === newTrigger?.id) return newTrigger;
             return t;
-          });
-        });
+          }),
+        );
       } else {
         toaster.error(response.message || "弹出网页设置更新失败");
       }
@@ -175,8 +192,12 @@ const useHook = () => {
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/require-await -- 历史遗留问题
   const handleExport = async () => {
-    const res = { result: triggers, total: triggers.length };
+    const res = {
+      result: triggers,
+      total: triggers.length,
+    };
     return res;
   };
 

@@ -1,6 +1,10 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略 */
 import { lodash } from "@repo/ts-utils/lodash";
 import { useCallback, useState } from "react";
-
 import { MAX_TABLE_RECORDS } from "src/config";
 import { writeXlsx } from "src/lib/xlsx";
 
@@ -17,12 +21,12 @@ export enum ExportStatus {
   FAILURE = "FAILURE",
 }
 
-export type XlsxExportState = {
+export interface XlsxExportState {
   total: number; // 总数
   progress: number; // 进度
   status: ExportStatus; // 导出状态
   error?: string; // 错误信息
-};
+}
 
 export const useExport = <K extends object, T extends object = object>(
   list: (params: K) => Promise<ApiResult<T> | undefined>,
@@ -46,25 +50,26 @@ export const useExport = <K extends object, T extends object = object>(
       const pageSize = 1000;
 
       async function _func(
-        list: (params: K) => Promise<ApiResult<T> | undefined>,
-        args?: K,
+        _list: (params: K) => Promise<ApiResult<T> | undefined>,
+        _args?: K,
       ) {
-        const res = await list(
-          Object.assign(args || {}, {
+        const res = await _list(
+          Object.assign(_args ?? {}, {
             limit: pageSize,
             offset: (page - 1) * pageSize,
           }) as K,
         );
         if (!res) return;
         const { result: data, total: totalCount } = res;
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题，暂时忽略
         if (data) {
           result = result.concat(data);
         }
-        const total = Math.min(MAX_TABLE_RECORDS, totalCount);
-        setProgress(Math.floor((page * pageSize * 100) / total));
-        setTotal(total);
+        const _total = Math.min(MAX_TABLE_RECORDS, totalCount);
+        setProgress(Math.floor((page * pageSize * 100) / _total));
+        setTotal(_total);
 
-        if (page * pageSize < total) {
+        if (page * pageSize < _total) {
           page++;
           await _func(list, args);
         }
@@ -105,10 +110,21 @@ export const useExport = <K extends object, T extends object = object>(
         });
         writeXlsx({
           rows: options?.showRowNo
-            ? records.map((item, index) => ({ ...item, rowNo: index + 1 }))
+            ? records.map((item, index) => ({
+                ...item,
+                rowNo: index + 1,
+              }))
             : records,
           columns: options?.showRowNo
-            ? [...[{ header: "序号", accessorKey: "rowNo" }], ...exportColumns]
+            ? [
+                ...[
+                  {
+                    header: "序号",
+                    accessorKey: "rowNo",
+                  },
+                ],
+                ...exportColumns,
+              ]
             : exportColumns,
           distFile: filename,
         });
@@ -117,13 +133,21 @@ export const useExport = <K extends object, T extends object = object>(
         options?.onSuccess?.();
       } catch (e) {
         setStatus(ExportStatus.FAILURE);
-        setError((e as unknown as Error)?.message);
+        setError((e as Error).message);
         options?.onFailure?.(e);
-        console.log(e);
+        console.error(e);
       }
     },
-    [list, columns],
+    [dataSource, columns, options, list],
   );
 
-  return [{ total, progress, status, error }, call] as const;
+  return [
+    {
+      total,
+      progress,
+      status,
+      error,
+    },
+    call,
+  ] as const;
 };

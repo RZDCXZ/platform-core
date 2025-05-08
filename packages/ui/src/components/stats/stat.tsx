@@ -1,11 +1,11 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
-import { cn } from "../../helpers";
-import type { IComponentBaseProps } from "../types";
-
-import type { StatSectionProps } from "./stat-section";
 import StatSection from "./stat-section";
+import { cn } from "../../helpers";
+
+import type { IComponentBaseProps } from "../types";
+import type { StatSectionProps } from "./stat-section";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type StatProps = HTMLAttributes<HTMLDivElement> & IComponentBaseProps;
 

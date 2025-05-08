@@ -8,7 +8,10 @@ import { StockTxnService } from "./stock-txn.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: StockTxn.name, schema: StockTxnSchema },
+      {
+        name: StockTxn.name,
+        schema: StockTxnSchema,
+      },
     ]),
   ],
   controllers: [StockTxnController],

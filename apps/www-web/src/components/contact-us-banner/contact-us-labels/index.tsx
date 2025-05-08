@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { t } from "@lingui/macro";
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import { useWindowSizeContext } from "src/contexts";
 
 interface ComponentProps {
@@ -19,27 +17,25 @@ export function ContactUsLabels({ lang }: ComponentProps) {
   }, [scale]);
   return (
     <div
-      className=" customMobile:hidden w-full overflow-hidden"
+      className="customMobile:hidden w-full overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center text-black"
+        className="flex size-full flex-col items-center justify-start text-black"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="h-16 flex-shrink-0" />
-        <div
-          className={`w-[1474px] h-[204px] bg-cover bg-no-repeat bg-center flex-shrink-0 bg-[url('/assets/contact-us/address-zh.svg')] flex justify-start items-center`}
-        >
-          <div className="w-24 flex-shrink-0" />
-          <div className="flex flex-col justify-center items-start text-black">
+        <div className="h-16 shrink-0" />
+        <div className="flex h-[204px] w-[1474px] shrink-0 items-center justify-start bg-[url('/assets/contact-us/address-zh.svg')] bg-cover bg-center bg-no-repeat">
+          <div className="w-24 shrink-0" />
+          <div className="flex flex-col items-start justify-center text-black">
             {lang === "en" ? (
               <>
-                <p className=" font-bold text-[32px] leading-[48px]">
+                <p className="text-[32px] font-bold leading-[48px]">
                   Headquarters
                 </p>
-                <div className="h-2 flex-shrink-0" />
+                <div className="h-2 shrink-0" />
                 <pre
-                  className="text-[24px] leading-9 w-[940px] text-wrap font-normal text-[#2D2B31]"
+                  className="w-[940px] text-wrap text-[24px] font-normal leading-9 text-[#2D2B31]"
                   style={{
                     fontFamily: "Noto Sans S Chinese",
                   }}
@@ -49,12 +45,10 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               </>
             ) : (
               <>
-                <p className=" font-bold text-[32px] leading-[48px]">
-                  公司总部
-                </p>
-                <div className="h-2 flex-shrink-0" />
+                <p className="text-[32px] font-bold leading-[48px]">公司总部</p>
+                <div className="h-2 shrink-0" />
                 <pre
-                  className="text-[24px] leading-9 w-[940px] text-wrap font-normal text-[#2D2B31]"
+                  className="w-[940px] text-wrap text-[24px] font-normal leading-9 text-[#2D2B31]"
                   style={{
                     fontFamily: "Noto Sans S Chinese",
                   }}
@@ -65,10 +59,10 @@ export function ContactUsLabels({ lang }: ComponentProps) {
             )}
           </div>
         </div>
-        <div className="h-6 flex-shrink-0" />
-        <div className="grid grid-cols-2 gap-6 w-[1474px]">
-          <div className="w-full h-[192px] bg-[#F9F9F9] rounded-[20px] flex items-center">
-            <div className="w-[60px] flex-shrink-0" />
+        <div className="h-6 shrink-0" />
+        <div className="grid w-[1474px] grid-cols-2 gap-6">
+          <div className="flex h-[192px] w-full items-center rounded-[20px] bg-[#F9F9F9]">
+            <div className="w-[60px] shrink-0" />
             <Image
               alt="dealer"
               height={96}
@@ -76,8 +70,8 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               width={96}
             />
             <div className="w-4" />
-            <div className="flex flex-col justify-center items-start">
-              <p className="text-[24px] leading-[42px] font-bold">
+            <div className="flex flex-col items-start justify-center">
+              <p className="text-[24px] font-bold leading-[42px]">
                 {t`成为经销商`}
               </p>
               <p className="text-[24px] leading-[42px] text-[#2D2B31]">
@@ -85,8 +79,8 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               </p>
             </div>
           </div>
-          <div className="w-full h-[192px] bg-[#F9F9F9] rounded-[20px] flex items-center">
-            <div className="w-[60px] flex-shrink-0" />
+          <div className="flex h-[192px] w-full items-center rounded-[20px] bg-[#F9F9F9]">
+            <div className="w-[60px] shrink-0" />
             <Image
               alt="dealer"
               height={96}
@@ -94,8 +88,8 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               width={96}
             />
             <div className="w-4" />
-            <div className="flex flex-col justify-center items-start">
-              <p className="text-[24px] leading-[42px] font-bold">
+            <div className="flex flex-col items-start justify-center">
+              <p className="text-[24px] font-bold leading-[42px]">
                 {t`推广合作`}
               </p>
               <p className="text-[24px] leading-[42px] text-[#2D2B31]">
@@ -103,8 +97,8 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               </p>
             </div>
           </div>
-          <div className="w-full h-[192px] bg-[#F9F9F9] rounded-[20px] flex items-center">
-            <div className="w-[60px] flex-shrink-0" />
+          <div className="flex h-[192px] w-full items-center rounded-[20px] bg-[#F9F9F9]">
+            <div className="w-[60px] shrink-0" />
             <Image
               alt="dealer"
               height={96}
@@ -112,8 +106,8 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               width={96}
             />
             <div className="w-4" />
-            <div className="flex flex-col justify-center items-start">
-              <p className="text-[24px] leading-[42px] font-bold">
+            <div className="flex flex-col items-start justify-center">
+              <p className="text-[24px] font-bold leading-[42px]">
                 {t`客户服务`}
               </p>
               <p className="text-[24px] leading-[42px] text-[#2D2B31]">
@@ -121,8 +115,8 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               </p>
             </div>
           </div>
-          <div className="w-full h-[192px] bg-[#F9F9F9] rounded-[20px] flex items-center">
-            <div className="w-[60px] flex-shrink-0" />
+          <div className="flex h-[192px] w-full items-center rounded-[20px] bg-[#F9F9F9]">
+            <div className="w-[60px] shrink-0" />
             <Image
               alt="dealer"
               height={96}
@@ -130,8 +124,8 @@ export function ContactUsLabels({ lang }: ComponentProps) {
               width={96}
             />
             <div className="w-4" />
-            <div className="flex flex-col justify-center items-start">
-              <p className="text-[24px] leading-[42px] font-bold">
+            <div className="flex flex-col items-start justify-center">
+              <p className="text-[24px] font-bold leading-[42px]">
                 {t`投资意向`}
               </p>
               <p className="text-[24px] leading-[42px] text-[#2D2B31]">

@@ -100,7 +100,10 @@ export class SMSTemplateService {
     return this.SMSTemplateModel.findByIdAndUpdate(
       smsTemplateId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

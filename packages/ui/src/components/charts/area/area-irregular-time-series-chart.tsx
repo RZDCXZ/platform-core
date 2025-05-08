@@ -1,12 +1,11 @@
-import { useMemo } from "react";
-
 import { addDays } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
 
-const getDatePlusDays = (date: Date, days: number) => {
-  return addDays(days, new Date(date));
-};
+import type { ApexOptions } from "apexcharts";
+
+const getDatePlusDays = (date: Date, days: number) =>
+  addDays(days, new Date(date));
 
 export interface AreaIrregularTimeSeriesChartProps {
   className?: string;
@@ -28,8 +27,8 @@ function AreaIrregularTimeSeriesChart({
   endDate,
   colors,
 }: AreaIrregularTimeSeriesChartProps): JSX.Element {
-  const chartOption = useMemo<ApexOptions>((): ApexOptions => {
-    return {
+  const chartOption = useMemo<ApexOptions>(
+    (): ApexOptions => ({
       theme: { mode: theme },
       chart: {
         stacked: false,
@@ -62,7 +61,7 @@ function AreaIrregularTimeSeriesChart({
           format: "dd MMM yyyy",
         },
         y: {
-          formatter: (value, _) => `${value} points`,
+          formatter: (value) => `${value} points`,
         },
       },
       colors,
@@ -117,8 +116,9 @@ function AreaIrregularTimeSeriesChart({
         ],
       },
       series,
-    };
-  }, [theme, series, startDate, endDate, colors]);
+    }),
+    [theme, series, startDate, endDate, colors],
+  );
 
   return (
     <div className={className}>

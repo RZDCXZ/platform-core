@@ -43,7 +43,10 @@ describe("virtual device (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -74,10 +77,10 @@ describe("virtual device (e2e)", () => {
     await app.close();
   });
 
-  it(`virtual device`, async () => {
+  it("virtual device", async () => {
     // 创建虚拟设备
     const createResp = await request(app.getHttpServer())
-      .post(`/virtual-devices`)
+      .post("/virtual-devices")
       .send({
         uid: user.id,
       })
@@ -91,7 +94,7 @@ describe("virtual device (e2e)", () => {
 
     // 获取虚拟设备列表
     const listResp = await request(app.getHttpServer())
-      .get(`/virtual-devices`)
+      .get("/virtual-devices")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

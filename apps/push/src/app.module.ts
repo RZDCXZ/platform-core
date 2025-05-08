@@ -82,9 +82,8 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     },
     {
       provide: APP_GUARD,
-      useFactory: (reflector, accessControlService) => {
-        return new PushAccessControlGuard(reflector, accessControlService);
-      },
+      useFactory: (reflector, accessControlService) =>
+        new PushAccessControlGuard(reflector, accessControlService),
       inject: [Reflector, AccessControlService],
     },
   ],

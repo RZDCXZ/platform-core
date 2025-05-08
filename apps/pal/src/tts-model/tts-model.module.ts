@@ -8,7 +8,10 @@ import { TtsModelService } from "./tts-model.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: TtsModel.name, schema: TtsModelSchema },
+      {
+        name: TtsModel.name,
+        schema: TtsModelSchema,
+      },
     ]),
   ],
   controllers: [TtsModelController],

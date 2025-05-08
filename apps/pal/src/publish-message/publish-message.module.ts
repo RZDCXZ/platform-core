@@ -19,7 +19,10 @@ import { PublishMessageService } from "./publish-message.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: PublishMessage.name, schema: PublishMessageSchema },
+      {
+        name: PublishMessage.name,
+        schema: PublishMessageSchema,
+      },
     ]),
     BullModule.registerQueue({
       name: JOB_PUBLISH_MSG_FOLLOW_UP,

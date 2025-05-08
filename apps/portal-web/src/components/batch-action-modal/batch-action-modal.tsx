@@ -1,6 +1,4 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, useMemo } from "react";
-import type { RefObject } from "react";
 
 import { Button } from "@repo/ui/button";
 import { type ColumnDef, DataTable } from "@repo/ui/data-table";
@@ -13,10 +11,13 @@ import {
 } from "@repo/ui/icons";
 import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { Progress } from "@repo/ui/progress";
+import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import * as XLSX from "xlsx-js-style";
 
 import { useAuthContext } from "@/contexts/auth";
 import dayjs from "@/dayjs-config";
+
+import type { RefObject } from "react";
 
 // 定义基础类型
 export type SyncStatus = "waiting" | "doing" | "success" | "danger";
@@ -30,7 +31,7 @@ export interface StatusItem {
 // 状态图标映射
 export const StatusIcon = {
   waiting: <MinusCircle className="text-gray-400" size={16} />,
-  doing: <Loader2 className="text-blue-500 animate-spin" size={16} />,
+  doing: <Loader2 className="animate-spin text-blue-500" size={16} />,
   success: <CheckCircle className="text-green-500" size={16} />,
   danger: <XCircle className="text-red-500" size={16} />,
 };
@@ -100,51 +101,56 @@ export function BatchActionModal<T extends ProcessableItem>({
   const tableData = useMemo(() => processedData, [processedData]);
 
   // 处理列配置，为状态列添加默认的cell渲染函数
-  const processedColumns = useMemo(() => {
-    return columns.map((col) => {
-      if (col.isStatusColumn && !col.cell) {
-        const statusKey =
-          col.statusColumnOptions?.statusKey ||
-          (col.id ? `multiStatus.${col.id}` : undefined);
+  const processedColumns = useMemo(
+    () =>
+      columns.map((col) => {
+        if (col.isStatusColumn && !col.cell) {
+          const statusKey =
+            col.statusColumnOptions?.statusKey ||
+            (col.id ? `multiStatus.${col.id}` : undefined);
 
-        // 将cell函数提取为独立常量
-        const statusCell = ({ row }: { row: { original: unknown } }) => {
-          let status: StatusItem = { status: "waiting" };
-          if (statusKey) {
-            const parts = statusKey.split(".");
-            let value: unknown = row.original;
-            for (const part of parts) {
-              value = (value as Record<string, unknown>)[part];
-              if (value === undefined) break;
+          // 将cell函数提取为独立常量
+          const statusCell = ({ row }: { row: { original: unknown } }) => {
+            let status: StatusItem = { status: "waiting" };
+            if (statusKey) {
+              const parts = statusKey.split(".");
+              let value: unknown = row.original;
+              for (const part of parts) {
+                value = (value as Record<string, unknown>)[part];
+                if (value === undefined) break;
+              }
+              status = value as StatusItem;
+            } else if (col.id) {
+              // 否则使用默认的multiStatus.[id]
+              status = (
+                row.original as { multiStatus?: Record<string, StatusItem> }
+              ).multiStatus?.[col.id] || { status: "waiting" };
             }
-            status = value as StatusItem;
-          } else if (col.id) {
-            // 否则使用默认的multiStatus.[id]
-            status = (
-              row.original as { multiStatus?: Record<string, StatusItem> }
-            ).multiStatus?.[col.id] || { status: "waiting" };
-          }
 
-          return (
-            <div className="flex items-center gap-1">
-              {StatusIcon[status.status]}
-              <span
-                className={status.status === "danger" ? "text-red-500" : ""}
-              >
-                {StatusText[status.status]}
-                {status.status === "danger" && status.errorMsg
-                  ? `: ${status.errorMsg}`
-                  : ""}
-              </span>
-            </div>
-          );
-        };
+            return (
+              <div className="flex items-center gap-1">
+                {StatusIcon[status.status]}
+                <span
+                  className={status.status === "danger" ? "text-red-500" : ""}
+                >
+                  {StatusText[status.status]}
+                  {status.status === "danger" && status.errorMsg
+                    ? `: ${status.errorMsg}`
+                    : ""}
+                </span>
+              </div>
+            );
+          };
 
-        return { ...col, cell: statusCell };
-      }
-      return col;
-    });
-  }, [columns]);
+          return {
+            ...col,
+            cell: statusCell,
+          };
+        }
+        return col;
+      }),
+    [columns],
+  );
 
   // 初始化数据并开始处理
   const initAndProcess = useCallback(() => {
@@ -336,8 +342,26 @@ export function BatchActionModal<T extends ProcessableItem>({
     ]);
 
     ws["!merges"] = [
-      { s: { r: 0, c: 0 }, e: { r: 0, c: headers.length - 1 } },
-      { s: { r: 1, c: 0 }, e: { r: 1, c: headers.length - 1 } },
+      {
+        s: {
+          r: 0,
+          c: 0,
+        },
+        e: {
+          r: 0,
+          c: headers.length - 1,
+        },
+      },
+      {
+        s: {
+          r: 1,
+          c: 0,
+        },
+        e: {
+          r: 1,
+          c: headers.length - 1,
+        },
+      },
     ];
 
     ws["!rows"] = [{ hpt: 20 }, { hpt: 100 }];
@@ -347,9 +371,19 @@ export function BatchActionModal<T extends ProcessableItem>({
     const cellA1 = ws.A1 as XLSX.CellObject | undefined;
     const cellA2 = ws.A2 as XLSX.CellObject | undefined;
     if (cellA1)
-      cellA1.s = { alignment: { wrapText: true, vertical: "center" } };
+      cellA1.s = {
+        alignment: {
+          wrapText: true,
+          vertical: "center",
+        },
+      };
     if (cellA2)
-      cellA2.s = { alignment: { wrapText: true, vertical: "center" } };
+      cellA2.s = {
+        alignment: {
+          wrapText: true,
+          vertical: "center",
+        },
+      };
 
     // 动态生成数据行
     XLSX.utils.sheet_add_json(
@@ -389,7 +423,10 @@ export function BatchActionModal<T extends ProcessableItem>({
         rowData["操作时间"] = item.actionTime || "";
         return rowData;
       }),
-      { skipHeader: true, origin: `A4` },
+      {
+        skipHeader: true,
+        origin: "A4",
+      },
     );
 
     // 添加工作表到工作簿
@@ -410,7 +447,7 @@ export function BatchActionModal<T extends ProcessableItem>({
   ]);
 
   return (
-    <Modal className="!max-w-[1080px] top-10 fixed" ref={modalRef}>
+    <Modal className="fixed top-10 !max-w-[1080px]" ref={modalRef}>
       <ModalHeader className="flex justify-between">
         <span className="!text-[16px] font-bold">{title}</span>
         <span
@@ -424,7 +461,7 @@ export function BatchActionModal<T extends ProcessableItem>({
         </span>
       </ModalHeader>
       <ModalBody>
-        <div className="flex justify-between items-center mb-4">
+        <div className="mb-4 flex items-center justify-between">
           <div className="text-sm text-gray-500">
             已完成 {finishCount}/{processedData.length} 失败 {errorCount}
           </div>

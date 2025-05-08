@@ -3,6 +3,7 @@
 import { pal } from "@/lib/sdk";
 
 import { toVirtualDeviceWithChar } from "./dto";
+
 import type { CountVirtualDevicesData } from "./type";
 
 export async function getVirtualDeviceBySn(sn: string) {

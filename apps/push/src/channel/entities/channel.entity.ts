@@ -28,7 +28,11 @@ export class ChannelDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Project", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
   project!: Project;
 
   /**
@@ -36,7 +40,10 @@ export class ChannelDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageChannel)
-  @ApiProperty({ enum: MessageChannel, enumName: "MessageChannel" })
+  @ApiProperty({
+    enum: MessageChannel,
+    enumName: "MessageChannel",
+  })
   @Prop()
   type!: MessageChannel;
 
@@ -55,7 +62,11 @@ export class ChannelDoc extends MongoBaseDoc {
   @IsString({ each: true })
   @Prop({
     type: [
-      { type: SchemaTypes.ObjectId, ref: Provider.name, autopopulate: true },
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Provider.name,
+        autopopulate: true,
+      },
     ],
   })
   providers!: Provider[];
@@ -65,7 +76,10 @@ export class ChannelDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(ChannelStatus)
-  @ApiProperty({ enum: ChannelStatus, enumName: "ChannelStatus" })
+  @ApiProperty({
+    enum: ChannelStatus,
+    enumName: "ChannelStatus",
+  })
   @Prop()
   status!: ChannelStatus;
 

@@ -69,7 +69,10 @@ export class DeviceLogBackupService {
           achievementProgressIds: [dto.achievementProgressIds],
         }),
         ...(dto.deviceSeries && { deviceSeries: [dto.deviceSeries] }),
-        createAt: { $gt: dto.start, $lte: dto.end },
+        createAt: {
+          $gt: dto.start,
+          $lte: dto.end,
+        },
       })
       .sort({ createdAt: 1 });
     if (!deviceLogs.length) {
@@ -326,12 +329,20 @@ export class DeviceLogBackupService {
 const logBackupPipeline = (startDate: Date, endDate: Date) => [
   {
     $match: {
-      createAt: { $gt: startDate, $lte: endDate },
+      createAt: {
+        $gt: startDate,
+        $lte: endDate,
+      },
     },
   },
   {
     $addFields: {
-      dateOnly: { $dateTrunc: { date: "$createAt", unit: "day" } },
+      dateOnly: {
+        $dateTrunc: {
+          date: "$createAt",
+          unit: "day",
+        },
+      },
     },
   },
   {

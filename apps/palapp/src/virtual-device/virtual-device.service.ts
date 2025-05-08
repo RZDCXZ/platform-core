@@ -94,7 +94,10 @@ export class VirtualDeviceService {
     createDto: PalAppCreateVirtualDeviceDto,
   ): Promise<PalAppVirtualDevice> {
     const { child, ...rest } = createDto;
-    const body: CreateVirtualDeviceDto = { uid, ...rest };
+    const body: CreateVirtualDeviceDto = {
+      uid,
+      ...rest,
+    };
     if (child) {
       body.child = child;
     }
@@ -148,7 +151,10 @@ export class VirtualDeviceService {
 
     const count = list.length;
 
-    return { list, count };
+    return {
+      list,
+      count,
+    };
   }
 
   async get(id: string): Promise<PalAppVirtualDevice> {
@@ -270,7 +276,10 @@ export class VirtualDeviceService {
   ): Promise<PalAppVdInvitationResult> {
     const res = await createInvitation({
       headers: { "x-service-run-as": userId },
-      body: { virtualDeviceId, createBy: userId },
+      body: {
+        virtualDeviceId,
+        createBy: userId,
+      },
     });
     return {
       url: `${settings.www.endpoint}/invitation/${res.data.id}`,
@@ -432,7 +441,10 @@ export class VirtualDeviceService {
     const list = res.data.map((report) => PalAppReport.transToInstance(report));
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }
@@ -471,7 +483,10 @@ export class VirtualDeviceService {
       PalAppAchievementProgress.transToInstance(achievementProgress),
     );
     const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    return {
+      list,
+      count,
+    };
   }
 
   /**
@@ -752,7 +767,10 @@ export class VirtualDeviceService {
     );
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }
@@ -767,7 +785,10 @@ export class VirtualDeviceService {
     });
     const list = res.data.map((v) => PalAppVirtualDevice.transToInstance(v));
     const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    return {
+      list,
+      count,
+    };
   }
 
   /**

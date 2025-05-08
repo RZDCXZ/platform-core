@@ -242,9 +242,11 @@ export const checkPermission = ({
   userPermissions,
   matchAll = false,
 }: PermissionCheckDto): boolean => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里可能是 undefind
   if (!requiredPermissions) {
     return false; // 如果没有要求的权限，默认不通过
   }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里可能是 undefind
   if (!requiredPermissions || requiredPermissions.length === 0) {
     return true; // 如果没有要求的权限，默认通过
   }

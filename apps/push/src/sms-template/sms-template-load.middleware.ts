@@ -3,7 +3,6 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
 
 import { errCodes } from "../common/err-code";
-
 import { SMSTemplate } from "./entities/sms-template.entity";
 import { SMSTemplateService } from "./sms-template.service";
 

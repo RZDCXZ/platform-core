@@ -50,7 +50,10 @@ describe("Verify Identity (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -58,12 +61,18 @@ describe("Verify Identity (e2e)", () => {
     userService = moduleFixture.get<UserService>(UserService);
     jwtService = moduleFixture.get<JwtService>(JwtService);
 
-    user = await userService.upsert({ username: "xxxxx", ns: "xxx" });
+    user = await userService.upsert({
+      username: "xxxxx",
+      ns: "xxx",
+    });
     const jwtpayload: JwtPayload = {
       roles: [Role.ADMIN],
       ns: "",
     };
-    token = jwtService.sign(jwtpayload, { expiresIn: "10s", subject: user.id });
+    token = jwtService.sign(jwtpayload, {
+      expiresIn: "10s",
+      subject: user.id,
+    });
   });
 
   afterEach(async () => {
@@ -71,7 +80,7 @@ describe("Verify Identity (e2e)", () => {
     await app.close();
   });
 
-  it(`Verify identity success`, async () => {
+  it("Verify identity success", async () => {
     const name = "张三";
     const identity = "888888888888888888";
     const type = IdentityType.ID;
@@ -94,7 +103,7 @@ describe("Verify Identity (e2e)", () => {
     expect(response.body.verifyAt).toBeDefined();
   });
 
-  it(`Verify identity duplicate`, async () => {
+  it("Verify identity duplicate", async () => {
     const name = "张三";
     const identity = "888888888888888888";
     const type = IdentityType.ID;
@@ -119,7 +128,7 @@ describe("Verify Identity (e2e)", () => {
     expect(response.body.code).toBe(errCodes.IDENTITY_ALREADY_VERIFIED);
   });
 
-  it(`Verify identity failed`, async () => {
+  it("Verify identity failed", async () => {
     const name = "张三";
     const identity = "000000000000000000";
     const type = IdentityType.ID;
@@ -138,7 +147,7 @@ describe("Verify Identity (e2e)", () => {
     expect(response.body.code).toBe(errCodes.IDENTITY_VERIFY_FAILED);
   });
 
-  it(`Get info will response identity`, async () => {
+  it("Get info will response identity", async () => {
     const name = "张三";
     const type = IdentityType.ID;
 

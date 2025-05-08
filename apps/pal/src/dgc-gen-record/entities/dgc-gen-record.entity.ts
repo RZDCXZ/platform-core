@@ -41,7 +41,11 @@ export class DgcGenRecordDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: SchemaTypes.ObjectId, ref: Campaign.name, autopopulate: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: Campaign.name,
+    autopopulate: true,
+  })
   campaign: Campaign;
 
   /**
@@ -64,7 +68,10 @@ export class DgcGenRecordDoc {
 
   @IsOptional()
   @IsEnum(DgcGenRecordStatus)
-  @ApiProperty({ enum: DgcGenRecordStatus, enumName: "DgcGenRecordStatus" })
+  @ApiProperty({
+    enum: DgcGenRecordStatus,
+    enumName: "DgcGenRecordStatus",
+  })
   @Prop({ default: DgcGenRecordStatus.DOING })
   status?: string;
 }

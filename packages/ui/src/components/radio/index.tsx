@@ -1,5 +1,6 @@
-import type { RadioProps } from "./radio";
 import Radio from "./radio";
+
+import type { RadioProps } from "./radio";
 
 export { Radio };
 

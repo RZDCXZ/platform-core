@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
-
 import { Button } from "@repo/ui/button";
 import { Input } from "@repo/ui/input";
+import { useState } from "react";
 
 import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
 
@@ -12,11 +11,11 @@ function SnSearch() {
   const { handleHistoricalSearchSn } = useSnLookup();
   const [isError, setIsError] = useState(false);
   return (
-    <div className="flex justify-center items-center">
-      <div className="flex flex-col justify-start items-center h-8 gap-2">
-        <div className="flex justify-center items-center gap-2">
+    <div className="flex items-center justify-center">
+      <div className="flex h-8 flex-col items-center justify-start gap-2">
+        <div className="flex items-center justify-center gap-2">
           <Input
-            className="lg:w-[512px] focus:!outline-0"
+            className="focus:!outline-0 lg:w-[512px]"
             onChange={(e) => {
               setIsError(false);
               setSn(e.target.value);
@@ -41,7 +40,7 @@ function SnSearch() {
           </Button>
         </div>
         {isError ? (
-          <span className="text-[14px] text-error">设备 SN 格式错误</span>
+          <span className="text-error text-[14px]">设备 SN 格式错误</span>
         ) : null}
       </div>
     </div>

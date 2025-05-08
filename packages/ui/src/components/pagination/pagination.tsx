@@ -1,14 +1,14 @@
-import type { ReactElement } from "react";
-import { forwardRef, useMemo } from "react";
-
 import { lodash } from "@repo/ts-utils/lodash";
+import { forwardRef, useMemo } from "react";
 
 import { calculatePagination } from "../../helpers";
 import { Button } from "../button";
 import { ChevronLeft, ChevronRight } from "../icons";
-import type { JoinProps } from "../join";
 import { Join } from "../join";
 import { Select } from "../select";
+
+import type { JoinProps } from "../join";
+import type { ReactElement } from "react";
 
 export type PaginationProps = JoinProps & {
   disabled?: boolean;
@@ -44,12 +44,14 @@ const Pagination = forwardRef<HTMLInputElement, PaginationProps>(
       return [visiblePages.length > 0 ? visiblePages : [1], totalPages];
     }, [current, pageSize, total]);
 
-    const pageSizeOptionsFormatted = useMemo(() => {
-      return pageSizeOptions.map((size) => ({
-        value: size.toString(),
-        label: `${size} 条/页`,
-      }));
-    }, [pageSizeOptions]);
+    const pageSizeOptionsFormatted = useMemo(
+      () =>
+        pageSizeOptions.map((size) => ({
+          value: size.toString(),
+          label: `${size} 条/页`,
+        })),
+      [pageSizeOptions],
+    );
 
     return (
       <div
@@ -100,7 +102,7 @@ const Pagination = forwardRef<HTMLInputElement, PaginationProps>(
         {showSizeChanger ? (
           <Select
             canCreate={false}
-            className="ui-whitespace-nowrap ui-w-32"
+            className="ui-w-32 ui-whitespace-nowrap"
             isDisabled={disabled}
             menuPosition="fixed"
             onChange={(value) => {

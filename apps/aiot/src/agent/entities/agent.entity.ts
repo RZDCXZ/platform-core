@@ -38,6 +38,12 @@ export class Agent extends IntersectionType(AgentDoc, MongoEntity) {}
 export type AgentDocument = Agent & Document;
 
 AgentSchema.index(
-  { projectId: 1, gearId: 1 },
-  { unique: true, partialFilterExpression: { gearId: { $exists: true } } },
+  {
+    projectId: 1,
+    gearId: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: { gearId: { $exists: true } },
+  },
 );

@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import { listAllTags } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
 import { PageContainer } from "@/components/page-container";
@@ -19,6 +18,8 @@ import {
 import { CharacterTableInSeries } from "./character-table";
 import CharactersSearchBarInSeries from "./characters.search";
 import { CharactersInSeriesProvider } from "./use-characters";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "角色管理 - Portal",
@@ -62,9 +63,18 @@ async function CharacterListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "数字内容企业自管理", active: true },
-        { label: "设备系列", path: routes.apps.dcps.index.path },
-        { label: "角色上下架", active: true },
+        {
+          label: "数字内容企业自管理",
+          active: true,
+        },
+        {
+          label: "设备系列",
+          path: routes.apps.dcps.index.path,
+        },
+        {
+          label: "角色上下架",
+          active: true,
+        },
       ]}
       title="角色上下架"
     >

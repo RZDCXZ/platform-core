@@ -1,3 +1,9 @@
+import { forwardRef } from "react";
+
+import { cn } from "../../helpers";
+import { wrapWithElementIfInvalid } from "../utils";
+
+import type { IComponentBaseProps } from "../types";
 import type {
   FormEventHandler,
   LabelHTMLAttributes,
@@ -5,11 +11,6 @@ import type {
   ReactElement,
   ReactNode,
 } from "react";
-import { forwardRef } from "react";
-
-import { cn } from "../../helpers";
-import type { IComponentBaseProps } from "../types";
-import { wrapWithElementIfInvalid } from "../utils";
 
 export type SwapProps = Omit<
   LabelHTMLAttributes<HTMLLabelElement>,

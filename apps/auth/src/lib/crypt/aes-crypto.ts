@@ -38,7 +38,7 @@ export function aesDecrypt(ciphertext: string) {
     );
     return decryptedValue;
   } catch (err) {
-    console.log("解密失败:", err);
+    console.error("解密失败:", err);
     return null;
   }
 }

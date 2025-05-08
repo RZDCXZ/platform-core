@@ -1,9 +1,8 @@
 import { OmitType } from "@nestjs/swagger";
 import { IsNotEmpty } from "class-validator";
 
-import { DeviceLogPayloadVdInvitation } from "../entities/payload-vd-invitation.entity";
-
 import { CreateDeviceLogDto } from "./create-device-log.dto";
+import { DeviceLogPayloadVdInvitation } from "../entities/payload-vd-invitation.entity";
 
 export class CreateDeviceLogVdUInvitationDto extends OmitType(
   CreateDeviceLogDto,

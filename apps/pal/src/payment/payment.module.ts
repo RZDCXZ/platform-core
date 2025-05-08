@@ -11,7 +11,12 @@ import { PaymentService } from "./payment.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Payment.name, schema: PaymentSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Payment.name,
+        schema: PaymentSchema,
+      },
+    ]),
     OrderModule,
     SubscriptionModule,
     UserModule,

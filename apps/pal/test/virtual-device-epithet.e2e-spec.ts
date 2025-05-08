@@ -70,7 +70,10 @@ describe("virtual device epithet (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -107,7 +110,7 @@ describe("virtual device epithet (e2e)", () => {
   });
 
   // 更新称号
-  it(`update values on which the epithet`, async () => {
+  it("update values on which the epithet", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",

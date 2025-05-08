@@ -103,7 +103,10 @@ export class VoiceService {
     );
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }
@@ -115,7 +118,10 @@ export class VoiceService {
     const list = res.data.map((voice) => PalAppVoice.transToInstance(voice));
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }

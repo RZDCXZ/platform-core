@@ -1,8 +1,9 @@
-import type { LiHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { LiHTMLAttributes } from "react";
 
 export type MenuItemProps = LiHTMLAttributes<HTMLLIElement> &
   IComponentBaseProps & {

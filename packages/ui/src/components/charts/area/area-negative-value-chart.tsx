@@ -1,8 +1,8 @@
-import { useMemo } from "react";
-
 import { currencyHelper } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface AreaNegativeValueChartProps {
   className?: string;
@@ -17,8 +17,8 @@ function AreaNegativeValueChart({
   theme,
   negativeDataValues,
 }: AreaNegativeValueChartProps): JSX.Element {
-  const chartOptions = useMemo((): ApexOptions => {
-    return {
+  const chartOptions = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -31,9 +31,7 @@ function AreaNegativeValueChart({
       yaxis: {
         labels: {
           formatter(value) {
-            return `${
-              (value < 0 ? "-" : "") + currencyHelper.sign + Math.abs(value)
-            }K`;
+            return `${(value < 0 ? "-" : "") + currencyHelper.sign + Math.abs(value)}K`;
           },
         },
       },
@@ -67,14 +65,13 @@ function AreaNegativeValueChart({
         show: true,
         position: "top",
       },
-      series: Object.keys(negativeDataValues).map((key) => {
-        return {
-          name: key,
-          data: negativeDataValues[key],
-        };
-      }),
-    };
-  }, [theme, negativeDataValues, colors]);
+      series: Object.keys(negativeDataValues).map((key) => ({
+        name: key,
+        data: negativeDataValues[key],
+      })),
+    }),
+    [theme, negativeDataValues, colors],
+  );
 
   return (
     <div className={className}>

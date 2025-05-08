@@ -11,7 +11,10 @@ export class AiotClientService {
 
     if (resp.data.shortId) {
       const { project } = storage;
-      storage.project = { ...project, shortId: resp.data.shortId };
+      storage.project = {
+        ...project,
+        shortId: resp.data.shortId,
+      };
     }
   }
 }

@@ -1,5 +1,6 @@
-import type { StackProps } from "./stack";
 import Stack from "./stack";
+
+import type { StackProps } from "./stack";
 
 export { Stack };
 

@@ -1,7 +1,8 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type DescriptionContentProps = HTMLAttributes<HTMLDivElement>;
 

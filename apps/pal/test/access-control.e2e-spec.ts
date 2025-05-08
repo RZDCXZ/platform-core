@@ -43,9 +43,8 @@ describe("Access control (e2e)", () => {
         },
         {
           provide: APP_GUARD,
-          useFactory: (reflector, accessControlService) => {
-            return new PalAccessControlGuard(reflector, accessControlService);
-          },
+          useFactory: (reflector, accessControlService) =>
+            new PalAccessControlGuard(reflector, accessControlService),
           inject: [Reflector, AccessControlService],
         },
       ],
@@ -89,7 +88,7 @@ describe("Access control (e2e)", () => {
     await app.close();
   });
 
-  it(`access control for public api`, async () => {
+  it("access control for public api", async () => {
     await request(app.getHttpServer())
       .get("/hello")
       .set("Content-Type", "application/json")
@@ -97,7 +96,7 @@ describe("Access control (e2e)", () => {
       .expect(200);
   });
 
-  it(`access control for protected api`, async () => {
+  it("access control for protected api", async () => {
     const userMocked = await mockUser(true);
     const user = userMocked.user;
 
@@ -122,7 +121,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { super: true },
-          { expiresIn: "5m", subject: new Types.ObjectId().toString() },
+          {
+            expiresIn: "5m",
+            subject: new Types.ObjectId().toString(),
+          },
         )}`,
       )
       .expect(200);
@@ -137,7 +139,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["pal:user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["pal:user"] },
+          {
+            expiresIn: "5m",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
 
@@ -147,7 +155,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["pal:user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["pal:user"] },
+          {
+            expiresIn: "5m",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(200);
 
@@ -158,7 +172,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["user"] },
+          {
+            expiresIn: "5m",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
 
@@ -169,7 +189,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["pal:user"] }, { expiresIn: "5m", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["pal:user"] },
+          {
+            expiresIn: "5m",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
   });

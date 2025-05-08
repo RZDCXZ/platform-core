@@ -1,10 +1,10 @@
-import { useMemo } from "react";
-
 import { currencyHelper } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface SyncingLineChartProps {
   className?: string;

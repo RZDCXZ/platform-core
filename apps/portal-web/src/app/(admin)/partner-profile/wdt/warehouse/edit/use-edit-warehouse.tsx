@@ -1,9 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateWarehouseById } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -11,8 +9,10 @@ import type { Warehouse } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
-import type { WdtWarehouseEditSchemaType } from "./schema";
 import { wdtWarehouseEditSchema } from "./schema";
+
+import type { WdtWarehouseEditSchemaType } from "./schema";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 export interface ListWarehouse extends Warehouse {
   id: string;

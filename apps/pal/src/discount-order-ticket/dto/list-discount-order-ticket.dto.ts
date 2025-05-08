@@ -17,12 +17,11 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
+import { CreateDiscountOrderTicketDto } from "./create-discount-order-ticket.dto";
 import {
   DiscountOrderTicketDoc,
   DOTStatus,
 } from "../entities/discount-order-ticket.entity";
-
-import { CreateDiscountOrderTicketDto } from "./create-discount-order-ticket.dto";
 
 const sortParams = getSortParams(DiscountOrderTicketDoc);
 

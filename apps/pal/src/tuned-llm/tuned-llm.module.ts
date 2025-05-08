@@ -8,7 +8,10 @@ import { TunedLLMService } from "./tuned-llm.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: TunedLLM.name, schema: TunedLLMSchema },
+      {
+        name: TunedLLM.name,
+        schema: TunedLLMSchema,
+      },
     ]),
   ],
   controllers: [TunedLLMController],

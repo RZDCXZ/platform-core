@@ -33,7 +33,10 @@ export class CaptchaDoc {
    */
   @IsNotEmpty()
   @IsEnum(CaptchaPurpose)
-  @ApiProperty({ enum: CaptchaPurpose, enumName: "CaptchaPurpose" })
+  @ApiProperty({
+    enum: CaptchaPurpose,
+    enumName: "CaptchaPurpose",
+  })
   @Prop()
   purpose: CaptchaPurpose;
 
@@ -86,4 +89,10 @@ export const CaptchaSchema = helper(SchemaFactory.createForClass(CaptchaDoc));
 export class Captcha extends IntersectionType(CaptchaDoc, MongoEntity) {}
 export type CaptchaDocument = Captcha & Document;
 
-CaptchaSchema.index({ key: 1, scope: 1 }, { unique: true });
+CaptchaSchema.index(
+  {
+    key: 1,
+    scope: 1,
+  },
+  { unique: true },
+);

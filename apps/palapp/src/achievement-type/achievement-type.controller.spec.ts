@@ -20,9 +20,10 @@ describe("AchievementTypeController", () => {
         {
           provide: AchievementTypeService,
           useValue: {
-            list: jest
-              .fn()
-              .mockResolvedValue({ count: 1, list: [mockAchievementType] }),
+            list: jest.fn().mockResolvedValue({
+              count: 1,
+              list: [mockAchievementType],
+            }),
             get: jest.fn().mockResolvedValue(mockAchievementType),
           },
         },

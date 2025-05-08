@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -11,6 +10,8 @@ import type { SearchParamsType } from "@/types/search";
 import { listErpSyncRecordByPartner } from "./action";
 import { ErpSyncTable } from "./erp-sync-table";
 import { ErpSyncProvider } from "./use-erp-sync";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "同步ERP数据 - ERP Sync",
@@ -58,8 +59,14 @@ async function ErpSyncPage({
     >
       <PageContainer
         breadCrumbItems={[
-          { label: "库存管理", active: true },
-          { label: "同步 ERP 数据", active: true },
+          {
+            label: "库存管理",
+            active: true,
+          },
+          {
+            label: "同步 ERP 数据",
+            active: true,
+          },
         ]}
         title="同步 ERP 数据"
       >

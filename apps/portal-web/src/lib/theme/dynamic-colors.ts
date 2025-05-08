@@ -1,4 +1,4 @@
-import { IPrimaryColor } from "@/types/theme";
+import type { IPrimaryColor } from "@/types/theme";
 
 export const getDynamicColors: Record<IPrimaryColor, string> = {
   default: "#3e5eff",

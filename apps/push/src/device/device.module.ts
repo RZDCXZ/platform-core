@@ -12,7 +12,12 @@ import { Device, DeviceSchema } from "./entities/device.entity";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Device.name, schema: DeviceSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Device.name,
+        schema: DeviceSchema,
+      },
+    ]),
     ProjectModule,
     DeviceModule,
     ProviderModule,

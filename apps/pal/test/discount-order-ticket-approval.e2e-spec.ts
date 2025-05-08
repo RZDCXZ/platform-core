@@ -53,7 +53,10 @@ describe("DiscountOrderTicket process (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -73,7 +76,12 @@ describe("DiscountOrderTicket process (e2e)", () => {
   const createDiscountOrderTicket = async () => {
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "20",

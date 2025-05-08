@@ -20,19 +20,19 @@ interface HistoryItemProps {
 // 历史记录每一项的结构样式
 function HistoryItem({ item, path, isActive, onRemove }: HistoryItemProps) {
   return (
-    <div className="flex items-center my-2 gap-2" key={`history-${item}`}>
+    <div className="my-2 flex items-center gap-2" key={`history-${item}`}>
       <Link href={path} title={item}>
         <div
           className={cn(
-            "w-[160px] px-1 py-0.5 text-sm border text-black/35 border-black rounded-lg flex items-center justify-center",
+            "flex w-[160px] items-center justify-center rounded-lg border border-black px-1 py-0.5 text-sm text-black/35",
             { "text-primary border-primary": isActive },
           )}
         >
-          <span className="text-[14px] truncate">{item}</span>
+          <span className="truncate text-[14px]">{item}</span>
         </div>
       </Link>
       <Trash2
-        className="cursor-pointer text-black/35 hover:text-error"
+        className="hover:text-error cursor-pointer text-black/35"
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();

@@ -1,8 +1,7 @@
 import { IntersectionType, PartialType, PickType } from "@nestjs/swagger";
 
-import { DeliveryRecordDoc } from "../entities/delivery-record.entity";
-
 import { CreateDeliveryRecordDto } from "./create-delivery-record.dto";
+import { DeliveryRecordDoc } from "../entities/delivery-record.entity";
 
 export class UpdateDeliveryRecordDto extends IntersectionType(
   PartialType(CreateDeliveryRecordDto),

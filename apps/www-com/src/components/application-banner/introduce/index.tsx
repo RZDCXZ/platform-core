@@ -1,12 +1,12 @@
+/* eslint-disable react/no-unescaped-entities -- 历史遗留问题 */
 "use client";
-
-import { useEffect, useState } from "react";
 
 import { t } from "@lingui/macro";
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+
 import type { ApplicationImage } from "src/features/pms";
 
 interface ComponentProps {
@@ -23,19 +23,19 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
 
   return (
     <div
-      className=" customMobile:hidden w-full overflow-hidden"
+      className="customMobile:hidden w-full overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="flex flex-col justify-start items-center bg-white text-black w-full h-full"
+        className="flex size-full flex-col items-center justify-start bg-white text-black"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="h-6 flex-shrink-0" />
-        <div className="flex justify-start items-center w-[1416px] h-[450px]">
-          <div className="w-[660px] h-full flex flex-col justify-center items-end flex-shrink-0">
+        <div className="h-6 shrink-0" />
+        <div className="flex h-[450px] w-[1416px] items-center justify-start">
+          <div className="flex h-full w-[660px] shrink-0 flex-col items-end justify-center">
             {lang === "zh" ? (
               <MagicWords
-                className="w-full flex justify-start items-start font-bold"
+                className="flex w-full items-start justify-start font-bold"
                 delay={0.05}
                 fontSize={32}
                 fromColor="black"
@@ -45,7 +45,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
             ) : (
               <>
                 <MagicWords
-                  className="w-full flex justify-start items-start font-bold"
+                  className="flex w-full items-start justify-start font-bold"
                   delay={0.05}
                   fontSize={32}
                   fromColor="black"
@@ -53,7 +53,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
                   text="Dynamic"
                 />
                 <MagicWords
-                  className="w-full flex justify-start items-start font-bold"
+                  className="flex w-full items-start justify-start font-bold"
                   delay={0.05}
                   fontSize={32}
                   fromColor="black"
@@ -63,18 +63,18 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
                 />
               </>
             )}
-            <div className="h-6 flex-shrink-0" />
+            <div className="h-6 shrink-0" />
             <pre
-              className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} text-[24px] leading-[36px] w-full text-start`}
+              className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
             >
               {t`通过聊天分析用户的对话记录，\n智能输出报告，帮助用户全面了解他们的沟通情况，\n用户可以更清晰地跟踪和评估他们的对话及互动，\n同时留下珍贵的回忆记录。`}
             </pre>
           </div>
-          <div className="w-[128px] flex-shrink-0 " />
-          <div className="w-[630px] h-[450px] relative flex-shrink-0">
+          <div className="w-[128px] shrink-0" />
+          <div className="relative h-[450px] w-[630px] shrink-0">
             <Image
               alt="phone"
-              className="w-full h-full"
+              className="size-full"
               fill
               src={
                 images?.progressImageWebUrl ||
@@ -83,26 +83,26 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
             />
             <Image
               alt="basketball"
-              className="absolute z-10 w-[240px] h-[150px] top-16 -left-[120px]"
+              className="absolute -left-[120px] top-16 z-10 h-[150px] w-[240px]"
               height={150}
               src="/assets/application/basketball.svg"
               width={240}
             />
             <Image
               alt="mine"
-              className="absolute z-10 w-[240px] h-[150px] bottom-[84px] -right-[120px]"
+              className="absolute -right-[120px] bottom-[84px] z-10 h-[150px] w-[240px]"
               height={150}
               src="/assets/application/mine.svg"
               width={240}
             />
           </div>
         </div>
-        <div className="h-[120px] flex-shrink-0" />
-        <div className="flex justify-start items-center w-[1416px] h-[450px]">
-          <div className="w-[630px] h-[450px] relative flex-shrink-0">
+        <div className="h-[120px] shrink-0" />
+        <div className="flex h-[450px] w-[1416px] items-center justify-start">
+          <div className="relative h-[450px] w-[630px] shrink-0">
             <Image
               alt="child"
-              className="w-full h-full"
+              className="size-full"
               fill
               src={
                 images?.conversationImageWebUrl ||
@@ -110,11 +110,11 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
               }
             />
           </div>
-          <div className="w-[160px] flex-shrink-0" />
-          <div className="w-[394px] h-[300px] flex flex-col justify-center items-end ">
+          <div className="w-[160px] shrink-0" />
+          <div className="flex h-[300px] w-[394px] flex-col items-end justify-center">
             {lang === "zh" ? (
               <MagicWords
-                className="w-full flex justify-start items-start font-bold"
+                className="flex w-full items-start justify-start font-bold"
                 delay={0.05}
                 fontSize={32}
                 fromColor="black"
@@ -124,7 +124,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
             ) : (
               <>
                 <MagicWords
-                  className="w-full flex justify-start items-start font-bold"
+                  className="flex w-full items-start justify-start font-bold"
                   delay={0.05}
                   fontSize={32}
                   fromColor="black"
@@ -132,7 +132,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
                   text="Real-time"
                 />
                 <MagicWords
-                  className="w-full flex justify-start items-start font-bold"
+                  className="flex w-full items-start justify-start font-bold"
                   delay={0.05}
                   fontSize={32}
                   fromColor="black"
@@ -142,15 +142,15 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
                 />
               </>
             )}
-            <div className="h-6 flex-shrink-0" />
+            <div className="h-6 shrink-0" />
             <pre
-              className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} text-[24px] leading-[36px] w-full text-start`}
+              className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
             >
               {t`同步用户当前的情绪状态，\n可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n了解自己的情绪及对话体验。`}
             </pre>
           </div>
         </div>
-        <div className="h-[100px] flex-shrink-0" />
+        <div className="h-[100px] shrink-0" />
       </div>
     </div>
   );
@@ -165,14 +165,14 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
 
   return (
     <div
-      className=" customDesktop:hidden w-full overflow-hidden"
+      className="customDesktop:hidden w-full overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center"
+        className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="h-12 flex-shrink-0" />
+        <div className="h-12 shrink-0" />
         {lang === "en" ? (
           <MagicWords
             delay={0.05}
@@ -190,7 +190,7 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
             text="动态数据报告"
           />
         )}
-        <div className="h-2 flex-shrink-0" />
+        <div className="h-2 shrink-0" />
         <div
           className={`text-center text-black ${lang === "en" ? "text-sm leading-5" : "text-base leading-6"} text-nowrap`}
         >
@@ -212,11 +212,11 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
             </>
           )}
         </div>
-        <div className="h-6 flex-shrink-0" />
-        <div className="h-[360px] w-[384px] rounded-[20px] relative flex-shrink-0 overflow-hidden">
+        <div className="h-6 shrink-0" />
+        <div className="relative h-[360px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
           <Image
             alt="bg"
-            className="w-full h-full"
+            className="size-full"
             fill
             src={
               images?.progressImageMobileUrl ||
@@ -225,20 +225,20 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
           />
           <Image
             alt="basketball"
-            className="absolute z-10 top-8 left-6"
+            className="absolute left-6 top-8 z-10"
             height={75}
             src="/assets/application/basketball.svg"
             width={120}
           />
           <Image
             alt="mine"
-            className="absolute z-10 bottom-8 right-4"
+            className="absolute bottom-8 right-4 z-10"
             height={75}
             src="/assets/application/mine.svg"
             width={120}
           />
         </div>
-        <div className="h-12 flex-shrink-0" />
+        <div className="h-12 shrink-0" />
         {lang === "en" ? (
           <MagicWords
             delay={0.05}
@@ -256,16 +256,16 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
             text="实时情绪捕捉"
           />
         )}
-        <div className="h-2 flex-shrink-0" />
+        <div className="h-2 shrink-0" />
         <div
           className={`text-center text-black ${lang === "en" ? "text-sm leading-5" : "text-base leading-6"} text-nowrap`}
         >
           {lang === "en" ? (
             <>
-              <p>{`Synchronize the user's current emotional state,`}</p>
-              <p>{`which can better capture the user's likes or dislikes`}</p>
+              <p>Synchronize the user's current emotional state,</p>
+              <p>which can better capture the user's likes or dislikes</p>
               <p>regarding different topics.</p>
-              <p>{`Understand one's own emotions`}</p>
+              <p>Understand one's own emotions</p>
               <p>and conversation experiences.</p>
             </>
           ) : (
@@ -276,11 +276,11 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
             </>
           )}
         </div>
-        <div className="h-6 flex-shrink-0" />
+        <div className="h-6 shrink-0" />
         <div className="h-[360px] w-[384px]">
           <Image
             alt="introduce"
-            className="w-full h-full"
+            className="size-full"
             height={360}
             src={
               images?.conversationImageMobileUrl ||

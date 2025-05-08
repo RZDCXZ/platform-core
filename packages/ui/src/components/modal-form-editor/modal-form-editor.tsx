@@ -1,5 +1,4 @@
 import { type ReactNode, createContext, useContext } from "react";
-
 import { type UseFormReturn, type FieldValues } from "react-hook-form";
 
 import { cn } from "@repo/ui/helpers";
@@ -74,7 +73,13 @@ export function ModalFormEditor<T extends FieldValues>({
 
   return (
     <ModalFormEditorContext.Provider
-      value={{ dialog, form, handleSubmit, title, className }}
+      value={{
+        dialog,
+        form,
+        handleSubmit,
+        title,
+        className,
+      }}
     >
       {children}
     </ModalFormEditorContext.Provider>

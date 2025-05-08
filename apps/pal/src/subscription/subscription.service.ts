@@ -144,7 +144,11 @@ export class SubscriptionService {
       );
     }
     return this.subscriptionModel.findByIdAndUpdate(
-      { _id: id, renewCount, status },
+      {
+        _id: id,
+        renewCount,
+        status,
+      },
       {
         ...rest,
         ...(planId && { plan: await this.planService.get(planId) }),

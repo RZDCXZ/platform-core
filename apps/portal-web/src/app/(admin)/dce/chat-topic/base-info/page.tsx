@@ -1,13 +1,15 @@
-import { ListChatTopicQuery } from "@/features/chat-topics";
-import { parsePaginationParams } from "@/helpers/search";
-import { SearchParamsType } from "@/types/search";
-import { Metadata } from "next";
-import { listAllChatTopics } from "../action";
-import { PageTitle } from "@/components/page-title";
-import { ChatTopicProvider } from "../use-chat-topic";
 import { lodash } from "@repo/ts-utils/lodash";
-import ChatTopicBaseInfoSearchBar from "./base-info.search";
+import { type Metadata } from "next";
+
+import { listAllChatTopics } from "@/app/(admin)/dce/chat-topic/action";
+import { ChatTopicProvider } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+import { PageTitle } from "@/components/page-title";
+import { type ListChatTopicQuery } from "@/features/chat-topics";
+import { parsePaginationParams } from "@/helpers/search";
+import { type SearchParamsType } from "@/types/search";
+
 import { ChatTopicBaseInfoTable } from "./base-info-table";
+import ChatTopicBaseInfoSearchBar from "./base-info.search";
 
 export const metadata: Metadata = {
   title: "基本信息 - 数字内容编辑 - Portal",
@@ -30,11 +32,17 @@ export default async function BaseInfoPage({
 }) {
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
   return (
-    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
-          { label: "数字内容编辑", active: true },
-          { label: "聊天主题编辑", active: true },
+          {
+            label: "数字内容编辑",
+            active: true,
+          },
+          {
+            label: "聊天主题编辑",
+            active: true,
+          },
         ]}
         title="聊天主题编辑"
       />
@@ -50,7 +58,7 @@ export default async function BaseInfoPage({
         }
         total={chatTopicRes.data?.total || 0}
       >
-        <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
+        <div className="flex grow flex-col gap-y-4 overflow-hidden">
           <ChatTopicBaseInfoSearchBar />
           <ChatTopicBaseInfoTable />
         </div>

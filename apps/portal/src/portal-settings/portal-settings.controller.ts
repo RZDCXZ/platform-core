@@ -40,7 +40,7 @@ export class PortalSettingsController {
     if (!baseInfo) {
       throw new NotFoundException({
         code: errCodes.PORTAL_SETTINGS_BASE_INFO_NOT_FOUND,
-        message: `Portal base info not found.`,
+        message: "Portal base info not found.",
       });
     }
     return baseInfo;
@@ -75,7 +75,7 @@ export class PortalSettingsController {
     if (!menu) {
       throw new NotFoundException({
         code: errCodes.PORTAL_SETTINGS_MENU_NOT_FOUND,
-        message: `Portal menu not found.`,
+        message: "Portal menu not found.",
       });
     }
     return menu;
@@ -108,7 +108,7 @@ export class PortalSettingsController {
     if (!ad) {
       throw new NotFoundException({
         code: errCodes.PORTAL_SETTINGS_AD_NOT_FOUND,
-        message: `Portal ad not found.`,
+        message: "Portal ad not found.",
       });
     }
     return ad;
@@ -141,7 +141,7 @@ export class PortalSettingsController {
     if (!appList) {
       throw new NotFoundException({
         code: errCodes.PORTAL_SETTINGS_APP_LIST_NOT_FOUND,
-        message: `Portal app list not found.`,
+        message: "Portal app list not found.",
       });
     }
     return appList;

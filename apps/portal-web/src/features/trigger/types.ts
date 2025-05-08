@@ -1,16 +1,16 @@
-import { MediaAssets } from "../character";
+import { type MediaAssets } from "@/features/character";
 
-export type H201TriggerWebsite = {
+export interface H201TriggerWebsite {
   avatar?: MediaAssets;
   signature?: MediaAssets;
   audioUrl?: string;
   buyLink?: string;
-};
+}
 
-export type TriggerWebsiteSettings = {
+export interface TriggerWebsiteSettings {
   h201?: H201TriggerWebsite;
   redirectTo?: string;
-};
+}
 
 export type TriggerType =
   | "CHARACTER_SKIN"
@@ -19,7 +19,7 @@ export type TriggerType =
   | "ALBUM"
   | "CHAT_TOPIC";
 
-export type Trigger = {
+export interface Trigger {
   id: string;
   type: TriggerType;
   key: string;
@@ -30,27 +30,27 @@ export type Trigger = {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
-};
+}
 
-export type ListTriggersQuery = {
+export interface ListTriggersQuery {
   count?: boolean;
   limit?: number;
   offset?: number;
   sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   description_like?: string;
-  id?: Array<string>;
+  id?: string[];
   key?: string;
   target?: string;
-  type?: Array<TriggerType>;
-};
+  type?: TriggerType[];
+}
 
-export type CreateTriggerDto = {
+export interface CreateTriggerDto {
   type: TriggerType;
   key: string;
   target: string;
   description?: string;
   websiteSettings?: TriggerWebsiteSettings;
-};
+}
 
 export type UpdateTriggerDto = Partial<CreateTriggerDto>;
 

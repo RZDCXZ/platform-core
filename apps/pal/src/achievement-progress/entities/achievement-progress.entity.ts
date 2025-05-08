@@ -14,9 +14,8 @@ import {
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { AchievementType } from "src/achievement-type";
-// eslint-disable-next-line import/order
 import { Achievement } from "src/achievement/entities/achievement.entity";
+import { AchievementType } from "src/achievement-type";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 import { VirtualDevice } from "src/virtual-device";
@@ -88,7 +87,11 @@ export class AchievementProgressDoc {
   @Min(0)
   @Max(100)
   @Type(() => Number)
-  @Prop({ default: 0, min: 0, max: 100 })
+  @Prop({
+    default: 0,
+    min: 0,
+    max: 100,
+  })
   progress?: number;
 
   /**
@@ -96,7 +99,10 @@ export class AchievementProgressDoc {
    */
   @IsOptional()
   @IsEnum(ProgressStatus)
-  @ApiProperty({ enum: ProgressStatus, enumName: "ProgressStatus" })
+  @ApiProperty({
+    enum: ProgressStatus,
+    enumName: "ProgressStatus",
+  })
   @Prop()
   status: ProgressStatus;
 
@@ -120,7 +126,10 @@ export class AchievementProgress extends IntersectionType(
 export type AchievementProgressDocument = AchievementProgressDoc & Document;
 
 AchievementProgressSchema.index(
-  { achievement: 1, virtualDevice: 1 },
+  {
+    achievement: 1,
+    virtualDevice: 1,
+  },
   { unique: true },
 );
 // auto populate

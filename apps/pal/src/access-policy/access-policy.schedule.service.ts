@@ -50,7 +50,12 @@ export class AccessPolicyScheduleService {
             resource: character.id,
             resourceType: ResourceType.CHARACTER,
           },
-          update: { $set: { filters, title: name } },
+          update: {
+            $set: {
+              filters,
+              title: name,
+            },
+          },
         },
       });
     }

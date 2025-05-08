@@ -1,5 +1,4 @@
 import dayjs from "dayjs";
-
 import { InvitationInvalid } from "src/components/palapp/invitation-invalid";
 import { Invitation } from "src/components/palapp/invitation-page";
 import { getDictionary } from "src/dictionaries";

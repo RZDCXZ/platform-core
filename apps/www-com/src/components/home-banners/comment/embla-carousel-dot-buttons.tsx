@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题 */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 import { useCallback, useEffect, useState } from "react";
 
 import "./embla.css";

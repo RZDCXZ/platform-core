@@ -1,10 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-
-import type { SortingState } from "@repo/ui/data-table";
-import type { UploadFile } from "@repo/ui/file-upload";
 import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { read, utils } from "xlsx";
 
 import {
@@ -20,6 +17,9 @@ import {
   createErpSyncRecordWithBaseInfo,
   deleteErpSyncRecordById,
 } from "./action";
+
+import type { SortingState } from "@repo/ui/data-table";
+import type { UploadFile } from "@repo/ui/file-upload";
 
 interface HookProps {
   erpSyncRecords: ERPSyncRecord[];
@@ -65,7 +65,10 @@ const useHook = ({
 
       // 只读取第一行（表头行）
       const range = {
-        s: { r: 0, c: 0 },
+        s: {
+          r: 0,
+          c: 0,
+        },
         e: {
           r: 0,
           c: worksheet["!ref"] ? utils.decode_range(worksheet["!ref"]).e.c : 0,

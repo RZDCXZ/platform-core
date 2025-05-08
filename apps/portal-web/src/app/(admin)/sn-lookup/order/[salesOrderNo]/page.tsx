@@ -8,12 +8,13 @@ import {
   TableHeader,
   TableRow,
 } from "@repo/ui/table";
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageContainer } from "@/components/page-container";
 import { listDevice } from "@/features/device";
 import { routes } from "@/lib/route";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "SN 检索 - Portal",
@@ -24,7 +25,12 @@ async function SnListPage({ params }: { params: { salesOrderNo: string } }) {
   const snList = result.map((device) => device.sn);
   return (
     <PageContainer
-      breadCrumbItems={[{ label: "SN 检索", active: true }]}
+      breadCrumbItems={[
+        {
+          label: "SN 检索",
+          active: true,
+        },
+      ]}
       title="订单号检索"
     >
       <Card>
@@ -33,7 +39,7 @@ async function SnListPage({ params }: { params: { salesOrderNo: string } }) {
             请选择订单号 {params.salesOrderNo} 下的设备：
           </div>
           <Table size="md">
-            <TableHeader className="bg-gray-100 !text-black !text-[14px]">
+            <TableHeader className="bg-gray-100 !text-[14px] !text-black">
               <TableHead>
                 <div>设备 SN</div>
                 <div>操作</div>

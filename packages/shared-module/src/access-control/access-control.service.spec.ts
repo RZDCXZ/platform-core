@@ -55,8 +55,16 @@ describe("AccessControlService", () => {
         "GET|PUT, /users": "auth:admin",
       };
       expect(service.getAccessRouteObject(routeMap)).toMatchObject([
-        { method: "*", path: "*", roles: "sys:root,sys:service,auth:admin" },
-        { method: "GET|PUT", path: "/users", roles: "auth:admin" },
+        {
+          method: "*",
+          path: "*",
+          roles: "sys:root,sys:service,auth:admin",
+        },
+        {
+          method: "GET|PUT",
+          path: "/users",
+          roles: "auth:admin",
+        },
       ]);
     });
   });
@@ -64,10 +72,26 @@ describe("AccessControlService", () => {
   describe("findMatchedRoutes", () => {
     it("should find matched routes", async () => {
       const accessRouteObj = [
-        { method: "*", path: "*", roles: "sys:root,sys:service,auth:admin" },
-        { method: "GET|PUT", path: "/users", roles: "auth:admin" },
-        { method: "GET", path: "/users/*", roles: "auth:user_manager" },
-        { method: "GET", path: "/users/:userId", roles: "auth:user_manager" },
+        {
+          method: "*",
+          path: "*",
+          roles: "sys:root,sys:service,auth:admin",
+        },
+        {
+          method: "GET|PUT",
+          path: "/users",
+          roles: "auth:admin",
+        },
+        {
+          method: "GET",
+          path: "/users/*",
+          roles: "auth:user_manager",
+        },
+        {
+          method: "GET",
+          path: "/users/:userId",
+          roles: "auth:user_manager",
+        },
         {
           method: "GET",
           path: "/namespaces/*/users",

@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { ComponentStatus, IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 
 export type AlertProps = HTMLAttributes<HTMLDivElement> &
   IComponentBaseProps & {

@@ -17,7 +17,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DgcGenRecord.name, schema: DgcGenRecordSchema },
+      {
+        name: DgcGenRecord.name,
+        schema: DgcGenRecordSchema,
+      },
     ]),
     BullModule.registerQueue({
       name: JOB_DGC_GEN_RECORD,

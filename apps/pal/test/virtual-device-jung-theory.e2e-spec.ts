@@ -71,7 +71,10 @@ describe("virtual device jung theory (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -108,7 +111,7 @@ describe("virtual device jung theory (e2e)", () => {
   });
 
   // 更新 荣格理论依赖的维度数值
-  it(`update values on which the jung theory depends`, async () => {
+  it("update values on which the jung theory depends", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -127,14 +130,46 @@ describe("virtual device jung theory (e2e)", () => {
     });
 
     const jungTheory = {
-      extraThinking: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introThinking: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      extraFeeling: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introFeeling: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      extraSensing: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introSensing: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      extraIntuition: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introIntuition: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      extraThinking: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introThinking: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      extraFeeling: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introFeeling: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      extraSensing: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introSensing: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      extraIntuition: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introIntuition: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
       calculationState: faker.string.alphanumeric(),
     };
     const updateResp = await request(app.getHttpServer())

@@ -11,7 +11,12 @@ import { Captcha, CaptchaSchema } from "./entities/captcha.entity";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Captcha.name, schema: CaptchaSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Captcha.name,
+        schema: CaptchaSchema,
+      },
+    ]),
     NamespaceModule,
     EmailModule,
     SmsModule,

@@ -1,5 +1,4 @@
 import { PencilLine } from "@repo/ui/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -10,6 +9,8 @@ import type { Resource } from "@/features/resource";
 import { routes } from "@/lib/route";
 
 import { ResourceDetail } from "./resource-detail";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "资源详情 - Portal",
@@ -29,9 +30,18 @@ async function ResourceDetailPage({ params }: { params: { id: string } }) {
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: "资源管理", path: routes.apps.resource.index.path },
-          { label: "所有资源", active: true },
-          { label: resource.id.slice(-6), active: true },
+          {
+            label: "资源管理",
+            path: routes.apps.resource.index.path,
+          },
+          {
+            label: "所有资源",
+            active: true,
+          },
+          {
+            label: resource.id.slice(-6),
+            active: true,
+          },
         ]}
         title={
           <div className="flex items-center justify-start gap-2">

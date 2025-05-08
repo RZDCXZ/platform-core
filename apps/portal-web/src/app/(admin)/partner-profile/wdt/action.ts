@@ -1,12 +1,15 @@
 "use server";
 
-import { listReseller, ListResellerQuery } from "@/features/reseller";
+import { listReseller, type ListResellerQuery } from "@/features/reseller";
 import { makeAction } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
 export const listResellerByPartner = makeAction(
   async (query: ListResellerQuery) => {
-    const res = await listReseller({ limit: 1000, ...query });
+    const res = await listReseller({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   {

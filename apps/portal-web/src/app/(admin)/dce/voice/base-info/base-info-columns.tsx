@@ -1,18 +1,18 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellTextarea,
+  type UpdateFieldDto,
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import { editVoiceBaseInfoSchema } from "@/app/(admin)/dce/voice/schema";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
-import type { Voice } from "@/features/voice";
-import { editVoiceBaseInfoSchema } from "../schema";
 import { PresetLabelKey } from "@/features/resource-label";
+import type { Voice } from "@/features/voice";
 
 const columnHelper = createColumnHelper<Voice>();
 export const getVoiceBaseInfoColumns = ({

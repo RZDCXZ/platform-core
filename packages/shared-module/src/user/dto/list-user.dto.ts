@@ -7,11 +7,10 @@ import {
 } from "@nestjs/swagger";
 import { IsMongoId, IsOptional, IsString } from "class-validator";
 
+import { UpdateUserDto } from "./update-user.dto";
 import { QueryDto } from "../../common/query.dto";
 import { getSortParams } from "../../common/sortable";
 import { UserBaseDoc } from "../entities/user.entity";
-
-import { UpdateUserDto } from "./update-user.dto";
 
 const sortParams = getSortParams(UserBaseDoc);
 
@@ -21,7 +20,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsMongoId({ each: true })
-  @ApiProperty({ type: [String], description: "按id筛选" })
+  @ApiProperty({
+    type: [String],
+    description: "按id筛选",
+  })
   id?: string[];
 
   /**
@@ -29,7 +31,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ type: String, description: "名称 模糊查询" })
+  @ApiProperty({
+    type: String,
+    description: "名称 模糊查询",
+  })
   name_like?: string;
 
   /**
@@ -37,7 +42,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ type: String, description: "用户名" })
+  @ApiProperty({
+    type: String,
+    description: "用户名",
+  })
   username?: string;
 
   /**
@@ -45,7 +53,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ type: String, description: "用户名 模糊查询" })
+  @ApiProperty({
+    type: String,
+    description: "用户名 模糊查询",
+  })
   username_like?: string;
 
   /**
@@ -53,7 +64,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ type: String, description: "昵称 模糊查询" })
+  @ApiProperty({
+    type: String,
+    description: "昵称 模糊查询",
+  })
   nickname_like?: string;
 
   /**
@@ -61,7 +75,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString({ each: true })
-  @ApiProperty({ description: "ns", type: [String] })
+  @ApiProperty({
+    description: "ns",
+    type: [String],
+  })
   ns?: string[];
 
   /**
@@ -69,7 +86,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString({ each: true })
-  @ApiProperty({ description: "ns scope", type: [String] })
+  @ApiProperty({
+    description: "ns scope",
+    type: [String],
+  })
   ns_scope?: string[];
 
   /**
@@ -77,7 +97,10 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString({ each: true })
-  @ApiProperty({ description: "scope", type: [String] })
+  @ApiProperty({
+    description: "scope",
+    type: [String],
+  })
   scope?: string[];
 
   /**
@@ -85,7 +108,11 @@ class ListUserQueryOptional {
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ enum: sortParams, type: String, description: "排序参数" })
+  @ApiProperty({
+    enum: sortParams,
+    type: String,
+    description: "排序参数",
+  })
   _sort?: (typeof sortParams)[number];
 }
 

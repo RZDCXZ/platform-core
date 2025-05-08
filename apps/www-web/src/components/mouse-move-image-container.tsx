@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 interface ComponentProps {
   children: React.ReactNode;
@@ -60,14 +59,14 @@ export default function MouseMoveImageContainer({
   }
   return onClick ? (
     <div
-      className="flex justify-center items-center"
+      className="flex items-center justify-center"
       onClick={onClick}
       ref={ref}
     >
       {isShow ? children : null}
     </div>
   ) : (
-    <div className="flex justify-center items-center" ref={ref}>
+    <div className="flex items-center justify-center" ref={ref}>
       {content}
     </div>
   );

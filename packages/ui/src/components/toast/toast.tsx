@@ -1,8 +1,9 @@
-import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes } from "react";
 
 const horizontalOptions = {
   start: "ui-toast-start",
@@ -32,22 +33,20 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(
       ...props
     }: ToastProps,
     ref,
-  ) => {
-    return (
-      <div
-        {...props}
-        className={cn(
-          "ui-toast",
-          horizontalOptions[horizontal],
-          verticalOptions[vertical],
-          className,
-        )}
-        ref={ref}
-      >
-        {children}
-      </div>
-    );
-  },
+  ) => (
+    <div
+      {...props}
+      className={cn(
+        "ui-toast",
+        horizontalOptions[horizontal],
+        verticalOptions[vertical],
+        className,
+      )}
+      ref={ref}
+    >
+      {children}
+    </div>
+  ),
 );
 Toast.displayName = "Toast";
 export default Toast;

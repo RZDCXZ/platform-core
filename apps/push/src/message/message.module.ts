@@ -18,7 +18,12 @@ import { SendMessageScheduleService } from "./send-message.schedule.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Message.name, schema: MessageSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Message.name,
+        schema: MessageSchema,
+      },
+    ]),
     ProjectModule,
     ProviderModule,
     AuthClientModule,

@@ -74,9 +74,8 @@ import { UserModule } from "./user";
     },
     {
       provide: APP_GUARD,
-      useFactory: (reflector, accessControlService) => {
-        return new AuthAccessControlGuard(reflector, accessControlService);
-      },
+      useFactory: (reflector, accessControlService) =>
+        new AuthAccessControlGuard(reflector, accessControlService),
       inject: [Reflector, AccessControlService],
     },
   ],

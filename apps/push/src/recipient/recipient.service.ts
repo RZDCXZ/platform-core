@@ -132,7 +132,10 @@ export class RecipientService {
     return this.RecipientModel.findByIdAndUpdate(
       recipientId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

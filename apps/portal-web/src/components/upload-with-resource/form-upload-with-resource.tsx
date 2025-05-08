@@ -1,14 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { FormUpload, type FormUploadProps } from "@repo/ui/forms";
 import { Package } from "@repo/ui/icons";
-import type { FieldPath, FieldValues } from "react-hook-form";
+import { useRef, useState } from "react";
+import { type FieldPath, type FieldValues } from "react-hook-form";
 
-import { PresetLabelKey } from "@/features/resource-label";
-import type { ResourceSelectType } from "./resource-select-modal";
+import { type PresetLabelKey } from "@/features/resource-label";
+
 import { ResourceSelectModal } from "./resource-select-modal";
+
+import type { ResourceSelectType } from "./resource-select-modal";
 
 type FormUploadWithResourceProps<
   TFieldValues extends FieldValues = FieldValues,

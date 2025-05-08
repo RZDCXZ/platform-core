@@ -1,8 +1,9 @@
-import type { ProgressHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { ComponentColor, IComponentBaseProps } from "../types";
+import type { ProgressHTMLAttributes, ReactElement } from "react";
 
 export type ProgressProps = Omit<
   ProgressHTMLAttributes<HTMLProgressElement>,

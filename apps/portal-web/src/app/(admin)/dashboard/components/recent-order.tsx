@@ -1,7 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { currencyHelper, formatted } from "@repo/ts-utils/helpers";
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
@@ -11,6 +9,7 @@ import { Download, Eye, Trash } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
 import { Table, TableBody, TableHead, TableRow } from "@repo/ui/table";
 import Image from "next/image";
+import { useMemo } from "react";
 
 import type { IEcommerceDashboardOrder } from "@/app/(admin)/dashboard/ecommerce-types";
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
@@ -42,7 +41,7 @@ function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
         <Image
           alt="order image"
           className={cn(
-            "size-8 bg-base-content/10",
+            "bg-base-content/10 size-8",
             maskClassesFn({ variant: "squircle" }),
           )}
           height={32}
@@ -93,26 +92,26 @@ function StatusWidget({
 }) {
   if (status === "delivered") {
     return (
-      <div className="inline rounded-badge border border-success/50 bg-success/5 px-3 py-1 text-xs font-medium text-success">
+      <div className="rounded-badge border-success/50 bg-success/5 text-success inline border px-3 py-1 text-xs font-medium">
         Delivered
       </div>
     );
   } else if (status === "cancelled") {
     return (
-      <div className="inline rounded-badge border border-error/50 bg-error/5 px-3 py-1 text-xs font-medium text-error">
+      <div className="rounded-badge border-error/50 bg-error/5 text-error inline border px-3 py-1 text-xs font-medium">
         Cancelled
       </div>
     );
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 模板遗留问题，暂时忽略
   } else if (status === "on_going") {
     return (
-      <div className="inline rounded-badge border border-info/50 bg-info/5 px-3 py-1 text-xs font-medium text-info">
+      <div className="rounded-badge border-info/50 bg-info/5 text-info inline border px-3 py-1 text-xs font-medium">
         On Going
       </div>
     );
   }
   return (
-    <div className="inline rounded-badge border-base-content/70 bg-base-content/10 px-2 py-1 text-base-content">
+    <div className="rounded-badge border-base-content/70 bg-base-content/10 text-base-content inline px-2 py-1">
       {status}
     </div>
   );
@@ -149,19 +148,19 @@ function DashboardRecentOrder() {
                 size="xs"
               />
 
-              <span className="text-sm font-medium text-base-content/80">
+              <span className="text-base-content/80 text-sm font-medium">
                 Product
               </span>
-              <span className="text-sm font-medium text-base-content/80">
+              <span className="text-base-content/80 text-sm font-medium">
                 Price
               </span>
-              <span className="text-sm font-medium text-base-content/80">
+              <span className="text-base-content/80 text-sm font-medium">
                 Date
               </span>
-              <span className="text-sm font-medium text-base-content/80">
+              <span className="text-base-content/80 text-sm font-medium">
                 Status
               </span>
-              <span className="text-sm font-medium text-base-content/80">
+              <span className="text-base-content/80 text-sm font-medium">
                 Action
               </span>
             </TableHead>

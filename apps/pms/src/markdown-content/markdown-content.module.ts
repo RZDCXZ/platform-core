@@ -11,7 +11,10 @@ import { MarkdownContentService } from "./markdown-content.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: MarkdownContent.name, schema: MarkdownContentSchema },
+      {
+        name: MarkdownContent.name,
+        schema: MarkdownContentSchema,
+      },
     ]),
   ],
   controllers: [MarkdownContentController],

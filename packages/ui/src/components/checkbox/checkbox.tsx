@@ -1,14 +1,15 @@
 "use client";
 
-import type { InputHTMLAttributes, ReactElement } from "react";
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { InputHTMLAttributes, ReactElement } from "react";
 
 export type CheckboxProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

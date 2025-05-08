@@ -13,17 +13,17 @@ interface ILogoProp {
 
 function Logo({ size = 24, darkLogo, lightLogo }: ILogoProp) {
   return (
-    <div className="inline relative w-[90px]" style={{ height: `${size}px` }}>
+    <div className="relative inline w-[90px]" style={{ height: `${size}px` }}>
       <Image
         alt="logo-dark"
-        className="hidden dark:inline object-contain"
+        className="hidden object-contain dark:inline"
         fill
         priority
         src={darkLogo || defaultDarkLogo.src}
       />
       <Image
         alt="logo-light"
-        className="inline dark:hidden object-contain"
+        className="inline object-contain dark:hidden"
         fill
         priority
         src={lightLogo || (defaultLightLogo as string)}

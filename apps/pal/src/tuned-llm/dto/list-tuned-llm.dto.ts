@@ -9,9 +9,8 @@ import { IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { TunedLLMDoc } from "../entities/tuned-llm.entity";
-
 import { UpdateTunedLLMDto } from "./update-tuned-llm.dto";
+import { TunedLLMDoc } from "../entities/tuned-llm.entity";
 
 const sortParams = getSortParams(TunedLLMDoc);
 export class ListTunedLLMQuery extends IntersectionType(

@@ -89,7 +89,13 @@ function StockItemTable() {
               {exportVisible ? (
                 <ExportModal
                   api={handleFetchForExport}
-                  args={toQuery({ ...watch(), sorting }, series)}
+                  args={toQuery(
+                    {
+                      ...watch(),
+                      sorting,
+                    },
+                    series,
+                  )}
                   columns={stockItemColumns}
                   filename={`库存明细${dayjs().format("YYYY-MM-DD")}.xlsx`}
                   onClose={() => {

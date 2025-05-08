@@ -1,8 +1,7 @@
 "use client";
 
-import { type ReactNode } from "react";
-
 import { cn } from "@repo/ui/helpers";
+import { type ReactNode } from "react";
 
 export interface FormActionProps {
   children: ReactNode;
@@ -17,7 +16,7 @@ export interface FormActionProps {
 
 export function FormAction({ children, className }: FormActionProps) {
   return (
-    <div className={cn("flex gap-3 w-full p-5 justify-end", className)}>
+    <div className={cn("flex w-full justify-end gap-3 p-5", className)}>
       {children}
     </div>
   );

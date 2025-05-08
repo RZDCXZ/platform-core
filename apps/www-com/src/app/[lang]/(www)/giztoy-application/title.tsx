@@ -1,8 +1,7 @@
-import type { ReactNode } from "react";
-
 import Image from "next/image";
-
 import { cn } from "src/lib/utils";
+
+import type { ReactNode } from "react";
 
 interface GiztoyApplicationTitleProps {
   containerClassName?: string;
@@ -22,7 +21,7 @@ export function GiztoyApplicationTitle({
   sloganClassName = "",
 }: GiztoyApplicationTitleProps) {
   return (
-    <div className={cn("flex justify-center items-center", containerClassName)}>
+    <div className={cn("flex items-center justify-center", containerClassName)}>
       <Image
         alt="giztoy-logo"
         height={logoHeight}
@@ -38,7 +37,7 @@ export function GiztoyApplicationTitle({
       />
       <span
         className={cn(
-          "font-bold text-black text-[40px] leading-[60px]",
+          "text-[40px] font-bold leading-[60px] text-black",
           sloganClassName,
         )}
       >

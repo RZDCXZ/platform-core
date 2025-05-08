@@ -1,9 +1,8 @@
 import { OmitType } from "@nestjs/swagger";
 import { IsNotEmpty } from "class-validator";
 
-import { DeviceLogPayloadVdReportCreated } from "../entities/payload-vd-report-created.entity";
-
 import { CreateDeviceLogDto } from "./create-device-log.dto";
+import { DeviceLogPayloadVdReportCreated } from "../entities/payload-vd-report-created.entity";
 
 export class CreateDeviceLogVdReportCreatedDto extends OmitType(
   CreateDeviceLogDto,

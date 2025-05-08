@@ -1,8 +1,8 @@
-import type { ReactElement } from "react";
-import { useEffect, useState } from "react";
-
 import { FileTextIcon } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
+import { useEffect, useState } from "react";
+
+import type { ReactElement } from "react";
 
 import "pdfjs-dist/build/pdf.worker.mjs";
 
@@ -56,20 +56,20 @@ export function PDFThumbnail({ src }: { src: string }): ReactElement {
 
   if (isLoading) {
     return (
-      <div className="ui-flex ui-justify-center ui-items-center ui-w-full ui-h-full ui-bg-gray-200">
+      <div className="ui-flex ui-size-full ui-items-center ui-justify-center ui-bg-gray-200">
         <div className="ui-animate-pulse">Loading...</div>
       </div>
     );
   }
 
   if (error) {
-    return <FileTextIcon className="ui-w-full ui-h-full ui-bg-gray-400" />;
+    return <FileTextIcon className="ui-size-full ui-bg-gray-400" />;
   }
 
   return (
     <img
       alt="PDF thumbnail"
-      className="ui-w-full ui-h-full ui-object-cover"
+      className="ui-size-full ui-object-cover"
       src={thumbnail}
     />
   );

@@ -2,8 +2,9 @@
 
 import { useCallback, useRef } from "react";
 
-import type { DialogProps } from "./modal";
 import Modal from "./modal";
+
+import type { DialogProps } from "./modal";
 
 export const useDialog = () => {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -24,5 +25,10 @@ export const useDialog = () => {
     );
   }
   Dialog.displayName = "Dialog";
-  return { dialogRef, Dialog, handleShow, handleHide };
+  return {
+    dialogRef,
+    Dialog,
+    handleShow,
+    handleHide,
+  };
 };

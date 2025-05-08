@@ -107,5 +107,12 @@ export function WithProjectGuard({
   module,
   checkDeleted = true,
 }: ProjectGuardOptions): MethodDecorator {
-  return applyDecorators(UseGuards(new ProjectGuard({ module, checkDeleted })));
+  return applyDecorators(
+    UseGuards(
+      new ProjectGuard({
+        module,
+        checkDeleted,
+      }),
+    ),
+  );
 }

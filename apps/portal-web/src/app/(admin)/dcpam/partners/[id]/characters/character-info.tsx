@@ -8,13 +8,13 @@ import {
 } from "@repo/ui/description";
 import Image from "next/image";
 
-import type { Character, Gender } from "@/features/character";
+import type { Character } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
 
 function CharacterInfo({ character }: { character?: Character }) {
   return (
-    <div className="flex flex-col justify-start items-center w-full px-10 gap-6">
-      <div className="w-full flex justify-start items-center gap-6">
+    <div className="flex w-full flex-col items-center justify-start gap-6 px-10">
+      <div className="flex w-full items-center justify-start gap-6">
         <Image
           alt="avatar"
           className="rounded-full"
@@ -22,19 +22,17 @@ function CharacterInfo({ character }: { character?: Character }) {
           src={character?.avatar ?? ""}
           width={80}
         />
-        <div className="flex flex-col justify-center items-start gap-4 text-[14px] leading-6">
-          <div className="flex justify-start items-center gap-2">
+        <div className="flex flex-col items-start justify-center gap-4 text-[14px] leading-6">
+          <div className="flex items-center justify-start gap-2">
             <span className="font-semibold text-black">
               {character?.name ?? "--"}
             </span>
-            <div className="h-6 px-4 leading-6 text-[12px] rounded-[20px] bg-[#FFE0E1] text-[#F78E8E]">
-              {character?.gender
-                ? toGenderName(character.gender as Gender)
-                : "--"}
+            <div className="h-6 rounded-[20px] bg-[#FFE0E1] px-4 text-[12px] leading-6 text-[#F78E8E]">
+              {character?.gender ? toGenderName(character.gender) : "--"}
             </div>
             <span>{`(ID:${character?.id ?? "--"})`}</span>
           </div>
-          <div className="flex justify-start items-center gap-6">
+          <div className="flex items-center justify-start gap-6">
             <span>预训练大模型: {character?.tunedLLM?.name ?? "--"}</span>
             <span>声音资源: {character?.voice?.name ?? "--"}</span>
           </div>

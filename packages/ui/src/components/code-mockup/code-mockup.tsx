@@ -1,10 +1,10 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { Children, cloneElement, forwardRef } from "react";
 
 import { cn } from "../../helpers";
-import type { IComponentBaseProps } from "../types";
 
+import type { IComponentBaseProps } from "../types";
 import type { CodeMockupLineProps } from "./code-mockup-line";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type CodeMockupProps = HTMLAttributes<HTMLDivElement> &
   IComponentBaseProps;

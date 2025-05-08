@@ -150,4 +150,10 @@ NamespaceSchema.virtual("ns").get(function (): string {
   return `${parent}${sep}${this.key}`;
 });
 
-NamespaceSchema.index({ key: 1, parent: 1 }, { unique: true });
+NamespaceSchema.index(
+  {
+    key: 1,
+    parent: 1,
+  },
+  { unique: true },
+);

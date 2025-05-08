@@ -47,7 +47,10 @@ export const mockUser = async (
   const userCreateResp = await createUser({ body: createUserDto });
   const user = userCreateResp.data;
   if (!withToken) {
-    return { user, namespace };
+    return {
+      user,
+      namespace,
+    };
   }
   const loginResp = await login({
     body: {

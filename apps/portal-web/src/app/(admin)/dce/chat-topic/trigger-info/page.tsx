@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import { listAllChatTopics } from "@/app/(admin)/dce/chat-topic/action";
 import { ChatTopicProvider } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
@@ -7,10 +6,13 @@ import { PageTitle } from "@/components/page-title";
 import { type ListChatTopicQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
+
 import TriggerInfoDrawer from "./trigger-edit/trigger-edit-drawer";
 import TriggerInfoSearchBar from "./trigger-info-search";
 import { TriggerInfoTable } from "./trigger-info-table";
 import { TriggerProvider } from "./use-trigger";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "触发器信息 - 数字内容编辑 - Portal",
@@ -34,11 +36,17 @@ export default async function InfoPage({
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
 
   return (
-    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
-          { label: "数字内容编辑", active: true },
-          { label: "聊天主题编辑", active: true },
+          {
+            label: "数字内容编辑",
+            active: true,
+          },
+          {
+            label: "聊天主题编辑",
+            active: true,
+          },
         ]}
         title="触发器信息"
       />
@@ -55,7 +63,7 @@ export default async function InfoPage({
         total={chatTopicRes.data?.total || 0}
       >
         <TriggerProvider>
-          <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
+          <div className="flex grow flex-col gap-y-4 overflow-hidden">
             <TriggerInfoSearchBar />
             <TriggerInfoTable />
             <TriggerInfoDrawer />

@@ -9,9 +9,8 @@ import { IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { MembershipDoc } from "../entities/membership.entity";
-
 import { UpdateMembershipDto } from "./update-membership.dto";
+import { MembershipDoc } from "../entities/membership.entity";
 
 const sortParams = getSortParams(MembershipDoc);
 export class ListMembershipQuery extends IntersectionType(

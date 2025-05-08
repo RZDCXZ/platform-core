@@ -1,6 +1,5 @@
-import type { DeviceSeries as BaseDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
-
 import type { DeviceSeries } from "./types";
+import type { DeviceSeries as BaseDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
 
 /**
  * 转换 deviceSeries

@@ -1,5 +1,4 @@
 import * as pms from "@haivivi/pms-sdk-ts-fetch";
-
 import { settings } from "src/config";
 
 pms.client.setConfig({

@@ -30,12 +30,12 @@ export function LogFilter() {
   const toaster = useToast();
 
   return (
-    <Card className="mb-6 py-3 px-6">
+    <Card className="mb-6 px-6 py-3">
       <CardBody className="flex !flex-row items-center justify-between !p-0">
         <div className="flex items-center text-sm">
           <div className="w-14">类别：</div>
           <FormSelect
-            className="border-0 text-base w-[200px]"
+            className="w-[200px] border-0 text-base"
             control={control}
             id="type"
             instanceId="type"
@@ -57,7 +57,7 @@ export function LogFilter() {
           </Button>
           <div className="mx-2">
             <DatePicker
-              className="w-[200px] h-[32px]"
+              className="h-[32px] w-[200px]"
               dateFormat="yyyy-MM-dd HH:mm"
               onConfirm={onTimeChange}
               selected={currentTime}
@@ -75,7 +75,7 @@ export function LogFilter() {
             position="top"
           >
             <Bug
-              className="cursor-pointer w-5 h-5 ml-2"
+              className="ml-2 size-5 cursor-pointer"
               onClick={() => {
                 copyToClipboard(generateLogUrl());
                 toaster.success("链接已复制到剪贴板");

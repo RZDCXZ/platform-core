@@ -1,14 +1,17 @@
 import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
-import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+
+import type { NextRequest } from "next/server";
 
 const locales = ["en", "zh"];
 
 const getLocale = (request: NextRequest) => {
   const headers = new Headers(request.headers);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- Headers constructor is not type-safe
   const languages = new Negotiator({
     headers: { "accept-language": headers.get("accept-language") },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Negotiator is not type-safe
   } as any).languages();
   const defaultLocale = "en";
   return match(languages, locales, defaultLocale);

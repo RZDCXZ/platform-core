@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
@@ -16,8 +15,9 @@ import type {
 import type { DeviceStockStatusUiItem } from "@/features/device";
 import type { StockTxnOutboundType } from "@/features/stock";
 
-import type { UpdateStockStatusSchemaType } from "./schema";
 import { updateStockStatusSchema } from "./schema";
+
+import type { UpdateStockStatusSchemaType } from "./schema";
 
 export interface UpdateStockStatusDto extends ProcessableItem {
   sn: string;

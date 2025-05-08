@@ -116,7 +116,7 @@ export const Colors: Story = {
       </div>
       Colors:
       <div className="ui-flex ui-items-center ui-justify-center ui-gap-6">
-        <div className="ui-flex ui-flex-col ui-items-center ui-justify-center ui-gap-2 ">
+        <div className="ui-flex ui-flex-col ui-items-center ui-justify-center ui-gap-2">
           primary
           <RadialProgress {...args} value={20} color="primary">
             20%

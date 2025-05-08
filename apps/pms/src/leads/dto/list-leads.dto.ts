@@ -10,9 +10,8 @@ import { IsDate, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { LeadsDoc } from "../entities/leads.entity";
-
 import { UpdateLeadsDto } from "./update-leads.dto";
+import { LeadsDoc } from "../entities/leads.entity";
 
 const sortParams = getSortParams(LeadsDoc);
 export class ListLeadsQuery extends IntersectionType(

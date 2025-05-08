@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { UploadDropZone as BaseUploadDropZone } from "@rpldy/upload-drop-zone";
 import { useUploady } from "@rpldy/uploady";
+import { useEffect } from "react";
 
 import { cn } from "../../../helpers";
 
@@ -41,14 +40,17 @@ export function UploadDropZone({ className }: { className?: string }) {
         "ui-h-full ui-w-full ui-flex-col ui-justify-center ui-items-center ui-flex ui-border-2 ui-border-dashed ui-border-gray-300 ui-rounded-lg ui-p-6 hover:ui-border-blue-500 focus-within:ui-border-blue-500 ui-transition-all",
         className,
       )}
-      htmlDirContentParams={{ recursive: true, withFullPath: true }}
+      htmlDirContentParams={{
+        recursive: true,
+        withFullPath: true,
+      }}
     >
       <div className="ui-flex ui-items-center ui-justify-center">
-        <div className="ui-text-gray-700 ui-text-lg ui-font-medium">
+        <div className="ui-text-lg ui-font-medium ui-text-gray-700">
           拖拽文件或文件夹到此处或
         </div>
         <div
-          className="ui-text-lg ui-px-2 ui-text-primary ui-underline-offset-1 ui-cursor-pointer"
+          className="ui-cursor-pointer ui-px-2 ui-text-lg ui-text-primary ui-underline-offset-1"
           onClick={handleClickUpload}
         >
           浏览

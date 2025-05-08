@@ -1,19 +1,23 @@
 "use client";
-import { Trigger, TriggerWebsiteSettings } from "@/features/trigger";
-import { createHookedContext } from "@/hooks/create-hooked-context";
-import { useToast } from "@/hooks/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UpdateFieldDto } from "@repo/ui/data-table";
+import { type UpdateFieldDto } from "@repo/ui/data-table";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+
 import {
   createTriggerAction,
   deleteTriggerAction,
   listTriggersAction,
   updateTriggerAction,
-} from "../action";
-import { editTriggerInfoSchema, EditTriggerInfoSchemaType } from "../schema";
-import { useChatTopic } from "../use-chat-topic";
+} from "@/app/(admin)/dce/chat-topic/action";
+import {
+  editTriggerInfoSchema,
+  type EditTriggerInfoSchemaType,
+} from "@/app/(admin)/dce/chat-topic/schema";
+import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+import { type Trigger, type TriggerWebsiteSettings } from "@/features/trigger";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
 const useHook = () => {
   const { chatTopic } = useChatTopic();
@@ -32,7 +36,7 @@ const useHook = () => {
       const { data = [] } = await listTriggersAction(id);
       setTriggers(data);
     };
-    fetchTrigger();
+    void fetchTrigger();
   }, [chatTopic]);
 
   const handleUpdateTrigger = async ({
@@ -50,15 +54,15 @@ const useHook = () => {
 
       if (response.success) {
         const newTrigger = response.data;
-        setTriggers((pre) => {
-          return pre.map((t) => {
+        setTriggers((pre) =>
+          pre.map((t) => {
             if (t.id === newTrigger?.id) return newTrigger;
             return t;
-          });
-        });
+          }),
+        );
       } else if (response.errors && Object.keys(response.errors).length > 0) {
-        Object.entries(response.errors).forEach(([_key, value]) => {
-          toaster.error(`触发器列表更新失败: ${value}`);
+        Object.entries(response.errors).forEach(([_key, _value]) => {
+          toaster.error(`触发器列表更新失败: ${_value}`);
         });
       } else {
         toaster.error("触发器列表更新失败");
@@ -89,13 +93,14 @@ const useHook = () => {
     setIsLoading(true);
     const response = await createTriggerAction({
       ...data,
-      target: chatTopic?.id,
+      target: chatTopic.id,
     });
     if (response.success) {
       toaster.success("触发器创建成功");
       resetCreate();
       createTriggerRef.current?.close();
-      setTriggers((pre) => [...pre, response.data as Trigger]);
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+      setTriggers((pre) => [...pre, response.data!]);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof EditTriggerInfoSchemaType, {
@@ -145,12 +150,12 @@ const useHook = () => {
       });
       if (response.success) {
         const newTrigger = response.data;
-        setTriggers((pre) => {
-          return pre.map((t) => {
+        setTriggers((pre) =>
+          pre.map((t) => {
             if (t.id === newTrigger?.id) return newTrigger;
             return t;
-          });
-        });
+          }),
+        );
       } else {
         toaster.error(response.message || "弹出网页设置更新失败");
       }
@@ -161,8 +166,12 @@ const useHook = () => {
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/require-await -- 历史遗留问题
   const handleExport = async () => {
-    const res = { result: triggers, total: triggers.length };
+    const res = {
+      result: triggers,
+      total: triggers.length,
+    };
     return res;
   };
 

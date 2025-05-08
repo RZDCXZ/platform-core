@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -8,6 +7,8 @@ import { routes } from "@/lib/route";
 
 import { CreateResource } from "./create-resource";
 import { CreateResourceProvider } from "./use-create-resource";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "新建 - 资源管理",
@@ -25,9 +26,18 @@ async function CreateResourcePage() {
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "资源管理", path: routes.apps.resource.index.path },
-        { label: "所有资源", active: true },
-        { label: "新建资源", active: true },
+        {
+          label: "资源管理",
+          path: routes.apps.resource.index.path,
+        },
+        {
+          label: "所有资源",
+          active: true,
+        },
+        {
+          label: "新建资源",
+          active: true,
+        },
       ]}
       title="新建资源"
     >

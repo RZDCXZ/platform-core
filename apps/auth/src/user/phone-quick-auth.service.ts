@@ -61,11 +61,11 @@ export class PhoneQuickAuthService {
     if (!phoneQuickAuthJiGuang) {
       throw new BadRequestException({
         code: errCodes.NAMESPACE_PHONE_QUICK_AUTH_NOT_AVAILABLE,
-        message: `Namespace phoneQuickAuthJiGuang not available.`,
+        message: "Namespace phoneQuickAuthJiGuang not available.",
         details: [
           {
             field: "namespaceId",
-            message: `Namespace phoneQuickAuthJiGuang not available.`,
+            message: "Namespace phoneQuickAuthJiGuang not available.",
           },
         ],
       });
@@ -98,7 +98,7 @@ export class PhoneQuickAuthService {
     } catch (e) {
       throw new BadRequestException({
         code: errCodes.PHONE_QUICK_AUTH_VERIFY_FAILED,
-        message: `JiGuang token verify failed.`,
+        message: "JiGuang token verify failed.",
         details: [
           {
             message: `JiGuang token verify failed: ${e}`,

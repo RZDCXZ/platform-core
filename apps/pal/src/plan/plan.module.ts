@@ -7,7 +7,12 @@ import { PlanService } from "./plan.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Plan.name, schema: PlanSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Plan.name,
+        schema: PlanSchema,
+      },
+    ]),
   ],
   controllers: [PlanController],
   providers: [PlanService],

@@ -1,20 +1,20 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   EditableCellTextarea,
+  type UpdateFieldDto,
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
-import type { ChatTopic } from "@/features/chat-topics";
 import {
   editChatTopicBaseInfoSchema,
   editChatTopicTechInfoSchema,
-} from "../schema";
+} from "@/app/(admin)/dce/chat-topic/schema";
+import type { ChatTopic } from "@/features/chat-topics";
 
 const columnHelper = createColumnHelper<ChatTopic>();
 
@@ -73,9 +73,7 @@ export const getTechInfoColumns = ({
         schema={editChatTopicTechInfoSchema.shape.tunedLLMId}
         table={table}
         updateField={handleUpdate}
-        valueTransformForTable={(value) => {
-          return value ? { id: value } : null;
-        }}
+        valueTransformForTable={(value) => (value ? { id: value } : null)}
         value={row.original.tunedLLM?.id || "--"}
       />
     ),

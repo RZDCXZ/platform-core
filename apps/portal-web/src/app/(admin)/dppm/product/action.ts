@@ -58,9 +58,8 @@ export const updateProductAction = makeAction(
 // 删除产品
 export const deleteProductAction = makeAction(
   async (id: string) => {
-    const res = await deleteProduct(id);
+    await deleteProduct(id);
     revalidatePath(routes.apps.dppm.index.path);
-    return res;
   },
   {
     permission: {

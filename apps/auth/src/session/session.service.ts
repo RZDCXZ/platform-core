@@ -30,7 +30,10 @@ export class SessionService {
 
   create(createDto: CreateSessionDto) {
     const key = nanoid();
-    const session = new this.sessionModel({ ...changeDto(createDto), key });
+    const session = new this.sessionModel({
+      ...changeDto(createDto),
+      key,
+    });
     return session.save();
   }
 

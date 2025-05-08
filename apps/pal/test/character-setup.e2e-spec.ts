@@ -117,7 +117,10 @@ describe("character-setup (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -222,7 +225,7 @@ describe("character-setup (e2e)", () => {
   });
 
   // 选择现有角色创建设备
-  it(`Choose IP character to create device`, async () => {
+  it("Choose IP character to create device", async () => {
     let virtualDevice: VirtualDevice;
     // 创建虚拟设备
     const createResp = await request(app.getHttpServer())
@@ -363,7 +366,10 @@ describe("character-setup (e2e)", () => {
     //绑定设备
     await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: gear.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: gear.eid,
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -399,7 +405,7 @@ describe("character-setup (e2e)", () => {
   });
 
   // 选择自定义角色创建设备
-  it(`Choose custom character to create device`, async () => {
+  it("Choose custom character to create device", async () => {
     let virtualDevice: VirtualDevice;
     // 创建虚拟设备
     const createResp = await request(app.getHttpServer())
@@ -517,7 +523,10 @@ describe("character-setup (e2e)", () => {
     //绑定设备
     await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: gear.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: gear.eid,
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

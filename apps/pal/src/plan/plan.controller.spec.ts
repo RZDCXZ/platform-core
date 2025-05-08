@@ -13,7 +13,12 @@ const mockPlan = (id: string): Plan => ({
   id: id,
   name: "test plan name",
   channels: [PlanChannel.TEST],
-  channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+  channelItems: [
+    {
+      channel: PlanChannel.TEST,
+      config: "sss",
+    },
+  ],
   type: PlanType.ONE_TIME,
   period: PlanPeriod.MONTH,
   originalPrice: "20",

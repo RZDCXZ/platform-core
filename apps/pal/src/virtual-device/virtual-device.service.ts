@@ -146,7 +146,12 @@ export class VirtualDeviceService {
     await this.virtualDeviceModel
       .updateMany(
         { gearId: bindDto.gearId },
-        { gearId: "", deviceSn: "", bindAt: null, unbindAt: new Date() },
+        {
+          gearId: "",
+          deviceSn: "",
+          bindAt: null,
+          unbindAt: new Date(),
+        },
       )
       .exec();
 
@@ -323,7 +328,10 @@ export class VirtualDeviceService {
     }
     const virtualDevice = await this.virtualDeviceModel
       .findOneAndUpdate(
-        { _id: virtualDeviceId, "familyMembers._id": familyMemberId },
+        {
+          _id: virtualDeviceId,
+          "familyMembers._id": familyMemberId,
+        },
         { $set: set },
         { new: true },
       )
@@ -342,7 +350,10 @@ export class VirtualDeviceService {
   async deleteFamilyMember(virtualDeviceId: string, familyMemberId: string) {
     await this.virtualDeviceModel
       .findOneAndUpdate(
-        { _id: virtualDeviceId, "familyMembers._id": familyMemberId },
+        {
+          _id: virtualDeviceId,
+          "familyMembers._id": familyMemberId,
+        },
         { $pull: { familyMembers: { _id: familyMemberId } } },
       )
       .exec();
@@ -361,7 +372,10 @@ export class VirtualDeviceService {
       .findByIdAndUpdate(
         virtualDeviceId,
         {
-          $inc: { chatMilliSec: durationMilliSec || 0, chatCount: 1 },
+          $inc: {
+            chatMilliSec: durationMilliSec || 0,
+            chatCount: 1,
+          },
           $set: { lastUsedAt: new Date() },
         },
         { new: true },

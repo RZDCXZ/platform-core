@@ -7,7 +7,12 @@ import { SessionService } from "./session.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Session.name, schema: SessionSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Session.name,
+        schema: SessionSchema,
+      },
+    ]),
   ],
   controllers: [SessionController],
   providers: [SessionService],

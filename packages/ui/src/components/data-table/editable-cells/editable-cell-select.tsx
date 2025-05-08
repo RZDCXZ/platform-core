@@ -1,15 +1,14 @@
 "use client";
 
+import { lodash } from "@repo/ts-utils/lodash";
 import { useEffect, useState } from "react";
 
-import { lodash } from "@repo/ts-utils/lodash";
-
+import { useFieldValidator } from "./use-field-validator";
 import { cn } from "../../../helpers";
 import { Badge } from "../../badge";
 import { Select, type SelectProps } from "../../select";
-import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
-import { useFieldValidator } from "./use-field-validator";
+import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
 interface EditableCellSelectProps extends EditableCellProps {
   editorProps?: Pick<
@@ -74,7 +73,10 @@ export function EditableCellSelect({
       setIsEditing(false);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
     },
@@ -96,7 +98,10 @@ export function EditableCellSelect({
       options?.filter((opt) => valueArr.includes(opt.value)) || [];
     const createdOptions = valueArr
       .filter((val) => !options?.some((opt) => opt.value === val))
-      .map((val) => ({ value: val as string | number, label: val as string }));
+      .map((val) => ({
+        value: val as string | number,
+        label: val as string,
+      }));
     // 合并选中的选项和新建的选项
     const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
 
@@ -130,7 +135,7 @@ export function EditableCellSelect({
   }
 
   return (
-    <div className="ui-w-full ui-h-full ui-relative">
+    <div className="ui-size-full ui-relative">
       {isEditing ? (
         <Select
           {...rest}

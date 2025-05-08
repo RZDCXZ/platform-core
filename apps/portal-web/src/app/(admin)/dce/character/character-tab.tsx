@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { routes } from "@/lib/route";
-
-import { usePathname } from "next/navigation";
 
 interface TabItem {
   label: string;
@@ -29,7 +28,7 @@ export default function CharacterTab() {
   const pathname = usePathname();
 
   return (
-    <div className="flex gap-8 items-start text-[14px] leading-6">
+    <div className="flex items-start gap-8 text-[14px] leading-6">
       {tabItems.map((tab) => (
         <Link
           className={tab.url === pathname ? "text-[#1677FF] underline" : ""}

@@ -158,7 +158,10 @@ export class UserService {
     );
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }
@@ -204,7 +207,10 @@ export class UserService {
   ): Promise<PalAppRedeemByCodeResult> {
     const { code } = updateDgcByRedeem;
     const result = await redeemMembershipByCode({
-      body: { uid, code },
+      body: {
+        uid,
+        code,
+      },
     });
     return {
       campaigId: result.data.campaign.id,
@@ -227,7 +233,10 @@ export class UserService {
     );
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }
@@ -263,7 +272,10 @@ export class UserService {
     );
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }

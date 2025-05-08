@@ -1,7 +1,6 @@
 "use client";
 
 import { forwardRef, useMemo } from "react";
-
 import {
   type GroupBase,
   type OnChangeValue,
@@ -98,14 +97,12 @@ const SelectElement = forwardRef(
         return [];
       }
       // eslint-disable-next-line @typescript-eslint/no-shadow -- 模板遗留问题，暂时忽略
-      const checkInArray = <T,>(value: T, array: T[]) => {
-        return array.includes(value);
-      };
+      const checkInArray = <T,>(value: T, array: T[]) => array.includes(value);
 
       // 查找匹配现有选项的值
-      const matchedOptions = nOptions.filter((option) => {
-        return checkInArray(option.value, nValue);
-      });
+      const matchedOptions = nOptions.filter((option) =>
+        checkInArray(option.value, nValue),
+      );
 
       // 处理不在预定义选项中的自定义值（CreatableSelect 场景）
       const customOptions: SelectElementOption<T>[] = [];

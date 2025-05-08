@@ -39,9 +39,9 @@ export function UserMenu({ className, avatar, name, scope }: UserMenuProps) {
       vertical="bottom"
     >
       <DropdownToggle button={false} color="ghost">
-        <div className="flex items-center gap-[6px] cursor-pointer">
+        <div className="flex cursor-pointer items-center gap-[6px]">
           <Avatar shape="circle" size={24} src={avatar} />
-          <span className="text-[14px] text-base-content/85 leading-none inline-flex items-center">
+          <span className="text-base-content/85 inline-flex items-center text-[14px] leading-none">
             {name}
           </span>
         </div>
@@ -52,12 +52,12 @@ export function UserMenu({ className, avatar, name, scope }: UserMenuProps) {
           <div className="flex items-center gap-4 p-2">
             <Avatar shape="circle" size={56} src={avatar} />
             <div>
-              <div className="font-[600] text-[24px] text-base-content/85 mb-2">
+              <div className="text-base-content/85 mb-2 text-[24px] font-[600]">
                 {name}
               </div>
-              <div className="text-[14px] text-black/35 flex items-center dark:text-base-content/35">
-                <Building2 className="inline-block mr-1" width={16} />
-                <span className="text-[14px] whitespace-nowrap">{scope}</span>
+              <div className="dark:text-base-content/35 flex items-center text-[14px] text-black/35">
+                <Building2 className="mr-1 inline-block" width={16} />
+                <span className="whitespace-nowrap text-[14px]">{scope}</span>
               </div>
             </div>
           </div>
@@ -67,24 +67,24 @@ export function UserMenu({ className, avatar, name, scope }: UserMenuProps) {
 
         <DropdownItem anchor={false} className="!mb-2">
           <div
-            className="flex justify-between items-center"
+            className="flex items-center justify-between"
             onClick={() => {
               navigate.push(routes.apps.personal.index.path);
             }}
           >
-            <div className="text-[14px] text-base-content/85">个人信息</div>
+            <div className="text-base-content/85 text-[14px]">个人信息</div>
             <ChevronRight className="inline-block" />
           </div>
         </DropdownItem>
 
         <DropdownItem anchor={false} className="mb-2">
           <div
-            className="flex justify-between items-center"
+            className="flex items-center justify-between"
             onClick={() => {
               navigate.push(routes.apps.personal.password.index.path);
             }}
           >
-            <div className="text-[14px] text-base-content/85">修改密码</div>
+            <div className="text-base-content/85 text-[14px]">修改密码</div>
             <ChevronRight className="inline-block" />
           </div>
         </DropdownItem>

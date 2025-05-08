@@ -42,11 +42,7 @@ export class ListWithTotalHeaderInterceptor implements NestInterceptor {
           request.res.set("X-Total-Count", count.toString());
         }),
       )
-      .pipe(
-        map(({ list }) => {
-          return list;
-        }),
-      );
+      .pipe(map(({ list }) => list));
   }
 }
 
@@ -85,7 +81,10 @@ export class UnsetCacheInterceptor implements NestInterceptor {
     if (context.getType() === "rpc") {
       const ctx = context.switchToRpc();
       const payload = ctx.getData();
-      cacheKey = compileKey(cacheKey, { payload, ...payload });
+      cacheKey = compileKey(cacheKey, {
+        payload,
+        ...payload,
+      });
     }
 
     return next.handle().pipe(
@@ -140,7 +139,10 @@ export class SetCacheInterceptor extends CacheInterceptor {
         return undefined;
       }
 
-      cacheKey = compileKey(cacheKey, { payload, ...payload });
+      cacheKey = compileKey(cacheKey, {
+        payload,
+        ...payload,
+      });
     }
 
     return cacheKey || super.trackBy(context);

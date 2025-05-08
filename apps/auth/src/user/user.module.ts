@@ -18,7 +18,12 @@ import { VerifyIdentityService } from "./verify-identity.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: User.name,
+        schema: UserSchema,
+      },
+    ]),
     forwardRef(() => NamespaceModule),
   ],
   controllers: [UserController],
@@ -27,8 +32,9 @@ import { VerifyIdentityService } from "./verify-identity.service";
 })
 export class UserModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
-    consumer
-      .apply(LoadUserMiddleware)
-      .forRoutes({ path: "*users/:userId", method: RequestMethod.ALL });
+    consumer.apply(LoadUserMiddleware).forRoutes({
+      path: "*users/:userId",
+      method: RequestMethod.ALL,
+    });
   }
 }

@@ -1,5 +1,4 @@
 import { toShortMongoId } from "@repo/ts-utils/helpers";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -13,6 +12,8 @@ import { routes } from "@/lib/route";
 
 import { EditResource } from "./edit-resource";
 import { EditResourceProvider } from "./use-edit-resource";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "编辑资源",
@@ -40,12 +41,18 @@ async function EditResourcePage({ params }: { params: { id: string } }) {
     <div>
       <PageTitle
         breadCrumbItems={[
-          { label: "资源管理", path: routes.apps.resource.index.path },
+          {
+            label: "资源管理",
+            path: routes.apps.resource.index.path,
+          },
           {
             label: toShortMongoId(params.id),
             path: routes.apps.resource.show.path(params.id),
           },
-          { label: "编辑", active: true },
+          {
+            label: "编辑",
+            active: true,
+          },
         ]}
         title="编辑资源"
       />

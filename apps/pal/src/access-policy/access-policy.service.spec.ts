@@ -378,9 +378,18 @@ describe("AccessPolicyService", () => {
     });
 
     it("should list accessPolicy with filter", async () => {
-      const tag1 = await tagModel.create({ name: "tag-1", color: "#ffffff" });
-      const tag2 = await tagModel.create({ name: "tag-2", color: "#ffffff" });
-      const tag3 = await tagModel.create({ name: "tag-3", color: "#ffffff" });
+      const tag1 = await tagModel.create({
+        name: "tag-1",
+        color: "#ffffff",
+      });
+      const tag2 = await tagModel.create({
+        name: "tag-2",
+        color: "#ffffff",
+      });
+      const tag3 = await tagModel.create({
+        name: "tag-3",
+        color: "#ffffff",
+      });
 
       const character1 = await characterService.create(
         mockCharacter("character-name-1", CharacterType.IP, [
@@ -515,8 +524,14 @@ describe("AccessPolicyService", () => {
 
   describe("syncAccessPolicy", () => {
     it("should sync accessPolicy", async () => {
-      const tag1 = await tagService.create({ name: "tag-1", color: "#ffffff" });
-      const tag2 = await tagService.create({ name: "tag-2", color: "#ffffff" });
+      const tag1 = await tagService.create({
+        name: "tag-1",
+        color: "#ffffff",
+      });
+      const tag2 = await tagService.create({
+        name: "tag-2",
+        color: "#ffffff",
+      });
       const characterTagIds = [tag1.id.toString(), tag2.id.toString()];
 
       const character = await characterService.create({

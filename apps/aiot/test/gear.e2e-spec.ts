@@ -55,7 +55,10 @@ describe("Gear crud (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -129,7 +132,7 @@ describe("Gear crud (e2e)", () => {
     await app.close();
   });
 
-  it(`Create gear sign token(Guard)`, async () => {
+  it("Create gear sign token(Guard)", async () => {
     const project = await projectService.create(user.id, {
       ...mockProject(),
     });
@@ -158,7 +161,7 @@ describe("Gear crud (e2e)", () => {
     expect(resp.body).toHaveProperty("expiryUnixSec");
   });
 
-  it(`Get gear state`, async () => {
+  it("Get gear state", async () => {
     const project = await projectService.create(user.id, {
       ...mockProject(),
     });

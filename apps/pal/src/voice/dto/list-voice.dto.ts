@@ -16,9 +16,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { VoiceDoc } from "../entities/voice.entity";
-
 import { UpdateVoiceDto } from "./update-voice.dto";
+import { VoiceDoc } from "../entities/voice.entity";
 
 const sortParams = getSortParams(VoiceDoc);
 export class ListVoiceQuery extends IntersectionType(

@@ -49,7 +49,10 @@ describe("VoiceController", () => {
   describe("createVoice", () => {
     it("should create a voice", async () => {
       const toBeCreated = mockVoice("voice-id");
-      const voice = await controller.create({ ...toBeCreated, ttsModelId: "" });
+      const voice = await controller.create({
+        ...toBeCreated,
+        ttsModelId: "",
+      });
       expect(voice).toBeDefined();
       expect(voice).toMatchObject(toBeCreated);
     });

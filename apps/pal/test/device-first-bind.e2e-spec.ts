@@ -106,7 +106,10 @@ describe("device-first-bind (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -173,7 +176,12 @@ describe("device-first-bind (e2e)", () => {
     });
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.DEVICE_FIRST_BIND, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.DEVICE_FIRST_BIND,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "20",

@@ -2,9 +2,8 @@
 
 import { FormInput } from "@repo/ui/forms";
 
+import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { SearchForm } from "@/components/search-form";
-
-import { useChatTopic } from "../use-chat-topic";
 
 function TriggerInfoSearchBar() {
   const { filterControl, reset, handleSearch } = useChatTopic();
@@ -15,7 +14,7 @@ function TriggerInfoSearchBar() {
       name: "title_like",
       renderComponent: (
         <FormInput
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="title_like"
           name="title_like"

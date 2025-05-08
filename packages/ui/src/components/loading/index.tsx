@@ -1,7 +1,8 @@
-import type { LoadingProps } from "./loading";
 import Loading from "./loading";
-import type { LoadingOverlayProps } from "./loading-overlay";
 import LoadingOverlay from "./loading-overlay";
+
+import type { LoadingProps } from "./loading";
+import type { LoadingOverlayProps } from "./loading-overlay";
 
 export { Loading, LoadingOverlay };
 

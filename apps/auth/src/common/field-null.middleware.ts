@@ -1,6 +1,5 @@
 import { Injectable, NestMiddleware } from "@nestjs/common";
-import { tryParseJSON } from "@repo/ts-utils/helpers";
-import { removeNullValue } from "@repo/ts-utils/helpers";
+import { tryParseJSON, removeNullValue } from "@repo/ts-utils/helpers";
 import { NextFunction, Request, Response } from "express";
 
 @Injectable()

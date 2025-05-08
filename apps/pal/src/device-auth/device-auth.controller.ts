@@ -133,11 +133,11 @@ export class DeviceAuthController {
       await deleteSession({ path: { sessionId: session.id } });
       throw new ForbiddenException({
         code: errCodes.VIRTUAL_DEVICE_NOT_BIND,
-        message: `Cannot refresh token: no virtual device is bound.`,
+        message: "Cannot refresh token: no virtual device is bound.",
         details: [
           {
             field: "key",
-            message: `No virtual device is bound to refresh the token.`,
+            message: "No virtual device is bound to refresh the token.",
           },
         ],
       });
@@ -148,11 +148,13 @@ export class DeviceAuthController {
       await deleteSession({ path: { sessionId: session.id } });
       throw new ForbiddenException({
         code: errCodes.VIRTUAL_DEVICE_NOT_MATCH_USER,
-        message: `Cannot refresh token: virtual device does not belong to the user.`,
+        message:
+          "Cannot refresh token: virtual device does not belong to the user.",
         details: [
           {
             field: "key",
-            message: `The virtual device is not associated with the current user.`,
+            message:
+              "The virtual device is not associated with the current user.",
           },
         ],
       });
@@ -171,7 +173,11 @@ export class DeviceAuthController {
     description: "A ntp service.",
     type: PingResult,
   })
-  @ApiQuery({ name: "timestamp", type: "number", required: false })
+  @ApiQuery({
+    name: "timestamp",
+    type: "number",
+    required: false,
+  })
   @Public()
   @Get("/ping")
   ping(@Query("timestamp") timestamp?: number): PingResult {

@@ -26,7 +26,12 @@ export function SubscribeStoreProvider({
   const [isPrompt, setIsPrompt] = useState(false);
 
   return (
-    <SubscribeStoreContext.Provider value={{ isPrompt, setIsPrompt }}>
+    <SubscribeStoreContext.Provider
+      value={{
+        isPrompt,
+        setIsPrompt,
+      }}
+    >
       {children}
     </SubscribeStoreContext.Provider>
   );
@@ -34,8 +39,9 @@ export function SubscribeStoreProvider({
 
 export const useSubscribe = () => {
   const context = useContext(SubscribeStoreContext);
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- context is a context
   if (!context) {
-    throw new Error(`context must be use within SubscribeStoreContext`);
+    throw new Error("context must be use within SubscribeStoreContext");
   }
   return context;
 };

@@ -10,9 +10,8 @@ import { IsDate, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { OrderDoc } from "../entities/order.entity";
-
 import { UpdateOrderDto } from "./update-order.dto";
+import { OrderDoc } from "../entities/order.entity";
 
 const sortParams = getSortParams(OrderDoc);
 

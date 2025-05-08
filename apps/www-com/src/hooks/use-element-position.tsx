@@ -46,7 +46,10 @@ function useElementPosition() {
     };
   }, []); // 空依赖数组意味着这个effect只在组件挂载时运行一次
 
-  return { ref, position };
+  return {
+    ref,
+    position,
+  };
 }
 
 export default useElementPosition;

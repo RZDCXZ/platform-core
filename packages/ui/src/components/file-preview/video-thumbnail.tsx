@@ -1,11 +1,10 @@
-import type { ReactElement } from "react";
+import { VideoIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { VideoIcon } from "lucide-react";
-
 import { Skeleton } from "../skeleton";
-
 import { extractVideoThumbnail } from "./helpers";
+
+import type { ReactElement } from "react";
 
 export function VideoThumbnail({
   file,
@@ -42,17 +41,17 @@ export function VideoThumbnail({
   }, [file]);
 
   if (isLoading) {
-    return <Skeleton className="ui-w-full ui-h-full" />;
+    return <Skeleton className="ui-size-full" />;
   }
 
   if (hasError || !thumbnailUrl) {
-    return <VideoIcon className="ui-w-full ui-h-full bg-gray-300" />;
+    return <VideoIcon className="ui-size-full bg-gray-300" />;
   }
 
   return (
     <img
       alt="video-thumbnail"
-      className="ui-w-full ui-h-full ui-object-cover"
+      className="ui-size-full ui-object-cover"
       src={thumbnailUrl}
     />
   );

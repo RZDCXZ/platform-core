@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
-
 import { cn } from "@repo/ui/helpers";
 
 import { PageTitle } from "@/components/page-title/page-title";
 import type { PageTitleProps } from "@/components/page-title/page-title";
+
+import type { ReactNode } from "react";
 
 export interface PageContainerProps {
   children: ReactNode;
@@ -32,14 +32,14 @@ export function PageContainer({
           "flex-1",
           "min-[320px]:mt-4",
           "md:mt-6",
-          " bg-[#F2F5F8]",
+          "bg-[#F2F5F8]",
           contentClassName,
         )}
       >
         <div
           className={cn(
             layout === "vertical" && "space-y-4 md:space-y-6",
-            layout === "horizontal" && "grid gap-4 md:gap-6 md:grid-cols-2",
+            layout === "horizontal" && "grid gap-4 md:grid-cols-2 md:gap-6",
             "h-full",
             contentClassName,
           )}

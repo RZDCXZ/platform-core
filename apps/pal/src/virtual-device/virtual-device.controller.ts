@@ -22,7 +22,6 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import type { Response } from "express";
 
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
@@ -49,6 +48,8 @@ import {
   VirtualDevice,
 } from "./entities/virtual-device.entity";
 import { VirtualDeviceService } from "./virtual-device.service";
+
+import type { Response } from "express";
 
 @ApiTags("virtual-devices")
 @ApiBearerAuth()
@@ -588,6 +589,9 @@ export class VirtualDeviceController {
       ? await this.characterService.get(virtualDevice.characterId)
       : undefined;
 
-    return { ...virtualDevice.toJSON(), character };
+    return {
+      ...virtualDevice.toJSON(),
+      character,
+    };
   }
 }

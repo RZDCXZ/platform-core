@@ -1,6 +1,5 @@
-import type { Partner as BasePartner } from "@haivivi/portal-sdk-ts-fetch";
-
 import type { Partner } from "./types";
+import type { Partner as BasePartner } from "@haivivi/portal-sdk-ts-fetch";
 
 /**
  * 转换用户

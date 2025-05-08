@@ -1,6 +1,7 @@
 import * as pms from "@haivivi/pms-sdk-ts-fetch";
 
-import { settings } from "src/config";
+import { settings } from "@/config";
+
 import { errorHanding } from "./helper";
 import { injectFetchToken } from "./server-token";
 

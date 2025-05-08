@@ -57,7 +57,10 @@ export class ProjectDoc extends MongoBaseDoc {
    */
   @IsOptional()
   @IsEnum(ProjectStatus)
-  @ApiProperty({ enum: ProjectStatus, enumName: "ProjectStatus" })
+  @ApiProperty({
+    enum: ProjectStatus,
+    enumName: "ProjectStatus",
+  })
   @Prop()
   status?: ProjectStatus;
 }
@@ -67,4 +70,10 @@ export const ProjectSchema = helper(SchemaFactory.createForClass(ProjectDoc));
 export class Project extends IntersectionType(ProjectDoc, MongoEntity) {}
 export type ProjectDocument = Project & Document;
 
-ProjectSchema.index({ projectKey: 1, partner: 1 }, { unique: true });
+ProjectSchema.index(
+  {
+    projectKey: 1,
+    partner: 1,
+  },
+  { unique: true },
+);

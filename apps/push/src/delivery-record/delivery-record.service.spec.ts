@@ -140,7 +140,10 @@ const mockMessage = (
           icon: faker.string.alphanumeric(),
           imageUrl: faker.string.alphanumeric(),
           sound: faker.string.alphanumeric(),
-          badge: faker.number.int({ min: 0, max: 100 }),
+          badge: faker.number.int({
+            min: 0,
+            max: 100,
+          }),
           action: {
             type: MessagePushActionEnum.INTERNAL_ACTION,
             value: "action",

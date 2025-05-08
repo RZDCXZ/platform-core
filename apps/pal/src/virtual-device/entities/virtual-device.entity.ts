@@ -144,7 +144,10 @@ export class ChildDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: "Gender" })
+  @ApiProperty({
+    enum: Gender,
+    enumName: "Gender",
+  })
   @Prop()
   gender?: Gender;
 
@@ -153,7 +156,10 @@ export class ChildDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: "Gender" })
+  @ApiProperty({
+    enum: Gender,
+    enumName: "Gender",
+  })
   @Prop()
   calcGender?: Gender;
 
@@ -597,7 +603,10 @@ export class VirtualDeviceDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: "Gender" })
+  @ApiProperty({
+    enum: Gender,
+    enumName: "Gender",
+  })
   @Prop()
   gender?: Gender;
 

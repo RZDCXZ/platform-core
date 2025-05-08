@@ -1,5 +1,6 @@
-import type { DrawerProps } from "./drawer";
 import Drawer from "./drawer";
+
+import type { DrawerProps } from "./drawer";
 
 export { Drawer };
 

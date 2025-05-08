@@ -1,8 +1,9 @@
-import type { LiHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { ComponentColor, IComponentBaseProps } from "../types";
+import type { LiHTMLAttributes, ReactElement } from "react";
 
 export type StepProps = Omit<
   LiHTMLAttributes<HTMLLIElement>,

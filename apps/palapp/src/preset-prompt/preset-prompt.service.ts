@@ -26,7 +26,10 @@ export class PresetPromptService {
     );
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }

@@ -82,7 +82,10 @@ export class ProductDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop({ unique: true, sparse: true })
+  @Prop({
+    unique: true,
+    sparse: true,
+  })
   code?: string;
 
   /**

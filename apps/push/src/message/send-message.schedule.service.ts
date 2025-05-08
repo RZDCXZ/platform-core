@@ -49,14 +49,17 @@ export class SendMessageScheduleService {
     });
     let sent = 0;
     let delivered = 0;
-    // eslint-disable-next-line prefer-const
+    // eslint-disable-next-line prefer-const -- 历史遗留问题，暂时不删除
     let failed = 0;
     while (deliveryRecords.length > 0) {
       for (const deliveryRecord of deliveryRecords) {
         // 超时后将剩下的投递记录设置为已过期
         if (expiresAt && dayjs(expiresAt).isBefore(dayjs())) {
           await this.deliveryRecordService.batchUpdateDeliveryRecord(
-            { messageId, status: [DeliveryStatus.PENDING] },
+            {
+              messageId,
+              status: [DeliveryStatus.PENDING],
+            },
             { status: DeliveryStatus.EXPIRED },
           );
           break;

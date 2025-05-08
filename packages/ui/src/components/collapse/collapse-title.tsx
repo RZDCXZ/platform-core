@@ -1,7 +1,7 @@
-import type { HTMLAttributes, ReactElement } from "react";
-
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type CollapseTitleProps<T extends HTMLElement = HTMLDivElement> =
   HTMLAttributes<T> & IComponentBaseProps;

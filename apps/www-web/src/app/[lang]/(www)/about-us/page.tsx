@@ -1,8 +1,6 @@
 import { t } from "@lingui/macro";
 import { switchLang } from "@repo/i18n";
 import { mergeObject } from "@repo/ts-utils/helpers";
-import type { Metadata } from "next";
-
 import {
   AboutUsContent,
   AboutUsContentMobile,
@@ -14,6 +12,8 @@ import {
 import { Header } from "src/components/header";
 
 import { getAboutUsData } from "./action";
+
+import type { Metadata } from "next";
 
 interface ComponentProps {
   params: {

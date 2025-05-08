@@ -23,9 +23,18 @@ import { HourlyAggregationProcessor } from "./hourly-aggregation.processor";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: HourlyAggregation.name, schema: HourlyAggregationSchema },
-      { name: Character.name, schema: CharacterSchema },
-      { name: DeviceLog.name, schema: DeviceLogSchema },
+      {
+        name: HourlyAggregation.name,
+        schema: HourlyAggregationSchema,
+      },
+      {
+        name: Character.name,
+        schema: CharacterSchema,
+      },
+      {
+        name: DeviceLog.name,
+        schema: DeviceLogSchema,
+      },
     ]),
     DeviceLogModule,
     AiotClientModule,

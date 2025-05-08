@@ -1,5 +1,4 @@
 import { mergeObject } from "@repo/ts-utils/helpers";
-
 import { Header } from "src/components/header";
 
 import { getGiztoyApplicationData } from "./action";

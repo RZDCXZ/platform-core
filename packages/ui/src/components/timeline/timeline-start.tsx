@@ -1,7 +1,8 @@
-import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
+import type { HTMLAttributes } from "react";
 
 export type TimelineStartProps = HTMLAttributes<HTMLDivElement> & {
   box?: boolean;

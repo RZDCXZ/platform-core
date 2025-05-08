@@ -23,7 +23,7 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
       <CardBody className="gap-2">
         <div className="flex items-start justify-between gap-2 text-sm">
           <div>
-            <p className="font-medium text-base-content/70">{title}</p>
+            <p className="text-base-content/70 font-medium">{title}</p>
             <div className="mt-4 flex items-center gap-2">
               <h5 className="inline text-2xl/none font-semibold">
                 {inMoney ? currencyHelper.sign : null}
@@ -31,7 +31,7 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
               </h5>
               {changes > 0 ? (
                 <Badge
-                  className="gap-1 border-0 bg-success/10 py-3 text-xs font-semibold text-success"
+                  className="bg-success/10 text-success gap-1 border-0 py-3 text-xs font-semibold"
                   size="sm"
                 >
                   <ArrowUp size={14} />
@@ -39,7 +39,7 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
                 </Badge>
               ) : (
                 <Badge
-                  className="gap-1 border-0 bg-error/10 py-3 text-xs font-semibold text-error"
+                  className="bg-error/10 text-error gap-1 border-0 py-3 text-xs font-semibold"
                   size="sm"
                 >
                   <ArrowDown size={14} />
@@ -48,7 +48,7 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
               )}
             </div>
           </div>
-          <div className="rounded bg-base-200 p-2">
+          <div className="bg-base-200 rounded p-2">
             {/* <Icon className="text-base-content/80" size={20} /> */}
           </div>
         </div>
@@ -59,7 +59,7 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
             {inMoney ? currencyHelper.sign : null}
             {Math.abs(changesAmount)}
           </span>
-          <span className="ms-1.5 text-base-content/60">than past week</span>
+          <span className="text-base-content/60 ms-1.5">than past week</span>
         </p>
       </CardBody>
     </Card>

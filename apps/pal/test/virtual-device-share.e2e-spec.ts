@@ -80,7 +80,10 @@ describe("Virtual device share (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -118,7 +121,7 @@ describe("Virtual device share (e2e)", () => {
   });
 
   // 邀请家庭成员并接受
-  it(`device invite family member and accept`, async () => {
+  it("device invite family member and accept", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -138,7 +141,7 @@ describe("Virtual device share (e2e)", () => {
 
     // 邀请家庭成员
     let invitationResp = await request(app.getHttpServer())
-      .post(`/invitations`)
+      .post("/invitations")
       .send({
         virtualDeviceId: virtualDevice.id,
       })
@@ -238,7 +241,7 @@ describe("Virtual device share (e2e)", () => {
   });
 
   // 邀请家庭成员并取消
-  it(`device invite family member and cancel`, async () => {
+  it("device invite family member and cancel", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -258,7 +261,7 @@ describe("Virtual device share (e2e)", () => {
 
     // 邀请家庭成员
     let invitationResp = await request(app.getHttpServer())
-      .post(`/invitations`)
+      .post("/invitations")
       .send({
         virtualDeviceId: virtualDevice.id,
       })
@@ -331,7 +334,7 @@ describe("Virtual device share (e2e)", () => {
   });
 
   // 邀请家庭成员并拒绝
-  it(`device invite family member and reject`, async () => {
+  it("device invite family member and reject", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -351,7 +354,7 @@ describe("Virtual device share (e2e)", () => {
 
     // 邀请家庭成员
     let invitationResp = await request(app.getHttpServer())
-      .post(`/invitations`)
+      .post("/invitations")
       .send({
         virtualDeviceId: virtualDevice.id,
       })

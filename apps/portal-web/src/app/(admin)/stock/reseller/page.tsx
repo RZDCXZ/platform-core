@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -12,6 +11,8 @@ import { listResellerByPartner } from "./action";
 import { ResellerTable } from "./reseller-table";
 import ResellerSearchBar from "./reseller.search";
 import { ResellerProvider } from "./use-reseller";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "经销商 - Reseller",
@@ -46,8 +47,14 @@ async function ResellerListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "库存管理", active: true },
-        { label: "经销商管理", active: true },
+        {
+          label: "库存管理",
+          active: true,
+        },
+        {
+          label: "经销商管理",
+          active: true,
+        },
       ]}
       title="经销商管理"
     >

@@ -45,7 +45,10 @@ export class ListPublishMessageQuery extends IntersectionType(
    */
   @IsOptional()
   @IsEnum(MessageType)
-  @ApiProperty({ enum: MessageType, enumName: "MessageType" })
+  @ApiProperty({
+    enum: MessageType,
+    enumName: "MessageType",
+  })
   type?: MessageType;
 
   /**

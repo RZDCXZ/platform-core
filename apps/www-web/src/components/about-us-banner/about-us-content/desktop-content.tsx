@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { t } from "@lingui/macro";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useWindowSize } from "react-use";
-
 import MagicWords from "src/components/magic-words";
 
 interface ComponentProps {
@@ -37,35 +35,33 @@ export function AboutUsContent({ lang }: ComponentProps) {
   const titleFontSize = lang === "en" ? 33 : 32;
 
   return (
-    <div className="customMobile:hidden flex flex-col justify-center items-center bg-white text-black">
+    <div className="customMobile:hidden flex flex-col items-center justify-center bg-white text-black">
       <div style={{ height: topMargin }} />
       <div
-        className={`max-w-[1920px] grid grid-cols-2 w-full ${xGapClass} ${yGap} pl-[264px] pr-[264px]`}
+        className={`max-w-screen-desktop grid w-full grid-cols-2 ${xGapClass} ${yGap} px-[264px]`}
         style={{ columnGap: xGap * scale, padding: `0 ${padding * scale}px` }}
       >
-        <div className="flex justify-center items-start">
+        <div className="flex items-start justify-center">
           <div className="w-full" style={{ animationDelay: "1.5s" }}>
             <pre
-              className={`text-[32px] leading-[40px] font-bold ${lang === "en" ? "font-poppins" : "font-sans"} `}
+              className={`text-[32px] font-bold leading-[40px] ${lang === "en" ? "font-poppins" : "font-sans"} `}
             >
-              {paragraph1.map((line, index) => {
-                return (
-                  <MagicWords
-                    className=" flex justify-start items-center font-bold"
-                    delay={0.05}
-                    fontSize={titleFontSize * scale}
-                    fromColor="black"
-                    key={line}
-                    lineHeight={48 * scale}
-                    text={line}
-                    totalDelay={0.25 + 0.5 * index}
-                  />
-                );
-              })}
+              {paragraph1.map((line, index) => (
+                <MagicWords
+                  className="flex items-center justify-start font-bold"
+                  delay={0.05}
+                  fontSize={titleFontSize * scale}
+                  fromColor="black"
+                  key={line}
+                  lineHeight={48 * scale}
+                  text={line}
+                  totalDelay={0.25 + 0.5 * index}
+                />
+              ))}
             </pre>
             <div className="h-[24px]" />
             <pre
-              className={`leading-[36px] ${lang === "en" ? "font-light font-poppins" : "font-sans"}`}
+              className={`leading-[36px] ${lang === "en" ? "font-poppins font-light" : "font-sans"}`}
               style={{
                 fontSize: 24 * scale,
                 lineHeight: `${contentLineHeight * scale}px`,
@@ -75,7 +71,7 @@ export function AboutUsContent({ lang }: ComponentProps) {
             </pre>
           </div>
         </div>
-        <div className="flex justify-center items-center">
+        <div className="flex items-center justify-center">
           <div className="" style={{ animationDelay: "1.2s" }}>
             <Image
               alt="snap 1"
@@ -85,7 +81,7 @@ export function AboutUsContent({ lang }: ComponentProps) {
             />
           </div>
         </div>
-        <div className="flex justify-center items-start">
+        <div className="flex items-start justify-center">
           <div className="" style={{ animationDelay: "1.2s" }}>
             <Image
               alt="snap 2"
@@ -95,29 +91,27 @@ export function AboutUsContent({ lang }: ComponentProps) {
             />
           </div>
         </div>
-        <div className="flex justify-center items-start">
+        <div className="flex items-start justify-center">
           <div className="" style={{ animationDelay: "1.5s" }}>
             <pre
-              className={`text-[32px] leading-[40px] font-bold ${lang === "en" ? "font-poppins" : "font-sans"} `}
+              className={`text-[32px] font-bold leading-[40px] ${lang === "en" ? "font-poppins" : "font-sans"} `}
             >
-              {paragraph2.map((line, index) => {
-                return (
-                  <MagicWords
-                    className=" flex justify-start items-center font-bold"
-                    delay={0.05}
-                    fontSize={titleFontSize * scale}
-                    fromColor="black"
-                    key={line}
-                    lineHeight={48 * scale}
-                    text={line}
-                    totalDelay={0.5 + 0.5 * index}
-                  />
-                );
-              })}
+              {paragraph2.map((line, index) => (
+                <MagicWords
+                  className="flex items-center justify-start font-bold"
+                  delay={0.05}
+                  fontSize={titleFontSize * scale}
+                  fromColor="black"
+                  key={line}
+                  lineHeight={48 * scale}
+                  text={line}
+                  totalDelay={0.5 + 0.5 * index}
+                />
+              ))}
             </pre>
             <div className="h-[24px]" />
             <pre
-              className={`text-[24px] leading-[36px] ${lang === "en" ? "font-light font-poppins" : "font-sans"}`}
+              className={`text-[24px] leading-[36px] ${lang === "en" ? "font-poppins font-light" : "font-sans"}`}
               style={{
                 fontSize: 24 * scale,
                 lineHeight: `${contentLineHeight * scale}px`,

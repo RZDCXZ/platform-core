@@ -1,8 +1,9 @@
-import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { ComponentSize, IComponentBaseProps } from "../types";
+import type { HTMLAttributes } from "react";
 
 export type MenuProps = HTMLAttributes<HTMLUListElement> &
   IComponentBaseProps & {

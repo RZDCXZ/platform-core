@@ -99,12 +99,10 @@ describe("PortalSettingsService", () => {
 
   const rootMongooseTestModule = (options: MongooseModuleOptions = {}) =>
     MongooseModule.forRootAsync({
-      useFactory: async () => {
-        return {
-          uri: mongoUrl,
-          ...options,
-        };
-      },
+      useFactory: async () => ({
+        uri: mongoUrl,
+        ...options,
+      }),
     });
 
   beforeAll(async () => {

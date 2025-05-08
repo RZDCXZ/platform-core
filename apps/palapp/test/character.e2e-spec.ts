@@ -82,7 +82,10 @@ describe("Character (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -202,10 +205,10 @@ describe("Character (e2e)", () => {
     await app.close();
   });
 
-  it(`List characters`, async () => {
+  it("List characters", async () => {
     // 获取声音列表
     const listCharacterResp = await request(app.getHttpServer())
-      .get(`/characters`)
+      .get("/characters")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -215,7 +218,7 @@ describe("Character (e2e)", () => {
     expect(characterList1.length).toBeGreaterThanOrEqual(1);
   });
 
-  it(`Get character`, async () => {
+  it("Get character", async () => {
     // 获取声音(成功)
     const characterResp = await request(app.getHttpServer())
       .get(`/characters/${character.id}`)

@@ -19,6 +19,7 @@ export class TakeStockSnapshotProcessor implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    // eslint-disable-next-line no-console -- 仅用于调试
     console.log(`Scheduling hourly job: ${CRON_TAKE_STOCK_SNAPSHOT}`);
     await this.queue.add(
       ACTION_TAKE_STOCK_SNAPSHOT,

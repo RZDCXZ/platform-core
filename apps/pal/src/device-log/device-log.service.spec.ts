@@ -75,7 +75,10 @@ describe("DeviceLogService", () => {
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
-    redisLruClient = createClient({ database: 2, url: `redis://${host}` });
+    redisLruClient = createClient({
+      database: 2,
+      url: `redis://${host}`,
+    });
     await redisLruClient.connect();
     deviceLogModel = mongoConnection.model<DeviceLog>(
       DeviceLog.name,
@@ -510,10 +513,8 @@ describe("DeviceLogService", () => {
 
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        .mockImplementation(async (backupId) => {
-          return JSON.stringify(deviceLog);
-        });
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
+        .mockImplementation(async (backupId) => JSON.stringify(deviceLog));
 
       const deviceLogs = await deviceLogService.listByTimeline({
         userId: mockDeviceLog().userId,
@@ -600,11 +601,12 @@ describe("DeviceLogService", () => {
       ).rejects.toThrow(
         new NotFoundException({
           code: errCodes.DEVICE_LOG_BACKUP_NOT_FOUND,
-          message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+          message: "Device log backup by 659602f51c6b08c9d3f4ef43 not found",
           details: [
             {
               field: "deviceLogBackupId",
-              message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+              message:
+                "Device log backup by 659602f51c6b08c9d3f4ef43 not found",
             },
           ],
         }),
@@ -640,10 +642,8 @@ describe("DeviceLogService", () => {
       });
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        .mockImplementation(async (id) => {
-          return JSON.stringify(deviceLog);
-        });
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
+        .mockImplementation(async (id) => JSON.stringify(deviceLog));
       const deviceLogs = await deviceLogService.listRecordsByBackupId(id);
       expect(deviceLogs).toBeDefined();
       expect(deviceLogs).toHaveLength(1);
@@ -665,11 +665,12 @@ describe("DeviceLogService", () => {
       ).rejects.toThrow(
         new NotFoundException({
           code: errCodes.DEVICE_LOG_BACKUP_NOT_FOUND,
-          message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+          message: "Device log backup by 659602f51c6b08c9d3f4ef43 not found",
           details: [
             {
               field: "deviceLogBackupId",
-              message: `Device log backup by 659602f51c6b08c9d3f4ef43 not found`,
+              message:
+                "Device log backup by 659602f51c6b08c9d3f4ef43 not found",
             },
           ],
         }),
@@ -697,10 +698,8 @@ describe("DeviceLogService", () => {
       });
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        .mockImplementation(async (id) => {
-          return JSON.stringify(deviceLog);
-        });
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
+        .mockImplementation(async (id) => JSON.stringify(deviceLog));
       await expect(
         deviceLogService.getRecordByBackupId(id, "659602f51c6b08c9d3f4ef43"),
       ).rejects.toThrow(
@@ -731,10 +730,8 @@ describe("DeviceLogService", () => {
       });
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        .mockImplementation(async (id) => {
-          return JSON.stringify(createdLog);
-        });
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
+        .mockImplementation(async (id) => JSON.stringify(createdLog));
 
       const deviceLogs = await deviceLogService.listRecordsByBackupId(id);
       const deviceLogId = deviceLogs[0].id.split("device-logs/")[1];

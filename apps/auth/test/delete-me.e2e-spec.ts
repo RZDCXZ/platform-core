@@ -60,7 +60,7 @@ describe("Delete me (e2e)", () => {
     await app.close();
   });
 
-  it(`clear user`, async () => {
+  it("clear user", async () => {
     const user = await userService.upsert({
       username: "test-user",
       ns: "test-ns",

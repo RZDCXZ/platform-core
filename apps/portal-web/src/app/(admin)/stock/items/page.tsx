@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -18,6 +17,8 @@ import { toQuery } from "./helper";
 import { StockItemTable } from "./stock-item-table";
 import StockItemSearchBar from "./stock-items.search";
 import { StockItemProvider } from "./use-stock-item";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "库存管理 - Stock",
@@ -47,8 +48,14 @@ async function StockItemListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "库存管理", active: true },
-        { label: "库存明细", active: true },
+        {
+          label: "库存管理",
+          active: true,
+        },
+        {
+          label: "库存明细",
+          active: true,
+        },
       ]}
       title="库存明细"
     >

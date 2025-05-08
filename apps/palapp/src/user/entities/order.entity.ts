@@ -51,7 +51,10 @@ export class PalAppOrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannelEnum)
-  @ApiProperty({ enum: PlanChannelEnum, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannelEnum,
+    enumName: "PlanChannel",
+  })
   channel: PlanChannel;
 
   /**
@@ -59,7 +62,10 @@ export class PalAppOrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(OrderStatusEnum)
-  @ApiProperty({ enum: OrderStatusEnum, enumName: "OrderStatus" })
+  @ApiProperty({
+    enum: OrderStatusEnum,
+    enumName: "OrderStatus",
+  })
   status: OrderStatus;
 
   /**

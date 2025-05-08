@@ -64,7 +64,10 @@ describe("conversation (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -91,9 +94,9 @@ describe("conversation (e2e)", () => {
   });
 
   // 创建对话日志
-  it(`create message log`, async () => {
+  it("create message log", async () => {
     await request(app.getHttpServer())
-      .post(`/conversations`)
+      .post("/conversations")
       .send({
         type: ConversationType.AIOT_INPUT_MESSAGE,
         userId: user.id,
@@ -118,7 +121,7 @@ describe("conversation (e2e)", () => {
     expect(vdUpdated.chatCount).toBe(1);
 
     await request(app.getHttpServer())
-      .post(`/conversations`)
+      .post("/conversations")
       .send({
         type: ConversationType.AITO_OUTPUT_MESSAGE,
         userId: user.id,

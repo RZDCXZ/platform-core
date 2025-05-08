@@ -23,7 +23,7 @@ function wrapValue(val, isRegex) {
   if (lodash.isNil(val) || typeof val !== "string") return val;
   val = val.trim();
   if (val && isRegex) {
-    // eslint-disable-next-line no-useless-escape
+    // eslint-disable-next-line no-useless-escape -- 历史遗留问题，暂时不删除
     return new RegExp(val.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"), "i");
   }
 
@@ -122,17 +122,50 @@ export function buildMongooseQuery(query) {
 const getDateGroupId = (field, scope) => {
   switch (scope) {
     case "year":
-      return { year: { $year: { date: `$${field}`, timezone: "+08:00" } } };
+      return {
+        year: {
+          $year: {
+            date: `$${field}`,
+            timezone: "+08:00",
+          },
+        },
+      };
     case "month":
-      return { month: { $month: { date: `$${field}`, timezone: "+08:00" } } };
+      return {
+        month: {
+          $month: {
+            date: `$${field}`,
+            timezone: "+08:00",
+          },
+        },
+      };
     case "week":
-      return { week: { $week: { date: `$${field}`, timezone: "+08:00" } } };
+      return {
+        week: {
+          $week: {
+            date: `$${field}`,
+            timezone: "+08:00",
+          },
+        },
+      };
     case "day":
       return {
-        day: { $dayOfMonth: { date: `$${field}`, timezone: "+08:00" } },
+        day: {
+          $dayOfMonth: {
+            date: `$${field}`,
+            timezone: "+08:00",
+          },
+        },
       };
     case "hour":
-      return { hour: { $hour: { date: `$${field}`, timezone: "+08:00" } } };
+      return {
+        hour: {
+          $hour: {
+            date: `$${field}`,
+            timezone: "+08:00",
+          },
+        },
+      };
   }
 };
 
@@ -160,10 +193,16 @@ export const genAggGroupId = (group = []) =>
      */
     if (cur.includes(".")) {
       const [suc, des] = cur.split(".");
-      return { ...acc, [suc]: { [des]: `$${cur}` } };
+      return {
+        ...acc,
+        [suc]: { [des]: `$${cur}` },
+      };
     }
 
-    return { ...acc, [cur]: `$${cur}` };
+    return {
+      ...acc,
+      [cur]: `$${cur}`,
+    };
   }, {});
 
 export const transformDate = (query, path) => {
@@ -182,9 +221,13 @@ export const transformObjectId = (query, path) => {
 
 export const genSort = (sort: string | string[]): Record<string, 1 | -1> => {
   if (lodash.isArray(sort)) {
-    return (sort as string[]).reduce((acc, cur) => {
-      return { ...acc, ...genSort(cur) };
-    }, {});
+    return (sort as string[]).reduce(
+      (acc, cur) => ({
+        ...acc,
+        ...genSort(cur),
+      }),
+      {},
+    );
   }
 
   const sortStr = sort as string;

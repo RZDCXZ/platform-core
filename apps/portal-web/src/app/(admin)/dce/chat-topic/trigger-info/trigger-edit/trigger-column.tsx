@@ -1,13 +1,15 @@
-import { Trigger } from "@/features/trigger";
+import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellInput,
-  UpdateFieldDto,
+  type UpdateFieldDto,
 } from "@repo/ui/data-table";
-import { editTriggerInfoSchema } from "../../schema";
-import { TriggerWebsiteSettingEditCell } from "./trigger-website-setting-cell";
-import { Button } from "@repo/ui/button";
 import { Trash } from "@repo/ui/icons";
+
+import { editTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
+import { type Trigger } from "@/features/trigger";
+
+import { TriggerWebsiteSettingEditCell } from "./trigger-website-setting-cell";
 
 const columnHelper = createColumnHelper<Trigger>();
 

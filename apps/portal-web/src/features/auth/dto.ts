@@ -1,9 +1,8 @@
+import type { MyInfo, SessionWithToken } from "./types";
 import type {
   SessionWithToken as BaseSessionWithToken,
   MyInfo as BaseMyInfo,
 } from "@haivivi/auth-sdk-ts-fetch";
-
-import type { MyInfo, SessionWithToken } from "./types";
 
 /**
  * 转换 myInfo

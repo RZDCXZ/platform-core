@@ -87,7 +87,10 @@ describe("create-report (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -123,7 +126,7 @@ describe("create-report (e2e)", () => {
     await app.close();
   });
 
-  it(`report manage`, async () => {
+  it("report manage", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -217,7 +220,7 @@ describe("create-report (e2e)", () => {
 
     // 创建报告
     const createResp = await request(app.getHttpServer())
-      .post(`/reports`)
+      .post("/reports")
       .send(mockReport)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

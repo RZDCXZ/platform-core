@@ -28,11 +28,26 @@ describe("sn", () => {
   it("should generate crypto serial number", () => {
     for (let index = 0; index < 1000; index++) {
       const testCase = {
-        manufacturer: faker.number.int({ min: 1, max: 1023 }),
-        week: faker.number.int({ min: 1, max: 52 }),
-        year: faker.number.int({ min: 2024, max: 2039 }),
-        model: faker.number.int({ min: 1, max: 262143 }),
-        salesChannel: faker.number.int({ min: 1, max: 1023 }),
+        manufacturer: faker.number.int({
+          min: 1,
+          max: 1023,
+        }),
+        week: faker.number.int({
+          min: 1,
+          max: 52,
+        }),
+        year: faker.number.int({
+          min: 2024,
+          max: 2039,
+        }),
+        model: faker.number.int({
+          min: 1,
+          max: 262143,
+        }),
+        salesChannel: faker.number.int({
+          min: 1,
+          max: 1023,
+        }),
       };
       const sn = SerialNumber.generate(testCase, 1)[0];
       // 校验SN的格式

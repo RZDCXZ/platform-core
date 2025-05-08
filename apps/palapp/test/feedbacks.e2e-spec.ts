@@ -46,7 +46,10 @@ describe("Feedbacks (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -73,7 +76,7 @@ describe("Feedbacks (e2e)", () => {
         await deleteFeedback({ path: { feedbackId: otherFeedback.id } });
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
 
     // drop the database

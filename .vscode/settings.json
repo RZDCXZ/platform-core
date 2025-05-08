@@ -1,0 +1,5 @@
+{
+  "eslint.nodePath": "./node_modules",
+  "eslint.validate": ["javascript", "typescript", "typescriptreact"],
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+}

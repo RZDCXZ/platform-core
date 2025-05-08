@@ -1,10 +1,11 @@
 "use server";
 
-import type { IResponsePaginated } from "@/types/actions";
-
 import { pms } from "src/lib/sdk";
 
+import type { IResponsePaginated } from "@/types/actions";
+
 import { toDeviceSeller } from "./dto";
+
 import type { ListDeviceSellerQuery, DeviceSeller } from "./types";
 
 /**

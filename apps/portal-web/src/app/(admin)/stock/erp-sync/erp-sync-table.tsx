@@ -105,10 +105,10 @@ export function ErpSyncTable() {
             <X className="h-4" />
           </Button>
         </form>
-        <ModalHeader className="!text-base -mt-2">选择文件</ModalHeader>
+        <ModalHeader className="-mt-2 !text-base">选择文件</ModalHeader>
         <ModalBody>
           {errorFile ? (
-            <div className="text-sm text-error mb-2 flex items-center justify-center gap-2">
+            <div className="text-error mb-2 flex items-center justify-center gap-2 text-sm">
               {errorFile.name}
               <Trash
                 className="cursor-pointer"
@@ -118,7 +118,7 @@ export function ErpSyncTable() {
             </div>
           ) : null}
           {errorMessage ? (
-            <div className="text-center text-sm text-error mb-2">
+            <div className="text-error mb-2 text-center text-sm">
               {errorMessage}
             </div>
           ) : null}
@@ -138,7 +138,7 @@ export function ErpSyncTable() {
                 }}
               />
             ) : null}
-            <div className="text-base text-center -mt-2 mb-4 w-fit mx-auto">
+            <div className="mx-auto -mt-2 mb-4 w-fit text-center text-base">
               表格模板:
               <Select
                 className="border-none"

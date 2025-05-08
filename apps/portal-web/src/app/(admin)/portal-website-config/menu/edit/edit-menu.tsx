@@ -23,13 +23,13 @@ export function EditPortalMenu() {
   return (
     <FormProvider {...formMethods}>
       <form onSubmit={onSubmit}>
-        <FormContainer className="!grid-cols-1 w-1/2">
+        <FormContainer className="w-1/2 !grid-cols-1">
           {/* 新增一级菜单 */}
           <PermissionGuard
             requiredPermissions={[permissions.portalWebsiteConfig.create]}
           >
             <Button
-              className="gap-3 text-base !justify-start !pl-0 !no-underline"
+              className="!justify-start gap-3 !pl-0 text-base !no-underline"
               color="ghost"
               data-cy="add-main-menu"
               onClick={() => {
@@ -49,7 +49,7 @@ export function EditPortalMenu() {
             <div data-cy="menu-item" key={field.id}>
               <div className="form-control">
                 <div className="flex items-start gap-2">
-                  <div className="grid grid-cols-3 flex-1">
+                  <div className="grid flex-1 grid-cols-3">
                     <div>
                       <FormInput
                         borderOffset={false}
@@ -143,17 +143,21 @@ function MenuItemField({
   });
 
   return (
-    <div className="pl-8 mt-3">
+    <div className="mt-3 pl-8">
       {/* 新增子菜单按钮 */}
       <PermissionGuard
         requiredPermissions={[permissions.portalWebsiteConfig.create]}
       >
         <Button
-          className="gap-3 text-base !justify-start !pl-0 !no-underline"
+          className="!justify-start gap-3 !pl-0 text-base !no-underline"
           color="ghost"
           data-cy="add-submenu"
           onClick={() => {
-            append({ title: "", url: "", children: [] });
+            append({
+              title: "",
+              url: "",
+              children: [],
+            });
           }}
           size="sm"
           startIcon={<Plus size={16} />}
@@ -169,7 +173,7 @@ function MenuItemField({
         <div className="mt-3" data-cy="submenu-item" key={field.id}>
           <div className="form-control">
             <div className="flex items-start gap-2">
-              <div className="grid grid-cols-3 flex-1">
+              <div className="grid flex-1 grid-cols-3">
                 <div>
                   <FormInput
                     borderOffset={false}

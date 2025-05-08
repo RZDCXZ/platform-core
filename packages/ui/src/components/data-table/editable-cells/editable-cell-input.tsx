@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { useFieldValidator } from "./use-field-validator";
 import { cn } from "../../../helpers";
 import { Input, type InputProps } from "../../input";
-import type { NumberInputProps } from "../../number-input";
 import { NumberInput } from "../../number-input";
-import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
-import { useFieldValidator } from "./use-field-validator";
+import type { NumberInputProps } from "../../number-input";
+import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
 interface EditableCellInputProps extends EditableCellProps {
   editorProps?: Pick<InputProps, "className">;
@@ -49,7 +49,10 @@ export function EditableCellInput({
       setIsEditing(false);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
     },
@@ -102,12 +105,12 @@ export function EditableCellInput({
   );
 
   return (
-    <div className="ui-w-full ui-h-full ui-relative">
+    <div className="ui-size-full ui-relative">
       {isEditing ? (
         inputComponent
       ) : (
         <div
-          className="ui-w-full ui-px-2 ui-h-[34px] ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-whitespace-nowrap ui-overflow-hidden ui-text-ellipsis"
+          className="ui-w-full ui-px-2 ui-h-[34px] ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-truncate"
           onClick={() => {
             reset();
             setIsEditing(true);

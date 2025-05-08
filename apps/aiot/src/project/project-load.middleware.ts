@@ -4,7 +4,6 @@ import { NextFunction, Request, Response } from "express";
 import { isObjectIdOrHexString } from "mongoose";
 
 import { errCodes } from "../common/err-code";
-
 import { Project } from "./entities/project.entity";
 import { ProjectService } from "./project.service";
 

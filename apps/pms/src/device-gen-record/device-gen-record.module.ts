@@ -3,11 +3,10 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { JOB_DEVICE_GEN_RECORD } from "src/config/constants";
+import { DeviceModule } from "src/device/device.module";
 import { DeviceMfrModule } from "src/device-mfr";
 import { DeviceSellerModule } from "src/device-seller";
 import { DeviceSeriesModule } from "src/device-series";
-// eslint-disable-next-line import/order
-import { DeviceModule } from "src/device/device.module";
 
 import { DeviceGenRecordController } from "./device-gen-record.controller";
 import { DeviceGenRecordProcessor } from "./device-gen-record.processor";
@@ -20,7 +19,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DeviceGenRecord.name, schema: DeviceGenRecordSchema },
+      {
+        name: DeviceGenRecord.name,
+        schema: DeviceGenRecordSchema,
+      },
     ]),
     BullModule.registerQueue({
       name: JOB_DEVICE_GEN_RECORD,

@@ -1,7 +1,7 @@
-import type { HTMLAttributes, ReactNode } from "react";
-
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactNode } from "react";
 
 export type DrawerProps = HTMLAttributes<HTMLDivElement> &
   IComponentBaseProps & {
@@ -51,7 +51,6 @@ function Drawer({
         {children}
       </div>
       <div className={cn("ui-drawer-side", sideClassName)}>
-        {/* eslint-disable-next-line jsx-a11y/label-has-associated-control, jsx-a11y/no-noninteractive-element-interactions -- 模板遗留问题，暂时忽略 */}
         <label
           className={cn("ui-drawer-overlay", overlayClassName)}
           onClick={onClickOverlay}

@@ -10,9 +10,8 @@ import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { ChatTopicDoc } from "../entities/chat-topic.entity";
-
 import { UpdateChatTopicDto } from "./update-chat-topic.dto";
+import { ChatTopicDoc } from "../entities/chat-topic.entity";
 
 const sortParams = getSortParams(ChatTopicDoc);
 export class ListChatTopicQuery extends IntersectionType(

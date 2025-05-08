@@ -37,7 +37,10 @@ const changeUpdateDto = (updateDto: UpdateNamespaceDto) => {
     unsetFields["phoneQuickAuth.transporter"] = "";
     unsetFields["phoneQuickAuth.jiGuang"] = "";
   }
-  return { $set: updateDto, $unset: unsetFields };
+  return {
+    $set: updateDto,
+    $unset: unsetFields,
+  };
 };
 
 @Injectable()
@@ -92,7 +95,10 @@ export class NamespaceService {
       filter["parent"] = namespace.parent;
     }
     return this.namespaceModel
-      .findOneAndUpdate(filter, namespace, { upsert: true, new: true })
+      .findOneAndUpdate(filter, namespace, {
+        upsert: true,
+        new: true,
+      })
       .exec();
   }
 
@@ -108,7 +114,12 @@ export class NamespaceService {
       parent = path.substring(0, index);
       ns = path.substring(index + 1);
     }
-    return this.namespaceModel.findOne({ key: ns, parent }).exec();
+    return this.namespaceModel
+      .findOne({
+        key: ns,
+        parent,
+      })
+      .exec();
   }
 
   passwordValidate(password: string, regExpStr?: string, field?: string) {
@@ -125,7 +136,7 @@ export class NamespaceService {
         message: "Password do not match the regex",
         details: [
           {
-            message: `Password do not match the regex`,
+            message: "Password do not match the regex",
             field: field || "password",
           },
         ],
@@ -144,7 +155,10 @@ export class NamespaceService {
         $or: [
           filterCondition,
           ...dto.retainRoleRegexes.map((regex) => ({
-            $regexMatch: { input: "$$role", regex },
+            $regexMatch: {
+              input: "$$role",
+              regex,
+            },
           })),
         ],
       };
@@ -204,7 +218,10 @@ export class NamespaceService {
                     $or: [
                       { $in: ["$$role", dto.roles] },
                       ...(dto.retainRoleRegexes?.map((regex) => ({
-                        $regexMatch: { input: "$$role", regex },
+                        $regexMatch: {
+                          input: "$$role",
+                          regex,
+                        },
                       })) || []),
                     ],
                   },

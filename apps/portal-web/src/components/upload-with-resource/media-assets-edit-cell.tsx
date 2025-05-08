@@ -1,10 +1,15 @@
 "use client";
 
-import React from "react";
-import { EditableCellCustomForm, TableType } from "@repo/ui/data-table";
+import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { Check } from "@repo/ui/icons";
-import { Control, Path, useForm, UseFormSetValue } from "react-hook-form";
+import React from "react";
+import {
+  type Control,
+  type Path,
+  useForm,
+  type UseFormSetValue,
+} from "react-hook-form";
 
 import { FormItem } from "@/components/edit-form";
 import type { Asset, MediaAssets } from "@/features/character/types";
@@ -55,7 +60,7 @@ export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
 const renderAsset = (asset?: Asset) => {
   if (!asset?.url) {
     return (
-      <div className="text-black/35 w-[96px] h-[96px] flex items-center justify-center">
+      <div className="flex size-[96px] items-center justify-center text-black/35">
         无
       </div>
     );
@@ -71,17 +76,17 @@ export function MediaAssetsView({
 }) {
   return (
     <div className="w-full">
-      <div className="grid grid-cols-6 gap-4 border-b py-2 font-medium bg-black/5">
-        <div className="col-span-1"></div>
+      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+        <div className="col-span-1" />
         <div className="col-span-1 text-center">图片</div>
         <div className="col-span-1 text-center">GIF</div>
         <div className="col-span-1 text-center">RIV</div>
         <div className="col-span-1 text-center">视频</div>
         <div className="col-span-1 text-center">已填</div>
       </div>
-      {mediaAssets.map((item, index) => (
-        <div key={index} className="grid grid-cols-6 gap-4 border-b py-2">
-          <div className="col-span-1 font-medium flex items-center justify-center">
+      {mediaAssets.map((item) => (
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
+          <div className="col-span-1 flex items-center justify-center font-medium">
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
@@ -132,7 +137,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
     allowedResourceTypes: ResourceSelectType[],
   ) => {
     const field = item.field;
-    const defaultFiles = item.mediaAssets?.[assetType]?.url
+    const defaultFiles = item.mediaAssets[assetType]?.url
       ? [item.mediaAssets[assetType].url]
       : [];
 
@@ -162,6 +167,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
               }
 
               // 更新特定资源类型，保留其他类型
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
               setValue(field as Path<T>, {
                 ...formValues[field],
                 [assetType]: {
@@ -178,17 +184,17 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-6 gap-4 border-b py-2 font-medium bg-black/5">
-        <div className="col-span-1"></div>
+      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+        <div className="col-span-1" />
         <div className="col-span-1 text-center">图片</div>
         <div className="col-span-1 text-center">GIF</div>
         <div className="col-span-1 text-center">RIV</div>
         <div className="col-span-1 text-center">视频</div>
         <div className="col-span-1 text-center">已填</div>
       </div>
-      {mediaAssets.map((item, index) => (
-        <div key={index} className="grid grid-cols-6 gap-4 border-b py-2">
-          <div className="col-span-1 font-medium flex items-center justify-center">
+      {mediaAssets.map((item) => (
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
+          <div className="col-span-1 flex items-center justify-center font-medium">
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
@@ -239,6 +245,7 @@ export function MediaAssetsEditCell({
     const field = item.field;
     const assetData = item.mediaAssets;
 
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 assetData 存在
     if (assetData) {
       initialValues[field] = {};
 
@@ -263,6 +270,7 @@ export function MediaAssetsEditCell({
   const handleUpdate = async () => {
     await handleSubmit((data) => {
       // 先更新本地表格数据
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 row 和 table 存在
       if (table && row) {
         table.options.meta?.updateData(row.index, columnId, data);
       }

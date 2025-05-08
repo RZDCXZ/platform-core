@@ -10,7 +10,10 @@ import { Campaign, CampaignSchema } from "./entities/campaign.entity";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Campaign.name, schema: CampaignSchema },
+      {
+        name: Campaign.name,
+        schema: CampaignSchema,
+      },
     ]),
     PlanModule,
   ],

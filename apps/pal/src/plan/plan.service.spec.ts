@@ -16,7 +16,12 @@ import { PlanService } from "./plan.service";
 
 const mockPlan = (name: string): CreatePlanDto => ({
   name: name,
-  channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+  channelItems: [
+    {
+      channel: PlanChannel.TEST,
+      config: "sss",
+    },
+  ],
   type: PlanType.ONE_TIME,
   period: PlanPeriod.MONTH,
   originalPrice: "20",

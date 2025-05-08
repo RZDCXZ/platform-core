@@ -82,7 +82,10 @@ describe("gear check in (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
     membershipService = moduleFixture.get<MembershipService>(MembershipService);
@@ -102,7 +105,7 @@ describe("gear check in (e2e)", () => {
   });
 
   // 设备打卡
-  it(`gear check in`, async () => {
+  it("gear check in", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
@@ -132,7 +135,7 @@ describe("gear check in (e2e)", () => {
     };
 
     const createResp = await request(app.getHttpServer())
-      .post(`/gear-check-in-records`)
+      .post("/gear-check-in-records")
       .send(createGearCheckInRecordDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -186,14 +189,20 @@ describe("gear check in (e2e)", () => {
     // gearCheckInRecord 不存在
     await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@addPoint`)
-      .send({ ...addPointDto, gearCheckInRecordId: "123" })
+      .send({
+        ...addPointDto,
+        gearCheckInRecordId: "123",
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
     const addResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@addPoint`)
-      .send({ ...addPointDto, gearCheckInRecordId: createResult.id })
+      .send({
+        ...addPointDto,
+        gearCheckInRecordId: createResult.id,
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");

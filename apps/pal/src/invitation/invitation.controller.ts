@@ -86,7 +86,10 @@ export class InvitationController {
       });
     }
 
-    return this.invitationService.create({ ...createDto, createBy });
+    return this.invitationService.create({
+      ...createDto,
+      createBy,
+    });
   }
 
   /**

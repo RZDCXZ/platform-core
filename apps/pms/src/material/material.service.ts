@@ -45,7 +45,12 @@ export class MaterialService {
     const { type, texture, color, week } = createDto;
     const createdMaterial = new this.materialModel({
       ...createDto,
-      code: await this.generateCode({ type, texture, color, week }),
+      code: await this.generateCode({
+        type,
+        texture,
+        color,
+        week,
+      }),
     });
     return createdMaterial.save();
   }
@@ -102,10 +107,10 @@ export class MaterialService {
     if (counter > 999) {
       throw new BadRequestException({
         code: errCodes.MATERIAL_OVER_WEEKLY_LIMIT,
-        message: `The quantity of materials exceeds the weekly limit.`,
+        message: "The quantity of materials exceeds the weekly limit.",
         details: [
           {
-            message: `The quantity of materials exceeds the weekly limit.`,
+            message: "The quantity of materials exceeds the weekly limit.",
             field: "week",
           },
         ],
@@ -147,7 +152,10 @@ export class MaterialService {
     const material = await this.materialModel
       .findOneAndUpdate(
         // only update if bom item not exists in bom list
-        { _id: materialId, "bom.material": { $ne: addDto.materialId } },
+        {
+          _id: materialId,
+          "bom.material": { $ne: addDto.materialId },
+        },
         { $push: { bom: changeBomDto(addDto) } },
         { new: true },
       )
@@ -162,9 +170,15 @@ export class MaterialService {
   ): Promise<BomItem | undefined> {
     const result = await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, "bom.material": bomItemMid },
+        {
+          _id: materialId,
+          "bom.material": bomItemMid,
+        },
         { $set: { "bom.$[element].quantity": updateDto.quantity } },
-        { arrayFilters: [{ "element.material": bomItemMid }], new: true },
+        {
+          arrayFilters: [{ "element.material": bomItemMid }],
+          new: true,
+        },
       )
       .exec();
     return result?.bom?.find((item) => item.material.id == bomItemMid);
@@ -179,7 +193,10 @@ export class MaterialService {
   async deleteBomItem(materialId: string, bomItemMid: string) {
     await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, "bom.material": bomItemMid },
+        {
+          _id: materialId,
+          "bom.material": bomItemMid,
+        },
         { $pull: { bom: { material: bomItemMid } } },
       )
       .exec();
@@ -230,7 +247,10 @@ export class MaterialService {
     }
     const material = await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, "resources._id": resourceId },
+        {
+          _id: materialId,
+          "resources._id": resourceId,
+        },
         { $set: set },
         { new: true },
       )
@@ -247,7 +267,10 @@ export class MaterialService {
   async deleteResource(materialId: string, resourceId: string) {
     await this.materialModel
       .findOneAndUpdate(
-        { _id: materialId, "resources._id": resourceId },
+        {
+          _id: materialId,
+          "resources._id": resourceId,
+        },
         { $pull: { resources: { _id: resourceId } } },
       )
       .exec();

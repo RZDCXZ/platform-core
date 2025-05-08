@@ -92,3 +92,7 @@ palapp: PORT=9534 pnpm run dev
      访问以下地址以调用 auth 服务中的 init 接口，初始化命名空间：
      http://localhost:9527/auth/v1/openapi?open_in_browser=true#/init/init
      完成上述步骤后，在前端重新加载 Mock 数据
+
+## VS Code 设置说明
+
+项目要求使用 `.vscode/settings.json` 统一 ESLint 行为，其他个性化设置请放在你的全局配置里（Command Palette → Preferences → Open Settings (JSON)）。

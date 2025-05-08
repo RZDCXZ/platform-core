@@ -32,7 +32,10 @@ export class CreateConversationDto extends OmitType(CreateDeviceLogDto, [
    */
   @IsNotEmpty()
   @IsEnum(ConversationType)
-  @ApiProperty({ enum: ConversationType, enumName: "ConversationType" })
+  @ApiProperty({
+    enum: ConversationType,
+    enumName: "ConversationType",
+  })
   @Prop()
   type: ConversationType;
 }

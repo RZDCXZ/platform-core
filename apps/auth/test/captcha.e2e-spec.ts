@@ -61,7 +61,10 @@ describe("Captcha workflow (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -78,7 +81,7 @@ describe("Captcha workflow (e2e)", () => {
 
   // 手机验证码流程
   // 获取手机验证码 -> 通过手机号、验证码注册用户 -> 通过手机号、验证码登录
-  it(`Phone workflow by captcha`, async () => {
+  it("Phone workflow by captcha", async () => {
     settings.registerOnLogin = false;
 
     await namespaceService.create({
@@ -112,7 +115,11 @@ describe("Captcha workflow (e2e)", () => {
     // 错误的验证码
     await request(app.getHttpServer())
       .post("/me/@registerByPhone")
-      .send({ phone, code: "000000", scope })
+      .send({
+        phone,
+        code: "000000",
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
@@ -121,7 +128,11 @@ describe("Captcha workflow (e2e)", () => {
     // 正确的验证码，但是验证码用途错误
     await request(app.getHttpServer())
       .post("/me/@registerByPhone")
-      .send({ phone, code: captcha.code, scope })
+      .send({
+        phone,
+        code: captcha.code,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
@@ -132,7 +143,12 @@ describe("Captcha workflow (e2e)", () => {
     // 错误的 scope
     await request(app.getHttpServer())
       .post("/me/@registerByPhone")
-      .send({ phone, code: captcha.code, dialingPrefix: "+55", scope: "error" })
+      .send({
+        phone,
+        code: captcha.code,
+        dialingPrefix: "+55",
+        scope: "error",
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
@@ -155,7 +171,12 @@ describe("Captcha workflow (e2e)", () => {
 
     const userResp = await request(app.getHttpServer())
       .post("/me/@registerByPhone")
-      .send({ phone, code: captcha1.code, dialingPrefix: "+55", scope })
+      .send({
+        phone,
+        code: captcha1.code,
+        dialingPrefix: "+55",
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -218,7 +239,12 @@ describe("Captcha workflow (e2e)", () => {
     });
     await request(app.getHttpServer())
       .post("/me/@loginByPhone")
-      .send({ scope, phone, code: captcha4.code, dialingPrefix: "+86" })
+      .send({
+        scope,
+        phone,
+        code: captcha4.code,
+        dialingPrefix: "+86",
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
@@ -240,7 +266,12 @@ describe("Captcha workflow (e2e)", () => {
     });
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@loginByPhone")
-      .send({ scope, phone, code: captcha3.code, dialingPrefix: "+55" })
+      .send({
+        scope,
+        phone,
+        code: captcha3.code,
+        dialingPrefix: "+55",
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
@@ -252,7 +283,7 @@ describe("Captcha workflow (e2e)", () => {
 
   // 邮箱验证码流程
   // 获取邮箱验证码 -> 通过邮箱、验证码注册用户 -> 通过邮箱、验证码登录
-  it(`Email workflow by captcha`, async () => {
+  it("Email workflow by captcha", async () => {
     settings.registerOnLogin = false;
 
     await namespaceService.create({
@@ -264,7 +295,11 @@ describe("Captcha workflow (e2e)", () => {
     // 获取邮箱验证码
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaByEmail")
-      .send({ email, purpose: CaptchaPurpose.REGISTER, scope })
+      .send({
+        email,
+        purpose: CaptchaPurpose.REGISTER,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -280,7 +315,11 @@ describe("Captcha workflow (e2e)", () => {
     // 错误的验证码
     await request(app.getHttpServer())
       .post("/me/@registerByEmail")
-      .send({ email, code: "000000", scope })
+      .send({
+        email,
+        code: "000000",
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
@@ -289,7 +328,11 @@ describe("Captcha workflow (e2e)", () => {
     // 正确的验证码，但是验证码用途错误
     await request(app.getHttpServer())
       .post("/me/@registerByEmail")
-      .send({ email, code: captcha.code, scope })
+      .send({
+        email,
+        code: captcha.code,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
@@ -300,7 +343,11 @@ describe("Captcha workflow (e2e)", () => {
     // 错误的 scope
     await request(app.getHttpServer())
       .post("/me/@registerByEmail")
-      .send({ email, code: captcha.code, scope: "error" })
+      .send({
+        email,
+        code: captcha.code,
+        scope: "error",
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
@@ -312,7 +359,11 @@ describe("Captcha workflow (e2e)", () => {
 
     const userResp = await request(app.getHttpServer())
       .post("/me/@registerByEmail")
-      .send({ email, code: captcha1.code, scope })
+      .send({
+        email,
+        code: captcha1.code,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -335,7 +386,11 @@ describe("Captcha workflow (e2e)", () => {
     await captchaService.update(captcha2.id, { key: "test1@test.com" });
     await request(app.getHttpServer())
       .post("/me/@loginByEmail")
-      .send({ scope, email: "test1@test.com", code: captcha2.code })
+      .send({
+        scope,
+        email: "test1@test.com",
+        code: captcha2.code,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(401);
@@ -348,7 +403,11 @@ describe("Captcha workflow (e2e)", () => {
     });
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@loginByEmail")
-      .send({ scope, email, code: captcha3.code })
+      .send({
+        scope,
+        email,
+        code: captcha3.code,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
@@ -361,10 +420,13 @@ describe("Captcha workflow (e2e)", () => {
 
   // 手机验证码流程
   // 获取手机验证码 -> 通过手机号、验证码免注册登录
-  it(`Login by phone captcha without register`, async () => {
+  it("Login by phone captcha without register", async () => {
     settings.registerOnLogin = true;
 
-    await namespaceService.create({ name: faker.company.name(), key: scope });
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: scope,
+    });
 
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaBySms")
@@ -382,12 +444,20 @@ describe("Captcha workflow (e2e)", () => {
     });
 
     expect(
-      await userService.list({ phone, dialingPrefix: "+55" }),
+      await userService.list({
+        phone,
+        dialingPrefix: "+55",
+      }),
     ).toHaveLength(0);
 
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@loginByPhone")
-      .send({ scope, phone, code: captcha.code, dialingPrefix: "+55" })
+      .send({
+        scope,
+        phone,
+        code: captcha.code,
+        dialingPrefix: "+55",
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
@@ -397,16 +467,22 @@ describe("Captcha workflow (e2e)", () => {
     expect(session).toBeDefined();
 
     expect(
-      await userService.list({ phone, dialingPrefix: "+55" }),
+      await userService.list({
+        phone,
+        dialingPrefix: "+55",
+      }),
     ).toHaveLength(1);
   });
 
   // 邮箱验证码流程
   // 获取邮箱验证码 -> 通过邮箱、验证码免注册登录
-  it(`Login by email captcha without register`, async () => {
+  it("Login by email captcha without register", async () => {
     settings.registerOnLogin = true;
 
-    await namespaceService.create({ name: faker.company.name(), key: scope });
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: scope,
+    });
 
     const captcha = await captchaService.upsertByKey(email, scope, {
       code: captchaService.generateCaptcha(6),
@@ -417,7 +493,11 @@ describe("Captcha workflow (e2e)", () => {
 
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@loginByEmail")
-      .send({ scope, email, code: captcha.code })
+      .send({
+        scope,
+        email,
+        code: captcha.code,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);

@@ -171,7 +171,11 @@ export class AppPushContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -208,7 +212,11 @@ export class SMSContentLanguageItemDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "SMSTemplate", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "SMSTemplate",
+    autopopulate: true,
+  })
   template!: SMSTemplate;
 
   /**
@@ -231,7 +239,11 @@ export class SMSContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -335,7 +347,10 @@ export class EmailContentLanguageItemDoc {
    */
   @IsNotEmpty()
   @Type(() => EmailAttachment)
-  @Prop({ type: [EmailAttachment], default: [] })
+  @Prop({
+    type: [EmailAttachment],
+    default: [],
+  })
   @ValidateNested({ each: true })
   attachments?: EmailAttachment[];
 
@@ -368,7 +383,11 @@ export class EmailContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -461,7 +480,11 @@ export class InboxContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -584,7 +607,10 @@ export class RecipientFilterDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   platform?: string[];
 }
 export const RecipientFilterSchema =
@@ -598,7 +624,10 @@ export class MessageRecipientsDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   userIds?: string[];
 
   /**
@@ -606,7 +635,10 @@ export class MessageRecipientsDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   groupIds?: string[];
 
   /**
@@ -614,7 +646,10 @@ export class MessageRecipientsDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   tags?: string[];
 
   /**
@@ -638,7 +673,11 @@ export class MessageDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Project", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
   project!: Project;
   /**
    * 消息标题
@@ -670,7 +709,10 @@ export class MessageDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageStatus)
-  @ApiProperty({ enum: MessageStatus, enumName: "MessageStatus" })
+  @ApiProperty({
+    enum: MessageStatus,
+    enumName: "MessageStatus",
+  })
   @Prop()
   status!: MessageStatus;
 

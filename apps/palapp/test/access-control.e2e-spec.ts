@@ -41,12 +41,8 @@ describe("Access control (e2e)", () => {
         },
         {
           provide: APP_GUARD,
-          useFactory: (reflector, accessControlService) => {
-            return new PalappAccessControlGuard(
-              reflector,
-              accessControlService,
-            );
-          },
+          useFactory: (reflector, accessControlService) =>
+            new PalappAccessControlGuard(reflector, accessControlService),
           inject: [Reflector, AccessControlService],
         },
       ],
@@ -81,7 +77,7 @@ describe("Access control (e2e)", () => {
     await app.close();
   });
 
-  it(`access control for public api`, async () => {
+  it("access control for public api", async () => {
     await request(app.getHttpServer())
       .get("/settings")
       .set("Content-Type", "application/json")
@@ -89,16 +85,22 @@ describe("Access control (e2e)", () => {
       .expect(200);
   });
 
-  it(`access control for protected api`, async () => {
+  it("access control for protected api", async () => {
     const subject = new Types.ObjectId().toString();
     const createResp = await request(app.getHttpServer())
-      .post(`/virtual-devices`)
+      .post("/virtual-devices")
       .send({
         uid: subject,
       })
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ super: true }, { expiresIn: "10s", subject })}`,
+        `Bearer ${jwtService.sign(
+          { super: true },
+          {
+            expiresIn: "10s",
+            subject,
+          },
+        )}`,
       )
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -121,7 +123,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { super: true },
-          { expiresIn: "10s", subject: new Types.ObjectId().toString() },
+          {
+            expiresIn: "10s",
+            subject: new Types.ObjectId().toString(),
+          },
         )}`,
       )
       .expect(200);
@@ -136,7 +141,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["palapp:test"] }, { expiresIn: "10s", subject })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["palapp:test"] },
+          {
+            expiresIn: "10s",
+            subject,
+          },
+        )}`,
       )
       .expect(403);
 
@@ -146,7 +157,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["palapp:test"] }, { expiresIn: "10s", subject })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["palapp:test"] },
+          {
+            expiresIn: "10s",
+            subject,
+          },
+        )}`,
       )
       .expect(200);
 
@@ -157,18 +174,30 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "10s", subject })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["user"] },
+          {
+            expiresIn: "10s",
+            subject,
+          },
+        )}`,
       )
       .expect(403);
 
     // 无权限 (反向)
     await request(app.getHttpServer())
-      .get(`/virtual-devices`)
+      .get("/virtual-devices")
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["palapp:user"] }, { expiresIn: "10s", subject })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["palapp:user"] },
+          {
+            expiresIn: "10s",
+            subject,
+          },
+        )}`,
       )
       .expect(403);
   });

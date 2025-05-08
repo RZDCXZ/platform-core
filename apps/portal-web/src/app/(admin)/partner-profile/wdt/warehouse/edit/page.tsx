@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
@@ -7,8 +5,10 @@ import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
 import { EditPortalWarehouseList } from "./edit-warehouse";
-import type { ListWarehouse } from "./use-edit-warehouse";
 import { EditPortalWarehouseListProvider } from "./use-edit-warehouse";
+
+import type { ListWarehouse } from "./use-edit-warehouse";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "编辑仓库管理 - Portal",
@@ -27,15 +27,21 @@ async function EditPortalWarehouselicationPage() {
 
   const id = result?.id || "";
   return (
-    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
-          { label: "我的企业", active: true },
+          {
+            label: "我的企业",
+            active: true,
+          },
           {
             label: "旺店通委外序列",
             path: routes.apps.partnerProfile.wdt.warehouse.index.path,
           },
-          { label: "编辑", active: true },
+          {
+            label: "编辑",
+            active: true,
+          },
         ]}
         title="编辑仓库管理"
       />

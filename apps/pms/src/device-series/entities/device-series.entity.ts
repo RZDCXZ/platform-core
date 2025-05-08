@@ -56,7 +56,13 @@ export const DeviceSeriesSchema = helper(
 );
 
 // 添加 seriesName 和 bu 的联合唯一索引
-DeviceSeriesSchema.index({ seriesName: 1, bu: 1 }, { unique: true });
+DeviceSeriesSchema.index(
+  {
+    seriesName: 1,
+    bu: 1,
+  },
+  { unique: true },
+);
 
 export class DeviceSeries extends IntersectionType(
   DeviceSeriesDoc,

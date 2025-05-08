@@ -4,17 +4,16 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
-// eslint-disable-next-line import/order
-import {
-  AchievementType,
-  AchievementTypeSchema,
-  AchievementTypeService,
-} from "src/achievement-type";
 import { AchievementService } from "src/achievement/achievement.service";
 import {
   Achievement,
   AchievementSchema,
 } from "src/achievement/entities/achievement.entity";
+import {
+  AchievementType,
+  AchievementTypeSchema,
+  AchievementTypeService,
+} from "src/achievement-type";
 import { settings } from "src/config";
 import { DeviceLogService } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";

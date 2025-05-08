@@ -34,7 +34,10 @@ describe("device gift card campaigns (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -45,7 +48,12 @@ describe("device gift card campaigns (e2e)", () => {
 
     plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.DEVICE_GIFT_CARD, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.DEVICE_GIFT_CARD,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "20",

@@ -1,7 +1,6 @@
-import React from "react";
-
 import { Card, CardBody } from "@repo/ui/cards";
 import Link from "next/link";
+import React from "react";
 
 import type { PortalMenuItem } from "@/features/portal-website-config";
 
@@ -30,11 +29,11 @@ function MenuItem({ item }: { item: PortalMenuItem }) {
   return (
     <div className="ml-2">
       <div className="flex justify-start gap-2">
-        <div className="font-medium mb-1 text-base" data-cy="menu-title">
+        <div className="mb-1 text-base font-medium" data-cy="menu-title">
           {item.title}
         </div>
         <Link
-          className="no-underline text-primary"
+          className="text-primary no-underline"
           data-cy="menu-url"
           href={item.url}
         >

@@ -1,5 +1,6 @@
-import type { RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
+
+import type { RefObject } from "react";
 
 export type ScrollDirection = "up" | "down";
 
@@ -31,14 +32,15 @@ const useOnScreen = (ref: RefObject<Element>): [boolean, "up" | "down"] => {
       },
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    const currentRef = ref.current;
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (ref.current) {
-        observer.unobserve(ref.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
     };
   }, [ref]);

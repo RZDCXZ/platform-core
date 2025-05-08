@@ -16,9 +16,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { AccessPolicyDoc } from "../entities/access-policy.entity";
-
 import { UpdateAccessPolicyDto } from "./update-access-policy.dto";
+import { AccessPolicyDoc } from "../entities/access-policy.entity";
 
 const sortParams = getSortParams(AccessPolicyDoc);
 

@@ -8,7 +8,10 @@ import { ResellerService } from "./reseller.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Reseller.name, schema: ResellerSchema },
+      {
+        name: Reseller.name,
+        schema: ResellerSchema,
+      },
     ]),
   ],
   controllers: [ResellerController],

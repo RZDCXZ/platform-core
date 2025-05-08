@@ -96,7 +96,7 @@ describe("Web auth (e2e)", () => {
     expect(session.user.hasPassword).toBe(true);
   });
 
-  it(`Login failed via local strategy`, async () => {
+  it("Login failed via local strategy", async () => {
     await request(app.getHttpServer())
       .post("/me/@login")
       .send({
@@ -120,7 +120,7 @@ describe("Web auth (e2e)", () => {
       .expect(401);
   });
 
-  it(`login success via local strategy`, async () => {
+  it("login success via local strategy", async () => {
     // 访问受限资源失败
     let productListResp = await request(app.getHttpServer())
       .get("/users")

@@ -104,7 +104,10 @@ export class SMSChannelConfigDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [SMSChannelSignatureDoc], default: [] })
+  @Prop({
+    type: [SMSChannelSignatureDoc],
+    default: [],
+  })
   signatures?: SMSChannelSignatureDoc[];
 
   /**

@@ -71,7 +71,10 @@ describe("virtual device multiple intelligence theory (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -108,7 +111,7 @@ describe("virtual device multiple intelligence theory (e2e)", () => {
   });
 
   // 更新 多元智慧理论依赖的维度数值
-  it(`update values on which the MI theory depends`, async () => {
+  it("update values on which the MI theory depends", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -127,15 +130,51 @@ describe("virtual device multiple intelligence theory (e2e)", () => {
     });
 
     const miTheory = {
-      linguistic: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      logical: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      spatial: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      kinesthetic: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      musical: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      interpersonal: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introspective: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      naturalistic: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      existential: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      linguistic: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      logical: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      spatial: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      kinesthetic: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      musical: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      interpersonal: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introspective: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      naturalistic: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      existential: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
       calculationState: faker.string.alphanumeric(),
     };
     const updateResp = await request(app.getHttpServer())

@@ -1,6 +1,4 @@
 import { mergeObject } from "@repo/ts-utils/helpers";
-import type { Metadata } from "next";
-
 import { Header } from "src/components/header";
 import {
   ProductCharacter,
@@ -27,6 +25,8 @@ import { settings } from "src/config";
 import { getDictionary } from "src/dictionaries";
 
 import { getProductData } from "./action";
+
+import type { Metadata } from "next";
 
 interface ComponentProps {
   params: {
@@ -69,7 +69,7 @@ export default async function ProductPage({
     productPrimary,
   );
   return (
-    <div className="flex flex-col justify-start items-center" id="product-page">
+    <div className="flex flex-col items-center justify-start" id="product-page">
       <Header initTextWhite={false} lang={lang} />
 
       <ProductHero lang={lang} videoUrl={mergeProduct.hero.videoUrl} />

@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import type { DeviceSeries } from "@/features/device";
@@ -15,8 +13,10 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { SearchSeriesSchemaType } from "./schema";
 import { searchSeriesSchema } from "./schema";
+
+import type { SearchSeriesSchemaType } from "./schema";
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   series: DeviceSeries[];

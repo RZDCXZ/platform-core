@@ -10,7 +10,12 @@ import { Channel, ChannelSchema } from "./entities/channel.entity";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Channel.name, schema: ChannelSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Channel.name,
+        schema: ChannelSchema,
+      },
+    ]),
     ProjectModule,
     ProviderModule,
   ],

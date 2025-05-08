@@ -1,16 +1,15 @@
 "use client";
 
+import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { X } from "lucide-react";
-
+import { useFieldValidator } from "./use-field-validator";
 import { cn } from "../../../helpers";
 import { Button } from "../../button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
 import { Textarea, type TextareaProps } from "../../textarea";
-import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
 
-import { useFieldValidator } from "./use-field-validator";
+import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
 
 interface EditableCellTextareaProps extends EditableCellProps {
   editorProps?: Pick<TextareaProps, "className">;
@@ -51,7 +50,10 @@ export function EditableCellTextarea({
       table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
       editModalRef.current?.close();
@@ -67,7 +69,7 @@ export function EditableCellTextarea({
 
   return (
     <>
-      <div className="ui-w-full ui-h-full">
+      <div className="ui-size-full">
         {editTrigger === "button" ? (
           <div className="ui-flex ui-items-center ui-justify-start ui-gap-1">
             <Button
@@ -88,7 +90,7 @@ export function EditableCellTextarea({
           </div>
         ) : (
           <div
-            className="ui-w-full ui-px-2 ui-min-h-6 ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-max-w-[250px] ui-whitespace-pre-line ui-overflow-hidden ui-text-ellipsis"
+            className="ui-flex ui-min-h-6 ui-w-full ui-max-w-[250px] ui-items-center ui-overflow-hidden ui-text-ellipsis ui-whitespace-pre-line ui-px-2 ui-py-1 hover:ui-cursor-pointer hover:ui-border"
             onClick={() => {
               reset();
               editModalRef.current?.showModal();
@@ -114,7 +116,7 @@ export function EditableCellTextarea({
             <X className="ui-h-4" />
           </Button>
         </form>
-        <ModalHeader className="ui-font-bold ui-sticky">{title}</ModalHeader>
+        <ModalHeader className="ui-sticky ui-font-bold">{title}</ModalHeader>
         <ModalBody className="ui-whitespace-pre-line">{value}</ModalBody>
       </Modal>
       <Modal

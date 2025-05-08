@@ -1,9 +1,8 @@
 /* eslint-disable react/no-array-index-key -- index can be used */
 "use client";
 
-import { Fragment, useState } from "react";
-
 import { Dialog, Transition } from "@headlessui/react";
+import { Fragment, useState } from "react";
 import { useCopyToClipboard } from "react-use";
 
 import { Return as ReturnFonts } from "../components/art-fonts";
@@ -54,7 +53,7 @@ export function ShopDialog({
   mobileClassName,
   displayMode = "both",
 }: ShopDialogProps): JSX.Element {
-  const [_, copyToClipboard] = useCopyToClipboard();
+  const [, copyToClipboard] = useCopyToClipboard();
   const [isShowLink, setIsShowLink] = useState(false);
   const token = linkList?.[1] || "";
 
@@ -90,14 +89,14 @@ export function ShopDialog({
                     leaveFrom="ui-opacity-100 ui-scale-100"
                     leaveTo="ui-opacity-0 ui-scale-95"
                   >
-                    <Dialog.Panel className="ui-transform ui-overflow-hidden ui-rounded-[20px] ui-bg-[#f1f1f1] ui-text-black ui-shadow-xl ui-transition-all ui-w-[720px] ui-max-w-[95vw] ui-p-6">
-                      <div className="ui-w-full ui-flex ui-justify-end ui-cursor-pointer">
+                    <Dialog.Panel className="ui-w-[720px] ui-max-w-[95vw] ui-transform ui-overflow-hidden ui-rounded-[20px] ui-bg-[#f1f1f1] ui-p-6 ui-text-black ui-shadow-xl ui-transition-all">
+                      <div className="ui-flex ui-w-full ui-cursor-pointer ui-justify-end">
                         <CloseIcon
-                          className="ui-text-[#2D2B31] ui-w-6 ui-h-6"
+                          className="ui-size-6 ui-text-[#2D2B31]"
                           onClick={onClose}
                         />
                       </div>
-                      <div className="ui-w-full ui-flex ui-flex-wrap ui-justify-center ui-items-center ui-gap-4">
+                      <div className="ui-flex ui-w-full ui-flex-wrap ui-items-center ui-justify-center ui-gap-4">
                         {qrImgList?.map((img, index) => (
                           <div
                             className="ui-h-[200px] ui-w-[184px]"
@@ -105,7 +104,7 @@ export function ShopDialog({
                           >
                             <img
                               alt="qrcode"
-                              className="ui-w-full ui-h-full ui-object-contain"
+                              className="ui-size-full ui-object-contain"
                               src={img}
                             />
                           </div>
@@ -129,8 +128,8 @@ export function ShopDialog({
                 leaveFrom="ui-opacity-100 ui-translate-y-0"
                 leaveTo="ui-opacity-0 ui-translate-y-full"
               >
-                <Dialog.Panel className="ui-fixed ui-bottom-10 ui-left-1/2 -ui-translate-x-1/2 ui-w-[300px] ui-max-w-[90vw] ui-text-black ui-transition-all">
-                  <div className="ui-w-full ui-h-[216px] ui-bg-white ui-rounded-2xl ui-p-4 ui-flex ui-flex-col ui-justify-center ui-items-center ui-space-y-2">
+                <Dialog.Panel className="ui-fixed ui-bottom-10 ui-left-1/2 ui-w-[300px] ui-max-w-[90vw] -ui-translate-x-1/2 ui-text-black ui-transition-all">
+                  <div className="ui-flex ui-h-[216px] ui-w-full ui-flex-col ui-items-center ui-justify-center ui-space-y-2 ui-rounded-2xl ui-bg-white ui-p-4">
                     {labelImgList?.map((img, index) =>
                       index === 1 ? (
                         <button
@@ -144,7 +143,7 @@ export function ShopDialog({
                         >
                           <img
                             alt="shoplabel"
-                            className="ui-w-[270px] ui-h-[57px] ui-cursor-pointer"
+                            className="ui-h-[57px] ui-w-[270px] ui-cursor-pointer"
                             src={img}
                           />
                         </button>
@@ -157,7 +156,7 @@ export function ShopDialog({
                         >
                           <img
                             alt="shoplabel"
-                            className="ui-w-[270px] ui-h-[57px]"
+                            className="ui-h-[57px] ui-w-[270px]"
                             src={img}
                           />
                         </a>
@@ -166,11 +165,11 @@ export function ShopDialog({
                   </div>
                   <div className="ui-h-4" />
                   <button
-                    className="ui-w-full ui-h-14 ui-bg-black ui-rounded-full ui-flex ui-justify-center ui-items-center ui-cursor-pointer"
+                    className="ui-flex ui-h-14 ui-w-full ui-cursor-pointer ui-items-center ui-justify-center ui-rounded-full ui-bg-black"
                     onClick={onClose}
                     type="button"
                   >
-                    <ReturnFonts className="ui-w-[41px] ui-h-[20px]" />
+                    <ReturnFonts className="ui-h-[20px] ui-w-[41px]" />
                   </button>
                 </Dialog.Panel>
               </Transition.Child>
@@ -244,7 +243,7 @@ function TikTokLinkDialog({
           <div className="ui-fixed ui-inset-0 ui-bg-black/25" />
         </Transition.Child>
 
-        <div className="ui-fixed ui-bottom-0 ui-bg-[#f1f1f1] ui-w-full ui-h-[228px] ui-p-4 ui-rounded-tl-2xl ui-rounded-tr-2xl">
+        <div className="ui-fixed ui-bottom-0 ui-h-[228px] ui-w-full ui-rounded-t-2xl ui-bg-[#f1f1f1] ui-p-4">
           <Transition.Child
             as={Fragment}
             enter="ui-ease-out ui-duration-300"
@@ -254,25 +253,25 @@ function TikTokLinkDialog({
             leaveFrom="ui-opacity-100 ui-scale-100"
             leaveTo="ui-opacity-0 ui-scale-95"
           >
-            <Dialog.Panel className="ui-text-black ui-transition-all ui-w-full ui-h-full ui-flex ui-flex-col ui-justify-start ui-items-center ui-relative">
-              <div className="ui-absolute ui-top-0 ui-right-0 ui-w-6 ui-h-6 ui-z-10">
+            <Dialog.Panel className="ui-relative ui-flex ui-size-full ui-flex-col ui-items-center ui-justify-start ui-text-black ui-transition-all">
+              <div className="ui-absolute ui-right-0 ui-top-0 ui-z-10 ui-size-6">
                 <CloseIcon
-                  className="ui-text-[#2D2B31] ui-w-6 ui-h-6 ui-cursor-pointer"
+                  className="ui-size-6 ui-cursor-pointer ui-text-[#2D2B31]"
                   onClick={onClose}
                 />
               </div>
-              <div className="ui-w-full ui-h-6 ui-flex ui-justify-center ui-items-center">
-                <div className="ui-w-6 ui-h-6">
-                  <CheckRoundedIcon className="ui-text-[#05CD99] ui-w-6 ui-h-6" />
+              <div className="ui-flex ui-h-6 ui-w-full ui-items-center ui-justify-center">
+                <div className="ui-size-6">
+                  <CheckRoundedIcon className="ui-size-6 ui-text-[#05CD99]" />
                 </div>
                 <div className="ui-w-1" />
-                <p className="ui-font-bold ui-text-base ui-leading-6">
+                <p className="ui-text-base ui-font-bold ui-leading-6">
                   链接已复制，打开抖音去看看吧
                 </p>
               </div>
               <div className="ui-h-4" />
               <textarea
-                className="ui-w-full ui-max-w-[366px] ui-h-32 ui-rounded-[20px] ui-bg-white ui-p-4 ui-text-[#999999] disabled:ui-text-[#999999] ui-text-start ui-border-none"
+                className="ui-h-32 ui-w-full ui-max-w-[366px] ui-rounded-[20px] ui-border-none ui-bg-white ui-p-4 ui-text-start ui-text-[#999999] disabled:ui-text-[#999999]"
                 disabled
                 value={token}
               />

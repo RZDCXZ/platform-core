@@ -10,7 +10,12 @@ import { TriggerService } from "./trigger.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Trigger.name, schema: TriggerSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Trigger.name,
+        schema: TriggerSchema,
+      },
+    ]),
     CharacterModule,
     ChatTopicModule,
   ],

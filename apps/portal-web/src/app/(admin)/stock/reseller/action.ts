@@ -72,9 +72,7 @@ export const updateResellerById = makeAction(
 );
 
 export const getResellerById = makeAction(
-  async (id: string) => {
-    return getReseller(id);
-  },
+  async (id: string) => getReseller(id),
   {
     permission: {
       requiredPermissions: [permissions.reseller.view],

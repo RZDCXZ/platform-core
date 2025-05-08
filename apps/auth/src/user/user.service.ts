@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { countTailZero, isNumber } from "@repo/ts-utils/helpers";
-import { getScope } from "@repo/ts-utils/helpers";
+import { countTailZero, isNumber, getScope } from "@repo/ts-utils/helpers";
 import { isEmail } from "class-validator";
 import Debug from "debug";
 import { Model } from "mongoose";
@@ -40,7 +39,11 @@ function changeDto(dto: CreateUserDto | UpdateUserDto) {
   const { ns } = dto;
   const scope = ns ? getScope(ns) : "";
 
-  return { ...dto, ...(ns && { ns }), ...(scope && { scope }) };
+  return {
+    ...dto,
+    ...(ns && { ns }),
+    ...(scope && { scope }),
+  };
 }
 
 function changeQuery(dto: ListUserQuery) {
@@ -115,7 +118,10 @@ export class UserService {
     return this.userModel
       .findByIdAndUpdate(
         id,
-        { lastLoginIp: loginIp, lastSeenAt: new Date() },
+        {
+          lastLoginIp: loginIp,
+          lastSeenAt: new Date(),
+        },
         { new: true },
       )
       .exec();
@@ -175,7 +181,11 @@ export class UserService {
   ): Promise<UserDocument> {
     const phoneEncrypted = aesEncrypt(phone);
     return this.userModel
-      .findOne({ phoneEncrypted, dialingPrefix, scope })
+      .findOne({
+        phoneEncrypted,
+        dialingPrefix,
+        scope,
+      })
       .exec();
   }
 
@@ -183,7 +193,12 @@ export class UserService {
    * 邮箱获取用户信息
    */
   findByLoginWithEmail(email: string, scope: string): Promise<UserDocument> {
-    return this.userModel.findOne({ email, scope }).exec();
+    return this.userModel
+      .findOne({
+        email,
+        scope,
+      })
+      .exec();
   }
 
   /**
@@ -247,7 +262,10 @@ export class UserService {
         $or: [
           filterCondition,
           ...dto.retainRoleRegexes.map((regex) => ({
-            $regexMatch: { input: "$$role", regex },
+            $regexMatch: {
+              input: "$$role",
+              regex,
+            },
           })),
         ],
       };

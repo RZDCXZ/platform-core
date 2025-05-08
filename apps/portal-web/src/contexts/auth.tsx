@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
-
 import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect } from "react";
 
 import { updatePersonalPassword } from "@/app/(admin)/personal/password/action";
 import { updateUserProfile } from "@/app/(admin)/personal/profile/edit/action";
@@ -69,8 +68,7 @@ const useHook = () => {
         nickname: session.user.nickname,
         username: session.user.username,
         scope: session.user.scope,
-        permissions: getPermissionsByRoles(
-          session.user.roles || [],),
+        permissions: getPermissionsByRoles(session.user.roles || []),
       },
       key: session.key,
       token: session.token,
@@ -152,20 +150,15 @@ const useHook = () => {
     username: string;
     email: string;
     password: string;
-  }) => {
-    return registerAction(data);
-  };
+  }) => registerAction(data);
 
-  const forgotPassword = async (data: { email: string }) => {
-    return forgotPasswordAction(data);
-  };
+  const forgotPassword = async (data: { email: string }) =>
+    forgotPasswordAction(data);
 
   const resetPassword = async (data: {
     password: string;
     confirmPassword: string;
-  }) => {
-    return resetPasswordAction(data);
-  };
+  }) => resetPasswordAction(data);
 
   useEffect(() => {
     // 存在 sessionKey 自动登录

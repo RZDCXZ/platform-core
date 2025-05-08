@@ -1,14 +1,16 @@
 import { settings } from "@/config";
 import dayjs from "@/dayjs-config";
+import { type SessionWithToken } from "@/features/auth";
 
 // 内存缓存
-type TokenCache = {
+interface TokenCache {
   token: string;
   expiresAt: Date;
-};
+}
 
 // 使用 Node.js 全局对象存储 token 缓存
 declare global {
+  // eslint-disable-next-line no-var -- 允许使用 var 声明全局变量
   var tokenCache: TokenCache | undefined;
 }
 
@@ -37,10 +39,10 @@ async function getTokenFromServer(): Promise<string> {
   );
   if (!res.ok) {
     throw new Error(
-      `Failed to refresh token: ${res.status} ${await res.text()}`,
+      `Failed to refresh token: ${String(res.status)} ${await res.text()}`,
     );
   }
-  const data = await res.json();
+  const data = (await res.json()) as SessionWithToken;
 
   // 计算过期时间，提前 10 分钟过期以确保安全
   const expiresAt = dayjs(data.tokenExpireAt).subtract(10, "minutes").toDate();

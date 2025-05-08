@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import styles from "./story.module.css";
 
@@ -26,9 +25,9 @@ export function WaveButton({
     }
   }, [shouldAnimate]);
   return (
-    <div className="flex items-center justify-center relative ">
+    <div className="relative flex items-center justify-center">
       <div
-        className="flex justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
         style={{ width: `${size}px`, height: `${size}px` }}
       >
         <div
@@ -37,7 +36,7 @@ export function WaveButton({
         />
       </div>
       <div
-        className="flex justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
         style={{ width: `${size}px`, height: `${size}px` }}
       >
         <div
@@ -50,7 +49,7 @@ export function WaveButton({
         />
       </div>
       <div
-        className="flex justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
         style={{ width: `${size}px`, height: `${size}px` }}
       >
         <div
@@ -63,7 +62,7 @@ export function WaveButton({
         />
       </div>
       <div
-        className="flex justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
         style={{ width: `${size}px`, height: `${size}px` }}
       >
         <div
@@ -76,11 +75,11 @@ export function WaveButton({
         />
       </div>
       <div
-        className=" flex justify-center items-center"
+        className="flex items-center justify-center"
         style={{ width: `${size}px`, height: `${size}px` }}
       >
         <div
-          className={`rounded-full bg-[#2CADE4] w-full h-full flex justify-center items-center ${isAnimated ? styles.tap : ""}`}
+          className={`flex size-full items-center justify-center rounded-full bg-[#2CADE4] ${isAnimated ? styles.tap : ""}`}
         >
           <Image
             alt="little"

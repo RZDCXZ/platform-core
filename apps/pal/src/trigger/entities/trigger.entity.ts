@@ -96,7 +96,10 @@ export class TriggerDoc {
    */
   @IsNotEmpty()
   @IsEnum(TriggerType)
-  @ApiProperty({ enum: TriggerType, enumName: "TriggerType" })
+  @ApiProperty({
+    enum: TriggerType,
+    enumName: "TriggerType",
+  })
   @Prop()
   type: TriggerType;
 

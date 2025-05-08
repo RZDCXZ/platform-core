@@ -10,9 +10,8 @@ import { IsDate, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DgcGenRecordDoc } from "../entities/dgc-gen-record.entity";
-
 import { UpdateDgcGenRecordDto } from "./update-dgc-gen-record.dto";
+import { DgcGenRecordDoc } from "../entities/dgc-gen-record.entity";
 
 const sortParams = getSortParams(DgcGenRecordDoc);
 export class ListDgcGenRecordQuery extends IntersectionType(

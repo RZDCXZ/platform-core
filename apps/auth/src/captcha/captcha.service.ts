@@ -25,14 +25,20 @@ export class CaptchaService {
   upsertByKey(key: string, scope: string, upsertDto: UpsertCaptchaDto) {
     return this.captchaModel
       .findOneAndUpdate(
-        { key, scope },
+        {
+          key,
+          scope,
+        },
         {
           ...upsertDto,
           expireAt: dayjs()
             .add(settings.captcha.expiresInSec, "second")
             .toDate(),
         },
-        { upsert: true, new: true },
+        {
+          upsert: true,
+          new: true,
+        },
       )
       .exec();
   }

@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
-
 import {
   FILE_STATES,
   useBatchAddListener,
   useItemFinalizeListener,
   useItemProgressListener,
 } from "@rpldy/uploady";
+import { useEffect } from "react";
+
+import { useFileUpload } from "../use-file-upload";
+import { FileList } from "./file-list";
+import { MediaCardList } from "./media-card-list";
 
 import type {
   ListType,
@@ -16,10 +19,6 @@ import type {
   UploadResponse,
   UploadsState,
 } from "../types";
-import { useFileUpload } from "../use-file-upload";
-
-import { FileList } from "./file-list";
-import { MediaCardList } from "./media-card-list";
 
 interface UploadProgressProps {
   onUploadDone?: (files: UploadFile[]) => void;
@@ -128,9 +127,9 @@ export function UploadProgress({
       };
 
       // ✅ 检查是否全部上传完成
-      const allDone = Object.values(updatedUploads).every((file) => {
-        return file.state === FILE_STATES.FINISHED;
-      });
+      const allDone = Object.values(updatedUploads).every(
+        (file) => file.state === FILE_STATES.FINISHED,
+      );
 
       if (allDone) {
         const values = Object.values(updatedUploads);
@@ -163,7 +162,7 @@ export function UploadProgress({
   const handleDelete = (id: string) => {
     setUploads((prev) => {
       const next = { ...prev };
-      const { [id]: _, ...rest } = next;
+      const { [id]: _, ...rest } = next; // eslint-disable-line @typescript-eslint/no-unused-vars -- _ 是占位符
       return rest;
     });
   };

@@ -201,7 +201,10 @@ export class ReportDoc {
    */
   @IsOptional()
   @IsEnum(ReportStatus)
-  @ApiProperty({ enum: ReportStatus, enumName: "ReportStatus" })
+  @ApiProperty({
+    enum: ReportStatus,
+    enumName: "ReportStatus",
+  })
   @Prop({ default: ReportStatus.CREATED })
   status?: string;
 
@@ -210,7 +213,10 @@ export class ReportDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [ContentDoc], default: [] })
+  @Prop({
+    type: [ContentDoc],
+    default: [],
+  })
   summary?: ContentDoc[];
 
   /**
@@ -218,7 +224,10 @@ export class ReportDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [DailyDurationDoc], default: [] })
+  @Prop({
+    type: [DailyDurationDoc],
+    default: [],
+  })
   dailyDuration?: DailyDurationDoc[];
 
   /**
@@ -234,7 +243,10 @@ export class ReportDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [EmotionStatDoc], default: [] })
+  @Prop({
+    type: [EmotionStatDoc],
+    default: [],
+  })
   emotionStat?: EmotionStatDoc[];
 
   /**
@@ -242,7 +254,10 @@ export class ReportDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [HighlightWordDoc], default: [] })
+  @Prop({
+    type: [HighlightWordDoc],
+    default: [],
+  })
   highlightWord?: HighlightWordDoc[];
 
   @IsOptional()
@@ -264,7 +279,11 @@ export type ReportDocument = ReportDoc & Document;
 ReportSchema.plugin(autopopulate);
 
 ReportSchema.index(
-  { virtualDevice: 1, startAt: 1, endAt: 1 },
+  {
+    virtualDevice: 1,
+    startAt: 1,
+    endAt: 1,
+  },
   {
     unique: true,
     partialFilterExpression: {

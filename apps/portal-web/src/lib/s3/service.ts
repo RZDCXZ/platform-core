@@ -1,20 +1,25 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略  */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略  */
 "use server";
 
 import {
-  AbortMultipartUploadCommandOutput,
-  CompleteMultipartUploadCommandOutput,
+  type AbortMultipartUploadCommandOutput,
+  type CompleteMultipartUploadCommandOutput,
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
-  HeadObjectCommandOutput,
+  type HeadObjectCommandOutput,
   S3Client,
 } from "@aws-sdk/client-s3";
 import { Upload as s3Upload } from "@aws-sdk/lib-storage";
+import { lodash } from "@repo/ts-utils/lodash";
 
-import { settings } from "src/config";
+import { settings } from "@/config";
 
 import { setContentType } from "./helper";
-import { lodash } from "@repo/ts-utils/lodash";
 
 /** minio配置
  *  [accessKeyId] {String}：通过minio控制台创建的AccessKey。
@@ -62,10 +67,9 @@ export const mutiload = async ({
   originalname?: string;
 }): Promise<MutiResult> => {
   const prefix = settings.oss.prefix || "";
-  const fullObjName = [
-    prefix ? lodash.trim(prefix, "/") : null,
-    objName,
-  ].filter(Boolean).join("/");
+  const fullObjName = [prefix ? lodash.trim(prefix, "/") : null, objName]
+    .filter(Boolean)
+    .join("/");
   try {
     const parallelUploads3 = new s3Upload({
       client: client,
@@ -175,7 +179,7 @@ export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
       dataChunks.push(chunk);
     }
     const blob = new Blob(dataChunks, {
-      type: response.ContentType || "application/octet-stream",
+      type: response.ContentType ?? "application/octet-stream",
     });
 
     return blob;

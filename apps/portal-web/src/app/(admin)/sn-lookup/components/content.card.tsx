@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
-
 import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
+
+import type { ReactNode } from "react";
 
 interface ContentCardProps {
   children: ReactNode;
@@ -16,7 +16,7 @@ function ContentCard({
 }: ContentCardProps) {
   return (
     <Card
-      className={cn("w-[344px] bg-base-100 flex-none", {
+      className={cn("bg-base-100 w-[344px] flex-none", {
         "w-[712px]": wide,
         "w-[1080px]": large,
       })}

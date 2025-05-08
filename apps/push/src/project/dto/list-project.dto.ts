@@ -9,9 +9,8 @@ import { IsEnum, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { ProjectStatus } from "../entities/project.entity";
-
 import { UpdateProjectDto } from "./update-project.dto";
+import { ProjectStatus } from "../entities/project.entity";
 
 const sortParams = getSortParams({});
 

@@ -1,6 +1,5 @@
-import type { CSSProperties, HTMLAttributes } from "react";
-
 import type { Edge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/types";
+import type { CSSProperties, HTMLAttributes } from "react";
 
 type Orientation = "horizontal" | "vertical";
 
@@ -43,7 +42,7 @@ export function DropIndicator({ edge, gap }: { edge: Edge; gap: string }) {
   return (
     <div
       // eslint-disable-next-line @typescript-eslint/restrict-template-expressions -- ss
-      className={`absolute z-10 bg-blue-700 pointer-events-none before:content-[''] before:w-[--terminal-size] before:h-[--terminal-size] box-border before:absolute before:border-[length:--line-thickness] before:border-solid before:border-blue-700 before:rounded-full ${orientationStyles[orientation]} ${[edgeStyles[edge]]}`}
+      className={`pointer-events-none absolute z-10 box-border bg-blue-700 before:absolute before:size-[--terminal-size] before:rounded-full before:border-[length:--line-thickness] before:border-solid before:border-blue-700 before:content-[''] ${orientationStyles[orientation]} ${[edgeStyles[edge]]}`}
       style={
         {
           "--line-thickness": `${strokeSize}px`,

@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 import { useAuthContext } from "@/contexts/auth";
 import type { Partner } from "@/features/partner";

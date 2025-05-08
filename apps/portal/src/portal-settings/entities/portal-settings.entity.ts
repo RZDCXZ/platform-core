@@ -20,11 +20,17 @@ export const ListQueryKey = {
   "app-list": PortalSettingsKey.APP_LIST,
 };
 
-@Schema({ discriminatorKey: "key", strict: false })
+@Schema({
+  discriminatorKey: "key",
+  strict: false,
+})
 export class PortalSettingsDoc {
   @IsNotEmpty()
   @IsEnum(PortalSettingsKey)
-  @ApiProperty({ enum: PortalSettingsKey, enumName: "PortalSettingsKey" })
+  @ApiProperty({
+    enum: PortalSettingsKey,
+    enumName: "PortalSettingsKey",
+  })
   @Prop({ unique: true })
   key!: string;
 }

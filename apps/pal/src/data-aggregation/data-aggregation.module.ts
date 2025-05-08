@@ -18,9 +18,18 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: HourlyCharAgg.name, schema: HourlyCharAggSchema },
-      { name: Character.name, schema: CharacterSchema },
-      { name: DeviceLog.name, schema: DeviceLogSchema },
+      {
+        name: HourlyCharAgg.name,
+        schema: HourlyCharAggSchema,
+      },
+      {
+        name: Character.name,
+        schema: CharacterSchema,
+      },
+      {
+        name: DeviceLog.name,
+        schema: DeviceLogSchema,
+      },
     ]),
     DeviceLogModule,
     AiotClientModule,

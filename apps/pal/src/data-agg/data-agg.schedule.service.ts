@@ -70,15 +70,24 @@ export class DataAggScheduleService {
         },
         {
           // 展开 characterIds 数组，将每个元素分成单独的文档
-          $unwind: { path: "$characterIds", preserveNullAndEmptyArrays: true },
+          $unwind: {
+            path: "$characterIds",
+            preserveNullAndEmptyArrays: true,
+          },
         },
         {
           // 展开 deviceSeries 数组，将每个元素分成单独的文档
-          $unwind: { path: "$deviceSeries", preserveNullAndEmptyArrays: true },
+          $unwind: {
+            path: "$deviceSeries",
+            preserveNullAndEmptyArrays: true,
+          },
         },
         {
           // 展开 chatTopicIds 数组，将每个元素分成单独的文档
-          $unwind: { path: "$chatTopicIds", preserveNullAndEmptyArrays: true },
+          $unwind: {
+            path: "$chatTopicIds",
+            preserveNullAndEmptyArrays: true,
+          },
         },
         {
           // 按 userScope、characterId、chatTopicId 和 deviceSeries 进行分组，并聚合相关信息
@@ -227,12 +236,10 @@ export class DataAggScheduleService {
       },
     });
     // 填充 gear 的 series字段
-    const gears = resp.data.map((item) => {
-      return {
-        ...item,
-        series: SerialNumber.decodeSn(item.sn).model,
-      };
-    });
+    const gears = resp.data.map((item) => ({
+      ...item,
+      series: SerialNumber.decodeSn(item.sn).model,
+    }));
     const groupedGears = lodash.groupBy(
       gears,
       (item) => `${item.userScope}_${item.series}`,

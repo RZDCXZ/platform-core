@@ -3,6 +3,7 @@
 import { FormInput } from "@repo/ui/forms";
 
 import { SearchForm } from "@/components/search-form";
+
 import { useProduct } from "./use-product";
 
 function ProductSearchBar() {

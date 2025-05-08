@@ -8,9 +8,8 @@ import type {
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
-export const convertToLocalDateTime = (value: Date | string) => {
-  return ymdhms(dayjs(value).toDate());
-};
+export const convertToLocalDateTime = (value: Date | string) =>
+  ymdhms(dayjs(value).toDate());
 
 export const toLogQuery = (
   searchParams: SearchParamsType,

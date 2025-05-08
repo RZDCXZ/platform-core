@@ -1,5 +1,4 @@
 import { mergeObject } from "@repo/ts-utils/helpers";
-
 import { Header } from "src/components/header";
 import {
   HomeApplication,
@@ -190,23 +189,17 @@ export default async function IndexPage({ params: { lang } }: IndexPageProps) {
       <HomeWelcome />
       <Header lang={lang} />
 
-      <HomeHero lang={lang} videoUrl={mergeHomePage?.hero?.videoUrl} />
-      <HomeHeroWithMobile
-        lang={lang}
-        videoUrl={mergeHomePage?.hero?.videoUrl}
-      />
+      <HomeHero lang={lang} videoUrl={mergeHomePage.hero.videoUrl} />
+      <HomeHeroWithMobile lang={lang} videoUrl={mergeHomePage.hero.videoUrl} />
 
-      <HomeIntroductory feature={mergeHomePage?.feature} lang={lang} />
-      <HomeIntroductoryWithMobile
-        feature={mergeHomePage?.feature}
-        lang={lang}
-      />
+      <HomeIntroductory feature={mergeHomePage.feature} lang={lang} />
+      <HomeIntroductoryWithMobile feature={mergeHomePage.feature} lang={lang} />
 
-      <HomeApplication app={mergeHomePage?.app} lang={lang} />
-      <HomeApplicationWithMobile app={mergeHomePage?.app} lang={lang} />
+      <HomeApplication app={mergeHomePage.app} lang={lang} />
+      <HomeApplicationWithMobile app={mergeHomePage.app} lang={lang} />
 
-      <HomeCommentWithWeb comments={mergeHomePage?.comments} lang={lang} />
-      <HomeCommentWithMobile comments={mergeHomePage?.comments} lang={lang} />
+      <HomeCommentWithWeb comments={mergeHomePage.comments} lang={lang} />
+      <HomeCommentWithMobile comments={mergeHomePage.comments} lang={lang} />
 
       <HomeSubscribe doPost={submitForm} lang={lang} />
       <HomeSubscribeWithMobile doPost={submitForm} lang={lang} />

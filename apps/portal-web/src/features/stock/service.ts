@@ -1,10 +1,11 @@
 "use server";
 
-import type { DeviceStatus } from "@/features/device/type";
-
 import { pms } from "src/lib/sdk";
 
+import type { DeviceStatus } from "@/features/device/type";
+
 import { toStockTimeline } from "./dto";
+
 import type {
   StockTimelineQuery,
   StockTimeline,
@@ -37,7 +38,10 @@ export async function outboundDevice(
 ) {
   const res = await pms.outboundDevice({
     path: { deviceIdOrSN: sn },
-    body: { outboundType, resellerId: resellerId || undefined },
+    body: {
+      outboundType,
+      resellerId: resellerId || undefined,
+    },
   });
   return res.data;
 }

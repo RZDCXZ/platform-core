@@ -51,7 +51,10 @@ export class Identity {
    */
   @IsOptional()
   @IsEnum(IdentityType)
-  @ApiProperty({ enum: IdentityType, enumName: "IdentityType" })
+  @ApiProperty({
+    enum: IdentityType,
+    enumName: "IdentityType",
+  })
   @Prop()
   type?: IdentityType;
 
@@ -90,7 +93,10 @@ export class UserDoc extends UserBaseDoc {
    * 实名认证
    */
   @IsOptional()
-  @Prop({ type: Identity, default: { verified: false } })
+  @Prop({
+    type: Identity,
+    default: { verified: false },
+  })
   identity?: Identity;
 }
 
@@ -120,19 +126,35 @@ UserSchema.methods.toJSON = function () {
 };
 
 UserSchema.index(
-  { scope: 1, username: 1 },
-  { unique: true, partialFilterExpression: { username: { $type: "string" } } },
+  {
+    scope: 1,
+    username: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: { username: { $type: "string" } },
+  },
 );
 UserSchema.index(
-  { scope: 1, phoneEncrypted: 1, dialingPrefix: 1 },
+  {
+    scope: 1,
+    phoneEncrypted: 1,
+    dialingPrefix: 1,
+  },
   {
     unique: true,
     partialFilterExpression: { phoneEncrypted: { $type: "string" } },
   },
 );
 UserSchema.index(
-  { scope: 1, email: 1 },
-  { unique: true, partialFilterExpression: { email: { $type: "string" } } },
+  {
+    scope: 1,
+    email: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: { email: { $type: "string" } },
+  },
 );
 
 UserSchema.virtual("phone").set(function (phone: string) {

@@ -1,5 +1,6 @@
-import type { KbdProps } from "./kbd";
 import Kbd from "./kbd";
+
+import type { KbdProps } from "./kbd";
 
 export { Kbd };
 

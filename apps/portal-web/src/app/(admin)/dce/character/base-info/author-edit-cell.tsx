@@ -10,17 +10,16 @@ import {
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
 import Image from "next/image";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { editCharacterAuthorInfoSchema } from "@/app/(admin)/dce/character/schema";
+import type { EditCharacterAuthorInfoSchemaType } from "@/app/(admin)/dce/character/schema";
+import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import type { Character } from "@/features/character";
-
 import { PresetLabelKey } from "@/features/resource-label";
-import type { EditCharacterAuthorInfoSchemaType } from "../schema";
-import { editCharacterAuthorInfoSchema } from "../schema";
-import { useCharacter } from "../use-character";
-import { useState } from "react";
 
 export function AuthorInfoView({
   designer,
@@ -114,11 +113,11 @@ export function AuthorInfoEditCell({
       animator: data.animator,
     });
   });
-    // 每次编辑时重置表单并刷新key
-    const handleEdit = () => {
-      reset();
-      setFormKey((k) => k + 1);
-    };
+  // 每次编辑时重置表单并刷新key
+  const handleEdit = () => {
+    reset();
+    setFormKey((k) => k + 1);
+  };
   return (
     <EditableCellCustomForm
       onEdit={handleEdit}
@@ -144,7 +143,7 @@ export function AuthorInfoEditCell({
               <FormLabel htmlFor="designerAvatar" title="创作者头像" />
               <FormUploadWithResource
                 accept="image/*"
-                key={formKey + "-designer"} // 强制重置
+                key={`${formKey}-designer`} // 强制重置
                 allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={designer?.avatar ? [designer.avatar] : []}
@@ -170,7 +169,7 @@ export function AuthorInfoEditCell({
               <FormLabel htmlFor="animatorAvatar" title="动画者头像" />
               <FormUploadWithResource
                 accept="image/*"
-                key={formKey + "-animator"} // 强制重置
+                key={`${formKey}-animator`} // 强制重置
                 allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={animator?.avatar ? [animator.avatar] : []}

@@ -1,8 +1,9 @@
-import type { ReactElement, TableHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { ComponentSize, IComponentBaseProps } from "../types";
+import type { ReactElement, TableHTMLAttributes } from "react";
 
 export type TableProps = TableHTMLAttributes<HTMLTableElement> &
   IComponentBaseProps & {

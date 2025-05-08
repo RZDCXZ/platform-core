@@ -1,10 +1,11 @@
 "use server";
 
-import type { IResponsePaginated } from "@/types/actions";
-
 import { auth } from "src/lib/sdk";
 
+import type { IResponsePaginated } from "@/types/actions";
+
 import { toNamespace } from "./dto";
+
 import type {
   CreateNamespaceDto,
   ListNamespacesQuery,

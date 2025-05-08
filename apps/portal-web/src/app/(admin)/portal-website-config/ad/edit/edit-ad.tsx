@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
-
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { Check, Plus } from "@repo/ui/icons";
+import React, { useEffect } from "react";
 
 import {
   FormContainer,
@@ -23,32 +22,34 @@ export function EditPortalAd() {
   const { fields, onSubmit, isLoading, control, prepend, remove, move } =
     useEditPortalAd();
 
-  useEffect(() => {
-    return monitorForElements({
-      canMonitor({ source }) {
-        return isFieldData(source.data);
-      },
-      onDrop({ location, source }) {
-        const target = location.current.dropTargets[0];
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里 target 和 source 可能是 undefind
-        if (!target || !source) {
-          return false;
-        }
-        const sourceData = source.data;
-        const targetData = target.data;
+  useEffect(
+    () =>
+      monitorForElements({
+        canMonitor({ source }) {
+          return isFieldData(source.data);
+        },
+        onDrop({ location, source }) {
+          const target = location.current.dropTargets[0];
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里 target 和 source 可能是 undefind
+          if (!target || !source) {
+            return false;
+          }
+          const sourceData = source.data;
+          const targetData = target.data;
 
-        const indexOfSource = fields.findIndex(
-          (field) => field.id === sourceData.fieldId,
-        );
-        const indexOfTarget = fields.findIndex(
-          (field) => field.id === targetData.fieldId,
-        );
-        if (indexOfSource !== -1 && indexOfTarget !== -1) {
-          move(indexOfSource, indexOfTarget);
-        }
-      },
-    });
-  }, [fields, move]);
+          const indexOfSource = fields.findIndex(
+            (field) => field.id === sourceData.fieldId,
+          );
+          const indexOfTarget = fields.findIndex(
+            (field) => field.id === targetData.fieldId,
+          );
+          if (indexOfSource !== -1 && indexOfTarget !== -1) {
+            move(indexOfSource, indexOfTarget);
+          }
+        },
+      }),
+    [fields, move],
+  );
 
   return (
     <Card>
@@ -61,7 +62,7 @@ export function EditPortalAd() {
               >
                 <FormItem className="flex items-center gap-2">
                   <Button
-                    className="gap-3 text-base !justify-start !pl-0 !no-underline"
+                    className="!justify-start gap-3 !pl-0 text-base !no-underline"
                     color="ghost"
                     data-cy="ad-add"
                     onClick={() => {
@@ -97,7 +98,7 @@ export function EditPortalAd() {
             </FormContainer>
             <FormAction className="justify-start">
               <Button
-                className="md:w-[350px] min-w-[200px]"
+                className="min-w-[200px] md:w-[350px]"
                 color="primary"
                 data-cy="ad-save"
                 disabled={isLoading}

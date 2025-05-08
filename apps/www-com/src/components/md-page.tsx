@@ -12,10 +12,10 @@ export default function MdPage({ content, className = "" }: ComponentProps) {
 
   return (
     <div
-      className={`w-full flex flex-col justify-center bg-white px-[24px] overflow-hidden ${className}`}
+      className={`flex w-full flex-col justify-center overflow-hidden bg-white px-[24px] ${className}`}
     >
       <div
-        className="md-content font-poppins text-[16px] customMobile:text-[13px]"
+        className="md-content font-poppins customMobile:text-[13px] text-[16px]"
         dangerouslySetInnerHTML={{ __html: contentWithAnchors }}
       />
     </div>

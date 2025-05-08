@@ -8,11 +8,11 @@ function LoadingSvg() {
   const circles = Array.from({ length: circleCount }).map((_, index) => {
     const opacity = 1 - index / circleCount;
     const delay = ((index * 2) / (circleCount * circleCount)) * duration;
-    const keyTimes = `0;1`;
-    const keyPoints = `1;0`;
+    const keyTimes = "0;1";
+    const keyPoints = "1;0";
 
     return (
-      <circle fill="white" key={index} opacity={opacity} r="3">
+      <circle fill="white" key={`${index + 1}`} opacity={opacity} r="3">
         <animateMotion
           begin={`${delay}s`}
           dur={`${duration}s`}
@@ -66,25 +66,22 @@ export function HomeWelcome() {
     }, 1500);
   }, []);
   return (
-    <div className="fixed top-0 left-0 w-full z-[60] flex items-center justify-center h-screen animate-[shrinkHeight_1000ms_forwards_1400ms]">
-      <div className=" w-1/5 h-full absolute top-0 left-0 bg-[#2CADE4] animate-[shrinkHeight_1000ms_forwards_1200ms]" />
-      <div className=" w-1/5 h-full absolute top-0 left-[20%] bg-[#2CADE4] animate-[shrinkHeight_1000ms_forwards_1250ms]" />
-      <div className=" w-1/5 h-full flex items-center justify-center absolute top-0 left-[40%] bg-[#2CADE4] animate-[shrinkHeight_1000ms_forwards_1300ms]">
+    <div className="fixed left-0 top-0 z-[60] flex h-screen w-full animate-[shrinkHeight_1000ms_forwards_1400ms] items-center justify-center">
+      <div className="absolute left-0 top-0 h-full w-1/5 animate-[shrinkHeight_1000ms_forwards_1200ms] bg-[#2CADE4]" />
+      <div className="absolute left-[20%] top-0 h-full w-1/5 animate-[shrinkHeight_1000ms_forwards_1250ms] bg-[#2CADE4]" />
+      <div className="absolute left-[40%] top-0 flex h-full w-1/5 animate-[shrinkHeight_1000ms_forwards_1300ms] items-center justify-center bg-[#2CADE4]">
         {isShow ? (
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 h-32 w-32 flex justify-center items-center animate__animated animate__fadeOut"
+            className="animate__animated animate__fadeOut absolute left-1/2 top-1/2 z-10 flex size-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
             style={{ animationDelay: "1.3s" }}
           >
-            <div className="h-5 w-5 absolute left-0 top-0 z-20 bg-[#2CADE4]" />
+            <div className="absolute left-0 top-0 z-20 size-5 bg-[#2CADE4]" />
             <LoadingSvg />
           </div>
         ) : null}
       </div>
-      <div
-        className=" w-1/5 h-full absolute top-0 left-[60%] bg-[#2CADE4] animate-[shrinkHeight_1000ms_forwards_1350ms]
-"
-      />
-      <div className=" w-1/5 h-full absolute top-0 left-[80%] bg-[#2CADE4]" />
+      <div className="absolute left-[60%] top-0 h-full w-1/5 animate-[shrinkHeight_1000ms_forwards_1350ms] bg-[#2CADE4]" />
+      <div className="absolute left-[80%] top-0 h-full w-1/5 bg-[#2CADE4]" />
     </div>
   );
 }

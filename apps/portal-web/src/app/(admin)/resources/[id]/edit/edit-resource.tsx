@@ -1,12 +1,11 @@
 "use client";
 
-import React from "react";
-
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect, FormUpload } from "@repo/ui/forms";
 import { Check } from "@repo/ui/icons";
+import React from "react";
 
 import {
   FormContainer,
@@ -26,7 +25,7 @@ function EditResource() {
       <CardBody>
         <form onSubmit={onSubmit}>
           <FormLayout className="lg:grid-cols-4">
-            <FormContainer className="gap-8 ">
+            <FormContainer className="gap-8">
               <FormItem>
                 <FormLabel htmlFor="name" title="资源名:" />
                 <FormInput

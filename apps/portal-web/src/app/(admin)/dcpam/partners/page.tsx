@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import { PageContainer } from "@/components/page-container";
 import type { ListPartnerQuery } from "@/features/partner";
@@ -10,6 +9,8 @@ import { listAllPartners } from "./action";
 import { PartnerTable } from "./partner-table";
 import PartnerSearchBar from "./partner.search";
 import { PartnersProvider } from "./use-partners";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "数字内容企业访问权限管理 - Portal",
@@ -32,8 +33,14 @@ async function PartnerListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "数字内容企业访问权限管理", active: true },
-        { label: "企业列表", active: true },
+        {
+          label: "数字内容企业访问权限管理",
+          active: true,
+        },
+        {
+          label: "企业列表",
+          active: true,
+        },
       ]}
       title="企业列表"
     >

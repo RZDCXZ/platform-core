@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { generateItemsQueryString } from "@/app/(admin)/stock/stats/helper";
@@ -14,8 +13,9 @@ import type { StockTimeline } from "@/features/stock";
 import { generateQueryString, parseAndSetFormValues } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { StockStatsSearchSchemaType } from "./schema";
 import { stockStatsSearchSchema } from "./schema";
+
+import type { StockStatsSearchSchemaType } from "./schema";
 
 interface HookProp {
   resellers: Reseller[];

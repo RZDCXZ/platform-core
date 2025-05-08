@@ -1,23 +1,23 @@
-import { useMemo } from "react";
-
 import {
   convertToFixed,
   currencyHelper,
   formatted,
 } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo } from "react";
 // eslint-disable-next-line import/default -- 模板遗留问题，暂时忽略
 import ApexChart from "react-apexcharts";
 
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { useGlobalContext } from "@/contexts/global";
 
+import type { ApexOptions } from "apexcharts";
+
 function DashboardRevenueChart() {
   const { state } = useGlobalContext();
   const { overviewStat, overviewDuration } = useEcommerceDashboard();
 
-  const options: ApexOptions = useMemo(() => {
-    return {
+  const options: ApexOptions = useMemo(
+    () => ({
       theme: {
         mode: state.theme.mode,
       },
@@ -73,8 +73,8 @@ function DashboardRevenueChart() {
           show: false,
         },
         labels: {
-          formatter: (val) => {
-            return formatted(new Date(val), {
+          formatter: (val) =>
+            formatted(new Date(val), {
               format:
                 // eslint-disable-next-line no-nested-ternary -- 模板遗留问题，暂时忽略
                 overviewDuration === "day"
@@ -82,8 +82,7 @@ function DashboardRevenueChart() {
                   : overviewDuration === "month"
                     ? "MMM YY"
                     : "YYYY",
-            });
-          },
+            }),
         },
       },
       yaxis: {
@@ -116,9 +115,10 @@ function DashboardRevenueChart() {
       grid: {
         show: false,
       },
-    };
+    }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 模板遗留问题，暂时忽略
-  }, [overviewStat, state.theme]);
+    [overviewStat, state.theme],
+  );
 
   return (
     <ApexChart

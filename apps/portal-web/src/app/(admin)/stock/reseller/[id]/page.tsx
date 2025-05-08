@@ -1,5 +1,4 @@
 import { PencilLine } from "@repo/ui/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -10,6 +9,8 @@ import type { Reseller } from "@/features/reseller";
 import { routes } from "@/lib/route";
 
 import { ResellerDetail } from "./reseller-detail";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "资源详情 - Portal",
@@ -29,9 +30,18 @@ async function ResellerDetailPage({ params }: { params: { id: string } }) {
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: "库存管理", path: routes.apps.stock.reseller.index.path },
-          { label: "经销商管理", active: true },
-          { label: reseller.id.slice(-6), active: true },
+          {
+            label: "库存管理",
+            path: routes.apps.stock.reseller.index.path,
+          },
+          {
+            label: "经销商管理",
+            active: true,
+          },
+          {
+            label: reseller.id.slice(-6),
+            active: true,
+          },
         ]}
         title={
           <div className="flex items-center justify-start gap-2">

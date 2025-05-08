@@ -2,9 +2,8 @@ import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
 import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
 
-import { errCodes } from "../common/err-code";
-
 import { ChannelService } from "./channel.service";
+import { errCodes } from "../common/err-code";
 import { Channel } from "./entities/channel.entity";
 
 @Injectable()

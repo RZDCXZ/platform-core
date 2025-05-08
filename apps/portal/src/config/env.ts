@@ -1,9 +1,13 @@
+/* eslint-disable import/no-named-as-default-member -- 历史遗留问题，暂时不删除 */
 import fs from "fs";
 import path from "path";
 
-import { isBoolean, toBoolean } from "@repo/ts-utils/helpers";
-import { isNumber } from "@repo/ts-utils/helpers";
-import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
+import {
+  isBoolean,
+  toBoolean,
+  isNumber,
+  toUpperSnakeCase,
+} from "@repo/ts-utils/helpers";
 import dotenv from "dotenv";
 
 // 先构造出.env*文件的绝对路径

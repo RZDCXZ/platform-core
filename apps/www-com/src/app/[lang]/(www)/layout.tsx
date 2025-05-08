@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/next-script-for-ga -- 这里的 Script 标签是为了加载 google 的追踪器 */
 import { t } from "@lingui/macro";
 import { I18nProvider, switchLang } from "@repo/i18n";
-import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-
 import { Footer, FooterMobile } from "src/components/footer";
 import { SubscribeStoreProvider, WindowSizeProvider } from "src/contexts";
+
+import type { Metadata, Viewport } from "next";
 
 import "animate.css";
 import "./globals.css";
@@ -59,7 +59,8 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/' + APP_ID;var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();`,
+            __html:
+              "(function(){var w=window;var ic=w.Intercom;if(typeof ic===\"function\"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/' + APP_ID;var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();",
           }}
         />
         <script
@@ -72,7 +73,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white">
+      <body className="flex min-h-screen flex-col bg-white">
         <WindowSizeProvider>
           <I18nProvider lang={lang}>
             <SubscribeStoreProvider>{children}</SubscribeStoreProvider>

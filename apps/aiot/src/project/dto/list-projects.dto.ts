@@ -11,9 +11,8 @@ import { IsDate, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { ProjectDoc } from "../entities/project.entity";
-
 import { CreateProjectDto } from "./create-project.dto";
+import { ProjectDoc } from "../entities/project.entity";
 
 const sortParams = getSortParams(ProjectDoc);
 export class ListProjectsQuery extends IntersectionType(

@@ -5,13 +5,14 @@ import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 
-import { useProduct } from "./use-product";
 import { PermissionGuard } from "@/components/permission-guard";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
+
 import { CreateProductModal } from "./create-product";
 import { DeleteProductModal } from "./delete-product";
 import { getProductColumns } from "./product-column";
+import { useProduct } from "./use-product";
 
 export function ProductTable() {
   const {
@@ -36,12 +37,12 @@ export function ProductTable() {
 
   return (
     <>
-      <Card className="flex flex-col flex-grow overflow-hidden">
+      <Card className="flex grow flex-col overflow-hidden">
         <CardBody className="h-full !pb-0">
-          <div className="flex justify-between items-center flex-none">
+          <div className="flex flex-none items-center justify-between">
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline ml-auto !outline-none"
+                className="ml-auto !no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"

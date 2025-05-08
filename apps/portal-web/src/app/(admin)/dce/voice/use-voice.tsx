@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -19,8 +17,10 @@ import {
   deleteVoiceById,
   updateVoiceAction,
 } from "./action";
-import type { VoiceCreateSchemaType } from "./schema";
 import { createVoiceSchema } from "./schema";
+
+import type { VoiceCreateSchemaType } from "./schema";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   voices: Voice[];
@@ -47,7 +47,11 @@ const useHook = ({
   const [toBeDelete, setToBeDelete] = useState<Voice>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const ttsModelOptions = useMemo(
-    () => ttsModels.map((item) => ({ label: item.name, value: item.id })),
+    () =>
+      ttsModels.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
     [ttsModels],
   );
 

@@ -18,7 +18,12 @@ import { ProjectService } from "./project.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Project.name, schema: ProjectSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Project.name,
+        schema: ProjectSchema,
+      },
+    ]),
     AgentModule,
     GearModule,
     AuthClientModule,
@@ -30,12 +35,16 @@ import { ProjectService } from "./project.service";
 })
 export class ProjectModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer
-      .apply(LoadProjectMiddleware)
-      .forRoutes(
-        { path: "*projects/:projectKeyOrId", method: RequestMethod.ALL },
-        { path: "*projects/:projectKeyOrId/*", method: RequestMethod.ALL },
-      );
+    consumer.apply(LoadProjectMiddleware).forRoutes(
+      {
+        path: "*projects/:projectKeyOrId",
+        method: RequestMethod.ALL,
+      },
+      {
+        path: "*projects/:projectKeyOrId/*",
+        method: RequestMethod.ALL,
+      },
+    );
 
     consumer.apply(LoadGearMiddleware).forRoutes(
       {

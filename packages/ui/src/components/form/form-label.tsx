@@ -1,8 +1,9 @@
-import type { LabelHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { LabelHTMLAttributes, ReactElement } from "react";
 
 export type FormLabelProps = LabelHTMLAttributes<HTMLLabelElement> &
   IComponentBaseProps & {

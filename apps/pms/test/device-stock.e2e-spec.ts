@@ -61,7 +61,10 @@ describe("create-report (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -95,7 +98,7 @@ describe("create-report (e2e)", () => {
     await app.close();
   });
 
-  it(`device stock state update`, async () => {
+  it("device stock state update", async () => {
     // 入库
     const inboundResp = await request(app.getHttpServer())
       .post(`/devices/${device.id}/@inbound`)

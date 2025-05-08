@@ -90,9 +90,15 @@ export class ProjectService {
         {
           ...dto,
           name,
-          $setOnInsert: { shortId, owner: uid },
+          $setOnInsert: {
+            shortId,
+            owner: uid,
+          },
         },
-        { upsert: true, new: true },
+        {
+          upsert: true,
+          new: true,
+        },
       )
       .exec();
   }

@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState } from "@repo/ui/data-table";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
 import type { Tag, Character } from "@/features/character";
@@ -16,8 +14,10 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { SearchCharacterSchemaType } from "./schema";
 import { searchCharacterSchema } from "./schema";
+
+import type { SearchCharacterSchemaType } from "./schema";
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   tags: Tag[];
@@ -41,7 +41,11 @@ const useHook = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const tagsOptions = useMemo(
-    () => tags.map((tag) => ({ label: tag.name, value: tag.id })),
+    () =>
+      tags.map((tag) => ({
+        label: tag.name,
+        value: tag.id,
+      })),
     [tags],
   );
   const chatTopicOptions = useMemo(

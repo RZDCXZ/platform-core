@@ -1,12 +1,11 @@
 "use client";
 
 // import { PlayIcon } from '@heroicons/react/20/solid';
-import { useEffect, useState } from "react";
 
 import { PlayIcon } from "@heroicons/react/24/solid";
 import { t } from "@lingui/macro";
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { MOBILE_MAX_WIDTH, settings } from "src/config";
@@ -54,22 +53,22 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
 
   return (
     <div
-      className="hidden customDesktop:block h-[100vh] w-full relative bg-[url('/assets/hero-banner-bg.svg')] bg-no-repeat bg-center bg-cover overflow-x-hidden animate__animated animate__fadeInUp overflow-hidden"
+      className="customDesktop:block animate__animated animate__fadeInUp relative hidden h-screen w-full overflow-hidden bg-[url('/assets/hero-banner-bg.svg')] bg-cover bg-center bg-no-repeat"
       style={{ animationDelay: "500ms" }}
     >
       {loadVideo ? (
         <video
           autoPlay
-          className="absolute inset-0 object-cover w-full h-full"
+          className="absolute inset-0 size-full object-cover"
           loop
           muted
           src={`${domain}/public/assets/videos/bubblepal_tvc_2405_s4.webm`}
         />
       ) : null}
 
-      <div className="flex justify-start items-center absolute z-20 inset-0">
-        <div className="w-[8.4375%] flex-shrink-0" />
-        <div className="w-full flex flex-col justify-end items-start h-full">
+      <div className="absolute inset-0 z-20 flex items-center justify-start">
+        <div className="w-[8.4375%] shrink-0" />
+        <div className="flex size-full flex-col items-start justify-end">
           <div
             style={{
               transform: `scale(${scale})`,
@@ -78,7 +77,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
           >
             <VideoDialog url={videoUrl || ""}>
               {lang === "en" ? (
-                <div className="text-[36px] leading-[36px] desktop:text-[70px] text-white font-bold text-start desktop:leading-[70px] italic">
+                <div className="desktop:text-[70px] desktop:leading-[70px] text-start text-[36px] font-bold italic leading-[36px] text-white">
                   <MagicWords
                     className="flex justify-start"
                     delay={0.05}
@@ -88,7 +87,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
                     showOnce
                     text="Unlocking"
                   />
-                  <div className="flex justify-start items-center  gap-8">
+                  <div className="flex items-center justify-start gap-8">
                     <MagicWords
                       className="flex justify-start"
                       delay={0.05}
@@ -100,7 +99,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
                       totalDelay={0.5}
                     />
                     <div
-                      className="w-[120px] h-[84px] rounded-[50px] ml-10 border-[3px] border-white flex justify-center items-center hover:bg-white hover:text-[#2CADE4] opacity-0 animate__animated animate__fadeInUp"
+                      className="animate__animated animate__fadeInUp ml-10 flex h-[84px] w-[120px] items-center justify-center rounded-[50px] border-[3px] border-white opacity-0 hover:bg-white hover:text-[#2CADE4]"
                       style={{ animationDelay: "1.95s" }}
                     >
                       <PlayIcon height={45} width={45} />
@@ -108,7 +107,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
                   </div>
                 </div>
               ) : (
-                <div className="text-[64px] leading-[76px] text-white font-bold text-start">
+                <div className="text-start text-[64px] font-bold leading-[76px] text-white">
                   <MagicWords
                     className="flex justify-start"
                     delay={0.05}
@@ -118,7 +117,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
                     showOnce
                     text="点亮每一颗"
                   />
-                  <div className="flex justify-start items-center gap-[10px]">
+                  <div className="flex items-center justify-start gap-[10px]">
                     <MagicWords
                       className="flex justify-start"
                       delay={0.05}
@@ -131,7 +130,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
                     />
 
                     <div
-                      className="w-[120px] h-[84px] rounded-[50px] ml-10 border-[3px] border-white flex justify-center items-center hover:bg-white hover:text-[#2CADE4] opacity-0 animate__animated animate__fadeInUp"
+                      className="animate__animated animate__fadeInUp ml-10 flex h-[84px] w-[120px] items-center justify-center rounded-[50px] border-[3px] border-white opacity-0 hover:bg-white hover:text-[#2CADE4]"
                       style={{ animationDelay: "1.15s" }}
                     >
                       <PlayIcon height={45} width={45} />
@@ -141,14 +140,14 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
               )}
             </VideoDialog>
             <a
-              className="block mt-[24px]"
+              className="mt-[24px] block"
               href={lang === "zh" ? "/zh/product" : "/en/product"}
             >
               <div
-                className={`${lang === "zh" ? "w-[158px]" : "w-[180px]"} h-[60px] rounded-full bg-[#2CADE4] hover:bg-[#1395CC] flex justify-center items-center`}
+                className={`${lang === "zh" ? "w-[158px]" : "w-[180px]"} flex h-[60px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
               >
                 <div className="w-4" />
-                <p className=" font-bold text-[20px] leading-[22px] text-white">{t`了解更多`}</p>
+                <p className="text-[20px] font-bold leading-[22px] text-white">{t`了解更多`}</p>
                 <Image
                   alt="button"
                   height={36}
@@ -171,7 +170,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
 
   return (
     <div
-      className="custom-em hidden customMobile:block h-[100vh] w-full relative bg-[url('/assets/hero-banner-bg-mobile.png')] bg-no-repeat bg-center bg-cover overflow-x-hidden animate__animated animate__fadeInUp overflow-hidden"
+      className="custom-em customMobile:block animate__animated animate__fadeInUp relative hidden h-screen w-full overflow-hidden bg-[url('/assets/hero-banner-bg-mobile.png')] bg-cover bg-center bg-no-repeat"
       style={{ animationDelay: "500ms" }}
     >
       {/* <video
@@ -183,8 +182,8 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
         className="absolute inset-0 object-cover w-full h-full"
       /> */}
 
-      <div className="flex justify-start items-center absolute z-20 inset-0">
-        <div className="w-full flex flex-col justify-end h-full">
+      <div className="absolute inset-0 z-20 flex items-center justify-start">
+        <div className="flex size-full flex-col justify-end">
           {lang === "en" ? (
             <VideoDialog
               url={
@@ -192,7 +191,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
                 `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`
               }
             >
-              <div className="text-[36px] leading-[36px] desktop:text-[70px] text-white font-bold text-center desktop:leading-[70px] italic">
+              <div className="desktop:text-[70px] desktop:leading-[70px] text-center text-[36px] font-bold italic leading-[36px] text-white">
                 <MagicWords
                   className="flex justify-center"
                   delay={0.05}
@@ -212,7 +211,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
                   text="the future of"
                   totalDelay={0.5}
                 />
-                <div className="flex justify-center items-center  gap-8">
+                <div className="flex items-center justify-center gap-8">
                   <MagicWords
                     className="flex justify-center"
                     delay={0.05}
@@ -224,7 +223,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
                     totalDelay={1.2}
                   />
                   <div
-                    className="w-[64px] h-[45px] rounded-[50px] border-[3px] border-white flex justify-center items-center hover:bg-white hover:text-[#2CADE4] opacity-0 animate__animated animate__fadeInUp"
+                    className="animate__animated animate__fadeInUp flex h-[45px] w-[64px] items-center justify-center rounded-[50px] border-[3px] border-white opacity-0 hover:bg-white hover:text-[#2CADE4]"
                     style={{ animationDelay: "1.95s" }}
                   >
                     <PlayIcon height={24} width={24} />
@@ -233,7 +232,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
               </div>
             </VideoDialog>
           ) : (
-            <div className="text-[1em] text-white font-bold">
+            <div className="text-[1em] font-bold text-white">
               <MagicWords
                 className="flex justify-center"
                 delay={0.05}
@@ -255,18 +254,18 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
               />
             </div>
           )}
-          {lang === "zh" && <div className="h-8 flex-shrink-0" />}
-          <div className="w-full h-16 flex justify-center items-center space-x-2">
+          {lang === "zh" && <div className="h-8 shrink-0" />}
+          <div className="flex h-16 w-full items-center justify-center space-x-2">
             <a
-              className=" flex justify-center"
+              className="flex justify-center"
               href={lang === "zh" ? "/zh/product" : "/en/product"}
             >
               <div
-                className={` ${lang === "zh" ? "w-[144px]" : "w-[9em] mt-4"} h-16 rounded-full bg-[#2CADE4] hover:bg-[#1395CC] flex justify-center items-center`}
+                className={` ${lang === "zh" ? "w-[144px]" : "mt-4 w-[9em]"} flex h-16 items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
               >
                 <div className="w-4" />
-                <p className=" font-bold text-[1em] leading-[2em] text-white">{t`了解更多`}</p>
-                <div className="w-[1.8em] h-[1.8em] relative">
+                <p className="text-[1em] font-bold leading-[2em] text-white">{t`了解更多`}</p>
+                <div className="relative size-[1.8em]">
                   <Image
                     alt="button"
                     fill
@@ -282,7 +281,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
                   `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
                 }
               >
-                <div className="w-[144px] h-16 flex justify-center items-center border-white border-2 rounded-full text-[20px] font-bold space-x-1">
+                <div className="flex h-16 w-[144px] items-center justify-center space-x-1 rounded-full border-2 border-white text-[20px] font-bold">
                   <p>观看视频</p>
                   <Image
                     alt="icon"

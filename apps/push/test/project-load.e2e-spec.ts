@@ -178,7 +178,10 @@ const mockMessage = (
           icon: faker.string.alphanumeric(),
           imageUrl: faker.string.alphanumeric(),
           sound: faker.string.alphanumeric(),
-          badge: faker.number.int({ min: 0, max: 100 }),
+          badge: faker.number.int({
+            min: 0,
+            max: 100,
+          }),
           action: {
             type: MessagePushActionEnum.INTERNAL_ACTION,
             value: "action",
@@ -231,7 +234,10 @@ describe("Load project middleware (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     app.useGlobalInterceptors(new ByWhoInterceptor());
@@ -318,10 +324,10 @@ describe("Load project middleware (e2e)", () => {
     await app.close();
   });
 
-  it(`should load project middleware`, async () => {
+  it("should load project middleware", async () => {
     // Create project1
     let resp = await request(app.getHttpServer())
-      .post(`/projects`)
+      .post("/projects")
       .send(mockProject("project1"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -332,7 +338,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post(`/projects`)
+      .post("/projects")
       .send(mockProject("project2"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -353,7 +359,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create provider 404
     await request(app.getHttpServer())
-      .post(`/providers`)
+      .post("/providers")
       .send(mockProvider(new ObjectId().toString()))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -362,7 +368,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create provider 400
     await request(app.getHttpServer())
-      .post(`/providers`)
+      .post("/providers")
       .send(mockProvider(project2.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -371,7 +377,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create provider1
     resp = await request(app.getHttpServer())
-      .post(`/providers`)
+      .post("/providers")
       .send(mockProvider(project1.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -402,7 +408,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create channel 404
     await request(app.getHttpServer())
-      .post(`/channels`)
+      .post("/channels")
       .send(
         mockChannel(new ObjectId().toString(), MessageChannel.APP_PUSH, [
           provider1.id,
@@ -415,7 +421,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create channel 400
     await request(app.getHttpServer())
-      .post(`/channels`)
+      .post("/channels")
       .send(mockChannel(project2.id, MessageChannel.APP_PUSH, [provider1.id]))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -424,7 +430,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create channel1
     resp = await request(app.getHttpServer())
-      .post(`/channels`)
+      .post("/channels")
       .send(mockChannel(project1.id, MessageChannel.APP_PUSH, [provider1.id]))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -455,7 +461,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create recipient 404
     await request(app.getHttpServer())
-      .post(`/recipients`)
+      .post("/recipients")
       .send(mockRecipient(new ObjectId().toString(), user.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -464,7 +470,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create recipient 400
     await request(app.getHttpServer())
-      .post(`/recipients`)
+      .post("/recipients")
       .send(mockRecipient(project2.id, user.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -473,7 +479,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create recipient1
     resp = await request(app.getHttpServer())
-      .post(`/recipients`)
+      .post("/recipients")
       .send(mockRecipient(project1.id, user.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -504,7 +510,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create smsTemplate 404
     await request(app.getHttpServer())
-      .post(`/sms-templates`)
+      .post("/sms-templates")
       .send(mockSMSTemplate(new ObjectId().toString(), provider1.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -513,7 +519,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create smsTemplate 400
     await request(app.getHttpServer())
-      .post(`/sms-templates`)
+      .post("/sms-templates")
       .send(mockSMSTemplate(project2.id, provider1.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -522,7 +528,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create smsTemplate1
     resp = await request(app.getHttpServer())
-      .post(`/sms-templates`)
+      .post("/sms-templates")
       .send(mockSMSTemplate(project1.id, provider1.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -553,7 +559,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create message 404
     await request(app.getHttpServer())
-      .post(`/messages`)
+      .post("/messages")
       .send(mockMessage(new ObjectId().toString(), channel1.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -562,7 +568,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create message 400
     await request(app.getHttpServer())
-      .post(`/messages`)
+      .post("/messages")
       .send(mockMessage(project2.id, channel1.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -571,7 +577,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create message1
     resp = await request(app.getHttpServer())
-      .post(`/messages`)
+      .post("/messages")
       .send(mockMessage(project1.id, channel1.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -593,7 +599,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create deliveryRecord 404
     await request(app.getHttpServer())
-      .post(`/delivery-records`)
+      .post("/delivery-records")
       .send(
         mockDeliveryRecord(
           new ObjectId().toString(),
@@ -610,7 +616,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create deliveryRecord1
     resp = await request(app.getHttpServer())
-      .post(`/delivery-records`)
+      .post("/delivery-records")
       .send(
         mockDeliveryRecord(
           project1.id,
@@ -640,7 +646,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create device 404
     await request(app.getHttpServer())
-      .post(`/devices`)
+      .post("/devices")
       .send(mockDevice(new ObjectId().toString(), provider1.id, user.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -649,7 +655,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create device 400
     await request(app.getHttpServer())
-      .post(`/devices`)
+      .post("/devices")
       .send(mockDevice(project2.id, provider1.id, user.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -658,7 +664,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create device1
     resp = await request(app.getHttpServer())
-      .post(`/devices`)
+      .post("/devices")
       .send(mockDevice(project1.id, provider1.id, user.id))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

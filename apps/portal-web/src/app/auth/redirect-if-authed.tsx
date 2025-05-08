@@ -1,12 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Suspense, useEffect, useState } from "react";
-
 import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 
 import { useAuthContext } from "@/contexts/auth";
 import { routes } from "@/lib/route";
+
+import type { ReactNode } from "react";
 
 function RedirectIfAuthed({ children }: { children: ReactNode }) {
   const { isLoggedIn } = useAuthContext();
@@ -28,7 +28,7 @@ function RedirectIfAuthed({ children }: { children: ReactNode }) {
   if (isLoading) {
     return (
       <div className="flex h-screen items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+        <div className="border-primary size-12 animate-spin rounded-full border-4 border-t-transparent" />
       </div>
     );
   }

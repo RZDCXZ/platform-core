@@ -97,7 +97,10 @@ export class ProviderService {
     return this.ProviderModel.findByIdAndUpdate(
       providerId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

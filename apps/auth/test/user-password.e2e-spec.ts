@@ -58,7 +58,10 @@ describe("user password workflow (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -219,7 +222,12 @@ describe("user password workflow (e2e)", () => {
     // 注册，不设置密码
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@registerByPhone")
-      .send({ phone, code: captcha.code, dialingPrefix: "+55", scope })
+      .send({
+        phone,
+        code: captcha.code,
+        dialingPrefix: "+55",
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -258,7 +266,11 @@ describe("user password workflow (e2e)", () => {
     // 获取邮箱验证码
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaByEmail")
-      .send({ email, purpose: CaptchaPurpose.REGISTER, scope })
+      .send({
+        email,
+        purpose: CaptchaPurpose.REGISTER,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -271,7 +283,12 @@ describe("user password workflow (e2e)", () => {
     // 注册, 并设置密码
     const registerResp = await request(app.getHttpServer())
       .post("/me/@registerByEmail")
-      .send({ email, code: captcha.code, scope, password })
+      .send({
+        email,
+        code: captcha.code,
+        scope,
+        password,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);

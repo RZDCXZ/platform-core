@@ -60,7 +60,10 @@ export class InboxMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(InboxMessageStatus)
-  @ApiProperty({ enum: InboxMessageStatus, enumName: "InboxMessageStatus" })
+  @ApiProperty({
+    enum: InboxMessageStatus,
+    enumName: "InboxMessageStatus",
+  })
   @Prop({ default: InboxMessageStatus.UNREAD })
   status: InboxMessageStatus;
 
@@ -69,7 +72,10 @@ export class InboxMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageType)
-  @ApiProperty({ enum: MessageType, enumName: "MessageType" })
+  @ApiProperty({
+    enum: MessageType,
+    enumName: "MessageType",
+  })
   @Prop()
   type: MessageType;
 
@@ -110,7 +116,10 @@ export class InboxMessageDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [MessageResource], default: [] })
+  @Prop({
+    type: [MessageResource],
+    default: [],
+  })
   resources?: MessageResource[];
 
   /**

@@ -1,9 +1,8 @@
 import { OmitType } from "@nestjs/swagger";
 import { IsNotEmpty } from "class-validator";
 
-import { DeviceLogPayloadAiotInputMessage } from "../entities/payload-aiot-input-message.entity";
-
 import { CreateDeviceLogDto } from "./create-device-log.dto";
+import { DeviceLogPayloadAiotInputMessage } from "../entities/payload-aiot-input-message.entity";
 
 export class CreateDeviceLogAiotInputMessageDto extends OmitType(
   CreateDeviceLogDto,

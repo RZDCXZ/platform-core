@@ -14,9 +14,18 @@ export default async function CreateResourceLabelPage() {
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "资源管理", path: routes.apps.resource.index.path },
-        { label: "标签", active: true },
-        { label: "新建标签", active: true },
+        {
+          label: "资源管理",
+          path: routes.apps.resource.index.path,
+        },
+        {
+          label: "标签",
+          active: true,
+        },
+        {
+          label: "新建标签",
+          active: true,
+        },
       ]}
       title="新建标签"
     >

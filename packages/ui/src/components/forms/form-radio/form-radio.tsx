@@ -1,8 +1,9 @@
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
 import { Controller } from "react-hook-form";
 
 import { type RadioProps } from "../../radio/index";
 import { Radio } from "../../radio/index";
+
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 type FormRadioProps<
   TFieldValues extends FieldValues = FieldValues,

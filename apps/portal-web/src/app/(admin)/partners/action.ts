@@ -91,16 +91,11 @@ export const updqatePartnerById = makeAction(
   },
 );
 
-export const getPartnerById = makeAction(
-  async (id: string) => {
-    return getPartner(id);
+export const getPartnerById = makeAction(async (id: string) => getPartner(id), {
+  permission: {
+    requiredPermissions: [permissions.partner.view],
   },
-  {
-    permission: {
-      requiredPermissions: [permissions.partner.view],
-    },
-  },
-);
+});
 
 export const listAllNamespaces = makeAction(
   async () => {

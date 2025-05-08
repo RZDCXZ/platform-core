@@ -1,9 +1,9 @@
-import type { ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
 
 import type { NavbarProps } from "./navbar";
+import type { ReactElement } from "react";
 
 export type NavbarSectionProps = NavbarProps & {
   section: "start" | "center" | "end";

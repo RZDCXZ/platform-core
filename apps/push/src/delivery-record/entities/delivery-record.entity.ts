@@ -45,7 +45,11 @@ export class DeliveryRecordAppPushContentDoc extends AppPushContentLanguageItem 
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 
@@ -61,7 +65,11 @@ export class DeliveryRecordSMSContentDoc extends SMSContentLanguageItem {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 
@@ -77,7 +85,11 @@ export class DeliveryRecordEmailContentDoc extends EmailContentLanguageItem {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 export const DeliveryRecordEmailContentSchema = SchemaFactory.createForClass(
@@ -92,7 +104,11 @@ export class DeliveryRecordInboxContentDoc extends InboxContentLanguageItem {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 export const DeliveryRecordInboxContentSchema = SchemaFactory.createForClass(
@@ -138,7 +154,11 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Project", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
   project!: Project;
 
   /**
@@ -170,7 +190,10 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageChannel)
-  @ApiProperty({ enum: MessageChannel, enumName: "MessageChannel" })
+  @ApiProperty({
+    enum: MessageChannel,
+    enumName: "MessageChannel",
+  })
   @Prop()
   channel!: MessageChannel;
 
@@ -203,7 +226,10 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeliveryStatus)
-  @ApiProperty({ enum: DeliveryStatus, enumName: "DeliveryStatus" })
+  @ApiProperty({
+    enum: DeliveryStatus,
+    enumName: "DeliveryStatus",
+  })
   @Prop()
   status!: DeliveryStatus;
 
@@ -311,7 +337,11 @@ export class DeliveryRecord extends IntersectionType(
 export type DeliveryRecordDocument = DeliveryRecord & Document;
 
 DeliveryRecordSchema.index(
-  { messageId: 1, userId: 1, channel: 1 },
+  {
+    messageId: 1,
+    userId: 1,
+    channel: 1,
+  },
   { unique: true },
 );
 DeliveryRecordSchema.plugin(autopopulate);

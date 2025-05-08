@@ -111,7 +111,10 @@ export class ProjectService {
     return this.ProjectModel.findByIdAndUpdate(
       projectId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

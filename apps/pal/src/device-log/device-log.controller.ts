@@ -262,7 +262,10 @@ export class DeviceLogController {
    * save backup to disk
    */
   @ApiOperation({ operationId: "saveToDisk" })
-  @ApiCreatedResponse({ description: "Created", type: DeviceLogBackup })
+  @ApiCreatedResponse({
+    description: "Created",
+    type: DeviceLogBackup,
+  })
   @HttpCode(HttpStatus.CREATED)
   @Post("backups/:deviceLogBackupId/@saveToDisk")
   async saveToDisk(@Param("deviceLogBackupId") deviceLogBackupId: string) {

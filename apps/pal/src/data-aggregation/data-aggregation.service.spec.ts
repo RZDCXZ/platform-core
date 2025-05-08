@@ -535,7 +535,10 @@ xdescribe("DataAggregationService", () => {
         .sort(
           (a, b) => b.dailyConversationCountAgg - a.dailyConversationCountAgg,
         )
-        .map((v, i) => ({ ...v, rank: i + 1 }));
+        .map((v, i) => ({
+          ...v,
+          rank: i + 1,
+        }));
 
       expect(result).toEqual(expectData);
     });
@@ -592,25 +595,42 @@ xdescribe("DataAggregationService", () => {
 
     const generateData = async () => {
       const characters = Array.from({
-        length: faker.number.int({ min: 5, max: 10 }),
+        length: faker.number.int({
+          min: 5,
+          max: 10,
+        }),
       }).map(() => new ObjectId().toString());
 
       const devices = Array.from({
-        length: faker.number.int({ min: 100, max: 200 }),
+        length: faker.number.int({
+          min: 100,
+          max: 200,
+        }),
       }).map(() => new ObjectId().toString());
 
       const [min, max] = [200, 300];
 
       const characterData = lodash.uniqWith(
-        Array.from({ length: faker.number.int({ min, max }) }).map(() => {
+        Array.from({
+          length: faker.number.int({
+            min,
+            max,
+          }),
+        }).map(() => {
           const time = dayjs(
-            faker.date.between({ from: fromTime, to: toTime }),
+            faker.date.between({
+              from: fromTime,
+              to: toTime,
+            }),
           );
           const startTime = time.startOf("h").toDate();
           const endTime = time.endOf("h").toDate();
           const characterId =
             characters[
-              faker.number.int({ min: 0, max: characters.length - 1 })
+              faker.number.int({
+                min: 0,
+                max: characters.length - 1,
+              })
             ];
           return {
             startTime,
@@ -618,12 +638,27 @@ xdescribe("DataAggregationService", () => {
             type: HourlyCharAggType.CHARACTER_EVENT,
             characterId,
             onlineDevices: devices.slice(
-              faker.number.int({ min: 0, max: 100 }),
-              faker.number.int({ min: 100, max: 200 }),
+              faker.number.int({
+                min: 0,
+                max: 100,
+              }),
+              faker.number.int({
+                min: 100,
+                max: 200,
+              }),
             ),
-            humanInputWordsTotal: faker.number.int({ min: 0, max: 1000 }),
-            aiOutputWordsTotal: faker.number.int({ min: 0, max: 1000 }),
-            conversationCount: faker.number.int({ min: 0, max: 100 }),
+            humanInputWordsTotal: faker.number.int({
+              min: 0,
+              max: 1000,
+            }),
+            aiOutputWordsTotal: faker.number.int({
+              min: 0,
+              max: 1000,
+            }),
+            conversationCount: faker.number.int({
+              min: 0,
+              max: 100,
+            }),
           };
         }),
         (a, b) =>
@@ -631,9 +666,17 @@ xdescribe("DataAggregationService", () => {
           a.characterId === b.characterId,
       );
       const gearData = lodash.uniqWith(
-        Array.from({ length: faker.number.int({ min, max }) }).map(() => {
+        Array.from({
+          length: faker.number.int({
+            min,
+            max,
+          }),
+        }).map(() => {
           const time = dayjs(
-            faker.date.between({ from: fromTime, to: toTime }),
+            faker.date.between({
+              from: fromTime,
+              to: toTime,
+            }),
           );
           const startTime = time.startOf("h").toDate();
           const endTime = time.endOf("h").toDate();
@@ -641,14 +684,21 @@ xdescribe("DataAggregationService", () => {
             startTime,
             endTime,
             type: HourlyCharAggType.GEAR_ACTIVE,
-            activatedDevicesCount: faker.number.int({ min: 0, max: 100 }),
+            activatedDevicesCount: faker.number.int({
+              min: 0,
+              max: 100,
+            }),
           };
         }),
         (a, b) => dayjs(a.startTime).diff(b.startTime) === 0,
       );
 
       await hourlyCharAggModel.insertMany([...characterData, ...gearData]);
-      return { characterData, gearData, characters };
+      return {
+        characterData,
+        gearData,
+        characters,
+      };
     };
 
     // 对应mongodb aggregation
@@ -738,7 +788,11 @@ xdescribe("DataAggregationService", () => {
             (a, c) => a + c.activatedDevicesCount,
             0,
           );
-          return { startTime, activatedDevicesCount, totalActivatedDevices };
+          return {
+            startTime,
+            activatedDevicesCount,
+            totalActivatedDevices,
+          };
         })
         .filter((v) => {
           if (startTime && v.startTime < startTime) {
@@ -746,7 +800,10 @@ xdescribe("DataAggregationService", () => {
           }
           return true;
         });
-      return { aggCharacterData, aggGearData: filteredAggGearData };
+      return {
+        aggCharacterData,
+        aggGearData: filteredAggGearData,
+      };
     };
 
     it("should aggregate daily timeline", async () => {
@@ -813,11 +870,19 @@ xdescribe("DataAggregationService", () => {
     it("should aggregate daily timeline by time", async () => {
       const { characterData, gearData } = await generateData();
       const startTime = dayjs(
-        faker.date.between({ from: fromTime, to: toTime }),
+        faker.date.between({
+          from: fromTime,
+          to: toTime,
+        }),
       )
         .startOf("d")
         .format("YYYY-MM-DD");
-      const endTime = dayjs(faker.date.between({ from: startTime, to: toTime }))
+      const endTime = dayjs(
+        faker.date.between({
+          from: startTime,
+          to: toTime,
+        }),
+      )
         .endOf("d")
         .format("YYYY-MM-DD");
       const result = await dataAggregationService.getDailyTimeline({
@@ -846,11 +911,19 @@ xdescribe("DataAggregationService", () => {
       const { characterData, gearData, characters } = await generateData();
       const characterId = characters[0];
       const startTime = dayjs(
-        faker.date.between({ from: fromTime, to: toTime }),
+        faker.date.between({
+          from: fromTime,
+          to: toTime,
+        }),
       )
         .startOf("d")
         .format("YYYY-MM-DD");
-      const endTime = dayjs(faker.date.between({ from: startTime, to: toTime }))
+      const endTime = dayjs(
+        faker.date.between({
+          from: startTime,
+          to: toTime,
+        }),
+      )
         .endOf("d")
         .format("YYYY-MM-DD");
       const result = await dataAggregationService.getDailyTimeline({
@@ -898,11 +971,21 @@ xdescribe("DataAggregationService", () => {
 
     it("should aggregate hourly timeline by time", async () => {
       const { characterData, gearData } = await generateData();
-      const s = dayjs(faker.date.between({ from: fromTime, to: toTime }))
+      const s = dayjs(
+        faker.date.between({
+          from: fromTime,
+          to: toTime,
+        }),
+      )
         .startOf("h")
         .toDate();
 
-      const e = dayjs(faker.date.between({ from: s, to: toTime })).endOf("h");
+      const e = dayjs(
+        faker.date.between({
+          from: s,
+          to: toTime,
+        }),
+      ).endOf("h");
 
       const startTime = dayjs(s).format("YYYY-MM-DD HH");
       const endTime = e.format("YYYY-MM-DD HH");
@@ -915,7 +998,10 @@ xdescribe("DataAggregationService", () => {
       const { aggCharacterData, aggGearData } = aggregate(
         characterData,
         gearData,
-        { startTime, endTime },
+        {
+          startTime,
+          endTime,
+        },
         "h",
       );
       const expectData = dataAggregationService.aggCharacterAndGearByTime(

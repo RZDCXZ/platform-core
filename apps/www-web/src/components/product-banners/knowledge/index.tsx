@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useShopDialog, useWindowSizeContext } from "src/contexts";
@@ -19,18 +17,19 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
   return (
     <div className="w-full">
       <div
-        className=" customMobile:hidden w-full relative bg-[url('/assets/product-knowledge-banner-bg.svg')] bg-no-repeat bg-top bg-cover group overflow-hidden"
+        className="customMobile:hidden group relative w-full overflow-hidden bg-[url('/assets/product-knowledge-banner-bg.svg')] bg-cover bg-top bg-no-repeat"
         style={{ height: bannerHeight }}
       >
-        <div className="w-full h-full absolute top-0 left-0 z-10">
+        <div className="absolute left-0 top-0 z-10 size-full">
           <MouseMoveImageContainer
             onClick={() => {
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
               setIsShow(true);
             }}
           >
             <Image
               alt="Shop Now"
-              className="z-30 cursor-pointer "
+              className="z-30 cursor-pointer"
               height={120}
               src={
                 lang === "en"
@@ -42,16 +41,16 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
           </MouseMoveImageContainer>
         </div>
         <div
-          className="w-full h-full flex flex-col items-center justify-end"
+          className="flex size-full flex-col items-center justify-end"
           style={{ scale, transformOrigin: "bottom center" }}
         >
           <div
-            className={`flex flex-col w-[1616px]  ${lang === "zh" ? "h-[279px]" : " h-[310px]"}`}
+            className={`flex w-[1616px] flex-col ${lang === "zh" ? "h-[279px]" : "h-[310px]"}`}
           >
             {lang === "zh" ? (
               <div>
                 <MagicWords
-                  className="w-full flex justify-start items-center font-normal "
+                  className="flex w-full items-center justify-start font-normal"
                   delay={0.1}
                   displayType="linear"
                   endColor="#EC655C"
@@ -62,7 +61,7 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
                   text="尽情去探 索"
                 />
                 <MagicWords
-                  className="flex justify-start items-center font-bold"
+                  className="flex items-center justify-start font-bold"
                   delay={0.1}
                   fontSize={54}
                   fromColor="white"
@@ -74,7 +73,7 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
             ) : (
               <div>
                 <MagicWords
-                  className="w-full flex justify-start items-center -mt-6"
+                  className="-mt-6 flex w-full items-center justify-start"
                   delay={0.05}
                   displayType="block"
                   endColor="#ff3c00"
@@ -85,7 +84,7 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
                 />
                 {/* <span className="font-bold text-[50px] leading-[54px]">to infinity and beyond!</span> */}
                 <MagicWords
-                  className="flex justify-start items-center font-bold"
+                  className="flex items-center justify-start font-bold"
                   delay={0.05}
                   fontSize={60}
                   fromColor="white"
@@ -96,11 +95,11 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
               </div>
             )}
             {lang === "zh" ? (
-              <span className="mt-[17px] text-2xl leading-9 font-light font-poppins text-white">
+              <span className="font-poppins mt-[17px] text-2xl font-light leading-9 text-white">
                 {dict["Product Knowledge desc"]}
               </span>
             ) : (
-              <pre className="mt-[17px] text-2xl leading-9 font-light font-poppins text-white">
+              <pre className="font-poppins mt-[17px] text-2xl font-light leading-9 text-white">
                 {dict["Product Knowledge desc"]}
               </pre>
             )}
@@ -120,11 +119,11 @@ export function ProductKnowledgeMobile({ lang }: { dict: any; lang: string }) {
   }, [scale]);
   return (
     <div
-      className="w-full overflow-hidden bg-[url('/assets/product-knowledge-mobile-banner-bg.png')] bg-no-repeat bg-center bg-cover customDesktop:hidden"
+      className="customDesktop:hidden w-full overflow-hidden bg-[url('/assets/product-knowledge-mobile-banner-bg.png')] bg-cover bg-center bg-no-repeat"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center text-white font-light text-[13px] leading-[18px]"
+        className="flex size-full flex-col items-center justify-start text-[13px] font-light leading-[18px] text-white"
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="h-12" />
@@ -154,7 +153,7 @@ export function ProductKnowledgeMobile({ lang }: { dict: any; lang: string }) {
         ) : (
           <>
             <MagicWords
-              className="flex justify-center items-center"
+              className="flex items-center justify-center"
               delay={0.05}
               displayType="linear"
               fontFamily="Muyao"

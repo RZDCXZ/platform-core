@@ -50,7 +50,10 @@ export const listAllDevices = makeAction(
       | "salesOrderNo"
     >,
   ) => {
-    const res = await listDevice({ ...query, limit: 1000 });
+    const res = await listDevice({
+      ...query,
+      limit: 1000,
+    });
     return res.result;
   },
   {
@@ -86,7 +89,10 @@ export const listAllSellers = makeAction(
 
 export const listAllSeries = makeAction(
   async (bu: string) => {
-    const res = await listDeviceSeries({ limit: 1000, bu });
+    const res = await listDeviceSeries({
+      limit: 1000,
+      bu,
+    });
     return res.result;
   },
   {
@@ -111,7 +117,10 @@ export const listAllMfrs = makeAction(
 export const listStockItem = makeAction(
   async (query: ListDeviceQuery) => {
     const { result, total } = await listDevice(query);
-    return { result, total };
+    return {
+      result,
+      total,
+    };
   },
   {
     permission: {

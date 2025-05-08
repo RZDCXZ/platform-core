@@ -36,7 +36,7 @@ export default async function LandingPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#f2f5f8] dark:bg-[#14181c] ">
+    <div className="min-h-screen bg-[#f2f5f8] dark:bg-[#14181c]">
       <Topbar
         avatar={myInfo?.avatar || defaultAvatar.src}
         contactNum={baseInfo?.contactNum}
@@ -46,18 +46,18 @@ export default async function LandingPage() {
         name={myInfo?.nickname || ""}
         scope={myInfo?.scope || ""}
       />
-      <div className="container py-20 gap-6 grid grid-cols-1">
-        <div className="gap-6 grid grid-cols-1 lg:grid-cols-12">
+      <div className="container grid grid-cols-1 gap-6 py-20">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <UserInfoCard
             avatar={myInfo?.avatar || defaultAvatar.src}
             canEdit
-            className="lg:col-span-5 h-full"
+            className="h-full lg:col-span-5"
             name={myInfo?.nickname || ""}
             scope={myInfo?.scope || ""}
             welcome={baseInfo?.welcomeMessage || "您好，欢迎使用 portal"}
           />
           {ad?.images.length ? (
-            <AdCard className="lg:col-span-7 h-[200px]" images={ad.images} />
+            <AdCard className="h-[200px] lg:col-span-7" images={ad.images} />
           ) : null}
         </div>
         <AppListCard apps={visibleApps || []} />

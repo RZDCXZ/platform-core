@@ -1,5 +1,6 @@
-import type { LinkProps } from "./link";
 import Link from "./link";
+
+import type { LinkProps } from "./link";
 
 export { Link };
 

@@ -1,11 +1,11 @@
 "use client";
 
-import { cn } from "../../../helpers";
-import type { ColorPickerProps } from "../../color-picker";
-import { ColorPicker } from "../../color-picker";
-import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
-
 import { useFieldValidator } from "./use-field-validator";
+import { cn } from "../../../helpers";
+import { ColorPicker } from "../../color-picker";
+
+import type { ColorPickerProps } from "../../color-picker";
+import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
 
 interface EditableCellColorPickerProps extends EditableCellProps {
   editorProps?: Pick<ColorPickerProps, "className">;
@@ -36,7 +36,10 @@ export function EditableCellColorPicker({
       table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
     },
@@ -46,7 +49,7 @@ export function EditableCellColorPicker({
   const { className, ...rest } = editorProps || {};
 
   return (
-    <div className="ui-w-full ui-h-full ui-relative">
+    <div className="ui-size-full ui-relative">
       <ColorPicker
         {...rest}
         className={cn(

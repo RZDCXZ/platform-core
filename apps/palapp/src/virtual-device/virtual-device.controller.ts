@@ -300,7 +300,7 @@ export class VirtualDeviceController {
     if (!virtualDevice.gearId) {
       throw new NotFoundException({
         code: errCodes.DEVICE_NOT_FOUND,
-        message: `No bind device found`,
+        message: "No bind device found",
       });
     }
     return this.virtualDeviceService.getGearState(virtualDevice.gearId);

@@ -50,7 +50,11 @@ export class VoiceDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: TtsModel.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: TtsModel.name,
+    autopopulate: true,
+  })
   ttsModel?: TtsModel;
 
   /**
@@ -98,7 +102,11 @@ export class VoiceDoc {
   @IsNumber({}, { each: true })
   @Type(() => Number)
   @Prop()
-  @ApiProperty({ type: [Number], minItems: 128, maxItems: 2048 })
+  @ApiProperty({
+    type: [Number],
+    minItems: 128,
+    maxItems: 2048,
+  })
   @ArrayMinSize(128)
   @ArrayMaxSize(2048)
   showcaseAudioWaveSamples?: number[];

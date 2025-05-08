@@ -63,7 +63,10 @@ describe("DeviceLogBackupService", () => {
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
-    redisLruClient = createClient({ database: 2, url: `redis://${host}` });
+    redisLruClient = createClient({
+      database: 2,
+      url: `redis://${host}`,
+    });
     await redisLruClient.connect();
     deviceLogModel = mongoConnection.model<DeviceLog>(
       DeviceLog.name,

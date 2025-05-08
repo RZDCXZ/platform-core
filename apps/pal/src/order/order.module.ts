@@ -10,7 +10,12 @@ import { OrderService } from "./order.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Order.name, schema: OrderSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Order.name,
+        schema: OrderSchema,
+      },
+    ]),
     PlanModule,
     UserModule,
   ],

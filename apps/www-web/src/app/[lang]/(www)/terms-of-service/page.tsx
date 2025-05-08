@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 
 import MarkdownIt from "markdown-it";
-
 import { Header } from "src/components/header";
 import MdPage from "src/components/md-page";
 import { replaceLink } from "src/lib/md";
@@ -31,7 +30,7 @@ export default function Page({ params: { lang } }: ComponentProps) {
     "mailto:legal@haivivi.com",
   );
   return (
-    <div className="bg-white text-black py-16" id="terms-service-page">
+    <div className="bg-white py-16 text-black" id="terms-service-page">
       <Header initTextWhite={false} lang={lang} />
       <MdPage content={htmlContent} />
     </div>

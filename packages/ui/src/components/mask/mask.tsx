@@ -1,8 +1,9 @@
-import type { ImgHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { ImgHTMLAttributes, ReactElement } from "react";
 
 export type MaskProps = ImgHTMLAttributes<HTMLImageElement> &
   IComponentBaseProps & {
@@ -58,18 +59,19 @@ export const maskClassesFn = ({
   });
 
 const Mask = forwardRef<HTMLImageElement, MaskProps>(
-  ({ src, variant, dataTheme, className, ...props }, ref): ReactElement => {
-    return (
-      <img
-        alt="Mask"
-        {...props}
-        className={maskClassesFn({ className, variant })}
-        data-theme={dataTheme}
-        ref={ref}
-        src={src}
-      />
-    );
-  },
+  ({ src, variant, dataTheme, className, ...props }, ref): ReactElement => (
+    <img
+      alt="Mask"
+      {...props}
+      className={maskClassesFn({
+        className,
+        variant,
+      })}
+      data-theme={dataTheme}
+      ref={ref}
+      src={src}
+    />
+  ),
 );
 Mask.displayName = "Mask";
 

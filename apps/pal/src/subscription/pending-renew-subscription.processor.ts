@@ -20,6 +20,7 @@ export class PendingRenewSubscriptionProcessor implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    // eslint-disable-next-line no-console -- for debugging
     console.log(`Scheduling hourly job: ${ACTION_RENEW_SUBSCRIPTION}`);
     // 每小时执行一次
     await this.queue.add(

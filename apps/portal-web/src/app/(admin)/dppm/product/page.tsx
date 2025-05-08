@@ -1,15 +1,16 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
-import { ProductTable } from "./product-table";
-import ProductSearchBar from "./product-search";
-import { ProductProvider } from "./use-product";
 import { PageTitle } from "@/components/page-title";
-
+import { type ListProductQuery } from "@/features/product";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
-import { ListProductQuery } from "@/features/product";
+
 import { listProductsAction } from "./action";
+import ProductSearchBar from "./product-search";
+import { ProductTable } from "./product-table";
+import { ProductProvider } from "./use-product";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "产品信息 - 产品参数管理 - Portal",
@@ -34,11 +35,17 @@ export default async function ProductPage({
   const productRes = await listProductsAction(toQuery(searchParams));
 
   return (
-    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
-          { label: "产品参数管理", active: true },
-          { label: "产品信息", active: true },
+          {
+            label: "产品参数管理",
+            active: true,
+          },
+          {
+            label: "产品信息",
+            active: true,
+          },
         ]}
         title="产品信息"
       />
@@ -54,7 +61,7 @@ export default async function ProductPage({
         }
         total={productRes.data?.total || 0}
       >
-        <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
+        <div className="flex grow flex-col gap-y-4 overflow-hidden">
           <ProductSearchBar />
           <ProductTable />
         </div>

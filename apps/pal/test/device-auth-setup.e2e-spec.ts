@@ -94,7 +94,10 @@ describe("device-auth-setup (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -114,7 +117,7 @@ describe("device-auth-setup (e2e)", () => {
     await app.close();
   });
 
-  it.only(`device auth`, async () => {
+  it.only("device auth", async () => {
     const userMocked = await mockUser(true);
     const user = userMocked.user;
     const token = userMocked.token;
@@ -200,7 +203,10 @@ describe("device-auth-setup (e2e)", () => {
 
     const deviceAuthRes = await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: device.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: device.eid,
+      })
       .set("Authorization", `Bearer ${uat.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -307,7 +313,10 @@ describe("device-auth-setup (e2e)", () => {
     // 重新绑定
     await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: device.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: device.eid,
+      })
       .set("Authorization", `Bearer ${uat.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -398,7 +407,7 @@ describe("device-auth-setup (e2e)", () => {
     }
   });
 
-  it(`device auth no virtual device is bound`, async () => {
+  it("device auth no virtual device is bound", async () => {
     const userMocked = await mockUser(true);
     const user = userMocked.user;
     const token = userMocked.token;
@@ -484,7 +493,10 @@ describe("device-auth-setup (e2e)", () => {
     //绑定设备
     const deviceAuthRes = await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: device.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: device.eid,
+      })
       .set("Authorization", `Bearer ${uat.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -542,7 +554,7 @@ describe("device-auth-setup (e2e)", () => {
     }
   });
 
-  it(`the user to which the virtual device belongs is different from the user in the token`, async () => {
+  it("the user to which the virtual device belongs is different from the user in the token", async () => {
     const userMocked = await mockUser(true);
     const user = userMocked.user;
     const token = userMocked.token;
@@ -629,7 +641,10 @@ describe("device-auth-setup (e2e)", () => {
     // 绑定设备
     const deviceAuthRes = await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: device.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: device.eid,
+      })
       .set("Authorization", `Bearer ${uat.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -736,7 +751,10 @@ describe("device-auth-setup (e2e)", () => {
     // 绑定设备
     const deviceAuthRes2 = await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice2.id, eid: device.eid })
+      .send({
+        vid: virtualDevice2.id,
+        eid: device.eid,
+      })
       .set("Authorization", `Bearer ${uat2.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

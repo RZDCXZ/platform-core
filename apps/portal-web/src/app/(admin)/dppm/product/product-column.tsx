@@ -1,18 +1,20 @@
 "use client";
 
-import { capabilitiesOptions, Product } from "@/features/product";
+import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
   EditableCellSelect,
-  UpdateFieldDto,
+  type UpdateFieldDto,
 } from "@repo/ui/data-table";
-import { editProductSchema } from "./schema";
-import { Button } from "@repo/ui/button";
-import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { Trash } from "@repo/ui/icons";
+
+import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { capabilitiesOptions, type Product } from "@/features/product";
+
+import { editProductSchema } from "./schema";
 
 const columnHelper = createColumnHelper<Product>();
 

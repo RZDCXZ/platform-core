@@ -1,23 +1,23 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
   EditableCellSelect,
   EditableCellTextarea,
+  type UpdateFieldDto,
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import { editCharacterBaseInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
+import { PresetLabelKey } from "@/features/resource-label";
 
 import { AuthorInfoEditCell } from "./author-edit-cell";
-import { editCharacterBaseInfoSchema } from "../schema";
-import { PresetLabelKey } from "@/features/resource-label";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -220,6 +220,7 @@ export const getBaseInfoColumns = ({
         value={row.original.tags?.map((tag) => tag.id) || []}
         valueTransformForTable={(value) => {
           if (Array.isArray(value)) {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 历史遗留问题
             return value.map((id) => ({ id }));
           }
           return value;

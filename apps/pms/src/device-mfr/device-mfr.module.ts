@@ -10,7 +10,10 @@ import { DeviceMfr, DeviceMfrSchema } from "./entities/device-mfr.entity";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DeviceMfr.name, schema: DeviceMfrSchema },
+      {
+        name: DeviceMfr.name,
+        schema: DeviceMfrSchema,
+      },
     ]),
     CounterModule,
   ],

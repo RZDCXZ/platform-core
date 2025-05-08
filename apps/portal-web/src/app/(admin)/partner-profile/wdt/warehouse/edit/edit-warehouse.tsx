@@ -38,7 +38,7 @@ export function EditPortalWarehouseList() {
     <>
       <Card className="h-full">
         <CardBody className="h-full">
-          <div className="flex justify-end flex-none">
+          <div className="flex flex-none justify-end">
             <PermissionGuard
               requiredPermissions={[permissions.partnerProfile.create]}
             >

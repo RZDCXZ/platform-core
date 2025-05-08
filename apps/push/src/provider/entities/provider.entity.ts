@@ -169,7 +169,10 @@ export class ProviderQuotaDoc {
    */
   @IsNotEmpty()
   @IsEnum(QuotaReset)
-  @ApiProperty({ enum: QuotaReset, enumName: "QuotaReset" })
+  @ApiProperty({
+    enum: QuotaReset,
+    enumName: "QuotaReset",
+  })
   @Prop()
   reset!: QuotaReset;
 }
@@ -214,7 +217,11 @@ export class ProviderDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Project", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
   project!: Project;
 
   /**
@@ -230,7 +237,10 @@ export class ProviderDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(ProviderType)
-  @ApiProperty({ enum: ProviderType, enumName: "ProviderType" })
+  @ApiProperty({
+    enum: ProviderType,
+    enumName: "ProviderType",
+  })
   @Prop()
   type!: ProviderType;
 
@@ -247,7 +257,10 @@ export class ProviderDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(ProviderStatus)
-  @ApiProperty({ enum: ProviderStatus, enumName: "ProviderStatus" })
+  @ApiProperty({
+    enum: ProviderStatus,
+    enumName: "ProviderStatus",
+  })
   @Prop({ default: ProviderStatus.ACTIVE })
   status!: ProviderStatus;
 

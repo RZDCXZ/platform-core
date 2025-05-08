@@ -1,10 +1,8 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
-import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
@@ -29,6 +27,9 @@ import {
   searchCharacterSchema,
   type SearchCharacterSchemaType,
 } from "./schema";
+
+import type { SortingState } from "@repo/ui/data-table";
+import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
 
 interface HookProp {
   characters: CharacterWithAccessPolicy[];
@@ -94,12 +95,20 @@ const useHook = ({
   >(undefined);
 
   const tunedLlmOptions = useMemo(
-    () => tunedLlm.map((llm) => ({ label: llm.name, value: llm.id })),
+    () =>
+      tunedLlm.map((llm) => ({
+        label: llm.name,
+        value: llm.id,
+      })),
     [tunedLlm],
   );
 
   const tagsOptions = useMemo(
-    () => tags.map((tag) => ({ label: tag.name, value: tag.id })),
+    () =>
+      tags.map((tag) => ({
+        label: tag.name,
+        value: tag.id,
+      })),
     [tags],
   );
 
@@ -137,7 +146,11 @@ const useHook = ({
       : [];
     if (currentPageData.length && batchOperationType) {
       await setAllAccessPolicies(
-        { characters: currentPageData, scope, partnerId },
+        {
+          characters: currentPageData,
+          scope,
+          partnerId,
+        },
         batchOperationType,
       );
     }
@@ -145,8 +158,14 @@ const useHook = ({
   };
 
   const statusOptions = [
-    { label: "已上架", value: "put" },
-    { label: "已下架", value: "remove" },
+    {
+      label: "已上架",
+      value: "put",
+    },
+    {
+      label: "已下架",
+      value: "remove",
+    },
   ];
 
   const {

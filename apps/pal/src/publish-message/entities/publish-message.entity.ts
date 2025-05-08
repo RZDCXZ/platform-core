@@ -97,7 +97,10 @@ export enum MessageResourceType {
 export class MessageResource {
   @IsNotEmpty()
   @IsEnum(MessageResourceType)
-  @ApiProperty({ enum: MessageResourceType, enumName: "MessageResourceType" })
+  @ApiProperty({
+    enum: MessageResourceType,
+    enumName: "MessageResourceType",
+  })
   type: MessageResourceType;
 
   @IsNotEmpty()
@@ -120,7 +123,10 @@ export class PublishMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageType)
-  @ApiProperty({ enum: MessageType, enumName: "MessageType" })
+  @ApiProperty({
+    enum: MessageType,
+    enumName: "MessageType",
+  })
   @Prop()
   type: MessageType;
 
@@ -129,7 +135,10 @@ export class PublishMessageDoc {
    */
   @IsNotEmpty()
   @IsEnum(PublishMessageStatus)
-  @ApiProperty({ enum: PublishMessageStatus, enumName: "PublishMessageStatus" })
+  @ApiProperty({
+    enum: PublishMessageStatus,
+    enumName: "PublishMessageStatus",
+  })
   @Prop({ default: PublishMessageStatus.CREATED })
   status: PublishMessageStatus;
 
@@ -162,7 +171,10 @@ export class PublishMessageDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [MessageResource], default: [] })
+  @Prop({
+    type: [MessageResource],
+    default: [],
+  })
   resources?: MessageResource[];
 
   /**

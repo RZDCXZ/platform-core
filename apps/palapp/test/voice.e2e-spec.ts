@@ -44,7 +44,10 @@ describe("Voice (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -105,10 +108,10 @@ describe("Voice (e2e)", () => {
     await app.close();
   });
 
-  it(`List voices`, async () => {
+  it("List voices", async () => {
     // 获取声音列表
     const listVoiceResp = await request(app.getHttpServer())
-      .get(`/voices`)
+      .get("/voices")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -118,7 +121,7 @@ describe("Voice (e2e)", () => {
     expect(voiceList1.length).toBeGreaterThanOrEqual(1);
   });
 
-  it(`Get voice`, async () => {
+  it("Get voice", async () => {
     // 获取声音(成功)
     const voiceResp = await request(app.getHttpServer())
       .get(`/voices/${voice.id}`)

@@ -58,7 +58,10 @@ export class DeviceLogBackupDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogSource)
-  @ApiProperty({ enum: DeviceLogSource, enumName: "DeviceLogSource" })
+  @ApiProperty({
+    enum: DeviceLogSource,
+    enumName: "DeviceLogSource",
+  })
   @Prop({ index: true })
   source: DeviceLogSource;
 
@@ -67,7 +70,10 @@ export class DeviceLogBackupDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogType)
-  @ApiProperty({ enum: DeviceLogType, enumName: "DeviceLogType" })
+  @ApiProperty({
+    enum: DeviceLogType,
+    enumName: "DeviceLogType",
+  })
   @Prop({ index: true })
   type: DeviceLogType;
 
@@ -239,7 +245,10 @@ DeviceLogBackupSchema.index({
   createAt: -1,
   updateAt: -1,
 });
-DeviceLogBackupSchema.index({ createAt: -1, updateAt: -1 });
+DeviceLogBackupSchema.index({
+  createAt: -1,
+  updateAt: -1,
+});
 DeviceLogBackupSchema.index({
   userId: 1,
   virtualDeviceIds: 1,

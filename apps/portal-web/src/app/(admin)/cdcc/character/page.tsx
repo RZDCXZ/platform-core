@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import { PageContainer } from "@/components/page-container";
 import type { Character } from "@/features/character";
@@ -15,6 +14,8 @@ import {
 import CharacterSearchBar from "./character-search";
 import { CharacterTable } from "./character-table";
 import { CharactersProvider } from "./use-character";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "角色数字内容配置 - Portal",
@@ -42,8 +43,14 @@ async function CharacterListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "角色数字内容配置", active: true },
-        { label: "角色列表", active: true },
+        {
+          label: "角色数字内容配置",
+          active: true,
+        },
+        {
+          label: "角色列表",
+          active: true,
+        },
       ]}
       title="角色列表"
     >

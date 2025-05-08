@@ -9,9 +9,8 @@ import { IsEnum, IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { SMSTemplateType } from "../entities/sms-template.entity";
-
 import { UpdateSMSTemplateDto } from "./update-sms-template.dto";
+import { SMSTemplateType } from "../entities/sms-template.entity";
 
 const sortParams = getSortParams({});
 

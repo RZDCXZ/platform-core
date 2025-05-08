@@ -1,12 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { useRef } from "react";
-
 import { X } from "lucide-react";
+import { useRef } from "react";
 
 import { Button } from "../../button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
+
+import type { ReactNode } from "react";
 
 interface EditableCellCustomFormProps {
   title: string;
@@ -28,7 +28,7 @@ export function EditableCellCustomForm({
 
   return (
     <>
-      <div className="ui-w-full ui-h-full">
+      <div className="ui-size-full">
         <div className="ui-flex ui-items-center ui-justify-start ui-gap-1">
           <Button
             onClick={() => detailModelRef.current?.showModal()}
@@ -63,7 +63,7 @@ export function EditableCellCustomForm({
             <X className="ui-h-4" />
           </Button>
         </form>
-        <ModalHeader className="ui-font-bold ui-sticky">{title}</ModalHeader>
+        <ModalHeader className="ui-sticky ui-font-bold">{title}</ModalHeader>
         <ModalBody className="ui-whitespace-pre-line">{renderView()}</ModalBody>
       </Modal>
       <Modal

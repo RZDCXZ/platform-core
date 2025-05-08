@@ -90,7 +90,10 @@ export class PlanChannelItemDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannel,
+    enumName: "PlanChannel",
+  })
   @Prop()
   channel: PlanChannel;
 
@@ -122,7 +125,11 @@ export class PlanDoc {
    */
   @IsNotEmpty()
   @IsString({ each: true })
-  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel", isArray: true })
+  @ApiProperty({
+    enum: PlanChannel,
+    enumName: "PlanChannel",
+    isArray: true,
+  })
   @Prop()
   channels: string[];
 
@@ -141,7 +148,10 @@ export class PlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanType)
-  @ApiProperty({ enum: PlanType, enumName: "PlanType" })
+  @ApiProperty({
+    enum: PlanType,
+    enumName: "PlanType",
+  })
   @Prop()
   type: PlanType;
 
@@ -150,7 +160,10 @@ export class PlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanPeriod)
-  @ApiProperty({ enum: PlanPeriod, enumName: "PlanPeriod" })
+  @ApiProperty({
+    enum: PlanPeriod,
+    enumName: "PlanPeriod",
+  })
   @Prop()
   period: PlanPeriod;
 

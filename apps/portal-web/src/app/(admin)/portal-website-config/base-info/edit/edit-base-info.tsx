@@ -1,12 +1,11 @@
 "use client";
 
-import React from "react";
-
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormUpload } from "@repo/ui/forms";
 import { Check } from "@repo/ui/icons";
+import React from "react";
 
 import {
   FormContainer,

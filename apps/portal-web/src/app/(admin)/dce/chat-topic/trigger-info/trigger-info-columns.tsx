@@ -1,12 +1,13 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
-import { ChatTopic } from "@/features/chat-topics";
-import { editChatTopicTriggerInfoSchema } from "../schema";
+import { editChatTopicTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
+import { type ChatTopic } from "@/features/chat-topics";
+
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<ChatTopic>();
 
@@ -39,19 +40,17 @@ export const getTriggerInfoColumns = ({
   }),
   columnHelper.accessor("triggerCount", {
     header: "触发器总数",
-    cell: ({ cell, row }) => {
-      return (
-        <Button
-          variant="link"
-          onClick={() => {
-            setChatTopic(row.original);
-            setOpenDrawer(true);
-          }}
-        >
-          {cell.getValue()}
-        </Button>
-      );
-    },
+    cell: ({ cell, row }) => (
+      <Button
+        variant="link"
+        onClick={() => {
+          setChatTopic(row.original);
+          setOpenDrawer(true);
+        }}
+      >
+        {cell.getValue()}
+      </Button>
+    ),
   }),
   ...(canDelete
     ? [

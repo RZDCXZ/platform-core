@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
@@ -9,6 +7,7 @@ import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
 import { Plus, X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import React from "react";
 
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -42,7 +41,7 @@ export function EditPortalStoreList() {
     <>
       <Card className="h-full">
         <CardBody className="h-full">
-          <div className="flex justify-end flex-none">
+          <div className="flex flex-none justify-end">
             <PermissionGuard
               requiredPermissions={[permissions.partnerProfile.create]}
             >

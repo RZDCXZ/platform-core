@@ -1,19 +1,19 @@
 "use client";
 
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 // eslint-disable-next-line import/default -- 模板遗留问题，暂时忽略
 import ApexChart from "react-apexcharts";
 
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { useGlobalContext } from "@/contexts/global";
 
+import type { ApexOptions } from "apexcharts";
+
 function DashboardTopCountryChart() {
   const { state } = useGlobalContext();
   const { topCountries } = useEcommerceDashboard();
-  const options = useMemo<ApexOptions>(() => {
-    return {
+  const options = useMemo<ApexOptions>(
+    () => ({
       theme: {
         mode: state.theme.mode,
       },
@@ -100,9 +100,10 @@ function DashboardTopCountryChart() {
         "#f48024",
         "#212730",
       ],
-    };
+    }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 模板遗留问题，暂时忽略
-  }, [state.theme]);
+    [state.theme],
+  );
 
   return (
     <ApexChart

@@ -10,7 +10,10 @@ import { ProviderService } from "./provider.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Provider.name, schema: ProviderSchema },
+      {
+        name: Provider.name,
+        schema: ProviderSchema,
+      },
     ]),
     ProjectModule,
   ],

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { triggerErrCodes } from "@/constants";
 import type { ListTunedLlmQuery } from "@/features/character";
 import { listTunedLlm } from "@/features/character";
 import type {
@@ -15,21 +16,23 @@ import {
   listChatTopics,
   updateChatTopic,
 } from "@/features/chat-topics";
-import { makeAction } from "@/lib/action";
-import { permissions, routes } from "@/lib/route";
 import {
   createTrigger,
-  CreateTriggerDto,
+  type CreateTriggerDto,
   deleteTrigger,
   listTriggers,
   updateTrigger,
-  UpdateTriggerDto,
+  type UpdateTriggerDto,
 } from "@/features/trigger";
-import { triggerErrCodes } from "@/constants";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
-    const res = await listTunedLlm({ limit: 1000, ...query });
+    const res = await listTunedLlm({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
@@ -82,7 +85,11 @@ export const updateChatTopicAction = makeAction(
 
 export const listTriggersAction = makeAction(
   async (target: string) => {
-    const res = await listTriggers({ target, limit: 1000, type: ["CHAT_TOPIC"] });
+    const res = await listTriggers({
+      target,
+      limit: 1000,
+      type: ["CHAT_TOPIC"],
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.edit] } },

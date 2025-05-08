@@ -1,18 +1,17 @@
 import type {
-  PortalAd as BasePortalAd,
-  PortalBaseInfo as BasePortalBaseInfo,
-  PortalMenu as BasePortalMenu,
-  PortalMenuItem as BasePortalMenuItem,
-  PortalApp as BasePortalApp,
-} from "@haivivi/portal-sdk-ts-fetch";
-
-import type {
   PortalAd,
   PortalApp,
   PortalBaseInfo,
   PortalMenu,
   PortalMenuItem,
 } from "./types";
+import type {
+  PortalAd as BasePortalAd,
+  PortalBaseInfo as BasePortalBaseInfo,
+  PortalMenu as BasePortalMenu,
+  PortalMenuItem as BasePortalMenuItem,
+  PortalApp as BasePortalApp,
+} from "@haivivi/portal-sdk-ts-fetch";
 
 /**
  * 转换 portal base info

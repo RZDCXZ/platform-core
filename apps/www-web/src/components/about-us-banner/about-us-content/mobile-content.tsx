@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { t } from "@lingui/macro";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useWindowSize } from "react-use";
-
 import MagicWords from "src/components/magic-words";
 import { MOBILE_MAX_WIDTH } from "src/config";
 
@@ -29,6 +27,7 @@ export function AboutUsContentMobile({ lang }: ComponentProps) {
     const baseFontSize = lang === "en" ? 14 : 16;
     setLeading(`${leadingBase * ratio}px`);
     setFontSize(baseFontSize * ratio);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
   }, [width]);
 
   const paragraph1 = t`陪伴是\n最好的答案`.split("\n");
@@ -44,47 +43,46 @@ export function AboutUsContentMobile({ lang }: ComponentProps) {
       "\n",
     );
   return (
-    <div className="customDesktop:hidden w-full flex flex-col justify-center items-center bg-white text-black">
+    <div className="customDesktop:hidden flex w-full flex-col items-center justify-center bg-white text-black">
       <div className={padding1} />
       <div
         className="grid w-full gap-x-[128px] gap-y-[16px]"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="flex flex-col justify-center items-center">
+        <div className="flex flex-col items-center justify-center">
           <div className="" style={{ animationDelay: "1.5s" }}>
             <div
-              className={`text-[32px] leading-[40px] font-bold ${lang === "en" ? "font-poppins" : "font-sans"} `}
+              className={`text-[32px] font-bold leading-[40px] ${lang === "en" ? "font-poppins" : "font-sans"} `}
             >
-              {paragraph1.map((line) => {
-                return (
-                  <MagicWords
-                    className="w-full flex justify-center items-center font-bold"
-                    delay={0.05}
-                    fontSize={titleFont}
-                    fromColor="black"
-                    key={line}
-                    lineHeight={titleLeading}
-                    text={line}
-                    totalDelay={1}
-                  />
-                );
-              })}
+              {paragraph1.map((line) => (
+                <MagicWords
+                  className="flex w-full items-center justify-center font-bold"
+                  delay={0.05}
+                  fontSize={titleFont}
+                  fromColor="black"
+                  key={line}
+                  lineHeight={titleLeading}
+                  text={line}
+                  totalDelay={1}
+                />
+              ))}
             </div>
             <div className={titleContentMargin} />
             <div
-              className={`${lang === "en" ? "font-light font-poppins" : "font-sans"} text-center text-nowrap `}
+              className={`${lang === "en" ? "font-poppins font-light" : "font-sans"} text-nowrap text-center`}
             >
-              {content1.map((line, index) => {
-                return (
-                  <div key={index} style={{ fontSize, lineHeight: leading }}>
-                    {line}
-                  </div>
-                );
-              })}
+              {content1.map((line, index) => (
+                <div
+                  key={`${index + 1}`}
+                  style={{ fontSize, lineHeight: leading }}
+                >
+                  {line}
+                </div>
+              ))}
             </div>
           </div>
         </div>
-        <div className="flex justify-center items-center">
+        <div className="flex items-center justify-center">
           <div className="" style={{ animationDelay: "1.2s" }}>
             <Image
               alt="snap 1"
@@ -95,42 +93,38 @@ export function AboutUsContentMobile({ lang }: ComponentProps) {
           </div>
         </div>
         <div className={lang === "en" ? "h-[8px]" : "h-[16px]"} />
-        <div className="flex flex-col justify-center items-center">
+        <div className="flex flex-col items-center justify-center">
           <div className="" style={{ animationDelay: "1.5s" }}>
             <div
-              className={`text-[32px] leading-[40px] font-bold ${lang === "en" ? "font-poppins" : "font-sans"} `}
+              className={`text-[32px] font-bold leading-[40px] ${lang === "en" ? "font-poppins" : "font-sans"} `}
             >
-              {paragraph2.map((line) => {
-                return (
-                  <MagicWords
-                    className="w-full flex justify-center items-center font-bold"
-                    delay={0.05}
-                    fontSize={titleFont}
-                    fromColor="black"
-                    key={line}
-                    lineHeight={titleFont + 4}
-                    text={line}
-                    totalDelay={1}
-                  />
-                );
-              })}
+              {paragraph2.map((line) => (
+                <MagicWords
+                  className="flex w-full items-center justify-center font-bold"
+                  delay={0.05}
+                  fontSize={titleFont}
+                  fromColor="black"
+                  key={line}
+                  lineHeight={titleFont + 4}
+                  text={line}
+                  totalDelay={1}
+                />
+              ))}
             </div>
             <div className={titleContentMargin} />
             <div
-              className={`text-[15px] leading-[24px] ${lang === "en" ? "font-light font-poppins" : "font-sans"} text-center text-nowrap`}
+              className={`text-[15px] leading-[24px] ${lang === "en" ? "font-poppins font-light" : "font-sans"} text-nowrap text-center`}
             >
-              {content2.map((line, index) => {
-                return (
-                  <div key={index} style={{ fontSize }}>
-                    {line}
-                  </div>
-                );
-              })}
+              {content2.map((line, index) => (
+                <div key={`${index + 1}`} style={{ fontSize }}>
+                  {line}
+                </div>
+              ))}
             </div>
           </div>
         </div>
         <div
-          className={`flex justify-center items-center ${lang === "zh" && "pt-[8px]"}`}
+          className={`flex items-center justify-center ${lang === "zh" && "pt-[8px]"}`}
         >
           <div className="" style={{ animationDelay: "1.2s" }}>
             <Image

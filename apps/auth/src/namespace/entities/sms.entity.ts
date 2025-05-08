@@ -149,7 +149,10 @@ export class SmsVolcDoc {
    */
   @IsNotEmpty()
   @IsEnum(SmsVolcEncryptType)
-  @ApiProperty({ enum: SmsVolcEncryptType, enumName: "SmsVolcEncryptType" })
+  @ApiProperty({
+    enum: SmsVolcEncryptType,
+    enumName: "SmsVolcEncryptType",
+  })
   @Prop()
   encryptType: SmsVolcEncryptType;
 
@@ -179,7 +182,10 @@ export class SmsDoc {
    */
   @IsOptional()
   @IsEnum(SmsStatus)
-  @ApiProperty({ enum: SmsStatus, enumName: "SmsStatus" })
+  @ApiProperty({
+    enum: SmsStatus,
+    enumName: "SmsStatus",
+  })
   @Prop({ default: SmsStatus.CLOSED })
   status?: SmsStatus;
 
@@ -188,7 +194,10 @@ export class SmsDoc {
    */
   @IsOptional()
   @IsEnum(SmsTransporter)
-  @ApiProperty({ enum: SmsTransporter, enumName: "SmsTransporter" })
+  @ApiProperty({
+    enum: SmsTransporter,
+    enumName: "SmsTransporter",
+  })
   @Prop()
   transporter?: SmsTransporter;
 

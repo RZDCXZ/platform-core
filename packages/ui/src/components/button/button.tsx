@@ -1,3 +1,14 @@
+import { forwardRef } from "react";
+
+import { cn } from "../../helpers";
+import { Loading } from "../loading";
+
+import type {
+  ComponentColor,
+  ComponentShape,
+  ComponentSize,
+  IComponentBaseProps,
+} from "../types";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -9,16 +20,6 @@ import type {
   ReactElement,
   ReactNode,
 } from "react";
-import { forwardRef } from "react";
-
-import { cn } from "../../helpers";
-import { Loading } from "../loading";
-import type {
-  ComponentColor,
-  ComponentShape,
-  ComponentSize,
-  IComponentBaseProps,
-} from "../types";
 
 interface ITagProps {
   a: {

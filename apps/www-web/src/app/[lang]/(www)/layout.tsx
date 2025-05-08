@@ -2,9 +2,7 @@
 import { t } from "@lingui/macro";
 import { I18nProvider, switchLang } from "@repo/i18n";
 import { mergeObject } from "@repo/ts-utils/helpers";
-import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-
 import { Footer, FooterMobile } from "src/components/footer";
 import { ShopShopDialog } from "src/components/shop-dialog";
 import {
@@ -14,6 +12,8 @@ import {
 } from "src/contexts";
 
 import { getShopQrCodeUrl } from "./action";
+
+import type { Metadata, Viewport } from "next";
 
 import "@repo/ui/styles.css";
 import "animate.css";
@@ -102,7 +102,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white">
+      <body className="flex min-h-screen flex-col bg-white">
         <WindowSizeProvider>
           <I18nProvider lang={lang}>
             <SubscribeStoreProvider>

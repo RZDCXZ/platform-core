@@ -1,5 +1,6 @@
-import type { ToggleProps } from "./toggle";
 import Toggle from "./toggle";
+
+import type { ToggleProps } from "./toggle";
 
 export { Toggle };
 

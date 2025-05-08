@@ -113,8 +113,14 @@ export class MembershipService {
     return this.membershipModel
       .findOneAndUpdate(
         { uid },
-        { ...createDto, userScope: user?.scope },
-        { upsert: true, new: true },
+        {
+          ...createDto,
+          userScope: user?.scope,
+        },
+        {
+          upsert: true,
+          new: true,
+        },
       )
       .exec();
   }

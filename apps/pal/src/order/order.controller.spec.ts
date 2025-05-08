@@ -53,7 +53,10 @@ describe("OrderController", () => {
   describe("createOrder", () => {
     it("should create a order", async () => {
       const toBeCreated = mockOrder("order-id");
-      const order = await controller.create({ ...toBeCreated, planId: "xxxx" });
+      const order = await controller.create({
+        ...toBeCreated,
+        planId: "xxxx",
+      });
       expect(order).toBeDefined();
       expect(order).toMatchObject(toBeCreated);
     });

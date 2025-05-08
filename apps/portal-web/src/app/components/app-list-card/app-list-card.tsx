@@ -22,18 +22,18 @@ export function AppListCard({ className, apps }: AppListCardProps) {
       className={cn("bg-base-100 border-none py-[4px]", className)}
       data-cy="app-list-card"
     >
-      <CardBody className="flex !flex-row flex-wrap !gap-8 !py-[24px] !px-[32px]">
+      <CardBody className="flex !flex-row flex-wrap !gap-8 !px-[32px] !py-[24px]">
         {apps.map((app) => (
           <Link
-            className="flex flex-col gap-2 justify-center items-center"
+            className="flex flex-col items-center justify-center gap-2"
             href={app.runParams}
             key={app.appId}
           >
-            <div className="w-16 h-16 rounded-[8px] overflow-hidden flex items-center justify-center transition-colors">
+            <div className="flex size-16 items-center justify-center overflow-hidden rounded-[8px] transition-colors">
               {app.icon ? (
                 <Image
                   alt={app.name}
-                  className="w-full h-full flex items-center justify-center object-cover"
+                  className="flex size-full items-center justify-center object-cover"
                   height={56}
                   src={app.icon}
                   width={56}
@@ -42,7 +42,7 @@ export function AppListCard({ className, apps }: AppListCardProps) {
                 <Settings />
               )}
             </div>
-            <p className="text-[14px] text-black/85 truncate w-full text-center dark:text-base-content/85">
+            <p className="dark:text-base-content/85 w-full truncate text-center text-[14px] text-black/85">
               {app.name}
             </p>
           </Link>

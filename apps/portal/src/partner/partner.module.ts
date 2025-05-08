@@ -10,7 +10,12 @@ import { PartnerService } from "./partner.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Partner.name, schema: PartnerSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Partner.name,
+        schema: PartnerSchema,
+      },
+    ]),
     PmsClientModule,
     AuthClientModule,
   ],

@@ -18,7 +18,10 @@ export class CreateDeviceLogBackupDto {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogSource)
-  @ApiProperty({ enum: DeviceLogSource, enumName: "DeviceLogSource" })
+  @ApiProperty({
+    enum: DeviceLogSource,
+    enumName: "DeviceLogSource",
+  })
   source: DeviceLogSource;
 
   /**
@@ -26,7 +29,10 @@ export class CreateDeviceLogBackupDto {
    */
   @IsNotEmpty()
   @IsEnum(DeviceLogType)
-  @ApiProperty({ enum: DeviceLogType, enumName: "DeviceLogType" })
+  @ApiProperty({
+    enum: DeviceLogType,
+    enumName: "DeviceLogType",
+  })
   type: DeviceLogType;
 
   /**

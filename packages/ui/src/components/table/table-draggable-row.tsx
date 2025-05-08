@@ -1,14 +1,13 @@
 "use client";
 
-import type { CSSProperties, ReactElement } from "react";
-import { forwardRef } from "react";
-
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
 
 import type { TableRowProps } from "./table-row";
+import type { CSSProperties, ReactElement } from "react";
 
 export type TableDraggableRowProps = TableRowProps;
 

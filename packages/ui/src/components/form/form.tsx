@@ -1,8 +1,9 @@
-import type { FormHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { FormHTMLAttributes, ReactElement } from "react";
 
 export type FormProps = FormHTMLAttributes<HTMLFormElement> &
   IComponentBaseProps;
@@ -12,7 +13,6 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
     const classes = cn("ui-form-control", className);
 
     return (
-      // eslint-disable-next-line jsx-a11y/no-redundant-roles -- 模板遗留问题，暂时忽略
       <form
         role="form"
         {...props}

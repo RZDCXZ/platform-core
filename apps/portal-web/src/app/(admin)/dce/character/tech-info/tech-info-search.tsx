@@ -2,9 +2,8 @@
 
 import { FormSelect } from "@repo/ui/forms";
 
+import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { SearchForm } from "@/components/search-form";
-
-import { useCharacter } from "../use-character";
 
 function TechInfoSearchBar() {
   const { filterControl, reset, handleSearch, voiceOptions, tunedLlmOptions } =
@@ -16,7 +15,7 @@ function TechInfoSearchBar() {
       name: "voiceId",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="voiceId"
           name="voiceId"
@@ -32,7 +31,7 @@ function TechInfoSearchBar() {
       name: "tunedLLMId",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="tunedLLMId"
           name="tunedLLMId"

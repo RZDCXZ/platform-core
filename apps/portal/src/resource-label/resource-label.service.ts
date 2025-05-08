@@ -76,7 +76,12 @@ export class ResourceLabelService {
   ): Promise<ResourceLabelDocument | null> {
     // 将 partnerId 转换为 partner
     const { partnerId, ...rest } = updateDto;
-    const updateData = partnerId ? { ...rest, partner: partnerId } : rest;
+    const updateData = partnerId
+      ? {
+          ...rest,
+          partner: partnerId,
+        }
+      : rest;
 
     return this.ResourceLabelModel.findByIdAndUpdate(id, updateData, {
       new: true,

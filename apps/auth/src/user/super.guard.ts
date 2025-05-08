@@ -33,7 +33,7 @@ class SuperGuard implements CanActivate {
     // 只有超管可以创建超管
     if (request.body.super) {
       throw new ForbiddenException({
-        message: `Can not create super user`,
+        message: "Can not create super user",
         code: errCodes.USER_CREATE_SUPER_FORBIDDEN,
       });
     }

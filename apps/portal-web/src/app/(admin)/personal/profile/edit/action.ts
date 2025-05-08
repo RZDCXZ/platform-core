@@ -12,7 +12,10 @@ export const updateUserProfile = makeAction(
     avatar,
     nickname,
   }: Pick<UpdateProfileDto, "avatar" | "nickname">) => {
-    const res = await updateMyInfo({ avatar, nickname });
+    const res = await updateMyInfo({
+      avatar,
+      nickname,
+    });
     revalidatePath(routes.apps.personal.profile.index.path);
     return res;
   },

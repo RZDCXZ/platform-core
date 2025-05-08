@@ -1,9 +1,8 @@
+import type { Payment } from "./type";
 import type { ListPaymentsResponse } from "@haivivi/pal-sdk-ts-fetch";
 
-import type { Payment } from "./type";
-
-export const toPayments = (payments: ListPaymentsResponse): Payment[] => {
-  return payments.map((payment) => ({
+export const toPayments = (payments: ListPaymentsResponse): Payment[] =>
+  payments.map((payment) => ({
     channel: payment.channel,
     uid: payment.uid,
     userScope: payment.userScope,
@@ -24,4 +23,3 @@ export const toPayments = (payments: ListPaymentsResponse): Payment[] => {
     createBy: payment.createBy,
     updateBy: payment.updateBy,
   }));
-};

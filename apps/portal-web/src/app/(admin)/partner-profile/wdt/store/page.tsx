@@ -1,9 +1,8 @@
 import { PencilLineIcon } from "@repo/ui/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
-import {  listResellerByPartner } from "@/app/(admin)/partner-profile/wdt/action";
+import { listResellerByPartner } from "@/app/(admin)/partner-profile/wdt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -11,6 +10,8 @@ import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
 import { PortalStoreListTable } from "./store-table";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "店铺管理 - Portal",
@@ -21,13 +22,24 @@ async function PortalStorelicationPage() {
   const { data: result } = await getwdt(user.scope);
   const storeList = result?.syncConfigWdtWeiWaiXuLie?.store || [];
   // 经销商
-  const { data: resellers = [] } = await listResellerByPartner({bu:result?.loginNsKey});
+  const { data: resellers = [] } = await listResellerByPartner({
+    bu: result?.loginNsKey,
+  });
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "我的企业", active: true },
-        { label: "旺店通委外序列", active: true },
-        { label: "店铺管理", active: true },
+        {
+          label: "我的企业",
+          active: true,
+        },
+        {
+          label: "旺店通委外序列",
+          active: true,
+        },
+        {
+          label: "店铺管理",
+          active: true,
+        },
       ]}
       title={
         <div className="flex items-center justify-start gap-2">

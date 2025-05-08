@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import Link from "next/link";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+
 import type { HomeApp } from "src/features/pms";
 
 interface HomeApplicationProps {
@@ -38,19 +37,16 @@ export function HomeApplication({ lang, app }: HomeApplicationProps) {
   }
   return (
     <div
-      className="hidden customDesktop:block overflow-hidden"
+      className="customDesktop:block hidden overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex justify-center items-center"
+        className="flex size-full items-center justify-center"
         style={{ scale, transformOrigin: "center" }}
       >
-        <div
-          className=" py-[50px] bg-white flex justify-center items-center w-[1920px]
-          h-full  bg-[url('/assets/home-application-bg-ellipse.svg')] bg-no-repeat bg-center bg-contain"
-        >
-          <div className="w-[600px] px-0 flex flex-col gap-[16px] items-start justify-center flex-shrink-0 z-10 ml-[300px]">
-            <div className="font-bold w-full">
+        <div className="flex h-full w-[1920px] items-center justify-center bg-white bg-[url('/assets/home-application-bg-ellipse.svg')] bg-contain bg-center bg-no-repeat py-[50px]">
+          <div className="z-10 ml-[300px] flex w-[600px] shrink-0 flex-col items-start justify-center gap-[16px] px-0">
+            <div className="w-full font-bold">
               {lang === "zh" ? (
                 <div className="w-full">
                   <MagicWords
@@ -102,19 +98,19 @@ export function HomeApplication({ lang, app }: HomeApplicationProps) {
                 </div>
               )}
             </div>
-            <div className="font-normal text-2xl leading-9 text-black whitespace-pre-line">
+            <div className="whitespace-pre-line text-2xl font-normal leading-9 text-black">
               <div
                 className={
                   lang === "zh"
                     ? "w-full"
-                    : "w-full text-2xl leading-9 font-light"
+                    : "w-full text-2xl font-light leading-9"
                 }
               >
                 {t`Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n 每个被创建的角色都有着独特的个性，\n并伴随着有趣的故事待你探索。\n此外，你还可以自由的捏出属于你自己的角色哦。`}
               </div>
             </div>
             <Link
-              className={`rounded-full bg-black hover:bg-[#2CADE4] hover:text-white text-white text-[24px] leading-[32px] flex gap-[9px] flex-nowrap justify-center items-center h-[78px] ${lang === "en" ? "px-[36px]" : "px-[40px]"}`}
+              className={`flex h-[78px] flex-nowrap items-center justify-center gap-[9px] rounded-full bg-black text-[24px] leading-[32px] text-white hover:bg-[#2CADE4] hover:text-white ${lang === "en" ? "px-[36px]" : "px-[40px]"}`}
               href={lang === "en" ? "/en/application" : "/zh/application"}
             >
               <span className="text-nowrap">{t`前往下载`}</span>
@@ -122,8 +118,8 @@ export function HomeApplication({ lang, app }: HomeApplicationProps) {
             </Link>
           </div>
 
-          <div className="bg-[url('/assets/home-application-bg-star.svg')] bg-no-repeat bg-center bg-contain  w-[1059px] h-[1059px] relative flex justify-between items-center flex-shrink-0 -ml-16">
-            <div className="absolute top-[89px] left-[275px]">
+          <div className="relative -ml-16 flex size-[1059px] shrink-0 items-center justify-between bg-[url('/assets/home-application-bg-star.svg')] bg-contain bg-center bg-no-repeat">
+            <div className="absolute left-[275px] top-[89px]">
               <Image
                 alt="babblepal app"
                 height={840}
@@ -162,10 +158,10 @@ export function HomeApplicationWithMobile({ lang, app }: HomeApplicationProps) {
         : "/assets/home-application-app-2.png";
   }
   return (
-    <div className="custom-em hidden customMobile:block">
-      <div className="w-full h-[100vh] bg-gradient-to-b from-[#F8E892] to-[#FFF] flex justify-center items-center flex-col bg-no-repeat bg-center bg-contain overflow-hidden relative">
-        <div className="w-[90%] h-[100%] flex flex-col items-center justify-between z-10">
-          <div className="w-full mt-[5em] flex flex-col justify-center">
+    <div className="custom-em customMobile:block hidden">
+      <div className="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#F8E892] to-[#FFF] bg-contain bg-center bg-no-repeat">
+        <div className="z-10 flex h-full w-[90%] flex-col items-center justify-between">
+          <div className="mt-[5em] flex w-full flex-col justify-center">
             <div className="font-bold text-black">
               {lang === "zh" ? (
                 <div>
@@ -207,10 +203,10 @@ export function HomeApplicationWithMobile({ lang, app }: HomeApplicationProps) {
                 </div>
               )}
             </div>
-            <div className="font-light text-[0.7em] text-black mt-4 text-center whitespace-pre-line">
+            <div className="mt-4 whitespace-pre-line text-center text-[0.7em] font-light text-black">
               <div
                 className={
-                  lang === "zh" ? "font-normal text-base leading-6" : ""
+                  lang === "zh" ? "text-base font-normal leading-6" : ""
                 }
               >
                 {t`应用中拥有许多用户创造出的经典角色\n每个被创建的角色都有着独特的个性\n并伴随着有趣的故事待你探索\n此外，你还可以自由的捏出属于你自己的角色哦`}
@@ -219,11 +215,11 @@ export function HomeApplicationWithMobile({ lang, app }: HomeApplicationProps) {
           </div>
 
           <Link
-            className="w-[200px] h-[60px] mb-[3em] rounded-full bg-black hover:bg-[#2CADE4] hover:text-white text-white  flex flex-nowrap justify-center items-center"
+            className="mb-[3em] flex h-[60px] w-[200px] flex-nowrap items-center justify-center rounded-full bg-black text-white hover:bg-[#2CADE4] hover:text-white"
             href={lang === "en" ? "/en/application" : "/zh/application"}
           >
             <span
-              className={`text-nowrap ${lang === "en" ? "text-sm" : "text-base font-bold"}  leading-6 `}
+              className={`text-nowrap ${lang === "en" ? "text-sm" : "text-base font-bold"} leading-6`}
             >
               {t`前往下载`}
             </span>
@@ -231,11 +227,11 @@ export function HomeApplicationWithMobile({ lang, app }: HomeApplicationProps) {
           </Link>
         </div>
 
-        <div className="absolute top-[12em] w-[20em] h-[20em] bg-[url('/assets/home-application-bg-star.svg')] bg-no-repeat bg-center bg-contain flex justify-between items-center">
-          <div className="absolute top-[2em] left-[6em] w-[15em] h-[22.5em]">
+        <div className="absolute top-[12em] flex size-[20em] items-center justify-between bg-[url('/assets/home-application-bg-star.svg')] bg-contain bg-center bg-no-repeat">
+          <div className="absolute left-[6em] top-[2em] h-[22.5em] w-[15em]">
             <Image alt="application-app-1" fill src={imageMobileUrl1} />
           </div>
-          <div className="absolute top-[4em] left-[-2em] w-[15em] h-[22.5em]">
+          <div className="absolute left-[-2em] top-[4em] h-[22.5em] w-[15em]">
             <Image alt="application-app-2" fill src={imageMobileUrl2} />
           </div>
         </div>

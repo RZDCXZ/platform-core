@@ -73,23 +73,41 @@ describe("UserService", () => {
 
     it("should validate index", async () => {
       await expect(
-        service.create({ username: "kitty", ns: "haivivi.com/pal" }),
+        service.create({
+          username: "kitty",
+          ns: "haivivi.com/pal",
+        }),
       ).resolves.toBeDefined();
       await expect(
-        service.create({ username: "kitty", ns: "haivivi.com/pal" }),
+        service.create({
+          username: "kitty",
+          ns: "haivivi.com/pal",
+        }),
       ).rejects.toThrowError();
       await expect(
-        service.create({ username: "kitty", ns: "haivivi.com1/pal" }),
+        service.create({
+          username: "kitty",
+          ns: "haivivi.com1/pal",
+        }),
       ).resolves.toBeDefined();
 
       await expect(
-        service.create({ phone: "18888888888", ns: "haivivi.com/pal" }),
+        service.create({
+          phone: "18888888888",
+          ns: "haivivi.com/pal",
+        }),
       ).resolves.toBeDefined();
       await expect(
-        service.create({ phone: "18888888888", ns: "haivivi.com/pal" }),
+        service.create({
+          phone: "18888888888",
+          ns: "haivivi.com/pal",
+        }),
       ).rejects.toThrowError();
       await expect(
-        service.create({ phone: "18888888888", ns: "haivivi.com1/pal" }),
+        service.create({
+          phone: "18888888888",
+          ns: "haivivi.com1/pal",
+        }),
       ).resolves.toBeDefined();
 
       await expect(
@@ -124,13 +142,22 @@ describe("UserService", () => {
       ).resolves.toBeDefined();
 
       await expect(
-        service.create({ email: "aaa@test.com", ns: "haivivi.com/pal" }),
+        service.create({
+          email: "aaa@test.com",
+          ns: "haivivi.com/pal",
+        }),
       ).resolves.toBeDefined();
       await expect(
-        service.create({ email: "aaa@test.com", ns: "haivivi.com/pal" }),
+        service.create({
+          email: "aaa@test.com",
+          ns: "haivivi.com/pal",
+        }),
       ).rejects.toThrowError();
       await expect(
-        service.create({ email: "aaa@test.com", ns: "haivivi.com1/pal" }),
+        service.create({
+          email: "aaa@test.com",
+          ns: "haivivi.com1/pal",
+        }),
       ).resolves.toBeDefined();
     });
   });

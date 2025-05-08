@@ -6,7 +6,12 @@ import { Counter, CounterSchema } from "./entities/counter.entity";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Counter.name, schema: CounterSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Counter.name,
+        schema: CounterSchema,
+      },
+    ]),
   ],
   providers: [CounterService],
   exports: [CounterService],

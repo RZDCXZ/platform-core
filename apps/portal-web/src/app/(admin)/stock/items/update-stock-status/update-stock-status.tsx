@@ -1,7 +1,5 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-
 import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import {
@@ -13,6 +11,7 @@ import {
 import { FormLabel } from "@repo/ui/form";
 import { FormSelect } from "@repo/ui/forms";
 import Image from "next/image";
+import React, { useRef, useState } from "react";
 
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
@@ -22,8 +21,9 @@ import { deviceStockStatusUiList } from "@/features/device";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
 import { updateStockStatusColumns } from "./update-stock-status.columns";
-import type { UpdateStockStatusDto } from "./use-update-stock-status";
 import { useUpdateStockStatus } from "./use-update-stock-status";
+
+import type { UpdateStockStatusDto } from "./use-update-stock-status";
 
 export function UpdateStockStatus() {
   const [open, setOpen] = useState(false);
@@ -52,19 +52,19 @@ export function UpdateStockStatus() {
         }}
         open={open}
         side={
-          <div className="flex flex-col h-full bg-white p-4 w-96  text-[14px]">
-            <div className="flex-none font-medium pb-4">{`设备${statusToUpdate?.actionText}`}</div>
-            <div className="flex-grow space-y-3 overflow-y-scroll">
+          <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
+            <div className="flex-none pb-4 font-medium">{`设备${statusToUpdate?.actionText}`}</div>
+            <div className="grow space-y-3 overflow-y-scroll">
               {statusToUpdate?.value === "STOCK_OUT" && (
                 <FormContainer className="lg:grid-cols-1">
-                  <FormItem className="flex items-center gap-2 flex-nowrap  w-full">
+                  <FormItem className="flex w-full flex-nowrap items-center gap-2">
                     <FormLabel
                       className="flex-none"
                       htmlFor="outboundType"
                       title="出库类型 :"
                     />
                     <FormSelect
-                      className="w-full flex-grow border-0 text-base"
+                      className="w-full grow border-0 text-base"
                       control={control}
                       id="outboundType"
                       instanceId="outboundType"
@@ -77,14 +77,14 @@ export function UpdateStockStatus() {
                       size="sm"
                     />
                   </FormItem>
-                  <FormItem className="flex items-center gap-2 flex-nowrap  w-full">
+                  <FormItem className="flex w-full flex-nowrap items-center gap-2">
                     <FormLabel
                       className="flex-none"
                       htmlFor="resellerId"
                       title="经销商 :"
                     />
                     <FormSelect
-                      className="w-full flex-grow border-0 text-base"
+                      className="w-full grow border-0 text-base"
                       control={control}
                       id="resellerId"
                       instanceId="resellerId"
@@ -115,7 +115,7 @@ export function UpdateStockStatus() {
               />
             </div>
 
-            <div className="flex justify-end gap-4 flex-none text-[16px]">
+            <div className="flex flex-none justify-end gap-4 text-[16px]">
               <Button
                 color="primary"
                 disabled={hasError || !watch("snList").length}
@@ -152,7 +152,7 @@ export function UpdateStockStatus() {
             {deviceStockStatusUiList.map((item) => (
               <DropdownItem anchor={false} key={item.value}>
                 <div
-                  className="flex items-center gap-3 flex-nowrap !py-2"
+                  className="flex flex-nowrap items-center gap-3 !py-2"
                   onClick={(e) => {
                     e.stopPropagation();
                     setValue("snList", []);
@@ -164,7 +164,7 @@ export function UpdateStockStatus() {
                 >
                   <Image
                     alt={item.actionText}
-                    className="w-[18px] h-[18px] max-w-none"
+                    className="size-[18px] max-w-none"
                     height={100}
                     src={item.icon}
                     width={32}

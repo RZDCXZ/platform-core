@@ -1,5 +1,4 @@
 import { Search, PencilLine, Upload } from "@repo/ui/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -9,6 +8,8 @@ import { PermissionGuard } from "@/components/permission-guard";
 import { routes } from "@/lib/route";
 
 import { ResourceLabelDetail } from "./resource-label-detail";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "标签详情 - Portal",
@@ -31,9 +32,18 @@ export default async function ResourceLabelPage({
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: "资源管理", path: routes.apps.resource.index.path },
-          { label: "标签", active: true },
-          { label: resourceLabel.name, active: true },
+          {
+            label: "资源管理",
+            path: routes.apps.resource.index.path,
+          },
+          {
+            label: "标签",
+            active: true,
+          },
+          {
+            label: resourceLabel.name,
+            active: true,
+          },
         ]}
         title={
           <div className="flex items-center justify-start gap-4">

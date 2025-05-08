@@ -24,7 +24,11 @@ export class DeviceGiftCardDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: SchemaTypes.ObjectId, ref: Campaign.name, autopopulate: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: Campaign.name,
+    autopopulate: true,
+  })
   campaign: Campaign;
 
   /**
@@ -82,7 +86,10 @@ export class DeviceGiftCardDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop({ unique: true, sparse: true })
+  @Prop({
+    unique: true,
+    sparse: true,
+  })
   sn?: string;
 
   /**
@@ -103,7 +110,13 @@ export class DeviceGiftCardDoc {
   @IsOptional()
   @IsMongoId({ each: true })
   @Prop({
-    type: [{ type: SchemaTypes.ObjectId, ref: Order.name, autopopulate: true }],
+    type: [
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Order.name,
+        autopopulate: true,
+      },
+    ],
   })
   orders?: Order[];
 
@@ -120,7 +133,11 @@ export class DeviceGiftCardDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: SchemaTypes.ObjectId, ref: "Subscription", autopopulate: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: "Subscription",
+    autopopulate: true,
+  })
   subscription?: string;
 }
 

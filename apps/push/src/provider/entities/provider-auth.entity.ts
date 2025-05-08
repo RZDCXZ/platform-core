@@ -114,7 +114,10 @@ export class ProviderAuthDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [CertificateDoc], default: [] })
+  @Prop({
+    type: [CertificateDoc],
+    default: [],
+  })
   certificates?: CertificateDoc[];
 
   /**

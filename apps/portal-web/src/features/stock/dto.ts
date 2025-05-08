@@ -1,28 +1,31 @@
-import type { StockTrend } from "@haivivi/pms-sdk-ts-fetch";
-
 import type {
   StockTimeline,
   StockTxnOutboundType,
   StockTxnUiItem,
 } from "./type";
+import type { StockTrend } from "@haivivi/pms-sdk-ts-fetch";
 
-export const toStockTimeline = (trend: StockTrend): StockTimeline => {
-  return {
-    cutoffTime: trend.cutoffTime,
-    availableStock: trend.availableStock,
-    toBeDestroyed: trend.toBeDestroyed,
-    destroyed: trend.destroyed,
-    toBeReceived: trend.toBeReceived,
-    abnormalShipped: trend.abnormalShipped,
-    toBeShipped: trend.toBeShipped,
-    refundOnly: trend.refundOnly,
-    usedAfterDestroyed: trend.usedAfterDestroyed,
-  };
-};
+export const toStockTimeline = (trend: StockTrend): StockTimeline => ({
+  cutoffTime: trend.cutoffTime,
+  availableStock: trend.availableStock,
+  toBeDestroyed: trend.toBeDestroyed,
+  destroyed: trend.destroyed,
+  toBeReceived: trend.toBeReceived,
+  abnormalShipped: trend.abnormalShipped,
+  toBeShipped: trend.toBeShipped,
+  refundOnly: trend.refundOnly,
+  usedAfterDestroyed: trend.usedAfterDestroyed,
+});
 
 export const stockTxnOutboundTypeUiList: StockTxnUiItem[] = [
-  { value: "RETAIL", text: "零售" },
-  { value: "WHOLESALE", text: "批发" },
+  {
+    value: "RETAIL",
+    text: "零售",
+  },
+  {
+    value: "WHOLESALE",
+    text: "批发",
+  },
 ];
 
 /**

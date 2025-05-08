@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { createUserWithBaseInfo } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -24,7 +23,11 @@ const useHook = ({ roles, ns }: HookProp) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const roleOptions = useMemo(
-    () => roles.map((role) => ({ label: getRoleText(role), value: role })),
+    () =>
+      roles.map((role) => ({
+        label: getRoleText(role),
+        value: role,
+      })),
     [roles],
   );
 
@@ -49,7 +52,10 @@ const useHook = ({ roles, ns }: HookProp) => {
 
   const onSubmit = handleSubmit(async (data) => {
     setIsLoading(true);
-    const response = await createUserWithBaseInfo({ ...data, ns });
+    const response = await createUserWithBaseInfo({
+      ...data,
+      ns,
+    });
     if (response.success) {
       toaster.success("用户创建成功");
       router.push(routes.apps.partnerProfile.user.view.path);

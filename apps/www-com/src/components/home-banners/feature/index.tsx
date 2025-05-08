@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { t } from "@lingui/macro";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -55,9 +53,9 @@ function Context({
   }, [hover]);
 
   return (
-    <div className="w-full h-full">
+    <div className="size-full">
       <p
-        className={`text-[150%] ${lang === "en" ? "italic" : ""} leading-[150%] text-start whitespace-pre-line `}
+        className={`text-[150%] ${lang === "en" ? "italic" : ""} whitespace-pre-line text-start leading-[150%]`}
       >
         {displayedText}
       </p>
@@ -69,7 +67,7 @@ function EinCard({ lang }: { lang: string }) {
   const [isHover, setIsHover] = useState(false);
   return (
     <div
-      className="w-full h-full relative "
+      className="relative size-full"
       onMouseEnter={() => {
         setIsHover(true);
       }}
@@ -77,18 +75,18 @@ function EinCard({ lang }: { lang: string }) {
         setIsHover(false);
       }}
     >
-      <div className="absolute inset-0 bg-[#C9E5FF] z-0 rounded-[20px]" />
-      <div className="absolute w-[30%] aspect-square right-[10%] -translate-y-1/2 top-0">
+      <div className="absolute inset-0 z-0 rounded-[20px] bg-[#C9E5FF]" />
+      <div className="absolute right-[10%] top-0 aspect-square w-[30%] -translate-y-1/2">
         <Image
           alt="quote"
-          className="w-full h-full"
+          className="size-full"
           height={68}
           src="/assets/home-feature/comet.svg"
           width={68}
         />
       </div>
       <div
-        className={`absolute z-10 text-[#007FBF] ${lang === "zh" ? "text-[14px] leaing-[18px] w-[56.25%] top-1/2 -translate-y-12 -right-[4%]" : " w-[56.25%] top-1/2 -translate-y-16 right-[8%]"} `}
+        className={`absolute z-10 text-[#007FBF] ${lang === "zh" ? "leaing-[18px] -right-[4%] top-1/2 w-[56.25%] -translate-y-12 text-[14px]" : "right-[8%] top-1/2 w-[56.25%] -translate-y-16"} `}
       >
         <Context
           context={t`黑洞呀，就像一\n个超级吸尘器，\n能够吸入其附近\n的任何东西！`}
@@ -96,8 +94,8 @@ function EinCard({ lang }: { lang: string }) {
           lang={lang}
         />
       </div>
-      <div className="absolute bottom-0 -left-[22%] z-10 h-[90%] aspect-[5/4] overflow-hidden">
-        <div className="absolute left-0 top-0 w-full h-[140%]">
+      <div className="absolute -left-[22%] bottom-0 z-10 aspect-[5/4] h-[90%] overflow-hidden">
+        <div className="absolute left-0 top-0 h-[140%] w-full">
           <Image
             alt="Example Image"
             fill
@@ -117,7 +115,7 @@ function PeppaCard({ lang }: { lang: string }) {
   const [isHover, setIsHover] = useState(false);
   return (
     <div
-      className="w-full h-full relative "
+      className="relative size-full"
       onMouseEnter={() => {
         setIsHover(true);
       }}
@@ -125,16 +123,16 @@ function PeppaCard({ lang }: { lang: string }) {
         setIsHover(false);
       }}
     >
-      <div className="absolute inset-0 bg-[#F4DFF7] z-0 rounded-[20px]" />
-      <div className="absolute z-10 text-[#A66BAB] w-[56.25%] top-1/2 -translate-y-[72px] left-[12%]">
+      <div className="absolute inset-0 z-0 rounded-[20px] bg-[#F4DFF7]" />
+      <div className="absolute left-[12%] top-1/2 z-10 w-[56.25%] -translate-y-[72px] text-[#A66BAB]">
         <Context
           context={t`嗨，伙伴！\n好久不见你啦，\n让我们\n一起跳进泥坑\n玩游戏吧！`}
           hover={isHover}
           lang={lang}
         />
       </div>
-      <div className="absolute bottom-0 -right-[20%] z-10 h-[90%] aspect-[5/4] overflow-hidden">
-        <div className="absolute left-0 top-0 w-full h-[140%] transform scale-x-[-1]">
+      <div className="absolute -right-[20%] bottom-0 z-10 aspect-[5/4] h-[90%] overflow-hidden">
+        <div className="absolute left-0 top-0 h-[140%] w-full -scale-x-100">
           <Image
             alt="Example Image"
             fill
@@ -154,16 +152,16 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
   const { scale } = useWindowSizeContext();
 
   return (
-    <div className="hidden customDesktop:block">
-      <div className="  h-full w-full overflow-x-hidden">
+    <div className="customDesktop:block hidden">
+      <div className="size-full overflow-x-hidden">
         <div
-          className="w-full h-full flex flex-col justify-start items-center"
+          className="flex size-full flex-col items-center justify-start"
           style={{ scale, transformOrigin: "top" }}
         >
           {lang === "en" ? (
             <>
               <MagicWords
-                className=" flex justify-center items-center font-bold"
+                className="flex items-center justify-center font-bold"
                 delay={0.05}
                 fontSize={54}
                 fromColor="black"
@@ -171,7 +169,7 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
                 text="Many unexpected"
               />
               <MagicWords
-                className=" flex justify-center items-center font-bold mb-12"
+                className="mb-12 flex items-center justify-center font-bold"
                 delay={0.05}
                 fontSize={54}
                 fromColor="black"
@@ -182,7 +180,7 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
             </>
           ) : (
             <MagicWords
-              className=" flex justify-center items-center font-bold flex-wrap mb-12"
+              className="mb-12 flex flex-wrap items-center justify-center font-bold"
               delay={0.05}
               fontSize={54}
               fromColor="black"
@@ -191,18 +189,18 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
             />
           )}
 
-          <div className="w-full flex justify-center items-center">
+          <div className="flex w-full items-center justify-center">
             <div className="w-24" />
-            <div className="w-full h-[640px] flex justify-center items-center space-x-6">
-              <div className="w-[384px] h-[640px] flex-shrink-0 ">
-                <div className="flex flex-col justify-between items-center h-full w-full">
-                  <div className="w-[384px] h-[232px]">
+            <div className="flex h-[640px] w-full items-center justify-center space-x-6">
+              <div className="h-[640px] w-[384px] shrink-0">
+                <div className="flex size-full flex-col items-center justify-between">
+                  <div className="h-[232px] w-[384px]">
                     <EinCard lang={lang} />
                   </div>
-                  <div className="w-[384px] h-[384px] rounded-[20px] overflow-hidden group">
+                  <div className="group size-[384px] overflow-hidden rounded-[20px]">
                     <Image
                       alt="bg2"
-                      className="w-full h-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                      className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
                       height={384}
                       src={imageUrls?.[0] || "/assets/video-cover-2.png"}
                       width={384}
@@ -210,36 +208,36 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
                   </div>
                 </div>
               </div>
-              <div className="w-[384px] h-[640px] flex-shrink-0 rounded-[20px] overflow-hidden group">
+              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
                 <Image
                   alt="bg1"
-                  className="w-full h-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                  className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
                   height={640}
                   src={imageUrls?.[1] || "/assets/video-cover-1.png"}
                   width={384}
                 />
               </div>
-              <div className="w-[384px] h-[640px] flex-shrink-0  rounded-[20px] overflow-hidden group">
+              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
                 <Image
                   alt="bg5"
-                  className="w-full h-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                  className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
                   height={640}
                   src={imageUrls?.[2] || "/assets/video-cover-5.png"}
                   width={384}
                 />
               </div>
-              <div className="w-[384px] h-[640px] flex-shrink-0 ">
-                <div className="flex flex-col justify-between items-center h-full w-full">
-                  <div className="w-[384px] h-[384px] rounded-[20px] overflow-hidden group">
+              <div className="h-[640px] w-[384px] shrink-0">
+                <div className="flex size-full flex-col items-center justify-between">
+                  <div className="group size-[384px] overflow-hidden rounded-[20px]">
                     <Image
                       alt="bg3"
-                      className="w-full h-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                      className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
                       height={384}
                       src={imageUrls?.[3] || "/assets/video-cover-3.png"}
                       width={384}
                     />
                   </div>
-                  <div className="w-[384px] h-[232px] ">
+                  <div className="h-[232px] w-[384px]">
                     <PeppaCard lang={lang} />
                   </div>
                 </div>
@@ -261,12 +259,12 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
   const { selectedIndex, scrollSnaps } = useDotButton(emblaApi);
 
   return (
-    <div className="custom-em hidden customMobile:block h-full w-full relative overflow-hidden">
-      <div className="w-full flex flex-col justify-center mb-6">
+    <div className="custom-em customMobile:block relative hidden size-full overflow-hidden">
+      <div className="mb-6 flex w-full flex-col justify-center">
         {lang === "en" ? (
           <>
             <MagicWords
-              className=" flex justify-center items-center font-bold"
+              className="flex items-center justify-center font-bold"
               delay={0.05}
               fontSize={1.2}
               fromColor="black"
@@ -275,7 +273,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
               unit="em"
             />
             <MagicWords
-              className=" flex justify-center items-center font-bold"
+              className="flex items-center justify-center font-bold"
               delay={0.05}
               fontSize={1.2}
               fromColor="black"
@@ -288,7 +286,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
         ) : (
           <>
             <MagicWords
-              className=" flex justify-center items-center font-bold flex-wrap"
+              className="flex flex-wrap items-center justify-center font-bold"
               delay={0.05}
               fontSize={30}
               fromColor="black"
@@ -296,7 +294,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
               text="更多意想不到的"
             />
             <MagicWords
-              className=" flex justify-center items-center font-bold flex-wrap"
+              className="flex flex-wrap items-center justify-center font-bold"
               delay={0.05}
               fontSize={30}
               fromColor="black"
@@ -313,7 +311,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
             className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
           >
             <div
-              className="w-[18em] h-[21em] relative embla_slide min-w-0 flex-none"
+              className="embla_slide relative h-[21em] w-[18em] min-w-0 flex-none"
               key={1}
             >
               <Image
@@ -324,7 +322,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
               />
             </div>
             <div
-              className="w-[18em] h-[21em] relative embla_slide min-w-0 flex-none"
+              className="embla_slide relative h-[21em] w-[18em] min-w-0 flex-none"
               key={2}
             >
               <Image
@@ -335,7 +333,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
               />
             </div>
             <div
-              className="w-[18em] h-[21em] relative embla_slide min-w-0 flex-none"
+              className="embla_slide relative h-[21em] w-[18em] min-w-0 flex-none"
               key={3}
             >
               <Image
@@ -346,7 +344,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
               />
             </div>
             <div
-              className="w-[18em] h-[21em] relative embla_slide min-w-0 flex-none"
+              className="embla_slide relative h-[21em] w-[18em] min-w-0 flex-none"
               key={4}
             >
               <Image
@@ -363,9 +361,9 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
             {scrollSnaps.map((_, index) => (
               <div
                 className={"embla__dot".concat(
-                  index === selectedIndex ? " embla__dot--selected" : "",
+                  index === selectedIndex ? "embla__dot--selected" : "",
                 )}
-                key={index}
+                key={`${index + 1}`}
               />
             ))}
           </div>

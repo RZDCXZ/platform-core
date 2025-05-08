@@ -1,10 +1,10 @@
 "use client";
 
-import type { FileUploadProps } from "../../file-upload";
-import { FileUpload } from "../../file-upload";
-import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
-
 import { useFieldValidator } from "./use-field-validator";
+import { FileUpload } from "../../file-upload";
+
+import type { FileUploadProps } from "../../file-upload";
+import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
 export interface EditableCellUploadProps
   extends Omit<EditableCellProps, "value"> {
@@ -30,7 +30,10 @@ export function EditableCellUpload({
       table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
     },
@@ -38,7 +41,7 @@ export function EditableCellUpload({
   });
 
   return (
-    <div className="ui-w-full ui-h-full ui-relative ui-py-3">
+    <div className="ui-size-full ui-relative ui-py-3">
       <FileUpload
         className="!ui-gap-0"
         {...editorProps}

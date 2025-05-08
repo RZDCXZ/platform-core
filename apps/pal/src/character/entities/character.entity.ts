@@ -67,7 +67,10 @@ export class CharacterDoc {
    */
   @IsNotEmpty()
   @IsEnum(CharacterType)
-  @ApiProperty({ enum: CharacterType, enumName: "CharacterType" })
+  @ApiProperty({
+    enum: CharacterType,
+    enumName: "CharacterType",
+  })
   @Prop()
   type: CharacterType;
 
@@ -129,7 +132,10 @@ export class CharacterDoc {
    */
   @IsOptional()
   @IsEnum(Gender)
-  @ApiProperty({ enum: Gender, enumName: "Gender" })
+  @ApiProperty({
+    enum: Gender,
+    enumName: "Gender",
+  })
   @Prop()
   gender?: Gender;
 
@@ -187,7 +193,13 @@ export class CharacterDoc {
   @IsOptional()
   @IsString({ each: true })
   @Prop({
-    type: [{ type: SchemaTypes.ObjectId, ref: Tag.name, autopopulate: true }],
+    type: [
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Tag.name,
+        autopopulate: true,
+      },
+    ],
   })
   tags?: Tag[];
 
@@ -196,7 +208,11 @@ export class CharacterDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: TunedLLM.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: TunedLLM.name,
+    autopopulate: true,
+  })
   tunedLLM?: TunedLLM;
 
   /**
@@ -204,7 +220,11 @@ export class CharacterDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: Voice.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: Voice.name,
+    autopopulate: true,
+  })
   voice?: Voice;
 
   @IsOptional()

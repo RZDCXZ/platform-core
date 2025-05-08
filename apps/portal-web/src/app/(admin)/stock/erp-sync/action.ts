@@ -16,9 +16,7 @@ import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const getPartnerId = makeAction(
-  async (scope: string) => {
-    return getPartner(`loginNsKey:${scope}`);
-  },
+  async (scope: string) => getPartner(`loginNsKey:${scope}`),
   {
     permission: {
       requiredPermissions: [permissions.erpSync.view],

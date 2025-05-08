@@ -1,6 +1,5 @@
-import type { Namespace as BaseNamespace } from "@haivivi/auth-sdk-ts-fetch";
-
 import type { Namespace } from "./types";
+import type { Namespace as BaseNamespace } from "@haivivi/auth-sdk-ts-fetch";
 
 /**
  * 转换 namesapce

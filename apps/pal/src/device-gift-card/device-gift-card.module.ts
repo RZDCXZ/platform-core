@@ -14,7 +14,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DeviceGiftCard.name, schema: DeviceGiftCardSchema },
+      {
+        name: DeviceGiftCard.name,
+        schema: DeviceGiftCardSchema,
+      },
     ]),
     CampaignModule,
     UserModule,

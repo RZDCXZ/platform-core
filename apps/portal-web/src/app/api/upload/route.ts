@@ -1,8 +1,9 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { getFileNameUUID, getFileSuffix, mutiload } from "@/lib/s3";
+
+import type { NextRequest } from "next/server";
 
 export const POST = async (req: NextRequest) => {
   const formData = await req.formData();
@@ -47,7 +48,10 @@ export const POST = async (req: NextRequest) => {
 
     if (!fileData) {
       return NextResponse.json(
-        { success: false, error: "NO_VALID_FILE_OR_URL" },
+        {
+          success: false,
+          error: "NO_VALID_FILE_OR_URL",
+        },
         { status: 400 },
       );
     }

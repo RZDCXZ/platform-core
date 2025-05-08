@@ -10,25 +10,15 @@ import {
 } from "@/features/portal-website-config";
 import { makeAction } from "@/lib/action";
 
-export const getBaseInfo = makeAction(async () => {
-  return getPortalBaseInfo();
-});
+export const getBaseInfo = makeAction(async () => getPortalBaseInfo());
 
-export const getLoginUserInfo = makeAction(async () => {
-  return getMyInfo();
-});
+export const getLoginUserInfo = makeAction(async () => getMyInfo());
 
-export const getMenu = makeAction(async () => {
-  return getPortalMenu();
-});
+export const getMenu = makeAction(async () => getPortalMenu());
 
-export const getAd = makeAction(async () => {
-  return getPortalAd();
-});
+export const getAd = makeAction(async () => getPortalAd());
 
-export const getAppList = makeAction(async () => {
-  return getPortalAppList();
-});
+export const getAppList = makeAction(async () => getPortalAppList());
 
 export const getPartnerByScope = makeAction(async (scope: string) => {
   const partner = await getPartner(`loginNsKey:${scope}`);

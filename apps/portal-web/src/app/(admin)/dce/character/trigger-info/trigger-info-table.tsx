@@ -2,8 +2,9 @@
 
 import { useMemo } from "react";
 
+import { CharacterTable } from "@/app/(admin)/dce/character/character-table";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
-import { CharacterTable } from "../character-table";
+
 import { getTriggerInfoColumns } from "./trigger-info-columns";
 
 export function TriggerInfoTable() {
@@ -11,20 +12,27 @@ export function TriggerInfoTable() {
     showDeleteConfirm,
     canDelete,
     handleUpdateCharacter,
-    tagOptions,
     setCharacter,
     setOpenDrawer,
   } = useCharacter();
 
-  const columns = useMemo(() => {
-    return getTriggerInfoColumns({
-      handleUpdate: handleUpdateCharacter,
+  const columns = useMemo(
+    () =>
+      getTriggerInfoColumns({
+        handleUpdate: handleUpdateCharacter,
+        canDelete,
+        onDelete: showDeleteConfirm,
+        setCharacter,
+        setOpenDrawer,
+      }),
+    [
       canDelete,
-      onDelete: showDeleteConfirm,
+      handleUpdateCharacter,
       setCharacter,
       setOpenDrawer,
-    });
-  }, [canDelete, handleUpdateCharacter, showDeleteConfirm, tagOptions]);
+      showDeleteConfirm,
+    ],
+  );
 
   return <CharacterTable columns={columns} />;
 }

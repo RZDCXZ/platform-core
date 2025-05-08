@@ -54,7 +54,10 @@ describe("User crud (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -63,12 +66,18 @@ describe("User crud (e2e)", () => {
     jwtService = moduleFixture.get<JwtService>(JwtService);
 
     userService = moduleFixture.get<UserService>(UserService);
-    const user = await userService.upsert({ username: "xxxxx", ns: "xxx" });
+    const user = await userService.upsert({
+      username: "xxxxx",
+      ns: "xxx",
+    });
     const jwtpayload: JwtPayload = {
       roles: [Role.ADMIN],
       ns: "",
     };
-    token = jwtService.sign(jwtpayload, { expiresIn: "10s", subject: user.id });
+    token = jwtService.sign(jwtpayload, {
+      expiresIn: "10s",
+      subject: user.id,
+    });
   });
 
   afterEach(async () => {
@@ -76,7 +85,7 @@ describe("User crud (e2e)", () => {
     await app.close();
   });
 
-  it(`Create user`, async () => {
+  it("Create user", async () => {
     // ns 不存在
     await request(app.getHttpServer())
       .post("/users")
@@ -161,8 +170,11 @@ describe("User crud (e2e)", () => {
       .expect(400);
   });
 
-  it(`Update user`, async () => {
-    const user1 = await userService.upsert({ username: "user1", ns: "ns1" });
+  it("Update user", async () => {
+    const user1 = await userService.upsert({
+      username: "user1",
+      ns: "ns1",
+    });
 
     // ns 不存在
     await request(app.getHttpServer())
@@ -177,7 +189,10 @@ describe("User crud (e2e)", () => {
       .set("Accept", "application/json")
       .expect(404);
 
-    await namespaceService.create({ name: faker.company.name(), key: "a" });
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: "a",
+    });
     await namespaceService.create({
       name: faker.company.name(),
       key: "b",

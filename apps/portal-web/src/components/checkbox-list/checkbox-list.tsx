@@ -2,7 +2,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access -- 遗留问题  */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment -- 遗留问题  */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
-import React, { useEffect, useMemo, useState } from "react";
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { Badge } from "@repo/ui/badge";
@@ -11,6 +10,7 @@ import { Checkbox } from "@repo/ui/checkbox";
 import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { XIcon } from "@repo/ui/icons";
+import React, { useEffect, useMemo, useState } from "react";
 
 // CheckboxListProps 支持泛型
 interface CheckboxListProps {
@@ -30,9 +30,10 @@ export function CheckboxList({
   labelProp = "text",
   valueProp = "value",
 }: CheckboxListProps) {
-  const normalizedValue = useMemo(() => {
-    return lodash.isArray(value) ? value : [value];
-  }, [value]);
+  const normalizedValue = useMemo(
+    () => (lodash.isArray(value) ? value : [value]),
+    [value],
+  );
 
   const [open, setOpen] = useState(false);
   const [checkedOptions, setCheckedOptions] =
@@ -56,8 +57,8 @@ export function CheckboxList({
       }}
       open={open}
       side={
-        <div className="flex flex-col h-full bg-white p-4 w-96 text-[14px]">
-          <div className="flex-none font-semibold  ">{`筛选: ${label}`}</div>
+        <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
+          <div className="flex-none font-semibold">{`筛选: ${label}`}</div>
           <div className="flex flex-nowrap items-center gap-2 pb-2 pt-4">
             <Checkbox
               checked={checkedOptions.length === options.length}
@@ -71,7 +72,7 @@ export function CheckboxList({
             />
             全选
           </div>
-          <div className="flex-grow overflow-y-scroll">
+          <div className="grow overflow-y-scroll">
             <div className="flex flex-col gap-2">
               {options.map((item) => (
                 <div
@@ -108,7 +109,7 @@ export function CheckboxList({
             </div>
           </div>
 
-          <div className="flex justify-end items-center gap-4 text-[16px] pt-4">
+          <div className="flex items-center justify-end gap-4 pt-4 text-[16px]">
             <Button
               color="primary"
               onClick={(e) => {
@@ -139,7 +140,7 @@ export function CheckboxList({
     >
       <div
         className={cn(
-          "py-2 px-4 h-10 text-[14px] rounded-lg whitespace-nowrap cursor-pointer flex flex-nowrap justify-between items-center gap-2",
+          "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
           {
             "bg-[#2962FF26]": normalizedValue.length > 0,
             "bg-[#0000000D]": normalizedValue.length === 0,
@@ -147,7 +148,7 @@ export function CheckboxList({
         )}
       >
         <div
-          className="flex justify-between items-center gap-4 flex-nowrap text-[14px]"
+          className="flex flex-nowrap items-center justify-between gap-4 text-[14px]"
           onClick={(e) => {
             e.stopPropagation();
             setOpen(true);

@@ -1,9 +1,9 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
 
 import type { AvatarProps } from ".";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type AvatarGroupProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactElement<AvatarProps>[];

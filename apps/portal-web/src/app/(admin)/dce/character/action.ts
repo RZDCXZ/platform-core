@@ -1,7 +1,9 @@
 "use server";
 
+import { type CreateTriggerDto } from "@haivivi/pal-sdk-ts-fetch";
 import { revalidatePath } from "next/cache";
 
+import { triggerErrCodes } from "@/constants";
 import type {
   CreateCharacterDto,
   ListCharactersQuery,
@@ -24,17 +26,18 @@ import {
   deleteTrigger,
   listTriggers,
   updateTrigger,
-  UpdateTriggerDto,
+  type UpdateTriggerDto,
 } from "@/features/trigger";
 import { listVoices } from "@/features/voice";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
-import { CreateTriggerDto } from "@haivivi/pal-sdk-ts-fetch";
-import { triggerErrCodes } from "@/constants";
 
 export const listAllTags = makeAction(
   async (query: ListTagsQuery) => {
-    const res = await listTags({ limit: 1000, ...query });
+    const res = await listTags({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
@@ -42,7 +45,10 @@ export const listAllTags = makeAction(
 
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
-    const res = await listTunedLlm({ limit: 1000, ...query });
+    const res = await listTunedLlm({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
@@ -50,7 +56,10 @@ export const listAllTunedLlm = makeAction(
 
 export const listAllVoices = makeAction(
   async (query: ListVoiceQuery) => {
-    const res = await listVoices({ limit: 1000, ...query });
+    const res = await listVoices({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
@@ -112,7 +121,11 @@ export const listAllSeries = makeAction(
 
 export const listTriggersAction = makeAction(
   async (target: string) => {
-    const res = await listTriggers({ target, limit: 1000, type: ["CHARACTER", "CHARACTER_AD", "CHARACTER_SKIN"] });
+    const res = await listTriggers({
+      target,
+      limit: 1000,
+      type: ["CHARACTER", "CHARACTER_AD", "CHARACTER_SKIN"],
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.edit] } },
@@ -140,7 +153,7 @@ export const updateTriggerAction = makeAction(
     permission: {
       requiredPermissions: [permissions.dce.edit],
     },
-    customErrorCodes: triggerErrCodes 
+    customErrorCodes: triggerErrCodes,
   },
 );
 

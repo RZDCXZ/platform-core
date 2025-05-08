@@ -37,27 +37,24 @@ export const formatted = (
   return dayjs(date).format(format);
 };
 
-export const minusMinutes = (minutes = 1, date: Date = new Date()): Date => {
-  return addMinutes(-minutes, date);
-};
+export const minusMinutes = (minutes = 1, date: Date = new Date()): Date =>
+  addMinutes(-minutes, date);
 
 export const addMinutes = (minutes = 1, date: Date = new Date()): Date => {
   const d = date;
   d.setMinutes(date.getMinutes() + minutes);
   return d;
 };
-export const minusDays = (days = 1, date: Date = new Date()): Date => {
-  return addDays(-days, date);
-};
+export const minusDays = (days = 1, date: Date = new Date()): Date =>
+  addDays(-days, date);
 
 export const addDays = (days = 1, date: Date = new Date()): Date => {
   const d = date;
   d.setDate(date.getDate() + days);
   return d;
 };
-export const minusMonths = (month = 1, date: Date = new Date()): Date => {
-  return addMonths(-month, date);
-};
+export const minusMonths = (month = 1, date: Date = new Date()): Date =>
+  addMonths(-month, date);
 
 export const addMonths = (month = 1, date: Date = new Date()): Date => {
   const d = date;
@@ -65,9 +62,8 @@ export const addMonths = (month = 1, date: Date = new Date()): Date => {
   return d;
 };
 
-export const minusYears = (year = 1, date: Date = new Date()): Date => {
-  return addYears(-year, date);
-};
+export const minusYears = (year = 1, date: Date = new Date()): Date =>
+  addYears(-year, date);
 
 export const addYears = (year = 1, date: Date = new Date()): Date => {
   const d = date;

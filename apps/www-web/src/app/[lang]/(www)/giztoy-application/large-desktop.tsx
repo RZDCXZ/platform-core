@@ -1,7 +1,8 @@
 import { ApplicationDownload } from "src/components/application-download";
-import type { GiztoyApplicationPage } from "src/features/pms";
 
 import { GiztoyApplicationTitle } from "./title";
+
+import type { GiztoyApplicationPage } from "src/features/pms";
 
 interface ComponentProps {
   giztoyData: GiztoyApplicationPage;
@@ -11,8 +12,8 @@ export default function GiztoyApplicationLargeDesktop({
   giztoyData,
 }: ComponentProps) {
   return (
-    <div className="screenDesktop:hidden w-full h-[1024px] text-black">
-      <div className="w-full h-full bg-[url('/assets/giztoy-application/desktop-bg-1920.png')] bg-no-repeat bg-fill bg-center flex justify-center items-center">
+    <div className="screenDesktop:hidden h-[1024px] w-full text-black">
+      <div className="bg-fill flex size-full items-center justify-center bg-[url('/assets/giztoy-application/desktop-bg-1920.png')] bg-center bg-no-repeat">
         <div className="flex flex-col items-center">
           <GiztoyApplicationTitle
             containerClassName="w-[1152px] mb-[112px]"

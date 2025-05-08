@@ -1,6 +1,5 @@
-import type { Resource as BaseResource } from "@haivivi/portal-sdk-ts-fetch";
-
 import type { Resource } from "./types";
+import type { Resource as BaseResource } from "@haivivi/portal-sdk-ts-fetch";
 
 /**
  * 转换资源

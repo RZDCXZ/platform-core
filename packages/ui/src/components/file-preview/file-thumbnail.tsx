@@ -1,6 +1,3 @@
-import type { HTMLAttributes, ReactElement } from "react";
-import { forwardRef } from "react";
-
 // eslint-disable-next-line import/no-named-as-default -- Rive is a default export
 import Rive from "@rive-app/react-canvas";
 import {
@@ -10,28 +7,30 @@ import {
   ImageIcon,
   VideoIcon,
 } from "lucide-react";
-
-import { cn } from "../../helpers";
-import type { IComponentBaseProps } from "../types";
+import { forwardRef } from "react";
 
 import { getFileTypeFromFile, getThumbnailUrl } from "./helpers.ts";
 import { PDFThumbnail } from "./pdf-thumbnail.tsx";
 import { FileTypes } from "./types.ts";
 import { VideoThumbnail } from "./video-thumbnail.tsx";
+import { cn } from "../../helpers";
+
+import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 // 文件图标组件
 function FileIcon({ type }: { type: FileTypes }): ReactElement {
   switch (type) {
     case FileTypes.IMAGE:
-      return <ImageIcon className="ui-w-full ui-h-full bg-gray-200" />;
+      return <ImageIcon className="ui-size-full bg-gray-200" />;
     case FileTypes.VIDEO:
-      return <VideoIcon className="ui-w-full ui-h-full bg-gray-300" />;
+      return <VideoIcon className="ui-size-full bg-gray-300" />;
     case FileTypes.PDF:
-      return <FileTextIcon className="ui-w-full ui-h-full bg-gray-400" />;
+      return <FileTextIcon className="ui-size-full bg-gray-400" />;
     case FileTypes.AUDIO:
-      return <AudioLinesIcon className="ui-w-full ui-h-full bg-gray-400" />;
+      return <AudioLinesIcon className="ui-size-full bg-gray-400" />;
     default:
-      return <File className="ui-w-full ui-h-full bg-gray-400" />;
+      return <File className="ui-size-full bg-gray-400" />;
   }
 }
 
@@ -60,7 +59,7 @@ const getFileTypeIcon = (
     return <PDFThumbnail src={getThumbnailUrl(file)} />;
   }
   if (resolvedFileType === FileTypes.RIVE) {
-    return <Rive className="ui-w-full ui-h-full" src={getThumbnailUrl(file)} />;
+    return <Rive className="ui-size-full" src={getThumbnailUrl(file)} />;
   }
   return <FileIcon type={resolvedFileType} />;
 };

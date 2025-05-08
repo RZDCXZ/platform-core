@@ -4,9 +4,8 @@ import { IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { SessionDoc } from "../entities/session.entity";
-
 import { UpdateSessionDto } from "./update-session.dto";
+import { SessionDoc } from "../entities/session.entity";
 
 const sortParams = getSortParams(SessionDoc);
 export class ListSessionQuery extends IntersectionType(

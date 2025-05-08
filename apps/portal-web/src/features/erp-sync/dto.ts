@@ -1,5 +1,3 @@
-import type { ERPSyncRecord as BaseERPSyncRecord } from "@haivivi/portal-sdk-ts-fetch";
-
 import { erpSyncWdtConfig } from "@/config/erp-sync/wdt";
 
 import type {
@@ -8,6 +6,7 @@ import type {
   SyncSource,
   SyncStatus,
 } from "./types";
+import type { ERPSyncRecord as BaseERPSyncRecord } from "@haivivi/portal-sdk-ts-fetch";
 
 export function toERPSyncRecord(
   erpSyncRecord: BaseERPSyncRecord,
@@ -27,10 +26,22 @@ export function toERPSyncRecord(
 }
 
 export const ERPStatusUiList = [
-  { value: "PENDING", text: "待处理" },
-  { value: "SYNCING", text: "处理中" },
-  { value: "SUCCESS", text: "已完成" },
-  { value: "FAILED", text: "失败" },
+  {
+    value: "PENDING",
+    text: "待处理",
+  },
+  {
+    value: "SYNCING",
+    text: "处理中",
+  },
+  {
+    value: "SUCCESS",
+    text: "已完成",
+  },
+  {
+    value: "FAILED",
+    text: "失败",
+  },
 ];
 // 导入状态文本转换
 export const toERPSyncRecordStatusText = (status: SyncStatus) => {

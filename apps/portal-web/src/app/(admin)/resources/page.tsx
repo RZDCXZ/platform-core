@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -12,6 +11,8 @@ import { listAllResource, listAllResourceLabel } from "./action";
 import { ResourceTable } from "./resource-table";
 import ResourceSearchBar from "./resource.search";
 import { ResourceProvider } from "./use-resource";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "资源管理 - Portal",
@@ -54,8 +55,14 @@ async function ResourceListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "资源管理", active: true },
-        { label: "所有资源", active: true },
+        {
+          label: "资源管理",
+          active: true,
+        },
+        {
+          label: "所有资源",
+          active: true,
+        },
       ]}
       title="所有资源"
     >

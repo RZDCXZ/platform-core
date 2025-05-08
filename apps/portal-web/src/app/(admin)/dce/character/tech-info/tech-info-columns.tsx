@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -13,8 +12,10 @@ import { Trash } from "@repo/ui/icons";
 import {
   editCharacterBaseInfoSchema,
   editCharacterTechInfoSchema,
-} from "../schema";
-import { Character } from "@/features/character";
+} from "@/app/(admin)/dce/character/schema";
+import { type Character } from "@/features/character";
+
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -62,9 +63,7 @@ export const getTechInfoColumns = ({
         table={table}
         updateField={handleUpdate}
         value={row.original.voice?.id}
-        valueTransformForTable={(value) => {
-          return value ? { id: value } : null;
-        }}
+        valueTransformForTable={(value) => (value ? { id: value } : null)}
       />
     ),
   }),
@@ -99,9 +98,7 @@ export const getTechInfoColumns = ({
         table={table}
         updateField={handleUpdate}
         value={row.original.tunedLLM?.id}
-        valueTransformForTable={(value) => {
-          return value ? { id: value } : null;
-        }}
+        valueTransformForTable={(value) => (value ? { id: value } : null)}
       />
     ),
   }),

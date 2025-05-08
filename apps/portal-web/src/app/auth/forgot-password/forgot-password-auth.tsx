@@ -1,13 +1,12 @@
 "use client";
 
-import React from "react";
-
 import { Button } from "@repo/ui/button";
 import { Checkbox } from "@repo/ui/checkbox";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
 import { Mail, MailPlus } from "@repo/ui/icons";
 import Link from "next/link";
+import React from "react";
 
 import { routes } from "@/lib/route";
 
@@ -37,7 +36,7 @@ function ForgotPasswordAuth() {
           <Checkbox color="primary" id="agreement" name="agreement" size="xs" />
           <label htmlFor="agreement">
             I agree with{" "}
-            <span className="cursor-pointer text-primary underline">
+            <span className="text-primary cursor-pointer underline">
               terms and conditions
             </span>
           </label>
@@ -55,7 +54,7 @@ function ForgotPasswordAuth() {
           Send a reset link
         </Button>
       </div>
-      <p className="mt-4 text-center text-sm text-base-content/80 md:mt-6">
+      <p className="text-base-content/80 mt-4 text-center text-sm md:mt-6">
         I have already to{" "}
         <Link
           className="text-primary hover:underline"

@@ -1,15 +1,16 @@
 "use client";
 
-import type { ForwardedRef, ReactElement } from "react";
 import { forwardRef } from "react";
 
-import type { SelectElementProps } from "../plugins/select-element";
 import SelectElement from "../plugins/select-element";
+
+import type { SelectElementProps } from "../plugins/select-element";
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { ForwardedRef, ReactElement } from "react";
 
 export interface SelectOption {
   value: string | number;

@@ -1,5 +1,6 @@
-import type { BadgeProps } from "./badge";
 import Badge from "./badge";
+
+import type { BadgeProps } from "./badge";
 
 export { Badge };
 

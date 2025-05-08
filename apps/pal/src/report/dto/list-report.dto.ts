@@ -11,9 +11,8 @@ import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { ReportDoc } from "../entities/report.entity";
-
 import { CreateReportDto } from "./create-report.dto";
+import { ReportDoc } from "../entities/report.entity";
 
 const sortParams = getSortParams(ReportDoc);
 

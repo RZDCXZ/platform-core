@@ -80,7 +80,10 @@ export class PalAppSubscriptionDoc {
   /**
    * 续订状态
    */
-  @ApiProperty({ enum: SubscriptionStatusEnum, enumName: "SubscriptionStatus" })
+  @ApiProperty({
+    enum: SubscriptionStatusEnum,
+    enumName: "SubscriptionStatus",
+  })
   status: SubscriptionStatus;
 
   /**
@@ -88,7 +91,10 @@ export class PalAppSubscriptionDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannelEnum)
-  @ApiProperty({ enum: PlanChannelEnum, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannelEnum,
+    enumName: "PlanChannel",
+  })
   channel: PlanChannel;
 
   /**

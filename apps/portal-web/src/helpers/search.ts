@@ -1,8 +1,9 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { SortingState } from "@repo/ui/data-table";
 import { parse, stringify } from "qs";
 
 import type { SearchParamsType } from "@/types/search";
+
+import type { SortingState } from "@repo/ui/data-table";
 
 /**
  * 解析 URL 参数并填充表单
@@ -106,7 +107,10 @@ export function getLimitAndOffset(
 ): { limit: number; offset: number } {
   const limit = pageSize;
   const offset = pageIndex * pageSize;
-  return { limit, offset };
+  return {
+    limit,
+    offset,
+  };
 }
 
 /**
@@ -155,6 +159,9 @@ export function stringToSortingState(sortingStr: string): SortingState {
     .map((part) => {
       const desc = part.startsWith("-");
       const id = desc ? part.slice(1) : part; // 如果是降序，去掉 "-"
-      return { id, desc };
+      return {
+        id,
+        desc,
+      };
     });
 }

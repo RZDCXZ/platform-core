@@ -1,7 +1,8 @@
-import type { InputHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
+import type { InputHTMLAttributes, ReactElement } from "react";
 
 export type RadioTabProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

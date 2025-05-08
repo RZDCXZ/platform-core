@@ -1,9 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { Reseller } from "@/features/reseller";
@@ -16,8 +15,10 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
 import { deleteResellerById } from "./action";
-import type { SearchResellerSchemaType } from "./schema";
 import { searchResellerSchema } from "./schema";
+
+import type { SearchResellerSchemaType } from "./schema";
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   resellers: Reseller[];

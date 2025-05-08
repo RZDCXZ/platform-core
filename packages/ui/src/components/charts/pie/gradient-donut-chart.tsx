@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface GradientDonutChartProps {
   className?: string;
@@ -22,8 +22,8 @@ function GradientDonutChart({
   labels,
   title,
 }: GradientDonutChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       chart: {
         toolbar: {
           show: false,
@@ -93,8 +93,9 @@ function GradientDonutChart({
       labels,
       colors,
       series: seriesData,
-    };
-  }, [theme, seriesData, colors, labels, title]);
+    }),
+    [theme, seriesData, colors, labels, title],
+  );
 
   return (
     <div className={cn("gradient-donut-chart", className)}>

@@ -250,7 +250,7 @@ export class GearService {
     if (dto.v !== 1) {
       throw new BadRequestException({
         code: errCodes.VERSION_NOT_MATCH,
-        message: `VERSION NOT MATCH.`,
+        message: "VERSION NOT MATCH.",
         details: [
           {
             message: `Version ${dto.v} not match.`,
@@ -274,7 +274,7 @@ export class GearService {
     if (dto.version !== 1) {
       throw new BadRequestException({
         code: errCodes.VERSION_NOT_MATCH,
-        message: `VERSION NOT MATCH.`,
+        message: "VERSION NOT MATCH.",
         details: [
           {
             message: `Version ${dto.version} not match.`,

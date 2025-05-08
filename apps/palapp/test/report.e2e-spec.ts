@@ -55,7 +55,10 @@ describe("Report (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -124,7 +127,7 @@ describe("Report (e2e)", () => {
     await app.close();
   });
 
-  it(`List reports`, async () => {
+  it("List reports", async () => {
     // 获取报告列表(无数据)
     const listReportResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice1.id}/reports`)
@@ -156,7 +159,7 @@ describe("Report (e2e)", () => {
       .expect(403);
   });
 
-  it(`Get report`, async () => {
+  it("Get report", async () => {
     // 获取报告(成功)
     const reportResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/reports/${report.id}`)

@@ -10,7 +10,10 @@ import { FeedbackService } from "./feedback.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Feedback.name, schema: FeedbackSchema },
+      {
+        name: Feedback.name,
+        schema: FeedbackSchema,
+      },
     ]),
     UserModule,
   ],

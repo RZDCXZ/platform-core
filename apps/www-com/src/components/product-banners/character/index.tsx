@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -22,11 +21,11 @@ export function ProductCharacter({ lang }: ComponentProps) {
 
   return (
     <div
-      className=" customMobile:hidden w-full bg-white text-black text-center font-semibold overflow-hidden"
+      className="customMobile:hidden w-full overflow-hidden bg-white text-center font-semibold text-black"
       style={{ height: bannerHeight }}
     >
       <div
-        className=" flex flex-col justify-center items-center"
+        className="flex flex-col items-center justify-center"
         style={{ scale, transformOrigin: "top center" }}
       >
         <div className="h-4" />
@@ -52,7 +51,7 @@ export function ProductCharacter({ lang }: ComponentProps) {
                 />
                 <div className="w-3" />
                 <MagicWords
-                  className="w-full flex justify-start items-center -mt-6"
+                  className="-mt-6 flex w-full items-center justify-start"
                   delay={0.02}
                   displayType="block"
                   endColor="#ff3c00"
@@ -67,7 +66,7 @@ export function ProductCharacter({ lang }: ComponentProps) {
 
             <div className="h-4" />
 
-            <div className=" w-[1320px] text-2xl font-light leading-8">
+            <div className="w-[1320px] text-2xl font-light leading-8">
               <div>
                 Each classic character within Bubblepal comes to life with
                 captivating voices and rich, immersive backstories. Dive into a
@@ -102,7 +101,7 @@ export function ProductCharacter({ lang }: ComponentProps) {
                 <div className="w-2" />
                 <div>
                   <MagicWords
-                    className="w-full flex justify-start items-center font-normal "
+                    className="flex w-full items-center justify-start font-normal"
                     delay={0.05}
                     displayType="linear"
                     endColor="#EC655C"
@@ -119,7 +118,7 @@ export function ProductCharacter({ lang }: ComponentProps) {
 
             <div className="h-4" />
 
-            <div className=" w-[10200px] text-2xl font-light leading-8">
+            <div className="w-[10200px] text-2xl font-light leading-8">
               <div>
                 支持众多角色，每个角色不仅仅是形象和声音的变化，在背后更是拥有着不同故事与性格。
               </div>
@@ -146,11 +145,11 @@ export function ProductCharacterMobile({ lang }: ComponentProps) {
   }, [scale]);
   return (
     <div
-      className=" customDesktop:hidden w-full  bg-white overflow-hidden"
+      className="customDesktop:hidden w-full overflow-hidden bg-white"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center text-black font-light text-[13px] leading-[18px]"
+        className="flex size-full flex-col items-center justify-start text-[13px] font-light leading-[18px] text-black"
         style={{ scale, transformOrigin: "center" }}
       >
         {lang === "en" ? (
@@ -206,7 +205,7 @@ export function ProductCharacterMobile({ lang }: ComponentProps) {
               totalDelay={0.45}
             />
             <MagicWords
-              className="flex justify-center items-center"
+              className="flex items-center justify-center"
               delay={0.05}
               displayType="block"
               fontFamily="Muyao"

@@ -9,7 +9,7 @@ interface ComponentProps {
 
 export default function MdBanner({ content }: ComponentProps) {
   return (
-    <div className="w-full flex justify-center max-w-[860px]">
+    <div className="flex w-full max-w-[860px] justify-center">
       <MdPage content={content} />
     </div>
   );

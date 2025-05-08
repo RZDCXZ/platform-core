@@ -1,8 +1,5 @@
 "use client";
 
-import type { HTMLAttributes } from "react";
-import { useEffect, useRef, useState } from "react";
-
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import {
   draggable,
@@ -16,15 +13,18 @@ import {
 import { Button } from "@repo/ui/button";
 import { FormUpload } from "@repo/ui/forms";
 import { Grid, X } from "@repo/ui/icons";
-import type { Control, UseFieldArrayRemove } from "react-hook-form";
+import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
-import type { z } from "zod";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { permissions } from "@/lib/route";
 
 import { DropIndicator } from "./drop-indicator";
+
 import type { formSchema } from "./schema";
+import type { HTMLAttributes } from "react";
+import type { Control, UseFieldArrayRemove } from "react-hook-form";
+import type { z } from "zod";
 
 // 直接推断 ImageField 类型
 type ImageField = z.infer<typeof formSchema>["items"][number] & { id: string };
@@ -68,7 +68,10 @@ export interface TFieldData extends Record<string | symbol, unknown> {
 }
 
 export function getFieldData(field: ImageField): TFieldData {
-  return { [fileDataKey]: true, fieldId: field.id };
+  return {
+    [fileDataKey]: true,
+    fieldId: field.id,
+  };
 }
 
 export function isFieldData(
@@ -124,7 +127,10 @@ export function AdInputItem({
         },
         onDragEnter({ self }) {
           const closestEdge = extractClosestEdge(self.data);
-          setState({ type: "is-dragging-over", closestEdge });
+          setState({
+            type: "is-dragging-over",
+            closestEdge,
+          });
         },
         onDrag({ self }) {
           const closestEdge = extractClosestEdge(self.data);
@@ -138,7 +144,10 @@ export function AdInputItem({
             ) {
               return current;
             }
-            return { type: "is-dragging-over", closestEdge };
+            return {
+              type: "is-dragging-over",
+              closestEdge,
+            };
           });
         },
         onDragLeave() {
@@ -155,7 +164,7 @@ export function AdInputItem({
     <div className="relative">
       <div
         // Adding data-attribute as a way to query for this for our post drop flash
-        className={`lg:w-1/3 flex items-center justify-start gap-3 relative hover:bg-slate-100 hover:cursor-grab ${
+        className={`relative flex items-center justify-start gap-3 hover:cursor-grab hover:bg-slate-100 lg:w-1/3 ${
           stateStyles[state.type] ?? ""
         }`}
         data-field-id={field.id}
@@ -170,7 +179,7 @@ export function AdInputItem({
         >
           <Grid size={16} />
         </Button>
-        <div className="form-control flex-grow">
+        <div className="form-control grow">
           <FormUpload
             accept="image/*"
             control={control}
@@ -183,7 +192,9 @@ export function AdInputItem({
             uploadItemClassName="!w-[640px] !h-[200px]"
           />
         </div>
-        <PermissionGuard requiredPermissions={[permissions.portalWebsiteConfig.delete]}>
+        <PermissionGuard
+          requiredPermissions={[permissions.portalWebsiteConfig.delete]}
+        >
           <Button
             aria-label="Delete image"
             className="!text-error/70 hover:!bg-error/20"

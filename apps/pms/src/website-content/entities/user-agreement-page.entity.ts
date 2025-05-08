@@ -17,7 +17,11 @@ export class UserAgreementPageDoc {
 
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: MarkdownContent.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: MarkdownContent.name,
+    autopopulate: true,
+  })
   markdownContent: MarkdownContent;
 }
 export const UserAgreementPageSchema = helper(

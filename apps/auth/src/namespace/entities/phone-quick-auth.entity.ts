@@ -65,7 +65,10 @@ export class PhoneQuickAuthDoc {
    */
   @IsOptional()
   @IsEnum(PhoneQuickAuthStatus)
-  @ApiProperty({ enum: PhoneQuickAuthStatus, enumName: "PhoneQuickAuthStatus" })
+  @ApiProperty({
+    enum: PhoneQuickAuthStatus,
+    enumName: "PhoneQuickAuthStatus",
+  })
   @Prop({ default: PhoneQuickAuthStatus.CLOSED })
   status?: PhoneQuickAuthStatus;
 

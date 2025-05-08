@@ -128,7 +128,7 @@ describe("reset password (e2e)", () => {
     expect(resetPasswordResp.statusCode).toBe(400);
   });
 
-  it(`reset password by phone success`, async () => {
+  it("reset password by phone success", async () => {
     // 获取手机验证码
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaBySms")

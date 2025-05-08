@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import { PageContainer } from "@/components/page-container";
 import { parsePaginationParams } from "@/helpers/search";
@@ -8,6 +7,8 @@ import type { SearchParamsType } from "@/types/search";
 import { listAllPartners } from "./action";
 import { PartnerTable } from "./partner-table";
 import { PartnersProvider } from "./use-partners";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "合作伙伴 - Portal",
@@ -31,7 +32,12 @@ async function PartnerListPage({
 
   return (
     <PageContainer
-      breadCrumbItems={[{ label: "合作伙伴管理", active: true }]}
+      breadCrumbItems={[
+        {
+          label: "合作伙伴管理",
+          active: true,
+        },
+      ]}
       title="合作伙伴管理"
     >
       <PartnersProvider

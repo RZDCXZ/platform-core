@@ -59,7 +59,10 @@ export class GearDoc extends MongoBaseDoc {
    * 激活时间
    */
   @IsOptional()
-  @Prop({ type: Date, index: true })
+  @Prop({
+    type: Date,
+    index: true,
+  })
   firstSeenAt?: Date;
 
   /**
@@ -74,7 +77,10 @@ export class GearDoc extends MongoBaseDoc {
    * 最近活跃时间
    */
   @IsOptional()
-  @Prop({ type: Date, index: true })
+  @Prop({
+    type: Date,
+    index: true,
+  })
   lastSeenAt?: Date;
 
   @IsOptional()
@@ -88,16 +94,34 @@ export class Gear extends IntersectionType(GearDoc, MongoEntity) {}
 export type GearDocument = Gear & Document;
 
 GearSchema.index(
-  { projectId: 1, eid: 1 },
-  { unique: true, partialFilterExpression: { eid: { $exists: true } } },
+  {
+    projectId: 1,
+    eid: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: { eid: { $exists: true } },
+  },
 );
 GearSchema.index(
-  { projectId: 1, sn: 1 },
-  { unique: true, partialFilterExpression: { sn: { $exists: true } } },
+  {
+    projectId: 1,
+    sn: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: { sn: { $exists: true } },
+  },
 );
 GearSchema.index(
-  { projectId: 1, userScope: 1 },
-  { unique: false, partialFilterExpression: { userScope: { $exists: true } } },
+  {
+    projectId: 1,
+    userScope: 1,
+  },
+  {
+    unique: false,
+    partialFilterExpression: { userScope: { $exists: true } },
+  },
 );
 
 export class GearSignToken {

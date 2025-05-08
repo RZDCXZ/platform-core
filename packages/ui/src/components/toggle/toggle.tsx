@@ -1,12 +1,13 @@
-import type { InputHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { InputHTMLAttributes, ReactElement } from "react";
 
 export type ToggleProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> &
   IComponentBaseProps & {

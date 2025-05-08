@@ -63,7 +63,10 @@ describe("Namespace crud (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -78,12 +81,18 @@ describe("Namespace crud (e2e)", () => {
     );
     await NamespaceModel.ensureIndexes();
 
-    const user = await userService.upsert({ username: "xxxxx", ns: "xxx" });
+    const user = await userService.upsert({
+      username: "xxxxx",
+      ns: "xxx",
+    });
     const jwtpayload: JwtPayload = {
       roles: [Role.ADMIN],
       ns: "",
     };
-    token = jwtService.sign(jwtpayload, { expiresIn: "10s", subject: user.id });
+    token = jwtService.sign(jwtpayload, {
+      expiresIn: "10s",
+      subject: user.id,
+    });
   });
 
   afterEach(async () => {
@@ -91,7 +100,7 @@ describe("Namespace crud (e2e)", () => {
     await app.close();
   });
 
-  it(`Create namespace`, async () => {
+  it("Create namespace", async () => {
     // 无效的 ns
     const invalidNs = [
       "123",
@@ -180,7 +189,7 @@ describe("Namespace crud (e2e)", () => {
       .expect(404);
   });
 
-  it(`List namespaces`, async () => {
+  it("List namespaces", async () => {
     await namespaceService.create({
       name: faker.company.name(),
       key: "aaa",
@@ -203,7 +212,7 @@ describe("Namespace crud (e2e)", () => {
       ns: "aaa",
     };
     const resp1 = await request(app.getHttpServer())
-      .get(`/namespaces`)
+      .get("/namespaces")
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(jwtPayload1, {
@@ -222,7 +231,7 @@ describe("Namespace crud (e2e)", () => {
       ns: "aaa",
     };
     const resp2 = await request(app.getHttpServer())
-      .get(`/namespaces?parent_scope=aaa/bbb`)
+      .get("/namespaces?parent_scope=aaa/bbb")
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(jwtPayload2, {
@@ -236,7 +245,7 @@ describe("Namespace crud (e2e)", () => {
     expect(resp2.body).toHaveLength(1);
   });
 
-  it(`get namespace`, async () => {
+  it("get namespace", async () => {
     const ns1 = await namespaceService.create({
       name: faker.company.name(),
       key: "aaa",
@@ -290,8 +299,11 @@ describe("Namespace crud (e2e)", () => {
     expect(founded1.id).toBe(ns1.id);
   });
 
-  it(`Update namesapce`, async () => {
-    await namespaceService.create({ name: faker.company.name(), key: "aaa" });
+  it("Update namesapce", async () => {
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: "aaa",
+    });
     const ns2 = await namespaceService.create({
       name: faker.company.name(),
       key: "bbb",
@@ -324,8 +336,11 @@ describe("Namespace crud (e2e)", () => {
     expect(update2.name).toBe("test name");
   });
 
-  it(`Delete namespace`, async () => {
-    await namespaceService.create({ name: faker.company.name(), key: "aaa" });
+  it("Delete namespace", async () => {
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: "aaa",
+    });
     const ns2 = await namespaceService.create({
       name: faker.company.name(),
       key: "bbb",
@@ -352,8 +367,11 @@ describe("Namespace crud (e2e)", () => {
     expect(await namespaceService.get(ns2.id)).toBeNull();
   });
 
-  it(`List scopes`, async () => {
-    await namespaceService.create({ name: faker.company.name(), key: "aaa" });
+  it("List scopes", async () => {
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: "aaa",
+    });
     await namespaceService.create({
       name: faker.company.name(),
       key: "bbb",
@@ -371,7 +389,7 @@ describe("Namespace crud (e2e)", () => {
       ns: "aaa",
     };
     const resp2 = await request(app.getHttpServer())
-      .get(`/scopes`)
+      .get("/scopes")
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(jwtPayload2, {

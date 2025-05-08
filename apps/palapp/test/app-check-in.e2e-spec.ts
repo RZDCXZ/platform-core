@@ -33,12 +33,15 @@ describe("AppCheckIn (e2e)", () => {
         AuthClientModule,
         UserModule,
         ThrottlerModule.forRootAsync({
-          useFactory: () => {
-            return {
-              throttlers: [{ ttl: seconds(60), limit: 10 }],
-              storage: new ThrottlerStorageRedisService(settings.redis),
-            };
-          },
+          useFactory: () => ({
+            throttlers: [
+              {
+                ttl: seconds(60),
+                limit: 10,
+              },
+            ],
+            storage: new ThrottlerStorageRedisService(settings.redis),
+          }),
         }),
       ],
       providers: [
@@ -51,7 +54,10 @@ describe("AppCheckIn (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -76,14 +82,14 @@ describe("AppCheckIn (e2e)", () => {
     await app.close();
   });
 
-  it(`app checkIn`, async () => {
+  it("app checkIn", async () => {
     const expectResult = {
       type: "DAILY_APP_CHECK_IN",
       checkInAt: dayjs().tz().startOf("day").toISOString(),
       userId: user.id,
     };
     const appCheckInResp = await request(app.getHttpServer())
-      .post(`/app-check-in`)
+      .post("/app-check-in")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -94,7 +100,7 @@ describe("AppCheckIn (e2e)", () => {
     expect(appCheckInResult).toMatchObject(expectResult);
 
     const userCheckInRecordsResp = await request(app.getHttpServer())
-      .get(`/user-check-in-records?_sort=-createAt`)
+      .get("/user-check-in-records?_sort=-createAt")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -105,7 +111,7 @@ describe("AppCheckIn (e2e)", () => {
     expect(userCheckInRecords[0]).toMatchObject(expectResult);
 
     const pointBalanceChangesResp = await request(app.getHttpServer())
-      .get(`/point-balance-changes?_sort=-createAt`)
+      .get("/point-balance-changes?_sort=-createAt")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

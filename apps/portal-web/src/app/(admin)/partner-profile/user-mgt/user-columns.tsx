@@ -27,7 +27,7 @@ export const getUserColumns = ({
   columnHelper.accessor("roles", {
     header: "许可角色",
     cell: ({ row }) => (
-      <div className="flex gap-3 flex-wrap">
+      <div className="flex flex-wrap gap-3">
         {row.original.roles?.map((role, index) => (
           <Badge
             className="!text-base-content/80"

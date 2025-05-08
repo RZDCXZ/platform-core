@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
 import Image from "next/image";
-
+import { useEffect, useRef, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useWindowSizeContext } from "src/contexts";
@@ -46,36 +44,36 @@ export function ProductConversation({ lang }: ComponentProps) {
 
   return (
     <div
-      className=" customMobile:hidden bg-white w-full text-black  overflow-hidden"
+      className="customMobile:hidden w-full overflow-hidden bg-white text-black"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-[1066px] flex flex-col justify-center items-center  relative "
+        className="relative flex h-[1066px] w-full flex-col items-center justify-center"
         style={{ scale, transformOrigin: "top" }}
       >
         <Image
           alt="cloud"
-          className=" absolute top-1/2 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 "
+          className="absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
           height={735}
           id="cloud"
           src="/assets/cloud-2.svg"
           width={1211}
         />
         <div
-          className=" w-[780px] h-[1036px] absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
+          className="absolute left-1/2 top-1/2 z-20 h-[1036px] w-[780px] -translate-x-1/2 -translate-y-1/2"
           id="toy"
         >
           <Image
             alt="toy"
-            className="w-full h-full top-0 left-0 absolute"
+            className="absolute left-0 top-0 size-full"
             fill
             src="/assets/toy.svg"
           />
-          <div className=" w-[600px] h-[640px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute z-10">
+          <div className="absolute left-1/2 top-1/2 z-10 h-[640px] w-[600px] -translate-x-1/2 -translate-y-1/2">
             <MouseMoveImageContainer>
               <Image
                 alt="Shop Now"
-                className="z-30 cursor-pointer "
+                className="z-30 cursor-pointer"
                 height={120}
                 src={
                   lang === "en"
@@ -87,26 +85,26 @@ export function ProductConversation({ lang }: ComponentProps) {
             </MouseMoveImageContainer>
           </div>
         </div>
-        <div className=" absolute top-0 left-0 w-full h-full z-10" ref={ref}>
+        <div className="absolute left-0 top-0 z-10 size-full" ref={ref}>
           <div
-            className="absolute w-full h-[2132px] flex flex-col justify-start items-center left-0 top-0"
+            className="absolute left-0 top-0 flex h-[2132px] w-full flex-col items-center justify-start"
             ref={childRef}
           >
             <div className="h-[72px]" />
             {lang === "en" ? (
-              <div className="relative w-[600px] h-[768px] flex flex-col justify-start items-center">
+              <div className="relative flex h-[768px] w-[600px] flex-col items-center justify-start">
                 <Image
                   alt="magic-wand"
-                  className=" absolute -left-12 -top-8 opacity-0 animate__animated animate__fadeInUp"
+                  className="animate__animated animate__fadeInUp absolute -left-12 -top-8 opacity-0"
                   height={138}
                   src="/assets/magic-wand.svg"
                   width={231}
                 />
                 <div className="h-[72px]" />
-                <div className=" flex justify-center items-center">
+                <div className="flex items-center justify-center">
                   <div className="w-14" />
                   <MagicWords
-                    className=" flex justify-start items-center font-bold"
+                    className="flex items-center justify-start font-bold"
                     delay={0.02}
                     fontSize={60}
                     fromColor="black"
@@ -116,7 +114,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                   />
                   <div className="w-6" />
                   <MagicWords
-                    className="w-full flex justify-start items-center -mt-10"
+                    className="-mt-10 flex w-full items-center justify-start"
                     delay={0.02}
                     displayType="block"
                     endColor="#ff3c00"
@@ -128,7 +126,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                   />
                 </div>
                 <MagicWords
-                  className=" flex justify-start items-center font-bold"
+                  className="flex items-center justify-start font-bold"
                   delay={0.02}
                   fontSize={60}
                   fromColor="black"
@@ -138,17 +136,17 @@ export function ProductConversation({ lang }: ComponentProps) {
                 />
               </div>
             ) : (
-              <div className="relative  w-[480px] h-[768px] flex flex-col justify-start items-center">
+              <div className="relative flex h-[768px] w-[480px] flex-col items-center justify-start">
                 <Image
                   alt="magic-wand"
-                  className=" absolute left-0 -top-8 opacity-0 animate__animated animate__fadeInUp"
+                  className="animate__animated animate__fadeInUp absolute -top-8 left-0 opacity-0"
                   height={128}
                   src="/assets/magic-wand.svg"
                   width={174}
                 />
                 <div className="h-[80px]" />
                 <MagicWords
-                  className="w-full flex justify-start items-center -mt-10 ml-[280px]"
+                  className="-mt-10 ml-[280px] flex w-full items-center justify-start"
                   delay={0.05}
                   displayType="linear"
                   endColor="#EC655C"
@@ -161,7 +159,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                 />
                 <div className="h-2" />
                 <MagicWords
-                  className=" flex justify-start items-center font-bold"
+                  className="flex items-center justify-start font-bold"
                   delay={0.05}
                   fontSize={60}
                   fromColor="black"
@@ -172,13 +170,13 @@ export function ProductConversation({ lang }: ComponentProps) {
               </div>
             )}
             <div
-              className={`w-full flex-grow relative opacity-0 ${isBounce ? "animate__animated animate__fadeIn" : "opacity-0"}`}
+              className={`relative w-full grow opacity-0 ${isBounce ? "animate__animated animate__fadeIn" : "opacity-0"}`}
               style={{ animationDelay: "300ms" }}
             >
               {lang === "en" ? (
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-[746px] -translate-y-[268px] ">
+                <div className="absolute left-1/2 top-1/2 -translate-x-[746px] -translate-y-[268px]">
                   <MagicWords
-                    className=" flex justify-start items-center font-bold"
+                    className="flex items-center justify-start font-bold"
                     delay={0.02}
                     fontSize={60}
                     fromColor="black"
@@ -186,7 +184,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                     text="Strange ideas"
                   />
                   <MagicWords
-                    className=" flex justify-start items-center font-bold"
+                    className="flex items-center justify-start font-bold"
                     delay={0.02}
                     fontSize={60}
                     fromColor="black"
@@ -196,9 +194,9 @@ export function ProductConversation({ lang }: ComponentProps) {
                   />
                 </div>
               ) : (
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-[746px] -translate-y-[268px] ">
+                <div className="absolute left-1/2 top-1/2 -translate-x-[746px] -translate-y-[268px]">
                   <MagicWords
-                    className=" flex justify-start items-center font-bold"
+                    className="flex items-center justify-start font-bold"
                     delay={0.05}
                     fontSize={60}
                     fromColor="black"
@@ -206,7 +204,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                     text="奇特的想法，"
                   />
                   <MagicWords
-                    className=" flex justify-start items-center font-bold"
+                    className="flex items-center justify-start font-bold"
                     delay={0.05}
                     fontSize={60}
                     fromColor="black"
@@ -216,10 +214,10 @@ export function ProductConversation({ lang }: ComponentProps) {
                   />
                 </div>
               )}
-              <div className="absolute w-[477px] h-[309px] top-1/2 left-1/2 transform -translate-x-[748px] translate-y-6">
+              <div className="absolute left-1/2 top-1/2 h-[309px] w-[477px] -translate-x-[748px] translate-y-6">
                 <Image
                   alt="conversation"
-                  className={`  ${isBounce ? styles.bounce : ""} w-full h-full`}
+                  className={` ${isBounce ? styles.bounce : ""} size-full`}
                   height={206}
                   src={
                     lang === "en"
@@ -230,10 +228,10 @@ export function ProductConversation({ lang }: ComponentProps) {
                   width={319}
                 />
               </div>
-              <div className="absolute w-[399px] h-[438px] top-1/2 left-1/2 transform translate-x-[136px] -translate-y-[410px] ">
+              <div className="absolute left-1/2 top-1/2 h-[438px] w-[399px] -translate-y-[410px] translate-x-[136px]">
                 <Image
                   alt="conversation"
-                  className={`${isBounce ? styles.bounce : ""} w-full h-full`}
+                  className={`${isBounce ? styles.bounce : ""} size-full`}
                   height={292}
                   src={
                     lang === "en"
@@ -243,10 +241,10 @@ export function ProductConversation({ lang }: ComponentProps) {
                   width={266}
                 />
               </div>
-              <div className="absolute w-[462px] h-[279px] top-1/2 left-1/2 transform translate-x-[298px]  ">
+              <div className="absolute left-1/2 top-1/2 h-[279px] w-[462px] translate-x-[298px]">
                 <Image
                   alt="conversation"
-                  className={` ${isBounce ? styles.bounce : ""} w-full h-full`}
+                  className={` ${isBounce ? styles.bounce : ""} size-full`}
                   height={185}
                   src={
                     lang === "en"
@@ -274,31 +272,31 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
 
   return (
     <div
-      className=" customDesktop:hidden bg-white w-full text-black overflow-hidden"
+      className="customDesktop:hidden w-full overflow-hidden bg-white text-black"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full relative"
+        className="relative size-full"
         style={{ scale, transformOrigin: "center" }}
       >
-        <div className=" absolute top-1/2 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 w-[430px] h-[518px] bg-[url('/assets/cloud-3.svg')]" />
+        <div className="absolute left-1/2 top-1/2 z-0 h-[518px] w-[430px] -translate-x-1/2 -translate-y-1/2 bg-[url('/assets/cloud-3.svg')]" />
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-6 z-20 w-[384px] h-[348px] bg-[url('/assets/toy-mobile.png')] bg-center bg-cover bg-no-repeat"
+          className="absolute left-1/2 top-1/2 z-20 mt-6 h-[348px] w-[384px] -translate-x-1/2 -translate-y-1/2 bg-[url('/assets/toy-mobile.png')] bg-cover bg-center bg-no-repeat"
           style={{ scale, transformOrigin: "center" }}
         />
 
         {lang === "en" ? (
-          <div className="w-full flex flex-col justify-start items-center absolute top-3 left-0 z-10">
-            <div className="w-full h-full flex justify-center items-end">
+          <div className="absolute left-0 top-3 z-10 flex w-full flex-col items-center justify-start">
+            <div className="flex size-full items-end justify-center">
               <Image
                 alt="magic-wand"
-                className=" animate__animated animate__fadeInUp -ml-20"
+                className="animate__animated animate__fadeInUp -ml-20"
                 height={69}
                 src="/assets/magic-wand.svg"
                 width={116}
               />
               <MagicWords
-                className=" flex justify-start items-center font-bold -ml-8"
+                className="-ml-8 flex items-center justify-start font-bold"
                 delay={0.02}
                 fontSize={24}
                 fromColor="black"
@@ -307,7 +305,7 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
                 totalDelay={0.02}
               />
               <MagicWords
-                className=" flex justify-start items-center -mb-3 ml-1"
+                className="-mb-3 ml-1 flex items-center justify-start"
                 delay={0.02}
                 displayType="block"
                 endColor="#ff3c00"
@@ -319,7 +317,7 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
               />
             </div>
             <MagicWords
-              className=" flex justify-start items-center font-bold"
+              className="flex items-center justify-start font-bold"
               delay={0.02}
               fontSize={24}
               fromColor="black"
@@ -329,17 +327,17 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
             />
           </div>
         ) : (
-          <div className="w-full flex flex-col justify-start items-center absolute top-3 left-0 z-10">
-            <div className="w-full h-full flex justify-center items-end -mt-4">
+          <div className="absolute left-0 top-3 z-10 flex w-full flex-col items-center justify-start">
+            <div className="-mt-4 flex size-full items-end justify-center">
               <Image
                 alt="magic-wand"
-                className=" animate__animated animate__fadeInUp -ml-12"
+                className="animate__animated animate__fadeInUp -ml-12"
                 height={69}
                 src="/assets/magic-wand.svg"
                 width={116}
               />
               <MagicWords
-                className=" flex justify-start items-center -mb-6 -ml-6"
+                className="-mb-6 -ml-6 flex items-center justify-start"
                 delay={0.05}
                 displayType="linear"
                 fontFamily="Muyao"
@@ -351,7 +349,7 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
               />
             </div>
             <MagicWords
-              className=" flex justify-start items-center font-bold mt-2"
+              className="mt-2 flex items-center justify-start font-bold"
               delay={0.05}
               fontSize={30}
               fromColor="black"

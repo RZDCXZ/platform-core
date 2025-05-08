@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface DumbbellColumnChartProps {
   className?: string;
@@ -24,8 +24,8 @@ function DumbbellColumnChart({
   labels,
   seriesData,
 }: DumbbellColumnChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -99,8 +99,9 @@ function DumbbellColumnChart({
           data: seriesData || [],
         },
       ],
-    };
-  }, [theme, primaryColor, labels, seriesData]);
+    }),
+    [theme, primaryColor, labels, seriesData],
+  );
 
   return (
     <div className={cn("dumbbell-column-chart", className)}>

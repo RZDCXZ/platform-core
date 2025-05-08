@@ -1,12 +1,11 @@
-import type { ComponentType, HTMLAttributes, ReactElement } from "react";
-
 import { Tree as BaseTree } from "react-arborist";
 import useResizeObserver from "use-resize-observer";
 
+import { TreeNode } from "./tree-node";
 import { cn } from "../../helpers";
 
-import { TreeNode } from "./tree-node";
 import type { NodeToolbarProps, TreeData } from "./types";
+import type { ComponentType, HTMLAttributes, ReactElement } from "react";
 
 export type TreeProps = HTMLAttributes<HTMLDivElement> & {
   data: TreeData[];

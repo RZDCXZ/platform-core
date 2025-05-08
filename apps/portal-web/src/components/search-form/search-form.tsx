@@ -1,9 +1,8 @@
 "use client";
 
-import React, { type ReactNode } from "react";
-
 import { Button } from "@repo/ui/button";
 import { FormLabel } from "@repo/ui/form";
+import React, { type ReactNode } from "react";
 
 export interface SearchFormColumn {
   /** 表单项标签 */
@@ -42,13 +41,13 @@ export function SearchForm({
   onReset,
 }: SearchFormProps) {
   return (
-    <div className="flex flex-col xl:flex-row gap-2 p-5 bg-base-100 rounded-[8px] ">
+    <div className="bg-base-100 flex flex-col gap-2 rounded-[8px] p-5 xl:flex-row">
       {/* 表单项 */}
-      <div className="flex-1 grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-x-1 gap-y-2">
+      <div className="grid flex-1 grid-cols-1 gap-x-1 gap-y-2 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {columns.map((column) => (
           <div className="grid w-full grid-cols-12" key={column.name}>
             <FormLabel
-              className="col-span-5 !justify-end whitespace-nowrap overflow-hidden text-ellipsis self-start"
+              className="col-span-5 !justify-end self-start truncate"
               htmlFor={column.name}
               title={`${column.label}：`}
             />
@@ -58,7 +57,7 @@ export function SearchForm({
       </div>
 
       {/* 查询和重置按钮 */}
-      <div className="flex items-center justify-end gap-2 xl:self-start ml-6">
+      <div className="ml-6 flex items-center justify-end gap-2 xl:self-start">
         <Button
           color="primary"
           disabled={isLoading}

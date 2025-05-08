@@ -19,7 +19,10 @@ import { MembershipService } from "./membership.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Membership.name, schema: MembershipSchema },
+      {
+        name: Membership.name,
+        schema: MembershipSchema,
+      },
     ]),
     VirtualDeviceModule,
     OrderModule,

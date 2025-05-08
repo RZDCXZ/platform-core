@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
@@ -10,11 +8,13 @@ import {
   type UpdateFieldDto,
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
+import React from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { permissions } from "@/lib/route";
 
 import { wdtWarehouseEditSchema } from "./schema";
+
 import type { ListWarehouse } from "./use-edit-warehouse";
 
 const columnHelper = createColumnHelper<ListWarehouse>();
@@ -25,52 +25,50 @@ export const getEditWarehouseColumns = ({
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
-}) => {
-  return [
-    columnHelper.accessor("name", {
-      header: "仓库名",
-      size: 300,
-      cell: ({ cell, row, table }) => (
-        <EditableCellInput
-          columnId="name"
-          rowIndex={row.index}
-          schema={wdtWarehouseEditSchema.shape.name}
-          table={table}
-          updateField={handleUpdate}
-          value={cell.getValue()}
-        />
-      ),
-    }),
-    columnHelper.accessor("type", {
-      header: "仓库属性",
-      size: 500,
-      cell: ({ row, table }) => (
-        <EditableCellSelect
-          columnId="type"
-          editorProps={{
-            options: [
-              { label: "普通仓", value: "NORMAL" },
-              { label: "售后仓", value: "AFTER_SALE" },
-            ],
-            className: "w-full !w-[500px]",
-          }}
-          rowIndex={row.index}
-          schema={wdtWarehouseEditSchema.shape.type}
-          table={table}
-          updateField={handleUpdate}
-          value={row.original.type}
-        />
-      ),
-    }),
-    columnHelper.display({
-      id: "actions",
-      header: "操作",
-      cell: ({ row }) => (
-        <WarehouseEditTableAction id={row.original.id} onDelete={onDelete} />
-      ),
-    }),
-  ];
-};
+}) => [
+  columnHelper.accessor("name", {
+    header: "仓库名",
+    size: 300,
+    cell: ({ cell, row, table }) => (
+      <EditableCellInput
+        columnId="name"
+        rowIndex={row.index}
+        schema={wdtWarehouseEditSchema.shape.name}
+        table={table}
+        updateField={handleUpdate}
+        value={cell.getValue()}
+      />
+    ),
+  }),
+  columnHelper.accessor("type", {
+    header: "仓库属性",
+    size: 500,
+    cell: ({ row, table }) => (
+      <EditableCellSelect
+        columnId="type"
+        editorProps={{
+          options: [
+            { label: "普通仓", value: "NORMAL" },
+            { label: "售后仓", value: "AFTER_SALE" },
+          ],
+          className: "w-full !w-[500px]",
+        }}
+        rowIndex={row.index}
+        schema={wdtWarehouseEditSchema.shape.type}
+        table={table}
+        updateField={handleUpdate}
+        value={row.original.type}
+      />
+    ),
+  }),
+  columnHelper.display({
+    id: "actions",
+    header: "操作",
+    cell: ({ row }) => (
+      <WarehouseEditTableAction id={row.original.id} onDelete={onDelete} />
+    ),
+  }),
+];
 
 function WarehouseEditTableAction({
   onDelete,

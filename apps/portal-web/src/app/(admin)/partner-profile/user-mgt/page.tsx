@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getLoginUserInfo } from "@/app/action";
@@ -15,6 +14,8 @@ import {
 } from "./action";
 import { PartnerProfileCard } from "./partner-profile-card";
 import { PartnerProfileProvider } from "./use-partner-profile";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "用户管理 - Portal",
@@ -76,8 +77,14 @@ async function PartnerProfilePage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "我的企业", active: true },
-        { label: "用户管理", active: true },
+        {
+          label: "我的企业",
+          active: true,
+        },
+        {
+          label: "用户管理",
+          active: true,
+        },
       ]}
       title="用户管理"
     >

@@ -54,12 +54,15 @@ describe("Family member (e2e)", () => {
         VirtualDeviceModule,
         InvitationModule,
         ThrottlerModule.forRootAsync({
-          useFactory: () => {
-            return {
-              throttlers: [{ ttl: seconds(60), limit: 10 }],
-              storage: new ThrottlerStorageRedisService(settings.redis),
-            };
-          },
+          useFactory: () => ({
+            throttlers: [
+              {
+                ttl: seconds(60),
+                limit: 10,
+              },
+            ],
+            storage: new ThrottlerStorageRedisService(settings.redis),
+          }),
         }),
         CacheModule.register({
           isGlobal: true,
@@ -83,7 +86,10 @@ describe("Family member (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -140,7 +146,7 @@ describe("Family member (e2e)", () => {
     await app.close();
   });
 
-  it(`family members manage`, async () => {
+  it("family members manage", async () => {
     // 邀请家庭成员
     const inviteResp1 = await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/family-members/@invite`)

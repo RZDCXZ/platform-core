@@ -1,5 +1,4 @@
 import { toShortMongoId } from "@repo/ts-utils/helpers";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -10,6 +9,8 @@ import { routes } from "@/lib/route";
 
 import { EditNamespace } from "./edit-namesapce";
 import { EditNamespaceProvider } from "./use-edit-namespace";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "编辑部门",
@@ -35,7 +36,10 @@ async function EditNamespacePage({ params }: { params: { id: string } }) {
     <div>
       <PageTitle
         breadCrumbItems={[
-          { label: "我的企业", active: true },
+          {
+            label: "我的企业",
+            active: true,
+          },
           {
             label: "用户管理",
             path: routes.apps.partnerProfile.user.view.path,
@@ -44,7 +48,10 @@ async function EditNamespacePage({ params }: { params: { id: string } }) {
             label: toShortMongoId(params.id),
             path: routes.apps.partnerProfile.namespace.show.path(params.id),
           },
-          { label: "编辑", active: true },
+          {
+            label: "编辑",
+            active: true,
+          },
         ]}
         title="编辑部门"
       />

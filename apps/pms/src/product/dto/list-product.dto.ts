@@ -9,9 +9,8 @@ import { IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { ProductDoc } from "../entities/product.entity";
-
 import { UpdateProductDto } from "./update-product.dto";
+import { ProductDoc } from "../entities/product.entity";
 
 const sortParams = getSortParams(ProductDoc);
 

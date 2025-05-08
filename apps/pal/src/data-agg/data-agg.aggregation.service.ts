@@ -103,7 +103,10 @@ export class DataAggAggregationService {
         : series;
     }
 
-    return { hourlyEventMatch, gearActiveMatch };
+    return {
+      hourlyEventMatch,
+      gearActiveMatch,
+    };
   }
 
   // 获取角色状态统计数据
@@ -209,7 +212,10 @@ export class DataAggAggregationService {
         },
       )
       .sort((a, b) => b.dailyConversationCountAgg - a.dailyConversationCountAgg)
-      .map((data, index) => ({ ...data, rank: index + 1 }));
+      .map((data, index) => ({
+        ...data,
+        rank: index + 1,
+      }));
   }
 
   // 获取角色排名
@@ -339,7 +345,11 @@ export class DataAggAggregationService {
               {
                 $group: {
                   _id: {
-                    $dateToString: { format, date: "$startTime", timezone },
+                    $dateToString: {
+                      format,
+                      date: "$startTime",
+                      timezone,
+                    },
                   },
                   humanInputWordsTotal: { $sum: "$humanInputWordsTotal" },
                   aiOutputWordsTotal: { $sum: "$aiOutputWordsTotal" },
@@ -355,7 +365,11 @@ export class DataAggAggregationService {
                 $group: {
                   _id: {
                     date: {
-                      $dateToString: { format, date: "$startTime", timezone },
+                      $dateToString: {
+                        format,
+                        date: "$startTime",
+                        timezone,
+                      },
                     },
                     device: "$onlineDevices",
                   },
@@ -373,7 +387,10 @@ export class DataAggAggregationService {
         },
         { $unwind: "$aggregations" },
         {
-          $unwind: { path: "$deviceCounts", preserveNullAndEmptyArrays: true },
+          $unwind: {
+            path: "$deviceCounts",
+            preserveNullAndEmptyArrays: true,
+          },
         },
         {
           $match: {
@@ -421,7 +438,13 @@ export class DataAggAggregationService {
         },
         {
           $group: {
-            _id: { $dateToString: { format, date: "$startTime", timezone } },
+            _id: {
+              $dateToString: {
+                format,
+                date: "$startTime",
+                timezone,
+              },
+            },
             activatedDevicesCount: { $sum: "$activatedDevicesCount" },
           },
         },
@@ -459,8 +482,16 @@ export class DataAggAggregationService {
     gearActiveData: GearAggResult[];
   }> {
     const [hourlyEventData, gearActiveData] = await Promise.all([
-      this.aggregateHourlyEvent({ hourlyEventMatch, timezone, format }),
-      this.aggregateGearActive({ gearActiveMatch, timezone, format }),
+      this.aggregateHourlyEvent({
+        hourlyEventMatch,
+        timezone,
+        format,
+      }),
+      this.aggregateGearActive({
+        gearActiveMatch,
+        timezone,
+        format,
+      }),
     ]);
 
     const gearDataKeys = gearActiveData.map((v) => v.startTime);
@@ -483,7 +514,10 @@ export class DataAggAggregationService {
         totalActivatedDevices,
       });
     }
-    return { hourlyEventData, gearActiveData: filteredGearData };
+    return {
+      hourlyEventData,
+      gearActiveData: filteredGearData,
+    };
   }
 
   // 获取以天为单位的时序图数据
@@ -506,7 +540,10 @@ export class DataAggAggregationService {
     });
 
     const items = this.buildTimelineResult(hourlyEventData, gearActiveData);
-    return items.map(({ date, ...rest }) => ({ ...rest, cutoffDate: date }));
+    return items.map(({ date, ...rest }) => ({
+      ...rest,
+      cutoffDate: date,
+    }));
   }
 
   // 获取以小时为单位的时序图数据
@@ -529,7 +566,10 @@ export class DataAggAggregationService {
     });
 
     const items = this.buildTimelineResult(hourlyEventData, gearActiveData);
-    return items.map(({ date, ...rest }) => ({ ...rest, cutoffTime: date }));
+    return items.map(({ date, ...rest }) => ({
+      ...rest,
+      cutoffTime: date,
+    }));
   }
 
   async getWeeklyTimeline(
@@ -576,7 +616,10 @@ export class DataAggAggregationService {
           end = dayjs.min(dayjs(end), dayjs(endTime)).format("YYYY-MM-DD");
         }
 
-        return { ...rest, cutoffTime: `${begin}_${end}` };
+        return {
+          ...rest,
+          cutoffTime: `${begin}_${end}`,
+        };
       })
       .filter(Boolean)
       .sort((a, b) => {

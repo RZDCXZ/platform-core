@@ -107,7 +107,12 @@ describe("DataAggScheduleService", () => {
     });
 
     (countProjectGearsByScope as jest.Mock).mockResolvedValue({
-      data: [{ userScope: "scope", count: 3 }],
+      data: [
+        {
+          userScope: "scope",
+          count: 3,
+        },
+      ],
     });
   });
 
@@ -139,22 +144,40 @@ describe("DataAggScheduleService", () => {
     const toTime = "2024-01-03";
     const generateDeviceLogs = async () => {
       const users = Array.from({
-        length: faker.number.int({ min: 100, max: 200 }),
+        length: faker.number.int({
+          min: 100,
+          max: 200,
+        }),
       }).map(() => new ObjectId().toString());
       const scopes = Array.from({
-        length: faker.number.int({ min: 5, max: 10 }),
+        length: faker.number.int({
+          min: 5,
+          max: 10,
+        }),
       }).map((_, i) => `scope-${i}`);
       const characters = Array.from({
-        length: faker.number.int({ min: 100, max: 200 }),
+        length: faker.number.int({
+          min: 100,
+          max: 200,
+        }),
       }).map(() => new ObjectId().toString());
       const chatTopics = Array.from({
-        length: faker.number.int({ min: 100, max: 200 }),
+        length: faker.number.int({
+          min: 100,
+          max: 200,
+        }),
       }).map(() => new ObjectId().toString());
       const gears = Array.from({
-        length: faker.number.int({ min: 100, max: 200 }),
+        length: faker.number.int({
+          min: 100,
+          max: 200,
+        }),
       }).map(() => new ObjectId().toString());
       const deviceLogs = Array.from({
-        length: faker.number.int({ min: 100, max: 200 }),
+        length: faker.number.int({
+          min: 100,
+          max: 200,
+        }),
       }).map(() => ({
         source: faker.helpers.arrayElement(Object.values(DeviceLogSource)),
         type: faker.helpers.arrayElement(Object.values(DeviceLogType)),
@@ -162,28 +185,51 @@ describe("DataAggScheduleService", () => {
         userScope: faker.helpers.arrayElement(scopes),
         userIds: faker.helpers.arrayElements(
           users,
-          faker.number.int({ min: 2, max: 5 }),
+          faker.number.int({
+            min: 2,
+            max: 5,
+          }),
         ),
         characterIds: faker.helpers.arrayElements(
           characters,
-          faker.number.int({ min: 2, max: 5 }),
+          faker.number.int({
+            min: 2,
+            max: 5,
+          }),
         ),
         chatTopicIds: faker.helpers.arrayElements(
           chatTopics,
-          faker.number.int({ min: 2, max: 5 }),
+          faker.number.int({
+            min: 2,
+            max: 5,
+          }),
         ),
         gearIds: faker.helpers.arrayElements(
           gears,
-          faker.number.int({ min: 2, max: 5 }),
+          faker.number.int({
+            min: 2,
+            max: 5,
+          }),
         ),
         deviceSeries: faker.helpers.arrayElements(
           [1, 2, 3, 4, 5],
-          faker.number.int({ min: 1, max: 2 }),
+          faker.number.int({
+            min: 1,
+            max: 2,
+          }),
         ),
         payload: JSON.stringify({
-          text: faker.string.alphanumeric({ length: { min: 10, max: 100 } }),
+          text: faker.string.alphanumeric({
+            length: {
+              min: 10,
+              max: 100,
+            },
+          }),
         }),
-        createAt: faker.date.between({ from: fromTime, to: toTime }),
+        createAt: faker.date.between({
+          from: fromTime,
+          to: toTime,
+        }),
       }));
       await deviceLogModel.insertMany(deviceLogs);
       return deviceLogs;
@@ -201,9 +247,24 @@ describe("DataAggScheduleService", () => {
             dayjs.utc(v.createAt).diff(start) >= 0 &&
             dayjs.utc(v.createAt).diff(end) <= 0,
         )
-        .flatMap((v) => v.characterIds.map((c) => ({ ...v, characterIds: c })))
-        .flatMap((v) => v.deviceSeries.map((c) => ({ ...v, deviceSeries: c })))
-        .flatMap((v) => v.chatTopicIds.map((c) => ({ ...v, chatTopicIds: c })))
+        .flatMap((v) =>
+          v.characterIds.map((c) => ({
+            ...v,
+            characterIds: c,
+          })),
+        )
+        .flatMap((v) =>
+          v.deviceSeries.map((c) => ({
+            ...v,
+            deviceSeries: c,
+          })),
+        )
+        .flatMap((v) =>
+          v.chatTopicIds.map((c) => ({
+            ...v,
+            chatTopicIds: c,
+          })),
+        )
         .groupBy(
           (v) =>
             `${v.userScope}:${v.characterIds}:${v.deviceSeries}:${v.chatTopicIds}`,
@@ -248,7 +309,10 @@ describe("DataAggScheduleService", () => {
 
     it("should aggregate data from device log", async () => {
       await generateDeviceLogs();
-      const startTime = faker.date.between({ from: fromTime, to: toTime });
+      const startTime = faker.date.between({
+        from: fromTime,
+        to: toTime,
+      });
       const start = dayjs(startTime).startOf("hour");
       const end = dayjs(startTime).endOf("hour");
       await dataAggScheduleService.aggregateDataFromDeviceLog(
@@ -274,7 +338,10 @@ describe("DataAggScheduleService", () => {
         const key = `${v.userScope}:${v.characterId}:${v.series}:${v.chatTopicId}`;
         const expected = received[key];
         expect(expected).toBeDefined();
-        expect({ ...v, onlineDevices: v.onlineDevices.sort() }).toEqual({
+        expect({
+          ...v,
+          onlineDevices: v.onlineDevices.sort(),
+        }).toEqual({
           ...expected,
           onlineDevices: expected.onlineDevices.sort(),
         });

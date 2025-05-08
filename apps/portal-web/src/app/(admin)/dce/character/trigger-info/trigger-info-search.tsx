@@ -2,12 +2,11 @@
 
 import { FormInput } from "@repo/ui/forms";
 
+import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { SearchForm } from "@/components/search-form";
 
-import { useCharacter } from "../use-character";
-
 function TriggerInfoSearchBar() {
-  const { filterControl, reset, handleSearch, voiceOptions } = useCharacter();
+  const { filterControl, reset, handleSearch } = useCharacter();
 
   const triggerColumns = [
     {
@@ -15,7 +14,7 @@ function TriggerInfoSearchBar() {
       name: "name",
       renderComponent: (
         <FormInput
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="name"
           name="name"

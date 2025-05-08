@@ -97,7 +97,7 @@ function CharacterTable() {
       </Card>
       <Modal
         backdrop
-        className="!w-[650px] !max-w-[650px] !max-h-[715px] overflow-auto"
+        className="!max-h-[715px] !w-[650px] !max-w-[650px] overflow-auto"
         ref={characterInfoRef}
       >
         <form method="dialog">

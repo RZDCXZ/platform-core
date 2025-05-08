@@ -18,7 +18,7 @@ import { ByWhoInterceptor } from "./auth";
 import { AllExceptionsFilter } from "./common/all-exceptions.filter";
 import { exceptionFactory } from "./common/exception-factory";
 
-const openapiPath = `openapi.json`;
+const openapiPath = "openapi.json";
 
 async function bootstrap() {
   sourceMapSupport.install();
@@ -61,7 +61,11 @@ async function bootstrap() {
 
   app.use(compression());
   app.useGlobalPipes(
-    new ValidationPipe({ whitelist: true, transform: true, exceptionFactory }),
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      exceptionFactory,
+    }),
   );
   app.use(json({ limit: settings.json.limit }));
 
@@ -73,7 +77,6 @@ async function bootstrap() {
   await app.listen(settings.port);
 
   // write openapi.json
-  // eslint-disable-next-line turbo/no-undeclared-env-vars
   if (process.env.NODE_ENV === "development") {
     const documentWithSha = {
       hash: SHA256(JSON.stringify(document, null, 2)).toString(),

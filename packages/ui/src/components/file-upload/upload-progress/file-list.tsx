@@ -6,6 +6,7 @@ import { Button } from "../../button";
 import { Link } from "../../link";
 import { Loading } from "../../loading";
 import { Progress } from "../../progress";
+
 import type { Upload, UploadsState } from "../types";
 
 // 单个上传项组件
@@ -31,10 +32,10 @@ function UploadItem({
         )}
       >
         <Paperclip className="ui-flex-none" size={14} />
-        <div className="ui-flex-grow ui-flex ui-justify-between ui-items-center">
+        <div className="ui-flex ui-grow ui-items-center ui-justify-between">
           {success && url ? (
             <Link
-              className="ui-text-sm ui-no-underline ui-cursor-pointer"
+              className="ui-cursor-pointer ui-text-sm ui-no-underline"
               color="primary"
               href={url}
               target="_blank"
@@ -64,9 +65,9 @@ function UploadItem({
 
   if (state === FILE_STATES.ERROR) {
     return (
-      <div className="ui-flex ui-w-full ui-justify-start ui-items-center ui-gap-2">
+      <div className="ui-flex ui-w-full ui-items-center ui-justify-start ui-gap-2">
         <Paperclip className="ui-flex-none" size={14} />
-        <div className="ui-flex-grow ui-flex ui-justify-between ui-items-center">
+        <div className="ui-flex ui-grow ui-items-center ui-justify-between">
           <div className="ui-text-sm ui-text-error">{name}</div>
           <Button
             aria-label="Remove file"
@@ -87,7 +88,7 @@ function UploadItem({
   }
 
   return (
-    <div className="ui-flex ui-w-full ui-justify-start ui-items-start ui-gap-2">
+    <div className="ui-flex ui-w-full ui-items-start ui-justify-start ui-gap-2">
       <Loading color="primary" size="xs" />
       <div className="ui-w-full">
         <div className="ui-text-sm">{name}</div>
@@ -113,7 +114,7 @@ export function FileList({
   uploadItemClassName?: string;
 }) {
   return (
-    <div className="ui-py-2 ui-space-y-2">
+    <div className="ui-space-y-2 ui-py-2">
       {Object.entries(uploads).map(([id, upload]) => (
         <UploadItem
           className={uploadItemClassName}

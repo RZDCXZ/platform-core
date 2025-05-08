@@ -147,7 +147,12 @@ export class UserController {
    * Redeem device gift card
    */
   @UseGuards(UserThrottlerGuard)
-  @Throttle({ default: { ttl: seconds(60), limit: 2 } })
+  @Throttle({
+    default: {
+      ttl: seconds(60),
+      limit: 2,
+    },
+  })
   @ApiOperation({ operationId: "redeemByCode" })
   @ApiOkResponse({
     description: "The code has been redeemed successfully",

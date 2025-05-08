@@ -1,5 +1,4 @@
 import { PencilLineIcon } from "@repo/ui/icons";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -7,6 +6,8 @@ import { getAd } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
 import { routes } from "@/lib/route";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "广告图片 - Portal 设置",
@@ -22,13 +23,18 @@ async function PortalAdPage() {
           label: "Portal 设置",
           path: routes.apps.portalWebsiteConfig.index.path,
         },
-        { label: "广告图片", active: true },
+        {
+          label: "广告图片",
+          active: true,
+        },
       ]}
       title={
         <div className="flex items-center justify-start gap-2">
           <div>广告图片</div>
           <PermissionGuard
-            requiredPermissions={routes.apps.portalWebsiteConfig.ad.edit.permissions}
+            requiredPermissions={
+              routes.apps.portalWebsiteConfig.ad.edit.permissions
+            }
           >
             <Link href={routes.apps.portalWebsiteConfig.ad.edit.path}>
               <PencilLineIcon

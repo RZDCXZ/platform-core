@@ -34,8 +34,7 @@ export function AboutUsPage() {
     message.error(ne.message as string);
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [_, upsertAboutUsContent] = useApi(pms.upsertAboutUsContent, { onSuccess, onFailure });
+  const [, upsertAboutUsContent] = useApi(pms.upsertAboutUsContent, { onSuccess, onFailure });
 
   // 请求未结束
   if (!fetched) return <Spin />;

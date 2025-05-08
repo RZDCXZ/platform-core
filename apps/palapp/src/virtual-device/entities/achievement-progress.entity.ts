@@ -71,7 +71,10 @@ export class PalAppAchievementProgressDoc {
    */
   @IsOptional()
   @IsEnum(ProgressStatusEnum)
-  @ApiProperty({ enum: ProgressStatusEnum, enumName: "ProgressStatus" })
+  @ApiProperty({
+    enum: ProgressStatusEnum,
+    enumName: "ProgressStatus",
+  })
   @Prop()
   status: ProgressStatus;
 }

@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -25,10 +23,12 @@ import {
   updateChatTopicAction,
 } from "./action";
 import { createChatTopicSchema, searchDceChatTopicSchema } from "./schema";
+
 import type {
   CreateChatTopicSchemaType,
   SearchDceChatTopicSchemaType,
 } from "./schema";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;
@@ -60,8 +60,10 @@ const useHook = ({
 
   const tunedLlmOptions = useMemo(
     () =>
-      tunedLlms &&
-      tunedLlms.map((item) => ({ label: item.name, value: item.id })),
+      tunedLlms?.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
     [tunedLlms],
   );
 
@@ -123,9 +125,9 @@ const useHook = ({
     value,
   }: UpdateFieldDto) => {
     setIsLoading(true);
-    const chatTopic = chatTopics[rowIndex];
+    const _chatTopic = chatTopics[rowIndex];
     try {
-      const response = await updateChatTopicAction(chatTopic.id, {
+      const response = await updateChatTopicAction(_chatTopic.id, {
         [columnId]: value,
       });
       if (response.success) {

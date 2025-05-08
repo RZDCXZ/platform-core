@@ -9,7 +9,10 @@ class QueryOptional {
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
-  @ApiProperty({ type: Number, description: "分页大小" })
+  @ApiProperty({
+    type: Number,
+    description: "分页大小",
+  })
   _limit?: number;
 
   /**
@@ -17,7 +20,10 @@ class QueryOptional {
    */
   @IsOptional()
   @Type(() => Number)
-  @ApiProperty({ type: Number, description: "分页偏移" })
+  @ApiProperty({
+    type: Number,
+    description: "分页偏移",
+  })
   _offset?: number;
 
   /**
@@ -25,7 +31,10 @@ class QueryOptional {
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ type: String, description: "排序字段" })
+  @ApiProperty({
+    type: String,
+    description: "排序字段",
+  })
   _sort?: string;
 
   /**

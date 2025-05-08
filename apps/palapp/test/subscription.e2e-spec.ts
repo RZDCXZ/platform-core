@@ -58,7 +58,10 @@ describe("Subscription (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -84,9 +87,18 @@ describe("Subscription (e2e)", () => {
         ],
         type: faker.helpers.arrayElement(Object.values(PlanTypeEnum)),
         period: faker.helpers.arrayElement(Object.values(PlanPeriodEnum)),
-        originalPrice: faker.finance.amount({ min: 10, max: 50 }),
-        discountPrice: faker.finance.amount({ min: 10, max: 50 }),
-        firsttimePrice: faker.finance.amount({ min: 10, max: 50 }),
+        originalPrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
+        discountPrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
+        firsttimePrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
         enableFirsttimePrice: faker.helpers.arrayElement([true, false]),
       },
     });
@@ -121,10 +133,10 @@ describe("Subscription (e2e)", () => {
     await app.close();
   });
 
-  it(`List subscriptions`, async () => {
+  it("List subscriptions", async () => {
     // 获取订阅记录列表
     const listSubscriptionResp = await request(app.getHttpServer())
-      .get(`/subscriptions`)
+      .get("/subscriptions")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -134,7 +146,7 @@ describe("Subscription (e2e)", () => {
     expect(subscriptionList1).toHaveLength(1);
   });
 
-  it(`Get subscription`, async () => {
+  it("Get subscription", async () => {
     // 获取订阅记录(成功)
     const subscriptionResp = await request(app.getHttpServer())
       .get(`/subscriptions/${subscription.id}`)

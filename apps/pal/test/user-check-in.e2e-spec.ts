@@ -73,7 +73,10 @@ describe("user check in (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
     membershipService = moduleFixture.get<MembershipService>(MembershipService);
@@ -91,7 +94,7 @@ describe("user check in (e2e)", () => {
   });
 
   // 用户打卡
-  it(`use check in`, async () => {
+  it("use check in", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
@@ -103,7 +106,7 @@ describe("user check in (e2e)", () => {
     };
 
     const createResp = await request(app.getHttpServer())
-      .post(`/user-check-in-records`)
+      .post("/user-check-in-records")
       .send(createUserCheckInRecordDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -152,14 +155,20 @@ describe("user check in (e2e)", () => {
     // userCheckInRecordId 不存在
     await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@subtractPoint`)
-      .send({ ...subtractPointDto, userCheckInRecordId: "123" })
+      .send({
+        ...subtractPointDto,
+        userCheckInRecordId: "123",
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
     const subtractResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@subtractPoint`)
-      .send({ ...subtractPointDto, userCheckInRecordId: createResult.id })
+      .send({
+        ...subtractPointDto,
+        userCheckInRecordId: createResult.id,
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");

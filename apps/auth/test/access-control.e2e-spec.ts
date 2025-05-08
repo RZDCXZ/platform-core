@@ -53,9 +53,8 @@ describe("Access control (e2e)", () => {
         },
         {
           provide: APP_GUARD,
-          useFactory: (reflector, accessControlService) => {
-            return new AuthAccessControlGuard(reflector, accessControlService);
-          },
+          useFactory: (reflector, accessControlService) =>
+            new AuthAccessControlGuard(reflector, accessControlService),
           inject: [Reflector, AccessControlService],
         },
       ],
@@ -97,7 +96,7 @@ describe("Access control (e2e)", () => {
     await app.close();
   });
 
-  it(`access control for public api`, async () => {
+  it("access control for public api", async () => {
     await request(app.getHttpServer())
       .post("/me/@login")
       .send({
@@ -110,7 +109,7 @@ describe("Access control (e2e)", () => {
       .expect(200);
   });
 
-  it(`access control for protected api`, async () => {
+  it("access control for protected api", async () => {
     // 认证失败
     await request(app.getHttpServer())
       .get("/users")
@@ -125,7 +124,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ super: true }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { super: true },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(200);
 
@@ -141,7 +146,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { roles: ["auth:user_manager"] },
-          { expiresIn: "10s", subject: "xxxx" },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
         )}`,
       )
       .expect(403);
@@ -154,7 +162,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { roles: ["auth:user_manager"] },
-          { expiresIn: "10s", subject: "xxxx" },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
         )}`,
       )
       .expect(200);
@@ -166,7 +177,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
 
@@ -177,7 +194,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
   });

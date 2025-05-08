@@ -1,6 +1,5 @@
-import type { Gear as BaseGear } from "@haivivi/aiot-sdk-ts-fetch";
-
 import type { Gear } from "./type";
+import type { Gear as BaseGear } from "@haivivi/aiot-sdk-ts-fetch";
 
 export function toGear(gear: BaseGear): Gear {
   return {

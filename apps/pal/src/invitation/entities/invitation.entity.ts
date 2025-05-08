@@ -59,7 +59,10 @@ export class InvitationDoc {
    */
   @IsOptional()
   @IsEnum(InvitationStatus)
-  @ApiProperty({ enum: InvitationStatus, enumName: "InvitationStatus" })
+  @ApiProperty({
+    enum: InvitationStatus,
+    enumName: "InvitationStatus",
+  })
   @Prop({ default: InvitationStatus.PENDING })
   status?: InvitationStatus;
 

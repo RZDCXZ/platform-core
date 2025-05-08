@@ -1,13 +1,12 @@
 "use client";
 
-import type { HTMLAttributes } from "react";
+import { FILE_STATES, Uploady, type UploadyProps } from "@rpldy/uploady";
 import { forwardRef, useEffect, useState } from "react";
 
-import type { UploadyProps } from "@rpldy/uploady";
-import { FILE_STATES, Uploady } from "@rpldy/uploady";
-
+import { UploadInput } from "./upload-input";
+import { UploadProgress } from "./upload-progress";
+import { FileUploadProvider } from "./use-file-upload";
 import { cn } from "../../helpers";
-import type { IComponentBaseProps } from "../types";
 
 import type {
   ListType,
@@ -16,9 +15,8 @@ import type {
   UploadMode,
   UploadsState,
 } from "./types";
-import { UploadInput } from "./upload-input";
-import { UploadProgress } from "./upload-progress";
-import { FileUploadProvider } from "./use-file-upload";
+import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes } from "react";
 
 // 文件上传组件
 export type FileUploadProps = HTMLAttributes<HTMLDivElement> &

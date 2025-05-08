@@ -1,30 +1,30 @@
 "use client";
-import {
-  MediaAssetsEdit,
-  MediaAssetsView,
-} from "@/components/upload-with-resource/media-assets-edit-cell";
-import { TriggerWebsiteSettings } from "@/features/trigger";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { EditableCellCustomForm } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
 } from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
+import { FormLabel } from "@repo/ui/form";
+import { FormInput } from "@repo/ui/forms";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 import {
   triggerMediaAssetsSchema,
   triggerWebsiteSettingsSchema,
-  TriggerWebsiteSettingsSchemaType,
+  type TriggerWebsiteSettingsSchemaType,
 } from "@/app/(admin)/dce/character/schema";
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
-import { EditableCellCustomForm } from "@repo/ui/data-table";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
-import { useForm } from "react-hook-form";
-import { useState } from "react";
+import {
+  MediaAssetsEdit,
+  MediaAssetsView,
+} from "@/components/upload-with-resource/media-assets-edit-cell";
+import { type TriggerWebsiteSettings } from "@/features/trigger";
 
 export function TriggerWebsiteSettingView({
   setting,
@@ -44,26 +44,22 @@ export function TriggerWebsiteSettingView({
     },
   ];
   return (
-    <>
-      <Description>
-        <DescriptionContent>
-          <MediaAssetsView mediaAssets={mediaAssets} />
-          <DescriptionItem label="展示音频">
-            {setting?.h201?.audioUrl ? (
-              <FilePreview file={setting?.h201?.audioUrl} />
-            ) : (
-              <></>
-            )}
-          </DescriptionItem>
-          <DescriptionItem label="购买链接">
-            {setting?.h201?.buyLink ?? "--"}
-          </DescriptionItem>
-          <DescriptionItem label="跳转链接">
-            {setting?.redirectTo ?? "--"}
-          </DescriptionItem>
-        </DescriptionContent>
-      </Description>
-    </>
+    <Description>
+      <DescriptionContent>
+        <MediaAssetsView mediaAssets={mediaAssets} />
+        <DescriptionItem label="展示音频">
+          {setting?.h201?.audioUrl ? (
+            <FilePreview file={setting.h201.audioUrl} />
+          ) : null}
+        </DescriptionItem>
+        <DescriptionItem label="购买链接">
+          {setting?.h201?.buyLink ?? "--"}
+        </DescriptionItem>
+        <DescriptionItem label="跳转链接">
+          {setting?.redirectTo ?? "--"}
+        </DescriptionItem>
+      </DescriptionContent>
+    </Description>
   );
 }
 
@@ -126,7 +122,10 @@ export function TriggerWebsiteSettingEditCell({
       }),
       redirectTo: data.redirectTo,
     };
-    await handleUpdateWebsiteSettingInfo({ id, setting: dto });
+    await handleUpdateWebsiteSettingInfo({
+      id,
+      setting: dto,
+    });
   });
   // 每次编辑时重置表单并刷新key
   const handleEdit = () => {
@@ -157,11 +156,11 @@ export function TriggerWebsiteSettingEditCell({
               <FormLabel htmlFor="h201AudioUrl" title="展示音频" />
               <FormUploadWithResource
                 accept="audio/*"
-                key={formKey + "-audio"} // 强制重置
+                key={`${formKey}-audio`} // 强制重置
                 allowedResourceTypes={["audio/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={
-                  setting?.h201?.audioUrl ? [setting?.h201?.audioUrl] : []
+                  setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
                 }
                 dir="portal/character"
                 listType="media"

@@ -28,7 +28,7 @@ function RenderMenu({ items, depth = 0 }: { items: Anchor[]; depth?: number }) {
       {items.map((item) => (
         <li className="py-1" key={item.id}>
           <div
-            className={`${depth ? "text-gray-700" : "font-semibold text-[15px]"} hover:cursor-pointer hover:text-[#2CADE4]`}
+            className={`${depth ? "text-gray-700" : "text-[15px] font-semibold"} hover:cursor-pointer hover:text-[#2CADE4]`}
             onClick={() => {
               handleAnchorClick(item.id);
             }}

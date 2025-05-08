@@ -1,6 +1,5 @@
-import type { Reseller as BaseReseller } from "@haivivi/pms-sdk-ts-fetch";
-
 import type { Reseller } from "./types";
+import type { Reseller as BaseReseller } from "@haivivi/pms-sdk-ts-fetch";
 
 /**
  * 转换经销商

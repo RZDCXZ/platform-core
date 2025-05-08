@@ -44,8 +44,14 @@ export class TtsModelDoc {
    * 敏感数据
    */
   @IsString()
-  @ApiProperty({ type: String, writeOnly: true })
-  @Prop({ type: String, select: false })
+  @ApiProperty({
+    type: String,
+    writeOnly: true,
+  })
+  @Prop({
+    type: String,
+    select: false,
+  })
   secrets: string;
 }
 

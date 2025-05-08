@@ -18,7 +18,10 @@ import { SubscriptionService } from "./subscription.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Subscription.name, schema: SubscriptionSchema },
+      {
+        name: Subscription.name,
+        schema: SubscriptionSchema,
+      },
     ]),
     BullModule.registerQueue({
       name: CRON_RENEW_SUBSCRIPTION,

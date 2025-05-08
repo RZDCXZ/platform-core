@@ -10,7 +10,12 @@ import { VoiceService } from "./voice.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Voice.name, schema: VoiceSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Voice.name,
+        schema: VoiceSchema,
+      },
+    ]),
     MqttModule,
   ],
   controllers: [VoiceController],

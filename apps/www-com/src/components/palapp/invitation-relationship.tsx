@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-
 import { ArrowLeftIcon } from "@heroicons/react/20/solid";
 import Image from "next/image";
-
+import React, { useState } from "react";
 import { RelationshipSelect } from "src/components/palapp/relationship-select";
+
 import type {
   AcceptInviteVdFamilyMemberData as AcceptInviteVdFamilyMemberRequest,
   FamilyMemberRelationship as PalAppFamilyMemberRelationship,
@@ -41,13 +40,13 @@ export function InvitationRelationship({
     });
   };
   return (
-    <div className="flex flex-col justify-between h-full">
+    <div className="flex h-full flex-col justify-between">
       <div>
         <div className="h-[44px]" onClick={onBack}>
-          <ArrowLeftIcon className="w-[32px] h-[32px]" />
+          <ArrowLeftIcon className="size-[32px]" />
         </div>
-        <div className="flex justify-between items-start mb-[31px] mt-[16px] px-[16px]">
-          <div className="font-bold text-[28px] leading-[34px] w-[280px]">
+        <div className="mb-[31px] mt-[16px] flex items-start justify-between px-[16px]">
+          <div className="w-[280px] text-[28px] font-bold leading-[34px]">
             {lang === "en" && (
               <div>{`What is your relationship to ${vdChildName || "this child"}?`}</div>
             )}
@@ -71,9 +70,9 @@ export function InvitationRelationship({
           relationship={relationship}
         />
       </div>
-      <div className="fixed bottom-0 left-0 w-full h-[96px] px-[24px] border-t-[1px] border-t-[#D4D4D4] flex items-center justify-center">
+      <div className="fixed bottom-0 left-0 flex h-[96px] w-full items-center justify-center border-t border-t-[#D4D4D4] px-[24px]">
         <button
-          className="w-full h-[64px] bg-[#94CBFF] text-white rounded-full disabled:bg-[#B8DCFF]"
+          className="h-[64px] w-full rounded-full bg-[#94CBFF] text-white disabled:bg-[#B8DCFF]"
           onClick={handleAccept}
         >
           {dict.complete}

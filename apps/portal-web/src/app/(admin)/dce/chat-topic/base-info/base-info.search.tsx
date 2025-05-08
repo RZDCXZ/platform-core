@@ -2,20 +2,18 @@
 
 import { FormInput } from "@repo/ui/forms";
 
+import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { SearchForm } from "@/components/search-form";
-import { useChatTopic } from "../use-chat-topic";
-
 
 function ChatTopicBaseInfoSearchBar() {
-  const { filterControl, reset, handleSearch } =
-    useChatTopic();
+  const { filterControl, reset, handleSearch } = useChatTopic();
   const baseColumns = [
     {
       label: "标题",
       name: "title",
       renderComponent: (
         <FormInput
-          className="w-full flex-grow text-base !border-0 focus:!outline-0"
+          className="w-full grow !border-0 text-base focus:!outline-0"
           control={filterControl}
           id="title_like"
           name="title_like"

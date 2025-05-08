@@ -17,7 +17,10 @@ import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
-@Schema({ _id: false, timestamps: false })
+@Schema({
+  _id: false,
+  timestamps: false,
+})
 export class FreePlanDoc {
   @IsNotEmpty()
   @IsMongoId()

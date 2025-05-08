@@ -86,7 +86,9 @@ export const Default: Story = {
       // 检查消息内容存在
       const messages = canvas.getAllByText(
         /It's over Anakin|You underestimate my power/,
-        { exact: false },
+        {
+          exact: false,
+        },
       );
       expect(messages.length).toBe(2);
     });

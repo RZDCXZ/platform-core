@@ -31,23 +31,24 @@ import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import {
   DeliveryRecord,
   DeliveryRecordDocument,
+  DeliveryStatus,
 } from "./entities/delivery-record.entity";
-import { DeliveryStatus } from "./entities/delivery-record.entity";
 
 const changeDto = (dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) => {
   const { contents, ...rest } = dto;
   return {
     ...changeProjectDto(rest),
     ...(contents && {
-      contents: Object.keys(contents).reduce((acc, key) => {
-        return {
+      contents: Object.keys(contents).reduce(
+        (acc, key) => ({
           ...acc,
           [key]: contents[key] && {
             ...contents[key],
             channel: contents[key].channelId,
           },
-        };
-      }, {}),
+        }),
+        {},
+      ),
     }),
   };
 };
@@ -316,7 +317,10 @@ export class DeliveryRecordService {
     return this.DeliveryRecordModel.findByIdAndUpdate(
       deliveryRecordId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

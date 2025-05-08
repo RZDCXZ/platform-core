@@ -21,6 +21,7 @@ export default function Error({
       <button
         onClick={
           // Attempt to recover by trying to re-render the segment
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call -- 历史遗留问题
           () => resetErrorBoundary()
         }
       >

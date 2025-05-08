@@ -1,16 +1,15 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { cn } from "@repo/ui/helpers";
 import { Menu, MenuDetails, MenuItem, MenuTitle } from "@repo/ui/menu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useMemo } from "react";
 
 import { useApplicationContext } from "@/contexts/application";
 import { menuHelper } from "@/helpers";
-import type { IMenuItem } from "@/types/layout/admin";
 import { checkPermission } from "@/lib/route";
+import type { IMenuItem } from "@/types/layout/admin";
 
 function LeftMenuItem({
   menuItem,

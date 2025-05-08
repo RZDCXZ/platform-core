@@ -94,7 +94,10 @@ export class PublishMessageProcessor {
         break;
     }
     for (const uidBatch of lodash.chunk(uids, 100)) {
-      const payload = uidBatch.map((uid) => ({ uid, ...msgPayload }));
+      const payload = uidBatch.map((uid) => ({
+        uid,
+        ...msgPayload,
+      }));
       await this.inboxMessageService.createMany(payload);
     }
   }

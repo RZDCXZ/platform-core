@@ -71,7 +71,10 @@ class WarehouseDoc {
 
   @IsNotEmpty()
   @IsEnum(WarehouseType)
-  @ApiProperty({ enum: WarehouseType, enumName: "WarehouseType" })
+  @ApiProperty({
+    enum: WarehouseType,
+    enumName: "WarehouseType",
+  })
   @Prop()
   type!: WarehouseType;
 }
@@ -111,7 +114,10 @@ class StoreDoc {
 
   @IsNotEmpty()
   @IsEnum(OutboundType)
-  @ApiProperty({ enum: OutboundType, enumName: "OutboundType" })
+  @ApiProperty({
+    enum: OutboundType,
+    enumName: "OutboundType",
+  })
   @Prop()
   outboundType!: OutboundType;
 }
@@ -128,14 +134,20 @@ class SyncConfigWdtWeiWaiXuLieDoc {
   @IsDefined()
   @ValidateNested({ each: true })
   @Type(() => Warehouse)
-  @Prop({ type: [WarehouseSchema], default: [] })
+  @Prop({
+    type: [WarehouseSchema],
+    default: [],
+  })
   warehouse?: Warehouse[];
 
   @IsOptional()
   @IsDefined()
   @ValidateNested({ each: true })
   @Type(() => Store)
-  @Prop({ type: [StoreSchema], default: [] })
+  @Prop({
+    type: [StoreSchema],
+    default: [],
+  })
   store?: Store[];
 }
 

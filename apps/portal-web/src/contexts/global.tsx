@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-
 import { useTheme } from "@repo/ui/themes";
+import { useEffect, useMemo } from "react";
 
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useLocalStorage } from "@/hooks/use-local-storage";
@@ -25,16 +24,18 @@ export const useHook = () => {
   );
 
   const updateState = (changes: Partial<IGlobalState>) => {
-    setState((_state) => {
-      return { ..._state, ...changes };
-    });
+    setState((_state) => ({
+      ..._state,
+      ...changes,
+    }));
   };
 
   const isDark = useMemo(() => state.theme.mode === "dark", [state.theme.mode]);
 
-  const htmlRef = useMemo(() => {
-    return typeof window !== "undefined" && document.querySelector("html");
-  }, []);
+  const htmlRef = useMemo(
+    () => typeof window !== "undefined" && document.querySelector("html"),
+    [],
+  );
 
   const primaryColor = useMemo(
     () => getDynamicColors[state.theme.primary],

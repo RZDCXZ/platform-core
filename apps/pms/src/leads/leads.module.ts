@@ -7,7 +7,12 @@ import { LeadsService } from "./leads.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Leads.name, schema: LeadsSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Leads.name,
+        schema: LeadsSchema,
+      },
+    ]),
   ],
   controllers: [LeadsController],
   providers: [LeadsService],

@@ -10,9 +10,8 @@ import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { CampaignDoc } from "../entities/campaign.entity";
-
 import { UpdateCampaignDto } from "./update-campaign.dto";
+import { CampaignDoc } from "../entities/campaign.entity";
 
 const sortParams = getSortParams(CampaignDoc);
 

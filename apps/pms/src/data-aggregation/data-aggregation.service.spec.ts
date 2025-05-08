@@ -666,9 +666,18 @@ describe("DataAggregationService", () => {
 
     it("should perform well with different time ranges", async () => {
       const testCases = [
-        { days: 1, description: "Single day" },
-        { days: 7, description: "Week" },
-        { days: 30, description: "Month" },
+        {
+          days: 1,
+          description: "Single day",
+        },
+        {
+          days: 7,
+          description: "Week",
+        },
+        {
+          days: 30,
+          description: "Month",
+        },
       ];
 
       for (const testCase of testCases) {
@@ -695,19 +704,31 @@ describe("DataAggregationService", () => {
       const testCases = [
         {
           description: "Single mfr and seller",
-          filters: { mfrNo: [1], sellerNo: [1] },
+          filters: {
+            mfrNo: [1],
+            sellerNo: [1],
+          },
         },
         {
           description: "Multiple mfrs",
-          filters: { mfrNo: [1, 2, 3], sellerNo: [1] },
+          filters: {
+            mfrNo: [1, 2, 3],
+            sellerNo: [1],
+          },
         },
         {
           description: "Multiple sellers",
-          filters: { mfrNo: [1], sellerNo: [1, 2, 3] },
+          filters: {
+            mfrNo: [1],
+            sellerNo: [1, 2, 3],
+          },
         },
         {
           description: "Multiple mfrs and sellers",
-          filters: { mfrNo: [1, 2, 3], sellerNo: [1, 2, 3] },
+          filters: {
+            mfrNo: [1, 2, 3],
+            sellerNo: [1, 2, 3],
+          },
         },
       ];
 

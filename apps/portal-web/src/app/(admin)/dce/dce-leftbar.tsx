@@ -31,9 +31,7 @@ function PrimaryMenuItem({ item, path, isActive }: MenuItemProps) {
 
 export function DceLeftbar() {
   const pathname = usePathname();
-  const isMenuActive = (path: string) => {
-    return pathname.startsWith(path);
-  };
+  const isMenuActive = (path: string) => pathname.startsWith(path);
 
   return (
     <Menu className="mb-6">

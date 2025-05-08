@@ -1,5 +1,6 @@
-import type { ProgressProps } from "./progress";
 import Progress from "./progress";
+
+import type { ProgressProps } from "./progress";
 
 export { Progress };
 

@@ -73,7 +73,10 @@ describe("membership adjust user point (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -92,11 +95,14 @@ describe("membership adjust user point (e2e)", () => {
   });
 
   // 更新用户积分
-  it(`adjust membership user points`, async () => {
+  it("adjust membership user points", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
-    const addPointDto = { amount: 100, type: UserPointUpdateType.ADJUST };
+    const addPointDto = {
+      amount: 100,
+      type: UserPointUpdateType.ADJUST,
+    };
     const addResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@addPoint`)
       .send(addPointDto)
@@ -123,7 +129,10 @@ describe("membership adjust user point (e2e)", () => {
       }),
     );
 
-    const subtractPointDto = { amount: 50, type: UserPointUpdateType.ADJUST };
+    const subtractPointDto = {
+      amount: 50,
+      type: UserPointUpdateType.ADJUST,
+    };
     const subtractResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@subtractPoint`)
       .send(subtractPointDto)

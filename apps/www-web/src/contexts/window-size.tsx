@@ -7,9 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
 import { useWindowSize } from "react-use";
-
 import { DESKTOP_MAX_WIDTH, MOBILE_MAX_WIDTH } from "src/config";
 
 export interface WindowSizeProviderProps {
@@ -28,8 +26,9 @@ const WindowSizeContext = createContext<WindowSizeProviderStore>({});
 export const useWindowSizeContext = () => {
   const context = useContext(WindowSizeContext);
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题
   if (!context) {
-    throw new Error(`context must be use within SubscribeStoreContext`);
+    throw new Error("context must be use within SubscribeStoreContext");
   }
   return context;
 };
@@ -97,6 +96,7 @@ export function WindowSizeProvider({ children }: WindowSizeProviderProps) {
   }
   useEffect(() => {
     handleSize();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题s
   }, [width]);
 
   return (

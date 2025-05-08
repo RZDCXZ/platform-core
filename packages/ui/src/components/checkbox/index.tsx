@@ -1,5 +1,6 @@
-import type { CheckboxProps } from "./checkbox";
 import Checkbox from "./checkbox";
+
+import type { CheckboxProps } from "./checkbox";
 
 export { Checkbox };
 

@@ -1,9 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-
-import type { SortingState } from "@repo/ui/data-table";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useRef, useState } from "react";
 
 import { useAuthContext } from "@/contexts/auth";
 import type { MyInfo } from "@/features/auth";
@@ -15,6 +13,8 @@ import { useToast } from "@/hooks/use-toast";
 import { permissions, routes, checkPermission } from "@/lib/route";
 
 import { deleteNamespaceById, deleteUserById } from "./action";
+
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   users: User[];
@@ -44,9 +44,10 @@ const useHook = ({
   const {
     state: { user },
   } = useAuthContext();
-  const selectedNamespace = useMemo(() => {
-    return namespaces.find(({ ns }) => ns === filterNs);
-  }, [filterNs, namespaces]);
+  const selectedNamespace = useMemo(
+    () => namespaces.find(({ ns }) => ns === filterNs),
+    [filterNs, namespaces],
+  );
 
   // 处理分页变化
   const handlePageChange = (index: number, size: number) => {
@@ -86,8 +87,8 @@ const useHook = ({
   const [namespaceToBeDelete, setNamespaceToBeDelete] = useState<Namespace>();
   const namespaceDeleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
 
-  const [canCreate, canView, canDelete] = useMemo(() => {
-    return [
+  const [canCreate, canView, canDelete] = useMemo(
+    () => [
       checkPermission({
         requiredPermissions:
           routes.apps.partnerProfile.namespace.create.permissions,
@@ -102,8 +103,9 @@ const useHook = ({
         requiredPermissions: [permissions.partnerProfile.delete],
         userPermissions: user?.permissions || [],
       }),
-    ];
-  }, [user?.permissions]);
+    ],
+    [user?.permissions],
+  );
 
   const showDeleteUserConfirmation = (id: User["id"]) => {
     userDeleteConfirmationRef.current?.showModal();

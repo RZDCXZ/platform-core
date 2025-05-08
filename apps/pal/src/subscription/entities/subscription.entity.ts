@@ -93,7 +93,10 @@ export class SubscriptionDoc {
    */
   @IsNotEmpty()
   @IsEnum(SubscriptionStatus)
-  @ApiProperty({ enum: SubscriptionStatus, enumName: "SubscriptionStatus" })
+  @ApiProperty({
+    enum: SubscriptionStatus,
+    enumName: "SubscriptionStatus",
+  })
   @Prop({ default: SubscriptionStatus.CREATED })
   status: SubscriptionStatus;
 
@@ -102,7 +105,10 @@ export class SubscriptionDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannel,
+    enumName: "PlanChannel",
+  })
   @Prop()
   channel: PlanChannel;
 
@@ -119,7 +125,10 @@ export class SubscriptionDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop({ unique: true, sparse: true })
+  @Prop({
+    unique: true,
+    sparse: true,
+  })
   externalId?: string;
 }
 

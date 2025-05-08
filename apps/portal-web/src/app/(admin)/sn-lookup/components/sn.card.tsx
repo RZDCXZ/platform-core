@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { lodash } from "@repo/ts-utils/lodash";
 import {
   Description,
@@ -7,6 +5,7 @@ import {
   DescriptionItem,
   DescriptionTitle,
 } from "@repo/ui/description";
+import { useMemo } from "react";
 
 import type { SnInfo } from "@/features/sn";
 import { formatBatchDate } from "@/lib/date";
@@ -40,7 +39,7 @@ function SnCard({ snInfo }: { snInfo?: SnInfo }) {
             <DescriptionItem label="批次">{`${snInfo.year}${lodash.padStart(snInfo.week.toString(), 2, "0")} (${batchDays[0] || ""}-${batchDays[1] || "-"})`}</DescriptionItem>
           </DescriptionContent>
         ) : (
-          <div className="flex justify-center items-center min-h-40">
+          <div className="flex min-h-40 items-center justify-center">
             无数据
           </div>
         )}

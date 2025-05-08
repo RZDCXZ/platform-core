@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
+import { type Product } from "@/features/product/types.ts";
 import {
   generateQueryString,
   parseAndSetFormValues,
@@ -16,18 +15,19 @@ import {
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions } from "@/lib/route";
-import type {
-  CreateProductSchemaType,
-  SearchProductSchemaType,
-} from "./schema.ts";
-import { createProductSchema, searchProductSchema } from "./schema.ts";
 
 import {
   createProductAction,
   updateProductAction,
   deleteProductAction,
 } from "./action";
-import { Product } from "@/features/product/types.ts";
+import { createProductSchema, searchProductSchema } from "./schema.ts";
+
+import type {
+  CreateProductSchemaType,
+  SearchProductSchemaType,
+} from "./schema.ts";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;

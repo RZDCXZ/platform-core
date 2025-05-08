@@ -59,7 +59,10 @@ export class PortalApp extends PortalAppDoc {}
 export class PortalAppListDoc {
   @IsNotEmpty()
   @IsArray()
-  @Prop({ type: [PortalAppSchema], default: [] })
+  @Prop({
+    type: [PortalAppSchema],
+    default: [],
+  })
   items!: PortalApp[];
 }
 

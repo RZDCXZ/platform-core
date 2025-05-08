@@ -1,5 +1,7 @@
 "use server";
 
+import { lodash } from "@repo/ts-utils/lodash";
+
 import { getMyInfo } from "@/features/auth";
 import { getPartner } from "@/features/partner";
 import type { ListResourceQuery } from "@/features/resource";
@@ -10,11 +12,8 @@ import {
   toPresetLabels,
 } from "@/features/resource-label";
 import { makeAction } from "@/lib/action";
-import { lodash } from "@repo/ts-utils/lodash";
 
-export const getLoginUserInfo = makeAction(async () => {
-  return getMyInfo();
-});
+export const getLoginUserInfo = makeAction(async () => getMyInfo());
 
 export const getPartnerByCurrentUser = makeAction(async () => {
   const currentUser = await getMyInfo();

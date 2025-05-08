@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import {
   getPartnerScope,
@@ -15,6 +14,8 @@ import type { ListCharacterWithAccessPolicyQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "角色管理 - Portal",
@@ -48,9 +49,18 @@ async function CharacterListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "数字内容企业访问权限管理", active: true },
-        { label: "企业列表", path: routes.apps.dcpam.index.path },
-        { label: "角色上下架", active: true },
+        {
+          label: "数字内容企业访问权限管理",
+          active: true,
+        },
+        {
+          label: "企业列表",
+          path: routes.apps.dcpam.index.path,
+        },
+        {
+          label: "角色上下架",
+          active: true,
+        },
       ]}
       title="角色上下架"
     >

@@ -35,7 +35,11 @@ export class SMSTemplateDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Project", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
   project!: Project;
 
   /**
@@ -75,7 +79,10 @@ export class SMSTemplateDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(SMSTemplateType)
-  @ApiProperty({ enum: SMSTemplateType, enumName: "SMSTemplateType" })
+  @ApiProperty({
+    enum: SMSTemplateType,
+    enumName: "SMSTemplateType",
+  })
   @Prop()
   type!: SMSTemplateType;
 

@@ -24,7 +24,11 @@ export const listCharactersWithDigitalContents = makeAction(
 
     // 获取所有角色和访问策略
     const [charactersRes, policiesRes] = await Promise.all([
-      listCharacters({ ...rest, limit: 1000, offset: 0 }),
+      listCharacters({
+        ...rest,
+        limit: 1000,
+        offset: 0,
+      }),
       listAccessPolicies({
         scope,
         scopeLevel: ScopeLevelEnum.CHARACTER,
@@ -51,7 +55,10 @@ export const listCharactersWithDigitalContents = makeAction(
         accessPolicy: policyMap.get(char.id),
       }));
       const paginatedResult = result.slice(offset, offset + limit);
-      return { result: paginatedResult, total: result.length };
+      return {
+        result: paginatedResult,
+        total: result.length,
+      };
     }
 
     const allCharactersWithPolicies = charactersRes.result.map((char) => ({
@@ -67,7 +74,10 @@ export const listCharactersWithDigitalContents = makeAction(
       );
     // 处理分页逻辑
     const paginatedResult = filteredCharacters.slice(offset, offset + limit);
-    return { result: paginatedResult, total: filteredCharacters.length };
+    return {
+      result: paginatedResult,
+      total: filteredCharacters.length,
+    };
   },
   {
     permission: {
@@ -79,7 +89,10 @@ export const listCharactersWithDigitalContents = makeAction(
 // 获取所有标签
 export const listAllTags = makeAction(
   async (query: ListTagsQuery) => {
-    const res = await listTags({ limit: 1000, ...query });
+    const res = await listTags({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   {
@@ -91,7 +104,10 @@ export const listAllTags = makeAction(
 // 获取所有聊天主题
 export const listAllChatTopics = makeAction(
   async (query: ListChatTopicQuery) => {
-    const res = await listChatTopics({ limit: 1000, ...query });
+    const res = await listChatTopics({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   {

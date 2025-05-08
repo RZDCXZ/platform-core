@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface BarWithMarkerChartProps {
   className?: string;
@@ -30,7 +30,13 @@ export function BarWithMarkerChart({
     const seriesWithGoals = dataSet.map((data, index) => ({
       ...data,
       x: (currentYear - index).toString(),
-      goals: [{ ...data.goals, strokeWidth: 6, strokeColor: "#EB6440" }],
+      goals: [
+        {
+          ...data.goals,
+          strokeWidth: 6,
+          strokeColor: "#EB6440",
+        },
+      ],
     }));
     return {
       theme: {
@@ -38,7 +44,10 @@ export function BarWithMarkerChart({
       },
       xaxis: {
         type: "numeric",
-        title: { text: "(Million USD)", style: { fontWeight: "500" } },
+        title: {
+          text: "(Million USD)",
+          style: { fontWeight: "500" },
+        },
         labels: {
           formatter: (value) => `${value}M`,
         },

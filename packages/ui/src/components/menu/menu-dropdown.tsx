@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactNode } from "react";
 
 export type MenuDropdownProps = HTMLAttributes<HTMLSpanElement> &
   IComponentBaseProps & {

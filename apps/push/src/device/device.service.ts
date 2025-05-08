@@ -155,7 +155,10 @@ export class DeviceService {
     return this.DeviceModel.findByIdAndUpdate(
       deviceId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

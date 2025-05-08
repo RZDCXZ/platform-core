@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface NegativeValueBarChartProps {
   className?: string;
@@ -25,8 +25,8 @@ function NegativeValueBarChart({
   xData,
   title,
 }: NegativeValueBarChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -70,8 +70,9 @@ function NegativeValueBarChart({
         },
       },
       series,
-    };
-  }, [theme, colors, series, xData, title]);
+    }),
+    [theme, colors, series, xData, title],
+  );
 
   return (
     <div className={cn("negative-value-bar-chart", className)}>

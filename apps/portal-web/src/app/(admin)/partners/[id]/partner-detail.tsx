@@ -125,7 +125,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
                   thumbnailClassName="!w-48 !h-fit"
                 />
               ) : (
-                <p className="text-sm text-base-content/80">暂无</p>
+                <p className="text-base-content/80 text-sm">暂无</p>
               )}
             </DescriptionItem>
           </DescriptionContent>

@@ -55,7 +55,13 @@ describe("UserService", () => {
     const headers = new Headers();
     headers.set("x-total-count", "3");
     (listUsers as jest.Mock).mockResolvedValue({
-      data: [{ id: "xxxx", ns: settings.init.namespace.key, ...mockUser }],
+      data: [
+        {
+          id: "xxxx",
+          ns: settings.init.namespace.key,
+          ...mockUser,
+        },
+      ],
       response: {
         headers,
       } as unknown as Response,

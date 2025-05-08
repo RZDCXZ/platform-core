@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react";
-
 import { Listbox } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { useParams } from "next/navigation";
-
-import type { Region } from "src/features/auth";
+import { useEffect, useState } from "react";
 
 import { AreaSelector } from "../area-selector";
+
+import type { Region } from "src/features/auth";
 
 interface AreaCodeSelectProps {
   onChange: (code?: string) => void;
@@ -35,6 +34,7 @@ export function AreaCodeSelect({
     if (defaultRegion) {
       selectRegion(defaultRegion);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
   }, [lang]);
 
   const selectRegion = (region?: Region) => {
@@ -63,13 +63,13 @@ export function AreaCodeSelect({
       <Listbox>
         <div className="relative h-full">
           <Listbox.Button
-            className="w-24 relative h-full rounded-[8px] focus:outline-none shadow-none flex justify-between items-center gap-3 pr-3"
+            className="relative flex h-full w-24 items-center justify-between gap-3 rounded-[8px] pr-3 shadow-none focus:outline-none"
             onClick={() => {
               setShowAreaSelector(true);
             }}
           >
             <div className="truncate text-left">{selected?.split(",")[0]}</div>
-            <ChevronDownIcon aria-hidden="true" className="h-[24px] w-[24px]" />
+            <ChevronDownIcon aria-hidden="true" className="size-[24px]" />
           </Listbox.Button>
         </div>
       </Listbox>

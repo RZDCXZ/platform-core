@@ -1,17 +1,15 @@
-import type { ReactElement, ReactNode } from "react";
 import { Children, Fragment, cloneElement, isValidElement } from "react";
 
 import { cn } from "../helpers";
 
-export const toTitleCase = (str: string) => {
-  return str
+import type { ReactElement, ReactNode } from "react";
+
+export const toTitleCase = (str: string) =>
+  str
     .toLowerCase()
     .split(" ")
-    .map((word) => {
-      return word.charAt(0).toUpperCase() + word.slice(1);
-    })
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
-};
 
 // Returns true if an element is a react fragment
 export const isReactFragment = (node: ReactNode | typeof Fragment) => {
@@ -46,7 +44,10 @@ export const wrapWithElementIfInvalid = ({
     return cloneElement(
       wrapper,
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
-      { ...props, className: cn(node.props?.className, props?.className) },
+      {
+        ...props,
+        className: cn(node.props?.className, props?.className),
+      },
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
       node.props.children,
     );
@@ -60,12 +61,9 @@ export const wrapWithElementIfInvalid = ({
 };
 
 // Returns true if there is a single, string child element
-export const isSingleStringChild = (children?: ReactNode) => {
-  return (
-    children &&
-    Children.count(children) === 1 &&
-    isValidElement(children) &&
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
-    typeof children.props.children === "string"
-  );
-};
+export const isSingleStringChild = (children?: ReactNode) =>
+  children &&
+  Children.count(children) === 1 &&
+  isValidElement(children) &&
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
+  typeof children.props.children === "string";

@@ -8,7 +8,6 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-imports
 import { AuthModule, JwtAuthGuard } from "src/auth";
 import {
   Character,
@@ -80,7 +79,10 @@ describe("character-switch (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -143,7 +145,7 @@ describe("character-switch (e2e)", () => {
   });
 
   // 切换角色
-  it(`Switch character`, async () => {
+  it("Switch character", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",

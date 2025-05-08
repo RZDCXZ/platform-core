@@ -1,5 +1,6 @@
-import type { AnchorHTMLAttributes } from "react";
 import { forwardRef } from "react";
+
+import type { AnchorHTMLAttributes } from "react";
 
 type Anchor = AnchorHTMLAttributes<HTMLAnchorElement> & {
   anchor?: boolean;
@@ -11,10 +12,9 @@ type Anchor = AnchorHTMLAttributes<HTMLAnchorElement> & {
 export type DropdownItemProps = Anchor;
 
 const DropdownItem = forwardRef<HTMLAnchorElement, DropdownItemProps>(
-  ({ anchor = true, ...props }, ref) => {
-    // eslint-disable-next-line jsx-a11y/anchor-has-content -- 模板遗留问题，暂时忽略
-    return <li>{anchor ? <a ref={ref} {...props} /> : props.children}</li>;
-  },
+  ({ anchor = true, ...props }, ref) => (
+    <li>{anchor ? <a ref={ref} {...props} /> : props.children}</li>
+  ),
 );
 
 DropdownItem.displayName = "Dropdown Item";

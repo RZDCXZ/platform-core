@@ -39,12 +39,12 @@ export function EditPortalAppList() {
     <>
       <Card className="h-[94%]">
         <CardBody className="h-full">
-          <div className="flex justify-end flex-none">
+          <div className="flex flex-none justify-end">
             <PermissionGuard
               requiredPermissions={[permissions.portalWebsiteConfig.create]}
             >
               <Button
-                className="!no-underline "
+                className="!no-underline"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"

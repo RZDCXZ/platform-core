@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-
 import { Button } from "@repo/ui/button";
 import {
   FilePlus,
@@ -18,6 +16,7 @@ import {
 import { Input } from "@repo/ui/input";
 import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
 import { Modal } from "@repo/ui/modal";
+import { useRef } from "react";
 
 export function SearchButton() {
   const modalRef = useRef<HTMLDialogElement | null>(null);
@@ -30,7 +29,7 @@ export function SearchButton() {
     <>
       <Button
         aria-label="Search button"
-        className="!hidden h-9 w-48 items-center !justify-start gap-3 !border-base-content/20 hover:!border-transparent hover:!bg-base-content/20 sm:!flex"
+        className="!border-base-content/20 hover:!bg-base-content/20 !hidden h-9 w-48 items-center !justify-start gap-3 hover:!border-transparent sm:!flex"
         onClick={openModal}
         size="sm"
         variant="outline"
@@ -40,7 +39,7 @@ export function SearchButton() {
       </Button>
       <Button
         aria-label="Search button"
-        className="!flex !border-base-content/20 hover:!border-transparent hover:!bg-base-content/20 sm:!hidden"
+        className="!border-base-content/20 hover:!bg-base-content/20 !flex hover:!border-transparent sm:!hidden"
         onClick={openModal}
         shape="circle"
         size="sm"
@@ -49,7 +48,7 @@ export function SearchButton() {
         <Search className="text-base-content/60" size={15} />
       </Button>
       <Modal backdrop className="p-0" ref={modalRef}>
-        <div className="flex flex-row items-center rounded-box p-2 px-5">
+        <div className="rounded-box flex flex-row items-center p-2 px-5">
           <Search className="text-base-content/70" size={18} />
           <Input
             borderOffset={false}
@@ -68,7 +67,7 @@ export function SearchButton() {
             />
           </form>
         </div>
-        <div className="border-t border-base-content/10">
+        <div className="border-base-content/10 border-t">
           <Menu>
             <MenuTitle>Actions</MenuTitle>
             <MenuItem>
@@ -89,7 +88,7 @@ export function SearchButton() {
                 <p className="grow text-sm">Invite to project</p>
               </div>
             </MenuItem>
-            <hr className="-mx-2 mt-3 h-px border-base-content/10" />
+            <hr className="border-base-content/10 -mx-2 mt-3 h-px" />
             <MenuTitle>Quick Links</MenuTitle>
 
             <MenuItem>

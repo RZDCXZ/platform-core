@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -10,8 +9,10 @@ import {
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import { editVoiceTechInfoSchema } from "@/app/(admin)/dce/voice/schema";
 import type { Voice } from "@/features/voice";
-import { editVoiceTechInfoSchema } from "../schema";
+
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Voice>();
 export const getVoiceTechInfoColumns = ({
@@ -55,9 +56,7 @@ export const getVoiceTechInfoColumns = ({
         schema={editVoiceTechInfoSchema.shape.ttsModelId}
         table={table}
         updateField={handleUpdate}
-        valueTransformForTable={(value) => {
-          return value ? { id: value } : null;
-        }}
+        valueTransformForTable={(value) => (value ? { id: value } : null)}
         value={row.original.ttsModel?.id}
       />
     ),

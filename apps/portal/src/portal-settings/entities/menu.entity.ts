@@ -37,7 +37,10 @@ export class PortalMenuItem extends PortalMenuItemDoc {}
 export class PortalMenuDoc {
   @IsNotEmpty()
   @IsArray()
-  @Prop({ type: [PortalMenuItemSchema], default: [] })
+  @Prop({
+    type: [PortalMenuItemSchema],
+    default: [],
+  })
   items!: PortalMenuItem[];
 }
 

@@ -14,7 +14,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DiscountOrderTicket.name, schema: DiscountOrderTicketSchema },
+      {
+        name: DiscountOrderTicket.name,
+        schema: DiscountOrderTicketSchema,
+      },
     ]),
     OrderModule,
     UserModule,

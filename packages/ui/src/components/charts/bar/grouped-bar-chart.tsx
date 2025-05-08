@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface GroupedBarChartProps {
   className?: string;
@@ -21,8 +21,8 @@ function GroupedBarChart({
   colors,
   series,
 }: GroupedBarChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -68,8 +68,9 @@ function GroupedBarChart({
         },
       },
       series,
-    };
-  }, [theme, colors, series]);
+    }),
+    [theme, colors, series],
+  );
 
   return (
     <div className={cn("grouped-bar-chart", className)}>

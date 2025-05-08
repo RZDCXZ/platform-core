@@ -40,12 +40,10 @@ const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
         }
         if (key === "sms") {
           contents[key]!.languageItems = contents[key]!.languageItems.map(
-            (item) => {
-              return {
-                ...item,
-                template: item.templateId,
-              };
-            },
+            (item) => ({
+              ...item,
+              template: item.templateId,
+            }),
           );
         }
         return {
@@ -251,7 +249,10 @@ export class MessageService {
     return this.MessageModel.findByIdAndUpdate(
       messageId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

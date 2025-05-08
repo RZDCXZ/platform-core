@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -16,18 +15,18 @@ export function ContactUsTitle({ lang }: ComponentProps) {
     setBannerHeight(146 * (scale || 1));
   }, [scale]);
   return (
-    <div className="w-full flex flex-col justify-start items-center">
+    <div className="flex w-full flex-col items-center justify-start">
       <div className="h-[60px]" />
       <div
-        className=" customMobile:hidden w-full overflow-hidden"
+        className="customMobile:hidden w-full overflow-hidden"
         style={{ height: bannerHeight }}
       >
         <div
-          className="w-full h-full flex flex-col justify-start items-center"
+          className="flex size-full flex-col items-center justify-start"
           style={{ scale, transformOrigin: "center" }}
         >
           <div className="h-[66px]" />
-          <div className="h-[81px] flex-shrink-0">
+          <div className="h-[81px] shrink-0">
             {lang === "en" ? (
               <MagicWords
                 delay={0.05}

@@ -20,7 +20,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: AccessPolicy.name, schema: AccessPolicySchema },
+      {
+        name: AccessPolicy.name,
+        schema: AccessPolicySchema,
+      },
     ]),
     VoiceModule,
     CharacterModule,

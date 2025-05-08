@@ -41,7 +41,10 @@ xdescribe("uploader (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -68,10 +71,10 @@ xdescribe("uploader (e2e)", () => {
   });
 
   // 上传文件至根目录
-  it(`save file to root dir`, async () => {
+  it("save file to root dir", async () => {
     const checkDir = `palapp/${user.id}`;
     const uploadResp = await request(app.getHttpServer())
-      .post(`/upload-file`)
+      .post("/upload-file")
       .attach("file", Buffer.from("fake file content"), "test.jpg")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "multipart/form-data")
@@ -91,11 +94,11 @@ xdescribe("uploader (e2e)", () => {
   });
 
   // 上传文件至指定目录
-  it(`save file to specified dir`, async () => {
+  it("save file to specified dir", async () => {
     const dir = "specified-dir/sub-dir";
     const checkDir = `palapp/${user.id}/specified-dir/sub-dir`;
     const uploadResp = await request(app.getHttpServer())
-      .post(`/upload-file`)
+      .post("/upload-file")
       .field("dir", dir)
       .attach("file", Buffer.from("fake file content"), "test.jpg")
       .set("Authorization", `Bearer ${token}`)

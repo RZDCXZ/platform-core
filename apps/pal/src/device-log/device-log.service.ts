@@ -90,9 +90,7 @@ export class DeviceLogService {
         },
       });
       const gears = gearsResp.data;
-      series = gears.map((gear) => {
-        return SerialNumber.decodeSn(gear.sn).model;
-      });
+      series = gears.map((gear) => SerialNumber.decodeSn(gear.sn).model);
       series = [...new Set(series)];
     } catch (e) {
       console.error("Failed to get gears series number:", e);
@@ -649,7 +647,10 @@ export class DeviceLogService {
             .filter(Boolean)
             .map((line) => {
               const log = JSON.parse(line);
-              return { ...log, id: `backups/${id}/device-logs/${log.id}` };
+              return {
+                ...log,
+                id: `backups/${id}/device-logs/${log.id}`,
+              };
             });
         }),
       )

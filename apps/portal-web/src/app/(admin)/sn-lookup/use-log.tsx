@@ -1,12 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-
-import type { Dayjs } from "@repo/ts-utils/dayjs";
 import { lodash } from "@repo/ts-utils/lodash";
-import type { SortingState } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parse } from "qs";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
@@ -22,6 +19,9 @@ import {
   stringToSortingState,
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+
+import type { Dayjs } from "@repo/ts-utils/dayjs";
+import type { SortingState } from "@repo/ui/data-table";
 
 export type DeviceLogWithContent = DeviceLog & {
   content: string;
@@ -219,7 +219,10 @@ const useHook = ({
       params.types = selectedTypes;
     }
 
-    return `${baseUrl}?${generateQueryString({ ...params, ...timeParams })}`;
+    return `${baseUrl}?${generateQueryString({
+      ...params,
+      ...timeParams,
+    })}`;
   };
 
   // 为接下来配置 pageSize 做准备

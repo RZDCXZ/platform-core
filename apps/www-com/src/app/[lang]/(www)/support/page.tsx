@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-
 import { Header } from "src/components/header";
 import SupportBanner from "src/components/support";
 import { getDictionary } from "src/dictionaries";
-import type { FaqSection } from "src/features/pms";
 
 import { getSupportData } from "./action";
+
+import type { Metadata } from "next";
+import type { FaqSection } from "src/features/pms";
 
 interface ComponentProps {
   params: {
@@ -110,7 +110,7 @@ export default async function Page({ params: { lang } }: ComponentProps) {
     (item) => item.length > 0,
   );
   return (
-    <div className="w-full min-h-screen overflow-hidden">
+    <div className="min-h-screen w-full overflow-hidden">
       <Header initTextWhite={false} lang={lang} />
       <SupportBanner
         dict={dict}

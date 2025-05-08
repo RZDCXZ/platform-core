@@ -1,14 +1,14 @@
 "use client";
 
-import { useRef } from "react";
-
 import { UploadUrlInput } from "@rpldy/upload-url-input";
 import { useUploady } from "@rpldy/uploady";
 import { LinkIcon, PlusIcon, UploadIcon, X } from "lucide-react";
+import { useRef } from "react";
 
 import { cn } from "../../../helpers";
 import { Button } from "../../button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
+
 import type { UploadMediaCustomAction } from "../types";
 
 export function UploadMedia({
@@ -50,18 +50,18 @@ export function UploadMedia({
         <span className="ui-text-sm">上传</span>
 
         {/* 蒙板 */}
-        <div className="ui-absolute ui-top-0 ui-left-0 ui-w-full ui-h-full ui-bg-black/50 ui-rounded-lg ui-opacity-0 hover:ui-opacity-100 ui-transition-opacity ui-duration-300">
+        <div className="ui-absolute ui-left-0 ui-top-0 ui-size-full ui-rounded-lg ui-bg-black/50 ui-opacity-0 ui-transition-opacity ui-duration-300 hover:ui-opacity-100">
           <div className="ui-flex ui-h-full ui-items-center ui-justify-center">
-            <div className="ui-flex ui-flex-col ui-gap-2 ui-items-start ui-text-sm ui-text-white">
+            <div className="ui-flex ui-flex-col ui-items-start ui-gap-2 ui-text-sm ui-text-white">
               <div
-                className="hover:ui-text-primary ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                className="ui-flex ui-cursor-pointer ui-items-center ui-gap-1 hover:ui-text-primary"
                 onClick={handleClickUpload}
               >
                 <UploadIcon size={18} />
                 文件
               </div>
               <div
-                className="hover:ui-text-primary ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                className="ui-flex ui-cursor-pointer ui-items-center ui-gap-1 hover:ui-text-primary"
                 onClick={() => {
                   urlInputModalRef.current?.showModal();
                 }}
@@ -71,7 +71,7 @@ export function UploadMedia({
               </div>
               {customActions?.map((action, idx) => (
                 <div
-                  className="hover:ui-text-primary ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                  className="ui-flex ui-cursor-pointer ui-items-center ui-gap-1 hover:ui-text-primary"
                   key={`${idx + 1}`}
                   onClick={() => {
                     action.onClick(appendToList);
@@ -97,10 +97,10 @@ export function UploadMedia({
             <X className="ui-h-4" />
           </Button>
         </form>
-        <ModalHeader className="!ui-text-base -ui-mt-2">请输入 URL</ModalHeader>
+        <ModalHeader className="-ui-mt-2 !ui-text-base">请输入 URL</ModalHeader>
         <ModalBody>
           <UploadUrlInput
-            className="ui-w-full ui-file-input ui-file-input-bordered ui-transition-all focus:!ui-outline-offset-0 ui-input-sm focus:!outline-0"
+            className="ui-file-input ui-input-sm ui-file-input-bordered ui-w-full ui-transition-all focus:!ui-outline-offset-0 focus:!outline-0"
             placeholder="请输入 URL"
             uploadRef={urlUploadRef}
           />

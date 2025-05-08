@@ -1,9 +1,11 @@
 /** @type {import("eslint").Linter.Config} */
 module.exports = {
-  env: { "cypress/globals": true },
   extends: ["@repo/eslint-config/next.js"],
-  plugins: ["cypress"],
   ignorePatterns: ["tailwind.config.ts"],
+  parserOptions: {
+    project: "./tsconfig.json",
+    tsconfigRootDir: __dirname,
+  },
   overrides: [
     {
       files: ["src/**/*.{js,jsx,ts,tsx}"],

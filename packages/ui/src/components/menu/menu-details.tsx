@@ -1,8 +1,9 @@
-import type { DetailsHTMLAttributes, ReactNode } from "react";
 import { forwardRef, useState, useEffect, useRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { DetailsHTMLAttributes, ReactNode } from "react";
 
 export type TriggerSubMenuAction = "hover" | "click";
 
@@ -71,13 +72,14 @@ const MenuDetails = forwardRef<HTMLDetailsElement, MenuDetailsProps>(
     };
 
     // 清理定时器
-    useEffect(() => {
-      return () => {
+    useEffect(
+      () => () => {
         if (closeTimerRef.current) {
           clearTimeout(closeTimerRef.current);
         }
-      };
-    }, []);
+      },
+      [],
+    );
 
     return (
       <details
@@ -93,12 +95,12 @@ const MenuDetails = forwardRef<HTMLDetailsElement, MenuDetailsProps>(
         {...props}
       >
         <summary
-          className="ui-whitespace-nowrap ui-cursor-pointer"
+          className="ui-cursor-pointer ui-whitespace-nowrap"
           onClick={handleClick}
         >
           {label}
         </summary>
-        <ul className="ui-z-10 ui-relative">{children}</ul>
+        <ul className="ui-relative ui-z-10">{children}</ul>
       </details>
     );
   },

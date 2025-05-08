@@ -1,6 +1,5 @@
-import type { Product as BaseProduct } from "@haivivi/pms-sdk-ts-fetch";
-
 import type { Product } from "./types";
+import type { Product as BaseProduct } from "@haivivi/pms-sdk-ts-fetch";
 
 /**
  * 转换 product

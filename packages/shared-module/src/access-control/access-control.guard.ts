@@ -110,6 +110,7 @@ export class AccessControlGuard implements CanActivate {
   private watchAccessRouteFileChanges() {
     fs.watch(this.accessRouteFilePath, (event, filename) => {
       if (event === "change") {
+        // eslint-disable-next-line no-console -- for debug
         console.log(`${filename} has been changed. Reloading access map...`);
         this.accessRouteMapSubject = new BehaviorSubject(
           this.accessControlService.loadAccessRouteMap(

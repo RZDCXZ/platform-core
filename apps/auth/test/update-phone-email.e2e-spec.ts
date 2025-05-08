@@ -82,7 +82,7 @@ describe("update phone and email (e2e)", () => {
     await app.close();
   });
 
-  it(`update phone and email`, async () => {
+  it("update phone and email", async () => {
     // 登录成功
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@login")
@@ -124,7 +124,12 @@ describe("update phone and email (e2e)", () => {
     // 通过手机号、验证码更新手机号
     const updatedPhone = await request(app.getHttpServer())
       .patch("/me/phone")
-      .send({ code: captcha.code, phone, dialingPrefix: "+55", scope })
+      .send({
+        code: captcha.code,
+        phone,
+        dialingPrefix: "+55",
+        scope,
+      })
       .set("Authorization", `Bearer ${session.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
@@ -149,7 +154,12 @@ describe("update phone and email (e2e)", () => {
 
     const loginByPhoneResp = await request(app.getHttpServer())
       .post("/me/@loginByPhone")
-      .send({ code: captcha2.code, phone, scope, dialingPrefix: "+55" })
+      .send({
+        code: captcha2.code,
+        phone,
+        scope,
+        dialingPrefix: "+55",
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
 
@@ -160,7 +170,11 @@ describe("update phone and email (e2e)", () => {
     const loginByPhone = loginByPhoneResp.body;
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaByEmail")
-      .send({ email, purpose: CaptchaPurpose.UPDATE_EMAIL, scope })
+      .send({
+        email,
+        purpose: CaptchaPurpose.UPDATE_EMAIL,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -173,7 +187,11 @@ describe("update phone and email (e2e)", () => {
     // 通过email、验证码更新手机号
     const updatedEmail = await request(app.getHttpServer())
       .patch("/me/email")
-      .send({ code: captcha3.code, email, scope })
+      .send({
+        code: captcha3.code,
+        email,
+        scope,
+      })
       .set("Authorization", `Bearer ${loginByPhone.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
@@ -183,7 +201,11 @@ describe("update phone and email (e2e)", () => {
     // 通过更新后的email重新登录
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaByEmail")
-      .send({ email, purpose: CaptchaPurpose.LOGIN, scope })
+      .send({
+        email,
+        purpose: CaptchaPurpose.LOGIN,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -192,7 +214,11 @@ describe("update phone and email (e2e)", () => {
     });
     const loginByEmailResp = await request(app.getHttpServer())
       .post("/me/@loginByEmail")
-      .send({ code: captcha4.code, email, scope })
+      .send({
+        code: captcha4.code,
+        email,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
     expect(loginByEmailResp.statusCode).toBe(200);
@@ -201,7 +227,7 @@ describe("update phone and email (e2e)", () => {
     // 退出登录
     const loginByEmail = loginByEmailResp.body;
     await request(app.getHttpServer())
-      .post(`/me/@logout`)
+      .post("/me/@logout")
       .send({ key: loginByEmail.subject })
       .set("Authorization", `Bearer ${loginByEmail.token}`)
       .set("Content-Type", "application/json")

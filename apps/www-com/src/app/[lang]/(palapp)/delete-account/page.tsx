@@ -1,5 +1,4 @@
 import React from "react";
-
 import { getDictionary } from "src/dictionaries";
 import { getRegionsData } from "src/features/auth";
 

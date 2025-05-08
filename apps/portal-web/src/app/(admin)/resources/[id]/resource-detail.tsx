@@ -27,7 +27,7 @@ function ResourceDetail({ resource }: { resource: Resource }) {
               {resource.url ? (
                 <FilePreview file={resource.url} />
               ) : (
-                <p className="text-sm text-base-content/80">暂无</p>
+                <p className="text-base-content/80 text-sm">暂无</p>
               )}
             </DescriptionItem>
             <DescriptionItem key="3" label="标签:">

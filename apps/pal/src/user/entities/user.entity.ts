@@ -23,7 +23,10 @@ export class PalUserDoc extends OmitType(UserBaseDoc, ["password"]) {
         "The password must include a combination of three out of the following: uppercase letters, lowercase letters, numbers, and special characters. Additionally, its length must be between 8 to 64 characters.",
     },
   )
-  @ApiProperty({ type: String, writeOnly: true })
+  @ApiProperty({
+    type: String,
+    writeOnly: true,
+  })
   password?: string;
 }
 

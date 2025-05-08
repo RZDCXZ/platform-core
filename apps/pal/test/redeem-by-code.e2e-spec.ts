@@ -69,7 +69,12 @@ describe("redeem by code (e2e)", () => {
   ) => {
     const plan = await planService.create({
       name: "device gift card",
-      channelItems: [{ channel: PlanChannel.DEVICE_GIFT_CARD, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.DEVICE_GIFT_CARD,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "10",
@@ -193,7 +198,10 @@ describe("redeem by code (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -225,7 +233,10 @@ describe("redeem by code (e2e)", () => {
   it("Device gift card not found", async () => {
     const resp = await request(app.getHttpServer())
       .post("/memberships/@redeemByCode")
-      .send({ code: "123", uid } as RedeemByCodeDto)
+      .send({
+        code: "123",
+        uid,
+      } as RedeemByCodeDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -233,11 +244,11 @@ describe("redeem by code (e2e)", () => {
 
     expect(resp.body).toMatchObject({
       code: errCodes.DEVICE_GIFT_CARD_NOT_FOUND,
-      message: `Device gift card not found.`,
+      message: "Device gift card not found.",
       details: [
         {
           field: "code",
-          message: `The device gift card with code 123 was not found.`,
+          message: "The device gift card with code 123 was not found.",
         },
       ],
     });
@@ -248,7 +259,10 @@ describe("redeem by code (e2e)", () => {
 
     const resp = await request(app.getHttpServer())
       .post("/memberships/@redeemByCode")
-      .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
+      .send({
+        code: deviceGiftCard.code,
+        uid,
+      } as RedeemByCodeDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -256,7 +270,7 @@ describe("redeem by code (e2e)", () => {
 
     expect(resp.body).toMatchObject({
       code: errCodes.DEVICE_GIFT_CARD_EXPIRED,
-      message: `Device gift card has expired.`,
+      message: "Device gift card has expired.",
       details: [
         {
           field: "code",
@@ -274,7 +288,10 @@ describe("redeem by code (e2e)", () => {
 
     const resp = await request(app.getHttpServer())
       .post("/memberships/@redeemByCode")
-      .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
+      .send({
+        code: deviceGiftCard.code,
+        uid,
+      } as RedeemByCodeDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -282,7 +299,7 @@ describe("redeem by code (e2e)", () => {
 
     expect(resp.body).toMatchObject({
       code: errCodes.DEVICE_GIFT_CARD_ALREADY_USED,
-      message: `Device gift card has been used.`,
+      message: "Device gift card has been used.",
       details: [
         {
           field: "code",
@@ -297,7 +314,10 @@ describe("redeem by code (e2e)", () => {
 
     const resp = await request(app.getHttpServer())
       .post("/memberships/@redeemByCode")
-      .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
+      .send({
+        code: deviceGiftCard.code,
+        uid,
+      } as RedeemByCodeDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -305,7 +325,7 @@ describe("redeem by code (e2e)", () => {
 
     expect(resp.body).toMatchObject({
       code: errCodes.REDEEMABLE_VIRTUAL_DEVICE_NOT_FOUND,
-      message: `Redeemable virtual device not found.`,
+      message: "Redeemable virtual device not found.",
       details: [
         {
           field: "uid",
@@ -347,7 +367,10 @@ describe("redeem by code (e2e)", () => {
 
     const resp = await request(app.getHttpServer())
       .post("/memberships/@redeemByCode")
-      .send({ code: deviceGiftCard1.code, uid } as RedeemByCodeDto)
+      .send({
+        code: deviceGiftCard1.code,
+        uid,
+      } as RedeemByCodeDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -355,7 +378,7 @@ describe("redeem by code (e2e)", () => {
 
     expect(resp.body).toMatchObject({
       code: errCodes.REDEEMABLE_VIRTUAL_DEVICE_NOT_FOUND,
-      message: `Redeemable virtual device not found.`,
+      message: "Redeemable virtual device not found.",
       details: [
         {
           field: "uid",
@@ -384,7 +407,10 @@ describe("redeem by code (e2e)", () => {
     deviceGiftCard = await mockDeviceGiftCard("111111", faker.date.future());
     await request(app.getHttpServer())
       .post("/memberships/@redeemByCode")
-      .send({ code: deviceGiftCard.code, uid } as RedeemByCodeDto)
+      .send({
+        code: deviceGiftCard.code,
+        uid,
+      } as RedeemByCodeDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");

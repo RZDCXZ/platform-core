@@ -1,5 +1,4 @@
 import { PencilLine } from "@repo/ui/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -10,6 +9,8 @@ import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
 import { UserDetail } from "./user-detail";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "用户详情 - Portal",
@@ -28,9 +29,18 @@ async function UserDetailPage({ params }: { params: { id: string } }) {
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "我的企业", active: true },
-        { label: "用户管理", path: routes.apps.partnerProfile.index.path },
-        { label: "用户详情", active: true },
+        {
+          label: "我的企业",
+          active: true,
+        },
+        {
+          label: "用户管理",
+          path: routes.apps.partnerProfile.index.path,
+        },
+        {
+          label: "用户详情",
+          active: true,
+        },
       ]}
       title={
         <div className="flex items-center justify-start gap-2">

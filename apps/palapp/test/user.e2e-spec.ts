@@ -60,12 +60,15 @@ describe("User (e2e)", () => {
         AuthClientModule,
         UserModule,
         ThrottlerModule.forRootAsync({
-          useFactory: () => {
-            return {
-              throttlers: [{ ttl: seconds(60), limit: 10 }],
-              storage: new ThrottlerStorageRedisService(settings.redis),
-            };
-          },
+          useFactory: () => ({
+            throttlers: [
+              {
+                ttl: seconds(60),
+                limit: 10,
+              },
+            ],
+            storage: new ThrottlerStorageRedisService(settings.redis),
+          }),
         }),
       ],
       providers: [
@@ -78,7 +81,10 @@ describe("User (e2e)", () => {
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -120,9 +126,18 @@ describe("User (e2e)", () => {
         ],
         type: faker.helpers.arrayElement(Object.values(PlanTypeEnum)),
         period: faker.helpers.arrayElement(Object.values(PlanPeriodEnum)),
-        originalPrice: faker.finance.amount({ min: 10, max: 50 }),
-        discountPrice: faker.finance.amount({ min: 10, max: 50 }),
-        firsttimePrice: faker.finance.amount({ min: 10, max: 50 }),
+        originalPrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
+        discountPrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
+        firsttimePrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
         enableFirsttimePrice: faker.helpers.arrayElement([true, false]),
       },
     });
@@ -145,7 +160,10 @@ describe("User (e2e)", () => {
         uid: user.id,
         txn: faker.finance.accountNumber(),
         purchaseAt: faker.date.recent(),
-        amount: faker.finance.amount({ min: 10, max: 50 }),
+        amount: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
         subscriptionId: subscription.id,
         channel: PlanChannelEnum[subscription.channel],
         externalId: faker.string.uuid(),
@@ -174,7 +192,7 @@ describe("User (e2e)", () => {
     await app.close();
   });
 
-  it(`Get user profile`, async () => {
+  it("Get user profile", async () => {
     // 获取其他用户的信息
     const profileResp = await request(app.getHttpServer())
       .get(`/user-profiles/${userAnyone.id}`)
@@ -188,10 +206,10 @@ describe("User (e2e)", () => {
     expect(userAnyone.id).toBe(profile.id);
   });
 
-  it(`Get my membership`, async () => {
+  it("Get my membership", async () => {
     // 获取当前登录用户的信息
     const profileResp = await request(app.getHttpServer())
-      .get(`/membership`)
+      .get("/membership")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -201,10 +219,10 @@ describe("User (e2e)", () => {
     expect(_membership.id).toBe(membership.id);
   });
 
-  it(`List membership changes`, async () => {
+  it("List membership changes", async () => {
     // 获取会员续费记录列表
     const listPaymentsResp = await request(app.getHttpServer())
-      .get(`/membership-changes`)
+      .get("/membership-changes")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -215,7 +233,7 @@ describe("User (e2e)", () => {
     expect(paymentList).toHaveLength(2);
   });
 
-  it(`Get membership change`, async () => {
+  it("Get membership change", async () => {
     // 获取会员续费记录详情(成功)
     const paymentResp = await request(app.getHttpServer())
       .get(`/membership-changes/${payment.id}`)
@@ -236,10 +254,10 @@ describe("User (e2e)", () => {
       .expect(403);
   });
 
-  it(`Sign push token`, async () => {
+  it("Sign push token", async () => {
     // restictToken
     const restictResp = await request(app.getHttpServer())
-      .post(`/sign-push-token`)
+      .post("/sign-push-token")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

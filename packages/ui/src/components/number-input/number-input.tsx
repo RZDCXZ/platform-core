@@ -1,11 +1,12 @@
 import { forwardRef, useRef, useState } from "react";
-import type { InputHTMLAttributes } from "react";
 
 import { cn } from "../../helpers";
 import { Button } from "../button";
 import { ChevronUpIcon, ChevronDownIcon } from "../icons";
 import { Input } from "../input";
+
 import type { ComponentColor, ComponentSize } from "../types";
+import type { InputHTMLAttributes } from "react";
 
 export type NumberInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -29,9 +30,8 @@ export type NumberInputProps = Omit<
 };
 
 // 格式化数字，处理精度
-const formatNumber = (value: number, precision = 0): number => {
-  return Number(value.toFixed(precision));
-};
+const formatNumber = (value: number, precision = 0): number =>
+  Number(value.toFixed(precision));
 
 // 根据尺寸获取图标大小
 const getIconSize = (size?: ComponentSize) => {
@@ -150,7 +150,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         <Input
           {...props}
           bordered={false}
-          className="ui-transition-all ui-w-full focus:ui-outline-0"
+          className="ui-w-full ui-transition-all focus:ui-outline-0"
           disabled={disabled}
           max={max}
           min={min}
@@ -168,7 +168,9 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           <div className="ui-flex ui-flex-col ui-border-l ui-border-gray-200">
             <Button
               className={cn(
-                "ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-tr hover:ui-bg-gray-50 ui-border-0 ui-text-gray-400 hover:ui-text-gray-400 ui-shadow-none",
+                "ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-tr " +
+                  "hover:ui-bg-gray-50 ui-border-0 ui-text-gray-400" +
+                  "hover:ui-text-gray-400 ui-shadow-none",
                 {
                   "!ui-bg-gray-200": disabled || (internalValue ?? 0) >= max,
                 },
@@ -181,7 +183,9 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             </Button>
             <Button
               className={cn(
-                "ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-br hover:ui-bg-gray-50 ui-border-0 ui-border-t ui-border-gray-200 hover:ui-border-gray-200 ui-text-gray-400 hover:ui-text-gray-400 ui-shadow-none",
+                "ui-h-1/2 ui-min-h-0 ui-p-0 ui-rounded-none ui-rounded-br " +
+                  "hover:ui-bg-gray-50 ui-border-0 ui-border-t ui-border-gray-200" +
+                  "hover:ui-border-gray-200 ui-text-gray-400 hover:ui-text-gray-400 ui-shadow-none",
                 {
                   "!ui-bg-gray-200": disabled || (internalValue ?? 0) <= min,
                 },

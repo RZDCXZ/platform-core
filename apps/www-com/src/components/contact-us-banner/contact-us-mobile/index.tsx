@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { t } from "@lingui/macro";
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -20,14 +18,14 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
   }, [scale]);
   return (
     <div
-      className=" customDesktop:hidden w-full overflow-hidden"
+      className="customDesktop:hidden w-full overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center text-black"
+        className="flex size-full flex-col items-center justify-start text-black"
         style={{ scale, transformOrigin: "center" }}
       >
-        <div className="h-6 flex-shrink-0" />
+        <div className="h-6 shrink-0" />
         {lang === "en" ? (
           <MagicWords
             delay={0.05}
@@ -45,9 +43,9 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
             text="联系我们"
           />
         )}
-        <div className="h-8 flex-shrink-0" />
-        <div className="w-[384px] h-[92px] bg-[#F9F9F9] rounded-[16px] flex items-center">
-          <div className="w-6 flex-shrink-0" />
+        <div className="h-8 shrink-0" />
+        <div className="flex h-[92px] w-[384px] items-center rounded-[16px] bg-[#F9F9F9]">
+          <div className="w-6 shrink-0" />
           <Image
             alt="dealer"
             height={40}
@@ -55,14 +53,14 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
             width={40}
           />
           <div className="w-4" />
-          <div className="flex flex-col justify-center items-start">
-            <p className="text-base leading-6 font-bold">{t`成为经销商`}</p>
+          <div className="flex flex-col items-start justify-center">
+            <p className="text-base font-bold leading-6">{t`成为经销商`}</p>
             <p className="text-base leading-6">bd@haivivi.com</p>
           </div>
         </div>
-        <div className="h-2 flex-shrink-0" />
-        <div className="w-[384px] h-[92px] bg-[#F9F9F9] rounded-[16px] flex items-center">
-          <div className="w-6 flex-shrink-0" />
+        <div className="h-2 shrink-0" />
+        <div className="flex h-[92px] w-[384px] items-center rounded-[16px] bg-[#F9F9F9]">
+          <div className="w-6 shrink-0" />
           <Image
             alt="dealer"
             height={40}
@@ -70,14 +68,14 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
             width={40}
           />
           <div className="w-4" />
-          <div className="flex flex-col justify-center items-start">
-            <p className="text-base leading-6 font-bold">{t`推广合作`}</p>
+          <div className="flex flex-col items-start justify-center">
+            <p className="text-base font-bold leading-6">{t`推广合作`}</p>
             <p className="text-base leading-6">media@haivivi.com</p>
           </div>
         </div>
-        <div className="h-2 flex-shrink-0" />
-        <div className="w-[384px] h-[92px] bg-[#F9F9F9] rounded-[16px] flex items-center">
-          <div className="w-6 flex-shrink-0" />
+        <div className="h-2 shrink-0" />
+        <div className="flex h-[92px] w-[384px] items-center rounded-[16px] bg-[#F9F9F9]">
+          <div className="w-6 shrink-0" />
           <Image
             alt="dealer"
             height={40}
@@ -85,14 +83,14 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
             width={40}
           />
           <div className="w-4" />
-          <div className="flex flex-col justify-center items-start">
-            <p className="text-base leading-6 font-bold">{t`客户服务`}</p>
+          <div className="flex flex-col items-start justify-center">
+            <p className="text-base font-bold leading-6">{t`客户服务`}</p>
             <p className="text-base leading-6">cs@haivivi.com</p>
           </div>
         </div>
-        <div className="h-2 flex-shrink-0" />
-        <div className="w-[384px] h-[92px] bg-[#F9F9F9] rounded-[16px] flex items-center">
-          <div className="w-6 flex-shrink-0" />
+        <div className="h-2 shrink-0" />
+        <div className="flex h-[92px] w-[384px] items-center rounded-[16px] bg-[#F9F9F9]">
+          <div className="w-6 shrink-0" />
           <Image
             alt="dealer"
             height={40}
@@ -100,30 +98,30 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
             width={40}
           />
           <div className="w-4" />
-          <div className="flex flex-col justify-center items-start">
-            <p className="text-base leading-6 font-bold">{t`投资意向`}</p>
+          <div className="flex flex-col items-start justify-center">
+            <p className="text-base font-bold leading-6">{t`投资意向`}</p>
             <p className="text-base leading-6">feng@haivivi.com</p>
           </div>
         </div>
-        <div className="h-2 flex-shrink-0" />
-        <div className="w-[384px] h-[304px] bg-cover bg-no-repeat bg-center rounded-[16px] flex bg-[url('/assets/contact-us/address-en-mobile.svg')]">
-          <div className="w-6 flex-shrink-0" />
-          <div className="h-full flex flex-col justify-end items-start">
-            <p className="text-[18px] leading-[24px] font-bold">
+        <div className="h-2 shrink-0" />
+        <div className="flex h-[304px] w-[384px] rounded-[16px] bg-[url('/assets/contact-us/address-en-mobile.svg')] bg-cover bg-center bg-no-repeat">
+          <div className="w-6 shrink-0" />
+          <div className="flex h-full flex-col items-start justify-end">
+            <p className="text-[18px] font-bold leading-[24px]">
               {t`公司总部`}
             </p>
             <div className="h-4" />
-            <p className="text-[14px] leading-[20px] text-[#2CADE4] font-bold">
+            <p className="text-[14px] font-bold leading-[20px] text-[#2CADE4]">
               {t`地址`}
             </p>
-            <p className="text-[14px] leading-[20px] ">
+            <p className="text-[14px] leading-[20px]">
               {t`108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE`}
             </p>
             <div className="h-2" />
-            <p className="text-[14px] leading-[20px] text-[#2CADE4] font-bold">
+            <p className="text-[14px] font-bold leading-[20px] text-[#2CADE4]">
               {t`时间`}
             </p>
-            <p className="text-[14px] leading-[20px] ">
+            <p className="text-[14px] leading-[20px]">
               {t`(GMT+8) 周一至周五， 10:00-18:30`}
             </p>
             <div className="h-6" />

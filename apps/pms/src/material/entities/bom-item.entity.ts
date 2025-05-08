@@ -12,7 +12,11 @@ export class BomItemDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Material", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Material",
+    autopopulate: true,
+  })
   @ApiProperty({ type: () => Material })
   material: Material;
 

@@ -1,8 +1,9 @@
-import type { NextRequest, NextMiddleware } from "next/server";
 import { NextResponse } from "next/server";
 
 import { getAuthCookie } from "@/lib/cookie/auth";
 import { routes } from "@/lib/route";
+
+import type { NextRequest, NextMiddleware } from "next/server";
 
 export const middleware: NextMiddleware = async (request: NextRequest) => {
   // 检查用户是否已登录

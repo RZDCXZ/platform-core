@@ -97,7 +97,10 @@ export class DeviceScheduleService {
         const sn = row["SN码"];
         const time = row["时间"];
         if (!validSnRowNumberMap.has(sn)) {
-          validSnRowNumberMap.set(sn, { time, rowNumber: row.rowNumber });
+          validSnRowNumberMap.set(sn, {
+            time,
+            rowNumber: row.rowNumber,
+          });
         } else {
           const currentData = validSnRowNumberMap.get(sn);
           // 时间的类型为string时使用dayjs进行比较
@@ -106,7 +109,10 @@ export class DeviceScheduleService {
             typeof currentData.time === "string" &&
             dayjs(time).diff(currentData.time) > 0
           ) {
-            validSnRowNumberMap.set(sn, { time, rowNumber: row.rowNumber });
+            validSnRowNumberMap.set(sn, {
+              time,
+              rowNumber: row.rowNumber,
+            });
           }
 
           // 时间的类型为number时直接比较大小
@@ -115,7 +121,10 @@ export class DeviceScheduleService {
             typeof currentData.time === "number" &&
             time > currentData.time
           ) {
-            validSnRowNumberMap.set(sn, { time, rowNumber: row.rowNumber });
+            validSnRowNumberMap.set(sn, {
+              time,
+              rowNumber: row.rowNumber,
+            });
           }
         }
       }
@@ -147,7 +156,7 @@ export class DeviceScheduleService {
 
     let error = "";
     if (!sn) {
-      error = `格式错误：缺少SN码`;
+      error = "格式错误：缺少SN码";
     }
     let data: OutboundData | InBoundData;
     if (businessType === "销售出库") {
@@ -155,7 +164,7 @@ export class DeviceScheduleService {
       if (!store) {
         error = `未配置：店铺[${storeName}]未配置`;
       } else if (!salesOrderNo) {
-        error = `格式错误：缺少原始订单号`;
+        error = "格式错误：缺少原始订单号";
       } else {
         data = {
           sn,
