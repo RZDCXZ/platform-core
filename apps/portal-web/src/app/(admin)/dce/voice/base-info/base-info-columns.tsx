@@ -12,6 +12,7 @@ import { Trash } from "@repo/ui/icons";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { Voice } from "@/features/voice";
 import { editVoiceBaseInfoSchema } from "../schema";
+import { PresetLabelKey } from "@/features/resource-label";
 
 const columnHelper = createColumnHelper<Voice>();
 export const getVoiceBaseInfoColumns = ({
@@ -54,6 +55,7 @@ export const getVoiceBaseInfoColumns = ({
     cell: ({ row }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.VOICE_AVATAR]}
         columnId="avatar"
         editorProps={{
           defaultFiles: row.original.avatar ? [row.original.avatar] : [],
@@ -87,6 +89,7 @@ export const getVoiceBaseInfoColumns = ({
     cell: ({ row }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
+        presetLabelKeys={[PresetLabelKey.VOICE_SHOWCASE_AUDIO]}
         columnId="showcaseAudio"
         editorProps={{
           accept: "audio/*",
@@ -121,6 +124,7 @@ export const getVoiceBaseInfoColumns = ({
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.originalVoice}
         updateField={handleUpdate}
+        presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
       />
     ),
   }),

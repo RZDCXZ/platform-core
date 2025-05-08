@@ -13,6 +13,7 @@ import { EditableCellUploadWithResource } from "@/components/upload-with-resourc
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { ChatTopic } from "@/features/chat-topics";
 import { editChatTopicBaseInfoSchema } from "../schema";
+import { PresetLabelKey } from "@/features/resource-label";
 
 const columnHelper = createColumnHelper<ChatTopic>();
 
@@ -56,6 +57,7 @@ export const getBaseInfoColumns = ({
     cell: ({ row }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_AVATAR]}
         columnId="avatarUrl"
         editorProps={{
           accept: "image/*",
@@ -75,6 +77,7 @@ export const getBaseInfoColumns = ({
     cell: ({ row }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_COVER]}
         columnId="coverImageUrl"
         editorProps={{
           accept: "image/*",

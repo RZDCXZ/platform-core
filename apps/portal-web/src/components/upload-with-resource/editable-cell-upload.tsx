@@ -10,13 +10,16 @@ import { Package } from "@repo/ui/icons";
 
 import type { ResourceSelectType } from "./resource-select-modal";
 import { ResourceSelectModal } from "./resource-select-modal";
+import { PresetLabelKey } from "@/features/resource-label";
 
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
+  presetLabelKeys?: PresetLabelKey[];
 }
 
 export function EditableCellUploadWithResource({
   allowedResourceTypes,
+  presetLabelKeys,
   ...rest
 }: EditableCellUploadWithResourceProps) {
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
@@ -46,6 +49,7 @@ export function EditableCellUploadWithResource({
       {showResourceSelectModal ? (
         <ResourceSelectModal
           allowedTypes={allowedResourceTypes}
+          presetLabelKeys={presetLabelKeys}
           onClose={() => {
             setShowResourceSelectModal(false);
           }}

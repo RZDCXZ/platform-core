@@ -17,6 +17,7 @@ import type { Character } from "@/features/character";
 
 import { AuthorInfoEditCell } from "./author-edit-cell";
 import { editCharacterBaseInfoSchema } from "../schema";
+import { PresetLabelKey } from "@/features/resource-label";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -53,6 +54,7 @@ export const getBaseInfoColumns = ({
     cell: ({ row }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.CHARACTER_AVATAR]}
         columnId="avatar"
         editorProps={{
           accept: "image/*",
@@ -72,6 +74,7 @@ export const getBaseInfoColumns = ({
     cell: ({ row }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.CHARACTER_PORTRAIT_PHOTO]}
         columnId="portraitPhotoUrl"
         editorProps={{
           accept: "image/*",
