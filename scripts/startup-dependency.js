@@ -15,8 +15,7 @@ console.log(`查找环境变量文件: ${envPath}`);
 if (fs.existsSync(envPath)) {
   dotenv.config({ path: envPath });
 } else {
-  console.log(`没有找到 ${envPath} 文件，无依赖服务`);
-  process.exit(0);
+  console.log(`没有找到 ${envPath} 文件，使用环境变量`);
 }
 
 const waitFor = process.env.WAIT_FOR_SERVICE;
