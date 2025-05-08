@@ -24,7 +24,6 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
     sorting,
     total,
     createRef,
-    isLoading,
   } = useVoice();
 
   return (
@@ -49,7 +48,6 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
             <ControlledDataTable
               columns={columns}
               data={voices}
-              loading={isLoading}
               onPageChange={handlePageChange}
               onSortChange={handleSortChange}
               pageIndex={pageIndex}

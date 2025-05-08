@@ -58,7 +58,6 @@ export function EditPortalAppList() {
             <ControlledDataTable
               columns={columns}
               data={appList}
-              loading={isLoading}
               showPagination={false}
               tableScroll={false}
             />

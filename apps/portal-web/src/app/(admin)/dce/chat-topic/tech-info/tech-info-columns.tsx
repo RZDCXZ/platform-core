@@ -11,13 +11,12 @@ import {
 import { Trash } from "@repo/ui/icons";
 
 import type { ChatTopic } from "@/features/chat-topics";
-import { editChatTopicBaseInfoSchema, editChatTopicTechInfoSchema } from "../schema";
-
-
+import {
+  editChatTopicBaseInfoSchema,
+  editChatTopicTechInfoSchema,
+} from "../schema";
 
 const columnHelper = createColumnHelper<ChatTopic>();
-
-
 
 export const getTechInfoColumns = ({
   handleUpdate,
@@ -33,11 +32,12 @@ export const getTechInfoColumns = ({
   columnHelper.accessor("title", {
     header: "标题",
     size: 300,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="title"
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.title}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -45,12 +45,13 @@ export const getTechInfoColumns = ({
   }),
   columnHelper.accessor("prompt", {
     header: "提示词",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="prompt"
         rowIndex={row.index}
         schema={editChatTopicTechInfoSchema.shape.prompt}
         title="提示词"
+        table={table}
         updateField={handleUpdate}
         value={getValue()}
       />
@@ -59,9 +60,10 @@ export const getTechInfoColumns = ({
   columnHelper.accessor("tunedLLM", {
     header: "预训练大模型",
     size: 400,
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="tunedLLMId"
+        dataFieldName="tunedLLM"
         editorProps={{
           options: tunedLlmOptions,
           className: "w-full !w-[400px]",
@@ -69,7 +71,11 @@ export const getTechInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editChatTopicTechInfoSchema.shape.tunedLLMId}
+        table={table}
         updateField={handleUpdate}
+        valueTransformForTable={(value) => {
+          return value ? { id: value } : null;
+        }}
         value={row.original.tunedLLM?.id || "--"}
       />
     ),

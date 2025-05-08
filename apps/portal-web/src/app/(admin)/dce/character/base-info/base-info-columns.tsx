@@ -39,11 +39,12 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("name", {
     header: "角色名称",
     size: 200,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -51,7 +52,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatar", {
     header: "角色头像",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHARACTER_AVATAR]}
@@ -65,13 +66,14 @@ export const getBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.avatar}
+        table={table}
         updateField={handleUpdate}
       />
     ),
   }),
   columnHelper.accessor("portraitPhotoUrl", {
     header: "肖像图",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHARACTER_PORTRAIT_PHOTO]}
@@ -87,6 +89,7 @@ export const getBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.portraitPhotoUrl}
+        table={table}
         updateField={handleUpdate}
       />
     ),
@@ -94,7 +97,7 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("series", {
     header: "系列",
     size: 220,
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="series"
         editorProps={{
@@ -109,6 +112,7 @@ export const getBaseInfoColumns = ({
         renderType="text"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.series}
+        table={table}
         updateField={handleUpdate}
         value={row.original.series}
       />
@@ -117,7 +121,7 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("gender", {
     header: "角色性别",
     size: 170,
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="gender"
         editorProps={{
@@ -127,6 +131,7 @@ export const getBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.gender}
+        table={table}
         updateField={handleUpdate}
         value={row.original.gender}
       />
@@ -135,7 +140,7 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("age", {
     header: "角色年龄",
     size: 100,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="age"
         editorProps={{
@@ -144,6 +149,7 @@ export const getBaseInfoColumns = ({
         onlyNumber
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.age}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue() || ""}
       />
@@ -151,7 +157,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("genderString", {
     header: "自定义性别",
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="genderString"
         editorProps={{
@@ -159,6 +165,7 @@ export const getBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.genderString}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue() || ""}
       />
@@ -166,7 +173,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("ageString", {
     header: "自定义年龄",
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="ageString"
         editorProps={{
@@ -174,6 +181,7 @@ export const getBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.ageString}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue() || ""}
       />
@@ -181,11 +189,12 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("keywords", {
     header: "搜索关键字",
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="keywords"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.keywords}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue() || ""}
       />
@@ -194,7 +203,7 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("tags", {
     header: "角色标签",
     size: 220,
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="tagIds"
         editorProps={{
@@ -203,20 +212,29 @@ export const getBaseInfoColumns = ({
           isMulti: true,
           placeholder: "请选择标签",
         }}
+        dataFieldName="tags"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.tagIds}
+        table={table}
         updateField={handleUpdate}
         value={row.original.tags?.map((tag) => tag.id) || []}
+        valueTransformForTable={(value) => {
+          if (Array.isArray(value)) {
+            return value.map((id) => ({ id }));
+          }
+          return value;
+        }}
       />
     ),
   }),
   columnHelper.accessor("bgColor", {
     header: "背景色",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellColorPicker
         columnId="bgColor"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.bgColor}
+        table={table}
         updateField={handleUpdate}
         value={getValue() || ""}
       />
@@ -224,12 +242,13 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("intro", {
     header: "角色介绍",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="intro"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.intro}
         title="角色介绍"
+        table={table}
         updateField={handleUpdate}
         value={getValue()}
       />
@@ -237,12 +256,13 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("story", {
     header: "角色故事",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="story"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.story}
         title="角色故事"
+        table={table}
         updateField={handleUpdate}
         value={getValue()}
       />
@@ -250,17 +270,19 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("animator", {
     header: "作者信息",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <AuthorInfoEditCell
         animator={row.original.animator}
         designer={row.original.designer}
         id={row.original.id}
+        row={row}
+        table={table}
       />
     ),
   }),
   columnHelper.accessor("mediaAssets", {
     header: "多媒体资源",
-    cell: ({ row }) => {
+    cell: ({ row, table }) => {
       const mediaAssets = [
         {
           label: "头像",
@@ -289,6 +311,8 @@ export const getBaseInfoColumns = ({
           dir="portal/character"
           mediaAssets={mediaAssets}
           id={row.original.id}
+          row={row}
+          table={table}
           onUpdate={(data) => {
             handleUpdate({
               rowIndex: row.index,

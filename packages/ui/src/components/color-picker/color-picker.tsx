@@ -59,9 +59,12 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     ref,
   ): ReactElement => {
     const [isOpen, setIsOpen] = useState(false);
-    const initColor = value || defaultValue || "";
-    const [currentColor, setCurrentColor] = useState(initColor);
+    const [currentColor, setCurrentColor] = useState(
+      value || defaultValue || "",
+    );
     const pickerRef = useRef<HTMLDivElement>(null);
+    const isInitialMount = useRef(true);
+    const prevColorRef = useRef(value || defaultValue || "");
 
     const classes = cn(
       "ui-input ui-flex ui-items-center ui-w-fit",
@@ -98,10 +101,25 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     }, []);
 
     useEffect(() => {
-      if (!isOpen && onChangeComplete && currentColor !== initColor) {
+      setCurrentColor(value || defaultValue || "");
+      prevColorRef.current = value || defaultValue || "";
+    }, [value, defaultValue]);
+
+    useEffect(() => {
+      if (isInitialMount.current) {
+        isInitialMount.current = false;
+        return;
+      }
+
+      if (
+        !isOpen &&
+        onChangeComplete &&
+        currentColor !== prevColorRef.current
+      ) {
+        prevColorRef.current = currentColor;
         onChangeComplete(currentColor);
       }
-    }, [isOpen, onChangeComplete, currentColor, initColor]);
+    }, [isOpen, onChangeComplete, currentColor]);
 
     const handleColorChange = useCallback(
       (colorResult: ColorResult) => {

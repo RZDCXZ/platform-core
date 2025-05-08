@@ -6,13 +6,14 @@ import { cn } from "../../../helpers";
 import { Input, type InputProps } from "../../input";
 import type { NumberInputProps } from "../../number-input";
 import { NumberInput } from "../../number-input";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
+import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
 import { useFieldValidator } from "./use-field-validator";
 
 interface EditableCellInputProps extends EditableCellProps {
   editorProps?: Pick<InputProps, "className">;
   onlyNumber?: boolean;
+  table: TableType;
 }
 
 export function EditableCellInput({
@@ -25,6 +26,7 @@ export function EditableCellInput({
   editorProps,
   error: initialError,
   onlyNumber = false,
+  table,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
@@ -35,12 +37,21 @@ export function EditableCellInput({
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      // 检查数据是否发生变化
+      if (value === initialValue) {
+        // 数据没有变化，直接关闭编辑状态，不触发更新
+        setIsEditing(false);
+        return;
+      }
+
+      // 数据发生变化，更新表格数据
+      table.options.meta?.updateData(rowIndex, columnId, value);
+      setIsEditing(false);
       updateField(
         valueTransForm
           ? { ...props, value: valueTransForm(props.value) }
           : props,
       );
-      setIsEditing(false);
     },
     initialError,
   });
@@ -96,7 +107,7 @@ export function EditableCellInput({
         inputComponent
       ) : (
         <div
-        className="ui-w-full ui-px-2 ui-h-[34px] ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-whitespace-nowrap ui-overflow-hidden ui-text-ellipsis"
+          className="ui-w-full ui-px-2 ui-h-[34px] ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-whitespace-nowrap ui-overflow-hidden ui-text-ellipsis"
           onClick={() => {
             reset();
             setIsEditing(true);

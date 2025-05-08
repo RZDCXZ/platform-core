@@ -8,8 +8,7 @@ import { getTriggerEditColumns } from "./trigger-column";
 
 export const TriggerEditTable = () => {
   const { canDelete } = useChatTopic();
-  const { handleUpdateTrigger, showDeleteConfirm, triggers, isLoading } =
-    useTrigger();
+  const { handleUpdateTrigger, showDeleteConfirm, triggers } = useTrigger();
   const columns = useMemo(() => {
     return getTriggerEditColumns({
       handleUpdate: handleUpdateTrigger,
@@ -24,7 +23,6 @@ export const TriggerEditTable = () => {
         className="h-full"
         columns={columns}
         data={triggers}
-        loading={isLoading}
       />
     </div>
   );

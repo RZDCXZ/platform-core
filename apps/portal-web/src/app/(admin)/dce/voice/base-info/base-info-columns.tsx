@@ -27,11 +27,12 @@ export const getVoiceBaseInfoColumns = ({
   columnHelper.accessor("name", {
     header: "声音名称",
     size: 200,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -40,11 +41,12 @@ export const getVoiceBaseInfoColumns = ({
   columnHelper.accessor("voicer", {
     header: "声音作者",
     size: 200,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="voicer"
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.voicer}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -52,7 +54,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatar", {
     header: "作者头像",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.VOICE_AVATAR]}
@@ -65,6 +67,7 @@ export const getVoiceBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.avatar}
+        table={table}
         updateField={handleUpdate}
       />
     ),
@@ -72,12 +75,13 @@ export const getVoiceBaseInfoColumns = ({
   columnHelper.accessor("showcase", {
     header: "演示文本",
     size: 250,
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="showcase"
         editTrigger="text"
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.showcase}
+        table={table}
         title="演示文本"
         updateField={handleUpdate}
         value={getValue()}
@@ -86,7 +90,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("showcaseAudio", {
     header: "演示URL",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
         presetLabelKeys={[PresetLabelKey.VOICE_SHOWCASE_AUDIO]}
@@ -102,13 +106,14 @@ export const getVoiceBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.showcaseAudio}
+        table={table}
         updateField={handleUpdate}
       />
     ),
   }),
   columnHelper.accessor("originalVoice", {
     header: "原语音",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
         columnId="originalVoice"
@@ -123,6 +128,7 @@ export const getVoiceBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.originalVoice}
+        table={table}
         updateField={handleUpdate}
         presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
       />

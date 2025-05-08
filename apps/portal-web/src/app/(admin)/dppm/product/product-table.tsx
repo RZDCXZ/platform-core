@@ -24,7 +24,6 @@ export function ProductTable() {
     sorting,
     total,
     createRef,
-    isLoading,
     canDelete,
     showDeleteConfirm,
   } = useProduct();
@@ -56,7 +55,6 @@ export function ProductTable() {
             <ControlledDataTable
               columns={columns}
               data={products}
-              loading={isLoading}
               onPageChange={handlePageChange}
               onSortChange={handleSortChange}
               pageIndex={pageIndex}

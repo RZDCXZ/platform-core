@@ -30,11 +30,12 @@ export const getEditWarehouseColumns = ({
     columnHelper.accessor("name", {
       header: "仓库名",
       size: 300,
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
           rowIndex={row.index}
           schema={wdtWarehouseEditSchema.shape.name}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -43,7 +44,7 @@ export const getEditWarehouseColumns = ({
     columnHelper.accessor("type", {
       header: "仓库属性",
       size: 500,
-      cell: ({ row }) => (
+      cell: ({ row, table }) => (
         <EditableCellSelect
           columnId="type"
           editorProps={{
@@ -55,6 +56,7 @@ export const getEditWarehouseColumns = ({
           }}
           rowIndex={row.index}
           schema={wdtWarehouseEditSchema.shape.type}
+          table={table}
           updateField={handleUpdate}
           value={row.original.type}
         />

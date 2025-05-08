@@ -129,7 +129,6 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success("聊天主题列表已更新");
       } else {
         toaster.error(response.message || "聊天主题列表更新失败");
       }

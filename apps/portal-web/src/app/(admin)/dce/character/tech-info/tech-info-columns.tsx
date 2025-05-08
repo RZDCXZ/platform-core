@@ -34,11 +34,12 @@ export const getTechInfoColumns = ({
   columnHelper.accessor("name", {
     header: "角色名称",
     size: 200,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -47,9 +48,10 @@ export const getTechInfoColumns = ({
   columnHelper.accessor("voice", {
     header: "声音资源",
     size: 400,
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="voiceId"
+        dataFieldName="voice"
         editorProps={{
           options: voiceOptions,
           className: "w-full !w-[400px]",
@@ -57,14 +59,18 @@ export const getTechInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editCharacterTechInfoSchema.shape.voiceId}
+        table={table}
         updateField={handleUpdate}
         value={row.original.voice?.id}
+        valueTransformForTable={(value) => {
+          return value ? { id: value } : null;
+        }}
       />
     ),
   }),
   columnHelper.accessor("prompt", {
     header: "提示词",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="prompt"
         rowIndex={row.index}
@@ -72,15 +78,17 @@ export const getTechInfoColumns = ({
         title="提示词"
         updateField={handleUpdate}
         value={getValue()}
+        table={table}
       />
     ),
   }),
   columnHelper.accessor("tunedLLM", {
     header: "预训练大模型",
     size: 400,
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="tunedLLMId"
+        dataFieldName="tunedLLM"
         editorProps={{
           options: tunedLlmOptions,
           className: "w-full !w-[400px]",
@@ -88,8 +96,12 @@ export const getTechInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editCharacterTechInfoSchema.shape.tunedLLMId}
+        table={table}
         updateField={handleUpdate}
         value={row.original.tunedLLM?.id}
+        valueTransformForTable={(value) => {
+          return value ? { id: value } : null;
+        }}
       />
     ),
   }),

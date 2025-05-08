@@ -61,7 +61,6 @@ export function EditPortalStoreList() {
             <ControlledDataTable
               columns={columns}
               data={storeList}
-              loading={isLoading}
               showPagination={false}
               tableScroll={false}
             />

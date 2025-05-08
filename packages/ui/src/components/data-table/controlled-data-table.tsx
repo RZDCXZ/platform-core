@@ -1,6 +1,6 @@
 "use client";
 
-import type { ForwardedRef } from "react";
+import { type ForwardedRef, useState, useEffect } from "react";
 import { forwardRef, useImperativeHandle } from "react";
 
 import {
@@ -12,6 +12,7 @@ import {
 import type {
   ColumnDef,
   SortingState,
+  RowData,
   Table as TableType,
 } from "@tanstack/react-table";
 
@@ -28,6 +29,13 @@ import {
 } from "../table";
 import TableHeader from "../table/table-header";
 import { Tooltip } from "../tooltip";
+
+declare module "@tanstack/react-table" {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- The table component is generic and can accept any data type
+  interface TableMeta<TData extends RowData> {
+    updateData: (rowIndex: number, columnId: string, value: unknown) => void;
+  }
+}
 
 export type ControlledDataTableProps<TData, TValue> = TableProps & {
   columns: ColumnDef<TData, TValue>[];
@@ -67,8 +75,10 @@ const ControlledDataTable = forwardRef(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
     ref: ForwardedRef<TableInstaceProps<any>>,
   ) => {
+    const [localData, setLocalData] = useState(data);
+
     const table = useReactTable({
-      data,
+      data: localData,
       rowCount: total,
       columns,
       defaultColumn: {
@@ -89,9 +99,29 @@ const ControlledDataTable = forwardRef(
           typeof updater === "function" ? updater(sorting ?? []) : updater;
         onSortChange?.(newSorting);
       },
+      meta: {
+        updateData: (rowIndex: number, columnId: string, value: unknown) => {
+          const newData = localData.map(
+            (row: Record<string, unknown>, index: number) => {
+              if (index === rowIndex) {
+                return {
+                  ...row,
+                  [columnId]: value,
+                };
+              }
+              return row;
+            },
+          );
+          setLocalData(newData);
+        },
+      },
     });
 
     useImperativeHandle(ref, () => ({ table }));
+
+    useEffect(() => {
+      setLocalData(data);
+    }, [data]);
 
     return (
       <div

@@ -27,7 +27,7 @@ export const getPortalAppEditColumns = ({
   return [
     columnHelper.accessor("icon", {
       header: "APP 图标",
-      cell: ({ row, getValue }) => (
+      cell: ({ row, getValue, table }) => (
         <EditableCellUploadWithResource
           allowedResourceTypes={["image/"]}
           columnId="icon"
@@ -39,6 +39,7 @@ export const getPortalAppEditColumns = ({
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.icon}
+          table={table}
           updateField={handleUpdate}
         />
       ),
@@ -46,11 +47,12 @@ export const getPortalAppEditColumns = ({
     columnHelper.accessor("name", {
       header: "APP 名称",
       size: 260,
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.name}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -59,11 +61,12 @@ export const getPortalAppEditColumns = ({
     columnHelper.accessor("appId", {
       header: "APP ID",
       size: 400,
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="appId"
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.appId}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -72,11 +75,12 @@ export const getPortalAppEditColumns = ({
     columnHelper.accessor("notes", {
       header: "备注",
       size: 300,
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="notes"
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.notes}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -85,11 +89,12 @@ export const getPortalAppEditColumns = ({
     columnHelper.accessor("runParams", {
       header: "APP Run Params",
       size: 300,
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="runParams"
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.runParams}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -98,11 +103,12 @@ export const getPortalAppEditColumns = ({
     columnHelper.accessor("appPermId", {
       header: "APP Permission ID",
       size: 150,
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="appPermId"
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.appPermId}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -111,7 +117,7 @@ export const getPortalAppEditColumns = ({
     columnHelper.accessor("showInList", {
       header: "是否上线",
       size: 100,
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellSelect
           columnId="showInList"
           editorProps={{
@@ -123,9 +129,11 @@ export const getPortalAppEditColumns = ({
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.showInList}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue() ? "true" : "false"}
           valueTransForm={(v) => v === "true"}
+          valueTransformForTable={(v) => v === "true"}
         />
       ),
     }),
@@ -148,7 +156,9 @@ function PortalAppEditTableAction({
 }) {
   return (
     <div className="inline-flex w-fit space-x-2">
-      <PermissionGuard requiredPermissions={[permissions.portalWebsiteConfig.delete]}>
+      <PermissionGuard
+        requiredPermissions={[permissions.portalWebsiteConfig.delete]}
+      >
         <Button
           aria-label="Dummy delete partner"
           className="!text-error/70 hover:!bg-error/20"

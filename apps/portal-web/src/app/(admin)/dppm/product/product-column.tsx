@@ -31,11 +31,12 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("name", {
     header: "产品名",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editProductSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={row.original.name}
       />
@@ -43,11 +44,12 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("model", {
     header: "产品代号",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellInput
         columnId="model"
         rowIndex={row.index}
         schema={editProductSchema.shape.model}
+        table={table}
         updateField={handleUpdate}
         value={row.original.model || ""}
       />
@@ -55,11 +57,12 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("sku", {
     header: "SKU",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellInput
         columnId="sku"
         rowIndex={row.index}
         schema={editProductSchema.shape.sku}
+        table={table}
         updateField={handleUpdate}
         value={row.original.sku}
       />
@@ -67,11 +70,12 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("barcode", {
     header: "条码",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellInput
         columnId="barcode"
         rowIndex={row.index}
         schema={editProductSchema.shape.barcode}
+        table={table}
         updateField={handleUpdate}
         value={row.original.barcode || ""}
       />
@@ -79,7 +83,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("picture", {
     header: "缩略图",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         columnId="picture"
@@ -92,17 +96,19 @@ export const getProductColumns = ({
         }}
         rowIndex={row.index}
         schema={editProductSchema.shape.picture}
+        table={table}
         updateField={handleUpdate}
       />
     ),
   }),
   columnHelper.accessor("themeCssColor", {
     header: "主题颜色",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellColorPicker
         columnId="themeCssColor"
         rowIndex={row.index}
         schema={editProductSchema.shape.themeCssColor}
+        table={table}
         updateField={handleUpdate}
         value={row.original.themeCssColor || ""}
       />
@@ -111,7 +117,7 @@ export const getProductColumns = ({
   columnHelper.accessor("capatibilities", {
     header: "功能列表",
     size: 180,
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="capatibilities"
         editorProps={{
@@ -124,6 +130,7 @@ export const getProductColumns = ({
         }}
         rowIndex={row.index}
         schema={editProductSchema.shape.capabilities}
+        table={table}
         updateField={handleUpdate}
         value={row.original.capatibilities}
       />
@@ -131,7 +138,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("media", {
     header: "多媒体资源",
-    cell: ({ row }) => {
+    cell: ({ row, table }) => {
       const mediaAssets = [
         {
           label: "聚焦图标",
@@ -167,6 +174,7 @@ export const getProductColumns = ({
 
       return (
         <MediaAssetsEditCell
+          columnId="media"
           dir="portal/product"
           mediaAssets={mediaAssets}
           id={row.original.id}
@@ -177,6 +185,8 @@ export const getProductColumns = ({
               value: data.mediaAssets,
             });
           }}
+          row={row}
+          table={table}
         />
       );
     },

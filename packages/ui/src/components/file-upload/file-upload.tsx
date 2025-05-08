@@ -1,7 +1,7 @@
 "use client";
 
 import type { HTMLAttributes } from "react";
-import React, { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 
 import type { UploadyProps } from "@rpldy/uploady";
 import { FILE_STATES, Uploady } from "@rpldy/uploady";
@@ -64,11 +64,10 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
     ref,
   ) => {
     const [uploads, setUploads] = useState<UploadsState>({});
-    const initializedRef = useRef(false);
+    // 用于判断defaultFiles是否发生变化
+    const [defaultFilesKey, setDefaultFilesKey] = useState<string>("");
 
     useEffect(() => {
-      if (initializedRef.current) return;
-
       const initial: UploadsState = {};
 
       for (const file of defaultFiles) {
@@ -105,9 +104,14 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
         }
       }
 
-      setUploads(initial);
-      initializedRef.current = true;
-    }, [defaultFiles]);
+      // 检查defaultFiles是否发生变化
+      const newKey = JSON.stringify(defaultFiles);
+      // 如果发生变化，则更新defaultFilesKey和uploads
+      if (newKey !== defaultFilesKey) {
+        setDefaultFilesKey(newKey);
+        setUploads(initial);
+      }
+    }, [defaultFiles, defaultFilesKey]);
 
     // 是否隐藏上传按钮
     const hideUpload = Object.keys(uploads).length >= maxFiles;

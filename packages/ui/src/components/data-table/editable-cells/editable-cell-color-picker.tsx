@@ -3,12 +3,13 @@
 import { cn } from "../../../helpers";
 import type { ColorPickerProps } from "../../color-picker";
 import { ColorPicker } from "../../color-picker";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
+import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
 
 import { useFieldValidator } from "./use-field-validator";
 
 interface EditableCellColorPickerProps extends EditableCellProps {
   editorProps?: Pick<ColorPickerProps, "className">;
+  table: TableType;
 }
 
 export function EditableCellColorPicker({
@@ -20,12 +21,19 @@ export function EditableCellColorPicker({
   valueTransForm,
   editorProps,
   error: initialError,
+  table,
 }: EditableCellColorPickerProps) {
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      // 如果值没有变化，则不更新
+      if (props.value === initialValue) {
+        return;
+      }
+
+      table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
           ? { ...props, value: valueTransForm(props.value) }
@@ -56,7 +64,7 @@ export function EditableCellColorPicker({
         size="sm"
       />
       {error ? (
-       <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
+        <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

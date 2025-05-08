@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 
 import {
   EditableCellUpload,
+  type TableType,
   type EditableCellUploadProps,
 } from "@repo/ui/data-table";
 import { Package } from "@repo/ui/icons";
@@ -14,6 +15,7 @@ import { PresetLabelKey } from "@/features/resource-label";
 
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
+  table: TableType;
   presetLabelKeys?: PresetLabelKey[];
 }
 

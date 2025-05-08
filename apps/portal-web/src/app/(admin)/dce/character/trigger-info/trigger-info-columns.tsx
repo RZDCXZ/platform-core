@@ -26,11 +26,12 @@ export const getTriggerInfoColumns = ({
   columnHelper.accessor("name", {
     header: "角色名称",
     size: 300,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editCharacterTriggerInfoSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />

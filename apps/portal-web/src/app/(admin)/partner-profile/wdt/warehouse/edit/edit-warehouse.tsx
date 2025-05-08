@@ -57,7 +57,6 @@ export function EditPortalWarehouseList() {
             <ControlledDataTable
               columns={columns}
               data={warehouseList}
-              loading={isLoading}
               showPagination={false}
               tableScroll={false}
             />

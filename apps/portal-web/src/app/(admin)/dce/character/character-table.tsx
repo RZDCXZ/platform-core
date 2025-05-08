@@ -30,7 +30,6 @@ export function CharacterTable({
     sorting,
     total,
     createRef,
-    isLoading,
   } = useCharacter();
 
   return (
@@ -55,7 +54,6 @@ export function CharacterTable({
             <ControlledDataTable
               columns={columns}
               data={characters}
-              loading={isLoading}
               onPageChange={handlePageChange}
               onSortChange={handleSortChange}
               pageIndex={pageIndex}

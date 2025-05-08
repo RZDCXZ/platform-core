@@ -17,7 +17,7 @@ import { EditableCellTextarea } from "./editable-cells/editable-cell-textarea";
 import { EditableCellUpload } from "./editable-cells/editable-cell-upload";
 import type { EditableCellUploadProps } from "./editable-cells/editable-cell-upload";
 import { useFieldValidator } from "./editable-cells/use-field-validator";
-import type { UpdateFieldDto, EditableCellProps } from "./types";
+import type { UpdateFieldDto, EditableCellProps, TableType } from "./types";
 
 export {
   DataTable,
@@ -41,4 +41,5 @@ export type {
   UpdateFieldDto,
   EditableCellProps,
   EditableCellUploadProps,
+  TableType,
 };

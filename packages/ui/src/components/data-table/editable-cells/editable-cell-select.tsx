@@ -7,7 +7,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { cn } from "../../../helpers";
 import { Badge } from "../../badge";
 import { Select, type SelectProps } from "../../select";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
+import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
 import { useFieldValidator } from "./use-field-validator";
 
@@ -24,6 +24,11 @@ interface EditableCellSelectProps extends EditableCellProps {
     | "canCreate"
   >;
   renderType?: "tag" | "text";
+  table: TableType;
+  // 数据表中对应的字段名 （用于columnId和字段名不一致的情况，更新表格时要使用字段名更新数据）
+  dataFieldName?: string;
+  // 转换表格中对应的值
+  valueTransformForTable?: (value: unknown) => unknown;
 }
 
 export function EditableCellSelect({
@@ -36,6 +41,9 @@ export function EditableCellSelect({
   editorProps,
   error: initialError,
   renderType = "tag",
+  table,
+  dataFieldName,
+  valueTransformForTable,
 }: EditableCellSelectProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
@@ -44,12 +52,31 @@ export function EditableCellSelect({
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      const updateColumnId = dataFieldName || columnId;
+
+      // 检查数据是否发生变化
+      if (JSON.stringify(value) === JSON.stringify(initialValue)) {
+        // 数据没有变化，直接关闭编辑状态，不触发更新
+        setIsEditing(false);
+        return;
+      }
+
+      const transformedValue = valueTransformForTable
+        ? valueTransformForTable(value)
+        : value;
+
+      table.options.meta?.updateData(
+        rowIndex,
+        updateColumnId,
+        transformedValue,
+      );
+
+      setIsEditing(false);
       updateField(
         valueTransForm
           ? { ...props, value: valueTransForm(props.value) }
           : props,
       );
-      setIsEditing(false);
     },
     initialError,
   });
@@ -89,10 +116,10 @@ export function EditableCellSelect({
       ) : (
         allSelectedOptions.map((opt) => (
           <span
-           className="ui-inline-block ui-w-[30px] ui-pt-1"
-           key={`series-${opt.value}`}
+            className="ui-inline-block ui-w-[30px] ui-pt-1"
+            key={`series-${opt.value}`}
           >
-          {(opt.label)} ;
+            {opt.label} ;
           </span>
         ))
       );
@@ -135,7 +162,7 @@ export function EditableCellSelect({
         </div>
       )}
       {error ? (
-       <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
+        <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

@@ -59,7 +59,6 @@ function ResourceTable() {
         <ControlledDataTable
           columns={resourceCreationColumns}
           data={resourcesTobeCreate}
-          loading={isLoading}
           showPagination={false}
         />
       </CardBody>

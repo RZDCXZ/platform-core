@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
@@ -120,7 +120,6 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success("产品列表已更新");
       } else {
         toaster.error(response.message || "产品列表更新失败");
       }

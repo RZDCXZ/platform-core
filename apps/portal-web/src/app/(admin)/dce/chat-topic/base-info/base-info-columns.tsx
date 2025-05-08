@@ -29,11 +29,12 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("title", {
     header: "标题",
     size: 200,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="title"
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.title}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -42,11 +43,12 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("subtitle", {
     header: "副标题",
     size: 500,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="subtitle"
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.subtitle}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -54,7 +56,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatarUrl", {
     header: "聊天主题头像",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_AVATAR]}
@@ -68,13 +70,14 @@ export const getBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.avatarUrl}
+        table={table}
         updateField={handleUpdate}
       />
     ),
   }),
   columnHelper.accessor("coverImageUrl", {
     header: "聊天主题封面图",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_COVER]}
@@ -90,18 +93,20 @@ export const getBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.coverImageUrl}
+        table={table}
         updateField={handleUpdate}
       />
     ),
   }),
   columnHelper.accessor("description", {
     header: "聊天主题简介",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="description"
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.description}
         title="聊天主题简介"
+        table={table}
         updateField={handleUpdate}
         value={getValue()}
       />
@@ -109,7 +114,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("mediaAssets", {
     header: "多媒体资源",
-    cell: ({ row }) => {
+    cell: ({ row, table }) => {
       const mediaAssets = [
         {
           label: "头像",
@@ -140,6 +145,8 @@ export const getBaseInfoColumns = ({
               value: data.mediaAssets,
             });
           }}
+          row={row}
+          table={table}
         />
       );
     },

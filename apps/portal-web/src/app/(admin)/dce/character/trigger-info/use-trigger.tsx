@@ -63,7 +63,6 @@ const useHook = () => {
       });
 
       if (response.success) {
-        toaster.success("触发器列表已更新");
         const newTrigger = response.data;
         setTriggers((pre) => {
           return pre.map((t) => {
@@ -159,7 +158,6 @@ const useHook = () => {
         websiteSettings: setting,
       });
       if (response.success) {
-        toaster.success("弹出网页设置已更新");
         const newTrigger = response.data;
         setTriggers((pre) => {
           return pre.map((t) => {

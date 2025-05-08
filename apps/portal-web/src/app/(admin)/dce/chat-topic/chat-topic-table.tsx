@@ -28,7 +28,6 @@ export function ChatTopicTable({
     sorting,
     total,
     createRef,
-    isLoading,
   } = useChatTopic();
 
   return (
@@ -53,7 +52,6 @@ export function ChatTopicTable({
             <ControlledDataTable
               columns={columns}
               data={chatTopics}
-              loading={isLoading}
               onPageChange={handlePageChange}
               onSortChange={handleSortChange}
               pageIndex={pageIndex}

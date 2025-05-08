@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EditableCellCustomForm } from "@repo/ui/data-table";
+import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
@@ -70,10 +70,14 @@ export function AuthorInfoEditCell({
   id,
   designer,
   animator,
+  row,
+  table,
 }: {
   id: Character["id"];
   designer?: Character["designer"];
   animator?: Character["animator"];
+  row?: { index: number };
+  table?: TableType;
 }) {
   const { control, reset, handleSubmit, formState } =
     useForm<EditCharacterAuthorInfoSchemaType>({
@@ -93,6 +97,15 @@ export function AuthorInfoEditCell({
   const { handleUpdateCharacterAuthorInfo } = useCharacter();
 
   const handleUpdate = handleSubmit(async (data) => {
+    // 先更新本地表格数据
+    if (table && row) {
+      // 更新 designer
+      table.options.meta?.updateData(row.index, "designer", data.designer);
+      // 更新 animator
+      table.options.meta?.updateData(row.index, "animator", data.animator);
+    }
+
+    // 然后调用 API 更新远程数据
     await handleUpdateCharacterAuthorInfo({
       id,
       designer: data.designer,

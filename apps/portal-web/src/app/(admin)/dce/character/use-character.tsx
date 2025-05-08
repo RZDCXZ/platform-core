@@ -169,7 +169,6 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success("角色列表已更新");
       } else {
         toaster.error(response.message || "角色列表更新失败");
       }
@@ -196,7 +195,6 @@ const useHook = ({
         animator,
       });
       if (response.success) {
-        toaster.success("角色列表已更新");
       } else {
         toaster.error(response.message || "角色列表更新失败");
       }

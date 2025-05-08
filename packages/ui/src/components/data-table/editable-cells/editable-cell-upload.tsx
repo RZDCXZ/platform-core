@@ -2,13 +2,14 @@
 
 import type { FileUploadProps } from "../../file-upload";
 import { FileUpload } from "../../file-upload";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
+import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
 
 import { useFieldValidator } from "./use-field-validator";
 
 export interface EditableCellUploadProps
   extends Omit<EditableCellProps, "value"> {
-  editorProps?: Omit<FileUploadProps, "onUploadDone" | "mode" | "listType">;
+  editorProps?: Omit<FileUploadProps, "mode" | "listType">;
+  table: TableType;
 }
 
 export function EditableCellUpload({
@@ -19,12 +20,14 @@ export function EditableCellUpload({
   valueTransForm,
   editorProps,
   error: initialError,
+  table,
 }: EditableCellUploadProps) {
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
           ? { ...props, value: valueTransForm(props.value) }
@@ -37,7 +40,7 @@ export function EditableCellUpload({
   return (
     <div className="ui-w-full ui-h-full ui-relative ui-py-3">
       <FileUpload
-      className="!ui-gap-0"
+        className="!ui-gap-0"
         {...editorProps}
         listType="media"
         mode="media"

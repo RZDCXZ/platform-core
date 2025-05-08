@@ -8,7 +8,7 @@ import { cn } from "../../../helpers";
 import { Button } from "../../button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
 import { Textarea, type TextareaProps } from "../../textarea";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
+import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
 
 import { useFieldValidator } from "./use-field-validator";
 
@@ -16,6 +16,7 @@ interface EditableCellTextareaProps extends EditableCellProps {
   editorProps?: Pick<TextareaProps, "className">;
   editTrigger?: "text" | "button";
   title: string;
+  table: TableType;
 }
 
 export function EditableCellTextarea({
@@ -29,6 +30,7 @@ export function EditableCellTextarea({
   error: initialError,
   editTrigger = "button",
   title,
+  table,
 }: EditableCellTextareaProps) {
   const [value, setValue] = useState<string>(initialValue as string);
   const detailModelRef = useRef<HTMLDialogElement>(null);
@@ -39,6 +41,14 @@ export function EditableCellTextarea({
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      // 检查数据是否发生变化
+      if (value === initialValue) {
+        // 数据没有变化，直接关闭模态框，不触发更新
+        editModalRef.current?.close();
+        return;
+      }
+
+      table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
           ? { ...props, value: valueTransForm(props.value) }
@@ -124,7 +134,7 @@ export function EditableCellTextarea({
           </Button>
         </form>
         <ModalHeader className="ui-font-bold">编辑{title}</ModalHeader>
-        <ModalBody className="ui-relative" >
+        <ModalBody className="ui-relative">
           <Textarea
             {...rest}
             className={cn(
@@ -139,7 +149,7 @@ export function EditableCellTextarea({
             value={value as TextareaProps["value"]}
           />
           {error ? (
-           <div className="ui-text-sm ui-absolute ui-bottom-[-20px] ui-text-error ui-whitespace-nowrap">
+            <div className="ui-text-sm ui-absolute ui-bottom-[-20px] ui-text-error ui-whitespace-nowrap">
               {error}
             </div>
           ) : null}

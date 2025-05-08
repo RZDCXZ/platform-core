@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { EditableCellCustomForm } from "@repo/ui/data-table";
+import { EditableCellCustomForm, TableType } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { Check } from "@repo/ui/icons";
 import { Control, Path, useForm, UseFormSetValue } from "react-hook-form";
@@ -218,11 +218,17 @@ export function MediaAssetsEditCell({
   mediaAssets,
   onUpdate,
   dir = "portal/",
+  row,
+  table,
+  columnId = "mediaAssets",
 }: {
   id: string;
   mediaAssets: MediaAssetData[];
   onUpdate?: (data: { id: string; mediaAssets: MediaAssetsRecord }) => void;
   dir?: string;
+  row: { index: number };
+  table: TableType;
+  columnId?: string;
 }) {
   const initialValues: Record<
     string,
@@ -256,6 +262,11 @@ export function MediaAssetsEditCell({
 
   const handleUpdate = async () => {
     await handleSubmit((data) => {
+      // 先更新本地表格数据
+      if (table && row) {
+        table.options.meta?.updateData(row.index, columnId, data);
+      }
+
       onUpdate?.({
         id,
         mediaAssets: data,

@@ -92,7 +92,6 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     try {
       const response = await updateStoreById(id, transformedData);
       if (response.success) {
-        toaster.success("店铺管理列表已更新");
       } else {
         toaster.error(response.message || "店铺管理列表更新失败");
       }

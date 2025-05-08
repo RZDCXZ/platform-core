@@ -22,11 +22,12 @@ export const getTriggerEditColumns = ({
 }) => [
   columnHelper.accessor("description", {
     header: "触发器描述",
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="description"
         rowIndex={row.index}
         schema={editTriggerInfoSchema.shape.description}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -34,11 +35,12 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("key", {
     header: "*唯一 KEY",
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="key"
         rowIndex={row.index}
         schema={editTriggerInfoSchema.shape.key}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />

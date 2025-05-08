@@ -57,12 +57,13 @@ export const getResourceCreationColumns = ({
     }),
     columnHelper.accessor("name", {
       header: "资源名",
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
           error={cell.row.original.errors?.name}
           rowIndex={row.index}
           schema={importResourceItemSchema.shape.name}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -70,12 +71,13 @@ export const getResourceCreationColumns = ({
     }),
     columnHelper.accessor("key", {
       header: "资源 KEY",
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="key"
           error={cell.row.original.errors?.key}
           rowIndex={row.index}
           schema={importResourceItemSchema.shape.key}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />
@@ -83,12 +85,13 @@ export const getResourceCreationColumns = ({
     }),
     columnHelper.accessor("contentType", {
       header: "文件类型",
-      cell: ({ cell, row }) => (
+      cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="contentType"
           error={cell.row.original.errors?.contentType}
           rowIndex={row.index}
           schema={importResourceItemSchema.shape.contentType}
+          table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
         />

@@ -26,11 +26,12 @@ export const getTriggerInfoColumns = ({
   columnHelper.accessor("title", {
     header: "聊天主题标题",
     size: 300,
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="title"
         rowIndex={row.index}
         schema={editChatTopicTriggerInfoSchema.shape.title}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
