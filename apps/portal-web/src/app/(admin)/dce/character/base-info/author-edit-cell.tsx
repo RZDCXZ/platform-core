@@ -19,6 +19,7 @@ import type { Character } from "@/features/character";
 import type { EditCharacterAuthorInfoSchemaType } from "../schema";
 import { editCharacterAuthorInfoSchema } from "../schema";
 import { useCharacter } from "../use-character";
+import { useState } from "react";
 
 export function AuthorInfoView({
   designer,
@@ -74,6 +75,7 @@ export function AuthorInfoEditCell({
   designer?: Character["designer"];
   animator?: Character["animator"];
 }) {
+  const [formKey, setFormKey] = useState(0);
   const { control, reset, handleSubmit, formState } =
     useForm<EditCharacterAuthorInfoSchemaType>({
       resolver: zodResolver(editCharacterAuthorInfoSchema),
@@ -98,10 +100,15 @@ export function AuthorInfoEditCell({
       animator: data.animator,
     });
   });
+  // 每次编辑时重置表单并刷新key
+  const handleEdit = () => {
+    reset();
+    setFormKey((k) => k + 1);
+  };
 
   return (
     <EditableCellCustomForm
-      onEdit={reset}
+      onEdit={handleEdit}
       onSubmit={async () => {
         await handleUpdate();
         return formState.isValid;
@@ -123,6 +130,7 @@ export function AuthorInfoEditCell({
             <FormItem>
               <FormLabel htmlFor="designerAvatar" title="创作者头像" />
               <FormUploadWithResource
+                key={formKey + "-designer"} // 强制重置
                 accept="image/*"
                 allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}
@@ -147,6 +155,7 @@ export function AuthorInfoEditCell({
             <FormItem>
               <FormLabel htmlFor="animatorAvatar" title="动画者头像" />
               <FormUploadWithResource
+                key={formKey + "-animator"} // 强制重置
                 accept="image/*"
                 allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}

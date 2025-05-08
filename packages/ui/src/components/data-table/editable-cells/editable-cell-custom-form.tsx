@@ -89,6 +89,9 @@ export function EditableCellCustomForm({
             <Button
               color="error"
               data-cy="delete-confirmation-cancel"
+              onClick={() => {
+                onEdit?.();
+              }}
               size="sm"
             >
               取消

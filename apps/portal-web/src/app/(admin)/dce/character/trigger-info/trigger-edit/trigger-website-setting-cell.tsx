@@ -26,6 +26,7 @@ import {
   TriggerWebsiteSettingsSchemaType,
 } from "@/app/(admin)/dce/character/schema";
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
+import { useState } from "react";
 
 const fields = [
   { type: "头像", field: "avatar" },
@@ -92,7 +93,8 @@ export function TriggerWebsiteSettingEditCell({
     assets,
   );
 
-  const { control, handleSubmit, formState } =
+  const [formKey, setFormKey] = useState(0);
+  const { control, handleSubmit, reset, formState } =
     useForm<TriggerWebsiteSettingsSchemaType>({
       resolver: zodResolver(triggerWebsiteSettingsSchema),
       defaultValues: {
@@ -121,9 +123,14 @@ export function TriggerWebsiteSettingEditCell({
     };
     await handleUpdateWebsiteSettingInfo({ id, setting: dto });
   });
-
+  // 每次编辑时重置表单并刷新key
+  const handleEdit = () => {
+    reset();
+    setFormKey((k) => k + 1);
+  };
   return (
     <EditableCellCustomForm
+      onEdit={handleEdit}
       title="触发弹出页内容"
       renderView={() => <TriggerWebsiteSettingView setting={setting} />}
       onSubmit={async () => {
@@ -146,6 +153,7 @@ export function TriggerWebsiteSettingEditCell({
               <FormLabel htmlFor="h201AudioUrl" title="展示音频" />
               <FormUploadWithResource
                 accept="audio/*"
+                key={formKey + "-designer"} // 强制重置
                 allowedResourceTypes={["audio/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={
