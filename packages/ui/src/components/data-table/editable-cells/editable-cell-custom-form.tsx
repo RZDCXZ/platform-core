@@ -84,11 +84,11 @@ export function EditableCellCustomForm({
               aria-label="Close modal"
               className="ui-absolute ui-right-2 ui-top-2"
               color="ghost"
-              shape="circle"
               data-cy="delete-confirmation-cancel"
               onClick={() => {
                 onEdit?.();
               }}
+              shape="circle"
               size="sm"
             >
               <X className="ui-h-4" />
@@ -101,6 +101,9 @@ export function EditableCellCustomForm({
               <Button
                 color="error"
                 data-cy="delete-confirmation-cancel"
+                onClick={() => {
+                  onEdit?.();
+                }}
                 size="sm"
               >
                 取消

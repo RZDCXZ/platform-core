@@ -157,7 +157,7 @@ export function TriggerWebsiteSettingEditCell({
               <FormLabel htmlFor="h201AudioUrl" title="展示音频" />
               <FormUploadWithResource
                 accept="audio/*"
-                key={formKey + "-designer"} // 强制重置
+                key={formKey + "-audio"} // 强制重置
                 allowedResourceTypes={["audio/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={
