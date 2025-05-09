@@ -85,7 +85,7 @@ export const listTriggersAction = makeAction(
     const res = await listTriggers({ target, limit: 10000 });
     return res.result;
   },
-  { permission: { requiredPermissions: [permissions.dce.edit] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const deleteTriggerAction = makeAction(
