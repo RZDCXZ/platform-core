@@ -3,10 +3,10 @@
 import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { Check } from "@repo/ui/icons";
-import React from "react";
 import {
   type Control,
   type Path,
+  type PathValue,
   useForm,
   type UseFormSetValue,
 } from "react-hook-form";
@@ -177,6 +177,23 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
               });
             }
           }}
+          onSyncResourceInfo={(data) => {
+            const { settings, mimeType } = data;
+            const formValues = { ...control._formValues };
+            const defaultValue = formValues[field] as MediaAssets;
+
+            setValue(
+              field as Path<T>,
+              {
+                ...defaultValue,
+                [assetType]: {
+                  url: defaultValue[assetType]?.url || "",
+                  mimeType,
+                  settings,
+                },
+              } as PathValue<T, Path<T>>,
+            );
+          }}
         />
       </FormItem>
     );
@@ -238,7 +255,7 @@ export function MediaAssetsEditCell({
 }) {
   const initialValues: Record<
     string,
-    Record<string, { url: string; mimeType: string }>
+    Record<string, { url: string; mimeType: string; settings: string }>
   > = {};
 
   mediaAssets.forEach((item) => {
@@ -255,6 +272,7 @@ export function MediaAssetsEditCell({
           initialValues[field][type] = {
             url: asset.url,
             mimeType: asset.mimeType || "",
+            settings: asset.settings || "",
           };
         }
       });
@@ -262,7 +280,10 @@ export function MediaAssetsEditCell({
   });
 
   const { handleSubmit, control, reset, formState, setValue } = useForm<
-    Record<string, Record<string, { url: string; mimeType: string }>>
+    Record<
+      string,
+      Record<string, { url: string; mimeType: string; settings: string }>
+    >
   >({
     defaultValues: initialValues,
   });

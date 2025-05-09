@@ -1,15 +1,20 @@
 "use client";
 
 import { FormUpload, type FormUploadProps } from "@repo/ui/forms";
-import { Package } from "@repo/ui/icons";
-import { useRef, useState } from "react";
-import { type FieldPath, type FieldValues } from "react-hook-form";
+import { FileType2, Package } from "@repo/ui/icons";
+import { type UploadMediaCustomAction } from "node_modules/@repo/ui/src/components/file-upload/types";
+import { useMemo, useRef, useState } from "react";
 
+import { type MediaAssets } from "@/features/character";
 import { type PresetLabelKey } from "@/features/resource-label";
 
+import { type MediaAssetResourceType } from "./media-assets-edit-cell";
+import { ResourceInfoEditModal } from "./resource-info-edit-modal";
 import { ResourceSelectModal } from "./resource-select-modal";
+import { type ResourceInfoEditSchemaType } from "./schema";
 
 import type { ResourceSelectType } from "./resource-select-modal";
+import type { FieldPath, FieldValues } from "react-hook-form";
 
 type FormUploadWithResourceProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -17,6 +22,7 @@ type FormUploadWithResourceProps<
 > = Omit<FormUploadProps<TFieldValues, TName>, "uploadMediaCustomActions"> & {
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
+  onSyncResourceInfo?: (data: ResourceInfoEditSchemaType) => void;
 };
 
 export function FormUploadWithResource<
@@ -25,17 +31,33 @@ export function FormUploadWithResource<
 >({
   allowedResourceTypes,
   presetLabelKeys,
+  onSyncResourceInfo,
   ...rest
 }: FormUploadWithResourceProps<TFieldValues, TName>) {
+  const { control, name } = rest;
+  const [isEmpty, setIsEmpty] = useState<boolean>(
+    rest.defaultFiles?.length === 0,
+  );
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
   const [showResourceSelectModal, setShowResourceSelectModal] =
     useState<boolean>(false);
+  const [showMediaAssetsInfoModal, setShowMediaAssetsInfoModal] =
+    useState<boolean>(false);
 
-  return (
-    <>
-      <FormUpload
-        {...rest}
-        uploadMediaCustomActions={[
+  const [field, assetType] = name.split(".") as [
+    string,
+    MediaAssetResourceType,
+  ];
+  const formValues = control._formValues;
+  const defaultResourceInfo: ResourceInfoEditSchemaType = {
+    settings: (formValues[field] as MediaAssets)[assetType]?.settings,
+    mimeType: (formValues[field] as MediaAssets)[assetType]?.mimeType,
+  };
+
+  const customActions: UploadMediaCustomAction[] = useMemo(
+    () =>
+      (
+        [
           {
             label: "资源库",
             icon: <Package size={18} />,
@@ -47,7 +69,29 @@ export function FormUploadWithResource<
               };
             },
           },
-        ]}
+          !isEmpty && {
+            label: "信息",
+            icon: <FileType2 size={18} />,
+            onClick: () => {
+              setShowMediaAssetsInfoModal(true);
+            },
+          },
+        ] as UploadMediaCustomAction[]
+      ).filter(Boolean),
+    [isEmpty],
+  );
+
+  return (
+    <>
+      <FormUpload
+        {...rest}
+        onUploadResult={(files) => {
+          rest.onUploadResult?.(files);
+          if (files.length) {
+            setIsEmpty(false);
+          }
+        }}
+        uploadMediaCustomActions={customActions}
       />
       {showResourceSelectModal ? (
         <ResourceSelectModal
@@ -60,6 +104,18 @@ export function FormUploadWithResource<
             onSelectedRef.current?.(url);
           }}
           open={showResourceSelectModal}
+        />
+      ) : null}
+      {showMediaAssetsInfoModal ? (
+        <ResourceInfoEditModal
+          onClose={() => {
+            setShowMediaAssetsInfoModal(false);
+          }}
+          open={showMediaAssetsInfoModal}
+          onSubmit={(data: ResourceInfoEditSchemaType) =>
+            onSyncResourceInfo?.(data)
+          }
+          defaultValues={defaultResourceInfo}
         />
       ) : null}
     </>

@@ -44,7 +44,8 @@ const useHook = () => {
       console.error("Error fetching triggers:", error);
       toaster.error("获取触发器列表失败");
     });
-  }, [character, toaster]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- no need depend toaster
+  }, [character]);
 
   const triggerOptions: {
     label: string;
