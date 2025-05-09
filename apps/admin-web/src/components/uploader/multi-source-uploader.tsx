@@ -20,7 +20,7 @@ import { AudioPlayerModal } from 'src/components/audio-player-modal';
 import { getFileThumbUrl, parseFileTypeFromUrl } from 'src/lib/file/file-thumb';
 import { palUploadFile } from 'src/services/pal';
 
-type AcceptableFileType = 'image' | 'video' | 'file';
+type AcceptableFileType = 'image' | 'video' | 'file' | 'audio';
 type FileOption = {
   type: AcceptableFileType;
   accept: string[];
@@ -229,6 +229,11 @@ export function MultiSourceUploader({
     {
       type: 'file',
       accept: [],
+      maxSize: 20,
+    },
+    {
+      type: 'audio',
+      accept: ['.mp3', '.wav', '.aac', '.ogg', '.wma', '.flac', '.m4a'],
       maxSize: 20,
     },
   ];
