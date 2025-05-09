@@ -15,7 +15,6 @@ const sortParams = getSortParams({});
 
 export class ListRecipientQuery extends IntersectionType(
   PickType(UpdateRecipientDto, [
-    "userId",
     "projectId",
     "email",
     "phone",
@@ -30,6 +29,13 @@ export class ListRecipientQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId({ each: true })
   id?: string[];
+
+  /**
+   * 按userId筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  userId?: string[];
 
   @IsOptional()
   @IsString()

@@ -1,5 +1,5 @@
 {
-  "hash": "48cd9295110ace2391157b181ff783b8da0a15c8da40a8c52e726d7b7106defb",
+  "hash": "17e1eedd903e1588e06237e81e4b9851d349a66208fade6c57cb8b1276a001d6",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2021,9 +2021,12 @@
             "name": "userId",
             "required": false,
             "in": "query",
-            "description": "用户ID",
+            "description": "按userId筛选",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {

@@ -149,4 +149,7 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   MESSAGE_SCHEDULED_BEFORE_NOW: {
     scheduledAt: '消息的发送时间不能早于当前时间，请调整时间后重试。',
   },
+  USER_NOT_FOUND: {
+    recipients: '用户未找到',
+  },
 };

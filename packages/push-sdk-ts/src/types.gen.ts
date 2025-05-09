@@ -2946,9 +2946,9 @@ export type ListRecipientsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 用户ID
+         * 按userId筛选
          */
-        userId?: string;
+        userId?: Array<(string)>;
         /**
          * 是否包含已删除的数据
          */

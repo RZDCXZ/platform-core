@@ -362,7 +362,7 @@ export class DeliveryRecordService {
   }
 
   async batchCreate(dto: CreateDeliveryRecordDto[]) {
-    await this.DeliveryRecordModel.insertMany(dto);
+    await this.DeliveryRecordModel.insertMany(dto.map((v) => changeDto(v)));
   }
 
   async batchUpdateDeliveryRecord(
@@ -370,5 +370,18 @@ export class DeliveryRecordService {
     dto: BatchUpdateDeliveryRecordDto,
   ) {
     await this.DeliveryRecordModel.updateMany(filter, dto);
+  }
+
+  async send(deliveryRecordId: string) {
+    return this.DeliveryRecordModel.findByIdAndUpdate(
+      deliveryRecordId,
+      {
+        status: DeliveryStatus.SENT,
+        sendAt: new Date(),
+      },
+      {
+        new: true,
+      },
+    ).exec();
   }
 }

@@ -10,7 +10,7 @@ export function toDeliveryRecord(deliveryRecord: BaseDeliveryRecord): PushDelive
     userId: deliveryRecord.userId,
     channel: deliveryRecord.channel,
     language: deliveryRecord.language,
-    // contents: deliveryRecord.contents,
+    contents: deliveryRecord.contents,
     providerId: deliveryRecord.providerId,
     status: deliveryRecord.status,
     deviceId: deliveryRecord.deviceId,

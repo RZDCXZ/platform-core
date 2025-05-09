@@ -76,7 +76,12 @@ export class MessageService {
     }
 
     if (dto.recipients?.userIds) {
-      const users = await listUsers({ query: { id: dto.recipients.userIds } });
+      const users = await listUsers({
+        query: {
+          id: dto.recipients.userIds,
+          _limit: dto.recipients.userIds.length,
+        },
+      });
       const notFountUsers = dto.recipients?.userIds.filter(
         (id) => !users.data.find((user) => user.id === id),
       );
@@ -86,7 +91,7 @@ export class MessageService {
           message: `User ${notFountUsers.join(",")} not found.`,
           details: [
             {
-              field: "recipients.userIds",
+              field: "recipients",
               message: `User ${notFountUsers.join(",")} not found.`,
             },
           ],

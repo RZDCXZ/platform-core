@@ -1,5 +1,4 @@
 import { Process, Processor } from "@nestjs/bull";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Job } from "bull";
 
 import { JobResult } from "src/common";
@@ -26,19 +25,15 @@ export class SendMessageProcessor {
         await this.sendMessageScheduleService.checkMessage(messageId);
       job.log("checkMessage finished");
 
-      const { expiresAt } = message;
-      if (expiresAt && dayjs(expiresAt).isBefore(dayjs())) {
-        job.log("message has expired");
-        job.log("setMessageAndDeliveryRecordExpired started");
-        await this.sendMessageScheduleService.setMessageAndDeliveryRecordExpired(
-          messageId,
-        );
-        job.log("setMessageAndDeliveryRecordExpired finished");
-        return result;
-      }
+      job.log("createDeliveryRecords started");
+      await this.sendMessageScheduleService.createDeliveryRecords(message);
+      job.log("createDeliveryRecords started");
 
       job.log("sendMessage started");
-      await this.sendMessageScheduleService.sendMessage(messageId, expiresAt);
+      await this.sendMessageScheduleService.sendMessage(
+        messageId,
+        message.expiresAt,
+      );
       job.log("sendMessage finished");
     } catch (error) {
       job.log(`send message error: ${error}`);

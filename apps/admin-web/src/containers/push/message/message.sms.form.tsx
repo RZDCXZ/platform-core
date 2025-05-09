@@ -45,7 +45,11 @@ const SMSForm: React.FC = ({ parentField }: SubFormProps) => {
                   >
                     <Input placeholder="请输入" allowClear />
                   </Form.Item>
-                  <Form.Item label="短信模版ID" name={[field.name, 'templateId']}>
+                  <Form.Item
+                    label="短信模版ID"
+                    name={[field.name, 'templateId']}
+                    rules={[{ required: true, message: '请输入短信模版ID' }]}
+                  >
                     <Input placeholder="请输入" allowClear />
                   </Form.Item>
                   <Form.Item

@@ -11,6 +11,7 @@ import {
   getMessage,
   Message,
   MessageContent,
+  RecipientInput,
   toMessageChannel,
   toMessageChannelFields,
   updateMessage,
@@ -77,7 +78,7 @@ const MessageEditor: React.FC = () => {
 
   const handleFinished = async (values: any, publish?: boolean) => {
     let contents: MessageContent = {};
-    const { contents: originalContents, ...rest } = values;
+    const { contents: originalContents, recipients, ...rest } = values;
 
     if (originalContents) {
       originalContents.forEach((content) => {
@@ -95,6 +96,10 @@ const MessageEditor: React.FC = () => {
       ...rest,
       tags: isArray(values.tags) ? values.tags : values.tags ? values.tags.split(',') : [],
       ...(contents && { contents }),
+      ...(recipients &&
+        recipients.userIds && {
+          recipients: { userIds: isArray(recipients.userIds) ? recipients.userIds : recipients.userIds.split(',') },
+        }),
     };
     if (isEdit) {
       try {
@@ -130,6 +135,7 @@ const MessageEditor: React.FC = () => {
           channelId: values.channel.id,
         })),
         projectId: data.project.id,
+        recipients: data.recipients,
       }
     : {};
 
@@ -166,6 +172,9 @@ const MessageEditor: React.FC = () => {
           </Form.Item>
           <Form.Item label="过期时间" name="expiresAt" rules={[{ required: true, message: '请选择过期时间' }]}>
             <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
+          </Form.Item>
+          <Form.Item label="收件人" name="recipients">
+            <RecipientInput form={form} />
           </Form.Item>
           <MessageChannelsForm form={form} />
 

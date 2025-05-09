@@ -120,8 +120,9 @@ const ChannelEditor: React.FC = () => {
             name="providerIds"
             rules={[
               {
+                required: true,
                 validator: (_, value) => {
-                  if (!value) return Promise.resolve();
+                  if (!value) return Promise.reject('请输入提供商');
                   const ids = value.split(',').map((id) => id.trim());
                   const invalidIds = ids.filter((id) => !isMongoId(id));
                   if (invalidIds.length > 0) {

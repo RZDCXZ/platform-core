@@ -21,12 +21,13 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
 import { Queue } from "bull";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { JOB_SEND_MESSAGE } from "src/config/constants";
+import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageQuery } from "./dto/list-message.dto";
@@ -57,6 +58,9 @@ export class MessageController {
     let message = await this.messageService.create(createDto);
     if (createDto.publish) {
       message = (await this.messageService.publish(message)) as MessageDocument;
+      await this.sendMessageQueue.add(ACTION_SEND_MESSAGE, message.id, {
+        delay: dayjs(message?.scheduledAt).diff(dayjs(), "ms"),
+      });
     }
     return message;
   }
@@ -137,6 +141,9 @@ export class MessageController {
 
     if (updateDto.publish) {
       message = await this.messageService.publish(message);
+      await this.sendMessageQueue.add(ACTION_SEND_MESSAGE, messageId, {
+        delay: dayjs(message?.scheduledAt).diff(dayjs(), "ms"),
+      });
     }
 
     return message;
