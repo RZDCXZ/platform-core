@@ -8,7 +8,7 @@ import { cn } from "../../../helpers";
 import { Badge } from "../../badge";
 import { Select, type SelectProps } from "../../select";
 
-import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 interface EditableCellSelectProps extends EditableCellProps {
   editorProps?: Pick<
@@ -23,7 +23,6 @@ interface EditableCellSelectProps extends EditableCellProps {
     | "canCreate"
   >;
   renderType?: "tag" | "text";
-  table: TableType;
   // 数据表中对应的字段名 （用于columnId和字段名不一致的情况，更新表格时要使用字段名更新数据）
   dataFieldName?: string;
   // 转换表格中对应的值
@@ -46,6 +45,8 @@ export function EditableCellSelect({
 }: EditableCellSelectProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
+  const disableEdit = table?.options.meta?.context.disableEdit;
+
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
@@ -136,7 +137,7 @@ export function EditableCellSelect({
 
   return (
     <div className="ui-size-full ui-relative">
-      {isEditing ? (
+      {!disableEdit && isEditing ? (
         <Select
           {...rest}
           className={cn(
@@ -157,7 +158,7 @@ export function EditableCellSelect({
         />
       ) : (
         <div
-          className="ui-w-full ui-min-h-[35px] ui-px-2 ui-m-2 hover:ui-border hover:ui-cursor-pointer ui-rounded-[4px] ui-grid ui-grid-cols-3 ui-gap-2 ui-items-center"
+          className={`ui-w-full ui-min-h-[35px] ui-px-2 ui-m-2 ${!disableEdit && "hover:ui-border hover:ui-cursor-pointer"} ui-rounded-[4px] ui-grid ui-grid-cols-3 ui-gap-2 ui-items-center`}
           onClick={() => {
             reset();
             setIsEditing(true);

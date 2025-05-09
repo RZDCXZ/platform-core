@@ -15,7 +15,7 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions, checkPermission } from "@/lib/route";
+import { checkPermission, permissions } from "@/lib/route";
 
 import {
   createCharacterAction,
@@ -55,6 +55,7 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<ChatTopic>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
 
@@ -185,6 +186,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dce.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id: ChatTopic["id"]) => {
@@ -228,6 +234,7 @@ const useHook = ({
     isLoading,
     deleteConfirmRef,
     canDelete,
+    canEdit,
     toBeDelete,
     showDeleteConfirm,
     handleDelete,

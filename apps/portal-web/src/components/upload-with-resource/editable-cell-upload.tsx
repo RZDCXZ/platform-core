@@ -2,7 +2,6 @@
 
 import {
   EditableCellUpload,
-  type TableType,
   type EditableCellUploadProps,
 } from "@repo/ui/data-table";
 import { Package } from "@repo/ui/icons";
@@ -16,7 +15,6 @@ import type { ResourceSelectType } from "./resource-select-modal";
 
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
-  table: TableType;
   presetLabelKeys?: PresetLabelKey[];
 }
 

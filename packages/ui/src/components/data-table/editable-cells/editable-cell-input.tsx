@@ -8,12 +8,11 @@ import { Input, type InputProps } from "../../input";
 import { NumberInput } from "../../number-input";
 
 import type { NumberInputProps } from "../../number-input";
-import type { EditableCellProps, UpdateFieldDto, TableType } from "../types";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 interface EditableCellInputProps extends EditableCellProps {
   editorProps?: Pick<InputProps, "className">;
   onlyNumber?: boolean;
-  table: TableType;
 }
 
 export function EditableCellInput({
@@ -31,6 +30,7 @@ export function EditableCellInput({
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLInputElement>(null);
+  const disableEdit = table?.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
@@ -106,11 +106,11 @@ export function EditableCellInput({
 
   return (
     <div className="ui-size-full ui-relative">
-      {isEditing ? (
+      {!disableEdit && isEditing ? (
         inputComponent
       ) : (
         <div
-          className="ui-w-full ui-px-2 ui-h-[34px] ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-truncate"
+          className={`ui-w-full ui-px-2 ui-h-[34px] ui-flex ui-items-center ui-py-1 ${!disableEdit && "hover:ui-border hover:ui-cursor-pointer"} ui-truncate`}
           onClick={() => {
             reset();
             setIsEditing(true);

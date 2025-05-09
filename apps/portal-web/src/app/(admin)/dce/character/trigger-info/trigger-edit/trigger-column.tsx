@@ -8,13 +8,12 @@ import {
 import { Trash } from "@repo/ui/icons";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   toTriggerTypeText,
   type Trigger,
   type TriggerType,
 } from "@/features/trigger";
-
-import { TriggerWebsiteSettingEditCell } from "./trigger-website-setting-cell";
 
 const columnHelper = createColumnHelper<Trigger>();
 
@@ -79,10 +78,11 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("websiteSettings", {
     header: "触发弹出页内容",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <TriggerWebsiteSettingEditCell
         setting={row.original.websiteSettings}
         id={row.original.id}
+        table={table}
       />
     ),
   }),

@@ -9,13 +9,12 @@ import { Button } from "../../button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
 import { Textarea, type TextareaProps } from "../../textarea";
 
-import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 interface EditableCellTextareaProps extends EditableCellProps {
   editorProps?: Pick<TextareaProps, "className">;
   editTrigger?: "text" | "button";
   title: string;
-  table: TableType;
 }
 
 export function EditableCellTextarea({
@@ -34,6 +33,7 @@ export function EditableCellTextarea({
   const [value, setValue] = useState<string>(initialValue as string);
   const detailModelRef = useRef<HTMLDialogElement>(null);
   const editModalRef = useRef<HTMLDialogElement>(null);
+  const disableEdit = table?.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
@@ -78,23 +78,29 @@ export function EditableCellTextarea({
             >
               查看
             </Button>
-            <Button
-              onClick={() => {
-                reset();
-                editModalRef.current?.showModal();
-              }}
-              variant="link"
-            >
-              编辑
-            </Button>
+            {!disableEdit && (
+              <Button
+                onClick={() => {
+                  reset();
+                  editModalRef.current?.showModal();
+                }}
+                variant="link"
+              >
+                编辑
+              </Button>
+            )}
           </div>
         ) : (
           <div
-            className="ui-flex ui-min-h-6 ui-w-full ui-max-w-[250px] ui-items-center ui-overflow-hidden ui-text-ellipsis ui-whitespace-pre-line ui-px-2 ui-py-1 hover:ui-cursor-pointer hover:ui-border"
-            onClick={() => {
-              reset();
-              editModalRef.current?.showModal();
-            }}
+            className={`ui-flex ui-min-h-6 ui-w-full ui-max-w-[250px] ui-items-center ui-overflow-hidden ui-text-ellipsis ui-whitespace-pre-line ui-px-2 ui-py-1 ${!disableEdit && "hover:ui-cursor-pointer hover:ui-border"}`}
+            onClick={
+              !disableEdit
+                ? () => {
+                    reset();
+                    editModalRef.current?.showModal();
+                  }
+                : undefined
+            }
           >
             <span>{String(value)}</span>
           </div>

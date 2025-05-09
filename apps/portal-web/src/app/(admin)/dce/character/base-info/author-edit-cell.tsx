@@ -13,8 +13,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import { editCharacterAuthorInfoSchema } from "@/app/(admin)/dce/character/schema";
 import type { EditCharacterAuthorInfoSchemaType } from "@/app/(admin)/dce/character/schema";
+import { editCharacterAuthorInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
@@ -121,6 +121,7 @@ export function AuthorInfoEditCell({
   return (
     <EditableCellCustomForm
       onEdit={handleEdit}
+      table={table}
       onSubmit={async () => {
         await handleUpdate();
         return formState.isValid;

@@ -30,6 +30,7 @@ export function ChatTopicTable({
     sorting,
     total,
     createRef,
+    canEdit,
   } = useChatTopic();
 
   return (
@@ -61,6 +62,7 @@ export function ChatTopicTable({
               sorting={sorting ? stringToSortingState(sorting) : []}
               tableScroll={false}
               total={total}
+              context={{ disableEdit: !canEdit }}
             />
           </div>
         </CardBody>

@@ -30,6 +30,7 @@ export function CharacterTable({
     sorting,
     total,
     createRef,
+    canEdit,
   } = useCharacter();
 
   return (
@@ -61,6 +62,7 @@ export function CharacterTable({
               sorting={sorting ? stringToSortingState(sorting) : []}
               tableScroll={false}
               total={total}
+              context={{ disableEdit: !canEdit }}
             />
           </div>
         </CardBody>

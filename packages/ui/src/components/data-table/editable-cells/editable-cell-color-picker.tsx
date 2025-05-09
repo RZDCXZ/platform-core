@@ -5,11 +5,10 @@ import { cn } from "../../../helpers";
 import { ColorPicker } from "../../color-picker";
 
 import type { ColorPickerProps } from "../../color-picker";
-import type { EditableCellProps, TableType, UpdateFieldDto } from "../types";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 interface EditableCellColorPickerProps extends EditableCellProps {
   editorProps?: Pick<ColorPickerProps, "className">;
-  table: TableType;
 }
 
 export function EditableCellColorPicker({
@@ -48,6 +47,8 @@ export function EditableCellColorPicker({
 
   const { className, ...rest } = editorProps || {};
 
+  const disable = table.options.meta?.context.disableEdit;
+
   return (
     <div className="ui-size-full ui-relative">
       <ColorPicker
@@ -65,6 +66,7 @@ export function EditableCellColorPicker({
         }}
         showText
         size="sm"
+        disabled={disable}
       />
       {error ? (
         <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">

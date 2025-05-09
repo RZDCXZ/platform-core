@@ -68,6 +68,7 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<Character>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
   const [character, setCharacter] = useState<Character | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
   const genderOptions = useMemo(
@@ -271,6 +272,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dce.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id: Character["id"]) => {
@@ -317,6 +323,7 @@ const useHook = ({
     isLoading,
     deleteConfirmRef,
     canDelete,
+    canEdit,
     toBeDelete,
     showDeleteConfirm,
     handleDelete,

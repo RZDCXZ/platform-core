@@ -36,86 +36,9 @@ export const editTriggerInfoSchema = z.object({
   type: z.enum(["CHAT_TOPIC"]).default("CHAT_TOPIC"),
 });
 
-export const triggerMediaAssetsSchema = z.object({
-  avatar: z
-    .object({
-      image: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      mp4: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      riv: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      gif: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-    })
-    .optional(),
-  signature: z
-    .object({
-      image: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      mp4: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      riv: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-      gif: z
-        .object({
-          url: z.string(),
-          mimeType: z.string(),
-        })
-        .optional(),
-    })
-    .optional(),
-});
-
-export const triggerWebsiteSettingsSchema = z.object({
-  h201: z
-    .object({
-      audioUrl: z.string().optional(),
-      buyLink: z.string().optional(),
-    })
-    .optional(),
-  redirectTo: z.string().optional(),
-});
-
 export type SearchDceChatTopicSchemaType = z.infer<
   typeof searchDceChatTopicSchema
 >;
 export type CreateChatTopicSchemaType = z.infer<typeof createChatTopicSchema>;
 
 export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;
-
-export type TriggerMediaAssetsSchemaType = z.infer<
-  typeof triggerMediaAssetsSchema
->;
-
-export type TriggerWebsiteSettingsSchemaType = z.infer<
-  typeof triggerWebsiteSettingsSchema
->;

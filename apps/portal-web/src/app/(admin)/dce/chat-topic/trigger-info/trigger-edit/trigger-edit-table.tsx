@@ -9,7 +9,7 @@ import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { getTriggerEditColumns } from "./trigger-column";
 
 export function TriggerEditTable() {
-  const { canDelete } = useChatTopic();
+  const { canDelete, canEdit } = useChatTopic();
   const { handleUpdateTrigger, showDeleteConfirm, triggers } = useTrigger();
   const columns = useMemo(
     () =>
@@ -27,6 +27,8 @@ export function TriggerEditTable() {
         className="h-full"
         columns={columns}
         data={triggers}
+        tableScroll={false}
+        context={{ disableEdit: !canEdit }}
       />
     </div>
   );

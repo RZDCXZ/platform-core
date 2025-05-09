@@ -5,6 +5,7 @@ import { useRef } from "react";
 
 import { Button } from "../../button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
+import { TableType } from "../types";
 
 import type { ReactNode } from "react";
 
@@ -14,6 +15,7 @@ interface EditableCellCustomFormProps {
   onEdit?: () => void;
   renderView: () => ReactNode;
   renderEdit: () => ReactNode;
+  table?: TableType;
 }
 
 export function EditableCellCustomForm({
@@ -22,9 +24,11 @@ export function EditableCellCustomForm({
   onEdit,
   renderView,
   renderEdit,
+  table,
 }: EditableCellCustomFormProps) {
   const detailModelRef = useRef<HTMLDialogElement>(null);
   const editModalRef = useRef<HTMLDialogElement>(null);
+  const disableEdit = table?.options.meta?.context.disableEdit;
 
   return (
     <>
@@ -36,15 +40,17 @@ export function EditableCellCustomForm({
           >
             查看
           </Button>
-          <Button
-            onClick={() => {
-              onEdit?.();
-              editModalRef.current?.showModal();
-            }}
-            variant="link"
-          >
-            编辑
-          </Button>
+          {!disableEdit && (
+            <Button
+              onClick={() => {
+                onEdit?.();
+                editModalRef.current?.showModal();
+              }}
+              variant="link"
+            >
+              编辑
+            </Button>
+          )}
         </div>
       </div>
       <Modal

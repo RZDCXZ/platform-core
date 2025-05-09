@@ -6,8 +6,13 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { forwardRef, useImperativeHandle } from "react";
-import { type ForwardedRef, useState, useEffect } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useState,
+  type ForwardedRef,
+} from "react";
 
 import { cn } from "../../helpers";
 import { ChevronDownIcon, ChevronsUpDownIcon, ChevronUpIcon } from "../icons";
@@ -22,11 +27,12 @@ import {
 } from "../table";
 import TableHeader from "../table/table-header";
 import { Tooltip } from "../tooltip";
+import { TableContext } from "./types";
 
 import type {
   ColumnDef,
-  SortingState,
   RowData,
+  SortingState,
   Table as TableType,
 } from "@tanstack/react-table";
 
@@ -34,6 +40,7 @@ declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- The table component is generic and can accept any data type
   interface TableMeta<TData extends RowData> {
     updateData: (rowIndex: number, columnId: string, value: unknown) => void;
+    context: TableContext;
   }
 }
 
@@ -49,6 +56,7 @@ export type ControlledDataTableProps<TData, TValue> = TableProps & {
   onSortChange?: (sorting: SortingState) => void;
   sorting?: SortingState;
   tableScroll?: boolean; // 这是一个临时解决方案，处理可编辑表格的滚动问题
+  context?: TableContext;
 };
 
 export interface TableInstaceProps<TData> {
@@ -70,6 +78,7 @@ const ControlledDataTable = forwardRef(
       sorting,
       showPagination = true,
       tableScroll = true,
+      context,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
     }: ControlledDataTableProps<any, any>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
@@ -114,6 +123,7 @@ const ControlledDataTable = forwardRef(
           );
           setLocalData(newData);
         },
+        context: context || {},
       },
     });
 

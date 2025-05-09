@@ -46,6 +46,7 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<Voice>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
   const ttsModelOptions = useMemo(
     () =>
       ttsModels.map((item) => ({
@@ -65,6 +66,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dce.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
   }, [user?.permissions]);
 
   const handlePageChange = (index: number, size: number) => {
@@ -175,6 +181,7 @@ const useHook = ({
     showDeleteConfirm,
     handleDelete,
     canDelete,
+    canEdit,
     toBeDelete,
     handleCreateVoice,
     control,

@@ -1,6 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EditableCellCustomForm } from "@repo/ui/data-table";
+import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
@@ -12,11 +12,6 @@ import { FormInput } from "@repo/ui/forms";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import {
-  triggerMediaAssetsSchema,
-  triggerWebsiteSettingsSchema,
-  type TriggerWebsiteSettingsSchemaType,
-} from "@/app/(admin)/dce/character/schema";
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
@@ -25,6 +20,12 @@ import {
   MediaAssetsView,
 } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { type TriggerWebsiteSettings } from "@/features/trigger";
+
+import {
+  triggerMediaAssetsSchema,
+  triggerWebsiteSettingsSchema,
+  type TriggerWebsiteSettingsSchemaType,
+} from "./schema";
 
 export function TriggerWebsiteSettingView({
   setting,
@@ -66,9 +67,11 @@ export function TriggerWebsiteSettingView({
 export function TriggerWebsiteSettingEditCell({
   id,
   setting,
+  table,
 }: {
   id: string;
   setting?: TriggerWebsiteSettings;
+  table?: TableType;
 }) {
   const mediaAssets = [
     {
@@ -134,6 +137,7 @@ export function TriggerWebsiteSettingEditCell({
   };
   return (
     <EditableCellCustomForm
+      table={table}
       onEdit={handleEdit}
       title="触发弹出页内容"
       renderView={() => <TriggerWebsiteSettingView setting={setting} />}

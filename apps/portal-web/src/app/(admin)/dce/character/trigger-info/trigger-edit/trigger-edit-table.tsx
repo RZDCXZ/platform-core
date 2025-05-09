@@ -1,6 +1,6 @@
 "use client";
 
-import { DataTable } from "@repo/ui/data-table";
+import { ControlledDataTable } from "@repo/ui/data-table";
 import { useMemo } from "react";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
@@ -9,9 +9,10 @@ import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { getTriggerEditColumns } from "./trigger-column";
 
 export function TriggerEditTable() {
-  const { canDelete } = useCharacter();
+  const { canDelete, canEdit } = useCharacter();
   const { handleUpdateTrigger, showDeleteConfirm, triggerOptions, triggers } =
     useTrigger();
+
   const columns = useMemo(
     () =>
       getTriggerEditColumns({
@@ -25,7 +26,13 @@ export function TriggerEditTable() {
 
   return (
     <div className="flex-1 overflow-auto">
-      <DataTable className="h-full" columns={columns} data={triggers} />
+      <ControlledDataTable
+        className="h-full"
+        columns={columns}
+        data={triggers}
+        tableScroll={false}
+        context={{ disableEdit: !canEdit }}
+      />
     </div>
   );
 }

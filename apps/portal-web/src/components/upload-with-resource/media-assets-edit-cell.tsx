@@ -306,6 +306,7 @@ export function MediaAssetsEditCell({
   return (
     <EditableCellCustomForm
       onEdit={reset}
+      table={table}
       onSubmit={async () => {
         await handleUpdate();
         return formState.isValid;

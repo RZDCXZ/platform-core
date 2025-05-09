@@ -81,5 +81,5 @@ export const listAllTTSModels = makeAction(
     const res = await listTTSModels({ limit: 1000 });
     return res.result;
   },
-  { permission: { requiredPermissions: [permissions.dce.edit] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );

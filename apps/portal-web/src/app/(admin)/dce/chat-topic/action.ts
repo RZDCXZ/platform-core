@@ -92,7 +92,7 @@ export const listTriggersAction = makeAction(
     });
     return res.result;
   },
-  { permission: { requiredPermissions: [permissions.dce.edit] } },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 export const deleteTriggerAction = makeAction(

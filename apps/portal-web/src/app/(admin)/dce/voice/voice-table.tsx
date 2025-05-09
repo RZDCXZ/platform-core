@@ -26,6 +26,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
     sorting,
     total,
     createRef,
+    canEdit,
   } = useVoice();
 
   return (
@@ -57,6 +58,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
               sorting={sorting ? stringToSortingState(sorting) : []}
               tableScroll={false}
               total={total}
+              context={{ disableEdit: !canEdit }}
             />
           </div>
         </CardBody>
