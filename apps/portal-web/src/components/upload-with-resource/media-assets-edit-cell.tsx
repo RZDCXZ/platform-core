@@ -206,25 +206,22 @@ function MediaCell({
   const fieldName = `${row.original.field}.${assetType}`;
 
   const handleUploadResult = (file: UploadFile[]) => {
-    if (file.length > 0) {
-      const uploadedFile = file[0];
-      const { url, mimeType } = uploadedFile;
+    // 获取当前字段的其它资源值
+    const currentValue = control._formValues[row.original.field] as Partial<
+      Record<MediaAssetResourceType, { url: string; mimeType: string }>
+    >;
 
-      // 获取当前字段的其它资源值
-      const currentValue = control._formValues[row.original.field] as Partial<
-        Record<MediaAssetResourceType, { url: string; mimeType: string }>
-      >;
-
-      // 更新特定资源类型，保留其他类型
-      setValue(row.original.field, {
-        ...currentValue, // 保留现有的其它资源类型
-        [assetType]: {
-          // 更新当前上传的资源类型
-          url,
-          mimeType,
-        },
-      });
-    }
+    // 更新特定资源类型，保留其他类型
+    setValue(row.original.field, {
+      ...currentValue, // 保留现有的其它资源类型
+      [assetType]: file.length > 0
+        ? {
+            // 更新当前上传的资源类型
+            url: file[0].url,
+            mimeType: file[0].mimeType,
+          }
+        : undefined, // 当文件被删除时，设置为 undefined
+    });
   };
 
   return (

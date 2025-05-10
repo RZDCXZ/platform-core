@@ -9,6 +9,7 @@ import { useFieldValidator } from "./use-field-validator";
 export interface EditableCellUploadProps
   extends Omit<EditableCellProps, "value"> {
   editorProps?: Omit<FileUploadProps, "onUploadDone" | "mode" | "listType">;
+  value?: string | string[];
 }
 
 export function EditableCellUpload({
@@ -19,6 +20,7 @@ export function EditableCellUpload({
   valueTransForm,
   editorProps,
   error: initialError,
+  value,
 }: EditableCellUploadProps) {
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
@@ -40,6 +42,20 @@ export function EditableCellUpload({
         {...editorProps}
         listType="media"
         mode="media"
+        onDelete={(file) => {
+          const currentValue = editorProps?.multiple || (editorProps?.maxFiles ?? 1) > 1
+            ? (Array.isArray(value) ? value : [value]).filter(Boolean)
+            : value;
+          
+          const newValue = Array.isArray(currentValue)
+            ? currentValue.filter(url => url !== file.url)
+            : "";
+            
+          queueMicrotask(() => {
+            reset();
+            validateAndUpdate(newValue);
+          });
+        }}
         onUploadDone={(files) => {
           const result =
             editorProps?.multiple || (editorProps?.maxFiles ?? 1) > 1

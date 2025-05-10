@@ -26,6 +26,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
   Pick<UploadyProps, "accept" | "fileFilter" | "multiple"> & {
     defaultFiles?: (UploadFile | string)[];
     onUploadDone?: (files: UploadFile[]) => void;
+    onDelete?: (file: UploadFile) => void;
     maxFiles?: number;
     action?: string;
     mode?: UploadMode;
@@ -52,6 +53,7 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
       defaultFiles = [],
       maxFiles = 1,
       onUploadDone,
+      onDelete,
       accept,
       fileFilter,
       dir,
@@ -144,6 +146,7 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
             )}
             <UploadProgress
               listType={listType}
+              onDelete={onDelete}
               onUploadDone={onUploadDone}
               setUploads={setUploads}
               uploadItemClassName={uploadItemClassName}
