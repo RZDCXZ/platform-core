@@ -50,7 +50,7 @@ const linkParams: Record<string, Record<string, string[]>> = {
 
 // 千分位格式化数字
 function formatNumber(num: number) {
-  return num.toString().replace(/\B(?:(?:\d{3})+(?!\d))/g, ",");
+  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 // 创建自定义tooltip
