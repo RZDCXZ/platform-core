@@ -1,6 +1,6 @@
 import AdminLayout from "@/app/(admin)/(layout)";
 
-import { DppmLeftbar } from "./dppm-leftbar";
+import { DsppmLeftbar } from "./dsppm-leftbar";
 
 export const dynamic = "force-dynamic";
 
@@ -9,5 +9,5 @@ interface AppLayoutLayoutProps {
 }
 
 export default function AppLayout({ children }: AppLayoutLayoutProps) {
-  return <AdminLayout leftbar={<DppmLeftbar />}>{children}</AdminLayout>;
+  return <AdminLayout leftbar={<DsppmLeftbar />}>{children}</AdminLayout>;
 }

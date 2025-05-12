@@ -133,7 +133,7 @@ const ProductEditorPage = () => {
               showText
             />
           </Form.Item>
-          <Form.Item label="功能列表" name="capabilities">
+          <Form.Item label="功能列表" name="capatibilities">
             <ProductCapatibilitySelect placeholder="功能列表" />
           </Form.Item>
           <MediaAssetsUploader label="聚焦图标" fieldName={['media', 'focusIcon']} form={form} />

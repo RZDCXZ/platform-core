@@ -75,10 +75,10 @@ const ProductInfoPage = () => {
             )}
           </Descriptions.Item>
           <Descriptions.Item label="主题颜色">
-            {product.themeCssColor ? <ColorPicker defaultValue={product.themeCssColor} showText disabled /> : '--'}
+            {product?.themeCssColor ? <ColorPicker defaultValue={product.themeCssColor} showText disabled /> : '--'}
           </Descriptions.Item>
           <Descriptions.Item label="功能列表">
-            {product.capatibilities && product.capatibilities.length > 0 ? (
+            {product?.capatibilities && product.capatibilities.length > 0 ? (
               <Space>
                 {product.capatibilities.map((capability) => (
                   <Tag key={capability}>{toProductCapatibilityText(capability)}</Tag>
@@ -89,22 +89,22 @@ const ProductInfoPage = () => {
             )}
           </Descriptions.Item>
           <Descriptions.Item label="聚焦图标">
-            <MediaAssetsDisplay assets={product.media.focusIcon} />
+            <MediaAssetsDisplay assets={product?.media?.focusIcon} />
           </Descriptions.Item>
           <Descriptions.Item label="图标">
-            <MediaAssetsDisplay assets={product.media.icon} />
+            <MediaAssetsDisplay assets={product?.media?.icon} />
           </Descriptions.Item>
           <Descriptions.Item label="灰色图标">
-            <MediaAssetsDisplay assets={product.media.greyIcon} />
+            <MediaAssetsDisplay assets={product?.media?.greyIcon} />
           </Descriptions.Item>
           <Descriptions.Item label="正面">
-            <MediaAssetsDisplay assets={product.media.portrait} />
+            <MediaAssetsDisplay assets={product?.media?.portrait} />
           </Descriptions.Item>
           <Descriptions.Item label="45°角">
-            <MediaAssetsDisplay assets={product.media.portraitAlt} />
+            <MediaAssetsDisplay assets={product?.media?.portraitAlt} />
           </Descriptions.Item>
           <Descriptions.Item label="配对">
-            <MediaAssetsDisplay assets={product.media.pairing} />
+            <MediaAssetsDisplay assets={product?.media?.pairing} />
           </Descriptions.Item>
         </InfoDescriptions>
       </Card>

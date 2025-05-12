@@ -165,10 +165,10 @@ export const routes = {
         },
       },
     },
-    dppm: {
+    dsppm: {
       index: {
-        path: "/dppm/product",
-        permission: permissions.dppm.view,
+        path: "/dsppm/product",
+        permission: permissions.dsppm.view,
       },
     },
     dcpam: {

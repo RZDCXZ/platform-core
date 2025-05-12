@@ -22,7 +22,7 @@ export const listProductsAction = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.dppm.view],
+      requiredPermissions: [permissions.dsppm.view],
     },
   },
 );
@@ -31,12 +31,12 @@ export const listProductsAction = makeAction(
 export const createProductAction = makeAction(
   async (product: CreateProductDto) => {
     const res = await createProduct(product);
-    revalidatePath(routes.apps.dppm.index.path);
+    revalidatePath(routes.apps.dsppm.index.path);
     return res;
   },
   {
     permission: {
-      requiredPermissions: [permissions.dppm.create],
+      requiredPermissions: [permissions.dsppm.create],
     },
   },
 );
@@ -45,12 +45,12 @@ export const createProductAction = makeAction(
 export const updateProductAction = makeAction(
   async (id: string, product: UpdateProductDto) => {
     const res = await updateProduct(id, product);
-    revalidatePath(routes.apps.dppm.index.path);
+    revalidatePath(routes.apps.dsppm.index.path);
     return res;
   },
   {
     permission: {
-      requiredPermissions: [permissions.dppm.edit],
+      requiredPermissions: [permissions.dsppm.edit],
     },
   },
 );
@@ -59,11 +59,11 @@ export const updateProductAction = makeAction(
 export const deleteProductAction = makeAction(
   async (id: string) => {
     await deleteProduct(id);
-    revalidatePath(routes.apps.dppm.index.path);
+    revalidatePath(routes.apps.dsppm.index.path);
   },
   {
     permission: {
-      requiredPermissions: [permissions.dppm.delete],
+      requiredPermissions: [permissions.dsppm.delete],
     },
   },
 );

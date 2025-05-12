@@ -169,7 +169,7 @@ const useHook = ({
 
   useEffect(() => {
     const deletePermission = checkPermission({
-      requiredPermissions: [permissions.dppm.delete],
+      requiredPermissions: [permissions.dsppm.delete],
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);

@@ -29,7 +29,7 @@ function PrimaryMenuItem({ item, path, isActive }: MenuItemProps) {
   );
 }
 
-export function DppmLeftbar() {
+export function DsppmLeftbar() {
   const pathname = usePathname();
   const isMenuActive = (path: string) => {
     const routeLastSegment = path.split("/").filter(Boolean).slice(-1)[0];
@@ -47,9 +47,9 @@ export function DppmLeftbar() {
 
       {/* 产品信息 */}
       <PrimaryMenuItem
-        isActive={isMenuActive(routes.apps.dppm.index.path)}
+        isActive={isMenuActive(routes.apps.dsppm.index.path)}
         item="产品信息"
-        path={routes.apps.dppm.index.path}
+        path={routes.apps.dsppm.index.path}
       />
     </Menu>
   );
