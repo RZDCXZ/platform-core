@@ -9,7 +9,8 @@ import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 export interface EditableCellUploadProps
   extends Omit<EditableCellProps, "value"> {
-  editorProps?: Omit<FileUploadProps, "mode" | "listType">;
+  editorProps?: Omit<FileUploadProps, "onUploadDone" | "mode" | "listType">;
+  value?: string | string[];
 }
 
 export function EditableCellUpload({
@@ -21,6 +22,7 @@ export function EditableCellUpload({
   editorProps,
   error: initialError,
   table,
+  value,
 }: EditableCellUploadProps) {
   const disableEdit = table?.options.meta?.context.disableEdit;
 
@@ -46,10 +48,24 @@ export function EditableCellUpload({
     <div className="ui-size-full ui-relative ui-py-3">
       {!disableEdit ? (
         <FileUpload
-          className="!ui-gap-0"
           {...editorProps}
           listType="media"
           mode="media"
+          onDelete={(file) => {
+            const currentValue =
+              editorProps?.multiple || (editorProps?.maxFiles ?? 1) > 1
+                ? (Array.isArray(value) ? value : [value]).filter(Boolean)
+                : value;
+
+            const newValue = Array.isArray(currentValue)
+              ? currentValue.filter((url) => url !== file.url)
+              : "";
+
+            queueMicrotask(() => {
+              reset();
+              validateAndUpdate(newValue);
+            });
+          }}
           onUploadDone={(files) => {
             const result =
               editorProps?.multiple || (editorProps?.maxFiles ?? 1) > 1
@@ -72,6 +88,7 @@ export function EditableCellUpload({
             ))}
         </div>
       )}
+
       {error ? (
         <div className="ui-text-sm ui-absolute ui-bottom-[-10px] ui-text-error ui-whitespace-nowrap">
           {error}

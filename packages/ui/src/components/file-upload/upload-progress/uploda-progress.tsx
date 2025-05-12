@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
 "use client";
 
 import {
@@ -22,6 +23,7 @@ import type {
 
 interface UploadProgressProps {
   onUploadDone?: (files: UploadFile[]) => void;
+  onDelete?: (file: UploadFile) => void;
   uploads: UploadsState;
   setUploads: React.Dispatch<React.SetStateAction<UploadsState>>;
   listType?: ListType;
@@ -36,6 +38,7 @@ export function UploadProgress({
   uploadItemClassName,
   uploadMediaCustomActions,
   onUploadDone,
+  onDelete,
 }: UploadProgressProps) {
   const { replaceFileId, setReplaceFileId } = useFileUpload();
   // 添加新文件（上传前展示）
@@ -160,11 +163,22 @@ export function UploadProgress({
 
   // 删除文件
   const handleDelete = (id: string) => {
+    const file = uploads[id];
     setUploads((prev) => {
       const next = { ...prev };
       const { [id]: _, ...rest } = next; // eslint-disable-line @typescript-eslint/no-unused-vars -- _ 是占位符
       return rest;
     });
+    if (onDelete && file?.url) {
+      onDelete({
+        url: file.url,
+        name: file.name,
+        mimeType: file.mimeType,
+        extension: file.extension,
+        size: file.size,
+        nameWithoutExtension: file.nameWithoutExtension,
+      });
+    }
   };
   if (listType === "file") {
     return (

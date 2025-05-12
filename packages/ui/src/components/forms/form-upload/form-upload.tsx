@@ -42,6 +42,22 @@ function FormUpload<
             <FileUpload
               ref={uploadRef}
               {...other}
+              onDelete={(file) => {
+                const currentValue =
+                  other.multiple || (other.maxFiles ?? 1) > 1
+                    ? (Array.isArray(field.value)
+                        ? field.value
+                        : [field.value]
+                      ).filter(Boolean)
+                    : field.value;
+
+                const newValue = Array.isArray(currentValue)
+                  ? currentValue.filter((url) => url !== file.url)
+                  : "";
+
+                field.onChange(newValue);
+                onUploadResult?.([]);
+              }}
               onUploadDone={(files) => {
                 // 上传完成后，调用 onChange 方法更新表单数据.
                 const result =
