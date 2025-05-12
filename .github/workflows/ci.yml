@@ -9,6 +9,7 @@ on:
     branches:
       - "main"
       - "milestone/*"
+      - "refactor/deps-upgrade"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
