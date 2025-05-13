@@ -32,12 +32,17 @@ export interface Resource {
   updateAt?: Date;
   partner: Partner;
   key?: string;
+  /**
+   * 配置
+   */
+  settings?: string;
 }
 
 export interface ListResourceQuery {
   contentTypeStart?: string[];
   contentTypeNotStart?: string[];
   id?: string[];
+  key?: string[];
   labelIds?: string[];
   name?: string;
   nameLike?: string;

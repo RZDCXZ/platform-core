@@ -1,3 +1,5 @@
+import crypto from "crypto";
+
 import { lodash } from "@repo/ts-utils/lodash";
 import { NextResponse } from "next/server";
 
@@ -11,6 +13,7 @@ export const POST = async (req: NextRequest) => {
 
   const rawFile = body.file;
   const dir = (body.dir as string) || "";
+  const hashFile = Boolean(body.hashFile);
   const shouldDownload = body.download === "true";
 
   try {
@@ -58,10 +61,17 @@ export const POST = async (req: NextRequest) => {
 
     const fileName = getFileNameUUID() + getFileSuffix(name);
     const objName = dir ? `${lodash.trim(dir, "/")}/${fileName}` : fileName;
+    let md5Metadata: string | undefined;
+    if (hashFile) {
+      const arrayBuffer = await (rawFile as File).arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      md5Metadata = crypto.createHash("md5").update(buffer).digest("hex");
+    }
 
     const res = await mutiload({
       objName,
       file: fileData,
+      md5Metadata,
     });
 
     if (res.errCode === 1) {

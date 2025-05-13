@@ -66,3 +66,17 @@ export const listPresetResourceLabelByPartner = makeAction(
     return existingLabels;
   },
 );
+
+export const getResourceByKey = makeAction(async (key: string) => {
+  const partnerResp = await getPartnerByCurrentUser();
+  if (partnerResp.data) {
+    const res = await listResource({
+      key: [key],
+      partnerId: partnerResp.data.id,
+      limit: 1,
+    });
+    if (res.result.length) {
+      return res.result[0];
+    }
+  }
+});

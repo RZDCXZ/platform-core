@@ -25,6 +25,13 @@ export class ListResourceQuery extends IntersectionType(
   "id"?: string[];
 
   /**
+   * 按key筛选
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  key?: string[];
+
+  /**
    * 内容类型 前缀匹配
    */
   @IsOptional()

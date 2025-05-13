@@ -60,16 +60,23 @@ export const mutiload = async ({
   file,
   onProgress,
   originalname,
+  md5Metadata,
 }: {
   objName: string;
   file: any;
   onProgress?: any;
   originalname?: string;
+  md5Metadata?: string;
 }): Promise<MutiResult> => {
   const prefix = settings.oss.prefix || "";
   const fullObjName = [prefix ? lodash.trim(prefix, "/") : null, objName]
     .filter(Boolean)
     .join("/");
+
+  const metaData: Record<string, string> = {
+    ...(originalname && { originalname }),
+    ...(md5Metadata && { md5: md5Metadata }),
+  };
   try {
     const parallelUploads3 = new s3Upload({
       client: client,
@@ -82,7 +89,7 @@ export const mutiload = async ({
         Body: file,
         ChecksumAlgorithm: "CRC32",
         ContentType: setContentType(objName),
-        ...(originalname && { Metadata: { originalname } }),
+        Metadata: metaData,
       },
     });
 

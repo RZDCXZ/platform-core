@@ -15,7 +15,9 @@ import { ListResourceQuery } from "./dto/list-resource.dto";
 import { UpdateResourceDto } from "./dto/update-resource.dto";
 import { Resource, ResourceDocument } from "./entities/resource.entity";
 
-const changeDto = (obj: ListResourceQuery) => {
+const changeDto = (
+  obj: ListResourceQuery | CreateResourceDto | UpdateResourceDto,
+) => {
   const { partnerId, labelIds, ...rest } = obj;
   return {
     ...rest,

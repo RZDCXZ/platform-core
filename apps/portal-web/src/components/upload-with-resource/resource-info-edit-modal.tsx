@@ -6,9 +6,12 @@ import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { FormContainer, FormItem } from "src/components/edit-form";
+
+import { getResourceByKey } from "@/app/(admin)/action";
+import { getUploadMetadata } from "@/lib/metadata";
 
 import {
   type ResourceInfoEditSchemaType,
@@ -24,24 +27,51 @@ export function ResourceInfoEditModal({
   open: boolean;
   onClose: () => void;
   onSubmit: (data: ResourceInfoEditSchemaType) => void;
-  defaultValues?: ResourceInfoEditSchemaType;
+  defaultValues?: Partial<ResourceInfoEditSchemaType>;
 }) {
   const modalRef = useRef<HTMLDialogElement | null>(null);
+  const { control, setValue, handleSubmit } =
+    useForm<ResourceInfoEditSchemaType>({
+      resolver: zodResolver(resourceInfoEditSchema),
+      defaultValues: {
+        settings: defaultValues?.settings,
+        mimeType: defaultValues?.mimeType,
+      },
+    });
+
+  const setResourceInfo = useCallback(
+    async (url: string) => {
+      const metadataResponse = await getUploadMetadata(url);
+      const key = metadataResponse?.Metadata?.md5;
+      if (!key) {
+        return;
+      }
+
+      const resourceResponse = await getResourceByKey(key);
+      const resource = resourceResponse.data;
+      if (!resource) {
+        return;
+      }
+      setValue("name", resource.name);
+      setValue("key", resource.key);
+      setValue("labels", resource.labels?.map((label) => label.name).join(","));
+      setValue("settings", resource.settings);
+      setValue("mimeType", resource.contentType);
+    },
+    [setValue],
+  );
+
   useEffect(() => {
     if (open) {
       modalRef.current?.showModal();
+      if (defaultValues?.url) {
+        void setResourceInfo(defaultValues.url);
+      }
     } else {
       modalRef.current?.close();
     }
-  }, [open]);
+  }, [open, defaultValues, setResourceInfo]);
 
-  const { control, handleSubmit } = useForm<ResourceInfoEditSchemaType>({
-    resolver: zodResolver(resourceInfoEditSchema),
-    defaultValues: {
-      settings: defaultValues?.settings,
-      mimeType: defaultValues?.mimeType,
-    },
-  });
   const handleClick = handleSubmit((data) => {
     onSubmit(data);
     onClose();
@@ -66,6 +96,39 @@ export function ResourceInfoEditModal({
 
       <ModalBody>
         <FormContainer className="gap-8">
+          <FormItem>
+            <FormLabel htmlFor="name" title="资源名" />
+            <FormInput
+              className="w-full !border-0 focus:!outline-0"
+              control={control}
+              id="name"
+              name="name"
+              placeholder="请输入"
+              size="sm"
+            />
+          </FormItem>
+          <FormItem>
+            <FormLabel htmlFor="key" title="资源 Key" />
+            <FormInput
+              className="w-full !border-0 focus:!outline-0"
+              control={control}
+              id="key"
+              name="key"
+              placeholder="请输入"
+              size="sm"
+            />
+          </FormItem>
+          <FormItem>
+            <FormLabel htmlFor="labels" title="标签" />
+            <FormInput
+              className="w-full !border-0 focus:!outline-0"
+              control={control}
+              id="labels"
+              name="labels"
+              placeholder="请输入"
+              size="sm"
+            />
+          </FormItem>
           <FormItem>
             <FormLabel htmlFor="mimeType" title="文件类型" />
             <FormInput

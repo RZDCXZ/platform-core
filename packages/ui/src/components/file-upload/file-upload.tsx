@@ -36,6 +36,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     dir?: string;
     directory?: true; // make the type either true or undefined. uploady enable directory even if the value is false
     uploadMediaCustomActions?: UploadMediaCustomAction[];
+    hashFile?: boolean;
   };
 
 const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
@@ -59,6 +60,7 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
       uploadInputClassName = "",
       uploadItemClassName = "",
       uploadMediaCustomActions,
+      hashFile,
       ...props
     },
     ref,
@@ -133,7 +135,10 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
             destination={{ url: action }}
             fileFilter={fileFilter}
             multiple={multiple}
-            params={{ dir }}
+            params={{
+              dir,
+              hashFile,
+            }}
             sendWithFormData
             // 这里应该是uploady的bug，传入参数为false的时候并不会改变它的行为，必须是用undefined或者非undefined的来判断
             webkitdirectory={directory}

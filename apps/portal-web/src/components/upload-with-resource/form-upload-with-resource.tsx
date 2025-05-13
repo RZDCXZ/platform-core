@@ -49,9 +49,10 @@ export function FormUploadWithResource<
     MediaAssetResourceType,
   ];
   const formValues = control._formValues;
-  const defaultResourceInfo: ResourceInfoEditSchemaType = {
+  const defaultResourceInfo: Partial<ResourceInfoEditSchemaType> = {
     settings: (formValues[field] as MediaAssets)[assetType]?.settings,
     mimeType: (formValues[field] as MediaAssets)[assetType]?.mimeType,
+    url: (formValues[field] as MediaAssets)[assetType]?.url,
   };
 
   const customActions: UploadMediaCustomAction[] = useMemo(

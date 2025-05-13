@@ -153,6 +153,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
           listType="media"
           mode="media"
           name={`${field}.${assetType}` as Path<T>}
+          hashFile
           onUploadResult={(files) => {
             if (files.length > 0) {
               const uploadedFile = files[0];

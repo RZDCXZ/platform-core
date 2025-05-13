@@ -15,6 +15,7 @@ export interface FormUploadProps<
   wrapperClassName?: string;
   uploadRef?: React.RefObject<HTMLDivElement>;
   onUploadResult?: (files: UploadFile[]) => void;
+  hashFile?: boolean;
 }
 
 function FormUpload<
