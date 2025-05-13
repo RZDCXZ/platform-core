@@ -91,6 +91,9 @@ export function FormUploadWithResource<
             setIsEmpty(false);
           }
         }}
+        onDelete={() => {
+          setIsEmpty(true);
+        }}
         uploadMediaCustomActions={customActions}
       />
       {showResourceSelectModal ? (

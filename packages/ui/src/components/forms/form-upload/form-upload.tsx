@@ -57,6 +57,7 @@ function FormUpload<
 
                 field.onChange(newValue);
                 onUploadResult?.([]);
+                other.onDelete?.(file);
               }}
               onUploadDone={(files) => {
                 // 上传完成后，调用 onChange 方法更新表单数据.

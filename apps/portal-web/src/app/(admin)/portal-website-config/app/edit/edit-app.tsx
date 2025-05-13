@@ -28,6 +28,7 @@ export function EditPortalAppList() {
     createRef,
     handleCreatePortalApp,
     control,
+    handleReorderField,
   } = useEditPortalAppList();
 
   const columns = getPortalAppEditColumns({
@@ -60,6 +61,8 @@ export function EditPortalAppList() {
               data={appList}
               showPagination={false}
               tableScroll={false}
+              canDrag
+              onRowDragEnd={handleReorderField}
             />
           </div>
         </CardBody>

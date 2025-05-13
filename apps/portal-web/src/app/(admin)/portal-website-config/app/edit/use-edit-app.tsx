@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
@@ -78,7 +78,15 @@ const useHook = ({ appList }: HookProp) => {
       [column]: value,
     };
     newAppList[rowIndex] = newRow;
+    await handleUpsertAppList(newAppList);
+  };
 
+  const handleReorderField = async (data: PortalApp[]) => {
+    await handleUpsertAppList(data);
+  };
+
+  const handleUpsertAppList = async (newAppList: PortalApp[]) => {
+    setIsLoading(true);
     try {
       const response = await upsertAppList(newAppList);
       if (response.success) {
@@ -126,6 +134,7 @@ const useHook = ({ appList }: HookProp) => {
     handleCreatePortalApp,
     control,
     createRef,
+    handleReorderField,
   };
 };
 
