@@ -44,6 +44,7 @@ module.exports = {
       };
 
       if (env === 'production') {
+        webpackConfig.devtool = false; // 关闭 source map
         // CSS 提取配置
         const instanceOfMiniCssExtractPlugin = webpackConfig.plugins.find(
           (plugin) => plugin instanceof MiniCssExtractPlugin
