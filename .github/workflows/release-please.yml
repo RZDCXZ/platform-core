@@ -46,7 +46,7 @@ jobs:
       axios_sdk: "@haivivi/aiot-sdk-ts"
       docker_image: haivivi-aiot
       app_name: aiot
-      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/aiot-sdk-ts') }}
+      should_publish_sdk: true
     secrets: inherit
 
   auth:
