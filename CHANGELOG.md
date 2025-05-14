@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.51.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.0...platform-core-v1.51.1) (2025-05-14)
+
+
+### Bug Fixes
+
+* release ([4ade807](https://github.com/haivivi/platform-core/commit/4ade807f3601990d1ca8e78a8558b4b153a84db3))
+
 ## [1.51.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.50.0...platform-core-v1.51.0) (2025-05-14)
 
 
