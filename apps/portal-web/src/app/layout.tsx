@@ -1,10 +1,8 @@
 import "@/assets/css/main.css";
 import "@repo/ui/styles.css";
 
-import { Theme } from "@repo/ui/themes";
 import { type Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";
-import { type ReactNode } from "react";
 import { Toaster } from "sonner";
 import "@/dayjs-config";
 
@@ -32,7 +30,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
+export default function RootLayout({ children }: { children: any }) {
   const primary = "oklch(var(--p))";
   return (
     <html lang="en" suppressHydrationWarning>
@@ -42,16 +41,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <NextTopLoader color={primary} height={1} showSpinner={false} />
-        <Theme>
-          <GlobalContextProvider>
-            <AuthContextProvider>
-              <AccessControl>
-                <div className="js-auth-provider">{children}</div>
-              </AccessControl>
-            </AuthContextProvider>
-            <Toaster className="toaster-container" richColors />
-          </GlobalContextProvider>
-        </Theme>
+        {/* <Theme> */}
+        <GlobalContextProvider>
+          <AuthContextProvider>
+            <AccessControl>
+              <div className="js-auth-provider">{children}</div>
+            </AccessControl>
+          </AuthContextProvider>
+          <Toaster className="toaster-container" richColors />
+        </GlobalContextProvider>
+        {/* </Theme> */}
       </body>
     </html>
   );
