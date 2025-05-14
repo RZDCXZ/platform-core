@@ -13,7 +13,7 @@ import logoImg from "@/assets/images/logo/logo.svg";
 import type { PortalBaseInfo } from "@/features/portal-website-config";
 
 interface IPortalBaseInfoProps {
-  baseInfo?: PortalBaseInfo;
+  baseInfo?: PortalBaseInfo | null;
 }
 
 export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
