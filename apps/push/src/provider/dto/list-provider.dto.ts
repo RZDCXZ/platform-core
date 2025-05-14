@@ -4,17 +4,18 @@ import {
   OmitType,
   PickType,
 } from "@nestjs/swagger";
-import { IsMongoId, IsOptional, IsString } from "class-validator";
+import { IsEnum, IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
 import { UpdateProviderDto } from "./update-provider.dto";
+import { ProviderStatus } from "../entities/provider.entity";
 
 const sortParams = getSortParams({});
 
 export class ListProviderQuery extends IntersectionType(
-  PickType(UpdateProviderDto, ["projectId", "type", "code", "status"]),
+  PickType(UpdateProviderDto, ["projectId", "type", "code"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**
@@ -23,6 +24,17 @@ export class ListProviderQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId({ each: true })
   id?: string[];
+
+  /**
+   * 状态
+   */
+  @IsOptional()
+  @IsEnum(ProviderStatus)
+  @ApiProperty({
+    enum: ProviderStatus,
+    enumName: "ProviderStatus",
+  })
+  status?: ProviderStatus;
 
   /**
    * 模板名称 模糊查询

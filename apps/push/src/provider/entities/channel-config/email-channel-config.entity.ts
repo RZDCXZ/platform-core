@@ -1,7 +1,6 @@
 import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
 import { Type } from "class-transformer";
 import {
-  IsNotEmpty,
   IsString,
   IsNumber,
   IsBoolean,
@@ -15,26 +14,26 @@ export class EmailChannelSmtpDoc {
   /**
    * 服务器地址
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  host!: string;
+  host?: string;
 
   /**
    * 端口号
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsNumber()
   @Prop()
-  port!: number;
+  port?: number;
 
   /**
    * 是否使用安全连接
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
   @Prop()
-  secure!: boolean;
+  secure?: boolean;
 
   /**
    * 用户名
@@ -61,10 +60,10 @@ export class EmailChannelSenderDoc {
   /**
    * 发件人邮箱
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  email!: string;
+  email?: string;
 
   /**
    * 发件人名称
@@ -115,10 +114,10 @@ export class EmailChannelConfigDoc {
   /**
    * 是否启用
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
   @Prop()
-  enabled!: boolean;
+  enabled?: boolean;
   /**
    * SMTP服务器配置
    */

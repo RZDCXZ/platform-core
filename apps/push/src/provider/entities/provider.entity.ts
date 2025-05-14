@@ -3,10 +3,8 @@ import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
   IsEnum,
-  IsJSON,
   IsMongoId,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
   IsString,
   ValidateNested,
@@ -18,27 +16,26 @@ import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 
 import {
-  AppPushChannelConfig,
-  AppPushChannelConfigSchema,
-} from "./app-push-channel-config.entity";
-import {
-  EmailChannelConfig,
-  EmailChannelConfigSchema,
-} from "./email-channel-config.entity";
-import {
-  InboxChannelConfig,
-  InboxChannelConfigSchema,
-} from "./inbox-channel-config.entity";
+  ChannelConfig,
+  ChannelConfigSchema,
+} from "./channel-config/channel-config.entity";
 import { ProviderAuth, ProviderAuthSchema } from "./provider-auth.entity";
 import {
-  SMSChannelConfig,
-  SMSChannelConfigSchema,
-} from "./sms-channel-config.entity";
+  ProviderContact,
+  ProviderContactSchema,
+} from "./provider-contact.entity";
+import {
+  ProviderQuotaConfig,
+  ProviderQuotaConfigSchema,
+} from "./provider-quotas.entity";
 
 export enum ProviderType {
   JIGUANG = "JIGUANG", // 极光
   UMENG = "UMENG", // 友盟
   HUOSHAN = "HUOSHAN", // 火山云
+  ALI_YUN = "ALI_YUN", // 阿里云
+  NODE_MAILER = "NODE_MAILER", // NODE_MAILER
+  POSTMARK = "POSTMARK", // POSTMARK
 }
 
 export enum ProviderStatus {
@@ -46,169 +43,6 @@ export enum ProviderStatus {
   INACTIVE = "INACTIVE",
   ERROR = "ERROR",
 }
-
-@Schema({ _id: false })
-export class ChannelConfigDoc {
-  /**
-   * APP_PUSH 推送通道配置
-   */
-  @IsOptional()
-  @Type(() => AppPushChannelConfig)
-  @Prop({ type: AppPushChannelConfigSchema })
-  @ValidateNested()
-  appPush?: AppPushChannelConfig;
-
-  /**
-   * SMS 短信发送通道配置
-   */
-  @IsOptional()
-  @Type(() => SMSChannelConfig)
-  @Prop({ type: SMSChannelConfigSchema })
-  @ValidateNested()
-  sms?: SMSChannelConfig;
-
-  /**
-   * EMAIL 邮件发送通道配置
-   */
-  @IsOptional()
-  @Type(() => EmailChannelConfig)
-  @Prop({ type: EmailChannelConfigSchema })
-  @ValidateNested()
-  email?: EmailChannelConfig;
-
-  /**
-   * INBOX 收件箱通道配置
-   */
-  @IsOptional()
-  @Type(() => InboxChannelConfig)
-  @Prop({ type: InboxChannelConfigSchema })
-  @ValidateNested()
-  inbox?: InboxChannelConfig;
-}
-export const ChannelConfigSchema =
-  SchemaFactory.createForClass(ChannelConfigDoc);
-export class ChannelConfig extends ChannelConfigDoc {}
-
-/**
- * 联系信息
- */
-@Schema({ _id: false })
-export class ProviderContactDoc {
-  /**
-   * 联系人
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  name?: string;
-
-  /**
-   * 电话
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  phone?: string;
-
-  /**
-   * 邮箱
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  email?: string;
-
-  /**
-   * 网站
-   **/
-  @IsOptional()
-  @IsString()
-  @Prop()
-  website?: string;
-
-  /**
-   * 备注
-   **/
-  @IsOptional()
-  @IsString()
-  @Prop()
-  notes?: string;
-}
-export const ProviderContactSchema =
-  SchemaFactory.createForClass(ProviderContactDoc);
-export class ProviderContact extends ProviderContactDoc {}
-
-export enum QuotaReset {
-  DAILY = "DAILY",
-  MONTHLY = "MONTHLY",
-  NEVER = "NEVER",
-}
-/**
- * 配额信息
- */
-@Schema({ _id: false })
-export class ProviderQuotaDoc {
-  /**
-   * 限额
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Prop()
-  limit!: number;
-
-  /**
-   * 已使用
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Prop()
-  used!: number;
-
-  /**
-   * 重置周期
-   */
-  @IsNotEmpty()
-  @IsEnum(QuotaReset)
-  @ApiProperty({
-    enum: QuotaReset,
-    enumName: "QuotaReset",
-  })
-  @Prop()
-  reset!: QuotaReset;
-}
-export const ProviderQuotaSchema =
-  SchemaFactory.createForClass(ProviderQuotaDoc);
-export class ProviderQuota extends ProviderQuotaDoc {}
-
-@Schema({ _id: false })
-export class ProviderQuotasDoc {
-  @IsOptional()
-  @Type(() => ProviderQuota)
-  @Prop({ type: ProviderQuotaSchema })
-  @ValidateNested()
-  appPush?: ProviderQuota;
-
-  @IsOptional()
-  @Type(() => ProviderQuota)
-  @Prop({ type: ProviderQuotaSchema })
-  @ValidateNested()
-  sms?: ProviderQuota;
-
-  @IsOptional()
-  @Type(() => ProviderQuota)
-  @Prop({ type: ProviderQuotaSchema })
-  @ValidateNested()
-  email?: ProviderQuota;
-
-  @IsOptional()
-  @Type(() => ProviderQuota)
-  @Prop({ type: ProviderQuotaSchema })
-  @ValidateNested()
-  inbox?: ProviderQuota;
-}
-export const ProviderQuotasSchema =
-  SchemaFactory.createForClass(ProviderQuotasDoc);
-export class ProviderQuotas extends ProviderQuotasDoc {}
 
 @Schema({ collection: "push_providers" })
 export class ProviderDoc extends MongoBaseDoc {
@@ -219,7 +53,7 @@ export class ProviderDoc extends MongoBaseDoc {
   @IsMongoId()
   @Prop({
     type: String,
-    ref: "Project",
+    ref: Project.name,
     autopopulate: true,
   })
   project!: Project;
@@ -255,23 +89,23 @@ export class ProviderDoc extends MongoBaseDoc {
   /**
    * 状态
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsEnum(ProviderStatus)
   @ApiProperty({
     enum: ProviderStatus,
     enumName: "ProviderStatus",
   })
   @Prop({ default: ProviderStatus.ACTIVE })
-  status!: ProviderStatus;
+  status?: ProviderStatus;
 
   /**
    * 认证配置
    */
-  @IsNotEmpty()
+  @IsOptional()
   @Type(() => ProviderAuth)
   @Prop({ type: ProviderAuthSchema })
   @ValidateNested()
-  auth!: ProviderAuth;
+  auth?: ProviderAuth;
 
   /**
    * 渠道配置
@@ -286,7 +120,6 @@ export class ProviderDoc extends MongoBaseDoc {
    * 提供商特定配置
    **/
   @IsOptional()
-  @IsJSON()
   @Prop()
   extras?: string;
 
@@ -303,10 +136,10 @@ export class ProviderDoc extends MongoBaseDoc {
    * 配额信息
    */
   @IsOptional()
-  @Type(() => ProviderQuotas)
-  @Prop({ type: ProviderQuotasSchema })
+  @Type(() => ProviderQuotaConfig)
+  @Prop({ type: ProviderQuotaConfigSchema })
   @ValidateNested()
-  quotas?: ProviderQuotas;
+  quotas?: ProviderQuotaConfig;
 }
 
 export const ProviderSchema = helper(SchemaFactory.createForClass(ProviderDoc));

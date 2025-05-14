@@ -196,7 +196,7 @@ const ProviderEditor: React.FC = () => {
               <div className="env">环境</div>
             </TableHeader>
           </Form.Item>
-          <Form.Item label="" name={['auth', 'certificates']} rules={[{ required: true }]}>
+          <Form.Item label="" name={['auth', 'certificates']}>
             <Form.List name={['auth', 'certificates']}>
               {(fields, { add, remove }) => (
                 <>

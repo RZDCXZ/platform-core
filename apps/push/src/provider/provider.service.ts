@@ -13,7 +13,10 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
+import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
+import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
+import { ProviderQuotaConfigDoc } from "./entities/provider-quotas.entity";
 import { Provider, ProviderDocument } from "./entities/provider.entity";
 
 @Injectable()
@@ -58,6 +61,47 @@ export class ProviderService {
     return this.ProviderModel.findByIdAndUpdate(
       id,
       changeProjectDto(updateDto),
+      {
+        new: true,
+      },
+    ).exec();
+  }
+
+  async updateStatus(
+    providerId: string,
+    updateStatusDto: UpdateProviderStatusDto,
+  ) {
+    return this.ProviderModel.findByIdAndUpdate(providerId, updateStatusDto, {
+      new: true,
+    }).exec();
+  }
+
+  async getQuotas(
+    providerId: string,
+  ): Promise<ProviderQuotaConfigDoc | undefined> {
+    const provider = await this.ProviderModel.findById(providerId);
+    if (!provider) {
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `Provider ${providerId} not found.`,
+        details: [
+          {
+            field: "providerId",
+            message: `Provider ${providerId} not found.`,
+          },
+        ],
+      });
+    }
+    return provider.quotas;
+  }
+
+  async updateQuotas(
+    providerId: string,
+    updateQuotasDto: UpdateProviderQuotasDto,
+  ) {
+    return this.ProviderModel.findByIdAndUpdate(
+      providerId,
+      { $set: { quotas: updateQuotasDto } },
       {
         new: true,
       },

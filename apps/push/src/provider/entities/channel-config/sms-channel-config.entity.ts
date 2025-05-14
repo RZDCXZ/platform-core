@@ -4,53 +4,9 @@ import {
   IsOptional,
   IsString,
   IsNumber,
-  IsNotEmpty,
   IsBoolean,
   ValidateNested,
-  IsArray,
 } from "class-validator";
-
-/**
- * 签名配置
- */
-@Schema({ _id: false })
-export class SMSChannelSignatureDoc {
-  /**
-   * 默认签名
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  default?: string;
-
-  /**
-   * 验证码签名
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  verify?: string;
-
-  /**
-   * 通知签名
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  notice?: string;
-
-  /**
-   * 营销签名
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  marketing?: string;
-}
-export const SMSChannelSignatureSchema = SchemaFactory.createForClass(
-  SMSChannelSignatureDoc,
-);
-export class SMSChannelSignature extends SMSChannelSignatureDoc {}
 
 /**
  * 限制配置
@@ -94,21 +50,18 @@ export class SMSChannelConfigDoc {
   /**
    * 是否启用
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
   @Prop()
-  enabled!: boolean;
+  enabled?: boolean;
 
   /**
    * 签名配置
    */
   @IsOptional()
-  @IsArray()
-  @Prop({
-    type: [SMSChannelSignatureDoc],
-    default: [],
-  })
-  signatures?: SMSChannelSignatureDoc[];
+  @IsString()
+  @Prop()
+  signatures?: string;
 
   /**
    * 限制配置

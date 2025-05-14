@@ -4,7 +4,7 @@ export type AndroidPushConfig = {
     /**
      * 应用包名
      */
-    packageName: string;
+    packageName?: string;
     /**
      * 各厂商通道配置
      */
@@ -46,7 +46,7 @@ export type AppPushChannelConfig = {
     /**
      * 是否启用推送
      */
-    enable: boolean;
+    enable?: boolean;
     /**
      * iOS 推送配置
      */
@@ -142,22 +142,6 @@ export type AppPushContentLanguageItem = {
 
 export type BaseDeleteDto = {
     [key: string]: unknown;
-};
-
-export type CertificateDoc = {
-    environment?: Environment;
-    /**
-     * 证书类型 ('apns'/'p12'/'p8'/'fcm'等)
-     */
-    type: string;
-    /**
-     * Base64编码的证书内容
-     */
-    content: string;
-    /**
-     * 证书密码(如需)
-     */
-    password?: string;
 };
 
 export type Channel = {
@@ -608,7 +592,6 @@ export type CreateProjectDto = {
 
 export type CreateProviderDto = {
     type: ProviderType;
-    status: ProviderStatus;
     /**
      * 项目ID
      */
@@ -624,7 +607,7 @@ export type CreateProviderDto = {
     /**
      * 认证配置
      */
-    auth: (ProviderAuth);
+    auth?: (ProviderAuth);
     /**
      * 渠道配置
      */
@@ -640,7 +623,7 @@ export type CreateProviderDto = {
     /**
      * 配额信息
      */
-    quotas?: (ProviderQuotas);
+    quotas?: (ProviderQuotaConfig);
 };
 
 export type CreateRecipientDto = {
@@ -1064,7 +1047,7 @@ export type EmailChannelConfig = {
     /**
      * 是否启用
      */
-    enabled: boolean;
+    enabled?: boolean;
     /**
      * SMTP服务器配置
      */
@@ -1102,7 +1085,7 @@ export type EmailChannelSender = {
     /**
      * 发件人邮箱
      */
-    email: string;
+    email?: string;
     /**
      * 发件人名称
      */
@@ -1113,15 +1096,15 @@ export type EmailChannelSmtp = {
     /**
      * 服务器地址
      */
-    host: string;
+    host?: string;
     /**
      * 端口号
      */
-    port: number;
+    port?: number;
     /**
      * 是否使用安全连接
      */
-    secure: boolean;
+    secure?: boolean;
     /**
      * 用户名
      */
@@ -1182,16 +1165,11 @@ export type EmailFrom = {
     name?: string;
 };
 
-/**
- * 推送环境
- */
-export type Environment = 'DEVELOPMENT' | 'PRODUCTION';
-
 export type FCMConfig = {
     /**
      * 是否启用
      */
-    enabled: boolean;
+    enabled?: boolean;
     /**
      * Firebase 项目ID
      */
@@ -1214,7 +1192,7 @@ export type HarmonyPushConfig = {
     /**
      * 应用标识
      */
-    packageName: string;
+    packageName?: string;
 };
 
 export type HealthCheckResult = {
@@ -1225,7 +1203,7 @@ export type InboxChannelConfig = {
     /**
      * 是否启用
      */
-    enabled: boolean;
+    enabled?: boolean;
     /**
      * 默认图标
      */
@@ -1289,11 +1267,10 @@ export type InboxContentLanguageItem = {
 };
 
 export type IOSPushConfig = {
-    environment: Environment;
     /**
      * 应用包名
      */
-    bundleId: string;
+    bundleId?: string;
     /**
      * APNs 推送证书
      */
@@ -1302,6 +1279,10 @@ export type IOSPushConfig = {
      * 证书密码
      */
     certificatePassword?: string;
+    /**
+     * 推送环境
+     */
+    environment?: string;
 };
 
 export type LastActiveTime = {
@@ -1510,7 +1491,7 @@ export type ProjectStatus = 'ENABLED' | 'DISABLED';
 
 export type Provider = {
     type: ProviderType;
-    status: ProviderStatus;
+    status?: ProviderStatus;
     /**
      * 项目
      */
@@ -1526,7 +1507,7 @@ export type Provider = {
     /**
      * 认证配置
      */
-    auth: (ProviderAuth);
+    auth?: (ProviderAuth);
     /**
      * 渠道配置
      */
@@ -1542,7 +1523,7 @@ export type Provider = {
     /**
      * 配额信息
      */
-    quotas?: (ProviderQuotas);
+    quotas?: (ProviderQuotaConfig);
     /**
      * Entity id
      */
@@ -1605,11 +1586,27 @@ export type ProviderAuth = {
     /**
      * 证书
      */
-    certificates?: Array<CertificateDoc>;
+    certificates?: Array<ProviderCertificate>;
     /**
      * 扩展字段
      */
     extra?: string;
+};
+
+export type ProviderCertificate = {
+    /**
+     * 证书类型 ('apns'/'p12'/'p8'/'fcm'等)
+     */
+    type?: string;
+    /**
+     * Base64编码的证书内容
+     */
+    content?: string;
+    /**
+     * 证书密码(如需)
+     */
+    password?: string;
+    environment?: string;
 };
 
 export type ProviderContact = {
@@ -1636,23 +1633,35 @@ export type ProviderContact = {
 };
 
 export type ProviderQuota = {
-    reset: QuotaReset;
+    reset?: ProviderQuotaResetPeriod;
     /**
      * 限额
      */
-    limit: number;
+    limit?: number;
     /**
      * 已使用
      */
-    used: number;
+    used?: number;
 };
 
-export type ProviderQuotas = {
+export type ProviderQuotaConfig = {
     appPush?: ProviderQuota;
     sms?: ProviderQuota;
     email?: ProviderQuota;
     inbox?: ProviderQuota;
 };
+
+export type ProviderQuotaConfigDoc = {
+    appPush?: ProviderQuota;
+    sms?: ProviderQuota;
+    email?: ProviderQuota;
+    inbox?: ProviderQuota;
+};
+
+/**
+ * 重置周期
+ */
+export type ProviderQuotaResetPeriod = 'DAILY' | 'MONTHLY' | 'NEVER';
 
 /**
  * 状态
@@ -1662,12 +1671,7 @@ export type ProviderStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
 /**
  * 提供商类型
  */
-export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN';
-
-/**
- * 重置周期
- */
-export type QuotaReset = 'DAILY' | 'MONTHLY' | 'NEVER';
+export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN' | 'ALI_YUN' | 'NODE_MAILER' | 'POSTMARK';
 
 export type Recipient = {
     /**
@@ -1743,11 +1747,11 @@ export type SMSChannelConfig = {
     /**
      * 是否启用
      */
-    enabled: boolean;
+    enabled?: boolean;
     /**
      * 签名配置
      */
-    signatures?: Array<SMSChannelSignatureDoc>;
+    signatures?: string;
     /**
      * 限制配置
      */
@@ -1771,25 +1775,6 @@ export type SMSChannelLimits = {
      * 每分钟限制
      */
     rateLimitPerMinute?: number;
-};
-
-export type SMSChannelSignatureDoc = {
-    /**
-     * 默认签名
-     */
-    default?: string;
-    /**
-     * 验证码签名
-     */
-    verify?: string;
-    /**
-     * 通知签名
-     */
-    notice?: string;
-    /**
-     * 营销签名
-     */
-    marketing?: string;
 };
 
 export type SMSContent = {
@@ -2071,7 +2056,6 @@ export type UpdateProjectDto = {
 
 export type UpdateProviderDto = {
     type?: ProviderType;
-    status?: ProviderStatus;
     /**
      * 提供商名称
      */
@@ -2099,11 +2083,22 @@ export type UpdateProviderDto = {
     /**
      * 配额信息
      */
-    quotas?: (ProviderQuotas);
+    quotas?: (ProviderQuotaConfig);
     /**
      * 项目ID
      */
     projectId?: string;
+};
+
+export type UpdateProviderQuotasDto = {
+    appPush?: ProviderQuota;
+    sms?: ProviderQuota;
+    email?: ProviderQuota;
+    inbox?: ProviderQuota;
+};
+
+export type UpdateProviderStatusDto = {
+    status?: ProviderStatus;
 };
 
 export type UpdateRecipientDto = {
@@ -2174,11 +2169,11 @@ export type VendorChannelConfig = {
     /**
      * 应用名
      */
-    appName: string;
+    appName?: string;
     /**
      * 是否启用
      */
-    enabled: boolean;
+    enabled?: boolean;
     /**
      * 通道优先级
      */
@@ -2675,6 +2670,38 @@ export type DeleteProviderData = {
 export type DeleteProviderResponse = (void);
 
 export type DeleteProviderError = unknown;
+
+export type UpdateProviderStatusData = {
+    body: UpdateProviderStatusDto;
+    path: {
+        providerId: string;
+    };
+};
+
+export type UpdateProviderStatusResponse = (Provider);
+
+export type UpdateProviderStatusError = unknown;
+
+export type GetProviderQuotasData = {
+    path: {
+        providerId: string;
+    };
+};
+
+export type GetProviderQuotasResponse = (ProviderQuotaConfigDoc);
+
+export type GetProviderQuotasError = unknown;
+
+export type UpdateProviderQuotasData = {
+    body: UpdateProviderQuotasDto;
+    path: {
+        providerId: string;
+    };
+};
+
+export type UpdateProviderQuotasResponse = (Provider);
+
+export type UpdateProviderQuotasError = unknown;
 
 export type RestoreProviderData = {
     path: {
@@ -3757,6 +3784,20 @@ export const GetProviderResponseTransformer: GetProviderResponseTransformer = as
 export type UpdateProviderResponseTransformer = (data: any) => Promise<UpdateProviderResponse>;
 
 export const UpdateProviderResponseTransformer: UpdateProviderResponseTransformer = async (data) => {
+    ProviderModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateProviderStatusResponseTransformer = (data: any) => Promise<UpdateProviderStatusResponse>;
+
+export const UpdateProviderStatusResponseTransformer: UpdateProviderStatusResponseTransformer = async (data) => {
+    ProviderModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateProviderQuotasResponseTransformer = (data: any) => Promise<UpdateProviderQuotasResponse>;
+
+export const UpdateProviderQuotasResponseTransformer: UpdateProviderQuotasResponseTransformer = async (data) => {
     ProviderModelResponseTransformer(data);
     return data;
 };

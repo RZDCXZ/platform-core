@@ -1,5 +1,5 @@
 {
-  "hash": "17e1eedd903e1588e06237e81e4b9851d349a66208fade6c57cb8b1276a001d6",
+  "hash": "a1e1151d4981d4e3c6547cf74ea7f42cf4b336ca1b1c443c48548ceb7e06e3b9",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -1406,6 +1406,135 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{providerId}/status": {
+      "patch": {
+        "operationId": "updateProviderStatus",
+        "summary": "",
+        "description": "Update provider status",
+        "parameters": [
+          {
+            "name": "providerId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{providerId}/quotas": {
+      "get": {
+        "operationId": "getProviderQuotas",
+        "summary": "",
+        "description": "Get provider quotas",
+        "parameters": [
+          {
+            "name": "providerId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get provider quotas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderQuotaConfigDoc"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "updateProviderQuotas",
+        "summary": "",
+        "description": "Update provider quotas",
+        "parameters": [
+          {
+            "name": "providerId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderQuotasDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider quotas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -4648,32 +4777,15 @@
         "enum": [
           "JIGUANG",
           "UMENG",
-          "HUOSHAN"
+          "HUOSHAN",
+          "ALI_YUN",
+          "NODE_MAILER",
+          "POSTMARK"
         ]
       },
-      "ProviderStatus": {
-        "type": "string",
-        "description": "状态",
-        "enum": [
-          "ACTIVE",
-          "INACTIVE",
-          "ERROR"
-        ]
-      },
-      "Environment": {
-        "type": "string",
-        "description": "推送环境",
-        "enum": [
-          "DEVELOPMENT",
-          "PRODUCTION"
-        ]
-      },
-      "CertificateDoc": {
+      "ProviderCertificate": {
         "type": "object",
         "properties": {
-          "environment": {
-            "$ref": "#/components/schemas/Environment"
-          },
           "type": {
             "type": "string",
             "description": "证书类型 ('apns'/'p12'/'p8'/'fcm'等)"
@@ -4685,12 +4797,11 @@
           "password": {
             "type": "string",
             "description": "证书密码(如需)"
+          },
+          "environment": {
+            "type": "string"
           }
-        },
-        "required": [
-          "type",
-          "content"
-        ]
+        }
       },
       "ProviderAuth": {
         "type": "object",
@@ -4727,7 +4838,7 @@
             "description": "证书",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/CertificateDoc"
+              "$ref": "#/components/schemas/ProviderCertificate"
             }
           },
           "extra": {
@@ -4739,9 +4850,6 @@
       "IOSPushConfig": {
         "type": "object",
         "properties": {
-          "environment": {
-            "$ref": "#/components/schemas/Environment"
-          },
           "bundleId": {
             "type": "string",
             "description": "应用包名"
@@ -4753,12 +4861,12 @@
           "certificatePassword": {
             "type": "string",
             "description": "证书密码"
+          },
+          "environment": {
+            "type": "string",
+            "description": "推送环境"
           }
-        },
-        "required": [
-          "environment",
-          "bundleId"
-        ]
+        }
       },
       "VendorChannelConfigStatus": {
         "type": "string",
@@ -4811,11 +4919,7 @@
             "type": "string",
             "description": "状态信息(如错误原因)"
           }
-        },
-        "required": [
-          "appName",
-          "enabled"
-        ]
+        }
       },
       "FCMConfig": {
         "type": "object",
@@ -4840,10 +4944,7 @@
             "type": "string",
             "description": "消息发送者ID"
           }
-        },
-        "required": [
-          "enabled"
-        ]
+        }
       },
       "AndroidPushConfigVendor": {
         "type": "object",
@@ -4921,10 +5022,7 @@
               }
             ]
           }
-        },
-        "required": [
-          "packageName"
-        ]
+        }
       },
       "HarmonyPushConfig": {
         "type": "object",
@@ -4933,10 +5031,7 @@
             "type": "string",
             "description": "应用标识"
           }
-        },
-        "required": [
-          "packageName"
-        ]
+        }
       },
       "AppPushChannelStrategy": {
         "type": "object",
@@ -4994,30 +5089,6 @@
               }
             ]
           }
-        },
-        "required": [
-          "enable"
-        ]
-      },
-      "SMSChannelSignatureDoc": {
-        "type": "object",
-        "properties": {
-          "default": {
-            "type": "string",
-            "description": "默认签名"
-          },
-          "verify": {
-            "type": "string",
-            "description": "验证码签名"
-          },
-          "notice": {
-            "type": "string",
-            "description": "通知签名"
-          },
-          "marketing": {
-            "type": "string",
-            "description": "营销签名"
-          }
         }
       },
       "SMSChannelLimits": {
@@ -5045,11 +5116,8 @@
             "description": "是否启用"
           },
           "signatures": {
-            "description": "签名配置",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SMSChannelSignatureDoc"
-            }
+            "type": "string",
+            "description": "签名配置"
           },
           "limits": {
             "description": "限制配置",
@@ -5063,10 +5131,7 @@
             "type": "string",
             "description": "地区"
           }
-        },
-        "required": [
-          "enabled"
-        ]
+        }
       },
       "EmailChannelSmtp": {
         "type": "object",
@@ -5091,12 +5156,7 @@
             "type": "string",
             "description": "密码"
           }
-        },
-        "required": [
-          "host",
-          "port",
-          "secure"
-        ]
+        }
       },
       "EmailChannelSender": {
         "type": "object",
@@ -5109,10 +5169,7 @@
             "type": "string",
             "description": "发件人名称"
           }
-        },
-        "required": [
-          "email"
-        ]
+        }
       },
       "EmailChannelLimits": {
         "type": "object",
@@ -5166,10 +5223,7 @@
               }
             ]
           }
-        },
-        "required": [
-          "enabled"
-        ]
+        }
       },
       "InboxChannelConfig": {
         "type": "object",
@@ -5194,10 +5248,7 @@
             "type": "boolean",
             "description": "是否显示角标"
           }
-        },
-        "required": [
-          "enabled"
-        ]
+        }
       },
       "ChannelConfig": {
         "type": "object",
@@ -5261,7 +5312,7 @@
           }
         }
       },
-      "QuotaReset": {
+      "ProviderQuotaResetPeriod": {
         "type": "string",
         "description": "重置周期",
         "enum": [
@@ -5274,7 +5325,7 @@
         "type": "object",
         "properties": {
           "reset": {
-            "$ref": "#/components/schemas/QuotaReset"
+            "$ref": "#/components/schemas/ProviderQuotaResetPeriod"
           },
           "limit": {
             "type": "number",
@@ -5284,14 +5335,9 @@
             "type": "number",
             "description": "已使用"
           }
-        },
-        "required": [
-          "reset",
-          "limit",
-          "used"
-        ]
+        }
       },
-      "ProviderQuotas": {
+      "ProviderQuotaConfig": {
         "type": "object",
         "properties": {
           "appPush": {
@@ -5313,9 +5359,6 @@
         "properties": {
           "type": {
             "$ref": "#/components/schemas/ProviderType"
-          },
-          "status": {
-            "$ref": "#/components/schemas/ProviderStatus"
           },
           "projectId": {
             "type": "string",
@@ -5361,18 +5404,25 @@
             "description": "配额信息",
             "allOf": [
               {
-                "$ref": "#/components/schemas/ProviderQuotas"
+                "$ref": "#/components/schemas/ProviderQuotaConfig"
               }
             ]
           }
         },
         "required": [
           "type",
-          "status",
           "projectId",
           "name",
-          "code",
-          "auth"
+          "code"
+        ]
+      },
+      "ProviderStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "ERROR"
         ]
       },
       "Provider": {
@@ -5432,7 +5482,7 @@
             "description": "配额信息",
             "allOf": [
               {
-                "$ref": "#/components/schemas/ProviderQuotas"
+                "$ref": "#/components/schemas/ProviderQuotaConfig"
               }
             ]
           },
@@ -5470,11 +5520,9 @@
         },
         "required": [
           "type",
-          "status",
           "project",
           "name",
           "code",
-          "auth",
           "id"
         ]
       },
@@ -5483,9 +5531,6 @@
         "properties": {
           "type": {
             "$ref": "#/components/schemas/ProviderType"
-          },
-          "status": {
-            "$ref": "#/components/schemas/ProviderStatus"
           },
           "name": {
             "type": "string",
@@ -5527,13 +5572,55 @@
             "description": "配额信息",
             "allOf": [
               {
-                "$ref": "#/components/schemas/ProviderQuotas"
+                "$ref": "#/components/schemas/ProviderQuotaConfig"
               }
             ]
           },
           "projectId": {
             "type": "string",
             "description": "项目ID"
+          }
+        }
+      },
+      "UpdateProviderStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ProviderStatus"
+          }
+        }
+      },
+      "ProviderQuotaConfigDoc": {
+        "type": "object",
+        "properties": {
+          "appPush": {
+            "$ref": "#/components/schemas/ProviderQuota"
+          },
+          "sms": {
+            "$ref": "#/components/schemas/ProviderQuota"
+          },
+          "email": {
+            "$ref": "#/components/schemas/ProviderQuota"
+          },
+          "inbox": {
+            "$ref": "#/components/schemas/ProviderQuota"
+          }
+        }
+      },
+      "UpdateProviderQuotasDto": {
+        "type": "object",
+        "properties": {
+          "appPush": {
+            "$ref": "#/components/schemas/ProviderQuota"
+          },
+          "sms": {
+            "$ref": "#/components/schemas/ProviderQuota"
+          },
+          "email": {
+            "$ref": "#/components/schemas/ProviderQuota"
+          },
+          "inbox": {
+            "$ref": "#/components/schemas/ProviderQuota"
           }
         }
       },

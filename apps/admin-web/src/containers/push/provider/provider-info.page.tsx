@@ -38,28 +38,7 @@ function ProviderInfoPage() {
       key: 'environment',
     },
   ];
-  const smsColumns = [
-    {
-      title: '默认签名',
-      dataIndex: 'default',
-      key: 'default',
-    },
-    {
-      title: '验证码签名',
-      dataIndex: 'verify',
-      key: 'verify',
-    },
-    {
-      title: '通知签名',
-      dataIndex: 'notice',
-      key: 'notice',
-    },
-    {
-      title: '营销签名',
-      dataIndex: 'marketing',
-      key: 'marketing',
-    },
-  ];
+
   const quotaColumns = [
     {
       title: '渠道',
@@ -223,14 +202,7 @@ function ProviderInfoPage() {
               <Descriptions.Item label="是否启用">
                 {toBooleanText(provider?.channelConfig?.sms?.enabled) ?? '--'}
               </Descriptions.Item>
-              <Descriptions.Item>
-                <Table
-                  columns={smsColumns}
-                  dataSource={provider?.channelConfig?.sms?.signatures}
-                  pagination={false}
-                  size="small"
-                />
-              </Descriptions.Item>
+              <Descriptions.Item>{provider?.channelConfig?.sms?.signatures ?? '--'}</Descriptions.Item>
               <Descriptions.Item label="最大长度">
                 {provider?.channelConfig?.sms?.limits?.maxLength ?? '--'}
               </Descriptions.Item>

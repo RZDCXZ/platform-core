@@ -41,11 +41,7 @@ import { MongoErrorsInterceptor } from "src/mongo";
 import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import { Project, ProjectStatus } from "src/project/entities/project.entity";
 import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
-import {
-  Provider,
-  ProviderStatus,
-  ProviderType,
-} from "src/provider/entities/provider.entity";
+import { Provider, ProviderType } from "src/provider/entities/provider.entity";
 import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";
 import { Recipient } from "src/recipient/entities/recipient.entity";
 import { CreateSMSTemplateDto } from "src/sms-template/dto/create-sms-template.dto";
@@ -71,7 +67,6 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
 
 export const mockProvider = (projectId: string): CreateProviderDto => ({
   projectId,
-  status: ProviderStatus.ACTIVE,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
     ProviderType.JIGUANG,

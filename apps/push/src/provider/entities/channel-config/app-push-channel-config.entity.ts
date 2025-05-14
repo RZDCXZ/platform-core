@@ -2,7 +2,6 @@ import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
-  IsNotEmpty,
   IsString,
   IsBoolean,
   IsOptional,
@@ -11,11 +10,6 @@ import {
   ValidateNested,
   IsJSON,
 } from "class-validator";
-
-export enum Environment {
-  DEVELOPMENT = "DEVELOPMENT",
-  PRODUCTION = "PRODUCTION",
-}
 
 export enum VendorChannelConfigStatus {
   ACTIVE = "ACTIVE",
@@ -32,18 +26,18 @@ export class VendorChannelConfigDoc {
   /**
    * 应用名
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  appName!: string;
+  appName?: string;
 
   /**
    * 是否启用
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
   @Prop()
-  enabled!: boolean;
+  enabled?: boolean;
 
   /**
    * 通道优先级
@@ -125,10 +119,10 @@ export class FCMConfigDoc {
   /**
    * 是否启用
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
   @Prop()
-  enabled!: boolean;
+  enabled?: boolean;
 
   /**
    * Firebase 项目ID
@@ -248,10 +242,10 @@ export class AndroidPushConfigDoc {
   /**
    * 应用包名
    **/
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  packageName!: string;
+  packageName?: string;
 
   /**
    * 各厂商通道配置
@@ -275,10 +269,10 @@ export class IOSPushConfigDoc {
   /**
    * 应用包名
    **/
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  bundleId!: string;
+  bundleId?: string;
   /**
    * APNs 推送证书
    */
@@ -297,14 +291,9 @@ export class IOSPushConfigDoc {
   /**
    * 推送环境
    */
-  @IsNotEmpty()
-  @IsEnum(Environment)
-  @ApiProperty({
-    enum: Environment,
-    enumName: "Environment",
-  })
-  @Prop()
-  environment!: Environment;
+  @IsOptional()
+  @IsString()
+  environment?: string;
 }
 export const IOSPushConfigSchema =
   SchemaFactory.createForClass(IOSPushConfigDoc);
@@ -319,10 +308,10 @@ export class HarmonyPushConfigDoc {
   /**
    * 应用标识
    **/
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  packageName!: string;
+  packageName?: string;
 }
 export const HarmonyPushConfigSchema =
   SchemaFactory.createForClass(HarmonyPushConfigDoc);
@@ -371,10 +360,10 @@ export class AppPushChannelConfigDoc {
   /**
    * 是否启用推送
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
   @Prop()
-  enable!: boolean;
+  enable?: boolean;
 
   /**
    * iOS 推送配置

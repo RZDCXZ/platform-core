@@ -1,21 +1,15 @@
 import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
-import {
-  IsNotEmpty,
-  IsBoolean,
-  IsOptional,
-  IsString,
-  IsNumber,
-} from "class-validator";
+import { IsBoolean, IsOptional, IsString, IsNumber } from "class-validator";
 
 @Schema({ _id: false })
 export class InboxChannelConfigDoc {
   /**
    * 是否启用
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsBoolean()
   @Prop()
-  enabled!: boolean;
+  enabled?: boolean;
 
   /**
    * 默认图标

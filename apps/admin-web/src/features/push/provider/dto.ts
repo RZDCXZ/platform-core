@@ -30,10 +30,13 @@ export const providerStatusUiList = [
 ];
 export const toProviderStatusText = (status: ProviderStatus) =>
   providerStatusUiList.find((item) => item.value === status)?.text;
-export const providerTypeUiList = [
+export const providerTypeUiList: { value: ProviderType; text: string }[] = [
   { value: 'JIGUANG', text: '极光' },
   { value: 'UMENG', text: '友盟' },
   { value: 'HUOSHAN', text: '火山云' },
+  { value: 'ALI_YUN', text: '阿里云' },
+  { value: 'NODE_MAILER', text: 'NODE_MAILER' },
+  { value: 'POSTMARK', text: 'POSTMARK' },
 ];
 export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;
 

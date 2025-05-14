@@ -32,7 +32,6 @@ import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
   Provider,
   ProviderSchema,
-  ProviderStatus,
   ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
@@ -69,7 +68,6 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
 
 const mockProvider = (projectId: string): CreateProviderDto => ({
   projectId,
-  status: ProviderStatus.ACTIVE,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
     ProviderType.JIGUANG,

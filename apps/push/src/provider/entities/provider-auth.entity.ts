@@ -1,36 +1,23 @@
 import { Schema, Prop, SchemaFactory } from "@nestjs/mongoose";
-import { ApiProperty } from "@nestjs/swagger";
-import {
-  IsNotEmpty,
-  IsString,
-  IsOptional,
-  IsEnum,
-  IsJSON,
-  IsArray,
-} from "class-validator";
-
-export enum Environment {
-  DEVELOPMENT = "DEVELOPMENT",
-  PRODUCTION = "PRODUCTION",
-}
+import { IsString, IsOptional, IsJSON, IsArray } from "class-validator";
 
 @Schema({ _id: false })
-export class CertificateDoc {
+export class ProviderCertificateDoc {
   /**
    * 证书类型 ('apns'/'p12'/'p8'/'fcm'等)
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  type!: string;
+  type?: string;
 
   /**
    * Base64编码的证书内容
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  content!: string;
+  content?: string;
 
   /**
    * 证书密码(如需)
@@ -41,16 +28,14 @@ export class CertificateDoc {
   password?: string;
 
   @IsOptional()
-  @IsEnum(Environment)
-  @ApiProperty({
-    enum: Environment,
-    enumName: "Environment",
-  })
+  @IsString()
   @Prop()
-  environment?: Environment;
+  environment?: string;
 }
-export const CertificateSchema = SchemaFactory.createForClass(CertificateDoc);
-export class Certificate extends CertificateDoc {}
+export const ProviderCertificateSchema = SchemaFactory.createForClass(
+  ProviderCertificateDoc,
+);
+export class ProviderCertificate extends ProviderCertificateDoc {}
 
 @Schema({ _id: false })
 export class ProviderAuthDoc {
@@ -115,10 +100,10 @@ export class ProviderAuthDoc {
   @IsOptional()
   @IsArray()
   @Prop({
-    type: [CertificateDoc],
+    type: [ProviderCertificate],
     default: [],
   })
-  certificates?: CertificateDoc[];
+  certificates?: ProviderCertificate[];
 
   /**
    * 扩展字段

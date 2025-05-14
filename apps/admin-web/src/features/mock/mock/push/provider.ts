@@ -158,14 +158,7 @@ export const cookPushProviders = async (count: number = 20) => {
           },
           sms: {
             enabled: faker.datatype.boolean(),
-            signatures: [
-              {
-                default: faker.lorem.sentence(),
-                verify: faker.lorem.sentence(),
-                notice: faker.lorem.sentence(),
-                marketing: faker.lorem.sentence(),
-              },
-            ],
+            signatures: faker.lorem.sentence(),
             limits: {
               maxLength: faker.number.int({ min: 1, max: 160 }),
               dailyLimit: faker.number.int({ min: 1, max: 1000 }),
