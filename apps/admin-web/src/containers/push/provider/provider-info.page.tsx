@@ -38,7 +38,80 @@ function ProviderInfoPage() {
       key: 'environment',
     },
   ];
-
+  const smslimitColumns = [
+    {
+      title: '最大长度',
+      dataIndex: 'maxLength',
+      key: 'maxLength',
+    },
+    {
+      title: '每日限额',
+      dataIndex: 'dailyLimit',
+      key: 'dailyLimit',
+    },
+    {
+      title: '每分钟限制',
+      dataIndex: 'rateLimitPerMinute',
+      key: 'rateLimitPerMinute',
+    },
+  ];
+  const smtpColumns = [
+    {
+      title: '服务器地址',
+      dataIndex: 'host',
+      key: 'host',
+    },
+    {
+      title: '端口号',
+      dataIndex: 'port',
+      key: 'port',
+    },
+    {
+      title: '是否使用安全链接',
+      dataIndex: 'secure',
+      key: 'secure',
+      render: (value) => toBooleanText(value),
+    },
+    {
+      title: '用户名',
+      dataIndex: 'username',
+      key: 'username',
+    },
+    {
+      title: '密码',
+      dataIndex: 'password',
+      key: 'password',
+    },
+  ];
+  const senderColumns = [
+    {
+      title: '发件人邮箱',
+      dataIndex: 'email',
+      key: 'email',
+    },
+    {
+      title: '发件人名称',
+      dataIndex: 'name',
+      key: 'name',
+    },
+  ];
+  const emaillimitColumns = [
+    {
+      title: '最大附件大小',
+      dataIndex: 'maxAttachmentSize',
+      key: 'maxAttachmentSize',
+    },
+    {
+      title: '每日发送限制',
+      dataIndex: 'dailyLimit',
+      key: 'dailyLimit',
+    },
+    {
+      title: '最大收件人数',
+      dataIndex: 'maxRecipients',
+      key: 'maxRecipients',
+    },
+  ];
   const quotaColumns = [
     {
       title: '渠道',
@@ -75,6 +148,12 @@ function ProviderInfoPage() {
       reset: quota?.reset ?? '--',
     };
   });
+  // // 将数据结构调整为表格可以使用的格式
+  const getArrayData = <T,>(data: T | undefined): T[] => (data ? [data] : []);
+  const smslimitData = getArrayData(provider?.channelConfig?.sms?.limits);
+  const smtpData = getArrayData(provider?.channelConfig?.email?.smtp);
+  const senderData = getArrayData(provider?.channelConfig?.email?.sender);
+  const emaillimitData = getArrayData(provider?.channelConfig?.email?.limits);
 
   return (
     <>
@@ -92,11 +171,9 @@ function ProviderInfoPage() {
               <Descriptions.Item label="创建人">
                 <Link to={`/organization/user/${provider.createBy}/info`}>{provider.createBy}</Link>
               </Descriptions.Item>
-              {provider.updateBy && (
-                <Descriptions.Item label="更新人">
-                  <Link to={`/organization/user/${provider.updateBy}/info`}>{provider.updateBy}</Link>
-                </Descriptions.Item>
-              )}
+              <Descriptions.Item label="更新人">
+                <Link to={`/organization/user/${provider.updateBy}/info`}>{provider.updateBy ?? '--'}</Link>
+              </Descriptions.Item>
               {provider.deleteBy && (
                 <Descriptions.Item label="删除人">
                   <Link to={`/organization/user/${provider.deleteBy}/info`}>{provider.deleteBy}</Link>
@@ -108,15 +185,15 @@ function ProviderInfoPage() {
         <Col span={12}>
           <Card title="认证信息">
             <Descriptions column={1}>
-              <Descriptions.Item label="应用秘钥 Key">{provider.auth.appKey ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="应用秘钥 Secret">{provider.auth.appSecret ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="应用 ID">{provider.auth.appId ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="主密钥">{provider.auth.masterSecret ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="访问秘钥 ID">{provider.auth.accessKeyId ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="访问秘钥 Secret">{provider.auth.accessKeySecret ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="服务器秘钥">{provider.auth.serverKey ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="应用密钥 Key">{provider?.auth?.appKey ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="应用密钥 Secret">{provider?.auth?.appSecret ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="应用 ID">{provider?.auth?.appId ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="主密钥">{provider?.auth?.masterSecret ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="访问密钥 ID">{provider?.auth?.accessKeyId ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="访问密钥 Secret">{provider?.auth?.accessKeySecret ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="服务器密钥">{provider?.auth?.serverKey ?? '--'}</Descriptions.Item>
               <Descriptions.Item>
-                <Table columns={columns} dataSource={provider.auth.certificates} pagination={false} size="small" />
+                <Table columns={columns} dataSource={provider?.auth?.certificates} pagination={false} size="small" />
               </Descriptions.Item>
             </Descriptions>
           </Card>
@@ -126,7 +203,7 @@ function ProviderInfoPage() {
         <Col span={12}>
           <Card title="渠道: 推送通知">
             <Descriptions column={1}>
-              <Descriptions.Item label="是否启用">
+              <Descriptions.Item label="是否启用推送">
                 {toBooleanText(provider?.channelConfig?.appPush?.enable) ?? '--'}
               </Descriptions.Item>
               <Descriptions.Item label="默认优先级">
@@ -142,7 +219,7 @@ function ProviderInfoPage() {
           </Card>
         </Col>
         <Col span={12}>
-          <Card title="渠道: IOS推送通知">
+          <Card title="渠道: IOS推送配置">
             <Descriptions column={1}>
               <Descriptions.Item label="应用包名">
                 {provider?.channelConfig?.appPush?.ios?.bundleId ?? '--'}
@@ -162,13 +239,14 @@ function ProviderInfoPage() {
       </Row>
       <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
         <Col span={12}>
-          <Card title="渠道: Android推送通知-FCM配置">
+          <Card title="渠道: Android推送配置">
             <Descriptions column={1}>
+              <Descriptions.Item label="应用包名">
+                {provider?.channelConfig?.appPush?.android?.packageName ?? '--'}
+              </Descriptions.Item>
+              <div>【FCM配置】</div>
               <Descriptions.Item label="是否启用">
                 {toBooleanText(provider?.channelConfig?.appPush?.android?.vendors?.fcm?.enabled) ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="应用标识">
-                {provider?.channelConfig?.appPush?.android?.packageName ?? '--'}
               </Descriptions.Item>
               <Descriptions.Item label="firebase项目 ID">
                 {provider?.channelConfig?.appPush?.android?.vendors?.fcm?.projectId ?? '--'}
@@ -176,7 +254,7 @@ function ProviderInfoPage() {
               <Descriptions.Item label="应用 ID">
                 {provider?.channelConfig?.appPush?.android?.vendors?.fcm?.applicationId ?? '--'}
               </Descriptions.Item>
-              <Descriptions.Item label="API 密码">
+              <Descriptions.Item label="API 密钥">
                 {provider?.channelConfig?.appPush?.android?.vendors?.fcm?.apiKey ?? '--'}
               </Descriptions.Item>
               <Descriptions.Item label="消息发送者 ID">
@@ -186,9 +264,9 @@ function ProviderInfoPage() {
           </Card>
         </Col>
         <Col span={12}>
-          <Card title="渠道: 鸿蒙推送通知">
+          <Card title="渠道: 鸿蒙推送配置">
             <Descriptions column={1}>
-              <Descriptions.Item label="应用标识">
+              <Descriptions.Item label="应用包名">
                 {provider?.channelConfig?.appPush?.harmony?.packageName ?? '--'}
               </Descriptions.Item>
             </Descriptions>
@@ -202,15 +280,9 @@ function ProviderInfoPage() {
               <Descriptions.Item label="是否启用">
                 {toBooleanText(provider?.channelConfig?.sms?.enabled) ?? '--'}
               </Descriptions.Item>
-              <Descriptions.Item>{provider?.channelConfig?.sms?.signatures ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="最大长度">
-                {provider?.channelConfig?.sms?.limits?.maxLength ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="每日限额">
-                {provider?.channelConfig?.sms?.limits?.dailyLimit ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="每分钟限制">
-                {provider?.channelConfig?.sms?.limits?.rateLimitPerMinute ?? '--'}
+              <Descriptions.Item label="签名配置">{provider?.channelConfig?.sms?.signatures ?? '--'}</Descriptions.Item>
+              <Descriptions.Item>
+                <Table columns={smslimitColumns} dataSource={smslimitData} pagination={false} size="small" />
               </Descriptions.Item>
               <Descriptions.Item label="地区">{provider?.channelConfig?.sms?.region ?? '--'}</Descriptions.Item>
             </Descriptions>
@@ -222,36 +294,17 @@ function ProviderInfoPage() {
               <Descriptions.Item label="是否启用">
                 {toBooleanText(provider?.channelConfig?.email?.enabled) ?? '--'}
               </Descriptions.Item>
-              <Descriptions.Item label="服务器地址">
-                {provider?.channelConfig?.email?.smtp?.host ?? '--'}
+              <Descriptions.Item>
+                <Table columns={smtpColumns} dataSource={smtpData} pagination={false} size="small" />
               </Descriptions.Item>
-              <Descriptions.Item label="端口号">{provider?.channelConfig?.email?.smtp?.port ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="是否使用安全链接">
-                {toBooleanText(provider?.channelConfig?.email?.smtp?.secure) ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="用户名">
-                {provider?.channelConfig?.email?.smtp?.username ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="密码">
-                {provider?.channelConfig?.email?.smtp?.password ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="发件人邮箱">
-                {provider?.channelConfig?.email?.sender?.email ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="发件人名称">
-                {provider?.channelConfig?.email?.sender?.name ?? '--'}
+              <Descriptions.Item>
+                <Table columns={senderColumns} dataSource={senderData} pagination={false} size="small" />
               </Descriptions.Item>
               <Descriptions.Item label="模版 ID 映射">
                 {provider?.channelConfig?.email?.templates ?? '--'}
               </Descriptions.Item>
-              <Descriptions.Item label="最大附件大小">
-                {provider?.channelConfig?.email?.limits?.maxAttachmentSize ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="每日发送限制">
-                {provider?.channelConfig?.email?.limits?.dailyLimit ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="最大收件人数">
-                {provider?.channelConfig?.email?.limits?.maxRecipients ?? '--'}
+              <Descriptions.Item>
+                <Table columns={emaillimitColumns} dataSource={emaillimitData} pagination={false} size="small" />
               </Descriptions.Item>
             </Descriptions>
           </Card>

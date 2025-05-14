@@ -8,8 +8,8 @@ import {
   getProvider,
   Provider,
   ProviderStatusSelect,
-  updateProvider,
-  UpdateProviderDto,
+  updateProviderStatus,
+  UpdateProviderStatusDto,
 } from 'src/features/push/provider';
 import { ApiError, passPushApiErrors } from 'src/services';
 
@@ -64,9 +64,9 @@ const ProviderStatus = () => {
     }
   };
 
-  const handleFinished = async (values: UpdateProviderDto) => {
+  const handleFinished = async (values: UpdateProviderStatusDto) => {
     try {
-      await updateProvider(params.id, { ...values });
+      await updateProviderStatus(params.id, { status: values.status });
       onSuccess();
     } catch (error) {
       onFailure(error as ApiError);

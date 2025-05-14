@@ -19,7 +19,7 @@ import { aiotEntries } from './aiot.entries';
 import { palMgtEntries } from './pal-mgt.entries';
 import { portalEntries } from './portal.entries';
 import { productMgtEntries } from './product-mgt.entries';
-// import { pushEntries } from './push.entries';
+import { pushEntries } from './push.entries';
 import { workEntries } from './work.entries';
 
 const organizationUsersEntries: Entry[] = [
@@ -59,7 +59,7 @@ export const mainEntries: Entry[] = [
     ],
   },
   ...aiotEntries,
-  // ...pushEntries,
+  ...pushEntries,
   {
     title: '用户管理',
     path: 'organization',

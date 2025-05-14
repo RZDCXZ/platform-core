@@ -30,7 +30,7 @@ export const providerSearchItems: SearchFormItem[] = [
   },
 
   {
-    label: '状态',
+    label: '通道状态',
     name: 'status',
     element: <ProviderStatusSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },

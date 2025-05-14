@@ -26,7 +26,7 @@ export function toProvider(provider: BaseProvider): Provider {
 export const providerStatusUiList = [
   { value: 'ACTIVE', text: '启用' },
   { value: 'INACTIVE', text: '禁用' },
-  { value: 'ERROR', text: '错误' },
+  { value: 'ERROR', text: 'ERROR' },
 ];
 export const toProviderStatusText = (status: ProviderStatus) =>
   providerStatusUiList.find((item) => item.value === status)?.text;

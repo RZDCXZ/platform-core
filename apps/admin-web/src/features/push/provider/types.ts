@@ -136,7 +136,7 @@ export type ProviderQuota = {
   limit?: number;
   used?: number;
 };
-export type ProviderQuotas = {
+export type ProviderQuotaConfig = {
   appPush?: ProviderQuota;
   sms?: ProviderQuota;
   email?: ProviderQuota;
@@ -152,7 +152,7 @@ export type Provider = {
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotas;
+  quotas?: ProviderQuotaConfig;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -188,20 +188,18 @@ export interface ListProviderQuery {
 }
 export type CreateProviderDto = {
   type: ProviderType;
-  status: ProviderStatus;
   projectId: string;
   name: string;
   code: string;
-  auth: ProviderAuth;
+  auth?: ProviderAuth;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotas;
+  quotas?: ProviderQuotaConfig;
 };
 
 export type UpdateProviderDto = {
   type?: ProviderType;
-  status?: ProviderStatus;
   projectId?: string;
   name?: string;
   code?: string;
@@ -209,5 +207,8 @@ export type UpdateProviderDto = {
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotas;
+  quotas?: ProviderQuotaConfig;
+};
+export type UpdateProviderStatusDto = {
+  status?: ProviderStatus;
 };

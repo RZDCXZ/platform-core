@@ -62,5 +62,15 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
       sorter: true,
       defaultSortOrder: search?.sort?.includes('updateAt') ? (search.sort === 'updateAt' ? 'ascend' : 'descend') : null,
     },
+    {
+      title: '创建人',
+      dataIndex: 'createBy',
+      render: (val) => val || '--',
+    },
+    {
+      title: '更新人',
+      dataIndex: 'updateBy',
+      render: (val) => val || '--',
+    },
   ];
 };

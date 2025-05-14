@@ -4,7 +4,7 @@ import { pushClient } from 'src/lib/sdk';
 import { IResponsePaginated } from 'src/types/actions';
 
 import { toProvider } from './dto';
-import { CreateProviderDto, ListProviderQuery, Provider, UpdateProviderDto } from './types';
+import { CreateProviderDto, ListProviderQuery, Provider, UpdateProviderDto, UpdateProviderStatusDto } from './types';
 
 /**
  * 列出提供商
@@ -118,10 +118,28 @@ export async function getProvider(id: string): Promise<Provider | undefined> {
   });
   return toProvider(res.data);
 }
+/**
+ * 更新提供商状态
+ * @param id - ID
+ */
+export async function updateProviderStatus(id: string, dto: UpdateProviderStatusDto): Promise<Provider> {
+  try {
+    const res = await pushClient.patch<BaseProvider>({
+      url: `/providers/${id}/status`,
+      path: {
+        providerId: id,
+      },
+      body: dto,
+    });
+    return toProvider(res.data);
+  } catch (error) {
+    throw error;
+  }
+}
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   VALIDATE_FAILED: {
-    'channelConfig.appPush.ios.environment': '推送环境值是 DEVELOPMENT 或 PRODUCTION ',
     'channelConfig.email.smtp.port': '端口号必须是数字',
+    'channelConfig.email.templates': '模版 ID 映射必须是JSON格式',
   },
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',

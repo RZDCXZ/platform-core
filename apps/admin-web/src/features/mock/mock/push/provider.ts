@@ -9,8 +9,7 @@ export const cookPushProviders = async (count: number = 20) => {
   await Promise.all(
     Array.from({ length: count }).map(async () => {
       const dto: CreateProviderDto = {
-        type: faker.helpers.arrayElement(['JIGUANG', 'UMENG', 'HUOSHAN']),
-        status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
+        type: faker.helpers.arrayElement(['JIGUANG', 'UMENG', 'HUOSHAN', 'ALI_YUN', 'NODE_MAILER', 'POSTMARK']),
         projectId: faker.helpers.arrayElement(projectIds),
         name: faker.company.name(),
         code: faker.string.uuid(),
