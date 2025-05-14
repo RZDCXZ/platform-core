@@ -3,7 +3,7 @@ import { Button, Card, Col, Form, Grid, Row, Space } from 'antd';
 import { Rule } from 'antd/es/form';
 import { FormInstance } from 'antd/lib';
 import { concat, map } from 'lodash';
-import React, { MutableRefObject } from 'react';
+import React, { MutableRefObject, useEffect } from 'react';
 
 const { useBreakpoint } = Grid;
 
@@ -81,6 +81,17 @@ export function SearchForm<FormValues>({
   if (formRef) {
     formRef.current = form;
   }
+
+  useEffect(() => {
+    let formValues: any = {};
+    map(searchItems, 'name').forEach((field) => {
+      formValues[field] = undefined;
+    });
+    form.setFieldsValue({
+      ...formValues,
+      ...initialValues,
+    });
+  }, [initialValues, form, searchItems]);
 
   return (
     <Card
