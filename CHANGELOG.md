@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.51.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.1...platform-core-v1.51.2) (2025-05-14)
+
+
+### Bug Fixes
+
+* aiot release ([71fe2a2](https://github.com/haivivi/platform-core/commit/71fe2a20a0a5debdcfb1ef0edf471baa94c2e12a))
+
 ## [1.51.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.0...platform-core-v1.51.1) (2025-05-14)
 
 
