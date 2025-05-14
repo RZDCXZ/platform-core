@@ -21,8 +21,10 @@ export function FormLayout({
   groupGap = 5,
 }: FormLayoutProps) {
   // 分离表单内容和按钮组
-  const formGroups: React.ReactElement[] = [];
-  const actions: React.ReactElement[] = [];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 历史遗留问题
+  const formGroups: React.ReactElement<any>[] = [];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 历史遗留问题
+  const actions: React.ReactElement<any>[] = [];
 
   Children.forEach(children, (child) => {
     if (isValidElement(child)) {

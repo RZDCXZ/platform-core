@@ -25,11 +25,10 @@ const toQuery = (searchParams: SearchParamsType): ListVoiceQuery => {
   };
 };
 
-export default async function VoiceBaseInfoPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function VoiceBaseInfoPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const voiceRes = await listAllVoices(toQuery(searchParams));
   return (
     <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">

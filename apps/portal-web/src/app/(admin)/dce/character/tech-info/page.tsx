@@ -36,11 +36,10 @@ const toQuery = (searchParams: SearchParamsType): ListCharactersQuery => {
   };
 };
 
-export default async function InfoPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function InfoPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   let voices: Voice[] = [];
   let tunedLlms: TunedLLM[] = [];
 

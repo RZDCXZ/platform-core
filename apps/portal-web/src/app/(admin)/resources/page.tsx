@@ -36,11 +36,10 @@ const toQuery = (
   };
 };
 
-async function ResourceListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function ResourceListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const { data: resultData } = await getPartnerByCurrentUser();
   if (!resultData) {
     return notFound();

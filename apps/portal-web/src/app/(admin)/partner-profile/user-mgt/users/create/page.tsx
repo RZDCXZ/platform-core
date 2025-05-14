@@ -14,11 +14,10 @@ export const metadata: Metadata = {
   title: "新建用户",
 };
 
-async function CreateUserPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | undefined>;
+async function CreateUserPage(props: {
+  searchParams: Promise<Record<string, string | undefined>>;
 }) {
+  const searchParams = await props.searchParams;
   if (!searchParams.ns) {
     return notFound();
   }

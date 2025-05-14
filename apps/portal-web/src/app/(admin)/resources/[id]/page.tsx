@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "资源详情 - Portal",
 };
 
-async function ResourceDetailPage({ params }: { params: { id: string } }) {
+async function ResourceDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let resource: Resource | null = null;
   const rResource = await getResourceById(params.id);
 

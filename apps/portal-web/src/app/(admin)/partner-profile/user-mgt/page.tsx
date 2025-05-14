@@ -36,11 +36,10 @@ const toQuery = (
   };
 };
 
-async function PartnerProfilePage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function PartnerProfilePage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const { data: myInfo } = await getLoginUserInfo();
   if (!myInfo) {
     return notFound();

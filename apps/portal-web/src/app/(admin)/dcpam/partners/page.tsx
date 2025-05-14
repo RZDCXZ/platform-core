@@ -24,11 +24,10 @@ const toQuery = (searchParams: SearchParamsType): ListPartnerQuery => {
   };
 };
 
-async function PartnerListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function PartnerListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const partnersResp = await listAllPartners(toQuery(searchParams));
   return (
     <PageContainer

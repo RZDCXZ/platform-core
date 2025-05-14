@@ -44,13 +44,12 @@ const toQuery = (
   };
 };
 
-async function CharacterListPage({
-  params,
-  searchParams,
-}: {
-  params: Record<string, string>;
-  searchParams: SearchParamsType;
+async function CharacterListPage(props: {
+  params: Promise<Record<string, string>>;
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const charactersResp = await listAllCharacterInSeries(
     toQuery([params.id], searchParams),
   );

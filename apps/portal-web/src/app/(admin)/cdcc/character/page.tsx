@@ -29,11 +29,10 @@ const toQuery = (searchParams: SearchParamsType): ListPartnerQuery => {
   };
 };
 
-async function CharacterListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function CharacterListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const charactersResp = await listCharactersWithDigitalContents(
     toQuery(searchParams),
   );

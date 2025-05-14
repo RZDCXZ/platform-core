@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "资源详情 - Portal",
 };
 
-async function ResellerDetailPage({ params }: { params: { id: string } }) {
+async function ResellerDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let reseller: Reseller | null = null;
   const rReseller = await getResellerById(params.id);
 

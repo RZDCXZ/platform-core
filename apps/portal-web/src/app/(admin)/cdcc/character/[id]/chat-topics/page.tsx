@@ -33,13 +33,12 @@ const toQuery = (
   };
 };
 
-async function ChatTopicListPage({
-  params,
-  searchParams,
-}: {
-  params: Record<string, string>;
-  searchParams: SearchParamsType;
+async function ChatTopicListPage(props: {
+  params: Promise<Record<string, string>>;
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const chatTopicResp = await listAllChatTopicWithPolicy(
     toQuery([params.id], searchParams),
   );

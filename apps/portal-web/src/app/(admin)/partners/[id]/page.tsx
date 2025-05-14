@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "合作伙伴详情 - Portal",
 };
 
-async function PartnerDetailPage({ params }: { params: { id: string } }) {
+async function PartnerDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let partner: Partner | null = null;
   const rPartner = await getPartnerById(params.id);
 

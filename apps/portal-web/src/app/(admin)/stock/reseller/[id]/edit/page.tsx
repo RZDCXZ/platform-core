@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   title: "编辑经销商",
 };
 
-async function EditResellerPage({ params }: { params: { id: string } }) {
+async function EditResellerPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let reseller: Reseller | null = null;
   const rReseller = await getResellerById(params.id);
 

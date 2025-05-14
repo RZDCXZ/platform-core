@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "部门详情 - Portal",
 };
 
-async function NamespaceDetailPage({ params }: { params: { id: string } }) {
+async function NamespaceDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let namespace: Namespace | null = null;
   const rNamespace = await getNamespaceByIdOrNs(params.id);
 

@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   title: "SN 检索 - Portal",
 };
 
-async function SnBaseInfoPage({ params }: { params: { sn: string } }) {
+async function SnBaseInfoPage(props: { params: Promise<{ sn: string }> }) {
+  const params = await props.params;
   const { data } = await getAllCardInfo(params.sn);
 
   const {

@@ -20,7 +20,10 @@ export const metadata: Metadata = {
   title: "SN 检索 - Portal",
 };
 
-async function SnListPage({ params }: { params: { salesOrderNo: string } }) {
+async function SnListPage(props: {
+  params: Promise<{ salesOrderNo: string }>;
+}) {
+  const params = await props.params;
   const { result } = await listDevice({ salesOrderNo: [params.salesOrderNo] });
   const snList = result.map((device) => device.sn);
   return (

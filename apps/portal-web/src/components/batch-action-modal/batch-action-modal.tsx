@@ -63,7 +63,7 @@ export interface ProcessableItem {
 
 // 修改BatchActionModalProps接口
 interface BatchActionModalProps<T extends ProcessableItem> {
-  modalRef: RefObject<HTMLDialogElement>;
+  modalRef: RefObject<HTMLDialogElement | null>;
   rawData?: T[];
   processItem?: (item: T) => Promise<T>;
   isOpen?: boolean;

@@ -21,11 +21,10 @@ import { StockStatsProvider } from "./use-stock-stats";
 
 export const dynamic = "force-dynamic";
 
-export default async function StockStatsPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function StockStatsPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
   if (!partner) {
     return notFound();

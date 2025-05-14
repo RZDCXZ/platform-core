@@ -3,7 +3,7 @@
 import { Button } from "@repo/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, type JSX } from "react";
 
 import error403Image from "@/assets/images/landscape/error-403.svg";
 import { routes } from "@/lib/route";

@@ -27,11 +27,10 @@ const toQuery = (searchParams: SearchParamsType): ListProductQuery => {
   };
 };
 
-export default async function ProductPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function ProductPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const productRes = await listProductsAction(toQuery(searchParams));
 
   return (

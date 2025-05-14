@@ -25,11 +25,10 @@ const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
   };
 };
 
-export default async function BaseInfoPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function BaseInfoPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
   return (
     <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">

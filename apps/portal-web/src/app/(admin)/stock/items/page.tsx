@@ -24,11 +24,10 @@ export const metadata: Metadata = {
   title: "库存管理 - Stock",
 };
 
-async function StockItemListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function StockItemListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
   if (!partner) {
     return notFound();

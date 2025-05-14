@@ -29,12 +29,11 @@ const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
   };
 };
 
-export default async function TechInfoPage({
-  searchParams,
-}: {
-  params: Record<string, string>;
-  searchParams: SearchParamsType;
+export default async function TechInfoPage(props: {
+  params: Promise<Record<string, string>>;
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
 

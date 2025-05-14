@@ -136,11 +136,12 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
       else if (Children.count(children) === 1) {
         const firstChild = Children.only(children) as ReactElement;
         return cloneElement(firstChild, {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
+          // @ts-expect-error -- 暂时忽略
           className: cn(imgClasses, firstChild.props.className as string),
           // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
           style: {
             ...customImgDimension,
+            // @ts-expect-error -- 暂时忽略
             ...firstChild.props.style,
           },
         });

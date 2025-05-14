@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   title: "编辑资源",
 };
 
-async function EditResourcePage({ params }: { params: { id: string } }) {
+async function EditResourcePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let resource: Resource | null = null;
   const rResource = await getResourceById(params.id);
 

@@ -31,11 +31,10 @@ const toQuery = (
   };
 };
 
-async function ResellerListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function ResellerListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
   if (!partner) {
     return notFound();

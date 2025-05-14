@@ -12,10 +12,10 @@ export const updateAuthCookie = async (
   expires: Date,
 ) => {
   if (!data) {
-    cookies().delete(cookieKey);
+    (await cookies()).delete(cookieKey);
     return;
   }
-  cookies().set({
+  (await cookies()).set({
     name: cookieKey,
     value: JSON.stringify(data),
     expires,
@@ -23,13 +23,13 @@ export const updateAuthCookie = async (
 };
 
 export const clearAuthCookie = async () => {
-  cookies().delete(cookieKey);
+  (await cookies()).delete(cookieKey);
 };
 
 export const getAuthCookie = async (): Promise<
   { token: string; roles: string[] } | undefined
 > => {
-  const authCookie = cookies().get(cookieKey);
+  const authCookie = (await cookies()).get(cookieKey);
   if (authCookie) {
     return JSON.parse(authCookie.value);
   }

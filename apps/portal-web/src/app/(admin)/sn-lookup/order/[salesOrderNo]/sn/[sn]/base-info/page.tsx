@@ -19,11 +19,10 @@ export const metadata: Metadata = {
   title: "SN 检索 - Portal",
 };
 
-async function SnBaseInfoPage({
-  params,
-}: {
-  params: { salesOrderNo: string; sn: string };
+async function SnBaseInfoPage(props: {
+  params: Promise<{ salesOrderNo: string; sn: string }>;
 }) {
+  const params = await props.params;
   const { data } = await getAllCardInfo(params.sn);
 
   const {

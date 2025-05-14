@@ -30,11 +30,8 @@ const toQuery = (
   };
 };
 
-async function ErpSyncPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
-}) {
+async function ErpSyncPage(props: { searchParams: Promise<SearchParamsType> }) {
+  const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
   if (!partner) {
     return notFound();

@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "用户详情 - Portal",
 };
 
-async function UserDetailPage({ params }: { params: { id: string } }) {
+async function UserDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let user: User | null = null;
   const rUser = await getUserById(params.id);
 

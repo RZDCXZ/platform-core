@@ -18,11 +18,10 @@ export const metadata: Metadata = {
   title: "批量新建资源 - Portal",
 };
 
-export default async function BulkCreateResourcePage({
-  params,
-}: {
-  params: { id: string };
+export default async function BulkCreateResourcePage(props: {
+  params: Promise<{ id: string }>;
 }) {
+  const params = await props.params;
   const rResourceLabel = await getResourceLabelById(params.id);
 
   if (!rResourceLabel.success || !rResourceLabel.data) {

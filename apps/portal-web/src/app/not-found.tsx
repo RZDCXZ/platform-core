@@ -6,6 +6,7 @@ import error404Image from "@/assets/images/landscape/error-404.svg";
 import { routes } from "@/lib/route";
 
 import type { Metadata } from "next";
+import type { JSX } from "react";
 
 export const metadata: Metadata = {
   title: "Not Found",

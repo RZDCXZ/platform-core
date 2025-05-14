@@ -28,11 +28,10 @@ const toQuery = (searchParams: SearchParamsType): ListVoiceQuery => {
   };
 };
 
-export default async function VoiceTechInfoPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function VoiceTechInfoPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const voiceRes = await listAllVoices(toQuery(searchParams));
   const ttsModels = (await listAllTTSModels()).data ?? [];
   return (

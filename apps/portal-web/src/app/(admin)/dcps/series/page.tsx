@@ -30,11 +30,10 @@ const toQuery = (
   };
 };
 
-async function SeriesListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function SeriesListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
 
   const deviceSeriesResp = await listDeviceSeriesByPartner(

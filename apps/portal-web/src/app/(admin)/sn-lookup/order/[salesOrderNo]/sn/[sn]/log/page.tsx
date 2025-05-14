@@ -16,13 +16,12 @@ export const metadata: Metadata = {
   title: "SN 检索 - Portal",
 };
 
-async function SnBaseInfoPage({
-  params,
-  searchParams,
-}: {
-  params: { salesOrderNo: string; sn: string };
-  searchParams: SearchParamsType;
+async function SnBaseInfoPage(props: {
+  params: Promise<{ salesOrderNo: string; sn: string }>;
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { data: gearId } = await getGearIdBySn(params.sn);
   const { data: { logsWithContent, localDateTime } = { logsWithContent: [] } } =
     await listLogsAction(toLogQuery(searchParams, gearId));

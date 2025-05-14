@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   title: "编辑合作伙伴",
 };
 
-async function EditPartnerPage({ params }: { params: { id: string } }) {
+async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let partner: Partner | null = null;
   const rPartner = await getPartnerById(params.id);
 
