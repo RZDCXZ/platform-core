@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "main"
+      - "refactor/deps-upgrade"
   pull_request:
     types: [opened, reopened, edited, synchronize]
     branches:
