@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.51.3](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.2...platform-core-v1.51.3) (2025-05-14)
+
+
+### Bug Fixes
+
+* **admin:** hide push ([1111dcc](https://github.com/haivivi/platform-core/commit/1111dccb7e279401a0bc4ec21ebfd7a57b89d87a))
+
 ## [1.51.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.1...platform-core-v1.51.2) (2025-05-14)
 
 
