@@ -39,89 +39,89 @@ jobs:
 
   aiot:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/aiot') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: aiot_tag
       axios_sdk: "@haivivi/aiot-sdk-ts"
       docker_image: haivivi-aiot
       app_name: aiot
-      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/aiot-sdk-ts') }}
+      should_publish_sdk: true
     secrets: inherit
 
   auth:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/auth') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: auth_tag
       axios_sdk: "@haivivi/auth-sdk-ts"
       docker_image: haivivi-auth
       app_name: auth
-      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/auth-sdk-ts') }}
+      should_publish_sdk: true
     secrets: inherit
 
   pal:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/pal') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pal_tag
       axios_sdk: "@haivivi/pal-sdk-ts"
       docker_image: haivivi-pal
       app_name: pal
-      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/pal-sdk-ts') }}
+      should_publish_sdk: true
     secrets: inherit
 
   palapp:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/palapp') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: palapp_tag
       axios_sdk: "@haivivi/palapp-sdk-ts"
       docker_image: haivivi-palapp
       app_name: palapp
-      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/palapp-sdk-ts') }}
+      should_publish_sdk: true
     secrets: inherit
 
   pms:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/pms') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: pms_tag
       axios_sdk: "@haivivi/pms-sdk-ts"
       docker_image: haivivi-pms
       app_name: pms
-      should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/pms-sdk-ts') }}
+      should_publish_sdk: true
     secrets: inherit
 
   portal:
       needs: release-please
-      if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/portal') }}
+      if: ${{ needs.release-please.outputs.releases_created == 'true' }}
       uses: ./.github/workflows/release-app.yml
       with:
         tag_name: portal_tag
         docker_image: haivivi-portal
         app_name: portal
-        should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/portal-sdk-ts') }}
+        should_publish_sdk: true
       secrets: inherit
 
   push:
       needs: release-please
-      if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/push') }}
+      if: ${{ needs.release-please.outputs.releases_created == 'true' }}
       uses: ./.github/workflows/release-app.yml
       with:
         tag_name: push_tag
         docker_image: haivivi-push
         app_name: push
-        should_publish_sdk: ${{ contains(needs.release-please.outputs.paths_released, 'packages/push-sdk-ts') }}
+        should_publish_sdk: true
       secrets: inherit
 
   admin-web:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/admin-web') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: admin_web_tag
@@ -132,7 +132,7 @@ jobs:
 
   www-web:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/www-web') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: www_tag
@@ -143,7 +143,7 @@ jobs:
 
   www-com:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/www-com') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: www_com_tag
@@ -154,7 +154,7 @@ jobs:
 
   portal-web:
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' && contains(needs.release-please.outputs.paths_released, 'apps/portal') }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     uses: ./.github/workflows/release-app.yml
     with:
       tag_name: portal_web_tag
