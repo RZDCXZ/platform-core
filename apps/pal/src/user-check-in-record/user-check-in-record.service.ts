@@ -51,12 +51,12 @@ export class UserCheckInRecordService {
       { uid: createDto.userId },
       { uid: createDto.userId },
     );
-
+    const created = await createdUserCheckInRecord.save();
     await this.membershipService.addPoint(membership.id, {
       amount: settings.checkInPoint,
     });
 
-    return createdUserCheckInRecord.save();
+    return created;
   }
 
   count(query: ListUserCheckInRecordQuery): Promise<number> {
@@ -98,11 +98,12 @@ export class UserCheckInRecordService {
       { uid: userCheckInRecord.userId },
       { uid: userCheckInRecord.userId },
     );
+    const res = await this.userCheckInRecordModel
+      .findByIdAndDelete(userCheckInRecordId)
+      .exec();
     await this.membershipService.subtractPoint(membership.id, {
       amount: settings.checkInPoint,
     });
-    return this.userCheckInRecordModel
-      .findByIdAndDelete(userCheckInRecordId)
-      .exec();
+    return res;
   }
 }

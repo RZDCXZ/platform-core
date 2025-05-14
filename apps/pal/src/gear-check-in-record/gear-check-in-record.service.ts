@@ -96,11 +96,11 @@ export class GearCheckInRecordService {
       { uid: user.id },
     );
 
+    const created = await createdGearCheckInRecord.save();
     await this.membershipService.addPoint(membership.id, {
       amount: settings.checkInPoint,
     });
-
-    return createdGearCheckInRecord.save();
+    return created;
   }
 
   count(query: ListGearCheckInRecordQuery): Promise<number> {
@@ -141,11 +141,12 @@ export class GearCheckInRecordService {
       { uid: gearCheckInRecord.userId },
       { uid: gearCheckInRecord.userId },
     );
+    const res = await this.gearCheckInRecordModel
+      .findByIdAndDelete(gearCheckInRecordId)
+      .exec();
     await this.membershipService.subtractPoint(membership.id, {
       amount: settings.checkInPoint,
     });
-    return this.gearCheckInRecordModel
-      .findByIdAndDelete(gearCheckInRecordId)
-      .exec();
+    return res;
   }
 }
