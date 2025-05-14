@@ -1,7 +1,6 @@
 "use client";
 
 import { t } from "@lingui/macro";
-import { Language } from "@repo/ui/language";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,6 +8,7 @@ import { SHOP_URL } from "src/config";
 import useElementPosition from "src/hooks/use-element-position";
 
 import { Beian } from "../beian";
+import { Language } from "../language";
 
 export function Footer({ lang }: { lang: string }) {
   const { ref, position } = useElementPosition();

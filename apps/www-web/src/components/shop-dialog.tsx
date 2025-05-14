@@ -1,7 +1,8 @@
 "use client";
 
-import { ShopDialog } from "@repo/ui/shop-dialog";
 import { useShopDialog } from "src/contexts";
+
+import { ShopDialog } from "./shop-dialog/shop-dialog";
 
 export function ShopShopDialog({
   qrImgList,

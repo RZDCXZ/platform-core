@@ -2,13 +2,13 @@
 "use client";
 
 import { t } from "@lingui/macro";
-import { Language } from "@repo/ui/language";
 import { useScroll } from "ahooks";
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 import { SHOP_URL } from "src/config";
 
 import LangInMenu from "../lang-in-menu";
+import { Language } from "../language";
 import StoreButton from "../store-button";
 
 interface HeaderProps {

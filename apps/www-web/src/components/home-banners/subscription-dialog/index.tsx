@@ -2,9 +2,9 @@
 
 import { Dialog, Transition } from "@headlessui/react";
 import { t } from "@lingui/macro";
-import { SubscribeForm } from "@repo/ui/subscription";
 import Image from "next/image";
 import { Fragment, useEffect, useState } from "react";
+import { SubscribeForm } from "src/components/subscription";
 import { DESKTOP_MID_WIDTH, MOBILE_MAX_WIDTH } from "src/config";
 import { useSubscribe, useWindowSizeContext } from "src/contexts";
 

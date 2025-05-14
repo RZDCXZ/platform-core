@@ -1,10 +1,10 @@
 "use client";
 
 import { t } from "@lingui/macro";
-import { SubscribeForm } from "@repo/ui/subscription";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
+import { SubscribeForm } from "src/components/subscription";
 import { useWindowSizeContext } from "src/contexts";
 
 import type { CreateLeadsDto } from "src/features/pms";

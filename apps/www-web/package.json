@@ -7,7 +7,8 @@
     "build": "next build",
     "build:docker": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www:main .",
     "start": "next start",
-    "lint": "next lint --max-warnings 0"
+    "lint": "next lint --max-warnings 0",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.5.4",
@@ -21,7 +22,6 @@
     "@lingui/react": "4.8.0",
     "@repo/i18n": "workspace:*",
     "@repo/ts-utils": "workspace:*",
-    "@repo/ui": "workspace:*",
     "@tailwindcss/forms": "^0.5.7",
     "ahooks": "^3.7.10",
     "animate.css": "^4.1.1",

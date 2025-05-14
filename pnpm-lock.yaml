@@ -2174,9 +2174,6 @@ importers:
       '@repo/ts-utils':
         specifier: workspace:*
         version: link:../../packages/ts-utils
-      '@repo/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@tailwindcss/forms':
         specifier: ^0.5.7
         version: 0.5.10(tailwindcss@3.4.17(ts-node@10.9.2(@types/node@20.17.30)(typescript@5.5.4)))
@@ -2331,9 +2328,6 @@ importers:
       '@repo/ts-utils':
         specifier: workspace:*
         version: link:../../packages/ts-utils
-      '@repo/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@tailwindcss/forms':
         specifier: ^0.5.7
         version: 0.5.10(tailwindcss@3.4.17(ts-node@10.9.2(@types/node@20.17.30)(typescript@5.5.4)))

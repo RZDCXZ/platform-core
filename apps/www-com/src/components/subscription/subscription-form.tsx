@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- allow img*/
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -53,11 +54,11 @@ export function SubscribeForm({
         void handleSubmit(onSubmit)(e);
       }}
     >
-      <div className="ui-relative ui-flex ui-w-full ui-items-center">
+      <div className="relative flex w-full items-center">
         <input
-          className={`ui-w-full ${
-            !dialog ? "customDesktop:ui-h-[102px] ui-h-[60px]" : "ui-h-[54px]"
-          } ui-focus:ring-[#2CADE4] ui-focus:ring-2 ui-placeholder:text-[#999999] ui-placeholder:font-normal ui-placeholder:text-center ui-rounded-[10px] ui-border ui-border-[#CBCBCB] ui-text-center ui-text-gray-700 ${lang === "en" ? "ui-placeholder:italic" : ""} customDesktop:ui-mb-[18px] ui-mb-[8px]`}
+          className={`w-full ${
+            !dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
+          } rounded-[10px] border border-[#CBCBCB] text-center text-gray-700 placeholder:text-center placeholder:font-normal placeholder:text-[#999999] focus:ring-2 focus:ring-[#2CADE4] ${lang === "en" ? "placeholder:italic" : ""} customDesktop:mb-[18px] mb-[8px]`}
           placeholder={emailPlaceholder}
           style={{
             fontSize,
@@ -70,13 +71,13 @@ export function SubscribeForm({
         />
 
         {!formState.errors.email && formState.dirtyFields.email ? (
-          <span className="ui-pointer-events-none ui-absolute ui-bottom-0 ui-right-3 ui-top-1/2 ui-mx-auto -ui-translate-y-1/2 ui-transform ui-text-green-500">
+          <span className="pointer-events-none absolute bottom-0 right-3 top-1/2 mx-auto -translate-y-1/2 text-green-500">
             <img alt="check" height={24} src="/assets/check.svg" width={24} />
           </span>
         ) : null}
 
         {formState.errors.email && formState.dirtyFields.email ? (
-          <span className="ui-pointer-events-none ui-absolute ui-bottom-0 ui-right-3 ui-top-1/2 ui-mx-auto -ui-translate-y-1/2 ui-transform ui-text-red-500">
+          <span className="pointer-events-none absolute bottom-0 right-3 top-1/2 mx-auto -translate-y-1/2 text-red-500">
             <img
               alt="error"
               height={24}
@@ -88,9 +89,9 @@ export function SubscribeForm({
       </div>
 
       <button
-        className={`ui-w-full ${
-          !dialog ? "customDesktop:ui-h-[102px] ui-h-[60px]" : "ui-h-[54px]"
-        } ui-rounded-[10px] !ui-bg-[#2CADE4] ui-text-center ui-font-medium ui-text-white`}
+        className={`w-full ${
+          !dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
+        } rounded-[10px] !bg-[#2CADE4] text-center font-medium text-white`}
         disabled={!formState.isValid}
         style={{
           fontSize,

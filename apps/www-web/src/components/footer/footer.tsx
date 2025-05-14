@@ -3,13 +3,13 @@
 import { Dialog, Transition } from "@headlessui/react";
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { t } from "@lingui/macro";
-import { Language } from "@repo/ui/language";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 import useElementPosition from "src/hooks/use-element-position";
 
 import { Beian } from "../beian";
+import { Language } from "../language";
 
 export function Footer({ lang }: { lang: string }) {
   const { ref, position } = useElementPosition();
