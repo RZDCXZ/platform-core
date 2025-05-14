@@ -13,7 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
 interface HookProp {
-  baseInfo?: PortalBaseInfo;
+  baseInfo?: PortalBaseInfo | null;
 }
 
 const useHook = ({ baseInfo }: HookProp) => {
