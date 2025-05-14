@@ -125,6 +125,9 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     providerId: '提供商与项目不匹配',
     userId: '用户与项目不匹配',
   },
+  PROVIDER_NOT_FOUND: {
+    providerId: '服务提供商未找到',
+  },
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',
   },

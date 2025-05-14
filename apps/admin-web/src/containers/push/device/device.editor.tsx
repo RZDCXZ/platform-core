@@ -4,7 +4,9 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 import { apiErrorMap, createPushDDevice, getDevice, PushDevice, updateDevice } from 'src/features/push/device';
+import { getErrorMessage } from 'src/features/push/message/form';
 import { ProjectSelect } from 'src/features/push/project';
+import { validateMongoId } from 'src/lib/validate';
 import { ApiError, passPushApiErrors } from 'src/services';
 
 const DeviceEditor: React.FC = () => {
@@ -36,18 +38,23 @@ const DeviceEditor: React.FC = () => {
   };
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
+
     if (ne.keys) {
-      ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
-      );
+      ne.keys.forEach((key) => {
+        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }]);
+      });
+    } else if ((err.code as string) === 'USER_NOT_FOUND') {
+      form.setFields([{ name: 'userId', errors: [getErrorMessage('USER_NOT_FOUND')] }]);
     } else {
       message.error(ne.message as string);
     }
   };
+
   const handleFinished = async (values) => {
     const processedValues = {
       ...values,
     };
+
     if (isEdit) {
       try {
         await updateDevice(params.id, processedValues);
@@ -94,10 +101,20 @@ const DeviceEditor: React.FC = () => {
           <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
             <ProjectSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item label="用户 ID" name="userId" rules={[{ required: true, message: '请输入用户 ID' }]}>
+          <Form.Item
+            label="用户 ID"
+            name="userId"
+            normalize={(value) => (typeof value === 'string' ? value.trim() : value)} // 自动去除空格
+            rules={[{ required: true, validator: validateMongoId, message: '请输入有效的用户 ID' }]}
+          >
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="提供商 ID" name="providerId" rules={[{ required: true, message: '请输入提供商 ID' }]}>
+          <Form.Item
+            label="提供商 ID"
+            name="providerId"
+            normalize={(value) => (typeof value === 'string' ? value.trim() : value)} // 自动去除空格
+            rules={[{ required: true, validator: validateMongoId, message: '请输入有效的提供商 ID' }]}
+          >
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="推送令牌" name="deviceToken" rules={[{ required: true, message: '请输入推送令牌' }]}>

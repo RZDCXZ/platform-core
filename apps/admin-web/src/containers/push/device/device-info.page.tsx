@@ -9,7 +9,6 @@ export function DeviceInfoPage() {
     <>
       <Card title="基本信息">
         <Descriptions column={1}>
-          <Descriptions.Item label="用户设备 ID">{device.id ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="所属项目">
             <Link to={`/push/projects/${device.project?.id}/info`}>{device.project?.name}</Link>
           </Descriptions.Item>
