@@ -159,7 +159,7 @@ jobs:
     with:
       tag_name: portal_web_tag
       docker_image: haivivi-portal-web
-      app_name: portal
+      app_name: portal-web
       should_publish_sdk: false
     secrets: inherit
 
