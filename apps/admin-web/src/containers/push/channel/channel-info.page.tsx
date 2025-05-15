@@ -19,7 +19,7 @@ function ChannelInfoPage() {
           <Descriptions.Item label="渠道类型">{toChannelTypeText(channel.type)}</Descriptions.Item>
           <Descriptions.Item label="渠道名称">{channel.name ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="提供商">
-            {isArray(channel.providers) ? channel.providers.map((provider) => provider.name).join(', ') : '--'}
+            {isArray(channel.providers) ? channel.providers.map((provider) => provider.id).join(', ') : '--'}
           </Descriptions.Item>
           <Descriptions.Item label="状态">{toChannelStatusText(channel.status)}</Descriptions.Item>
           <Descriptions.Item label="状态描述信息">{channel.statusMessage}</Descriptions.Item>

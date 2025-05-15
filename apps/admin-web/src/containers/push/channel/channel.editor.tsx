@@ -57,9 +57,9 @@ const ChannelEditor: React.FC = () => {
     const processedValues = {
       ...values,
       providerIds: isArray(values.providerIds)
-        ? values.providerIds
+        ? values.providerIds.map((id: string) => id.trim())
         : values.providerIds
-          ? values.providerIds.split(',')
+          ? values.providerIds.split(',').map((id: string) => id.trim())
           : [],
     };
     if (isEdit) {
