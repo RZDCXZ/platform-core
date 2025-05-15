@@ -4,6 +4,10 @@ import Image from "next/image";
 
 import defaultDarkLogo from "@/assets/images/logo/logo-blue.png";
 import defaultLightLogo from "@/assets/images/logo/logo.svg";
+import { cn } from "@/lib/utils";
+
+// eslint-disable-next-line import/order -- disable import/order rule for this file
+import { useTheme } from "next-themes";
 
 interface ILogoProp {
   size?: number;
@@ -12,18 +16,25 @@ interface ILogoProp {
 }
 
 function Logo({ size = 24, darkLogo, lightLogo }: ILogoProp) {
+  const { theme } = useTheme();
   return (
     <div className="relative inline w-[90px]" style={{ height: `${size}px` }}>
       <Image
         alt="logo-dark"
-        className="hidden object-contain dark:inline"
+        className={cn("object-contain", {
+          hidden: theme === "light",
+          inline: theme === "dark",
+        })}
         fill
         priority
         src={darkLogo || defaultDarkLogo.src}
       />
       <Image
         alt="logo-light"
-        className="inline object-contain dark:hidden"
+        className={cn("object-contain", {
+          hidden: theme === "dark",
+          inline: theme === "light",
+        })}
         fill
         priority
         src={lightLogo || (defaultLightLogo as string)}

@@ -12,7 +12,7 @@
   width: var(--leftbar-width);
   transition: all 0.3s;
   background: var(--leftmenu-background);
-  @apply sticky bottom-0 top-0 h-screen min-w-60 border-e-[1px] border-base-200;
+  @apply sticky bottom-0 top-0 h-screen min-w-60 border-e-[1px] border-primary;
 }
 
 [data-leftbar-type="mobile"] .leftmenu-wrapper {
@@ -24,7 +24,7 @@
 }
 
 .leftmenu-wrapper .ui-menu li a.active {
-  @apply bg-base-content/10;
+  @apply bg-primary/10;
   @apply text-inherit;
 }
 
@@ -52,5 +52,5 @@
 }
 
 .pro-badge {
-  @apply ms-0 rounded bg-base-content/10 px-1.5 py-[3px] text-[12px]/none opacity-70;
+  @apply ms-0 rounded bg-primary/10 px-1.5 py-[3px] text-[12px]/none opacity-70;
 }

@@ -36,7 +36,7 @@ export default async function LandingPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#f2f5f8] dark:bg-[#14181c]">
+    <div className="bg-background min-h-screen">
       <Topbar
         avatar={myInfo?.avatar || defaultAvatar.src}
         contactNum={baseInfo?.contactNum}

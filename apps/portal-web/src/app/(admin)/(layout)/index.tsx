@@ -34,7 +34,9 @@ function AdminLayout({ children, leftbar }: IAdminLayoutProps) {
         <div className="main-wrapper overflow-auto">
           <div className="flex h-full flex-col">
             <Topbar avatar={avatar} name={name} scope={scope} />
-            <div className="content-wrapper !px-[60px]">{children}</div>
+            <div className="content-wrapper !bg-background !px-[60px]">
+              {children}
+            </div>
           </div>
         </div>
       </div>

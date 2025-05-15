@@ -4,8 +4,8 @@ import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { Menu as MenuIcon, PhoneCall } from "@repo/ui/icons";
-import { MenuItem, MenuDetails, Menu } from "@repo/ui/menu";
-import { Navbar, NavbarStart, NavbarEnd } from "@repo/ui/navbar";
+import { Menu, MenuDetails, MenuItem } from "@repo/ui/menu";
+import { Navbar, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -50,11 +50,10 @@ export function Topbar({
   return (
     <div
       className={cn(
-        "dark:bg-base-100 fixed inset-x-0 top-0 z-[60] backdrop-blur-sm transition-all duration-500",
+        "bg-card fixed inset-x-0 top-0 z-[60] backdrop-blur-sm transition-all duration-500",
         {
-          "border-base-content/10 bg-base-100 z-20 border-b lg:bg-opacity-90 dark:lg:bg-opacity-95":
+          "border-base-content/10 bg-card z-20 border-b lg:bg-opacity-90 dark:lg:bg-opacity-95":
             !atTop,
-          "bg-white": atTop,
         },
         className,
       )}

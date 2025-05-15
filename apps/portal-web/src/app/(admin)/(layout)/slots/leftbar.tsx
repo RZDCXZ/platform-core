@@ -43,7 +43,7 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
   }, [pathname]);
 
   return (
-    <div className={cn("leftmenu-wrapper")}>
+    <div className={cn("leftmenu-wrapper !bg-card !border-border")}>
       <Link
         className="flex h-16 items-center justify-center"
         href={routes.home.index.path}
@@ -52,7 +52,7 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
       </Link>
       <SimpleBar className="h-[calc(100vh-64px)] lg:h-full" ref={scrollRef}>
         <Link
-          className="inline-block px-6 pt-2 text-base font-normal text-gray-400"
+          className="inline-block px-6 pt-2 text-base font-normal"
           href={routes.home.index.path}
         >
           返回 {scope}

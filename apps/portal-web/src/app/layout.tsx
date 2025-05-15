@@ -4,8 +4,8 @@ import "@repo/ui/styles.css";
 import { type Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
-import "@/dayjs-config";
 
+import { ThemeProvider } from "@/components/theme";
 import { AccessControl } from "@/contexts/access-control";
 import { AuthContextProvider } from "@/contexts/auth";
 import { GlobalContextProvider } from "@/contexts/global";
@@ -42,14 +42,21 @@ export default function RootLayout({ children }: { children: any }) {
       <body>
         <NextTopLoader color={primary} height={1} showSpinner={false} />
         {/* <Theme> */}
-        <GlobalContextProvider>
-          <AuthContextProvider>
-            <AccessControl>
-              <div className="js-auth-provider">{children}</div>
-            </AccessControl>
-          </AuthContextProvider>
-          <Toaster className="toaster-container" richColors />
-        </GlobalContextProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <GlobalContextProvider>
+            <AuthContextProvider>
+              <AccessControl>
+                <div className="js-auth-provider">{children}</div>
+              </AccessControl>
+            </AuthContextProvider>
+            <Toaster className="toaster-container" richColors />
+          </GlobalContextProvider>
+        </ThemeProvider>
         {/* </Theme> */}
       </body>
     </html>

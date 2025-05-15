@@ -1,10 +1,11 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import { Button } from "@repo/ui/button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Progress } from "@repo/ui/progress";
 import { useEffect, useState } from "react";
 import { MAX_TABLE_RECORDS } from "src/config";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";
+
+import { Progress } from "@/components/ui/progress";
 
 import type { ApiResult } from "src/lib/react-xlsx";
 

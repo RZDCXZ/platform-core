@@ -1,25 +1,23 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
+// eslint-disable-next-line import/order -- disable import/order rule for this file
+import { Button, type ButtonProps } from "@repo/ui/button";
 import { Moon, Sun } from "@repo/ui/icons";
-
-import { useGlobalContext } from "@/contexts/global";
-
-import type { ButtonProps } from "@repo/ui/button";
+import { useTheme } from "next-themes";
 
 function ThemeToggleButton(props: ButtonProps) {
-  const { state, changeThemeMode } = useGlobalContext();
-
+  const { theme, setTheme } = useTheme();
+  const handleChangeTheme = () => {
+    if (theme === "dark") {
+      setTheme("light");
+    } else {
+      setTheme("dark");
+    }
+  };
   return (
-    <Button
-      {...props}
-      aria-label="Theme toggler"
-      onClick={() => {
-        changeThemeMode(state.theme.mode === "dark" ? "light" : "dark");
-      }}
-    >
-      {state.theme.mode === "dark" && <Sun size={20} />}
-      {state.theme.mode === "light" && <Moon size={20} />}
+    <Button {...props} aria-label="Theme toggler" onClick={handleChangeTheme}>
+      {theme === "dark" && <Sun size={20} />}
+      {theme === "light" && <Moon size={20} />}
     </Button>
   );
 }

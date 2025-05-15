@@ -9,7 +9,7 @@
 }
 
 .react-select .react-select__multi-value {
-    @apply bg-base-200 text-inherit;
+    @apply bg-primary text-inherit;
 }
 
 .react-select .react-select__multi-value .react-select__multi-value__label {
@@ -17,7 +17,7 @@
 }
 
 .react-select .react-select__control {
-    @apply border-base-content/20 bg-transparent;
+    @apply border-primary/20 bg-transparent;
 }
 
 .react-select .react-select__indicator-separator {
@@ -29,11 +29,11 @@
 }
 
 .react-select .react-select__menu {
-    @apply bg-base-100 px-1;
+    @apply bg-primary px-1;
 }
 
 .react-select .react-select__option {
-    @apply cursor-pointer rounded bg-base-100 text-inherit transition-all hover:bg-base-200;
+    @apply cursor-pointer rounded bg-primary text-inherit transition-all hover:bg-primary;
     padding: 4px 8px;
 }
 
@@ -42,14 +42,14 @@
 }
 
 .react-select .react-select__option--is-selected {
-    @apply bg-base-300;
+    @apply bg-primary;
 }
 
 .react-select__control {
-    @apply hover:!border-base-content/30;
+    @apply hover:!border-primary/30;
 }
 
 /*Invalid input*/
 .react-select.invalid .react-select__control {
-    @apply border-error/60;
+    @apply border-destructive/60;
 }
