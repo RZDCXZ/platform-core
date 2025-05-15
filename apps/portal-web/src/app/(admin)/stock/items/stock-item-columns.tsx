@@ -1,9 +1,9 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
 import { createColumnHelper } from "@repo/ui/data-table";
 
+import { Badge } from "@/components/ui/badge";
 import type { Device } from "@/features/device";
 import {
   toDeviceAbnormalStateText,
@@ -27,7 +27,6 @@ export const stockItemColumns = [
             <Badge
               className="!text-base-content/80"
               key={`abnormalStates-${index + 1}`}
-              size="md"
             >
               {toDeviceAbnormalStateText(item)}
             </Badge>

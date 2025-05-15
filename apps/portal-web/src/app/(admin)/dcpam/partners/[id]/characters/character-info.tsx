@@ -1,6 +1,5 @@
 import dayjs from "@repo/ts-utils/dayjs";
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
 import {
   Description,
   DescriptionContent,
@@ -8,6 +7,7 @@ import {
 } from "@repo/ui/description";
 import Image from "next/image";
 
+import { Badge } from "@/components/ui/badge";
 import type { Character } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
 
@@ -69,7 +69,6 @@ function CharacterInfo({ character }: { character?: Character }) {
                   <Badge
                     className="!text-base-content/80 mr-2"
                     key={`resource-${index + 1}`}
-                    size="md"
                   >
                     {tag.name}
                   </Badge>

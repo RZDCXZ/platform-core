@@ -1,12 +1,12 @@
 "use client";
 
 import { currencyHelper } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ArrowDown, ArrowUp } from "@repo/ui/icons";
 
 import type { IEcommerceDashboardCounter } from "@/app/(admin)/dashboard/ecommerce-types";
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
+import { Badge } from "@/components/ui/badge";
 
 function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
   const {
@@ -30,18 +30,12 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
                 {amount}
               </h5>
               {changes > 0 ? (
-                <Badge
-                  className="bg-success/10 text-success gap-1 border-0 py-3 text-xs font-semibold"
-                  size="sm"
-                >
+                <Badge className="bg-success/10 text-success gap-1 border-0 py-3 text-xs font-semibold">
                   <ArrowUp size={14} />
                   {changes}%
                 </Badge>
               ) : (
-                <Badge
-                  className="bg-error/10 text-error gap-1 border-0 py-3 text-xs font-semibold"
-                  size="sm"
-                >
+                <Badge className="bg-error/10 text-error gap-1 border-0 py-3 text-xs font-semibold">
                   <ArrowDown size={14} />
                   {-changes}%
                 </Badge>

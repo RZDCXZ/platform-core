@@ -1,6 +1,5 @@
 "use client";
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
 import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
@@ -9,6 +8,7 @@ import {
 } from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
 
+import { Badge } from "@/components/ui/badge";
 import type { Resource } from "@/features/resource";
 
 function ResourceDetail({ resource }: { resource: Resource }) {
@@ -36,7 +36,6 @@ function ResourceDetail({ resource }: { resource: Resource }) {
                     <Badge
                       className="!text-base-content/80 mr-2"
                       key={`resource-${index + 1}`}
-                      size="md"
                     >
                       {item.name}
                     </Badge>

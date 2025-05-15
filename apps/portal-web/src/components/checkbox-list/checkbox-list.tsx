@@ -4,13 +4,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
 import { Checkbox } from "@repo/ui/checkbox";
 import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { XIcon } from "@repo/ui/icons";
 import React, { useEffect, useMemo, useState } from "react";
+
+import { Badge } from "@/components/ui/badge";
 
 // CheckboxListProps 支持泛型
 interface CheckboxListProps {

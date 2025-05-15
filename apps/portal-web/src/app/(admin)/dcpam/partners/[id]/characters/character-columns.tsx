@@ -1,8 +1,8 @@
-import { Badge } from "@repo/ui/badge";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Square, SquareCheck } from "@repo/ui/icons";
 import Image from "next/image";
 
+import { Badge } from "@/components/ui/badge";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
@@ -51,11 +51,7 @@ export const getCharacterColumns = ({
       return (
         <div className="flex w-80 flex-wrap gap-3">
           {tags?.map((tag, index) => (
-            <Badge
-              className="!text-base-content/80"
-              key={`role-${index + 1}`}
-              size="md"
-            >
+            <Badge className="!text-base-content/80" key={`role-${index + 1}`}>
               {tag.name}
             </Badge>
           ))}

@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
@@ -10,6 +9,7 @@ import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Badge } from "@/components/ui/badge";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";

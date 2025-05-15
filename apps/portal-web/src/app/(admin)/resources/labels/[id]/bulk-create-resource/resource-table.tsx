@@ -1,9 +1,10 @@
 "use client";
 
-import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
+
+import { Badge } from "@/components/ui/badge";
 
 import { getResourceCreationColumns } from "./resource-columns";
 import { useBulkCreateResource } from "./use-bulk-create-resource";
@@ -31,9 +32,7 @@ function ResourceTable() {
         <div className="flex items-center justify-between">
           <div className="flex items-center justify-start gap-2">
             <div>为标签</div>
-            <Badge className="!text-base-content/80" size="md">
-              {label.name}
-            </Badge>
+            <Badge className="!text-base-content/80">{label.name}</Badge>
             <div>批量插入资源</div>
           </div>
           <div className="flex justify-end gap-2">

@@ -1,7 +1,6 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { FileThumbnail } from "@repo/ui/file-preview";
@@ -10,6 +9,7 @@ import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Badge } from "@/components/ui/badge";
 import type { Resource } from "@/features/resource";
 import { permissions, routes } from "@/lib/route";
 
@@ -39,11 +39,7 @@ export const getResourceColumns = ({
     cell: ({ row }) => (
       <div className="flex w-80 flex-wrap gap-3">
         {row.original.labels?.map((label, index) => (
-          <Badge
-            className="!text-base-content/80"
-            key={`role-${index + 1}`}
-            size="md"
-          >
+          <Badge className="!text-base-content/80" key={`role-${index + 1}`}>
             {label.name}
           </Badge>
         ))}

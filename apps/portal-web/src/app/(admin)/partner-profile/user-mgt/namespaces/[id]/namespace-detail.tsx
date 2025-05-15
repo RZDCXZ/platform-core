@@ -1,4 +1,3 @@
-import { Badge } from "@repo/ui/badge";
 import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
@@ -6,6 +5,7 @@ import {
   DescriptionItem,
 } from "@repo/ui/description";
 
+import { Badge } from "@/components/ui/badge";
 import type { Namespace } from "@/features/namespace";
 import { getRoleText } from "@/features/role";
 

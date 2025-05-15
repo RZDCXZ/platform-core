@@ -5,7 +5,6 @@ import {
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
 } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
 import {
   Description,
   DescriptionContent,
@@ -14,6 +13,7 @@ import {
 } from "@repo/ui/description";
 
 import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
+import { Badge } from "@/components/ui/badge";
 
 import { ContentCard } from "./content.card";
 import { useIpModal } from "./ip-modal";

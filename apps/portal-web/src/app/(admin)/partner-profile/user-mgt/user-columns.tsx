@@ -1,12 +1,12 @@
 "use client";
 
-import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Eye, Pencil, Trash } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Badge } from "@/components/ui/badge";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
 import { permissions, routes } from "@/lib/route";
@@ -29,11 +29,7 @@ export const getUserColumns = ({
     cell: ({ row }) => (
       <div className="flex flex-wrap gap-3">
         {row.original.roles?.map((role, index) => (
-          <Badge
-            className="!text-base-content/80"
-            key={`role-${index + 1}`}
-            size="md"
-          >
+          <Badge className="!text-base-content/80" key={`role-${index + 1}`}>
             {getRoleText(role)}
           </Badge>
         ))}

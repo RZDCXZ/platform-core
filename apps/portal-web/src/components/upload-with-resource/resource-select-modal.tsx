@@ -1,7 +1,6 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
 import { Divider } from "@repo/ui/divider";
 import { FilePreview } from "@repo/ui/file-preview";
@@ -16,6 +15,7 @@ import {
   listPresetResourceLabelByPartner,
   listResourceByPartner,
 } from "@/app/(admin)/action";
+import { Badge } from "@/components/ui/badge";
 import type { Resource } from "@/features/resource";
 import type { PresetLabelKey, ResourceLabel } from "@/features/resource-label";
 

@@ -1,4 +1,3 @@
-import { Badge } from "@repo/ui/badge";
 import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
@@ -6,6 +5,7 @@ import {
   DescriptionItem,
 } from "@repo/ui/description";
 
+import { Badge } from "@/components/ui/badge";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
 
@@ -24,7 +24,6 @@ function UserDetail({ user }: { user: User }) {
                     <Badge
                       className="!text-base-content/80 mb-2 mr-2"
                       key={`role-${index + 1}`}
-                      size="md"
                     >
                       {getRoleText(role)}
                     </Badge>

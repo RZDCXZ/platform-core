@@ -1,5 +1,4 @@
 "use client";
-import { Badge } from "@repo/ui/badge";
 import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
@@ -9,6 +8,7 @@ import {
 } from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
 
+import { Badge } from "@/components/ui/badge";
 import type { Partner } from "@/features/partner";
 import { getRoleText } from "@/features/role";
 
@@ -42,7 +42,6 @@ function PartnerDetail({ partner }: { partner: Partner }) {
                     <Badge
                       className="!text-base-content/80 mr-2"
                       key={`role-${index + 1}`}
-                      size="md"
                     >
                       {getRoleText(role)}
                     </Badge>
