@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import {
   FilePlus,
   FolderPlus,
@@ -17,6 +16,8 @@ import { Input } from "@repo/ui/input";
 import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
 import { Modal } from "@repo/ui/modal";
 import { useRef } from "react";
+
+import { Button } from "@/components/ui/button";
 
 export function SearchButton() {
   const modalRef = useRef<HTMLDialogElement | null>(null);
@@ -41,7 +42,6 @@ export function SearchButton() {
         aria-label="Search button"
         className="!border-base-content/20 hover:!bg-base-content/20 !flex hover:!border-transparent sm:!hidden"
         onClick={openModal}
-        shape="circle"
         size="sm"
         variant="outline"
       >
@@ -58,13 +58,9 @@ export function SearchButton() {
             size="sm"
           />
           <form method="dialog">
-            <Button
-              aria-label="Close search modal"
-              color="ghost"
-              shape="circle"
-              size="sm"
-              startIcon={<X size={16} />}
-            />
+            <Button aria-label="Close search modal" color="ghost" size="sm">
+              <X size={16} />
+            </Button>
           </form>
         </div>
         <div className="border-base-content/10 border-t">

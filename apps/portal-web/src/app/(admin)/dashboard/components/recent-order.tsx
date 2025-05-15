@@ -1,7 +1,6 @@
 "use client";
 
 import { currencyHelper, formatted } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/helpers";
@@ -13,6 +12,7 @@ import { useMemo } from "react";
 
 import type { IEcommerceDashboardOrder } from "@/app/(admin)/dashboard/ecommerce-types";
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
+import { Button } from "@/components/ui/button";
 
 function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
   const { orderTableSelected, onOrderTableSelection } = useEcommerceDashboard();
@@ -63,19 +63,13 @@ function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
         <StatusWidget status={order.status} />
       </div>
       <div className="flex items-center">
-        <Button
-          aria-label="Show product"
-          color="ghost"
-          shape="square"
-          size="sm"
-        >
+        <Button aria-label="Show product" color="ghost" size="sm">
           <Eye className="text-base-content/70" size={20} />
         </Button>
         <Button
           aria-label="Delete product"
           className="text-error/70 hover:bg-error/20"
           color="ghost"
-          shape="square"
           size="sm"
         >
           <Trash size={20} />
@@ -126,12 +120,8 @@ function DashboardRecentOrder() {
       <CardBody>
         <div className="flex items-center justify-between">
           <span className="font-medium">Recent Orders</span>
-          <Button
-            className="bg-base-content/5"
-            color="ghost"
-            size="sm"
-            startIcon={<Download size={16} />}
-          >
+          <Button className="bg-base-content/5" color="ghost" size="sm">
+            <Download size={16} />
             Report
           </Button>
         </div>

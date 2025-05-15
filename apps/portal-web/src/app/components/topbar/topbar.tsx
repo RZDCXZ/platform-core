@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { Menu as MenuIcon, PhoneCall } from "@repo/ui/icons";
@@ -12,6 +11,7 @@ import { useEffect, useState } from "react";
 import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
 import { Logo } from "@/components/logo";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
+import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/components/user-menu/user-menu";
 import type { PortalMenuItem } from "@/features/portal-website-config";
 
@@ -89,7 +89,6 @@ export function Topbar({
                   onClick={() => {
                     setDrawerOpened(true);
                   }}
-                  shape="square"
                 >
                   <MenuIcon className="inline-block text-xl" />
                 </Button>

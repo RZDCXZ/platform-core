@@ -1,7 +1,6 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { FileThumbnail } from "@repo/ui/file-preview";
 import { Eye, Pencil, Trash } from "@repo/ui/icons";
@@ -10,6 +9,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import type { Resource } from "@/features/resource";
 import { permissions, routes } from "@/lib/route";
 
@@ -93,12 +93,7 @@ function ResourceTableAction({
             event.stopPropagation();
           }}
         >
-          <Button
-            aria-label="Dummy edit resource"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
+          <Button aria-label="Dummy edit resource" color="ghost" size="sm">
             <Pencil className="text-base-content/70" size={15} />
           </Button>
         </Link>
@@ -110,12 +105,7 @@ function ResourceTableAction({
           aria-label="Show resource link"
           href={routes.apps.resource.show.path(id)}
         >
-          <Button
-            aria-label="Show resource"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
+          <Button aria-label="Show resource" color="ghost" size="sm">
             <Eye className="text-base-content/70" size={16} />
           </Button>
         </Link>
@@ -130,7 +120,6 @@ function ResourceTableAction({
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
           <Trash size={16} />

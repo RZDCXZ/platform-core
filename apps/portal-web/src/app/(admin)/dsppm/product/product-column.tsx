@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellColorPicker,
@@ -10,6 +9,7 @@ import {
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { capabilitiesOptions, type Product } from "@/features/product";
@@ -209,7 +209,6 @@ export const getProductColumns = ({
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
                 <Trash size={16} />

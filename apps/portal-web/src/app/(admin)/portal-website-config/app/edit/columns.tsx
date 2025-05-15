@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -9,6 +8,7 @@ import {
 import { Trash } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { PortalApp } from "@/features/portal-website-config";
 import { permissions } from "@/lib/route";
@@ -167,7 +167,6 @@ function PortalAppEditTableAction({
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
           <Trash size={16} />

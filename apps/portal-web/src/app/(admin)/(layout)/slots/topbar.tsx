@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { cn } from "@repo/ui/helpers";
 import { Menu } from "@repo/ui/icons";
 import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
@@ -8,6 +7,7 @@ import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
 import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
 import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
+import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/components/user-menu";
 import { useLayoutContext } from "@/contexts/layout";
 
@@ -35,7 +35,6 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
           onClick={() => {
             hideLeftbar(!state.leftbar.hide);
           }}
-          shape="square"
           size="sm"
         >
           <Menu className="inline-block" size={20} />

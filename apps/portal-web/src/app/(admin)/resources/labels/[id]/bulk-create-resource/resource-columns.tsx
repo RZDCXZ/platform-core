@@ -1,9 +1,10 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
 import { FileThumbnail } from "@repo/ui/file-preview";
 import { RotateCw, Trash } from "@repo/ui/icons";
+
+import { Button } from "@/components/ui/button";
 
 import { importResourceItemSchema } from "./schema";
 import { ResourceCreationState } from "./types";
@@ -121,7 +122,6 @@ export const getResourceCreationColumns = ({
               event.stopPropagation();
               remove(row.index);
             }}
-            shape="square"
             size="sm"
           >
             <Trash size={16} />
@@ -134,7 +134,6 @@ export const getResourceCreationColumns = ({
             onClick={() => {
               retry(row.index);
             }}
-            shape="square"
             size="sm"
           >
             <RotateCw size={16} />

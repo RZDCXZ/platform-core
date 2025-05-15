@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Smile } from "@repo/ui/icons";
 import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import type { DeviceSeries } from "@/features/device";
 import { routes } from "@/lib/route";
 
@@ -44,12 +44,7 @@ function SeriesTableTaction({ id }: { id: string }) {
             message="角色"
             position="top"
           >
-            <Button
-              aria-label="Show role"
-              color="ghost"
-              shape="square"
-              size="sm"
-            >
+            <Button aria-label="Show role" color="ghost" size="sm">
               <Smile className="text-base-content/70" size={16} />
             </Button>
           </Tooltip>

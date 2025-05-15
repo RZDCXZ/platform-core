@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import {
   Dropdown,
@@ -16,6 +15,7 @@ import React, { useRef, useState } from "react";
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormContainer, FormItem } from "@/components/edit-form";
+import { Button } from "@/components/ui/button";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStockStatusUiList } from "@/features/device";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";

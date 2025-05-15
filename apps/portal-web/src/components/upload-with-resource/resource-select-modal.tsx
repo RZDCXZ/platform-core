@@ -1,7 +1,6 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Button } from "@repo/ui/button";
 import { Divider } from "@repo/ui/divider";
 import { FilePreview } from "@repo/ui/file-preview";
 import { X } from "@repo/ui/icons";
@@ -16,6 +15,7 @@ import {
   listResourceByPartner,
 } from "@/app/(admin)/action";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import type { Resource } from "@/features/resource";
 import type { PresetLabelKey, ResourceLabel } from "@/features/resource-label";
 
@@ -150,7 +150,6 @@ export function ResourceSelectModal({
           aria-label="Close modal"
           className="ui-absolute ui-right-2 ui-top-2"
           color="ghost"
-          shape="circle"
           size="sm"
         >
           <X className="ui-h-4" />

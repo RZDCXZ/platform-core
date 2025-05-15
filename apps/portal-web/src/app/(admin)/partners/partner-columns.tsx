@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Eye, Pencil, Trash } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import type { Partner } from "@/features/partner";
 import { permissions, routes } from "@/lib/route";
 
@@ -55,7 +55,6 @@ function PartnerTableAction({
             aria-label="Dummy edit partner"
             color="ghost"
             data-cy="partner-edit-button"
-            shape="square"
             size="sm"
           >
             <Pencil className="text-base-content/70" size={15} />
@@ -73,7 +72,6 @@ function PartnerTableAction({
             aria-label="Show partner"
             color="ghost"
             data-cy="partner-detail-button"
-            shape="square"
             size="sm"
           >
             <Eye className="text-base-content/70" size={16} />
@@ -91,7 +89,6 @@ function PartnerTableAction({
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
           <Trash size={16} />

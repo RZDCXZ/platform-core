@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Eye, Pencil, Trash } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
 import { permissions, routes } from "@/lib/route";
@@ -68,7 +68,6 @@ function UserTableAction({
             aria-label="Edit user"
             color="ghost"
             data-cy="user-edit"
-            shape="square"
             size="sm"
           >
             <Pencil className="text-base-content/70" size={15} />
@@ -87,7 +86,6 @@ function UserTableAction({
             aria-label="Show user"
             color="ghost"
             data-cy="user-view"
-            shape="square"
             size="sm"
           >
             <Eye className="text-base-content/70" size={16} />
@@ -107,7 +105,6 @@ function UserTableAction({
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
           <Trash size={16} />

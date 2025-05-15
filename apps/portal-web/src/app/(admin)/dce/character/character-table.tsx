@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
@@ -8,6 +7,7 @@ import { Plus } from "@repo/ui/icons";
 import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
@@ -43,10 +43,9 @@ export function CharacterTable({
               <Button
                 className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
-                startIcon={<Plus size={16} />}
                 variant="link"
               >
-                新增
+                <Plus size={16} /> 新增
               </Button>
             </PermissionGuard>
           </div>

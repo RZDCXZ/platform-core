@@ -1,8 +1,8 @@
-import { Button } from "@repo/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 
 import error404Image from "@/assets/images/landscape/error-404.svg";
+import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/route";
 
 import type { Metadata } from "next";

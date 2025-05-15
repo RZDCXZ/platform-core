@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, type JSX } from "react";
 
 import error403Image from "@/assets/images/landscape/error-403.svg";
+import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/route";
 
 function ForbiddenPage(): JSX.Element {

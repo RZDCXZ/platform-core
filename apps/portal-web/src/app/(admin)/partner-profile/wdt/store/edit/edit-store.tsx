@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { FormLabel } from "@repo/ui/form";
@@ -11,6 +10,7 @@ import React from "react";
 
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { getEditStoreColumns } from "./columns";
@@ -48,9 +48,9 @@ export function EditPortalStoreList() {
               <Button
                 className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
-                startIcon={<Plus size={16} />}
                 variant="link"
               >
+                <Plus size={16} />
                 新增
               </Button>
             </PermissionGuard>
@@ -72,7 +72,6 @@ export function EditPortalStoreList() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -111,7 +110,6 @@ export function EditPortalStoreList() {
               aria-label="Close modal"
               className="absolute right-2 top-2 !outline-none"
               color="ghost"
-              shape="circle"
               size="sm"
             >
               <X className="h-4" />

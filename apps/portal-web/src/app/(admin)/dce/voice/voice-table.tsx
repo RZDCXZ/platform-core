@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { type Voice } from "@/features/voice";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
@@ -39,9 +39,9 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
               <Button
                 className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
-                startIcon={<Plus size={16} />}
                 variant="link"
               >
+                <Plus size={16} />
                 新增
               </Button>
             </PermissionGuard>

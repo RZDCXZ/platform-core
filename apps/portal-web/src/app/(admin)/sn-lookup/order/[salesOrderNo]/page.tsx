@@ -1,4 +1,3 @@
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { Eye } from "@repo/ui/icons";
 import {
@@ -11,6 +10,7 @@ import {
 import Link from "next/link";
 
 import { PageContainer } from "@/components/page-container";
+import { Button } from "@/components/ui/button";
 import { listDevice } from "@/features/device";
 import { routes } from "@/lib/route";
 
@@ -61,12 +61,7 @@ async function SnListPage(props: {
                         sn,
                       )}
                     >
-                      <Button
-                        aria-label="Show partner"
-                        color="ghost"
-                        shape="square"
-                        size="sm"
-                      >
+                      <Button aria-label="Show partner" color="ghost" size="sm">
                         <Eye className="text-base-content/70" size={24} />
                       </Button>
                     </Link>

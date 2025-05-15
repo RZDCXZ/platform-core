@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -13,6 +12,7 @@ import {
   editCharacterBaseInfoSchema,
   editCharacterTechInfoSchema,
 } from "@/app/(admin)/dce/character/schema";
+import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
 
 import type { UpdateFieldDto } from "@repo/ui/data-table";
@@ -118,7 +118,6 @@ export const getTechInfoColumns = ({
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
                 <Trash size={16} />

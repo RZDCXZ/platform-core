@@ -1,13 +1,13 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { XIcon } from "@repo/ui/icons";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 
 interface StockStatsTextFilterProps {
@@ -122,8 +122,7 @@ export function StockStatsTextFilter({
               onChange?.([]);
               setContent("");
             }}
-            shape="circle"
-            size="xs"
+            size="sm"
           >
             <XIcon className="text-secondary" size={24} />
           </Button>

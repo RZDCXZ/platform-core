@@ -1,7 +1,6 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import {
   Description,
   DescriptionContent,
@@ -10,6 +9,8 @@ import {
 import { X } from "@repo/ui/icons";
 import { Modal, ModalBody, ModalHeader, ModalActions } from "@repo/ui/modal";
 import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
 
 export interface IpInfo {
   ip: string;

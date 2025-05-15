@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Input } from "@repo/ui/input";
 import { useState } from "react";
 
 import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
+import { Button } from "@/components/ui/button";
 
 function SalesOrderNoSearch() {
   const [salesOrderNo, setSalesOrderNo] = useState<string>("");

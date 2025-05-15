@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { DiscAlbum, MessageCircleHeart } from "@repo/ui/icons";
@@ -10,6 +9,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
@@ -91,12 +91,7 @@ function CharacterTableAction({ id }: { id: string }) {
             message="专辑"
             position="top"
           >
-            <Button
-              aria-label="Show role"
-              color="ghost"
-              shape="square"
-              size="sm"
-            >
+            <Button aria-label="Show role" color="ghost" size="sm">
               <DiscAlbum className="text-base-content/70" size={16} />
             </Button>
           </Tooltip>
@@ -113,12 +108,7 @@ function CharacterTableAction({ id }: { id: string }) {
             message="聊天主题"
             position="top"
           >
-            <Button
-              aria-label="Show role"
-              color="ghost"
-              shape="square"
-              size="sm"
-            >
+            <Button aria-label="Show role" color="ghost" size="sm">
               <MessageCircleHeart className="text-base-content/70" size={16} />
             </Button>
           </Tooltip>

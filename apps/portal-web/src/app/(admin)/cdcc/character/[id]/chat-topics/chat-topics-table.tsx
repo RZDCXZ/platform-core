@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { X, ArrowUpDown } from "@repo/ui/icons";
@@ -8,6 +7,7 @@ import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { Tooltip } from "@repo/ui/tooltip";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
 
@@ -71,7 +71,6 @@ function ChatTopicTable() {
                     color="ghost"
                     disabled={!listedCount}
                     onClick={showSortChatTopicModal}
-                    shape="square"
                     size="sm"
                   >
                     <ArrowUpDown size={24} />
@@ -124,7 +123,6 @@ function ChatTopicTable() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -164,7 +162,6 @@ function ChatTopicTable() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -211,7 +208,6 @@ function ChatTopicTable() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />

@@ -1,10 +1,9 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect, FormUpload } from "@repo/ui/forms";
-import { Check } from "@repo/ui/icons";
+import { Check, Loader2 } from "@repo/ui/icons";
 import React from "react";
 
 import {
@@ -13,6 +12,7 @@ import {
   FormItem,
   FormAction,
 } from "@/components/edit-form";
+import { Button } from "@/components/ui/button";
 
 import { useCreateResource } from "./use-create-resource";
 
@@ -97,11 +97,14 @@ function CreateResource() {
                 className="w-full lg:w-[calc(25%-44px)]"
                 color="primary"
                 disabled={isLoading}
-                loading={isLoading}
                 size="sm"
-                startIcon={<Check size={18} />}
                 type="submit"
               >
+                {isLoading ? (
+                  <Loader2 className="animate-spin" size={16} />
+                ) : (
+                  <Check size={18} />
+                )}
                 保存
               </Button>
             </FormAction>

@@ -1,9 +1,8 @@
 "use client";
 
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
-import { Check, Plus } from "@repo/ui/icons";
+import { Check, Loader2, Plus } from "@repo/ui/icons";
 import React, { useEffect } from "react";
 
 import {
@@ -13,6 +12,7 @@ import {
   FormAction,
 } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { AdInputItem, isFieldData } from "./ad-input-item";
@@ -69,9 +69,9 @@ export function EditPortalAd() {
                       prepend({ image: "" });
                     }}
                     size="sm"
-                    startIcon={<Plus size={16} />}
                     variant="link"
                   >
+                    <Plus size={16} />
                     新增图片
                   </Button>
                   <span className="text-[12px] text-black/35">
@@ -102,11 +102,14 @@ export function EditPortalAd() {
                 color="primary"
                 data-cy="ad-save"
                 disabled={isLoading}
-                loading={isLoading}
                 size="sm"
-                startIcon={<Check size={18} />}
                 type="submit"
               >
+                {isLoading ? (
+                  <Loader2 className="animate-spin" size={16} />
+                ) : (
+                  <Check size={18} />
+                )}
                 保存
               </Button>
             </FormAction>

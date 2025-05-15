@@ -1,4 +1,3 @@
-import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -9,6 +8,7 @@ import { Trash } from "@repo/ui/icons";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
+import { Button } from "@/components/ui/button";
 import {
   toTriggerTypeText,
   type Trigger,
@@ -102,7 +102,6 @@ export const getTriggerEditColumns = ({
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
                 <Trash size={16} />

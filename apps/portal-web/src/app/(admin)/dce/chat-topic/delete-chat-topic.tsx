@@ -1,8 +1,9 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+
+import { Button } from "@/components/ui/button";
 
 import { useChatTopic } from "./use-chat-topic";
 
@@ -15,7 +16,6 @@ export function DeleteChatTopicModal() {
           aria-label="Close modal"
           className="absolute right-2 top-2"
           color="ghost"
-          shape="circle"
           size="sm"
         >
           <X className="h-4" />

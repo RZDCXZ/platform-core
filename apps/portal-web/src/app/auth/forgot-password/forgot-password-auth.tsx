@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Checkbox } from "@repo/ui/checkbox";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
-import { Mail, MailPlus } from "@repo/ui/icons";
+import { Loader2, Mail, MailPlus } from "@repo/ui/icons";
 import Link from "next/link";
 import React from "react";
 
+import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/route";
 
 import { useForgotPassword } from "./use-forgot-password";
@@ -44,13 +44,15 @@ function ForgotPasswordAuth() {
       </div>
       <div className="mt-4 md:mt-6">
         <Button
-          className="gap-3 text-base"
+          className="w-full gap-3 text-base"
           color="primary"
-          fullWidth
-          loading={isLoading}
           onClick={onSubmit}
-          startIcon={<MailPlus size={16} />}
         >
+          {isLoading ? (
+            <Loader2 className="animate-spin" size={16} />
+          ) : (
+            <MailPlus size={16} />
+          )}
           Send a reset link
         </Button>
       </div>

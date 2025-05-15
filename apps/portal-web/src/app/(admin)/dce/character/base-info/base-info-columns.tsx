@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellColorPicker,
@@ -12,6 +11,7 @@ import {
 import { Trash } from "@repo/ui/icons";
 
 import { editCharacterBaseInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
@@ -341,7 +341,6 @@ export const getBaseInfoColumns = ({
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
                 <Trash size={16} />

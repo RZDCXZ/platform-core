@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import { FormLabel } from "@repo/ui/form";
 import { UploadIcon } from "@repo/ui/icons";
@@ -10,6 +9,7 @@ import { useRef, useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormItem } from "@/components/edit-form";
+import { Button } from "@/components/ui/button";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
 import { columns } from "./modal-table-columns";
@@ -90,8 +90,8 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                           handleClickUpload();
                         }}
                         size="sm"
-                        startIcon={<UploadIcon size={14} />}
                       >
+                        <UploadIcon size={14} />
                         上传文件
                       </Button>
                       <input

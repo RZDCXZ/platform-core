@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -14,6 +13,7 @@ import {
   editChatTopicBaseInfoSchema,
   editChatTopicTechInfoSchema,
 } from "@/app/(admin)/dce/chat-topic/schema";
+import { Button } from "@/components/ui/button";
 import type { ChatTopic } from "@/features/chat-topics";
 
 const columnHelper = createColumnHelper<ChatTopic>();
@@ -94,7 +94,6 @@ export const getTechInfoColumns = ({
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
                 <Trash size={16} />

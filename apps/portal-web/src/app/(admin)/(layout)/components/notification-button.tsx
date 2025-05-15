@@ -1,4 +1,3 @@
-import { Button } from "@repo/ui/button";
 import { Dropdown, DropdownMenu, DropdownToggle } from "@repo/ui/dropdown";
 import { Bell, X } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
@@ -9,6 +8,7 @@ import avatar2Img from "@/assets/images/avatars/2.png";
 import avatar3Img from "@/assets/images/avatars/3.png";
 import avatar4Img from "@/assets/images/avatars/4.png";
 import avatar5Img from "@/assets/images/avatars/5.png";
+import { Button } from "@/components/ui/button";
 
 function NotificationButton() {
   return (
@@ -22,12 +22,9 @@ function NotificationButton() {
       <DropdownMenu className="card card-compact m-1 w-96 p-3 shadow">
         <div className="flex items-center justify-between px-2">
           <p className="text-base font-medium">Notification</p>
-          <Button
-            color="ghost"
-            shape="circle"
-            size="sm"
-            startIcon={<X size={16} />}
-          />
+          <Button color="ghost" size="sm">
+            <X size={16} />
+          </Button>
         </div>
         <div className="flex items-center justify-center">
           <div className="border-base-content/10 rounded-full border px-3 text-center">

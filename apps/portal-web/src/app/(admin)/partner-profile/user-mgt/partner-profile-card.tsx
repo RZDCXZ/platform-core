@@ -1,10 +1,11 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { Divider } from "@repo/ui/divider";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+
+import { Button } from "@/components/ui/button";
 
 import { NamespaceTree } from "./namespace-tree";
 import { usePartnerProfile } from "./use-partner-profile";
@@ -41,7 +42,6 @@ function PartnerProfileCard() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -75,7 +75,6 @@ function PartnerProfileCard() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />

@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import {
   Dropdown,
@@ -12,6 +11,7 @@ import Image from "next/image";
 import React, { useRef, useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
+import { Button } from "@/components/ui/button";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStatusUiList } from "@/features/device";
 

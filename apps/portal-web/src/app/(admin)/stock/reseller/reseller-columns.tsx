@@ -1,12 +1,12 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Eye, Pencil, Trash } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import type { Reseller } from "@/features/reseller";
 import { permissions, routes } from "@/lib/route";
 
@@ -65,12 +65,7 @@ function ResellerTableAction({
             event.stopPropagation();
           }}
         >
-          <Button
-            aria-label="Edit reseller"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
+          <Button aria-label="Edit reseller" color="ghost" size="sm">
             <Pencil className="text-base-content/70" size={15} />
           </Button>
         </Link>
@@ -83,12 +78,7 @@ function ResellerTableAction({
           aria-label="Show reseller link"
           href={routes.apps.stock.reseller.show.path(id)}
         >
-          <Button
-            aria-label="Show reseller"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
+          <Button aria-label="Show reseller" color="ghost" size="sm">
             <Eye className="text-base-content/70" size={16} />
           </Button>
         </Link>
@@ -103,7 +93,6 @@ function ResellerTableAction({
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
           <Trash size={16} />

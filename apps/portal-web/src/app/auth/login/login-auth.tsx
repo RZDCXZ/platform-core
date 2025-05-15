@@ -2,12 +2,13 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { Alert } from "@repo/ui/alert";
-import { Button } from "@repo/ui/button";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormInputPassword } from "@repo/ui/forms";
-import { KeyRound, LogIn, Mail, XCircle } from "@repo/ui/icons";
+import { KeyRound, Loader2, LogIn, Mail, XCircle } from "@repo/ui/icons";
 import React, { useEffect, useState, useCallback } from "react";
 import { useWatch } from "react-hook-form";
+
+import { Button } from "@/components/ui/button";
 
 import { useLogin } from "./use-login";
 
@@ -140,13 +141,15 @@ function LoginAuth() {
       </div>
       <div className="mt-4 md:mt-6">
         <Button
-          className="gap-3 text-base"
+          className="w-full gap-3 text-base"
           color="primary"
-          fullWidth
-          loading={isLoading}
-          startIcon={<LogIn size={16} />}
           type="submit"
         >
+          {isLoading ? (
+            <Loader2 className="animate-spin" size={16} />
+          ) : (
+            <LogIn size={16} />
+          )}
           登录
         </Button>
       </div>

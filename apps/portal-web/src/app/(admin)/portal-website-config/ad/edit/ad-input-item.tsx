@@ -10,13 +10,13 @@ import {
   type Edge,
   extractClosestEdge,
 } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
-import { Button } from "@repo/ui/button";
 import { FormUpload } from "@repo/ui/forms";
 import { Grid, X } from "@repo/ui/icons";
 import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { DropIndicator } from "./drop-indicator";
@@ -174,7 +174,6 @@ export function AdInputItem({
           aria-label="drag"
           className="text-base-content/70"
           color="ghost"
-          shape="square"
           size="sm"
         >
           <Grid size={16} />
@@ -203,7 +202,6 @@ export function AdInputItem({
             onClick={() => {
               remove(index);
             }}
-            shape="square"
             size="sm"
           >
             <X size={16} />

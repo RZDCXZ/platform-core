@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { X, ArrowUpDown } from "@repo/ui/icons";
@@ -10,6 +9,7 @@ import { Tooltip } from "@repo/ui/tooltip";
 import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
 
@@ -75,7 +75,6 @@ function CharacterTableInSeries() {
                     color="ghost"
                     disabled={!listedCount}
                     onClick={showSortCharacterModal}
-                    shape="square"
                     size="sm"
                   >
                     <ArrowUpDown size={24} />
@@ -131,7 +130,6 @@ function CharacterTableInSeries() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -148,7 +146,6 @@ function CharacterTableInSeries() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -186,7 +183,6 @@ function CharacterTableInSeries() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -231,7 +227,6 @@ function CharacterTableInSeries() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />

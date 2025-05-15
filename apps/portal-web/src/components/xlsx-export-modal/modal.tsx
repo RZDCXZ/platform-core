@@ -1,10 +1,11 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import { Button } from "@repo/ui/button";
+import { Loader2 } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { useEffect, useState } from "react";
 import { MAX_TABLE_RECORDS } from "src/config";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";
 
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 
 import type { ApiResult } from "src/lib/react-xlsx";
@@ -167,10 +168,10 @@ export function ExportModal<K extends object, T extends object = object>(
           <Button
             color="primary"
             disabled={[ExportStatus.FETCHING].includes(status)}
-            loading={getLoading(status)}
             onClick={handleOk}
             size="sm"
           >
+            {getLoading(status) && <Loader2 className="mr-2 animate-spin" />}
             {getOkText(status)}
           </Button>
         </form>

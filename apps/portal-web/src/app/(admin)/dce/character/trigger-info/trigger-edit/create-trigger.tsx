@@ -1,11 +1,11 @@
-import { Button } from "@repo/ui/button";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
-import { X } from "@repo/ui/icons";
+import { Loader2, X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { Button } from "@/components/ui/button";
 
 export function CreateTriggerModal() {
   const {
@@ -23,7 +23,6 @@ export function CreateTriggerModal() {
             aria-label="Close modal"
             className="absolute right-2 top-2 !outline-none"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -81,13 +80,8 @@ export function CreateTriggerModal() {
               取消
             </Button>
           </form>
-          <Button
-            color="primary"
-            disabled={isLoading}
-            loading={isLoading}
-            size="sm"
-            type="submit"
-          >
+          <Button color="primary" disabled={isLoading} size="sm" type="submit">
+            {isLoading ? <Loader2 className="animate-spin" size={16} /> : null}
             确定
           </Button>
         </ModalActions>

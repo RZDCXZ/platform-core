@@ -5,7 +5,6 @@ import {
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
 } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import {
   Description,
   DescriptionContent,
@@ -18,6 +17,7 @@ import { useState } from "react";
 
 import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 import { useIpModal } from "./ip-modal";
 

@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { FormInput } from "@repo/ui/forms";
-import { Check, Plus, X } from "@repo/ui/icons";
+import { Check, Plus, X, Loader2 } from "@repo/ui/icons";
 import { useFieldArray, FormProvider, useFormContext } from "react-hook-form";
 
 import { FormAction, FormContainer } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { useEditPortalMenu } from "./use-edit-menu";
@@ -36,10 +36,10 @@ export function EditPortalMenu() {
                 append({ title: "", url: "", children: [] });
               }}
               size="sm"
-              startIcon={<Plus size={16} />}
               type="button"
               variant="link"
             >
+              <Plus size={16} />
               新增一级菜单
             </Button>
           </PermissionGuard>
@@ -94,7 +94,6 @@ export function EditPortalMenu() {
                         onClick={() => {
                           remove(index);
                         }}
-                        shape="square"
                         size="sm"
                         type="button"
                       >
@@ -115,11 +114,14 @@ export function EditPortalMenu() {
             color="primary"
             data-cy="save-button"
             disabled={isLoading}
-            loading={isLoading}
             size="sm"
-            startIcon={<Check size={18} />}
             type="submit"
           >
+            {isLoading ? (
+              <Loader2 className="mr-2 animate-spin" />
+            ) : (
+              <Check size={18} />
+            )}
             保存
           </Button>
         </FormAction>
@@ -160,11 +162,10 @@ function MenuItemField({
             });
           }}
           size="sm"
-          startIcon={<Plus size={16} />}
           type="button"
           variant="link"
         >
-          新增子菜单
+          <Plus size={16} /> 新增子菜单
         </Button>
       </PermissionGuard>
 
@@ -214,7 +215,6 @@ function MenuItemField({
                     onClick={() => {
                       remove(index);
                     }}
-                    shape="square"
                     size="sm"
                     type="button"
                   >

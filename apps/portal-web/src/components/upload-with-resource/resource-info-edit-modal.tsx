@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@repo/ui/button";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
 import { X } from "@repo/ui/icons";
@@ -17,6 +16,7 @@ import {
   listResourceLabelsByPartner,
   upsertResouce,
 } from "@/app/(admin)/action";
+import { Button } from "@/components/ui/button";
 import { type PresetLabelKey } from "@/features/resource-label";
 import { getUploadMetadata } from "@/lib/metadata";
 
@@ -135,7 +135,6 @@ export function ResourceInfoEditModal({
         aria-label="Close modal"
         className="ui-absolute ui-right-2 ui-top-2"
         color="ghost"
-        shape="circle"
         size="sm"
         onClick={onClose}
       >

@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { FileUpload } from "@repo/ui/file-upload";
@@ -9,6 +8,7 @@ import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { Select } from "@repo/ui/select";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { erpSyncTemplateUiList, type SyncSource } from "@/features/erp-sync";
 import { stringToSortingState } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -99,7 +99,6 @@ export function ErpSyncTable() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />
@@ -178,7 +177,6 @@ export function ErpSyncTable() {
             aria-label="Close modal"
             className="absolute right-2 top-2"
             color="ghost"
-            shape="circle"
             size="sm"
           >
             <X className="h-4" />

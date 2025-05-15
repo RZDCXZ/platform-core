@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -10,6 +9,7 @@ import {
 import { Trash } from "@repo/ui/icons";
 
 import { editVoiceBaseInfoSchema } from "@/app/(admin)/dce/voice/schema";
+import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { PresetLabelKey } from "@/features/resource-label";
 import type { Voice } from "@/features/voice";
@@ -150,7 +150,6 @@ export const getVoiceBaseInfoColumns = ({
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
                 <Trash size={16} />

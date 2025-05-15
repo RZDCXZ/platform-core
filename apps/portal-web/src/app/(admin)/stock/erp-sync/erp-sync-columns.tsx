@@ -1,11 +1,11 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import {
   toERPSyncRecordSourceText,
   toERPSyncRecordStatusText,
@@ -94,7 +94,6 @@ export const getErpSyncRecordColumns = ({
               event.stopPropagation();
               onDelete(row.original.id);
             }}
-            shape="square"
             size="sm"
           >
             <Trash size={16} />

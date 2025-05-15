@@ -1,13 +1,13 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalBody } from "@repo/ui/modal";
 import { useRef } from "react";
 
 import { type DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
+import { Button } from "@/components/ui/button";
 import {
   toDeviceLogsModerationText,
   toDeviceLogSourceText,
@@ -47,12 +47,7 @@ function PayloadViewer({ log }: PayloadViewerProps) {
 
       <Modal className="w-11/12 max-w-4xl" ref={modalRef}>
         <form method="dialog">
-          <Button
-            className="absolute right-2 top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
+          <Button className="absolute right-2 top-2" color="ghost" size="sm">
             <X className="h-4" />
           </Button>
         </form>

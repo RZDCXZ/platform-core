@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 import { getResourceCreationColumns } from "./resource-columns";
 import { useBulkCreateResource } from "./use-bulk-create-resource";

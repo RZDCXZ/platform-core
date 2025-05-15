@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { cn } from "@repo/ui/helpers";
 import { Plus } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { stringToSortingState } from "@/helpers/search";
 import { routes } from "@/lib/route";
 

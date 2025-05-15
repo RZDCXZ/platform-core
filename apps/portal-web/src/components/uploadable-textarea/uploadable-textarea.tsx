@@ -3,12 +3,12 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument -- 遗留问题 */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
-import { Button } from "@repo/ui/button";
 import { UploadIcon } from "@repo/ui/icons";
 import { Textarea } from "@repo/ui/textarea";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx";
 
+import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 
 interface DrawerContentProps {
@@ -160,8 +160,8 @@ export function UploadableTextarea({
             fileInputRef.current?.click();
           }}
           size="sm"
-          startIcon={<UploadIcon size={14} />}
         >
+          <UploadIcon size={14} />
           上传文件
         </Button>
         <input

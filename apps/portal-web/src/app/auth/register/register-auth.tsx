@@ -1,15 +1,22 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { Checkbox } from "@repo/ui/checkbox";
 import { FormLabel } from "@repo/ui/form";
 import { FormInputPassword, FormInput } from "@repo/ui/forms";
-import { KeyRound, Mail, User, UserPlus, UserSquare } from "@repo/ui/icons";
+import {
+  KeyRound,
+  Loader2,
+  Mail,
+  User,
+  UserPlus,
+  UserSquare,
+} from "@repo/ui/icons";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
 import googleMiniImage from "@/assets/images/brand-logo/google-mini.svg";
+import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/route";
 
 import { useRegister } from "./use-register";
@@ -108,21 +115,22 @@ function RegisterAuth() {
       </div>
       <div className="mt-4 md:mt-6">
         <Button
-          className="gap-3 text-base"
+          className="w-full gap-3 text-base"
           color="primary"
-          fullWidth
-          loading={isLoading}
           onClick={onSubmit}
-          startIcon={<UserPlus size={16} />}
         >
+          {isLoading ? (
+            <Loader2 className="animate-spin" size={16} />
+          ) : (
+            <UserPlus size={16} />
+          )}
           Register
         </Button>
       </div>
       <div className="mt-4">
         <Button
-          className="border-base-content/10 !text-base-content hover:bg-base-content/10 flex items-center gap-3 hover:border-transparent"
-          fullWidth
-          size="md"
+          className="border-base-content/10 !text-base-content hover:bg-base-content/10 flex w-full items-center gap-3 hover:border-transparent"
+          size="sm"
           variant="outline"
         >
           {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 模板遗留问题，暂时忽略 */}

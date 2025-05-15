@@ -1,8 +1,9 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { FormLabel } from "@repo/ui/form";
 import React, { type ReactNode } from "react";
+
+import { Button } from "@/components/ui/button";
 
 export interface SearchFormColumn {
   /** 表单项标签 */

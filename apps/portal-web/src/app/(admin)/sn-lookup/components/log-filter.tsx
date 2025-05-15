@@ -1,7 +1,6 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { DatePicker } from "@repo/ui/date-picker";
 import { FormSelect } from "@repo/ui/forms";
@@ -9,6 +8,7 @@ import { Bug } from "@repo/ui/icons";
 import { Tooltip } from "@repo/ui/tooltip";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
+import { Button } from "@/components/ui/button";
 import type { DeviceLogType } from "@/features/device-logs";
 import { deviceLogTypeUiList } from "@/features/device-logs";
 import { useToast } from "@/hooks/use-toast";

@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
 import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
 import { editChatTopicTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
+import { Button } from "@/components/ui/button";
 import { type ChatTopic } from "@/features/chat-topics";
 
 import type { UpdateFieldDto } from "@repo/ui/data-table";
@@ -68,7 +68,6 @@ export const getTriggerInfoColumns = ({
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
                 <Trash size={16} />
