@@ -226,10 +226,10 @@ const initState: State = {
       handle: cookSMSTemplates,
     },
     {
-      id: 'init-push-delivery-records',
-      name: '初始化 PUSH 投递记录',
+      id: 'init-push-recipients',
+      name: '初始化 PUSH 收件人',
       status: 'waiting',
-      handle: cookDeliveryRecords,
+      handle: cookRecipients,
     },
     {
       id: 'init-push-devices',
@@ -238,10 +238,10 @@ const initState: State = {
       handle: cookPushDevices,
     },
     {
-      id: 'init-push-recipients',
-      name: '初始化 PUSH 收件人',
+      id: 'init-push-delivery-records',
+      name: '初始化 PUSH 投递记录',
       status: 'waiting',
-      handle: cookRecipients,
+      handle: cookDeliveryRecords,
     },
   ],
   status: 'waiting',
