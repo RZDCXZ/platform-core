@@ -61,7 +61,7 @@ const useHook = ({
   };
 
   // 数据检索
-  const { handleSubmit, reset, setValue, watch, formState } =
+  const { handleSubmit, reset, setValue, watch, getValues, formState } =
     useForm<StockItemSearchSchemaType>({
       resolver: zodResolver(stockItemSearchSchema),
       defaultValues: {
@@ -83,9 +83,9 @@ const useHook = ({
     parseAndSetFormValues<StockItemSearchSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
-  }, [searchParams, setValue, watch]);
+  }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString({
@@ -99,7 +99,7 @@ const useHook = ({
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
@@ -109,7 +109,7 @@ const useHook = ({
 
   const handleSortChange = (sortingState: SortingState) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),

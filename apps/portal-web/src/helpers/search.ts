@@ -9,39 +9,47 @@ import type { SortingState } from "@repo/ui/data-table";
  * 解析 URL 参数并填充表单
  * @param searchParams - URLSearchParams 对象
  * @param setValue - React Hook Form 的 setValue 方法
- * @param watch - React Hook Form 的 watch 方法，用于判断默认值类型
+ * @param getValues - React Hook Form 的 getValues 方法，用于获取表单当前值
  */
 export function parseAndSetFormValues<TSchema>(
   searchParams: URLSearchParams,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的 value 是根据 TSchema 的类型变化的
   setValue: (key: keyof TSchema, value: any) => void,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的 value 是根据 TSchema 的类型变化的
-  watch: (key: keyof TSchema) => any,
+  getValues: () => TSchema,
 ) {
   const parsedParams = parse(searchParams.toString(), {
     ignoreQueryPrefix: true,
   });
 
-  Object.entries(parsedParams).forEach(([key, value]) => {
+  // 获取表单值
+  const formValues = getValues();
+
+  Object.keys(formValues as Record<string, unknown>).forEach((key) => {
     const typedKey = key as keyof TSchema;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 这里的 value 是根据 TSchema 的类型变化的
-    const defaultValue = watch(typedKey); // 获取表单字段的默认值
-
-    let newValue: string[] | undefined;
-
-    if (Array.isArray(value)) {
-      newValue = value.filter((v): v is string => typeof v === "string");
-    } else if (typeof value === "string") {
-      newValue = [value];
+    const defaultValue = formValues[typedKey];
+    // 如果 parsedParams 中存在该字段，则更新表单值
+    if (key in parsedParams) {
+      const value = parsedParams[key];
+      let newValue: string[] | undefined;
+      if (Array.isArray(value)) {
+        newValue = value.filter((v): v is string => typeof v === "string");
+      } else if (typeof value === "string") {
+        newValue = [value];
+      } else {
+        newValue = undefined;
+      }
+      if (Array.isArray(defaultValue)) {
+        setValue(typedKey, newValue ?? []);
+      } else {
+        setValue(typedKey, newValue?.[0] ?? undefined);
+      }
     } else {
-      newValue = undefined;
-    }
-
-    // 根据 watch 判断字段类型
-    if (Array.isArray(defaultValue)) {
-      setValue(typedKey, newValue ?? []);
-    } else {
-      setValue(typedKey, newValue?.[0] ?? undefined);
+      // 如果 parsedParams 中不存在该字段，则清空表单值
+      if (Array.isArray(defaultValue)) {
+        setValue(typedKey, []);
+      } else {
+        setValue(typedKey, "");
+      }
     }
   });
 }

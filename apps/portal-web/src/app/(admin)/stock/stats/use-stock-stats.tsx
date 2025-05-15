@@ -37,28 +37,35 @@ const useHook = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [itemsQueryString, setItemsQueryString] = useState("");
-  const { register, handleSubmit, reset, setValue, watch, formState } =
-    useForm<StockStatsSearchSchemaType>({
-      resolver: zodResolver(stockStatsSearchSchema),
-      defaultValues: {
-        reseller: [],
-        sellerNo: [],
-        seriesNo: [],
-        sku: [],
-        mfrNo: [],
-        lotNo: [],
-      },
-    });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+    getValues,
+    formState,
+  } = useForm<StockStatsSearchSchemaType>({
+    resolver: zodResolver(stockStatsSearchSchema),
+    defaultValues: {
+      reseller: [],
+      sellerNo: [],
+      seriesNo: [],
+      sku: [],
+      mfrNo: [],
+      lotNo: [],
+    },
+  });
   useEffect(() => {
     parseAndSetFormValues<StockStatsSearchSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
     setItemsQueryString(
       generateItemsQueryString(searchParams, sellers, mfrs, series),
     );
-  }, [searchParams, setValue, watch, sellers, mfrs, series]);
+  }, [searchParams, setValue, getValues, sellers, mfrs, series]);
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString(data);
     router.push(`?${queryString}`);

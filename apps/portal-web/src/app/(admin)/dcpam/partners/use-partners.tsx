@@ -35,7 +35,7 @@ const useHook = ({
   const {
     control: filterControl,
     setValue,
-    watch,
+    getValues,
     reset,
     handleSubmit,
   } = useForm({
@@ -52,9 +52,9 @@ const useHook = ({
     parseAndSetFormValues<SearchPartnerSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
-  }, [searchParams, setValue, watch]);
+  }, [searchParams, setValue, getValues]);
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString({
       ...data,
@@ -66,7 +66,7 @@ const useHook = ({
   });
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
@@ -76,7 +76,7 @@ const useHook = ({
 
   const handleSortChange = (sortingState: SortingState) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),
