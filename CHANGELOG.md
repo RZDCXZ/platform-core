@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.51.4](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.3...platform-core-v1.51.4) (2025-05-15)
+
+
+### Bug Fixes
+
+* **portal-web:** docker image ([78c4575](https://github.com/haivivi/platform-core/commit/78c4575dd71f28d60a287cf72e32655fae8c88e5))
+
 ## [1.51.3](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.2...platform-core-v1.51.3) (2025-05-14)
 
 
