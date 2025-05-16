@@ -1,9 +1,9 @@
 "use client";
 
-import { Avatar } from "@repo/ui/avatar";
 import { Building2, ChevronRight } from "@repo/ui/icons";
 import { useRouter } from "next/navigation";
 
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,7 +37,9 @@ export function UserMenu({ avatar, name, scope }: UserMenuProps) {
     <DropdownMenu>
       <DropdownMenuTrigger>
         <div className="flex cursor-pointer items-center gap-[6px]">
-          <Avatar shape="circle" size={24} src={avatar} />
+          <Avatar className="size-[24px]">
+            <AvatarImage src={avatar} alt="avatar" />
+          </Avatar>
           <span className="text-base-content/85 inline-flex items-center text-[14px] leading-none">
             {name}
           </span>
@@ -46,7 +48,9 @@ export function UserMenu({ avatar, name, scope }: UserMenuProps) {
       <DropdownMenuContent>
         <DropdownMenuLabel>
           <div className="flex items-center gap-4 p-2">
-            <Avatar shape="circle" size={56} src={avatar} />
+            <Avatar className="size-[56px]">
+              <AvatarImage src={avatar} alt="avatar" />
+            </Avatar>
             <div>
               <div className="text-base-content/85 mb-2 text-[24px] font-[600]">
                 {name}

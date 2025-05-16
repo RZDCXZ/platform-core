@@ -1,9 +1,9 @@
-import { Avatar } from "@repo/ui/avatar";
 import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
 import { Building2, PencilLine } from "@repo/ui/icons";
 import Link from "next/link";
 
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import dayjs from "@/dayjs-config";
 import { routes } from "@/lib/route";
 
@@ -33,7 +33,9 @@ export function UserInfoCard({
       <CardBody className="!gap-[20px] !px-[32px] !py-[24px]">
         <div className="flex items-start justify-between">
           <div className="flex items-stretch justify-start gap-[16px]">
-            <Avatar shape="circle" size={56} src={avatar} />
+            <Avatar className="size-[56px]">
+              <AvatarImage src={avatar} alt="avatar" />
+            </Avatar>
             <div className="flex flex-col gap-2">
               <div className="text-base-content/85 text-lg font-[600]">
                 {name}

@@ -116,7 +116,7 @@ export function Topbar({
                 </div>
               </div>
             ) : null}
-            <ThemeToggleButton color="ghost" shape="circle" size="sm" />
+            <ThemeToggleButton color="ghost" size="sm" />
             <NotificationButton />
             <UserMenu avatar={avatar} name={name} scope={scope} />
           </NavbarEnd>

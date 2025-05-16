@@ -43,7 +43,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
       </NavbarStart>
       <NavbarCenter />
       <NavbarEnd className="gap-1.5">
-        <ThemeToggleButton color="ghost" shape="circle" size="sm" />
+        <ThemeToggleButton color="ghost" size="sm" />
         <NotificationButton />
         <UserMenu avatar={avatar} className="ml-2" name={name} scope={scope} />
       </NavbarEnd>
