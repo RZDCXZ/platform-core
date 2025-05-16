@@ -1,12 +1,6 @@
 "use client";
 
 import { Drawer } from "@repo/ui/drawer";
-import {
-  Dropdown,
-  DropdownItem,
-  DropdownMenu,
-  DropdownToggle,
-} from "@repo/ui/dropdown";
 import { FormLabel } from "@repo/ui/form";
 import { FormSelect } from "@repo/ui/forms";
 import Image from "next/image";
@@ -16,6 +10,12 @@ import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormContainer, FormItem } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStockStatusUiList } from "@/features/device";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
@@ -144,24 +144,26 @@ export function UpdateStockStatus() {
         }
         sideClassName="z-[50]"
       >
-        <Dropdown>
-          <DropdownToggle color="primary" size="sm">
-            修改库存状态
-          </DropdownToggle>
-          <DropdownMenu className="z-50">
+        <DropdownMenu>
+          <DropdownMenuTrigger>
+            <Button color="primary" size="sm">
+              修改库存状态
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
             {deviceStockStatusUiList.map((item) => (
-              <DropdownItem anchor={false} key={item.value}>
-                <div
-                  className="flex flex-nowrap items-center gap-3 !py-2"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setValue("snList", []);
-                    setValue("outboundType", "WHOLESALE");
-                    setValue("resellerId", "");
-                    setStatusToUpdate(item);
-                    setOpen(true);
-                  }}
-                >
+              <DropdownMenuItem
+                key={item.value}
+                onSelect={(e) => {
+                  e.stopPropagation();
+                  setValue("snList", []);
+                  setValue("outboundType", "WHOLESALE");
+                  setValue("resellerId", "");
+                  setStatusToUpdate(item);
+                  setOpen(true);
+                }}
+              >
+                <div className="flex flex-nowrap items-center gap-3">
                   <Image
                     alt={item.actionText}
                     className="size-[18px] max-w-none"
@@ -171,10 +173,10 @@ export function UpdateStockStatus() {
                   />
                   <div className="whitespace-nowrap">{item.actionText}</div>
                 </div>
-              </DropdownItem>
+              </DropdownMenuItem>
             ))}
-          </DropdownMenu>
-        </Dropdown>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </Drawer>
       <BatchActionModal<UpdateStockStatusDto>
         columns={updateStockStatusColumns}

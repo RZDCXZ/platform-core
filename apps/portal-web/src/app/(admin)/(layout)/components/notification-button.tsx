@@ -1,4 +1,3 @@
-import { Dropdown, DropdownMenu, DropdownToggle } from "@repo/ui/dropdown";
 import { Bell, X } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
 import Image from "next/image";
@@ -9,18 +8,20 @@ import avatar3Img from "@/assets/images/avatars/3.png";
 import avatar4Img from "@/assets/images/avatars/4.png";
 import avatar5Img from "@/assets/images/avatars/5.png";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 function NotificationButton() {
   return (
-    <Dropdown end vertical="bottom">
-      <DropdownToggle
-        button={false}
-        className="ui-btn ui-btn-circle ui-btn-ghost ui-btn-sm"
-      >
+    <DropdownMenu>
+      <DropdownMenuTrigger>
         <Bell size={20} />
-      </DropdownToggle>
-      <DropdownMenu className="card card-compact m-1 w-96 p-3 shadow">
-        <div className="flex items-center justify-between px-2">
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <div className="flex items-center justify-between p-2">
           <p className="text-base font-medium">Notification</p>
           <Button color="ghost" size="sm">
             <X size={16} />
@@ -107,7 +108,7 @@ function NotificationButton() {
         <hr className="border-base-content/10 -mx-2 mt-2" />
         <div className="flex items-center justify-between pt-2">
           <Button
-            className="text-primary hover:bg-primary/10"
+            className="text-base-content/80 hover:bg-base-content/10"
             color="ghost"
             size="sm"
           >
@@ -121,8 +122,8 @@ function NotificationButton() {
             Mark as read
           </Button>
         </div>
-      </DropdownMenu>
-    </Dropdown>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

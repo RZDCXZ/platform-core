@@ -1,17 +1,19 @@
 "use client";
 
 import { Avatar } from "@repo/ui/avatar";
-import { Divider } from "@repo/ui/divider";
-import {
-  Dropdown,
-  DropdownItem,
-  DropdownMenu,
-  DropdownToggle,
-} from "@repo/ui/dropdown";
-import { cn } from "@repo/ui/helpers";
 import { Building2, ChevronRight } from "@repo/ui/icons";
 import { useRouter } from "next/navigation";
 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useAuthContext } from "@/contexts/auth";
 import { routes } from "@/lib/route";
 
@@ -22,7 +24,7 @@ interface UserMenuProps {
   scope: string;
 }
 
-export function UserMenu({ className, avatar, name, scope }: UserMenuProps) {
+export function UserMenu({ avatar, name, scope }: UserMenuProps) {
   const { logout } = useAuthContext();
   const navigate = useRouter();
 
@@ -32,23 +34,17 @@ export function UserMenu({ className, avatar, name, scope }: UserMenuProps) {
   };
 
   return (
-    <Dropdown
-      className={cn("", className)}
-      data-cy="user-menu"
-      end
-      vertical="bottom"
-    >
-      <DropdownToggle button={false} color="ghost">
+    <DropdownMenu>
+      <DropdownMenuTrigger>
         <div className="flex cursor-pointer items-center gap-[6px]">
           <Avatar shape="circle" size={24} src={avatar} />
           <span className="text-base-content/85 inline-flex items-center text-[14px] leading-none">
             {name}
           </span>
         </div>
-      </DropdownToggle>
-
-      <DropdownMenu className="!top-12 flex flex-col justify-between gap-1">
-        <DropdownItem anchor={false}>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>
           <div className="flex items-center gap-4 p-2">
             <Avatar shape="circle" size={56} src={avatar} />
             <div>
@@ -61,42 +57,37 @@ export function UserMenu({ className, avatar, name, scope }: UserMenuProps) {
               </div>
             </div>
           </div>
-        </DropdownItem>
-
-        <Divider className="!my-1.5" />
-
-        <DropdownItem anchor={false} className="!mb-2">
-          <div
-            className="flex items-center justify-between"
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem
             onClick={() => {
               navigate.push(routes.apps.personal.index.path);
             }}
           >
             <div className="text-base-content/85 text-[14px]">个人信息</div>
-            <ChevronRight className="inline-block" />
-          </div>
-        </DropdownItem>
-
-        <DropdownItem anchor={false} className="mb-2">
-          <div
-            className="flex items-center justify-between"
+            <DropdownMenuShortcut>
+              <ChevronRight className="inline-block" />
+            </DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem
             onClick={() => {
               navigate.push(routes.apps.personal.password.index.path);
             }}
           >
             <div className="text-base-content/85 text-[14px]">修改密码</div>
-            <ChevronRight className="inline-block" />
-          </div>
-        </DropdownItem>
-
-        <Divider className="!my-1.5" />
-
-        <DropdownItem anchor={false} className="text-error flex items-center">
-          <div className="text-error/85" data-cy="logout" onClick={onLogout}>
+            <DropdownMenuShortcut>
+              <ChevronRight className="inline-block" />
+            </DropdownMenuShortcut>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={onLogout}>
+          <div className="text-error/85" data-cy="logout">
             退出登录
           </div>
-        </DropdownItem>
-      </DropdownMenu>
-    </Dropdown>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

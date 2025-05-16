@@ -60,7 +60,7 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
         end
         open={isOpen}
         side={
-          <div className="!bg-base-100 flex h-full w-[380px] flex-col text-[14px]">
+          <div className="flex h-full w-[380px] flex-col !bg-white text-[14px]">
             <div className="flex-1">
               <div className="text-md px-6 py-4 font-bold">零售数据同步</div>
               <form className="px-6 py-4">
