@@ -3,8 +3,12 @@
 import { copyToClipboard } from "@repo/ts-utils/helpers";
 import { Description, DescriptionTitle } from "@repo/ui/description";
 import { Copy } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
 
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 
 import { ContentCard } from "./content.card";
@@ -18,16 +22,23 @@ function AIoTStateCard({ gearStateResult }: { gearStateResult?: unknown }) {
           title={
             <div className="flex items-center justify-start">
               AIoT 实时状态
-              <Tooltip dataTheme="light" message="复制" position="top">
-                <Copy
-                  className="cursor-pointer bg-[#e1e3e8] pl-2 text-[#005bf6]"
-                  onClick={() => {
-                    if (gearStateResult) {
-                      copyToClipboard(JSON.stringify(gearStateResult, null, 2));
-                      toaster.success("复制成功");
-                    }
-                  }}
-                />
+              <Tooltip>
+                <TooltipTrigger>
+                  <Copy
+                    className="cursor-pointer bg-[#e1e3e8] pl-2 text-[#005bf6]"
+                    onClick={() => {
+                      if (gearStateResult) {
+                        copyToClipboard(
+                          JSON.stringify(gearStateResult, null, 2),
+                        );
+                        toaster.success("复制成功");
+                      }
+                    }}
+                  />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>复制</p>
+                </TooltipContent>
               </Tooltip>
             </div>
           }

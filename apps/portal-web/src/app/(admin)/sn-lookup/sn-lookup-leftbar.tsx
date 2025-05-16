@@ -3,9 +3,13 @@
 import { cn } from "@repo/ui/helpers";
 import { Trash2, AlertCircle } from "@repo/ui/icons";
 import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
-import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { routes } from "@/lib/route";
 
 import { useSnLookup } from "./use-sn-lookup";
@@ -76,8 +80,14 @@ export function SnLookupLeftbar() {
         >
           <div className="flex items-center gap-3">
             <span>SN 检索</span>
-            <Tooltip className="secondary" message="历史记录为本地记录">
-              <AlertCircle size={20} />
+
+            <Tooltip>
+              <TooltipTrigger>
+                <AlertCircle size={20} />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>历史记录为本地记录</p>
+              </TooltipContent>
             </Tooltip>
           </div>
         </Link>
@@ -108,8 +118,14 @@ export function SnLookupLeftbar() {
         >
           <div className="flex items-center gap-3">
             <span>订单号检索</span>
-            <Tooltip className="secondary" message="历史记录为本地记录">
-              <AlertCircle size={20} />
+
+            <Tooltip>
+              <TooltipTrigger>
+                <AlertCircle size={20} />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>历史记录为本地记录</p>
+              </TooltipContent>
             </Tooltip>
           </div>
         </Link>

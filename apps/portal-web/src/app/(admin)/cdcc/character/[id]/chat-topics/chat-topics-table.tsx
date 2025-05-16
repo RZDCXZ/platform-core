@@ -4,10 +4,14 @@ import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { X, ArrowUpDown } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Tooltip } from "@repo/ui/tooltip";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
 
@@ -58,23 +62,23 @@ function ChatTopicTable() {
             <div className="inline-flex items-center gap-3" />
             <div className="inline-flex items-center gap-3">
               <PermissionGuard requiredPermissions={[permissions.cdcc.sort]}>
-                <Tooltip
-                  message={
-                    listedCount > 0
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Button
+                      aria-label="Show role"
+                      color="ghost"
+                      disabled={!listedCount}
+                      onClick={showSortChatTopicModal}
+                      size="sm"
+                    >
+                      <ArrowUpDown size={24} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    {listedCount > 0
                       ? "调整已上架聊天主题展示顺序"
-                      : "仅可对已上架聊天主题进行顺序调整"
-                  }
-                  position="top"
-                >
-                  <Button
-                    aria-label="Show role"
-                    color="ghost"
-                    disabled={!listedCount}
-                    onClick={showSortChatTopicModal}
-                    size="sm"
-                  >
-                    <ArrowUpDown size={24} />
-                  </Button>
+                      : "仅可对已上架聊天主题进行顺序调整"}
+                  </TooltipContent>
                 </Tooltip>
               </PermissionGuard>
               <PermissionGuard requiredPermissions={[permissions.cdcc.publish]}>

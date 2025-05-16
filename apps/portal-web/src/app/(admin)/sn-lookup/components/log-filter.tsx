@@ -5,10 +5,14 @@ import { Card, CardBody } from "@repo/ui/cards";
 import { DatePicker } from "@repo/ui/date-picker";
 import { FormSelect } from "@repo/ui/forms";
 import { Bug } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { DeviceLogType } from "@/features/device-logs";
 import { deviceLogTypeUiList } from "@/features/device-logs";
 import { useToast } from "@/hooks/use-toast";
@@ -69,18 +73,19 @@ export function LogFilter() {
             下一页
           </Button>
 
-          <Tooltip
-            dataTheme="light"
-            message="复制内容并发送给工程师检查"
-            position="top"
-          >
-            <Bug
-              className="ml-2 size-5 cursor-pointer"
-              onClick={() => {
-                copyToClipboard(generateLogUrl());
-                toaster.success("链接已复制到剪贴板");
-              }}
-            />
+          <Tooltip>
+            <TooltipTrigger>
+              <Bug
+                className="ml-2 size-5 cursor-pointer"
+                onClick={() => {
+                  copyToClipboard(generateLogUrl());
+                  toaster.success("链接已复制到剪贴板");
+                }}
+              />
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>复制内容并发送给工程师检查</p>
+            </TooltipContent>
           </Tooltip>
         </div>
       </CardBody>

@@ -2,11 +2,15 @@
 
 import { createColumnHelper } from "@repo/ui/data-table";
 import { Smile } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Partner } from "@/features/partner";
 import { routes } from "@/lib/route";
 
@@ -47,15 +51,15 @@ function PartnerTableAction({ id }: { id: string }) {
           aria-label="Show partner link"
           href={routes.apps.dcpam.partner.character.view.path(id)}
         >
-          <Tooltip
-            color="secondary"
-            dataTheme="light"
-            message="角色"
-            position="top"
-          >
-            <Button aria-label="Show role" color="ghost" size="sm">
-              <Smile className="text-base-content/70" size={16} />
-            </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show role" color="ghost" size="sm">
+                <Smile className="text-base-content/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>角色</p>
+            </TooltipContent>
           </Tooltip>
         </Link>
       </PermissionGuard>

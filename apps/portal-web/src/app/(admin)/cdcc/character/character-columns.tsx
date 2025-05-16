@@ -4,12 +4,16 @@ import { createColumnHelper } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { DiscAlbum, MessageCircleHeart } from "@repo/ui/icons";
 import { TextTruncate } from "@repo/ui/text-truncate";
-import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
@@ -85,15 +89,13 @@ function CharacterTableAction({ id }: { id: string }) {
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
         <Link aria-label="Show partner link" href={`#/${id}`}>
-          <Tooltip
-            color="secondary"
-            dataTheme="light"
-            message="专辑"
-            position="top"
-          >
-            <Button aria-label="Show role" color="ghost" size="sm">
-              <DiscAlbum className="text-base-content/70" size={16} />
-            </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show role" color="ghost" size="sm">
+                <DiscAlbum className="text-base-content/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>专辑</TooltipContent>
           </Tooltip>
         </Link>
       </PermissionGuard>
@@ -102,15 +104,16 @@ function CharacterTableAction({ id }: { id: string }) {
           aria-label="Show partner link"
           href={routes.apps.cdcc.chatTopics.character.view.path(id)}
         >
-          <Tooltip
-            color="secondary"
-            dataTheme="light"
-            message="聊天主题"
-            position="top"
-          >
-            <Button aria-label="Show role" color="ghost" size="sm">
-              <MessageCircleHeart className="text-base-content/70" size={16} />
-            </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show role" color="ghost" size="sm">
+                <MessageCircleHeart
+                  className="text-base-content/70"
+                  size={16}
+                />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>聊天主题</TooltipContent>
           </Tooltip>
         </Link>
       </PermissionGuard>

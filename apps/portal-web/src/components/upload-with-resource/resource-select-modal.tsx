@@ -7,7 +7,6 @@ import { X } from "@repo/ui/icons";
 import { Input } from "@repo/ui/input";
 import { LoadingOverlay } from "@repo/ui/loading";
 import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Tooltip } from "@repo/ui/tooltip";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -16,6 +15,12 @@ import {
 } from "@/app/(admin)/action";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Resource } from "@/features/resource";
 import type { PresetLabelKey, ResourceLabel } from "@/features/resource-label";
 
@@ -249,25 +254,32 @@ export function ResourceSelectModal({
               </div>
               <div className="flex flex-wrap gap-2">
                 {resources.map((item) => (
-                  <Tooltip key={item.id} message={item.name}>
-                    <FilePreview
-                      className="hover:!border-primary !h-16 !w-16 cursor-pointer hover:!border"
-                      controllPreview
-                      file={item.url || ""}
-                      onClick={() => {
-                        setPreviewingId(item.id);
-                      }}
-                      onClosePreview={() => {
-                        setPreviewingId(null);
-                      }}
-                      onDoubleClick={() => {
-                        modalRef.current?.close();
-                        onSelcted?.(item.url || "");
-                      }}
-                      showPreview={previewingId === item.id}
-                      thumbnailClassName="w-full h-full object-cover"
-                    />
-                  </Tooltip>
+                  <TooltipProvider key={item.id}>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <FilePreview
+                          className="hover:!border-primary !h-16 !w-16 cursor-pointer hover:!border"
+                          controllPreview
+                          file={item.url || ""}
+                          onClick={() => {
+                            setPreviewingId(item.id);
+                          }}
+                          onClosePreview={() => {
+                            setPreviewingId(null);
+                          }}
+                          onDoubleClick={() => {
+                            modalRef.current?.close();
+                            onSelcted?.(item.url || "");
+                          }}
+                          showPreview={previewingId === item.id}
+                          thumbnailClassName="w-full h-full object-cover"
+                        />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{item.name}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
                 ))}
               </div>
             </div>

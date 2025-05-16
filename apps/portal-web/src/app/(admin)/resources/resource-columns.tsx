@@ -4,12 +4,16 @@ import { ymdhms } from "@repo/ts-utils/helpers";
 import { createColumnHelper } from "@repo/ui/data-table";
 import { FileThumbnail } from "@repo/ui/file-preview";
 import { Eye, Pencil, Trash } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Resource } from "@/features/resource";
 import { permissions, routes } from "@/lib/route";
 
@@ -50,8 +54,15 @@ export const getResourceColumns = ({
   columnHelper.accessor("contentType", {
     header: "文件类型",
     cell: ({ row }) => (
-      <Tooltip message={row.original.contentType || ""}>
-        <div className="max-w-[200px] truncate">{row.original.contentType}</div>
+      <Tooltip>
+        <TooltipTrigger>
+          <div className="max-w-[200px] truncate">
+            {row.original.contentType}
+          </div>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{row.original.contentType || ""}</p>
+        </TooltipContent>
       </Tooltip>
     ),
   }),

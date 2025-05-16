@@ -4,12 +4,16 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/helpers";
 import { CirclePlus } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
 import { Tree } from "@repo/ui/tree";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Namespace } from "@/features/namespace";
 import { buildTree } from "@/features/namespace/helper";
 import { routes } from "@/lib/route";
@@ -67,13 +71,18 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
   return (
     <div className={cn("space-y-2 pt-5", className)} data-cy="namespace-tree">
       <div className="absolute left-5 top-10 h-6 w-[200px] text-[24px] font-semibold leading-6">
-        <Tooltip className="size-full" message={myScope} position="top">
-          <div
-            className="w-full cursor-pointer overflow-hidden text-ellipsis"
-            onClick={handleClickTitle}
-          >
-            {myScope}
-          </div>
+        <Tooltip>
+          <TooltipTrigger>
+            <div
+              className="w-full cursor-pointer overflow-hidden text-ellipsis"
+              onClick={handleClickTitle}
+            >
+              {myScope}
+            </div>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>{myScope}</p>
+          </TooltipContent>
         </Tooltip>
       </div>
       <div className="h-6" />

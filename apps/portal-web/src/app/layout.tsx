@@ -6,6 +6,7 @@ import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
 
 import { ThemeProvider } from "@/components/theme";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { AccessControl } from "@/contexts/access-control";
 import { AuthContextProvider } from "@/contexts/auth";
 import { GlobalContextProvider } from "@/contexts/global";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: any }) {
           <GlobalContextProvider>
             <AuthContextProvider>
               <AccessControl>
-                <div className="js-auth-provider">{children}</div>
+                <TooltipProvider>{children}</TooltipProvider>
               </AccessControl>
             </AuthContextProvider>
             <Toaster className="toaster-container" richColors />

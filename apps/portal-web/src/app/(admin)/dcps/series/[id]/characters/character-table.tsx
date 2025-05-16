@@ -4,12 +4,16 @@ import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { X, ArrowUpDown } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Tooltip } from "@repo/ui/tooltip";
 
 import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
 
@@ -62,23 +66,25 @@ function CharacterTableInSeries() {
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-3" />
               <div className="inline-flex items-center gap-3">
-                <Tooltip
-                  message={
-                    listedCount > 0
-                      ? "调整已上架角色展示顺序"
-                      : "仅可对已上架角色进行顺序调整"
-                  }
-                  position="top"
-                >
-                  <Button
-                    aria-label="Show role"
-                    color="ghost"
-                    disabled={!listedCount}
-                    onClick={showSortCharacterModal}
-                    size="sm"
-                  >
-                    <ArrowUpDown size={24} />
-                  </Button>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Button
+                      aria-label="Show role"
+                      color="ghost"
+                      disabled={!listedCount}
+                      onClick={showSortCharacterModal}
+                      size="sm"
+                    >
+                      <ArrowUpDown size={24} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>
+                      {listedCount > 0
+                        ? "调整已上架角色展示顺序"
+                        : "仅可对已上架角色进行顺序调整"}
+                    </p>
+                  </TooltipContent>
                 </Tooltip>
 
                 <Button
