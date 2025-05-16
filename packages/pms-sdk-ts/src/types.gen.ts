@@ -1787,6 +1787,22 @@ export type ListDeviceGenRecordsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 保修天数
          */
         guaranteeDays?: number;
@@ -1797,6 +1813,22 @@ export type ListDeviceGenRecordsData = {
          * SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码
          */
         sku?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -1866,6 +1898,22 @@ export type ListDeviceSeriesData = {
          */
         bu?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -1881,6 +1929,22 @@ export type ListDeviceSeriesData = {
          * 系列模型编号
          */
         seriesNo?: Array<(number)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -1899,6 +1963,22 @@ export type CountDeviceSeriesData = {
          */
         bu?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -1914,6 +1994,22 @@ export type CountDeviceSeriesData = {
          * 系列模型编号
          */
         seriesNo?: Array<(number)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -1979,6 +2075,22 @@ export type ListDeviceSellersData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -1994,6 +2106,22 @@ export type ListDeviceSellersData = {
          * 销售渠道编号
          */
         sellerNo?: number;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -2059,6 +2187,22 @@ export type ListDeviceMfrsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -2074,6 +2218,22 @@ export type ListDeviceMfrsData = {
          * 生产商编号
          */
         mfrNo?: number;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -2162,6 +2322,22 @@ export type ListDevicesData = {
          * 激活城市
          */
         activateCity?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * 设备 eid
          */
@@ -2254,6 +2430,22 @@ export type ListDevicesData = {
          * 用户 id
          */
         uid?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -2356,6 +2548,22 @@ export type AggregateDevicesData = {
          */
         activateCity?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 设备 eid
          */
         eid?: Array<(string)>;
@@ -2447,6 +2655,22 @@ export type AggregateDevicesData = {
          * 用户 id
          */
         uid?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -2638,6 +2862,22 @@ export type ListStockTxnData = {
          * 操作员的用户ID
          */
         uid?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -2686,6 +2926,22 @@ export type ListResellerData = {
          */
         bu?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * ID精确查询
          */
         id?: string;
@@ -2717,6 +2973,22 @@ export type ListResellerData = {
          * 名称模糊查询
          */
         name_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -2806,6 +3078,22 @@ export type ListMaterialsData = {
          */
         code?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -2825,6 +3113,22 @@ export type ListMaterialsData = {
          * 物料分类
          */
         type?: MaterialType;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -2986,6 +3290,22 @@ export type ListProductsData = {
          */
         code?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -3009,6 +3329,22 @@ export type ListProductsData = {
          * SPU
          */
         spu?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -3031,6 +3367,22 @@ export type CountProductData = {
          */
         code?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -3054,6 +3406,22 @@ export type CountProductData = {
          * SPU
          */
         spu?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -3367,6 +3735,22 @@ export type ListLeadsData = {
          * 邮箱 模糊查询
          */
         email_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -3459,6 +3843,22 @@ export type ListMarkdownContentsData = {
          * 文档名称 模糊查询
          */
         name_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -3551,6 +3951,22 @@ export type ListStockSnapshotData = {
          * 排序参数
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'cutoffTime' | '-cutoffTime';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
         cutoffTime?: Date;
         /**
          * 截止时间大于等于该时间
@@ -3584,6 +4000,22 @@ export type ListStockSnapshotData = {
          * SKU
          */
         sku?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 

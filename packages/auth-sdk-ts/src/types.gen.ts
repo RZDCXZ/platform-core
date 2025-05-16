@@ -1444,6 +1444,22 @@ export type ListNamespacesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * ns 单个或者批量查询
          */
         key?: Array<(string)>;
@@ -1463,6 +1479,22 @@ export type ListNamespacesData = {
          * parent scope
          */
         parent_scope?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -1477,6 +1509,22 @@ export type CountNamespacesData = {
          */
         _count?: boolean;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * ns 单个或者批量查询
          */
         key?: Array<(string)>;
@@ -1496,6 +1544,22 @@ export type CountNamespacesData = {
          * parent scope
          */
         parent_scope?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -1556,6 +1620,22 @@ export type ListScopesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * ns 单个或者批量查询
          */
         key?: Array<(string)>;
@@ -1571,6 +1651,22 @@ export type ListScopesData = {
          * parent
          */
         parent?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 
@@ -1644,6 +1740,22 @@ export type ListSessionsData = {
          */
         client?: string;
         /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
          * 用 key 进行查询
          */
         key?: string;
@@ -1671,6 +1783,22 @@ export type ListSessionsData = {
          * 用户 ID
          */
         uid?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
     };
 };
 

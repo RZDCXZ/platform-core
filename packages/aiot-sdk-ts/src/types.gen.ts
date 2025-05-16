@@ -646,19 +646,19 @@ export type ListProjectsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 创建时间小于等于
+         * 更新时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -682,19 +682,19 @@ export type ListProjectsData = {
          */
         name_like?: string;
         /**
-         * 更新时间大于
+         * 更新时间大于该时间
          */
         updateAt_gt?: Date;
         /**
-         * 更新时间大于等于
+         * 更新时间大于等于该时间
          */
         updateAt_gte?: Date;
         /**
-         * 更新时间小于
+         * 更新时间小于该时间
          */
         updateAt_lt?: Date;
         /**
-         * 更新时间小于等于
+         * 更新时间小于等于该时间
          */
         updateAt_lte?: Date;
     };
@@ -787,19 +787,19 @@ export type ListProjectGearsData = {
          */
         bindTo?: string;
         /**
-         * 创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 创建时间小于等于
+         * 更新时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -831,19 +831,19 @@ export type ListProjectGearsData = {
          */
         sn?: Array<(string)>;
         /**
-         * 更新时间大于
+         * 更新时间大于该时间
          */
         updateAt_gt?: Date;
         /**
-         * 更新时间大于等于
+         * 更新时间大于等于该时间
          */
         updateAt_gte?: Date;
         /**
-         * 更新时间小于
+         * 更新时间小于该时间
          */
         updateAt_lt?: Date;
         /**
-         * 更新时间小于等于
+         * 更新时间小于等于该时间
          */
         updateAt_lte?: Date;
         userScope?: string;
@@ -1159,19 +1159,19 @@ export type ListProjectAgentsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 创建时间小于等于
+         * 更新时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1183,19 +1183,19 @@ export type ListProjectAgentsData = {
          */
         id?: Array<(string)>;
         /**
-         * 更新时间大于
+         * 更新时间大于该时间
          */
         updateAt_gt?: Date;
         /**
-         * 更新时间大于等于
+         * 更新时间大于等于该时间
          */
         updateAt_gte?: Date;
         /**
-         * 更新时间小于
+         * 更新时间小于该时间
          */
         updateAt_lt?: Date;
         /**
-         * 更新时间小于等于
+         * 更新时间小于等于该时间
          */
         updateAt_lte?: Date;
     };
