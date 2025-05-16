@@ -18,6 +18,7 @@ import {
 } from "src/config/constants";
 import { DeviceLogService } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { MqttService } from "src/mqtt/mqtt.service";
 import { OrderService } from "src/order";
 import { PlanService } from "src/plan";
 import {
@@ -126,6 +127,12 @@ describe("VirtualDeviceService", () => {
           provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
+          },
+        },
+        {
+          provide: MqttService,
+          useValue: {
+            publish: jest.fn(),
           },
         },
       ],

@@ -10,6 +10,7 @@ import {
   EVENT_CHAT_TOPIC_DELETED,
   EVENT_CHAT_TOPIC_UPDATED,
 } from "src/config/constants";
+import { MqttService } from "src/mqtt/mqtt.service";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 
 import {
@@ -112,6 +113,12 @@ describe("ChatTopicService", () => {
           provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
+          },
+        },
+        {
+          provide: MqttService,
+          useValue: {
+            publish: jest.fn(),
           },
         },
       ],

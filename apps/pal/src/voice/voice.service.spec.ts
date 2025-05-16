@@ -10,6 +10,7 @@ import {
   EVENT_VOICE_DELETED,
   EVENT_VOICE_UPDATED,
 } from "src/config/constants";
+import { MqttService } from "src/mqtt/mqtt.service";
 import { TtsModel, TtsModelSchema, TtsModelService } from "src/tts-model";
 
 import { CreateVoiceDto } from "./dto/create-voice.dto";
@@ -68,6 +69,12 @@ describe("voiceService", () => {
           provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
+          },
+        },
+        {
+          provide: MqttService,
+          useValue: {
+            publish: jest.fn(),
           },
         },
       ],
