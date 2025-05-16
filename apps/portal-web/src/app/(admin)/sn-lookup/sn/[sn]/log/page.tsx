@@ -1,4 +1,4 @@
-import { Tab, Tabs } from "@repo/ui/tabs";
+import Link from "next/link";
 
 import { getGearIdBySn, listLogsAction } from "@/app/(admin)/sn-lookup/action";
 import { LogFilter } from "@/app/(admin)/sn-lookup/components/log-filter";
@@ -6,6 +6,7 @@ import { LogTable } from "@/app/(admin)/sn-lookup/components/log-table";
 import { toLogQuery } from "@/app/(admin)/sn-lookup/helper";
 import { LogProvider } from "@/app/(admin)/sn-lookup/use-log";
 import { PageContainer } from "@/components/page-container";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { settings } from "@/config";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -46,11 +47,15 @@ async function SnLogPage(props: {
       title={`设备 SN: ${params.sn}`}
     >
       <div className="space-y-6">
-        <Tabs className="w-fit !bg-white !p-0" variant="boxed">
-          <Tab href={routes.apps.snLookup.sn.baseInfo.path(params.sn)}>
-            基本信息
-          </Tab>
-          <Tab active>日志</Tab>
+        <Tabs defaultValue="logs" className="w-fit">
+          <TabsList>
+            <TabsTrigger value="base-info" asChild>
+              <Link href={routes.apps.snLookup.sn.baseInfo.path(params.sn)}>
+                基本信息
+              </Link>
+            </TabsTrigger>
+            <TabsTrigger value="logs">日志</TabsTrigger>
+          </TabsList>
         </Tabs>
         <LogProvider
           adminWebEndpoint={settings.adminWeb.endpoint}

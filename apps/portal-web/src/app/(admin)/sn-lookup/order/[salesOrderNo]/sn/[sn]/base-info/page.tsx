@@ -1,4 +1,4 @@
-import { Tab, Tabs } from "@repo/ui/tabs";
+import Link from "next/link";
 
 import { getAllCardInfo } from "@/app/(admin)/sn-lookup/action";
 import { AIoTStateCard } from "@/app/(admin)/sn-lookup/components/aiot-state.card";
@@ -11,6 +11,7 @@ import { ProductCard } from "@/app/(admin)/sn-lookup/components/product.card";
 import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
 import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
 import { PageContainer } from "@/components/page-container";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
 
 import type { Metadata } from "next";
@@ -57,16 +58,20 @@ async function SnBaseInfoPage(props: {
       title={`设备 SN: ${params.sn}`}
     >
       <div className="space-y-6">
-        <Tabs className="w-fit !bg-white !p-0" variant="boxed">
-          <Tab active>基本信息</Tab>
-          <Tab
-            href={routes.apps.snLookup.order.sn.log.path(
-              params.salesOrderNo,
-              params.sn,
-            )}
-          >
-            日志
-          </Tab>
+        <Tabs defaultValue="base-info" className="w-fit">
+          <TabsList>
+            <TabsTrigger value="base-info">基本信息</TabsTrigger>
+            <TabsTrigger value="logs" asChild>
+              <Link
+                href={routes.apps.snLookup.order.sn.log.path(
+                  params.salesOrderNo,
+                  params.sn,
+                )}
+              >
+                日志
+              </Link>
+            </TabsTrigger>
+          </TabsList>
         </Tabs>
         <div className="flex flex-wrap items-start gap-6">
           <SnCard snInfo={snInfo} />
