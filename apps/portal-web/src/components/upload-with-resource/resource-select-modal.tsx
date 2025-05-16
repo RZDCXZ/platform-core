@@ -85,6 +85,7 @@ export function ResourceSelectModal({
   );
 
   useEffect(() => {
+    if (!presetLabelKeys.length) return;
     setLoading(true);
     listPresetResourceLabelByPartner(presetLabelKeys)
       .then((res) => {
@@ -109,6 +110,7 @@ export function ResourceSelectModal({
   }, [open]);
 
   useEffect(() => {
+    if (!selectedLabelIds.length) return;
     setLoading(true);
     const [contentNotStartTypes, contentStartTypes] = lodash.partition(
       selectedTypes.length > 0

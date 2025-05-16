@@ -3,14 +3,21 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@repo/ui/button";
 import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
+import { FormInput, FormSelect } from "@repo/ui/forms";
 import { X } from "@repo/ui/icons";
+import { LoadingOverlay } from "@repo/ui/loading";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FormContainer, FormItem } from "src/components/edit-form";
 
-import { getResourceByKey } from "@/app/(admin)/action";
+import {
+  getResourceByKey,
+  listPresetResourceLabelByPartner,
+  listResourceLabelsByPartner,
+  upsertResouce,
+} from "@/app/(admin)/action";
+import { type PresetLabelKey } from "@/features/resource-label";
 import { getUploadMetadata } from "@/lib/metadata";
 
 import {
@@ -23,19 +30,26 @@ export function ResourceInfoEditModal({
   onClose,
   onSubmit,
   defaultValues,
+  presetLabelKeys = [],
 }: {
   open: boolean;
   onClose: () => void;
-  onSubmit: (data: ResourceInfoEditSchemaType) => void;
+  onSubmit?: (data: Partial<ResourceInfoEditSchemaType>) => void;
   defaultValues?: Partial<ResourceInfoEditSchemaType>;
+  presetLabelKeys?: PresetLabelKey[];
 }) {
+  const [loading, setLoading] = useState<boolean>(true);
   const modalRef = useRef<HTMLDialogElement | null>(null);
+  const [labelOptions, setLabelOptions] = useState<
+    { label: string; value: string }[]
+  >([]);
   const { control, setValue, handleSubmit } =
     useForm<ResourceInfoEditSchemaType>({
       resolver: zodResolver(resourceInfoEditSchema),
       defaultValues: {
         settings: defaultValues?.settings,
         mimeType: defaultValues?.mimeType,
+        name: defaultValues?.name,
       },
     });
 
@@ -44,21 +58,37 @@ export function ResourceInfoEditModal({
       const metadataResponse = await getUploadMetadata(url);
       const key = metadataResponse?.Metadata?.md5;
       if (!key) {
+        setLoading(false);
         return;
       }
-
       const resourceResponse = await getResourceByKey(key);
       const resource = resourceResponse.data;
-      if (!resource) {
+      if (resource) {
+        setValue("name", resource.name);
+        setValue("key", resource.key);
+        setValue(
+          "labelIds",
+          resource.labels?.map((item) => item.id),
+        );
+        setValue("settings", resource.settings);
+        setValue("mimeType", resource.contentType);
+        setLoading(false);
         return;
       }
-      setValue("name", resource.name);
-      setValue("key", resource.key);
-      setValue("labels", resource.labels?.map((label) => label.name).join(","));
-      setValue("settings", resource.settings);
-      setValue("mimeType", resource.contentType);
+      const labels = await listPresetResourceLabelByPartner(presetLabelKeys);
+      setValue("key", key);
+      setValue(
+        "labelIds",
+        labels.data?.map((item) => item.id),
+      );
+      setValue(
+        "mimeType",
+        defaultValues?.mimeType ??
+          (metadataResponse.ContentType as string | undefined),
+      );
+      setLoading(false);
     },
-    [setValue],
+    [setValue, presetLabelKeys, defaultValues],
   );
 
   useEffect(() => {
@@ -72,8 +102,30 @@ export function ResourceInfoEditModal({
     }
   }, [open, defaultValues, setResourceInfo]);
 
-  const handleClick = handleSubmit((data) => {
-    onSubmit(data);
+  useEffect(() => {
+    const fetchLabels = async () => {
+      const labels = await listResourceLabelsByPartner({});
+      const options = labels.data?.map((label) => ({
+        label: label.name,
+        value: label.id,
+      }));
+      setLabelOptions(options || []);
+    };
+    void fetchLabels();
+  }, []);
+
+  const handleClick = handleSubmit(async (data) => {
+    const { name, key = "", labelIds, allowSync, ...rest } = data;
+    if (allowSync) {
+      await upsertResouce(key, {
+        name,
+        labelIds,
+        url: defaultValues?.url,
+        contentType: rest.mimeType,
+        settings: rest.settings,
+      });
+    }
+    onSubmit?.(rest);
     onClose();
   });
 
@@ -95,70 +147,97 @@ export function ResourceInfoEditModal({
       </ModalHeader>
 
       <ModalBody>
-        <FormContainer className="gap-8">
-          <FormItem>
-            <FormLabel htmlFor="name" title="资源名" />
-            <FormInput
-              className="w-full !border-0 focus:!outline-0"
-              control={control}
-              id="name"
-              name="name"
-              placeholder="请输入"
-              size="sm"
-            />
-          </FormItem>
-          <FormItem>
-            <FormLabel htmlFor="key" title="资源 Key" />
-            <FormInput
-              className="w-full !border-0 focus:!outline-0"
-              control={control}
-              id="key"
-              name="key"
-              placeholder="请输入"
-              size="sm"
-            />
-          </FormItem>
-          <FormItem>
-            <FormLabel htmlFor="labels" title="标签" />
-            <FormInput
-              className="w-full !border-0 focus:!outline-0"
-              control={control}
-              id="labels"
-              name="labels"
-              placeholder="请输入"
-              size="sm"
-            />
-          </FormItem>
-          <FormItem>
-            <FormLabel htmlFor="mimeType" title="文件类型" />
-            <FormInput
-              className="w-full !border-0 focus:!outline-0"
-              control={control}
-              id="mimeType"
-              name="mimeType"
-              placeholder="请输入"
-              size="sm"
-            />
-          </FormItem>
-          <FormItem>
-            <FormLabel htmlFor="settings" title="settings" />
-            <FormInput
-              className="w-full !border-0 focus:!outline-0"
-              control={control}
-              id="settings"
-              name="settings"
-              placeholder="请输入"
-              size="sm"
-            />
-          </FormItem>
-        </FormContainer>
+        <LoadingOverlay
+          className="w-full"
+          isLoading={loading}
+          overlayClassName="!bg-white/50"
+        >
+          <FormContainer className="gap-8">
+            <FormItem>
+              <FormLabel htmlFor="name" title="资源名" />
+              <FormInput
+                className="w-full !border-0 focus:!outline-0"
+                control={control}
+                id="name"
+                name="name"
+                placeholder="请输入"
+                size="sm"
+              />
+            </FormItem>
+            <FormItem>
+              <FormLabel htmlFor="key" title="资源 Key" />
+              <FormInput
+                className="w-full !border-0 focus:!outline-0"
+                control={control}
+                id="key"
+                name="key"
+                placeholder="请输入"
+                size="sm"
+              />
+            </FormItem>
+            <FormItem>
+              <FormLabel htmlFor="labelIds" title="标签" />
+              <FormSelect
+                className="w-full !border-0 focus:!outline-0"
+                control={control}
+                id="labelIds"
+                name="labelIds"
+                placeholder="请选择"
+                size="sm"
+                isMulti
+                options={labelOptions}
+              />
+            </FormItem>
+            <FormItem>
+              <FormLabel htmlFor="mimeType" title="文件类型" />
+              <FormInput
+                className="w-full !border-0 focus:!outline-0"
+                control={control}
+                id="mimeType"
+                name="mimeType"
+                placeholder="请输入"
+                size="sm"
+              />
+            </FormItem>
+            <FormItem>
+              <FormLabel htmlFor="settings" title="settings" />
+              <FormInput
+                className="w-full !border-0 focus:!outline-0"
+                control={control}
+                id="settings"
+                name="settings"
+                placeholder="请输入"
+                size="sm"
+              />
+            </FormItem>
+          </FormContainer>
+        </LoadingOverlay>
       </ModalBody>
       <ModalActions>
+        <Button
+          color="primary"
+          size="sm"
+          type="button"
+          onClick={() => {
+            setValue("allowSync", true);
+            void handleClick();
+          }}
+        >
+          确定并同步到资源库
+        </Button>
+        <Button
+          color="primary"
+          size="sm"
+          type="button"
+          onClick={() => {
+            setValue("allowSync", false);
+            void handleClick();
+          }}
+        >
+          确定
+        </Button>
         <Button color="error" size="sm" onClick={onClose}>
           取消
-        </Button>
-        <Button color="primary" size="sm" type="button" onClick={handleClick}>
-          确定
         </Button>
       </ModalActions>
     </Modal>

@@ -32,6 +32,7 @@ export interface Resource {
   updateAt?: Date;
   partner: Partner;
   key?: string;
+  settings?: string;
 }
 
 export interface ListResourceQuery {
@@ -51,6 +52,7 @@ export interface CreateResourceDto {
   contentType?: string;
   labelIds?: Array<string>;
   key?: string;
+  settings?: string;
 }
 
 export interface UpdateResourceDto {
@@ -60,4 +62,5 @@ export interface UpdateResourceDto {
   labelIds?: Array<string>;
   key?: string;
   partnerId?: string;
+  settings?: string;
 }

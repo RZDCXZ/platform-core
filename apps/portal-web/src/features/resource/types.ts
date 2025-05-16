@@ -59,6 +59,7 @@ export interface CreateResourceDto {
   contentType?: string;
   labelIds?: string[];
   key?: string;
+  settings?: string;
 }
 
 export interface UpdateResourceDto {
@@ -68,4 +69,5 @@ export interface UpdateResourceDto {
   labelIds?: string[];
   key?: string;
   partnerId?: string;
+  settings?: string;
 }

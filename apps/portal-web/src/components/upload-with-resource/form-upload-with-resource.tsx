@@ -13,8 +13,9 @@ import { ResourceInfoEditModal } from "./resource-info-edit-modal";
 import { ResourceSelectModal } from "./resource-select-modal";
 import { type ResourceInfoEditSchemaType } from "./schema";
 
-import type { ResourceSelectType } from "./resource-select-modal";
 import type { FieldPath, FieldValues } from "react-hook-form";
+// eslint-disable-next-line import/order -- disable rule for this file
+import type { ResourceSelectType } from "./resource-select-modal";
 
 type FormUploadWithResourceProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -35,6 +36,7 @@ export function FormUploadWithResource<
   ...rest
 }: FormUploadWithResourceProps<TFieldValues, TName>) {
   const { control, name } = rest;
+  const [fileName, setFileName] = useState<string>("");
   const [isEmpty, setIsEmpty] = useState<boolean>(
     rest.defaultFiles?.length === 0,
   );
@@ -53,6 +55,7 @@ export function FormUploadWithResource<
     settings: (formValues[field] as MediaAssets)[assetType]?.settings,
     mimeType: (formValues[field] as MediaAssets)[assetType]?.mimeType,
     url: (formValues[field] as MediaAssets)[assetType]?.url,
+    name: fileName,
   };
 
   const customActions: UploadMediaCustomAction[] = useMemo(
@@ -90,6 +93,7 @@ export function FormUploadWithResource<
           rest.onUploadResult?.(files);
           if (files.length) {
             setIsEmpty(false);
+            setFileName(files[0].name || "");
           }
         }}
         onDelete={() => {
@@ -119,6 +123,7 @@ export function FormUploadWithResource<
           onSubmit={(data: ResourceInfoEditSchemaType) =>
             onSyncResourceInfo?.(data)
           }
+          presetLabelKeys={presetLabelKeys}
           defaultValues={defaultResourceInfo}
         />
       ) : null}
