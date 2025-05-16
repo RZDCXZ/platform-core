@@ -13,6 +13,7 @@ import {
   Min,
 } from "class-validator";
 
+import { MediaAssets } from "src/common/media-assets.entity";
 import { Person } from "src/common/person";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
@@ -30,6 +31,36 @@ export const GenderEnum: { [K in Gender]: K } = {
   FEMALE: "FEMALE",
   UNKNOWN: "UNKNOWN",
 };
+
+export class CharacterMediaAssets {
+  /**
+   * 头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  avatar?: MediaAssets;
+
+  /**
+   * 广告头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  advertiseAvatar?: MediaAssets;
+
+  /**
+   * 肖像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  portrait?: MediaAssets;
+
+  /**
+   * 背景
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  background?: MediaAssets;
+}
 
 @SortFields(["deviceNum", "displayOrder"])
 export class PalAppCharacterDoc {
@@ -173,6 +204,13 @@ export class PalAppCharacterDoc {
   @IsOptional()
   @IsString()
   genderString?: string;
+
+  /**
+   * 媒体资源
+   */
+  @IsOptional()
+  @ApiProperty({ type: CharacterMediaAssets })
+  mediaAssets?: CharacterMediaAssets;
 }
 
 export class PalAppCharacter extends IntersectionType(
@@ -210,6 +248,7 @@ export class PalAppCharacter extends IntersectionType(
       ? PalAppVoice.transToInstance(character.voice)
       : undefined;
     palappCharacter.layout = character.layout;
+    palappCharacter.mediaAssets = character.mediaAssets;
     return removeUndefinedProperties(palappCharacter);
   }
 }

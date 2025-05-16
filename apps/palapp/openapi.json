@@ -1,5 +1,5 @@
 {
-  "hash": "946400cc64c49c42ac6f92b54adc25ed4b5390a053fd8bdcdf8ff50090f722c5",
+  "hash": "079fafd3e646b9219290a2f54a35aa6de38578197b148bef2de1c16f12a02876",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3890,6 +3890,97 @@
           "id"
         ]
       },
+      "Asset": {
+        "type": "object",
+        "properties": {
+          "mimeType": {
+            "type": "string",
+            "description": "类型"
+          },
+          "url": {
+            "type": "string",
+            "description": "地址"
+          },
+          "settings": {
+            "type": "string",
+            "description": "配置"
+          }
+        }
+      },
+      "MediaAssets": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "description": "图片",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "mp4": {
+            "description": "mp4",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "riv": {
+            "description": "riv",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          },
+          "gif": {
+            "description": "gif",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Asset"
+              }
+            ]
+          }
+        }
+      },
+      "CharacterMediaAssets": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "advertiseAvatar": {
+            "description": "广告头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "portrait": {
+            "description": "肖像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "background": {
+            "description": "背景",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
       "PalAppVoice": {
         "type": "object",
         "properties": {
@@ -3980,6 +4071,14 @@
             "items": {
               "$ref": "#/components/schemas/PalAppTag"
             }
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
           },
           "age": {
             "type": "number",
@@ -4089,9 +4188,46 @@
           "id"
         ]
       },
+      "ChatTopicMediaAssets": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "advertiseAvatar": {
+            "description": "广告头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
       "PalAppChatTopic": {
         "type": "object",
         "properties": {
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
           "avatarUrl": {
             "type": "string",
             "description": "聊天主题头像"
@@ -4115,6 +4251,14 @@
           "virtualDeviceCount": {
             "type": "number",
             "description": "设置了此聊天主题的虚拟设备数量"
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数"
           },
           "id": {
             "type": "string",

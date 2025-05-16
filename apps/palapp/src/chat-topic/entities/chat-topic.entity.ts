@@ -1,10 +1,35 @@
 import { ChatTopic } from "@haivivi/pal-sdk-ts-fetch";
-import { IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { Type } from "class-transformer";
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
+import { MediaAssets } from "src/common/media-assets.entity";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
+
+export class ChatTopicMediaAssets {
+  /**
+   * 头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  avatar?: MediaAssets;
+
+  /**
+   * 广告头像
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  advertiseAvatar?: MediaAssets;
+
+  /**
+   * 封面
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  cover?: MediaAssets;
+}
 
 @SortFields(["deviceNum", "displayOrder"])
 export class PalAppChatTopicDoc {
@@ -49,6 +74,28 @@ export class PalAppChatTopicDoc {
   @IsOptional()
   @IsNumber()
   virtualDeviceCount?: number;
+
+  /**
+   * 媒体资源
+   */
+  @IsOptional()
+  @ApiProperty({ type: ChatTopicMediaAssets })
+  mediaAssets?: ChatTopicMediaAssets;
+
+  /**
+   * 主题颜色
+   */
+  @IsOptional()
+  @IsString()
+  themeColor?: string;
+
+  /**
+   * 触发器总数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  triggerCount?: number;
 }
 
 export class PalAppChatTopic extends IntersectionType(
@@ -69,6 +116,9 @@ export class PalAppChatTopic extends IntersectionType(
     palappChatTopic.id = chatTopic.id;
     palappChatTopic.updateAt = chatTopic.updateAt;
     palappChatTopic.updateBy = chatTopic.updateBy;
+    palappChatTopic.mediaAssets = chatTopic.mediaAssets;
+    palappChatTopic.themeColor = chatTopic.themeColor;
+    palappChatTopic.triggerCount = chatTopic.triggerCount;
     return removeUndefinedProperties(palappChatTopic);
   }
 }
