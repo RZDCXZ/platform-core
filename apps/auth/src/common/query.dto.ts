@@ -1,5 +1,11 @@
 import { Transform, Type } from "class-transformer";
-import { IsBoolean, IsNumber, IsOptional, IsString } from "class-validator";
+import {
+  IsBoolean,
+  IsDate,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 export class QueryDto {
   /**
@@ -31,4 +37,68 @@ export class QueryDto {
   @IsBoolean()
   @Transform(({ value }) => value !== "false")
   _count?: boolean = true;
+
+  /**
+   * 创建时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "createAt_gte"?: Date;
+
+  /**
+   * 创建时间大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "createAt_gt"?: Date;
+
+  /**
+   * 创建时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "createAt_lt"?: Date;
+
+  /**
+   * 更新时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "createAt_lte"?: Date;
+
+  /**
+   * 更新时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "updateAt_gte"?: Date;
+
+  /**
+   * 更新时间大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "updateAt_gt"?: Date;
+
+  /**
+   * 更新时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "updateAt_lt"?: Date;
+
+  /**
+   * 更新时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "updateAt_lte"?: Date;
 }

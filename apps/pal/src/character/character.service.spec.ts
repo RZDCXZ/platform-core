@@ -12,6 +12,7 @@ import {
   EVENT_CHARACTER_DELETED,
   EVENT_CHARACTER_UPDATED,
 } from "src/config/constants";
+import { MqttService } from "src/mqtt/mqtt.service";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
@@ -159,6 +160,12 @@ describe("CharacterService", () => {
           provide: "MQTT_CLIENT",
           useValue: {
             emit: jest.fn(),
+          },
+        },
+        {
+          provide: MqttService,
+          useValue: {
+            publish: jest.fn(),
           },
         },
       ],

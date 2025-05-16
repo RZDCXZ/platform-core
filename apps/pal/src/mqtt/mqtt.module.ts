@@ -3,6 +3,8 @@ import { ClientsModule, Transport } from "@nestjs/microservices";
 
 import { settings } from "src/config";
 
+import { MqttService } from "./mqtt.service";
+
 @Module({
   imports: [
     ClientsModule.register([
@@ -17,6 +19,7 @@ import { settings } from "src/config";
       },
     ]),
   ],
-  exports: [ClientsModule],
+  providers: [MqttService],
+  exports: [ClientsModule, MqttService],
 })
 export class MqttModule {}
