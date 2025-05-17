@@ -42,7 +42,12 @@ export class ResellerService {
   }
 
   getByNameAndBu(name: string, bu: string): Promise<ResellerDocument> {
-    return this.resellerModel.findOne({ name, bu }).exec();
+    return this.resellerModel
+      .findOne({
+        name,
+        bu,
+      })
+      .exec();
   }
 
   update(id: string, updateDto: UpdateResellerDto): Promise<ResellerDocument> {

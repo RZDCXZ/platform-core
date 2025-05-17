@@ -1,14 +1,22 @@
+import fs from "fs";
+
 import { INestApplication } from "@nestjs/common";
-import { JwtService } from "@nestjs/jwt";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { JwtModule, JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
-import { Types, Connection } from "mongoose";
+import { Connection, Types } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AccessControlModule, PmsAccessControlGuard } from "src/access-control";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
-import { ProductService } from "src/product";
+import { DeviceModule } from "src/device";
+import { HelloController } from "src/hello.controller";
+import { MaterialModule } from "src/material";
+import { ProductModule, ProductService } from "src/product";
+import { ResellerModule } from "src/reseller";
 
 describe("Access control (e2e)", () => {
   let app: INestApplication;
@@ -19,7 +27,37 @@ describe("Access control (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AccessControlModule,
+        ProductModule,
+        MaterialModule,
+        DeviceModule,
+        ResellerModule,
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+      ],
+      controllers: [HelloController],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+        {
+          provide: APP_GUARD,
+          useFactory: (reflector, accessControlService) =>
+            new PmsAccessControlGuard(reflector, accessControlService),
+          inject: [Reflector, AccessControlService],
+        },
+      ],
     })
       .overrideProvider(AccessControlService)
       .useFactory({
@@ -54,7 +92,7 @@ describe("Access control (e2e)", () => {
     await app.close();
   });
 
-  it(`access control for public api`, async () => {
+  it("access control for public api", async () => {
     await request(app.getHttpServer())
       .get("/hello")
       .set("Content-Type", "application/json")
@@ -62,7 +100,7 @@ describe("Access control (e2e)", () => {
       .expect(200);
   });
 
-  it(`access control for protected api`, async () => {
+  it("access control for protected api", async () => {
     const product = await productService.create({
       name: "test",
       sku: "sku",
@@ -84,7 +122,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { super: true },
-          { expiresIn: "10s", subject: new Types.ObjectId().toString() },
+          {
+            expiresIn: "10s",
+            subject: new Types.ObjectId().toString(),
+          },
         )}`,
       )
       .expect(200);
@@ -99,7 +140,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["pms:user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["pms:user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
 
@@ -109,7 +156,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["pms:user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["pms:user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(200);
 
@@ -120,7 +173,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
 
@@ -131,7 +190,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["pms:user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["pms:user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
   });

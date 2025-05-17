@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import { PageContainer } from "@/components/page-container";
 import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
@@ -15,6 +14,8 @@ import {
 import { ChatTopicTable } from "./chat-topics-table";
 import ChatTopicSearchBar from "./chat-topics.search";
 import { ChatTopicProvider } from "./use-chat-topics";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "角色管理 - Portal",
@@ -50,12 +51,18 @@ async function ChatTopicListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "角色数字内容配置", active: true },
+        {
+          label: "角色数字内容配置",
+          active: true,
+        },
         {
           label: "角色列表",
           path: routes.apps.cdcc.index.path,
         },
-        { label: "聊天主题配置", active: true },
+        {
+          label: "聊天主题配置",
+          active: true,
+        },
       ]}
       title="聊天主题配置"
     >

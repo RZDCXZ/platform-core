@@ -9,9 +9,8 @@ import { IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { PlanDoc } from "../entities/plan.entity";
-
 import { UpdatePlanDto } from "./update-plan.dto";
+import { PlanDoc } from "../entities/plan.entity";
 
 const sortParams = getSortParams(PlanDoc);
 export class ListPlanQuery extends IntersectionType(

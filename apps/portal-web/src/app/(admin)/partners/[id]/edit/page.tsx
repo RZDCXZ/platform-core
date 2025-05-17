@@ -1,5 +1,4 @@
 import { toShortMongoId } from "@repo/ts-utils/helpers";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import {
@@ -15,6 +14,8 @@ import { routes } from "@/lib/route";
 
 import { EditPartner } from "./edit-partner";
 import { EditPartnerProvider } from "./use-edit-partner";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "编辑合作伙伴",
@@ -41,12 +42,18 @@ async function EditPartnerPage({ params }: { params: { id: string } }) {
     <div>
       <PageTitle
         breadCrumbItems={[
-          { label: "合作伙伴管理", path: routes.apps.partner.index.path },
+          {
+            label: "合作伙伴管理",
+            path: routes.apps.partner.index.path,
+          },
           {
             label: toShortMongoId(params.id),
             path: routes.apps.partner.show.path(params.id),
           },
-          { label: "编辑", active: true },
+          {
+            label: "编辑",
+            active: true,
+          },
         ]}
         title="编辑合作伙伴"
       />

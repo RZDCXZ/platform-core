@@ -1,11 +1,11 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { Children, cloneElement, forwardRef } from "react";
 
-import { cn } from "../../helpers";
-import type { ComponentSize, IComponentBaseProps } from "../types";
-
-import type { RatingItemProps } from "./rating-item";
 import RatingItem from "./rating-item";
+import { cn } from "../../helpers";
+
+import type { ComponentSize, IComponentBaseProps } from "../types";
+import type { RatingItemProps } from "./rating-item";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type RatingProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"> &
   IComponentBaseProps & {

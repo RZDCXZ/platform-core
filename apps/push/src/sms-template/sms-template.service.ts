@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -9,9 +8,8 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
-import { ProviderService } from "src/provider/provider.service";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
 import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
@@ -26,57 +24,25 @@ export class SMSTemplateService {
   constructor(
     @InjectModel(SMSTemplate.name)
     private readonly SMSTemplateModel: Model<SMSTemplateDocument>,
-    private readonly projectService: ProjectService,
-    private readonly providerService: ProviderService,
   ) {}
 
-  async checkParams(dto: CreateSMSTemplateDto | UpdateSMSTemplateDto) {
-    if (dto.projectId) {
-      const project = await this.projectService.get(dto.projectId);
-      if (!project) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${dto.projectId} not found.`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} not found.`,
-            },
-          ],
-        });
-      }
-    }
-
-    if (dto.providerId) {
-      const provider = await this.providerService.get(dto.providerId);
-      if (!provider) {
-        throw new BadRequestException({
-          code: errCodes.PROVIDER_NOT_FOUND,
-          message: `Provider ${dto.providerId} not found.`,
-          details: [
-            {
-              field: "providerId",
-              message: `Provider ${dto.providerId} not found.`,
-            },
-          ],
-        });
-      }
-    }
-  }
-
   async create(createDto: CreateSMSTemplateDto): Promise<SMSTemplateDocument> {
-    await this.checkParams(createDto);
-    const created = new this.SMSTemplateModel(createDto);
+    const created = new this.SMSTemplateModel(changeProjectDto(createDto));
     return created.save();
   }
 
   count(query: ListSMSTemplateQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeProjectDto(query));
     return this.SMSTemplateModel.countDocuments(filter).exec();
   }
 
   list(query: ListSMSTemplateQuery): Promise<SMSTemplateDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeProjectDto(query));
     return this.SMSTemplateModel.find(filter)
       .sort(sort)
       .skip(offset)
@@ -92,10 +58,13 @@ export class SMSTemplateService {
     id: string,
     updateDto: UpdateSMSTemplateDto,
   ): Promise<SMSTemplateDocument | null> {
-    await this.checkParams(updateDto);
-    return this.SMSTemplateModel.findByIdAndUpdate(id, updateDto, {
-      new: true,
-    }).exec();
+    return this.SMSTemplateModel.findByIdAndUpdate(
+      id,
+      changeProjectDto(updateDto),
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {
@@ -131,7 +100,10 @@ export class SMSTemplateService {
     return this.SMSTemplateModel.findByIdAndUpdate(
       smsTemplateId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

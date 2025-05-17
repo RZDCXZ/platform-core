@@ -96,11 +96,23 @@ describe("ResellerService", () => {
     });
 
     it("should not create a reseller with duplicate name and bu", async () => {
-      await resellerService.create({ name: "name", bu: "bu" });
-      await resellerService.create({ name: "name1", bu: "bu" });
-      await resellerService.create({ name: "name1", bu: "bu1" });
+      await resellerService.create({
+        name: "name",
+        bu: "bu",
+      });
+      await resellerService.create({
+        name: "name1",
+        bu: "bu",
+      });
+      await resellerService.create({
+        name: "name1",
+        bu: "bu1",
+      });
       try {
-        await resellerService.create({ name: "name1", bu: "bu1" });
+        await resellerService.create({
+          name: "name1",
+          bu: "bu1",
+        });
       } catch (e) {
         // code 11000对应DuplicateKey异常
         expect(e).toMatchObject({ code: 11000 });
@@ -200,7 +212,10 @@ describe("ResellerService", () => {
       });
       const tobeUpdated = {
         lastOutboundAt: dayjs().subtract(1, "D").toDate(),
-        lastOutboundQty: faker.number.int({ min: 1, max: 10 }),
+        lastOutboundQty: faker.number.int({
+          min: 1,
+          max: 10,
+        }),
         lastOutboundTxnId: stockTxn.id,
       };
       const updated = await resellerService.updateStock(
@@ -217,7 +232,10 @@ describe("ResellerService", () => {
 
       const tobeUpdated1 = {
         lastOutboundAt: dayjs().subtract(1, "D").toDate(),
-        lastOutboundQty: faker.number.int({ min: 1, max: 10 }),
+        lastOutboundQty: faker.number.int({
+          min: 1,
+          max: 10,
+        }),
         lastOutboundTxnId: stockTxn.id,
       };
       const updated1 = await resellerService.updateStock(

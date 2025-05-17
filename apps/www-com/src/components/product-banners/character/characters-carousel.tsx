@@ -1,6 +1,5 @@
-import React, { useMemo, useRef } from "react";
-
 import Image from "next/image";
+import React, { useMemo, useRef } from "react";
 
 import styles from "./character-carousel.module.css"; // 引入CSS模块
 
@@ -37,10 +36,10 @@ function CharacterCarousel({
 
   return (
     <div
-      className={`relative w-full ${mobile ? "h-[88px]" : " h-[184px]"} whitespace-nowrap`}
+      className={`relative w-full ${mobile ? "h-[88px]" : "h-[184px]"} whitespace-nowrap`}
     >
       <div
-        className={`absolute ${direction === "left" ? "left-[-2000px]" : "right-[-2000px]"} overflow-hidden flex justify-center items-center`}
+        className={`absolute ${direction === "left" ? "left-[-2000px]" : "right-[-2000px]"} flex items-center justify-center overflow-hidden`}
       >
         <div
           className={` ${styles.carousel} ${direction === "left" ? styles.scrollLeft : styles.scrollRight}`}
@@ -49,12 +48,12 @@ function CharacterCarousel({
         >
           {imageList.map((image, index) => (
             <div
-              className={`${mobile ? "w-[88px] h-[88px] p-1" : "w-[184px] h-[184px] p-4"} flex box-border justify-center items-center `}
-              key={index}
+              className={`${mobile ? "size-[88px] p-1" : "size-[184px] p-4"} box-border flex items-center justify-center`}
+              key={`${index + 1}`}
             >
               <Image
                 alt={`Icon ${index}-1`}
-                className="w-full h-full"
+                className="size-full"
                 height={140}
                 src={image}
                 width={140}

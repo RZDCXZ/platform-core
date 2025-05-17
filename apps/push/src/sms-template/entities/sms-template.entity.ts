@@ -1,19 +1,46 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { IntersectionType } from "@nestjs/swagger";
-import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import {
+  IsEnum,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
+
+export enum SMSTemplateType {
+  /**
+   * 验证码类
+   */
+  CAPTCHA = "CAPTCHA",
+  /**
+   * 通知类
+   */
+  NOTICE = "NOTICE",
+  /**
+   * 营销类
+   */
+  MARKETING = "MARKETING",
+}
 
 @Schema({ collection: "push_smstemplates" })
 export class SMSTemplateDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
+  project!: Project;
 
   /**
    * 提供商ID
@@ -46,6 +73,26 @@ export class SMSTemplateDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   description!: string;
+
+  /**
+   * 模板类型
+   */
+  @IsNotEmpty()
+  @IsEnum(SMSTemplateType)
+  @ApiProperty({
+    enum: SMSTemplateType,
+    enumName: "SMSTemplateType",
+  })
+  @Prop()
+  type!: SMSTemplateType;
+
+  /**
+   * 短信内容
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  content?: string;
 }
 
 export const SMSTemplateSchema = helper(
@@ -57,3 +104,4 @@ export class SMSTemplate extends IntersectionType(
   MongoEntity,
 ) {}
 export type SMSTemplateDocument = SMSTemplate & Document;
+SMSTemplateSchema.plugin(autopopulate);

@@ -1,12 +1,8 @@
 "use client";
 
-import React from "react";
-
 import { XMarkIcon } from "@heroicons/react/20/solid";
-import type { SubmitHandler } from "react-hook-form";
+import React from "react";
 import { useForm } from "react-hook-form";
-
-import type { LoginData } from "src/app/[lang]/(palapp)/actions";
 import {
   createCaptchaAction,
   phoneLoginAction,
@@ -14,8 +10,11 @@ import {
 import { AreaCodeSelect } from "src/components/palapp/area-code-select";
 import { settings } from "src/config";
 import { CaptchaPurpose } from "src/features/auth";
-import type { Region } from "src/features/auth";
 import { useCaptcha } from "src/hooks/use-captcha";
+
+import type { SubmitHandler } from "react-hook-form";
+import type { LoginData } from "src/app/[lang]/(palapp)/actions";
+import type { Region } from "src/features/auth";
 
 interface Inputs {
   dialingPrefix: string;
@@ -62,6 +61,7 @@ export function PhoneLoginForm({
         message: dict["wrong captcha"],
       });
     } else {
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
       onLogin(res.data!);
     }
   };
@@ -88,13 +88,13 @@ export function PhoneLoginForm({
 
   return (
     <form
-      className="w-full flex flex-col justify-center items-center"
+      className="flex w-full flex-col items-center justify-center"
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className="w-full">
-        <div className="w-full h-[60px] flex items-center rounded-[8px] border-[1px] border-[#D4D4D4] px-3">
+        <div className="flex h-[60px] w-full items-center rounded-[8px] border border-[#D4D4D4] px-3">
           <AreaCodeSelect
-            className="outline-none focus:outline-none focus:ring-0 grow-0"
+            className="grow-0 outline-none focus:outline-none focus:ring-0"
             dict={dict}
             onChange={(code) => {
               if (code) {
@@ -105,10 +105,10 @@ export function PhoneLoginForm({
             regions={regions}
           />
 
-          <div className="grow-0 h-full border-[1px] border-r-0 border-[#D4D4D4]" />
-          <div className="grow flex justify-between items-center">
+          <div className="h-full grow-0 border border-r-0 border-[#D4D4D4]" />
+          <div className="flex grow items-center justify-between">
             <input
-              className="grow w-3 border-0 outline-none focus:outline-none focus:ring-0 placeholder:text-[#D0D0D1]"
+              className="w-3 grow border-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
               placeholder={dict["enter phone"]}
               {...register("phone", {
                 required: { value: true, message: dict["enter phone"] },
@@ -118,7 +118,7 @@ export function PhoneLoginForm({
 
             {watch("phone") && (
               <XMarkIcon
-                className="grow-0 w-[24px] h-[24px] text-white bg-[#D0D0D1] rounded-full"
+                className="size-[24px] grow-0 rounded-full bg-[#D0D0D1] text-white"
                 onClick={() => {
                   setValue("phone", "");
                 }}
@@ -127,38 +127,39 @@ export function PhoneLoginForm({
           </div>
         </div>
         {errors.phone && dirtyFields.phone ? (
-          <div className="text-start text-red-500 mt-2">
+          <div className="mt-2 text-start text-red-500">
             {errors.phone.message}
           </div>
         ) : null}
       </div>
       <div className="w-full">
-        <div className="mt-[8px] h-[60px] w-full flex justify-between items-center rounded-[8px] border-[#D4D4D4] border-[1px] px-3">
+        <div className="mt-[8px] flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
-            className="h-full grow w-3 outline-none border-0 focus:outline-none focus:ring-0 pl-0 placeholder:text-[#D0D0D1]"
+            className="h-full w-3 grow border-0 pl-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
             placeholder={dict["enter captcha"]}
             {...register("code", {
               required: { value: true, message: dict["enter captcha"] },
             })}
           />
           <button
-            className="text-[#94CBFF] grow-0 w-[160px] text-end text-nowrap disabled:text-[#B8DCFF]"
+            className="w-[160px] grow-0 text-nowrap text-end text-[#94CBFF] disabled:text-[#B8DCFF]"
             disabled={captchaTimer > 0 || !watch("phone")}
             onClick={createCaptcha}
           >
             {captchaTimer > 0
-              ? captchaTimer + dict["retry in"]
+              ? // eslint-disable-next-line @typescript-eslint/restrict-plus-operands -- 历史遗留问题
+                captchaTimer + dict["retry in"]
               : dict["send captcha"]}
           </button>
         </div>
         {errors.code && dirtyFields.code ? (
-          <div className="text-start text-red-500 mt-2">
+          <div className="mt-2 text-start text-red-500">
             {errors.code.message}
           </div>
         ) : null}
       </div>
       <input
-        className="w-full h-[64px] mt-[16px] bg-[#94CBFF] text-white rounded-full disabled:bg-[#B8DCFF]"
+        className="mt-[16px] h-[64px] w-full rounded-full bg-[#94CBFF] text-white disabled:bg-[#B8DCFF]"
         disabled={!isValid}
         type="submit"
         value={dict.login}

@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { createPartnerWithBaseInfo } from "@/app/(admin)/partners/action";
@@ -24,7 +23,11 @@ const useHook = ({ scopes }: HookProp) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const scopeOptions = useMemo(
-    () => scopes.map((scope) => ({ label: scope.name, value: scope.key })),
+    () =>
+      scopes.map((scope) => ({
+        label: scope.name,
+        value: scope.key,
+      })),
     [scopes],
   );
 

@@ -1,12 +1,13 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type {
   ComponentColor,
   ComponentPosition,
   IComponentBaseProps,
 } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type TooltipProps = Omit<HTMLAttributes<HTMLDivElement>, "color"> &
   IComponentBaseProps & {

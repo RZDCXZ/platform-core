@@ -12,10 +12,10 @@ interface AdCardProps {
 export function AdCard({ images, className }: AdCardProps) {
   return (
     <Card
-      className={cn("border-none overflow-hidden", className)}
+      className={cn("overflow-hidden border-none", className)}
       data-cy="ad-card"
     >
-      <CardBody className="relative w-full h-full !p-0">
+      <CardBody className="relative size-full !p-0">
         <Carousel
           autoplay
           dots

@@ -1,51 +1,79 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import {
   EditableCellUpload,
   type EditableCellUploadProps,
 } from "@repo/ui/data-table";
-import { Package } from "@repo/ui/icons";
+import { FileType2, Package } from "@repo/ui/icons";
+import { type UploadMediaCustomAction } from "node_modules/@repo/ui/src/components/file-upload/types";
+import { useMemo, useRef, useState } from "react";
+
+import { type PresetLabelKey } from "@/features/resource-label";
+
+import { ResourceInfoEditModal } from "./resource-info-edit-modal";
+import { ResourceSelectModal } from "./resource-select-modal";
 
 import type { ResourceSelectType } from "./resource-select-modal";
-import { ResourceSelectModal } from "./resource-select-modal";
 
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
+  presetLabelKeys?: PresetLabelKey[];
 }
 
 export function EditableCellUploadWithResource({
   allowedResourceTypes,
+  presetLabelKeys,
   ...rest
 }: EditableCellUploadWithResourceProps) {
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
   const [showResourceSelectModal, setShowResourceSelectModal] =
     useState<boolean>(false);
+  const [showResourceInfoModal, setShowResourceInfoModal] =
+    useState<boolean>(false);
+  const isEmpty = rest.editorProps?.defaultFiles?.length === 0;
+
+  const customActions: UploadMediaCustomAction[] = useMemo(
+    () =>
+      (
+        [
+          {
+            label: "资源库",
+            icon: <Package size={18} />,
+            onClick: (appendToList) => {
+              setShowResourceSelectModal(true);
+              // ✅ 设置 ref 值，不受重新渲染影响
+              onSelectedRef.current = (url: string) => {
+                appendToList?.([url]);
+              };
+            },
+          },
+          !isEmpty && {
+            label: "信息",
+            icon: <FileType2 size={18} />,
+            onClick: () => {
+              setShowResourceInfoModal(true);
+            },
+          },
+        ] as UploadMediaCustomAction[]
+      ).filter(Boolean),
+    [isEmpty],
+  );
+
   return (
     <>
       <EditableCellUpload
         {...rest}
         editorProps={{
           ...rest.editorProps,
-          uploadMediaCustomActions: [
-            {
-              label: "资源库",
-              icon: <Package size={18} />,
-              onClick: (appendToList) => {
-                setShowResourceSelectModal(true);
-                // ✅ 设置 ref 值，不受重新渲染影响
-                onSelectedRef.current = (url: string) => {
-                  appendToList?.([url]);
-                };
-              },
-            },
-          ],
+          uploadMediaCustomActions: customActions,
+          hashFile: true,
+          dir: rest.editorProps?.dir ?? `portal/${rest.columnId}`,
         }}
       />
       {showResourceSelectModal ? (
         <ResourceSelectModal
           allowedTypes={allowedResourceTypes}
+          presetLabelKeys={presetLabelKeys}
           onClose={() => {
             setShowResourceSelectModal(false);
           }}
@@ -53,6 +81,22 @@ export function EditableCellUploadWithResource({
             onSelectedRef.current?.(url);
           }}
           open={showResourceSelectModal}
+        />
+      ) : null}
+      {showResourceInfoModal ? (
+        <ResourceInfoEditModal
+          onClose={() => {
+            setShowResourceInfoModal(false);
+          }}
+          open={showResourceInfoModal}
+          defaultValues={{
+            url: !rest.editorProps?.defaultFiles?.[0]
+              ? ""
+              : typeof rest.editorProps.defaultFiles[0] === "string"
+                ? rest.editorProps.defaultFiles[0]
+                : rest.editorProps.defaultFiles[0].url,
+          }}
+          presetLabelKeys={presetLabelKeys}
         />
       ) : null}
     </>

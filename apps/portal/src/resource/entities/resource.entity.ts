@@ -55,7 +55,11 @@ export class ResourceDoc {
    * 合作伙伴
    */
   @IsNotEmpty()
-  @Prop({ type: SchemaTypes.ObjectId, ref: Partner.name, autopopulate: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: Partner.name,
+    autopopulate: true,
+  })
   partner!: Partner;
 
   /**
@@ -65,12 +69,23 @@ export class ResourceDoc {
   @IsString()
   @Prop()
   key?: string;
+
+  /**
+   * 配置
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  settings?: string;
 }
 
 export const ResourceSchema = helper(SchemaFactory.createForClass(ResourceDoc));
 
 ResourceSchema.index(
-  { partner: 1, key: 1 },
+  {
+    partner: 1,
+    key: 1,
+  },
   {
     unique: true,
     partialFilterExpression: { key: { $exists: true } },

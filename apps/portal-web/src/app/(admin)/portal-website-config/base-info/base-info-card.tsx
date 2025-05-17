@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 
 import { Card, CardBody } from "@repo/ui/cards";
 import {
@@ -8,6 +7,7 @@ import {
   DescriptionItem,
 } from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
+import React from "react";
 
 import logoImg from "@/assets/images/logo/logo.svg";
 import type { PortalBaseInfo } from "@/features/portal-website-config";

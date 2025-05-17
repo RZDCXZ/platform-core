@@ -1,14 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { useRouter } from "next/navigation";
-
 import { useAuthContext } from "@/contexts/auth";
-import { PermissionCheckDto } from "@/lib/route";
+import { type PermissionCheckDto } from "@/lib/route";
 import { checkPermission } from "@/lib/route/permission";
 
-interface PermissionGuardProps  extends Omit<PermissionCheckDto, "userPermissions">  {
+interface PermissionGuardProps
+  extends Omit<PermissionCheckDto, "userPermissions"> {
   mode?: "redirect" | "hide"; // 权限不足时的处理方式
   children: React.ReactNode;
 }

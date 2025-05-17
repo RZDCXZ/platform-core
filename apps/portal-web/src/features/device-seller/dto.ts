@@ -1,6 +1,5 @@
-import type { DeviceSeller as BaseDeviceSeller } from "@haivivi/pms-sdk-ts-fetch";
-
 import type { DeviceSeller } from "./types";
+import type { DeviceSeller as BaseDeviceSeller } from "@haivivi/pms-sdk-ts-fetch";
 
 /**
  * 转换销售渠道

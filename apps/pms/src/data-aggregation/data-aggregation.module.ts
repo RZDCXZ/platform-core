@@ -39,7 +39,10 @@ import { TakeStockSnapshotProcessor } from "./take-stock-snapshot.processor";
         name: DeviceSeries.name,
         schema: DeviceSeriesSchema,
       },
-      { name: DeviceSeller.name, schema: DeviceSellerSchema },
+      {
+        name: DeviceSeller.name,
+        schema: DeviceSellerSchema,
+      },
       {
         name: Reseller.name,
         schema: ResellerSchema,

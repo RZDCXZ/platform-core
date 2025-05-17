@@ -9,16 +9,17 @@ import {
   TtsModel,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
-import { PalAppVoice } from "src/voice";
+import { PalAppVoice, VoiceModule } from "src/voice";
 
 import { mockUser } from "./factory/user";
 
@@ -33,12 +34,20 @@ describe("Voice (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        VoiceModule,
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -99,10 +108,10 @@ describe("Voice (e2e)", () => {
     await app.close();
   });
 
-  it(`List voices`, async () => {
+  it("List voices", async () => {
     // 获取声音列表
     const listVoiceResp = await request(app.getHttpServer())
-      .get(`/voices`)
+      .get("/voices")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -112,7 +121,7 @@ describe("Voice (e2e)", () => {
     expect(voiceList1.length).toBeGreaterThanOrEqual(1);
   });
 
-  it(`Get voice`, async () => {
+  it("Get voice", async () => {
     // 获取声音(成功)
     const voiceResp = await request(app.getHttpServer())
       .get(`/voices/${voice.id}`)

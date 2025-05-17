@@ -1,5 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -7,18 +9,21 @@ import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
-import { TtsModel, TtsModelService } from "src/tts-model";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { PresetPromptModule } from "src/preset-prompt";
+import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDeviceService } from "src/virtual-device";
-import { Voice, VoiceService } from "src/voice";
+import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
+import { Voice, VoiceModule, VoiceService } from "src/voice";
 
 import { mockUser } from "./factory/user";
 
@@ -37,12 +42,39 @@ describe("virtual device jung theory (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        VirtualDeviceModule,
+        DeviceLogModule,
+        TtsModelModule,
+        VoiceModule,
+        EventEmitterModule.forRoot(),
+        PresetPromptModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -79,7 +111,7 @@ describe("virtual device jung theory (e2e)", () => {
   });
 
   // 更新 荣格理论依赖的维度数值
-  it(`update values on which the jung theory depends`, async () => {
+  it("update values on which the jung theory depends", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -98,14 +130,46 @@ describe("virtual device jung theory (e2e)", () => {
     });
 
     const jungTheory = {
-      extraThinking: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introThinking: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      extraFeeling: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introFeeling: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      extraSensing: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introSensing: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      extraIntuition: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
-      introIntuition: faker.number.float({ min: 0, max: 1, multipleOf: 0.01 }),
+      extraThinking: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introThinking: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      extraFeeling: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introFeeling: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      extraSensing: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introSensing: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      extraIntuition: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
+      introIntuition: faker.number.float({
+        min: 0,
+        max: 1,
+        multipleOf: 0.01,
+      }),
       calculationState: faker.string.alphanumeric(),
     };
     const updateResp = await request(app.getHttpServer())

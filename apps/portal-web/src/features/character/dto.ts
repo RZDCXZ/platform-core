@@ -1,10 +1,9 @@
+import type { Character, Gender, Tag, TunedLLM } from "./types";
 import type {
   Character as BaseCharacter,
   Tag as BaseTag,
   TunedLLM as BaseTunedLLM,
 } from "@haivivi/pal-sdk-ts-fetch";
-
-import type { Character, Gender, Tag, TunedLLM } from "./types";
 
 const genderName: Record<Gender, string> = {
   FEMALE: "Girl",

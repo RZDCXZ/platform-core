@@ -1,5 +1,5 @@
 {
-  "hash": "b752554a902ce7aa9e5bc04b5cfd292517791680e6a6e302ccc188570b450c3a",
+  "hash": "51f2f887549a65e442d0c5093cc63e528a577d1e3894d63d53a97af8aec680f2",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -1056,6 +1056,18 @@
             "required": false,
             "in": "query",
             "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "按key筛选",
             "schema": {
               "type": "array",
               "items": {
@@ -2416,6 +2428,10 @@
           "key": {
             "type": "string",
             "description": "key"
+          },
+          "settings": {
+            "type": "string",
+            "description": "配置"
           }
         },
         "required": [
@@ -2457,6 +2473,10 @@
           "key": {
             "type": "string",
             "description": "key"
+          },
+          "settings": {
+            "type": "string",
+            "description": "配置"
           },
           "id": {
             "type": "string",
@@ -2506,6 +2526,10 @@
           "key": {
             "type": "string",
             "description": "key"
+          },
+          "settings": {
+            "type": "string",
+            "description": "配置"
           },
           "labelIds": {
             "description": "标签",

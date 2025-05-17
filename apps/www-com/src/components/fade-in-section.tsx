@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import useOnScreen from "src/hooks/use-on-screen";
 
 import type { ScrollDirection } from "src/hooks/use-on-screen";
-import useOnScreen from "src/hooks/use-on-screen";
 
 interface FadeInSectionProps {
   children: React.ReactNode;
@@ -36,7 +36,7 @@ function FadeInSection({
 
   return (
     <div
-      className={`${shouldAnimate ? "animate__animated animate__fadeInUp" : " opacity-0"} ${className || ""}`}
+      className={`${shouldAnimate ? "animate__animated animate__fadeInUp" : "opacity-0"} ${className || ""}`}
       ref={ref}
     >
       {children}

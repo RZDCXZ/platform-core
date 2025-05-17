@@ -1,5 +1,8 @@
 import { DownOutlined } from '@ant-design/icons';
-import { Button, Dropdown, MenuProps, Radio, RadioGroupProps, Select, Space } from 'antd';
+import { Button, Dropdown, Form, Input, MenuProps, Modal, Radio, RadioGroupProps, Select, Space } from 'antd';
+import { FormInstance } from 'antd/lib';
+import { isMongoId } from 'class-validator';
+import React, { useEffect, useState } from 'react';
 
 import { appPushActionUiList, isPinnedUiList, messageStatusUiList } from './dto';
 
@@ -77,5 +80,107 @@ export function MessageChannelTypeSelect({ items, onClick }: MenuProps) {
         </Space>
       </Button>
     </Dropdown>
+  );
+}
+
+interface MessageRecipientsData {
+  userIds: string;
+}
+
+interface RecipientModalProps {
+  open: boolean;
+  onCancel: () => void;
+  onFinish: (recipients: MessageRecipientsData) => void;
+  formData?: MessageRecipientsData;
+}
+
+export function RecipientModal({ open, onCancel, onFinish, formData }: RecipientModalProps) {
+  const [form] = Form.useForm();
+
+  const handleFinish = () => {
+    const values = form.getFieldsValue();
+    onFinish(values);
+  };
+
+  const handleCancel = () => {
+    form.resetFields();
+    onCancel();
+  };
+
+  useEffect(() => {
+    if (open) {
+      form.setFieldsValue(formData || {});
+    }
+  }, [open, formData]);
+
+  return (
+    <Modal
+      title="选择收件人"
+      open={open}
+      onCancel={handleCancel}
+      onOk={handleFinish}
+      okText="确定"
+      cancelText="取消"
+      width={500}
+    >
+      <Form form={form} onFinish={handleFinish}>
+        <Form.Item
+          label="用户ID"
+          name="userIds"
+          validateTrigger="onChange"
+          rules={[
+            {
+              validator: (_, value) => {
+                if (!value) return Promise.resolve();
+                const ids = value.split(',').map((id) => id.trim());
+                const invalidIds = ids.filter((id) => !isMongoId(id));
+                if (invalidIds.length > 0) {
+                  return Promise.reject(`请输入有效的用户 ID: ${invalidIds.join(', ')}`);
+                }
+                return Promise.resolve();
+              },
+            },
+          ]}
+        >
+          <Input placeholder="请输入,允许输入多个,以英文逗号分割" allowClear />
+        </Form.Item>
+      </Form>
+    </Modal>
+  );
+}
+
+interface RecipientInputProps {
+  form: FormInstance;
+  initialValues?: MessageRecipientsData;
+}
+
+export function RecipientInput({ form }: RecipientInputProps) {
+  const [displayValue, setDisplayValue] = useState(form.getFieldValue('recipients')?.userIds || '');
+  const [isModalOpen, setModalOpen] = useState(false);
+  const [formData, setFormData] = useState<MessageRecipientsData | undefined>(form.getFieldValue('recipients'));
+
+  const handleSelectUser = (recipients: MessageRecipientsData) => {
+    setDisplayValue(recipients.userIds);
+    setFormData(recipients);
+    form.setFieldValue('recipients', recipients);
+    setModalOpen(false);
+  };
+
+  return (
+    <div style={{ position: 'relative' }}>
+      <Input
+        placeholder="请选择"
+        value={displayValue}
+        onClick={() => setModalOpen(true)}
+        style={{ cursor: 'pointer' }}
+        allowClear
+      />
+      <RecipientModal
+        open={isModalOpen}
+        onCancel={() => setModalOpen(false)}
+        onFinish={handleSelectUser}
+        formData={formData}
+      />
+    </div>
   );
 }

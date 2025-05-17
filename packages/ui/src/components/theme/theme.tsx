@@ -1,13 +1,13 @@
 "use client";
 
-import type { HTMLAttributes, MutableRefObject, ReactElement } from "react";
 import { forwardRef, useEffect, useRef, useState } from "react";
 
 import { defaultTheme } from "../constants";
-import type { DataTheme, IComponentBaseProps } from "../types";
-
 import { ThemeContext } from "./theme-context";
 import { getThemeFromClosestAncestor } from "./utils";
+
+import type { DataTheme, IComponentBaseProps } from "../types";
+import type { HTMLAttributes, MutableRefObject, ReactElement } from "react";
 
 export type ThemeProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"> &
   IComponentBaseProps & {
@@ -49,7 +49,12 @@ const Theme = forwardRef<HTMLDivElement, ThemeProps>(
     }, [dataTheme]);
 
     return (
-      <ThemeContext.Provider value={{ theme, setTheme: handleThemeChange }}>
+      <ThemeContext.Provider
+        value={{
+          theme,
+          setTheme: handleThemeChange,
+        }}
+      >
         <div {...props} className={className} data-theme={theme} ref={themeRef}>
           {children}
         </div>

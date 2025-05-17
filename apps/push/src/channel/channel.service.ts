@@ -9,8 +9,8 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
 import { ProviderService } from "src/provider/provider.service";
 
 import { CreateChannelDto } from "./dto/create-channel.dto";
@@ -23,7 +23,7 @@ const changeDto = (
 ) => {
   const { providerIds, ...rest } = dto;
   return {
-    ...rest,
+    ...changeProjectDto(rest),
     ...(providerIds && { providers: providerIds }),
   };
 };
@@ -33,43 +33,20 @@ export class ChannelService {
   constructor(
     @InjectModel(Channel.name)
     private readonly ChannelModel: Model<ChannelDocument>,
-    private readonly projectService: ProjectService,
     private readonly providerService: ProviderService,
   ) {}
 
-  async checkParams(dto: CreateChannelDto | UpdateChannelDto) {
-    if (dto.projectId) {
-      const project = await this.projectService.get(dto.projectId);
-      if (!project) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${dto.projectId} not found.`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} not found.`,
-            },
-          ],
-        });
-      }
-
-      if (project.deleteAt) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_DELETED,
-          message: `Project ${dto.projectId} is deleted`,
-          details: [
-            {
-              field: "projectId",
-              message: `Project ${dto.projectId} is deleted`,
-            },
-          ],
-        });
-      }
+  async checkParams(dto: CreateChannelDto | UpdateChannelDto, id?: string) {
+    let projectId = dto.projectId;
+    if (id && !projectId) {
+      const channel = await this.get(id);
+      projectId = channel?.project.id;
     }
 
     if (dto.providerIds) {
       const providers = await this.providerService.list({
         id: dto.providerIds,
+        _limit: dto.providerIds.length,
       });
       const notFoundProviderIds = dto.providerIds.filter(
         (id) => !providers.find((provider) => provider.id === id),
@@ -86,6 +63,21 @@ export class ChannelService {
           ],
         });
       }
+
+      for (const provider of providers) {
+        if (projectId !== provider.project.id) {
+          throw new BadRequestException({
+            code: errCodes.PROJECT_NOT_MATCH,
+            message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with channel's projectId ${projectId}`,
+            details: [
+              {
+                field: "providerIds",
+                message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with channel's projectId ${projectId}`,
+              },
+            ],
+          });
+        }
+      }
     }
   }
 
@@ -96,12 +88,17 @@ export class ChannelService {
   }
 
   count(query: ListChannelQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeDto(query));
     return this.ChannelModel.countDocuments(filter).exec();
   }
 
   list(query: ListChannelQuery): Promise<ChannelDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeDto(query));
     return this.ChannelModel.find(filter)
       .sort(sort)
       .skip(offset)
@@ -117,7 +114,7 @@ export class ChannelService {
     id: string,
     updateDto: UpdateChannelDto,
   ): Promise<ChannelDocument | null> {
-    await this.checkParams(updateDto);
+    await this.checkParams(updateDto, id);
     return this.ChannelModel.findByIdAndUpdate(id, changeDto(updateDto), {
       new: true,
     }).exec();
@@ -156,7 +153,10 @@ export class ChannelService {
     return this.ChannelModel.findByIdAndUpdate(
       channelId,
       {
-        $unset: { deleteBy: 1, deleteAt: 1 },
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
       },
       { new: true },
     ).exec();

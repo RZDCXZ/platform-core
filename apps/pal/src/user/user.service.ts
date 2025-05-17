@@ -41,7 +41,10 @@ export class UserService {
     const list = res.data.map((user) => plainToClass(PalUser, user));
     if (query._count) {
       const count = res.response.headers.get("x-total-count");
-      return { list, count: Number(count) };
+      return {
+        list,
+        count: Number(count),
+      };
     }
     return { list };
   }

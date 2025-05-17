@@ -58,11 +58,11 @@ function DashboardRevenueStatistic() {
               {currencyHelper.sign}
               {convertToCurrency(overviewStat.amount)}K
             </span>
-            <span className="text-sm font-medium text-success">
+            <span className="text-success text-sm font-medium">
               +{overviewStat.percent}%
             </span>
           </div>
-          <span className="text-sm text-base-content/70">
+          <span className="text-base-content/70 text-sm">
             Total income in this {overviewDuration}
           </span>
         </div>

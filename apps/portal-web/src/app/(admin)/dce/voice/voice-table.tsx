@@ -2,18 +2,20 @@
 
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
-import { ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
+import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { type Voice } from "@/features/voice";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
-import { Voice } from "@/features/voice";
-import { useVoice } from "./use-voice";
+
 import { CreateVoiceModal } from "./ceate-voice";
 import { DeleteVoiceModal } from "./delete-voice";
+import { useVoice } from "./use-voice";
 import { VoiceTab } from "./voice-tab";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- 历史遗留问题
 export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
   const {
     voices,
@@ -24,18 +26,18 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
     sorting,
     total,
     createRef,
-    isLoading,
+    canEdit,
   } = useVoice();
 
   return (
     <>
-      <Card className="flex flex-col flex-grow overflow-hidden">
+      <Card className="flex grow flex-col overflow-hidden">
         <CardBody className="h-full !pb-0">
-          <div className="flex justify-between items-center flex-none">
+          <div className="flex flex-none items-center justify-between">
             <VoiceTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline "
+                className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"
@@ -49,7 +51,6 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
             <ControlledDataTable
               columns={columns}
               data={voices}
-              loading={isLoading}
               onPageChange={handlePageChange}
               onSortChange={handleSortChange}
               pageIndex={pageIndex}
@@ -57,6 +58,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
               sorting={sorting ? stringToSortingState(sorting) : []}
               tableScroll={false}
               total={total}
+              context={{ disableEdit: !canEdit }}
             />
           </div>
         </CardBody>

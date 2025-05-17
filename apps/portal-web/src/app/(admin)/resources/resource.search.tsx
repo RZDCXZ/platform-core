@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
-
 import { FormInput, FormSelect } from "@repo/ui/forms";
+import React from "react";
 
 import { SearchForm } from "@/components/search-form";
 
@@ -48,7 +47,7 @@ function ResourceSearchBar() {
       name: "labelIds",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="labelIds"
           instanceId="labelIds"

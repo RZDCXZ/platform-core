@@ -2,8 +2,8 @@
 
 import { FormSelect } from "@repo/ui/forms";
 
+import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { SearchForm } from "@/components/search-form";
-import { useCharacter } from "../use-character";
 
 function BaseInfoSearchBar() {
   const { filterControl, reset, handleSearch, tagOptions, genderOptions } =
@@ -14,7 +14,7 @@ function BaseInfoSearchBar() {
       name: "gender",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="gender"
           name="gender"
@@ -30,7 +30,7 @@ function BaseInfoSearchBar() {
       name: "tagIds",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="tagIds"
           isMulti

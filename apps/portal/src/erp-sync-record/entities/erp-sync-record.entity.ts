@@ -100,7 +100,10 @@ export class ERPSyncRecordDoc {
    */
   @IsNotEmpty()
   @IsEnum(SyncSource)
-  @ApiProperty({ enum: SyncSource, enumName: "SyncSource" })
+  @ApiProperty({
+    enum: SyncSource,
+    enumName: "SyncSource",
+  })
   @Prop()
   source!: SyncSource;
 
@@ -109,7 +112,10 @@ export class ERPSyncRecordDoc {
    */
   @IsOptional()
   @IsEnum(SyncStatus)
-  @ApiProperty({ enum: SyncStatus, enumName: "SyncStatus" })
+  @ApiProperty({
+    enum: SyncStatus,
+    enumName: "SyncStatus",
+  })
   @Prop({ default: SyncStatus.PENDING })
   status?: SyncStatus;
 
@@ -134,7 +140,11 @@ export class ERPSyncRecordDoc {
    * 合作伙伴
    */
   @IsNotEmpty()
-  @Prop({ type: SchemaTypes.ObjectId, ref: Partner.name, autopopulate: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: Partner.name,
+    autopopulate: true,
+  })
   partner!: Partner;
 }
 

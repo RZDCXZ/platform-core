@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-
 import { useDebounce } from "react-use";
-import type { z } from "zod";
 
 import type { UpdateFieldDto } from "../types";
+import type { z } from "zod";
 
 interface FieldValidatorProps {
   schema: z.ZodTypeAny;
@@ -32,7 +31,11 @@ export function useFieldValidator({
       const result = schema.safeParse(debouncedValue);
       if (result.success) {
         setError(null);
-        onValid({ rowIndex, columnId, value: result.data });
+        onValid({
+          rowIndex,
+          columnId,
+          value: result.data,
+        });
       } else {
         setError(result.error.errors[0]?.message ?? "Invalid");
       }
@@ -51,5 +54,9 @@ export function useFieldValidator({
     setError(null);
   };
 
-  return { validateAndUpdate, error, reset };
+  return {
+    validateAndUpdate,
+    error,
+    reset,
+  };
 }

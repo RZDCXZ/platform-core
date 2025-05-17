@@ -74,7 +74,10 @@ describe("NamespaceService", () => {
       await expect(service.create(toBeCreated)).rejects.toThrowError();
 
       await expect(
-        service.create({ ...toBeCreated, parent: "xxxx" }),
+        service.create({
+          ...toBeCreated,
+          parent: "xxxx",
+        }),
       ).resolves.toBeDefined();
     });
   });

@@ -3,14 +3,13 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 import { listPushProjects } from 'src/features/push/project';
 import { createProvider, CreateProviderDto } from 'src/features/push/provider';
 
-export const cookPushProviders = async (count: number = 5) => {
+export const cookPushProviders = async (count: number = 20) => {
   const { result: projects } = await listPushProjects({ limit: 1000 });
   const projectIds = projects.map((project) => project.id);
   await Promise.all(
     Array.from({ length: count }).map(async () => {
       const dto: CreateProviderDto = {
-        type: faker.helpers.arrayElement(['JIGUANG', 'UMENG', 'HUOSHAN']),
-        status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
+        type: faker.helpers.arrayElement(['JIGUANG', 'UMENG', 'HUOSHAN', 'ALI_YUN', 'NODE_MAILER', 'POSTMARK']),
         projectId: faker.helpers.arrayElement(projectIds),
         name: faker.company.name(),
         code: faker.string.uuid(),
@@ -158,14 +157,7 @@ export const cookPushProviders = async (count: number = 5) => {
           },
           sms: {
             enabled: faker.datatype.boolean(),
-            signatures: [
-              {
-                default: faker.lorem.sentence(),
-                verify: faker.lorem.sentence(),
-                notice: faker.lorem.sentence(),
-                marketing: faker.lorem.sentence(),
-              },
-            ],
+            signatures: faker.lorem.sentence(),
             limits: {
               maxLength: faker.number.int({ min: 1, max: 160 }),
               dailyLimit: faker.number.int({ min: 1, max: 1000 }),

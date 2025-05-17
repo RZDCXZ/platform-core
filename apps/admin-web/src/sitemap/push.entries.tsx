@@ -11,6 +11,11 @@ import DeliveryRecordDebugPage from 'src/containers/push/delivery-record/deliver
 import DeliveryRecordInfoPage from 'src/containers/push/delivery-record/delivery-record-info.page';
 import DeliveryRecordListPage from 'src/containers/push/delivery-record/delivery-record-list.page';
 import DeliveryRecordDetailLayout from 'src/containers/push/delivery-record/delivery-record.detail.layout';
+import DeviceDebugPage from 'src/containers/push/device/device-debug.page';
+import DeviceInfoPage from 'src/containers/push/device/device-info.page';
+import DeviceListPage from 'src/containers/push/device/device-list.page';
+import DeviceDetailLayout from 'src/containers/push/device/device.detail.layout';
+import DeviceEditor from 'src/containers/push/device/device.editor';
 import MessageDebugPage from 'src/containers/push/message/message-debug.page';
 import MessageInfoPage from 'src/containers/push/message/message-info.page';
 import MessageListPage from 'src/containers/push/message/message-list.page';
@@ -28,6 +33,16 @@ import ProviderListPage from 'src/containers/push/provider/provider-list.page';
 import ProviderStatus from 'src/containers/push/provider/provider-status.page';
 import ProviderDetailLayout from 'src/containers/push/provider/provider.detail.layout';
 import ProviderEditor from 'src/containers/push/provider/provider.editor';
+import RecipientDebugPage from 'src/containers/push/recipient/recipient-debug.page';
+import RecipientInfoPage from 'src/containers/push/recipient/recipient-info.page';
+import RecipientListPage from 'src/containers/push/recipient/recipient-list.page';
+import RecipientDetailLayout from 'src/containers/push/recipient/recipient.detail.layout';
+import RecipientEditor from 'src/containers/push/recipient/recipient.editor';
+import SMSTemplateDebugPage from 'src/containers/push/sms-template/sms-template-debug.page';
+import SMSTemplateInfoPage from 'src/containers/push/sms-template/sms-template-info.page';
+import SMSTemplateListPage from 'src/containers/push/sms-template/sms-template-list.page';
+import SMSTemplateDetailLayout from 'src/containers/push/sms-template/sms-template.detail.layout';
+import SMSTemplateEditor from 'src/containers/push/sms-template/sms-template.editor';
 import { Entry } from 'src/lib/react-sitemap';
 
 const pushProjectEntries: Entry[] = [
@@ -45,6 +60,16 @@ const deliveryRecordEntries: Entry[] = [
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DeliveryRecordInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeliveryRecordDebugPage /> },
 ];
+const deviceEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DeviceInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeviceDebugPage /> },
+];
+const recipientEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <RecipientInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <RecipientDebugPage /> },
+];
 const messageEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <MessageInfoPage /> },
@@ -54,6 +79,11 @@ const providerEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ProviderInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ProviderDebugPage /> },
+];
+const smsTemplateEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <SMSTemplateInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <SMSTemplateDebugPage /> },
 ];
 
 export const pushEntries: Entry[] = [
@@ -334,6 +364,141 @@ export const pushEntries: Entry[] = [
             ],
             element: <ProviderDetailLayout entities={providerEntries} />,
             children: providerEntries,
+          },
+        ],
+      },
+      {
+        title: '短信模版',
+        path: 'sms-templates',
+        isLeaf: true,
+        children: [
+          { index: true, element: <SMSTemplateListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <SMSTemplateEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <SMSTemplateEditor />,
+              },
+            ],
+          },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <SMSTemplateDetailLayout entities={smsTemplateEntries} />,
+            children: smsTemplateEntries,
+          },
+        ],
+      },
+      {
+        title: '用户设备管理',
+        path: 'devices',
+        isLeaf: true,
+        children: [
+          { index: true, element: <DeviceListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <DeviceEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <DeviceEditor />,
+              },
+            ],
+          },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <DeviceDetailLayout entities={deviceEntries} />,
+            children: deviceEntries,
+          },
+        ],
+      },
+      {
+        title: '收件人管理',
+        path: 'recipients',
+        isLeaf: true,
+        children: [
+          { index: true, element: <RecipientListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <RecipientEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <RecipientEditor />,
+              },
+            ],
+          },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <RecipientDetailLayout entities={recipientEntries} />,
+            children: recipientEntries,
           },
         ],
       },

@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-return -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/require-await -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题，暂时忽略 */
 "use server";
 
 import { cookies } from "next/headers";
@@ -5,14 +8,18 @@ import { cookies } from "next/headers";
 const cookieKey = "__HAIVIVI_PORTAL__AUTHENTICATED__";
 
 export const updateAuthCookie = async (
-  data: { token: string; },
+  data: { token: string },
   expires: Date,
 ) => {
   if (!data) {
     cookies().delete(cookieKey);
     return;
   }
-  cookies().set({ name: cookieKey, value: JSON.stringify(data), expires });
+  cookies().set({
+    name: cookieKey,
+    value: JSON.stringify(data),
+    expires,
+  });
 };
 
 export const clearAuthCookie = async () => {

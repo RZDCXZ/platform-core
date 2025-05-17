@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef, useEffect } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type ModalProps = HTMLAttributes<HTMLDialogElement> &
   IComponentBaseProps & {

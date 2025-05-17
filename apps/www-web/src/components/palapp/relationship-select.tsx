@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-
 import { FamilyMemberRelationship as PalAppFamilyMemberRelationship } from "src/features/palapp";
 
 interface Relationship {
@@ -76,8 +75,8 @@ export function RelationshipSelect({
     <div className="grid grid-cols-2 gap-[8px]">
       {initRelationships.map(({ icon, lable, value }, index) => (
         <div
-          className={`flex justify-center items-center gap-2 h-[48px] rounded-[8px] ${relationship === value ? "bg-[#94CBFF] text-white" : "bg-[#F5F6F8] text-[#969598]"}`}
-          key={index}
+          className={`flex h-[48px] items-center justify-center gap-2 rounded-[8px] ${relationship === value ? "bg-[#94CBFF] text-white" : "bg-[#F5F6F8] text-[#969598]"}`}
+          key={`${index + 1}`}
           onClick={() => {
             toggleSelected(value);
           }}

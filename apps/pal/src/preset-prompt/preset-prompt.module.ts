@@ -11,7 +11,10 @@ import { PresetPromptService } from "./preset-prompt.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: PresetPrompt.name, schema: PresetPromptSchema },
+      {
+        name: PresetPrompt.name,
+        schema: PresetPromptSchema,
+      },
     ]),
   ],
   controllers: [PresetPromptController],

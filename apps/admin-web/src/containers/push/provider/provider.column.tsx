@@ -26,7 +26,7 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
     {
       title: '所属项目',
       dataIndex: 'projectId',
-      render: (id, record) => <Link to={`/push/projects/${record.projectId}/info`}>{id.slice(-6)}</Link>,
+      render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
     },
     {
       title: '提供商名称',
@@ -61,6 +61,16 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
       compute: ymdhms,
       sorter: true,
       defaultSortOrder: search?.sort?.includes('updateAt') ? (search.sort === 'updateAt' ? 'ascend' : 'descend') : null,
+    },
+    {
+      title: '创建人',
+      dataIndex: 'createBy',
+      render: (val) => val || '--',
+    },
+    {
+      title: '更新人',
+      dataIndex: 'updateBy',
+      render: (val) => val || '--',
     },
   ];
 };

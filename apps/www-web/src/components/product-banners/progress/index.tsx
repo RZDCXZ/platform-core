@@ -1,9 +1,8 @@
+/* eslint-disable react/no-unescaped-entities -- 历史遗留问题 */
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -17,18 +16,18 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
   }, [scale]);
   return (
     <div
-      className=" customMobile:hidden w-full bg-white text-black text-center font-semibold overflow-hidden"
+      className="customMobile:hidden w-full overflow-hidden bg-white text-center font-semibold text-black"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center"
+        className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "top" }}
       >
         {lang === "en" ? (
           <>
-            <div className="h-[95px] flex-shrink-0" />
+            <div className="h-[95px] shrink-0" />
 
-            <div className="flex flex-col items-center justify-center text-[24px] ">
+            <div className="flex flex-col items-center justify-center text-[24px]">
               <MagicWords
                 fontSize={60}
                 fromColor="black"
@@ -44,11 +43,11 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
               />
             </div>
 
-            <div className="h-[50px] flex-shrink-0" />
+            <div className="h-[50px] shrink-0" />
           </>
         ) : (
           <>
-            <div className="h-[80px] flex-shrink-0" />
+            <div className="h-[80px] shrink-0" />
 
             <MagicWords
               delay={0.05}
@@ -57,7 +56,7 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
               lineHeight={66}
               text="关注每一步成长"
             />
-            <div className="h-[32px] flex-shrink-0" />
+            <div className="h-[32px] shrink-0" />
           </>
         )}
         <Image
@@ -68,24 +67,24 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
         />
         <div className="h-[30px] min-h-[16px]" />
         <div className="flex items-center justify-center">
-          <div className="w-[460px] h-[128px] pl-[140px] relative bg-[url('/assets/product-progress/bottom-left.svg')] bg-no-repeat bg-center bg-cover">
+          <div className="relative h-[128px] w-[460px] bg-[url('/assets/product-progress/bottom-left.svg')] bg-cover bg-center bg-no-repeat pl-[140px]">
             {lang === "en" ? (
-              <pre className="h-full flex flex-col justify-center items-start text-left text-[16px] leading-[20px] font-light font-poppins text-black">
+              <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-light leading-[20px] text-black">
                 {dict["Product Progress desc 1"]}
               </pre>
             ) : (
-              <pre className="h-full flex flex-col justify-center items-start text-left text-[16px] font-normal font-poppins text-black">
+              <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-normal text-black">
                 {dict["Product Progress desc 1"]}
               </pre>
             )}
           </div>
-          <div className="ml-[20px] pl-[140px] w-[460px] h-[128px] relative bg-[url('/assets/product-progress/bottom-right.svg')] bg-no-repeat bg-center bg-cover">
+          <div className="relative ml-[20px] h-[128px] w-[460px] bg-[url('/assets/product-progress/bottom-right.svg')] bg-cover bg-center bg-no-repeat pl-[140px]">
             {lang === "en" ? (
-              <pre className="h-full flex flex-col justify-center items-start text-left text-[16px] leading-[20px] font-light font-poppins text-black">
+              <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-light leading-[20px] text-black">
                 {dict["Product Progress desc 2"]}
               </pre>
             ) : (
-              <pre className=" h-full flex flex-col justify-center items-start text-left text-[16px] font-normal font-poppins text-black">
+              <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-normal text-black">
                 {dict["Product Progress desc 2"]}
               </pre>
             )}
@@ -105,14 +104,14 @@ export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
   }, [scale]);
   return (
     <div
-      className=" customDesktop:hidden w-full overflow-hidden"
+      className="customDesktop:hidden w-full overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center"
+        className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="h-16 flex-shrink-0" />
+        <div className="h-16 shrink-0" />
         {lang === "en" ? (
           <>
             <MagicWords
@@ -141,19 +140,19 @@ export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
           />
         )}
 
-        <div className="h-6 flex-shrink-0" />
+        <div className="h-6 shrink-0" />
         <div
-          className={`w-[380px] h-[560px] bg-[url('/assets/product-progress-mobile-banner-bg.png')] bg-cover bg-center bg-no-repeat flex flex-col justify-end items-center space-y-6 pb-9 rounded-[20px] flex-shrink-0 ${lang === "en" ? "text-[11px] leading-[16px]" : "text-[12px] leading-[18px]"}`}
+          className={`flex h-[560px] w-[380px] shrink-0 flex-col items-center justify-end space-y-6 rounded-[20px] bg-[url('/assets/product-progress-mobile-banner-bg.png')] bg-cover bg-center bg-no-repeat pb-9 ${lang === "en" ? "text-[11px] leading-[16px]" : "text-[12px] leading-[18px]"}`}
         >
-          <div className="w-full h-[56px] text-white flex justify-start items-center font-light px-8 ">
+          <div className="flex h-[56px] w-full items-center justify-start px-8 font-light text-white">
             <Image
               alt="apple"
-              className="w-[56px] h-[56px]"
+              className="size-[56px]"
               height={56}
               src="/assets/product-progress/apple.svg/"
               width={56}
             />
-            <div className="w-4 flex-shrink-0" />
+            <div className="w-4 shrink-0" />
             {lang === "zh" ? (
               <div>
                 <div>通过应用程序</div>
@@ -161,21 +160,21 @@ export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
               </div>
             ) : (
               <div>
-                <div>{`Parents can track child's growth progress`}</div>
+                <div>Parents can track child's growth progress</div>
                 <div>and view their achievement medals,</div>
                 <div>celebrating every milestone along the way.</div>
               </div>
             )}
           </div>
-          <div className="w-full h-[56px] text-white flex justify-start items-center font-light px-8 ">
+          <div className="flex h-[56px] w-full items-center justify-start px-8 font-light text-white">
             <Image
               alt="apple"
-              className="w-[56px] h-[56px]"
+              className="size-[56px]"
               height={56}
               src="/assets/product-progress/smile.svg/"
               width={56}
             />
-            <div className="w-4 flex-shrink-0" />
+            <div className="w-4 shrink-0" />
             {lang === "zh" ? (
               <div>
                 <div>实时的情绪“晴雨表”</div>

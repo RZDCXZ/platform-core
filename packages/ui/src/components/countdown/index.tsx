@@ -1,5 +1,6 @@
-import type { CountdownProps } from "./countdown";
 import Countdown from "./countdown";
+
+import type { CountdownProps } from "./countdown";
 
 export { Countdown };
 

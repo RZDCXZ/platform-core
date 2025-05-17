@@ -8,16 +8,22 @@ import {
   DeviceLogType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { APP_GUARD } from "@nestjs/core";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
-import { PalAppConversation, PalAppVirtualDevice } from "src/virtual-device";
+import {
+  PalAppConversation,
+  PalAppVirtualDevice,
+  VirtualDeviceModule,
+} from "src/virtual-device";
 
 import { mockUser } from "./factory/user";
 
@@ -60,12 +66,26 @@ describe("Conversation (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        VirtualDeviceModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -133,7 +153,7 @@ describe("Conversation (e2e)", () => {
     await app.close();
   });
 
-  it(`List conversations`, async () => {
+  it("List conversations", async () => {
     // 获取对话列表(无数据)
     const listConversationResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice1.id}/conversations`)
@@ -165,7 +185,7 @@ describe("Conversation (e2e)", () => {
       .expect(403);
   });
 
-  it(`Get conversation`, async () => {
+  it("Get conversation", async () => {
     // 获取对话(成功)
     const conversationResp = await request(app.getHttpServer())
       .get(

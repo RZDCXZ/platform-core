@@ -1,19 +1,17 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  type ColumnDef,
-  DataTable,
-  EditableCellCustomForm,
-} from "@repo/ui/data-table";
-import { Description, DescriptionContent } from "@repo/ui/description";
+import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
-import { type UploadFile } from "@repo/ui/file-upload";
 import { Check } from "@repo/ui/icons";
-import { type Control, useForm, type UseFormSetValue } from "react-hook-form";
-import { type z } from "zod";
+import {
+  type Control,
+  type Path,
+  type PathValue,
+  useForm,
+  type UseFormSetValue,
+} from "react-hook-form";
 
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormItem } from "@/components/edit-form";
 import type { Asset, MediaAssets } from "@/features/character/types";
 
 import { FormUploadWithResource } from "./form-upload-with-resource";
@@ -33,58 +31,11 @@ export type MediaAssetsRecord =
   | Record<string, MediaAssets | undefined>
   | undefined;
 
-// 媒体资源字段名称类型
-export type MediaAssetFieldName = `${string}.${MediaAssetResourceType}`;
-
-export interface MediaAssetField {
-  readonly type: string;
-  readonly field: string;
-}
-
-// 定义统一的媒体资源数据类型 (用于表格显示)
 export interface MediaAssetData {
-  type: string;
+  label: string;
   field: string;
-  image?: Asset;
-  mp4?: Asset;
-  riv?: Asset;
-  gif?: Asset;
+  mediaAssets: MediaAssets;
 }
-
-// 定义媒体资源编辑的 schema 类型
-export type MediaAssetsSchema = z.ZodObject<
-  Record<
-    string,
-    z.ZodOptional<
-      z.ZodObject<{
-        image?: z.ZodOptional<
-          z.ZodObject<{
-            url: z.ZodString;
-            mimeType: z.ZodString;
-          }>
-        >;
-        mp4?: z.ZodOptional<
-          z.ZodObject<{
-            url: z.ZodString;
-            mimeType: z.ZodString;
-          }>
-        >;
-        riv?: z.ZodOptional<
-          z.ZodObject<{
-            url: z.ZodString;
-            mimeType: z.ZodString;
-          }>
-        >;
-        gif?: z.ZodOptional<
-          z.ZodObject<{
-            url: z.ZodString;
-            mimeType: z.ZodString;
-          }>
-        >;
-      }>
-    >
-  >
->;
 
 export type MediaAssetsFormData = Partial<
   Record<
@@ -93,384 +44,284 @@ export type MediaAssetsFormData = Partial<
   >
 >;
 
-// 将表单数据转换为媒体资源类型
-export const formDataToMediaAssets = (
-  schema: MediaAssetsSchema,
-  data: MediaAssetsFormData,
-): MediaAssetsRecord => {
-  const result: MediaAssetsRecord = {};
-  const fields = Object.keys(schema.shape);
-
-  fields.forEach((field) => {
-    if (data[field]) {
-      const fieldData: MediaAssets = {};
-
-      MEDIA_ASSET_RESOURCE_TYPES.forEach((type) => {
-        const assetData = data[field]?.[type];
-        if (assetData?.url !== undefined) {
-          fieldData[type] = {
-            url: assetData.url,
-            mimeType: assetData.mimeType,
-          };
-        }
-      });
-
-      if (Object.keys(fieldData).length > 0) {
-        result[field] = fieldData;
-      }
-    }
-  });
-
-  return result;
-};
-
-// 将媒体资源类型转换为表单数据
-export const mediaAssetsToFormData = (
-  schema: MediaAssetsSchema,
-  mediaAssets?: MediaAssetsRecord,
-): MediaAssetsFormData => {
-  if (!mediaAssets) return {};
-  const result: MediaAssetsFormData = {};
-  const fields = Object.keys(schema.shape);
-
-  fields.forEach((field) => {
-    const fieldAssets = mediaAssets[field];
-
-    if (fieldAssets) {
-      // 直接构建结果对象
-      const assetMap: Partial<
-        Record<MediaAssetResourceType, { url: string; mimeType: string }>
-      > = {};
-
-      // 遍历所有资源类型
-      MEDIA_ASSET_RESOURCE_TYPES.forEach((type) => {
-        const asset = fieldAssets[type];
-        if (asset?.url) {
-          assetMap[type] = {
-            url: asset.url,
-            mimeType: asset.mimeType || "",
-          };
-        }
-      });
-
-      // 只有当有数据时才添加到结果
-      if (Object.keys(assetMap).length > 0) {
-        result[field] = assetMap;
-      }
-    }
-  });
-
-  return result;
-};
-
 // 检查字段是否有任意资源
-const hasAnyAsset = (
-  field: string,
-  mediaAssets?: MediaAssetsRecord,
-): boolean => {
+export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
   if (!mediaAssets) return false;
-  return MEDIA_ASSET_RESOURCE_TYPES.some((type) =>
-    Boolean(mediaAssets[field]?.[type]?.url),
+
+  return Boolean(
+    mediaAssets.image?.url ||
+      mediaAssets.mp4?.url ||
+      mediaAssets.riv?.url ||
+      mediaAssets.gif?.url,
   );
 };
 
-// 通用媒体单元格组件
-function MediaCell({
-  row,
-  control,
-  setValue,
+// 渲染资源预览的通用函数
+const renderAsset = (asset?: Asset) => {
+  if (!asset?.url) {
+    return (
+      <div className="flex size-[96px] items-center justify-center text-black/35">
+        无
+      </div>
+    );
+  }
+  return <FilePreview file={asset.url} />;
+};
+
+// 媒体资源查看组件
+export function MediaAssetsView({
   mediaAssets,
-  dir,
-  assetType,
-  accept,
-  allowedResourceTypes,
-  className,
 }: {
-  row: { original: MediaAssetField };
-  control: Control<MediaAssetsFormData>;
-  setValue: UseFormSetValue<MediaAssetsFormData>;
-  mediaAssets?: MediaAssetsRecord;
-  dir: string;
-  assetType: MediaAssetResourceType;
-  accept: string;
-  allowedResourceTypes: ResourceSelectType[];
-  className?: string;
-}): React.ReactNode {
-  const getDefaultFiles = (): string[] => {
-    const field = row.original.field;
-    return mediaAssets?.[field]?.[assetType]?.url
-      ? [mediaAssets[field][assetType].url]
-      : [];
-  };
-
-  const fieldName = `${row.original.field}.${assetType}`;
-
-  const handleUploadResult = (file: UploadFile[]) => {
-    // 获取当前字段的其它资源值
-    const currentValue = control._formValues[row.original.field] as Partial<
-      Record<MediaAssetResourceType, { url: string; mimeType: string }>
-    >;
-
-    // 更新特定资源类型，保留其他类型
-    setValue(row.original.field, {
-      ...currentValue, // 保留现有的其它资源类型
-      [assetType]: file.length > 0
-        ? {
-            // 更新当前上传的资源类型
-            url: file[0].url,
-            mimeType: file[0].mimeType,
-          }
-        : undefined, // 当文件被删除时，设置为 undefined
-    });
-  };
-
+  mediaAssets: MediaAssetData[];
+}) {
   return (
-    <FormItem className="m-0">
-      <FormUploadWithResource
-        accept={accept}
-        allowedResourceTypes={allowedResourceTypes}
-        className={className}
-        control={control}
-        defaultFiles={getDefaultFiles()}
-        dir={dir}
-        listType="media"
-        mode="media"
-        name={fieldName}
-        onUploadResult={handleUploadResult}
-      />
-    </FormItem>
+    <div className="w-full">
+      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+        <div className="col-span-1" />
+        <div className="col-span-1 text-center">图片</div>
+        <div className="col-span-1 text-center">GIF</div>
+        <div className="col-span-1 text-center">RIV</div>
+        <div className="col-span-1 text-center">视频</div>
+        <div className="col-span-1 text-center">已填</div>
+      </div>
+      {mediaAssets.map((item) => (
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
+          <div className="col-span-1 flex items-center justify-center font-medium">
+            {item.label}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderAsset(item.mediaAssets.image)}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderAsset(item.mediaAssets.gif)}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderAsset(item.mediaAssets.riv)}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderAsset(item.mediaAssets.mp4)}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {Boolean(
+              item.mediaAssets.image?.url ||
+                item.mediaAssets.mp4?.url ||
+                item.mediaAssets.riv?.url ||
+                item.mediaAssets.gif?.url,
+            ) ? (
+              <Check size={20} />
+            ) : null}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
-// 定义表格列配置
-export const getMediaAssetsColumns = (
-  control: Control<MediaAssetsFormData>,
-  setValue: UseFormSetValue<MediaAssetsFormData>,
-  mediaAssets?: MediaAssetsRecord,
-  dir = "portal/character",
-): ColumnDef<MediaAssetField>[] => [
-  {
-    accessorKey: "type",
-    header: "",
-    cell: ({ row }) => <div className="font-medium">{row.original.type}</div>,
-  },
-  {
-    accessorKey: "image",
-    header: "图片",
-    cell: ({ row }) => (
-      <MediaCell
-        accept="image/*"
-        allowedResourceTypes={["image/"]}
-        assetType="image"
-        className="!gap-0"
-        control={control}
-        dir={dir}
-        mediaAssets={mediaAssets}
-        row={row}
-        setValue={setValue}
-      />
-    ),
-  },
-  {
-    accessorKey: "gif",
-    header: "GIF",
-    cell: ({ row }) => (
-      <MediaCell
-        accept="image/gif"
-        allowedResourceTypes={["image/"]}
-        assetType="gif"
-        className="!gap-0"
-        control={control}
-        dir={dir}
-        mediaAssets={mediaAssets}
-        row={row}
-        setValue={setValue}
-      />
-    ),
-  },
-  {
-    accessorKey: "riv",
-    header: "RIV",
-    cell: ({ row }) => (
-      <MediaCell
-        accept=".riv"
-        allowedResourceTypes={["riv/"]}
-        assetType="riv"
-        className="!gap-0"
-        control={control}
-        dir={dir}
-        mediaAssets={mediaAssets}
-        row={row}
-        setValue={setValue}
-      />
-    ),
-  },
-  {
-    accessorKey: "mp4",
-    header: "视频",
-    cell: ({ row }) => (
-      <MediaCell
-        accept="video/*"
-        allowedResourceTypes={["video/"]}
-        assetType="mp4"
-        className="!gap-0"
-        control={control}
-        dir={dir}
-        mediaAssets={mediaAssets}
-        row={row}
-        setValue={setValue}
-      />
-    ),
-  },
-  {
-    accessorKey: "filled",
-    header: "已填",
-    cell: ({ row }) => {
-      const field = row.original.field;
-      return hasAnyAsset(field, mediaAssets) ? <Check size={20} /> : null;
-    },
-  },
-];
+// 媒体资源编辑组件
+export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
+  mediaAssets,
+  control,
+  setValue,
+  dir,
+}: {
+  mediaAssets: MediaAssetData[];
+  control: Control<T>;
+  setValue: UseFormSetValue<T>;
+  dir: string;
+}) {
+  // 渲染编辑模式下的媒体单元格
+  const renderEditableAsset = (
+    item: MediaAssetData,
+    assetType: MediaAssetResourceType,
+    accept: string,
+    allowedResourceTypes: ResourceSelectType[],
+  ) => {
+    const field = item.field;
+    const defaultFiles = item.mediaAssets[assetType]?.url
+      ? [item.mediaAssets[assetType].url]
+      : [];
+
+    return (
+      <FormItem className="m-0">
+        <FormUploadWithResource
+          accept={accept}
+          allowedResourceTypes={allowedResourceTypes}
+          className="!gap-0"
+          control={control}
+          defaultFiles={defaultFiles}
+          dir={dir}
+          listType="media"
+          mode="media"
+          name={`${field}.${assetType}` as Path<T>}
+          hashFile
+          onUploadResult={(files) => {
+            if (files.length > 0) {
+              const uploadedFile = files[0];
+              const { url, mimeType } = uploadedFile;
+
+              // 获取当前字段的所有值
+              const formValues = { ...control._formValues };
+
+              // 确保字段存在
+              if (!formValues[field]) {
+                formValues[field] = {};
+              }
+
+              // 更新特定资源类型，保留其他类型
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+              setValue(field as Path<T>, {
+                ...formValues[field],
+                [assetType]: {
+                  url,
+                  mimeType,
+                },
+              });
+            }
+          }}
+          onSyncResourceInfo={(data) => {
+            const { settings, mimeType } = data;
+            const formValues = { ...control._formValues };
+            const defaultValue = formValues[field] as MediaAssets;
+
+            setValue(
+              field as Path<T>,
+              {
+                ...defaultValue,
+                [assetType]: {
+                  url: defaultValue[assetType]?.url || "",
+                  mimeType,
+                  settings,
+                },
+              } as PathValue<T, Path<T>>,
+            );
+          }}
+        />
+      </FormItem>
+    );
+  };
+
+  return (
+    <div className="w-full">
+      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+        <div className="col-span-1" />
+        <div className="col-span-1 text-center">图片</div>
+        <div className="col-span-1 text-center">GIF</div>
+        <div className="col-span-1 text-center">RIV</div>
+        <div className="col-span-1 text-center">视频</div>
+        <div className="col-span-1 text-center">已填</div>
+      </div>
+      {mediaAssets.map((item) => (
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
+          <div className="col-span-1 flex items-center justify-center font-medium">
+            {item.label}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderEditableAsset(item, "image", "image/*", ["image/"])}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderEditableAsset(item, "gif", "image/gif", ["image/"])}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderEditableAsset(item, "riv", ".riv", ["riv/"])}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {renderEditableAsset(item, "mp4", "video/*", ["video/"])}
+          </div>
+          <div className="col-span-1 flex items-center justify-center">
+            {hasAnyAsset(item.mediaAssets) ? <Check size={20} /> : null}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 // 媒体资源编辑单元格组件
-export function MediaAssetsEditCell<T = MediaAssetsRecord>({
+export function MediaAssetsEditCell({
   id,
   mediaAssets,
   onUpdate,
   dir = "portal/",
-  schema,
-  fields,
+  row,
+  table,
+  columnId = "mediaAssets",
 }: {
   id: string;
-  mediaAssets?: T;
-  onUpdate?: (data: { id: string; mediaAssets: T }) => void;
+  mediaAssets: MediaAssetData[];
+  onUpdate?: (data: { id: string; mediaAssets: MediaAssetsRecord }) => void;
   dir?: string;
-  schema: MediaAssetsSchema;
-  fields: MediaAssetField[];
+  row: { index: number };
+  table: TableType;
+  columnId?: string;
 }) {
-  const mediaAssetsRecord = mediaAssets as MediaAssetsRecord;
+  const initialValues: Record<
+    string,
+    Record<string, { url: string; mimeType: string; settings: string }>
+  > = {};
 
-  const { handleSubmit, control, reset, formState, setValue } = useForm({
-    resolver: zodResolver(schema),
-    defaultValues: mediaAssetsToFormData(schema, mediaAssetsRecord),
+  mediaAssets.forEach((item) => {
+    const field = item.field;
+    const assetData = item.mediaAssets;
+
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 assetData 存在
+    if (assetData) {
+      initialValues[field] = {};
+
+      MEDIA_ASSET_RESOURCE_TYPES.forEach((type) => {
+        const asset = assetData[type];
+        if (asset?.url) {
+          initialValues[field][type] = {
+            url: asset.url,
+            mimeType: asset.mimeType || "",
+            settings: asset.settings || "",
+          };
+        }
+      });
+    }
+  });
+
+  const { handleSubmit, control, reset, formState, setValue } = useForm<
+    Record<
+      string,
+      Record<string, { url: string; mimeType: string; settings: string }>
+    >
+  >({
+    defaultValues: initialValues,
   });
 
   const handleUpdate = async () => {
     await handleSubmit((data) => {
+      // 先更新本地表格数据
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 row 和 table 存在
+      if (table && row) {
+        table.options.meta?.updateData(row.index, columnId, data);
+      }
+
       onUpdate?.({
         id,
-        mediaAssets: formDataToMediaAssets(schema, data) as T,
+        mediaAssets: data,
       });
     })();
   };
 
-  const columns = getMediaAssetsColumns(
-    control,
-    setValue,
-    mediaAssetsRecord,
-    dir,
-  );
-
   return (
     <EditableCellCustomForm
       onEdit={reset}
+      table={table}
       onSubmit={async () => {
         await handleUpdate();
         return formState.isValid;
       }}
       renderEdit={() => (
-        <FormLayout>
-          <FormContainer>
-            <DataTable columns={columns} data={fields} showPagination={false} />
-          </FormContainer>
-        </FormLayout>
+        <MediaAssetsEdit
+          mediaAssets={mediaAssets}
+          control={control}
+          setValue={setValue}
+          dir={dir}
+        />
       )}
-      renderView={() => (
-        <MediaAssetsView fields={fields} mediaAssets={mediaAssetsRecord} />
-      )}
+      renderView={() => <MediaAssetsView mediaAssets={mediaAssets} />}
       title="多媒体资源"
     />
-  );
-}
-
-// 渲染资源预览的通用函数
-const renderAsset = (asset?: Asset) => {
-  if (!asset?.url) {
-    return <span className="text-black/35">无</span>;
-  }
-  return <FilePreview file={asset.url} />;
-};
-
-// 定义查看模式的表格列配置
-const mediaAssetViewColumns: ColumnDef<MediaAssetData>[] = [
-  {
-    accessorKey: "type",
-    header: "",
-    cell: ({ row }) => <div className="font-medium">{row.original.type}</div>,
-  },
-  {
-    accessorKey: "image",
-    header: "图片",
-    cell: ({ row }) => renderAsset(row.original.image),
-  },
-  {
-    accessorKey: "gif",
-    header: "GIF",
-    cell: ({ row }) => renderAsset(row.original.gif),
-  },
-  {
-    accessorKey: "riv",
-    header: "RIV",
-    cell: ({ row }) => renderAsset(row.original.riv),
-  },
-  {
-    accessorKey: "mp4",
-    header: "视频",
-    cell: ({ row }) => renderAsset(row.original.mp4),
-  },
-  {
-    accessorKey: "filled",
-    header: "已填",
-    cell: ({ row }) => {
-      const hasData = Boolean(
-        row.original.image?.url ||
-          row.original.mp4?.url ||
-          row.original.riv?.url ||
-          row.original.gif?.url,
-      );
-      return hasData ? <Check size={20} /> : null;
-    },
-  },
-];
-
-// 媒体资源查看组件
-export function MediaAssetsView<T = MediaAssetsRecord>({
-  mediaAssets,
-  fields,
-}: {
-  mediaAssets?: T;
-  fields: MediaAssetField[];
-}) {
-  const mediaAssetsRecord = mediaAssets as MediaAssetsRecord;
-
-  const data: MediaAssetData[] = fields.map((field) => ({
-    type: field.type,
-    field: field.field,
-    image: mediaAssetsRecord?.[field.field]?.image,
-    mp4: mediaAssetsRecord?.[field.field]?.mp4,
-    riv: mediaAssetsRecord?.[field.field]?.riv,
-    gif: mediaAssetsRecord?.[field.field]?.gif,
-  }));
-
-  return (
-    <Description>
-      <DescriptionContent>
-        <DataTable
-          columns={mediaAssetViewColumns}
-          data={data}
-          showPagination={false}
-        />
-      </DescriptionContent>
-    </Description>
   );
 }

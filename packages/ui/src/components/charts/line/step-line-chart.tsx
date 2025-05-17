@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface StepLineChartProps {
   className?: string;
@@ -27,8 +27,8 @@ function StepLineChart({
   unit,
   seriesData = [],
 }: StepLineChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       chart: {
         toolbar: {
           show: true,
@@ -64,8 +64,9 @@ function StepLineChart({
       },
       colors: [primaryColor],
       series: seriesData,
-    };
-  }, [theme, primaryColor, xAxisLabels, title, unit, seriesData]);
+    }),
+    [theme, primaryColor, xAxisLabels, title, unit, seriesData],
+  );
 
   return (
     <div className={cn("step-line-chart", className)}>

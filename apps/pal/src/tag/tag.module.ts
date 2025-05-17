@@ -6,7 +6,14 @@ import { TagController } from "./tag.controller";
 import { TagService } from "./tag.service";
 
 @Module({
-  imports: [MongooseModule.forFeature([{ name: Tag.name, schema: TagSchema }])],
+  imports: [
+    MongooseModule.forFeature([
+      {
+        name: Tag.name,
+        schema: TagSchema,
+      },
+    ]),
+  ],
   controllers: [TagController],
   providers: [TagService],
   exports: [TagService],

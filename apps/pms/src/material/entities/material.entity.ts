@@ -227,7 +227,10 @@ export class MaterialDoc {
    */
   @IsNotEmpty()
   @IsEnum(MaterialType)
-  @ApiProperty({ enum: MaterialType, enumName: "MaterialType" })
+  @ApiProperty({
+    enum: MaterialType,
+    enumName: "MaterialType",
+  })
   @Prop()
   type: MaterialType;
 
@@ -236,7 +239,10 @@ export class MaterialDoc {
    */
   @IsNotEmpty()
   @IsEnum(MaterialTexture)
-  @ApiProperty({ enum: MaterialTexture, enumName: "MaterialTexture" })
+  @ApiProperty({
+    enum: MaterialTexture,
+    enumName: "MaterialTexture",
+  })
   @Prop()
   texture: MaterialTexture;
 
@@ -245,7 +251,10 @@ export class MaterialDoc {
    */
   @IsNotEmpty()
   @IsEnum(MaterialColor)
-  @ApiProperty({ enum: MaterialColor, enumName: "MaterialColor" })
+  @ApiProperty({
+    enum: MaterialColor,
+    enumName: "MaterialColor",
+  })
   @Prop()
   color: MaterialColor;
 
@@ -300,7 +309,10 @@ export class Material extends IntersectionType(MaterialDoc, MongoEntity) {}
 export type MaterialDocument = Material & Document;
 
 // text search index
-MaterialSchema.index({ name: "text", code: "text" });
+MaterialSchema.index({
+  name: "text",
+  code: "text",
+});
 
 // auto populate
 // MaterialSchema.plugin(autopopulate);
@@ -311,6 +323,9 @@ MaterialSchema.pre(/^find/, function (next) {
     return next();
   }
   // @ts-expect-error 历史遗留问题，暂时忽略
-  this.populate({ path: "bom.material", options: { _recursed: true } });
+  this.populate({
+    path: "bom.material",
+    options: { _recursed: true },
+  });
   next();
 });

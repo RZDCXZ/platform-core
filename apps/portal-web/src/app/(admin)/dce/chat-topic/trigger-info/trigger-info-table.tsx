@@ -2,8 +2,9 @@
 
 import { useMemo } from "react";
 
+import { ChatTopicTable } from "@/app/(admin)/dce/chat-topic/chat-topic-table";
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
-import { ChatTopicTable } from "../chat-topic-table";
+
 import { getTriggerInfoColumns } from "./trigger-info-columns";
 
 export function TriggerInfoTable() {
@@ -15,15 +16,23 @@ export function TriggerInfoTable() {
     setOpenDrawer,
   } = useChatTopic();
 
-  const columns = useMemo(() => {
-    return getTriggerInfoColumns({
-      handleUpdate: handleUpdateChatTopic,
+  const columns = useMemo(
+    () =>
+      getTriggerInfoColumns({
+        handleUpdate: handleUpdateChatTopic,
+        canDelete,
+        onDelete: showDeleteConfirm,
+        setChatTopic,
+        setOpenDrawer,
+      }),
+    [
       canDelete,
-      onDelete: showDeleteConfirm,
+      handleUpdateChatTopic,
       setChatTopic,
       setOpenDrawer,
-    });
-  }, [canDelete, handleUpdateChatTopic, showDeleteConfirm]);
+      showDeleteConfirm,
+    ],
+  );
 
   return <ChatTopicTable columns={columns} />;
 }

@@ -2,23 +2,45 @@ import { faker } from "@faker-js/faker";
 import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { OnlyToken, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { CharacterService, CharacterType } from "src/character";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import {
+  CharacterModule,
+  CharacterService,
+  CharacterType,
+} from "src/character";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
-import { OrderService } from "src/order";
-import { PaymentService } from "src/payment";
-import { PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
-import { TtsModelService } from "src/tts-model";
-import { TunedLLMService } from "src/tuned-llm";
-import { VirtualDevice, VirtualDeviceService } from "src/virtual-device";
-import { VoiceService } from "src/voice";
+import { DeviceLogModule } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { OrderModule, OrderService } from "src/order";
+import { PaymentModule, PaymentService } from "src/payment";
+import {
+  PlanChannel,
+  PlanModule,
+  PlanPeriod,
+  PlanService,
+  PlanType,
+} from "src/plan";
+import { PresetPromptModule } from "src/preset-prompt";
+import { SubscriptionModule } from "src/subscription";
+import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
+import { TagModule } from "src/tag";
+import { TtsModelModule, TtsModelService } from "src/tts-model";
+import { TunedLLMModule, TunedLLMService } from "src/tuned-llm";
+import {
+  VirtualDevice,
+  VirtualDeviceModule,
+  VirtualDeviceService,
+} from "src/virtual-device";
+import { VoiceModule, VoiceService } from "src/voice";
 
 import { generateSn, mockUser } from "./factory";
 
@@ -37,12 +59,57 @@ describe("device-first-bind (e2e)", () => {
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        CharacterModule,
+        VirtualDeviceModule,
+        TtsModelModule,
+        TunedLLMModule,
+        VoiceModule,
+        EventEmitterModule.forRoot(),
+        PlanModule,
+        OrderModule,
+        PaymentModule,
+        TagModule,
+        PresetPromptModule,
+        DeviceLogModule,
+        SubscriptionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .overrideProvider(PendingRenewSubscriptionProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new PendingRenewSubscriptionProcessor(
+            service,
+            queue,
+          );
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -109,7 +176,12 @@ describe("device-first-bind (e2e)", () => {
     });
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.DEVICE_FIRST_BIND, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.DEVICE_FIRST_BIND,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "20",

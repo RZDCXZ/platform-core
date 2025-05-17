@@ -14,20 +14,20 @@ const PhoneQuickEditor = (props: PhoneQuickAuthEditorProps) => {
 
   const { initialPhoneQuickAuth } = props;
 
-  // const [transporter, setTransporter] = useState(
-  //   initialPhoneQuickAuth?.transporter || PhoneQuickAuthTransporter.JIGUANG
-  // );
   const transporter = PhoneQuickAuthTransporter.JIGUANG;
 
   const handleSubmit = async () => {
     try {
       if (transporter === PhoneQuickAuthTransporter.JIGUANG) {
         const values = await formJiguang.validateFields();
-
+        const newStatus =
+          initialPhoneQuickAuth?.status === PhoneQuickAuthStatus.CLOSED || !initialPhoneQuickAuth
+            ? PhoneQuickAuthStatus.OPEN
+            : initialPhoneQuickAuth?.status;
         props.onFinish &&
           props.onFinish({
             transporter: PhoneQuickAuthTransporter.JIGUANG,
-            status: PhoneQuickAuthStatus.OPEN,
+            status: newStatus,
             jiGuang: values,
           });
       }

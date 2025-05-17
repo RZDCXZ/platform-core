@@ -24,9 +24,7 @@ export const getSeriesColumns = () => [
   columnHelper.display({
     id: "actions",
     header: "操作",
-    cell: ({ row }) => {
-      return <SeriesTableTaction id={row.original.id} />;
-    },
+    cell: ({ row }) => <SeriesTableTaction id={row.original.id} />,
   }),
 ];
 

@@ -57,47 +57,45 @@ describe("SubscriptionService", () => {
 
   const uid = new ObjectId().toString();
 
-  const mockPayment = () => {
-    return {
-      uid,
-      subscription: {
-        uid: "6699ca86a0c47321ad2c70b6",
-        plan: {
-          name: "test_plan",
-          channels: ["DEVICE_GIFT_CARD"],
-          channelItems: [
-            {
-              channel: "DEVICE_GIFT_CARD",
-              config: "config",
-            },
-          ],
-          type: "SUBSCRIPTION",
-          period: "MONTH",
-          discountPrice: "8.8",
-          enableFirsttimePrice: false,
-          createAt: "2024-07-19T02:08:06.238Z",
-          updateAt: "2024-07-19T02:08:06.253Z",
-          id: "6699ca86a0c47321ad2c711a",
-        },
-        renewCount: 0,
-        paidTotal: "0",
-        status: "CREATED",
-        channel: "DEVICE_GIFT_CARD",
-        externalId: "DEVICE_GIFT_CARD/6699ca86a0c47321ad2c711e",
-        createAt: "2024-07-19T02:08:06.253Z",
+  const mockPayment = () => ({
+    uid,
+    subscription: {
+      uid: "6699ca86a0c47321ad2c70b6",
+      plan: {
+        name: "test_plan",
+        channels: ["DEVICE_GIFT_CARD"],
+        channelItems: [
+          {
+            channel: "DEVICE_GIFT_CARD",
+            config: "config",
+          },
+        ],
+        type: "SUBSCRIPTION",
+        period: "MONTH",
+        discountPrice: "8.8",
+        enableFirsttimePrice: false,
+        createAt: "2024-07-19T02:08:06.238Z",
         updateAt: "2024-07-19T02:08:06.253Z",
-        id: "6699ca86a0c47321ad2c7124",
+        id: "6699ca86a0c47321ad2c711a",
       },
-      planId: "6699c9e27afe0d3b5e9b0a66",
-      orderCreateAt: "2024-07-19T02:05:22.577Z",
-      txn: "1",
-      purchaseAt: "2024-07-19T02:05:22.580Z",
+      renewCount: 0,
+      paidTotal: "0",
+      status: "CREATED",
       channel: "DEVICE_GIFT_CARD",
-      createAt: "2024-07-19T02:05:22.583Z",
-      updateAt: "2024-07-19T02:05:22.583Z",
-      id: "6699c9e27afe0d3b5e9b0a6d",
-    };
-  };
+      externalId: "DEVICE_GIFT_CARD/6699ca86a0c47321ad2c711e",
+      createAt: "2024-07-19T02:08:06.253Z",
+      updateAt: "2024-07-19T02:08:06.253Z",
+      id: "6699ca86a0c47321ad2c7124",
+    },
+    planId: "6699c9e27afe0d3b5e9b0a66",
+    orderCreateAt: "2024-07-19T02:05:22.577Z",
+    txn: "1",
+    purchaseAt: "2024-07-19T02:05:22.580Z",
+    channel: "DEVICE_GIFT_CARD",
+    createAt: "2024-07-19T02:05:22.583Z",
+    updateAt: "2024-07-19T02:05:22.583Z",
+    id: "6699c9e27afe0d3b5e9b0a6d",
+  });
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;

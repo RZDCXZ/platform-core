@@ -127,6 +127,9 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',
   },
+  PROJECT_NOT_MATCH: {
+    providerIds: '提供商与项目不匹配',
+  },
   DUPLICATE: {
     projectId: '同一项目下不能重复添加相同的渠道',
     name: '同一项目下不能重复添加相同的渠道',

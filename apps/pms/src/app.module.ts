@@ -15,17 +15,15 @@ import MemCache from "memcache-pp";
 import { AccessControlModule, PmsAccessControlGuard } from "./access-control";
 import { AuthModule, JwtAuthGuard } from "./auth";
 import { AuthClientModule } from "./auth-client";
-// eslint-disable-next-line import/order
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { CounterModule } from "./counter";
 import { DataAggregationModule } from "./data-aggregation/data-aggregation.module";
+import { DeviceModule } from "./device/device.module";
 import { DeviceGenRecordModule } from "./device-gen-record/device-gen-record.module";
 import { DeviceMfrModule } from "./device-mfr/device-mfr.module";
 import { DeviceSellerModule } from "./device-seller/device-seller.module";
 import { DeviceSeriesModule } from "./device-series/device-series.module";
-import { DeviceModule } from "./device/device.module"; // eslint-disable-line
-
 import { HelloController } from "./hello.controller";
 import { LeadsModule } from "./leads";
 import { MarkdownContentModule } from "./markdown-content";
@@ -91,9 +89,8 @@ import { WebsiteContentModule } from "./website-content";
     },
     {
       provide: APP_GUARD,
-      useFactory: (reflector, accessControlService) => {
-        return new PmsAccessControlGuard(reflector, accessControlService);
-      },
+      useFactory: (reflector, accessControlService) =>
+        new PmsAccessControlGuard(reflector, accessControlService),
       inject: [Reflector, AccessControlService],
     },
   ],

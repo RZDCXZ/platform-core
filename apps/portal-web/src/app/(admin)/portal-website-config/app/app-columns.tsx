@@ -1,16 +1,17 @@
 "use client";
 
-import type { ColumnDef } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 
 import type { PortalApp } from "@/features/portal-website-config";
+
+import type { ColumnDef } from "@repo/ui/data-table";
 
 export const portalAppListColumns: ColumnDef<PortalApp>[] = [
   {
     accessorKey: "icon",
     header: "APP 图标",
     cell: ({ row }) => (
-      <div className="min-w-[64px] flex-shrink-0">
+      <div className="min-w-[64px] shrink-0">
         <FilePreview file={row.original.icon} thumbnailClassName="w-16 h-16" />
       </div>
     ),

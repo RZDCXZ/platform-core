@@ -1,10 +1,11 @@
 "use client";
 
-import type { ButtonProps } from "@repo/ui/button";
 import { Button } from "@repo/ui/button";
 import { Moon, Sun } from "@repo/ui/icons";
 
 import { useGlobalContext } from "@/contexts/global";
+
+import type { ButtonProps } from "@repo/ui/button";
 
 function ThemeToggleButton(props: ButtonProps) {
   const { state, changeThemeMode } = useGlobalContext();

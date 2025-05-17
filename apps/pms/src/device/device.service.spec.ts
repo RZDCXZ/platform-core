@@ -300,7 +300,12 @@ describe("DeviceService", () => {
       const sn = `sn-${nanoid()}`;
       const name = `name-${nanoid()}`;
       const sku = `sku-${nanoid()}`;
-      await deviceService.create({ name, sku, eid, sn });
+      await deviceService.create({
+        name,
+        sku,
+        eid,
+        sn,
+      });
       const device = await deviceService.getByEid(eid);
       expect(device.name).toBe(name);
     });
@@ -310,7 +315,12 @@ describe("DeviceService", () => {
       const sn = `sn-${nanoid()}`;
       const name = `name-${nanoid()}`;
       const sku = `sku-${nanoid()}`;
-      await deviceService.create({ name, sku, eid, sn });
+      await deviceService.create({
+        name,
+        sku,
+        eid,
+        sn,
+      });
       const device = await deviceService.get(sn);
       expect(device.name).toBe(name);
     });
@@ -406,7 +416,10 @@ describe("DeviceService", () => {
   describe("update activation status", () => {
     it("should update device activation status", async () => {
       const device = await deviceService.create(mockDevice("eid-1"));
-      const updateDto = { activateAt: new Date(), activateIp: "0.0.0.1" };
+      const updateDto = {
+        activateAt: new Date(),
+        activateIp: "0.0.0.1",
+      };
       const updated = await deviceService.updateActivationStatus(
         device.id,
         updateDto,
@@ -423,7 +436,10 @@ describe("DeviceService", () => {
       device.destroyAt = new Date(Date.now() - 10000);
       await device.save();
 
-      const updateDto = { activateAt: new Date(), activateIp: "0.0.0.1" };
+      const updateDto = {
+        activateAt: new Date(),
+        activateIp: "0.0.0.1",
+      };
       const updated = await deviceService.updateActivationStatus(
         device.sn,
         updateDto,
@@ -439,7 +455,10 @@ describe("DeviceService", () => {
   describe("update last seen", () => {
     it("should update device last seen", async () => {
       const device = await deviceService.create(mockDevice("eid-1"));
-      const updateDto = { lastSeenAt: new Date(), lastSeenIp: "0.0.0.1" };
+      const updateDto = {
+        lastSeenAt: new Date(),
+        lastSeenIp: "0.0.0.1",
+      };
       const updated = await deviceService.updateLastSeen(device.id, updateDto);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDto);
@@ -451,7 +470,10 @@ describe("DeviceService", () => {
       device.destroyAt = new Date(Date.now() - 10000);
       await device.save();
 
-      const updateDto = { lastSeenAt: new Date(), lastSeenIp: "0.0.0.1" };
+      const updateDto = {
+        lastSeenAt: new Date(),
+        lastSeenIp: "0.0.0.1",
+      };
       const updated = await deviceService.updateLastSeen(device.id, updateDto);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDto);

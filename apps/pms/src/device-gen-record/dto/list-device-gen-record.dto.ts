@@ -9,9 +9,8 @@ import { IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DeviceGenRecordDoc } from "../entities/device-gen-record.entity";
-
 import { UpdateDeviceGenRecordDto } from "./update-device-gen-record.dto";
+import { DeviceGenRecordDoc } from "../entities/device-gen-record.entity";
 
 const sortParams = getSortParams(DeviceGenRecordDoc);
 export class ListDeviceGenRecordQuery extends IntersectionType(

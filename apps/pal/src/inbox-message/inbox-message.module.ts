@@ -13,7 +13,10 @@ import { InboxMessageService } from "./inbox-message.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: InboxMessage.name, schema: InboxMessageSchema },
+      {
+        name: InboxMessage.name,
+        schema: InboxMessageSchema,
+      },
     ]),
     UserModule,
   ],

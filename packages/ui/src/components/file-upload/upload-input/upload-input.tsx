@@ -1,8 +1,8 @@
-import type { UploadMediaCustomAction, UploadMode } from "../types";
-
 import { SimpleUploadButton } from "./upload-button";
 import { UploadDropZone } from "./upload-drag-zone";
 import { UploadMedia } from "./upload-media";
+
+import type { UploadMediaCustomAction, UploadMode } from "../types";
 
 interface UploadInputProps {
   directory?: boolean;

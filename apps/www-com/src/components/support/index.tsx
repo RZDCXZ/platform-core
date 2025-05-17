@@ -1,7 +1,7 @@
-import type { FaqSection } from "src/features/pms";
-
 import { SupportContent, SupportContentWithMobile } from "./support-content";
 import { SupportTitle, SupportTitleWithMobile } from "./support-title";
+
+import type { FaqSection } from "src/features/pms";
 
 interface ComponentProps {
   lang: string;
@@ -15,16 +15,16 @@ export default function SupportBanner({
   supportData,
 }: ComponentProps) {
   return (
-    <div className="text-[20px] custom-em w-full flex justify-center">
-      <div className="hidden customDesktop:contents">
-        <div className="w-full h-full flex flex-col justify-center items-center">
+    <div className="custom-em flex w-full justify-center text-[20px]">
+      <div className="customDesktop:contents hidden">
+        <div className="flex size-full flex-col items-center justify-center">
           <SupportTitle dict={dict} lang={lang} />
           <SupportContent dict={dict} lang={lang} supportData={supportData} />
         </div>
       </div>
 
-      <div className="hidden customMobile:block">
-        <div className="w-full h-full flex flex-col justify-center items-center">
+      <div className="customMobile:block hidden">
+        <div className="flex size-full flex-col items-center justify-center">
           <SupportTitleWithMobile dict={dict} lang={lang} />
           <SupportContentWithMobile
             dict={dict}

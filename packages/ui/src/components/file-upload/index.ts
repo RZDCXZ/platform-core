@@ -1,8 +1,8 @@
-import type { BatchItem } from "@rpldy/uploady";
+import FileUpload from "./file-upload";
 
 import type { FileUploadProps } from "./file-upload";
-import FileUpload from "./file-upload";
 import type { UploadFile } from "./types";
+import type { BatchItem } from "@rpldy/uploady";
 
 export { FileUpload };
 

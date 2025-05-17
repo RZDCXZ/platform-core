@@ -84,7 +84,10 @@ export class PalAppPaymentDoc {
    */
   @IsOptional()
   @IsEnum(PlanChannelEnum)
-  @ApiProperty({ enum: PlanChannelEnum, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannelEnum,
+    enumName: "PlanChannel",
+  })
   channel?: PlanChannel;
 
   /**

@@ -69,7 +69,10 @@ export class AccessPolicyDoc {
    */
   @IsNotEmpty()
   @IsEnum(ScopeLevel)
-  @ApiProperty({ enum: ScopeLevel, enumName: "ScopeLevel" })
+  @ApiProperty({
+    enum: ScopeLevel,
+    enumName: "ScopeLevel",
+  })
   @Prop()
   scopeLevel: ScopeLevel;
 
@@ -86,7 +89,10 @@ export class AccessPolicyDoc {
    */
   @IsNotEmpty()
   @IsEnum(ResourceType)
-  @ApiProperty({ enum: ResourceType, enumName: "ResourceType" })
+  @ApiProperty({
+    enum: ResourceType,
+    enumName: "ResourceType",
+  })
   @Prop()
   resourceType: ResourceType;
 

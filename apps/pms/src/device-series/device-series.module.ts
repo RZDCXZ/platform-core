@@ -13,7 +13,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DeviceSeries.name, schema: DeviceSeriesSchema },
+      {
+        name: DeviceSeries.name,
+        schema: DeviceSeriesSchema,
+      },
     ]),
     CounterModule,
   ],

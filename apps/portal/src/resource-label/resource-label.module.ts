@@ -14,7 +14,10 @@ import { ResourceLabelService } from "./resource-label.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: ResourceLabel.name, schema: ResourceLabelSchema },
+      {
+        name: ResourceLabel.name,
+        schema: ResourceLabelSchema,
+      },
     ]),
     forwardRef(() => ResourceModule),
     PartnerModule,

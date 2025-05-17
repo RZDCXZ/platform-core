@@ -91,16 +91,11 @@ export const updqateUserById = makeAction(
   },
 );
 
-export const getUserById = makeAction(
-  async (id: string) => {
-    return getUser(id);
+export const getUserById = makeAction(async (id: string) => getUser(id), {
+  permission: {
+    requiredPermissions: [permissions.partnerProfile.view],
   },
-  {
-    permission: {
-      requiredPermissions: [permissions.partnerProfile.view],
-    },
-  },
-);
+});
 
 export const listAllNamespaces = makeAction(
   async (parentScope: string) => {
@@ -179,9 +174,7 @@ export const getNamespaceByIdOrNs = makeAction(
 );
 
 export const getwdt = makeAction(
-  async (scope: string) => {
-    return getPartner(`loginNsKey:${scope}`);
-  },
+  async (scope: string) => getPartner(`loginNsKey:${scope}`),
   {
     permission: {
       requiredPermissions: [permissions.wdt.view],
@@ -217,9 +210,7 @@ export const updateWarehouseById = makeAction(
 );
 
 export const getPartnerInfo = makeAction(
-  async (scope: string) => {
-    return getPartner(`loginNsKey:${scope}`);
-  },
+  async (scope: string) => getPartner(`loginNsKey:${scope}`),
   {
     permission: {
       requiredPermissions: [permissions.partnerProfile.view],

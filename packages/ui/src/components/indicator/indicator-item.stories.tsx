@@ -49,7 +49,7 @@ export const Default: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem {...args}>
@@ -75,7 +75,7 @@ export const BadgeAsIndicator: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem {...args}>
@@ -263,7 +263,7 @@ export const IndicatorTopStart: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem {...args} horizontal="start">
@@ -299,7 +299,7 @@ export const IndicatorTopCenter: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem
@@ -318,7 +318,7 @@ export const IndicatorTopEnd: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem {...args} horizontal="end">
@@ -333,7 +333,7 @@ export const IndicatorMiddleStart: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem
@@ -353,7 +353,7 @@ export const IndicatorMiddleCenter: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem
@@ -373,7 +373,7 @@ export const IndicatorMiddleEnd: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem
@@ -393,7 +393,7 @@ export const IndicatorBottomStart: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem {...args} horizontal="start" vertical="bottom">
@@ -408,7 +408,7 @@ export const IndicatorBottomCenter: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem
@@ -428,7 +428,7 @@ export const IndicatorBottomEnd: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-32">
         content
       </div>
       <IndicatorItem {...args} horizontal="end" vertical="bottom">
@@ -443,7 +443,7 @@ export const MultipleIndicators: Story = {
   args: {},
   render: (args) => (
     <Indicator>
-      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-96 ">
+      <div className="ui-bg-base-300 ui-place-items-center ui-grid ui-h-32 ui-w-96">
         content
       </div>
       <IndicatorItem {...args} horizontal="start" vertical="top">

@@ -1,14 +1,12 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
 "use client";
-
-import { useEffect, useRef, useState } from "react";
 
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
-
+import { useEffect, useRef, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
-import type { HomeComment } from "src/features/pms";
 import useOnScreen from "src/hooks/use-on-screen";
 
 import {
@@ -17,6 +15,8 @@ import {
   usePrevNextButtons,
 } from "./embla-carousel-arrow-auttons";
 import { useDotButton } from "./embla-carousel-dot-buttons";
+
+import type { HomeComment } from "src/features/pms";
 
 const getCardData = (lang: string) => {
   const cardData = {
@@ -140,21 +140,21 @@ function CommentCard({
     <div className="embla_slide min-w-0 flex-none" key={index}>
       <div className={selected ? "pt-[18px]" : ""}>
         <div
-          className={`flex flex-col items-center justify-between w-[429px] h-[450px] m-2 bg-[#F5F6F8] rounded-2xl pt-[48px] px-[39px] pb-[36px] ${selected ? "" : "opacity-50"}`}
+          className={`m-2 flex h-[450px] w-[429px] flex-col items-center justify-between rounded-2xl bg-[#F5F6F8] px-[39px] pb-[36px] pt-[48px] ${selected ? "" : "opacity-50"}`}
         >
           <div className="w-full">
             <Image
               alt="quote"
-              className="w-[42px] h-[30px] mb-[18px]"
+              className="mb-[18px] h-[30px] w-[42px]"
               height={20}
               src="/assets/comment/quote.svg"
               width={28}
             />
-            <p className="text-[34px] text-[#2D2B31] leading-[48px]">
+            <p className="text-[34px] leading-[48px] text-[#2D2B31]">
               {content}
             </p>
           </div>
-          <div className="flex flex-row justify-start w-full items-center">
+          <div className="flex w-full flex-row items-center justify-start">
             {/* eslint-disable-next-line @next/next/no-img-element -- 历史遗留问题，暂不处理 */}
             <img
               alt="avatar"
@@ -215,6 +215,7 @@ export function HomeCommentWithWeb({
     return () => {
       clearInterval(interval);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
   }, [emblaApi]);
 
   if (!comments?.length) {
@@ -224,14 +225,14 @@ export function HomeCommentWithWeb({
 
   return (
     <div
-      className="custom-em hidden customDesktop:block overflow-hidden"
+      className="custom-em customDesktop:block hidden overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="flex justify-start items-center bg-white flex-col h-full"
+        className="flex h-full flex-col items-center justify-start bg-white"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="font-bold text-[60px] leading-[1.3em] text-black max-w-[675px] text-center mb-[45px]">
+        <div className="mb-[45px] max-w-[675px] text-center text-[60px] font-bold leading-[1.3em] text-black">
           {lang === "en" ? (
             <>
               <MagicWords
@@ -251,7 +252,7 @@ export function HomeCommentWithWeb({
               />
             </>
           ) : (
-            <div className="flex justify-center items-center" ref={ref}>
+            <div className="flex items-center justify-center" ref={ref}>
               <MagicWords
                 delay={0.05}
                 fontSize={54}
@@ -261,12 +262,12 @@ export function HomeCommentWithWeb({
               />
               {visible ? (
                 <div
-                  className="w-[102px] h-[90px] flex-shrink-0 animate__animated animate__fadeInUp"
+                  className="animate__animated animate__fadeInUp h-[90px] w-[102px] shrink-0"
                   style={{ animationDelay: "0.2s" }}
                 >
                   <Image
                     alt="smile"
-                    className="w-full h-full"
+                    className="size-full"
                     height={90}
                     src="/assets/smile-2.svg"
                     width={102}
@@ -283,12 +284,12 @@ export function HomeCommentWithWeb({
               />
               {visible ? (
                 <div
-                  className="w-[118px] h-[120px] flex-shrink-0 animate__animated animate__fadeInUp"
+                  className="animate__animated animate__fadeInUp h-[120px] w-[118px] shrink-0"
                   style={{ animationDelay: "0.45s" }}
                 >
                   <Image
                     alt="smile"
-                    className="w-full h-full"
+                    className="size-full"
                     height={120}
                     src="/assets/smile-3.svg"
                     width={118}
@@ -300,14 +301,14 @@ export function HomeCommentWithWeb({
         </div>
 
         <section className="embla w-full">
-          <div className="embla__viewport " ref={emblaRef}>
+          <div className="embla__viewport" ref={emblaRef}>
             <div
-              className={`embla__container w-full flex ${lang === "en" ? "font-poppins" : "font-noto"}`}
+              className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
             >
               {comments
-                ? comments.map((item, index) => {
+                ? comments.map((item, index) =>
                     // const userTitle = dict[`Home comment banner user type ${item.type}`];
-                    return CommentCard({
+                    CommentCard({
                       type: item.type,
                       name: item.name,
                       content: item.content,
@@ -315,17 +316,17 @@ export function HomeCommentWithWeb({
                       imageCircle: item.imageCircle,
                       index,
                       selected: index === selectedIndex,
-                    });
-                  })
+                    }),
+                  )
                 : null}
             </div>
           </div>
 
           <div className="embla__controls">
-            <div className="embla__buttons flex justify-center w-full">
-              <div className="flex justify-center w-[429px] mx-[15px]" />
-              <div className="flex justify-center w-[429px] mx-[15px]" />
-              <div className="flex justify-center w-[429px] mx-[15px]">
+            <div className="embla__buttons flex w-full justify-center">
+              <div className="mx-[15px] flex w-[429px] justify-center" />
+              <div className="mx-[15px] flex w-[429px] justify-center" />
+              <div className="mx-[15px] flex w-[429px] justify-center">
                 <PrevButton
                   disabled={prevBtnDisabled}
                   onClick={() => {
@@ -371,21 +372,21 @@ function CommentCardWithMobile({
     <div className="embla_slide min-w-0 flex-none" key={index}>
       <div className={selected ? "pt-[0.6em]" : ""}>
         <div
-          className={`flex flex-col items-center justify-between w-[14.3em] h-[15em] m-2 bg-[#F5F6F8] rounded-2xl pt-[1.6em] px-[1.3em] pb-[1.2em] ${selected ? "" : "opacity-50"}`}
+          className={`m-2 flex h-[15em] w-[14.3em] flex-col items-center justify-between rounded-2xl bg-[#F5F6F8] px-[1.3em] pb-[1.2em] pt-[1.6em] ${selected ? "" : "opacity-50"}`}
         >
           <div className="w-full">
             <Image
               alt="quote"
-              className="w-[1.4em] h-[1em] mb-[0.6em]"
+              className="mb-[0.6em] h-[1em] w-[1.4em]"
               height={20}
               src="/assets/comment/quote.svg"
               width={28}
             />
-            <p className="text-[1.1em] text-[#2D2B31] leading-[1.6em]">
+            <p className="text-[1.1em] leading-[1.6em] text-[#2D2B31]">
               {content}
             </p>
           </div>
-          <div className="flex flex-row justify-start w-full items-center">
+          <div className="flex w-full flex-row items-center justify-start">
             {/* eslint-disable-next-line @next/next/no-img-element -- 历史遗留问题，暂不处理 */}
             <img
               alt="avatar"
@@ -422,9 +423,9 @@ export function HomeCommentWithMobile({
     comments = getCardData(lang);
   }
   return (
-    <div className="custom-em hidden customMobile:block">
-      <div className="flex justify-start items-center bg-white flex-col h-[60vh] overflow-hidden">
-        <div className="font-bold text-center mb-[1.5em]">
+    <div className="custom-em customMobile:block hidden">
+      <div className="flex h-[60vh] flex-col items-center justify-start overflow-hidden bg-white">
+        <div className="mb-[1.5em] text-center font-bold">
           {lang === "en" ? (
             <>
               <MagicWords
@@ -446,7 +447,7 @@ export function HomeCommentWithMobile({
               />
             </>
           ) : (
-            <div className="flex justify-center items-center" ref={ref}>
+            <div className="flex items-center justify-center" ref={ref}>
               <MagicWords
                 delay={0.05}
                 fontSize={30}
@@ -456,12 +457,12 @@ export function HomeCommentWithMobile({
               />
               {visible ? (
                 <div
-                  className="w-[64px] h-[56px] flex-shrink-0 animate__animated animate__fadeInUp"
+                  className="animate__animated animate__fadeInUp h-[56px] w-[64px] shrink-0"
                   style={{ animationDelay: "0.2s" }}
                 >
                   <Image
                     alt="smile"
-                    className="w-full h-full "
+                    className="size-full"
                     height={56}
                     src="/assets/smile-2.svg"
                     width={64}
@@ -478,12 +479,12 @@ export function HomeCommentWithMobile({
               />
               {visible ? (
                 <div
-                  className="w-[74px] h-[75px] flex-shrink-0  animate__animated animate__fadeInUp"
+                  className="animate__animated animate__fadeInUp h-[75px] w-[74px] shrink-0"
                   style={{ animationDelay: "0.45s" }}
                 >
                   <Image
                     alt="smile"
-                    className="w-full h-full"
+                    className="size-full"
                     height={75}
                     src="/assets/smile-3.svg"
                     width={74}
@@ -497,12 +498,12 @@ export function HomeCommentWithMobile({
         <section className="embla w-full">
           <div className="embla__viewport overflow-hidden" ref={emblaRef}>
             <div
-              className={`embla__container w-full flex ${lang === "en" ? "font-poppins" : "font-noto"}`}
+              className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
             >
               {comments
-                ? comments.map((item, index) => {
+                ? comments.map((item, index) =>
                     // const userTitle = dict[`Home comment banner user type ${item.type}`];
-                    return CommentCardWithMobile({
+                    CommentCardWithMobile({
                       type: item.type,
                       name: item.name,
                       content: item.content,
@@ -510,8 +511,8 @@ export function HomeCommentWithMobile({
                       imageCircle: item.imageCircle,
                       index,
                       selected: index === selectedIndex,
-                    });
-                  })
+                    }),
+                  )
                 : null}
             </div>
           </div>
@@ -521,9 +522,9 @@ export function HomeCommentWithMobile({
               {scrollSnaps.map((_, index) => (
                 <div
                   className={"embla__dot".concat(
-                    index === selectedIndex ? " embla__dot--selected" : "",
+                    index === selectedIndex ? "embla__dot--selected" : "",
                   )}
-                  key={index}
+                  key={`${index + 1}`}
                 />
               ))}
             </div>

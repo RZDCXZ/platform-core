@@ -1,7 +1,5 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-
 import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import {
@@ -11,14 +9,16 @@ import {
   DropdownToggle,
 } from "@repo/ui/dropdown";
 import Image from "next/image";
+import React, { useRef, useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStatusUiList } from "@/features/device";
 
 import { updateStatusColumns } from "./update-status.columns";
-import type { UpdateStatusDto } from "./use-update-status";
 import { useUpdateStatus } from "./use-update-status";
+
+import type { UpdateStatusDto } from "./use-update-status";
 
 export function UpdateStatus() {
   const [open, setOpen] = useState(false);
@@ -45,9 +45,9 @@ export function UpdateStatus() {
         }}
         open={open}
         side={
-          <div className="flex flex-col h-full bg-white p-4 w-96 text-[14px] ">
+          <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
             <div className="flex-none font-medium">{`修改销售状态: ${statusToUpdate?.text}`}</div>
-            <div className="flex-grow overflow-y-scroll">
+            <div className="grow overflow-y-scroll">
               <UploadableTextarea
                 label="sn"
                 onChange={(val) => {
@@ -63,7 +63,7 @@ export function UpdateStatus() {
               />
             </div>
 
-            <div className="flex justify-end gap-4 flex-none text-[16px]">
+            <div className="flex flex-none justify-end gap-4 text-[16px]">
               <Button
                 color="primary"
                 disabled={hasError || !watch("snList").length}
@@ -100,7 +100,7 @@ export function UpdateStatus() {
             {deviceStatusUiList.map((item) => (
               <DropdownItem anchor={false} key={item.value}>
                 <div
-                  className="flex items-center gap-3 flex-nowrap !py-2"
+                  className="flex flex-nowrap items-center gap-3 !py-2"
                   onClick={(e) => {
                     e.stopPropagation();
                     setValue("snList", []);
@@ -110,7 +110,7 @@ export function UpdateStatus() {
                 >
                   <Image
                     alt={item.text}
-                    className=" w-[18px] h-[18px] max-w-none"
+                    className="size-[18px] max-w-none"
                     height={100}
                     src={item.icon}
                     width={32}

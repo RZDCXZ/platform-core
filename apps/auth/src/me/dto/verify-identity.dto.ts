@@ -18,6 +18,9 @@ export class VerifyIdentityDto {
 
   @IsNotEmpty()
   @IsEnum(IdentityType)
-  @ApiProperty({ enum: IdentityType, enumName: "IdentityType" })
+  @ApiProperty({
+    enum: IdentityType,
+    enumName: "IdentityType",
+  })
   type: IdentityType;
 }

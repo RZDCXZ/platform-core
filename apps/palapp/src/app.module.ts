@@ -55,12 +55,15 @@ import { VoiceModule } from "./voice";
       },
     }),
     ThrottlerModule.forRootAsync({
-      useFactory: () => {
-        return {
-          throttlers: [{ ttl: seconds(60), limit: 10 }],
-          storage: new ThrottlerStorageRedisService(settings.redis),
-        };
-      },
+      useFactory: () => ({
+        throttlers: [
+          {
+            ttl: seconds(60),
+            limit: 10,
+          },
+        ],
+        storage: new ThrottlerStorageRedisService(settings.redis),
+      }),
     }),
     AccessControlModule,
     AchievementTypeModule,
@@ -93,9 +96,8 @@ import { VoiceModule } from "./voice";
     },
     {
       provide: APP_GUARD,
-      useFactory: (reflector, accessControlService) => {
-        return new PalappAccessControlGuard(reflector, accessControlService);
-      },
+      useFactory: (reflector, accessControlService) =>
+        new PalappAccessControlGuard(reflector, accessControlService),
       inject: [Reflector, AccessControlService],
     },
   ],

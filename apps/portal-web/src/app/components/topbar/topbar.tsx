@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
@@ -9,6 +7,7 @@ import { Menu as MenuIcon, PhoneCall } from "@repo/ui/icons";
 import { MenuItem, MenuDetails, Menu } from "@repo/ui/menu";
 import { Navbar, NavbarStart, NavbarEnd } from "@repo/ui/navbar";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
 import { Logo } from "@/components/logo";
@@ -51,9 +50,9 @@ export function Topbar({
   return (
     <div
       className={cn(
-        "fixed inset-x-0 top-0 z-[60] backdrop-blur-sm transition-all duration-500 dark:bg-base-100",
+        "dark:bg-base-100 fixed inset-x-0 top-0 z-[60] backdrop-blur-sm transition-all duration-500",
         {
-          "z-20 border-b border-base-content/10 bg-base-100 lg:bg-opacity-90 dark:lg:bg-opacity-95":
+          "border-base-content/10 bg-base-100 z-20 border-b lg:bg-opacity-90 dark:lg:bg-opacity-95":
             !atTop,
           "bg-white": atTop,
         },
@@ -61,8 +60,8 @@ export function Topbar({
       )}
       data-cy="landing-page-topbar"
     >
-      <div className="lg:px-[56px] md:px-[32px] sm:px-[24px] px-[16px] max-w-[1920px] mx-auto">
-        <Navbar className="!p-0 !min-h-[56px]">
+      <div className="mx-auto max-w-[1920px] px-[16px] sm:px-[24px] md:px-[32px] lg:px-[56px]">
+        <Navbar className="!min-h-[56px] !p-0">
           <NavbarStart className="gap-2">
             <div className="flex-none lg:hidden">
               <Drawer
@@ -72,7 +71,7 @@ export function Topbar({
                 }}
                 open={drawerOpened}
                 side={
-                  <Menu className="min-h-full w-80 gap-2 bg-base-100 p-4 text-base-content">
+                  <Menu className="bg-base-100 text-base-content min-h-full w-80 gap-2 p-4">
                     <MenuItem className="font-medium">
                       <Logo
                         darkLogo={darkLogo}
@@ -99,8 +98,8 @@ export function Topbar({
             </div>
 
             <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
-            <div className="flex-none hidden lg:inline-flex">
-              <Menu className="gap-2 px-1 ml-[36px]" horizontal size="sm">
+            <div className="hidden flex-none lg:inline-flex">
+              <Menu className="ml-[36px] gap-2 px-1" horizontal size="sm">
                 {menuItems.map((item, index) => (
                   <NestedMenuItem item={item} key={`${index + 1}`} />
                 ))}
@@ -111,9 +110,9 @@ export function Topbar({
           <NavbarEnd className="gap-1.5">
             {contactNum ? (
               <div className="hidden sm:block">
-                <div className="flex items-center gap-2 text-[rgba(0,0,0,0.35)] dark:text-base-content/35">
+                <div className="dark:text-base-content/35 flex items-center gap-2 text-[rgba(0,0,0,0.35)]">
                   <PhoneCall className="inline-block" width={24} />
-                  <span className="text-[14px]  leading-none inline-flex items-center ">
+                  <span className="inline-flex items-center text-[14px] leading-none">
                     {contactNum}
                   </span>
                 </div>
@@ -132,10 +131,10 @@ export function Topbar({
 function NestedMenuItem({ item }: { item: PortalMenuItem }) {
   if (item.children && item.children.length > 0) {
     return (
-      <MenuItem >
+      <MenuItem>
         <MenuDetails
-        className="font-medium"
-        triggerSubMenuAction="hover"
+          className="font-medium"
+          triggerSubMenuAction="hover"
           label={
             <Link href={item.url} className="ui-whitespace-nowrap">
               {item.title}

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-
 import { AuthThemeToggle } from "@/app/auth/components/theme-toggle";
 import { Logo } from "@/components/logo";
 
 import { ForgotPasswordAuth } from "./forgot-password-auth";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Forgot Password",
@@ -19,7 +19,7 @@ function ForgotPasswordPage() {
       <h3 className="mt-8 text-center text-xl font-semibold md:mt-12 lg:mt-24">
         Forgot Password
       </h3>
-      <h3 className="mt-2 text-center text-sm text-base-content/70">
+      <h3 className="text-base-content/70 mt-2 text-center text-sm">
         Seamless Access, Secure Connection: Your Gateway to a Personalized
         Experience.
       </h3>

@@ -72,7 +72,7 @@ export const productMgtEntries: Entry[] = [
     children: [
       { index: true, element: <Navigate to="products" replace /> },
       {
-        title: '商品管理',
+        title: '产品管理',
         path: 'products',
         isLeaf: true,
         children: [

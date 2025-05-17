@@ -10,9 +10,8 @@ import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DeviceSellerDoc } from "../entities/device-seller.entity";
-
 import { UpdateDeviceSellerDto } from "./update-device-seller.dto";
+import { DeviceSellerDoc } from "../entities/device-seller.entity";
 
 const sortParams = getSortParams(DeviceSellerDoc);
 

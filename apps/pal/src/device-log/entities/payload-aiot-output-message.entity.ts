@@ -53,7 +53,10 @@ export class DeviceLogPayloadAiotOutputMessage {
    */
   @IsNotEmpty()
   @IsEnum(AiotMessageEmotion)
-  @ApiProperty({ enum: AiotMessageEmotion, enumName: "AiotMessageEmotion" })
+  @ApiProperty({
+    enum: AiotMessageEmotion,
+    enumName: "AiotMessageEmotion",
+  })
   emotion: AiotMessageEmotion;
 
   /**

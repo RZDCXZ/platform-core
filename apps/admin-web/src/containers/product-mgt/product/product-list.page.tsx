@@ -81,7 +81,7 @@ const ProductListPage: React.FC = () => {
             新建
           </Button>
         }
-        title="商品管理"
+        title="产品管理"
         loading={listProductState.loading}
         scroll={{ x: 'max-content' }}
         dataSource={listProductState.result}
@@ -99,7 +99,7 @@ const ProductListPage: React.FC = () => {
           api={pms.listProducts}
           args={listProductState.request}
           columns={productColumns}
-          filename={`BubblePal商品列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal产品列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal用户列表导出"
           total={listProductState.total}

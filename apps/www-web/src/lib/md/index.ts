@@ -35,9 +35,9 @@ export function replaceLink(
   newText?: string,
   openWithNewPage = true,
 ) {
-  const regex = new RegExp(text, "g");
+  const _egex = new RegExp(text, "g");
   return content.replace(
-    regex,
+    _egex,
     `<a href=${link}${openWithNewPage ? ' target="_blank" ' : " "}class='text-[#2CADE4]'>${newText ? newText : text}</a>`,
   );
 }

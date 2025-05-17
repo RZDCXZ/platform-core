@@ -10,9 +10,8 @@ import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DeviceMfrDoc } from "../entities/device-mfr.entity";
-
 import { UpdateDeviceMfrDto } from "./update-device-mfr.dto";
+import { DeviceMfrDoc } from "../entities/device-mfr.entity";
 
 const sortParams = getSortParams(DeviceMfrDoc);
 export class ListDeviceMfrQuery extends IntersectionType(

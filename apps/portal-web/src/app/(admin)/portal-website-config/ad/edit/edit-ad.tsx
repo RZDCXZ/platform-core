@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
-
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
 import { Check, Plus } from "@repo/ui/icons";
+import React, { useEffect } from "react";
 
 import {
   FormContainer,
@@ -23,91 +22,96 @@ export function EditPortalAd() {
   const { fields, onSubmit, isLoading, control, prepend, remove, move } =
     useEditPortalAd();
 
-  useEffect(() => {
-    return monitorForElements({
-      canMonitor({ source }) {
-        return isFieldData(source.data);
-      },
-      onDrop({ location, source }) {
-        const target = location.current.dropTargets[0];
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里 target 和 source 可能是 undefind
-        if (!target || !source) {
-          return false;
-        }
-        const sourceData = source.data;
-        const targetData = target.data;
+  useEffect(
+    () =>
+      monitorForElements({
+        canMonitor({ source }) {
+          return isFieldData(source.data);
+        },
+        onDrop({ location, source }) {
+          const target = location.current.dropTargets[0];
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里 target 和 source 可能是 undefind
+          if (!target || !source) {
+            return false;
+          }
+          const sourceData = source.data;
+          const targetData = target.data;
 
-        const indexOfSource = fields.findIndex(
-          (field) => field.id === sourceData.fieldId,
-        );
-        const indexOfTarget = fields.findIndex(
-          (field) => field.id === targetData.fieldId,
-        );
-        if (indexOfSource !== -1 && indexOfTarget !== -1) {
-          move(indexOfSource, indexOfTarget);
-        }
-      },
-    });
-  }, [fields, move]);
+          const indexOfSource = fields.findIndex(
+            (field) => field.id === sourceData.fieldId,
+          );
+          const indexOfTarget = fields.findIndex(
+            (field) => field.id === targetData.fieldId,
+          );
+          if (indexOfSource !== -1 && indexOfTarget !== -1) {
+            move(indexOfSource, indexOfTarget);
+          }
+        },
+      }),
+    [fields, move],
+  );
 
   return (
     <Card>
       <CardBody>
-        <FormLayout className="lg:grid-cols-4">
-          <FormContainer className="!grid-cols-1 !gap-1">
-            <PermissionGuard
-              requiredPermissions={[permissions.portalWebsiteConfig.create]}
-            >
-              <FormItem className="flex items-center gap-2">
-                <Button
-                  className="gap-3 text-base !justify-start !pl-0 !no-underline"
-                  color="ghost"
-                  data-cy="ad-add"
-                  onClick={() => {
-                    prepend({ image: "" });
-                  }}
-                  size="sm"
-                  startIcon={<Plus size={16} />}
-                  variant="link"
-                >
-                  新增图片
-                </Button>
-                <span className="text-[12px] text-black/35">
-                  建议图片尺寸：1280*400
-                </span>
-              </FormItem>
-            </PermissionGuard>
-
-            <div
-              className="flex flex-col gap-2"
-              data-cy="ad-edit-image-container"
-            >
-              {fields.map((field, index) => (
-                <FormItem className="lg:col-span-1" key={field.id}>
-                  <AdInputItem
-                    control={control}
-                    field={field}
-                    index={index}
-                    remove={remove}
-                  />
+        <form onSubmit={onSubmit}>
+          <FormLayout className="lg:grid-cols-4">
+            <FormContainer className="!grid-cols-1 !gap-1">
+              <PermissionGuard
+                requiredPermissions={[permissions.portalWebsiteConfig.create]}
+              >
+                <FormItem className="flex items-center gap-2">
+                  <Button
+                    className="!justify-start gap-3 !pl-0 text-base !no-underline"
+                    color="ghost"
+                    data-cy="ad-add"
+                    onClick={() => {
+                      prepend({ image: "" });
+                    }}
+                    size="sm"
+                    startIcon={<Plus size={16} />}
+                    variant="link"
+                  >
+                    新增图片
+                  </Button>
+                  <span className="text-[12px] text-black/35">
+                    建议图片尺寸：1280*400
+                  </span>
                 </FormItem>
-              ))}
-            </div>
-          </FormContainer>
-          <FormAction className="justify-start">
-            <Button
-              className="md:w-[350px] min-w-[200px]"
-              color="primary"
-              data-cy="ad-save"
-              loading={isLoading}
-              onClick={onSubmit}
-              size="sm"
-              startIcon={<Check size={18} />}
-            >
-              保存
-            </Button>
-          </FormAction>
-        </FormLayout>
+              </PermissionGuard>
+
+              <div
+                className="flex flex-col gap-2"
+                data-cy="ad-edit-image-container"
+              >
+                {fields.map((field, index) => (
+                  <FormItem className="lg:col-span-1" key={field.id}>
+                    <AdInputItem
+                      control={control}
+                      field={field}
+                      index={index}
+                      remove={remove}
+                    />
+                  </FormItem>
+                ))}
+              </div>
+            </FormContainer>
+            <FormAction className="justify-start">
+              <Button
+                className="min-w-[200px] md:w-[350px]"
+                color="primary"
+                data-cy="ad-save"
+                disabled={isLoading}
+                loading={isLoading}
+                size="sm"
+                startIcon={<Check size={18} />}
+                type="submit"
+              >
+                保存
+              </Button>
+            </FormAction>
+          </FormLayout>
+        </form>
       </CardBody>
     </Card>
   );

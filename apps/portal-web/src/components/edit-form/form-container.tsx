@@ -1,8 +1,7 @@
 "use client";
 
-import React, { Children, type ReactNode, isValidElement } from "react";
-
 import { cn } from "@repo/ui/helpers";
+import React, { Children, type ReactNode, isValidElement } from "react";
 
 import { FormItem } from "./form-item";
 
@@ -31,9 +30,9 @@ export function FormContainer({
   className,
 }: FormContainerProps) {
   return (
-    <div className="gap-0 flex flex-col">
+    <div className="flex flex-col gap-0">
       {title ? (
-        <div className="flex items-center gap-2 text-xl leading-7 font-semibold mb-6">
+        <div className="mb-6 flex items-center gap-2 text-xl font-semibold leading-7">
           {title}
         </div>
       ) : null}

@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -24,13 +25,16 @@ import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
 import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
 import { UpdateSMSTemplateDto } from "./dto/update-sms-template.dto";
 import { SMSTemplate } from "./entities/sms-template.entity";
 import { SMSTemplateService } from "./sms-template.service";
-
 @ApiTags("sms-template")
 @ApiBearerAuth()
 @Controller("sms-templates")
@@ -45,8 +49,9 @@ export class SMSTemplateController {
     description: "Create smsTemplate.",
     type: SMSTemplate,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.SMS_TEMPLATE })
   @Post()
-  async create(@Body() createDto: CreateSMSTemplateDto) {
+  async create(@Req() req: Request, @Body() createDto: CreateSMSTemplateDto) {
     const smsTemplate = await this.smsTemplateService.create(createDto);
     return smsTemplate;
   }
@@ -106,6 +111,7 @@ export class SMSTemplateController {
     description: "Update smsTemplate.",
     type: SMSTemplate,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.SMS_TEMPLATE })
   @Patch(":smsTemplateId")
   async update(
     @Param("smsTemplateId") smsTemplateId: string,

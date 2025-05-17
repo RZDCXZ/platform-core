@@ -106,7 +106,10 @@ export class CaptchaController {
         });
       }
     }
-    return { ...createDto, expireAt: captcha.expireAt };
+    return {
+      ...createDto,
+      expireAt: captcha.expireAt,
+    };
   }
 
   /**
@@ -150,7 +153,10 @@ export class CaptchaController {
     if (!captchaCfg.fake) {
       try {
         await this.emailService.sendCaptchaEmail(
-          { to: email, code },
+          {
+            to: email,
+            code,
+          },
           namespace,
         );
       } catch (e) {
@@ -166,7 +172,10 @@ export class CaptchaController {
         });
       }
     }
-    return { ...createDto, expireAt: captcha.expireAt };
+    return {
+      ...createDto,
+      expireAt: captcha.expireAt,
+    };
   }
 
   /**

@@ -14,7 +14,10 @@ export class AuthClientService {
     });
     if (resp.data.token) {
       const { authentication } = storage;
-      storage.authentication = { ...authentication, token: resp.data.token };
+      storage.authentication = {
+        ...authentication,
+        token: resp.data.token,
+      };
     }
   }
 }

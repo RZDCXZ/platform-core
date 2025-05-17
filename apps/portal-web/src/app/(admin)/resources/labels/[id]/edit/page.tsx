@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import {
@@ -12,6 +11,8 @@ import { routes } from "@/lib/route";
 
 import { EditResourceLabel } from "./edit-resource-label";
 import { EditResourceLabelProvider } from "./use-edit-resource-label";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "编辑标签 - Portal",
@@ -36,7 +37,10 @@ export default async function EditResourceLabelPage({
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: "资源管理", path: routes.apps.resource.index.path },
+          {
+            label: "资源管理",
+            path: routes.apps.resource.index.path,
+          },
           {
             label: "标签",
             path: routes.apps.resourceLabels.show.path(resourceLabel.id),
@@ -45,7 +49,10 @@ export default async function EditResourceLabelPage({
             label: resourceLabel.name,
             path: routes.apps.resourceLabels.show.path(resourceLabel.id),
           },
-          { label: "编辑", active: true },
+          {
+            label: "编辑",
+            active: true,
+          },
         ]}
         title="编辑标签"
       />

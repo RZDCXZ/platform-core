@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface StackedColumnChartProps {
   className?: string;
@@ -25,8 +25,8 @@ function StackedColumnChart({
   colors = [],
   seriesData = [],
 }: StackedColumnChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -77,8 +77,9 @@ function StackedColumnChart({
         },
       },
       series: seriesData,
-    };
-  }, [theme, xAxisLabels, xAxisTitle, colors, seriesData]);
+    }),
+    [theme, xAxisLabels, xAxisTitle, colors, seriesData],
+  );
   return (
     <div className={cn("stacked-column-chart", className)}>
       <ApexChart

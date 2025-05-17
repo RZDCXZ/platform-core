@@ -1,15 +1,19 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
+import {
+  listAllChatTopics,
+  listAllTunedLlm,
+} from "@/app/(admin)/dce/chat-topic/action";
+import { ChatTopicProvider } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { PageTitle } from "@/components/page-title";
 import type { ListChatTopicQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
-import { listAllChatTopics, listAllTunedLlm } from "../action";
-import { ChatTopicProvider } from "../use-chat-topic";
+
 import { ChatTopicTechInfoTable } from "./tech-info-table";
 import ChatTopicTechInfoSearchBar from "./tech-info.search";
 
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "技术信息 -数字内容编辑 - Portal",
@@ -35,11 +39,17 @@ export default async function TechInfoPage({
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
 
   return (
-    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
-          { label: "数字内容编辑", active: true },
-          { label: "聊天主题编辑", active: true },
+          {
+            label: "数字内容编辑",
+            active: true,
+          },
+          {
+            label: "聊天主题编辑",
+            active: true,
+          },
         ]}
         title="聊天主题编辑"
       />
@@ -56,7 +66,7 @@ export default async function TechInfoPage({
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
       >
-        <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
+        <div className="flex grow flex-col gap-y-4 overflow-hidden">
           <ChatTopicTechInfoSearchBar />
           <ChatTopicTechInfoTable />
         </div>

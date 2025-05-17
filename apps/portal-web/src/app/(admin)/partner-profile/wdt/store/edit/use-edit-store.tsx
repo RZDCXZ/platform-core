@@ -1,9 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
+import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateStoreById } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -11,8 +9,10 @@ import type { Store } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
-import type { WdtStoreEditSchemaType } from "./schema";
 import { wdtStoreEditSchema } from "./schema";
+
+import type { WdtStoreEditSchemaType } from "./schema";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 export interface ListStore extends Store {
   id: string;
@@ -92,7 +92,6 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     try {
       const response = await updateStoreById(id, transformedData);
       if (response.success) {
-        toaster.success("店铺管理列表已更新");
       } else {
         toaster.error(response.message || "店铺管理列表更新失败");
       }

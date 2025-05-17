@@ -1,17 +1,22 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import { INestApplication } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule } from "@nestjs/jwt";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { CaptchaPurpose, CaptchaService } from "src/captcha";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { CaptchaModule, CaptchaPurpose, CaptchaService } from "src/captcha";
 import { Role } from "src/common";
 import { settings } from "src/config/settings";
-import { NamespaceService } from "src/namespace";
+import { MeModule } from "src/me";
+import { NamespaceModule, NamespaceService } from "src/namespace";
 import { SessionWithToken } from "src/session";
-import { UserService } from "src/user";
+import { UserModule, UserService } from "src/user";
 import { UserDocument } from "src/user/entities/user.entity";
 
 const scope = "test3";
@@ -30,7 +35,29 @@ describe("update phone and email (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AuthModule,
+        UserModule,
+        NamespaceModule,
+        CaptchaModule,
+        MeModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -55,7 +82,7 @@ describe("update phone and email (e2e)", () => {
     await app.close();
   });
 
-  it(`update phone and email`, async () => {
+  it("update phone and email", async () => {
     // 登录成功
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@login")
@@ -97,7 +124,12 @@ describe("update phone and email (e2e)", () => {
     // 通过手机号、验证码更新手机号
     const updatedPhone = await request(app.getHttpServer())
       .patch("/me/phone")
-      .send({ code: captcha.code, phone, dialingPrefix: "+55", scope })
+      .send({
+        code: captcha.code,
+        phone,
+        dialingPrefix: "+55",
+        scope,
+      })
       .set("Authorization", `Bearer ${session.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
@@ -122,7 +154,12 @@ describe("update phone and email (e2e)", () => {
 
     const loginByPhoneResp = await request(app.getHttpServer())
       .post("/me/@loginByPhone")
-      .send({ code: captcha2.code, phone, scope, dialingPrefix: "+55" })
+      .send({
+        code: captcha2.code,
+        phone,
+        scope,
+        dialingPrefix: "+55",
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
 
@@ -133,7 +170,11 @@ describe("update phone and email (e2e)", () => {
     const loginByPhone = loginByPhoneResp.body;
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaByEmail")
-      .send({ email, purpose: CaptchaPurpose.UPDATE_EMAIL, scope })
+      .send({
+        email,
+        purpose: CaptchaPurpose.UPDATE_EMAIL,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -146,7 +187,11 @@ describe("update phone and email (e2e)", () => {
     // 通过email、验证码更新手机号
     const updatedEmail = await request(app.getHttpServer())
       .patch("/me/email")
-      .send({ code: captcha3.code, email, scope })
+      .send({
+        code: captcha3.code,
+        email,
+        scope,
+      })
       .set("Authorization", `Bearer ${loginByPhone.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
@@ -156,7 +201,11 @@ describe("update phone and email (e2e)", () => {
     // 通过更新后的email重新登录
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaByEmail")
-      .send({ email, purpose: CaptchaPurpose.LOGIN, scope })
+      .send({
+        email,
+        purpose: CaptchaPurpose.LOGIN,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -165,7 +214,11 @@ describe("update phone and email (e2e)", () => {
     });
     const loginByEmailResp = await request(app.getHttpServer())
       .post("/me/@loginByEmail")
-      .send({ code: captcha4.code, email, scope })
+      .send({
+        code: captcha4.code,
+        email,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
     expect(loginByEmailResp.statusCode).toBe(200);
@@ -174,7 +227,7 @@ describe("update phone and email (e2e)", () => {
     // 退出登录
     const loginByEmail = loginByEmailResp.body;
     await request(app.getHttpServer())
-      .post(`/me/@logout`)
+      .post("/me/@logout")
       .send({ key: loginByEmail.subject })
       .set("Authorization", `Bearer ${loginByEmail.token}`)
       .set("Content-Type", "application/json")

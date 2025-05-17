@@ -1,20 +1,23 @@
-import type { Trigger as BaseTrigger } from "@haivivi/pal-sdk-ts-fetch";
-import { Trigger, TriggerType, TriggerTypeUiItem } from "./types";
+import {
+  type Trigger,
+  type TriggerType,
+  type TriggerTypeUiItem,
+} from "./types";
 
-export const toTrigger = (trigger: BaseTrigger): Trigger => {
-  return {
-    id: trigger.id,
-    type: trigger.type,
-    key: trigger.key,
-    target: trigger.target,
-    description: trigger.description,
-    websiteSettings: trigger.websiteSettings,
-    createAt: trigger.createAt,
-    updateAt: trigger.updateAt,
-    createBy: trigger.createBy,
-    updateBy: trigger.updateBy,
-  };
-};
+import type { Trigger as BaseTrigger } from "@haivivi/pal-sdk-ts-fetch";
+
+export const toTrigger = (trigger: BaseTrigger): Trigger => ({
+  id: trigger.id,
+  type: trigger.type,
+  key: trigger.key,
+  target: trigger.target,
+  description: trigger.description,
+  websiteSettings: trigger.websiteSettings,
+  createAt: trigger.createAt,
+  updateAt: trigger.updateAt,
+  createBy: trigger.createBy,
+  updateBy: trigger.updateBy,
+});
 
 export const triggerTypeUiList: TriggerTypeUiItem[] = [
   {

@@ -1,5 +1,6 @@
-import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
+
+import type { HTMLAttributes } from "react";
 
 type IConnectType = "both" | "start" | "end";
 export type TimelineItemProps = HTMLAttributes<HTMLLIElement> & {
@@ -12,19 +13,17 @@ const TimelineItem = forwardRef<HTMLLIElement, TimelineItemProps>(
   (
     { children, className, connect, startClassName, endClassName, ...props },
     ref,
-  ) => {
-    return (
-      <li {...props} className={className} ref={ref}>
-        {(connect === "both" || connect === "start") && (
-          <hr className={startClassName} />
-        )}
-        {children}
-        {(connect === "both" || connect === "end") && (
-          <hr className={endClassName} />
-        )}
-      </li>
-    );
-  },
+  ) => (
+    <li {...props} className={className} ref={ref}>
+      {(connect === "both" || connect === "start") && (
+        <hr className={startClassName} />
+      )}
+      {children}
+      {(connect === "both" || connect === "end") && (
+        <hr className={endClassName} />
+      )}
+    </li>
+  ),
 );
 
 TimelineItem.displayName = "TimelineItem";

@@ -11,9 +11,8 @@ import { IsDate, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { StockSnapshotDoc } from "../entities/stock-snapshot.entity";
-
 import { CreateStockSnapshotDto } from "./create-stock-snapshot.dto";
+import { StockSnapshotDoc } from "../entities/stock-snapshot.entity";
 
 const sortParams = getSortParams(StockSnapshotDoc);
 

@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
-
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
 import { Controller } from "react-hook-form";
 
 import { cn } from "../../../helpers";
 import { Input, type InputProps } from "../../input/index";
+
+import type { ReactNode } from "react";
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 export type FormInputProps<
   TFieldValues extends FieldValues = FieldValues,

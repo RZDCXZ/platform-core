@@ -31,7 +31,10 @@ export class PalAppInvitationDoc {
    */
   @IsOptional()
   @IsEnum(InvitationStatusEnum)
-  @ApiProperty({ enum: InvitationStatusEnum, enumName: "InvitationStatus" })
+  @ApiProperty({
+    enum: InvitationStatusEnum,
+    enumName: "InvitationStatus",
+  })
   status?: InvitationStatus;
 
   /**

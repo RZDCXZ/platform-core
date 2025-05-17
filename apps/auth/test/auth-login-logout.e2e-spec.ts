@@ -1,16 +1,21 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import { INestApplication } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { Role } from "src/common";
 import { settings } from "src/config/settings";
-import { NamespaceService } from "src/namespace";
+import { MeModule } from "src/me";
+import { NamespaceModule, NamespaceService } from "src/namespace";
 import { SessionWithToken } from "src/session";
-import { UserService } from "src/user";
+import { UserModule, UserService } from "src/user";
 import { UserDocument } from "src/user/entities/user.entity";
 
 describe("Web auth (e2e)", () => {
@@ -23,7 +28,28 @@ describe("Web auth (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AuthModule,
+        UserModule,
+        NamespaceModule,
+        MeModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -70,7 +96,7 @@ describe("Web auth (e2e)", () => {
     expect(session.user.hasPassword).toBe(true);
   });
 
-  it(`Login failed via local strategy`, async () => {
+  it("Login failed via local strategy", async () => {
     await request(app.getHttpServer())
       .post("/me/@login")
       .send({
@@ -94,7 +120,7 @@ describe("Web auth (e2e)", () => {
       .expect(401);
   });
 
-  it(`login success via local strategy`, async () => {
+  it("login success via local strategy", async () => {
     // 访问受限资源失败
     let productListResp = await request(app.getHttpServer())
       .get("/users")

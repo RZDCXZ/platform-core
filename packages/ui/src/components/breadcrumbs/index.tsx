@@ -1,7 +1,8 @@
-import type { BreadcrumbsProps } from "./breadcrumbs";
 import Breadcrumbs from "./breadcrumbs";
-import type { BreadcrumbsItemProps } from "./breadcrumbs-item";
 import BreadcrumbsItem from "./breadcrumbs-item";
+
+import type { BreadcrumbsProps } from "./breadcrumbs";
+import type { BreadcrumbsItemProps } from "./breadcrumbs-item";
 
 export { Breadcrumbs, BreadcrumbsItem };
 

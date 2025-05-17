@@ -1,15 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
-import type { SubmitHandler } from "react-hook-form";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-
-import type { LoginData } from "src/app/[lang]/(palapp)/actions";
 import { emailLoginAction } from "src/app/[lang]/(palapp)/actions";
 import { settings } from "src/config";
+
+import type { SubmitHandler } from "react-hook-form";
+import type { LoginData } from "src/app/[lang]/(palapp)/actions";
 
 interface Inputs {
   login: string;
@@ -53,19 +52,20 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
         message: dict["wrong email or password"],
       });
     } else {
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
       onLogin(res.data!);
     }
   };
 
   return (
     <form
-      className="w-full flex flex-col justify-center items-center"
+      className="flex w-full flex-col items-center justify-center"
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className="w-full">
-        <div className="h-[60px] w-full flex justify-between items-center rounded-[8px] border-[#D4D4D4] border-[1px] px-3">
+        <div className="flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
-            className="h-full grow w-3 outline-none border-0 focus:outline-none focus:ring-0 pl-0 placeholder:text-[#D0D0D1]"
+            className="h-full w-3 grow border-0 pl-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
             placeholder={dict["enter email"]}
             {...register("login", {
               required: { value: true, message: dict["enter email"] },
@@ -78,7 +78,7 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
 
           {watch("login") && (
             <XMarkIcon
-              className="grow-0 w-[24px] h-[24px] text-white bg-[#D0D0D1] rounded-full"
+              className="size-[24px] grow-0 rounded-full bg-[#D0D0D1] text-white"
               onClick={() => {
                 setValue("login", "");
               }}
@@ -86,15 +86,15 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
           )}
         </div>
         {errors.login && dirtyFields.login ? (
-          <div className="text-start text-red-500 mt-2">
+          <div className="mt-2 text-start text-red-500">
             {errors.login.message}
           </div>
         ) : null}
       </div>
       <div className="w-full">
-        <div className="mt-[8px] h-[60px] w-full flex justify-between items-center rounded-[8px] border-[#D4D4D4] border-[1px] px-3">
+        <div className="mt-[8px] flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
-            className="h-full grow w-3 outline-none border-0 focus:outline-none focus:ring-0 pl-0 placeholder:text-[#D0D0D1]"
+            className="h-full w-3 grow border-0 pl-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
             placeholder={dict["enter password"]}
             type={showPassword ? "text" : "password"}
             {...register("password", {
@@ -103,26 +103,26 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
           />
           {showPassword ? (
             <EyeIcon
-              className="grow-0 w-[24px] h-[24px] text-[#D0D0D1] rounded-full"
+              className="size-[24px] grow-0 rounded-full text-[#D0D0D1]"
               onClick={toggleShowPassword}
             />
           ) : null}
           {!showPassword && (
             <EyeSlashIcon
-              className="grow-0 w-[24px] h-[24px] text-[#D0D0D1] rounded-full"
+              className="size-[24px] grow-0 rounded-full text-[#D0D0D1]"
               onClick={toggleShowPassword}
             />
           )}
         </div>
         {errors.password && dirtyFields.password ? (
-          <div className="text-start text-red-500 mt-2">
+          <div className="mt-2 text-start text-red-500">
             {errors.password.message}
           </div>
         ) : null}
       </div>
 
       <input
-        className="w-full h-[64px] mt-[16px] bg-[#94CBFF] text-white rounded-full disabled:bg-[#B8DCFF]"
+        className="mt-[16px] h-[64px] w-full rounded-full bg-[#94CBFF] text-white disabled:bg-[#B8DCFF]"
         disabled={!isValid}
         type="submit"
         value={dict.login}

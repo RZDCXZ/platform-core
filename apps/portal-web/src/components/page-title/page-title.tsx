@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
-
 import { Breadcrumbs, BreadcrumbsItem } from "@repo/ui/breadcrumbs";
+
+import type { ReactNode } from "react";
 
 export interface IBreadcrumbItem {
   label: string;
@@ -26,13 +26,11 @@ export function PageTitle({
       {centerItems !== null && centerItems}
       {breadCrumbItems ? (
         <Breadcrumbs className="hidden p-0 sm:inline">
-          {breadCrumbItems.map((breadCrumbItem, index) => {
-            return (
-              <BreadcrumbsItem href={breadCrumbItem.path} key={`${index + 1}`}>
-                {breadCrumbItem.label}
-              </BreadcrumbsItem>
-            );
-          })}
+          {breadCrumbItems.map((breadCrumbItem, index) => (
+            <BreadcrumbsItem href={breadCrumbItem.path} key={`${index + 1}`}>
+              {breadCrumbItem.label}
+            </BreadcrumbsItem>
+          ))}
         </Breadcrumbs>
       ) : null}
     </div>

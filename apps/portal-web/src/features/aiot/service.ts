@@ -1,8 +1,8 @@
 "use server";
 
-import { settings } from "@/config";
-
 import { aiot } from "src/lib/sdk";
+
+import { settings } from "@/config";
 
 export async function getGearState(gearId: string): Promise<unknown> {
   const res = await aiot.getGearState({

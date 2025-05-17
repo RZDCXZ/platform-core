@@ -19,75 +19,65 @@ export const getResourceColumns = ({
   onDelete,
 }: {
   onDelete: (id: string) => void;
-}) => {
-  return [
-    columnHelper.accessor("id", {
-      header: "资源 ID",
-    }),
+}) => [
+  columnHelper.accessor("id", {
+    header: "资源 ID",
+  }),
 
-    columnHelper.accessor("name", {
-      header: "资源",
-      cell: ({ row }) => (
-        <div className="flex gap-3 items-center">
-          {row.original.url ? <FileThumbnail file={row.original.url} /> : null}
-          <div>{row.original.name}</div>
-        </div>
-      ),
-    }),
-
-    columnHelper.accessor("labels", {
-      header: "标签",
-      cell: ({ row }) => (
-        <div className="flex gap-3 flex-wrap w-80">
-          {row.original.labels?.map((label, index) => (
-            <Badge
-              className="!text-base-content/80"
-              key={`role-${index + 1}`}
-              size="md"
-            >
-              {label.name}
-            </Badge>
-          ))}
-        </div>
-      ),
-    }),
-
-    columnHelper.accessor("contentType", {
-      header: "文件类型",
-      cell: ({ row }) => (
-        <Tooltip message={row.original.contentType || ""}>
-          <div className="max-w-[200px] truncate">
-            {row.original.contentType}
-          </div>
-        </Tooltip>
-      ),
-    }),
-
-    columnHelper.accessor(
-      (row) => (row.createAt ? ymdhms(row.createAt) : "--"),
-      {
-        id: "createAt",
-        header: "创建时间",
-        enableSorting: true,
-      },
+  columnHelper.accessor("name", {
+    header: "资源",
+    cell: ({ row }) => (
+      <div className="flex items-center gap-3">
+        {row.original.url ? <FileThumbnail file={row.original.url} /> : null}
+        <div>{row.original.name}</div>
+      </div>
     ),
-    columnHelper.accessor(
-      (row) => (row.updateAt ? ymdhms(row.updateAt) : "--"),
-      {
-        id: "updateAt",
-        header: "更新时间",
-        enableSorting: true,
-      },
+  }),
+
+  columnHelper.accessor("labels", {
+    header: "标签",
+    cell: ({ row }) => (
+      <div className="flex w-80 flex-wrap gap-3">
+        {row.original.labels?.map((label, index) => (
+          <Badge
+            className="!text-base-content/80"
+            key={`role-${index + 1}`}
+            size="md"
+          >
+            {label.name}
+          </Badge>
+        ))}
+      </div>
     ),
-    columnHelper.display({
-      id: "actions",
-      header: "操作",
-      cell: ({ row }) => (
-        <ResourceTableAction id={row.original.id} onDelete={onDelete} />
-      ),
-    }),
-  ];
-};
+  }),
+
+  columnHelper.accessor("contentType", {
+    header: "文件类型",
+    cell: ({ row }) => (
+      <Tooltip message={row.original.contentType || ""}>
+        <div className="max-w-[200px] truncate">{row.original.contentType}</div>
+      </Tooltip>
+    ),
+  }),
+
+  columnHelper.accessor((row) => (row.createAt ? ymdhms(row.createAt) : "--"), {
+    id: "createAt",
+    header: "创建时间",
+    enableSorting: true,
+  }),
+  columnHelper.accessor((row) => (row.updateAt ? ymdhms(row.updateAt) : "--"), {
+    id: "updateAt",
+    header: "更新时间",
+    enableSorting: true,
+  }),
+  columnHelper.display({
+    id: "actions",
+    header: "操作",
+    cell: ({ row }) => (
+      <ResourceTableAction id={row.original.id} onDelete={onDelete} />
+    ),
+  }),
+];
 function ResourceTableAction({
   onDelete,
   id,

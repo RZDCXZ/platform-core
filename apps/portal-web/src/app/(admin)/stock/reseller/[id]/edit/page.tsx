@@ -1,5 +1,4 @@
 import { toShortMongoId } from "@repo/ts-utils/helpers";
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getResellerById } from "@/app/(admin)/stock/reseller/action";
@@ -9,6 +8,8 @@ import { routes } from "@/lib/route";
 
 import { EditReseller } from "./edit-reseller";
 import { EditResellerProvider } from "./use-edit-reseller";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "编辑经销商",
@@ -28,12 +29,18 @@ async function EditResellerPage({ params }: { params: { id: string } }) {
     <div>
       <PageTitle
         breadCrumbItems={[
-          { label: "库存管理", path: routes.apps.stock.reseller.index.path },
+          {
+            label: "库存管理",
+            path: routes.apps.stock.reseller.index.path,
+          },
           {
             label: toShortMongoId(params.id),
             path: routes.apps.stock.reseller.show.path(params.id),
           },
-          { label: "编辑经销商", active: true },
+          {
+            label: "编辑经销商",
+            active: true,
+          },
         ]}
         title="编辑经销商"
       />

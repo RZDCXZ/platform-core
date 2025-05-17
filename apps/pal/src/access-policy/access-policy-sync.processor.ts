@@ -19,6 +19,7 @@ export class AccessPolicySyncProcessor implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    // eslint-disable-next-line no-console -- for debugging
     console.log(`Scheduling hourly job: ${ACTION_ACCESS_POLICY_SYNC}`);
     await this.queue.add(
       ACTION_ACCESS_POLICY_SYNC,

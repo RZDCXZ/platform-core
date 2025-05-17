@@ -1,23 +1,30 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { JwtService } from "@nestjs/jwt";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule, JwtService } from "@nestjs/jwt";
 import {
+  getConnectionToken,
   getModelToken,
   MongooseModule,
-  getConnectionToken,
 } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { Connection } from "mongoose";
-import { Model, Types } from "mongoose";
+import { Connection, Model, Types } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { JwtPayload } from "src/auth";
+import { AuthModule, JwtAuthGuard, JwtPayload } from "src/auth";
 import { Role } from "src/common";
 import { settings } from "src/config/settings";
+import { InitModule } from "src/init";
 import { MongoErrorsInterceptor } from "src/mongo";
-import { Namespace, NamespaceDocument, NamespaceService } from "src/namespace";
-import { UserService } from "src/user";
+import {
+  Namespace,
+  NamespaceDocument,
+  NamespaceModule,
+  NamespaceService,
+} from "src/namespace";
+import { UserModule, UserService } from "src/user";
 
 describe("Namespace crud (e2e)", () => {
   let app: INestApplication;
@@ -30,12 +37,36 @@ describe("Namespace crud (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AuthModule,
+        UserModule,
+        NamespaceModule,
+        InitModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -50,12 +81,18 @@ describe("Namespace crud (e2e)", () => {
     );
     await NamespaceModel.ensureIndexes();
 
-    const user = await userService.upsert({ username: "xxxxx", ns: "xxx" });
+    const user = await userService.upsert({
+      username: "xxxxx",
+      ns: "xxx",
+    });
     const jwtpayload: JwtPayload = {
       roles: [Role.ADMIN],
       ns: "",
     };
-    token = jwtService.sign(jwtpayload, { expiresIn: "10s", subject: user.id });
+    token = jwtService.sign(jwtpayload, {
+      expiresIn: "10s",
+      subject: user.id,
+    });
   });
 
   afterEach(async () => {
@@ -63,7 +100,7 @@ describe("Namespace crud (e2e)", () => {
     await app.close();
   });
 
-  it(`Create namespace`, async () => {
+  it("Create namespace", async () => {
     // 无效的 ns
     const invalidNs = [
       "123",
@@ -152,7 +189,7 @@ describe("Namespace crud (e2e)", () => {
       .expect(404);
   });
 
-  it(`List namespaces`, async () => {
+  it("List namespaces", async () => {
     await namespaceService.create({
       name: faker.company.name(),
       key: "aaa",
@@ -175,7 +212,7 @@ describe("Namespace crud (e2e)", () => {
       ns: "aaa",
     };
     const resp1 = await request(app.getHttpServer())
-      .get(`/namespaces`)
+      .get("/namespaces")
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(jwtPayload1, {
@@ -194,7 +231,7 @@ describe("Namespace crud (e2e)", () => {
       ns: "aaa",
     };
     const resp2 = await request(app.getHttpServer())
-      .get(`/namespaces?parent_scope=aaa/bbb`)
+      .get("/namespaces?parent_scope=aaa/bbb")
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(jwtPayload2, {
@@ -208,7 +245,7 @@ describe("Namespace crud (e2e)", () => {
     expect(resp2.body).toHaveLength(1);
   });
 
-  it(`get namespace`, async () => {
+  it("get namespace", async () => {
     const ns1 = await namespaceService.create({
       name: faker.company.name(),
       key: "aaa",
@@ -262,8 +299,11 @@ describe("Namespace crud (e2e)", () => {
     expect(founded1.id).toBe(ns1.id);
   });
 
-  it(`Update namesapce`, async () => {
-    await namespaceService.create({ name: faker.company.name(), key: "aaa" });
+  it("Update namesapce", async () => {
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: "aaa",
+    });
     const ns2 = await namespaceService.create({
       name: faker.company.name(),
       key: "bbb",
@@ -296,8 +336,11 @@ describe("Namespace crud (e2e)", () => {
     expect(update2.name).toBe("test name");
   });
 
-  it(`Delete namespace`, async () => {
-    await namespaceService.create({ name: faker.company.name(), key: "aaa" });
+  it("Delete namespace", async () => {
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: "aaa",
+    });
     const ns2 = await namespaceService.create({
       name: faker.company.name(),
       key: "bbb",
@@ -324,8 +367,11 @@ describe("Namespace crud (e2e)", () => {
     expect(await namespaceService.get(ns2.id)).toBeNull();
   });
 
-  it(`List scopes`, async () => {
-    await namespaceService.create({ name: faker.company.name(), key: "aaa" });
+  it("List scopes", async () => {
+    await namespaceService.create({
+      name: faker.company.name(),
+      key: "aaa",
+    });
     await namespaceService.create({
       name: faker.company.name(),
       key: "bbb",
@@ -343,7 +389,7 @@ describe("Namespace crud (e2e)", () => {
       ns: "aaa",
     };
     const resp2 = await request(app.getHttpServer())
-      .get(`/scopes`)
+      .get("/scopes")
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(jwtPayload2, {

@@ -165,6 +165,21 @@ export type ApplicationQr = {
     downloadUrl?: string;
 };
 
+export type Asset = {
+    /**
+     * 类型
+     */
+    mimeType?: string;
+    /**
+     * 地址
+     */
+    url?: string;
+    /**
+     * 配置
+     */
+    settings?: string;
+};
+
 export type BatchBoundDeviceDto = {
     fileUrl: string;
     notes?: string;
@@ -260,6 +275,14 @@ export type CreateDeviceSeriesDto = {
      * 商业单位（business unit）
      */
     bu: string;
+    /**
+     * SKU
+     */
+    sku?: string;
+    /**
+     * 功能列表
+     */
+    capatibilities?: Array<(string)>;
 };
 
 export type CreateLeadsDto = {
@@ -339,6 +362,22 @@ export type CreateProductDto = {
      * 商品图片
      */
     picture?: string;
+    /**
+     * 商业单位（business unit）
+     */
+    bu?: string;
+    /**
+     * 主题颜色
+     */
+    themeCssColor?: string;
+    /**
+     * 功能列表
+     */
+    capatibilities?: Array<(string)>;
+    /**
+     * 媒体资源
+     */
+    media?: (ProductMediaAssets);
 };
 
 export type CreateResellerDto = {
@@ -630,6 +669,14 @@ export type DeviceSeries = {
      * 商业单位（business unit）
      */
     bu: string;
+    /**
+     * SKU
+     */
+    sku?: string;
+    /**
+     * 功能列表
+     */
+    capatibilities?: Array<(string)>;
     /**
      * Entity id
      */
@@ -967,6 +1014,25 @@ export type MaterialTexture = 'AAA' | 'ABS' | 'PES' | 'PPC' | 'LIB' | 'ALM' | 'S
  */
 export type MaterialType = 'FG' | 'EC' | 'FT' | 'DA' | 'BP' | 'AP' | 'PM' | 'PD' | 'AA';
 
+export type MediaAssets = {
+    /**
+     * 图片
+     */
+    image?: (Asset);
+    /**
+     * mp4
+     */
+    mp4?: (Asset);
+    /**
+     * riv
+     */
+    riv?: (Asset);
+    /**
+     * gif
+     */
+    gif?: (Asset);
+};
+
 export type OutboundDeviceDto = {
     outboundType: StockTxnOutboundType;
     /**
@@ -1031,6 +1097,22 @@ export type Product = {
      */
     picture?: string;
     /**
+     * 商业单位（business unit）
+     */
+    bu?: string;
+    /**
+     * 主题颜色
+     */
+    themeCssColor?: string;
+    /**
+     * 功能列表
+     */
+    capatibilities?: Array<(string)>;
+    /**
+     * 媒体资源
+     */
+    media?: (ProductMediaAssets);
+    /**
      * Entity id
      */
     id: string;
@@ -1083,6 +1165,33 @@ export type ProductDetailPage = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type ProductMediaAssets = {
+    /**
+     * 聚焦图标
+     */
+    focusIcon?: (MediaAssets);
+    /**
+     * 图标
+     */
+    icon?: (MediaAssets);
+    /**
+     * 灰色图标
+     */
+    greyIcon?: (MediaAssets);
+    /**
+     * 正面
+     */
+    portrait?: (MediaAssets);
+    /**
+     * 45º 角
+     */
+    portraitAlt?: (MediaAssets);
+    /**
+     * 配对
+     */
+    pairing?: (MediaAssets);
 };
 
 export type Reseller = {
@@ -1489,6 +1598,14 @@ export type UpdateDeviceSeriesDto = {
      * 商业单位（business unit）
      */
     bu?: string;
+    /**
+     * SKU
+     */
+    sku?: string;
+    /**
+     * 功能列表
+     */
+    capatibilities?: Array<(string)>;
 };
 
 export type UpdateLastSeenDto = {
@@ -1585,6 +1702,22 @@ export type UpdateProductDto = {
      * 商品图片
      */
     picture?: string;
+    /**
+     * 商业单位（business unit）
+     */
+    bu?: string;
+    /**
+     * 主题颜色
+     */
+    themeCssColor?: string;
+    /**
+     * 功能列表
+     */
+    capatibilities?: Array<(string)>;
+    /**
+     * 媒体资源
+     */
+    media?: (ProductMediaAssets);
 };
 
 export type UpdateResellerDto = {

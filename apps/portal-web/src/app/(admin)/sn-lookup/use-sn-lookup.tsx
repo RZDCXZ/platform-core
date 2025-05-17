@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import { listDevice } from "@/features/device";
 import { SerialNumber } from "@/features/sn";
@@ -26,16 +25,12 @@ const useHook = () => {
   const isMenuActive = (url: string) => pathname === url;
 
   // 判断历史项是否激活
-  const isSnHistoryActive = (sn: string) => {
-    return (
-      pathname === routes.apps.snLookup.sn.baseInfo.path(sn) ||
-      pathname === routes.apps.snLookup.sn.log.path(sn)
-    );
-  };
+  const isSnHistoryActive = (sn: string) =>
+    pathname === routes.apps.snLookup.sn.baseInfo.path(sn) ||
+    pathname === routes.apps.snLookup.sn.log.path(sn);
 
-  const isOrderHistoryActive = (order: string) => {
-    return pathname.startsWith(routes.apps.snLookup.order.snList.path(order));
-  };
+  const isOrderHistoryActive = (order: string) =>
+    pathname.startsWith(routes.apps.snLookup.order.snList.path(order));
 
   // 历史记录状态
   const [snHistory, setSnHistory] = useState<string[]>([]);
@@ -58,7 +53,10 @@ const useHook = () => {
   const saveHistory = (snList: string[], orderList: string[]) => {
     localStorage.setItem(
       HISTORY_STORAGE_KEY,
-      JSON.stringify({ sn: snList, order: orderList }),
+      JSON.stringify({
+        sn: snList,
+        order: orderList,
+      }),
     );
   };
 

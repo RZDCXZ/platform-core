@@ -74,9 +74,7 @@ export const getAllCardInfo = makeAction(
     }
 
     // 获取设备信息
-    const device = await getDeviceBySn(sn).catch(() => {
-      return {} as Device;
-    });
+    const device = await getDeviceBySn(sn).catch(() => ({}) as Device);
 
     if (!device.id || device.series?.bu !== loginUser.data?.scope) {
       return {
@@ -105,49 +103,40 @@ export const getAllCardInfo = makeAction(
     const gear = await getProjectGearBySn({
       body: { sn },
       path: { projectKeyOrId: settings.aiot.project.key },
-    }).catch(() => {
-      return {} as Gear;
-    });
+    }).catch(() => ({}) as Gear);
     // 获取AIoT实时状态
-    const gearStateResult = await getGearState(gear.id).catch(() => {
-      return {};
-    });
+    const gearStateResult = await getGearState(gear.id).catch(() => ({}));
 
     // 获取商品信息
     const products = device.sku
-      ? await listProducts({ sku: [device.sku] }).catch(() => {
-          return {
-            result: [],
-          };
-        })
+      ? await listProducts({ sku: [device.sku] }).catch(() => ({
+          result: [],
+        }))
       : { result: [] };
 
     // 获取角色信息
-    const virtualDevice = await getVirtualDeviceBySn(sn).catch(() => {
-      return {} as VirtualDeviceWithChar;
-    });
+    const virtualDevice = await getVirtualDeviceBySn(sn).catch(
+      () => ({}) as VirtualDeviceWithChar,
+    );
 
     // 获取会员信息
     const payments = virtualDevice.uid
-      ? await listPayments({ uid: virtualDevice.uid, _limit: 1000 }).catch(
-          () => {
-            return {} as IResponsePaginated<Payment>;
-          },
-        )
+      ? await listPayments({
+          uid: virtualDevice.uid,
+          _limit: 1000,
+        }).catch(() => ({}) as IResponsePaginated<Payment>)
       : ({} as IResponsePaginated<Payment>);
 
     // 获取用户信息
     const user = virtualDevice.uid
-      ? await getUser(virtualDevice.uid).catch(() => {
-          return {} as User;
-        })
+      ? await getUser(virtualDevice.uid).catch(() => ({}) as User)
       : ({} as User);
 
     // 获取用户的会员信息
     const membership = virtualDevice.uid
-      ? await getMembershipByUser(virtualDevice.uid).catch(() => {
-          return {} as Membership;
-        })
+      ? await getMembershipByUser(virtualDevice.uid).catch(
+          () => ({}) as Membership,
+        )
       : ({} as Membership);
 
     // 获取用户的设备数量
@@ -155,27 +144,21 @@ export const getAllCardInfo = makeAction(
       ? await countProjectGears({
           path: { projectKeyOrId: settings.aiot.project.key },
           query: { bindTo: virtualDevice.uid },
-        }).catch(() => {
-          return 0;
-        })
+        }).catch(() => 0)
       : 0;
 
     // 获取用户拥有的虚拟设备(玩具)数量
     const virtualDeviceCount = virtualDevice.uid
       ? await countVirtualDevices({
           query: { uid: virtualDevice.uid },
-        }).catch(() => {
-          return 0;
-        })
+        }).catch(() => 0)
       : 0;
 
     // 获取设备礼品卡信息
     const deviceGiftCardInfo = await listDeviceGiftCards({
       sn,
       _limit: 1000,
-    }).catch(() => {
-      return {} as IResponsePaginated<DeviceGiftCard>;
-    });
+    }).catch(() => ({}) as IResponsePaginated<DeviceGiftCard>);
 
     return {
       deviceInfo: device,
@@ -218,9 +201,7 @@ export const getGearIdBySn = makeAction(
     const gear = await getProjectGearBySn({
       body: { sn },
       path: { projectKeyOrId: settings.aiot.project.key },
-    }).catch(() => {
-      return undefined;
-    });
+    }).catch(() => undefined);
     return gear?.id;
   },
   {
@@ -233,10 +214,11 @@ export const getGearIdBySn = makeAction(
 export const getSnByGearId = makeAction(
   async (gearId: string) => {
     const gear = await getProjectGear({
-      path: { gearId, projectKeyOrId: settings.aiot.project.key },
-    }).catch(() => {
-      return undefined;
-    });
+      path: {
+        gearId,
+        projectKeyOrId: settings.aiot.project.key,
+      },
+    }).catch(() => undefined);
     return gear?.sn;
   },
   {
@@ -317,13 +299,19 @@ export const listLogsAction = makeAction(
     const logsWithContent = await Promise.all(
       deviceLogs.map(async (log) => {
         const content = await toHumanReadableLog(log);
-        return { ...log, content };
+        return {
+          ...log,
+          content,
+        };
       }),
     );
     const localDateTime = deviceLogs[0]?.createAt
       ? convertToLocalDateTime(deviceLogs[0].createAt)
       : undefined;
-    return { logsWithContent, localDateTime };
+    return {
+      logsWithContent,
+      localDateTime,
+    };
   },
 );
 

@@ -15,6 +15,7 @@ export class MqttService implements OnModuleInit, OnModuleDestroy {
     });
 
     this.client.on("connect", () => {
+      // eslint-disable-next-line no-console -- for debugging
       console.log("[MQTT] Connected");
     });
 

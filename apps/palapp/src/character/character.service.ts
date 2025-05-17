@@ -144,7 +144,10 @@ export class CharacterService {
       PalAppCharacter.transToInstance(character),
     );
     const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    return {
+      list,
+      count,
+    };
   }
 
   async list(query: PalAppListCharacterQuery): Promise<ListCharacterResult> {
@@ -159,7 +162,10 @@ export class CharacterService {
       PalAppCharacter.transToInstance(character),
     );
     const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    return {
+      list,
+      count,
+    };
   }
 
   async get(id: string): Promise<PalAppCharacter> {
@@ -187,6 +193,9 @@ export class CharacterService {
     const count = Number(
       accessPoliciesRes.response.headers.get("x-total-count"),
     );
-    return { list, count };
+    return {
+      list,
+      count,
+    };
   }
 }

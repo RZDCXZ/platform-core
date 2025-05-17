@@ -1,16 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { Card } from "@repo/ui/cards";
 import { AnnotationLineChart } from "@repo/ui/charts/line";
 import { Search, X } from "@repo/ui/icons";
 import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
-import type { ApexOptions } from "apexcharts";
 import Link from "next/link";
+import { useRef, useState } from "react";
 
 import { useStockStats } from "@/app/(admin)/stock/stats/use-stock-stats";
 import { generateQueryString } from "@/helpers/search";
+
+import type { ApexOptions } from "apexcharts";
 
 interface StatsCardProps {
   id: string;
@@ -115,7 +115,7 @@ function ChartModal({
   // 当 open 状态变化时，控制模态框的显示或隐藏
   if (open && modalRef.current && !modalRef.current.open) {
     modalRef.current.showModal();
-  } else if (!open && modalRef.current && modalRef.current.open) {
+  } else if (!open && modalRef.current?.open) {
     modalRef.current.close();
   }
 
@@ -153,17 +153,17 @@ function ChartModal({
       onClick={handleBackdropClick}
       ref={modalRef}
     >
-      <ModalHeader className="flex justify-between items-center">
-        <div className="flex justify-between items-center w-full">
+      <ModalHeader className="flex items-center justify-between">
+        <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-4">
-            <span className="!text-[14px] text-black/85 font-bold">
+            <span className="!text-[14px] font-bold text-black/85">
               {title}
             </span>
             <Link
-              className="text-[#1677ff] text-[12px] flex items-center gap-1 focus:outline-none"
+              className="flex items-center gap-1 text-[12px] text-[#1677ff] focus:outline-none"
               href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ""}`}
             >
-              <Search className="h-3.5 w-3.5" />
+              <Search className="size-3.5" />
               <span>查看明细</span>
             </Link>
           </div>
@@ -237,17 +237,15 @@ export function StatsCard({
     <>
       <Card
         bordered={false}
-        className="w-[252px] h-[160px] cursor-pointer shadow-md bg-white"
+        className="h-[160px] w-[252px] cursor-pointer bg-white shadow-md"
         onClick={() => {
           setVisible(true);
         }}
       >
         <div className="flex flex-col justify-between p-4">
           <div>
-            <div className="text-gray-500 text-[14px] text-black/35">
-              {title}
-            </div>
-            <div className="text-[24px] text-black/85 font-bold">
+            <div className="text-[14px] text-gray-500">{title}</div>
+            <div className="text-[24px] font-bold text-black/85">
               {formatNumber(latest)}
             </div>
           </div>
@@ -260,7 +258,7 @@ export function StatsCard({
             xAxisLabels={trend.map((item) => item.date)}
           />
 
-          <div className="h-[1px] bg-black/5 my-[10px]" />
+          <div className="my-[10px] h-px bg-black/5" />
 
           <div className="flex text-[14px] text-black/35">
             <div>{yesterdayTitle}</div>

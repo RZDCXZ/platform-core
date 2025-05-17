@@ -1,15 +1,15 @@
-import type { InputHTMLAttributes, ReactElement } from "react";
-import { forwardRef, useState, useRef, useEffect, useCallback } from "react";
-
-import type { ColorResult } from "react-color";
+import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { ChromePicker } from "react-color";
 
 import { cn } from "../../helpers";
+
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { InputHTMLAttributes, ReactElement } from "react";
+import type { ColorResult } from "react-color";
 
 export type ColorFormat = "rgb" | "hex" | "hsl";
 
@@ -32,6 +32,7 @@ export type ColorPickerProps = Omit<
     showAlpha?: boolean;
     placeholder?: string;
     onChange?: (color: string) => void;
+    onChangeComplete?: (color: string) => void;
   };
 
 export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
@@ -53,6 +54,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       showAlpha = false,
       placeholder = "请选择颜色",
       onChange,
+      onChangeComplete,
     },
     ref,
   ): ReactElement => {
@@ -61,6 +63,8 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       value || defaultValue || "",
     );
     const pickerRef = useRef<HTMLDivElement>(null);
+    const isInitialMount = useRef(true);
+    const prevColorRef = useRef(value || defaultValue || "");
 
     const classes = cn(
       "ui-input ui-flex ui-items-center ui-w-fit",
@@ -95,6 +99,27 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         document.removeEventListener("mousedown", handleClickOutside);
       };
     }, []);
+
+    useEffect(() => {
+      setCurrentColor(value || defaultValue || "");
+      prevColorRef.current = value || defaultValue || "";
+    }, [value, defaultValue]);
+
+    useEffect(() => {
+      if (isInitialMount.current) {
+        isInitialMount.current = false;
+        return;
+      }
+
+      if (
+        !isOpen &&
+        onChangeComplete &&
+        currentColor !== prevColorRef.current
+      ) {
+        prevColorRef.current = currentColor;
+        onChangeComplete(currentColor);
+      }
+    }, [isOpen, onChangeComplete, currentColor]);
 
     const handleColorChange = useCallback(
       (colorResult: ColorResult) => {
@@ -163,18 +188,18 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         </div>
         {isOpen && !disabled && !readonly ? (
           <div className="ui-absolute ui-z-10 ui-mt-2" ref={pickerRef}>
-            <div className="ui-bg-white ui-rounded ui-shadow-[0_0_8px_rgba(0,0,0,0.15)] overflow-hidden">
+            <div className="ui-rounded ui-bg-white ui-shadow-[0_0_8px_rgba(0,0,0,0.15)] overflow-hidden">
               {allowClear ? (
-                <div className="ui-flex ui-justify-end ui-p-2 ui-border-b">
+                <div className="ui-flex ui-justify-end ui-border-b ui-p-2">
                   <button
-                    className="ui-w-6 ui-h-6 ui-rounded ui-border ui-border-gray-200 ui-bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAIAAADZF8uwAAAAGUlEQVQYV2M4gwH+YwCGIasIUwhT25BVBADtzYNYrHvv4gAAAABJRU5ErkJggg==')]"
+                    className="ui-size-6 ui-rounded ui-border ui-border-gray-200 ui-bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAIAAADZF8uwAAAAGUlEQVQYV2M4gwH+YwCGIasIUwhT25BVBADtzYNYrHvv4gAAAABJRU5ErkJggg==')]"
                     onClick={handleClear}
                     title="Clear Color"
                   >
-                    <div className="ui-w-full ui-h-full ui-rounded ui-relative">
+                    <div className="ui-relative ui-size-full ui-rounded">
                       <div className="ui-absolute ui-inset-0 ui-bg-white/50" />
                       <div className="ui-absolute ui-inset-0 ui-flex ui-items-center ui-justify-center">
-                        <div className="ui-w-6 ui-h-0.5 ui-bg-red-500 -ui-rotate-45" />
+                        <div className="ui-h-0.5 ui-w-6 -ui-rotate-45 ui-bg-red-500" />
                       </div>
                     </div>
                   </button>

@@ -1,15 +1,18 @@
 import { faker } from "@faker-js/faker";
 import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
+import { VirtualDeviceModule } from "src/virtual-device";
 
 import { mockUser } from "./factory/user";
 
@@ -24,12 +27,26 @@ describe("virtual device (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        VirtualDeviceModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -60,10 +77,10 @@ describe("virtual device (e2e)", () => {
     await app.close();
   });
 
-  it(`virtual device`, async () => {
+  it("virtual device", async () => {
     // 创建虚拟设备
     const createResp = await request(app.getHttpServer())
-      .post(`/virtual-devices`)
+      .post("/virtual-devices")
       .send({
         uid: user.id,
       })
@@ -77,7 +94,7 @@ describe("virtual device (e2e)", () => {
 
     // 获取虚拟设备列表
     const listResp = await request(app.getHttpServer())
-      .get(`/virtual-devices`)
+      .get("/virtual-devices")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

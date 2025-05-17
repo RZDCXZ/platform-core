@@ -1,22 +1,26 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { Button } from "@repo/ui/button";
 import { Card, CardBody } from "@repo/ui/cards";
-import { ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
+import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 
 import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { PermissionGuard } from "@/components/permission-guard";
+import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
+
 import { CreateCharacterModal } from "./create-character";
 import { DeleteCharacterModal } from "./delete-character";
-import { Character } from "@/features/character";
 
-export function CharacterTable({ columns }: { columns: ColumnDef<Character, any>[] }) {
+export function CharacterTable({
+  columns,
+}: {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的类型无法推断
+  columns: ColumnDef<Character, any>[];
+}) {
   const {
     characters,
     handlePageChange,
@@ -26,18 +30,18 @@ export function CharacterTable({ columns }: { columns: ColumnDef<Character, any>
     sorting,
     total,
     createRef,
-    isLoading,
+    canEdit,
   } = useCharacter();
 
   return (
     <>
-      <Card className="flex flex-col flex-grow overflow-hidden">
+      <Card className="flex grow flex-col overflow-hidden">
         <CardBody className="h-full !pb-0">
-          <div className="flex justify-between items-center flex-none">
+          <div className="flex flex-none items-center justify-between">
             <CharacterTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline "
+                className="!no-underline !outline-none"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"
@@ -51,7 +55,6 @@ export function CharacterTable({ columns }: { columns: ColumnDef<Character, any>
             <ControlledDataTable
               columns={columns}
               data={characters}
-              loading={isLoading}
               onPageChange={handlePageChange}
               onSortChange={handleSortChange}
               pageIndex={pageIndex}
@@ -59,6 +62,7 @@ export function CharacterTable({ columns }: { columns: ColumnDef<Character, any>
               sorting={sorting ? stringToSortingState(sorting) : []}
               tableScroll={false}
               total={total}
+              context={{ disableEdit: !canEdit }}
             />
           </div>
         </CardBody>

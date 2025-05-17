@@ -1,6 +1,6 @@
-import type { HTMLAttributes } from "react";
-
 import { cn } from "../../helpers";
+
+import type { HTMLAttributes } from "react";
 
 export type ThemeItemProps = HTMLAttributes<HTMLDivElement> & {
   dataTheme: string;

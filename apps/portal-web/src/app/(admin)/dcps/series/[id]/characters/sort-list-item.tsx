@@ -1,13 +1,5 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type HTMLAttributes,
-} from "react";
-
 // eslint-disable-next-line import/order -- ignore this line
 import {
   attachClosestEdge,
@@ -19,14 +11,21 @@ import {
   draggable,
   dropTargetForElements,
 } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 import { ArrowDownToLine, ArrowUpToLine, GripVertical } from "@repo/ui/icons";
 import Image from "next/image";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type HTMLAttributes,
+} from "react";
 import invariant from "tiny-invariant";
 
 import { DropIndicator } from "@/app/(admin)/portal-website-config/ad/edit/drop-indicator";
 
 import type { ItemPosition } from "./sort-list";
+import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 
 interface SortListItemProps {
   index: number;
@@ -72,7 +71,10 @@ export interface TItemData extends Record<string | symbol, unknown> {
 }
 
 export function getItemData(data: AccessPolicyListResult): TItemData {
-  return { [itemDataKey]: true, itemId: data.id };
+  return {
+    [itemDataKey]: true,
+    itemId: data.id,
+  };
 }
 
 export function isItemData(
@@ -116,7 +118,7 @@ function MoveIndicators({
   }, [index, reorderItem, total]);
 
   return (
-    <div className="hidden group-hover:inline-flex justify-center items-center gap-2">
+    <div className="hidden items-center justify-center gap-2 group-hover:inline-flex">
       {!isMoveTopDisabled && (
         <ArrowUpToLine className="cursor-pointer" onClick={moveTop} size={24} />
       )}
@@ -181,7 +183,10 @@ export function SortListItem({
         },
         onDragEnter({ self }) {
           const closestEdge = extractClosestEdge(self.data);
-          setState({ type: "is-dragging-over", closestEdge });
+          setState({
+            type: "is-dragging-over",
+            closestEdge,
+          });
         },
         onDrag({ self }) {
           const closestEdge = extractClosestEdge(self.data);
@@ -195,7 +200,10 @@ export function SortListItem({
             ) {
               return current;
             }
-            return { type: "is-dragging-over", closestEdge };
+            return {
+              type: "is-dragging-over",
+              closestEdge,
+            };
           });
         },
         onDragLeave() {
@@ -211,7 +219,7 @@ export function SortListItem({
   return (
     <div className="relative w-full">
       <div
-        className={`w-full flex justify-between items-center gap-6 group p-2 hover:bg-black/10 rounded-md ${
+        className={`group flex w-full items-center justify-between gap-6 rounded-md p-2 hover:bg-black/10 ${
           stateStyles[state.type] ?? ""
         }`}
         ref={ref}
@@ -219,8 +227,8 @@ export function SortListItem({
         <div className="shrink-0 cursor-grab" ref={dragHandleRef}>
           <GripVertical size={24} />
         </div>
-        <div className="grow flex justify-between items-center">
-          <div className="inline-flex justify-center items-center gap-2">
+        <div className="flex grow items-center justify-between">
+          <div className="inline-flex items-center justify-center gap-2">
             <Image
               alt="avatar"
               height={24}

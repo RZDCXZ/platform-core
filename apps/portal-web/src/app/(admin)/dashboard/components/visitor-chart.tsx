@@ -1,18 +1,18 @@
 "use client";
 
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 // eslint-disable-next-line import/default -- 模板遗留问题，暂时忽略
 import ApexChart from "react-apexcharts";
 
 import { useGlobalContext } from "@/contexts/global";
 
+import type { ApexOptions } from "apexcharts";
+
 function DashboardVisitorChart() {
   const { state } = useGlobalContext();
 
-  const options: ApexOptions = useMemo(() => {
-    return {
+  const options: ApexOptions = useMemo(
+    () => ({
       theme: {
         mode: state.theme.mode,
       },
@@ -59,9 +59,7 @@ function DashboardVisitorChart() {
         },
         labels: {
           show: false,
-          formatter: (val) => {
-            return `Day ${val}`;
-          },
+          formatter: (val) => `Day ${val}`,
         },
         axisTicks: {
           show: false,
@@ -114,8 +112,9 @@ function DashboardVisitorChart() {
           ],
         },
       },
-    };
-  }, [state.theme]);
+    }),
+    [state.theme],
+  );
 
   return (
     <ApexChart

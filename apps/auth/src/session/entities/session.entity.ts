@@ -44,7 +44,11 @@ export class SessionDoc {
    */
   @IsNotEmpty()
   @IsString()
-  @Prop({ type: String, ref: User.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: User.name,
+    autopopulate: true,
+  })
   user: User;
 
   /**

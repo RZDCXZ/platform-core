@@ -2,15 +2,17 @@ import { faker } from "@faker-js/faker";
 import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import { deleteFeedback, Feedback } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { APP_GUARD } from "@nestjs/core";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
-import { FeedbackTypeEnum, PalAppFeedback } from "src/feedback";
+import { FeedbackModule, FeedbackTypeEnum, PalAppFeedback } from "src/feedback";
 import { PalAppUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -28,12 +30,26 @@ describe("Feedbacks (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        FeedbackModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -60,7 +76,7 @@ describe("Feedbacks (e2e)", () => {
         await deleteFeedback({ path: { feedbackId: otherFeedback.id } });
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
 
     // drop the database

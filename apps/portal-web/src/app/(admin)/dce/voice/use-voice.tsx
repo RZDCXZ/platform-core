@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -19,8 +17,10 @@ import {
   deleteVoiceById,
   updateVoiceAction,
 } from "./action";
-import type { VoiceCreateSchemaType } from "./schema";
 import { createVoiceSchema } from "./schema";
+
+import type { VoiceCreateSchemaType } from "./schema";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   voices: Voice[];
@@ -46,8 +46,13 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<Voice>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
   const ttsModelOptions = useMemo(
-    () => ttsModels.map((item) => ({ label: item.name, value: item.id })),
+    () =>
+      ttsModels.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
     [ttsModels],
   );
 
@@ -61,6 +66,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dce.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
   }, [user?.permissions]);
 
   const handlePageChange = (index: number, size: number) => {
@@ -171,6 +181,7 @@ const useHook = ({
     showDeleteConfirm,
     handleDelete,
     canDelete,
+    canEdit,
     toBeDelete,
     handleCreateVoice,
     control,

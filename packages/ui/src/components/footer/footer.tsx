@@ -1,8 +1,9 @@
-import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes } from "react";
 
 export type FooterProps = HTMLAttributes<HTMLDivElement> &
   IComponentBaseProps & {

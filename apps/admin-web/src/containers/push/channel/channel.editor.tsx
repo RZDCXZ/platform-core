@@ -57,9 +57,9 @@ const ChannelEditor: React.FC = () => {
     const processedValues = {
       ...values,
       providerIds: isArray(values.providerIds)
-        ? values.providerIds
+        ? values.providerIds.map((id: string) => id.trim())
         : values.providerIds
-          ? values.providerIds.split(',')
+          ? values.providerIds.split(',').map((id: string) => id.trim())
           : [],
     };
     if (isEdit) {
@@ -87,6 +87,7 @@ const ChannelEditor: React.FC = () => {
     ? {
         ...data,
         providerIds: data.providers.map((item) => item.id).join(','),
+        projectId: data.project.id,
       }
     : {};
 
@@ -119,8 +120,9 @@ const ChannelEditor: React.FC = () => {
             name="providerIds"
             rules={[
               {
+                required: true,
                 validator: (_, value) => {
-                  if (!value) return Promise.resolve();
+                  if (!value) return Promise.reject('请输入提供商');
                   const ids = value.split(',').map((id) => id.trim());
                   const invalidIds = ids.filter((id) => !isMongoId(id));
                   if (invalidIds.length > 0) {

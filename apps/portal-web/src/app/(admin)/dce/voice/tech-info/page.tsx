@@ -1,14 +1,18 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
+import {
+  listAllTTSModels,
+  listAllVoices,
+} from "@/app/(admin)/dce/voice/action";
+import { VoiceProvider } from "@/app/(admin)/dce/voice/use-voice";
 import { PageTitle } from "@/components/page-title";
 import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
-import { listAllTTSModels, listAllVoices } from "../action";
-import { VoiceProvider } from "../use-voice";
 import { VoiceTechInfoTable } from "./tech-info-table";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "技术信息 - 数字内容编辑 - Portal",
@@ -32,11 +36,17 @@ export default async function VoiceTechInfoPage({
   const voiceRes = await listAllVoices(toQuery(searchParams));
   const ttsModels = (await listAllTTSModels()).data ?? [];
   return (
-    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
-          { label: "数字内容编辑", active: true },
-          { label: "声音编辑", active: true },
+          {
+            label: "数字内容编辑",
+            active: true,
+          },
+          {
+            label: "声音编辑",
+            active: true,
+          },
         ]}
         title="声音编辑"
       />
@@ -53,7 +63,7 @@ export default async function VoiceTechInfoPage({
         ttsModels={ttsModels}
         voices={voiceRes.data?.result || []}
       >
-        <div className="flex flex-col flex-grow overflow-hidden">
+        <div className="flex grow flex-col overflow-hidden">
           <VoiceTechInfoTable />
         </div>
       </VoiceProvider>

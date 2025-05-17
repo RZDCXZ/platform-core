@@ -1,5 +1,6 @@
-import type { SkeletonProps } from "./skeleton";
 import Skeleton from "./skeleton";
+
+import type { SkeletonProps } from "./skeleton";
 
 export { Skeleton };
 

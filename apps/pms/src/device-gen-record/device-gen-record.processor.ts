@@ -7,11 +7,10 @@ import {
   ACTION_DEVICE_GEN_RECORD,
   JOB_DEVICE_GEN_RECORD,
 } from "src/config/constants";
+import { DeviceService } from "src/device/device.service";
 import { DeviceMfrService } from "src/device-mfr";
 import { DeviceSellerService } from "src/device-seller";
 import { DeviceSeriesService } from "src/device-series";
-// eslint-disable-next-line import/order
-import { DeviceService } from "src/device/device.service";
 
 import { DeviceGenRecordService } from "./device-gen-record.service";
 import { DeviceGenRecordStatus } from "./entities/device-gen-record.entity";

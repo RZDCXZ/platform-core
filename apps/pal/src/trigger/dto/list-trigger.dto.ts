@@ -9,9 +9,8 @@ import { IsEnum, IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { TriggerDoc, TriggerType } from "../entities/trigger.entity";
-
 import { UpdateTriggerDto } from "./update-trigger.dto";
+import { TriggerDoc, TriggerType } from "../entities/trigger.entity";
 
 const sortParams = getSortParams(TriggerDoc);
 

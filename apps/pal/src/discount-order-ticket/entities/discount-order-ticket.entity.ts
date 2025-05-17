@@ -43,7 +43,10 @@ export class DOTOperationItemDoc {
    */
   @IsNotEmpty()
   @IsEnum(DOTOperationAction)
-  @ApiProperty({ enum: DOTOperationAction, enumName: "DOTOperationAction" })
+  @ApiProperty({
+    enum: DOTOperationAction,
+    enumName: "DOTOperationAction",
+  })
   @Prop()
   action: DOTOperationAction;
 
@@ -112,7 +115,11 @@ export class DiscountOrderTicketDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: SchemaTypes.ObjectId, ref: Plan.name, autopopulate: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: Plan.name,
+    autopopulate: true,
+  })
   plan: Plan;
 
   /**
@@ -133,7 +140,10 @@ export class DiscountOrderTicketDoc {
    */
   @IsOptional()
   @IsEnum(DOTStatus)
-  @ApiProperty({ enum: DOTStatus, enumName: "DOTStatus" })
+  @ApiProperty({
+    enum: DOTStatus,
+    enumName: "DOTStatus",
+  })
   @Prop({ default: DOTStatus.PENDING })
   status?: DOTStatus;
 
@@ -144,7 +154,10 @@ export class DiscountOrderTicketDoc {
   @IsDefined()
   @ValidateNested({ each: true })
   @Type(() => DOTOperationItem)
-  @Prop({ type: [DOTOperationItemSchema], default: [] })
+  @Prop({
+    type: [DOTOperationItemSchema],
+    default: [],
+  })
   operations?: DOTOperationItem[];
 
   /**

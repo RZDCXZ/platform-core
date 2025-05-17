@@ -1,3 +1,4 @@
+import type { Table } from "@tanstack/react-table";
 import type { z } from "zod";
 
 export interface UpdateFieldDto {
@@ -16,4 +17,12 @@ export interface EditableCellProps {
   schema: z.ZodTypeAny;
   updateField: (props: UpdateFieldDto) => void;
   valueTransForm?: ValueTransform;
+  table: TableType;
 }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
+export type TableType = Table<any>;
+
+export type TableContext = {
+  disableEdit?: boolean;
+};

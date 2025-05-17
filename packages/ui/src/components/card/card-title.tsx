@@ -1,8 +1,9 @@
-import type { ElementType, HTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { ElementType, HTMLAttributes } from "react";
 
 export type CardTitleProps = HTMLAttributes<HTMLDivElement> &
   IComponentBaseProps & {

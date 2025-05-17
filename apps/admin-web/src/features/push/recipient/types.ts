@@ -1,3 +1,5 @@
+import { PushProject } from '../project';
+
 export interface Notification {
   /**
    * 勿扰开始时间
@@ -24,9 +26,9 @@ export interface Recipient {
    */
   userId: string;
   /**
-   * 项目ID
+   * 项目
    */
-  projectId: string;
+  project: PushProject;
   /**
    * 电子邮箱
    */
@@ -86,3 +88,24 @@ export interface CreateRecipientDto {
   tags?: string;
   preferences: UserPreference;
 }
+
+export interface ListRecipientQuery {
+  createAt_gt?: string;
+  createAt_gte?: string;
+  createAt_lt?: string;
+  createAt_lte?: string;
+  id?: string[];
+  projectId?: string;
+  limit?: number;
+  offset?: number;
+  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+}
+export type UpdateRecipientDto = {
+  userId?: string;
+  email?: string;
+  phone?: string;
+  language?: Array<string>;
+  tags?: Array<string>;
+  preferences?: UserPreference;
+  projectId?: string;
+};

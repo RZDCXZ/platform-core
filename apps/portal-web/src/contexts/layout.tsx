@@ -25,11 +25,19 @@ const useHook = () => {
   );
 
   const updateState = (newState: Partial<ILayoutState>) => {
-    setState({ ...state, ...newState });
+    setState({
+      ...state,
+      ...newState,
+    });
   };
 
   const updateLeftbarState = (newState: Partial<ILayoutState["leftbar"]>) => {
-    updateState({ leftbar: { ...state.leftbar, ...newState } });
+    updateState({
+      leftbar: {
+        ...state.leftbar,
+        ...newState,
+      },
+    });
   };
 
   useEffect(() => {

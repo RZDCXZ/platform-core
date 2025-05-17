@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 import { useApplicationContext } from "@/contexts/application";
 import { useLayoutContext } from "@/contexts/layout";

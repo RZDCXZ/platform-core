@@ -1,9 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
@@ -11,8 +9,10 @@ import type { PortalApp } from "@/features/portal-website-config";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
-import type { PortalAppEditSchemaType } from "./schema";
 import { portalAppEditSchema } from "./schema";
+
+import type { PortalAppEditSchemaType } from "./schema";
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   appList: PortalApp[];
@@ -47,7 +47,10 @@ const useHook = ({ appList }: HookProp) => {
   const handleCreatePortalApp = handleSubmit(async (data) => {
     setIsLoading(true);
     const response = await upsertAppList([
-      { ...data, showInList: data.showInList === "true" },
+      {
+        ...data,
+        showInList: data.showInList === "true",
+      },
       ...appList,
     ]);
     if (response.success) {
@@ -75,11 +78,18 @@ const useHook = ({ appList }: HookProp) => {
       [column]: value,
     };
     newAppList[rowIndex] = newRow;
+    await handleUpsertAppList(newAppList);
+  };
 
+  const handleReorderField = async (data: PortalApp[]) => {
+    await handleUpsertAppList(data);
+  };
+
+  const handleUpsertAppList = async (newAppList: PortalApp[]) => {
+    setIsLoading(true);
     try {
       const response = await upsertAppList(newAppList);
       if (response.success) {
-        toaster.success("portal App 列表已更新");
       } else {
         toaster.error(response.message || "portal App 列表更新失败");
       }
@@ -124,6 +134,7 @@ const useHook = ({ appList }: HookProp) => {
     handleCreatePortalApp,
     control,
     createRef,
+    handleReorderField,
   };
 };
 

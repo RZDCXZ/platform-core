@@ -374,14 +374,20 @@ export class DataAggregationService {
         },
       )
       .sort((a, b) => b.dailyConversationCountAgg - a.dailyConversationCountAgg)
-      .map((data, index) => ({ ...data, rank: index + 1 }));
+      .map((data, index) => ({
+        ...data,
+        rank: index + 1,
+      }));
   }
 
   async getCharRank(): Promise<CharRankAggResult[]> {
     const result = await this.characterModel
       .aggregate([
         {
-          $sort: { deviceNum: -1, name: 1 }, // 按 deviceNum 和 name 排序
+          $sort: {
+            deviceNum: -1,
+            name: 1,
+          }, // 按 deviceNum 和 name 排序
         },
         {
           $group: {
@@ -499,7 +505,13 @@ export class DataAggregationService {
           },
           {
             $group: {
-              _id: { $dateToString: { format, date: "$startTime", timezone } },
+              _id: {
+                $dateToString: {
+                  format,
+                  date: "$startTime",
+                  timezone,
+                },
+              },
               onlineDevices: { $push: "$onlineDevices" },
               humanInputWordsTotal: { $sum: "$humanInputWordsTotal" },
               aiOutputWordsTotal: { $sum: "$aiOutputWordsTotal" },
@@ -528,11 +540,20 @@ export class DataAggregationService {
       this.hourlyCharAggModel
         .aggregate<GearAggResult>([
           {
-            $match: { ...gearMatch, type: HourlyCharAggType.GEAR_ACTIVE },
+            $match: {
+              ...gearMatch,
+              type: HourlyCharAggType.GEAR_ACTIVE,
+            },
           },
           {
             $group: {
-              _id: { $dateToString: { format, date: "$startTime", timezone } },
+              _id: {
+                $dateToString: {
+                  format,
+                  date: "$startTime",
+                  timezone,
+                },
+              },
               activatedDevicesCount: { $sum: "$activatedDevicesCount" },
             },
           },
@@ -569,7 +590,10 @@ export class DataAggregationService {
         totalActivatedDevices,
       });
     }
-    return { characterData, filteredGearData };
+    return {
+      characterData,
+      filteredGearData,
+    };
   }
 
   async getDailyTimeline(query: DailyTimelineAggQuery) {

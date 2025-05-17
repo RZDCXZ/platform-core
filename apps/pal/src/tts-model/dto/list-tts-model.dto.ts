@@ -9,9 +9,8 @@ import { IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { TtsModelDoc } from "../entities/tts-model.entity";
-
 import { UpdateTtsModelDto } from "./update-tts-model.dto";
+import { TtsModelDoc } from "../entities/tts-model.entity";
 
 const sortParams = getSortParams(TtsModelDoc);
 export class ListTtsModelQuery extends IntersectionType(

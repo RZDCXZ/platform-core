@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -14,6 +12,7 @@ import {
   type Tag,
   type TunedLLM,
 } from "@/features/character";
+import { toGenderName } from "@/features/character/dto";
 import type { DeviceSeries } from "@/features/device-series";
 import type { Voice } from "@/features/voice";
 import {
@@ -24,18 +23,19 @@ import {
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions } from "@/lib/route";
-import type {
-  CreateCharacterSchemaType,
-  SearchDceCharacterSchemaType,
-} from "./schema";
-import { createCharacterSchema, searchDceCharacterSchema } from "./schema";
 
-import { toGenderName } from "@/features/character/dto";
 import {
   createCharacterAction,
   deleteCharacterAction,
   updateCharacterAction,
 } from "./action";
+import { createCharacterSchema, searchDceCharacterSchema } from "./schema";
+
+import type {
+  CreateCharacterSchemaType,
+  SearchDceCharacterSchemaType,
+} from "./schema";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;
@@ -68,28 +68,50 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<Character>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
   const [character, setCharacter] = useState<Character | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
   const genderOptions = useMemo(
     () => [
-      { label: toGenderName("FEMALE"), value: "FEMALE" },
-      { label: toGenderName("MALE"), value: "MALE" },
-      { label: toGenderName("UNKNOWN"), value: "UNKNOWN" },
+      {
+        label: toGenderName("FEMALE"),
+        value: "FEMALE",
+      },
+      {
+        label: toGenderName("MALE"),
+        value: "MALE",
+      },
+      {
+        label: toGenderName("UNKNOWN"),
+        value: "UNKNOWN",
+      },
     ],
-    [toGenderName],
+    [],
   );
   const voiceOptions = useMemo(
-    () => voices.map((item) => ({ label: item.name, value: item.id })),
+    () =>
+      voices.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
     [voices],
   );
 
   const tagOptions = useMemo(
-    () => tags.map((item) => ({ label: item.name, value: item.id })),
+    () =>
+      tags.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
     [tags],
   );
 
   const tunedLlmOptions = useMemo(
-    () => tunedLlms.map((item) => ({ label: item.name, value: item.id })),
+    () =>
+      tunedLlms.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
     [tunedLlms],
   );
 
@@ -106,8 +128,8 @@ const useHook = ({
     control: filterControl,
     handleSubmit,
     reset,
-    watch,
     setValue,
+    getValues,
   } = useForm<SearchDceCharacterSchemaType>({
     resolver: zodResolver(searchDceCharacterSchema),
     defaultValues: {
@@ -123,9 +145,9 @@ const useHook = ({
     parseAndSetFormValues<SearchDceCharacterSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
-  }, [searchParams, setValue, watch]);
+  }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString({
@@ -139,7 +161,7 @@ const useHook = ({
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
@@ -149,7 +171,7 @@ const useHook = ({
 
   const handleSortChange = (sortingState: SortingState) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),
@@ -163,13 +185,12 @@ const useHook = ({
     value,
   }: UpdateFieldDto) => {
     setIsLoading(true);
-    const character = characters[rowIndex];
+    const _character = characters[rowIndex];
     try {
-      const response = await updateCharacterAction(character.id, {
+      const response = await updateCharacterAction(_character.id, {
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success("角色列表已更新");
       } else {
         toaster.error(response.message || "角色列表更新失败");
       }
@@ -196,7 +217,6 @@ const useHook = ({
         animator,
       });
       if (response.success) {
-        toaster.success("角色列表已更新");
       } else {
         toaster.error(response.message || "角色列表更新失败");
       }
@@ -252,6 +272,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dce.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id: Character["id"]) => {
@@ -298,6 +323,7 @@ const useHook = ({
     isLoading,
     deleteConfirmRef,
     canDelete,
+    canEdit,
     toBeDelete,
     showDeleteConfirm,
     handleDelete,

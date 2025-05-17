@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
-
 import { lodash } from "@repo/ts-utils/lodash";
 import { Alert } from "@repo/ui/alert";
 import { Button } from "@repo/ui/button";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormInputPassword } from "@repo/ui/forms";
 import { KeyRound, LogIn, Mail, XCircle } from "@repo/ui/icons";
+import React, { useEffect, useState, useCallback } from "react";
 import { useWatch } from "react-hook-form";
 
 import { useLogin } from "./use-login";
@@ -70,7 +69,7 @@ function LoginAuth() {
   }, [scopeField]);
 
   return (
-    <>
+    <form onSubmit={onSubmit}>
       <div>
         {loginFailed && !partnerNotFound ? (
           <Alert icon={<XCircle />} status="error">
@@ -145,13 +144,13 @@ function LoginAuth() {
           color="primary"
           fullWidth
           loading={isLoading}
-          onClick={onSubmit}
           startIcon={<LogIn size={16} />}
+          type="submit"
         >
           登录
         </Button>
       </div>
-    </>
+    </form>
   );
 }
 

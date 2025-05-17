@@ -11,7 +11,10 @@ import { Character, CharacterSchema } from "./entities/character.entity";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Character.name, schema: CharacterSchema },
+      {
+        name: Character.name,
+        schema: CharacterSchema,
+      },
     ]),
     MqttModule,
   ],

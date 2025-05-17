@@ -1,10 +1,55 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
+import { MediaAssets } from "src/common/media-assets.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+export class ProductMediaAssets {
+  /**
+   * 聚焦图标
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  focusIcon?: MediaAssets;
+
+  /**
+   * 图标
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  icon?: MediaAssets;
+
+  /**
+   * 灰色图标
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  greyIcon?: MediaAssets;
+
+  /**
+   * 正面
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  portrait?: MediaAssets;
+
+  /**
+   * 45º 角
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  portraitAlt?: MediaAssets;
+
+  /**
+   * 配对
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  pairing?: MediaAssets;
+}
 
 @Schema()
 export class ProductDoc {
@@ -37,7 +82,10 @@ export class ProductDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop({ unique: true, sparse: true })
+  @Prop({
+    unique: true,
+    sparse: true,
+  })
   code?: string;
 
   /**
@@ -63,6 +111,37 @@ export class ProductDoc {
   @IsString()
   @Prop()
   picture?: string;
+
+  /**
+   * 商业单位（business unit）
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  bu?: string;
+
+  /**
+   * 主题颜色
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  themeCssColor?: string;
+
+  /**
+   * 功能列表
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop()
+  capatibilities?: string[];
+
+  /**
+   * 媒体资源
+   */
+  @IsOptional()
+  @Prop({ type: ProductMediaAssets })
+  media?: ProductMediaAssets;
 }
 
 export const ProductSchema = helper(SchemaFactory.createForClass(ProductDoc));

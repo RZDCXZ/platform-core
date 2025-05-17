@@ -6,16 +6,18 @@ import {
   deleteVirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
-import { PalAppVirtualDevice } from "src/virtual-device";
+import { PalAppVirtualDevice, VirtualDeviceModule } from "src/virtual-device";
 import {
   PalAppReport,
   ReportStatusEnum,
@@ -37,12 +39,26 @@ describe("Report (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        VirtualDeviceModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -111,7 +127,7 @@ describe("Report (e2e)", () => {
     await app.close();
   });
 
-  it(`List reports`, async () => {
+  it("List reports", async () => {
     // 获取报告列表(无数据)
     const listReportResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice1.id}/reports`)
@@ -143,7 +159,7 @@ describe("Report (e2e)", () => {
       .expect(403);
   });
 
-  it(`Get report`, async () => {
+  it("Get report", async () => {
     // 获取报告(成功)
     const reportResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/reports/${report.id}`)

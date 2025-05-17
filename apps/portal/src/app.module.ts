@@ -70,9 +70,8 @@ import { ResourceLabelModule } from "./resource-label";
     },
     {
       provide: APP_GUARD,
-      useFactory: (reflector, accessControlService) => {
-        return new PortalAccessControlGuard(reflector, accessControlService);
-      },
+      useFactory: (reflector, accessControlService) =>
+        new PortalAccessControlGuard(reflector, accessControlService),
       inject: [Reflector, AccessControlService],
     },
   ],

@@ -154,15 +154,24 @@ describe("DeviceGiftCardService", () => {
   describe("listDeviceGiftCard", () => {
     it("should list deviceGiftCard", async () => {
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: "code1" },
+        {
+          ...mockDeviceGiftCard(),
+          code: "code1",
+        },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: "code2" },
+        {
+          ...mockDeviceGiftCard(),
+          code: "code2",
+        },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: "code3" },
+        {
+          ...mockDeviceGiftCard(),
+          code: "code3",
+        },
         new Date(),
       );
       const deviceGiftCard = await deviceGiftCardService.list({});
@@ -174,15 +183,24 @@ describe("DeviceGiftCardService", () => {
   describe("countDeviceGiftCard", () => {
     it("should count deviceGiftCard", async () => {
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: "code1" },
+        {
+          ...mockDeviceGiftCard(),
+          code: "code1",
+        },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: "code2" },
+        {
+          ...mockDeviceGiftCard(),
+          code: "code2",
+        },
         new Date(),
       );
       await deviceGiftCardService.create(
-        { ...mockDeviceGiftCard(), code: "code3" },
+        {
+          ...mockDeviceGiftCard(),
+          code: "code3",
+        },
         new Date(),
       );
       const count = await deviceGiftCardService.count({});

@@ -1,9 +1,8 @@
+/* eslint-disable react/no-unescaped-entities -- 历史遗留问题 */
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -14,11 +13,10 @@ interface ComponentProps {
   lang: string;
   dict: any;
 }
-const delay = (ms: number) => {
-  return new Promise((resolve) => {
+const delay = (ms: number) =>
+  new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
-};
 export function ProductStory({ lang, dict }: ComponentProps) {
   const [tab1, setTab1] = useState(false);
   const [tab2, setTab2] = useState(false);
@@ -98,39 +96,42 @@ export function ProductStory({ lang, dict }: ComponentProps) {
     return () => {
       clearInterval(interval);
     };
-  }, []);
+  }, [lang]);
 
   return (
     <div
-      className=" customMobile:hidden w-full bg-white text-black overflow-hidden "
+      className="customMobile:hidden w-full overflow-hidden bg-white text-black"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center relative"
-        style={{ scale, transformOrigin: "top" }}
+        className="relative flex size-full flex-col items-center justify-start"
+        style={{
+          scale,
+          transformOrigin: "top",
+        }}
       >
-        <div className="h-[160px] flex-shrink-0" />
-        <div className=" absolute w-full h-full left-0 -z-[10]">
+        <div className="h-[160px] shrink-0" />
+        <div className="absolute left-0 -z-10 size-full">
           <Image
             alt="cloud"
-            className=" absolute  w-[1128px] h-[1083px] top-[3%] left-[-3%]"
+            className="absolute left-[-3%] top-[3%] h-[1083px] w-[1128px]"
             height={1083}
             src="/assets/cloud.svg"
             width={1128}
           />
           <Image
             alt="cloud-1"
-            className=" absolute  w-[1191px] h-[1230px] top-[-20%] right-[-8%]"
+            className="absolute right-[-8%] top-[-20%] h-[1230px] w-[1191px]"
             height={1230}
             src="/assets/cloud-1.svg"
             width={1191}
           />
         </div>
         {lang === "en" ? (
-          <div className="flex flex-col justify-center items-center">
-            <div className="flex justify-center items-center">
+          <div className="flex flex-col items-center justify-center">
+            <div className="flex items-center justify-center">
               <MagicWords
-                className="w-full flex justify-start items-center font-bold"
+                className="flex w-full items-center justify-start font-bold"
                 delay={0.05}
                 fontSize={60}
                 fromColor="black"
@@ -139,7 +140,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
               />
               <div className="w-2" />
               <MagicWords
-                className="w-full flex justify-start items-center -mt-6"
+                className="-mt-6 flex w-full items-center justify-start"
                 delay={0.05}
                 displayType="block"
                 endColor="#ff3c00"
@@ -151,7 +152,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
               />
             </div>
             <MagicWords
-              className="w-full flex justify-center items-center font-bold"
+              className="flex w-full items-center justify-center font-bold"
               delay={0.05}
               fontSize={60}
               fromColor="black"
@@ -159,19 +160,19 @@ export function ProductStory({ lang, dict }: ComponentProps) {
               text="together"
             />
             <div className="h-[22px]" />
-            <p className=" text-2xl font-light leading-[36px]">
+            <p className="text-2xl font-light leading-[36px]">
               BubblePal can not only tell you moving stories
             </p>
-            <p className=" text-2xl font-light leading-[36px]">
-              but also {`"interact the story"`} with you and participate in the
+            <p className="text-2xl font-light leading-[36px]">
+              but also "interact the story" with you and participate in the
               creation of the story.
             </p>
           </div>
         ) : (
-          <div className="flex flex-col justify-center items-center">
-            <div className="flex justify-center items-center">
+          <div className="flex flex-col items-center justify-center">
+            <div className="flex items-center justify-center">
               <MagicWords
-                className=" flex justify-start items-center font-normal "
+                className="flex items-center justify-start font-normal"
                 delay={0.1}
                 displayType="linear"
                 endColor="#EC655C"
@@ -183,7 +184,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
               />
               <div className="w-2" />
               <MagicWords
-                className="w-full flex justify-center items-center font-bold"
+                className="flex w-full items-center justify-center font-bold"
                 delay={0.1}
                 fontSize={60}
                 fromColor="black"
@@ -194,30 +195,30 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             </div>
 
             <div className="h-6" />
-            <p className=" text-2xl font-light leading-[36px]">
+            <p className="text-2xl font-light leading-[36px]">
               BubblePal
               不仅可以为你讲述动人的故事，更能与你一起「互动故事」，一同参与故事的创作。
             </p>
           </div>
         )}
 
-        <div className="h-[42px] flex-shrink-0" />
+        <div className="h-[42px] shrink-0" />
 
-        <div className="w-[1050px] h-[600px] relative">
+        <div className="relative h-[600px] w-[1050px]">
           <Image
             alt="conversation"
             height={600}
             src="/assets/conversation.png"
             width={1050}
           />
-          <div className=" absolute z-10 bottom-[60px] right-[180px] w-[75px] h-[75px] flex justify-center items-center">
+          <div className="absolute bottom-[60px] right-[180px] z-10 flex size-[75px] items-center justify-center">
             <WaveButton shouldAnimate={tab1} size={75} />
           </div>
-          <div className=" absolute z-10 top-[420px] left-[210px] w-[75px] h-[75px] flex justify-center items-center">
+          <div className="absolute left-[210px] top-[420px] z-10 flex size-[75px] items-center justify-center">
             <WaveButton shouldAnimate={tab2} size={75} />
           </div>
           <div
-            className={`absolute z-10 bottom-[100px] -right-[300px] w-[462px] h-[153px] flex flex-col justify-center items-center opacity-0 ${slide1 ? styles.slideUp : ""} ${fadeOut1 ? styles.fadeOut : ""}`}
+            className={`absolute -right-[300px] bottom-[100px] z-10 flex h-[153px] w-[462px] flex-col items-center justify-center opacity-0 ${slide1 ? styles.slideUp : ""} ${fadeOut1 ? styles.fadeOut : ""}`}
             style={{
               backgroundImage: 'url("/assets/dialog-rocket.svg")',
               backgroundSize: "cover",
@@ -225,13 +226,13 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute left-16 top-[62px] text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : " font-kaisei left-12"}`}
+              className={`absolute left-16 top-[62px] text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : "font-kaisei left-12"}`}
               context={dict["Product Stories Dialog 1"]}
               isMoving={moving1}
             />
           </div>
           <div
-            className={`absolute z-10 top-[280px] -left-[360px] w-[522px] h-[189px] flex justify-center items-center opacity-0 ${slide2 ? styles.slideUp : ""} ${slide4 ? styles.slideUpHigher : ""} ${fadeOut2 ? styles.fadeOutAfterMove : ""}`}
+            className={`absolute -left-[360px] top-[280px] z-10 flex h-[189px] w-[522px] items-center justify-center opacity-0 ${slide2 ? styles.slideUp : ""} ${slide4 ? styles.slideUpHigher : ""} ${fadeOut2 ? styles.fadeOutAfterMove : ""}`}
             style={{
               backgroundImage: 'url("/assets/dialog-star.svg")',
               backgroundSize: "cover",
@@ -239,13 +240,13 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute ${lang === "zh" ? "top-[42px] left-[120px]" : "top-[34px] left-[120px]"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : " font-kaisei"}`}
+              className={`absolute ${lang === "zh" ? "left-[120px] top-[42px]" : "left-[120px] top-[34px]"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : "font-kaisei"}`}
               context={dict["Product Stories Dialog 2"]}
               isMoving={moving2}
             />
           </div>
           <div
-            className={`absolute z-10 top-[280px] -left-[360px] w-[528px] h-[153px] flex justify-center items-center opacity-0 ${slide3 ? styles.slideUp : ""} ${fadeOut2 ? styles.fadeOut : ""}`}
+            className={`absolute -left-[360px] top-[280px] z-10 flex h-[153px] w-[528px] items-center justify-center opacity-0 ${slide3 ? styles.slideUp : ""} ${fadeOut2 ? styles.fadeOut : ""}`}
             style={{
               backgroundImage: 'url("/assets/dialog.svg")',
               backgroundSize: "cover",
@@ -253,14 +254,14 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute left-10 ${lang === "zh" ? "top-[40px] left-14" : "top-8"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : " font-kaisei"}`}
+              className={`absolute left-10 ${lang === "zh" ? "left-14 top-[40px]" : "top-8"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : "font-kaisei"}`}
               context={dict["Product Stories Dialog 3"]}
               isMoving={moving3}
             />
           </div>
         </div>
 
-        <div className=" h-[120px]" />
+        <div className="h-[120px]" />
       </div>
     </div>
   );
@@ -343,26 +344,29 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
     return () => {
       clearInterval(interval);
     };
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     setBannerHeight(732 * (scale || 1));
   }, [scale]);
   return (
     <div
-      className=" customDesktop:hidden w-full overflow-hidden"
+      className="customDesktop:hidden w-full overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center text-black font-light text-[13px] leading-[18px]"
-        style={{ scale, transformOrigin: "top" }}
+        className="flex size-full flex-col items-center justify-start text-[13px] font-light leading-[18px] text-black"
+        style={{
+          scale,
+          transformOrigin: "top",
+        }}
       >
-        <div className="h-16 flex-shrink-0" />
+        <div className="h-16 shrink-0" />
         {lang === "en" ? (
           <>
-            <div className="w-full h-14 flex justify-center items-end">
+            <div className="flex h-14 w-full items-end justify-center">
               <MagicWords
-                className="flex justify-center items-center"
+                className="flex items-center justify-center"
                 delay={0.05}
                 fontSize={24}
                 fromColor="black"
@@ -371,7 +375,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
               />
               <div className="w-1" />
               <MagicWords
-                className="flex justify-center items-center -mb-2"
+                className="-mb-2 flex items-center justify-center"
                 delay={0.05}
                 displayType="block"
                 fontFamily="Caveat"
@@ -389,16 +393,16 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
               text="together"
               totalDelay={1.1}
             />
-            <div className="h-2 flex-shrink-0" />
+            <div className="h-2 shrink-0" />
             <div>BubblePal can not only tell you moving stories</div>
             <div>but also &quot;interact the story&quot; with you</div>
             <div>and participate in the creation of the story.</div>
           </>
         ) : (
           <>
-            <div className="w-full h-14 flex justify-center items-end">
+            <div className="flex h-14 w-full items-end justify-center">
               <MagicWords
-                className="flex justify-center items-center "
+                className="flex items-center justify-center"
                 delay={0.05}
                 displayType="linear"
                 fontFamily="Muyao"
@@ -409,7 +413,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
               />
               <div className="w-1" />
               <MagicWords
-                className="flex justify-center items-center font-bold mb-1"
+                className="mb-1 flex items-center justify-center font-bold"
                 delay={0.05}
                 fontSize={30}
                 fromColor="black"
@@ -418,74 +422,74 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
                 totalDelay={0.2}
               />
             </div>
-            <div className="h-2 flex-shrink-0" />
+            <div className="h-2 shrink-0" />
             <div>BubblePal 不仅可以为你讲述动人的故事，</div>
             <div>更能与你一起「互动故事」，</div>
             <div>一同参与故事的创作。</div>
           </>
         )}
 
-        <div className="h-6 flex-shrink-0" />
-        <div className='w-[380px] h-[440px] rounded-[20px] bg-[url("/assets/product-story-mobile-banner-bg.svg")] bg-no-repeat bg-center bg-cover relative'>
-          <div className="w-9 h-9 bottom-10 right-16 absolute">
+        <div className="h-6 shrink-0" />
+        <div className='relative h-[440px] w-[380px] rounded-[20px] bg-[url("/assets/product-story-mobile-banner-bg.svg")] bg-cover bg-center bg-no-repeat'>
+          <div className="absolute bottom-10 right-16 size-9">
             <WaveButton shouldAnimate={tab1} size={36} stroke={1} />
           </div>
-          <div className="w-9 h-9 absolute bottom-32 left-[136px]">
+          <div className="absolute bottom-32 left-[136px] size-9">
             <WaveButton shouldAnimate={tab2} size={36} stroke={1} />
           </div>
           <div
-            className={`w-[10px] h-[10px] border-white border rounded-full absolute top-[147px] right-[99px] ${pop1 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute right-[99px] top-[147px] size-[10px] rounded-full border border-white ${pop1 ? "opacity-100" : "opacity-0"}`}
           />
           <div
-            className={`w-[10px] h-[10px] border-white border rounded-full absolute bottom-[243px] left-[122px] ${pop4 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute bottom-[243px] left-[122px] size-[10px] rounded-full border border-white ${pop4 ? "opacity-100" : "opacity-0"}`}
           />
           <div
-            className={`w-[14px] h-[14px] border-white border rounded-full absolute top-[133px] right-[119px] ${pop2 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute right-[119px] top-[133px] size-[14px] rounded-full border border-white ${pop2 ? "opacity-100" : "opacity-0"}`}
           />
           <div
-            className={`w-[14px] h-[14px] border-white border rounded-full absolute bottom-[257px] left-[142px] ${pop5 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute bottom-[257px] left-[142px] size-[14px] rounded-full border border-white ${pop5 ? "opacity-100" : "opacity-0"}`}
           />
           <div
-            className={`w-[18px] h-[18px] border-white border rounded-full absolute top-[115px] right-[138px] ${pop3 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute right-[138px] top-[115px] size-[18px] rounded-full border border-white ${pop3 ? "opacity-100" : "opacity-0"}`}
           />
           <div
-            className={`w-[18px] h-[18px] border-white border rounded-full absolute bottom-[271px] left-[162px]  ${pop6 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute bottom-[271px] left-[162px] size-[18px] rounded-full border border-white ${pop6 ? "opacity-100" : "opacity-0"}`}
           />
 
           <div
-            className={` absolute top-[55px] left-1/2 -translate-x-1/2  ${moving1 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute left-1/2 top-[55px] -translate-x-1/2 ${moving1 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveYa" : " font-kaisei"}  text-white text-base leading-5`}
+              className={`${lang === "en" ? "font-loveYa" : "font-kaisei"} text-base leading-5 text-white`}
               context={
                 lang === "en"
-                  ? `Can we tell a story\nabout space exploration\ntonight?`
+                  ? "Can we tell a story\nabout space exploration\ntonight?"
                   : dict["Product Stories Dialog 1"]
               }
               isMoving={moving1}
             />
           </div>
           <div
-            className={` absolute top-9 left-1/2 -translate-x-1/2  ${moving2 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute left-1/2 top-9 -translate-x-1/2 ${moving2 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveYa" : " font-kaisei"}  text-white text-base leading-5`}
+              className={`${lang === "en" ? "font-loveYa" : "font-kaisei"} text-base leading-5 text-white`}
               context={
                 lang === "en"
-                  ? `Of course!\nIn the far outer space,\nthere is a mysterious planet\ncalled the "Valley of Stars".`
+                  ? 'Of course!\nIn the far outer space,\nthere is a mysterious planet\ncalled the "Valley of Stars".'
                   : dict["Product Stories Dialog 2"]
               }
               isMoving={moving2}
             />
           </div>
           <div
-            className={`absolute top-9 left-1/2 -translate-x-1/2 ${moving3 ? "opacity-100" : "opacity-0"}`}
+            className={`absolute left-1/2 top-9 -translate-x-1/2 ${moving3 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveYa" : " font-kaisei"}  text-white text-base leading-5`}
+              className={`${lang === "en" ? "font-loveYa" : "font-kaisei"} text-base leading-5 text-white`}
               context={
                 lang === "en"
-                  ? `On this planet,\nthere is a special kind of\nstarlight flower that glows at night,\nilluminating the entire planet.`
+                  ? "On this planet,\nthere is a special kind of\nstarlight flower that glows at night,\nilluminating the entire planet."
                   : dict["Product Stories Dialog 3"]
               }
               isMoving={moving3}

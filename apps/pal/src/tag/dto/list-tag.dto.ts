@@ -9,9 +9,8 @@ import { IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { TagDoc } from "../entities/tag.entity";
-
 import { UpdateTagDto } from "./update-tag.dto";
+import { TagDoc } from "../entities/tag.entity";
 
 const sortParams = getSortParams(TagDoc);
 

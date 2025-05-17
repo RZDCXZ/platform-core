@@ -1,10 +1,11 @@
+/* eslint-disable tailwindcss/migration-from-tailwind-2 -- 历史遗留问题 */
 "use client";
-
-import type { MouseEvent, ReactNode } from "react";
-import { useState } from "react";
 
 import { Dialog } from "@headlessui/react";
 import Image from "next/image";
+import { useState } from "react";
+
+import type { MouseEvent, ReactNode } from "react";
 
 interface ExternalLinkProps {
   href: string;
@@ -39,7 +40,7 @@ export function ExternalLink({ href, className, children }: ExternalLinkProps) {
         }}
         open={showOverlay}
       >
-        <div className="fixed inset-0 w-screen h-screen bg-black bg-opacity-70">
+        <div className="fixed inset-0 h-screen w-screen bg-black bg-opacity-70">
           <Dialog.Panel>
             <div className="flex justify-end">
               <Image

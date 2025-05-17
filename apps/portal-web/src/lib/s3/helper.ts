@@ -1,15 +1,13 @@
+/* eslint-disable @typescript-eslint/restrict-template-expressions -- 历史遗留问题，暂时忽略 */
 /**
  * 是否为 Excel 文件
  * @param file 文件
  * @returns
  */
-export const isExcelFile = (file: File) => {
-  return (
-    file.type === "application/vnd.ms-excel" || // .xls
-    file.type ===
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-  ); // .xlsx
-};
+export const isExcelFile = (file: File) =>
+  file.type === "application/vnd.ms-excel" || // .xls
+  file.type ===
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"; // .xlsx
 
 /**
  * 生成随机文件名称
@@ -38,17 +36,17 @@ export const getFileSuffix = (fileName: string) => {
  * @returns
  */
 export const setContentType = (type: string) => {
-  if (type.indexOf(".bmp") !== -1) {
+  if (type.includes(".bmp")) {
     return "image/bmp";
-  } else if (type.indexOf(".gif") !== -1) {
+  } else if (type.includes(".gif")) {
     return "image/gif";
   } else if (
-    type.indexOf(".jpeg") !== -1 ||
-    type.indexOf(".jpg") !== -1 ||
-    type.indexOf(".png") !== -1
+    type.includes(".jpeg") ||
+    type.includes(".jpg") ||
+    type.includes(".png")
   ) {
     return "image/jpg";
-  } else if (type.indexOf(".zip") !== -1) {
+  } else if (type.includes(".zip")) {
     return "application/zip";
   }
   return "application/octet-stream";

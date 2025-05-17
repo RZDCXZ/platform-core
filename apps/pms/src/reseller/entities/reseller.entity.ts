@@ -47,7 +47,11 @@ export class ResellerDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: StockTxn.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: StockTxn.name,
+    autopopulate: true,
+  })
   lastOutboundTxn?: StockTxn;
 
   /**
@@ -83,4 +87,10 @@ export class Reseller extends IntersectionType(ResellerDoc, MongoEntity) {}
 export type ResellerDocument = Reseller & Document;
 
 ResellerSchema.plugin(autopopulate);
-ResellerSchema.index({ name: 1, bu: 1 }, { unique: true });
+ResellerSchema.index(
+  {
+    name: 1,
+    bu: 1,
+  },
+  { unique: true },
+);

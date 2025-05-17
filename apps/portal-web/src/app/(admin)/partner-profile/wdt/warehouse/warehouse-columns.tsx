@@ -1,8 +1,8 @@
 "use client";
 
-import type { ColumnDef } from "@repo/ui/data-table";
-
 import type { Warehouse } from "@/features/partner";
+
+import type { ColumnDef } from "@repo/ui/data-table";
 
 export const portalWarehouseListColumns: ColumnDef<Warehouse>[] = [
   {

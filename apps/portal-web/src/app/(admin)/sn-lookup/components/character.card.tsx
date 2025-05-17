@@ -56,7 +56,7 @@ function CharacterCard({
             </DescriptionItem>
           </DescriptionContent>
         ) : (
-          <div className="flex justify-center items-center min-h-40">
+          <div className="flex min-h-40 items-center justify-center">
             无数据
           </div>
         )}

@@ -30,16 +30,16 @@ export function UserInfoCard({
       className={cn("bg-base-100 border-none", className)}
       data-cy="user-info-card"
     >
-      <CardBody className="!gap-[20px] !py-[24px] !px-[32px]">
-        <div className="flex justify-between items-start">
-          <div className="flex justify-start gap-[16px] items-stretch">
+      <CardBody className="!gap-[20px] !px-[32px] !py-[24px]">
+        <div className="flex items-start justify-between">
+          <div className="flex items-stretch justify-start gap-[16px]">
             <Avatar shape="circle" size={56} src={avatar} />
             <div className="flex flex-col gap-2">
-              <div className="text-lg font-[600] text-base-content/85">
+              <div className="text-base-content/85 text-lg font-[600]">
                 {name}
               </div>
-              <div className="text-black/35 flex items-center dark:text-base-content/35">
-                <Building2 className="inline-block mr-2" width={16} />
+              <div className="dark:text-base-content/35 flex items-center text-black/35">
+                <Building2 className="mr-2 inline-block" width={16} />
                 <span className="text-[14px]">{scope}</span>
               </div>
             </div>
@@ -51,10 +51,10 @@ export function UserInfoCard({
           ) : null}
         </div>
         <div>
-          <div className="text-[24px] font-[600] leading-6 text-base-content/85">
+          <div className="text-base-content/85 text-[24px] font-[600] leading-6">
             {welcome}
           </div>
-          <div className="text-black/85 text-[14px] mt-[16px] top-1 dark:text-base-content/85">
+          <div className="dark:text-base-content/85 top-1 mt-[16px] text-[14px] text-black/85">
             <span>{dayjs().format("YYYY 年 M 月 D 日  dddd")}</span>
           </div>
         </div>

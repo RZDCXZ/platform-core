@@ -18,14 +18,13 @@ import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 import { StockTxnOutboundType } from "src/stock-txn";
 
+import { CreateDeviceDto } from "./create-device.dto";
 import {
   DeviceAbnormalState,
   DeviceDoc,
   DeviceStatus,
   DeviceStockStatus,
 } from "../entities/device.entity";
-
-import { CreateDeviceDto } from "./create-device.dto";
 
 const sortParams = getSortParams(DeviceDoc);
 export class ListDeviceQuery extends IntersectionType(
@@ -106,7 +105,11 @@ export class ListDeviceQuery extends IntersectionType(
    */
   @IsOptional()
   @IsEnum(DeviceStatus, { each: true })
-  @ApiProperty({ enum: DeviceStatus, enumName: "DeviceStatus", isArray: true })
+  @ApiProperty({
+    enum: DeviceStatus,
+    enumName: "DeviceStatus",
+    isArray: true,
+  })
   "status"?: DeviceStatus[];
 
   /**
@@ -145,7 +148,10 @@ export class ListDeviceQuery extends IntersectionType(
    */
   @IsOptional()
   @IsEnum(StockTxnOutboundType)
-  @ApiProperty({ enum: StockTxnOutboundType, enumName: "StockTxnOutboundType" })
+  @ApiProperty({
+    enum: StockTxnOutboundType,
+    enumName: "StockTxnOutboundType",
+  })
   "stockState.outboundType"?: StockTxnOutboundType;
 
   /**

@@ -1,5 +1,4 @@
 import * as palapp from "@haivivi/palapp-sdk-ts-fetch";
-
 import { settings } from "src/config";
 
 palapp.client.setConfig({

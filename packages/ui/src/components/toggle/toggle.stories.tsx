@@ -189,7 +189,7 @@ export const FormControl: Story = {
     color: "secondary",
   },
   render: (args) => (
-    <div className="ui-bg-gray-100 ui-rounded-lg ui-p-4 ui-w-[240px] ">
+    <div className="ui-bg-gray-100 ui-rounded-lg ui-p-4 ui-w-[240px]">
       <label className="ui-flex ui-items-center ui-justify-between">
         <span className="ui-text-gray-700">Remember me</span>
         <Toggle {...args} defaultChecked />

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 import React, { useCallback, useEffect, useState } from "react";
 
 export const usePrevNextButtons = (emblaApi: any) => {
@@ -44,7 +45,7 @@ export function PrevButton(props: {
 
   return (
     <button className="embla__button embla__button--prev" {...restProps}>
-      <div className="w-[60px] h-[60px] rounded-full hover:bg-[#2CADE4] bg-black flex justify-center items-center m-1">
+      <div className="m-1 flex size-[60px] items-center justify-center rounded-full bg-black hover:bg-[#2CADE4]">
         <svg
           fill="none"
           height="30"
@@ -72,7 +73,7 @@ export function NextButton(props: {
 
   return (
     <button className="embla__button embla__button--next" {...restProps}>
-      <div className="w-[60px] h-[60px] rounded-full hover:bg-[#2CADE4] bg-black flex justify-center items-center m-1">
+      <div className="m-1 flex size-[60px] items-center justify-center rounded-full bg-black hover:bg-[#2CADE4]">
         <svg
           fill="none"
           height="30"

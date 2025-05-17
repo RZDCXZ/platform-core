@@ -1,7 +1,8 @@
-import type { StepProps } from "./step";
 import Step from "./step";
-import type { StepsProps } from "./steps";
 import Steps from "./steps";
+
+import type { StepProps } from "./step";
+import type { StepsProps } from "./steps";
 
 export { Step, Steps };
 

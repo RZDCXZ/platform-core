@@ -66,7 +66,7 @@ export class CaptchaGuard implements CanActivate {
     if (!code || !key) {
       throw new BadRequestException({
         code: errCodes.CAPTCHA_NOT_FOUND,
-        message: `Need Captcha.`,
+        message: "Need Captcha.",
       });
     } else {
       // if (settings.captcha.fake && code === settings.captcha.fake_code) {

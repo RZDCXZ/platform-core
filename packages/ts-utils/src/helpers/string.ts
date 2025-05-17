@@ -12,9 +12,7 @@ export const getScope = (ns: string) => {
   return scope;
 };
 
-export const toShortMongoId = (id: string): string => {
-  return id.slice(-6);
-};
+export const toShortMongoId = (id: string): string => id.slice(-6);
 
 export const convertToStorageUnits = (bytes: number): string => {
   const units = [
@@ -39,10 +37,9 @@ export const convertToStorageUnits = (bytes: number): string => {
   return `${n.toFixed(n < 10 && l > 0 ? 1 : 0)} ${units[l]}`;
 };
 
-export const convertToCurrency = (amount: number): string => {
+export const convertToCurrency = (amount: number): string =>
   // eslint-disable-next-line prefer-named-capture-group -- 模板遗留问题，暂时忽略
-  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-};
+  amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 export const convertToFixed = (number: number, fixed = 2): string => {
   const n = number.toFixed(fixed);

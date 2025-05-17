@@ -43,7 +43,7 @@ export default async function ResourceLayout({
             requiredPermissions={routes.apps.resourceLabels.create.permissions}
           >
             <Link href={routes.apps.resourceLabels.create.path}>
-              <Plus className="w-5 h-5" />
+              <Plus className="size-5" />
             </Link>
           </PermissionGuard>
         </div>

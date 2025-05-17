@@ -527,7 +527,10 @@ export class DeviceLogInterceptor implements NestInterceptor {
       default:
         break;
     }
-    return { createLog, buildDto };
+    return {
+      createLog,
+      buildDto,
+    };
   }
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {

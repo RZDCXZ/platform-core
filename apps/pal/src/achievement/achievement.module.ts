@@ -8,7 +8,10 @@ import { Achievement, AchievementSchema } from "./entities/achievement.entity";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Achievement.name, schema: AchievementSchema },
+      {
+        name: Achievement.name,
+        schema: AchievementSchema,
+      },
     ]),
   ],
   controllers: [AchievementController],

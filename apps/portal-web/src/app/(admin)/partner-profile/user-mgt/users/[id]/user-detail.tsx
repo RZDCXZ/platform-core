@@ -22,7 +22,7 @@ function UserDetail({ user }: { user: User }) {
               {user.roles?.length
                 ? user.roles.map((role, index) => (
                     <Badge
-                      className="!text-base-content/80 mr-2 mb-2"
+                      className="!text-base-content/80 mb-2 mr-2"
                       key={`role-${index + 1}`}
                       size="md"
                     >

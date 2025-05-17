@@ -1,8 +1,9 @@
-import type { TimeHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { TimeHTMLAttributes } from "react";
 
 export type ChatBubbleTimeProps = TimeHTMLAttributes<HTMLTimeElement> &
   IComponentBaseProps;

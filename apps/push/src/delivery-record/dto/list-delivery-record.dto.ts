@@ -16,9 +16,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DeliveryStatus } from "../entities/delivery-record.entity";
-
 import { UpdateDeliveryRecordDto } from "./update-delivery-record.dto";
+import { DeliveryStatus } from "../entities/delivery-record.entity";
 
 const sortParams = getSortParams({});
 

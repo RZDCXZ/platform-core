@@ -16,9 +16,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { PresetPromptDoc } from "../entities/preset-prompt.entity";
-
 import { UpdatePresetPromptDto } from "./update-preset-prompt.dto";
+import { PresetPromptDoc } from "../entities/preset-prompt.entity";
 
 const sortParams = getSortParams(PresetPromptDoc);
 

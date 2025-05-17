@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import Link from "next/link";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -20,14 +18,14 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
   }, [scale]);
   return (
     <div
-      className=" customMobile:hidden w-full  bg-white text-black text-center font-semibold overflow-hidden"
+      className="customMobile:hidden w-full overflow-hidden bg-white text-center font-semibold text-black"
       style={{ height: bannerHeight }}
     >
       <div
-        className="flex flex-col justify-start items-center w-full h-full"
+        className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "start" }}
       >
-        <div className="flex justify-center items-center">
+        <div className="flex items-center justify-center">
           <div>
             <Image
               alt="safety-image"
@@ -36,7 +34,7 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
               width={416}
             />
           </div>
-          <div className="ml-[80px] flex flex-col justify-center items-start bg-white text-black text-center font-semibold overflow-hidden">
+          <div className="ml-[80px] flex flex-col items-start justify-center overflow-hidden bg-white text-center font-semibold text-black">
             {lang === "en" ? (
               <>
                 <div>
@@ -50,7 +48,7 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
                 </div>
                 <div>
                   <MagicWords
-                    className="w-full flex justify-start items-center -mt-4"
+                    className="-mt-4 flex w-full items-center justify-start"
                     delay={0.05}
                     displayType="block"
                     endColor="#ff3c00"
@@ -62,12 +60,12 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
                   />
                 </div>
                 <div className="h-4" />
-                <pre className="flex flex-col justify-center items-start text-left text-[16px] font-light font-poppins text-black">
+                <pre className="font-poppins flex flex-col items-start justify-center text-left text-[16px] font-light text-black">
                   {dict["Product Safety desc"]}
                 </pre>
                 <div className="h-2" />
                 <Link
-                  className="text-[#2CADE4] text-[16px] flex gap-[9px] flex-nowrap justify-center items-center font-semibold"
+                  className="flex flex-nowrap items-center justify-center gap-[9px] text-[16px] font-semibold text-[#2CADE4]"
                   href={`/${lang}/privacy-policy`}
                 >
                   <span className="text-nowrap">
@@ -78,7 +76,7 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
               </>
             ) : (
               <>
-                <div className=" text-[24px]">
+                <div className="text-[24px]">
                   <MagicWords
                     delay={0.05}
                     fontSize={60}
@@ -88,12 +86,12 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
                   />
                 </div>
                 <div className="h-4" />
-                <pre className="flex flex-col justify-center items-start text-left text-[24px] leading-9 font-normal font-poppins text-black">
+                <pre className="font-poppins flex flex-col items-start justify-center text-left text-[24px] font-normal leading-9 text-black">
                   {dict["Product Safety desc"]}
                 </pre>
                 <div className="h-4" />
                 <Link
-                  className="text-[#2CADE4] text-[16px] flex gap-[9px] flex-nowrap justify-center items-center font-medium"
+                  className="flex flex-nowrap items-center justify-center gap-[9px] text-[16px] font-medium text-[#2CADE4]"
                   href={`/${lang}/privacy-policy`}
                 >
                   <span className="text-nowrap">
@@ -125,14 +123,14 @@ export function ProductSafetyMobile({
   }, [scale]);
   return (
     <div
-      className=" customDesktop:hidden w-full overflow-hidden"
+      className="customDesktop:hidden w-full overflow-hidden"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center"
+        className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="h-[60px] flex-shrink-0" />
+        <div className="h-[60px] shrink-0" />
         {lang === "en" ? (
           <>
             <MagicWords
@@ -143,7 +141,7 @@ export function ProductSafetyMobile({
               text="Safety is Our"
             />
             <MagicWords
-              className="flex justify-center items-center -mt-4"
+              className="-mt-4 flex items-center justify-center"
               delay={0.05}
               displayType="block"
               fontFamily="Caveat"
@@ -152,16 +150,16 @@ export function ProductSafetyMobile({
               text="First Priority"
               totalDelay={0.7}
             />
-            <div className="h-4 flex-shrink-0" />
+            <div className="h-4 shrink-0" />
             <Image
               alt="safety-image"
-              className="w-[380px] h-[250px] flex-shrink-0"
+              className="h-[250px] w-[380px] shrink-0"
               height={280}
               src="/assets/product-safety/image.svg"
               width={380}
             />
-            <div className="h-6 flex-shrink-0" />
-            <div className="text-black font-light text-[13px] leading-[18px] flex-shrink-0 text-center">
+            <div className="h-6 shrink-0" />
+            <div className="shrink-0 text-center text-[13px] font-light leading-[18px] text-black">
               <div>The safety and reliability of our products</div>
               <div>are fundamental rights of out users</div>
               <div>and our foremost core value.</div>
@@ -180,16 +178,16 @@ export function ProductSafetyMobile({
               lineHeight={40}
               text="安全第一"
             />
-            <div className="h-4 flex-shrink-0" />
+            <div className="h-4 shrink-0" />
             <Image
               alt="safety-image"
-              className="w-[380px] h-[250px] flex-shrink-0"
+              className="h-[250px] w-[380px] shrink-0"
               height={280}
               src="/assets/product-safety/image.svg"
               width={380}
             />
-            <div className="h-6 flex-shrink-0" />
-            <div className="text-black font-normal text-base leading-6 flex-shrink-0 text-center">
+            <div className="h-6 shrink-0" />
+            <div className="shrink-0 text-center text-base font-normal leading-6 text-black">
               <div>产品的安全可靠是用户的基本权利</div>
               <div>同时也是我们的一项核心价值观</div>
               <div>我们设计产品和服务的理念就是为用户提供安全的产品</div>
@@ -198,9 +196,9 @@ export function ProductSafetyMobile({
           </>
         )}
 
-        <div className="h-6 flex-shrink-0" />
+        <div className="h-6 shrink-0" />
         <Link
-          className="text-[#2CADE4] text-base leading-6 flex gap-[6px] flex-nowrap justify-center items-center font-bold"
+          className="flex flex-nowrap items-center justify-center gap-[6px] text-base font-bold leading-6 text-[#2CADE4]"
           href={`/${lang}/privacy-policy`}
         >
           <span className="text-nowrap">{dict["Product Safety link"]}</span>

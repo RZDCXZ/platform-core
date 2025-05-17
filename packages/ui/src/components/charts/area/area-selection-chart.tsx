@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { minusDays, minusMonths } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 const generateDataSeriesBetweenTwoDates = (records: number[]) => {
   const startingDate = minusMonths(5);
@@ -38,11 +38,11 @@ function AreaSelectionChart({
   className,
   seriesDataRecords = [],
 }: AreaSelectionChartProps): JSX.Element {
-  const chartOption = useMemo((): {
-    resultChart: ApexOptions;
-    targetChart: ApexOptions;
-  } => {
-    return {
+  const chartOption = useMemo(
+    (): {
+      resultChart: ApexOptions;
+      targetChart: ApexOptions;
+    } => ({
       resultChart: {
         theme: {
           mode: theme,
@@ -149,12 +149,16 @@ function AreaSelectionChart({
         yaxis: {
           title: {
             text: "Website Traffic",
-            style: { fontWeight: "500", fontSize: "12px" },
+            style: {
+              fontWeight: "500",
+              fontSize: "12px",
+            },
           },
         },
       },
-    };
-  }, [theme, primaryColor, seriesDataRecords]);
+    }),
+    [theme, primaryColor, seriesDataRecords],
+  );
 
   return (
     <div className={cn("area-selection-chart", className)}>

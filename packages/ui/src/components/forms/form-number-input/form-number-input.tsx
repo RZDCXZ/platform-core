@@ -1,6 +1,3 @@
-import type { ReactNode } from "react";
-
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
 import { Controller } from "react-hook-form";
 
 import { cn } from "../../../helpers";
@@ -8,6 +5,9 @@ import {
   NumberInput,
   type NumberInputProps,
 } from "../../number-input/number-input";
+
+import type { ReactNode } from "react";
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 export type FormNumberInputProps<
   TFieldValues extends FieldValues = FieldValues,

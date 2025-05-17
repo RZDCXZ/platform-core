@@ -1,9 +1,10 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { Children, cloneElement, forwardRef, isValidElement } from "react";
 
 import { cn } from "../../helpers";
 import { bgColors, brandColors, componentStatuses } from "../constants";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export const windowMockupColors = [
   ...bgColors,

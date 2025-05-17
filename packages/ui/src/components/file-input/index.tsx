@@ -1,5 +1,6 @@
-import type { FileInputProps } from "./file-input";
 import FileInput from "./file-input";
+
+import type { FileInputProps } from "./file-input";
 
 export { FileInput };
 

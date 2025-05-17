@@ -1,10 +1,11 @@
 "use server";
 
-import type { IResponsePaginated } from "@/types/actions";
-
 import { auth } from "src/lib/sdk";
 
+import type { IResponsePaginated } from "@/types/actions";
+
 import { toUser } from "./dto";
+
 import type {
   CreateUserDto,
   ListUsersQuery,
@@ -41,7 +42,7 @@ export async function listUsers(
  * @param dto - 用户属性
  */
 export async function createUser(dto: CreateUserDto): Promise<User> {
-  dto.roles = dto.roles || [];
+  dto.roles = dto.roles ?? [];
 
   // add "biz:user" role
   if (!dto.roles.includes("biz:user")) {
@@ -83,10 +84,10 @@ export async function updateUser(
     },
   });
   //从当前partner中提取roles并过滤以非“pt”开头的角色
-  const currentRoles = currentUser.data.roles || [];
+  const currentRoles = currentUser.data.roles ?? [];
   const nonPtRoles = currentRoles.filter((role) => !role.startsWith("pt:"));
 
-  const mergedRoles = [...nonPtRoles, ...(dto.roles || [])];
+  const mergedRoles = [...nonPtRoles, ...(dto.roles ?? [])];
   dto.roles = mergedRoles;
 
   const res = await auth.updateUser({

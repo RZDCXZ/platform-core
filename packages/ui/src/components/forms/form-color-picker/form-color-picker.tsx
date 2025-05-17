@@ -1,8 +1,9 @@
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
 import { Controller } from "react-hook-form";
 
 import { cn } from "../../../helpers";
 import { ColorPicker, type ColorPickerProps } from "../../color-picker";
+
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 export type FormColorPickerProps<
   TFieldValues extends FieldValues = FieldValues,

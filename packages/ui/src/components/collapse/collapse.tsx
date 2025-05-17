@@ -1,10 +1,11 @@
 "use client";
 
-import type { FocusEvent, HTMLAttributes, ReactElement } from "react";
 import { forwardRef, useRef, useState } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { FocusEvent, HTMLAttributes, ReactElement } from "react";
 
 export type CollapseProps<T extends HTMLElement = HTMLDivElement> =
   HTMLAttributes<T> &
@@ -80,12 +81,15 @@ const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
       <div
         aria-expanded={open}
         {...props}
-        className={classesFn({ className, icon, open })}
+        className={classesFn({
+          className,
+          icon,
+          open,
+        })}
         data-theme={dataTheme}
         onBlur={handleBlur}
         onFocus={handleFocus}
         ref={ref}
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- 模板遗留问题，暂时忽略
         tabIndex={isChecked === true ? undefined : 0}
       >
         {checkbox ? (

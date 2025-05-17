@@ -35,7 +35,10 @@ export const mockUser = async (
   const userCreateResp = await createUser({ body: mockUser });
   const user = plainToClass(PalUser, userCreateResp.data);
   if (!withToken) {
-    return { user, namespace };
+    return {
+      user,
+      namespace,
+    };
   }
   const loginResp = await login({
     body: {

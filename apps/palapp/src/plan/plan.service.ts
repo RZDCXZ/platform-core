@@ -23,7 +23,10 @@ export class PlanService {
     const list = res.data.map((plan) => PalAppPlan.transToInstance(plan));
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
-      return { list, count };
+      return {
+        list,
+        count,
+      };
     }
     return { list };
   }

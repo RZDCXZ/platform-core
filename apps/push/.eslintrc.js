@@ -4,10 +4,6 @@ module.exports = {
   parserOptions: {
     project: 'tsconfig.json',
     tsconfigRootDir: __dirname,
-    sourceType: 'module',
   },
   ignorePatterns: ['migrate-mongo-config.js', 'bin/generate-swagger.js', 'openapi-ts.config.ts'],
-  rules: {
-    "turbo/no-undeclared-env-vars": "off",
-  }
 };

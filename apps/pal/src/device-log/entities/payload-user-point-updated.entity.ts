@@ -26,7 +26,10 @@ export class DeviceLogPayloadUserPointUpdated {
    */
   @IsNotEmpty()
   @IsEnum(UserPointUpdateType)
-  @ApiProperty({ enum: UserPointUpdateType, enumName: "UserPointUpdateType" })
+  @ApiProperty({
+    enum: UserPointUpdateType,
+    enumName: "UserPointUpdateType",
+  })
   type: string;
 
   /**

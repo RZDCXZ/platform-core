@@ -1,8 +1,8 @@
 // get metadata from dynamic
 
-import type { Metadata } from "next";
-
 import { getDictionary } from "src/dictionaries";
+
+import type { Metadata } from "next";
 
 import "./globals.css";
 
@@ -30,8 +30,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <link href="/favicon.ico" rel="icon" sizes="any" />
-      <body className="px-[24px] py-[24px] text-[17px] flex justify-center">
-        <div className="w-full overflow-x-hidden max-w-[480px]">{children}</div>
+      <body className="flex justify-center p-[24px] text-[17px]">
+        <div className="w-full max-w-[480px] overflow-x-hidden">{children}</div>
       </body>
     </html>
   );

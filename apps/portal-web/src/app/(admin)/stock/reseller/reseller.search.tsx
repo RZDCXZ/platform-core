@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
-
 import { FormInput } from "@repo/ui/forms";
+import React from "react";
 
 import { SearchForm } from "@/components/search-form";
 

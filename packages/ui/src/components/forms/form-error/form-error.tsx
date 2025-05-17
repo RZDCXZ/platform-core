@@ -1,7 +1,8 @@
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
 import { Controller } from "react-hook-form";
 
 import { cn } from "../../../helpers";
+
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 export interface FormErrorProps<
   TFieldValues extends FieldValues = FieldValues,

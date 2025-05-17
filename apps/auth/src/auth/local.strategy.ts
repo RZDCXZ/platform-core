@@ -18,7 +18,10 @@ import { PassportAuth } from "./dto/passport-request.dto";
 @Injectable()
 export class LocalStrategy extends PassportStrategy(Strategy) {
   constructor(private userService: UserService) {
-    super({ usernameField: "login", passReqToCallback: true });
+    super({
+      usernameField: "login",
+      passReqToCallback: true,
+    });
   }
 
   async validate(

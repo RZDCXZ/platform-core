@@ -1,4 +1,6 @@
 import { Channel } from '../channel';
+import { PushProject } from '../project';
+import { SMSTemplate } from '../sms-template';
 
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED';
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
@@ -59,9 +61,8 @@ export type EmailContentLanguageItem = {
 };
 export type SMSContentLanguageItem = {
   languageCode: string;
-  content: string;
   signature: string;
-  templateId?: string;
+  template?: SMSTemplate;
   variables?: string;
 };
 export type SMSContent = {
@@ -101,7 +102,7 @@ export type MessageRecipients = {
 };
 export interface Message {
   status: MessageStatus;
-  projectId: string;
+  project: PushProject;
   title: string;
   contents?: MessageContent;
   tags?: Array<string>;
@@ -171,6 +172,7 @@ export type CreateMessageDto = {
   expiresAt?: Date;
   recipients?: MessageRecipients;
   extras?: string;
+  publish?: boolean;
 };
 
 export type UpdateMessageDto = {
@@ -184,4 +186,5 @@ export type UpdateMessageDto = {
   expiresAt?: Date;
   recipients?: MessageRecipients;
   extras?: string;
+  publish?: boolean;
 };

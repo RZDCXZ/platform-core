@@ -16,9 +16,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { AchievementDoc } from "../entities/achievement.entity";
-
 import { UpdateAchievementDto } from "./update-achievement.dto";
+import { AchievementDoc } from "../entities/achievement.entity";
 
 const sortParams = getSortParams(AchievementDoc);
 

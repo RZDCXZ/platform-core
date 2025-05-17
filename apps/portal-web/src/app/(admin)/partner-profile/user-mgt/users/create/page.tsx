@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -8,6 +7,8 @@ import { routes } from "@/lib/route";
 
 import { CreateUser } from "./create-user";
 import { CreateUserProvider } from "./use-create-user";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "新建用户",
@@ -31,9 +32,18 @@ async function CreateUserPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "我的企业", active: true },
-        { label: "用户管理", path: routes.apps.partnerProfile.user.view.path },
-        { label: "新建用户", active: true },
+        {
+          label: "我的企业",
+          active: true,
+        },
+        {
+          label: "用户管理",
+          path: routes.apps.partnerProfile.user.view.path,
+        },
+        {
+          label: "新建用户",
+          active: true,
+        },
       ]}
       title="创建用户"
     >

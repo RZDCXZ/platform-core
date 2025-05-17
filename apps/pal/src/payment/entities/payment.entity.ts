@@ -42,7 +42,11 @@ export class PaymentDoc {
   @IsOptional()
   @IsMongoId()
   // FIXME: 这里用 Subscription.name test 时会报错，是forwardRef 导致的,暂时用字符串这种方式解决了
-  @Prop({ type: String, ref: "Subscription", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Subscription",
+    autopopulate: true,
+  })
   subscription?: Subscription;
 
   /**
@@ -50,7 +54,11 @@ export class PaymentDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: Order.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: Order.name,
+    autopopulate: true,
+  })
   order?: Order;
 
   /**
@@ -125,7 +133,10 @@ export class PaymentDoc {
    */
   @IsOptional()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannel,
+    enumName: "PlanChannel",
+  })
   @Prop()
   channel?: PlanChannel;
 

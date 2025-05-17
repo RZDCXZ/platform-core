@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -10,8 +9,10 @@ import {
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import { editVoiceTechInfoSchema } from "@/app/(admin)/dce/voice/schema";
 import type { Voice } from "@/features/voice";
-import { editVoiceTechInfoSchema } from "../schema";
+
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Voice>();
 export const getVoiceTechInfoColumns = ({
@@ -27,11 +28,13 @@ export const getVoiceTechInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "声音名称",
-    cell: ({ cell, row }) => (
+    size: 200,
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editVoiceTechInfoSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -40,23 +43,27 @@ export const getVoiceTechInfoColumns = ({
 
   columnHelper.accessor("ttsModel.name", {
     header: "声音模型",
-    cell: ({ row }) => (
+    size: 400,
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="ttsModelId"
+        dataFieldName="ttsModel"
         editorProps={{
           options: ttsModelOptions,
-          className: "w-full !min-w-24",
+          className: "w-full !w-[400px]",
         }}
         rowIndex={row.index}
         schema={editVoiceTechInfoSchema.shape.ttsModelId}
+        table={table}
         updateField={handleUpdate}
+        valueTransformForTable={(value) => (value ? { id: value } : null)}
         value={row.original.ttsModel?.id}
       />
     ),
   }),
   columnHelper.accessor("parameter", {
     header: "参数配置",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="parameter"
         rowIndex={row.index}
@@ -64,6 +71,7 @@ export const getVoiceTechInfoColumns = ({
         title="参数配置"
         updateField={handleUpdate}
         value={getValue()}
+        table={table}
       />
     ),
   }),

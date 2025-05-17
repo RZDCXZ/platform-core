@@ -1,15 +1,20 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { CaptchaPurpose, CaptchaService } from "src/captcha";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { CaptchaModule, CaptchaPurpose, CaptchaService } from "src/captcha";
 import { settings } from "src/config";
+import { MeModule } from "src/me";
 import { MongoErrorsInterceptor } from "src/mongo";
-import { NamespaceService } from "src/namespace";
+import { NamespaceModule, NamespaceService } from "src/namespace";
 
 const scope = "test";
 const phone = "12345678910";
@@ -27,12 +32,36 @@ describe("user password workflow (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AuthModule,
+        NamespaceModule,
+        CaptchaModule,
+        MeModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ whitelist: true, transform: true }),
+      new ValidationPipe({
+        whitelist: true,
+        transform: true,
+      }),
     );
     app.useGlobalInterceptors(new MongoErrorsInterceptor());
     await app.init();
@@ -193,7 +222,12 @@ describe("user password workflow (e2e)", () => {
     // 注册，不设置密码
     const sessionResp = await request(app.getHttpServer())
       .post("/me/@registerByPhone")
-      .send({ phone, code: captcha.code, dialingPrefix: "+55", scope })
+      .send({
+        phone,
+        code: captcha.code,
+        dialingPrefix: "+55",
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -232,7 +266,11 @@ describe("user password workflow (e2e)", () => {
     // 获取邮箱验证码
     await request(app.getHttpServer())
       .post("/captchas/@createCaptchaByEmail")
-      .send({ email, purpose: CaptchaPurpose.REGISTER, scope })
+      .send({
+        email,
+        purpose: CaptchaPurpose.REGISTER,
+        scope,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);
@@ -245,7 +283,12 @@ describe("user password workflow (e2e)", () => {
     // 注册, 并设置密码
     const registerResp = await request(app.getHttpServer())
       .post("/me/@registerByEmail")
-      .send({ email, code: captcha.code, scope, password })
+      .send({
+        email,
+        code: captcha.code,
+        scope,
+        password,
+      })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(201);

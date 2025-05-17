@@ -61,7 +61,10 @@ export class EmailNodemailerDoc {
    */
   @IsNotEmpty()
   @IsEmail()
-  @ApiProperty({ type: String, format: "email" })
+  @ApiProperty({
+    type: String,
+    format: "email",
+  })
   @Prop()
   from: string;
 
@@ -108,7 +111,10 @@ export class EmailPostmarkDoc {
    */
   @IsNotEmpty()
   @IsEmail()
-  @ApiProperty({ type: String, format: "email" })
+  @ApiProperty({
+    type: String,
+    format: "email",
+  })
   @Prop()
   from: string;
 
@@ -131,7 +137,10 @@ export class EmailDoc {
    */
   @IsOptional()
   @IsEnum(EmailStatus)
-  @ApiProperty({ enum: EmailStatus, enumName: "EmailStatus" })
+  @ApiProperty({
+    enum: EmailStatus,
+    enumName: "EmailStatus",
+  })
   @Prop({ default: EmailStatus.CLOSED })
   status?: EmailStatus;
 
@@ -140,7 +149,10 @@ export class EmailDoc {
    */
   @IsOptional()
   @IsEnum(EmailTransporter)
-  @ApiProperty({ enum: EmailTransporter, enumName: "EmailTransporter" })
+  @ApiProperty({
+    enum: EmailTransporter,
+    enumName: "EmailTransporter",
+  })
   @Prop()
   transporter?: EmailTransporter;
 

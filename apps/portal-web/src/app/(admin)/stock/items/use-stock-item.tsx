@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { listStockItem } from "@/app/(admin)/stock/action";
@@ -23,8 +21,10 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { StockItemSearchSchemaType } from "./schema";
 import { stockItemSearchSchema } from "./schema";
+
+import type { StockItemSearchSchemaType } from "./schema";
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   devices: Device[];
@@ -61,7 +61,7 @@ const useHook = ({
   };
 
   // 数据检索
-  const { handleSubmit, reset, setValue, watch, formState } =
+  const { handleSubmit, reset, setValue, watch, getValues, formState } =
     useForm<StockItemSearchSchemaType>({
       resolver: zodResolver(stockItemSearchSchema),
       defaultValues: {
@@ -83,9 +83,9 @@ const useHook = ({
     parseAndSetFormValues<StockItemSearchSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
-  }, [searchParams, setValue, watch]);
+  }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString({
@@ -99,7 +99,7 @@ const useHook = ({
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
@@ -109,7 +109,7 @@ const useHook = ({
 
   const handleSortChange = (sortingState: SortingState) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),

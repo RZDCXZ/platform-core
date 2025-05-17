@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateDeviceStatusAction } from "@/app/(admin)/stock/action";
@@ -12,8 +11,9 @@ import type {
 } from "@/components/batch-action-modal";
 import type { DeviceStatusUiItem } from "@/features/device";
 
-import type { UpdateStatusSchemaType } from "./schema";
 import { updateStatusSchema } from "./schema";
+
+import type { UpdateStatusSchemaType } from "./schema";
 
 export interface UpdateStatusDto extends ProcessableItem {
   sn: string;

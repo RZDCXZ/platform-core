@@ -14,7 +14,10 @@ import { ERPSyncRecordService } from "./erp-sync-record.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: ERPSyncRecord.name, schema: ERPSyncRecordSchema },
+      {
+        name: ERPSyncRecord.name,
+        schema: ERPSyncRecordSchema,
+      },
     ]),
     PartnerModule,
     PmsClientModule,

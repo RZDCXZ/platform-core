@@ -11,9 +11,8 @@ import { IsDate, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { InvitationDoc } from "../entities/invitation.entity";
-
 import { CreateInvitationDto } from "./create-invitation.dto";
+import { InvitationDoc } from "../entities/invitation.entity";
 
 const sortParams = getSortParams(InvitationDoc);
 

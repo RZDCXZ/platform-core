@@ -47,7 +47,7 @@ export class ErpSyncProcessor {
       await this.deviceScheduleService.updateErpSyncRecord(erpSyncRecordId, {
         status: "SYNCING",
       });
-      job.log(`updateErpSyncRecordStatus finished, status: SYNCING`);
+      job.log("updateErpSyncRecordStatus finished, status: SYNCING");
 
       // 下载文件
       job.log("downloadFile started");

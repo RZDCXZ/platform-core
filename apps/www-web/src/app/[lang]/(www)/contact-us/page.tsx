@@ -1,13 +1,13 @@
 import { t } from "@lingui/macro";
 import { switchLang } from "@repo/i18n";
-import type { Metadata } from "next";
-
 import {
   ContactUsLabels,
   ContactUsTitle,
 } from "src/components/contact-us-banner";
 import ContactUsMobile from "src/components/contact-us-banner/contact-us-mobile";
 import { Header } from "src/components/header";
+
+import type { Metadata } from "next";
 
 interface ComponentProps {
   params: {

@@ -1,8 +1,9 @@
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
 import { Controller } from "react-hook-form";
 
-import type { RadioProps } from "../../radio/index";
 import { Toggle } from "../../toggle/index";
+
+import type { RadioProps } from "../../radio/index";
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 export type FormToggleProps<
   TFieldValues extends FieldValues = FieldValues,

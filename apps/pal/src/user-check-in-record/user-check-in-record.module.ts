@@ -15,7 +15,10 @@ import { UserCheckInRecordService } from "./user-check-in-record.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: UserCheckInRecord.name, schema: UserCheckInRecordSchema },
+      {
+        name: UserCheckInRecord.name,
+        schema: UserCheckInRecordSchema,
+      },
     ]),
     UserModule,
     forwardRef(() => MembershipModule),

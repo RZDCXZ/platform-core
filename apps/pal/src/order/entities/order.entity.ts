@@ -67,7 +67,10 @@ export class OrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannel)
-  @ApiProperty({ enum: PlanChannel, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannel,
+    enumName: "PlanChannel",
+  })
   @Prop()
   channel: PlanChannel;
 
@@ -76,7 +79,10 @@ export class OrderDoc {
    */
   @IsNotEmpty()
   @IsEnum(OrderStatus)
-  @ApiProperty({ enum: OrderStatus, enumName: "OrderStatus" })
+  @ApiProperty({
+    enum: OrderStatus,
+    enumName: "OrderStatus",
+  })
   @Prop({ default: OrderStatus.CREATED })
   status: OrderStatus;
 
@@ -94,7 +100,10 @@ export class OrderDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop({ unique: true, sparse: true })
+  @Prop({
+    unique: true,
+    sparse: true,
+  })
   externalId?: string;
 
   /**

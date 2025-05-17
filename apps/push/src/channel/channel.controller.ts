@@ -24,6 +24,10 @@ import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { ChannelService } from "./channel.service";
 import { CreateChannelDto } from "./dto/create-channel.dto";
@@ -45,6 +49,7 @@ export class ChannelController {
     description: "Create channel.",
     type: Channel,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.CHANNEL })
   @Post()
   async create(@Body() createDto: CreateChannelDto) {
     const channel = await this.channelService.create(createDto);
@@ -106,6 +111,7 @@ export class ChannelController {
     description: "Update channel.",
     type: Channel,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.CHANNEL })
   @Patch(":channelId")
   async update(
     @Param("channelId") channelId: string,

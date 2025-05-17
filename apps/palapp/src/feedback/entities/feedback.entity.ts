@@ -16,7 +16,10 @@ export class PalAppFeedbackDoc {
    */
   @IsNotEmpty()
   @IsEnum(FeedbackTypeEnum)
-  @ApiProperty({ enum: FeedbackTypeEnum, enumName: "FeedbackType" })
+  @ApiProperty({
+    enum: FeedbackTypeEnum,
+    enumName: "FeedbackType",
+  })
   type: FeedbackType;
 
   /**

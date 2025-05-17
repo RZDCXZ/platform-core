@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { createResourceWithBaseInfo } from "@/app/(admin)/resources/action";
@@ -27,7 +26,10 @@ const useHook = ({ labels, id }: HookProp) => {
     () =>
       labels
         .filter((item) => item.key)
-        .map((label) => ({ label: label.name, value: label.id })),
+        .map((label) => ({
+          label: label.name,
+          value: label.id,
+        })),
     [labels],
   );
 

@@ -19,6 +19,7 @@ export class DeviceLogBackupProcessor implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    // eslint-disable-next-line no-console -- for debugging
     console.log(`Scheduling job at 2 am: ${ACTION_DEVICE_LOG_BACKUP}`);
     // 凌晨两点执行
     await this.queue.add(

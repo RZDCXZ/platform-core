@@ -1,9 +1,8 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
-
 import { ArrowLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import lodash from "lodash";
+import { Fragment, useEffect, useState } from "react";
 
 import type { Region } from "src/features/auth";
 
@@ -46,14 +45,15 @@ export function AreaSelector({
         lodash.groupBy(regionList, (item) => item.nameEn[0].toUpperCase()),
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
   }, [search]);
 
   // 排序 regionGroups 的 key
   const regionKeys = Object.keys(regionGroups).sort();
 
   return (
-    <div className="flex flex-col absolute h-dvh w-full bg-white left-0 top-0 px-[24px] py-[24px]">
-      <div className="flex height-[44px]">
+    <div className="absolute left-0 top-0 flex h-dvh w-full flex-col bg-white p-[24px]">
+      <div className="height-[44px] flex">
         <div>
           <ArrowLeftIcon
             className="size-6"
@@ -65,10 +65,10 @@ export function AreaSelector({
         <div className="grow text-center">{dict["Select area code"]}</div>
         <div />
       </div>
-      <div className="border rounded-full flex px-4 py-2 mt-4 items-center h-[48px] border-[#D4D4D4]">
+      <div className="mt-4 flex h-[48px] items-center rounded-full border border-[#D4D4D4] px-4 py-2">
         <MagnifyingGlassIcon className="size-6 text-[#D4D4D4]" />
         <input
-          className="border-none focus:ring-0 grow text-[#797979] placeholder:text-center"
+          className="grow border-none text-[#797979] placeholder:text-center focus:ring-0"
           onChange={(e) => {
             setSearch(e.target.value);
           }}
@@ -76,20 +76,20 @@ export function AreaSelector({
           type="text"
         />
       </div>
-      <div className="grow overflow-y-auto mt-6">
+      <div className="mt-6 grow overflow-y-auto">
         {regionKeys.map((group) => {
           const groupRegions = regionGroups[group];
 
           return (
             <Fragment key={group}>
               {search ? null : (
-                <div className="flex border-b h-[52px] p-4 text-[#2D2B31] text-[15px] sticky top-0 bg-white opacity-90">
+                <div className="sticky top-0 flex h-[52px] border-b bg-white p-4 text-[15px] text-[#2D2B31] opacity-90">
                   <div className="grow">{group}</div>
                 </div>
               )}
               {groupRegions.map((region) => (
                 <div
-                  className="flex border-b h-[52px] p-4 text-[#2D2B31] text-[15px]"
+                  className="flex h-[52px] border-b p-4 text-[15px] text-[#2D2B31]"
                   key={region.code}
                   onClick={() => {
                     onChange(region);

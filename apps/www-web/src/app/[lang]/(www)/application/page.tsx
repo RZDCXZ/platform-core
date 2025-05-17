@@ -1,8 +1,6 @@
 import { t } from "@lingui/macro";
 import { switchLang } from "@repo/i18n";
 import { mergeObject } from "@repo/ts-utils/helpers";
-import type { Metadata } from "next";
-
 import ApplicationDownload, {
   ApplicationDownloadMobile,
 } from "src/components/application-banner/download";
@@ -12,6 +10,8 @@ import ApplicationIntroduce, {
 import { Header } from "src/components/header";
 
 import { getApplicationData } from "./action";
+
+import type { Metadata } from "next";
 
 interface ComponentProps {
   params: {
@@ -82,11 +82,8 @@ export default async function ApplicationPage({
         lang={lang}
       />
 
-      <ApplicationIntroduce images={mergeApplication?.image} lang={lang} />
-      <ApplicationIntroduceMobile
-        images={mergeApplication?.image}
-        lang={lang}
-      />
+      <ApplicationIntroduce images={mergeApplication.image} lang={lang} />
+      <ApplicationIntroduceMobile images={mergeApplication.image} lang={lang} />
     </div>
   );
 }

@@ -225,8 +225,14 @@ describe("AccessPolicyScheduleService", () => {
 
   describe("syncFilterData ", () => {
     it("should sync filter data", async () => {
-      const tag1 = await tagService.create({ name: "tag-1", color: "#ffffff" });
-      const tag2 = await tagService.create({ name: "tag-2", color: "#ffffff" });
+      const tag1 = await tagService.create({
+        name: "tag-1",
+        color: "#ffffff",
+      });
+      const tag2 = await tagService.create({
+        name: "tag-2",
+        color: "#ffffff",
+      });
       const characterTagIds = [tag1.id.toString(), tag2.id.toString()];
 
       const character = await characterService.create(

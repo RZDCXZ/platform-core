@@ -1,6 +1,11 @@
-import { permissions } from "./permission";
-// @ts-ignore express 引用 0.1.7 版本
+/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-return -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
+// @ts-expect-error express 引用 0.1.7 版本
 import pathToRegexp from "path-to-regexp";
+
+import { permissions } from "./permission";
 
 export const routes = {
   home: {
@@ -158,6 +163,12 @@ export const routes = {
           path: "/dce/chat-topic/trigger-info",
           permissions: [permissions.dce.view],
         },
+      },
+    },
+    dsppm: {
+      index: {
+        path: "/dsppm/product",
+        permission: permissions.dsppm.view,
       },
     },
     dcpam: {
@@ -411,6 +422,7 @@ export const routes = {
 // 用来查找页面权限的函数
 export const findPermissionForPath = (pathName: string): string[] | null => {
   // 递归查找路径并返回权限
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的类型不固定
   const findInRoutes = (routeObject: any): string[] | null => {
     for (const key in routeObject) {
       const route = routeObject[key];

@@ -1,5 +1,6 @@
-import type { SwapProps } from "./swap";
 import Swap from "./swap";
+
+import type { SwapProps } from "./swap";
 
 export { Swap };
 

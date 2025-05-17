@@ -2,6 +2,7 @@ import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toAccessPolicy } from "./dto";
+
 import type {
   AccessPolicy,
   AccessPolicyListResult,
@@ -20,7 +21,12 @@ export async function listAccessPolicies(
 ): Promise<IResponsePaginated<AccessPolicyListResult>> {
   const { limit = 10, offset = 0, sort, ...rest } = query;
   const res = await pal.listAccessPolicy({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...rest },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...rest,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {

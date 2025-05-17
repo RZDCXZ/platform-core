@@ -180,7 +180,10 @@ export class NamespaceController {
   })
   @Get("scopes")
   async listScopes(@Query() query: ListScopeQuery, @Res() res: Response) {
-    const data = await this.namespaceService.list({ ...query, parent: null });
+    const data = await this.namespaceService.list({
+      ...query,
+      parent: null,
+    });
 
     if (query._count) {
       const count = await this.namespaceService.count({

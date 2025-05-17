@@ -1,5 +1,4 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { listDeviceSeriesByPartner } from "@/app/(admin)/dcps/series/action";
@@ -11,6 +10,8 @@ import type { SearchParamsType } from "@/types/search";
 import { SeriesTable } from "./series-table";
 import SeriesSearchBar from "./series.search";
 import { SeriesProvider } from "./use-series";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "数字内容企业自管理 - Portal",
@@ -42,8 +43,14 @@ async function SeriesListPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "数字内容企业自管理", active: true },
-        { label: "设备系列", active: true },
+        {
+          label: "数字内容企业自管理",
+          active: true,
+        },
+        {
+          label: "设备系列",
+          active: true,
+        },
       ]}
       title="Device Series 列表"
     >

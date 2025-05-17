@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useShopDialog, useWindowSizeContext } from "src/contexts";
@@ -18,18 +16,19 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
   }, [scale]);
   return (
     <div
-      className=" customMobile:hidden flex items-end justify-center w-full relative bg-[url('/assets/product-moment/bg.svg')] bg-no-repeat bg-center bg-cover group overflow-hidden"
+      className="customMobile:hidden group relative flex w-full items-end justify-center overflow-hidden bg-[url('/assets/product-moment/bg.svg')] bg-cover bg-center bg-no-repeat"
       style={{ height: bannerHeight }}
     >
-      <div className="w-full h-full absolute top-0 left-0 z-10">
+      <div className="absolute left-0 top-0 z-10 size-full">
         <MouseMoveImageContainer
           onClick={() => {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
             setIsShow(true);
           }}
         >
           <Image
             alt="Shop Now"
-            className="z-30 cursor-pointer "
+            className="z-30 cursor-pointer"
             height={120}
             src={
               lang === "en"
@@ -41,17 +40,17 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
         </MouseMoveImageContainer>
       </div>
       <div
-        className="w-full h-full flex justify-center items-center"
+        className="flex size-full items-center justify-center"
         style={{ scale, transformOrigin: "bottom center" }}
       >
         <div
-          className={`flex flex-col w-[1616px] flex-shrink-0 h-full justify-end items-start ${lang === "zh" ? "h-[270px]" : "h-[310px]"}`}
+          className={`flex h-full w-[1616px] shrink-0 flex-col items-start justify-end ${lang === "zh" ? "h-[270px]" : "h-[310px]"}`}
         >
           {lang === "en" ? (
             <>
-              <div className=" text-black">
+              <div className="text-black">
                 <MagicWords
-                  className="w-full flex justify-start items-center font-bold"
+                  className="flex w-full items-center justify-start font-bold"
                   delay={0.05}
                   fontSize={60}
                   fromColor="black"
@@ -59,7 +58,7 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
                   text="Sharing"
                 />
                 <MagicWords
-                  className="w-full flex justify-start items-center -mt-6"
+                  className="-mt-6 flex w-full items-center justify-start"
                   delay={0.05}
                   displayType="block"
                   endColor="#ff3c00"
@@ -70,7 +69,7 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
                   totalDelay={0.4}
                 />
                 <MagicWords
-                  className="w-full flex justify-start items-center font-bold"
+                  className="flex w-full items-center justify-start font-bold"
                   delay={0.05}
                   fontSize={60}
                   fromColor="black"
@@ -79,24 +78,24 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
                   totalDelay={1.1}
                 />
               </div>
-              <pre className="text-[24px]  font-light font-poppins text-black">
+              <pre className="font-poppins text-[24px] font-light text-black">
                 {dict["Product Moment desc"]}
               </pre>
             </>
           ) : (
             <>
-              <div className=" text-black">
+              <div className="text-black">
                 <MagicWords
-                  className="w-full flex justify-start items-center font-bold"
+                  className="flex w-full items-center justify-start font-bold"
                   delay={0.05}
                   fontSize={54}
                   fromColor="black"
                   lineHeight={66}
                   text="拥有共同的记忆"
                 />
-                <div className="flex items-center justify-flex-start">
+                <div className="justify-flex-start flex items-center">
                   <MagicWords
-                    className="flex justify-start items-center font-bold"
+                    className="flex items-center justify-start font-bold"
                     delay={0.05}
                     fontSize={54}
                     fromColor="black"
@@ -107,7 +106,7 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
                   <div className="w-2" />
                   <div>
                     <MagicWords
-                      className=" flex justify-start items-center font-normal "
+                      className="flex items-center justify-start font-normal"
                       delay={0.05}
                       displayType="linear"
                       endColor="#EC655C"
@@ -122,12 +121,12 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
                 </div>
               </div>
               <div className="h-4" />
-              <pre className="text-[16px] font-light font-poppins text-black">
+              <pre className="font-poppins text-[16px] font-light text-black">
                 {dict["Product Moment desc"]}
               </pre>
             </>
           )}
-          <div className="h-[120px] flex-shrink-0" />
+          <div className="h-[120px] shrink-0" />
         </div>
       </div>
 
@@ -153,16 +152,16 @@ export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
   }, [scale]);
   return (
     <div
-      className=" customDesktop:hidden w-full overflow-hidden bg-[url('/assets/product-moment-mobile-banner-bg.png')] bg-cover bg-bottom bg-no-repeat"
+      className="customDesktop:hidden w-full overflow-hidden bg-[url('/assets/product-moment-mobile-banner-bg.png')] bg-cover bg-bottom bg-no-repeat"
       style={{ height: bannerHeight }}
     >
       <div
-        className={`w-full h-full flex flex-col justify-start items-center font-normal text-black ${lang === "en" ? "text-[13px] leading-[18px] font-light" : "text-base leading-6"}`}
+        className={`flex size-full flex-col items-center justify-start font-normal text-black ${lang === "en" ? "text-[13px] font-light leading-[18px]" : "text-base leading-6"}`}
         style={{ scale, transformOrigin: "top" }}
       >
         {lang === "en" ? (
           <>
-            <div className="h-12 flex-shrink-0" />
+            <div className="h-12 shrink-0" />
             <MagicWords
               delay={0.05}
               fontSize={24}
@@ -170,9 +169,9 @@ export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
               lineHeight={40}
               text="Sharing"
             />
-            <div className="w-full flex justify-center items-end -mt-4">
+            <div className="-mt-4 flex w-full items-end justify-center">
               <MagicWords
-                className="flex justify-center items-center -mb-1"
+                className="-mb-1 flex items-center justify-center"
                 delay={0.05}
                 displayType="block"
                 fontFamily="Caveat"
@@ -181,9 +180,9 @@ export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
                 text="Unforgettable"
                 totalDelay={0.4}
               />
-              <div className="w-3 flex-shrink-0" />
+              <div className="w-3 shrink-0" />
               <MagicWords
-                className="flex justify-center items-center font-bold"
+                className="flex items-center justify-center font-bold"
                 delay={0.05}
                 fontSize={24}
                 fromColor="black"
@@ -199,7 +198,7 @@ export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
           </>
         ) : (
           <>
-            <div className="h-12 flex-shrink-0" />
+            <div className="h-12 shrink-0" />
             <MagicWords
               delay={0.05}
               fontSize={30}
@@ -207,9 +206,9 @@ export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
               lineHeight={40}
               text="拥有共同的记忆"
             />
-            <div className="w-full flex justify-center items-end mt-1 mb-2">
+            <div className="mb-2 mt-1 flex w-full items-end justify-center">
               <MagicWords
-                className="flex justify-center items-center font-bold"
+                className="flex items-center justify-center font-bold"
                 delay={0.05}
                 fontSize={30}
                 fromColor="black"
@@ -217,9 +216,9 @@ export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
                 text="一同创造"
                 totalDelay={0.4}
               />
-              <div className="w-1 flex-shrink-0" />
+              <div className="w-1 shrink-0" />
               <MagicWords
-                className="flex justify-center items-center -mb-2"
+                className="-mb-2 flex items-center justify-center"
                 delay={0.05}
                 displayType="linear"
                 fontFamily="Muyao"

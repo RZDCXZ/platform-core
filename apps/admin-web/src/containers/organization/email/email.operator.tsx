@@ -36,11 +36,13 @@ const EmailOperator: React.FC<EmailOperatorProps> = ({ value, onChange, style })
   }, [email]);
 
   const changeStatus = (status: EmailStatus) => {
-    const newEmail = {
-      ...email,
-      status,
-    };
-    setEmail(newEmail);
+    setEmail((email) => {
+      const newEmail = {
+        ...email,
+        status,
+      };
+      return newEmail;
+    });
   };
 
   const menuItems = React.useMemo(() => {

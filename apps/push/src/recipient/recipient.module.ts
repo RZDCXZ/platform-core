@@ -15,7 +15,10 @@ import { UserSyncScheduleService } from "./user-sync.schedule.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Recipient.name, schema: RecipientSchema },
+      {
+        name: Recipient.name,
+        schema: RecipientSchema,
+      },
     ]),
     ProjectModule,
     AuthClientModule,

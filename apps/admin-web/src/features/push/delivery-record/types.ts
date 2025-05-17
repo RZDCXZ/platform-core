@@ -1,26 +1,46 @@
-import { AppPushContent, EmailContent, InboxContent, SMSContent } from '../message/types';
+import { Channel } from '../channel';
+import {
+  AppPushContentLanguageItem,
+  EmailContentLanguageItem,
+  InboxContentLanguageItem,
+  SMSContentLanguageItem,
+} from '../message/types';
+import { PushProject } from '../project';
 
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKT_SMS' | 'MKT_EMAIL';
 export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
+
+export type DeliveryRecordAppPushContent = {
+  channel: Channel;
+} & AppPushContentLanguageItem;
+
+export type DeliveryRecordInboxContent = {
+  channel: Channel;
+} & InboxContentLanguageItem;
+
+export type DeliveryRecordSMSContent = {
+  channel: Channel;
+} & SMSContentLanguageItem;
+
+export type DeliveryRecordEmailContent = {
+  channel: Channel;
+} & EmailContentLanguageItem;
+
 export type DeliveryRecordContent = {
-  appPush?: Array<AppPushContent>;
-  inbox?: Array<InboxContent>;
-  sms?: Array<SMSContent>;
-  mktSMS?: Array<SMSContent>;
-  email?: Array<EmailContent>;
-  mktEmail?: Array<EmailContent>;
+  appPush?: DeliveryRecordAppPushContent;
+  inbox?: DeliveryRecordInboxContent;
+  sms?: DeliveryRecordSMSContent;
+  email?: EmailContentLanguageItem;
 };
 
 export interface PushDeliveryRecord {
-  projectName?: string;
   id?: string;
   messageId: string;
-  projectId: string;
+  project: PushProject;
   userId: string;
   recipientId: string;
   channel?: MessageChannel;
   channelId?: string;
-
   language: string;
   contents?: DeliveryRecordContent;
   providerId: string;
@@ -46,6 +66,7 @@ export interface ListDeliveryRecordQuery {
   id?: string;
   messageId?: string;
   projectId?: string;
+  project?: PushProject;
   userId?: string;
   recipientId?: string;
   channelId?: MessageChannel;

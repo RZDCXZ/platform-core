@@ -1,5 +1,6 @@
-import type { DividerProps } from "./divider";
 import Divider from "./divider";
+
+import type { DividerProps } from "./divider";
 
 export { Divider };
 

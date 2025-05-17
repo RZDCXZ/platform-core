@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState } from "@repo/ui/data-table";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
 import type { Tag, Character } from "@/features/character";
@@ -16,8 +14,10 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { SearchCharacterSchemaType } from "./schema";
 import { searchCharacterSchema } from "./schema";
+
+import type { SearchCharacterSchemaType } from "./schema";
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   tags: Tag[];
@@ -41,7 +41,11 @@ const useHook = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const tagsOptions = useMemo(
-    () => tags.map((tag) => ({ label: tag.name, value: tag.id })),
+    () =>
+      tags.map((tag) => ({
+        label: tag.name,
+        value: tag.id,
+      })),
     [tags],
   );
   const chatTopicOptions = useMemo(
@@ -55,9 +59,9 @@ const useHook = ({
   const {
     control: filterControl,
     setValue,
-    watch,
     reset,
     handleSubmit,
+    getValues,
   } = useForm({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
@@ -81,9 +85,9 @@ const useHook = ({
     parseAndSetFormValues<SearchCharacterSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
-  }, [searchParams, setValue, watch]);
+  }, [searchParams, setValue, getValues]);
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString({
       ...data,
@@ -95,7 +99,7 @@ const useHook = ({
   });
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
@@ -105,7 +109,7 @@ const useHook = ({
 
   const handleSortChange = (sortingState: SortingState) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),

@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { t } from "@lingui/macro";
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import { ExternalLink } from "src/components/external-link";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
-import type { ApplicationPage } from "src/features/pms";
 
 import ApplicationCards from "../cards";
+
+import type { ApplicationPage } from "src/features/pms";
 
 interface ComponentProps {
   lang: string;
@@ -46,61 +45,61 @@ export default function ApplicationDownload({
       className="customMobile:hidden w-full overflow-hidden text-black"
       style={{ height: bannerHeight }}
     >
-      <div className="h-[120px] flex-shrink-0" />
+      <div className="h-[120px] shrink-0" />
       <div
-        className="w-full h-full flex flex-col justify-start items-center"
+        className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "center" }}
       >
-        <div className="w-[1920px] h-[900px] relative">
-          <div className="absolute -right-[280px] bottom-0 w-[1950px] h-[900px]">
+        <div className="relative h-[900px] w-[1920px]">
+          <div className="absolute -right-[280px] bottom-0 h-[900px] w-[1950px]">
             <Image
               alt="bg-1"
-              className="w-full h-full"
+              className="size-full"
               fill
               src="/assets/application/download-bg-1.svg"
             />
           </div>
-          <div className="absolute w-[1668px] h-[900px] right-0 bottom-0 z-10">
+          <div className="absolute bottom-0 right-0 z-10 h-[900px] w-[1668px]">
             <Image
               alt="phone"
-              className="w-full h-full"
+              className="size-full"
               fill
               src={appImageWebUrl}
             />
           </div>
-          <div className="w-[57px] h-[57px] absolute bottom-[220px] left-1/2 translate-x-[90px] z-10">
+          <div className="absolute bottom-[220px] left-1/2 z-10 size-[57px] translate-x-[90px]">
             <Image
               alt="smile-1"
-              className="w-full h-full"
+              className="size-full"
               fill
               src="/assets/application/smile-1.svg"
             />
           </div>
-          <div className="w-[100px] h-[100px] absolute bottom-[460px] left-1/2 -translate-x-[40px] z-10">
+          <div className="absolute bottom-[460px] left-1/2 z-10 size-[100px] -translate-x-[40px]">
             <Image
               alt="ball"
-              className="w-full h-full"
+              className="size-full"
               fill
               src="/assets/application/ball.svg"
             />
           </div>
-          <div className="w-[57px] h-[57px] absolute left-1/2 translate-x-[840px] bottom-[500px] z-10">
+          <div className="absolute bottom-[500px] left-1/2 z-10 size-[57px] translate-x-[840px]">
             <Image
               alt="smile-2"
-              className="w-full h-full"
+              className="size-full"
               fill
               src="/assets/application/smile-2.svg"
             />
           </div>
-          <div className="w-[96px] h-[96px] absolute bottom-[380px] left-1/2 translate-x-[680px]">
+          <div className="absolute bottom-[380px] left-1/2 size-[96px] translate-x-[680px]">
             <Image
               alt="notebook"
-              className="w-full h-full"
+              className="size-full"
               fill
               src="/assets/application/notebook.svg"
             />
           </div>
-          <div className="absolute left-[252px] bottom-[220px] z-10 flex flex-col justify-start items-start">
+          <div className="absolute bottom-[220px] left-[252px] z-10 flex flex-col items-start justify-start">
             {lang === "en" ? (
               <>
                 <MagicWords
@@ -149,16 +148,16 @@ export default function ApplicationDownload({
               {t`通过 Haivivi Pal 应用程序，\n用户可以通过切换角色，赋予玩偶百变性格；\n支持个性化自定义角色，输入对话预期，让体验更有趣；\n查看对话日志，随时了解对话主题及情绪变化。`}
             </pre>
             <div className="h-8" />
-            <div className="flex justify-start items-center space-x-[12px]">
-              <div className="relative flex items-center group cursor-pointer w-[90px] h-[90px]">
+            <div className="flex items-center justify-start space-x-[12px]">
+              <div className="group relative flex size-[90px] cursor-pointer items-center">
                 <Image
                   alt="comment"
-                  className="w-full h-full"
+                  className="size-full"
                   height={90}
                   src="/assets/mobile/qrcode-new.svg"
                   width={90}
                 />
-                <div className="hidden group-hover:block absolute -left-[38px] -top-[146px] bg-white p-[16px] w-[136px] h-[136px] rounded-md cancelDownload shadow">
+                <div className="cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-[16px] shadow group-hover:block">
                   <Image
                     alt="comment"
                     className="fill-[#2CADE4]"
@@ -170,11 +169,11 @@ export default function ApplicationDownload({
                     }
                     width={104}
                   />
-                  <div className="absolute left-[56px] bottom-[-6px] w-[20px] h-[20px] bg-white rotate-45" />
+                  <div className="absolute bottom-[-6px] left-[56px] size-[20px] rotate-45 bg-white" />
                 </div>
               </div>
               {iosUrl ? (
-                <a className="w-[225px] cancelDownload" href={iosUrl}>
+                <a className="cancelDownload w-[225px]" href={iosUrl}>
                   <Image
                     alt="comment"
                     height={90}
@@ -191,7 +190,7 @@ export default function ApplicationDownload({
                 />
               )}
               {androidUrl ? (
-                <a className="w-[225px] cancelDownload" href={androidUrl}>
+                <a className="cancelDownload w-[225px]" href={androidUrl}>
                   <Image
                     alt="comment"
                     height={90}
@@ -242,24 +241,24 @@ export function ApplicationDownloadMobile({
   }
   return (
     <div
-      className=" customDesktop:hidden w-full overflow-hidden text-black"
+      className="customDesktop:hidden w-full overflow-hidden text-black"
       style={{ height: bannerHeight }}
     >
       <div
-        className="w-full h-full flex flex-col justify-start items-center"
+        className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "top" }}
       >
-        <div className="h-[84px] flex-shrink-0" />
-        <div className="w-[1000px] h-[465px] bg-[url('/assets/application/download-bg-mobile.svg')] bg-no-repeat bg-fill bg-center flex justify-center items-end">
+        <div className="h-[84px] shrink-0" />
+        <div className="bg-fill flex h-[465px] w-[1000px] items-end justify-center bg-[url('/assets/application/download-bg-mobile.svg')] bg-center bg-no-repeat">
           <Image
             alt="phone"
-            className="w-[304px] h-[464px]"
+            className="h-[464px] w-[304px]"
             height={464}
             src={appImageMobileUrl}
             width={304}
           />
         </div>
-        <div className="h-[52px] flex-shrink-0" />
+        <div className="h-[52px] shrink-0" />
         {lang === "en" ? (
           <>
             <MagicWords
@@ -301,9 +300,9 @@ export function ApplicationDownloadMobile({
             />
           </>
         )}
-        <div className="h-4 flex-shrink-0" />
+        <div className="h-4 shrink-0" />
         {lang === "en" ? (
-          <div className="text-sm leading-5 text-center text-nowrap">
+          <div className="text-nowrap text-center text-sm leading-5">
             <p>Through the Haivivi Pal app,</p>
             <p>Users can switch roles</p>
             <p>to give the doll a variety of personalities;</p>
@@ -311,23 +310,23 @@ export function ApplicationDownloadMobile({
             <p>on conversation topics and emotional changes.</p>
           </div>
         ) : (
-          <div className="text-base leading-6 text-center font-normal text-nowrap">
+          <div className="text-nowrap text-center text-base font-normal leading-6">
             <p>通过 Haivivi Pal 应用程序</p>
             <p>用户可以通过切换角色，赋予玩偶百变性格；</p>
             <p>支持个性化自定义角色，输入对话预期，让体验更有趣；</p>
             <p>查看对话日志，随时了解对话主题及情绪变化。</p>
           </div>
         )}
-        <div className="h-6 flex-shrink-0" />
-        <div className="flex justify-center items-center space-x-[4px] w-full h-16">
-          <div className="relative flex items-center group cursor-pointer w-[64px] h-[64px] flex-shrink-0">
+        <div className="h-6 shrink-0" />
+        <div className="flex h-16 w-full items-center justify-center space-x-[4px]">
+          <div className="group relative flex size-[64px] shrink-0 cursor-pointer items-center">
             <Image
               alt="comment"
-              className="w-full h-full"
+              className="size-full"
               fill
               src="/assets/mobile/qrcode-new.svg"
             />
-            <div className="hidden group-hover:block absolute -left-[38px] -top-[146px] bg-white p-[16px] w-[136px] h-[136px] rounded-md cancelDownload shadow">
+            <div className="cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-[16px] shadow group-hover:block">
               <Image
                 alt="comment"
                 className="fill-[#2CADE4]"
@@ -339,14 +338,14 @@ export function ApplicationDownloadMobile({
                 }
                 width={104}
               />
-              <div className="absolute left-[56px] bottom-[-6px] w-[20px] h-[20px] bg-white rotate-45" />
+              <div className="absolute bottom-[-6px] left-[56px] size-[20px] rotate-45 bg-white" />
             </div>
           </div>
           {iosUrl ? (
-            <a className="w-[160px] h-16 cancelDownload" href={iosUrl}>
+            <a className="cancelDownload h-16 w-[160px]" href={iosUrl}>
               <Image
                 alt="comment"
-                className="w-full h-full"
+                className="size-full"
                 height={64}
                 src="/assets/mobile/appstore-new.svg"
                 width={160}
@@ -355,7 +354,7 @@ export function ApplicationDownloadMobile({
           ) : (
             <Image
               alt="comment"
-              className="w-[160px] h-16"
+              className="h-16 w-[160px]"
               height={64}
               src="/assets/mobile/appstore-new.svg"
               width={160}
@@ -363,12 +362,12 @@ export function ApplicationDownloadMobile({
           )}
           {androidUrl ? (
             <ExternalLink
-              className="w-[150px] h-16 cancelDownload"
+              className="cancelDownload h-16 w-[150px]"
               href={androidUrl}
             >
               <Image
                 alt="comment"
-                className="w-full h-full"
+                className="size-full"
                 height={64}
                 src="/assets/mobile/android-new.svg"
                 width={150}
@@ -377,15 +376,15 @@ export function ApplicationDownloadMobile({
           ) : (
             <Image
               alt="comment"
-              className="w-[150px] h-16"
+              className="h-16 w-[150px]"
               height={64}
               src="/assets/mobile/android-new.svg"
               width={150}
             />
           )}
         </div>
-        <div className="h-8 flex-shrink-0" />
-        <div className="w-full h-[112px] flex justify-center items-center flex-shrink-0">
+        <div className="h-8 shrink-0" />
+        <div className="flex h-[112px] w-full shrink-0 items-center justify-center">
           {lang === "en" ? (
             <Image
               alt="card"

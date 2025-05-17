@@ -24,7 +24,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
   return (
     <Navbar
       className={cn(
-        "topbar-wrapper z-10 border-b border-base-200 !px-[56px] !min-h-[56px]",
+        "topbar-wrapper border-base-200 z-10 !min-h-[56px] border-b !px-[56px]",
         className,
       )}
     >

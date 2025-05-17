@@ -5,7 +5,7 @@ import type { Recipient } from './types';
 export function toRecipient(recipient: BaseRecipient): Recipient {
   return {
     userId: recipient.userId,
-    projectId: recipient.projectId,
+    project: recipient.project,
     email: recipient.email,
     phone: recipient.phone,
     language: recipient.language,

@@ -2,11 +2,11 @@
 
 /* eslint-disable @typescript-eslint/no-unsafe-argument -- 遗留问题 */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
-import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import { Button } from "@repo/ui/button";
 import { UploadIcon } from "@repo/ui/icons";
 import { Textarea } from "@repo/ui/textarea";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx";
 
 import { useToast } from "@/hooks/use-toast";
@@ -63,8 +63,8 @@ export function UploadableTextarea({
     onError?.(invalidContent.length > 0);
   }, [invalidContent, onError]);
 
-  const readFile = async (file: File): Promise<Uint8Array> => {
-    return new Promise((resolve, reject) => {
+  const readFile = async (file: File): Promise<Uint8Array> =>
+    new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (event) => {
         const arrayBuffer = event.target?.result as ArrayBuffer;
@@ -73,7 +73,6 @@ export function UploadableTextarea({
       reader.onerror = reject;
       reader.readAsArrayBuffer(file);
     });
-  };
 
   const readXlsx = (fileData: Uint8Array): string[] => {
     const workbook = XLSX.read(fileData, { type: "array" });
@@ -131,7 +130,7 @@ export function UploadableTextarea({
 
   return (
     <>
-      <p className="pt-4 pb-2">
+      <p className="pb-2 pt-4">
         已输入 {validContent.length + invalidContent.length} 个条件
       </p>
       <Textarea
@@ -146,7 +145,7 @@ export function UploadableTextarea({
             {label}格式错误,请检查后重新输入 :
           </span>
           {invalidContent.map((item, index) => (
-            <p className="text-error text-sm my-1" key={`${index + 1}`}>
+            <p className="text-error my-1 text-sm" key={`${index + 1}`}>
               {item}
             </p>
           ))}
@@ -172,7 +171,7 @@ export function UploadableTextarea({
           ref={fileInputRef}
           type="file"
         />
-        <p className="text-[12px] text-base-content/60 pt-1">
+        <p className="text-base-content/60 pt-1 text-[12px]">
           支持excel文件,每行一个{label}
         </p>
       </div>

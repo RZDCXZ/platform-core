@@ -1,19 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
-
 import Image from "next/image";
-
-import type { LoginData } from "src/app/[lang]/(palapp)/actions";
+import React, { useState } from "react";
 import { InvitationRelationship } from "src/components/palapp/invitation-relationship";
 import { PalappLogin } from "src/components/palapp/login";
+
+import { InvitationComplete } from "./invitation-complete";
+
+import type { LoginData } from "src/app/[lang]/(palapp)/actions";
 import type { Region } from "src/features/auth";
 import type {
   AcceptInviteVdFamilyMemberData as AcceptInviteVdFamilyMemberRequest,
   PalAppInvitation,
 } from "src/features/palapp";
-
-import { InvitationComplete } from "./invitation-complete";
 
 interface InvitationProps {
   dict: any;
@@ -60,19 +59,19 @@ export function Invitation({
       <div className="mx-auto max-w-[480px]">
         <Image
           alt="logo"
-          className="mt-[78px] mx-auto"
+          className="mx-auto mt-[78px]"
           height={24}
           src="/assets/logo.svg"
           width={110}
         />
         <Image
           alt={`${vdChildName}${dict["'s"]} BubblePal`}
-          className="mt-[64px] mx-auto rounded-lg"
+          className="mx-auto mt-[64px] rounded-lg"
           height={96}
           src={vdAvatar}
           width={96}
         />
-        <div className="mt-[24px] mx-auto text-center w-[320px] text-[22px] leading-[28px]">
+        <div className="mx-auto mt-[24px] w-[320px] text-center text-[22px] leading-[28px]">
           <div>{`${creatorName}${dict["invites you to share"]}`}</div>
           <div>
             {vdChildName ? (
@@ -108,6 +107,7 @@ export function Invitation({
       />
     );
   }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题
   if (stage === "complete") {
     return (
       <InvitationComplete

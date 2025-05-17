@@ -1,14 +1,15 @@
-import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 import { Children, cloneElement, forwardRef } from "react";
 
 import { cn } from "../../helpers";
+import { isSingleStringChild } from "../utils";
+
 import type {
   ComponentColor,
   ComponentShape,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
-import { isSingleStringChild } from "../utils";
+import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 
 export type AvatarProps = Omit<HTMLAttributes<HTMLDivElement>, "color"> &
   IComponentBaseProps & {
@@ -107,7 +108,12 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
     });
 
     const customImgDimension =
-      typeof size === "number" ? { width: size, height: size } : {};
+      typeof size === "number"
+        ? {
+            width: size,
+            height: size,
+          }
+        : {};
 
     const renderAvatarContents = () => {
       // Base case, if src is provided, render img
@@ -133,7 +139,10 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
           // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
           className: cn(imgClasses, firstChild.props.className as string),
           // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
-          style: { ...customImgDimension, ...firstChild.props.style },
+          style: {
+            ...customImgDimension,
+            ...firstChild.props.style,
+          },
         });
       }
       // Render a wrapping div around all children if there is more than one child.

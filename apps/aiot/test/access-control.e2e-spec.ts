@@ -1,13 +1,19 @@
 import { INestApplication } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
 import { JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
-import { Types, Connection } from "mongoose";
+import { Connection, Types } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { ProjectService } from "src/project";
+import {
+  AccessControlModule,
+  AiotAccessControlGuard,
+} from "src/access-control";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { HelloController } from "src/hello.controller";
+import { ProjectModule, ProjectService } from "src/project";
 
 import { settings } from "../src/config/settings";
 
@@ -19,7 +25,25 @@ describe("Access control (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        ProjectModule,
+        AccessControlModule,
+      ],
+      controllers: [HelloController],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+        {
+          provide: APP_GUARD,
+          useFactory: (reflector, accessControlService) =>
+            new AiotAccessControlGuard(reflector, accessControlService),
+          inject: [Reflector, AccessControlService],
+        },
+      ],
     })
       .overrideProvider(AccessControlService)
       .useFactory({
@@ -52,7 +76,7 @@ describe("Access control (e2e)", () => {
     await app.close();
   });
 
-  it(`access control for public api`, async () => {
+  it("access control for public api", async () => {
     await request(app.getHttpServer())
       .get("/hello")
       .set("Content-Type", "application/json")
@@ -60,7 +84,7 @@ describe("Access control (e2e)", () => {
       .expect(200);
   });
 
-  it(`access control for protected api`, async () => {
+  it("access control for protected api", async () => {
     const project = await projectService.create(
       new Types.ObjectId().toString(),
       {
@@ -85,7 +109,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { super: true },
-          { expiresIn: "10s", subject: new Types.ObjectId().toString() },
+          {
+            expiresIn: "10s",
+            subject: new Types.ObjectId().toString(),
+          },
         )}`,
       )
       .expect(200);
@@ -102,7 +129,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { roles: ["aiot:project_manager"] },
-          { expiresIn: "10s", subject: "xxxx" },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
         )}`,
       )
       .expect(403);
@@ -115,7 +145,10 @@ describe("Access control (e2e)", () => {
         "Authorization",
         `Bearer ${jwtService.sign(
           { roles: ["aiot:project_manager"] },
-          { expiresIn: "10s", subject: "xxxx" },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
         )}`,
       )
       .expect(200);
@@ -127,7 +160,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
 
@@ -138,7 +177,13 @@ describe("Access control (e2e)", () => {
       .set("Accept", "application/json")
       .set(
         "Authorization",
-        `Bearer ${jwtService.sign({ roles: ["aiot:user"] }, { expiresIn: "10s", subject: "xxxx" })}`,
+        `Bearer ${jwtService.sign(
+          { roles: ["aiot:user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
       )
       .expect(403);
   });

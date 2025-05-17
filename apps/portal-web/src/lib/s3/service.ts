@@ -1,17 +1,23 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略  */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
+/* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略  */
 "use server";
 
 import {
-  AbortMultipartUploadCommandOutput,
-  CompleteMultipartUploadCommandOutput,
+  type AbortMultipartUploadCommandOutput,
+  type CompleteMultipartUploadCommandOutput,
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
-  HeadObjectCommandOutput,
+  type HeadObjectCommandOutput,
   S3Client,
 } from "@aws-sdk/client-s3";
 import { Upload as s3Upload } from "@aws-sdk/lib-storage";
+import { lodash } from "@repo/ts-utils/lodash";
 
-import { settings } from "src/config";
+import { settings } from "@/config";
 
 import { setContentType } from "./helper";
 
@@ -54,12 +60,23 @@ export const mutiload = async ({
   file,
   onProgress,
   originalname,
+  md5Metadata,
 }: {
   objName: string;
   file: any;
   onProgress?: any;
   originalname?: string;
+  md5Metadata?: string;
 }): Promise<MutiResult> => {
+  const prefix = settings.oss.prefix || "";
+  const fullObjName = [prefix ? lodash.trim(prefix, "/") : null, objName]
+    .filter(Boolean)
+    .join("/");
+
+  const metaData: Record<string, string> = {
+    ...(originalname && { originalname }),
+    ...(md5Metadata && { md5: md5Metadata }),
+  };
   try {
     const parallelUploads3 = new s3Upload({
       client: client,
@@ -68,11 +85,11 @@ export const mutiload = async ({
       leavePartsOnError: false,
       params: {
         Bucket: settings.oss.bucket,
-        Key: objName,
+        Key: fullObjName,
         Body: file,
         ChecksumAlgorithm: "CRC32",
         ContentType: setContentType(objName),
-        ...(originalname && { Metadata: { originalname } }),
+        Metadata: metaData,
       },
     });
 
@@ -88,7 +105,7 @@ export const mutiload = async ({
     const res = await parallelUploads3.done();
     return {
       ...res,
-      url: `${settings.oss.domain}/${objName}`,
+      url: `${settings.oss.domain}/${fullObjName}`,
       name: originalname,
       errCode: 0,
     };
@@ -169,7 +186,7 @@ export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
       dataChunks.push(chunk);
     }
     const blob = new Blob(dataChunks, {
-      type: response.ContentType || "application/octet-stream",
+      type: response.ContentType ?? "application/octet-stream",
     });
 
     return blob;

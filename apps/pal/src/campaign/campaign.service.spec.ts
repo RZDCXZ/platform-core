@@ -86,7 +86,10 @@ describe("CampaignService", () => {
     it("should update a campaign", async () => {
       const toBeCreated = mockCampaign();
       const campaign = await campaignService.create(toBeCreated);
-      const updateDoc = { gtmLabels: ["label3", "label4"], quantity: 200 };
+      const updateDoc = {
+        gtmLabels: ["label3", "label4"],
+        quantity: 200,
+      };
       const updated = await campaignService.update(campaign.id, updateDoc);
       expect(updated).toBeDefined();
       const { freePlan, ...rest } = updated.toJSON();

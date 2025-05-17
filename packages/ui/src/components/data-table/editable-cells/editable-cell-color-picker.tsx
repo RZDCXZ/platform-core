@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-import { cn } from "../../../helpers";
-import type { ColorPickerProps } from "../../color-picker";
-import { ColorPicker } from "../../color-picker";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
-
 import { useFieldValidator } from "./use-field-validator";
+import { cn } from "../../../helpers";
+import { ColorPicker } from "../../color-picker";
+
+import type { ColorPickerProps } from "../../color-picker";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 interface EditableCellColorPickerProps extends EditableCellProps {
   editorProps?: Pick<ColorPickerProps, "className">;
@@ -22,39 +20,45 @@ export function EditableCellColorPicker({
   valueTransForm,
   editorProps,
   error: initialError,
+  table,
 }: EditableCellColorPickerProps) {
-  const [value, setValue] = useState(initialValue);
-
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      // 如果值没有变化，则不更新
+      if (props.value === initialValue) {
+        return;
+      }
+
+      table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
     },
     initialError,
   });
 
-  useEffect(() => {
-    setValue(initialValue);
-  }, [initialValue]);
-
   const { className, ...rest } = editorProps || {};
 
+  const disable = table.options.meta?.context.disableEdit;
+
   return (
-    <div className="ui-w-full ui-h-full">
+    <div className="ui-size-full ui-relative">
       <ColorPicker
         {...rest}
         className={cn(
           "ui-border ui-p-2 ui-w-full focus:ui-border-transparent focus:ui-outline-0",
           className,
         )}
-        onChange={(v) => {
-          setValue(v);
+        defaultValue={initialValue as ColorPickerProps["defaultValue"]}
+        onChangeComplete={(v) => {
           validateAndUpdate(v);
         }}
         onFocus={() => {
@@ -62,10 +66,10 @@ export function EditableCellColorPicker({
         }}
         showText
         size="sm"
-        value={value as ColorPickerProps["value"]}
+        disabled={disable}
       />
       {error ? (
-        <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+        <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

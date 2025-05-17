@@ -153,7 +153,10 @@ describe("PartnerService", () => {
       };
       updated = await partnerService.update(partner.id, updateStore);
       expect(updated).toBeDefined();
-      expect(updated).toMatchObject({ ...updateWarehouse, ...updateStore });
+      expect(updated).toMatchObject({
+        ...updateWarehouse,
+        ...updateStore,
+      });
     });
   });
 

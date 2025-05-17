@@ -45,7 +45,7 @@ function ChatTopicSearchBar() {
       name: "status",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="status"
           name="status"

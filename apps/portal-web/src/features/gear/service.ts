@@ -1,16 +1,16 @@
 "use server";
 
-import type { Gear as BaseGear } from "@haivivi/aiot-sdk-ts-fetch";
-
 import { aiot } from "src/lib/sdk";
 
 import { toGear } from "./dto";
+
 import type {
   CountProjectGearsData,
   Gear,
   GetProjectGearBySnData,
   GetProjectGearData,
 } from "./type";
+import type { Gear as BaseGear } from "@haivivi/aiot-sdk-ts-fetch";
 
 export async function getProjectGear(data: GetProjectGearData): Promise<Gear> {
   const res = await aiot.getProjectGear(data);

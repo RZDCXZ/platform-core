@@ -1,12 +1,13 @@
 import { ProductOutlined } from '@ant-design/icons';
-import { Card, Descriptions, message, Spin } from 'antd';
+import { Card, ColorPicker, Descriptions, message, Space, Spin, Tag } from 'antd';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
 import ErrorBoundary from 'src/components/error-boundary';
 import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useProduct } from 'src/features/product';
+import { MediaAssetsDisplay } from 'src/components/uploader';
+import { toProductCapatibilityText, useProduct } from 'src/features/product';
 import { ymdhms } from 'src/lib/lang/time';
 import { pms } from 'src/services';
 
@@ -21,7 +22,7 @@ const ProductInfoPage = () => {
   }
 
   if (error) {
-    return <ErrorBoundary error={error} resourceName="商品" />;
+    return <ErrorBoundary error={error} resourceName="产品" />;
   }
 
   const handleDelete = (id: string) => {
@@ -61,8 +62,8 @@ const ProductInfoPage = () => {
 
       <Card title="基本信息">
         <InfoDescriptions column={1}>
-          <Descriptions.Item label="商品 ID">{product?.id}</Descriptions.Item>
-          <Descriptions.Item label="商品名">{product?.name}</Descriptions.Item>
+          <Descriptions.Item label="产品 ID">{product?.id}</Descriptions.Item>
+          <Descriptions.Item label="产品名">{product?.name}</Descriptions.Item>
           <Descriptions.Item label="SPU"> {product?.spu}</Descriptions.Item>
           <Descriptions.Item label="SKU"> {product?.sku}</Descriptions.Item>
           <Descriptions.Item label="物料号"> {product?.code}</Descriptions.Item>
@@ -72,6 +73,38 @@ const ProductInfoPage = () => {
             {product?.picture && (
               <img className="fit-contain" src={product.picture} alt="product" width={128} height={128} />
             )}
+          </Descriptions.Item>
+          <Descriptions.Item label="主题颜色">
+            {product?.themeCssColor ? <ColorPicker defaultValue={product.themeCssColor} showText disabled /> : '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="功能列表">
+            {product?.capatibilities && product.capatibilities.length > 0 ? (
+              <Space>
+                {product.capatibilities.map((capability) => (
+                  <Tag key={capability}>{toProductCapatibilityText(capability)}</Tag>
+                ))}
+              </Space>
+            ) : (
+              '--'
+            )}
+          </Descriptions.Item>
+          <Descriptions.Item label="聚焦图标">
+            <MediaAssetsDisplay assets={product?.media?.focusIcon} />
+          </Descriptions.Item>
+          <Descriptions.Item label="图标">
+            <MediaAssetsDisplay assets={product?.media?.icon} />
+          </Descriptions.Item>
+          <Descriptions.Item label="灰色图标">
+            <MediaAssetsDisplay assets={product?.media?.greyIcon} />
+          </Descriptions.Item>
+          <Descriptions.Item label="正面">
+            <MediaAssetsDisplay assets={product?.media?.portrait} />
+          </Descriptions.Item>
+          <Descriptions.Item label="45°角">
+            <MediaAssetsDisplay assets={product?.media?.portraitAlt} />
+          </Descriptions.Item>
+          <Descriptions.Item label="配对">
+            <MediaAssetsDisplay assets={product?.media?.pairing} />
           </Descriptions.Item>
         </InfoDescriptions>
       </Card>

@@ -99,11 +99,8 @@ export interface HasMatchFunction<T> {
   match: TypeGuard<T>;
 }
 
-export const hasMatchFunction = <T>(
-  v: Matcher<T>,
-): v is HasMatchFunction<T> => {
-  return v && typeof (v as HasMatchFunction<T>).match === "function";
-};
+export const hasMatchFunction = <T>(v: Matcher<T>): v is HasMatchFunction<T> =>
+  v && typeof (v as HasMatchFunction<T>).match === "function";
 
 /** @public */
 export type Matcher<T> = HasMatchFunction<T> | TypeGuard<T>;
@@ -176,7 +173,6 @@ function isDate(val: any): boolean {
 export function kindOf(val: any): string {
   let typeOfVal: string = typeof val;
 
-  // eslint-disable-next-line turbo/no-undeclared-env-vars
   if (process.env.NODE_ENV !== "production") {
     typeOfVal = miniKindOf(val);
   }

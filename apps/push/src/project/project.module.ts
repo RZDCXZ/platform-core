@@ -7,7 +7,12 @@ import { ProjectService } from "./project.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Project.name, schema: ProjectSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Project.name,
+        schema: ProjectSchema,
+      },
+    ]),
   ],
   controllers: [ProjectController],
   providers: [ProjectService],

@@ -1,6 +1,7 @@
 import { OmitType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
+  IsBoolean,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
@@ -12,7 +13,7 @@ import {
   EmailContentDoc,
   InboxContentDoc,
   MessageDoc,
-  SMSContentDoc,
+  SMSContentLanguageItemDoc,
 } from "../entities/message.entity";
 
 export class CreateAppPushContentDto extends OmitType(AppPushContentDoc, [
@@ -37,13 +38,30 @@ export class CreateInboxContentDto extends OmitType(InboxContentDoc, [
   channelId!: string;
 }
 
-export class CreateSMSContentDto extends OmitType(SMSContentDoc, ["channel"]) {
+export class CreateSMSContentLanguageItem extends OmitType(
+  SMSContentLanguageItemDoc,
+  ["template"],
+) {
+  /**
+   * 短信模板ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  templateId!: string;
+}
+
+export class CreateSMSContentDto {
   /**
    * 渠道 ID
    */
   @IsNotEmpty()
   @IsMongoId()
   channelId!: string;
+
+  @IsNotEmpty()
+  @Type(() => CreateSMSContentLanguageItem)
+  @ValidateNested({ each: true })
+  languageItems!: CreateSMSContentLanguageItem[];
 }
 
 export class CreateEmailContentDto extends OmitType(EmailContentDoc, [
@@ -80,11 +98,26 @@ export class CreateMessageContentDto {
 }
 
 export class CreateMessageDto extends OmitType(MessageDoc, [
+  "project",
   "contents",
   "updateBy",
   "deleteAt",
   "deleteBy",
 ]) {
+  /**
+   * 项目ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  projectId!: string;
+
+  /**
+   * 发布消息
+   */
+  @IsOptional()
+  @IsBoolean()
+  publish?: boolean;
+
   /**
    * 渠道特定内容
    */

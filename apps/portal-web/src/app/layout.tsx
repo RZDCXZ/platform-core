@@ -1,17 +1,16 @@
 import "@/assets/css/main.css";
 import "@repo/ui/styles.css";
 
-import { type ReactNode } from "react";
-
+import { Theme } from "@repo/ui/themes";
 import { type Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";
-
-import "@/dayjs-config";
-import { Theme } from "@repo/ui/themes";
-import { GlobalContextProvider } from "@/contexts/global";
-import { AuthContextProvider } from "@/contexts/auth";
-import { AccessControl } from "@/contexts/access-control";
+import { type ReactNode } from "react";
 import { Toaster } from "sonner";
+import "@/dayjs-config";
+
+import { AccessControl } from "@/contexts/access-control";
+import { AuthContextProvider } from "@/contexts/auth";
+import { GlobalContextProvider } from "@/contexts/global";
 
 export const metadata: Metadata = {
   title: {

@@ -3,14 +3,14 @@ import path from "node:path";
 
 import MarkdownIt from "markdown-it";
 import markdownContainer from "markdown-it-container";
-import type { Metadata } from "next";
-
 import { Header } from "src/components/header";
 import MdBanner from "src/components/md-banner";
 import { getDictionary } from "src/dictionaries";
 import { replaceLink } from "src/lib/md";
 
 import { getUserAgreementData } from "./action";
+
+import type { Metadata } from "next";
 
 interface ComponentProps {
   params: {
@@ -50,7 +50,7 @@ async function getMarkdownContent(lang: string) {
   const apiData = await getUserAgreementData(lang);
 
   let content;
-  if (apiData?.markdownContent?.content) {
+  if (apiData?.markdownContent.content) {
     // 如果接口返回了内容，直接使用接口数据
     content = apiData.markdownContent.content;
   } else {
@@ -73,7 +73,7 @@ export default async function Page({ params: { lang } }: ComponentProps) {
   );
 
   return (
-    <div className="custom-em bg-white text-black py-16 flex justify-center">
+    <div className="custom-em flex justify-center bg-white py-16 text-black">
       <Header initTextWhite={false} lang={lang} />
       <MdBanner content={htmlContent} />
     </div>

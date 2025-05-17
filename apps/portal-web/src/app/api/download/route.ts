@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-
 import { getObject } from "src/lib/s3";
 
 export async function POST(request: Request) {

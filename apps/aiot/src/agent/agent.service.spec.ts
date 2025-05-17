@@ -35,7 +35,10 @@ describe("AgentService", () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     agentModel = mongoConnection.model<Agent>(Agent.name, AgentSchema);
 
-    redisClient = createClient({ database: 1, url: `redis://${host}` });
+    redisClient = createClient({
+      database: 1,
+      url: `redis://${host}`,
+    });
     await redisClient.connect();
 
     const module: TestingModule = await Test.createTestingModule({

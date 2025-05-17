@@ -30,6 +30,9 @@ export class CreateAchievementProgressDto extends OmitType(
   virtualDeviceId: string;
 
   @IsNotEmpty()
-  @ApiProperty({ enum: ProgressStatus, enumName: "ProgressStatus" })
+  @ApiProperty({
+    enum: ProgressStatus,
+    enumName: "ProgressStatus",
+  })
   status: ProgressStatus;
 }

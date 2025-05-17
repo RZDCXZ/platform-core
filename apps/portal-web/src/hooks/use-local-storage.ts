@@ -10,7 +10,10 @@ const useLocalStorage = <T>(key: string | undefined, initialValue: T) => {
         item = window.localStorage.getItem(key);
       }
       return item
-        ? ({ ...initialValue, ...JSON.parse(item) } as T)
+        ? ({
+            ...initialValue,
+            ...JSON.parse(item),
+          } as T)
         : initialValue;
     } catch (error) {
       return initialValue;

@@ -41,9 +41,6 @@ export const settings = env({
     forcePathStyle: true,
     requestTimeout: 3000,
     maxSockets: 3000,
-  },
-  resource: {
-    presetLabels:
-      "character_avatar,author_avatar,character_image,original_voice",
+    prefix: "",
   },
 });

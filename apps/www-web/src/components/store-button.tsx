@@ -1,6 +1,5 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
-
 import { useShopDialog } from "src/contexts";
 
 export default function StoreButton({
@@ -14,8 +13,9 @@ export default function StoreButton({
   const { setIsShow: setShowDialog } = useShopDialog();
   return (
     <button
-      className={`${showText ? "w-36" : "w-8"} h-8 rounded-full ${!inMenu && "bg-[#F5DC5B] hover:bg-[#FFEA7D]"} text-sm leading-5 font-bold flex justify-center items-center text-[#2D2B31]`}
+      className={`${showText ? "w-36" : "w-8"} h-8 rounded-full ${!inMenu && "bg-[#F5DC5B] hover:bg-[#FFEA7D]"} flex items-center justify-center text-sm font-bold leading-5 text-[#2D2B31]`}
       onClick={() => {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
         setShowDialog(true);
       }}
     >

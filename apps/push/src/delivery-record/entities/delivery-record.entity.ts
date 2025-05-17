@@ -12,6 +12,7 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
+import autopopulate from "mongoose-autopopulate";
 
 import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
@@ -23,6 +24,7 @@ import {
   SMSContentLanguageItem,
 } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 
 // 投递状态枚举
 export enum DeliveryStatus {
@@ -43,7 +45,11 @@ export class DeliveryRecordAppPushContentDoc extends AppPushContentLanguageItem 
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 
@@ -59,7 +65,11 @@ export class DeliveryRecordSMSContentDoc extends SMSContentLanguageItem {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 
@@ -75,7 +85,11 @@ export class DeliveryRecordEmailContentDoc extends EmailContentLanguageItem {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 export const DeliveryRecordEmailContentSchema = SchemaFactory.createForClass(
@@ -90,7 +104,11 @@ export class DeliveryRecordInboxContentDoc extends InboxContentLanguageItem {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 }
 export const DeliveryRecordInboxContentSchema = SchemaFactory.createForClass(
@@ -132,12 +150,16 @@ export class DeliveryRecordContent extends DeliveryRecordContentDoc {}
 @Schema({ collection: "push_deliveryrecords" })
 export class DeliveryRecordDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
+  project!: Project;
 
   /**
    * 消息ID
@@ -168,7 +190,10 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageChannel)
-  @ApiProperty({ enum: MessageChannel, enumName: "MessageChannel" })
+  @ApiProperty({
+    enum: MessageChannel,
+    enumName: "MessageChannel",
+  })
   @Prop()
   channel!: MessageChannel;
 
@@ -201,7 +226,10 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeliveryStatus)
-  @ApiProperty({ enum: DeliveryStatus, enumName: "DeliveryStatus" })
+  @ApiProperty({
+    enum: DeliveryStatus,
+    enumName: "DeliveryStatus",
+  })
   @Prop()
   status!: DeliveryStatus;
 
@@ -309,6 +337,11 @@ export class DeliveryRecord extends IntersectionType(
 export type DeliveryRecordDocument = DeliveryRecord & Document;
 
 DeliveryRecordSchema.index(
-  { messageId: 1, userId: 1, channel: 1 },
+  {
+    messageId: 1,
+    userId: 1,
+    channel: 1,
+  },
   { unique: true },
 );
+DeliveryRecordSchema.plugin(autopopulate);

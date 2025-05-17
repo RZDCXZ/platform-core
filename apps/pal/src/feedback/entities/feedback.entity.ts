@@ -24,7 +24,10 @@ export class FeedbackDoc {
    */
   @IsNotEmpty()
   @IsEnum(FeedbackType)
-  @ApiProperty({ enum: FeedbackType, enumName: "FeedbackType" })
+  @ApiProperty({
+    enum: FeedbackType,
+    enumName: "FeedbackType",
+  })
   @Prop()
   type: FeedbackType;
 

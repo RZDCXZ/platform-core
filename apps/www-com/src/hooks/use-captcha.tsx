@@ -11,5 +11,8 @@ export const useCaptcha = () => {
       clearInterval(timer);
     }, 60000);
   }, []);
-  return { captchaTimer, startTimer };
+  return {
+    captchaTimer,
+    startTimer,
+  };
 };

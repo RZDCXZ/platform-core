@@ -1,5 +1,4 @@
 import { Tab, Tabs } from "@repo/ui/tabs";
-import type { Metadata } from "next";
 
 import { getAllCardInfo } from "@/app/(admin)/sn-lookup/action";
 import { AIoTStateCard } from "@/app/(admin)/sn-lookup/components/aiot-state.card";
@@ -13,6 +12,8 @@ import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
 import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
 import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "SN 检索 - Portal",
@@ -36,9 +37,18 @@ async function SnBaseInfoPage({ params }: { params: { sn: string } }) {
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "SN 检索", path: routes.apps.snLookup.sn.index.path },
-        { label: `设备 ${params.sn.slice(-6)}`, active: true },
-        { label: "基本信息", active: true },
+        {
+          label: "SN 检索",
+          path: routes.apps.snLookup.sn.index.path,
+        },
+        {
+          label: `设备 ${params.sn.slice(-6)}`,
+          active: true,
+        },
+        {
+          label: "基本信息",
+          active: true,
+        },
       ]}
       contentClassName="bg-[#F2F5F8] !p-0"
       title={`设备 SN: ${params.sn}`}
@@ -48,7 +58,7 @@ async function SnBaseInfoPage({ params }: { params: { sn: string } }) {
           <Tab active>基本信息</Tab>
           <Tab href={routes.apps.snLookup.sn.log.path(params.sn)}>日志</Tab>
         </Tabs>
-        <div className="flex items-start gap-6 flex-wrap">
+        <div className="flex flex-wrap items-start gap-6">
           <SnCard snInfo={snInfo} />
           <DeviceCard deviceInfo={deviceInfo} />
           <AIoTCard gearInfo={gearInfo} />

@@ -46,7 +46,10 @@ export class PalAppPlanChannelItem {
    */
   @IsNotEmpty()
   @IsEnum(PlanChannelEnum)
-  @ApiProperty({ enum: PlanChannelEnum, enumName: "PlanChannel" })
+  @ApiProperty({
+    enum: PlanChannelEnum,
+    enumName: "PlanChannel",
+  })
   channel: PlanChannel;
 
   /**
@@ -91,7 +94,10 @@ export class PalAppPlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanTypeEnum)
-  @ApiProperty({ enum: PlanTypeEnum, enumName: "PlanType" })
+  @ApiProperty({
+    enum: PlanTypeEnum,
+    enumName: "PlanType",
+  })
   type: PlanType;
 
   /**
@@ -99,7 +105,10 @@ export class PalAppPlanDoc {
    */
   @IsNotEmpty()
   @IsEnum(PlanPeriodEnum)
-  @ApiProperty({ enum: PlanPeriodEnum, enumName: "PlanPeriod" })
+  @ApiProperty({
+    enum: PlanPeriodEnum,
+    enumName: "PlanPeriod",
+  })
   period: PlanPeriod;
 
   /**

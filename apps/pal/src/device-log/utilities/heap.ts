@@ -12,9 +12,7 @@ export class MinimumHeap<T> {
   public array: Array<HeapEntry<T>> = new Array<HeapEntry<T>>();
   constructor() {}
 
-  public getMin = () => {
-    return this.array[0];
-  };
+  public getMin = () => this.array[0];
 
   public insert = (x: HeapEntry<T>) => {
     this.array.push(x);
@@ -87,9 +85,7 @@ export class MaximumHeap<T> {
   public array: Array<HeapEntry<T>> = new Array<HeapEntry<T>>();
   constructor() {}
 
-  public getMax = () => {
-    return this.array[0];
-  };
+  public getMax = () => this.array[0];
 
   public insert = (x: HeapEntry<T>) => {
     this.array.push(x);

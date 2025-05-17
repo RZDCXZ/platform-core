@@ -1,11 +1,11 @@
-import type { LabelHTMLAttributes } from "react";
-
 import { Button } from "../button";
+
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { LabelHTMLAttributes } from "react";
 
 export type DropdownToggleProps = Omit<
   LabelHTMLAttributes<HTMLLabelElement>,
@@ -29,7 +29,6 @@ function DropdownToggle({
   ...props
 }: DropdownToggleProps) {
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- 模板遗留问题，暂时忽略
     <label className={className} tabIndex={0} {...props}>
       {button ? (
         <Button

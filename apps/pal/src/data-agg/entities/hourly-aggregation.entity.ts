@@ -116,5 +116,8 @@ HourlyAggregationSchema.index(
     userScope: 1,
     series: 1,
   },
-  { unique: true, sparse: true },
+  {
+    unique: true,
+    sparse: true,
+  },
 );

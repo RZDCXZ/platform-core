@@ -40,7 +40,7 @@ export const characterColumns = () => [
     header: "角色标签",
     cell: ({ row }) =>
       row.original.tags ? (
-        <div className="flex flex-wrap items-center gap-1 max-w-96">
+        <div className="flex max-w-96 flex-wrap items-center gap-1">
           {row.original.tags.map((tag) => (
             <Badge key={tag.id}>{tag.name}</Badge>
           ))}
@@ -60,7 +60,7 @@ export const characterColumns = () => [
     cell: ({ row }) => {
       if (Array.isArray(row.original.accessPolicy)) {
         return (
-          <div className="flex flex-wrap items-center gap-1  max-w-80">
+          <div className="flex max-w-80 flex-wrap items-center gap-1">
             {row.original.accessPolicy.map(
               (item: ChatTopicWithAccessPolicy) => (
                 <Badge className="truncate" key={item.id}>

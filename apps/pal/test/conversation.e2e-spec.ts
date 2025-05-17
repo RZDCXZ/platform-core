@@ -1,17 +1,27 @@
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection, Types } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
+import { ConversationModule } from "src/conversation";
 import { ConversationType } from "src/conversation/dto/create-conversation.dto";
+import { DeviceLogModule } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { AiotMessageEmotion } from "src/device-log/entities/payload-aiot-input-message.entity";
+import { PresetPromptModule } from "src/preset-prompt";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDevice, VirtualDeviceService } from "src/virtual-device";
+import {
+  VirtualDevice,
+  VirtualDeviceModule,
+  VirtualDeviceService,
+} from "src/virtual-device";
 
 import { mockUser } from "./factory/user";
 
@@ -26,12 +36,38 @@ describe("conversation (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        ConversationModule,
+        VirtualDeviceModule,
+        EventEmitterModule.forRoot(),
+        PresetPromptModule,
+        DeviceLogModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -58,9 +94,9 @@ describe("conversation (e2e)", () => {
   });
 
   // 创建对话日志
-  it(`create message log`, async () => {
+  it("create message log", async () => {
     await request(app.getHttpServer())
-      .post(`/conversations`)
+      .post("/conversations")
       .send({
         type: ConversationType.AIOT_INPUT_MESSAGE,
         userId: user.id,
@@ -85,7 +121,7 @@ describe("conversation (e2e)", () => {
     expect(vdUpdated.chatCount).toBe(1);
 
     await request(app.getHttpServer())
-      .post(`/conversations`)
+      .post("/conversations")
       .send({
         type: ConversationType.AITO_OUTPUT_MESSAGE,
         userId: user.id,

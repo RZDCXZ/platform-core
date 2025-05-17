@@ -85,9 +85,7 @@ export const updqateResourceById = makeAction(
 );
 
 export const getResourceById = makeAction(
-  async (id: string) => {
-    return getResource(id);
-  },
+  async (id: string) => getResource(id),
   {
     permission: {
       requiredPermissions: [permissions.resource.view],
@@ -97,7 +95,10 @@ export const getResourceById = makeAction(
 
 export const listAllResourceLabel = makeAction(
   async (query: ListResourceLabelQuery) => {
-    const res = await listResourceLabel({ limit: 1000, ...query });
+    const res = await listResourceLabel({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   {

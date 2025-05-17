@@ -1,14 +1,15 @@
-import type { InputHTMLAttributes, ReactElement } from "react";
 import { forwardRef, useEffect, useState } from "react";
 
 import { cn } from "../../helpers";
 import { Button } from "../button";
 import { XIcon } from "../icons";
+
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { InputHTMLAttributes, ReactElement } from "react";
 
 export type InputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

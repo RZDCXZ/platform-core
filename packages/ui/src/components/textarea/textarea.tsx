@@ -1,12 +1,13 @@
-import type { ReactElement, TextareaHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { ReactElement, TextareaHTMLAttributes } from "react";
 
 export type TextareaProps = Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,

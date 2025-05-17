@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
-
 import { I18nProvider as LinguiProvider } from "@lingui/react";
+import React from "react";
 
 import { i18n, DEFAULT_LANG, switchLang } from "./utils";
 

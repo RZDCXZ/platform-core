@@ -20,6 +20,8 @@ import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
+import { SMSTemplate } from "src/sms-template/entities/sms-template.entity";
 
 // 消息渠道枚举
 export enum MessageChannel {
@@ -169,7 +171,11 @@ export class AppPushContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -194,14 +200,6 @@ export class SMSContentLanguageItemDoc {
   languageCode!: string;
 
   /**
-   * 短信内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  content!: string;
-
-  /**
    * 短信签名
    */
   @IsNotEmpty()
@@ -210,12 +208,16 @@ export class SMSContentLanguageItemDoc {
   signature!: string;
 
   /**
-   * 短信模板ID
+   * 短信模板
    */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  templateId?: string;
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({
+    type: String,
+    ref: "SMSTemplate",
+    autopopulate: true,
+  })
+  template!: SMSTemplate;
 
   /**
    * 模板变量
@@ -237,7 +239,11 @@ export class SMSContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -341,7 +347,10 @@ export class EmailContentLanguageItemDoc {
    */
   @IsNotEmpty()
   @Type(() => EmailAttachment)
-  @Prop({ type: [EmailAttachment], default: [] })
+  @Prop({
+    type: [EmailAttachment],
+    default: [],
+  })
   @ValidateNested({ each: true })
   attachments?: EmailAttachment[];
 
@@ -374,7 +383,11 @@ export class EmailContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -467,7 +480,11 @@ export class InboxContentDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: "Channel", autopopulate: true })
+  @Prop({
+    type: String,
+    ref: "Channel",
+    autopopulate: true,
+  })
   channel!: Channel;
 
   @IsNotEmpty()
@@ -590,7 +607,10 @@ export class RecipientFilterDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   platform?: string[];
 }
 export const RecipientFilterSchema =
@@ -604,7 +624,10 @@ export class MessageRecipientsDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   userIds?: string[];
 
   /**
@@ -612,7 +635,10 @@ export class MessageRecipientsDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   groupIds?: string[];
 
   /**
@@ -620,7 +646,10 @@ export class MessageRecipientsDoc {
    */
   @IsOptional()
   @IsArray()
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+  })
   tags?: string[];
 
   /**
@@ -640,13 +669,16 @@ export class MessageRecipients extends MessageRecipientsDoc {}
 @SortFields(["scheduledAt", "expiresAt"])
 export class MessageDoc extends MongoBaseDoc {
   /**
-   * 所属项目的ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
-
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
+  project!: Project;
   /**
    * 消息标题
    */
@@ -677,7 +709,10 @@ export class MessageDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(MessageStatus)
-  @ApiProperty({ enum: MessageStatus, enumName: "MessageStatus" })
+  @ApiProperty({
+    enum: MessageStatus,
+    enumName: "MessageStatus",
+  })
   @Prop()
   status!: MessageStatus;
 

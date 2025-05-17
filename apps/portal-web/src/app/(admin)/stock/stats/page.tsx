@@ -48,8 +48,14 @@ export default async function StockStatsPage({
   return (
     <PageContainer
       breadCrumbItems={[
-        { label: "库存管理", path: routes.apps.stock.index.path },
-        { label: "概览", active: true },
+        {
+          label: "库存管理",
+          path: routes.apps.stock.index.path,
+        },
+        {
+          label: "概览",
+          active: true,
+        },
       ]}
       contentClassName="bg-[#F2F5F8] !p-0"
       title="库存状态概览"

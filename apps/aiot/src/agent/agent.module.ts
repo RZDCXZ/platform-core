@@ -9,7 +9,12 @@ import { Agent, AgentSchema } from "./entities/agent.entity";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Agent.name, schema: AgentSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Agent.name,
+        schema: AgentSchema,
+      },
+    ]),
     RedisModule,
   ],
   controllers: [AgentController],

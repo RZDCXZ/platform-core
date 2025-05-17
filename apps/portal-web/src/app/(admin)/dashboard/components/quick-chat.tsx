@@ -22,13 +22,13 @@ function DashboardQuickChat() {
         <div className="mt-2">
           {recentMessages.slice(0, 4).map((chat, index) => (
             <div
-              className="flex cursor-pointer gap-4 rounded-box bg-transparent p-2.5 transition-all hover:bg-base-content/10 active:scale-[.98] active:bg-base-content/15"
+              className="rounded-box hover:bg-base-content/10 active:bg-base-content/15 flex cursor-pointer gap-4 bg-transparent p-2.5 transition-all active:scale-[.98]"
               key={`${index + 1}`}
             >
               <Image
                 alt="chat image"
                 className={cn(
-                  "size-10 bg-base-content/10 p-0.5",
+                  "bg-base-content/10 size-10 p-0.5",
                   maskClassesFn({ variant: "squircle" }),
                 )}
                 height={40}
@@ -39,11 +39,11 @@ function DashboardQuickChat() {
               <div className="grow">
                 <div className="flex">
                   <p className="grow font-medium">{chat.name}</p>
-                  <span className="text-xs text-base-content/60">
+                  <span className="text-base-content/60 text-xs">
                     {formatted(chat.date, { format: "hh:mm A" })}
                   </span>
                 </div>
-                <p className="line-clamp-1 text-ellipsis text-sm/none text-base-content/80">
+                <p className="text-base-content/80 line-clamp-1 text-ellipsis text-sm/none">
                   {chat.message}
                 </p>
               </div>

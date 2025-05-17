@@ -65,7 +65,11 @@ export class HelloController {
     description: "A ntp service.",
     type: PingResult,
   })
-  @ApiQuery({ name: "timestamp", type: "number", required: false })
+  @ApiQuery({
+    name: "timestamp",
+    type: "number",
+    required: false,
+  })
   @Get("/ping")
   ping(@Query("timestamp") timestamp?: number): PingResult {
     return {

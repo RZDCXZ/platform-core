@@ -1,11 +1,11 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
-import { cn } from "../../helpers";
-import type { IComponentBaseProps } from "../types";
-
-import type { NavbarSectionProps } from "./navbar-section";
 import NavbarSection from "./navbar-section";
+import { cn } from "../../helpers";
+
+import type { IComponentBaseProps } from "../types";
+import type { NavbarSectionProps } from "./navbar-section";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type NavbarProps = HTMLAttributes<HTMLDivElement> & IComponentBaseProps;
 

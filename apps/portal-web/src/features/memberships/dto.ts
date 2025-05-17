@@ -1,6 +1,5 @@
-import type { Membership as BaseMembership } from "@haivivi/pal-sdk-ts-fetch";
-
 import type { Membership } from "./type";
+import type { Membership as BaseMembership } from "@haivivi/pal-sdk-ts-fetch";
 
 export function toMembership(membership: BaseMembership): Membership {
   return {

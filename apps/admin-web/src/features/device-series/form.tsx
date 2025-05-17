@@ -10,6 +10,8 @@ import { useDeviceSeriesList } from './crud';
 
 export const deviceSeriesApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
+    seriesName: '设备系列名不可重复',
+    bu: '设备系列名不可重复',
     seriesNo: '模型/系列编号已存在',
   },
 };

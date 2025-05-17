@@ -2,6 +2,7 @@ import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toTTSModel, toVoice } from "./dto";
+
 import type {
   CreateVoiceDto,
   ListTTSModelsQuery,
@@ -15,7 +16,12 @@ export async function listVoices(
 ): Promise<IResponsePaginated<Voice>> {
   const { limit, offset, sort, ...filter } = query;
   const res = await pal.listVoices({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {
@@ -44,14 +50,22 @@ export async function updateVoice(
   voiceId: string,
   dto: UpdateVoiceDto,
 ): Promise<Voice> {
-  const res = await pal.updateVoice({ path: { voiceId }, body: dto });
+  const res = await pal.updateVoice({
+    path: { voiceId },
+    body: dto,
+  });
   return toVoice(res.data);
 }
 
 export async function listTTSModels(query: ListTTSModelsQuery = {}) {
   const { limit, offset, sort, ...filter } = query;
   const res = await pal.listTtsModels({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {

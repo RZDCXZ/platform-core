@@ -1,12 +1,14 @@
 import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
-import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+
+import type { NextRequest } from "next/server";
 
 const locales = ["en", "zh"];
 
 const getLocale = (request: NextRequest) => {
   const headers = new Headers(request.headers);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- Headers constructor
   const languages = new Negotiator({
     headers: { "accept-language": headers.get("accept-language") },
   } as any).languages();

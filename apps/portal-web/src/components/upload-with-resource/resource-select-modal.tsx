@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-
 import { lodash } from "@repo/ts-utils/lodash";
 import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
@@ -12,13 +10,14 @@ import { Input } from "@repo/ui/input";
 import { LoadingOverlay } from "@repo/ui/loading";
 import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { Tooltip } from "@repo/ui/tooltip";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   listPresetResourceLabelByPartner,
   listResourceByPartner,
 } from "@/app/(admin)/action";
 import type { Resource } from "@/features/resource";
-import type { ResourceLabel } from "@/features/resource-label";
+import type { PresetLabelKey, ResourceLabel } from "@/features/resource-label";
 
 export type ResourceSelectType =
   | "image/"
@@ -61,11 +60,13 @@ export function ResourceSelectModal({
   onSelcted,
   onClose,
   allowedTypes,
+  presetLabelKeys = [],
 }: {
   open: boolean;
   onClose?: () => void;
   onSelcted: ((url: string) => void) | undefined;
   allowedTypes?: ResourceSelectType[]; // ✅ 使用约束类型
+  presetLabelKeys?: PresetLabelKey[];
 }) {
   const modalRef = useRef<HTMLDialogElement | null>(null);
   const [labels, setLabels] = useState<ResourceLabel[]>([]);
@@ -75,26 +76,30 @@ export function ResourceSelectModal({
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [previewingId, setPreviewingId] = useState<string | null>(null);
-  const availableTypes = useMemo(() => {
-    return allowedTypes
-      ? resourceTypes.filter((t) => allowedTypes.includes(t.value))
-      : resourceTypes;
-  }, [allowedTypes]);
+  const availableTypes = useMemo(
+    () =>
+      allowedTypes
+        ? resourceTypes.filter((t) => allowedTypes.includes(t.value))
+        : resourceTypes,
+    [allowedTypes],
+  );
 
   useEffect(() => {
+    if (!presetLabelKeys.length) return;
     setLoading(true);
-    listPresetResourceLabelByPartner()
+    listPresetResourceLabelByPartner(presetLabelKeys)
       .then((res) => {
-        setLabels(res.data ?? []);
+        const _labels = res.data ?? [];
+        setLabels(_labels);
+        setSelectedLabelIds(_labels.map((_label) => _label.id));
       })
       .catch((err) => {
-        // eslint-disable-next-line no-console -- 错误日志
         console.error(err);
       })
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [presetLabelKeys]);
 
   useEffect(() => {
     if (open) {
@@ -105,6 +110,7 @@ export function ResourceSelectModal({
   }, [open]);
 
   useEffect(() => {
+    if (!selectedLabelIds.length) return;
     setLoading(true);
     const [contentNotStartTypes, contentStartTypes] = lodash.partition(
       selectedTypes.length > 0
@@ -157,14 +163,14 @@ export function ResourceSelectModal({
           isLoading={loading}
           overlayClassName="!bg-white/50"
         >
-          <div className="flex justify-start items-start overflow-x-auto">
-            <div className="space-y-8 w-1/4 flex-shrink-0">
+          <div className="flex items-start justify-start overflow-x-auto">
+            <div className="w-1/4 shrink-0 space-y-8">
               <div className="font-bold">筛选</div>
               <div>
-                <div className="mb-2 border-l-2 border-l-primary pl-2">
+                <div className="border-l-primary mb-2 border-l-2 pl-2">
                   按文件类型筛选
                 </div>
-                <div className="flex gap-2 flex-wrap">
+                <div className="flex flex-wrap gap-2">
                   {availableTypes.map(({ label, value }) => (
                     <Badge
                       className="cursor-pointer"
@@ -188,10 +194,10 @@ export function ResourceSelectModal({
                 </div>
               </div>
               <div>
-                <div className="mb-2 border-l-2 border-l-primary pl-2">
+                <div className="border-l-primary mb-2 border-l-2 pl-2">
                   常用标签
                 </div>
-                <div className="flex gap-2 flex-wrap">
+                <div className="flex flex-wrap gap-2">
                   {labels.map(({ id, name }) => (
                     <Badge
                       className="cursor-pointer"
@@ -215,7 +221,7 @@ export function ResourceSelectModal({
                 </div>
               </div>
               <div>
-                <div className="mb-2 border-l-2 border-l-primary pl-2">
+                <div className="border-l-primary mb-2 border-l-2 pl-2">
                   文本筛选
                 </div>
                 <div>
@@ -236,17 +242,17 @@ export function ResourceSelectModal({
                 </div>
               </div>
             </div>
-            <Divider className="flex-shrink-0 mx-0" horizontal />
-            <div className="flex-grow">
-              <div className="flex justify-start items-end gap-2 mb-8">
+            <Divider className="mx-0 shrink-0" horizontal />
+            <div className="grow">
+              <div className="mb-8 flex items-end justify-start gap-2">
                 <div className="font-bold">资源</div>
                 <div className="text-sm text-gray-500">单击预览，双击确认</div>
               </div>
-              <div className="flex gap-2 flex-wrap">
+              <div className="flex flex-wrap gap-2">
                 {resources.map((item) => (
                   <Tooltip key={item.id} message={item.name}>
                     <FilePreview
-                      className="!w-16 !h-16 hover:!border hover:!border-primary cursor-pointer"
+                      className="hover:!border-primary !h-16 !w-16 cursor-pointer hover:!border"
                       controllPreview
                       file={item.url || ""}
                       onClick={() => {

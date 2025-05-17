@@ -17,7 +17,10 @@ import { NamespaceService } from "./namespace.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Namespace.name, schema: NamespaceSchema },
+      {
+        name: Namespace.name,
+        schema: NamespaceSchema,
+      },
     ]),
     forwardRef(() => UserModule),
   ],
@@ -30,12 +33,24 @@ export class NamespaceModule implements NestModule {
     consumer
       .apply(LoadNamespaceMiddleware)
       .exclude(
-        { path: "namespaces/@count", method: RequestMethod.GET }, // 这里排除的路由
+        {
+          path: "namespaces/@count",
+          method: RequestMethod.GET,
+        }, // 这里排除的路由
       )
       .forRoutes(
-        { path: "*namespaces/:namespaceId", method: RequestMethod.DELETE },
-        { path: "*namespaces/:namespaceId", method: RequestMethod.PATCH },
-        { path: "*namespaces/:namespaceIdOrNs", method: RequestMethod.GET },
+        {
+          path: "*namespaces/:namespaceId",
+          method: RequestMethod.DELETE,
+        },
+        {
+          path: "*namespaces/:namespaceId",
+          method: RequestMethod.PATCH,
+        },
+        {
+          path: "*namespaces/:namespaceIdOrNs",
+          method: RequestMethod.GET,
+        },
       );
   }
 }

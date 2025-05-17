@@ -62,7 +62,10 @@ export const listAllCharacterInSeries = makeAction(
           accessPolicy: policyMap.get(char.id),
         }));
         const paginatedResult = result.slice(offset, offset + limit);
-        return { result: paginatedResult, total: result.length };
+        return {
+          result: paginatedResult,
+          total: result.length,
+        };
       }
 
       // 根据状态筛选角色
@@ -78,9 +81,15 @@ export const listAllCharacterInSeries = makeAction(
       // 处理分页逻辑
       const paginatedResult = filteredCharacters.slice(offset, offset + limit);
 
-      return { result: paginatedResult, total: filteredCharacters.length };
+      return {
+        result: paginatedResult,
+        total: filteredCharacters.length,
+      };
     }
-    return { result: [], total: 0 };
+    return {
+      result: [],
+      total: 0,
+    };
   },
   { permission: { requiredPermissions: [permissions.dcps.view] } },
 );

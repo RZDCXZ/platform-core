@@ -18,7 +18,7 @@ import { AppModule } from "./app.module";
 import { AllExceptionsFilter } from "./common/all-exceptions.filter";
 import { exceptionFactory } from "./common/exception-factory";
 
-const openapiPath = `openapi.json`;
+const openapiPath = "openapi.json";
 
 async function bootstrap() {
   sourceMapSupport.install();
@@ -61,7 +61,11 @@ async function bootstrap() {
 
   app.use(compression());
   app.useGlobalPipes(
-    new ValidationPipe({ whitelist: true, transform: true, exceptionFactory }),
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      exceptionFactory,
+    }),
   );
   app.use(json({ limit: settings.json.limit }));
 

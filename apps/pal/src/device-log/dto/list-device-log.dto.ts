@@ -17,9 +17,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DeviceLogDoc, DeviceLogType } from "../entities/device-log.entity";
-
 import { UpdateDeviceLogDto } from "./update-device-log.dto";
+import { DeviceLogDoc, DeviceLogType } from "../entities/device-log.entity";
 
 const sortParams = getSortParams(DeviceLogDoc);
 

@@ -79,7 +79,10 @@ export class WebsiteContentService {
 
   getAboutUsPage(langCode: string): Promise<AboutUsPageDocument> {
     return this.aboutUsPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.ABOUT_US, langCode },
+      {
+        key: WebsiteContentKey.ABOUT_US,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -95,8 +98,14 @@ export class WebsiteContentService {
     dto: UpsertAboutUsPageDto,
   ): Promise<AboutUsPageDocument> {
     return this.aboutUsPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.ABOUT_US, langCode },
-      { langCode, ...dto },
+      {
+        key: WebsiteContentKey.ABOUT_US,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
       {
         upsert: true,
         new: true,
@@ -112,7 +121,10 @@ export class WebsiteContentService {
 
   getApplicationPage(langCode: string): Promise<ApplicationPageDocument> {
     return this.applicationPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.APPLICATION, langCode },
+      {
+        key: WebsiteContentKey.APPLICATION,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -128,8 +140,14 @@ export class WebsiteContentService {
     dto: UpsertApplicationPageDto,
   ): Promise<ApplicationPageDocument> {
     return this.applicationPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.APPLICATION, langCode },
-      { langCode, ...dto },
+      {
+        key: WebsiteContentKey.APPLICATION,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
       {
         upsert: true,
         new: true,
@@ -143,7 +161,10 @@ export class WebsiteContentService {
 
   getFaqPage(langCode: string): Promise<FaqPageDocument> {
     return this.faqPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.FAQ, langCode },
+      {
+        key: WebsiteContentKey.FAQ,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -159,8 +180,14 @@ export class WebsiteContentService {
     dto: UpsertFaqPageDto,
   ): Promise<FaqPageDocument> {
     return this.faqPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.FAQ, langCode },
-      { langCode, ...dto },
+      {
+        key: WebsiteContentKey.FAQ,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
       {
         upsert: true,
         new: true,
@@ -174,7 +201,10 @@ export class WebsiteContentService {
 
   getHomePage(langCode: string): Promise<HomePageDocument> {
     return this.homePageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.HOME, langCode },
+      {
+        key: WebsiteContentKey.HOME,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -190,8 +220,14 @@ export class WebsiteContentService {
     dto: UpsertHomePageDto,
   ): Promise<HomePageDocument> {
     return this.homePageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.HOME, langCode },
-      { langCode, ...dto },
+      {
+        key: WebsiteContentKey.HOME,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
       {
         upsert: true,
         new: true,
@@ -207,7 +243,10 @@ export class WebsiteContentService {
 
   getProductDetailPage(langCode: string): Promise<ProductDetailPageDocument> {
     return this.productDetailPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.PRODUCT_DETAIL, langCode },
+      {
+        key: WebsiteContentKey.PRODUCT_DETAIL,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -223,8 +262,14 @@ export class WebsiteContentService {
     dto: UpsertProductDetailPageDto,
   ): Promise<ProductDetailPageDocument> {
     return this.productDetailPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.PRODUCT_DETAIL, langCode },
-      { langCode, ...dto },
+      {
+        key: WebsiteContentKey.PRODUCT_DETAIL,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
       {
         upsert: true,
         new: true,
@@ -240,7 +285,10 @@ export class WebsiteContentService {
 
   getPrivacyPolicyPage(langCode: string): Promise<PrivacyPolicyPageDocument> {
     return this.privacyPolicyPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.PRIVACY_POLICY, langCode },
+      {
+        key: WebsiteContentKey.PRIVACY_POLICY,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -258,8 +306,14 @@ export class WebsiteContentService {
     const { markdownContentId } = dto;
 
     return this.privacyPolicyPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.PRIVACY_POLICY, langCode },
-      { langCode, markdownContent: markdownContentId },
+      {
+        key: WebsiteContentKey.PRIVACY_POLICY,
+        langCode,
+      },
+      {
+        langCode,
+        markdownContent: markdownContentId,
+      },
       {
         upsert: true,
         new: true,
@@ -275,7 +329,10 @@ export class WebsiteContentService {
 
   getUserAgreementPage(langCode: string): Promise<UserAgreementPageDocument> {
     return this.userAgreementPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.USER_AGREEMENT, langCode },
+      {
+        key: WebsiteContentKey.USER_AGREEMENT,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -292,8 +349,14 @@ export class WebsiteContentService {
   ): Promise<UserAgreementPageDocument> {
     const { markdownContentId } = dto;
     return this.userAgreementPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.USER_AGREEMENT, langCode },
-      { langCode, markdownContent: markdownContentId },
+      {
+        key: WebsiteContentKey.USER_AGREEMENT,
+        langCode,
+      },
+      {
+        langCode,
+        markdownContent: markdownContentId,
+      },
       {
         upsert: true,
         new: true,
@@ -307,7 +370,10 @@ export class WebsiteContentService {
 
   getShop(langCode: string): Promise<ShopDocument> {
     return this.shopModel.findOneAndUpdate(
-      { key: WebsiteContentKey.SHOP, langCode },
+      {
+        key: WebsiteContentKey.SHOP,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -320,8 +386,14 @@ export class WebsiteContentService {
 
   upsertShop(langCode: string, dto: UpsertShopDto): Promise<ShopDocument> {
     return this.shopModel.findOneAndUpdate(
-      { key: WebsiteContentKey.SHOP, langCode },
-      { langCode, ...dto },
+      {
+        key: WebsiteContentKey.SHOP,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
       {
         upsert: true,
         new: true,
@@ -339,7 +411,10 @@ export class WebsiteContentService {
     langCode: string,
   ): Promise<GiztoyApplicationPageDocument> {
     return this.giztoyApplicationPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.GIZTOY_APPLICATION, langCode },
+      {
+        key: WebsiteContentKey.GIZTOY_APPLICATION,
+        langCode,
+      },
       {
         $setOnInsert: { langCode },
       },
@@ -355,8 +430,14 @@ export class WebsiteContentService {
     dto: UpsertGiztoyApplicationPageDto,
   ): Promise<ApplicationPageDocument> {
     return this.giztoyApplicationPageModel.findOneAndUpdate(
-      { key: WebsiteContentKey.GIZTOY_APPLICATION, langCode },
-      { langCode, ...dto },
+      {
+        key: WebsiteContentKey.GIZTOY_APPLICATION,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
       {
         upsert: true,
         new: true,

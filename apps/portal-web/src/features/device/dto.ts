@@ -1,5 +1,3 @@
-import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
-
 import deviceDestroyedIcon from "@/assets/images/apps/stock/device-destroyed.svg";
 import deviceReturnedIcon from "@/assets/images/apps/stock/device-returned.svg";
 import deviceShippedIcon from "@/assets/images/apps/stock/device-shipped.svg";
@@ -16,6 +14,7 @@ import type {
   DeviceStockStatus,
   DeviceStockStatusUiItem,
 } from "./type";
+import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
 
 export function toDevice(device: BaseDevice): Device {
   return {

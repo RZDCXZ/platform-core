@@ -1,6 +1,5 @@
-import type { ReactNode } from "react";
-
 import type { FILE_STATES } from "@rpldy/uploady";
+import type { ReactNode } from "react";
 
 export interface UploadResponse {
   success: boolean;

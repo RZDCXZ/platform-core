@@ -15,9 +15,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { MaterialDoc, MaterialType } from "../entities/material.entity";
-
 import { UpdateMaterialDto } from "./update-material.dto";
+import { MaterialDoc, MaterialType } from "../entities/material.entity";
 
 const sortParams = getSortParams(MaterialDoc);
 
@@ -51,7 +50,10 @@ export class ListMaterialQuery extends IntersectionType(
    */
   @IsOptional()
   @IsEnum(MaterialType)
-  @ApiProperty({ enum: MaterialType, enumName: "MaterialType" })
+  @ApiProperty({
+    enum: MaterialType,
+    enumName: "MaterialType",
+  })
   type?: MaterialType;
 
   /**

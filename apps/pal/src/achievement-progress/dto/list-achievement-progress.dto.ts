@@ -10,12 +10,11 @@ import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
+import { UpdateAchievementProgressDto } from "./update-achievement-progress.dto";
 import {
   AchievementProgress,
   AchievementProgressDoc,
 } from "../entities/achievement-progress.entity";
-
-import { UpdateAchievementProgressDto } from "./update-achievement-progress.dto";
 
 const sortParams = getSortParams(AchievementProgress);
 

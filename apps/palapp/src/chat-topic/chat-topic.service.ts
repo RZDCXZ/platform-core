@@ -18,7 +18,10 @@ export class ChatTopicService {
       PalAppChatTopic.transToInstance(chatTopic),
     );
     const count = Number(res.response.headers.get("x-total-count"));
-    return { list, count };
+    return {
+      list,
+      count,
+    };
   }
 
   async get(id: string): Promise<PalAppChatTopic> {

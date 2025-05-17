@@ -28,6 +28,7 @@ export function EditPortalAppList() {
     createRef,
     handleCreatePortalApp,
     control,
+    handleReorderField,
   } = useEditPortalAppList();
 
   const columns = getPortalAppEditColumns({
@@ -37,14 +38,14 @@ export function EditPortalAppList() {
 
   return (
     <>
-      <Card className="h-full">
+      <Card className="h-[94%]">
         <CardBody className="h-full">
-          <div className="flex justify-end flex-none">
+          <div className="flex flex-none justify-end">
             <PermissionGuard
               requiredPermissions={[permissions.portalWebsiteConfig.create]}
             >
               <Button
-                className="!no-underline "
+                className="!no-underline"
                 onClick={() => createRef.current?.showModal()}
                 startIcon={<Plus size={16} />}
                 variant="link"
@@ -58,9 +59,10 @@ export function EditPortalAppList() {
             <ControlledDataTable
               columns={columns}
               data={appList}
-              loading={isLoading}
               showPagination={false}
               tableScroll={false}
+              canDrag
+              onRowDragEnd={handleReorderField}
             />
           </div>
         </CardBody>
@@ -103,129 +105,131 @@ export function EditPortalAppList() {
           </form>
         </ModalActions>
       </Modal>
-      <Modal backdrop ref={createRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">创建 Portal App</ModalHeader>
-        <ModalBody>
-          <FormLayout className="lg:grid-cols-2">
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="icon" title="APP 图标" />
-                <FormUploadWithResource
-                  accept="image/*"
-                  allowedResourceTypes={["image/"]}
-                  control={control}
-                  dir="portal/settings"
-                  listType="media"
-                  mode="media"
-                  name="icon"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="name" title="名称" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="name"
-                  name="name"
-                  placeholder="APP 名称"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="appId" title="APP ID" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="appId"
-                  name="appId"
-                  placeholder="APP ID"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="notes" title="备注" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="notes"
-                  name="notes"
-                  placeholder="备注"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="runParams" title="APP Run Params" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="runParams"
-                  name="runParams"
-                  placeholder="APP Run Params"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="appPermId" title="APP Permission ID" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="appPermId"
-                  name="appPermId"
-                  placeholder="APP Permission ID"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="showInList" title="是否上线" />
-                <FormSelect
-                  className="w-full border-0 text-base"
-                  control={control}
-                  id="showInList"
-                  instanceId="showInList"
-                  name="showInList"
-                  options={[
-                    { label: "是", value: "true" },
-                    { label: "否", value: "false" },
-                  ]}
-                  placeholder="是否上线"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-          </FormLayout>
-        </ModalBody>
-        <ModalActions>
+      <Modal backdrop ref={createRef} className="!overflow-visible">
+        <form onSubmit={handleCreatePortalApp}>
           <form method="dialog">
             <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
+              aria-label="Close modal"
+              className="absolute right-2 top-2"
+              color="ghost"
+              shape="circle"
               size="sm"
             >
-              取消
+              <X className="h-4" />
             </Button>
           </form>
-          <form method="dialog">
+          <ModalHeader className="font-bold">创建 Portal App</ModalHeader>
+          <ModalBody>
+            <FormLayout className="lg:grid-cols-2">
+              <FormContainer className="gap-8">
+                <FormItem>
+                  <FormLabel htmlFor="icon" title="APP 图标" />
+                  <FormUploadWithResource
+                    accept="image/*"
+                    allowedResourceTypes={["image/"]}
+                    control={control}
+                    dir="portal/settings"
+                    listType="media"
+                    mode="media"
+                    name="icon"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="name" title="名称" />
+                  <FormInput
+                    className="w-full !border-0 focus:!outline-0"
+                    control={control}
+                    id="name"
+                    name="name"
+                    placeholder="APP 名称"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="appId" title="APP ID" />
+                  <FormInput
+                    className="w-full !border-0 focus:!outline-0"
+                    control={control}
+                    id="appId"
+                    name="appId"
+                    placeholder="APP ID"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="notes" title="备注" />
+                  <FormInput
+                    className="w-full !border-0 focus:!outline-0"
+                    control={control}
+                    id="notes"
+                    name="notes"
+                    placeholder="备注"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="runParams" title="APP Run Params" />
+                  <FormInput
+                    className="w-full !border-0 focus:!outline-0"
+                    control={control}
+                    id="runParams"
+                    name="runParams"
+                    placeholder="APP Run Params"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="appPermId" title="APP Permission ID" />
+                  <FormInput
+                    className="w-full !border-0 focus:!outline-0"
+                    control={control}
+                    id="appPermId"
+                    name="appPermId"
+                    placeholder="APP Permission ID"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="showInList" title="是否上线" />
+                  <FormSelect
+                    className="w-full border-0 text-base"
+                    control={control}
+                    id="showInList"
+                    instanceId="showInList"
+                    name="showInList"
+                    options={[
+                      { label: "是", value: "true" },
+                      { label: "否", value: "false" },
+                    ]}
+                    placeholder="是否上线"
+                    size="sm"
+                  />
+                </FormItem>
+              </FormContainer>
+            </FormLayout>
+          </ModalBody>
+          <ModalActions>
+            <form method="dialog">
+              <Button
+                color="error"
+                data-cy="delete-confirmation-cancel"
+                size="sm"
+              >
+                取消
+              </Button>
+            </form>
             <Button
               color="primary"
               data-cy="delete-confirmation"
+              disabled={isLoading}
               onClick={handleCreatePortalApp}
               size="sm"
+              type="submit"
             >
               确定
             </Button>
-          </form>
-        </ModalActions>
+          </ModalActions>
+        </form>
       </Modal>
     </>
   );

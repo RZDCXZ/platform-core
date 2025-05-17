@@ -17,7 +17,12 @@ import { ErpSyncProcessor } from "./erp-sync.processor";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Device.name, schema: DeviceSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Device.name,
+        schema: DeviceSchema,
+      },
+    ]),
     BullModule.registerQueue({
       name: JOB_DEVICE_BATCH_BOUND,
     }),

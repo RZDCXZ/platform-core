@@ -1,13 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { Button } from "@repo/ui/button";
 import { Drawer } from "@repo/ui/drawer";
 import { FormLabel } from "@repo/ui/form";
 import { UploadIcon } from "@repo/ui/icons";
 import { Select } from "@repo/ui/select";
 import Link from "next/link";
+import { useRef, useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormItem } from "@/components/edit-form";
@@ -33,7 +32,10 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
     handleClickUpload,
     handleCancel,
     processItemLogic,
-  } = useOrderSyncDrawer({ isOpen, onClose });
+  } = useOrderSyncDrawer({
+    isOpen,
+    onClose,
+  });
 
   const handleSubmit = () => {
     if (parsedData.length > 0) {
@@ -58,9 +60,9 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
         end
         open={isOpen}
         side={
-          <div className="h-full w-[380px] !bg-base-100 flex flex-col text-[14px]">
+          <div className="!bg-base-100 flex h-full w-[380px] flex-col text-[14px]">
             <div className="flex-1">
-              <div className="text-md font-bold px-6 py-4">零售数据同步</div>
+              <div className="text-md px-6 py-4 font-bold">零售数据同步</div>
               <form className="px-6 py-4">
                 <FormItem>
                   <FormLabel className="flex !justify-start" title="类型：">
@@ -76,7 +78,7 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                 </FormItem>
                 <FormItem>
                   <FormLabel
-                    className="flex !justify-start !items-center gap-2"
+                    className="flex !items-center !justify-start gap-2"
                     title="零售数据："
                   >
                     <div className="flex items-center gap-2">
@@ -108,15 +110,15 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                     </div>
                   </FormLabel>
                   {parsedData.length > 0 && (
-                    <div className="text-sm mt-2">
-                      <div className="text-black/50 text-xs mt-1 ml-[84px]">
+                    <div className="mt-2 text-sm">
+                      <div className="ml-[84px] mt-1 text-xs text-black/50">
                         已上传 {parsedData.length} 条数据
                       </div>
                     </div>
                   )}
                   {uploadError ? (
-                    <div className="text-sm mt-2">
-                      <div className="text-error font-medium ml-[84px]">
+                    <div className="mt-2 text-sm">
+                      <div className="text-error ml-[84px] font-medium">
                         {uploadError}
                       </div>
                     </div>

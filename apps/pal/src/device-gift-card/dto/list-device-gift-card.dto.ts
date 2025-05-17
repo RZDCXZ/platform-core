@@ -16,9 +16,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DeviceGiftCardDoc } from "../entities/device-gift-card.entity";
-
 import { UpdateDeviceGiftCardDto } from "./update-device-gift-card.dto";
+import { DeviceGiftCardDoc } from "../entities/device-gift-card.entity";
 
 const sortParams = getSortParams(DeviceGiftCardDoc);
 export class ListDeviceGiftCardQuery extends IntersectionType(

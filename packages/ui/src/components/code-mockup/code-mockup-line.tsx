@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactElement, Ref } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { ComponentStatus, IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement, Ref } from "react";
 
 export type CodeMockupLineProps = HTMLAttributes<HTMLPreElement> &
   IComponentBaseProps & {

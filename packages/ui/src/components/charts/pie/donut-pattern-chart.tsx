@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface DonutPatternChartProps {
   className?: string;
@@ -22,8 +22,8 @@ function DonutPatternChart({
   labels,
   title,
 }: DonutPatternChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       chart: {
         toolbar: {
           show: false,
@@ -100,8 +100,9 @@ function DonutPatternChart({
       labels,
       colors,
       series: dateSet,
-    };
-  }, [theme, dateSet, colors, labels, title]);
+    }),
+    [theme, dateSet, colors, labels, title],
+  );
 
   return (
     <div className={cn("donut-pattern-chart", className)}>

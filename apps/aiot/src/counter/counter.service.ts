@@ -17,7 +17,10 @@ export class CounterService {
       .findOneAndUpdate(
         { name },
         { $inc: { count: 1 } },
-        { new: true, upsert: true },
+        {
+          new: true,
+          upsert: true,
+        },
       )
       .exec();
     return updatedCounter.count;

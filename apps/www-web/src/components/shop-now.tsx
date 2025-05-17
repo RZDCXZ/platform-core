@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useWindowScroll } from "react-use";
-
 import { useShopDialog } from "src/contexts";
 
 interface ComponentProps {
@@ -23,14 +21,15 @@ function ShopNowButton({ lang }: ComponentProps) {
     <>
       {isShow ? (
         <div
-          className=" customDesktop:hidden fixed z-30 bottom-10 left-1/2 -translate-x-1/2 w-[300px] h-14 bg-black rounded-full flex justify-center items-center"
+          className="customDesktop:hidden fixed bottom-10 left-1/2 z-30 flex h-14 w-[300px] -translate-x-1/2 items-center justify-center rounded-full bg-black"
           onClick={() => {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
             setShowDialog(true);
           }}
         >
           <Image
             alt="shopNow"
-            className="w-[80px] h-[30px]"
+            className="h-[30px] w-[80px]"
             height={30}
             src={
               lang === "en"

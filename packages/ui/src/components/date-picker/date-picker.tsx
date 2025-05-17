@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-
 import { zhCN } from "date-fns/locale/zh-CN";
+import { useState, useRef, useEffect } from "react";
 import ReactDatePicker, {
   registerLocale,
   type DatePickerProps as ReactDatePickerProps,
@@ -121,7 +120,11 @@ export function DatePicker({
     // 如果是范围选择器
     if (selectsRange) {
       if (tempValue === null) {
-        return { startDate: null, endDate: null, selectsRange };
+        return {
+          startDate: null,
+          endDate: null,
+          selectsRange,
+        };
       }
 
       const rangeValue = tempValue as [Date | null, Date | null];
@@ -135,7 +138,11 @@ export function DatePicker({
     // 如果是多选选择器
     if (selectsMultiple) {
       if (tempValue === null) {
-        return { selected: null, selectsMultiple, selectedDates: [] };
+        return {
+          selected: null,
+          selectsMultiple,
+          selectedDates: [],
+        };
       }
 
       return {

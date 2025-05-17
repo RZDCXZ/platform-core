@@ -8,9 +8,8 @@ import { IsOptional, IsString } from "class-validator";
 
 import { getSortParams } from "src/lib/sort";
 
-import { PalAppVirtualDeviceDoc } from "../entities/virtual-device.entity";
-
 import { PalAppUpdateVirtualDeviceDto } from "./update-virtual-device.dto";
+import { PalAppVirtualDeviceDoc } from "../entities/virtual-device.entity";
 
 const sortParams = getSortParams(PalAppVirtualDeviceDoc);
 export class PalAppListVirtualDeviceQuery extends IntersectionType(

@@ -28,8 +28,8 @@ function ResourceTable() {
   return (
     <Card>
       <CardBody>
-        <div className="flex justify-between items-center">
-          <div className="flex justify-start gap-2 items-center">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center justify-start gap-2">
             <div>为标签</div>
             <Badge className="!text-base-content/80" size="md">
               {label.name}
@@ -59,7 +59,6 @@ function ResourceTable() {
         <ControlledDataTable
           columns={resourceCreationColumns}
           data={resourcesTobeCreate}
-          loading={isLoading}
           showPagination={false}
         />
       </CardBody>

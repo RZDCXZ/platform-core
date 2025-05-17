@@ -10,9 +10,8 @@ import { IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { HourlyAggregationDoc } from "../entities/hourly-aggregation.entity";
-
 import { CreateHourlyAggregationDto } from "./create-hourly-aggregation.dto";
+import { HourlyAggregationDoc } from "../entities/hourly-aggregation.entity";
 
 const sortParams = getSortParams(HourlyAggregationDoc);
 

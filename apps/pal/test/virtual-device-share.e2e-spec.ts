@@ -1,4 +1,6 @@
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -7,24 +9,28 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { VdInvitationType } from "src/device-log/entities/payload-vd-invitation.entity";
-import { InvitationStatus } from "src/invitation";
-import { TtsModel, TtsModelService } from "src/tts-model";
+import { InvitationModule, InvitationStatus } from "src/invitation";
+import { PresetPromptModule } from "src/preset-prompt";
+import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
 import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 import {
   FamilyMemberRelationship,
+  VirtualDeviceModule,
   VirtualDeviceService,
 } from "src/virtual-device";
-import { Voice, VoiceService } from "src/voice";
+import { Voice, VoiceModule, VoiceService } from "src/voice";
 
 import { mockUser } from "./factory/user";
 
@@ -44,12 +50,40 @@ describe("Virtual device share (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        VirtualDeviceModule,
+        DeviceLogModule,
+        TtsModelModule,
+        VoiceModule,
+        EventEmitterModule.forRoot(),
+        PresetPromptModule,
+        InvitationModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -87,7 +121,7 @@ describe("Virtual device share (e2e)", () => {
   });
 
   // 邀请家庭成员并接受
-  it(`device invite family member and accept`, async () => {
+  it("device invite family member and accept", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -107,7 +141,7 @@ describe("Virtual device share (e2e)", () => {
 
     // 邀请家庭成员
     let invitationResp = await request(app.getHttpServer())
-      .post(`/invitations`)
+      .post("/invitations")
       .send({
         virtualDeviceId: virtualDevice.id,
       })
@@ -207,7 +241,7 @@ describe("Virtual device share (e2e)", () => {
   });
 
   // 邀请家庭成员并取消
-  it(`device invite family member and cancel`, async () => {
+  it("device invite family member and cancel", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -227,7 +261,7 @@ describe("Virtual device share (e2e)", () => {
 
     // 邀请家庭成员
     let invitationResp = await request(app.getHttpServer())
-      .post(`/invitations`)
+      .post("/invitations")
       .send({
         virtualDeviceId: virtualDevice.id,
       })
@@ -300,7 +334,7 @@ describe("Virtual device share (e2e)", () => {
   });
 
   // 邀请家庭成员并拒绝
-  it(`device invite family member and reject`, async () => {
+  it("device invite family member and reject", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -320,7 +354,7 @@ describe("Virtual device share (e2e)", () => {
 
     // 邀请家庭成员
     let invitationResp = await request(app.getHttpServer())
-      .post(`/invitations`)
+      .post("/invitations")
       .send({
         virtualDeviceId: virtualDevice.id,
       })

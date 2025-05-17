@@ -1,4 +1,6 @@
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -6,16 +8,24 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-// eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-imports
-import { Character, CharacterService, CharacterType } from "src/character";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import {
+  Character,
+  CharacterModule,
+  CharacterService,
+  CharacterType,
+} from "src/character";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
-import { TtsModel, TtsModelService } from "src/tts-model";
-import { TunedLLM, TunedLLMService } from "src/tuned-llm";
+import { DeviceLogModule } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { PresetPromptModule } from "src/preset-prompt";
+import { TagModule } from "src/tag";
+import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
+import { TunedLLM, TunedLLMModule, TunedLLMService } from "src/tuned-llm";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDeviceService } from "src/virtual-device";
-import { Voice, VoiceService } from "src/voice";
+import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
+import { Voice, VoiceModule, VoiceService } from "src/voice";
 
 import { mockUser } from "./factory/user";
 
@@ -37,12 +47,42 @@ describe("character-switch (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        CharacterModule,
+        VirtualDeviceModule,
+        TtsModelModule,
+        VoiceModule,
+        TunedLLMModule,
+        EventEmitterModule.forRoot(),
+        TagModule,
+        PresetPromptModule,
+        DeviceLogModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -105,7 +145,7 @@ describe("character-switch (e2e)", () => {
   });
 
   // 切换角色
-  it(`Switch character`, async () => {
+  it("Switch character", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",

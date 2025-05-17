@@ -1,10 +1,10 @@
-import { useMemo } from "react";
-
 import { currencyHelper } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface AreaSplineChartProps {
   className?: string;
@@ -24,8 +24,8 @@ function AreaSplineChart({
   series,
   xData,
 }: AreaSplineChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -70,8 +70,9 @@ function AreaSplineChart({
         position: "top",
       },
       series,
-    };
-  }, [theme, colors, series, xData]);
+    }),
+    [theme, colors, series, xData],
+  );
 
   return (
     <div className={cn("area-spline-chart", className)}>

@@ -8,16 +8,17 @@ import {
   User,
 } from "@haivivi/auth-sdk-ts-fetch";
 
+const namespaceKey = `mock-ns-${Math.random().toString(36).substring(4)}`;
 const createNamespaceDto = {
   name: "haivivi",
-  key: "haivivi.com",
+  key: namespaceKey,
 };
 
 const createUserDto = {
   username: faker.internet.userName(),
-  password: "hai#S1234",
+  password: "Hai12345",
   name: "管理员",
-  ns: "haivivi.com",
+  ns: namespaceKey,
   roles: ["sys:root"],
 };
 
@@ -46,7 +47,10 @@ export const mockUser = async (
   const userCreateResp = await createUser({ body: createUserDto });
   const user = userCreateResp.data;
   if (!withToken) {
-    return { user, namespace };
+    return {
+      user,
+      namespace,
+    };
   }
   const loginResp = await login({
     body: {

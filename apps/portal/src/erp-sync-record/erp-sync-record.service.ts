@@ -64,7 +64,12 @@ export class ERPSyncRecordService {
     updateDto: UpdateERPSyncRecordDto,
   ): Promise<ERPSyncRecordDocument | null> {
     const { partnerId, ...rest } = updateDto;
-    const updateData = partnerId ? { ...rest, partner: partnerId } : rest;
+    const updateData = partnerId
+      ? {
+          ...rest,
+          partner: partnerId,
+        }
+      : rest;
 
     return this.ERPSyncRecordModel.findByIdAndUpdate(id, updateData, {
       new: true,

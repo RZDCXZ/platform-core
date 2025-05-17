@@ -15,7 +15,10 @@ import {
   imports: [
     DeviceLogModule,
     MongooseModule.forFeature([
-      { name: AchievementProgress.name, schema: AchievementProgressSchema },
+      {
+        name: AchievementProgress.name,
+        schema: AchievementProgressSchema,
+      },
     ]),
     UserModule,
   ],

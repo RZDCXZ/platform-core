@@ -94,6 +94,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: '/cdcc/character',
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: '产品管理',
+      notes: 'Product',
+      appId: 'com.haivivi.dsppm',
+      appPermId: 'hvv.dsppm',
+      runParams: '/dsppm/product',
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

@@ -1,12 +1,13 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
-import { Character } from "@/features/character";
-import { editCharacterTriggerInfoSchema } from "../schema";
+import { editCharacterTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { type Character } from "@/features/character";
+
+import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -25,11 +26,13 @@ export const getTriggerInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
-    cell: ({ cell, row }) => (
+    size: 300,
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editCharacterTriggerInfoSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -37,19 +40,17 @@ export const getTriggerInfoColumns = ({
   }),
   columnHelper.accessor("triggerCount", {
     header: "触发器总数",
-    cell: ({ cell, row }) => {
-      return (
-        <Button
-          variant="link"
-          onClick={() => {
-            setCharacter(row.original);
-            setOpenDrawer(true);
-          }}
-        >
-          {cell.getValue()}
-        </Button>
-      );
-    },
+    cell: ({ cell, row }) => (
+      <Button
+        variant="link"
+        onClick={() => {
+          setCharacter(row.original);
+          setOpenDrawer(true);
+        }}
+      >
+        {cell.getValue()}
+      </Button>
+    ),
   }),
   ...(canDelete
     ? [

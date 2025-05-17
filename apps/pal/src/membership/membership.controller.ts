@@ -217,7 +217,7 @@ export class MembershipController {
     if (!deviceGiftCard) {
       throw new PreconditionFailedException({
         code: errCodes.DEVICE_GIFT_CARD_NOT_FOUND,
-        message: `Device gift card not found.`,
+        message: "Device gift card not found.",
         details: [
           {
             field: "code",
@@ -234,7 +234,7 @@ export class MembershipController {
     ) {
       throw new PreconditionFailedException({
         code: errCodes.DEVICE_GIFT_CARD_EXPIRED,
-        message: `Device gift card has expired.`,
+        message: "Device gift card has expired.",
         details: [
           {
             field: "code",
@@ -247,7 +247,7 @@ export class MembershipController {
     if (deviceGiftCard.sn) {
       throw new PreconditionFailedException({
         code: errCodes.DEVICE_GIFT_CARD_ALREADY_USED,
-        message: `Device gift card has been used.`,
+        message: "Device gift card has been used.",
         details: [
           {
             field: "code",
@@ -276,7 +276,7 @@ export class MembershipController {
     if (!redeemableSn) {
       throw new PreconditionFailedException({
         code: errCodes.REDEEMABLE_VIRTUAL_DEVICE_NOT_FOUND,
-        message: `Redeemable virtual device not found.`,
+        message: "Redeemable virtual device not found.",
         details: [
           {
             field: "uid",
@@ -292,7 +292,7 @@ export class MembershipController {
     if (!plan) {
       throw new PreconditionFailedException({
         code: errCodes.PLAN_NOT_FOUND,
-        message: `Plan not found.`,
+        message: "Plan not found.",
         details: [
           {
             field: "planId",
@@ -369,11 +369,13 @@ export class MembershipController {
       if (!gearCheckInRecordId) {
         throw new BadRequestException({
           code: errCodes.GEAR_CHECK_IN_RECORD_REQUIRED,
-          message: `Gear check in record id is required while type is GEAR_CHECK_IN.`,
+          message:
+            "Gear check in record id is required while type is GEAR_CHECK_IN.",
           details: [
             {
               field: "gearCheckInRecordId",
-              message: `Gear check in record id is required while type is GEAR_CHECK_IN.`,
+              message:
+                "Gear check in record id is required while type is GEAR_CHECK_IN.",
             },
           ],
         });
@@ -399,11 +401,13 @@ export class MembershipController {
       if (!userCheckInRecordId) {
         throw new BadRequestException({
           code: errCodes.USER_CHECK_IN_RECORD_REQUIRED,
-          message: `User check in record id is required while type is USER_CHECK_IN.`,
+          message:
+            "User check in record id is required while type is USER_CHECK_IN.",
           details: [
             {
               field: "userCheckInRecordId",
-              message: `User check in record id is required while type is USER_CHECK_IN.`,
+              message:
+                "User check in record id is required while type is USER_CHECK_IN.",
             },
           ],
         });
@@ -423,7 +427,10 @@ export class MembershipController {
         });
       }
     }
-    return { virtualDeviceId, gearId };
+    return {
+      virtualDeviceId,
+      gearId,
+    };
   }
 
   /**

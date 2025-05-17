@@ -11,7 +11,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: AchievementType.name, schema: AchievementTypeSchema },
+      {
+        name: AchievementType.name,
+        schema: AchievementTypeSchema,
+      },
     ]),
   ],
   controllers: [AchievementTypeController],

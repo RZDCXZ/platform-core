@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-
 import { getAd } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { EditPortalAd } from "./edit-ad";
 import { EditPortalAdProvider } from "./use-edit-ad";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "编辑广告图片 - Portal 设置",
@@ -24,7 +24,10 @@ async function EditPortalAdPage() {
           label: "广告图片",
           path: routes.apps.portalWebsiteConfig.ad.index.path,
         },
-        { label: "编辑", active: true },
+        {
+          label: "编辑",
+          active: true,
+        },
       ]}
       title="编辑广告图片"
     >

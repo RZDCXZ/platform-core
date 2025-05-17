@@ -12,6 +12,9 @@ export class UploadFileDto {
   /**
    * 文件
    */
-  @ApiProperty({ type: "string", format: "binary" })
+  @ApiProperty({
+    type: "string",
+    format: "binary",
+  })
   file: Express.Multer.File;
 }

@@ -57,8 +57,14 @@ export class TunedLLMDoc {
    * 敏感数据
    */
   @IsString()
-  @ApiProperty({ type: String, writeOnly: true })
-  @Prop({ type: String, select: false })
+  @ApiProperty({
+    type: String,
+    writeOnly: true,
+  })
+  @Prop({
+    type: String,
+    select: false,
+  })
   secrets: string;
 }
 

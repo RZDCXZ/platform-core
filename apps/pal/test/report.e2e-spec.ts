@@ -1,4 +1,6 @@
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -6,20 +8,25 @@ import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
-import { ReportStatus } from "src/report";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { PresetPromptModule } from "src/preset-prompt";
+import { ReportModule, ReportStatus } from "src/report";
 import { CreateReportDto } from "src/report/dto/create-report.dto";
-import { TtsModel, TtsModelService } from "src/tts-model";
+import { SubscriptionModule } from "src/subscription";
+import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
+import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDeviceService } from "src/virtual-device";
-import { Voice, VoiceService } from "src/voice";
+import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
+import { Voice, VoiceModule, VoiceService } from "src/voice";
 
 import { mockUser } from "./factory/user";
 
@@ -38,12 +45,52 @@ describe("create-report (e2e)", () => {
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        VirtualDeviceModule,
+        DeviceLogModule,
+        TtsModelModule,
+        VoiceModule,
+        ReportModule,
+        EventEmitterModule.forRoot(),
+        PresetPromptModule,
+        SubscriptionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .overrideProvider(PendingRenewSubscriptionProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new PendingRenewSubscriptionProcessor(
+            service,
+            queue,
+          );
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -79,7 +126,7 @@ describe("create-report (e2e)", () => {
     await app.close();
   });
 
-  it(`report manage`, async () => {
+  it("report manage", async () => {
     const virtualDevice = await virtualDeviceService.create({
       uid: user.id,
       name: "character name",
@@ -173,7 +220,7 @@ describe("create-report (e2e)", () => {
 
     // 创建报告
     const createResp = await request(app.getHttpServer())
-      .post(`/reports`)
+      .post("/reports")
       .send(mockReport)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

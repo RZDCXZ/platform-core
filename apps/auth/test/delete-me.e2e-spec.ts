@@ -1,14 +1,19 @@
+import fs from "fs";
+
 import { INestApplication } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config/settings";
-import { SessionService } from "src/session";
-import { UserService } from "src/user";
+import { MeModule } from "src/me";
+import { SessionModule, SessionService } from "src/session";
+import { UserModule, UserService } from "src/user";
 
 describe("Delete me (e2e)", () => {
   let app: INestApplication;
@@ -19,7 +24,28 @@ describe("Delete me (e2e)", () => {
     const mongoUrl = `${settings.mongo.testBaseUrl}/delete-me-e2e`;
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
+        AuthModule,
+        UserModule,
+        SessionModule,
+        MeModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -34,7 +60,7 @@ describe("Delete me (e2e)", () => {
     await app.close();
   });
 
-  it(`clear user`, async () => {
+  it("clear user", async () => {
     const user = await userService.upsert({
       username: "test-user",
       ns: "test-ns",

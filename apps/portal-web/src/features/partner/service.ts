@@ -4,6 +4,7 @@ import { portal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toPartner } from "./dto";
+
 import type {
   CreatePartnerDto,
   ListPartnerQuery,

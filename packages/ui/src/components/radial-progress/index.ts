@@ -1,5 +1,6 @@
-import type { RadialProgressProps } from "./radial-progress";
 import RadialProgress from "./radial-progress";
+
+import type { RadialProgressProps } from "./radial-progress";
 
 export { RadialProgress };
 

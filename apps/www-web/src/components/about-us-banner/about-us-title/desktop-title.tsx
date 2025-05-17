@@ -2,7 +2,6 @@
 
 import { t } from "@lingui/macro";
 import Image from "next/image";
-
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
@@ -20,9 +19,9 @@ export function AboutUsTitle({ lang, imageUrl }: ComponentProps) {
   const titleLeading = lang === "en" ? 81 : 66;
 
   return (
-    <div className=" customMobile:hidden w-full flex flex-col justify-start items-center bg-white text-black">
+    <div className="customMobile:hidden flex w-full flex-col items-center justify-start bg-white text-black">
       <div
-        className="w-full flex flex-col justify-center items-center"
+        className="flex w-full flex-col items-center justify-center"
         style={{ scale }}
       >
         <div
@@ -32,7 +31,7 @@ export function AboutUsTitle({ lang, imageUrl }: ComponentProps) {
           }}
         >
           <MagicWords
-            className=" flex justify-start items-center font-bold"
+            className="flex items-center justify-start font-bold"
             delay={0.05}
             fontSize={titleFontSize}
             fromColor="black"
@@ -43,7 +42,7 @@ export function AboutUsTitle({ lang, imageUrl }: ComponentProps) {
         </div>
 
         <div
-          className={`text-[24px]  w-full text-center ${lang === "en" ? " font-light" : ""} ${subLeading}`}
+          className={`w-full text-center text-[24px] ${lang === "en" ? "font-light" : ""} ${subLeading}`}
           style={{
             paddingTop: mt1,
           }}
@@ -54,7 +53,7 @@ export function AboutUsTitle({ lang, imageUrl }: ComponentProps) {
 
       <Image
         alt="about us"
-        className="pl-[150px] pr-[150px]"
+        className="px-[150px]"
         height={711}
         src={imageUrl || "/assets/about-us/about-us-main.svg"}
         style={{

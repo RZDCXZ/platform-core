@@ -1,6 +1,5 @@
-import type { DeviceGiftCard as BaseDeviceGiftCard } from "@haivivi/pal-sdk-ts-fetch";
-
 import type { DeviceGiftCard } from "./type";
+import type { DeviceGiftCard as BaseDeviceGiftCard } from "@haivivi/pal-sdk-ts-fetch";
 
 export function toDeviceGiftCard(
   deviceGiftCard: BaseDeviceGiftCard,

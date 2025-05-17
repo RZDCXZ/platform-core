@@ -62,7 +62,7 @@ export class VerifyIdentityService {
     }
     throw new InternalServerErrorException({
       code: errCodes.INTERNAL_ERROR,
-      message: `Internal server error`,
+      message: "Internal server error",
     });
   }
 }

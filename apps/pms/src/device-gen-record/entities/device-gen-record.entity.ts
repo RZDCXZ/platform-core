@@ -44,7 +44,11 @@ export class DeviceGenRecordDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: DeviceMfr.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: DeviceMfr.name,
+    autopopulate: true,
+  })
   mfr: DeviceMfr;
 
   /**
@@ -52,7 +56,11 @@ export class DeviceGenRecordDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: DeviceSeries.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: DeviceSeries.name,
+    autopopulate: true,
+  })
   series: DeviceSeries;
 
   /**
@@ -60,7 +68,11 @@ export class DeviceGenRecordDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: DeviceSeller.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: DeviceSeller.name,
+    autopopulate: true,
+  })
   seller: DeviceSeller;
 
   /**

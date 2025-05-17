@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updqateUserById } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -25,7 +24,11 @@ const useHook = ({ user, roles }: HookProp) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const roleOptions = useMemo(
-    () => roles.map((role) => ({ label: getRoleText(role), value: role })),
+    () =>
+      roles.map((role) => ({
+        label: getRoleText(role),
+        value: role,
+      })),
     [roles],
   );
 

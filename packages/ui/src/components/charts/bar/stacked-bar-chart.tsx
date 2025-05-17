@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface StackedBarChartProps {
   className?: string;
@@ -22,8 +22,8 @@ function StackedBarChart({
   xData,
   title,
 }: StackedBarChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -67,8 +67,9 @@ function StackedBarChart({
         },
       },
       series,
-    };
-  }, [theme, series, colors, title, xData]);
+    }),
+    [theme, series, colors, title, xData],
+  );
 
   return (
     <div className={cn("stacked-bar-chart", className)}>

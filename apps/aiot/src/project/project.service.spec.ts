@@ -73,7 +73,10 @@ describe("ProjectService", () => {
       const project = await service.create(owner, mockProject);
 
       expect(project).toBeDefined();
-      expect(project).toMatchObject({ ...mockProject, owner });
+      expect(project).toMatchObject({
+        ...mockProject,
+        owner,
+      });
 
       await service.create(owner, { key: "test-counter1" });
       const counterProject = await service.create(owner, {
@@ -130,7 +133,10 @@ describe("ProjectService", () => {
       const found = await service.get(project.id);
 
       expect(found).toBeDefined();
-      expect(found).toMatchObject({ ...mockProject, owner });
+      expect(found).toMatchObject({
+        ...mockProject,
+        owner,
+      });
     });
   });
 
@@ -141,12 +147,18 @@ describe("ProjectService", () => {
       const foundById = await service.getByKeyOrId(project.id);
 
       expect(foundById).toBeDefined();
-      expect(foundById).toMatchObject({ ...mockProject, owner });
+      expect(foundById).toMatchObject({
+        ...mockProject,
+        owner,
+      });
 
       const foundByKey = await service.getByKeyOrId(project.key);
 
       expect(foundByKey).toBeDefined();
-      expect(foundByKey).toMatchObject({ ...mockProject, owner });
+      expect(foundByKey).toMatchObject({
+        ...mockProject,
+        owner,
+      });
     });
   });
 
@@ -165,12 +177,21 @@ describe("ProjectService", () => {
     it.only("should upsert a project", async () => {
       const owner = new Types.ObjectId().toString();
       const key = "test-upsert";
-      const project = await service.upsert(owner, { key, desc: "11" });
+      const project = await service.upsert(owner, {
+        key,
+        desc: "11",
+      });
 
       expect(project).toBeDefined();
-      expect(project).toMatchObject({ key, desc: "11" });
+      expect(project).toMatchObject({
+        key,
+        desc: "11",
+      });
 
-      const project1 = await service.upsert(owner, { key, desc: "22" });
+      const project1 = await service.upsert(owner, {
+        key,
+        desc: "22",
+      });
       expect(project1.id).toBe(project.id);
       expect(project1.desc).toBe("22");
     });

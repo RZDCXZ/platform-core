@@ -1,19 +1,25 @@
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
-import { MembershipService } from "src/membership";
+import { MembershipModule, MembershipService } from "src/membership";
+import { SubscriptionModule } from "src/subscription";
+import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
 import { PalUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -29,12 +35,48 @@ describe("user check in (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        MembershipModule,
+        DeviceLogModule,
+        EventEmitterModule.forRoot(),
+        SubscriptionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .overrideProvider(PendingRenewSubscriptionProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new PendingRenewSubscriptionProcessor(
+            service,
+            queue,
+          );
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
     membershipService = moduleFixture.get<MembershipService>(MembershipService);
@@ -52,7 +94,7 @@ describe("user check in (e2e)", () => {
   });
 
   // 用户打卡
-  it(`use check in`, async () => {
+  it("use check in", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
@@ -64,7 +106,7 @@ describe("user check in (e2e)", () => {
     };
 
     const createResp = await request(app.getHttpServer())
-      .post(`/user-check-in-records`)
+      .post("/user-check-in-records")
       .send(createUserCheckInRecordDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -113,14 +155,20 @@ describe("user check in (e2e)", () => {
     // userCheckInRecordId 不存在
     await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@subtractPoint`)
-      .send({ ...subtractPointDto, userCheckInRecordId: "123" })
+      .send({
+        ...subtractPointDto,
+        userCheckInRecordId: "123",
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(400);
     const subtractResp = await request(app.getHttpServer())
       .post(`/memberships/${membership.id}/@subtractPoint`)
-      .send({ ...subtractPointDto, userCheckInRecordId: createResult.id })
+      .send({
+        ...subtractPointDto,
+        userCheckInRecordId: createResult.id,
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");

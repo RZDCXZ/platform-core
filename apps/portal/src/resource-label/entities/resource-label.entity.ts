@@ -52,7 +52,11 @@ export class ResourceLabelDoc {
    * 合作伙伴
    */
   @IsNotEmpty()
-  @Prop({ type: SchemaTypes.ObjectId, ref: Partner.name, autopopulate: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: Partner.name,
+    autopopulate: true,
+  })
   partner!: Partner;
 }
 
@@ -60,8 +64,14 @@ export const ResourceLabelSchema = helper(
   SchemaFactory.createForClass(ResourceLabelDoc),
 );
 ResourceLabelSchema.index(
-  { partner: 1, key: 1 },
-  { unique: true, partialFilterExpression: { key: { $exists: true } } },
+  {
+    partner: 1,
+    key: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: { key: { $exists: true } },
+  },
 );
 ResourceLabelSchema.plugin(autopopulate);
 

@@ -62,7 +62,11 @@ export class PalAppVoiceDoc {
   @IsOptional()
   @IsNumber({}, { each: true })
   @Type(() => Number)
-  @ApiProperty({ type: [Number], minItems: 128, maxItems: 2048 })
+  @ApiProperty({
+    type: [Number],
+    minItems: 128,
+    maxItems: 2048,
+  })
   @ArrayMinSize(128)
   @ArrayMaxSize(2048)
   showcaseAudioWaveSamples?: number[];

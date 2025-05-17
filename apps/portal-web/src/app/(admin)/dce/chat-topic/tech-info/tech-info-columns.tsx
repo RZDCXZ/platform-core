@@ -1,23 +1,22 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   EditableCellTextarea,
+  type UpdateFieldDto,
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import {
+  editChatTopicBaseInfoSchema,
+  editChatTopicTechInfoSchema,
+} from "@/app/(admin)/dce/chat-topic/schema";
 import type { ChatTopic } from "@/features/chat-topics";
-import { editChatTopicBaseInfoSchema, editChatTopicTechInfoSchema } from "../schema";
-
-
 
 const columnHelper = createColumnHelper<ChatTopic>();
-
-
 
 export const getTechInfoColumns = ({
   handleUpdate,
@@ -32,11 +31,13 @@ export const getTechInfoColumns = ({
 }) => [
   columnHelper.accessor("title", {
     header: "标题",
-    cell: ({ cell, row }) => (
+    size: 300,
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="title"
         rowIndex={row.index}
         schema={editChatTopicBaseInfoSchema.shape.title}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -44,12 +45,13 @@ export const getTechInfoColumns = ({
   }),
   columnHelper.accessor("prompt", {
     header: "提示词",
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="prompt"
         rowIndex={row.index}
         schema={editChatTopicTechInfoSchema.shape.prompt}
         title="提示词"
+        table={table}
         updateField={handleUpdate}
         value={getValue()}
       />
@@ -57,17 +59,21 @@ export const getTechInfoColumns = ({
   }),
   columnHelper.accessor("tunedLLM", {
     header: "预训练大模型",
-    cell: ({ row }) => (
+    size: 400,
+    cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="tunedLLMId"
+        dataFieldName="tunedLLM"
         editorProps={{
           options: tunedLlmOptions,
-          className: "w-full !min-w-24",
+          className: "w-full !w-[400px]",
           placeholder: "请选择预训练大模型",
         }}
         rowIndex={row.index}
         schema={editChatTopicTechInfoSchema.shape.tunedLLMId}
+        table={table}
         updateField={handleUpdate}
+        valueTransformForTable={(value) => (value ? { id: value } : null)}
         value={row.original.tunedLLM?.id || "--"}
       />
     ),

@@ -13,7 +13,10 @@ import { InvitationService } from "./invitation.service";
   imports: [
     DeviceLogModule,
     MongooseModule.forFeature([
-      { name: Invitation.name, schema: InvitationSchema },
+      {
+        name: Invitation.name,
+        schema: InvitationSchema,
+      },
     ]),
     VirtualDeviceModule,
     UserModule,

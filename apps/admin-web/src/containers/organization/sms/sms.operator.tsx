@@ -36,11 +36,13 @@ const SmsOperator: React.FC<SmsOperatorProps> = ({ value, onChange, style }) => 
   }, [sms]);
 
   const changeStatus = (status: SmsStatus) => {
-    const newSms = {
-      ...sms,
-      status,
-    };
-    setSms(newSms);
+    setSms((sms) => {
+      const newSms = {
+        ...sms,
+        status,
+      };
+      return newSms;
+    });
   };
 
   const menuItems = React.useMemo(() => {

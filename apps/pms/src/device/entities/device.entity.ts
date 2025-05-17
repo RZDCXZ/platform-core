@@ -83,7 +83,10 @@ export class StockStateDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceStockStatus)
-  @ApiProperty({ enum: DeviceStockStatus, enumName: "DeviceStockStatus" })
+  @ApiProperty({
+    enum: DeviceStockStatus,
+    enumName: "DeviceStockStatus",
+  })
   @Prop()
   status: DeviceStockStatus;
 
@@ -92,7 +95,10 @@ export class StockStateDoc {
    */
   @IsOptional()
   @IsEnum(StockTxnOutboundType)
-  @ApiProperty({ enum: StockTxnOutboundType, enumName: "StockTxnOutboundType" })
+  @ApiProperty({
+    enum: StockTxnOutboundType,
+    enumName: "StockTxnOutboundType",
+  })
   @Prop()
   outboundType?: StockTxnOutboundType;
 
@@ -101,7 +107,11 @@ export class StockStateDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop({ type: String, ref: StockTxn.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: StockTxn.name,
+    autopopulate: true,
+  })
   lastStockTxn: StockTxn;
 
   /**
@@ -109,7 +119,11 @@ export class StockStateDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: Reseller.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: Reseller.name,
+    autopopulate: true,
+  })
   reseller?: Reseller;
 
   @IsOptional()
@@ -168,7 +182,11 @@ export class DeviceDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: DeviceMfr.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: DeviceMfr.name,
+    autopopulate: true,
+  })
   mfr?: DeviceMfr;
 
   /**
@@ -184,7 +202,11 @@ export class DeviceDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: DeviceSeller.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: DeviceSeller.name,
+    autopopulate: true,
+  })
   seller?: DeviceSeller;
 
   /**
@@ -192,7 +214,11 @@ export class DeviceDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: DeviceSeries.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: DeviceSeries.name,
+    autopopulate: true,
+  })
   series?: DeviceSeries;
 
   /**
@@ -200,7 +226,10 @@ export class DeviceDoc {
    */
   @IsNotEmpty()
   @IsEnum(DeviceStatus)
-  @ApiProperty({ enum: DeviceStatus, enumName: "DeviceStatus" })
+  @ApiProperty({
+    enum: DeviceStatus,
+    enumName: "DeviceStatus",
+  })
   @Prop()
   status: DeviceStatus;
 

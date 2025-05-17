@@ -173,7 +173,10 @@ export class PalAppChild {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
+  @ApiProperty({
+    enum: GenderEnum,
+    enumName: "Gender",
+  })
   gender?: Gender;
 
   /**
@@ -181,7 +184,10 @@ export class PalAppChild {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
+  @ApiProperty({
+    enum: GenderEnum,
+    enumName: "Gender",
+  })
   calcGender?: Gender;
 
   /**
@@ -558,7 +564,10 @@ export class PalAppVirtualDeviceDoc {
    */
   @IsOptional()
   @IsEnum(GenderEnum)
-  @ApiProperty({ enum: GenderEnum, enumName: "Gender" })
+  @ApiProperty({
+    enum: GenderEnum,
+    enumName: "Gender",
+  })
   @Prop()
   gender?: Gender;
 

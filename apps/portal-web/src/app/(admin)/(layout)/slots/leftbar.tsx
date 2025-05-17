@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
 import { cn } from "@repo/ui/helpers";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type SimpleBarCore from "simplebar-core";
+import { useEffect, useRef } from "react";
 import SimpleBar from "simplebar-react";
 import "simplebar-react/dist/simplebar.min.css";
 
 import { Logo } from "@/components/logo";
 import { useApplicationContext } from "@/contexts/application";
 import { routes } from "@/lib/route";
+
+import type SimpleBarCore from "simplebar-core";
 
 interface LeftbarProps {
   children: React.ReactNode;
@@ -52,7 +52,7 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
       </Link>
       <SimpleBar className="h-[calc(100vh-64px)] lg:h-full" ref={scrollRef}>
         <Link
-          className="font-normal text-gray-400 text-base px-6 pt-2 inline-block"
+          className="inline-block px-6 pt-2 text-base font-normal text-gray-400"
           href={routes.home.index.path}
         >
           返回 {scope}

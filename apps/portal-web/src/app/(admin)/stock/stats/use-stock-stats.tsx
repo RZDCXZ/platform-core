@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { generateItemsQueryString } from "@/app/(admin)/stock/stats/helper";
@@ -14,8 +13,9 @@ import type { StockTimeline } from "@/features/stock";
 import { generateQueryString, parseAndSetFormValues } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { StockStatsSearchSchemaType } from "./schema";
 import { stockStatsSearchSchema } from "./schema";
+
+import type { StockStatsSearchSchemaType } from "./schema";
 
 interface HookProp {
   resellers: Reseller[];
@@ -37,28 +37,35 @@ const useHook = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [itemsQueryString, setItemsQueryString] = useState("");
-  const { register, handleSubmit, reset, setValue, watch, formState } =
-    useForm<StockStatsSearchSchemaType>({
-      resolver: zodResolver(stockStatsSearchSchema),
-      defaultValues: {
-        reseller: [],
-        sellerNo: [],
-        seriesNo: [],
-        sku: [],
-        mfrNo: [],
-        lotNo: [],
-      },
-    });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+    getValues,
+    formState,
+  } = useForm<StockStatsSearchSchemaType>({
+    resolver: zodResolver(stockStatsSearchSchema),
+    defaultValues: {
+      reseller: [],
+      sellerNo: [],
+      seriesNo: [],
+      sku: [],
+      mfrNo: [],
+      lotNo: [],
+    },
+  });
   useEffect(() => {
     parseAndSetFormValues<StockStatsSearchSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
     setItemsQueryString(
       generateItemsQueryString(searchParams, sellers, mfrs, series),
     );
-  }, [searchParams, setValue, watch, sellers, mfrs, series]);
+  }, [searchParams, setValue, getValues, sellers, mfrs, series]);
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString(data);
     router.push(`?${queryString}`);

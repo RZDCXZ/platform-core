@@ -6,7 +6,7 @@ export function toProvider(provider: BaseProvider): Provider {
   return {
     type: provider.type,
     status: provider.status,
-    projectId: provider.projectId,
+    project: provider.project,
     name: provider.name,
     code: provider.code,
     auth: provider.auth,
@@ -26,14 +26,17 @@ export function toProvider(provider: BaseProvider): Provider {
 export const providerStatusUiList = [
   { value: 'ACTIVE', text: '启用' },
   { value: 'INACTIVE', text: '禁用' },
-  { value: 'ERROR', text: '错误' },
+  { value: 'ERROR', text: 'ERROR' },
 ];
 export const toProviderStatusText = (status: ProviderStatus) =>
   providerStatusUiList.find((item) => item.value === status)?.text;
-export const providerTypeUiList = [
+export const providerTypeUiList: { value: ProviderType; text: string }[] = [
   { value: 'JIGUANG', text: '极光' },
   { value: 'UMENG', text: '友盟' },
   { value: 'HUOSHAN', text: '火山云' },
+  { value: 'ALI_YUN', text: '阿里云' },
+  { value: 'NODE_MAILER', text: 'NODE_MAILER' },
+  { value: 'POSTMARK', text: 'POSTMARK' },
 ];
 export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;
 

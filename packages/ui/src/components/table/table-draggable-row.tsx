@@ -1,14 +1,13 @@
 "use client";
 
-import type { CSSProperties, ReactElement } from "react";
-import { forwardRef } from "react";
-
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
 
 import type { TableRowProps } from "./table-row";
+import type { CSSProperties, ReactElement } from "react";
 
 export type TableDraggableRowProps = TableRowProps;
 
@@ -36,7 +35,7 @@ const TableDraggableRow = forwardRef<
     transition,
     opacity: isDragging ? 0.8 : 1,
     zIndex: isDragging ? 1 : 0,
-    position: "relative",
+    position: isDragging ? "relative" : "static",
   };
 
   return (

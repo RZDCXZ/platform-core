@@ -1,7 +1,7 @@
+/* eslint-disable @typescript-eslint/restrict-plus-operands -- 历史遗留问题 */
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
 import useOnScreen from "src/hooks/use-on-screen";
 
 import styles from "./magic.module.css";
@@ -48,7 +48,7 @@ export default function MagicWords({
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible] = useOnScreen(ref);
   const [isShowOnce, setIsShowOnce] = useState(false);
-  const clsN = className || `w-full flex justify-center items-center font-bold`;
+  const clsN = className || "w-full flex justify-center items-center font-bold";
   const length = text.length;
   const { r: fromR, g: fromG, b: fromB } = hexToRGB(fromColor);
   const { r: endR, g: endG, b: endB } = hexToRGB(endColor);
@@ -105,8 +105,8 @@ export default function MagicWords({
         }
         return (
           <div
-            className={`${fadeInClass} opacity-0 ${char === " " ? "whitespace-pre" : ""} flex-shrink`}
-            key={index}
+            className={`${fadeInClass} opacity-0 ${char === " " ? "whitespace-pre" : ""} shrink`}
+            key={`${index + 1}`}
             style={{ animationDelay: `${totalDelay + index * delay}s` }}
           >
             <div

@@ -11,7 +11,10 @@ import { SMSTemplateService } from "./sms-template.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: SMSTemplate.name, schema: SMSTemplateSchema },
+      {
+        name: SMSTemplate.name,
+        schema: SMSTemplateSchema,
+      },
     ]),
     ProjectModule,
     ProviderModule,

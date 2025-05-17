@@ -1,5 +1,4 @@
 import { PencilLineIcon } from "@repo/ui/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { getAppList } from "@/app/(admin)/portal-website-config/action";
@@ -8,6 +7,8 @@ import { PermissionGuard } from "@/components/permission-guard";
 import { routes } from "@/lib/route";
 
 import { PortalAppListTable } from "./app-table";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "APP 列表 - Portal 设置",
@@ -23,13 +24,18 @@ async function PortalApplicationPage() {
           label: "Portal 设置",
           path: routes.apps.portalWebsiteConfig.index.path,
         },
-        { label: "APP 列表", active: true },
+        {
+          label: "APP 列表",
+          active: true,
+        },
       ]}
       title={
         <div className="flex items-center justify-start gap-2">
           <div>APP 列表</div>
           <PermissionGuard
-            requiredPermissions={routes.apps.portalWebsiteConfig.app.edit.permissions}
+            requiredPermissions={
+              routes.apps.portalWebsiteConfig.app.edit.permissions
+            }
           >
             <Link href={routes.apps.portalWebsiteConfig.app.edit.path}>
               <PencilLineIcon

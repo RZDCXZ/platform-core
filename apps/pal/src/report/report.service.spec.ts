@@ -211,7 +211,7 @@ describe("ReportService", () => {
       const report = await reportService.create(toBeCreated);
 
       expect(report).toBeDefined();
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(report).toMatchObject({
         ...rest,
@@ -230,7 +230,7 @@ describe("ReportService", () => {
       const updateDoc = { title: "test2" };
       const updated = await reportService.update(report.id, updateDoc);
       expect(updated).toBeDefined();
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(report).toMatchObject({
         ...rest,
@@ -276,7 +276,7 @@ describe("ReportService", () => {
       const report = await reportService.create(toBeCreated);
       const found = await reportService.get(report.id);
       expect(found).toBeDefined();
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(found).toMatchObject({
         ...rest,
@@ -294,7 +294,7 @@ describe("ReportService", () => {
       const report = await reportService.create(toBeCreated);
       const deleted = await reportService.delete(report.id);
       expect(deleted).toBeDefined();
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
       const { virtualDeviceId, ...rest } = toBeCreated;
       expect(deleted).toMatchObject({
         ...rest,

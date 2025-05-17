@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import {
   formatTime,
   getFormattedPhoneNumber,
@@ -17,6 +15,7 @@ import {
 } from "@repo/ui/description";
 import { Drawer } from "@repo/ui/drawer";
 import { Loading } from "@repo/ui/loading";
+import { useState } from "react";
 
 import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
 
@@ -66,9 +65,9 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
         }}
         open={open}
         side={
-          <div className="flex flex-col h-full bg-white p-4 w-[400px]">
+          <div className="flex h-full w-[400px] flex-col bg-white p-4">
             {isLoading ? (
-              <div className="flex justify-center items-center w-full h-full">
+              <div className="flex size-full items-center justify-center">
                 <Loading color="primary" />
               </div>
             ) : (
@@ -147,12 +146,12 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                       </DescriptionItem>
                     </DescriptionContent>
                   ) : (
-                    <div className="flex justify-center items-center min-h-40">
+                    <div className="flex min-h-40 items-center justify-center">
                       无数据
                     </div>
                   )}
                 </Description>
-                <div className="mt-auto flex justify-end mr-4">
+                <div className="mr-4 mt-auto flex justify-end">
                   <Button
                     className="!rounded-lg"
                     color="primary"
@@ -171,7 +170,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
         sideClassName="z-[50]"
       >
         <span
-          className="text-[#2962FF] cursor-pointer hover:underline"
+          className="cursor-pointer text-[#2962FF] hover:underline"
           onClick={handleOpenDrawer}
         >
           {userId ? userId.slice(-6) : "--"}

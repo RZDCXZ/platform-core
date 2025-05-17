@@ -19,6 +19,7 @@ export class HourlyAggregationProcessor implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    // eslint-disable-next-line no-console -- for debugging
     console.log(`Scheduling hourly job: ${ACTION_AGGREGATE_HOURLY}`);
     // 每小时执行一次
     await this.queue.add(
@@ -36,10 +37,10 @@ export class HourlyAggregationProcessor implements OnModuleInit {
     };
 
     try {
-      job.log(`job started`);
+      job.log("job started");
       await this.dataAggScheduleService.hourlyAggregation();
-      job.log(`hourlyAggregation executed`);
-      job.log(`job finished`);
+      job.log("hourlyAggregation executed");
+      job.log("job finished");
     } catch (e) {
       result.success = false;
       result.message = (e as any).message;

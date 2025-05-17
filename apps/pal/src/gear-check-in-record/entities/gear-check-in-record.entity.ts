@@ -99,6 +99,10 @@ export class GearCheckInRecord extends IntersectionType(
 export type GearCheckInRecordDocument = GearCheckInRecordDoc & Document;
 
 GearCheckInRecordSchema.index(
-  { gearId: 1, type: 1, checkInAt: 1 },
+  {
+    gearId: 1,
+    type: 1,
+    checkInAt: 1,
+  },
   { unique: true },
 );

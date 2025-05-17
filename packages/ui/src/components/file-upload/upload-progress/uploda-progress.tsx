@@ -1,14 +1,17 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
 "use client";
 
-import { useEffect } from "react";
-
 import {
   FILE_STATES,
   useBatchAddListener,
   useItemFinalizeListener,
   useItemProgressListener,
 } from "@rpldy/uploady";
+import { useEffect } from "react";
+
+import { useFileUpload } from "../use-file-upload";
+import { FileList } from "./file-list";
+import { MediaCardList } from "./media-card-list";
 
 import type {
   ListType,
@@ -17,10 +20,6 @@ import type {
   UploadResponse,
   UploadsState,
 } from "../types";
-import { useFileUpload } from "../use-file-upload";
-
-import { FileList } from "./file-list";
-import { MediaCardList } from "./media-card-list";
 
 interface UploadProgressProps {
   onUploadDone?: (files: UploadFile[]) => void;
@@ -48,7 +47,6 @@ export function UploadProgress({
       const newUploads = { ...prevUploads };
       batch.items.forEach((item) => {
         const id = replaceFileId || item.id;
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 通过 URL 上传时，file 是 undefind
         if (item.file) {
           newUploads[id] = {
             name: item.file.name || "未知文件",
@@ -83,13 +81,11 @@ export function UploadProgress({
   // 上传进度
   const progressData = useItemProgressListener();
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- progressData 可能为 undefined
     if (!progressData || !progressData.completed) return;
     setUploads((prevUploads) => {
       const id = replaceFileId || progressData.id;
       const upload = prevUploads[id];
       if (
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- upload 可能为 undefined
         !upload ||
         upload.state === FILE_STATES.FINISHED ||
         upload.state === FILE_STATES.ERROR
@@ -118,7 +114,6 @@ export function UploadProgress({
       const updatedUploads = {
         ...prevUploads,
         [id]: {
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- prevUploads[item.id] 可能为 undefined
           ...(prevUploads[id] || {
             name: item.file.name || "未知文件",
             progress: [100],
@@ -131,9 +126,9 @@ export function UploadProgress({
       };
 
       // ✅ 检查是否全部上传完成
-      const allDone = Object.values(updatedUploads).every((file) => {
-        return file.state === FILE_STATES.FINISHED;
-      });
+      const allDone = Object.values(updatedUploads).every(
+        (file) => file.state === FILE_STATES.FINISHED,
+      );
 
       if (allDone) {
         const values = Object.values(updatedUploads);
@@ -167,7 +162,7 @@ export function UploadProgress({
     const file = uploads[id];
     setUploads((prev) => {
       const next = { ...prev };
-      const { [id]: _, ...rest } = next;
+      const { [id]: _, ...rest } = next; // eslint-disable-line @typescript-eslint/no-unused-vars -- _ 是占位符
       return rest;
     });
     if (onDelete && file?.url) {

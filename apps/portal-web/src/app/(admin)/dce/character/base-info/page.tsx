@@ -1,24 +1,24 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import type { Metadata } from "next";
 
 import {
   listAllCharacters,
   listAllSeries,
   listAllTags,
 } from "@/app/(admin)/dce/character/action";
-import { BaseInfoTable } from "./base-info-table";
-import BaseInfoSearchBar from "./base-info-search";
 import { CharacterProvider } from "@/app/(admin)/dce/character/use-character";
 import { PageTitle } from "@/components/page-title";
 import {
   CharacterTypeEnum,
   type ListCharactersQuery,
   type Tag,
-  type TunedLLM,
 } from "@/features/character";
-import type { Voice } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
+
+import BaseInfoSearchBar from "./base-info-search";
+import { BaseInfoTable } from "./base-info-table";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "基本信息 - 数字内容编辑 - Portal",
@@ -50,11 +50,17 @@ export default async function InfoPage({
   const { data: series } = await listAllSeries();
 
   return (
-    <div className="h-[calc(100vh-104px)] overflow-hidden flex flex-col gap-y-4">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
-          { label: "数字内容编辑", active: true },
-          { label: "角色编辑", active: true },
+          {
+            label: "数字内容编辑",
+            active: true,
+          },
+          {
+            label: "角色编辑",
+            active: true,
+          },
         ]}
         title="角色编辑"
       />
@@ -72,7 +78,7 @@ export default async function InfoPage({
         tags={tags}
         total={characterRes.data?.total || 0}
       >
-        <div className="flex flex-col flex-grow overflow-hidden gap-y-4">
+        <div className="flex grow flex-col gap-y-4 overflow-hidden">
           <BaseInfoSearchBar />
           <BaseInfoTable />
         </div>

@@ -1,7 +1,8 @@
-import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
+import type { HTMLAttributes } from "react";
 
 // eslint-disable-next-line @typescript-eslint/ban-types -- 模板遗留问题，暂时忽略
 export type TimelineMiddleProps = HTMLAttributes<HTMLDivElement> & {};

@@ -24,6 +24,10 @@ import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
+import {
+  ProjectGuardModule,
+  WithProjectGuard,
+} from "src/project/project.guard";
 
 import { CreateRecipientDto } from "./dto/create-recipient.dto";
 import { ListRecipientQuery } from "./dto/list-recipient.dto";
@@ -45,6 +49,7 @@ export class RecipientController {
     description: "Create recipient.",
     type: Recipient,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.RECIPIENT })
   @Post()
   async create(@Body() createDto: CreateRecipientDto) {
     const recipient = await this.recipientService.create(createDto);
@@ -105,6 +110,7 @@ export class RecipientController {
     description: "Update recipient.",
     type: Recipient,
   })
+  @WithProjectGuard({ module: ProjectGuardModule.RECIPIENT })
   @Patch(":recipientId")
   async update(
     @Param("recipientId") recipientId: string,

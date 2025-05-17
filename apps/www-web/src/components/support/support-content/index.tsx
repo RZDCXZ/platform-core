@@ -1,11 +1,12 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- 历史遗留问题 */
 "use client";
-
-import type { CSSProperties } from "react";
 
 import { Disclosure, Transition } from "@headlessui/react";
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
+import type { CSSProperties } from "react";
 import type { FaqItem, FaqSection } from "src/features/pms";
 
 interface ComponentProps {
@@ -28,27 +29,27 @@ function FaqContainer({
   return (
     <Disclosure
       as="div"
-      className="flex flex-col justify-start items-start w-full border-b-[1px] border-[#C2C2C2] border-dashed animate__animated animate__fadeInUp"
+      className="animate__animated animate__fadeInUp flex w-full flex-col items-start justify-start border-b border-dashed border-[#C2C2C2]"
       style={style}
     >
       {({ open }) => (
         <>
           <Disclosure.Button
             as="div"
-            className="flex flex-col justify-center items-start w-full"
+            className="flex w-full flex-col items-start justify-center"
           >
-            <div className=" h-8" />
-            <div className="w-full flex justify-between items-center">
-              <div className="font-medium text-[1em] leading-[1.2em] cursor-pointer">
+            <div className="h-8" />
+            <div className="flex w-full items-center justify-between">
+              <div className="cursor-pointer text-[1em] font-medium leading-[1.2em]">
                 {title}
               </div>
               {open ? (
-                <MinusIcon className="h-6 w-6 text-black cursor-pointer" />
+                <MinusIcon className="size-6 cursor-pointer text-black" />
               ) : (
-                <PlusIcon className="h-6 w-6 text-black cursor-pointer" />
+                <PlusIcon className="size-6 cursor-pointer text-black" />
               )}
             </div>
-            <div className=" h-8" />
+            <div className="h-8" />
           </Disclosure.Button>
           <Transition
             enter="transition duration-100 ease-out"
@@ -60,24 +61,24 @@ function FaqContainer({
           >
             <Disclosure.Panel as="div">
               {faqs.map((faq, index) => (
-                <div key={index}>
-                  <div className="flex justify-start items-center text-[#2CADE4] text-[16px] leading-[24px] font-medium">
-                    <div className="h-2 w-2 rounded-full bg-[#2CADE4]" />
+                <div key={`${index + 1}`}>
+                  <div className="flex items-center justify-start text-[16px] font-medium leading-[24px] text-[#2CADE4]">
+                    <div className="size-2 rounded-full bg-[#2CADE4]" />
                     <div className="w-2" />
                     <div>{faq.question}</div>
                   </div>
-                  <div className=" h-2" />
+                  <div className="h-2" />
                   <div>
                     <pre
-                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full text-wrap font-normal text-base leading-6`}
+                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full text-wrap text-base font-normal leading-6`}
                     >
                       {faq.answer}
                     </pre>
-                    <div className=" h-8" />
+                    <div className="h-8" />
                   </div>
                 </div>
               ))}
-              <div className=" h-2" />
+              <div className="h-2" />
             </Disclosure.Panel>
           </Transition>
         </>
@@ -100,13 +101,13 @@ function FaqContainerWithMobile({
   return (
     <Disclosure
       as="div"
-      className="w-full mt-2 p-6 rounded-[1em] bg-[#F9F9F9] animate__animated animate__fadeInUp"
+      className="animate__animated animate__fadeInUp mt-2 w-full rounded-[1em] bg-[#F9F9F9] p-6"
       style={style}
     >
       {({ open }) => (
         <>
           <Disclosure.Button className="group flex w-full items-center justify-between">
-            <span className="w-4/5 text-left text-[0.9em] leading-[1.3em] font-bold">
+            <span className="w-4/5 text-left text-[0.9em] font-bold leading-[1.3em]">
               {title}
             </span>
             <ChevronDownIcon className={`size-5 ${open && "rotate-180"}`} />
@@ -122,17 +123,17 @@ function FaqContainerWithMobile({
             <Disclosure.Panel className="mt-5">
               {faqs.map((faq, index) => (
                 <div key={faq.question}>
-                  <div className="flex justify-start items-center text-[#2CADE4]">
-                    <div className="h-2 w-2 rounded-full bg-[#2CADE4]" />
+                  <div className="flex items-center justify-start text-[#2CADE4]">
+                    <div className="size-2 rounded-full bg-[#2CADE4]" />
                     <div className="w-2" />
-                    <div className="text-[0.7em] leading-[1.5em] font-semibold">
+                    <div className="text-[0.7em] font-semibold leading-[1.5em]">
                       {faq.question}
                     </div>
                   </div>
-                  <div className=" h-2" />
+                  <div className="h-2" />
                   <div>
                     <pre
-                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full text-wrap font-normal text-[0.7em] leading-[1.5em]`}
+                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full text-wrap text-[0.7em] font-normal leading-[1.5em]`}
                     >
                       {faq.answer}
                     </pre>
@@ -227,11 +228,11 @@ export function SupportContent({ lang, dict, supportData }: ComponentProps) {
 
   const faqsList = supportData || getFaqsList(dict);
   return (
-    <div className="w-full flex justify-center items-center bg-white text-black">
-      <div className="w-[32em] flex flex-col justify-center items-center">
+    <div className="flex w-full items-center justify-center bg-white text-black">
+      <div className="flex w-[32em] flex-col items-center justify-center">
         <div className="h-[2.6em]" />
         <div
-          className="w-full text-start font-bold text-[1em] leading-[1.3em] animate__animated animate__fadeInUp"
+          className="animate__animated animate__fadeInUp w-full text-start text-[1em] font-bold leading-[1.3em]"
           style={{ animationDelay: "1s" }}
         >
           {dict["Support faqs"]}
@@ -257,7 +258,7 @@ export function SupportContentWithMobile({
   supportData,
 }: ComponentProps) {
   return (
-    <div className="w-[19.2em] flex flex-col justify-center items-center bg-white text-black">
+    <div className="flex w-[19.2em] flex-col items-center justify-center bg-white text-black">
       {supportData.map((faqs, index) => (
         <FaqContainerWithMobile
           faqs={faqs.items!}

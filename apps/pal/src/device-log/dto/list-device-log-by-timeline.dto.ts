@@ -17,6 +17,9 @@ export class ListDeviceLogByTimelineQuery extends OmitType(ListDeviceLogQuery, [
    */
   @IsOptional()
   @IsEnum(Sort)
-  @ApiProperty({ enum: Sort, enumName: "Sort" })
+  @ApiProperty({
+    enum: Sort,
+    enumName: "Sort",
+  })
   "_sort"?: Sort;
 }

@@ -181,7 +181,10 @@ export class PalAppReportDoc {
    */
   @IsOptional()
   @IsEnum(ReportStatusEnum)
-  @ApiProperty({ enum: ReportStatusEnum, enumName: "ReportStatus" })
+  @ApiProperty({
+    enum: ReportStatusEnum,
+    enumName: "ReportStatus",
+  })
   status?: ReportStatus;
 
   /**

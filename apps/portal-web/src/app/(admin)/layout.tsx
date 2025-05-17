@@ -20,8 +20,7 @@ async function Layout({ children }: { children: any }) {
         lightLogo={baseInfo?.logo || (lightLogo as string)}
         name={myInfo?.nickname || ""}
         partner={partner}
-        permissions={getPermissionsByRoles(
-          myInfo?.roles || [],)}
+        permissions={getPermissionsByRoles(myInfo?.roles || [])}
         scope={myInfo?.scope || ""}
       >
         {children}

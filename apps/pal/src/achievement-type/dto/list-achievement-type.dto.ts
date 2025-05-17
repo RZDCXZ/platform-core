@@ -10,9 +10,8 @@ import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { AchievementTypeDoc } from "../entities/achievement-type.entity";
-
 import { UpdateAchievementTypeDto } from "./update-achievement-type.dto";
+import { AchievementTypeDoc } from "../entities/achievement-type.entity";
 
 const sortParams = getSortParams(AchievementTypeDoc);
 

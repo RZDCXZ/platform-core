@@ -1,9 +1,19 @@
-import { toTriggerTypeText, Trigger, TriggerType } from "@/features/trigger";
-import { createColumnHelper, EditableCellInput, EditableCellSelect, UpdateFieldDto } from "@repo/ui/data-table";
-import { editTriggerInfoSchema } from "../../schema";
-import { TriggerWebsiteSettingEditCell } from "./trigger-website-setting-cell";
 import { Button } from "@repo/ui/button";
+import {
+  createColumnHelper,
+  EditableCellInput,
+  EditableCellSelect,
+  type UpdateFieldDto,
+} from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
+
+import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
+import {
+  toTriggerTypeText,
+  type Trigger,
+  type TriggerType,
+} from "@/features/trigger";
 
 const columnHelper = createColumnHelper<Trigger>();
 
@@ -23,11 +33,12 @@ export const getTriggerEditColumns = ({
 }) => [
   columnHelper.accessor("description", {
     header: "触发器描述",
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="description"
         rowIndex={row.index}
         schema={editTriggerInfoSchema.shape.description}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -35,11 +46,12 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("key", {
     header: "*唯一 KEY",
-    cell: ({ cell, row }) => (
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="key"
         rowIndex={row.index}
         schema={editTriggerInfoSchema.shape.key}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -47,7 +59,7 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("type", {
     header: "*触发器类型",
-    cell: ({ row, cell }) => (
+    cell: ({ row, cell, table }) => (
       <EditableCellSelect
         columnId="type"
         editorProps={{
@@ -58,6 +70,7 @@ export const getTriggerEditColumns = ({
         }}
         rowIndex={row.index}
         schema={editTriggerInfoSchema.shape.type}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -65,10 +78,11 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("websiteSettings", {
     header: "触发弹出页内容",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <TriggerWebsiteSettingEditCell
         setting={row.original.websiteSettings}
         id={row.original.id}
+        table={table}
       />
     ),
   }),
@@ -101,73 +115,73 @@ export const getTriggerEditColumns = ({
 ];
 
 export const triggerExportColumns = [
-    columnHelper.accessor("description", {
-      header: "触发器描述",
-    }),
-    columnHelper.accessor("key", {
-      header: "唯一 KEY",
-    }),
-    columnHelper.accessor((row) => toTriggerTypeText(row.type), {
-      id: "type",
-      header: "触发器类型",
-    }),
-    columnHelper.accessor(
-      (row) => row.websiteSettings?.h201?.avatar?.image?.url,
-      {
-        id: "avatarImage",
-        header: "头像图片",
-      },
-    ),
-    columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.gif?.url, {
-      id: "avatarGif",
-      header: "头像GIF",
-    }),
-    columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.riv?.url, {
-      id: "avatarRiv",
-      header: "头像RIV",
-    }),
-    columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.mp4?.url, {
-      id: "avatarMp4",
-      header: "头像视频",
-    }),
-    columnHelper.accessor(
-      (row) => row.websiteSettings?.h201?.signature?.image?.url,
-      {
-        id: "signatureImage",
-        header: "签名图片",
-      },
-    ),
-    columnHelper.accessor(
-      (row) => row.websiteSettings?.h201?.signature?.gif?.url,
-      {
-        id: "signatureGif",
-        header: "签名GIF",
-      },
-    ),
-    columnHelper.accessor(
-      (row) => row.websiteSettings?.h201?.signature?.riv?.url,
-      {
-        id: "signatureRiv",
-        header: "签名RIV",
-      },
-    ),
-    columnHelper.accessor(
-      (row) => row.websiteSettings?.h201?.signature?.mp4?.url,
-      {
-        id: "signatureMp4",
-        header: "签名视频",
-      },
-    ),
-    columnHelper.accessor((row) => row.websiteSettings?.h201?.audioUrl, {
-      id: "audioUrl",
-      header: "展示音频",
-    }),
-    columnHelper.accessor((row) => row.websiteSettings?.h201?.buyLink, {
-      id: "buyLink",
-      header: "购买链接",
-    }),
-    columnHelper.accessor((row) => row.websiteSettings?.redirectTo, {
-      id: "redirectTo",
-      header: "跳转链接",
-    }),
-  ];
+  columnHelper.accessor("description", {
+    header: "触发器描述",
+  }),
+  columnHelper.accessor("key", {
+    header: "唯一 KEY",
+  }),
+  columnHelper.accessor((row) => toTriggerTypeText(row.type), {
+    id: "type",
+    header: "触发器类型",
+  }),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.avatar?.image?.url,
+    {
+      id: "avatarImage",
+      header: "头像图片",
+    },
+  ),
+  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.gif?.url, {
+    id: "avatarGif",
+    header: "头像GIF",
+  }),
+  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.riv?.url, {
+    id: "avatarRiv",
+    header: "头像RIV",
+  }),
+  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.mp4?.url, {
+    id: "avatarMp4",
+    header: "头像视频",
+  }),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.signature?.image?.url,
+    {
+      id: "signatureImage",
+      header: "签名图片",
+    },
+  ),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.signature?.gif?.url,
+    {
+      id: "signatureGif",
+      header: "签名GIF",
+    },
+  ),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.signature?.riv?.url,
+    {
+      id: "signatureRiv",
+      header: "签名RIV",
+    },
+  ),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.signature?.mp4?.url,
+    {
+      id: "signatureMp4",
+      header: "签名视频",
+    },
+  ),
+  columnHelper.accessor((row) => row.websiteSettings?.h201?.audioUrl, {
+    id: "audioUrl",
+    header: "展示音频",
+  }),
+  columnHelper.accessor((row) => row.websiteSettings?.h201?.buyLink, {
+    id: "buyLink",
+    header: "购买链接",
+  }),
+  columnHelper.accessor((row) => row.websiteSettings?.redirectTo, {
+    id: "redirectTo",
+    header: "跳转链接",
+  }),
+];

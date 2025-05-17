@@ -2,21 +2,24 @@
 
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { useMemo } from "react";
-import { useChatTopic } from "../../use-chat-topic";
+
 import { useTrigger } from "@/app/(admin)/dce/chat-topic/trigger-info/use-trigger";
+import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+
 import { getTriggerEditColumns } from "./trigger-column";
 
-export const TriggerEditTable = () => {
-  const { canDelete } = useChatTopic();
-  const { handleUpdateTrigger, showDeleteConfirm, triggers, isLoading } =
-    useTrigger();
-  const columns = useMemo(() => {
-    return getTriggerEditColumns({
-      handleUpdate: handleUpdateTrigger,
-      onDelete: showDeleteConfirm,
-      canDelete,
-    });
-  }, [canDelete, handleUpdateTrigger, showDeleteConfirm]);
+export function TriggerEditTable() {
+  const { canDelete, canEdit } = useChatTopic();
+  const { handleUpdateTrigger, showDeleteConfirm, triggers } = useTrigger();
+  const columns = useMemo(
+    () =>
+      getTriggerEditColumns({
+        handleUpdate: handleUpdateTrigger,
+        onDelete: showDeleteConfirm,
+        canDelete,
+      }),
+    [canDelete, handleUpdateTrigger, showDeleteConfirm],
+  );
 
   return (
     <div className="flex-1 overflow-auto">
@@ -24,9 +27,9 @@ export const TriggerEditTable = () => {
         className="h-full"
         columns={columns}
         data={triggers}
-        loading={isLoading}
-        showPagination={false}
+        tableScroll={false}
+        context={{ disableEdit: !canEdit }}
       />
     </div>
   );
-};
+}

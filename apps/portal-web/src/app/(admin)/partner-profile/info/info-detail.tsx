@@ -23,9 +23,9 @@ function InfoDetail({ info }: { info: Partner | undefined }) {
               {info?.usciCode || "--"}
             </DescriptionItem>
             <DescriptionItem key="3" label="企业联系人:">
-              <div className="flex justify-start items-center gap-x-[14px]">
+              <div className="flex items-center justify-start gap-x-[14px]">
                 <span>{info?.contactName || "--"}</span>
-                <div className="flex justify-start items-center gap-x-[6px] text-black/35">
+                <div className="flex items-center justify-start gap-x-[6px] text-black/35">
                   <PhoneCall />
                   <span>{info?.contactNum || "--"}</span>
                 </div>
@@ -38,7 +38,7 @@ function InfoDetail({ info }: { info: Partner | undefined }) {
                   thumbnailClassName="!w-48 !h-fit"
                 />
               ) : (
-                <p className="text-sm text-base-content/80">暂无</p>
+                <p className="text-base-content/80 text-sm">暂无</p>
               )}
             </DescriptionItem>
           </DescriptionContent>

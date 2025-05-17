@@ -122,7 +122,10 @@ export class StockTxnApiRequest {
    */
   @IsOptional()
   @IsEnum(StockTxnOutboundType)
-  @ApiProperty({ enum: StockTxnOutboundType, enumName: "StockTxnOutboundType" })
+  @ApiProperty({
+    enum: StockTxnOutboundType,
+    enumName: "StockTxnOutboundType",
+  })
   @Prop()
   outboundType?: StockTxnOutboundType;
 }
@@ -212,7 +215,10 @@ export class StockTxnDoc {
    */
   @IsNotEmpty()
   @IsEnum(StockTxnMethod)
-  @ApiProperty({ enum: StockTxnMethod, enumName: "StockTxnMethod" })
+  @ApiProperty({
+    enum: StockTxnMethod,
+    enumName: "StockTxnMethod",
+  })
   @Prop()
   method: StockTxnMethod;
 
@@ -237,7 +243,10 @@ export class StockTxnDoc {
    */
   @IsNotEmpty()
   @IsEnum(StockTxnType)
-  @ApiProperty({ enum: StockTxnType, enumName: "StockTxnType" })
+  @ApiProperty({
+    enum: StockTxnType,
+    enumName: "StockTxnType",
+  })
   @Prop()
   type: StockTxnType;
 
@@ -289,7 +298,10 @@ export class StockTxnDoc {
    */
   @IsNotEmpty()
   @IsEnum(StockTxnStatus)
-  @ApiProperty({ enum: StockTxnStatus, enumName: "StockTxnStatus" })
+  @ApiProperty({
+    enum: StockTxnStatus,
+    enumName: "StockTxnStatus",
+  })
   @Prop()
   status: StockTxnStatus;
 

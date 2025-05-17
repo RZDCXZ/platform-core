@@ -112,9 +112,16 @@ export class OrderService {
     } catch (error) {
       console.error("Error retrieving user scope during order update:", error);
     }
-    return this.OrderModel.findOneAndUpdate({ _id: id, status }, updateDto, {
-      new: true,
-    }).exec();
+    return this.OrderModel.findOneAndUpdate(
+      {
+        _id: id,
+        status,
+      },
+      updateDto,
+      {
+        new: true,
+      },
+    ).exec();
   }
 
   delete(id: string) {

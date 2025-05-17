@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-
 import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { settings, SHOP_URL } from "src/config";
@@ -39,12 +38,10 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
           />
         ) : null}
       </div> */}
-      <div className=" customMobile:hidden w-full h-screen flex justify-center items-center">
-        <div
-          className={`animate__animated animate__fadeIn w-full h-full bg-cover bg-center bg-no-repeat bg-[url('/assets/home-product-hero-banner-bg.png')] relative`}
-        >
+      <div className="customMobile:hidden flex h-screen w-full items-center justify-center">
+        <div className="animate__animated animate__fadeIn relative size-full bg-[url('/assets/home-product-hero-banner-bg.png')] bg-cover bg-center bg-no-repeat">
           <div
-            className="flex flex-col justify-start items-center"
+            className="flex flex-col items-center justify-start"
             style={{ scale, transformOrigin: "center" }}
           >
             <Image
@@ -64,7 +61,7 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
               />
             ) : (
               <MagicWords
-                className="w-full flex justify-center items-center mt-2"
+                className="mt-2 flex w-full items-center justify-center"
                 fontFamily="Muyao"
                 fontSize={135}
                 fromColor="black"
@@ -75,19 +72,19 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
             )}
           </div>
           <div
-            className="absolute bottom-[12%] w-full animate__animated animate__fadeInDown flex justify-center items-center space-x-4"
+            className="animate__animated animate__fadeInDown absolute bottom-[12%] flex w-full items-center justify-center space-x-4"
             style={{ scale, transformOrigin: "center" }}
           >
-            <div className="text-center ">
+            <div className="text-center">
               <VideoDialog url={defaultVideoUrl || ""}>
                 <WatchVideo
-                  className="w-[264px] h-[80px] text-[22px] leading-8"
+                  className="h-[80px] w-[264px] text-[22px] leading-8"
                   lang={lang}
                 />
               </VideoDialog>
             </div>
             <div
-              className="w-[264px] h-[80px] rounded-full bg-black justify-center items-center flex cursor-pointer"
+              className="flex h-[80px] w-[264px] cursor-pointer items-center justify-center rounded-full bg-black"
               onClick={() => {
                 window.open(SHOP_URL, "_blank");
               }}
@@ -156,13 +153,13 @@ export function ProductHeroMobile({ lang, videoUrl }: ComponentProps) {
         : `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_en.webm`;
   }
   return (
-    <div className="w-full h-screen customDesktop:hidden overflow-hidden">
-      <div className="w-full h-full bg-white bg-cover bg-center bg-no-repeat bg-[url('/assets/product-hero-mobile.png')] flex items-end">
+    <div className="customDesktop:hidden h-screen w-full overflow-hidden">
+      <div className="flex size-full items-end bg-white bg-[url('/assets/product-hero-mobile.png')] bg-cover bg-center bg-no-repeat">
         <div
-          className=" w-full h-1/2 pt-[87px] pl-[55px]"
+          className="h-1/2 w-full pl-[55px] pt-[87px]"
           style={{ scale, transformOrigin: "top left" }}
         >
-          <div className="w-full h-full flex flex-col justify-start items-start ">
+          <div className="flex size-full flex-col items-start justify-start">
             <Image
               alt="bubblepal"
               height={20}
@@ -171,12 +168,12 @@ export function ProductHeroMobile({ lang, videoUrl }: ComponentProps) {
             />
             <div className="h-8" />
             <div
-              className={`${lang === "en" ? "font-caveat" : "font-muyao"}  text-[56px] text-start leading-[56px] text-black`}
+              className={`${lang === "en" ? "font-caveat" : "font-muyao"} text-start text-[56px] leading-[56px] text-black`}
             >
               {lang === "zh" ? (
                 <>
-                  <div className=" tracking-[-12px]">回应每一个</div>
-                  <div className=" text-[100px] tracking-[-24px] -ml-2 mt-6">
+                  <div className="tracking-[-12px]">回应每一个</div>
+                  <div className="-ml-2 mt-6 text-[100px] tracking-[-24px]">
                     奇思妙想
                   </div>
                 </>
@@ -189,25 +186,25 @@ export function ProductHeroMobile({ lang, videoUrl }: ComponentProps) {
               )}
             </div>
             <div className="h-[32px]" />
-            <div className="w-full h-[58px] flex justify-start items-center space-x-2">
+            <div className="flex h-[58px] w-full items-center justify-start space-x-2">
               <VideoDialog url={defaultVideoUrl || ""}>
                 <WatchVideo
-                  className={`w-[183px] h-[56px] ${lang === "zh" ? " text-[20px] leading-[30px]" : " text-[17px] leading-[22px]"}`}
+                  className={`h-[56px] w-[183px] ${lang === "zh" ? "text-[20px] leading-[30px]" : "text-[17px] leading-[22px]"}`}
                   iconSize={28}
                   lang={lang}
                 />
               </VideoDialog>
-              <div className="w-32 h-[56px] bg-black rounded-full flex justify-center items-center">
+              <div className="flex h-[56px] w-32 items-center justify-center rounded-full bg-black">
                 {lang === "en" ? (
                   <div
-                    className="w-[93px] h-[28px]"
+                    className="h-[28px] w-[93px]"
                     onClick={() => {
                       window.open(SHOP_URL, "_blank");
                     }}
                   >
                     <Image
                       alt="shopNow"
-                      className="w-full h-full"
+                      className="size-full"
                       height={28}
                       src="/assets/art-fonts-svg/shop-now-en.svg"
                       width={93}
@@ -215,14 +212,14 @@ export function ProductHeroMobile({ lang, videoUrl }: ComponentProps) {
                   </div>
                 ) : (
                   <div
-                    className="w-[80px] h-[30px]"
+                    className="h-[30px] w-[80px]"
                     onClick={() => {
                       window.open(SHOP_URL, "_blank");
                     }}
                   >
                     <Image
                       alt="shopNow"
-                      className="w-full h-full"
+                      className="size-full"
                       height={30}
                       src="/assets/art-fonts-svg/shop-now-zh.svg"
                       width={80}

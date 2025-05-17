@@ -13,22 +13,22 @@ function DeliveryRecordInfoPage() {
         <Descriptions column={1}>
           <Descriptions.Item label="投递记录 ID">{deliveryRecord.id ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="所属项目">
-            <Link to={`/push/projects/${deliveryRecord.projectId}/info`}>{deliveryRecord.projectName}</Link>
+            <Link to={`/push/projects/${deliveryRecord.project?.id}/info`}>{deliveryRecord.project?.name}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="接收用户 ID">
-            <Link to={`/pal/users/${deliveryRecord.userId}/info`}>{deliveryRecord.userId}</Link>
+            <Link to={`/organization/user/${deliveryRecord.userId}/info`}>{deliveryRecord.userId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="收件人 ID">
-            <Link to={`/pal/users/${deliveryRecord.recipientId}/info`}>{deliveryRecord.recipientId}</Link>
+            <Link to={`/push/recipients/${deliveryRecord.recipientId}/info`}>{deliveryRecord.recipientId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="消息 ID">
-            <Link to={`/push/messages/${deliveryRecord.messageId}/info`}>{deliveryRecord.projectId}</Link>
+            <Link to={`/push/messages/${deliveryRecord.messageId}/info`}>{deliveryRecord.messageId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="渠道 ID">
             <Link to={`/push/channels/${deliveryRecord.channelId}/info`}>{deliveryRecord.channelId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
-            <Link to={`/push/channels/${deliveryRecord.providerId}/info`}>{deliveryRecord.providerId}</Link>
+            <Link to={`/push/providers/${deliveryRecord.providerId}/info`}>{deliveryRecord.providerId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="投递状态">{toDeliverfyRecordsStatusText(deliveryRecord.status)}</Descriptions.Item>
           <Descriptions.Item label="设备 ID">{deliveryRecord.deviceId ?? '--'}</Descriptions.Item>
@@ -42,11 +42,13 @@ function DeliveryRecordInfoPage() {
           <Descriptions.Item label="重试次数">{deliveryRecord.retryCount ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="下次重试时间">{deliveryRecord.retryAt ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="创建人">
-            <Link to={`/pal/users/${deliveryRecord.createBy}/info`}>{deliveryRecord.createBy}</Link>
+            <Link to={`/organization/user/${deliveryRecord.createby}/info`}>{deliveryRecord.createby}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="更新人">
-            <Link to={`/pal/users/${deliveryRecord.updateBy}/info`}>{deliveryRecord.updateBy}</Link>
-          </Descriptions.Item>
+          {deliveryRecord.updateBy && (
+            <Descriptions.Item label="更新人">
+              <Link to={`/organization/user/${deliveryRecord.updateBy}/info`}>{deliveryRecord.updateBy}</Link>
+            </Descriptions.Item>
+          )}
         </Descriptions>
       </Card>
     </>

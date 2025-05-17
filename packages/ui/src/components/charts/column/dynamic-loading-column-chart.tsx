@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
-
 import { toggleItem } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo, useState } from "react";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface DynamicLoadingColumnChartProps {
   className?: string;
@@ -40,23 +40,23 @@ function DynamicLoadingColumnChart({
     [yearLabels, colors, dynamicData],
   );
 
-  const dynamicSeries = useMemo<ApexAxisChartSeries>(() => {
-    return selectedIndexList.map((value) => {
-      return {
+  const dynamicSeries = useMemo<ApexAxisChartSeries>(
+    () =>
+      selectedIndexList.map((value) => ({
         name: seriesOptions.labels[value].toString(),
         color: seriesOptions.colors[value],
         data: seriesOptions.data[value],
-      };
-    });
-  }, [
-    selectedIndexList,
-    seriesOptions.labels,
-    seriesOptions.colors,
-    seriesOptions.data,
-  ]);
+      })),
+    [
+      selectedIndexList,
+      seriesOptions.labels,
+      seriesOptions.colors,
+      seriesOptions.data,
+    ],
+  );
 
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -79,10 +79,7 @@ function DynamicLoadingColumnChart({
       dataLabels: {
         enabled: true,
         offsetX: 10,
-        formatter: (_, opts) => {
-          // eslint-disable-next-line -- 模板遗留问题
-          return opts.w.globals.labels[opts.dataPointIndex];
-        },
+        formatter: (_, opts) => opts.w.globals.labels[opts.dataPointIndex],
       },
       states: {
         normal: {
@@ -99,9 +96,7 @@ function DynamicLoadingColumnChart({
           title: {
             formatter: () => "",
           },
-          formatter: (val) => {
-            return `${val.toString()} Units`;
-          },
+          formatter: (val) => `${val.toString()} Units`,
         },
       },
       grid: {
@@ -121,7 +116,6 @@ function DynamicLoadingColumnChart({
         events: {
           dataPointSelection: (_e, _chart, options) => {
             setSelectedIndexList((prev) =>
-              // eslint-disable-next-line -- 模板遗留问题
               toggleItem(prev, options.dataPointIndex),
             );
           },
@@ -145,77 +139,69 @@ function DynamicLoadingColumnChart({
           data,
         },
       ],
-    };
-  }, [theme, data, seriesOptions.colors, seriesOptions.labels, xAxisName]);
+    }),
+    [theme, data, seriesOptions.colors, seriesOptions.labels, xAxisName],
+  );
 
   const dynamicOption = useMemo(
-    (): ApexOptions => {
-      return {
-        theme: {
-          mode: theme,
+    (): ApexOptions => ({
+      theme: {
+        mode: theme,
+      },
+      xaxis: {
+        categories: dynamicXAxisLabels,
+        title: {
+          text: dynamicXAxisName,
+          style: { fontWeight: "500" },
         },
-        xaxis: {
-          categories: dynamicXAxisLabels,
-          title: {
-            text: dynamicXAxisName,
-            style: { fontWeight: "500" },
-          },
-        },
-        grid: {
-          show: false,
-        },
-        stroke: {
+      },
+      grid: {
+        show: false,
+      },
+      stroke: {
+        show: true,
+        width: 1,
+        colors: [theme === "light" ? "#fff" : "#000"],
+      },
+      chart: {
+        toolbar: {
           show: true,
-          width: 1,
-          colors: [theme === "light" ? "#fff" : "#000"],
         },
-        chart: {
-          toolbar: {
-            show: true,
-          },
-          background: "transparent",
-          stacked: true,
-        },
-        yaxis: {
-          max: (max) => Math.ceil((max + Math.ceil(max / 10)) / 500) * 500,
-        },
-        fill: {
-          type: "solid",
-        },
-        plotOptions: {
-          bar: {
-            columnWidth: 30,
-            borderRadius: 6,
-            dataLabels: {
-              total: {
-                enabled: true,
-                offsetY: -1,
-                style: {
-                  color: "#FFA299",
-                },
+        background: "transparent",
+        stacked: true,
+      },
+      yaxis: {
+        max: (max) => Math.ceil((max + Math.ceil(max / 10)) / 500) * 500,
+      },
+      fill: {
+        type: "solid",
+      },
+      plotOptions: {
+        bar: {
+          columnWidth: 30,
+          borderRadius: 6,
+          dataLabels: {
+            total: {
+              enabled: true,
+              offsetY: -1,
+              style: {
+                color: "#FFA299",
               },
             },
           },
         },
-        tooltip: {
-          y: {
-            formatter: (val) => `${val} Units`,
-          },
+      },
+      tooltip: {
+        y: {
+          formatter: (val) => `${val} Units`,
         },
-        legend: {
-          show: false,
-        },
-        series: dynamicSeries,
-      };
-    },
-    // eslint-disable-next-line -- 模板遗留问题
-    [
-      theme,
-      dynamicSeries,
-      dynamicXAxisLabels,
-      dynamicXAxisName,
-      selectedIndexList,
-    ],
+      },
+      legend: {
+        show: false,
+      },
+      series: dynamicSeries,
+    }),
+    [theme, dynamicSeries, dynamicXAxisLabels, dynamicXAxisName],
   );
 
   return (

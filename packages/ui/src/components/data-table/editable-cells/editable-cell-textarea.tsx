@@ -1,16 +1,15 @@
 "use client";
 
+import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { X } from "lucide-react";
-
+import { useFieldValidator } from "./use-field-validator";
 import { cn } from "../../../helpers";
 import { Button } from "../../button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
 import { Textarea, type TextareaProps } from "../../textarea";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
 
-import { useFieldValidator } from "./use-field-validator";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 interface EditableCellTextareaProps extends EditableCellProps {
   editorProps?: Pick<TextareaProps, "className">;
@@ -29,19 +28,32 @@ export function EditableCellTextarea({
   error: initialError,
   editTrigger = "button",
   title,
+  table,
 }: EditableCellTextareaProps) {
   const [value, setValue] = useState<string>(initialValue as string);
   const detailModelRef = useRef<HTMLDialogElement>(null);
   const editModalRef = useRef<HTMLDialogElement>(null);
+  const disableEdit = table?.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      // 检查数据是否发生变化
+      if (value === initialValue) {
+        // 数据没有变化，直接关闭模态框，不触发更新
+        editModalRef.current?.close();
+        return;
+      }
+
+      table.options.meta?.updateData(rowIndex, columnId, props.value);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
       editModalRef.current?.close();
@@ -57,7 +69,7 @@ export function EditableCellTextarea({
 
   return (
     <>
-      <div className="ui-w-full ui-h-full">
+      <div className="ui-size-full">
         {editTrigger === "button" ? (
           <div className="ui-flex ui-items-center ui-justify-start ui-gap-1">
             <Button
@@ -66,23 +78,29 @@ export function EditableCellTextarea({
             >
               查看
             </Button>
-            <Button
-              onClick={() => {
-                reset();
-                editModalRef.current?.showModal();
-              }}
-              variant="link"
-            >
-              编辑
-            </Button>
+            {!disableEdit && (
+              <Button
+                onClick={() => {
+                  reset();
+                  editModalRef.current?.showModal();
+                }}
+                variant="link"
+              >
+                编辑
+              </Button>
+            )}
           </div>
         ) : (
           <div
-            className="ui-w-full ui-px-2 ui-min-h-6 ui-flex ui-items-center ui-py-1 hover:ui-border hover:ui-cursor-pointer ui-max-w-[250px] ui-whitespace-pre-line ui-overflow-hidden ui-text-ellipsis"
-            onClick={() => {
-              reset();
-              editModalRef.current?.showModal();
-            }}
+            className={`ui-flex ui-min-h-6 ui-w-full ui-max-w-[250px] ui-items-center ui-overflow-hidden ui-text-ellipsis ui-whitespace-pre-line ui-px-2 ui-py-1 ${!disableEdit && "hover:ui-cursor-pointer hover:ui-border"}`}
+            onClick={
+              !disableEdit
+                ? () => {
+                    reset();
+                    editModalRef.current?.showModal();
+                  }
+                : undefined
+            }
           >
             <span>{String(value)}</span>
           </div>
@@ -104,7 +122,7 @@ export function EditableCellTextarea({
             <X className="ui-h-4" />
           </Button>
         </form>
-        <ModalHeader className="ui-font-bold ui-sticky">{title}</ModalHeader>
+        <ModalHeader className="ui-sticky ui-font-bold">{title}</ModalHeader>
         <ModalBody className="ui-whitespace-pre-line">{value}</ModalBody>
       </Modal>
       <Modal
@@ -124,7 +142,7 @@ export function EditableCellTextarea({
           </Button>
         </form>
         <ModalHeader className="ui-font-bold">编辑{title}</ModalHeader>
-        <ModalBody>
+        <ModalBody className="ui-relative">
           <Textarea
             {...rest}
             className={cn(
@@ -139,7 +157,7 @@ export function EditableCellTextarea({
             value={value as TextareaProps["value"]}
           />
           {error ? (
-            <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+            <div className="ui-text-sm ui-absolute ui-bottom-[-20px] ui-text-error ui-whitespace-nowrap">
               {error}
             </div>
           ) : null}

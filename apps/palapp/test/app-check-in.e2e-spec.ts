@@ -1,14 +1,19 @@
 import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { APP_GUARD } from "@nestjs/core";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { seconds, ThrottlerModule } from "@nestjs/throttler";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
+import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
+import { UserModule } from "src/user";
 import { PalAppUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -22,12 +27,37 @@ describe("AppCheckIn (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        UserModule,
+        ThrottlerModule.forRootAsync({
+          useFactory: () => ({
+            throttlers: [
+              {
+                ttl: seconds(60),
+                limit: 10,
+              },
+            ],
+            storage: new ThrottlerStorageRedisService(settings.redis),
+          }),
+        }),
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -52,14 +82,14 @@ describe("AppCheckIn (e2e)", () => {
     await app.close();
   });
 
-  it(`app checkIn`, async () => {
+  it("app checkIn", async () => {
     const expectResult = {
       type: "DAILY_APP_CHECK_IN",
       checkInAt: dayjs().tz().startOf("day").toISOString(),
       userId: user.id,
     };
     const appCheckInResp = await request(app.getHttpServer())
-      .post(`/app-check-in`)
+      .post("/app-check-in")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -70,7 +100,7 @@ describe("AppCheckIn (e2e)", () => {
     expect(appCheckInResult).toMatchObject(expectResult);
 
     const userCheckInRecordsResp = await request(app.getHttpServer())
-      .get(`/user-check-in-records?_sort=-createAt`)
+      .get("/user-check-in-records?_sort=-createAt")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -81,7 +111,7 @@ describe("AppCheckIn (e2e)", () => {
     expect(userCheckInRecords[0]).toMatchObject(expectResult);
 
     const pointBalanceChangesResp = await request(app.getHttpServer())
-      .get(`/point-balance-changes?_sort=-createAt`)
+      .get("/point-balance-changes?_sort=-createAt")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

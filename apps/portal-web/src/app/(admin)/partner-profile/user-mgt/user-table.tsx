@@ -35,14 +35,14 @@ function UserTable({ className }: UserTableProps) {
   });
 
   return (
-    <div className={cn("min-w-0 flex flex-col h-full space-y-2", className)}>
-      <div className="flex items-center justify-between flex-shrink-0">
+    <div className={cn("flex h-full min-w-0 flex-col space-y-2", className)}>
+      <div className="flex shrink-0 items-center justify-between">
         <div className="inline-flex items-center gap-3">
-          <h2 className="text-lg font-semibold truncate">
+          <h2 className="truncate text-lg font-semibold">
             {selectedNamespace?.name}
           </h2>
         </div>
-        <div className="inline-flex items-center gap-3 flex-shrink-0">
+        <div className="inline-flex shrink-0 items-center gap-3">
           <PermissionGuard
             requiredPermissions={
               routes.apps.partnerProfile.user.create.permissions
@@ -65,7 +65,7 @@ function UserTable({ className }: UserTableProps) {
           </PermissionGuard>
         </div>
       </div>
-      <div className="flex-1 min-h-0">
+      <div className="min-h-0 flex-1">
         <ControlledDataTable
           columns={userColumns}
           data={users}

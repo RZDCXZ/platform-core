@@ -41,8 +41,7 @@ export const toSortParams = (sortableFileds: string[]): string[] => {
  * @param target schema类
  * @returns string[] 携带排序方向的参数列表
  */
-export const getSortParams = (target: any): string[] => {
-  return toSortParams(
+export const getSortParams = (target: any): string[] =>
+  toSortParams(
     lodash.concat(["createAt", "updateAt"], getSortableFields(target)),
   );
-};

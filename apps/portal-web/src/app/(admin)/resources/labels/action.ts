@@ -17,9 +17,7 @@ import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const getResourceLabelById = makeAction(
-  async (id: string) => {
-    return getResourceLabel(id);
-  },
+  async (id: string) => getResourceLabel(id),
   {
     permission: {
       requiredPermissions: [permissions.resourceLabels.view],
@@ -64,9 +62,7 @@ export const createResourceLabelAction = makeAction(
 );
 
 export const getPartnerId = makeAction(
-  async (scope: string) => {
-    return getPartner(`loginNsKey:${scope}`);
-  },
+  async (scope: string) => getPartner(`loginNsKey:${scope}`),
   {
     permission: {
       requiredPermissions: [permissions.resourceLabels.view],

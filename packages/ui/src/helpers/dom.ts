@@ -6,7 +6,7 @@ const changePrimaryColor = (color: string): void => {
   const root = document.querySelector<HTMLElement>("[data-theme=light]");
   const hslColor = colorHelper.hexToHSL(color);
   if (hslColor && root) {
-    root.style.setProperty(`--p`, hslColor);
+    root.style.setProperty("--p", hslColor);
   }
 };
 

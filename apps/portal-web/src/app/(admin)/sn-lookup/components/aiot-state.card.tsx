@@ -9,22 +9,18 @@ import { useToast } from "@/hooks/use-toast";
 
 import { ContentCard } from "./content.card";
 
-function AIoTStateCard({
-  gearStateResult,
-}: {
-  gearStateResult: unknown | undefined;
-}) {
+function AIoTStateCard({ gearStateResult }: { gearStateResult?: unknown }) {
   const toaster = useToast();
   return (
     <ContentCard>
       <Description>
         <DescriptionTitle
           title={
-            <div className="flex justify-start items-center">
+            <div className="flex items-center justify-start">
               AIoT 实时状态
               <Tooltip dataTheme="light" message="复制" position="top">
                 <Copy
-                  className="cursor-pointer pl-2 text-[#005bf6] bg-[#e1e3e8]"
+                  className="cursor-pointer bg-[#e1e3e8] pl-2 text-[#005bf6]"
                   onClick={() => {
                     if (gearStateResult) {
                       copyToClipboard(JSON.stringify(gearStateResult, null, 2));
@@ -41,7 +37,7 @@ function AIoTStateCard({
             {JSON.stringify(gearStateResult, null, 2)}
           </pre>
         ) : (
-          <div className="flex justify-center items-center min-h-40">
+          <div className="flex min-h-40 items-center justify-center">
             无数据
           </div>
         )}

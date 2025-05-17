@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface SimplePieChartProps {
   className?: string;
@@ -22,8 +22,8 @@ function SimplePieChart({
   seriesData = [],
   labels,
 }: SimplePieChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       chart: {
         toolbar: {
           show: false,
@@ -52,8 +52,9 @@ function SimplePieChart({
       labels,
       colors,
       series: seriesData,
-    };
-  }, [theme, title, colors, seriesData, labels]);
+    }),
+    [theme, title, colors, seriesData, labels],
+  );
 
   return (
     <div className={cn("simple-pie-chart", className)}>

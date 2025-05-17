@@ -7,13 +7,15 @@ import {
   deleteSubscription,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import {
@@ -22,7 +24,7 @@ import {
   PlanPeriodEnum,
   PlanTypeEnum,
 } from "src/plan";
-import { PalAppSubscription } from "src/subscription";
+import { PalAppSubscription, SubscriptionModule } from "src/subscription";
 import { PalAppUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -40,12 +42,26 @@ describe("Subscription (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        SubscriptionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -71,9 +87,18 @@ describe("Subscription (e2e)", () => {
         ],
         type: faker.helpers.arrayElement(Object.values(PlanTypeEnum)),
         period: faker.helpers.arrayElement(Object.values(PlanPeriodEnum)),
-        originalPrice: faker.finance.amount({ min: 10, max: 50 }),
-        discountPrice: faker.finance.amount({ min: 10, max: 50 }),
-        firsttimePrice: faker.finance.amount({ min: 10, max: 50 }),
+        originalPrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
+        discountPrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
+        firsttimePrice: faker.finance.amount({
+          min: 10,
+          max: 50,
+        }),
         enableFirsttimePrice: faker.helpers.arrayElement([true, false]),
       },
     });
@@ -108,10 +133,10 @@ describe("Subscription (e2e)", () => {
     await app.close();
   });
 
-  it(`List subscriptions`, async () => {
+  it("List subscriptions", async () => {
     // 获取订阅记录列表
     const listSubscriptionResp = await request(app.getHttpServer())
-      .get(`/subscriptions`)
+      .get("/subscriptions")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -121,7 +146,7 @@ describe("Subscription (e2e)", () => {
     expect(subscriptionList1).toHaveLength(1);
   });
 
-  it(`Get subscription`, async () => {
+  it("Get subscription", async () => {
     // 获取订阅记录(成功)
     const subscriptionResp = await request(app.getHttpServer())
       .get(`/subscriptions/${subscription.id}`)

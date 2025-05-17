@@ -21,8 +21,14 @@ import { DeviceLog, DeviceLogSchema } from "./entities/device-log.entity";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DeviceLog.name, schema: DeviceLogSchema },
-      { name: DeviceLogBackup.name, schema: DeviceLogBackupSchema },
+      {
+        name: DeviceLog.name,
+        schema: DeviceLogSchema,
+      },
+      {
+        name: DeviceLogBackup.name,
+        schema: DeviceLogBackupSchema,
+      },
     ]),
     UserModule,
     AiotClientModule,

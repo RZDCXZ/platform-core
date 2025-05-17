@@ -1,6 +1,5 @@
-import type { ChatTopic as BaseChatTopic } from "@haivivi/pal-sdk-ts-fetch";
-
 import type { ChatTopic } from "./types";
+import type { ChatTopic as BaseChatTopic } from "@haivivi/pal-sdk-ts-fetch";
 
 export function toChatTopic(chatTopic: BaseChatTopic): ChatTopic {
   return {

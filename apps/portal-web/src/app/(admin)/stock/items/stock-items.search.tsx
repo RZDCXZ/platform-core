@@ -33,12 +33,12 @@ function StockItemSearchBar() {
   });
 
   return (
-    <Card className="py-3 px-6">
+    <Card className="px-6 py-3">
       <CardBody className="!p-0">
         <form className="flex gap-2">
           <div
             className={cn(
-              "py-2 px-4 h-10 text-[14px] rounded-lg whitespace-nowrap flex items-center",
+              "flex h-10 items-center whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
               {
                 "bg-[#2962FF26]": hasValue,
                 "bg-[#0000000D]": !hasValue,

@@ -10,7 +10,12 @@ import { GearService } from "./gear.service";
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Gear.name, schema: GearSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Gear.name,
+        schema: GearSchema,
+      },
+    ]),
     RedisModule,
     AuthClientModule,
   ],

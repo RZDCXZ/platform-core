@@ -10,7 +10,10 @@ import { MaterialService } from "./material.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: Material.name, schema: MaterialSchema },
+      {
+        name: Material.name,
+        schema: MaterialSchema,
+      },
     ]),
     CounterModule,
   ],

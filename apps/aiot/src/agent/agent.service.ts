@@ -80,9 +80,16 @@ export class AgentService {
       return this.agentModel.findByIdAndUpdate(id, rest, { new: true }).exec();
     }
     const v = await this.agentModel
-      .findOneAndUpdate({ _id: id, updateAt: { $lte: updateAt_lte } }, rest, {
-        new: true,
-      })
+      .findOneAndUpdate(
+        {
+          _id: id,
+          updateAt: { $lte: updateAt_lte },
+        },
+        rest,
+        {
+          new: true,
+        },
+      )
       .exec();
     if (!v) {
       throw new PreconditionFailedException({
@@ -97,10 +104,17 @@ export class AgentService {
     const { gearId, ...rest } = dto;
     return this.agentModel
       .findOneAndUpdate(
-        { projectId, gearId },
+        {
+          projectId,
+          gearId,
+        },
         {
           ...rest,
-          $setOnInsert: { projectId, gearId, createBy },
+          $setOnInsert: {
+            projectId,
+            gearId,
+            createBy,
+          },
         },
         {
           upsert: true,
@@ -119,7 +133,10 @@ export class AgentService {
     dto: AgentStateDto,
   ): Promise<AgentState> {
     const agentState = await this.getAgentState(agentId);
-    const newState = { ...agentState, ...dto };
+    const newState = {
+      ...agentState,
+      ...dto,
+    };
     await this.redisClient.set(
       this.getRedisKey(agentId),
       JSON.stringify(newState),

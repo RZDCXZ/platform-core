@@ -54,12 +54,12 @@ const PushProjectDetailLayout: React.FC<PushProjectDetailLayoutProps> = ({ entit
       disabled: !Boolean(id),
     },
     {
-      url: `#`,
+      url: `/push/providers?projectId=${id}`,
       label: '供应商管理',
       disabled: !Boolean(id),
     },
     {
-      url: `#`,
+      url: `/push/recipients?projectId=${id}`,
       label: '收件人管理',
       disabled: !Boolean(id),
     },

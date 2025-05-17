@@ -6,23 +6,31 @@ import {
   deleteInvitation,
   deleteVirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { ThrottlerModule, seconds } from "@nestjs/throttler";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
 import { Connection, Types } from "mongoose";
+import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
+import { InvitationModule } from "src/invitation";
 import { PalAppUser } from "src/user/entities/user.entity";
 import {
   FamilyMemberRelationshipEnum,
   PalAppVirtualDevice,
+  VirtualDeviceModule,
 } from "src/virtual-device";
 
 import { mockUser } from "./factory/user";
-
 const invitationData = {
   vdAvatar: faker.image.avatar(),
   vdChildName: faker.person.fullName(),
@@ -39,12 +47,49 @@ describe("Family member (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        VirtualDeviceModule,
+        InvitationModule,
+        ThrottlerModule.forRootAsync({
+          useFactory: () => ({
+            throttlers: [
+              {
+                ttl: seconds(60),
+                limit: 10,
+              },
+            ],
+            storage: new ThrottlerStorageRedisService(settings.redis),
+          }),
+        }),
+        CacheModule.register({
+          isGlobal: true,
+          store: memcachedStore,
+          driver: MemCache,
+          max: 100,
+          ttl: 5,
+          // Store-specific configuration:
+          options: {
+            hosts: [settings.memcached.url],
+          },
+        }),
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -90,11 +135,18 @@ describe("Family member (e2e)", () => {
     // drop the database
     const connection = app.get<Connection>(getConnectionToken()); // 获取连接
     await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+    // 断开 cacheManager
+    const cacheManager = app.get(CACHE_MANAGER);
+    if (cacheManager && cacheManager.store?.getClient) {
+      cacheManager.store.getClient((_: any, { client }: any) => {
+        client.disconnect();
+      });
+    }
     // close app
     await app.close();
   });
 
-  it(`family members manage`, async () => {
+  it("family members manage", async () => {
     // 邀请家庭成员
     const inviteResp1 = await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/family-members/@invite`)

@@ -3,6 +3,7 @@ import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toCharacter, toTag, toTunedLLM } from "./dto";
+
 import type {
   Character,
   CreateCharacterDto,
@@ -20,7 +21,12 @@ export async function listCharacters(
 ): Promise<IResponsePaginated<Character>> {
   const { limit, offset, sort, ...filter } = query;
   const res = await pal.listCharacters({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {
@@ -50,7 +56,10 @@ export async function updateCharacter(
   characterId: string,
   dto: UpdateCharacterDto,
 ): Promise<Character> {
-  const res = await pal.updateCharacter({ path: { characterId }, body: dto });
+  const res = await pal.updateCharacter({
+    path: { characterId },
+    body: dto,
+  });
   return toCharacter(res.data);
 }
 
@@ -59,7 +68,12 @@ export async function listTags(
 ): Promise<IResponsePaginated<Tag>> {
   const { limit, offset, sort, ...filter } = query;
   const res = await pal.listTags({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {
@@ -73,7 +87,12 @@ export async function listTunedLlm(
 ): Promise<IResponsePaginated<TunedLLM>> {
   const { limit, offset, sort, ...filter } = query;
   const res = await pal.listTunedLlm({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {
@@ -113,9 +132,8 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
     enablePopulate: true,
   });
   const characters = policies.result
-    .filter(
-      (policy) => policy.character !== undefined && policy.character !== null,
-    )
+    .filter((policy) => policy.character)
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 上面已经过滤掉了
     .map((policy) => toCharacter(policy.character!));
   return {
     result: characters,

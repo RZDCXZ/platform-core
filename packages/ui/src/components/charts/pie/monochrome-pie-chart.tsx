@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface MonochromePieChartProps {
   className?: string;
@@ -22,8 +22,8 @@ function MonochromePieChart({
   seriesData,
   title,
 }: MonochromePieChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       chart: {
         toolbar: {
           show: false,
@@ -93,8 +93,9 @@ function MonochromePieChart({
       labels,
       colors,
       series: seriesData,
-    };
-  }, [theme, title, labels, colors, seriesData]);
+    }),
+    [theme, title, labels, colors, seriesData],
+  );
 
   return (
     <div className={cn("monochrome-pie-chart", className)}>

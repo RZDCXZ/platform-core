@@ -1,12 +1,14 @@
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
 import { deleteObject, getObjectMetadata } from "src/lib/s3";
+import { UploaderModule } from "src/uploader";
 
 import { mockUser } from "./factory/user";
 
@@ -18,12 +20,21 @@ xdescribe("uploader (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [MongooseModule.forRoot(mongoUrl), AuthModule, UploaderModule],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -38,9 +49,9 @@ xdescribe("uploader (e2e)", () => {
   });
 
   // 上传文件至根目录
-  it(`save file to root dir`, async () => {
+  it("save file to root dir", async () => {
     const uploadResp = await request(app.getHttpServer())
-      .post(`/upload-file`)
+      .post("/upload-file")
       .attach("file", Buffer.from("fake file content"), "test.jpg")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "multipart/form-data")
@@ -59,10 +70,10 @@ xdescribe("uploader (e2e)", () => {
   });
 
   // 上传文件至指定目录
-  it(`save file to specified dir`, async () => {
+  it("save file to specified dir", async () => {
     const dir = "specified-dir/sub-dir";
     const uploadResp = await request(app.getHttpServer())
-      .post(`/upload-file`)
+      .post("/upload-file")
       .field("dir", dir)
       .attach("file", Buffer.from("fake file content"), "test.jpg")
       .set("Authorization", `Bearer ${token}`)

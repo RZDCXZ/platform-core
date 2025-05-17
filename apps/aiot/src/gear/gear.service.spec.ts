@@ -147,7 +147,10 @@ describe("GearService", () => {
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     gearModel = mongoConnection.model<Gear>(Gear.name, GearSchema);
-    redisClient = createClient({ database: 2, url: `redis://${host}` });
+    redisClient = createClient({
+      database: 2,
+      url: `redis://${host}`,
+    });
     await redisClient.connect();
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -164,7 +167,10 @@ describe("GearService", () => {
           provide: "AUTH_CLIENT",
           useValue: {
             getUser: jest.fn().mockResolvedValue({
-              data: { id: "xxxx", scope: "mock" },
+              data: {
+                id: "xxxx",
+                scope: "mock",
+              },
             }),
           },
         },
@@ -202,7 +208,10 @@ describe("GearService", () => {
       const gear = await service.create(projectId, createBy, mockGear);
 
       expect(gear).toBeDefined();
-      expect(gear).toMatchObject({ ...mockGear, projectId });
+      expect(gear).toMatchObject({
+        ...mockGear,
+        projectId,
+      });
     });
   });
 
@@ -272,7 +281,10 @@ describe("GearService", () => {
       const found = await service.get(gear.id);
 
       expect(found).toBeDefined();
-      expect(found).toMatchObject({ ...mockGear, projectId });
+      expect(found).toMatchObject({
+        ...mockGear,
+        projectId,
+      });
     });
   });
 
@@ -284,7 +296,10 @@ describe("GearService", () => {
       const found = await service.getByEid(projectId, gear.eid);
 
       expect(found).toBeDefined();
-      expect(found).toMatchObject({ ...mockGear, projectId });
+      expect(found).toMatchObject({
+        ...mockGear,
+        projectId,
+      });
     });
   });
 
@@ -503,19 +518,28 @@ describe("GearService", () => {
 
   describe("mergeState", () => {
     it("src version should equal 1", () => {
-      const src = { ...mergeStateSrc, v: 2 };
+      const src = {
+        ...mergeStateSrc,
+        v: 2,
+      };
       const dest = mergeStateDest;
       expect(mergeState(dest, src)).toEqual(dest);
     });
 
     it("src t should more than dest time", () => {
-      const src = { ...mergeStateSrc, t: mergeStateSrc.t - 2000 };
+      const src = {
+        ...mergeStateSrc,
+        t: mergeStateSrc.t - 2000,
+      };
       const dest = mergeStateDest;
       expect(mergeState(dest, src)).toEqual(dest);
     });
 
     it("src ut should no less than dest update_at", () => {
-      const src = { ...mergeStateSrc, t: mergeStateSrc.ut - 2000 };
+      const src = {
+        ...mergeStateSrc,
+        t: mergeStateSrc.ut - 2000,
+      };
       const dest = mergeStateDest;
       expect(mergeState(dest, src)).toEqual(dest);
     });

@@ -10,9 +10,8 @@ import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { FeedbackDoc } from "../entities/feedback.entity";
-
 import { UpdateFeedbackDto } from "./update-feedback.dto";
+import { FeedbackDoc } from "../entities/feedback.entity";
 
 const sortParams = getSortParams(FeedbackDoc);
 

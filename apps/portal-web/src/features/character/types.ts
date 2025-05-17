@@ -1,5 +1,4 @@
 import type { Gender, Person } from "@haivivi/pal-sdk-ts-fetch";
-
 import type { AccessPolicy } from "src/features/access-policy";
 import type { Voice } from "src/features/voice";
 

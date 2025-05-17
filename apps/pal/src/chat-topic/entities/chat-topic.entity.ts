@@ -103,7 +103,11 @@ export class ChatTopicDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({ type: String, ref: TunedLLM.name, autopopulate: true })
+  @Prop({
+    type: String,
+    ref: TunedLLM.name,
+    autopopulate: true,
+  })
   tunedLLM?: TunedLLM;
 
   /**

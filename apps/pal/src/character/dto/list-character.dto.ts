@@ -10,9 +10,8 @@ import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { CharacterDoc } from "../entities/character.entity";
-
 import { UpdateCharacterDto } from "./update-character.dto";
+import { CharacterDoc } from "../entities/character.entity";
 
 const sortParams = getSortParams(CharacterDoc);
 

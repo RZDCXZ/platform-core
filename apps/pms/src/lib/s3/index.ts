@@ -80,6 +80,10 @@ export const mutiload = async ({
   originalname?: string;
   md5?: string;
 }): Promise<MutiResult> => {
+  const prefix = settings.oss.prefix || "";
+  const fullObjName = [prefix ? lodash.trim(prefix, "/") : null, objName]
+    .filter(Boolean)
+    .join("/");
   try {
     const parallelUploads3 = new s3Upload({
       client: client,
@@ -88,7 +92,7 @@ export const mutiload = async ({
       leavePartsOnError: false,
       params: {
         Bucket: settings.oss.bucket,
-        Key: objName,
+        Key: fullObjName,
         Body: file,
         ContentType: setContentType(objName),
         ...(originalname && { Metadata: { originalname } }),
@@ -108,7 +112,7 @@ export const mutiload = async ({
     const res = await parallelUploads3.done();
     return {
       ...res,
-      url: `${settings.oss.domain}/${objName}`,
+      url: `${settings.oss.domain}/${fullObjName}`,
       name: originalname,
       errCode: 0,
     };

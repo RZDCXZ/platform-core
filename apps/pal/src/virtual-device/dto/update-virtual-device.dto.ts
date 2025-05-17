@@ -1,8 +1,7 @@
 import { IntersectionType, PartialType, PickType } from "@nestjs/swagger";
 
-import { VirtualDevice } from "../entities/virtual-device.entity";
-
 import { CreateVirtualDeviceDto } from "./create-virtual-device.dto";
+import { VirtualDevice } from "../entities/virtual-device.entity";
 
 export class UpdateVirtualDeviceDto extends IntersectionType(
   PartialType(

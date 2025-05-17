@@ -28,10 +28,10 @@ function PartnerProfileCard() {
         data-cy="organization-table"
       >
         <CardBody className="p-0">
-          <div className="flex justify-start items-start overflow-x-auto">
-            <NamespaceTree className="w-[200px] flex-shrink-0 h-full" />
-            <Divider className="flex-shrink-0 mx-0" horizontal />
-            <UserTable className="flex-grow min-w-[400px]" />
+          <div className="flex items-start justify-start overflow-x-auto">
+            <NamespaceTree className="h-full w-[200px] shrink-0" />
+            <Divider className="mx-0 shrink-0" horizontal />
+            <UserTable className="min-w-[400px] grow" />
           </div>
         </CardBody>
       </Card>

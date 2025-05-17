@@ -1,13 +1,12 @@
 "use client";
 
-import type { HTMLAttributes } from "react";
-import React, { forwardRef, useEffect, useRef, useState } from "react";
+import { FILE_STATES, Uploady, type UploadyProps } from "@rpldy/uploady";
+import { forwardRef, useEffect, useState } from "react";
 
-import type { UploadyProps } from "@rpldy/uploady";
-import { FILE_STATES, Uploady } from "@rpldy/uploady";
-
+import { UploadInput } from "./upload-input";
+import { UploadProgress } from "./upload-progress";
+import { FileUploadProvider } from "./use-file-upload";
 import { cn } from "../../helpers";
-import type { IComponentBaseProps } from "../types";
 
 import type {
   ListType,
@@ -16,9 +15,8 @@ import type {
   UploadMode,
   UploadsState,
 } from "./types";
-import { UploadInput } from "./upload-input";
-import { UploadProgress } from "./upload-progress";
-import { FileUploadProvider } from "./use-file-upload";
+import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes } from "react";
 
 // 文件上传组件
 export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
@@ -38,6 +36,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     dir?: string;
     directory?: true; // make the type either true or undefined. uploady enable directory even if the value is false
     uploadMediaCustomActions?: UploadMediaCustomAction[];
+    hashFile?: boolean;
   };
 
 const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
@@ -61,16 +60,16 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
       uploadInputClassName = "",
       uploadItemClassName = "",
       uploadMediaCustomActions,
+      hashFile,
       ...props
     },
     ref,
   ) => {
     const [uploads, setUploads] = useState<UploadsState>({});
-    const initializedRef = useRef(false);
+    // 用于判断defaultFiles是否发生变化
+    const [defaultFilesKey, setDefaultFilesKey] = useState<string>("");
 
     useEffect(() => {
-      if (initializedRef.current) return;
-
       const initial: UploadsState = {};
 
       for (const file of defaultFiles) {
@@ -107,9 +106,14 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
         }
       }
 
-      setUploads(initial);
-      initializedRef.current = true;
-    }, [defaultFiles]);
+      // 检查defaultFiles是否发生变化
+      const newKey = JSON.stringify(defaultFiles);
+      // 如果发生变化，则更新defaultFilesKey和uploads
+      if (newKey !== defaultFilesKey) {
+        setDefaultFilesKey(newKey);
+        setUploads(initial);
+      }
+    }, [defaultFiles, defaultFilesKey]);
 
     // 是否隐藏上传按钮
     const hideUpload = Object.keys(uploads).length >= maxFiles;
@@ -131,7 +135,10 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
             destination={{ url: action }}
             fileFilter={fileFilter}
             multiple={multiple}
-            params={{ dir }}
+            params={{
+              dir,
+              hashFile,
+            }}
             sendWithFormData
             // 这里应该是uploady的bug，传入参数为false的时候并不会改变它的行为，必须是用undefined或者非undefined的来判断
             webkitdirectory={directory}

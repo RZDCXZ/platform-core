@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import type { DeviceSeries } from "@/features/device";
@@ -15,8 +13,10 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import type { SearchSeriesSchemaType } from "./schema";
 import { searchSeriesSchema } from "./schema";
+
+import type { SearchSeriesSchemaType } from "./schema";
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   series: DeviceSeries[];
@@ -33,7 +33,7 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
   const {
     handleSubmit,
     setValue,
-    watch,
+    getValues,
     control: filterControl,
     reset,
   } = useForm({
@@ -49,9 +49,9 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
     parseAndSetFormValues<SearchSeriesSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
-  }, [searchParams, setValue, watch]);
+  }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString({
@@ -65,7 +65,7 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
@@ -75,7 +75,7 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
 
   const handleSortChange = (sortingState: SortingState) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),

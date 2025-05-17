@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-
 import { AuthThemeToggle } from "@/app/auth/components/theme-toggle";
 import darkLogo from "@/assets/images/logo/logo-blue.png";
 import lightLogo from "@/assets/images/logo/logo.svg";
 import { Logo } from "@/components/logo";
 
 import { LoginAuth } from "./login-auth";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "登录",

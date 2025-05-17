@@ -5,11 +5,11 @@ interface ComponentProps {
 
 export function SupportTitle({ lang, dict }: ComponentProps) {
   return (
-    <div className="w-full flex flex-col justify-start items-center bg-white overflow-hidden">
+    <div className="flex w-full flex-col items-center justify-start overflow-hidden bg-white">
       <div className="h-[60px]" />
-      <div className="w-full h-[9.5em] max-h-[280px] flex justify-center items-center bg-[url('/assets/support-bg.svg')] bg-no-repeat bg-center bg-cover screenLargeDesktop:bg-repeat-x screenLargeDesktop:bg-contain animate__animated animate__fadeInUp">
+      <div className="screenLargeDesktop:bg-repeat-x screenLargeDesktop:bg-contain animate__animated animate__fadeInUp flex h-[9.5em] max-h-[280px] w-full items-center justify-center bg-[url('/assets/support-bg.svg')] bg-cover bg-center bg-no-repeat">
         <div
-          className={`animate__animated animate__fadeInUp text-black font-bold leading-[1.8em] ${lang === "en" ? "text-[2.5em]" : "text-[2em]"}`}
+          className={`animate__animated animate__fadeInUp font-bold leading-[1.8em] text-black ${lang === "en" ? "text-[2.5em]" : "text-[2em]"}`}
           style={{ animationDelay: "500ms" }}
         >
           {dict["Support Title"]}
@@ -21,11 +21,11 @@ export function SupportTitle({ lang, dict }: ComponentProps) {
 
 export function SupportTitleWithMobile({ dict }: ComponentProps) {
   return (
-    <div className="w-full flex flex-col justify-start items-center bg-white overflow-hidden">
+    <div className="flex w-full flex-col items-center justify-start overflow-hidden bg-white">
       <div className="h-[80px]" />
-      <div className="w-full flex justify-center items-center animate__animated animate__fadeInUp">
+      <div className="animate__animated animate__fadeInUp flex w-full items-center justify-center">
         <div
-          className="animate__animated animate__fadeInUp w-2/3 text-black font-bold leading-[1.25em] text-[1.6em] text-center"
+          className="animate__animated animate__fadeInUp w-2/3 text-center text-[1.6em] font-bold leading-[1.25em] text-black"
           style={{ animationDelay: "500ms" }}
         >
           {dict["Support Title Mobile"]}

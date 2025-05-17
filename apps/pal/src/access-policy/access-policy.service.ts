@@ -55,7 +55,10 @@ const changeListQueryDto = (query: ListAccessPolicyQuery) => {
     sort,
     offset,
     enablePopulate,
-    filter: { ...filter, ...filtersCondition },
+    filter: {
+      ...filter,
+      ...filtersCondition,
+    },
   };
 };
 
@@ -252,7 +255,10 @@ export class AccessPolicyService {
       const filters = [`type:${character.type}`].concat(
         character.tags.map((v) => `tagId:${v.id}`),
       );
-      return { resourceName: character.name, filters };
+      return {
+        resourceName: character.name,
+        filters,
+      };
     } else if (resourceType === ResourceType.VOICE) {
       const voice = await this.voiceService.get(resourceId);
       if (!voice) {
@@ -354,7 +360,10 @@ export class AccessPolicyService {
         }
       });
       const [voices, characters, chatTopics] = await Promise.all([
-        this.voiceService.list({ id: voiceIds, _limit: voiceIds.length }),
+        this.voiceService.list({
+          id: voiceIds,
+          _limit: voiceIds.length,
+        }),
         this.characterService.list({
           id: characterIds,
           _limit: characterIds.length,
@@ -441,7 +450,14 @@ export class AccessPolicyService {
     }
 
     return this.accessPolicyModel
-      .findByIdAndUpdate(id, { ...updateDto, filters }, { new: true })
+      .findByIdAndUpdate(
+        id,
+        {
+          ...updateDto,
+          filters,
+        },
+        { new: true },
+      )
       .exec();
   }
 
@@ -480,7 +496,16 @@ export class AccessPolicyService {
     const { type, tags, name } = character;
     const filters = [`type:${type}`].concat(tags.map((v) => `tagId:${v.id}`));
     return this.accessPolicyModel
-      .findByIdAndUpdate(id, { $set: { filters, title: name } }, { new: true })
+      .findByIdAndUpdate(
+        id,
+        {
+          $set: {
+            filters,
+            title: name,
+          },
+        },
+        { new: true },
+      )
       .exec();
   }
 }

@@ -1,11 +1,12 @@
 import { CreateProductDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
+import { Button, ColorPicker, Form, Input, message, Space, Spin } from 'antd';
+import { Color } from 'antd/es/color-picker';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader';
-import { productApiErrorMap, useProduct } from 'src/features/product';
+import { CommonUploader, MediaAssetsUploader } from 'src/components/uploader';
+import { productApiErrorMap, ProductCapatibilitySelect, useProduct } from 'src/features/product';
 import { useApi } from 'src/lib/react-api';
 import { ApiError, passPalApiErrors, pms } from 'src/services';
 
@@ -77,7 +78,7 @@ const ProductEditorPage = () => {
     if (!fetched) return <Spin />;
     // 请求结束但没有数据
     if (error) {
-      return <ErrorBoundary error={error} resourceName="商品" />;
+      return <ErrorBoundary error={error} resourceName="产品" />;
     }
   }
 
@@ -87,7 +88,7 @@ const ProductEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑商品' : '新建商品'}</div>
+        <div className="title">{isEdit ? '编辑产品' : '新建产品'}</div>
       </Header>
       <Body>
         <Form
@@ -99,8 +100,8 @@ const ProductEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="商品名" name="name" rules={[{ required: true, message: '请填写商品名' }]}>
-            <Input placeholder="请填写商品名" />
+          <Form.Item label="产品名" name="name" rules={[{ required: true, message: '请填写产品名' }]}>
+            <Input placeholder="请填写产品名" />
           </Form.Item>
 
           <Form.Item label="SPU" name="spu">
@@ -123,9 +124,24 @@ const ProductEditorPage = () => {
             <Input placeholder="请填写条形编码" />
           </Form.Item>
 
-          <Form.Item label="商品图片" name="picture">
+          <Form.Item label="产品图片" name="picture">
             <CommonUploader dir="product" maxFiles={1} />
           </Form.Item>
+          <Form.Item label="主题颜色" name="themeCssColor">
+            <ColorPicker
+              onChange={(color: Color) => form.setFieldValue('themeCssColor', color.toHexString())}
+              showText
+            />
+          </Form.Item>
+          <Form.Item label="功能列表" name="capatibilities">
+            <ProductCapatibilitySelect placeholder="功能列表" />
+          </Form.Item>
+          <MediaAssetsUploader label="聚焦图标" fieldName={['media', 'focusIcon']} form={form} />
+          <MediaAssetsUploader label="图标" fieldName={['media', 'icon']} form={form} />
+          <MediaAssetsUploader label="灰色图标" fieldName={['media', 'greyIcon']} form={form} />
+          <MediaAssetsUploader label="正面" fieldName={['media', 'portrait']} form={form} />
+          <MediaAssetsUploader label="45°角" fieldName={['media', 'portraitAlt']} form={form} />
+          <MediaAssetsUploader label="配对" fieldName={['media', 'pairing']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

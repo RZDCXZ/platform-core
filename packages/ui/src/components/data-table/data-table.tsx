@@ -1,8 +1,5 @@
 "use client";
 
-import type { ForwardedRef } from "react";
-import { forwardRef, useImperativeHandle, useState } from "react";
-
 import {
   flexRender,
   getCoreRowModel,
@@ -10,12 +7,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import type {
-  ColumnDef,
-  PaginationState,
-  SortingState,
-  Table as TableType,
-} from "@tanstack/react-table";
+import { forwardRef, useImperativeHandle, useState } from "react";
 
 import { cn } from "../../helpers";
 import { ChevronDownIcon, ChevronsUpDownIcon, ChevronUpIcon } from "../icons";
@@ -30,6 +22,14 @@ import {
 } from "../table";
 import TableHeader from "../table/table-header";
 import { Tooltip } from "../tooltip";
+
+import type {
+  ColumnDef,
+  PaginationState,
+  SortingState,
+  Table as TableType,
+} from "@tanstack/react-table";
+import type { ForwardedRef } from "react";
 
 export type DataTableProps<TData, TValue> = TableProps & {
   columns: ColumnDef<TData, TValue>[];
@@ -92,7 +92,7 @@ const DataTable = forwardRef(
           overlayClassName="!ui-bg-white/50"
           overlayText="加载中..."
         >
-          <div className={cn("", {"ui-overflow-x-auto": allowScroll})}>
+          <div className={cn("", { "ui-overflow-x-auto": allowScroll })}>
             <Table className="ui-rounded-box">
               <TableHeader className="ui-bg-black/5">
                 {table.getHeaderGroups().map((headerGroup) => (
@@ -120,19 +120,19 @@ const DataTable = forwardRef(
                               case "asc":
                                 return (
                                   <Tooltip message="点击降序" position="bottom">
-                                    <ChevronUpIcon className="ui-w-7 ui-inline-block ui-pl-2" />
+                                    <ChevronUpIcon className="ui-inline-block ui-w-7 ui-pl-2" />
                                   </Tooltip>
                                 );
                               case "desc":
                                 return (
                                   <Tooltip message="取消排序" position="bottom">
-                                    <ChevronDownIcon className="ui-w-7 ui-inline-block ui-pl-2" />
+                                    <ChevronDownIcon className="ui-inline-block ui-w-7 ui-pl-2" />
                                   </Tooltip>
                                 );
                               default:
                                 return (
                                   <Tooltip message="点击排序" position="bottom">
-                                    <ChevronsUpDownIcon className="ui-w-6 ui-inline-block ui-pl-2" />
+                                    <ChevronsUpDownIcon className="ui-inline-block ui-w-6 ui-pl-2" />
                                   </Tooltip>
                                 );
                             }
@@ -162,7 +162,7 @@ const DataTable = forwardRef(
             </Table>
           </div>
           {table.getRowCount() === 0 && (
-            <div className="ui-h-20 ui-flex ui-justify-center ui-items-center">
+            <div className="ui-flex ui-h-20 ui-items-center ui-justify-center">
               暂无数据
             </div>
           )}

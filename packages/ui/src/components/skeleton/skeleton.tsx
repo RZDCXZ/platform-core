@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type SkeletonProps = HTMLAttributes<HTMLDivElement> &
   // eslint-disable-next-line @typescript-eslint/ban-types -- 模板遗留问题，暂时忽略

@@ -1,6 +1,5 @@
-import type { AccessPolicy as BaseAccessPolicy } from "@haivivi/pal-sdk-ts-fetch";
-
 import type { AccessPolicy } from "./types";
+import type { AccessPolicy as BaseAccessPolicy } from "@haivivi/pal-sdk-ts-fetch";
 
 enum ScopeLevel {
   NAMESPACE = "NAMESPACE",

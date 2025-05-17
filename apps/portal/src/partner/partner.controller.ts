@@ -71,11 +71,11 @@ export class PartnerController {
     ) {
       throw new BadRequestException({
         code: errCodes.ROLES_NOT_MATCH,
-        message: `Acl roles not match.`,
+        message: "Acl roles not match.",
         details: [
           {
             field: "acl.roles",
-            message: `Acl roles not match.`,
+            message: "Acl roles not match.",
           },
         ],
       });
@@ -88,11 +88,11 @@ export class PartnerController {
     ) {
       throw new BadRequestException({
         code: errCodes.PRODUCTS_NOT_MATCH,
-        message: `Acl products not match.`,
+        message: "Acl products not match.",
         details: [
           {
             field: "acl.products",
-            message: `Acl products not match.`,
+            message: "Acl products not match.",
           },
         ],
       });
@@ -105,11 +105,11 @@ export class PartnerController {
     ) {
       throw new BadRequestException({
         code: errCodes.NAMESPACES_NOT_MATCH,
-        message: `Acl namespaces not match.`,
+        message: "Acl namespaces not match.",
         details: [
           {
             field: "acl.namespaces",
-            message: `Acl namespaces not match.`,
+            message: "Acl namespaces not match.",
           },
         ],
       });
@@ -201,11 +201,11 @@ export class PartnerController {
     ) {
       throw new BadRequestException({
         code: errCodes.ROLES_NOT_MATCH,
-        message: `Acl roles not match.`,
+        message: "Acl roles not match.",
         details: [
           {
             field: "acl.roles",
-            message: `Acl role not match.`,
+            message: "Acl role not match.",
           },
         ],
       });
@@ -218,11 +218,11 @@ export class PartnerController {
     ) {
       throw new BadRequestException({
         code: errCodes.PRODUCTS_NOT_MATCH,
-        message: `Acl products not match.`,
+        message: "Acl products not match.",
         details: [
           {
             field: "acl.products",
-            message: `Acl products not match.`,
+            message: "Acl products not match.",
           },
         ],
       });
@@ -234,11 +234,11 @@ export class PartnerController {
     ) {
       throw new BadRequestException({
         code: errCodes.NAMESPACES_NOT_MATCH,
-        message: `Acl namespaces not match.`,
+        message: "Acl namespaces not match.",
         details: [
           {
             field: "acl.namespaces",
-            message: `Acl namespaces not match.`,
+            message: "Acl namespaces not match.",
           },
         ],
       });

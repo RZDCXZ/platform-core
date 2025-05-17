@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactElement, Ref } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { ComponentColor, IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement, Ref } from "react";
 
 export type PhoneMockupProps = HTMLAttributes<HTMLDivElement> &
   IComponentBaseProps & {

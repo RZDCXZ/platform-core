@@ -20,16 +20,11 @@ import {
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
-export const getBaseInfo = makeAction(
-  async () => {
-    return getPortalBaseInfo();
+export const getBaseInfo = makeAction(async () => getPortalBaseInfo(), {
+  permission: {
+    requiredPermissions: [permissions.portalWebsiteConfig.view],
   },
-  {
-    permission: {
-      requiredPermissions: [permissions.portalWebsiteConfig.view],
-    },
-  },
-);
+});
 
 export const upsertBaseInfo = makeAction(
   async (dto: UpsertPortalBaseInfoDto) => {
@@ -44,16 +39,11 @@ export const upsertBaseInfo = makeAction(
   },
 );
 
-export const getMenu = makeAction(
-  async () => {
-    return getPortalMenu();
+export const getMenu = makeAction(async () => getPortalMenu(), {
+  permission: {
+    requiredPermissions: [permissions.portalWebsiteConfig.view],
   },
-  {
-    permission: {
-      requiredPermissions: [permissions.portalWebsiteConfig.view],
-    },
-  },
-);
+});
 
 export const upsertMenu = makeAction(
   async (items: PortalMenuItem[]) => {
@@ -70,16 +60,11 @@ export const upsertMenu = makeAction(
   },
 );
 
-export const getAd = makeAction(
-  async () => {
-    return getPortalAd();
+export const getAd = makeAction(async () => getPortalAd(), {
+  permission: {
+    requiredPermissions: [permissions.portalWebsiteConfig.view],
   },
-  {
-    permission: {
-      requiredPermissions: [permissions.portalWebsiteConfig.view],
-    },
-  },
-);
+});
 
 export const upsertAd = makeAction(
   async (images: string[]) => {
@@ -96,16 +81,11 @@ export const upsertAd = makeAction(
   },
 );
 
-export const getAppList = makeAction(
-  async () => {
-    return getPortalAppList();
+export const getAppList = makeAction(async () => getPortalAppList(), {
+  permission: {
+    requiredPermissions: [permissions.portalWebsiteConfig.view],
   },
-  {
-    permission: {
-      requiredPermissions: [permissions.portalWebsiteConfig.view],
-    },
-  },
-);
+});
 
 export const upsertAppList = makeAction(
   async (appList: PortalApp[]) => {

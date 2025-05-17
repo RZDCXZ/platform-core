@@ -1,13 +1,13 @@
 "use server";
 
-import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
+import { pms } from "src/lib/sdk";
 
 import type { IResponsePaginated } from "@/types/actions";
 
-import { pms } from "src/lib/sdk";
-
 import { toDevice } from "./dto";
+
 import type { Device, ListDeviceQuery } from "./type";
+import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
 
 export async function listDevice(
   query: ListDeviceQuery = {},

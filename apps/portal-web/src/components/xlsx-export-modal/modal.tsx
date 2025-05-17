@@ -1,13 +1,12 @@
-import { useEffect, useState } from "react";
-
 import { lodash } from "@repo/ts-utils/lodash";
 import { Button } from "@repo/ui/button";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { Progress } from "@repo/ui/progress";
-
+import { useEffect, useState } from "react";
 import { MAX_TABLE_RECORDS } from "src/config";
-import type { ApiResult } from "src/lib/react-xlsx";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";
+
+import type { ApiResult } from "src/lib/react-xlsx";
 
 interface ModalExportProps<K extends object, T extends object = object> {
   api: (params: K) => Promise<ApiResult<T> | undefined>;
@@ -29,7 +28,7 @@ interface ModalExportProps<K extends object, T extends object = object> {
 function getTip(status: ExportStatus, error?: string) {
   switch (status) {
     case ExportStatus.INIT:
-      return `准备导出`;
+      return "准备导出";
     case ExportStatus.FETCHING:
       return "正在下载...";
     case ExportStatus.WRITING:
@@ -111,7 +110,10 @@ export function ExportModal<K extends object, T extends object = object>(
   useEffect(() => {
     if (!totalProps) {
       const getTotalCount = async () => {
-        const res = await api({ ...(args || {}), limit: 10 } as K);
+        const res = await api({
+          ...(args || {}),
+          limit: 10,
+        } as K);
         if (res) {
           setTotal(res.total);
         }
@@ -135,14 +137,14 @@ export function ExportModal<K extends object, T extends object = object>(
           <X className="h-4" />
         </Button>
       </form> */}
-      <ModalHeader className="font-bold !text-[16px] ">{title}</ModalHeader>
-      <ModalBody className="text-[14px] ">
+      <ModalHeader className="!text-[16px] font-bold">{title}</ModalHeader>
+      <ModalBody className="text-[14px]">
         {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
         <p className="my-2" style={{ color: getColor(status) }}>
           {getTip(status, error)}
         </p>
         <Progress
-          className="w-[450px] h-[20px]"
+          className="h-[20px] w-[450px]"
           color={status === ExportStatus.FAILURE ? "error" : "primary"}
           value={progress}
         />

@@ -12,7 +12,12 @@ import { ReportService } from "./report.service";
 @Module({
   imports: [
     DeviceLogModule,
-    MongooseModule.forFeature([{ name: Report.name, schema: ReportSchema }]),
+    MongooseModule.forFeature([
+      {
+        name: Report.name,
+        schema: ReportSchema,
+      },
+    ]),
     UserModule,
     VirtualDeviceModule,
   ],

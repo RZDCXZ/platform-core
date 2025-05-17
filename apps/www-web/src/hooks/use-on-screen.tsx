@@ -1,5 +1,6 @@
-import type { RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
+
+import type { RefObject } from "react";
 
 export type ScrollDirection = "up" | "down";
 
@@ -38,6 +39,7 @@ const useOnScreen = (ref: RefObject<Element>): [boolean, "up" | "down"] => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       if (ref.current) {
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
         observer.unobserve(ref.current);
       }
     };

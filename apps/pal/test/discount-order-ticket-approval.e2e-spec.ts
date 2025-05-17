@@ -1,15 +1,27 @@
 import { faker } from "@faker-js/faker";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
-import { DOTOperationAction, DOTStatus } from "src/discount-order-ticket";
-import { PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
+import {
+  DiscountOrderTicketModule,
+  DOTOperationAction,
+  DOTStatus,
+} from "src/discount-order-ticket";
+import {
+  PlanChannel,
+  PlanModule,
+  PlanPeriod,
+  PlanService,
+  PlanType,
+} from "src/plan";
 import { PalUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -24,12 +36,27 @@ describe("DiscountOrderTicket process (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        EventEmitterModule.forRoot(),
+        PlanModule,
+        DiscountOrderTicketModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -49,7 +76,12 @@ describe("DiscountOrderTicket process (e2e)", () => {
   const createDiscountOrderTicket = async () => {
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "20",

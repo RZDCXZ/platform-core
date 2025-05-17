@@ -1,23 +1,22 @@
 "use client";
 
-import type { HTMLAttributes } from "react";
+import { Eye, X } from "lucide-react";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 
-import { Eye, X } from "lucide-react";
-
-import { cn } from "../../helpers";
-import Button from "../button/button.tsx";
-import ModalBody from "../modal/modal-body.tsx";
-import Modal from "../modal/modal.tsx";
-import type { IComponentBaseProps } from "../types.ts";
-
-import type { FileThumbnailProps } from "./file-thumbnail";
 import FileThumbnail from "./file-thumbnail"; // 之前的 FileThumbnail 组件
 import { getFileTypeFromFile, getThumbnailUrl } from "./helpers.ts";
 import { MediaPreview } from "./media-preview";
 import { PdfPreview } from "./pdf-preview";
 import { RivePreview } from "./rive-preview";
 import { FileTypes } from "./types.ts";
+import { cn } from "../../helpers";
+import Button from "../button/button.tsx";
+import ModalBody from "../modal/modal-body.tsx";
+import Modal from "../modal/modal.tsx";
+
+import type { IComponentBaseProps } from "../types.ts";
+import type { FileThumbnailProps } from "./file-thumbnail";
+import type { HTMLAttributes } from "react";
 
 // 获取文件类型的预览组件
 const getFilePreview = (file: string | Blob, fileType?: FileTypes) => {
@@ -26,7 +25,7 @@ const getFilePreview = (file: string | Blob, fileType?: FileTypes) => {
   switch (normalizedFileType) {
     case FileTypes.IMAGE:
       return (
-        <div className="ui-w-full ui-h-full ui-flex ui-items-center ui-justify-center">
+        <div className="ui-flex ui-size-full ui-items-center ui-justify-center">
           <img
             alt="file preview"
             className="ui-object-scale-down"
@@ -111,10 +110,10 @@ const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(
 
         {/* 遮罩操作栏（hover 显示） */}
         {controllPreview ? null : (
-          <div className="ui-absolute ui-inset-0 ui-bg-black/30 ui-opacity-0 ui-transition-opacity group-hover:ui-opacity-100 ui-flex ui-items-center ui-justify-center">
-            <div className="ui-flex ui-gap-2 ui-items-center ui-justify-center ui-h-full ui-text-sm ui-text-white">
+          <div className="ui-absolute ui-inset-0 ui-flex ui-items-center ui-justify-center ui-bg-black/30 ui-opacity-0 ui-transition-opacity group-hover:ui-opacity-100">
+            <div className="ui-flex ui-h-full ui-items-center ui-justify-center ui-gap-2 ui-text-sm ui-text-white">
               <Eye
-                className="!ui-text-white ui-cursor-pointer"
+                className="ui-cursor-pointer !ui-text-white"
                 onClick={handleClickThumbnail}
                 size={18}
               />

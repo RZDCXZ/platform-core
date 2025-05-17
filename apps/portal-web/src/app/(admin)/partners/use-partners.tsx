@@ -1,9 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-
-import type { SortingState } from "@repo/ui/data-table";
 import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 
 import { type Partner } from "@/features/partner";
 import { generateQueryString, sortingStateToString } from "@/helpers/search";
@@ -11,6 +9,8 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
 import { deletePartnerById } from "./action";
+
+import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   partners: Partner[];

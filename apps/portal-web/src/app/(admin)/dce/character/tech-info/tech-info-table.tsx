@@ -2,10 +2,10 @@
 
 import { useMemo } from "react";
 
+import { CharacterTable } from "@/app/(admin)/dce/character/character-table";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 
 import { getTechInfoColumns } from "./tech-info-columns";
-import { CharacterTable } from "../character-table";
 
 export function TechInfoTable() {
   const {
@@ -13,26 +13,26 @@ export function TechInfoTable() {
     canDelete,
     handleUpdateCharacter,
     tunedLlmOptions,
-    tagOptions,
     voiceOptions,
   } = useCharacter();
 
-  const columns = useMemo(() => {
-    return getTechInfoColumns({
-      handleUpdate: handleUpdateCharacter,
+  const columns = useMemo(
+    () =>
+      getTechInfoColumns({
+        handleUpdate: handleUpdateCharacter,
+        canDelete,
+        onDelete: showDeleteConfirm,
+        tunedLlmOptions,
+        voiceOptions,
+      }),
+    [
       canDelete,
-      onDelete: showDeleteConfirm,
+      handleUpdateCharacter,
+      showDeleteConfirm,
       tunedLlmOptions,
       voiceOptions,
-    });
-  }, [
-    canDelete,
-    handleUpdateCharacter,
-    showDeleteConfirm,
-    tagOptions,
-    tunedLlmOptions,
-    voiceOptions,
-  ]);
+    ],
+  );
 
-  return (<CharacterTable columns={columns} />);
+  return <CharacterTable columns={columns} />;
 }

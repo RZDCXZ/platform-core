@@ -66,9 +66,18 @@ function CharacterSearchBar() {
           id="gender"
           name="gender"
           options={[
-            { label: "Boy", value: "MALE" },
-            { label: "Girl", value: "FEMALE" },
-            { label: "Unknown", value: "UNKNOWN" },
+            {
+              label: "Boy",
+              value: "MALE",
+            },
+            {
+              label: "Girl",
+              value: "FEMALE",
+            },
+            {
+              label: "Unknown",
+              value: "UNKNOWN",
+            },
           ]}
           placeholder="角色性别"
           showClear
@@ -81,7 +90,7 @@ function CharacterSearchBar() {
       name: "tags",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="tags"
           instanceId="tags"
@@ -129,7 +138,7 @@ function CharacterSearchBar() {
       name: "chatTopicTitle",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="chatTopicTitle"
           isMulti

@@ -1,6 +1,5 @@
-import type { User as BaseUser } from "@haivivi/auth-sdk-ts-fetch";
-
 import type { User } from "./types";
+import type { User as BaseUser } from "@haivivi/auth-sdk-ts-fetch";
 
 /**
  * 转换 user
@@ -21,7 +20,7 @@ export function toUser(user: BaseUser): User {
     ns: user.ns,
     registerIp: user.registerIp,
     registerRegion: user.registerRegion,
-    roles: user.roles?.filter((role) => role.startsWith("pt:")) || [], // filter all roles not starting with pt:
+    roles: user.roles?.filter((role) => role.startsWith("pt:")) ?? [], // filter all roles not starting with pt:
     super: user.super,
     username: user.username,
     scope: user.scope,

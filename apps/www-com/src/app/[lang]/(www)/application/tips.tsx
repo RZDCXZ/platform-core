@@ -21,7 +21,7 @@ export default function Tips({
         document.getElementsByClassName("cancelDownload"),
       );
       const timeoutId = setTimeout(() => {
-        // eslint-disable-next-line no-alert  -- 使用 window.confirm 弹出确认对话框，提示用户是否下载应用
+        // eslint-disable-next-line no-alert, @typescript-eslint/no-unsafe-argument  -- 使用 window.confirm 弹出确认对话框，提示用户是否下载应用
         if (window.confirm(dict.autoDownloadTips)) {
           if (isIOS && appIosUrl) {
             location.href = appIosUrl;
@@ -37,6 +37,7 @@ export default function Tips({
         });
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
   }, []);
   return null;
 }

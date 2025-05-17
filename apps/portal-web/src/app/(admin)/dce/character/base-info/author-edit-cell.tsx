@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EditableCellCustomForm } from "@repo/ui/data-table";
+import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
@@ -10,16 +10,16 @@ import {
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
 import Image from "next/image";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { EditCharacterAuthorInfoSchemaType } from "@/app/(admin)/dce/character/schema";
+import { editCharacterAuthorInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import type { Character } from "@/features/character";
-
-import type { EditCharacterAuthorInfoSchemaType } from "../schema";
-import { editCharacterAuthorInfoSchema } from "../schema";
-import { useCharacter } from "../use-character";
-import { useState } from "react";
+import { PresetLabelKey } from "@/features/resource-label";
 
 export function AuthorInfoView({
   designer,
@@ -70,10 +70,14 @@ export function AuthorInfoEditCell({
   id,
   designer,
   animator,
+  row,
+  table,
 }: {
   id: Character["id"];
   designer?: Character["designer"];
   animator?: Character["animator"];
+  row?: { index: number };
+  table?: TableType;
 }) {
   const [formKey, setFormKey] = useState(0);
   const { control, reset, handleSubmit, formState } =
@@ -94,6 +98,15 @@ export function AuthorInfoEditCell({
   const { handleUpdateCharacterAuthorInfo } = useCharacter();
 
   const handleUpdate = handleSubmit(async (data) => {
+    // 先更新本地表格数据
+    if (table && row) {
+      // 更新 designer
+      table.options.meta?.updateData(row.index, "designer", data.designer);
+      // 更新 animator
+      table.options.meta?.updateData(row.index, "animator", data.animator);
+    }
+
+    // 然后调用 API 更新远程数据
     await handleUpdateCharacterAuthorInfo({
       id,
       designer: data.designer,
@@ -105,10 +118,10 @@ export function AuthorInfoEditCell({
     reset();
     setFormKey((k) => k + 1);
   };
-
   return (
     <EditableCellCustomForm
       onEdit={handleEdit}
+      table={table}
       onSubmit={async () => {
         await handleUpdate();
         return formState.isValid;
@@ -130,8 +143,8 @@ export function AuthorInfoEditCell({
             <FormItem>
               <FormLabel htmlFor="designerAvatar" title="创作者头像" />
               <FormUploadWithResource
-                key={formKey + "-designer"} // 强制重置
                 accept="image/*"
+                key={`${formKey}-designer`} // 强制重置
                 allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={designer?.avatar ? [designer.avatar] : []}
@@ -139,6 +152,7 @@ export function AuthorInfoEditCell({
                 listType="media"
                 mode="media"
                 name="designer.avatar"
+                presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
               />
             </FormItem>
             <FormItem>
@@ -155,8 +169,8 @@ export function AuthorInfoEditCell({
             <FormItem>
               <FormLabel htmlFor="animatorAvatar" title="动画者头像" />
               <FormUploadWithResource
-                key={formKey + "-animator"} // 强制重置
                 accept="image/*"
+                key={`${formKey}-animator`} // 强制重置
                 allowedResourceTypes={["image/"]} // 允许的资源类型
                 control={control}
                 defaultFiles={animator?.avatar ? [animator.avatar] : []}
@@ -164,6 +178,7 @@ export function AuthorInfoEditCell({
                 listType="media"
                 mode="media"
                 name="animator.avatar"
+                presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
               />
             </FormItem>
           </FormContainer>

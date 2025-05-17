@@ -10,10 +10,11 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
-import { PalAppPresetPrompt } from "src/preset-prompt";
+import { PalAppPresetPrompt, PresetPromptModule } from "src/preset-prompt";
 import { PalAppUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -28,12 +29,20 @@ describe("Preset prompt (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        AuthClientModule,
+        PresetPromptModule,
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     const authClientService =
       moduleFixture.get<AuthClientService>(AuthClientService);
@@ -68,10 +77,10 @@ describe("Preset prompt (e2e)", () => {
     await app.close();
   });
 
-  it(`List preset prompts`, async () => {
+  it("List preset prompts", async () => {
     // 获取声音预设提示词列表
     const listPresetPromptResp = await request(app.getHttpServer())
-      .get(`/preset-prompts`)
+      .get("/preset-prompts")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -81,7 +90,7 @@ describe("Preset prompt (e2e)", () => {
     expect(presetPromptList1.length).toBeGreaterThanOrEqual(1);
   });
 
-  it(`Get preset prompt`, async () => {
+  it("Get preset prompt", async () => {
     // 获取声音预设提示词(成功)
     const presetPromptResp = await request(app.getHttpServer())
       .get(`/preset-prompts/${presetPrompt.id}`)

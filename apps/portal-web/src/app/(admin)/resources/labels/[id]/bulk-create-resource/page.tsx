@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import {
@@ -12,6 +11,8 @@ import { routes } from "@/lib/route";
 
 import { BulkCreateResource } from "./bulk-create-resource";
 import { BulkCreateResourceProvider } from "./use-bulk-create-resource";
+
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "批量新建资源 - Portal",
@@ -37,9 +38,18 @@ export default async function BulkCreateResourcePage({
     <>
       <PageTitle
         breadCrumbItems={[
-          { label: "资源管理", path: routes.apps.resource.index.path },
-          { label: "标签", active: true },
-          { label: "批量新建资源", active: true },
+          {
+            label: "资源管理",
+            path: routes.apps.resource.index.path,
+          },
+          {
+            label: "标签",
+            active: true,
+          },
+          {
+            label: "批量新建资源",
+            active: true,
+          },
         ]}
         title="批量新建资源"
       />

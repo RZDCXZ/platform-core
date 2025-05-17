@@ -1,4 +1,6 @@
 import { INestApplication, ValidationPipe } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import {
   MongooseModule,
   getConnectionToken,
@@ -11,19 +13,34 @@ import { ObjectId } from "mongodb";
 import { Connection, Model } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
+import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
+import { DeviceLogModule } from "src/device-log";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { SubscriptionCreatedRenewedEvent } from "src/events";
-import { MembershipService } from "src/membership";
-import { OrderService } from "src/order";
-import { Payment, PaymentSchema, PaymentService } from "src/payment";
-import { PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
+import { MembershipModule, MembershipService } from "src/membership";
+import { OrderModule, OrderService } from "src/order";
+import {
+  Payment,
+  PaymentModule,
+  PaymentSchema,
+  PaymentService,
+} from "src/payment";
+import {
+  PlanChannel,
+  PlanModule,
+  PlanPeriod,
+  PlanService,
+  PlanType,
+} from "src/plan";
 import {
   Subscription,
+  SubscriptionModule,
   SubscriptionSchema,
   SubscriptionService,
   SubscriptionStatus,
 } from "src/subscription";
+import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
 import { PalUser } from "src/user/entities/user.entity";
 
 import { mockUser } from "./factory/user";
@@ -48,7 +65,13 @@ describe("create or renew membership (e2e)", () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [
         MongooseModule.forRoot(mongoUrl),
-        AppModule,
+        AuthModule,
+        PlanModule,
+        SubscriptionModule,
+        OrderModule,
+        MembershipModule,
+        PaymentModule,
+        EventEmitterModule.forRoot(),
         MongooseModule.forFeature([
           {
             name: Subscription.name,
@@ -59,12 +82,42 @@ describe("create or renew membership (e2e)", () => {
             schema: PaymentSchema,
           },
         ]),
+        DeviceLogModule,
       ],
-    }).compile();
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .overrideProvider(PendingRenewSubscriptionProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new PendingRenewSubscriptionProcessor(
+            service,
+            queue,
+          );
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -93,10 +146,15 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 开通会员
-  it(`Create membership`, async () => {
+  it("Create membership", async () => {
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.MONTH,
       originalPrice: "20",
@@ -136,7 +194,7 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 续费有效期内的会员
-  it(`Renew valid membership`, async () => {
+  it("Renew valid membership", async () => {
     const validMembership = await membershipService.create({
       uid: user.id,
     });
@@ -144,7 +202,12 @@ describe("create or renew membership (e2e)", () => {
     await validMembership.save();
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.QUARTER,
       originalPrice: "20",
@@ -170,7 +233,7 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 续费过期会员
-  it(`Renew overdue membership`, async () => {
+  it("Renew overdue membership", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
@@ -178,7 +241,12 @@ describe("create or renew membership (e2e)", () => {
     await membership.save();
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.YEAR,
       originalPrice: "20",
@@ -202,7 +270,7 @@ describe("create or renew membership (e2e)", () => {
   });
 
   // 已有payment情况下续费
-  it(`Renew membership when payment created`, async () => {
+  it("Renew membership when payment created", async () => {
     const membership = await membershipService.create({
       uid: user.id,
     });
@@ -210,7 +278,12 @@ describe("create or renew membership (e2e)", () => {
     await membership.save();
     const plan = await planService.create({
       name: "test plan name",
-      channelItems: [{ channel: PlanChannel.TEST, config: "sss" }],
+      channelItems: [
+        {
+          channel: PlanChannel.TEST,
+          config: "sss",
+        },
+      ],
       type: PlanType.ONE_TIME,
       period: PlanPeriod.YEAR,
       originalPrice: "20",

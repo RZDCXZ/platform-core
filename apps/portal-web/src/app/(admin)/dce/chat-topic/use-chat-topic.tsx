@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -17,7 +15,7 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { permissions, checkPermission } from "@/lib/route";
+import { checkPermission, permissions } from "@/lib/route";
 
 import {
   createCharacterAction,
@@ -25,10 +23,12 @@ import {
   updateChatTopicAction,
 } from "./action";
 import { createChatTopicSchema, searchDceChatTopicSchema } from "./schema";
+
 import type {
   CreateChatTopicSchemaType,
   SearchDceChatTopicSchemaType,
 } from "./schema";
+import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;
@@ -55,13 +55,16 @@ const useHook = ({
   const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
   const [toBeDelete, setToBeDelete] = useState<ChatTopic>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
 
   const tunedLlmOptions = useMemo(
     () =>
-      tunedLlms &&
-      tunedLlms.map((item) => ({ label: item.name, value: item.id })),
+      tunedLlms?.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
     [tunedLlms],
   );
 
@@ -69,8 +72,8 @@ const useHook = ({
     control: filterControl,
     handleSubmit,
     reset,
-    watch,
     setValue,
+    getValues,
   } = useForm<SearchDceChatTopicSchemaType>({
     resolver: zodResolver(searchDceChatTopicSchema),
     defaultValues: {
@@ -83,9 +86,9 @@ const useHook = ({
     parseAndSetFormValues<SearchDceChatTopicSchemaType>(
       searchParams,
       setValue,
-      watch,
+      getValues,
     );
-  }, [searchParams, setValue, watch]);
+  }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {
     const queryString = generateQueryString({
@@ -99,7 +102,7 @@ const useHook = ({
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
@@ -109,7 +112,7 @@ const useHook = ({
 
   const handleSortChange = (sortingState: SortingState) => {
     const queryString = generateQueryString({
-      ...watch(),
+      ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),
@@ -123,13 +126,12 @@ const useHook = ({
     value,
   }: UpdateFieldDto) => {
     setIsLoading(true);
-    const chatTopic = chatTopics[rowIndex];
+    const _chatTopic = chatTopics[rowIndex];
     try {
-      const response = await updateChatTopicAction(chatTopic.id, {
+      const response = await updateChatTopicAction(_chatTopic.id, {
         [columnId]: value,
       });
       if (response.success) {
-        toaster.success("聊天主题列表已更新");
       } else {
         toaster.error(response.message || "聊天主题列表更新失败");
       }
@@ -184,6 +186,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dce.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id: ChatTopic["id"]) => {
@@ -227,6 +234,7 @@ const useHook = ({
     isLoading,
     deleteConfirmRef,
     canDelete,
+    canEdit,
     toBeDelete,
     showDeleteConfirm,
     handleDelete,

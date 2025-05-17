@@ -61,7 +61,7 @@ const ChannelDetailLayout: React.FC<ChannelDetailLayoutProps> = ({ entities }) =
       <DetailLayout
         menuItems={menuItems}
         title={{
-          content: data.name,
+          content: '渠道: ' + data.name,
         }}
         time={{
           createAt: data.createAt && ymdhms(data.createAt),

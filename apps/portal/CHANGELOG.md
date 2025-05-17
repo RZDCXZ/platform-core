@@ -2,21 +2,19 @@
 
 ## [1.2.3](https://github.com/haivivi/platform-core/compare/portal-v1.2.2...portal-v1.2.3) (2025-04-23)
 
-
 ### Dependencies
 
-* The following workspace dependencies were updated
-  * dependencies
-    * @haivivi/pal-sdk-ts-fetch bumped to 1.47.3
+- The following workspace dependencies were updated
+  - dependencies
+    - @haivivi/pal-sdk-ts-fetch bumped to 1.47.3
 
 ## [1.2.2](https://github.com/haivivi/platform-core/compare/portal-v1.2.1...portal-v1.2.2) (2025-04-22)
 
-
 ### Dependencies
 
-* The following workspace dependencies were updated
-  * dependencies
-    * @haivivi/aiot-sdk-ts-fetch bumped to 1.44.2
+- The following workspace dependencies were updated
+  - dependencies
+    - @haivivi/aiot-sdk-ts-fetch bumped to 1.44.2
 
 ## [1.2.1](https://github.com/haivivi/platform-core/compare/portal-v1.2.0...portal-v1.2.1) (2025-04-18)
 

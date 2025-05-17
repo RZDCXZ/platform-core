@@ -1,10 +1,10 @@
 "use client";
 
-import type { ReactElement } from "react";
-import { Fragment, useState } from "react";
-
 import { Dialog, Transition } from "@headlessui/react";
 import Image from "next/image";
+import { Fragment, useState } from "react";
+
+import type { ReactElement } from "react";
 
 interface ComponentProps {
   url: string;
@@ -54,9 +54,9 @@ export function VideoDialog({ url, children }: ComponentProps) {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="max-w-5xl max-h-5xl relative bg-black transition-all flex">
+                <Dialog.Panel className="max-h-5xl relative flex max-w-5xl bg-black transition-all">
                   <div
-                    className="flex justify-end cursor-pointer absolute right-[4px] top-[4px] z-30"
+                    className="absolute right-[4px] top-[4px] z-30 flex cursor-pointer justify-end"
                     onClick={closeModal}
                   >
                     <Image

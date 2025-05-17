@@ -1,7 +1,6 @@
 "use client";
 
 import { formatTime } from "@repo/ts-utils/helpers";
-import type { ColumnDef } from "@repo/ui/data-table";
 import { DataTable } from "@repo/ui/data-table";
 import {
   Description,
@@ -12,6 +11,8 @@ import {
 import type { Payment } from "@/features/payments";
 
 import { ContentCard } from "./content.card";
+
+import type { ColumnDef } from "@repo/ui/data-table";
 
 function PaymentCard({ payments }: { payments: Payment[] | undefined }) {
   const columns: ColumnDef<Payment>[] = [
@@ -57,7 +58,7 @@ function PaymentCard({ payments }: { payments: Payment[] | undefined }) {
             <DataTable columns={columns} data={payments} showPagination />
           </DescriptionContent>
         ) : (
-          <div className="flex justify-center items-center min-h-40">
+          <div className="flex min-h-40 items-center justify-center">
             无数据
           </div>
         )}

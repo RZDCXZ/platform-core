@@ -17,7 +17,10 @@ import { GearCheckInRecordService } from "./gear-check-in-record.service";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: GearCheckInRecord.name, schema: GearCheckInRecordSchema },
+      {
+        name: GearCheckInRecord.name,
+        schema: GearCheckInRecordSchema,
+      },
     ]),
     VirtualDeviceModule,
     AiotClientModule,

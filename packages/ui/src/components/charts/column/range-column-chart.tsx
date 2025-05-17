@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-
-import type { ApexOptions } from "apexcharts";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface RangeColumnChartProps {
   className?: string;
@@ -22,8 +22,8 @@ function RangeColumnChart({
   yAxisPremiumSubscriber = [],
   colors = [],
 }: RangeColumnChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       theme: {
         mode: theme,
       },
@@ -71,11 +71,8 @@ function RangeColumnChart({
       dataLabels: {
         enabled: true,
         formatter: (_val, opts) => {
-          // eslint-disable-next-line -- 模板遗留问题
           const dataValue =
-            // eslint-disable-next-line -- 模板遗留问题
             opts.w.config.series[opts.seriesIndex].data[opts.dataPointIndex].y;
-          // eslint-disable-next-line -- 模板遗留问题
           return `${dataValue[1] - dataValue[0]}%`;
         },
       },
@@ -95,8 +92,9 @@ function RangeColumnChart({
           })),
         },
       ],
-    };
-  }, [theme, xAxisLabel, yAxisUsers, yAxisPremiumSubscriber, colors]);
+    }),
+    [theme, xAxisLabel, yAxisUsers, yAxisPremiumSubscriber, colors],
+  );
 
   return (
     <div className={cn("range-column-chart", className)}>

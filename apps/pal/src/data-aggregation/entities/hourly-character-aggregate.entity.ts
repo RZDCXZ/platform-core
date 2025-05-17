@@ -26,7 +26,10 @@ export class HourlyCharAggDoc {
   // 类型
   @IsNotEmpty()
   @IsEnum(HourlyCharAggType)
-  @ApiProperty({ enum: HourlyCharAggType, enumName: "HourlyCharAggType" })
+  @ApiProperty({
+    enum: HourlyCharAggType,
+    enumName: "HourlyCharAggType",
+  })
   @Prop()
   type: HourlyCharAggType;
 
@@ -78,6 +81,13 @@ export class HourlyCharAgg extends IntersectionType(
 export type HourlyCharAggDocument = HourlyCharAggDoc & Document;
 
 HourlyCharAggSchema.index(
-  { startTime: 1, type: 1, characterId: 1 },
-  { unique: true, sparse: true },
+  {
+    startTime: 1,
+    type: 1,
+    characterId: 1,
+  },
+  {
+    unique: true,
+    sparse: true,
+  },
 );

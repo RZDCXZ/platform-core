@@ -16,9 +16,8 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { MessageDoc, MessageStatus } from "../entities/message.entity";
-
 import { UpdateMessageDto } from "./update-message.dto";
+import { MessageDoc, MessageStatus } from "../entities/message.entity";
 
 const sortParams = getSortParams(MessageDoc);
 

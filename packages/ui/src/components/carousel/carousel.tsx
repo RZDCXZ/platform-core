@@ -1,7 +1,7 @@
-import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
-
 import Slider from "react-slick";
+
+import type { HTMLAttributes } from "react";
 
 import "slick-carousel/slick/slick.css";
 
@@ -51,7 +51,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     };
 
     return (
-      <div className="w-full h-full !rounded" ref={ref} {...props}>
+      <div className="h-full w-full !rounded" ref={ref} {...props}>
         <Slider {...settings}>{children}</Slider>
       </div>
     );

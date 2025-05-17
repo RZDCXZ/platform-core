@@ -4,7 +4,9 @@ import {
   Gear,
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { APP_GUARD } from "@nestjs/core";
+import { EventEmitterModule } from "@nestjs/event-emitter";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
 import { delay } from "@repo/ts-utils/helpers";
@@ -12,20 +14,37 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AppModule } from "src/app.module";
-import { Character, CharacterService, CharacterType } from "src/character";
+import { AuthModule, JwtAuthGuard } from "src/auth";
+import {
+  Character,
+  CharacterModule,
+  CharacterService,
+  CharacterType,
+} from "src/character";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
+import { DeviceAuthModule } from "src/device-auth";
 import {
+  DeviceLogModule,
   DeviceLogService,
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
-import { TtsModel, TtsModelService } from "src/tts-model";
-import { TunedLLM, TunedLLMService } from "src/tuned-llm";
+import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { MembershipModule } from "src/membership";
+import { PresetPromptModule } from "src/preset-prompt";
+import { SubscriptionModule } from "src/subscription";
+import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
+import { TagModule } from "src/tag";
+import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
+import { TunedLLM, TunedLLMModule, TunedLLMService } from "src/tuned-llm";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDevice, VirtualDeviceService } from "src/virtual-device";
-import { Voice, VoiceService } from "src/voice";
+import {
+  VirtualDevice,
+  VirtualDeviceModule,
+  VirtualDeviceService,
+} from "src/virtual-device";
+import { Voice, VoiceModule, VoiceService } from "src/voice";
 
 import { generateSn } from "./factory";
 import { mockUser } from "./factory/user";
@@ -51,12 +70,57 @@ describe("character-setup (e2e)", () => {
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [MongooseModule.forRoot(mongoUrl), AppModule],
-    }).compile();
+      imports: [
+        MongooseModule.forRoot(mongoUrl),
+        AuthModule,
+        CharacterModule,
+        DeviceLogModule,
+        VirtualDeviceModule,
+        TtsModelModule,
+        VoiceModule,
+        TunedLLMModule,
+        EventEmitterModule.forRoot(),
+        TagModule,
+        PresetPromptModule,
+        DeviceAuthModule,
+        MembershipModule,
+        DeviceLogModule,
+        SubscriptionModule,
+      ],
+      providers: [
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+      ],
+    })
+      .overrideProvider(DeviceLogBackupProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new DeviceLogBackupProcessor(service, queue);
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .overrideProvider(PendingRenewSubscriptionProcessor)
+      .useFactory({
+        factory: (service, queue) => {
+          const processor = new PendingRenewSubscriptionProcessor(
+            service,
+            queue,
+          );
+          processor.onModuleInit = async () => {};
+          return processor;
+        },
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(
-      new ValidationPipe({ transform: true, whitelist: true }),
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
     );
     await app.init();
 
@@ -153,6 +217,7 @@ describe("character-setup (e2e)", () => {
       console.error(error);
     }
     // drop the database
+
     const connection = app.get<Connection>(getConnectionToken()); // 获取连接
     await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     // close app
@@ -160,7 +225,7 @@ describe("character-setup (e2e)", () => {
   });
 
   // 选择现有角色创建设备
-  it(`Choose IP character to create device`, async () => {
+  it("Choose IP character to create device", async () => {
     let virtualDevice: VirtualDevice;
     // 创建虚拟设备
     const createResp = await request(app.getHttpServer())
@@ -301,7 +366,10 @@ describe("character-setup (e2e)", () => {
     //绑定设备
     await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: gear.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: gear.eid,
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -337,7 +405,7 @@ describe("character-setup (e2e)", () => {
   });
 
   // 选择自定义角色创建设备
-  it(`Choose custom character to create device`, async () => {
+  it("Choose custom character to create device", async () => {
     let virtualDevice: VirtualDevice;
     // 创建虚拟设备
     const createResp = await request(app.getHttpServer())
@@ -455,7 +523,10 @@ describe("character-setup (e2e)", () => {
     //绑定设备
     await request(app.getHttpServer())
       .post("/device-auth/setup")
-      .send({ vid: virtualDevice.id, eid: gear.eid })
+      .send({
+        vid: virtualDevice.id,
+        eid: gear.eid,
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

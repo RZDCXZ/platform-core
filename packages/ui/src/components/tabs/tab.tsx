@@ -1,7 +1,8 @@
-import type { AnchorHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
+import type { AnchorHTMLAttributes, ReactElement } from "react";
 
 export type TabProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   active?: boolean;

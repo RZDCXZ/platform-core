@@ -47,19 +47,52 @@ describe("mergeObject", () => {
   });
 
   test("should merge nested objects", () => {
-    const obj1 = { obj: { a: 1, b: "test", c: [], d: { c: "1" } } };
-    const obj2 = { obj: { b: 2, c: null, d: 123, e: undefined } };
+    const obj1 = {
+      obj: {
+        a: 1,
+        b: "test",
+        c: [],
+        d: { c: "1" },
+      },
+    };
+    const obj2 = {
+      obj: {
+        b: 2,
+        c: null,
+        d: 123,
+        e: undefined,
+      },
+    };
     const result = mergeObject(obj1, obj2);
     expect(result).toEqual({
-      obj: { a: 1, b: 2, c: [], d: 123, e: undefined },
+      obj: {
+        a: 1,
+        b: 2,
+        c: [],
+        d: 123,
+        e: undefined,
+      },
     });
   });
 
   test("should handle different keys correctly", () => {
-    const obj1 = { a: 1, b: { c: 2 } };
-    const obj2 = { b: { d: 3 }, e: 4 };
+    const obj1 = {
+      a: 1,
+      b: { c: 2 },
+    };
+    const obj2 = {
+      b: { d: 3 },
+      e: 4,
+    };
     const result = mergeObject(obj1, obj2);
-    expect(result).toEqual({ a: 1, b: { c: 2, d: 3 }, e: 4 });
+    expect(result).toEqual({
+      a: 1,
+      b: {
+        c: 2,
+        d: 3,
+      },
+      e: 4,
+    });
   });
 
   test("should handle null values", () => {
@@ -77,15 +110,34 @@ describe("mergeObject", () => {
   });
 
   test("should preserve extra keys in the original object", () => {
-    const obj1 = { a: 1, b: 2 };
-    const obj2 = { b: 3, c: 4 };
-    expect(mergeObject(obj1, obj2)).toEqual({ a: 1, b: 3, c: 4 });
+    const obj1 = {
+      a: 1,
+      b: 2,
+    };
+    const obj2 = {
+      b: 3,
+      c: 4,
+    };
+    expect(mergeObject(obj1, obj2)).toEqual({
+      a: 1,
+      b: 3,
+      c: 4,
+    });
   });
 
   test("handles multiple objects", () => {
-    const obj1 = { a: 1, b: [2, 3] };
-    const obj2 = { b: [4, ""], c: 5 };
-    const obj3 = { a: 6, d: 7 };
+    const obj1 = {
+      a: 1,
+      b: [2, 3],
+    };
+    const obj2 = {
+      b: [4, ""],
+      c: 5,
+    };
+    const obj3 = {
+      a: 6,
+      d: 7,
+    };
     expect(mergeObject(obj1, obj2, obj3)).toEqual({
       a: 6,
       b: [4, 3],
@@ -101,16 +153,37 @@ describe("mergeObject", () => {
   });
 
   test("merges objects with different types of values", () => {
-    const obj1 = { a: "string", b: 123, c: true };
-    const obj2 = { a: 456, b: "string", c: false };
-    expect(mergeObject(obj1, obj2)).toEqual({ a: 456, b: "string", c: false });
+    const obj1 = {
+      a: "string",
+      b: 123,
+      c: true,
+    };
+    const obj2 = {
+      a: 456,
+      b: "string",
+      c: false,
+    };
+    expect(mergeObject(obj1, obj2)).toEqual({
+      a: 456,
+      b: "string",
+      c: false,
+    });
   });
 
   describe("null object handling", () => {
     test("should handle null as argument", () => {
-      const obj = { a: 1, b: 2 };
-      expect(mergeObject(obj, null)).toEqual({ a: 1, b: 2 });
-      expect(mergeObject(null, obj)).toEqual({ a: 1, b: 2 });
+      const obj = {
+        a: 1,
+        b: 2,
+      };
+      expect(mergeObject(obj, null)).toEqual({
+        a: 1,
+        b: 2,
+      });
+      expect(mergeObject(null, obj)).toEqual({
+        a: 1,
+        b: 2,
+      });
     });
 
     test("should handle multiple null arguments", () => {

@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { UploadUrlInput } from "@rpldy/upload-url-input";
 import { FILE_STATES, useUploady } from "@rpldy/uploady";
 import {
@@ -14,6 +12,7 @@ import {
   UploadIcon,
   X,
 } from "lucide-react";
+import { useRef, useState } from "react";
 
 import { cn } from "../../../helpers";
 import { Button } from "../../button";
@@ -25,8 +24,9 @@ import {
 } from "../../dropdown";
 import { FilePreview } from "../../file-preview";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "../../modal";
-import type { Upload, UploadMediaCustomAction, UploadsState } from "../types";
 import { useFileUpload } from "../use-file-upload";
+
+import type { Upload, UploadMediaCustomAction, UploadsState } from "../types";
 
 function MediaCard({
   id,
@@ -83,7 +83,7 @@ function MediaCard({
         {/* 缩略图或占位图 */}
         {success && url ? (
           <FilePreview
-            className="ui-w-full ui-h-full"
+            className="ui-size-full"
             controllPreview
             file={url}
             onClosePreview={() => {
@@ -93,16 +93,16 @@ function MediaCard({
             thumbnailClassName="ui-w-full ui-h-full ui-object-cover"
           />
         ) : (
-          <div className="ui-w-full ui-h-full ui-flex ui-items-center ui-justify-center ui-text-muted">
+          <div className="ui-text-muted ui-flex ui-size-full ui-items-center ui-justify-center">
             <Image size={24} />
           </div>
         )}
 
         {/* 遮罩操作栏 */}
-        <div className="ui-absolute ui-inset-0 ui-bg-black/30 ui-opacity-0 group-hover:ui-opacity-100 ui-transition ui-overflow-visible">
-          <div className="ui-flex ui-gap-2 ui-items-center ui-justify-center ui-h-full ui-text-sm">
+        <div className="ui-absolute ui-inset-0 ui-overflow-visible ui-bg-black/30 ui-opacity-0 ui-transition group-hover:ui-opacity-100">
+          <div className="ui-flex ui-h-full ui-items-center ui-justify-center ui-gap-2 ui-text-sm">
             <Eye
-              className="!ui-text-white ui-cursor-pointer"
+              className="ui-cursor-pointer !ui-text-white"
               onClick={() => {
                 setShowPreview(true);
               }}
@@ -110,12 +110,12 @@ function MediaCard({
             />
             <Dropdown hover={false}>
               <DropdownToggle button={false}>
-                <Edit3 className="!ui-text-white ui-cursor-pointer" size={18} />
+                <Edit3 className="ui-cursor-pointer !ui-text-white" size={18} />
               </DropdownToggle>
-              <DropdownMenu className="ui-w-fit ui-z-50">
+              <DropdownMenu className="ui-z-50 ui-w-fit">
                 <DropdownItem className="ui-text-nowrap">
                   <div
-                    className="ui-cursor-pointer ui-flex ui-items-center ui-gap-1 ui-text-nowrap"
+                    className="ui-flex ui-cursor-pointer ui-items-center ui-gap-1 ui-text-nowrap"
                     onClick={handleClickUpload}
                   >
                     <UploadIcon size={18} />
@@ -124,7 +124,7 @@ function MediaCard({
                 </DropdownItem>
                 <DropdownItem>
                   <div
-                    className="ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                    className="ui-flex ui-cursor-pointer ui-items-center ui-gap-1"
                     onClick={() => {
                       urlInputModalRef.current?.showModal();
                     }}
@@ -136,7 +136,7 @@ function MediaCard({
                 {customActions?.map((action, idx) => (
                   <DropdownItem key={`${idx + 1}`}>
                     <div
-                      className="ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                      className="ui-flex ui-cursor-pointer ui-items-center ui-gap-1"
                       onClick={() => {
                         setReplaceFileId(id);
                         action.onClick(appendToList);
@@ -149,7 +149,7 @@ function MediaCard({
                 ))}
                 <DropdownItem>
                   <div
-                    className="ui-cursor-pointer ui-flex ui-items-center ui-gap-1"
+                    className="ui-flex ui-cursor-pointer ui-items-center ui-gap-1"
                     onClick={() => {
                       onDelete(id);
                     }}
@@ -185,10 +185,10 @@ function MediaCard({
             <X className="ui-h-4" />
           </Button>
         </form>
-        <ModalHeader className="!ui-text-base -ui-mt-2">请输入 URL</ModalHeader>
+        <ModalHeader className="-ui-mt-2 !ui-text-base">请输入 URL</ModalHeader>
         <ModalBody>
           <UploadUrlInput
-            className="ui-w-full ui-file-input ui-file-input-bordered ui-transition-all focus:!ui-outline-offset-0 ui-input-sm focus:!outline-0"
+            className="ui-file-input ui-input-sm ui-file-input-bordered ui-w-full ui-transition-all focus:!ui-outline-offset-0 focus:!outline-0"
             placeholder="请输入 URL"
             uploadRef={urlUploadRef}
           />

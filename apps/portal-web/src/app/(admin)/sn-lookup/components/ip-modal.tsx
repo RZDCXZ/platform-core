@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import { copyToClipboard } from "@repo/ts-utils/helpers";
 import { Button } from "@repo/ui/button";
 import {
@@ -11,6 +9,7 @@ import {
 } from "@repo/ui/description";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalBody, ModalHeader, ModalActions } from "@repo/ui/modal";
+import { useState } from "react";
 
 export interface IpInfo {
   ip: string;
@@ -39,9 +38,9 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
 
   return (
     <Modal className="relative !p-0" open={isOpen}>
-      <ModalHeader className="!text-[16px] p-6 !mb-4 flex justify-between items-center sticky top-0 bg-white z-10">
+      <ModalHeader className="sticky top-0 z-10 !mb-4 flex items-center justify-between bg-white p-6 !text-[16px]">
         详情
-        <X className="h-4 w-4 cursor-pointer" onClick={onClose} />
+        <X className="size-4 cursor-pointer" onClick={onClose} />
       </ModalHeader>
       <ModalBody className="px-6 pb-6">
         <Description>
@@ -60,7 +59,7 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
       </ModalBody>
       <ModalActions className="!justify-start px-6 pb-6">
         <Button
-          className="w-[100px] !h-[32px] !min-h-[32px] !rounded-lg !text-[12px]"
+          className="!h-[32px] !min-h-[32px] w-[100px] !rounded-lg !text-[12px]"
           color="neutral"
           onClick={copyAndClose}
         >

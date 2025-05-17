@@ -11,7 +11,10 @@ import { ChatTopic, ChatTopicSchema } from "./entities/chat-topic.entity";
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: ChatTopic.name, schema: ChatTopicSchema },
+      {
+        name: ChatTopic.name,
+        schema: ChatTopicSchema,
+      },
     ]),
     MqttModule,
   ],

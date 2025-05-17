@@ -46,8 +46,8 @@ function DashboardVisitorWidget() {
         <div className="flex items-center justify-between px-5 pt-4">
           <span className="font-medium">Customer Acquisition</span>
         </div>
-        <div className="mt-2 border-y border-base-content/10 py-2">
-          <div className="grid grid-cols-3 gap-5 divide-x divide-base-content/10">
+        <div className="border-base-content/10 mt-2 border-y py-2">
+          <div className="divide-base-content/10 grid grid-cols-3 gap-5 divide-x">
             {customerInteractions.map((interaction, index) => (
               <CustomerInteraction
                 interaction={interaction}

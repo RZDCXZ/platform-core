@@ -22,7 +22,10 @@ import { VirtualDeviceService } from "./virtual-device.service";
   imports: [
     DeviceLogModule,
     MongooseModule.forFeature([
-      { name: VirtualDevice.name, schema: VirtualDeviceSchema },
+      {
+        name: VirtualDevice.name,
+        schema: VirtualDeviceSchema,
+      },
     ]),
     CharacterModule,
     AiotClientModule,

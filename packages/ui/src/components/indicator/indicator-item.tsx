@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type IndicatorItemProps = HTMLAttributes<HTMLDivElement> &
   IComponentBaseProps & {
@@ -27,18 +28,20 @@ const IndicatorItem = forwardRef<HTMLDivElement, IndicatorItemProps>(
   (
     { children, horizontal = "end", vertical = "top", className, ...props },
     ref,
-  ): ReactElement => {
-    return (
-      <div
-        aria-label="Indicator"
-        {...props}
-        className={classesFn({ className, horizontal, vertical })}
-        ref={ref}
-      >
-        {children}
-      </div>
-    );
-  },
+  ): ReactElement => (
+    <div
+      aria-label="Indicator"
+      {...props}
+      className={classesFn({
+        className,
+        horizontal,
+        vertical,
+      })}
+      ref={ref}
+    >
+      {children}
+    </div>
+  ),
 );
 IndicatorItem.displayName = "IndicatorItem";
 

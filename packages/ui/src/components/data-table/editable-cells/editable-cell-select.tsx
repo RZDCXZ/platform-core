@@ -1,15 +1,14 @@
 "use client";
 
+import { lodash } from "@repo/ts-utils/lodash";
 import { useEffect, useState } from "react";
 
-import { lodash } from "@repo/ts-utils/lodash";
-
+import { useFieldValidator } from "./use-field-validator";
 import { cn } from "../../../helpers";
 import { Badge } from "../../badge";
 import { Select, type SelectProps } from "../../select";
-import type { EditableCellProps, UpdateFieldDto } from "../types";
 
-import { useFieldValidator } from "./use-field-validator";
+import type { EditableCellProps, UpdateFieldDto } from "../types";
 
 interface EditableCellSelectProps extends EditableCellProps {
   editorProps?: Pick<
@@ -21,8 +20,13 @@ interface EditableCellSelectProps extends EditableCellProps {
     | "menuPosition"
     | "placeholder"
     | "onlyNumbers"
+    | "canCreate"
   >;
   renderType?: "tag" | "text";
+  // 数据表中对应的字段名 （用于columnId和字段名不一致的情况，更新表格时要使用字段名更新数据）
+  dataFieldName?: string;
+  // 转换表格中对应的值
+  valueTransformForTable?: (value: unknown) => unknown;
 }
 
 export function EditableCellSelect({
@@ -35,20 +39,47 @@ export function EditableCellSelect({
   editorProps,
   error: initialError,
   renderType = "tag",
+  table,
+  dataFieldName,
+  valueTransformForTable,
 }: EditableCellSelectProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
+  const disableEdit = table?.options.meta?.context.disableEdit;
+
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
     rowIndex,
     onValid: (props: UpdateFieldDto) => {
+      const updateColumnId = dataFieldName || columnId;
+
+      // 检查数据是否发生变化
+      if (JSON.stringify(value) === JSON.stringify(initialValue)) {
+        // 数据没有变化，直接关闭编辑状态，不触发更新
+        setIsEditing(false);
+        return;
+      }
+
+      const transformedValue = valueTransformForTable
+        ? valueTransformForTable(value)
+        : value;
+
+      table.options.meta?.updateData(
+        rowIndex,
+        updateColumnId,
+        transformedValue,
+      );
+
+      setIsEditing(false);
       updateField(
         valueTransForm
-          ? { ...props, value: valueTransForm(props.value) }
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
-      setIsEditing(false);
     },
     initialError,
   });
@@ -57,21 +88,30 @@ export function EditableCellSelect({
     setValue(initialValue);
   }, [initialValue]);
 
-  const { className, options, isMulti, menuPosition, ...rest } = editorProps || {};
+  const { className, options, isMulti, menuPosition, ...rest } =
+    editorProps || {};
 
   let displayContent: React.ReactNode = null;
 
   if (isMulti && value) {
     const valueArr = lodash.isArray(value) ? value : [value];
-    const selectedOptions = options?.filter((opt) =>
-      valueArr.includes(opt.value),
-    );
+    const selectedOptionsFromList =
+      options?.filter((opt) => valueArr.includes(opt.value)) || [];
+    const createdOptions = valueArr
+      .filter((val) => !options?.some((opt) => opt.value === val))
+      .map((val) => ({
+        value: val as string | number,
+        label: val as string,
+      }));
+    // 合并选中的选项和新建的选项
+    const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
+
     displayContent =
       renderType === "tag" ? (
         <div className="ui-flex ui-flex-wrap ui-gap-1">
-          {selectedOptions?.map((opt) => (
+          {allSelectedOptions.map((opt) => (
             <Badge
-              className="!text-base-content/80"
+              className="!text-base-content/80 ui-my-1"
               key={`role-${opt.value}`}
               size="md"
             >
@@ -80,7 +120,14 @@ export function EditableCellSelect({
           ))}
         </div>
       ) : (
-        selectedOptions?.map((opt) => opt.label).join("；")
+        allSelectedOptions.map((opt) => (
+          <span
+            className="ui-inline-block ui-w-[30px] ui-pt-1"
+            key={`series-${opt.value}`}
+          >
+            {opt.label} ;
+          </span>
+        ))
       );
   } else {
     const label =
@@ -89,8 +136,8 @@ export function EditableCellSelect({
   }
 
   return (
-    <div className="ui-w-full ui-h-full">
-      {isEditing ? (
+    <div className="ui-size-full ui-relative">
+      {!disableEdit && isEditing ? (
         <Select
           {...rest}
           className={cn(
@@ -98,7 +145,7 @@ export function EditableCellSelect({
             className,
           )}
           isMulti={isMulti}
-          menuPosition={ menuPosition || "fixed" }
+          menuPosition={menuPosition || "fixed"}
           onBlur={(e) => {
             e.preventDefault();
             validateAndUpdate(value);
@@ -111,7 +158,7 @@ export function EditableCellSelect({
         />
       ) : (
         <div
-          className="ui-w-full ui-min-h-6 ui-px-2 ui-py-1 hover:ui-border hover:ui-cursor-pointer"
+          className={`ui-w-full ui-min-h-[35px] ui-px-2 ui-m-2 ${!disableEdit && "hover:ui-border hover:ui-cursor-pointer"} ui-rounded-[4px] ui-grid ui-grid-cols-3 ui-gap-2 ui-items-center`}
           onClick={() => {
             reset();
             setIsEditing(true);
@@ -121,7 +168,7 @@ export function EditableCellSelect({
         </div>
       )}
       {error ? (
-        <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+        <div className="ui-text-sm ui-absolute ui-bottom-[-24px] ui-text-error ui-whitespace-nowrap">
           {error}
         </div>
       ) : null}

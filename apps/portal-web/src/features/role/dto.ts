@@ -2,16 +2,46 @@
  * portal app和名称对应列表
  */
 export const ptAppTextList = [
-  { value: "hvv.pwc", text: "Portal 配置" },
-  { value: "hvv.pp", text: "企业档案" },
-  { value: "hvv.pm", text: "合作伙伴管理" },
-  { value: "hvv.sm", text: "库存管理" },
-  { value: "hvv.sl", text: "SN 查询" },
-  { value: "hvv.rm", text: "资源库管理" },
-  { value: "hvv.dcpam", text: "数字内容企业访问权限管理" },
-  { value: "hvv.dcps", text: "数字内容企业自管理" },
-  { value: "hvv.dce", text: "数字内容编辑" },
-  { value: "hvv.cdcc", text: "角色数字内容配置" },
+  {
+    value: "hvv.pwc",
+    text: "Portal 配置",
+  },
+  {
+    value: "hvv.pp",
+    text: "企业档案",
+  },
+  {
+    value: "hvv.pm",
+    text: "合作伙伴管理",
+  },
+  {
+    value: "hvv.sm",
+    text: "库存管理",
+  },
+  {
+    value: "hvv.sl",
+    text: "SN 查询",
+  },
+  {
+    value: "hvv.rm",
+    text: "资源库管理",
+  },
+  {
+    value: "hvv.dcpam",
+    text: "数字内容企业访问权限管理",
+  },
+  {
+    value: "hvv.dcps",
+    text: "数字内容企业自管理",
+  },
+  {
+    value: "hvv.dce",
+    text: "数字内容编辑",
+  },
+  {
+    value: "hvv.cdcc",
+    text: "角色数字内容配置",
+  },
 ];
 
 /**
@@ -20,7 +50,7 @@ export const ptAppTextList = [
  * @returns
  */
 export const getRoleText = (roleId: string) => {
-  if (roleId && roleId.startsWith("pt:")) {
+  if (roleId.startsWith("pt:")) {
     const firstIndex = roleId.indexOf(":");
     const secondIndex = roleId.indexOf(":", firstIndex + 1);
 

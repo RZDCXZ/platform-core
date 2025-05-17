@@ -22,5 +22,8 @@ export const sortFilterByIndex = (
   }
 
   // 将其他字段添加到 sortedFilter 的末尾
-  return { ...sortedFilter, ...otherFields };
+  return {
+    ...sortedFilter,
+    ...otherFields,
+  };
 };

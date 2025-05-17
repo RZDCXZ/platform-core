@@ -1,11 +1,10 @@
-import type { NodeRendererProps } from "react-arborist";
-
 import { cn } from "../../helpers";
 import { Button } from "../button";
 import { ChevronDown, ChevronUp, Eye, Minus, Plus } from "../icons";
 import { Tooltip } from "../tooltip";
 
 import type { TreeData } from "./types";
+import type { NodeRendererProps } from "react-arborist";
 
 type TreeNodeProps<T> = NodeRendererProps<T> & {
   onViewNode?: (node: TreeData, e: React.MouseEvent) => void;
@@ -53,7 +52,7 @@ function TreeNode({
 
       {/* 中间部分：可伸缩 */}
       <Tooltip
-        className="ui-z-50 ui-min-w-0 ui-flex ui-items-center"
+        className="ui-z-50 ui-flex ui-min-w-0 ui-items-center"
         message={node.data.name}
       >
         <div className="ui-truncate">{node.data.name}</div>
@@ -61,7 +60,7 @@ function TreeNode({
 
       {/* 右侧：固定宽度的操作按钮 */}
       {node.isSelected ? (
-        <div className="flex-none inline-flex gap-1">
+        <div className="inline-flex flex-none gap-1">
           {canView ? (
             <Button
               aria-label="show node"

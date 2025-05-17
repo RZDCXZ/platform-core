@@ -211,7 +211,10 @@ describe("CharacterService", () => {
   describe("createCharacter", () => {
     it("should create a character and trigger event handler", async () => {
       const toBeCreated = mockCharacter("character-name");
-      const tag = await tagService.create({ name: "tag-name", color: "red" });
+      const tag = await tagService.create({
+        name: "tag-name",
+        color: "red",
+      });
       toBeCreated.tagIds = [tag.id];
 
       const emitSpy = jest.spyOn(eventEmitter, "emit");
@@ -282,8 +285,14 @@ describe("CharacterService", () => {
       expect(characters).toBeDefined();
       expect(characters).toHaveLength(3);
 
-      const series1 = faker.number.int({ min: 1, max: 500 });
-      const series2 = faker.number.int({ min: 1, max: 500 });
+      const series1 = faker.number.int({
+        min: 1,
+        max: 500,
+      });
+      const series2 = faker.number.int({
+        min: 1,
+        max: 500,
+      });
 
       // list by seriesId
       const toBeCreated = mockCharacter("character-name-4", [series1, series2]);
@@ -315,9 +324,18 @@ describe("CharacterService", () => {
     });
 
     it("should list characters with _nin", async () => {
-      const tag1 = await tagService.create({ name: "tag1", color: "red" });
-      const tag2 = await tagService.create({ name: "tag2", color: "blue" });
-      const tag3 = await tagService.create({ name: "tag3", color: "green" });
+      const tag1 = await tagService.create({
+        name: "tag1",
+        color: "red",
+      });
+      const tag2 = await tagService.create({
+        name: "tag2",
+        color: "blue",
+      });
+      const tag3 = await tagService.create({
+        name: "tag3",
+        color: "green",
+      });
 
       await characterService.create({
         ...mockCharacter("character-name-1", [100, 200]),

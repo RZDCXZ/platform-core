@@ -20,6 +20,12 @@ export const permissions = {
     create: "dce:create",
     delete: "dce:delete",
   },
+  dsppm: {
+    view: "dsppm:view",
+    edit: "dsppm:edit",
+    create: "dsppm:create",
+    delete: "dsppm:delete",
+  },
   // 数字内容企业访问权限管理
   dcpam: {
     view: "dcpam:view",
@@ -42,10 +48,10 @@ export const permissions = {
   },
   // 合作伙伴
   partner: {
-    view: "pt:hvv.pm:viewer",
-    edit: "pt:hvv.pm:editor",
-    create: "pt:hvv.pm:admin",
-    delete: "pt:hvv.pm:admin",
+    view: "pm:viewer",
+    edit: "pm:editor",
+    create: "pm:admin",
+    delete: "pm:admin",
   },
   resource: {
     view: "rm:view",
@@ -116,6 +122,14 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
+  [permissions.dsppm.view]: [
+    "pt:hvv.dsppm:viewer",
+    "pt:hvv.dsppm:editor",
+    "pt:hvv.dsppm:admin",
+  ],
+  [permissions.dsppm.edit]: ["pt:hvv.dsppm:editor", "pt:hvv.dsppm:admin"],
+  [permissions.dsppm.create]: ["pt:hvv.dsppm:admin"],
+  [permissions.dsppm.delete]: ["pt:hvv.dsppm:admin"],
   [permissions.dcpam.view]: [
     "pt:hvv.dcpam:admin",
     "pt:hvv.dcpam:editor",
@@ -228,9 +242,11 @@ export const checkPermission = ({
   userPermissions,
   matchAll = false,
 }: PermissionCheckDto): boolean => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里可能是 undefind
   if (!requiredPermissions) {
     return false; // 如果没有要求的权限，默认不通过
   }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里可能是 undefind
   if (!requiredPermissions || requiredPermissions.length === 0) {
     return true; // 如果没有要求的权限，默认通过
   }

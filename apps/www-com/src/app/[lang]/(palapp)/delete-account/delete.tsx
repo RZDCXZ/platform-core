@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-return -- 历史遗留问题 */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 import React, { useState } from "react";
-
 import { deleteMeAction, logoutAction } from "src/app/[lang]/(palapp)/actions";
 
 interface DeleteMeProps {
@@ -80,21 +81,21 @@ export function DeleteMe({
   }
 
   return (
-    <div className="max-w-[320px] mx-auto mt-[140px] text-[16px] leading-6">
+    <div className="mx-auto mt-[140px] max-w-[320px] text-[16px] leading-6">
       <p>{dict.hi},</p>
       <p>
         {dict.user}: {name}
         {name ? `(${account})` : account}
       </p>
       <button
-        className="w-full h-[64px] mt-[40px] bg-[#94CBFF] text-white rounded-full disabled:bg-[#B8DCFF]"
+        className="mt-[40px] h-[64px] w-full rounded-full bg-[#94CBFF] text-white disabled:bg-[#B8DCFF]"
         disabled={pending}
         onClick={handleDeleteMe}
       >
         {dict["Delete my account"]}
       </button>
       <button
-        className="block h-[42px] fixed top-[24px] right-[24px] px-2 text-[#15bffb]"
+        className="fixed right-[24px] top-[24px] block h-[42px] px-2 text-[#15bffb]"
         onClick={handleLogout}
       >
         {dict.logout}

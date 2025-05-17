@@ -4,11 +4,11 @@ import React, { useState } from "react";
 
 // import Image from 'next/image';
 
-import type { LoginData } from "src/app/[lang]/(palapp)/actions";
-import type { Region } from "src/features/auth";
-
 import { EmailLoginForm } from "./email";
 import { PhoneLoginForm } from "./phone";
+
+import type { LoginData } from "src/app/[lang]/(palapp)/actions";
+import type { Region } from "src/features/auth";
 
 // const switchIcons = {
 //   phone: '/assets/email.svg',
@@ -32,7 +32,7 @@ export function PalappLogin({
   regions,
 }: PalappLoginProps) {
   // form mode: phone | email
-  // eslint-disable-next-line react/hook-use-state -- 初始模式暂时不需要更改
+  // eslint-disable-next-line react/hook-use-state, @typescript-eslint/no-unnecessary-condition -- 初始模式暂时不需要更改
   const [mode] = useState(initialMode || "phone");
   // const toggleMode = () => {
   //   setMode((oldValue) => (oldValue === "phone" ? "email" : "phone"));

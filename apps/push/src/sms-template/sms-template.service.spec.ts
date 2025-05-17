@@ -17,13 +17,16 @@ import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
   Provider,
   ProviderSchema,
-  ProviderStatus,
   ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
-import { SMSTemplate, SMSTemplateSchema } from "./entities/sms-template.entity";
+import {
+  SMSTemplate,
+  SMSTemplateSchema,
+  SMSTemplateType,
+} from "./entities/sms-template.entity";
 import { SMSTemplateService } from "./sms-template.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
@@ -38,7 +41,6 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
 
 const mockProvider = (projectId: string): CreateProviderDto => ({
   projectId,
-  status: ProviderStatus.ACTIVE,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
     ProviderType.JIGUANG,
@@ -61,6 +63,7 @@ const mockSMSTemplate = (
   projectId: string,
   providerId: string,
 ): CreateSMSTemplateDto => ({
+  type: SMSTemplateType.CAPTCHA,
   projectId,
   providerId,
   providerTemplateId: faker.string.alphanumeric(),
@@ -159,8 +162,10 @@ describe("SMSTemplateService", () => {
       const toBeCreated = mockSMSTemplate(project.id, provider.id);
       const smsTemplate = await smsTemplateService.create(toBeCreated);
 
+      const { projectId, ...rest } = toBeCreated;
       expect(smsTemplate).toBeDefined();
-      expect(smsTemplate).toMatchObject(toBeCreated);
+      expect(smsTemplate).toMatchObject(rest);
+      expect(smsTemplate.project.id).toBe(projectId);
     });
   });
 

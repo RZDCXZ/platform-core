@@ -1,17 +1,18 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellTextarea,
+  type UpdateFieldDto,
 } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import { editVoiceBaseInfoSchema } from "@/app/(admin)/dce/voice/schema";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
+import { PresetLabelKey } from "@/features/resource-label";
 import type { Voice } from "@/features/voice";
-import { editVoiceBaseInfoSchema } from "../schema";
 
 const columnHelper = createColumnHelper<Voice>();
 export const getVoiceBaseInfoColumns = ({
@@ -25,11 +26,13 @@ export const getVoiceBaseInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "声音名称",
-    cell: ({ cell, row }) => (
+    size: 200,
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.name}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -37,11 +40,13 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("voicer", {
     header: "声音作者",
-    cell: ({ cell, row }) => (
+    size: 200,
+    cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="voicer"
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.voicer}
+        table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
       />
@@ -49,9 +54,10 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatar", {
     header: "作者头像",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.VOICE_AVATAR]}
         columnId="avatar"
         editorProps={{
           defaultFiles: row.original.avatar ? [row.original.avatar] : [],
@@ -61,6 +67,7 @@ export const getVoiceBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.avatar}
+        table={table}
         updateField={handleUpdate}
       />
     ),
@@ -68,12 +75,13 @@ export const getVoiceBaseInfoColumns = ({
   columnHelper.accessor("showcase", {
     header: "演示文本",
     size: 250,
-    cell: ({ row, getValue }) => (
+    cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="showcase"
         editTrigger="text"
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.showcase}
+        table={table}
         title="演示文本"
         updateField={handleUpdate}
         value={getValue()}
@@ -82,9 +90,10 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("showcaseAudio", {
     header: "演示URL",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
+        presetLabelKeys={[PresetLabelKey.VOICE_SHOWCASE_AUDIO]}
         columnId="showcaseAudio"
         editorProps={{
           accept: "audio/*",
@@ -97,13 +106,14 @@ export const getVoiceBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.showcaseAudio}
+        table={table}
         updateField={handleUpdate}
       />
     ),
   }),
   columnHelper.accessor("originalVoice", {
     header: "原语音",
-    cell: ({ row }) => (
+    cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
         columnId="originalVoice"
@@ -118,7 +128,9 @@ export const getVoiceBaseInfoColumns = ({
         }}
         rowIndex={row.index}
         schema={editVoiceBaseInfoSchema.shape.originalVoice}
+        table={table}
         updateField={handleUpdate}
+        presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
       />
     ),
   }),

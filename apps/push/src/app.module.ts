@@ -15,16 +15,24 @@ import { AccessControlModule, PushAccessControlGuard } from "./access-control";
 import { AiotClientModule } from "./aiot-client";
 import { AuthModule, JwtAuthGuard } from "./auth";
 import { AuthClientModule } from "./auth-client";
+import { LoadChannelMiddleware } from "./channel/channel-load.middleware";
 import { ChannelModule } from "./channel/channel.module";
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { DeliveryRecordModule } from "./delivery-record/delivery-record.module";
+import { LoadDeviceMiddleware } from "./device/device-load.middleware";
+import { DeviceModule } from "./device/device.module";
 import { HelloController } from "./hello.controller";
+import { LoadMessageMiddleware } from "./message/message-load.middleware";
 import { MessageModule } from "./message/message.module";
 import { PortalClientModule } from "./portal-client";
+import { LoadProjectMiddleware } from "./project/project-load.middleware";
 import { ProjectModule } from "./project/project.module";
+import { LoadProviderMiddleware } from "./provider/provider-load.middleware";
 import { ProviderModule } from "./provider/provider.module";
+import { LoadRecipientMiddleware } from "./recipient/recipient-load.middleware";
 import { RecipientModule } from "./recipient/recipient.module";
+import { LoadSMSTemplateMiddleware } from "./sms-template/sms-template-load.middleware";
 import { SMSTemplateModule } from "./sms-template/sms-template.module";
 
 @Module({
@@ -64,6 +72,7 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     MessageModule,
     DeliveryRecordModule,
     PortalClientModule,
+    DeviceModule,
   ],
   controllers: [HelloController],
   providers: [
@@ -73,9 +82,8 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     },
     {
       provide: APP_GUARD,
-      useFactory: (reflector, accessControlService) => {
-        return new PushAccessControlGuard(reflector, accessControlService);
-      },
+      useFactory: (reflector, accessControlService) =>
+        new PushAccessControlGuard(reflector, accessControlService),
       inject: [Reflector, AccessControlService],
     },
   ],
@@ -85,6 +93,13 @@ export class AppModule implements NestModule {
 
   configure(consumer: MiddlewareConsumer): void {
     consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadProjectMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadProviderMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadChannelMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadMessageMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadRecipientMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadSMSTemplateMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadDeviceMiddleware).exclude("/hello").forRoutes("*");
   }
 
   async onModuleDestroy() {

@@ -25,8 +25,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import dayjs from "@repo/ts-utils/dayjs";
-import { getScope } from "@repo/ts-utils/helpers";
-import { addShortTimeSpan } from "@repo/ts-utils/helpers";
+import { getScope, addShortTimeSpan } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 import { nanoid } from "nanoid";
 
@@ -84,7 +83,7 @@ const assertUser = (user: UserDocument) => {
   if (!user) {
     throw new NotFoundException({
       code: errCodes.USER_NOT_FOUND,
-      message: `user not found.`,
+      message: "user not found.",
     });
   }
 };
@@ -213,16 +212,19 @@ export class MeController {
     if (!hasPassword) {
       me.password = newPassword;
       await me.save();
-      return { ...me.toJSON(), hasPassword: true };
+      return {
+        ...me.toJSON(),
+        hasPassword: true,
+      };
     }
 
     if (!(await me.checkPassword(oldPassword))) {
       throw new ForbiddenException({
         code: errCodes.USER_OR_PASSWORD_ERROR,
-        message: `Old passwords do not match`,
+        message: "Old passwords do not match",
         details: [
           {
-            message: `Old passwords do not match`,
+            message: "Old passwords do not match",
             field: "oldPassword",
           },
         ],
@@ -239,7 +241,10 @@ export class MeController {
 
     me.password = newPassword;
     await me.save();
-    return { ...me.toJSON(), hasPassword: true };
+    return {
+      ...me.toJSON(),
+      hasPassword: true,
+    };
   }
 
   /**
@@ -293,7 +298,10 @@ export class MeController {
 
     me.password = newPassword;
     await me.save();
-    return { ...me.toJSON(), hasPassword: true };
+    return {
+      ...me.toJSON(),
+      hasPassword: true,
+    };
   }
 
   /**
@@ -309,7 +317,11 @@ export class MeController {
   @Post("@registerByPhone")
   async registerByPhone(@Body() dto: RegisterUserByPhoneDto) {
     const { scope, phone, dialingPrefix, password } = dto;
-    const createBody: CreateUserDto = { phone, ns: scope, dialingPrefix };
+    const createBody: CreateUserDto = {
+      phone,
+      ns: scope,
+      dialingPrefix,
+    };
     const namespace = await this.namespaceService.getByFullPath(scope);
 
     // 增加默认角色
@@ -347,7 +359,10 @@ export class MeController {
   @Post("@registerByEmail")
   async registerByEmail(@Body() dto: RegisterUserByEmailDto) {
     const { scope, email, password } = dto;
-    const createBody: CreateUserDto = { email, ns: scope };
+    const createBody: CreateUserDto = {
+      email,
+      ns: scope,
+    };
     const namespace = await this.namespaceService.getByFullPath(scope);
 
     // 增加默认角色
@@ -387,7 +402,10 @@ export class MeController {
     @Request() req: RequestWithPassport,
   ) {
     const { scope, username, password } = dto;
-    const createBody: CreateUserDto = { username, ns: scope };
+    const createBody: CreateUserDto = {
+      username,
+      ns: scope,
+    };
     if (scope) {
       const namespace = await this.namespaceService.getByFullPath(scope);
       if (!namespace) {
@@ -449,7 +467,8 @@ export class MeController {
   @HttpCode(200)
   async login(
     @Request() req: RequestWithPassport,
-    @Body() body: LoginSessionDto, // eslint-disable-line
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
+    @Body() body: LoginSessionDto,
   ): Promise<SessionWithToken> {
     const userId = lodash.get(req, "user.subject");
 
@@ -868,7 +887,7 @@ export class MeController {
     if (me.identity?.verified) {
       throw new ConflictException({
         code: errCodes.IDENTITY_ALREADY_VERIFIED,
-        message: `Identity verified`,
+        message: "Identity verified",
       });
     }
 
@@ -881,7 +900,7 @@ export class MeController {
       if (!isVerified) {
         throw new BadRequestException({
           code: errCodes.IDENTITY_VERIFY_FAILED,
-          message: `Identity verify failed`,
+          message: "Identity verify failed",
         });
       }
     } catch (e) {

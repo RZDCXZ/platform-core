@@ -1,12 +1,12 @@
-import type { ReactElement } from "react";
+import * as pdfjsLib from "pdfjs-dist";
 import { useEffect, useState } from "react";
 
-import * as pdfjsLib from "pdfjs-dist";
-
 import "pdfjs-dist/build/pdf.worker.mjs";
-import Loading from "../loading/loading.tsx";
 
 import { getThumbnailUrl } from "./helpers";
+import Loading from "../loading/loading.tsx";
+
+import type { ReactElement } from "react";
 
 interface PDFPreviewProps {
   file: string | Blob;
@@ -57,10 +57,10 @@ export function PdfPreview({ file }: PDFPreviewProps): ReactElement {
               canvasContext: context,
               viewport,
             })
-            .promise.then(() => {
+            .promise.then(() =>
               // Convert canvas to data URL
-              return canvas.toDataURL("image/png");
-            });
+              canvas.toDataURL("image/png"),
+            );
         });
 
         // Wait for all renders to complete and filter out nulls
@@ -81,7 +81,7 @@ export function PdfPreview({ file }: PDFPreviewProps): ReactElement {
 
   if (isLoading) {
     return (
-      <div className="ui-flex ui-justify-center ui-items-center ui-w-full ui-h-full">
+      <div className="ui-flex ui-size-full ui-items-center ui-justify-center">
         <Loading size="lg" />
       </div>
     );
@@ -89,17 +89,17 @@ export function PdfPreview({ file }: PDFPreviewProps): ReactElement {
 
   if (error) {
     return (
-      <div className="ui-flex ui-justify-center ui-items-center ui-w-full ui-h-full ui-bg-gray-100">
+      <div className="ui-flex ui-size-full ui-items-center ui-justify-center ui-bg-gray-100">
         <p className="ui-text-red-500">Failed to load PDF</p>
       </div>
     );
   }
 
   return (
-    <div className="ui-flex ui-flex-col ui-w-full ui-h-full ui-overflow-y-auto ui-gap-4 ui-p-4">
+    <div className="ui-flex ui-size-full ui-flex-col ui-gap-4 ui-overflow-y-auto ui-p-4">
       {pages.map((pageUrl, index) => (
         <div
-          className="ui-flex ui-justify-center ui-w-full ui-bg-white ui-shadow-md"
+          className="ui-flex ui-w-full ui-justify-center ui-bg-white ui-shadow-md"
           key={`pdf-page-${index + 1}`}
         >
           <img

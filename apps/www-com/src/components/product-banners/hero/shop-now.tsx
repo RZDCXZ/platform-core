@@ -1,3 +1,4 @@
+/* eslint-disable tailwindcss/enforces-shorthand -- 历史遗留问题 */
 import Link from "next/link";
 
 interface ComponentProps {
@@ -7,7 +8,7 @@ interface ComponentProps {
 
 export function ShopNow({ lang, className }: ComponentProps) {
   if (lang === "zh") {
-    <div className="bg-black rounded-full">
+    <div className="rounded-full bg-black">
       <div>立即</div>
       <div>购买</div>
     </div>;
@@ -15,7 +16,7 @@ export function ShopNow({ lang, className }: ComponentProps) {
 
   return (
     <Link className={className} href="https://shops.haivivi.com/">
-      <div className="bg-black rounded-full w-[80px] h-[80px] flex flex-col items-center justify-center">
+      <div className="flex h-[80px] w-[80px] flex-col items-center justify-center rounded-full bg-black">
         {lang === "zh" ? (
           <>
             <div>立即</div>

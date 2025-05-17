@@ -41,7 +41,6 @@ import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
   Provider,
   ProviderSchema,
-  ProviderStatus,
   ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
@@ -51,6 +50,11 @@ import {
   RecipientSchema,
 } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import {
+  SMSTemplate,
+  SMSTemplateSchema,
+} from "src/sms-template/entities/sms-template.entity";
+import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
@@ -89,7 +93,6 @@ jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
 
 export const mockProvider = (projectId: string): CreateProviderDto => ({
   projectId,
-  status: ProviderStatus.ACTIVE,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
     ProviderType.JIGUANG,
@@ -126,6 +129,7 @@ const mockDeliveryRecord = (
   messageId: string,
   providerId: string,
   recipientId: string,
+  userId: string,
 ): CreateDeliveryRecordDto => ({
   projectId,
   providerId,
@@ -133,7 +137,7 @@ const mockDeliveryRecord = (
   channel: MessageChannel.APP_PUSH,
   language: "zh-CN",
   status: DeliveryStatus.PENDING,
-  userId: new ObjectId().toString(),
+  userId,
   recipientId,
   deviceId: new ObjectId().toString(),
   platform: "iOS",
@@ -145,8 +149,11 @@ jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   listUsers: jest.fn(),
 }));
 
-export const mockRecipient = (projectId: string): CreateRecipientDto => ({
-  userId: new ObjectId().toString(),
+export const mockRecipient = (
+  projectId: string,
+  userId: string,
+): CreateRecipientDto => ({
+  userId,
   projectId,
   email: faker.internet.email(),
   phone: faker.phone.number(),
@@ -182,7 +189,10 @@ const mockMessage = (
           icon: faker.string.alphanumeric(),
           imageUrl: faker.string.alphanumeric(),
           sound: faker.string.alphanumeric(),
-          badge: faker.number.int({ min: 0, max: 100 }),
+          badge: faker.number.int({
+            min: 0,
+            max: 100,
+          }),
           action: {
             type: MessagePushActionEnum.INTERNAL_ACTION,
             value: "action",
@@ -212,6 +222,7 @@ describe("MessageService", () => {
   let deliveryRecordModel: Model<DeliveryRecord>;
   let channelModel: Model<Channel>;
   let recipientModel: Model<Recipient>;
+  let smsTemplateModel: Model<SMSTemplate>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-message-test`;
 
@@ -233,6 +244,10 @@ describe("MessageService", () => {
     recipientModel = mongoConnection.model<Recipient>(
       Recipient.name,
       RecipientSchema,
+    );
+    smsTemplateModel = mongoConnection.model<SMSTemplate>(
+      SMSTemplate.name,
+      SMSTemplateSchema,
     );
 
     // 创建测试模块
@@ -277,6 +292,11 @@ describe("MessageService", () => {
         {
           provide: getModelToken(Recipient.name),
           useValue: recipientModel,
+        },
+        SMSTemplateService,
+        {
+          provide: getModelToken(SMSTemplate.name),
+          useValue: smsTemplateModel,
         },
       ],
     }).compile();
@@ -354,12 +374,29 @@ describe("MessageService", () => {
       const toBeCreated = mockMessage(project.id, appPushChannel.id);
       const message = await messageService.create(toBeCreated);
 
-      const { contents, ...rest } = toBeCreated;
+      const { contents, projectId, ...rest } = toBeCreated;
       expect(message).toMatchObject(rest);
       expect(message.contents!.appPush?.languageItems).toHaveLength(1);
       expect(message!.contents!.appPush?.channel.id).toEqual(
         contents!.appPush!.channelId,
       );
+      expect(message.project.id).toBe(projectId);
+    });
+
+    it("should create a message and publish", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const toBeCreated = mockMessage(project.id, appPushChannel.id);
+      const message = await messageService.create({
+        ...toBeCreated,
+        publish: true,
+      });
+      const published = await messageService.publish(message);
+
+      expect(published!.status).toBe(MessageStatus.PENDING);
     });
   });
 
@@ -380,6 +417,25 @@ describe("MessageService", () => {
 
       expect(updated).toBeDefined();
       expect(updated?.title).toBe(updateDto.title);
+    });
+
+    it("should update a message and publish", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const appPushChannel = await channelService.create(
+        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
+      );
+      const toBeCreated = mockMessage(project.id, appPushChannel.id);
+      const message = await messageService.create(toBeCreated);
+      const updateDto: UpdateMessageDto = {
+        title: "title",
+        updateBy: new ObjectId().toString(),
+        publish: true,
+      };
+      const updated = await messageService.update(message.id, updateDto);
+      const published = await messageService.publish(updated!);
+
+      expect(published!.status).toBe(MessageStatus.PENDING);
     });
   });
 
@@ -553,12 +609,18 @@ describe("MessageService", () => {
       );
 
       const recipient = await recipientService.create(
-        mockRecipient(project.id),
+        mockRecipient(project.id, mockUsers[0]!.id),
       );
 
       // 创建投递记录
       const deliveryRecord = await deliveryRecordService.create(
-        mockDeliveryRecord(project.id, message.id, provider.id, recipient.id),
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          mockUsers[0]!.id,
+        ),
       );
 
       // 调用recall方法
@@ -584,24 +646,6 @@ describe("MessageService", () => {
           }),
         }),
       );
-    });
-  });
-
-  describe("sendMessage", () => {
-    it("should send message", async () => {
-      const project = await projectService.create(mockProject("key"));
-      const provider = await providerService.create(mockProvider(project.id));
-      const appPushChannel = await channelService.create(
-        mockChannel(project.id, MessageChannel.APP_PUSH, [provider.id]),
-      );
-      const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
-      );
-      const result = await messageService.send(message.id);
-      expect(result?.status).toBe(MessageStatus.PENDING);
-      const deliveryRecordsCount = await deliveryRecordService.count({});
-      // 1个渠道，2个用户
-      expect(deliveryRecordsCount).toBe(1 * 2);
     });
   });
 });

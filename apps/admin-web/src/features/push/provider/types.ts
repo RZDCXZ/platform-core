@@ -1,6 +1,7 @@
+import { PushProject } from '../project';
+
 export type ProviderStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
-export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN';
-export type Environment = 'DEVELOPMENT' | 'PRODUCTION';
+export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN' | 'ALI_YUN' | 'NODE_MAILER' | 'POSTMARK';
 export type QuotaReset = 'DAILY' | 'MONTHLY' | 'NEVER';
 export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
 export type ProviderAuth = {
@@ -11,25 +12,25 @@ export type ProviderAuth = {
   accessKeyId?: string;
   accessKeySecret?: string;
   serverKey?: string;
-  certificates?: Array<CertificateDoc>;
+  certificates?: ProviderCertificate[];
   extra?: string;
 };
-export type CertificateDoc = {
-  environment?: Environment;
-  type: string;
-  content: string;
+export type ProviderCertificate = {
+  environment?: string;
+  type?: string;
+  content?: string;
   password?: string;
 };
 export type IOSPushConfig = {
-  environment: Environment;
-  bundleId: string;
+  environment?: string;
+  bundleId?: string;
   apnsCertificate?: string;
   certificatePassword?: string;
 };
 export type VendorChannelConfig = {
   status?: VendorChannelConfigStatus;
-  appName: string;
-  enabled: boolean;
+  appName?: string;
+  enabled?: boolean;
   priority?: number;
   appId?: string;
   appKey?: string;
@@ -40,7 +41,7 @@ export type VendorChannelConfig = {
 };
 
 export type FCMConfig = {
-  enabled: boolean;
+  enabled?: boolean;
   projectId?: string;
   applicationId?: string;
   apiKey?: string;
@@ -57,11 +58,11 @@ export type AndroidPushConfigVendor = {
   fcm?: FCMConfig;
 };
 export type AndroidPushConfig = {
-  packageName: string;
+  packageName?: string;
   vendors?: AndroidPushConfigVendor;
 };
 export type HarmonyPushConfig = {
-  packageName: string;
+  packageName?: string;
 };
 export type AppPushChannelStrategy = {
   defaultPriority?: number;
@@ -69,38 +70,33 @@ export type AppPushChannelStrategy = {
   maxCacheSize?: number;
 };
 export type AppPushChannelConfig = {
-  enable: boolean;
+  enable?: boolean;
   ios?: IOSPushConfig;
   android?: AndroidPushConfig;
   harmony?: HarmonyPushConfig;
   strategy?: AppPushChannelStrategy;
 };
-export type SMSChannelSignature = {
-  default?: string;
-  verify?: string;
-  notice?: string;
-  marketing?: string;
-};
+
 export type SMSChannelLimits = {
   maxLength?: number;
   dailyLimit?: number;
   rateLimitPerMinute?: number;
 };
 export type SMSChannelConfig = {
-  enabled: boolean;
-  signatures?: Array<SMSChannelSignature>;
+  enabled?: boolean;
+  signatures?: string;
   limits?: SMSChannelLimits;
   region?: string;
 };
 export type EmailChannelSmtp = {
-  host: string;
-  port: number;
-  secure: boolean;
+  host?: string;
+  port?: number;
+  secure?: boolean;
   username?: string;
   password?: string;
 };
 export type EmailChannelSender = {
-  email: string;
+  email?: string;
   name?: string;
 };
 export type EmailChannelLimits = {
@@ -109,14 +105,14 @@ export type EmailChannelLimits = {
   maxRecipients?: number;
 };
 export type EmailChannelConfig = {
-  enabled: boolean;
+  enabled?: boolean;
   smtp?: EmailChannelSmtp;
   sender?: EmailChannelSender;
   templates?: string;
   limits?: EmailChannelLimits;
 };
 export type InboxChannelConfig = {
-  enabled: boolean;
+  enabled?: boolean;
   defaultIcon?: string;
   defaultAction?: string;
   maxRetention?: number;
@@ -136,11 +132,11 @@ export type ProviderContact = {
   notes?: string;
 };
 export type ProviderQuota = {
-  reset: QuotaReset;
-  limit: number;
-  used: number;
+  reset?: QuotaReset;
+  limit?: number;
+  used?: number;
 };
-export type ProviderQuotas = {
+export type ProviderQuotaConfig = {
   appPush?: ProviderQuota;
   sms?: ProviderQuota;
   email?: ProviderQuota;
@@ -148,15 +144,15 @@ export type ProviderQuotas = {
 };
 export type Provider = {
   type: ProviderType;
-  status: ProviderStatus;
-  projectId: string;
+  status?: ProviderStatus;
+  project: PushProject;
   name: string;
   code: string;
-  auth: ProviderAuth;
+  auth?: ProviderAuth;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotas;
+  quotas?: ProviderQuotaConfig;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -192,20 +188,18 @@ export interface ListProviderQuery {
 }
 export type CreateProviderDto = {
   type: ProviderType;
-  status: ProviderStatus;
   projectId: string;
   name: string;
   code: string;
-  auth: ProviderAuth;
+  auth?: ProviderAuth;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotas;
+  quotas?: ProviderQuotaConfig;
 };
 
 export type UpdateProviderDto = {
   type?: ProviderType;
-  status?: ProviderStatus;
   projectId?: string;
   name?: string;
   code?: string;
@@ -213,5 +207,8 @@ export type UpdateProviderDto = {
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotas;
+  quotas?: ProviderQuotaConfig;
+};
+export type UpdateProviderStatusDto = {
+  status?: ProviderStatus;
 };

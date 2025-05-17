@@ -1,6 +1,7 @@
 import { Button } from "@repo/ui/button";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+
 import { useTrigger } from "@/app/(admin)/dce/chat-topic/trigger-info/use-trigger";
 
 export function DeleteTriggerModal() {

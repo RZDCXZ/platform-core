@@ -1,12 +1,13 @@
-import type { InputHTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type {
   ComponentColor,
   ComponentSize,
   IComponentBaseProps,
 } from "../types";
+import type { InputHTMLAttributes, ReactElement } from "react";
 
 export type RangeProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> &
   IComponentBaseProps & {
@@ -67,10 +68,10 @@ const Range = forwardRef<HTMLInputElement, RangeProps>(
         {calculatedDisplayTicks ? (
           <div className="ui-flex ui-w-full ui-justify-between ui-px-2 ui-text-xs">
             {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 模板遗留问题，暂时忽略 */}
-            {[...Array(numTicks)].map((_, i) => {
+            {[...Array(numTicks)].map((_, i) => (
               // eslint-disable-next-line react/no-array-index-key -- 模板遗留问题，暂时忽略
-              return <span key={i}>|</span>;
-            })}
+              <span key={i}>|</span>
+            ))}
           </div>
         ) : null}
       </>

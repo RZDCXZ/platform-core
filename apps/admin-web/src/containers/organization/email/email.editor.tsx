@@ -20,13 +20,16 @@ const EmailEditor = (props: EmailEditorProps) => {
 
   const handleSubmit = async () => {
     try {
+      const newStatus =
+        initialEmail?.status === EmailStatus.CLOSED || !initialEmail ? EmailStatus.OPEN : initialEmail?.status; // 动态设置 status
+
       if (transporter === EmailTransporter.NODEMAILER) {
         const values = await formNodemailer.validateFields();
 
         props.onFinish &&
           props.onFinish({
             transporter: EmailTransporter.NODEMAILER,
-            status: EmailStatus.OPEN,
+            status: newStatus,
             nodemailer: values,
           });
       } else if (transporter === EmailTransporter.POSTMARK) {
@@ -35,7 +38,7 @@ const EmailEditor = (props: EmailEditorProps) => {
         props.onFinish &&
           props.onFinish({
             transporter: EmailTransporter.POSTMARK,
-            status: EmailStatus.OPEN,
+            status: newStatus,
             postmark: postmarkEmail,
           });
       }

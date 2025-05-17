@@ -9,7 +9,7 @@ export const clearCollections = async () => {
   mockInstance.interceptors.request.use(injectToken(getToken));
   mockInstance.interceptors.response.use(undefined, errorHandler);
 
-  // await mockInstance.delete('/mock/v1/mocks/clear');
+  await mockInstance.delete('/mock/v1/mocks/clear');
 
   // 初始化 pal 在 aiot 的 project
   const projectInfo = {

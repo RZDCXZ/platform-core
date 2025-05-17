@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsNotEmpty, IsNumber, IsString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
@@ -33,11 +33,37 @@ export class DeviceSeriesDoc {
   @IsString()
   @Prop()
   bu: string;
+
+  /**
+   * SKU
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  sku?: string;
+
+  /**
+   * 功能列表
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop()
+  capatibilities?: string[];
 }
 
 export const DeviceSeriesSchema = helper(
   SchemaFactory.createForClass(DeviceSeriesDoc),
 );
+
+// 添加 seriesName 和 bu 的联合唯一索引
+DeviceSeriesSchema.index(
+  {
+    seriesName: 1,
+    bu: 1,
+  },
+  { unique: true },
+);
+
 export class DeviceSeries extends IntersectionType(
   DeviceSeriesDoc,
   MongoEntity,

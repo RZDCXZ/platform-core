@@ -2,21 +2,20 @@
 
 import { FormInput, FormSelect } from "@repo/ui/forms";
 
+import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { SearchForm } from "@/components/search-form";
-import { useChatTopic } from "../use-chat-topic";
-
 
 function ChatTopicTechInfoSearchBar() {
   const { filterControl, reset, handleSearch, tunedLlmOptions } =
     useChatTopic();
-    const safeTunedLlmOptions = tunedLlmOptions ?? [];
+  const safeTunedLlmOptions = tunedLlmOptions ?? [];
   const techColumns = [
     {
       label: "标题",
       name: "title",
       renderComponent: (
         <FormInput
-          className="w-full flex-grow text-base !border-0 focus:!outline-0"
+          className="w-full grow !border-0 text-base focus:!outline-0"
           control={filterControl}
           id="title_like"
           name="title_like"
@@ -31,7 +30,7 @@ function ChatTopicTechInfoSearchBar() {
       name: "tunedLLMId",
       renderComponent: (
         <FormSelect
-          className="w-full flex-grow border-0 text-base"
+          className="w-full grow border-0 text-base"
           control={filterControl}
           id="tunedLLMId"
           name="tunedLLMId"

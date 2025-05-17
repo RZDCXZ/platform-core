@@ -1,14 +1,14 @@
 "use client";
 
-import { useMemo, useEffect, useState } from "react";
-import type { ReactNode } from "react";
-
 import { Loading } from "@repo/ui/loading";
 import { usePathname } from "next/navigation";
+import { useMemo, useEffect, useState } from "react";
 
 import Page403 from "@/app/403/page";
 import { useAuthContext } from "@/contexts/auth";
 import { findPermissionForPath } from "@/lib/route";
+
+import type { ReactNode } from "react";
 
 export function AccessControl({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -39,7 +39,7 @@ export function AccessControl({ children }: { children: ReactNode }) {
   // 如果组件还没有挂载，返回加载动画，避免水合错误
   if (!isMounted) {
     return (
-      <div className="w-screen h-screen flex items-center justify-center">
+      <div className="flex h-screen w-screen items-center justify-center">
         <Loading color="primary" size="lg" />
       </div>
     );

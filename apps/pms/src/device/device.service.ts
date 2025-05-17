@@ -298,8 +298,15 @@ export class DeviceService {
     const now = new Date();
     const dto =
       updateDto.status === DeviceStatus.DESTROYED
-        ? { ...updateDto, statusUpdateAt: now, destroyAt: now }
-        : { ...updateDto, statusUpdateAt: now };
+        ? {
+            ...updateDto,
+            statusUpdateAt: now,
+            destroyAt: now,
+          }
+        : {
+            ...updateDto,
+            statusUpdateAt: now,
+          };
     if (isObjectIdOrHexString(deviceIdOrSN)) {
       return this.deviceModel
         .findByIdAndUpdate(

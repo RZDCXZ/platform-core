@@ -1,8 +1,9 @@
-import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 
 export type DropdownProps<T extends HTMLElement = HTMLDivElement> =
   HTMLAttributes<T> &
@@ -51,33 +52,30 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
       ...props
     },
     ref,
-  ): ReactElement => {
-    return (
-      <div
-        {...props}
-        className={classesFn({
-          className,
-          horizontal,
-          vertical,
-          end,
-          hover,
-          open,
-        })}
-        data-theme={dataTheme}
-        ref={ref}
-      >
-        {item ? (
-          <>
-            {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- 模板遗留问题，暂时忽略 */}
-            <label tabIndex={0}>{children}</label>
-            <ul className="ui-dropdown-content">{item}</ul>
-          </>
-        ) : (
-          <>{children}</>
-        )}
-      </div>
-    );
-  },
+  ): ReactElement => (
+    <div
+      {...props}
+      className={classesFn({
+        className,
+        horizontal,
+        vertical,
+        end,
+        hover,
+        open,
+      })}
+      data-theme={dataTheme}
+      ref={ref}
+    >
+      {item ? (
+        <>
+          <label tabIndex={0}>{children}</label>
+          <ul className="ui-dropdown-content">{item}</ul>
+        </>
+      ) : (
+        <>{children}</>
+      )}
+    </div>
+  ),
 );
 
 Dropdown.displayName = "Dropdown";

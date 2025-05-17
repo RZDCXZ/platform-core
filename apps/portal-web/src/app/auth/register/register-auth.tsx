@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 import { Button } from "@repo/ui/button";
 import { Checkbox } from "@repo/ui/checkbox";
 import { FormLabel } from "@repo/ui/form";
@@ -9,6 +7,7 @@ import { FormInputPassword, FormInput } from "@repo/ui/forms";
 import { KeyRound, Mail, User, UserPlus, UserSquare } from "@repo/ui/icons";
 import Image from "next/image";
 import Link from "next/link";
+import React from "react";
 
 import googleMiniImage from "@/assets/images/brand-logo/google-mini.svg";
 import { routes } from "@/lib/route";
@@ -101,7 +100,7 @@ function RegisterAuth() {
           <Checkbox color="primary" id="agreement" name="agreement" size="xs" />
           <label htmlFor="agreement">
             I agree with{" "}
-            <span className="cursor-pointer text-primary underline">
+            <span className="text-primary cursor-pointer underline">
               terms and conditions
             </span>
           </label>
@@ -121,7 +120,7 @@ function RegisterAuth() {
       </div>
       <div className="mt-4">
         <Button
-          className="flex items-center gap-3 border-base-content/10 !text-base-content hover:border-transparent hover:bg-base-content/10"
+          className="border-base-content/10 !text-base-content hover:bg-base-content/10 flex items-center gap-3 hover:border-transparent"
           fullWidth
           size="md"
           variant="outline"
@@ -131,7 +130,7 @@ function RegisterAuth() {
           <span className="text-base">Register with Google</span>
         </Button>
       </div>
-      <p className="mt-4 text-center text-sm text-base-content/80 md:mt-6">
+      <p className="text-base-content/80 mt-4 text-center text-sm md:mt-6">
         I have already to{" "}
         <Link
           className="text-primary hover:underline"

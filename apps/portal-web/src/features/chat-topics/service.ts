@@ -2,6 +2,7 @@ import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toChatTopic } from "./dto";
+
 import type {
   ChatTopic,
   CreateChatTopicDto,
@@ -14,7 +15,12 @@ export async function listChatTopics(
 ): Promise<IResponsePaginated<ChatTopic>> {
   const { limit, offset, sort, ...filter } = query;
   const res = await pal.listChatTopics({
-    query: { _limit: limit, _offset: offset, _sort: sort, ...filter },
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
   });
   const _total = res.response.headers.get("x-total-count");
   return {

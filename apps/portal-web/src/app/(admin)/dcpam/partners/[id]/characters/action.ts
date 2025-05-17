@@ -32,7 +32,11 @@ export const listAllCharactersWithPolicy = makeAction(
 
     // 获取所有角色和访问策略
     const [charactersRes, policiesRes] = await Promise.all([
-      listCharacters({ ...rest, limit: 1000, offset: 0 }),
+      listCharacters({
+        ...rest,
+        limit: 1000,
+        offset: 0,
+      }),
       listAccessPolicies({
         scope,
         scopeLevel: ScopeLevelEnum.NAMESPACE,
@@ -54,7 +58,10 @@ export const listAllCharactersWithPolicy = makeAction(
         accessPolicy: policyMap.get(char.id),
       }));
       const paginatedResult = result.slice(offset, offset + limit);
-      return { result: paginatedResult, total: result.length };
+      return {
+        result: paginatedResult,
+        total: result.length,
+      };
     }
     // 根据状态筛选角色
     const filteredCharacters = charactersRes.result
@@ -68,14 +75,20 @@ export const listAllCharactersWithPolicy = makeAction(
     // 处理分页逻辑
     const paginatedResult = filteredCharacters.slice(offset, offset + limit);
 
-    return { result: paginatedResult, total: filteredCharacters.length };
+    return {
+      result: paginatedResult,
+      total: filteredCharacters.length,
+    };
   },
   { permission: { requiredPermissions: [permissions.dcpam.view] } },
 );
 
 export const listAllTags = makeAction(
   async (query: ListTagsQuery) => {
-    const res = await listTags({ limit: 1000, ...query });
+    const res = await listTags({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dcpam.view] } },
@@ -83,7 +96,10 @@ export const listAllTags = makeAction(
 
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
-    const res = await listTunedLlm({ limit: 1000, ...query });
+    const res = await listTunedLlm({
+      limit: 1000,
+      ...query,
+    });
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dcpam.view] } },

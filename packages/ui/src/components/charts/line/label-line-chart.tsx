@@ -1,10 +1,10 @@
-import { useMemo } from "react";
-
 import { currencyHelper } from "@repo/ts-utils/helpers";
-import type { ApexOptions } from "apexcharts";
+import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
 
 import { cn } from "../../../helpers";
+
+import type { ApexOptions } from "apexcharts";
 
 export interface LabelLineChartProps {
   className?: string;
@@ -27,8 +27,8 @@ function LabelLineChart({
   xAxisLabels = [],
   title,
 }: LabelLineChartProps): JSX.Element {
-  const chartOption = useMemo((): ApexOptions => {
-    return {
+  const chartOption = useMemo(
+    (): ApexOptions => ({
       chart: {
         toolbar: {
           show: true,
@@ -79,8 +79,9 @@ function LabelLineChart({
       },
       colors,
       series: seriseData,
-    };
-  }, [theme, seriseData, colors, xAxisLabels, title]);
+    }),
+    [theme, seriseData, colors, xAxisLabels, title],
+  );
 
   return (
     <div className={cn("label-line-chart", className)}>

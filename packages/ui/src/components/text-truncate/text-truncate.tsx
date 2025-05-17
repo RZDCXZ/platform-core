@@ -1,9 +1,10 @@
-import type { HTMLAttributes, ReactElement } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "../../helpers";
 import { Tooltip } from "../tooltip";
+
 import type { IComponentBaseProps } from "../types";
+import type { HTMLAttributes, ReactElement } from "react";
 
 export type TextTruncateProps = Omit<HTMLAttributes<HTMLDivElement>, "color"> &
   IComponentBaseProps & {

@@ -55,7 +55,10 @@ export function calculatePagination({
   // 添加末页
   visiblePages.push(totalPages);
 
-  return { totalPages, visiblePages };
+  return {
+    totalPages,
+    visiblePages,
+  };
 }
 
 export function toLimitOffset(
@@ -68,5 +71,8 @@ export function toLimitOffset(
 
   const limit = pageSize;
   const offset = (pageIndex - 1) * pageSize;
-  return { limit, offset };
+  return {
+    limit,
+    offset,
+  };
 }

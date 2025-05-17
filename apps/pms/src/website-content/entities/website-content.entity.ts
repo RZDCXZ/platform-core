@@ -30,11 +30,17 @@ export const ListQueryKey = {
   "giztoy-application-page": WebsiteContentKey.GIZTOY_APPLICATION,
 };
 
-@Schema({ discriminatorKey: "key", strict: false })
+@Schema({
+  discriminatorKey: "key",
+  strict: false,
+})
 export class WebsiteContentDoc {
   @IsNotEmpty()
   @IsEnum(WebsiteContentKey)
-  @ApiProperty({ enum: WebsiteContentKey, enumName: "WebsiteContentKey" })
+  @ApiProperty({
+    enum: WebsiteContentKey,
+    enumName: "WebsiteContentKey",
+  })
   @Prop()
   key: string;
 }

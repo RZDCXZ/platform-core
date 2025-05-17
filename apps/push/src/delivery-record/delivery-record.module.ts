@@ -18,7 +18,10 @@ import {
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: DeliveryRecord.name, schema: DeliveryRecordSchema },
+      {
+        name: DeliveryRecord.name,
+        schema: DeliveryRecordSchema,
+      },
     ]),
     forwardRef(() => MessageModule),
     ProjectModule,

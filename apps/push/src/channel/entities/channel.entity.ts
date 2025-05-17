@@ -13,6 +13,7 @@ import autopopulate from "mongoose-autopopulate";
 import { helper } from "src/lib/mongoose-helper";
 import { MessageChannel } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
 
 export enum ChannelStatus {
@@ -23,19 +24,26 @@ export enum ChannelStatus {
 @Schema({ collection: "push_channels" })
 export class ChannelDoc extends MongoBaseDoc {
   /**
-   * 项目ID
+   * 项目
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  projectId!: string;
+  @Prop({
+    type: String,
+    ref: "Project",
+    autopopulate: true,
+  })
+  project!: Project;
 
   /**
    * 渠道类型
    */
   @IsNotEmpty()
   @IsEnum(MessageChannel)
-  @ApiProperty({ enum: MessageChannel, enumName: "MessageChannel" })
+  @ApiProperty({
+    enum: MessageChannel,
+    enumName: "MessageChannel",
+  })
   @Prop()
   type!: MessageChannel;
 
@@ -54,7 +62,11 @@ export class ChannelDoc extends MongoBaseDoc {
   @IsString({ each: true })
   @Prop({
     type: [
-      { type: SchemaTypes.ObjectId, ref: Provider.name, autopopulate: true },
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Provider.name,
+        autopopulate: true,
+      },
     ],
   })
   providers!: Provider[];
@@ -64,7 +76,10 @@ export class ChannelDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsEnum(ChannelStatus)
-  @ApiProperty({ enum: ChannelStatus, enumName: "ChannelStatus" })
+  @ApiProperty({
+    enum: ChannelStatus,
+    enumName: "ChannelStatus",
+  })
   @Prop()
   status!: ChannelStatus;
 

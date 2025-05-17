@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
-
-import type { Control, FieldPath, FieldValues } from "react-hook-form";
 import { Controller } from "react-hook-form";
 
 import { cn } from "../../../helpers";
-import type { SelectOption, SelectProps } from "../../select/select";
 import Select from "../../select/select";
+
+import type { SelectOption, SelectProps } from "../../select/select";
+import type { ReactNode } from "react";
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 type FormSelectProps<
   TFieldValues extends FieldValues = FieldValues,
