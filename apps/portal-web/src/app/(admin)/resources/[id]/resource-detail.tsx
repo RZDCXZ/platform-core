@@ -1,6 +1,6 @@
 "use client";
+
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
@@ -9,12 +9,13 @@ import {
 import { FilePreview } from "@repo/ui/file-preview";
 
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Resource } from "@/features/resource";
 
 function ResourceDetail({ resource }: { resource: Resource }) {
   return (
     <Card>
-      <CardBody className="!grid !gap-6 lg:grid-cols-1">
+      <CardContent className="!grid !gap-6 lg:grid-cols-1">
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
             <DescriptionItem key="1" label="资源 ID:">
@@ -53,7 +54,7 @@ function ResourceDetail({ resource }: { resource: Resource }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

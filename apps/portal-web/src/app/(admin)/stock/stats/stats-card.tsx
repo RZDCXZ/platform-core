@@ -1,6 +1,5 @@
 "use client";
 
-import { Card } from "@repo/ui/cards";
 import { AnnotationLineChart } from "@repo/ui/charts/line";
 import { Search, X } from "@repo/ui/icons";
 import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
@@ -8,6 +7,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { useStockStats } from "@/app/(admin)/stock/stats/use-stock-stats";
+import { Card } from "@/components/ui/card";
 import { generateQueryString } from "@/helpers/search";
 
 import type { ApexOptions } from "apexcharts";
@@ -236,7 +236,6 @@ export function StatsCard({
   return (
     <>
       <Card
-        bordered={false}
         className="h-[160px] w-[252px] cursor-pointer bg-white shadow-md"
         onClick={() => {
           setVisible(true);

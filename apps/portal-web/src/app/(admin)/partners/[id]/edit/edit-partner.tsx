@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect, FormUpload } from "@repo/ui/forms";
 import { Check, Loader2 } from "@repo/ui/icons";
@@ -13,6 +12,7 @@ import {
   FormAction,
 } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { useEditPartner } from "./use-edit-partner";
 
@@ -30,7 +30,7 @@ function EditPartner() {
 
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <form onSubmit={onSubmit}>
           <FormLayout groupGap={6} layout="horizontal">
             <FormContainer className="py-6 lg:grid-cols-2" title="配置信息">
@@ -204,7 +204,7 @@ function EditPartner() {
             </FormAction>
           </FormLayout>
         </form>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

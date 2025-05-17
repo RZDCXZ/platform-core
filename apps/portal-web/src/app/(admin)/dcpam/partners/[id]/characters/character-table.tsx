@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
@@ -9,6 +8,7 @@ import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/character
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
 
@@ -50,7 +50,7 @@ function CharacterTable() {
   return (
     <>
       <Card>
-        <CardBody>
+        <CardContent>
           <PermissionGuard requiredPermissions={[permissions.dcpam.edit]}>
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-3" />
@@ -93,7 +93,7 @@ function CharacterTable() {
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
           />
-        </CardBody>
+        </CardContent>
       </Card>
       <Modal
         backdrop

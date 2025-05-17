@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { X, Plus } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
@@ -8,6 +7,7 @@ import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 import { routes } from "@/lib/route";
 
@@ -35,7 +35,7 @@ function ResellerTable() {
   return (
     <>
       <Card>
-        <CardBody>
+        <CardContent>
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-3" />
             <PermissionGuard
@@ -67,7 +67,7 @@ function ResellerTable() {
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
           />
-        </CardBody>
+        </CardContent>
       </Card>
       <Modal backdrop ref={resellerDeleteConfirmationRef}>
         <form method="dialog">

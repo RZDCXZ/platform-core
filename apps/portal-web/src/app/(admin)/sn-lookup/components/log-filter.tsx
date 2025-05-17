@@ -1,13 +1,13 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import { DatePicker } from "@repo/ui/date-picker";
 import { FormSelect } from "@repo/ui/forms";
 import { Bug } from "@repo/ui/icons";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Tooltip,
   TooltipContent,
@@ -35,7 +35,7 @@ export function LogFilter() {
 
   return (
     <Card className="mb-6 px-6 py-3">
-      <CardBody className="flex !flex-row items-center justify-between !p-0">
+      <CardContent className="flex !flex-row items-center justify-between !p-0">
         <div className="flex items-center text-sm">
           <div className="w-14">类别：</div>
           <FormSelect
@@ -88,7 +88,7 @@ export function LogFilter() {
             </TooltipContent>
           </Tooltip>
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { Card, CardBody } from "@repo/ui/cards";
+
 import {
   Description,
   DescriptionTitle,
@@ -9,13 +9,14 @@ import {
 import { FilePreview } from "@repo/ui/file-preview";
 
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Partner } from "@/features/partner";
 import { getRoleText } from "@/features/role";
 
 function PartnerDetail({ partner }: { partner: Partner }) {
   return (
     <Card>
-      <CardBody className="!grid !gap-6 lg:grid-cols-2">
+      <CardContent className="!grid !gap-6 lg:grid-cols-2">
         <Description>
           <DescriptionTitle title="配置信息" />
           <DescriptionContent className="lg:grid-cols-2">
@@ -129,7 +130,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

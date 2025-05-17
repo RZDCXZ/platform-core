@@ -1,6 +1,6 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import { DataTable } from "@repo/ui/data-table";
 
+import { Card, CardContent } from "@/components/ui/card";
 import type { Warehouse } from "@/features/partner";
 
 import { portalWarehouseListColumns } from "./warehouse-columns";
@@ -12,13 +12,13 @@ interface PartnerTableProps {
 function PortalWarehouseListTable({ warehouseList }: PartnerTableProps) {
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <DataTable
           columns={portalWarehouseListColumns}
           data={warehouseList}
           showPagination={false}
         />
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

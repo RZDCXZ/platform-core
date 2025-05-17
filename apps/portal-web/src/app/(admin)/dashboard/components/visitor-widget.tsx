@@ -1,12 +1,12 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ArrowDown, ArrowUp } from "@repo/ui/icons";
 import dynamic from "next/dynamic";
 
 import type { IEcommerceDashboardUserInteraction } from "@/app/(admin)/dashboard/ecommerce-types";
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { LoadingEffect } from "@/components/loading-effect";
+import { Card, CardContent } from "@/components/ui/card";
 
 const VisitorChart = dynamic(
   () => import("./visitor-chart").then((d) => d.DashboardVisitorChart),
@@ -42,7 +42,7 @@ function DashboardVisitorWidget() {
 
   return (
     <Card className="bg-base-100">
-      <CardBody className="p-0">
+      <CardContent className="p-0">
         <div className="flex items-center justify-between px-5 pt-4">
           <span className="font-medium">Customer Acquisition</span>
         </div>
@@ -62,7 +62,7 @@ function DashboardVisitorWidget() {
             <VisitorChart />
           </div>
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

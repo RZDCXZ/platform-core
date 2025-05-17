@@ -1,4 +1,3 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
@@ -6,13 +5,14 @@ import {
 } from "@repo/ui/description";
 
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Namespace } from "@/features/namespace";
 import { getRoleText } from "@/features/role";
 
 function NamesapceDetail({ namespace }: { namespace: Namespace }) {
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem key="1" label="ID:">
@@ -32,7 +32,7 @@ function NamesapceDetail({ namespace }: { namespace: Namespace }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

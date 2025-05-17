@@ -1,10 +1,10 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { getResourceCreationColumns } from "./resource-columns";
 import { useBulkCreateResource } from "./use-bulk-create-resource";
@@ -28,7 +28,7 @@ function ResourceTable() {
   });
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <div className="flex items-center justify-between">
           <div className="flex items-center justify-start gap-2">
             <div>为标签</div>
@@ -60,7 +60,7 @@ function ResourceTable() {
           data={resourcesTobeCreate}
           showPagination={false}
         />
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

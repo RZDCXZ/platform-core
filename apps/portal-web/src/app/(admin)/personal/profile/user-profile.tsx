@@ -1,4 +1,3 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
@@ -7,6 +6,7 @@ import {
 import React from "react";
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { Card, CardContent } from "@/components/ui/card";
 
 interface UserProfileProps {
   avatar: string;
@@ -16,7 +16,7 @@ interface UserProfileProps {
 export function UserProfile({ avatar, nickname }: UserProfileProps) {
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem label="头像:">
@@ -29,7 +29,7 @@ export function UserProfile({ avatar, nickname }: UserProfileProps) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

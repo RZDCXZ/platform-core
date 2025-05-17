@@ -1,8 +1,8 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 
+import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 
 import { characterColumns } from "./character-columns";
@@ -23,7 +23,7 @@ function CharacterTable() {
 
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <ControlledDataTable
           columns={columns}
           data={characters}
@@ -35,7 +35,7 @@ function CharacterTable() {
           sorting={sorting ? stringToSortingState(sorting) : []}
           total={total}
         />
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

@@ -1,11 +1,11 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { Download } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import dayjs from "@/dayjs-config";
 import { stringToSortingState } from "@/helpers/search";
@@ -38,7 +38,7 @@ function StockItemTable() {
 
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-3" />
           <PermissionGuard
@@ -117,7 +117,7 @@ function StockItemTable() {
           sorting={sorting ? stringToSortingState(sorting) : []}
           total={total}
         />
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

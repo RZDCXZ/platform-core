@@ -1,11 +1,11 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
 
@@ -38,7 +38,7 @@ export function ProductTable() {
   return (
     <>
       <Card className="flex grow flex-col overflow-hidden">
-        <CardBody className="h-full !pb-0">
+        <CardContent className="h-full !pb-0">
           <div className="flex flex-none items-center justify-between">
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
@@ -65,7 +65,7 @@ export function ProductTable() {
               total={total}
             />
           </div>
-        </CardBody>
+        </CardContent>
       </Card>
       <CreateProductModal />
       <DeleteProductModal />

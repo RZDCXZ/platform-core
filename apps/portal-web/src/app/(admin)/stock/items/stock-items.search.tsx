@@ -1,10 +1,10 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
 
 import { CheckboxList } from "@/components/checkbox-list";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   deviceAbnormalStatsUiList,
   deviceStatusUiList,
@@ -34,7 +34,7 @@ function StockItemSearchBar() {
 
   return (
     <Card className="px-6 py-3">
-      <CardBody className="!p-0">
+      <CardContent className="!p-0">
         <form className="flex gap-2">
           <div
             className={cn(
@@ -161,7 +161,7 @@ function StockItemSearchBar() {
             valueProp="id"
           />
         </form>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

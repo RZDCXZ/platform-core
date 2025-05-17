@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "@repo/ui/icons";
@@ -13,6 +12,7 @@ import {
   FormAction,
 } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { useEditNamespace } from "./use-edit-namespace";
 
@@ -21,7 +21,7 @@ export function EditNamespace() {
 
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <FormLayout className="lg:grid-cols-4">
           <FormContainer className="gap-8">
             <FormItem>
@@ -68,7 +68,7 @@ export function EditNamespace() {
             </Button>
           </FormAction>
         </FormLayout>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

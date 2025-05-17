@@ -1,7 +1,7 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import Link from "next/link";
 import React from "react";
 
+import { Card, CardContent } from "@/components/ui/card";
 import type { PortalMenuItem } from "@/features/portal-website-config";
 
 interface IPortalMenuProps {
@@ -11,7 +11,7 @@ interface IPortalMenuProps {
 export function PortalMenuCard({ menuItems = [] }: IPortalMenuProps) {
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <div
           className="grid grid-cols-1 gap-5 gap-y-3"
           data-cy="menu-container"
@@ -20,7 +20,7 @@ export function PortalMenuCard({ menuItems = [] }: IPortalMenuProps) {
             <MenuItem item={item} key={`${index + 1}`} />
           ))}
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

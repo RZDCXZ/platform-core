@@ -1,6 +1,6 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import { DataTable } from "@repo/ui/data-table";
 
+import { Card, CardContent } from "@/components/ui/card";
 import type { PortalApp } from "@/features/portal-website-config";
 
 import { portalAppListColumns } from "./app-columns";
@@ -12,13 +12,13 @@ interface PartnerTableProps {
 function PortalAppListTable({ appList }: PartnerTableProps) {
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <DataTable
           columns={portalAppListColumns}
           data={appList}
           showPagination={false}
         />
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

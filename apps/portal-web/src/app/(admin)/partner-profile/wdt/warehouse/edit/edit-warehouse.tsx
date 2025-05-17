@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
@@ -10,6 +9,7 @@ import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { permissions } from "@/lib/route";
 
 import { getEditWarehouseColumns } from "./columns";
@@ -37,7 +37,7 @@ export function EditPortalWarehouseList() {
   return (
     <>
       <Card className="h-full">
-        <CardBody className="h-full">
+        <CardContent className="h-full">
           <div className="flex flex-none justify-end">
             <PermissionGuard
               requiredPermissions={[permissions.partnerProfile.create]}
@@ -61,7 +61,7 @@ export function EditPortalWarehouseList() {
               tableScroll={false}
             />
           </div>
-        </CardBody>
+        </CardContent>
       </Card>
       <Modal backdrop ref={deleteConfirmationRef}>
         <form method="dialog">

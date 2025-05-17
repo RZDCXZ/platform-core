@@ -1,5 +1,5 @@
 "use client";
-import { Card, CardBody } from "@repo/ui/cards";
+
 import {
   Description,
   DescriptionContent,
@@ -8,12 +8,13 @@ import {
 import { FilePreview } from "@repo/ui/file-preview";
 import { PhoneCall } from "@repo/ui/icons";
 
+import { Card, CardContent } from "@/components/ui/card";
 import type { Partner } from "@/features/partner";
 
 function InfoDetail({ info }: { info: Partner | undefined }) {
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem key="1" label="企业全称:">
@@ -43,7 +44,7 @@ function InfoDetail({ info }: { info: Partner | undefined }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

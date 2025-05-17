@@ -1,20 +1,20 @@
 "use client";
 
 import { formatted } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
 import { MessagesSquare } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
 import Image from "next/image";
 
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
+import { Card, CardContent } from "@/components/ui/card";
 
 function DashboardQuickChat() {
   const { recentMessages } = useEcommerceDashboard();
 
   return (
     <Card className="bg-base-100">
-      <CardBody>
+      <CardContent>
         <div className="flex items-center gap-3">
           <MessagesSquare className="text-base-content/80" size={16} />
           <span className="font-medium">Quick Chat</span>
@@ -50,7 +50,7 @@ function DashboardQuickChat() {
             </div>
           ))}
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

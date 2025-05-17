@@ -1,11 +1,11 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { type Voice } from "@/features/voice";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
@@ -32,7 +32,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
   return (
     <>
       <Card className="flex grow flex-col overflow-hidden">
-        <CardBody className="h-full !pb-0">
+        <CardContent className="h-full !pb-0">
           <div className="flex flex-none items-center justify-between">
             <VoiceTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
@@ -61,7 +61,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
               context={{ disableEdit: !canEdit }}
             />
           </div>
-        </CardBody>
+        </CardContent>
       </Card>
       <CreateVoiceModal />
       <DeleteVoiceModal />

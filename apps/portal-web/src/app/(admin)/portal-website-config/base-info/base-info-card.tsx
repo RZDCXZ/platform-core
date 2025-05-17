@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
@@ -10,6 +9,7 @@ import { FilePreview } from "@repo/ui/file-preview";
 import React from "react";
 
 import logoImg from "@/assets/images/logo/logo.svg";
+import { Card, CardContent } from "@/components/ui/card";
 import type { PortalBaseInfo } from "@/features/portal-website-config";
 
 interface IPortalBaseInfoProps {
@@ -21,7 +21,7 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
   const logoUrl = baseInfo?.logo || (logoImg.src as string);
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem key="1" label="logo:">
@@ -39,7 +39,7 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

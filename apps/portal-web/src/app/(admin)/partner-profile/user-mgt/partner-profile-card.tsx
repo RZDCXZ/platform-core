@@ -1,11 +1,11 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { Divider } from "@repo/ui/divider";
 import { X } from "@repo/ui/icons";
 import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { NamespaceTree } from "./namespace-tree";
 import { usePartnerProfile } from "./use-partner-profile";
@@ -23,18 +23,14 @@ function PartnerProfileCard() {
 
   return (
     <>
-      <Card
-        bordered={false}
-        className="bg-base-100"
-        data-cy="organization-table"
-      >
-        <CardBody className="p-0">
+      <Card className="bg-base-100" data-cy="organization-table">
+        <CardContent className="p-0">
           <div className="flex items-start justify-start overflow-x-auto">
             <NamespaceTree className="h-full w-[200px] shrink-0" />
             <Divider className="mx-0 shrink-0" horizontal />
             <UserTable className="min-w-[400px] grow" />
           </div>
-        </CardBody>
+        </CardContent>
       </Card>
       <Modal backdrop ref={userDeleteConfirmationRef}>
         <form method="dialog">

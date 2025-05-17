@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 
@@ -8,6 +7,7 @@ import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
@@ -36,7 +36,7 @@ export function CharacterTable({
   return (
     <>
       <Card className="flex grow flex-col overflow-hidden">
-        <CardBody className="h-full !pb-0">
+        <CardContent className="h-full !pb-0">
           <div className="flex flex-none items-center justify-between">
             <CharacterTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
@@ -64,7 +64,7 @@ export function CharacterTable({
               context={{ disableEdit: !canEdit }}
             />
           </div>
-        </CardBody>
+        </CardContent>
       </Card>
       <CreateCharacterModal />
       <DeleteCharacterModal />

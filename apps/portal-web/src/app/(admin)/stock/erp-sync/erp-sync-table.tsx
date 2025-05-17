@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { FileUpload } from "@repo/ui/file-upload";
 import { Plus, Trash, X } from "@repo/ui/icons";
@@ -9,6 +8,7 @@ import { Select } from "@repo/ui/select";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { erpSyncTemplateUiList, type SyncSource } from "@/features/erp-sync";
 import { stringToSortingState } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -55,7 +55,7 @@ export function ErpSyncTable() {
   return (
     <>
       <Card>
-        <CardBody>
+        <CardContent>
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-3" />
             <PermissionGuard
@@ -85,7 +85,7 @@ export function ErpSyncTable() {
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
           />
-        </CardBody>
+        </CardContent>
       </Card>
 
       <Modal

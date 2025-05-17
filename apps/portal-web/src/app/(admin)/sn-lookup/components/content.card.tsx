@@ -1,5 +1,6 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
+
+import { Card, CardContent } from "@/components/ui/card";
 
 import type { ReactNode } from "react";
 
@@ -21,7 +22,7 @@ function ContentCard({
         "w-[1080px]": large,
       })}
     >
-      <CardBody>{children}</CardBody>
+      <CardContent>{children}</CardContent>
     </Card>
   );
 }

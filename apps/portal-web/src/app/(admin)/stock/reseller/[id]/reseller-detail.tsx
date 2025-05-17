@@ -1,17 +1,17 @@
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
 } from "@repo/ui/description";
 
+import { Card, CardContent } from "@/components/ui/card";
 import type { Reseller } from "@/features/reseller";
 
 function ResellerDetail({ reseller }: { reseller: Reseller }) {
   return (
     <Card>
-      <CardBody className="!grid !gap-6 lg:grid-cols-1">
+      <CardContent className="!grid !gap-6 lg:grid-cols-1">
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
             <DescriptionItem key="1" label="经销商 ID:">
@@ -31,7 +31,7 @@ function ResellerDetail({ reseller }: { reseller: Reseller }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

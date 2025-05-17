@@ -1,12 +1,12 @@
 "use client";
 
 import { convertToCurrency, currencyHelper } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import { Tab, Tabs } from "@repo/ui/tabs";
 import dynamic from "next/dynamic";
 
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { LoadingEffect } from "@/components/loading-effect";
+import { Card, CardContent } from "@/components/ui/card";
 
 const Chart = dynamic(
   () => import("./revenue-chart").then((d) => d.DashboardRevenueChart),
@@ -22,7 +22,7 @@ function DashboardRevenueStatistic() {
 
   return (
     <Card className="bg-base-100">
-      <CardBody className="px-0 pb-0">
+      <CardContent className="px-0 pb-0">
         <div className="px-6">
           <div className="flex items-center justify-between">
             <span className="font-medium">Revenue Statistics</span>
@@ -69,7 +69,7 @@ function DashboardRevenueStatistic() {
         <div className="overflow-hidden rounded-xl">
           <Chart />
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

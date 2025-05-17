@@ -1,4 +1,3 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import { Eye } from "@repo/ui/icons";
 import {
   Table,
@@ -11,6 +10,7 @@ import Link from "next/link";
 
 import { PageContainer } from "@/components/page-container";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { listDevice } from "@/features/device";
 import { routes } from "@/lib/route";
 
@@ -37,7 +37,7 @@ async function SnListPage(props: {
       title="订单号检索"
     >
       <Card>
-        <CardBody>
+        <CardContent>
           <div className="text-[14px]">
             请选择订单号 {params.salesOrderNo} 下的设备：
           </div>
@@ -70,7 +70,7 @@ async function SnListPage(props: {
               ))}
             </TableBody>
           </Table>
-        </CardBody>
+        </CardContent>
       </Card>
     </PageContainer>
   );

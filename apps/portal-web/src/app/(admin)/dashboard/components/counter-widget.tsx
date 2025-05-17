@@ -1,12 +1,12 @@
 "use client";
 
 import { currencyHelper } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import { ArrowDown, ArrowUp } from "@repo/ui/icons";
 
 import type { IEcommerceDashboardCounter } from "@/app/(admin)/dashboard/ecommerce-types";
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 
 function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
   const {
@@ -19,8 +19,8 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
   } = counter;
 
   return (
-    <Card bordered={false} className="bg-base-100 shadow">
-      <CardBody className="gap-2">
+    <Card className="bg-base-100 shadow">
+      <CardContent className="gap-2">
         <div className="flex items-start justify-between gap-2 text-sm">
           <div>
             <p className="text-base-content/70 font-medium">{title}</p>
@@ -55,7 +55,7 @@ function SingleCounter({ counter }: { counter: IEcommerceDashboardCounter }) {
           </span>
           <span className="text-base-content/60 ms-1.5">than past week</span>
         </p>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

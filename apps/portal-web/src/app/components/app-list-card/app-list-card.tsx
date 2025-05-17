@@ -1,11 +1,11 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
 import { Settings } from "@repo/ui/icons";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Card, CardContent } from "@/components/ui/card";
 import type { PortalApp } from "@/features/portal-website-config";
 
 interface AppListCardProps {
@@ -18,11 +18,10 @@ export function AppListCard({ className, apps }: AppListCardProps) {
   }
   return (
     <Card
-      bordered={false}
       className={cn("bg-base-100 border-none py-[4px]", className)}
       data-cy="app-list-card"
     >
-      <CardBody className="flex !flex-row flex-wrap !gap-8 !px-[32px] !py-[24px]">
+      <CardContent className="flex !flex-row flex-wrap !gap-8 !px-[32px] !py-[24px]">
         {apps.map((app) => (
           <Link
             className="flex flex-col items-center justify-center gap-2"
@@ -47,7 +46,7 @@ export function AppListCard({ className, apps }: AppListCardProps) {
             </p>
           </Link>
         ))}
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

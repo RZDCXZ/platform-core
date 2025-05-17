@@ -1,9 +1,9 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { ControlledDataTable } from "@repo/ui/data-table";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { getLogColumns } from "./log-columns";
 
@@ -13,7 +13,7 @@ function LogTable() {
 
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <ControlledDataTable
           columns={logColumns}
           data={logs}
@@ -26,7 +26,7 @@ function LogTable() {
           sorting={sorting}
           total={10}
         />
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

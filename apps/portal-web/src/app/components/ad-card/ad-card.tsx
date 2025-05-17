@@ -1,11 +1,11 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import React from "react";
 
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
   CarouselContent,
@@ -28,7 +28,7 @@ export function AdCard({ images, className }: AdCardProps) {
       className={cn("overflow-hidden border-none", className)}
       data-cy="ad-card"
     >
-      <CardBody className="relative size-full !p-0">
+      <CardContent className="relative size-full !p-0">
         <Carousel
           plugins={[plugin.current]}
           className="w-full"
@@ -50,7 +50,7 @@ export function AdCard({ images, className }: AdCardProps) {
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

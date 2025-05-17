@@ -1,7 +1,6 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import { ColorPicker } from "@repo/ui/color-picker";
 import {
   Description,
@@ -9,6 +8,7 @@ import {
   DescriptionItem,
 } from "@repo/ui/description";
 
+import { Card, CardContent } from "@/components/ui/card";
 import type { ResourceLabel } from "@/features/resource-label/types";
 
 interface ResourceLabelProps {
@@ -18,7 +18,7 @@ interface ResourceLabelProps {
 export function ResourceLabelDetail({ resourceLabel }: ResourceLabelProps) {
   return (
     <Card>
-      <CardBody className="!grid !gap-6 lg:grid-cols-1">
+      <CardContent className="!grid !gap-6 lg:grid-cols-1">
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
             <DescriptionItem key="key" label="标签 Key:">
@@ -49,7 +49,7 @@ export function ResourceLabelDetail({ resourceLabel }: ResourceLabelProps) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

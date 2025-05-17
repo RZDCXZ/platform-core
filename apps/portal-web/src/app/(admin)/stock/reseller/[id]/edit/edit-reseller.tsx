@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
 import { Check, Loader2 } from "@repo/ui/icons";
@@ -13,6 +12,7 @@ import {
   FormAction,
 } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { useEditReseller } from "./use-edit-reseller";
 
@@ -21,7 +21,7 @@ function EditReseller() {
 
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <form onSubmit={onSubmit}>
           <FormLayout className="lg:grid-cols-4">
             <FormContainer className="gap-8">
@@ -67,7 +67,7 @@ function EditReseller() {
             </FormAction>
           </FormLayout>
         </form>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

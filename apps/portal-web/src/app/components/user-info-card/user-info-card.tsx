@@ -1,9 +1,9 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import { cn } from "@repo/ui/helpers";
 import { Building2, PencilLine } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { Card, CardContent } from "@/components/ui/card";
 import dayjs from "@/dayjs-config";
 import { routes } from "@/lib/route";
 
@@ -26,11 +26,10 @@ export function UserInfoCard({
 }: UserInfoCardProps) {
   return (
     <Card
-      bordered={false}
       className={cn("bg-base-100 border-none", className)}
       data-cy="user-info-card"
     >
-      <CardBody className="!gap-[20px] !px-[32px] !py-[24px]">
+      <CardContent className="!gap-[20px] !px-[32px] !py-[24px]">
         <div className="flex items-start justify-between">
           <div className="flex items-stretch justify-start gap-[16px]">
             <Avatar className="size-[56px]">
@@ -60,7 +59,7 @@ export function UserInfoCard({
             <span>{dayjs().format("YYYY 年 M 月 D 日  dddd")}</span>
           </div>
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

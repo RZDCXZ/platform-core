@@ -1,4 +1,3 @@
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
@@ -6,13 +5,14 @@ import {
 } from "@repo/ui/description";
 
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
 
 function UserDetail({ user }: { user: User }) {
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem key="1" label="邮箱:">
@@ -32,7 +32,7 @@ function UserDetail({ user }: { user: User }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

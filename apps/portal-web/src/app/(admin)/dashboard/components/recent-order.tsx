@@ -1,7 +1,6 @@
 "use client";
 
 import { currencyHelper, formatted } from "@repo/ts-utils/helpers";
-import { Card, CardBody } from "@repo/ui/cards";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/helpers";
 import { Download, Eye, Trash } from "@repo/ui/icons";
@@ -13,6 +12,7 @@ import { useMemo } from "react";
 import type { IEcommerceDashboardOrder } from "@/app/(admin)/dashboard/ecommerce-types";
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
   const { orderTableSelected, onOrderTableSelection } = useEcommerceDashboard();
@@ -117,7 +117,7 @@ function DashboardRecentOrder() {
 
   return (
     <Card className="bg-base-100">
-      <CardBody>
+      <CardContent>
         <div className="flex items-center justify-between">
           <span className="font-medium">Recent Orders</span>
           <Button className="bg-base-content/5" color="ghost" size="sm">
@@ -162,7 +162,7 @@ function DashboardRecentOrder() {
             </TableBody>
           </Table>
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }
