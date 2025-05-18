@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "@repo/ui/themes";
+import { useTheme } from "next-themes";
 import { useEffect, useMemo } from "react";
 
 import { createHookedContext } from "@/hooks/create-hooked-context";

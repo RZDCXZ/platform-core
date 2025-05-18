@@ -1,4 +1,3 @@
-import { maskClassesFn } from "@repo/ui/mask";
 import { Bell, X } from "lucide-react";
 import Image from "next/image";
 
@@ -36,7 +35,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar4Img}
             />
             <div className="grow">
@@ -49,7 +48,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar5Img}
             />
             <div className="grow">
@@ -69,7 +68,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar1Img}
             />
             <div className="grow">
@@ -82,7 +81,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar2Img}
             />
             <div className="grow">
@@ -96,7 +95,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar3Img}
             />
             <div className="grow">

@@ -1,7 +1,6 @@
 "use client";
 
 import { formatted } from "@repo/ts-utils/helpers";
-import { maskClassesFn } from "@repo/ui/mask";
 import { MessagesSquare } from "lucide-react";
 import Image from "next/image";
 
@@ -27,10 +26,7 @@ function DashboardQuickChat() {
             >
               <Image
                 alt="chat image"
-                className={cn(
-                  "bg-base-content/10 size-10 p-0.5",
-                  maskClassesFn({ variant: "squircle" }),
-                )}
+                className={cn("bg-base-content/10 size-10 p-0.5")}
                 height={40}
                 src={chat.image}
                 width={40}

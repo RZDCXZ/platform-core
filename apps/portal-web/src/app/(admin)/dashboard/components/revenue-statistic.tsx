@@ -1,7 +1,6 @@
 "use client";
 
 import { convertToCurrency, currencyHelper } from "@repo/ts-utils/helpers";
-import { Tab, Tabs } from "@repo/ui/tabs";
 import dynamic from "next/dynamic";
 
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
@@ -17,6 +16,7 @@ const Chart = dynamic(
 );
 
 function DashboardRevenueStatistic() {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 暂时忽略
   const { setOverviewDuration, overviewDuration, overviewStat } =
     useEcommerceDashboard();
 
@@ -26,7 +26,7 @@ function DashboardRevenueStatistic() {
         <div className="px-6">
           <div className="flex items-center justify-between">
             <span className="font-medium">Revenue Statistics</span>
-            <Tabs size="sm" variant="boxed">
+            {/* <Tabs size="sm" variant="boxed">
               <Tab
                 active={overviewDuration === "day"}
                 onClick={() => {
@@ -51,7 +51,7 @@ function DashboardRevenueStatistic() {
               >
                 Year
               </Tab>
-            </Tabs>
+            </Tabs> */}
           </div>
           <div className="mt-2 flex items-center gap-3">
             <span className="text-4xl/none font-semibold">

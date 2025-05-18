@@ -2,7 +2,6 @@
 
 import { currencyHelper, formatted } from "@repo/ts-utils/helpers";
 import { Checkbox } from "@repo/ui/checkbox";
-import { maskClassesFn } from "@repo/ui/mask";
 import { Download, Eye, Trash } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
@@ -50,10 +49,7 @@ function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
         <div className="flex items-center space-x-3 truncate">
           <Image
             alt="order image"
-            className={cn(
-              "bg-base-content/10 size-8",
-              maskClassesFn({ variant: "squircle" }),
-            )}
+            className={cn("bg-base-content/10 size-8")}
             height={32}
             src={order.image}
             width={32}

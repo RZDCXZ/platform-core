@@ -1,11 +1,10 @@
-import { Skeleton } from "@repo/ui/skeleton";
+import { Skeleton } from "./ui/skeleton";
 
-import type { SkeletonProps } from "@repo/ui/skeleton";
-
-type LoadingEffectProps = {
+interface LoadingEffectProps {
   width?: number;
   height?: number;
-} & SkeletonProps;
+  className?: string;
+}
 
 function LoadingEffect({ width, height, className }: LoadingEffectProps) {
   return (
