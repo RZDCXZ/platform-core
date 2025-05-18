@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
+import type { UpdateFieldDto } from "@/components/data-table";
 import type { PortalApp } from "@/features/portal-website-config";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -12,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { portalAppEditSchema } from "./schema";
 
 import type { PortalAppEditSchemaType } from "./schema";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   appList: PortalApp[];

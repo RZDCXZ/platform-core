@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { read, utils } from "xlsx";
 
+import type { SortingState } from "@/components/data-table";
 import {
   erpSyncTemplateUiList,
   type ERPSyncRecord,
@@ -18,7 +19,6 @@ import {
   deleteErpSyncRecordById,
 } from "./action";
 
-import type { SortingState } from "@repo/ui/data-table";
 import type { UploadFile } from "@repo/ui/file-upload";
 
 interface HookProps {

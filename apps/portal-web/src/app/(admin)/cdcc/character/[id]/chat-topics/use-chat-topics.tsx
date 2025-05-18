@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import {
@@ -24,7 +25,6 @@ import { searchChatTopicSchema } from "./schema";
 
 import type { SearchChatTopicSchemaType } from "./schema";
 import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
-import type { SortingState } from "@repo/ui/data-table";
 import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
 
 interface HookProp {

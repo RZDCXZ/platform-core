@@ -1,9 +1,8 @@
 "use client";
 
+import type { ColumnDef } from "@/components/data-table";
 import type { Store } from "@/features/partner";
 import type { Reseller } from "@/features/reseller";
-
-import type { ColumnDef } from "@repo/ui/data-table";
 
 export const getPortalStoreListColumns = (
   resellers: Reseller[],

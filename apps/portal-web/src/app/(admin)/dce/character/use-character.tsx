@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import {
   CharacterTypeEnum,
@@ -35,7 +36,6 @@ import type {
   CreateCharacterSchemaType,
   SearchDceCharacterSchemaType,
 } from "./schema";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateStoreById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { UpdateFieldDto } from "@/components/data-table";
 import type { Store } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -12,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { wdtStoreEditSchema } from "./schema";
 
 import type { WdtStoreEditSchemaType } from "./schema";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 export interface ListStore extends Store {
   id: string;

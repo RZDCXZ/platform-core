@@ -1,14 +1,14 @@
 "use client";
 
+import { Trash } from "@repo/ui/icons";
+
+import { editChatTopicBaseInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellTextarea,
   type UpdateFieldDto,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
-import { editChatTopicBaseInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
+} from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";

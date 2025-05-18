@@ -42,7 +42,6 @@ export default function RootLayout({ children }: { children: any }) {
       </head>
       <body>
         <NextTopLoader color={primary} height={1} showSpinner={false} />
-        {/* <Theme> */}
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: any }) {
             <Toaster className="toaster-container" richColors />
           </GlobalContextProvider>
         </ThemeProvider>
-        {/* </Theme> */}
       </body>
     </html>
   );

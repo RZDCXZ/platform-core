@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import type { Reseller } from "@/features/reseller";
 import {
   generateQueryString,
@@ -18,7 +19,6 @@ import { deleteResellerById } from "./action";
 import { searchResellerSchema } from "./schema";
 
 import type { SearchResellerSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   resellers: Reseller[];

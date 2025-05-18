@@ -1,7 +1,6 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
-
+import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 

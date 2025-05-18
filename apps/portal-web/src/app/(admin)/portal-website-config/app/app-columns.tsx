@@ -2,9 +2,8 @@
 
 import { FilePreview } from "@repo/ui/file-preview";
 
+import type { ColumnDef } from "@/components/data-table";
 import type { PortalApp } from "@/features/portal-website-config";
-
-import type { ColumnDef } from "@repo/ui/data-table";
 
 export const portalAppListColumns: ColumnDef<PortalApp>[] = [
   {

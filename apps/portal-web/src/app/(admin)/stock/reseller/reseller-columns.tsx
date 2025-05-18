@@ -1,10 +1,10 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { createColumnHelper } from "@repo/ui/data-table";
 import { Eye, Pencil, Trash } from "@repo/ui/icons";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import type { Reseller } from "@/features/reseller";

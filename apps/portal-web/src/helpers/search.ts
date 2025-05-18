@@ -1,9 +1,8 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import { parse, stringify } from "qs";
 
+import type { SortingState } from "@/components/data-table";
 import type { SearchParamsType } from "@/types/search";
-
-import type { SortingState } from "@repo/ui/data-table";
 
 /**
  * 解析 URL 参数并填充表单

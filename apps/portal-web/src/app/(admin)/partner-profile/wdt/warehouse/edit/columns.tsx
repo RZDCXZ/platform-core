@@ -1,14 +1,14 @@
 "use client";
 
+import { Trash } from "@repo/ui/icons";
+import React from "react";
+
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   type UpdateFieldDto,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-import React from "react";
-
+} from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";

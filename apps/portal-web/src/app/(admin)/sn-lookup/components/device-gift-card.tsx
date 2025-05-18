@@ -1,13 +1,13 @@
 "use client";
 
 import { formatTime } from "@repo/ts-utils/helpers";
-import { type ColumnDef, DataTable } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
   DescriptionTitle,
 } from "@repo/ui/description";
 
+import { type ColumnDef, DataTable } from "@/components/data-table";
 import type { DeviceGiftCard as DeviceGiftCardType } from "@/features/device-gift-card";
 
 import { ContentCard } from "./content.card";

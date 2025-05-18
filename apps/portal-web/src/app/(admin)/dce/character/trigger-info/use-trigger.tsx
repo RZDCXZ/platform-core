@@ -1,6 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type UpdateFieldDto } from "@repo/ui/data-table";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -15,6 +14,7 @@ import {
   type EditTriggerInfoSchemaType,
 } from "@/app/(admin)/dce/character/schema";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import { type UpdateFieldDto } from "@/components/data-table";
 import {
   type Trigger,
   type TriggerType,

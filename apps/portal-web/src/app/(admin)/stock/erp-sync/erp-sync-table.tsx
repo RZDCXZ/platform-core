@@ -1,10 +1,10 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
 import { FileUpload } from "@repo/ui/file-upload";
 import { Plus, Trash } from "@repo/ui/icons";
 import { Select } from "@repo/ui/select";
 
+import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,

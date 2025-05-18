@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { listStockItem } from "@/app/(admin)/stock/action";
+import type { SortingState } from "@/components/data-table";
 import type {
   Device,
   DeviceMfr,
@@ -24,7 +25,6 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { stockItemSearchSchema } from "./schema";
 
 import type { StockItemSearchSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   devices: Device[];

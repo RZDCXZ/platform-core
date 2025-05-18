@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { type TunedLLM } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
@@ -28,7 +29,6 @@ import type {
   CreateChatTopicSchemaType,
   SearchDceChatTopicSchemaType,
 } from "./schema";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;

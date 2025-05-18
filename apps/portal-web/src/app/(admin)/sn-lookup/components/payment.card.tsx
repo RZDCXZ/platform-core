@@ -1,18 +1,17 @@
 "use client";
 
 import { formatTime } from "@repo/ts-utils/helpers";
-import { DataTable } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
   DescriptionTitle,
 } from "@repo/ui/description";
 
+import { DataTable } from "@/components/data-table";
+import type { ColumnDef } from "@/components/data-table";
 import type { Payment } from "@/features/payments";
 
 import { ContentCard } from "./content.card";
-
-import type { ColumnDef } from "@repo/ui/data-table";
 
 function PaymentCard({ payments }: { payments: Payment[] | undefined }) {
   const columns: ColumnDef<Payment>[] = [

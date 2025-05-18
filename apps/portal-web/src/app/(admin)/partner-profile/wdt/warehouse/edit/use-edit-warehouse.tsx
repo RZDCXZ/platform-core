@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateWarehouseById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { UpdateFieldDto } from "@/components/data-table";
 import type { Warehouse } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -12,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { wdtWarehouseEditSchema } from "./schema";
 
 import type { WdtWarehouseEditSchemaType } from "./schema";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 export interface ListWarehouse extends Warehouse {
   id: string;

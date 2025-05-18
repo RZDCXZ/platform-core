@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type { TtsModel, Voice } from "@/features/voice";
 import { generateQueryString, sortingStateToString } from "@/helpers/search";
@@ -20,7 +21,6 @@ import {
 import { createVoiceSchema } from "./schema";
 
 import type { VoiceCreateSchemaType } from "./schema";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   voices: Voice[];

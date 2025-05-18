@@ -5,6 +5,7 @@ import pLimit from "p-limit";
 import { useState } from "react";
 
 import { createResourceWithBaseInfo } from "@/app/(admin)/resources/action";
+import type { UpdateFieldDto } from "@/components/data-table";
 import type { ResourceLabel } from "@/features/resource-label";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -16,7 +17,6 @@ import type {
   ResourceWithCreationState,
   BulkCreateResourceStage,
 } from "./types";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   label: ResourceLabel;

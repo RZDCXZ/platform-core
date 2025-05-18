@@ -1,13 +1,14 @@
 "use client";
 
+import { Trash } from "@repo/ui/icons";
+import React from "react";
+
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-import React from "react";
-
+} from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
@@ -15,7 +16,6 @@ import { permissions } from "@/lib/route";
 import { wdtStoreEditSchema } from "./schema";
 
 import type { ListStore, Reseller } from "./use-edit-store";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<ListStore>();
 export const getEditStoreColumns = ({

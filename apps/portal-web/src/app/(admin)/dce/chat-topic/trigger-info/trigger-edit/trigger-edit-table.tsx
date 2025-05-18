@@ -1,10 +1,10 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
 import { useMemo } from "react";
 
 import { useTrigger } from "@/app/(admin)/dce/chat-topic/trigger-info/use-trigger";
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+import { ControlledDataTable } from "@/components/data-table";
 
 import { getTriggerEditColumns } from "./trigger-column";
 

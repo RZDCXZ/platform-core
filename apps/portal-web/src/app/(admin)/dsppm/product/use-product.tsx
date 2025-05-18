@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { type Product } from "@/features/product/types.ts";
 import {
@@ -27,7 +28,6 @@ import type {
   CreateProductSchemaType,
   SearchProductSchemaType,
 } from "./schema.ts";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;

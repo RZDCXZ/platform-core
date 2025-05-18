@@ -1,5 +1,8 @@
 "use client";
 
+import { Trash } from "@repo/ui/icons";
+
+import { editCharacterBaseInfoSchema } from "@/app/(admin)/dce/character/schema";
 import {
   createColumnHelper,
   EditableCellColorPicker,
@@ -7,10 +10,7 @@ import {
   EditableCellSelect,
   EditableCellTextarea,
   type UpdateFieldDto,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
-import { editCharacterBaseInfoSchema } from "@/app/(admin)/dce/character/schema";
+} from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";

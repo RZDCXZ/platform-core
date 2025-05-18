@@ -1,8 +1,8 @@
-import { createColumnHelper } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { Square, SquareCheck } from "@repo/ui/icons";
 import { TextTruncate } from "@repo/ui/text-truncate";
 
+import { createColumnHelper } from "@/components/data-table";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 
 const columnHelper = createColumnHelper<ChatTopicWithAccessPolicy>();

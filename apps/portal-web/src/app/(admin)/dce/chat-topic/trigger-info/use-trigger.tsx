@@ -1,6 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type UpdateFieldDto } from "@repo/ui/data-table";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -15,6 +14,7 @@ import {
   type EditTriggerInfoSchemaType,
 } from "@/app/(admin)/dce/chat-topic/schema";
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+import { type UpdateFieldDto } from "@/components/data-table";
 import { type Trigger, type TriggerWebsiteSettings } from "@/features/trigger";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";

@@ -1,7 +1,6 @@
 "use client";
 
-import { DataTable } from "@repo/ui/data-table";
-
+import { DataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Store } from "@/features/partner";
 import type { Reseller } from "@/features/reseller";

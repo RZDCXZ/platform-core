@@ -1,12 +1,12 @@
-import {
-  createColumnHelper,
-  EditableCellInput,
-  type UpdateFieldDto,
-} from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
+import {
+  createColumnHelper,
+  EditableCellInput,
+  type UpdateFieldDto,
+} from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { type Trigger } from "@/features/trigger";
 

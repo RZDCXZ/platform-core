@@ -1,6 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import {
   Description,
   DescriptionContent,
@@ -13,6 +12,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
+import {
+  EditableCellCustomForm,
+  type TableType,
+} from "@/components/data-table";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import {

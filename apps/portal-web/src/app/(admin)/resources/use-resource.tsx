@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import { type Resource } from "@/features/resource/types";
 import type { ResourceLabel } from "@/features/resource-label";
 import {
@@ -19,7 +20,6 @@ import { deleteResourceById } from "./action";
 import { searchResourceSchema } from "./schema";
 
 import type { SearchResourceSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   resource: Resource[];

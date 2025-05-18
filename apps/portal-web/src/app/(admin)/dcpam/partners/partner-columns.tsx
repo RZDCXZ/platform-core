@@ -1,9 +1,9 @@
 "use client";
 
-import { createColumnHelper } from "@repo/ui/data-table";
 import { Smile } from "@repo/ui/icons";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import {

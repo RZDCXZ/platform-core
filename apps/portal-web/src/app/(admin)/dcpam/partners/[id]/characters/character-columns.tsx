@@ -1,7 +1,7 @@
-import { createColumnHelper } from "@repo/ui/data-table";
 import { Square, SquareCheck } from "@repo/ui/icons";
 import Image from "next/image";
 
+import { createColumnHelper } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 

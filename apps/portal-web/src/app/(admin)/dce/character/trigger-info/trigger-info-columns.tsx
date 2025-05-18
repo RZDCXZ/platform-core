@@ -1,13 +1,12 @@
 "use client";
 
-import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
 import { editCharacterTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { createColumnHelper, EditableCellInput } from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
-
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Character>();
 

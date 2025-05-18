@@ -1,12 +1,13 @@
 "use client";
 
+import { Trash } from "@repo/ui/icons";
+
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
+} from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
@@ -14,8 +15,6 @@ import type { PortalApp } from "@/features/portal-website-config";
 import { permissions } from "@/lib/route";
 
 import { portalAppEditSchema } from "./schema";
-
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<PortalApp>();
 export const getPortalAppEditColumns = ({

@@ -1,16 +1,16 @@
 "use client";
 
-import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
 import { FileThumbnail } from "@repo/ui/file-preview";
 import { RotateCw, Trash } from "@repo/ui/icons";
 
+import { createColumnHelper, EditableCellInput } from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 
 import { importResourceItemSchema } from "./schema";
 import { ResourceCreationState } from "./types";
 
 import type { ResourceWithCreationState } from "./types";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 export const ResourceCreationMap = {
   [ResourceCreationState.WAITING]: {

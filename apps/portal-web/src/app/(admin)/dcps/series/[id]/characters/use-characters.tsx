@@ -10,6 +10,7 @@ import {
   setAllAccessPoliciesInSeries,
   setDisplayOrder,
 } from "@/app/(admin)/dcps/series/[id]/characters/action";
+import type { SortingState } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type { CharacterWithAccessPolicy, Tag } from "@/features/character";
 import {
@@ -26,7 +27,6 @@ import {
 } from "./schema";
 
 import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
-import type { SortingState } from "@repo/ui/data-table";
 import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
 
 interface HookProp {

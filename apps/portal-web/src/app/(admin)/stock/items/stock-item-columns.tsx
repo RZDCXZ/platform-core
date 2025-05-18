@@ -1,8 +1,8 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { createColumnHelper } from "@repo/ui/data-table";
 
+import { createColumnHelper } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import type { Device } from "@/features/device";
 import {

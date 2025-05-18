@@ -1,11 +1,11 @@
 "use client";
 
-import { createColumnHelper } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { DiscAlbum, MessageCircleHeart } from "@repo/ui/icons";
 import { TextTruncate } from "@repo/ui/text-truncate";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

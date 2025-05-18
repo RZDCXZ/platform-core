@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import type { SortingState } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type { MyInfo } from "@/features/auth";
 import type { Namespace } from "@/features/namespace";
@@ -13,8 +14,6 @@ import { useToast } from "@/hooks/use-toast";
 import { permissions, routes, checkPermission } from "@/lib/route";
 
 import { deleteNamespaceById, deleteUserById } from "./action";
-
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   users: User[];

@@ -1,10 +1,10 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
 import { ArrowUpDown } from "@repo/ui/icons";
 
 import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
+import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,

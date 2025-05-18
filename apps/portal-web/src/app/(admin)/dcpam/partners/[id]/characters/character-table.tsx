@@ -1,9 +1,8 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
-
 import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
+import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,

@@ -1,8 +1,7 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
-
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
+import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 
 import { getLogColumns } from "./log-columns";

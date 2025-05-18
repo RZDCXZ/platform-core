@@ -1,10 +1,10 @@
 "use client";
 
-import { type ColumnDef, DataTable } from "@repo/ui/data-table";
 import { CheckCircle, Loader2, MinusCircle, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx-js-style";
 
+import { type ColumnDef, DataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

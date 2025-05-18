@@ -1,5 +1,4 @@
-import { DataTable } from "@repo/ui/data-table";
-
+import { DataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import type { PortalApp } from "@/features/portal-website-config";
 

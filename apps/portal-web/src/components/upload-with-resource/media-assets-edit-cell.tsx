@@ -1,6 +1,5 @@
 "use client";
 
-import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
 import { FilePreview } from "@repo/ui/file-preview";
 import { Check } from "@repo/ui/icons";
 import {
@@ -11,6 +10,10 @@ import {
   type UseFormSetValue,
 } from "react-hook-form";
 
+import {
+  EditableCellCustomForm,
+  type TableType,
+} from "@/components/data-table";
 import { FormItem } from "@/components/edit-form";
 import type { Asset, MediaAssets } from "@/features/character/types";
 

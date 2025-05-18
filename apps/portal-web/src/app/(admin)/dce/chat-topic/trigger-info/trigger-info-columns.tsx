@@ -1,13 +1,12 @@
 "use client";
 
-import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
 import { editChatTopicTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
+import { createColumnHelper, EditableCellInput } from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { type ChatTopic } from "@/features/chat-topics";
-
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<ChatTopic>();
 

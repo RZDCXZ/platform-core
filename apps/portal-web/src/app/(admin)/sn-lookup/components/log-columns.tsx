@@ -1,9 +1,9 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { createColumnHelper } from "@repo/ui/data-table";
 
 import { type DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
+import { createColumnHelper } from "@/components/data-table";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
   toDeviceLogsModerationText,

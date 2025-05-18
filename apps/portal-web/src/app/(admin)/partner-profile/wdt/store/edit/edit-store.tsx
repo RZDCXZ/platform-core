@@ -1,11 +1,11 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
 import { Loader2, Plus } from "lucide-react";
 import React from "react";
 
+import { ControlledDataTable } from "@/components/data-table";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
 import {

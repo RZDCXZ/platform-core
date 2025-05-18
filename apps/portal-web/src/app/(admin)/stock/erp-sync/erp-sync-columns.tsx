@@ -1,9 +1,9 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { createColumnHelper } from "@repo/ui/data-table";
 import { Trash } from "@repo/ui/icons";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import {

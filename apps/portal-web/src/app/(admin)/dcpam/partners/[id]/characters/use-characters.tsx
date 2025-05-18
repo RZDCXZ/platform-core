@@ -9,6 +9,7 @@ import {
   setAccessPolicy,
   setAllAccessPolicies,
 } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
+import type { SortingState } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type {
   CharacterWithAccessPolicy,
@@ -28,7 +29,6 @@ import {
   type SearchCharacterSchemaType,
 } from "./schema";
 
-import type { SortingState } from "@repo/ui/data-table";
 import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
 
 interface HookProp {

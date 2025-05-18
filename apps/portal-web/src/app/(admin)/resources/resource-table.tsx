@@ -1,9 +1,9 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
 import { Plus } from "@repo/ui/icons";
 import Link from "next/link";
 
+import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,

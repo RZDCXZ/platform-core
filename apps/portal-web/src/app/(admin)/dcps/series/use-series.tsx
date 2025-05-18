@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import type { DeviceSeries } from "@/features/device";
 import {
   generateQueryString,
@@ -16,7 +17,6 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { searchSeriesSchema } from "./schema";
 
 import type { SearchSeriesSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   series: DeviceSeries[];

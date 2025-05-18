@@ -1,8 +1,8 @@
 "use client";
 
-import { ControlledDataTable } from "@repo/ui/data-table";
 import { ArrowUpDown } from "@repo/ui/icons";
 
+import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,

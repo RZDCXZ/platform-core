@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import type { Tag, Character } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
 import {
@@ -17,7 +18,6 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { searchCharacterSchema } from "./schema";
 
 import type { SearchCharacterSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   tags: Tag[];
