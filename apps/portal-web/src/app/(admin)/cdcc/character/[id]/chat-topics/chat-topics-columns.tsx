@@ -1,8 +1,8 @@
 import { FilePreview } from "@repo/ui/file-preview";
-import { TextTruncate } from "@repo/ui/text-truncate";
 import { Square, SquareCheck } from "lucide-react";
 
 import { createColumnHelper } from "@/components/data-table";
+import { TextTruncate } from "@/components/text-truncate";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 
 const columnHelper = createColumnHelper<ChatTopicWithAccessPolicy>();
