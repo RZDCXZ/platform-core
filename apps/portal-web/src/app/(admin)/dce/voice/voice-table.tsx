@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "@repo/ui/icons";
+import { Plus } from "lucide-react";
 
 import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";

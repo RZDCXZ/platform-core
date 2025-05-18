@@ -11,7 +11,7 @@ import {
   draggable,
   dropTargetForElements,
 } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { ArrowDownToLine, ArrowUpToLine, GripVertical } from "@repo/ui/icons";
+import { ArrowDownToLine, ArrowUpToLine, GripVertical } from "lucide-react";
 import Image from "next/image";
 import {
   useCallback,

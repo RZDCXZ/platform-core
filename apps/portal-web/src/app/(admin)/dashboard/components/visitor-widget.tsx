@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp } from "@repo/ui/icons";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import dynamic from "next/dynamic";
 
 import type { IEcommerceDashboardUserInteraction } from "@/app/(admin)/dashboard/ecommerce-types";

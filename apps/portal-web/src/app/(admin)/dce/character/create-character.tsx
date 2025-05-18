@@ -1,6 +1,6 @@
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
-import { Loader2 } from "@repo/ui/icons";
+import { Loader2 } from "lucide-react";
 
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";

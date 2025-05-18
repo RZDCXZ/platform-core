@@ -1,7 +1,7 @@
 "use client";
 
 import { FileThumbnail } from "@repo/ui/file-preview";
-import { RotateCw, Trash } from "@repo/ui/icons";
+import { RotateCw, Trash } from "lucide-react";
 
 import { createColumnHelper, EditableCellInput } from "@/components/data-table";
 import type { UpdateFieldDto } from "@/components/data-table";

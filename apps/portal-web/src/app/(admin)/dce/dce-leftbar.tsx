@@ -1,11 +1,11 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
 import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { routes } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 interface MenuItemProps {
   item: string;

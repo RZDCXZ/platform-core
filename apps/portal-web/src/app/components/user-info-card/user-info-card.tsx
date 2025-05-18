@@ -1,11 +1,11 @@
-import { cn } from "@repo/ui/helpers";
-import { Building2, PencilLine } from "@repo/ui/icons";
+import { Building2, PencilLine } from "lucide-react";
 import Link from "next/link";
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import dayjs from "@/dayjs-config";
 import { routes } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 interface UserInfoCardProps {
   className?: string;

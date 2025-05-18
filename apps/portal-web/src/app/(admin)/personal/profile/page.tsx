@@ -1,4 +1,4 @@
-import { PencilLineIcon } from "@repo/ui/icons";
+import { PencilLineIcon } from "lucide-react";
 import Link from "next/link";
 
 import { getLoginUserInfo } from "@/app/action";

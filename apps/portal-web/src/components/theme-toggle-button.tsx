@@ -2,7 +2,7 @@
 
 // eslint-disable-next-line import/order -- disable import/order rule for this file
 
-import { Moon, Sun } from "@repo/ui/icons";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button, type ButtonProps } from "@/components/ui/button";

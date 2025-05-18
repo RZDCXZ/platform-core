@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Plus } from "@repo/ui/icons";
+import { Download, Plus } from "lucide-react";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";

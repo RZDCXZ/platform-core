@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "@repo/ui/icons";
+import { Plus } from "lucide-react";
 
 import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";

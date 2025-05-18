@@ -1,6 +1,5 @@
-import { cn } from "@repo/ui/helpers";
-
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 import type { ReactNode } from "react";
 

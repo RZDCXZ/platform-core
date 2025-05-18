@@ -1,4 +1,4 @@
-import { Trash } from "@repo/ui/icons";
+import { Trash } from "lucide-react";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";

@@ -5,13 +5,13 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { Checkbox } from "@repo/ui/checkbox";
-import { cn } from "@repo/ui/helpers";
-import { XIcon } from "@repo/ui/icons";
+import { XIcon } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
+import { cn } from "@/lib/utils";
 
 // CheckboxListProps 支持泛型
 interface CheckboxListProps {

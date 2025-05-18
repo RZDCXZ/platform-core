@@ -1,4 +1,4 @@
-import { Plus } from "@repo/ui/icons";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 

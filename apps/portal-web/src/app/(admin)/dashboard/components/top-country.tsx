@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe2, Eye } from "@repo/ui/icons";
+import { Globe2, Eye } from "lucide-react";
 import dynamic from "next/dynamic";
 
 import { LoadingEffect } from "@/components/loading-effect";

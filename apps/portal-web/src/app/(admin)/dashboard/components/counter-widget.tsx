@@ -1,7 +1,7 @@
 "use client";
 
 import { currencyHelper } from "@repo/ts-utils/helpers";
-import { ArrowDown, ArrowUp } from "@repo/ui/icons";
+import { ArrowDown, ArrowUp } from "lucide-react";
 
 import type { IEcommerceDashboardCounter } from "@/app/(admin)/dashboard/ecommerce-types";
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";

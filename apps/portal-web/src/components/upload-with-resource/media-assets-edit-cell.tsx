@@ -1,7 +1,7 @@
 "use client";
 
 import { FilePreview } from "@repo/ui/file-preview";
-import { Check } from "@repo/ui/icons";
+import { Check } from "lucide-react";
 import {
   type Control,
   type Path,

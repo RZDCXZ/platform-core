@@ -2,7 +2,7 @@
 
 import { ymdhms } from "@repo/ts-utils/helpers";
 import { FileThumbnail } from "@repo/ui/file-preview";
-import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import { Eye, Pencil, Trash } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";

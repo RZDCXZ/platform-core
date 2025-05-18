@@ -1,7 +1,7 @@
 "use client";
 
 import { FormInput } from "@repo/ui/forms";
-import { Check, Plus, X, Loader2 } from "@repo/ui/icons";
+import { Check, Plus, X, Loader2 } from "lucide-react";
 import { useFieldArray, FormProvider, useFormContext } from "react-hook-form";
 
 import { FormAction, FormContainer } from "@/components/edit-form";

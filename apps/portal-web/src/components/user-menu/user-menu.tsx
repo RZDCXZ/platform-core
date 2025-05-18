@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, ChevronRight } from "@repo/ui/icons";
+import { Building2, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar";

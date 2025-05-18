@@ -1,7 +1,8 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
 import { type ReactNode } from "react";
+
+import { cn } from "@/lib/utils";
 
 export interface FormItemProps {
   children: ReactNode;

@@ -1,7 +1,7 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Trash } from "@repo/ui/icons";
+import { Trash } from "lucide-react";
 
 import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";

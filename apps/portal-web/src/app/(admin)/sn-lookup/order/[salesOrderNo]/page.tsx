@@ -1,4 +1,4 @@
-import { Eye } from "@repo/ui/icons";
+import { Eye } from "lucide-react";
 import Link from "next/link";
 
 import { PageContainer } from "@/components/page-container";

@@ -6,7 +6,7 @@ import {
   DescriptionItem,
 } from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
-import { PhoneCall } from "@repo/ui/icons";
+import { PhoneCall } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import type { Partner } from "@/features/partner";

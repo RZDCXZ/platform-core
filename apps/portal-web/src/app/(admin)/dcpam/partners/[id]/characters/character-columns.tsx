@@ -1,4 +1,4 @@
-import { Square, SquareCheck } from "@repo/ui/icons";
+import { Square, SquareCheck } from "lucide-react";
 import Image from "next/image";
 
 import { createColumnHelper } from "@/components/data-table";

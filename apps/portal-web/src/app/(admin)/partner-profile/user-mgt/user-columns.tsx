@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import { Eye, Pencil, Trash } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";

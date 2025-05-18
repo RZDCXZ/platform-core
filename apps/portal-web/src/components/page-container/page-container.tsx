@@ -1,7 +1,6 @@
-import { cn } from "@repo/ui/helpers";
-
 import { PageTitle } from "@/components/page-title/page-title";
 import type { PageTitleProps } from "@/components/page-title/page-title";
+import { cn } from "@/lib/utils";
 
 import type { ReactNode } from "react";
 

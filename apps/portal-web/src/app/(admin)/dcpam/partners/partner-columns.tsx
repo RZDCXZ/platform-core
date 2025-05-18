@@ -1,6 +1,6 @@
 "use client";
 
-import { Smile } from "@repo/ui/icons";
+import { Smile } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";

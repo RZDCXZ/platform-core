@@ -2,7 +2,7 @@
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
 import { Description, DescriptionTitle } from "@repo/ui/description";
-import { Copy } from "@repo/ui/icons";
+import { Copy } from "lucide-react";
 
 import {
   Tooltip,

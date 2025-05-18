@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash } from "@repo/ui/icons";
+import { Trash } from "lucide-react";
 
 import { editCharacterTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { createColumnHelper, EditableCellInput } from "@/components/data-table";

@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -10,6 +9,7 @@ import "simplebar-react/dist/simplebar.min.css";
 import { Logo } from "@/components/logo";
 import { useApplicationContext } from "@/contexts/application";
 import { routes } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 import type SimpleBarCore from "simplebar-core";
 

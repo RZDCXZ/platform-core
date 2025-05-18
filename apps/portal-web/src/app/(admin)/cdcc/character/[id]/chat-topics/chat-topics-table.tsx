@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpDown } from "@repo/ui/icons";
+import { ArrowUpDown } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";

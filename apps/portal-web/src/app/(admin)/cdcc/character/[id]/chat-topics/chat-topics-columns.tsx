@@ -1,6 +1,6 @@
 import { FilePreview } from "@repo/ui/file-preview";
-import { Square, SquareCheck } from "@repo/ui/icons";
 import { TextTruncate } from "@repo/ui/text-truncate";
+import { Square, SquareCheck } from "lucide-react";
 
 import { createColumnHelper } from "@/components/data-table";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";

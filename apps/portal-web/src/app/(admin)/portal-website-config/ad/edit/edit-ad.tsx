@@ -1,7 +1,7 @@
 "use client";
 
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { Check, Loader2, Plus } from "@repo/ui/icons";
+import { Check, Loader2, Plus } from "lucide-react";
 import React, { useEffect } from "react";
 
 import {

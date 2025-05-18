@@ -2,9 +2,8 @@
 
 import { currencyHelper, formatted } from "@repo/ts-utils/helpers";
 import { Checkbox } from "@repo/ui/checkbox";
-import { cn } from "@repo/ui/helpers";
-import { Download, Eye, Trash } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
+import { Download, Eye, Trash } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
 
@@ -20,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
   const { orderTableSelected, onOrderTableSelection } = useEcommerceDashboard();

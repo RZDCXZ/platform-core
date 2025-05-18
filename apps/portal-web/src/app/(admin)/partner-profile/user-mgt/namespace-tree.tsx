@@ -2,9 +2,8 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { Checkbox } from "@repo/ui/checkbox";
-import { cn } from "@repo/ui/helpers";
-import { CirclePlus } from "@repo/ui/icons";
 import { Tree } from "@repo/ui/tree";
+import { CirclePlus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -17,6 +16,7 @@ import {
 import type { Namespace } from "@/features/namespace";
 import { buildTree } from "@/features/namespace/helper";
 import { routes } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 import { usePartnerProfile } from "./use-partner-profile";
 

@@ -1,4 +1,4 @@
-import { PencilLineIcon } from "@repo/ui/icons";
+import { PencilLineIcon } from "lucide-react";
 import Link from "next/link";
 
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";

@@ -1,9 +1,8 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
-
 import { CheckboxList } from "@/components/checkbox-list";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 import { StockStatsTextFilter } from "./stock-stats.text-filter";
 import { useStockStats } from "./use-stock-stats";

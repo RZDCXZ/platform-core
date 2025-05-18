@@ -1,5 +1,5 @@
-import { Bell, X } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
+import { Bell, X } from "lucide-react";
 import Image from "next/image";
 
 import avatar1Img from "@/assets/images/avatars/1.png";

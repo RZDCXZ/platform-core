@@ -1,6 +1,6 @@
 "use client";
 
-import { FileType2, Package } from "@repo/ui/icons";
+import { FileType2, Package } from "lucide-react";
 import { type UploadMediaCustomAction } from "node_modules/@repo/ui/src/components/file-upload/types";
 import { useMemo, useRef, useState } from "react";
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { Input } from "@repo/ui/input";
+import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
 import {
   FilePlus,
   FolderPlus,
@@ -11,9 +13,7 @@ import {
   User,
   UserPlus,
   X,
-} from "@repo/ui/icons";
-import { Input } from "@repo/ui/input";
-import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";

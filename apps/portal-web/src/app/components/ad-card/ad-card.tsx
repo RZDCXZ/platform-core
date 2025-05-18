@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import React from "react";
@@ -13,6 +12,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 
 interface AdCardProps {
   images: string[];

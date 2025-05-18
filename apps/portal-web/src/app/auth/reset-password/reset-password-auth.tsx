@@ -3,7 +3,7 @@
 import { Checkbox } from "@repo/ui/checkbox";
 import { FormLabel } from "@repo/ui/form";
 import { FormInputPassword } from "@repo/ui/forms";
-import { Check, KeyRound, Loader2 } from "@repo/ui/icons";
+import { Check, KeyRound, Loader2 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 

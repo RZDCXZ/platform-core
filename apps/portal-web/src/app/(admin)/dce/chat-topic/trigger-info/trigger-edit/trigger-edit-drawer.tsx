@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Plus } from "@repo/ui/icons";
+import { Download, Plus } from "lucide-react";
 
 import { useTrigger } from "@/app/(admin)/dce/chat-topic/trigger-info/use-trigger";
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";

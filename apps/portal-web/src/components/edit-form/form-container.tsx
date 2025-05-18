@@ -1,7 +1,8 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
 import React, { Children, type ReactNode, isValidElement } from "react";
+
+import { cn } from "@/lib/utils";
 
 import { FormItem } from "./form-item";
 

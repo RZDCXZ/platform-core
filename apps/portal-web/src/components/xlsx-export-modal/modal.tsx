@@ -1,5 +1,5 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import { Loader2 } from "@repo/ui/icons";
+import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MAX_TABLE_RECORDS } from "src/config";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";

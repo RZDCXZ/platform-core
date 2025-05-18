@@ -1,9 +1,8 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
-import { Menu as MenuIcon, PhoneCall } from "@repo/ui/icons";
 import { Menu, MenuDetails, MenuItem } from "@repo/ui/menu";
 import { Navbar, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
+import { Menu as MenuIcon, PhoneCall } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -14,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import { UserMenu } from "@/components/user-menu/user-menu";
 import type { PortalMenuItem } from "@/features/portal-website-config";
+import { cn } from "@/lib/utils";
 
 interface ITopbarProps {
   className?: string;

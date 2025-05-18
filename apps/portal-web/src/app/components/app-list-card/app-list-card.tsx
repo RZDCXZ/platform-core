@@ -1,12 +1,12 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
-import { Settings } from "@repo/ui/icons";
+import { Settings } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Card, CardContent } from "@/components/ui/card";
 import type { PortalApp } from "@/features/portal-website-config";
+import { cn } from "@/lib/utils";
 
 interface AppListCardProps {
   className?: string;

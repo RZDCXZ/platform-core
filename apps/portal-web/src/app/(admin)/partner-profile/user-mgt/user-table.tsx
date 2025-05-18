@@ -1,7 +1,6 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
-import { Plus } from "@repo/ui/icons";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 
 import { ControlledDataTable } from "@/components/data-table";
@@ -9,6 +8,7 @@ import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { stringToSortingState } from "@/helpers/search";
 import { routes } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 import { usePartnerProfile } from "./use-partner-profile";
 import { getUserColumns } from "./user-columns";

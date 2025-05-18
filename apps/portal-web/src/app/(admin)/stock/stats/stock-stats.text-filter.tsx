@@ -1,14 +1,14 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { cn } from "@repo/ui/helpers";
-import { XIcon } from "@repo/ui/icons";
+import { XIcon } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
+import { cn } from "@/lib/utils";
 
 interface StockStatsTextFilterProps {
   onChange?: (value: string[]) => void;

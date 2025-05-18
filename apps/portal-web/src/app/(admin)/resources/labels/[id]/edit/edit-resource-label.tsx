@@ -2,7 +2,7 @@
 
 import { FormLabel } from "@repo/ui/form";
 import { FormColorPicker, FormInput } from "@repo/ui/forms";
-import { Check, Loader2 } from "@repo/ui/icons";
+import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
 import {

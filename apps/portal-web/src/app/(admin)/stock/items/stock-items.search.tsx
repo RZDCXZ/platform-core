@@ -1,7 +1,6 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { cn } from "@repo/ui/helpers";
 
 import { CheckboxList } from "@/components/checkbox-list";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,6 +9,7 @@ import {
   deviceStatusUiList,
   deviceStockStatusUiList,
 } from "@/features/device";
+import { cn } from "@/lib/utils";
 
 import { StockItemTextFilter } from "./stock-items.text-filter";
 import { useStockItem } from "./use-stock-item";

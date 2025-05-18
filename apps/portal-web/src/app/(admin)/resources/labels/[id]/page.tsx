@@ -1,4 +1,4 @@
-import { Search, PencilLine, Upload } from "@repo/ui/icons";
+import { Search, PencilLine, Upload } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 

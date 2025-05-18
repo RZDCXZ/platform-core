@@ -1,8 +1,8 @@
 "use client";
 
 import { FormLabel } from "@repo/ui/form";
-import { UploadIcon } from "@repo/ui/icons";
 import { Select } from "@repo/ui/select";
+import { UploadIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 

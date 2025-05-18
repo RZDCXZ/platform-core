@@ -1,6 +1,6 @@
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
-import { Loader2 } from "@repo/ui/icons";
+import { Loader2 } from "lucide-react";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";

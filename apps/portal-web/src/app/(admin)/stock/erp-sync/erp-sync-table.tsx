@@ -1,8 +1,8 @@
 "use client";
 
 import { FileUpload } from "@repo/ui/file-upload";
-import { Plus, Trash } from "@repo/ui/icons";
 import { Select } from "@repo/ui/select";
+import { Plus, Trash } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";

@@ -3,7 +3,7 @@
 import { copyToClipboard } from "@repo/ts-utils/helpers";
 import { DatePicker } from "@repo/ui/date-picker";
 import { FormSelect } from "@repo/ui/forms";
-import { Bug } from "@repo/ui/icons";
+import { Bug } from "lucide-react";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { Button } from "@/components/ui/button";

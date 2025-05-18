@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash } from "@repo/ui/icons";
+import { Trash } from "lucide-react";
 
 import { editChatTopicTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
 import { createColumnHelper, EditableCellInput } from "@/components/data-table";

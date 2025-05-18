@@ -1,6 +1,6 @@
 "use client";
 
-import { Airplay } from "@repo/ui/icons";
+import { Airplay } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";

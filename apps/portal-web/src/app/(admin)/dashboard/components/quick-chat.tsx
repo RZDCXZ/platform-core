@@ -1,13 +1,13 @@
 "use client";
 
 import { formatted } from "@repo/ts-utils/helpers";
-import { cn } from "@repo/ui/helpers";
-import { MessagesSquare } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
+import { MessagesSquare } from "lucide-react";
 import Image from "next/image";
 
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 function DashboardQuickChat() {
   const { recentMessages } = useEcommerceDashboard();

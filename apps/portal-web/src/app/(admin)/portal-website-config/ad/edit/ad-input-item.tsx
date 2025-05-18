@@ -11,7 +11,7 @@ import {
   extractClosestEdge,
 } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import { FormUpload } from "@repo/ui/forms";
-import { Grid, X } from "@repo/ui/icons";
+import { Grid, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
 

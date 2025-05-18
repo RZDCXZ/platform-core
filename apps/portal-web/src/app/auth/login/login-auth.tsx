@@ -4,7 +4,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Alert } from "@repo/ui/alert";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormInputPassword } from "@repo/ui/forms";
-import { KeyRound, Loader2, LogIn, Mail, XCircle } from "@repo/ui/icons";
+import { KeyRound, Loader2, LogIn, Mail, XCircle } from "lucide-react";
 import React, { useEffect, useState, useCallback } from "react";
 import { useWatch } from "react-hook-form";
 

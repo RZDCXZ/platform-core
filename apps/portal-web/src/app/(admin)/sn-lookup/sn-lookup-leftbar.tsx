@@ -1,8 +1,7 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
-import { Trash2, AlertCircle } from "@repo/ui/icons";
 import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
+import { Trash2, AlertCircle } from "lucide-react";
 import Link from "next/link";
 
 import {
@@ -11,6 +10,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { routes } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 import { useSnLookup } from "./use-sn-lookup";
 
