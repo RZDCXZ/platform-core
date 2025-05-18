@@ -29,7 +29,7 @@ export function CharacterTable({
     pageSize,
     sorting,
     total,
-    createRef,
+    setShowCreateModal,
     canEdit,
   } = useCharacter();
 
@@ -42,7 +42,9 @@ export function CharacterTable({
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
                 className="!no-underline !outline-none"
-                onClick={() => createRef.current?.showModal()}
+                onClick={() => {
+                  setShowCreateModal(true);
+                }}
                 variant="link"
               >
                 <Plus size={16} /> 新增

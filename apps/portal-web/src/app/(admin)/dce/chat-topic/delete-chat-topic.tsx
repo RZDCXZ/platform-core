@@ -1,47 +1,40 @@
 "use client";
 
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-
-import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 import { useChatTopic } from "./use-chat-topic";
 
 export function DeleteChatTopicModal() {
-  const { deleteConfirmRef, toBeDelete, handleDelete } = useChatTopic();
+  const { showDeleteConfirm, toBeDelete, handleDelete } = useChatTopic();
   return (
-    <Modal backdrop ref={deleteConfirmRef}>
-      <form method="dialog">
-        <Button
-          aria-label="Close modal"
-          className="absolute right-2 top-2"
-          color="ghost"
-          size="sm"
-        >
-          <X className="h-4" />
-        </Button>
-      </form>
-      <ModalHeader className="font-bold">确认删除</ModalHeader>
-      <ModalBody>
-        您即将删除聊天主题 <b>{toBeDelete?.title}</b>。您确定要继续吗？
-      </ModalBody>
-      <ModalActions>
-        <form method="dialog">
-          <Button color="error" data-cy="delete-confirmation-cancel" size="sm">
-            取消
-          </Button>
-        </form>
-        <form method="dialog">
-          <Button
-            color="primary"
-            data-cy="delete-confirmation"
-            onClick={handleDelete}
-            size="sm"
+    <AlertDialog open={!!toBeDelete}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>确认删除</AlertDialogTitle>
+          <AlertDialogDescription>
+            您即将删除聊天主题 <b>{toBeDelete?.title}</b>。您确定要继续吗？
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel
+            onClick={() => {
+              showDeleteConfirm();
+            }}
           >
-            删除
-          </Button>
-        </form>
-      </ModalActions>
-    </Modal>
+            取消
+          </AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete}>删除</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

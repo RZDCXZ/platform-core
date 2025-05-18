@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -42,8 +42,7 @@ const useHook = ({
   const router = useRouter();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const createRef = useRef<HTMLDialogElement>(null);
-  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<Voice>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
@@ -114,9 +113,12 @@ const useHook = ({
     }
   };
 
-  const showDeleteConfirm = (id: Voice["id"]) => {
-    deleteConfirmRef.current?.showModal();
-    setToBeDelete(voices.find(({ id: cid }) => cid === id));
+  const showDeleteConfirm = (id?: Voice["id"]) => {
+    if (id) {
+      setToBeDelete(voices.find(({ id: cid }) => cid === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -125,6 +127,7 @@ const useHook = ({
         const response = await deleteVoiceById(toBeDelete.id);
         if (response.success) {
           toaster.success("声音删除成功");
+          setToBeDelete(undefined);
         } else {
           toaster.error(response.message || "声音删除失败");
         }
@@ -156,7 +159,7 @@ const useHook = ({
     if (response.success) {
       toaster.success("声音创建成功");
       reset();
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
@@ -176,8 +179,8 @@ const useHook = ({
     handleUpdateVoice,
     isLoading,
     ttsModelOptions,
-    createRef,
-    deleteConfirmRef,
+    showCreateModal,
+    setShowCreateModal,
     showDeleteConfirm,
     handleDelete,
     canDelete,

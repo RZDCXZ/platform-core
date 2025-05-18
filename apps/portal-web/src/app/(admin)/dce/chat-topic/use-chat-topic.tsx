@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -51,8 +51,7 @@ const useHook = ({
   const searchParams = useSearchParams();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const createRef = useRef<HTMLDialogElement>(null);
-  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<ChatTopic>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
@@ -163,7 +162,7 @@ const useHook = ({
       toaster.success("聊天主题创建成功");
       resetCreate();
       reset();
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof CreateChatTopicSchemaType, {
@@ -193,9 +192,12 @@ const useHook = ({
     setCanEdit(editPermission);
   }, [user?.permissions]);
 
-  const showDeleteConfirm = (id: ChatTopic["id"]) => {
-    deleteConfirmRef.current?.showModal();
-    setToBeDelete(chatTopics.find(({ id: cid }) => cid === id));
+  const showDeleteConfirm = (id?: ChatTopic["id"]) => {
+    if (id) {
+      setToBeDelete(chatTopics.find(({ id: cid }) => cid === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -204,6 +206,7 @@ const useHook = ({
         const response = await deleteChatTopicsAction(toBeDelete.id);
         if (response.success) {
           toaster.success("聊天主题删除成功");
+          setToBeDelete(undefined);
         } else {
           toaster.error(response.message || "聊天主题删除失败");
         }
@@ -230,9 +233,9 @@ const useHook = ({
     handleUpdateChatTopic,
     createControl,
     handleCreateChatTopic,
-    createRef,
+    showCreateModal,
+    setShowCreateModal,
     isLoading,
-    deleteConfirmRef,
     canDelete,
     canEdit,
     toBeDelete,

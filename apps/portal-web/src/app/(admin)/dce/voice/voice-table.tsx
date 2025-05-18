@@ -25,7 +25,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
     pageSize,
     sorting,
     total,
-    createRef,
+    setShowCreateModal,
     canEdit,
   } = useVoice();
 
@@ -38,7 +38,9 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
                 className="!no-underline !outline-none"
-                onClick={() => createRef.current?.showModal()}
+                onClick={() => {
+                  setShowCreateModal(true);
+                }}
                 variant="link"
               >
                 <Plus size={16} />

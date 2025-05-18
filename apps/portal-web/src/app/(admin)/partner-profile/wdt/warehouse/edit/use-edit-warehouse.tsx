@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateWarehouseById } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -25,8 +25,8 @@ const useHook = ({ warehouseList, id }: HookProp) => {
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<ListWarehouse>();
-  const deleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
-  const createRef = useRef<HTMLDialogElement | null>(null);
+
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   const { control, handleSubmit, setError, reset } =
     useForm<WdtWarehouseEditSchemaType>({
@@ -53,7 +53,7 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     const response = await updateWarehouseById(id, transformedData);
     if (response.success) {
       toaster.success("仓库管理列表创建成功");
-      createRef.current?.close();
+      setShowCreateModal(false);
       reset();
     } else if (response.errors) {
       setErrors(response.errors);
@@ -98,9 +98,12 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     }
   };
 
-  const showDeleteConfirmation = (warehouseId: ListWarehouse["id"]) => {
-    deleteConfirmationRef.current?.showModal();
-    setToBeDelete(warehouseList.find(({ id: cid }) => cid === warehouseId));
+  const showDeleteConfirmation = (warehouseId?: ListWarehouse["id"]) => {
+    if (warehouseId) {
+      setToBeDelete(warehouseList.find(({ id: cid }) => cid === warehouseId));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -115,9 +118,10 @@ const useHook = ({ warehouseList, id }: HookProp) => {
       try {
         const response = await updateWarehouseById(id, transformedData);
         if (response.success) {
-          toaster.success("仓库管理列表删除成功");
+          toaster.success("仓库删除成功");
+          showDeleteConfirmation();
         } else {
-          toaster.error(response.message || "仓库管理列表删除失败");
+          toaster.error(response.message || "仓库删除失败");
         }
       } catch (error) {
         toaster.error("删除失败，请重试");
@@ -131,13 +135,13 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     handleUpdateWarehouse,
     handleDelete,
     showDeleteConfirmation,
-    deleteConfirmationRef,
     toBeDelete,
     isLoading,
     warehouseList,
     handleCreateWarehouse,
     control,
-    createRef,
+    showCreateModal,
+    setShowCreateModal,
   };
 };
 const [useEditPortalWarehouseList, EditPortalWarehouseListProvider] =

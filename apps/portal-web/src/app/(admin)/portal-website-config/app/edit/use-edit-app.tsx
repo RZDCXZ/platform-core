@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
@@ -22,8 +22,7 @@ const useHook = ({ appList }: HookProp) => {
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<PortalApp>();
-  const deleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
-  const createRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   const { control, handleSubmit, setError } = useForm<PortalAppEditSchemaType>({
     resolver: zodResolver(portalAppEditSchema),
@@ -55,7 +54,7 @@ const useHook = ({ appList }: HookProp) => {
     ]);
     if (response.success) {
       toaster.success("portal App 创建成功");
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
@@ -100,9 +99,12 @@ const useHook = ({ appList }: HookProp) => {
     }
   };
 
-  const showDeleteConfirmation = (id: PortalApp["appId"]) => {
-    deleteConfirmationRef.current?.showModal();
-    setToBeDelete(appList.find(({ appId }) => appId === id));
+  const showDeleteConfirmation = (id?: PortalApp["appId"]) => {
+    if (id) {
+      setToBeDelete(appList.find(({ appId }) => appId === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -112,6 +114,7 @@ const useHook = ({ appList }: HookProp) => {
         const response = await upsertAppList(newList);
         if (response.success) {
           toaster.success("portal App 删除成功");
+          showDeleteConfirmation();
         } else {
           toaster.error(response.message || "portal App 删除失败");
         }
@@ -127,13 +130,13 @@ const useHook = ({ appList }: HookProp) => {
     handleUpdateField,
     handleDelete,
     showDeleteConfirmation,
-    deleteConfirmationRef,
     toBeDelete,
     isLoading,
     appList,
     handleCreatePortalApp,
     control,
-    createRef,
+    showCreateModal,
+    setShowCreateModal,
     handleReorderField,
   };
 };

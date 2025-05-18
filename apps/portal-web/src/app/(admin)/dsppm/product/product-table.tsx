@@ -24,7 +24,7 @@ export function ProductTable() {
     pageSize,
     sorting,
     total,
-    createRef,
+    setShowCreateModal,
     canDelete,
     showDeleteConfirm,
   } = useProduct();
@@ -43,7 +43,9 @@ export function ProductTable() {
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
                 className="ml-auto !no-underline !outline-none"
-                onClick={() => createRef.current?.showModal()}
+                onClick={() => {
+                  setShowCreateModal(true);
+                }}
                 variant="link"
               >
                 <Plus size={16} />

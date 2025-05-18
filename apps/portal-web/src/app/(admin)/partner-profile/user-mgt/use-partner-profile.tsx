@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { useAuthContext } from "@/contexts/auth";
 import type { MyInfo } from "@/features/auth";
@@ -82,10 +82,8 @@ const useHook = ({
   };
 
   const [userToBeDelete, setUserToBeDelete] = useState<User>();
-  const userDeleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
 
   const [namespaceToBeDelete, setNamespaceToBeDelete] = useState<Namespace>();
-  const namespaceDeleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
 
   const [canCreate, canView, canDelete] = useMemo(
     () => [
@@ -107,28 +105,34 @@ const useHook = ({
     [user?.permissions],
   );
 
-  const showDeleteUserConfirmation = (id: User["id"]) => {
-    userDeleteConfirmationRef.current?.showModal();
-    setUserToBeDelete(users.find(({ id: cId }) => cId === id));
+  const showDeleteUserConfirmation = (id?: User["id"]) => {
+    if (id) {
+      setUserToBeDelete(users.find(({ id: cId }) => cId === id));
+    } else {
+      setUserToBeDelete(undefined);
+    }
   };
 
   const handleDeleteUser = async () => {
     if (userToBeDelete) {
       const response = await deleteUserById(userToBeDelete.id);
       if (response.success) {
-        setUserToBeDelete(undefined);
+        showDeleteUserConfirmation();
         toaster.success("用户删除成功");
       }
     }
   };
 
-  const showDeleteNamespaceConfirmation = (id: Namespace["id"]) => {
+  const showDeleteNamespaceConfirmation = (id?: Namespace["id"]) => {
     if (users.length > 0) {
       toaster.error("请将该分组下用户移出后再次尝试删除");
       return;
     }
-    namespaceDeleteConfirmationRef.current?.showModal();
-    setNamespaceToBeDelete(namespaces.find(({ id: cId }) => cId === id));
+    if (id) {
+      setNamespaceToBeDelete(namespaces.find(({ id: cId }) => cId === id));
+    } else {
+      setNamespaceToBeDelete(undefined);
+    }
   };
 
   const handleDeleteNamespace = async () => {
@@ -140,7 +144,7 @@ const useHook = ({
           params.delete("ns");
           router.push(`${pathname}?${params.toString()}`);
         }
-        setNamespaceToBeDelete(undefined);
+        showDeleteNamespaceConfirmation();
         toaster.success("分组删除成功");
       }
     }
@@ -174,12 +178,10 @@ const useHook = ({
   return {
     myInfo,
     users,
-    userDeleteConfirmationRef,
     userToBeDelete,
     showDeleteUserConfirmation,
     handleDeleteUser,
     namespaces,
-    namespaceDeleteConfirmationRef,
     namespaceToBeDelete,
     showDeleteNamespaceConfirmation,
     handleDeleteNamespace,

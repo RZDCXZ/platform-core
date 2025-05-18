@@ -1,11 +1,20 @@
 "use client";
 
 import { ControlledDataTable } from "@repo/ui/data-table";
-import { X, Plus } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Plus } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
@@ -17,7 +26,6 @@ import { useResource } from "./use-resource";
 function ResourceTable() {
   const {
     resource,
-    resourceDeleteConfirmationRef,
     resourceToBeDelete,
     handleDeleteResource,
     showDeleteResourceConfirmation,
@@ -67,34 +75,29 @@ function ResourceTable() {
           />
         </CardContent>
       </Card>
-      <Modal backdrop ref={resourceDeleteConfirmationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">确认删除</ModalHeader>
-        <ModalBody>
-          您即将删除资源 <b>{resourceToBeDelete?.name}</b>。您确定要继续吗？
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" size="sm">
+
+      <AlertDialog open={!!resourceToBeDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认删除</AlertDialogTitle>
+            <AlertDialogDescription>
+              您即将删除资源 <b>{resourceToBeDelete?.name}</b>。您确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showDeleteResourceConfirmation();
+              }}
+            >
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button color="primary" onClick={handleDeleteResource} size="sm">
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteResource}>
               删除
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

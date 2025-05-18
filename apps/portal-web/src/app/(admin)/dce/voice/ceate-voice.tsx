@@ -2,62 +2,69 @@
 
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Loader2 } from "lucide-react";
 
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 import { useVoice } from "./use-voice";
 
 export function CreateVoiceModal() {
-  const { createRef, control, handleCreateVoice, isLoading } = useVoice();
+  const {
+    showCreateModal,
+    setShowCreateModal,
+    control,
+    handleCreateVoice,
+    isLoading,
+  } = useVoice();
   return (
-    <Modal backdrop ref={createRef}>
-      <form onSubmit={handleCreateVoice}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2 !outline-none"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">创建声音</ModalHeader>
-        <ModalBody>
-          <FormLayout>
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="name" title="声音名称" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="name"
-                  name="name"
-                  placeholder="声音名称"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-          </FormLayout>
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
+    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+      <DialogContent>
+        <form onSubmit={handleCreateVoice}>
+          <DialogHeader>
+            <DialogTitle>创建声音</DialogTitle>
+            <FormLayout>
+              <FormContainer className="gap-8">
+                <FormItem>
+                  <FormLabel htmlFor="name" title="声音名称" />
+                  <FormInput
+                    className="w-full !border-0 focus:!outline-0"
+                    control={control}
+                    id="name"
+                    name="name"
+                    placeholder="声音名称"
+                    size="sm"
+                  />
+                </FormItem>
+              </FormContainer>
+            </FormLayout>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="secondary">
+                取消
+              </Button>
+            </DialogClose>
             <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
+              color="primary"
+              disabled={isLoading}
               size="sm"
+              type="submit"
             >
-              取消
+              {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+              确定
             </Button>
-          </form>
-          <Button color="primary" disabled={isLoading} size="sm" type="submit">
-            确定
-          </Button>
-        </ModalActions>
-      </form>
-    </Modal>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }

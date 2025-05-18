@@ -2,13 +2,29 @@
 
 import { ControlledDataTable } from "@repo/ui/data-table";
 import { FileUpload } from "@repo/ui/file-upload";
-import { Plus, Trash, X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Plus, Trash } from "@repo/ui/icons";
 import { Select } from "@repo/ui/select";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { erpSyncTemplateUiList, type SyncSource } from "@/features/erp-sync";
 import { stringToSortingState } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -21,7 +37,6 @@ export function ErpSyncTable() {
     errorFile,
     errorMessage,
     fileUrl,
-    modalRef,
     filePickerVisible,
     setFilePickerVisible,
     clearError,
@@ -30,7 +45,6 @@ export function ErpSyncTable() {
     handleProcessFile,
     onSubmit,
     showDeleteErpSyncRecordConfirmation,
-    erpSyncDeleteConfirmationRef,
     handleDeleteERPSync,
     erpSyncRecordToBeDelete,
     erpSyncRecords,
@@ -88,24 +102,11 @@ export function ErpSyncTable() {
         </CardContent>
       </Card>
 
-      <Modal
-        onClose={() => {
-          setFilePickerVisible(false);
-        }}
-        ref={modalRef}
-      >
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="-mt-2 !text-base">选择文件</ModalHeader>
-        <ModalBody>
+      <Dialog open={filePickerVisible} onOpenChange={setFilePickerVisible}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>选择文件</DialogTitle>
+          </DialogHeader>
           {errorFile ? (
             <div className="text-error mb-2 flex items-center justify-center gap-2 text-sm">
               {errorFile.name}
@@ -158,6 +159,8 @@ export function ErpSyncTable() {
                 value={syncTemplateOption.value}
               />
             </div>
+          </div>
+          <DialogFooter>
             <Button
               className="w-full"
               color="primary"
@@ -167,39 +170,34 @@ export function ErpSyncTable() {
             >
               导入
             </Button>
-          </div>
-        </ModalBody>
-      </Modal>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
-      <Modal backdrop ref={erpSyncDeleteConfirmationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">确认删除</ModalHeader>
-        <ModalBody>
-          您即将删除 ERP 数据同步任务 <b>{erpSyncRecordToBeDelete?.filename}</b>
-          。您确定要继续吗？
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" size="sm">
+      <AlertDialog open={!!erpSyncRecordToBeDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认删除</AlertDialogTitle>
+            <AlertDialogDescription>
+              您即将删除 ERP 数据同步任务{" "}
+              <b>{erpSyncRecordToBeDelete?.filename}</b>
+              。您确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showDeleteErpSyncRecordConfirmation();
+              }}
+            >
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button color="primary" onClick={handleDeleteERPSync} size="sm">
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteERPSync}>
               删除
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

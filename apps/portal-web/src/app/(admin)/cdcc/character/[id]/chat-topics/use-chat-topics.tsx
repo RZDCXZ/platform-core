@@ -53,10 +53,13 @@ const useHook = ({
 
   const [chatTopicInfo, setChatTopicInfo] =
     useState<ChatTopicWithAccessPolicy>();
+  const [showAccessPolicyOptionModal, setShowAccessPolicyOptionModal] =
+    useState<boolean>(false);
   const chatTopicInfoRef = useRef<HTMLDialogElement>(null);
-  const accessPolicyOperationRef = useRef<HTMLDialogElement>(null);
-  const allAccessPolicyOperationRef = useRef<HTMLDialogElement>(null);
-  const sortChatTopicRef = useRef<HTMLDialogElement>(null);
+  const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
+    useState<boolean>(false);
+  const [showSortChatTopicModal, setShowSortChatTopicModal] =
+    useState<boolean>(false);
   const [amount, setAmount] = useState(0);
   const [sortList, setSortList] =
     useState<AccessPolicyListResult[]>(accessPolicies);
@@ -102,26 +105,33 @@ const useHook = ({
     setChatTopicInfo(chatTopic);
   };
 
-  const showAccessPolicyOperation = (chatTopic: ChatTopicWithAccessPolicy) => {
+  const showAccessPolicyOperation = (chatTopic?: ChatTopicWithAccessPolicy) => {
     if (!canPublish) {
       return;
     }
-    accessPolicyOperationRef.current?.showModal();
-    setChatTopicInfo(chatTopic);
-  };
-
-  const showSortChatTopicModal = () => {
-    sortChatTopicRef.current?.showModal();
+    if (chatTopic) {
+      setChatTopicInfo(chatTopic);
+      setShowAccessPolicyOptionModal(true);
+    } else {
+      setChatTopicInfo(undefined);
+      setShowAccessPolicyOptionModal(false);
+    }
   };
 
   const resetSortList = () => {
     setSortList(accessPolicies);
   };
 
-  const showAllAccessPolicyOperation = (operation: "put" | "remove") => {
-    setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
-    setBatchOperationType(operation);
-    allAccessPolicyOperationRef.current?.showModal();
+  const showAllAccessPolicyOperation = (operation?: "put" | "remove") => {
+    if (operation) {
+      setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
+      setBatchOperationType(operation);
+      setShowAllAccessPolicyOptionModal(true);
+    } else {
+      setAmount(0);
+      setBatchOperationType(undefined);
+      setShowAllAccessPolicyOptionModal(false);
+    }
   };
 
   const handleSetPolicy = async () => {
@@ -129,11 +139,13 @@ const useHook = ({
       return;
     }
     await setAccessPolicyInCharacters(chatTopicInfo, chatTopicsId);
+    showAccessPolicyOperation();
   };
 
   const handleSetDisplayOrder = async () => {
     const ids = sortList.map((item) => item.id ?? "");
     await setDisplayOrder(ids, chatTopicsId);
+    setShowSortChatTopicModal(false);
   };
 
   const handleSetAllPolicies = async () => {
@@ -152,6 +164,7 @@ const useHook = ({
       );
     }
     setBatchOperationType(undefined);
+    showAllAccessPolicyOperation();
   };
 
   const statusOptions = [
@@ -235,17 +248,17 @@ const useHook = ({
     chatTopicInfoRef,
     showChatTopicInfo,
     chatTopicInfo,
-    accessPolicyOperationRef,
+    showAccessPolicyOptionModal,
     showAccessPolicyOperation,
     handleSetPolicy,
     handleSetAllPolicies,
     showAllAccessPolicyOperation,
-    allAccessPolicyOperationRef,
+    showAllAccessPolicyOptionModal,
     batchOperationType,
     tableInstance,
     amount,
-    sortChatTopicRef,
     showSortChatTopicModal,
+    setShowSortChatTopicModal,
     resetSortList,
     handleSetDisplayOrder,
     isAllListed,

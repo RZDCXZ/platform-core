@@ -3,10 +3,8 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import { Divider } from "@repo/ui/divider";
 import { FilePreview } from "@repo/ui/file-preview";
-import { X } from "@repo/ui/icons";
 import { Input } from "@repo/ui/input";
 import { LoadingOverlay } from "@repo/ui/loading";
-import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -14,7 +12,12 @@ import {
   listResourceByPartner,
 } from "@/app/(admin)/action";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Tooltip,
   TooltipContent,
@@ -149,19 +152,11 @@ export function ResourceSelectModal({
   }, [selectedLabelIds, selectedTypes, keywords, availableTypes]);
 
   return (
-    <Modal className="!w-2/3 !max-w-3xl" onClose={onClose} ref={modalRef}>
-      <form method="dialog">
-        <Button
-          aria-label="Close modal"
-          className="ui-absolute ui-right-2 ui-top-2"
-          color="ghost"
-          size="sm"
-        >
-          <X className="ui-h-4" />
-        </Button>
-      </form>
-      <ModalHeader className="!ui-text-base -ui-mt-2">请选择资源</ModalHeader>
-      <ModalBody>
+    <Dialog open onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>请选择资源</DialogTitle>
+        </DialogHeader>
         <LoadingOverlay
           className="w-full"
           isLoading={loading}
@@ -285,7 +280,7 @@ export function ResourceSelectModal({
             </div>
           </div>
         </LoadingOverlay>
-      </ModalBody>
-    </Modal>
+      </DialogContent>
+    </Dialog>
   );
 }

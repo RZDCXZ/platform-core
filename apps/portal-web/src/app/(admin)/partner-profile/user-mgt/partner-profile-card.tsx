@@ -1,10 +1,17 @@
 "use client";
 
 import { Divider } from "@repo/ui/divider";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
-import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Card, CardContent } from "@/components/ui/card";
 
 import { NamespaceTree } from "./namespace-tree";
@@ -13,10 +20,10 @@ import { UserTable } from "./user-table";
 
 function PartnerProfileCard() {
   const {
-    userDeleteConfirmationRef,
+    showDeleteUserConfirmation,
     userToBeDelete,
     handleDeleteUser,
-    namespaceDeleteConfirmationRef,
+    showDeleteNamespaceConfirmation,
     namespaceToBeDelete,
     handleDeleteNamespace,
   } = usePartnerProfile();
@@ -32,72 +39,53 @@ function PartnerProfileCard() {
           </div>
         </CardContent>
       </Card>
-      <Modal backdrop ref={userDeleteConfirmationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">确认删除</ModalHeader>
-        <ModalBody>
-          您即将删除用户 <b>{userToBeDelete?.nickname}</b>。您确定要继续吗？
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-user-cancel" size="sm">
-              取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-user-confirm"
-              onClick={handleDeleteUser}
-              size="sm"
+
+      <AlertDialog open={!!userToBeDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认删除</AlertDialogTitle>
+            <AlertDialogDescription>
+              您即将删除用户 <b>{userToBeDelete?.nickname}</b>。您确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showDeleteUserConfirmation();
+              }}
             >
-              删除
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
-      <Modal backdrop ref={namespaceDeleteConfirmationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">确认删除</ModalHeader>
-        <ModalBody>
-          您即将删除组织 <b>{namespaceToBeDelete?.name}</b>。您确定要继续吗？
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleDeleteNamespace}
-              size="sm"
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteUser}>
+              确认
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={!!namespaceToBeDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认删除</AlertDialogTitle>
+            <AlertDialogDescription>
+              您即将删除组织 <b>{namespaceToBeDelete?.name}</b>
+              。您确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showDeleteNamespaceConfirmation();
+              }}
             >
-              删除
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+              取消
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteNamespace}>
+              确认
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

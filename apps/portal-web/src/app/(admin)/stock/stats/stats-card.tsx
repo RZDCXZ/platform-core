@@ -1,13 +1,18 @@
 "use client";
 
 import { AnnotationLineChart } from "@repo/ui/charts/line";
-import { Search, X } from "@repo/ui/icons";
-import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { useStockStats } from "@/app/(admin)/stock/stats/use-stock-stats";
 import { Card } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { generateQueryString } from "@/helpers/search";
 
 import type { ApexOptions } from "apexcharts";
@@ -119,11 +124,6 @@ function ChartModal({
     modalRef.current.close();
   }
 
-  // 阻止点击背景关闭模态框
-  const handleBackdropClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-  };
-
   const chartOptions: ApexOptions = {
     chart: {
       toolbar: {
@@ -148,31 +148,26 @@ function ChartModal({
   };
 
   return (
-    <Modal
-      className="!max-w-[704px]"
-      onClick={handleBackdropClick}
-      ref={modalRef}
-    >
-      <ModalHeader className="flex items-center justify-between">
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-4">
-            <span className="!text-[14px] font-bold text-black/85">
-              {title}
-            </span>
-            <Link
-              className="flex items-center gap-1 text-[12px] text-[#1677ff] focus:outline-none"
-              href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ""}`}
-            >
-              <Search className="size-3.5" />
-              <span>查看明细</span>
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <X className="h-4 cursor-pointer" onClick={onClose} />
-          </div>
-        </div>
-      </ModalHeader>
-      <ModalBody>
+    <Dialog open={open} onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            <div className="flex w-full items-center justify-between">
+              <div className="flex items-center gap-4">
+                <span className="!text-[14px] font-bold text-black/85">
+                  {title}
+                </span>
+                <Link
+                  className="flex items-center gap-1 text-[12px] text-[#1677ff] focus:outline-none"
+                  href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ""}`}
+                >
+                  <Search className="size-3.5" />
+                  <span>查看明细</span>
+                </Link>
+              </div>
+            </div>
+          </DialogTitle>
+        </DialogHeader>
         <AnnotationLineChart
           height={320}
           options={chartOptions}
@@ -180,8 +175,8 @@ function ChartModal({
           seriesData={trend.map((item) => item.total)}
           xAxisLabels={trend.map((item) => item.date)}
         />
-      </ModalBody>
-    </Modal>
+      </DialogContent>
+    </Dialog>
   );
 }
 

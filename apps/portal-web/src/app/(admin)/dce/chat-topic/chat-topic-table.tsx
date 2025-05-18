@@ -29,7 +29,7 @@ export function ChatTopicTable({
     pageSize,
     sorting,
     total,
-    createRef,
+    setShowCreateModal,
     canEdit,
   } = useChatTopic();
 
@@ -42,7 +42,9 @@ export function ChatTopicTable({
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
                 className="!no-underline !outline-none"
-                onClick={() => createRef.current?.showModal()}
+                onClick={() => {
+                  setShowCreateModal(true);
+                }}
                 variant="link"
               >
                 <Plus size={16} />

@@ -18,7 +18,7 @@ import { TriggerEditTable } from "./trigger-edit-table";
 
 export default function TriggerInfoDrawer() {
   const { openDrawer, setOpenDrawer, character } = useCharacter();
-  const { createTriggerRef, exportVisible, setExportVisible, handleExport } =
+  const { setShowCreateModal, exportVisible, setExportVisible, handleExport } =
     useTrigger();
 
   return (
@@ -38,7 +38,9 @@ export default function TriggerInfoDrawer() {
               <PermissionGuard requiredPermissions={[permissions.dce.create]}>
                 <Button
                   className="flex items-center justify-center gap-[10px] !outline-none"
-                  onClick={() => createTriggerRef.current?.showModal()}
+                  onClick={() => {
+                    setShowCreateModal(true);
+                  }}
                   size="sm"
                 >
                   <Plus />

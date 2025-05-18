@@ -3,9 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
-import { X } from "@repo/ui/icons";
 import { LoadingOverlay } from "@repo/ui/loading";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FormContainer, FormItem } from "src/components/edit-form";
@@ -17,6 +15,14 @@ import {
   upsertResouce,
 } from "@/app/(admin)/action";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { type PresetLabelKey } from "@/features/resource-label";
 import { getUploadMetadata } from "@/lib/metadata";
 
@@ -130,22 +136,11 @@ export function ResourceInfoEditModal({
   });
 
   return (
-    <Modal className="!w-2/3 !max-w-3xl" onClose={onClose} ref={modalRef}>
-      <Button
-        aria-label="Close modal"
-        className="ui-absolute ui-right-2 ui-top-2"
-        color="ghost"
-        size="sm"
-        onClick={onClose}
-      >
-        <X className="ui-h-4" />
-      </Button>
-
-      <ModalHeader className="!ui-text-base -ui-mt-2">
-        完善该文件信息
-      </ModalHeader>
-
-      <ModalBody>
+    <Dialog open onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>完善该文件信息</DialogTitle>
+        </DialogHeader>
         <LoadingOverlay
           className="w-full"
           isLoading={loading}
@@ -211,34 +206,36 @@ export function ResourceInfoEditModal({
             </FormItem>
           </FormContainer>
         </LoadingOverlay>
-      </ModalBody>
-      <ModalActions>
-        <Button
-          color="primary"
-          size="sm"
-          type="button"
-          onClick={() => {
-            setValue("allowSync", true);
-            void handleClick();
-          }}
-        >
-          确定并同步到资源库
-        </Button>
-        <Button
-          color="primary"
-          size="sm"
-          type="button"
-          onClick={() => {
-            setValue("allowSync", false);
-            void handleClick();
-          }}
-        >
-          确定
-        </Button>
-        <Button color="error" size="sm" onClick={onClose}>
-          取消
-        </Button>
-      </ModalActions>
-    </Modal>
+        <DialogFooter>
+          <Button
+            color="primary"
+            size="sm"
+            type="button"
+            onClick={() => {
+              setValue("allowSync", true);
+              void handleClick();
+            }}
+          >
+            确定并同步到资源库
+          </Button>
+          <Button
+            color="primary"
+            size="sm"
+            type="button"
+            onClick={() => {
+              setValue("allowSync", false);
+              void handleClick();
+            }}
+          >
+            确定
+          </Button>
+          <DialogClose asChild>
+            <Button type="button" variant="secondary">
+              取消
+            </Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

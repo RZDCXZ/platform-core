@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
@@ -48,8 +48,7 @@ const useHook = ({
   const searchParams = useSearchParams();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const createRef = useRef<HTMLDialogElement>(null);
-  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<Product>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
 
@@ -150,7 +149,7 @@ const useHook = ({
       toaster.success("产品创建成功");
       resetCreate();
       reset();
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof CreateProductSchemaType, {
@@ -175,9 +174,12 @@ const useHook = ({
     setCanDelete(deletePermission);
   }, [user?.permissions]);
 
-  const showDeleteConfirm = (id: Product["id"]) => {
-    deleteConfirmRef.current?.showModal();
-    setToBeDelete(products.find(({ id: pid }) => pid === id));
+  const showDeleteConfirm = (id?: Product["id"]) => {
+    if (id) {
+      setToBeDelete(products.find(({ id: pid }) => pid === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -186,6 +188,7 @@ const useHook = ({
         const response = await deleteProductAction(toBeDelete.id);
         if (response.success) {
           toaster.success("产品删除成功");
+          setToBeDelete(undefined);
         } else {
           toaster.error(response.message || "产品删除失败");
         }
@@ -211,9 +214,9 @@ const useHook = ({
     handleUpdateProduct,
     createControl,
     handleCreateProduct,
-    createRef,
+    showCreateModal,
+    setShowCreateModal,
     isLoading,
-    deleteConfirmRef,
     canDelete,
     toBeDelete,
     showDeleteConfirm,

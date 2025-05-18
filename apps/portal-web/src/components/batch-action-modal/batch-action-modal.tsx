@@ -1,23 +1,20 @@
 "use client";
 
 import { type ColumnDef, DataTable } from "@repo/ui/data-table";
-import {
-  CheckCircle,
-  Close,
-  Loader2,
-  MinusCircle,
-  XCircle,
-} from "@repo/ui/icons";
-import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { CheckCircle, Loader2, MinusCircle, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx-js-style";
 
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { useAuthContext } from "@/contexts/auth";
 import dayjs from "@/dayjs-config";
-
-import type { RefObject } from "react";
 
 // 定义基础类型
 export type SyncStatus = "waiting" | "doing" | "success" | "danger";
@@ -63,7 +60,6 @@ export interface ProcessableItem {
 
 // 修改BatchActionModalProps接口
 interface BatchActionModalProps<T extends ProcessableItem> {
-  modalRef: RefObject<HTMLDialogElement | null>;
   rawData?: T[];
   processItem?: (item: T) => Promise<T>;
   isOpen?: boolean;
@@ -73,7 +69,6 @@ interface BatchActionModalProps<T extends ProcessableItem> {
 }
 
 export function BatchActionModal<T extends ProcessableItem>({
-  modalRef,
   rawData = [],
   processItem,
   isOpen = false,
@@ -182,9 +177,6 @@ export function BatchActionModal<T extends ProcessableItem>({
     setFinishCount(0);
     setErrorCount(0);
 
-    // 打开模态框
-    modalRef.current?.showModal();
-
     // 开始处理
     processingRef.current = true;
     timeRef.current.startTime = new Date().getTime();
@@ -255,7 +247,7 @@ export function BatchActionModal<T extends ProcessableItem>({
     };
 
     void processAllItems();
-  }, [isOpen, rawData, modalRef, processItem, columns]);
+  }, [isOpen, rawData, processItem, columns]);
 
   // 监听isOpen变化
   useEffect(() => {
@@ -447,20 +439,11 @@ export function BatchActionModal<T extends ProcessableItem>({
   ]);
 
   return (
-    <Modal className="fixed top-10 !max-w-[1080px]" ref={modalRef}>
-      <ModalHeader className="flex justify-between">
-        <span className="!text-[16px] font-bold">{title}</span>
-        <span
-          className="cursor-pointer"
-          onClick={() => {
-            modalRef.current?.close();
-            onClose?.();
-          }}
-        >
-          <Close color="gray" />
-        </span>
-      </ModalHeader>
-      <ModalBody>
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
         <div className="mb-4 flex items-center justify-between">
           <div className="text-sm text-gray-500">
             已完成 {finishCount}/{processedData.length} 失败 {errorCount}
@@ -486,7 +469,7 @@ export function BatchActionModal<T extends ProcessableItem>({
           data={tableData}
           showPagination={false}
         />
-      </ModalBody>
-    </Modal>
+      </DialogContent>
+    </Dialog>
   );
 }

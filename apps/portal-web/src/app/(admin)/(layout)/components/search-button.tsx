@@ -14,40 +14,35 @@ import {
 } from "@repo/ui/icons";
 import { Input } from "@repo/ui/input";
 import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
-import { Modal } from "@repo/ui/modal";
-import { useRef } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 export function SearchButton() {
-  const modalRef = useRef<HTMLDialogElement | null>(null);
-
-  const openModal = () => {
-    modalRef.current?.showModal();
-  };
-
   return (
-    <>
-      <Button
-        aria-label="Search button"
-        className="!border-base-content/20 hover:!bg-base-content/20 !hidden h-9 w-48 items-center !justify-start gap-3 hover:!border-transparent sm:!flex"
-        onClick={openModal}
-        size="sm"
-        variant="outline"
-      >
-        <Search className="!text-base-content/60" size={15} />
-        <span className="!text-base-content/60">Search</span>
-      </Button>
-      <Button
-        aria-label="Search button"
-        className="!border-base-content/20 hover:!bg-base-content/20 !flex hover:!border-transparent sm:!hidden"
-        onClick={openModal}
-        size="sm"
-        variant="outline"
-      >
-        <Search className="text-base-content/60" size={15} />
-      </Button>
-      <Modal backdrop className="p-0" ref={modalRef}>
+    <Dialog>
+      <DialogTrigger asChild>
+        <div>
+          <Button
+            aria-label="Search button"
+            className="!border-base-content/20 hover:!bg-base-content/20 !hidden h-9 w-48 items-center !justify-start gap-3 hover:!border-transparent sm:!flex"
+            size="sm"
+            variant="outline"
+          >
+            <Search className="!text-base-content/60" size={15} />
+            <span className="!text-base-content/60">Search</span>
+          </Button>
+          <Button
+            aria-label="Search button"
+            className="!border-base-content/20 hover:!bg-base-content/20 !flex hover:!border-transparent sm:!hidden"
+            size="sm"
+            variant="outline"
+          >
+            <Search className="text-base-content/60" size={15} />
+          </Button>
+        </div>
+      </DialogTrigger>
+      <DialogContent>
         <div className="rounded-box flex flex-row items-center p-2 px-5">
           <Search className="text-base-content/70" size={18} />
           <Input
@@ -119,7 +114,7 @@ export function SearchButton() {
             </MenuItem>
           </Menu>
         </div>
-      </Modal>
-    </>
+      </DialogContent>
+    </Dialog>
   );
 }

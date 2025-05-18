@@ -6,11 +6,16 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@repo/ui/description";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalBody, ModalHeader, ModalActions } from "@repo/ui/modal";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export interface IpInfo {
   ip: string;
@@ -38,12 +43,11 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
   };
 
   return (
-    <Modal className="relative !p-0" open={isOpen}>
-      <ModalHeader className="sticky top-0 z-10 !mb-4 flex items-center justify-between bg-white p-6 !text-[16px]">
-        详情
-        <X className="size-4 cursor-pointer" onClick={onClose} />
-      </ModalHeader>
-      <ModalBody className="px-6 pb-6">
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>详情</DialogTitle>
+        </DialogHeader>
         <Description>
           <DescriptionContent>
             {ipInfo
@@ -57,17 +61,17 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
               : null}
           </DescriptionContent>
         </Description>
-      </ModalBody>
-      <ModalActions className="!justify-start px-6 pb-6">
-        <Button
-          className="!h-[32px] !min-h-[32px] w-[100px] !rounded-lg !text-[12px]"
-          color="neutral"
-          onClick={copyAndClose}
-        >
-          复制并关闭
-        </Button>
-      </ModalActions>
-    </Modal>
+        <DialogFooter>
+          <Button
+            className="!h-[32px] !min-h-[32px] w-[100px] !rounded-lg !text-[12px]"
+            color="neutral"
+            onClick={copyAndClose}
+          >
+            复制并关闭
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 

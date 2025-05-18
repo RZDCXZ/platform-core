@@ -59,9 +59,11 @@ const useHook = ({
 
   const [characterInfo, setCharacterInfo] =
     useState<CharacterWithAccessPolicy>();
-  const characterInfoRef = useRef<HTMLDialogElement>(null);
-  const accessPolicyOperationRef = useRef<HTMLDialogElement>(null);
-  const allAccessPolicyOperationRef = useRef<HTMLDialogElement>(null);
+  const [showCharacterInfo, setShowCharacterInfo] = useState(false);
+  const [showAccessPolicyOptionModal, setShowAccessPolicyOptionModal] =
+    useState<boolean>(false);
+  const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
+    useState<boolean>(false);
   const [amount, setAmount] = useState(0);
   const [isAllListed, setIsAllListed] = useState<boolean>(false);
   const [isAllUnlisted, setIsAllUnlisted] = useState<boolean>(false);
@@ -112,23 +114,29 @@ const useHook = ({
     [tags],
   );
 
-  const showCharacterInfo = (character: CharacterWithAccessPolicy) => {
-    characterInfoRef.current?.showModal();
-    setCharacterInfo(character);
-  };
-
-  const showAccessPolicyOperation = (character: CharacterWithAccessPolicy) => {
+  const showAccessPolicyOperation = (character?: CharacterWithAccessPolicy) => {
     if (isDisabled) {
       return;
     }
-    accessPolicyOperationRef.current?.showModal();
-    setCharacterInfo(character);
+    if (character) {
+      setCharacterInfo(character);
+      setShowAccessPolicyOptionModal(true);
+    } else {
+      setShowAccessPolicyOptionModal(false);
+      setCharacterInfo(undefined);
+    }
   };
 
-  const showAllAccessPolicyOperation = (operation: "put" | "remove") => {
-    setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
-    setBatchOperationType(operation);
-    allAccessPolicyOperationRef.current?.showModal();
+  const showAllAccessPolicyOperation = (operation?: "put" | "remove") => {
+    if (operation) {
+      setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
+      setBatchOperationType(operation);
+      setShowAllAccessPolicyOptionModal(true);
+    } else {
+      setAmount(0);
+      setBatchOperationType(undefined);
+      setShowAllAccessPolicyOptionModal(false);
+    }
   };
 
   const handleSetPolicy = async () => {
@@ -136,6 +144,7 @@ const useHook = ({
       return;
     }
     await setAccessPolicy(characterInfo, scope, partnerId);
+    showAccessPolicyOperation();
   };
 
   const handleSetAllPolicies = async () => {
@@ -154,7 +163,7 @@ const useHook = ({
         batchOperationType,
       );
     }
-    setBatchOperationType(undefined);
+    showAllAccessPolicyOperation();
   };
 
   const statusOptions = [
@@ -236,15 +245,16 @@ const useHook = ({
     pageIndex,
     pageSize,
     sorting,
-    characterInfoRef,
     showCharacterInfo,
+    setShowCharacterInfo,
     characterInfo,
-    accessPolicyOperationRef,
+    setCharacterInfo,
+    showAccessPolicyOptionModal,
     showAccessPolicyOperation,
     handleSetPolicy,
     handleSetAllPolicies,
     showAllAccessPolicyOperation,
-    allAccessPolicyOperationRef,
+    showAllAccessPolicyOptionModal,
     batchOperationType,
     tableInstance,
     amount,

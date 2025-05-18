@@ -1,14 +1,29 @@
 "use client";
 
 import { ControlledDataTable } from "@repo/ui/data-table";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 
 import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { PermissionGuard } from "@/components/permission-guard";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
 import { permissions } from "@/lib/route";
 
@@ -19,15 +34,16 @@ function CharacterTable() {
     scope,
     characters,
     showCharacterInfo,
-    characterInfoRef,
+    setShowCharacterInfo,
     characterInfo,
-    accessPolicyOperationRef,
+    setCharacterInfo,
     showAccessPolicyOperation,
+    showAccessPolicyOptionModal,
     handleSetPolicy,
     showAllAccessPolicyOperation,
     handleSetAllPolicies,
     batchOperationType,
-    allAccessPolicyOperationRef,
+    showAllAccessPolicyOptionModal,
     tableInstance,
     amount,
     handlePageChange,
@@ -42,7 +58,10 @@ function CharacterTable() {
   } = useCharacters();
 
   const characterColumns = getCharacterColumns({
-    onShowDetail: showCharacterInfo,
+    onShowDetail: (character: Character) => {
+      setShowCharacterInfo(true);
+      setCharacterInfo(character);
+    },
     onSetPolicy: showAccessPolicyOperation,
     isDisabled,
   });
@@ -95,100 +114,71 @@ function CharacterTable() {
           />
         </CardContent>
       </Card>
-      <Modal
-        backdrop
-        className="!max-h-[715px] !w-[650px] !max-w-[650px] overflow-auto"
-        ref={characterInfoRef}
-      >
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">角色详情</ModalHeader>
-        <ModalBody>
-          <CharacterInfo character={characterInfo} />
-        </ModalBody>
-      </Modal>
-      <Modal backdrop ref={accessPolicyOperationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">
-          {characterInfo?.accessPolicy ? "角色下架确认" : "角色上架确认"}
-        </ModalHeader>
-        <ModalBody>
-          {characterInfo?.accessPolicy
-            ? `确认将 ${characterInfo.name} 这个角色从企业 ${scope} 下架吗?`
-            : `确认将 ${characterInfo?.name} 这个角色上架至企业 ${scope} 吗?`}
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
-              取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleSetPolicy}
-              size="sm"
+
+      <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>角色详情</DialogTitle>
+            <CharacterInfo character={characterInfo} />
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog open={showAccessPolicyOptionModal}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {characterInfo?.accessPolicy ? "角色下架确认" : "角色上架确认"}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {characterInfo?.accessPolicy
+                ? `确认将 ${characterInfo.name} 这个角色从企业 ${scope} 下架吗?`
+                : `确认将 ${characterInfo?.name} 这个角色上架至企业 ${scope} 吗?`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showAccessPolicyOperation();
+              }}
             >
-              确认
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
-      <Modal backdrop ref={allAccessPolicyOperationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">
-          {batchOperationType === "remove" ? "角色下架确认" : "角色上架确认"}
-        </ModalHeader>
-        <ModalBody>
-          {batchOperationType === "remove"
-            ? `确认将这 ${amount} 个角色从企业 ${scope} 下架吗?`
-            : `确认将这 ${amount} 个角色上架至企业 ${scope} 吗?`}
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleSetAllPolicies}
-              size="sm"
-            >
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleSetPolicy}>
               确认
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={showAllAccessPolicyOptionModal}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {batchOperationType === "remove"
+                ? "角色下架确认"
+                : "角色上架确认"}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {batchOperationType === "remove"
+                ? `确认将这 ${amount} 个角色从企业 ${scope} 下架吗?`
+                : `确认将这 ${amount} 个角色上架至企业 ${scope} 吗?`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showAllAccessPolicyOperation();
+              }}
+            >
+              取消
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleSetAllPolicies}>
+              确认
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

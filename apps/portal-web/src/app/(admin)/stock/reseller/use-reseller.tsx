@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { Reseller } from "@/features/reseller";
@@ -39,7 +39,6 @@ const useHook = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [resellerToBeDelete, setResellerToBeDelete] = useState<Reseller>();
-  const resellerDeleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
 
   // 数据检索
   const {
@@ -93,16 +92,19 @@ const useHook = ({
     router.push(`?${queryString}`);
   };
 
-  const showDeleteResellerConfirmation = (id: Reseller["id"]) => {
-    resellerDeleteConfirmationRef.current?.showModal();
-    setResellerToBeDelete(resellers.find(({ id: cId }) => cId === id));
+  const showDeleteResellerConfirmation = (id?: Reseller["id"]) => {
+    if (id) {
+      setResellerToBeDelete(resellers.find(({ id: cId }) => cId === id));
+    } else {
+      setResellerToBeDelete(undefined);
+    }
   };
 
   const handleDeleteReseller = async () => {
     if (resellerToBeDelete) {
       const response = await deleteResellerById(resellerToBeDelete.id);
       if (response.success) {
-        setResellerToBeDelete(undefined);
+        showDeleteResellerConfirmation();
         toaster.success("经销商删除成功");
       }
     }
@@ -119,7 +121,6 @@ const useHook = ({
     pageIndex,
     pageSize,
     sorting,
-    resellerDeleteConfirmationRef,
     resellerToBeDelete,
     showDeleteResellerConfirmation,
     handleDeleteReseller,

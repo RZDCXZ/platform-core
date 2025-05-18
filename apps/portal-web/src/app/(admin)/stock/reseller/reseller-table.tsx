@@ -1,11 +1,20 @@
 "use client";
 
 import { ControlledDataTable } from "@repo/ui/data-table";
-import { X, Plus } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Plus } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
@@ -17,7 +26,6 @@ import { useReseller } from "./use-reseller";
 function ResellerTable() {
   const {
     resellers,
-    resellerDeleteConfirmationRef,
     resellerToBeDelete,
     showDeleteResellerConfirmation,
     handleDeleteReseller,
@@ -69,34 +77,30 @@ function ResellerTable() {
           />
         </CardContent>
       </Card>
-      <Modal backdrop ref={resellerDeleteConfirmationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">确认删除</ModalHeader>
-        <ModalBody>
-          您即将删除经销商 <b>{resellerToBeDelete?.name}</b>。您确定要继续吗？
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" size="sm">
+
+      <AlertDialog open={!!resellerToBeDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认删除</AlertDialogTitle>
+            <AlertDialogDescription>
+              您即将删除经销商 <b>{resellerToBeDelete?.name}</b>
+              。您确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showDeleteResellerConfirmation();
+              }}
+            >
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button color="primary" onClick={handleDeleteReseller} size="sm">
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteReseller}>
               删除
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

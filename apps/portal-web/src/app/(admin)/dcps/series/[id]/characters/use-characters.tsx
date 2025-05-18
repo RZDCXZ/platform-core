@@ -57,10 +57,13 @@ const useHook = ({
 
   const [characterInfo, setCharacterInfo] =
     useState<CharacterWithAccessPolicy>();
-  const characterInfoRef = useRef<HTMLDialogElement>(null);
-  const accessPolicyOperationRef = useRef<HTMLDialogElement>(null);
-  const allAccessPolicyOperationRef = useRef<HTMLDialogElement>(null);
-  const sortCharacterRef = useRef<HTMLDialogElement>(null);
+  const [showCharacterInfo, setShowCharacterInfo] = useState(false);
+  const [showAccessPolicyOptionModal, setShowAccessPolicyOptionModal] =
+    useState<boolean>(false);
+  const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
+    useState<boolean>(false);
+
+  const [showSortCharacterModal, setShowSortCharacterModal] = useState(false);
   const [amount, setAmount] = useState(0);
   const [sortList, setSortList] =
     useState<AccessPolicyListResult[]>(accessPolicies);
@@ -108,31 +111,32 @@ const useHook = ({
     [tags],
   );
 
-  const showCharacterInfo = (character: CharacterWithAccessPolicy) => {
-    characterInfoRef.current?.showModal();
-    setCharacterInfo(character);
-  };
-
-  const showAccessPolicyOperation = (character: CharacterWithAccessPolicy) => {
+  const showAccessPolicyOperation = (character?: CharacterWithAccessPolicy) => {
     if (isDisabled) {
       return;
     }
-    accessPolicyOperationRef.current?.showModal();
-    setCharacterInfo(character);
-  };
-
-  const showSortCharacterModal = () => {
-    sortCharacterRef.current?.showModal();
+    if (character) {
+      setCharacterInfo(character);
+      setShowAccessPolicyOptionModal(true);
+    } else {
+      setCharacterInfo(undefined);
+      setShowAccessPolicyOptionModal(false);
+    }
   };
 
   const resetSortList = () => {
     setSortList(accessPolicies);
   };
 
-  const showAllAccessPolicyOperation = (operation: "put" | "remove") => {
-    setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
-    setBatchOperationType(operation);
-    allAccessPolicyOperationRef.current?.showModal();
+  const showAllAccessPolicyOperation = (operation?: "put" | "remove") => {
+    if (operation) {
+      setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
+      setBatchOperationType(operation);
+      setShowAllAccessPolicyOptionModal(true);
+    } else {
+      setBatchOperationType(undefined);
+      setShowAllAccessPolicyOptionModal(false);
+    }
   };
 
   const handleSetPolicy = async () => {
@@ -140,11 +144,13 @@ const useHook = ({
       return;
     }
     await setAccessPolicyInSeries(characterInfo, seriesId);
+    showAccessPolicyOperation();
   };
 
   const handleSetDisplayOrder = async () => {
     const ids = sortList.map((item) => item.id ?? "");
     await setDisplayOrder(ids, seriesId);
+    setShowSortCharacterModal(false);
   };
 
   const handleSetAllPolicies = async () => {
@@ -162,7 +168,7 @@ const useHook = ({
         batchOperationType,
       );
     }
-    setBatchOperationType(undefined);
+    showAllAccessPolicyOperation();
   };
 
   const statusOptions = [
@@ -245,19 +251,20 @@ const useHook = ({
     pageIndex,
     pageSize,
     sorting,
-    characterInfoRef,
+    setShowCharacterInfo,
+    setCharacterInfo,
     showCharacterInfo,
     characterInfo,
-    accessPolicyOperationRef,
+    showAccessPolicyOptionModal,
     showAccessPolicyOperation,
     handleSetPolicy,
     handleSetAllPolicies,
     showAllAccessPolicyOperation,
-    allAccessPolicyOperationRef,
+    showAllAccessPolicyOptionModal,
     batchOperationType,
     tableInstance,
     amount,
-    sortCharacterRef,
+    setShowSortCharacterModal,
     showSortCharacterModal,
     handleSetDisplayOrder,
     resetSortList,

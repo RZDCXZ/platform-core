@@ -1,7 +1,7 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type UpdateFieldDto } from "@repo/ui/data-table";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
@@ -28,8 +28,7 @@ const useHook = () => {
   const [triggers, setTriggers] = useState<Trigger[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const toaster = useToast();
-  const createTriggerRef = useRef<HTMLDialogElement>(null);
-  const deleteTriggerConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<Trigger>();
   const [exportVisible, setExportVisible] = useState(false);
 
@@ -125,7 +124,7 @@ const useHook = () => {
     if (response.success) {
       toaster.success("触发器创建成功");
       resetCreate();
-      createTriggerRef.current?.close();
+      setShowCreateModal(false);
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
       setTriggers((pre) => [...pre, response.data!]);
     } else if (response.errors) {
@@ -140,9 +139,12 @@ const useHook = () => {
     setIsLoading(false);
   });
 
-  const showDeleteConfirm = (id: Trigger["id"]) => {
-    deleteTriggerConfirmRef.current?.showModal();
-    setToBeDelete(triggers.find(({ id: tid }) => tid === id));
+  const showDeleteConfirm = (id?: Trigger["id"]) => {
+    if (id) {
+      setToBeDelete(triggers.find(({ id: tid }) => tid === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -152,6 +154,7 @@ const useHook = () => {
         if (response.success) {
           toaster.success("触发器删除成功");
           setTriggers((pre) => pre.filter((t) => t.id !== toBeDelete.id));
+          showDeleteConfirm();
         } else {
           toaster.error(response.message || "触发器删除失败");
         }
@@ -212,8 +215,8 @@ const useHook = () => {
     showDeleteConfirm,
     createControl,
     handleUpdateWebsiteSettingInfo,
-    createTriggerRef,
-    deleteTriggerConfirmRef,
+    showCreateModal,
+    setShowCreateModal,
     toBeDelete,
     handleExport,
     exportVisible,

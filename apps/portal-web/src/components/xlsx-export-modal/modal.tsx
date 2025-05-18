@@ -1,11 +1,19 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import { Loader2 } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
 import { useEffect, useState } from "react";
 import { MAX_TABLE_RECORDS } from "src/config";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";
 
-import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Progress } from "@/components/ui/progress";
 
 import type { ApiResult } from "src/lib/react-xlsx";
@@ -125,57 +133,40 @@ export function ExportModal<K extends object, T extends object = object>(
   }, [api, args, totalProps]);
 
   return (
-    <Modal backdrop={false} open title={title}>
-      {/* <form method="dialog">
-        <Button
-          aria-label="Close modal"
-          className="absolute right-2 top-2"
-          color="ghost"
-          disabled={status !== ExportStatus.WRITING}
-          onClick={handleClose}
-          shape="circle"
-          size="sm"
-        >
-          <X className="h-4" />
-        </Button>
-      </form> */}
-      <ModalHeader className="!text-[16px] font-bold">{title}</ModalHeader>
-      <ModalBody className="text-[14px]">
-        {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
-        <p className="my-2" style={{ color: getColor(status) }}>
-          {getTip(status, error)}
-        </p>
-        <Progress
-          className="h-[20px] w-[450px]"
-          color={status === ExportStatus.FAILURE ? "error" : "primary"}
-          value={progress}
-        />
-      </ModalBody>
-      <ModalActions className="flex gap-4">
-        <form method="dialog">
-          <Button
-            color="error"
+    <AlertDialog open>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
+            <p className="my-2" style={{ color: getColor(status) }}>
+              {getTip(status, error)}
+            </p>
+            <Progress
+              className="h-[20px] w-[450px]"
+              color={status === ExportStatus.FAILURE ? "error" : "primary"}
+              value={progress}
+            />
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel
             disabled={
               status !== ExportStatus.WRITING && status !== ExportStatus.INIT
             }
             onClick={handleClose}
-            size="sm"
           >
             取消
-          </Button>
-        </form>
-        <form method="dialog">
-          <Button
-            color="primary"
-            disabled={[ExportStatus.FETCHING].includes(status)}
+          </AlertDialogCancel>
+          <AlertDialogAction
             onClick={handleOk}
-            size="sm"
+            disabled={[ExportStatus.FETCHING].includes(status)}
           >
             {getLoading(status) && <Loader2 className="mr-2 animate-spin" />}
             {getOkText(status)}
-          </Button>
-        </form>
-      </ModalActions>
-    </Modal>
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

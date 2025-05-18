@@ -1,12 +1,29 @@
 "use client";
 
 import { ControlledDataTable } from "@repo/ui/data-table";
-import { X, ArrowUpDown } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { ArrowUpDown } from "@repo/ui/icons";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Tooltip,
   TooltipContent,
@@ -24,25 +41,24 @@ function ChatTopicTable() {
     characterName,
     chatTopics,
     chatTopicInfo,
-    accessPolicyOperationRef,
     showAccessPolicyOperation,
     handleSetPolicy,
+    showAccessPolicyOptionModal,
     showAllAccessPolicyOperation,
     handleSetAllPolicies,
     batchOperationType,
-    allAccessPolicyOperationRef,
+    showAllAccessPolicyOptionModal,
     tableInstance,
     amount,
     handlePageChange,
     handleSortChange,
+    handleSetDisplayOrder,
+    showSortChatTopicModal,
+    setShowSortChatTopicModal,
     sorting,
     pageIndex,
     pageSize,
     total,
-    sortChatTopicRef,
-    showSortChatTopicModal,
-    handleSetDisplayOrder,
-    resetSortList,
     isAllListed,
     isAllUnlisted,
     listedCount,
@@ -68,7 +84,9 @@ function ChatTopicTable() {
                       aria-label="Show role"
                       color="ghost"
                       disabled={!listedCount}
-                      onClick={showSortChatTopicModal}
+                      onClick={() => {
+                        setShowSortChatTopicModal(true);
+                      }}
                       size="sm"
                     >
                       <ArrowUpDown size={24} />
@@ -121,124 +139,86 @@ function ChatTopicTable() {
           />
         </CardContent>
       </Card>
-      <Modal backdrop ref={accessPolicyOperationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">
-          {chatTopicInfo?.accessPolicy
-            ? "聊天主题下架确认"
-            : "聊天主题上架确认"}
-        </ModalHeader>
-        <ModalBody>
-          {chatTopicInfo?.accessPolicy
-            ? `确认将 ${chatTopicInfo.title} 这个聊天主题从角色 ${characterName} 下架吗?`
-            : `确认将 ${chatTopicInfo?.title} 这个聊天主题上架至角色 ${characterName} 吗?`}
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
-              取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleSetPolicy}
-              size="sm"
+      <AlertDialog open={showAccessPolicyOptionModal}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {" "}
+              {chatTopicInfo?.accessPolicy
+                ? "聊天主题下架确认"
+                : "聊天主题上架确认"}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {chatTopicInfo?.accessPolicy
+                ? `确认将 ${chatTopicInfo.title} 这个聊天主题从角色 ${characterName} 下架吗?`
+                : `确认将 ${chatTopicInfo?.title} 这个聊天主题上架至角色 ${characterName} 吗?`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showAccessPolicyOperation();
+              }}
             >
-              确认
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
-      <Modal backdrop ref={allAccessPolicyOperationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">
-          {batchOperationType === "remove"
-            ? "聊天主题下架确认"
-            : "聊天主题上架确认"}
-        </ModalHeader>
-        <ModalBody>
-          {batchOperationType === "remove"
-            ? `确认将这 ${amount} 个聊天主题从角色 ${characterName} 下架吗?`
-            : `确认将这 ${amount} 个聊天主题上架至角色 ${characterName} 吗?`}
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleSetAllPolicies}
-              size="sm"
-            >
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleSetPolicy}>
               确认
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
-      <Modal
-        backdrop
-        className="overflow-hidden"
-        onClose={() => {
-          resetSortList();
-        }}
-        ref={sortChatTopicRef}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={showAllAccessPolicyOptionModal}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {batchOperationType === "remove"
+                ? "聊天主题下架确认"
+                : "聊天主题上架确认"}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {batchOperationType === "remove"
+                ? `确认将这 ${amount} 个聊天主题从角色 ${characterName} 下架吗?`
+                : `确认将这 ${amount} 个聊天主题上架至角色 ${characterName} 吗?`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showAllAccessPolicyOperation();
+              }}
+            >
+              取消
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleSetAllPolicies}>
+              确认
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <Dialog
+        open={showSortChatTopicModal}
+        onOpenChange={setShowSortChatTopicModal}
       >
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">上架聊天主题排序</ModalHeader>
-        <ModalBody>
-          <SortList />
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
-              取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleSetDisplayOrder}
-              size="sm"
-            >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>上架聊天主题排序</DialogTitle>
+            <SortList />
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="secondary">
+                取消
+              </Button>
+            </DialogClose>
+            <Button type="button" onClick={handleSetDisplayOrder}>
               确认
             </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

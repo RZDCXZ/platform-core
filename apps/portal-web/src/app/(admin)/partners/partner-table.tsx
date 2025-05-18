@@ -1,11 +1,20 @@
 "use client";
 
 import { ControlledDataTable } from "@repo/ui/data-table";
-import { X, Plus } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Plus } from "@repo/ui/icons";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
@@ -17,7 +26,6 @@ import { usePartners } from "./use-partners";
 function PartnerTable() {
   const {
     partners,
-    partnerDeleteConfirmationRef,
     partnerToBeDelete,
     handleDeletePartner,
     showDeletePartnerConfirmation,
@@ -68,43 +76,30 @@ function PartnerTable() {
           />
         </CardContent>
       </Card>
-      <Modal backdrop ref={partnerDeleteConfirmationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">确认删除</ModalHeader>
-        <ModalBody>
-          您即将删除合作伙伴 <b>{partnerToBeDelete?.name}</b>。您确定要继续吗？
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
-              size="sm"
+
+      <AlertDialog open={!!partnerToBeDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认删除</AlertDialogTitle>
+            <AlertDialogDescription>
+              您即将删除合作伙伴 <b>{partnerToBeDelete?.name}</b>
+              。您确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              onClick={() => {
+                showDeletePartnerConfirmation();
+              }}
             >
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-confirmation"
-              onClick={handleDeletePartner}
-              size="sm"
-            >
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeletePartner}>
               删除
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

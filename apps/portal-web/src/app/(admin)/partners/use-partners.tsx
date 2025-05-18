@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { type Partner } from "@/features/partner";
 import { generateQueryString, sortingStateToString } from "@/helpers/search";
@@ -30,7 +30,6 @@ const useHook = ({
   const toaster = useToast();
   const router = useRouter();
   const [partnerToBeDelete, setPartnerToBeDelete] = useState<Partner>();
-  const partnerDeleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
@@ -49,9 +48,12 @@ const useHook = ({
     });
     router.push(`?${queryString}`);
   };
-  const showDeletePartnerConfirmation = (id: Partner["id"]) => {
-    partnerDeleteConfirmationRef.current?.showModal();
-    setPartnerToBeDelete(partners.find(({ id: cId }) => cId === id));
+  const showDeletePartnerConfirmation = (id?: Partner["id"]) => {
+    if (id) {
+      setPartnerToBeDelete(partners.find(({ id: cId }) => cId === id));
+    } else {
+      setPartnerToBeDelete(undefined);
+    }
   };
 
   const handleDeletePartner = async () => {
@@ -60,6 +62,7 @@ const useHook = ({
       if (response.success) {
         setPartnerToBeDelete(undefined);
         toaster.success("合作伙伴删除成功");
+        showDeletePartnerConfirmation();
       }
     }
   };
@@ -72,7 +75,6 @@ const useHook = ({
     pageIndex,
     pageSize,
     sorting,
-    partnerDeleteConfirmationRef,
     partnerToBeDelete,
     showDeletePartnerConfirmation,
     handleDeletePartner,
