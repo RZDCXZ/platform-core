@@ -1,6 +1,5 @@
 "use client";
 
-import { Drawer } from "@repo/ui/drawer";
 import { FormLabel } from "@repo/ui/form";
 import { UploadIcon } from "@repo/ui/icons";
 import { Select } from "@repo/ui/select";
@@ -10,6 +9,7 @@ import { useRef, useState } from "react";
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormItem } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
 import { columns } from "./modal-table-columns";
@@ -56,10 +56,14 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
   return (
     <>
       <Drawer
-        className="z-10 !w-auto"
-        end
         open={isOpen}
-        side={
+        direction="right"
+        shouldScaleBackground
+        onClose={() => {
+          handleCancel();
+        }}
+      >
+        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
           <div className="flex h-full w-[380px] flex-col !bg-white text-[14px]">
             <div className="flex-1">
               <div className="text-md px-6 py-4 font-bold">零售数据同步</div>
@@ -140,8 +144,8 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
               </Button>
             </div>
           </div>
-        }
-      />
+        </DrawerContent>
+      </Drawer>
 
       <BatchActionModal<OrderData>
         columns={columns}

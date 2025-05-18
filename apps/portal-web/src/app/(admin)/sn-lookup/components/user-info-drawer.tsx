@@ -11,13 +11,13 @@ import {
   DescriptionItem,
   DescriptionTitle,
 } from "@repo/ui/description";
-import { Drawer } from "@repo/ui/drawer";
 import { Loading } from "@repo/ui/loading";
 import { useState } from "react";
 
 import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 
 import { useIpModal } from "./ip-modal";
 
@@ -59,12 +59,22 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
   return (
     <>
       <Drawer
-        end
-        onClickOverlay={() => {
+        open={open}
+        direction="right"
+        shouldScaleBackground
+        onClose={() => {
           setOpen(false);
         }}
-        open={open}
-        side={
+      >
+        <DrawerTrigger asChild>
+          <span
+            className="cursor-pointer text-[#2962FF] hover:underline"
+            onClick={handleOpenDrawer}
+          >
+            {userId ? userId.slice(-6) : "--"}
+          </span>
+        </DrawerTrigger>
+        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
           <div className="flex h-full w-[400px] flex-col bg-white p-4">
             {isLoading ? (
               <div className="flex size-full items-center justify-center">
@@ -166,15 +176,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
               </>
             )}
           </div>
-        }
-        sideClassName="z-[50]"
-      >
-        <span
-          className="cursor-pointer text-[#2962FF] hover:underline"
-          onClick={handleOpenDrawer}
-        >
-          {userId ? userId.slice(-6) : "--"}
-        </span>
+        </DrawerContent>
       </Drawer>
       {IpModalComponent}
     </>

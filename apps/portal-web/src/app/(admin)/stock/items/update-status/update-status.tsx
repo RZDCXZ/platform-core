@@ -1,11 +1,11 @@
 "use client";
 
-import { Drawer } from "@repo/ui/drawer";
 import Image from "next/image";
 import React, { useRef, useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,13 +38,47 @@ export function UpdateStatus() {
   return (
     <>
       <Drawer
-        className="!w-fit"
-        end
-        onClickOverlay={() => {
+        open={open}
+        direction="right"
+        shouldScaleBackground
+        onClose={() => {
           setOpen(false);
         }}
-        open={open}
-        side={
+      >
+        <DrawerTrigger asChild>
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Button color="primary" size="sm">
+                修改销售状态
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {deviceStatusUiList.map((item) => (
+                <DropdownMenuItem
+                  key={item.value}
+                  onSelect={(e) => {
+                    e.stopPropagation();
+                    setValue("snList", []);
+                    setStatusToUpdate(item);
+                    setOpen(true);
+                  }}
+                >
+                  <div className="flex flex-nowrap items-center gap-3">
+                    <Image
+                      alt={item.text}
+                      className="size-[18px] max-w-none"
+                      height={100}
+                      src={item.icon}
+                      width={32}
+                    />
+                    <div className="whitespace-nowrap">{item.text}</div>
+                  </div>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </DrawerTrigger>
+        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
           <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
             <div className="flex-none font-medium">{`修改销售状态: ${statusToUpdate?.text}`}</div>
             <div className="grow overflow-y-scroll">
@@ -89,40 +123,7 @@ export function UpdateStatus() {
               </Button>
             </div>
           </div>
-        }
-        sideClassName="z-[50]"
-      >
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            <Button color="primary" size="sm">
-              修改销售状态
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            {deviceStatusUiList.map((item) => (
-              <DropdownMenuItem
-                key={item.value}
-                onSelect={(e) => {
-                  e.stopPropagation();
-                  setValue("snList", []);
-                  setStatusToUpdate(item);
-                  setOpen(true);
-                }}
-              >
-                <div className="flex flex-nowrap items-center gap-3">
-                  <Image
-                    alt={item.text}
-                    className="size-[18px] max-w-none"
-                    height={100}
-                    src={item.icon}
-                    width={32}
-                  />
-                  <div className="whitespace-nowrap">{item.text}</div>
-                </div>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        </DrawerContent>
       </Drawer>
       <BatchActionModal<UpdateStatusDto>
         columns={updateStatusColumns}

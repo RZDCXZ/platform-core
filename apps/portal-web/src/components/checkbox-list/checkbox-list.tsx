@@ -5,13 +5,13 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { Checkbox } from "@repo/ui/checkbox";
-import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { XIcon } from "@repo/ui/icons";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 
 // CheckboxListProps 支持泛型
 interface CheckboxListProps {
@@ -50,14 +50,51 @@ export function CheckboxList({
 
   return (
     <Drawer
-      className="!w-fit"
-      end
-      onClickOverlay={() => {
+      open={open}
+      direction="right"
+      shouldScaleBackground
+      onClose={() => {
         setCheckedOptions(normalizedValue);
         setOpen(false);
       }}
-      open={open}
-      side={
+    >
+      <DrawerTrigger asChild>
+        <div
+          className={cn(
+            "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
+            {
+              "bg-[#2962FF26]": normalizedValue.length > 0,
+              "bg-[#0000000D]": normalizedValue.length === 0,
+            },
+          )}
+        >
+          <div
+            className="flex flex-nowrap items-center justify-between gap-4 text-[14px]"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen(true);
+            }}
+          >
+            <div>{label}</div>
+            {normalizedValue.length > 0 && (
+              <Badge color="primary">{normalizedValue.length}</Badge>
+            )}
+          </div>
+          {normalizedValue.length > 0 && (
+            <Button
+              color="ghost"
+              onClick={() => {
+                onChange?.([]);
+                setCheckedOptions([]);
+              }}
+              size="sm"
+            >
+              <XIcon className="text-secondary" size={24} />
+            </Button>
+          )}
+        </div>
+      </DrawerTrigger>
+      <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
         <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
           <div className="flex-none font-semibold">{`筛选: ${label}`}</div>
           <div className="flex flex-nowrap items-center gap-2 pb-2 pt-4">
@@ -136,43 +173,7 @@ export function CheckboxList({
             </Button>
           </div>
         </div>
-      }
-      sideClassName="z-[50]"
-    >
-      <div
-        className={cn(
-          "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
-          {
-            "bg-[#2962FF26]": normalizedValue.length > 0,
-            "bg-[#0000000D]": normalizedValue.length === 0,
-          },
-        )}
-      >
-        <div
-          className="flex flex-nowrap items-center justify-between gap-4 text-[14px]"
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpen(true);
-          }}
-        >
-          <div>{label}</div>
-          {normalizedValue.length > 0 && (
-            <Badge color="primary">{normalizedValue.length}</Badge>
-          )}
-        </div>
-        {normalizedValue.length > 0 && (
-          <Button
-            color="ghost"
-            onClick={() => {
-              onChange?.([]);
-              setCheckedOptions([]);
-            }}
-            size="sm"
-          >
-            <XIcon className="text-secondary" size={24} />
-          </Button>
-        )}
-      </div>
+      </DrawerContent>
     </Drawer>
   );
 }

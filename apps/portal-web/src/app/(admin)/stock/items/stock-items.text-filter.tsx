@@ -1,13 +1,13 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { XIcon } from "@repo/ui/icons";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 
 interface StockItemTextFilterProps {
@@ -38,10 +38,14 @@ export function StockItemTextFilter({
 
   return (
     <Drawer
-      className="!w-fit"
-      end
       open={open}
-      side={
+      direction="right"
+      shouldScaleBackground
+      onClose={() => {
+        setOpen(false);
+      }}
+    >
+      <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
         <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
           <div className="flex-none font-semibold">{`筛选: ${label}`}</div>
           <div className="grow overflow-y-scroll">
@@ -85,43 +89,43 @@ export function StockItemTextFilter({
             </Button>
           </div>
         </div>
-      }
-      sideClassName="z-[50]"
-    >
-      <div
-        className={cn(
-          "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
-          {
-            "bg-[#2962FF26]": normalizedValue.length > 0,
-            "bg-[#0000000D]": normalizedValue.length === 0,
-          },
-        )}
-      >
+      </DrawerContent>
+      <DrawerTrigger asChild>
         <div
-          className="flex flex-nowrap items-center justify-between gap-2"
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpen(true);
-          }}
+          className={cn(
+            "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
+            {
+              "bg-[#2962FF26]": normalizedValue.length > 0,
+              "bg-[#0000000D]": normalizedValue.length === 0,
+            },
+          )}
         >
-          <div>{label}</div>
+          <div
+            className="flex flex-nowrap items-center justify-between gap-2"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen(true);
+            }}
+          >
+            <div>{label}</div>
+            {normalizedValue.length > 0 && (
+              <Badge color="primary">{normalizedValue.length}</Badge>
+            )}
+          </div>
           {normalizedValue.length > 0 && (
-            <Badge color="primary">{normalizedValue.length}</Badge>
+            <Button
+              color="ghost"
+              onClick={() => {
+                onChange?.([]);
+                setContent("");
+              }}
+              size="sm"
+            >
+              <XIcon className="text-secondary" size={24} />
+            </Button>
           )}
         </div>
-        {normalizedValue.length > 0 && (
-          <Button
-            color="ghost"
-            onClick={() => {
-              onChange?.([]);
-              setContent("");
-            }}
-            size="sm"
-          >
-            <XIcon className="text-secondary" size={24} />
-          </Button>
-        )}
-      </div>
+      </DrawerTrigger>
     </Drawer>
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 
-import { Drawer } from "@repo/ui/drawer";
 import { Download, Plus } from "@repo/ui/icons";
 
 import { useTrigger } from "@/app/(admin)/dce/chat-topic/trigger-info/use-trigger";
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import dayjs from "@/dayjs-config";
 import { permissions } from "@/lib/route";
@@ -21,46 +21,46 @@ export default function TriggerInfoDrawer() {
   const { createTriggerRef, exportVisible, setExportVisible, handleExport } =
     useTrigger();
 
-  const side = (
-    <div className="flex h-full w-[666px] flex-col gap-6 bg-white p-6 text-[14px]">
-      <div className="flex-none font-semibold">{`${chatTopic?.title} 的触发器`}</div>
-      <div className="flex items-center justify-start gap-6">
-        <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-          <Button
-            className="flex items-center justify-center gap-[10px] !outline-none"
-            onClick={() => createTriggerRef.current?.showModal()}
-            size="sm"
-          >
-            <Plus />
-            新建
-          </Button>
-        </PermissionGuard>
-
-        <Button
-          className="flex items-center justify-center gap-[10px]"
-          onClick={() => {
-            setExportVisible(true);
-          }}
-          size="sm"
-        >
-          <Download />
-          导出
-        </Button>
-      </div>
-      <TriggerEditTable />
-    </div>
-  );
-
   return (
-    <Drawer
-      end
-      side={side}
-      open={openDrawer}
-      className="z-50 !w-fit"
-      onClickOverlay={() => {
-        setOpenDrawer(false);
-      }}
-    >
+    <>
+      <Drawer
+        open={openDrawer}
+        direction="right"
+        shouldScaleBackground
+        onClose={() => {
+          setOpenDrawer(false);
+        }}
+      >
+        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
+          <div className="flex h-full w-[666px] flex-col gap-6 bg-white p-6 text-[14px]">
+            <div className="flex-none font-semibold">{`${chatTopic?.title} 的触发器`}</div>
+            <div className="flex items-center justify-start gap-6">
+              <PermissionGuard requiredPermissions={[permissions.dce.create]}>
+                <Button
+                  className="flex items-center justify-center gap-[10px] !outline-none"
+                  onClick={() => createTriggerRef.current?.showModal()}
+                  size="sm"
+                >
+                  <Plus />
+                  新建
+                </Button>
+              </PermissionGuard>
+
+              <Button
+                className="flex items-center justify-center gap-[10px]"
+                onClick={() => {
+                  setExportVisible(true);
+                }}
+                size="sm"
+              >
+                <Download />
+                导出
+              </Button>
+            </div>
+            <TriggerEditTable />
+          </div>
+        </DrawerContent>
+      </Drawer>
       <CreateTriggerModal />
       <DeleteTriggerModal />
       {exportVisible ? (
@@ -74,6 +74,6 @@ export default function TriggerInfoDrawer() {
           title="触发器导出"
         />
       ) : null}
-    </Drawer>
+    </>
   );
 }

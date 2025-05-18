@@ -1,6 +1,5 @@
 "use client";
 
-import { Drawer } from "@repo/ui/drawer";
 import { cn } from "@repo/ui/helpers";
 import { Menu as MenuIcon, PhoneCall } from "@repo/ui/icons";
 import { Menu, MenuDetails, MenuItem } from "@repo/ui/menu";
@@ -12,6 +11,7 @@ import { NotificationButton } from "@/app/(admin)/(layout)/components/notificati
 import { Logo } from "@/components/logo";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import { UserMenu } from "@/components/user-menu/user-menu";
 import type { PortalMenuItem } from "@/features/portal-website-config";
 
@@ -64,12 +64,24 @@ export function Topbar({
           <NavbarStart className="gap-2">
             <div className="flex-none lg:hidden">
               <Drawer
-                className="z-10"
-                onClickOverlay={() => {
+                open={drawerOpened}
+                direction="right"
+                shouldScaleBackground
+                onClose={() => {
                   setDrawerOpened(!drawerOpened);
                 }}
-                open={drawerOpened}
-                side={
+              >
+                <DrawerTrigger asChild>
+                  <Button
+                    color="ghost"
+                    onClick={() => {
+                      setDrawerOpened(true);
+                    }}
+                  >
+                    <MenuIcon className="inline-block text-xl" />
+                  </Button>
+                </DrawerTrigger>
+                <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
                   <Menu className="bg-base-100 text-base-content min-h-full w-80 gap-2 p-4">
                     <MenuItem className="font-medium">
                       <Logo
@@ -82,16 +94,7 @@ export function Topbar({
                       <NestedMenuItem item={item} key={`${index + 1}`} />
                     ))}
                   </Menu>
-                }
-              >
-                <Button
-                  color="ghost"
-                  onClick={() => {
-                    setDrawerOpened(true);
-                  }}
-                >
-                  <MenuIcon className="inline-block text-xl" />
-                </Button>
+                </DrawerContent>
               </Drawer>
             </div>
 

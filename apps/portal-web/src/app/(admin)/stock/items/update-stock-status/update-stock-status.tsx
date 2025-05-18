@@ -1,6 +1,5 @@
 "use client";
 
-import { Drawer } from "@repo/ui/drawer";
 import { FormLabel } from "@repo/ui/form";
 import { FormSelect } from "@repo/ui/forms";
 import Image from "next/image";
@@ -10,6 +9,7 @@ import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormContainer, FormItem } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -45,13 +45,49 @@ export function UpdateStockStatus() {
   return (
     <>
       <Drawer
-        className="!w-fit"
-        end
-        onClickOverlay={() => {
+        open={open}
+        direction="right"
+        shouldScaleBackground
+        onClose={() => {
           setOpen(false);
         }}
-        open={open}
-        side={
+      >
+        <DrawerTrigger asChild>
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Button color="primary" size="sm">
+                修改库存状态
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {deviceStockStatusUiList.map((item) => (
+                <DropdownMenuItem
+                  key={item.value}
+                  onSelect={(e) => {
+                    e.stopPropagation();
+                    setValue("snList", []);
+                    setValue("outboundType", "WHOLESALE");
+                    setValue("resellerId", "");
+                    setStatusToUpdate(item);
+                    setOpen(true);
+                  }}
+                >
+                  <div className="flex flex-nowrap items-center gap-3">
+                    <Image
+                      alt={item.actionText}
+                      className="size-[18px] max-w-none"
+                      height={100}
+                      src={item.icon}
+                      width={32}
+                    />
+                    <div className="whitespace-nowrap">{item.actionText}</div>
+                  </div>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </DrawerTrigger>
+        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
           <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
             <div className="flex-none pb-4 font-medium">{`设备${statusToUpdate?.actionText}`}</div>
             <div className="grow space-y-3 overflow-y-scroll">
@@ -141,42 +177,7 @@ export function UpdateStockStatus() {
               </Button>
             </div>
           </div>
-        }
-        sideClassName="z-[50]"
-      >
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            <Button color="primary" size="sm">
-              修改库存状态
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            {deviceStockStatusUiList.map((item) => (
-              <DropdownMenuItem
-                key={item.value}
-                onSelect={(e) => {
-                  e.stopPropagation();
-                  setValue("snList", []);
-                  setValue("outboundType", "WHOLESALE");
-                  setValue("resellerId", "");
-                  setStatusToUpdate(item);
-                  setOpen(true);
-                }}
-              >
-                <div className="flex flex-nowrap items-center gap-3">
-                  <Image
-                    alt={item.actionText}
-                    className="size-[18px] max-w-none"
-                    height={100}
-                    src={item.icon}
-                    width={32}
-                  />
-                  <div className="whitespace-nowrap">{item.actionText}</div>
-                </div>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        </DrawerContent>
       </Drawer>
       <BatchActionModal<UpdateStockStatusDto>
         columns={updateStockStatusColumns}
