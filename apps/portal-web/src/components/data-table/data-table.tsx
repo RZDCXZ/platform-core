@@ -1,7 +1,6 @@
 "use client";
 
 import { LoadingOverlay } from "@repo/ui/loading";
-import { Pagination } from "@repo/ui/pagination";
 import {
   flexRender,
   getCoreRowModel,
@@ -16,6 +15,7 @@ import {
 } from "lucide-react";
 import { forwardRef, useImperativeHandle, useState } from "react";
 
+import { ControlledPagination } from "@/components/controlled-pagination";
 import {
   Table,
   TableBody,
@@ -190,7 +190,7 @@ const DataTable = forwardRef(
           </Table>
         </LoadingOverlay>
         {showPagination ? (
-          <Pagination
+          <ControlledPagination
             current={table.getState().pagination.pageIndex}
             onPageChange={(index: number, size: number) => {
               table.setPageIndex(index);

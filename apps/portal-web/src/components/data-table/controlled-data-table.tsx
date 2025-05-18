@@ -17,7 +17,6 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { LoadingOverlay } from "@repo/ui/loading";
-import { Pagination } from "@repo/ui/pagination";
 import {
   flexRender,
   getCoreRowModel,
@@ -38,6 +37,7 @@ import {
   type ForwardedRef,
 } from "react";
 
+import { ControlledPagination } from "@/components/controlled-pagination";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -330,7 +330,7 @@ const ControlledDataTable = forwardRef(
           </DndContext>
         </LoadingOverlay>
         {showPagination ? (
-          <Pagination
+          <ControlledPagination
             current={pageIndex}
             onPageChange={onPageChange}
             pageSize={pageSize}
