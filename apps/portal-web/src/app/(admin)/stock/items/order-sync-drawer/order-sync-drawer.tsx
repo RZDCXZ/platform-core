@@ -4,7 +4,7 @@ import { FormLabel } from "@repo/ui/form";
 import { UploadIcon } from "@repo/ui/icons";
 import { Select } from "@repo/ui/select";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormItem } from "@/components/edit-form";
@@ -21,7 +21,6 @@ interface OrderSyncDrawerProps {
 }
 
 export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
-  const modalRef = useRef<HTMLDialogElement>(null);
   const [showModal, setShowModal] = useState(false);
 
   const {
@@ -150,7 +149,6 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
       <BatchActionModal<OrderData>
         columns={columns}
         isOpen={showModal}
-        modalRef={modalRef}
         onClose={handleModalClose}
         processItem={processItemLogic}
         rawData={parsedData}

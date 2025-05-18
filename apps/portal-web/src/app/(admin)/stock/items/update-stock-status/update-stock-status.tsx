@@ -3,7 +3,7 @@
 import { FormLabel } from "@repo/ui/form";
 import { FormSelect } from "@repo/ui/forms";
 import Image from "next/image";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
@@ -28,7 +28,6 @@ import type { UpdateStockStatusDto } from "./use-update-stock-status";
 export function UpdateStockStatus() {
   const [open, setOpen] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const modalRef = useRef<HTMLDialogElement>(null);
   const {
     watch,
     setValue,
@@ -182,7 +181,6 @@ export function UpdateStockStatus() {
       <BatchActionModal<UpdateStockStatusDto>
         columns={updateStockStatusColumns}
         isOpen={showProcess}
-        modalRef={modalRef}
         onClose={() => {
           setShowProcess(false);
         }}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,6 @@ import type { UpdateStatusDto } from "./use-update-status";
 export function UpdateStatus() {
   const [open, setOpen] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const modalRef = useRef<HTMLDialogElement>(null);
   const {
     watch,
     setValue,
@@ -128,7 +127,6 @@ export function UpdateStatus() {
       <BatchActionModal<UpdateStatusDto>
         columns={updateStatusColumns}
         isOpen={showProcess}
-        modalRef={modalRef}
         onClose={() => {
           setShowProcess(false);
         }}
