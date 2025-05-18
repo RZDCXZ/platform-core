@@ -1,16 +1,17 @@
 import { Eye } from "@repo/ui/icons";
-import {
-  Table,
-  TableBody,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@repo/ui/table";
 import Link from "next/link";
 
 import { PageContainer } from "@/components/page-container";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { listDevice } from "@/features/device";
 import { routes } from "@/lib/route";
 
@@ -41,19 +42,19 @@ async function SnListPage(props: {
           <div className="text-[14px]">
             请选择订单号 {params.salesOrderNo} 下的设备：
           </div>
-          <Table size="md">
+          <Table>
             <TableHeader className="bg-gray-100 !text-[14px] !text-black">
-              <TableHead>
-                <div>设备 SN</div>
-                <div>操作</div>
-              </TableHead>
+              <TableRow>
+                <TableHead>设备 SN</TableHead>
+                <TableHead>操作</TableHead>
+              </TableRow>
             </TableHeader>
 
             <TableBody>
               {snList.map((sn) => (
                 <TableRow key={sn}>
-                  <div>{sn}</div>
-                  <div>
+                  <TableCell>{sn}</TableCell>
+                  <TableCell>
                     <Link
                       aria-label="Show sn detail"
                       href={routes.apps.snLookup.order.sn.baseInfo.path(
@@ -65,7 +66,7 @@ async function SnListPage(props: {
                         <Eye className="text-base-content/70" size={24} />
                       </Button>
                     </Link>
-                  </div>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

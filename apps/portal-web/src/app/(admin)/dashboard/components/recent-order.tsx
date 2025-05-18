@@ -5,7 +5,6 @@ import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/helpers";
 import { Download, Eye, Trash } from "@repo/ui/icons";
 import { maskClassesFn } from "@repo/ui/mask";
-import { Table, TableBody, TableHead, TableRow } from "@repo/ui/table";
 import Image from "next/image";
 import { useMemo } from "react";
 
@@ -13,6 +12,14 @@ import type { IEcommerceDashboardOrder } from "@/app/(admin)/dashboard/ecommerce
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
   const { orderTableSelected, onOrderTableSelection } = useEcommerceDashboard();
@@ -29,52 +36,62 @@ function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
         onOrderTableSelection(order.id);
       }}
     >
-      <Checkbox
-        aria-label="checked-order"
-        checked={checked}
-        id={`checked-order-${order.id}`}
-        // onChange={() => {}}
-        size="xs"
-      />
-
-      <div className="flex items-center space-x-3 truncate">
-        <Image
-          alt="order image"
-          className={cn(
-            "bg-base-content/10 size-8",
-            maskClassesFn({ variant: "squircle" }),
-          )}
-          height={32}
-          src={order.image}
-          width={32}
+      <TableCell>
+        <Checkbox
+          aria-label="checked-order"
+          checked={checked}
+          id={`checked-order-${order.id}`}
+          // onChange={() => {}}
+          size="xs"
         />
+      </TableCell>
 
-        <p className="line-clamp-2 font-medium">{order.name}</p>
-      </div>
+      <TableCell>
+        <div className="flex items-center space-x-3 truncate">
+          <Image
+            alt="order image"
+            className={cn(
+              "bg-base-content/10 size-8",
+              maskClassesFn({ variant: "squircle" }),
+            )}
+            height={32}
+            src={order.image}
+            width={32}
+          />
 
-      <div>
-        <div className="font-medium">
-          {currencyHelper.sign}
-          {order.amount}
+          <p className="line-clamp-2 font-medium">{order.name}</p>
         </div>
-      </div>
-      <div className="text-nowrap text-xs">{formatted(order.date)}</div>
-      <div>
+      </TableCell>
+      <TableCell>
+        <div>
+          <div className="font-medium">
+            {currencyHelper.sign}
+            {order.amount}
+          </div>
+        </div>
+      </TableCell>
+      <TableCell>
+        <div className="text-nowrap text-xs">{formatted(order.date)}</div>
+      </TableCell>
+      <TableCell>
         <StatusWidget status={order.status} />
-      </div>
-      <div className="flex items-center">
-        <Button aria-label="Show product" color="ghost" size="sm">
-          <Eye className="text-base-content/70" size={20} />
-        </Button>
-        <Button
-          aria-label="Delete product"
-          className="text-error/70 hover:bg-error/20"
-          color="ghost"
-          size="sm"
-        >
-          <Trash size={20} />
-        </Button>
-      </div>
+      </TableCell>
+      <TableCell>
+        {" "}
+        <div className="flex items-center">
+          <Button aria-label="Show product" color="ghost" size="sm">
+            <Eye className="text-base-content/70" size={20} />
+          </Button>
+          <Button
+            aria-label="Delete product"
+            className="text-error/70 hover:bg-error/20"
+            color="ghost"
+            size="sm"
+          >
+            <Trash size={20} />
+          </Button>
+        </div>
+      </TableCell>
     </TableRow>
   );
 }
@@ -127,33 +144,27 @@ function DashboardRecentOrder() {
         </div>
         <div className="overflow-auto">
           <Table className="rounded-box">
-            <TableHead>
-              <Checkbox
-                aria-label="checked-all-order"
-                checked={orderTableSelectionState === "all"}
-                indeterminate={orderTableSelectionState === "indeterminate"}
-                onChange={() => {
-                  onOrderTableAllSelection();
-                }}
-                size="xs"
-              />
-
-              <span className="text-base-content/80 text-sm font-medium">
-                Product
-              </span>
-              <span className="text-base-content/80 text-sm font-medium">
-                Price
-              </span>
-              <span className="text-base-content/80 text-sm font-medium">
-                Date
-              </span>
-              <span className="text-base-content/80 text-sm font-medium">
-                Status
-              </span>
-              <span className="text-base-content/80 text-sm font-medium">
-                Action
-              </span>
-            </TableHead>
+            <TableHeader>
+              <TableRow>
+                <TableHead>
+                  {" "}
+                  <Checkbox
+                    aria-label="checked-all-order"
+                    checked={orderTableSelectionState === "all"}
+                    indeterminate={orderTableSelectionState === "indeterminate"}
+                    onChange={() => {
+                      onOrderTableAllSelection();
+                    }}
+                    size="xs"
+                  />
+                </TableHead>
+                <TableHead>Product</TableHead>
+                <TableHead>Price</TableHead>
+                <TableHead>Date</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Action</TableHead>
+              </TableRow>
+            </TableHeader>
 
             <TableBody>
               {orders.map((order, index) => (
