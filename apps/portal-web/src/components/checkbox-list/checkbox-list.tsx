@@ -10,7 +10,13 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 // CheckboxListProps 支持泛型
@@ -49,16 +55,14 @@ export function CheckboxList({
   }, [normalizedValue]);
 
   return (
-    <Drawer
+    <Sheet
       open={open}
-      direction="right"
-      shouldScaleBackground
-      onClose={() => {
+      onOpenChange={() => {
         setCheckedOptions(normalizedValue);
         setOpen(false);
       }}
     >
-      <DrawerTrigger asChild>
+      <SheetTrigger asChild>
         <div
           className={cn(
             "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
@@ -93,10 +97,12 @@ export function CheckboxList({
             </Button>
           )}
         </div>
-      </DrawerTrigger>
-      <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
-        <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
-          <div className="flex-none font-semibold">{`筛选: ${label}`}</div>
+      </SheetTrigger>
+      <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
+        <div className="flex h-full w-96 flex-col p-4 text-[14px]">
+          <SheetHeader>
+            <SheetTitle>{`筛选: ${label}`}</SheetTitle>
+          </SheetHeader>
           <div className="flex flex-nowrap items-center gap-2 pb-2 pt-4">
             <Checkbox
               checked={checkedOptions.length === options.length}
@@ -173,7 +179,7 @@ export function CheckboxList({
             </Button>
           </div>
         </div>
-      </DrawerContent>
-    </Drawer>
+      </SheetContent>
+    </Sheet>
   );
 }

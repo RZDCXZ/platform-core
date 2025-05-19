@@ -17,7 +17,7 @@ import {
 } from "@/components/description";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 import { useIpModal } from "./ip-modal";
 
@@ -58,24 +58,22 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
 
   return (
     <>
-      <Drawer
+      <Sheet
         open={open}
-        direction="right"
-        shouldScaleBackground
-        onClose={() => {
+        onOpenChange={() => {
           setOpen(false);
         }}
       >
-        <DrawerTrigger asChild>
+        <SheetTrigger asChild>
           <span
             className="cursor-pointer text-[#2962FF] hover:underline"
             onClick={handleOpenDrawer}
           >
             {userId ? userId.slice(-6) : "--"}
           </span>
-        </DrawerTrigger>
-        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
-          <div className="flex h-full w-[400px] flex-col bg-white p-4">
+        </SheetTrigger>
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
+          <div className="flex h-full w-[400px] flex-col p-4">
             {isLoading ? (
               <div className="flex size-full items-center justify-center">
                 <Loading color="primary" />
@@ -176,8 +174,8 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
               </>
             )}
           </div>
-        </DrawerContent>
-      </Drawer>
+        </SheetContent>
+      </Sheet>
       {IpModalComponent}
     </>
   );

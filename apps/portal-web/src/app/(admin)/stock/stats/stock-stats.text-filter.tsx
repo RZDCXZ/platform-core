@@ -6,7 +6,13 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { cn } from "@/lib/utils";
 
@@ -37,16 +43,14 @@ export function StockStatsTextFilter({
   }, [normalizedValue]);
 
   return (
-    <Drawer
+    <Sheet
       open={open}
-      direction="right"
-      shouldScaleBackground
-      onClose={() => {
+      onOpenChange={() => {
         setOpen(false);
         setContent(normalizedValue.join("\n"));
       }}
     >
-      <DrawerTrigger asChild>
+      <SheetTrigger asChild>
         <div
           className={cn(
             "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
@@ -81,10 +85,12 @@ export function StockStatsTextFilter({
             </Button>
           )}
         </div>
-      </DrawerTrigger>
-      <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
-        <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
-          <div className="flex-none font-semibold">{`筛选: ${label}`}</div>
+      </SheetTrigger>
+      <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
+        <div className="flex h-full w-96 flex-col p-4 text-[14px]">
+          <SheetHeader>
+            <SheetTitle>{`筛选: ${label}`}</SheetTitle>
+          </SheetHeader>
           <div className="grow overflow-y-scroll">
             <UploadableTextarea
               label={label}
@@ -128,7 +134,7 @@ export function StockStatsTextFilter({
             </Button>
           </div>
         </div>
-      </DrawerContent>
-    </Drawer>
+      </SheetContent>
+    </Sheet>
   );
 }

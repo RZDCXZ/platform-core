@@ -5,13 +5,19 @@ import React, { useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStatusUiList } from "@/features/device";
 
@@ -36,15 +42,13 @@ export function UpdateStatus() {
   } = useUpdateStatus();
   return (
     <>
-      <Drawer
+      <Sheet
         open={open}
-        direction="right"
-        shouldScaleBackground
-        onClose={() => {
+        onOpenChange={() => {
           setOpen(false);
         }}
       >
-        <DrawerTrigger asChild>
+        <SheetTrigger asChild>
           <DropdownMenu>
             <DropdownMenuTrigger>
               <Button color="primary" size="sm">
@@ -76,10 +80,12 @@ export function UpdateStatus() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-        </DrawerTrigger>
-        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
-          <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
-            <div className="flex-none font-medium">{`修改销售状态: ${statusToUpdate?.text}`}</div>
+        </SheetTrigger>
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
+          <div className="flex h-full w-96 flex-col p-4 text-[14px]">
+            <SheetHeader>
+              <SheetTitle>{`修改销售状态: ${statusToUpdate?.text}`}</SheetTitle>
+            </SheetHeader>
             <div className="grow overflow-y-scroll">
               <UploadableTextarea
                 label="sn"
@@ -122,8 +128,8 @@ export function UpdateStatus() {
               </Button>
             </div>
           </div>
-        </DrawerContent>
-      </Drawer>
+        </SheetContent>
+      </Sheet>
       <BatchActionModal<UpdateStatusDto>
         columns={updateStatusColumns}
         isOpen={showProcess}

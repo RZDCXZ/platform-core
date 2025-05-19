@@ -6,7 +6,12 @@ import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent } from "@/components/ui/drawer";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import dayjs from "@/dayjs-config";
 import { permissions } from "@/lib/route";
@@ -23,17 +28,18 @@ export default function TriggerInfoDrawer() {
 
   return (
     <>
-      <Drawer
+      <Sheet
         open={openDrawer}
-        direction="right"
-        shouldScaleBackground
-        onClose={() => {
+        onOpenChange={() => {
           setOpenDrawer(false);
         }}
       >
-        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
-          <div className="flex h-full w-[666px] flex-col gap-6 bg-white p-6 text-[14px]">
-            <div className="flex-none font-semibold">{`${character?.name} 的触发器`}</div>
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none">
+          <div className="flex h-full flex-col gap-6 p-6 text-[14px]">
+            <SheetHeader>
+              <SheetTitle>{`${character?.name} 的触发器`}</SheetTitle>
+            </SheetHeader>
+
             <div className="flex items-center justify-start gap-6">
               <PermissionGuard requiredPermissions={[permissions.dce.create]}>
                 <Button
@@ -61,8 +67,8 @@ export default function TriggerInfoDrawer() {
             </div>
             <TriggerEditTable />
           </div>
-        </DrawerContent>
-      </Drawer>
+        </SheetContent>
+      </Sheet>
       <CreateTriggerModal />
       <DeleteTriggerModal />
       {exportVisible ? (

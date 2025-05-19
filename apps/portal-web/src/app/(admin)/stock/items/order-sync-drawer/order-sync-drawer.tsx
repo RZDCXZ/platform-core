@@ -9,7 +9,12 @@ import { useState } from "react";
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormItem } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent } from "@/components/ui/drawer";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
 import { columns } from "./modal-table-columns";
@@ -54,18 +59,18 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
 
   return (
     <>
-      <Drawer
+      <Sheet
         open={isOpen}
-        direction="right"
-        shouldScaleBackground
-        onClose={() => {
+        onOpenChange={() => {
           handleCancel();
         }}
       >
-        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
-          <div className="flex h-full w-[380px] flex-col !bg-white text-[14px]">
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
+          <div className="flex h-full w-[380px] flex-col text-[14px]">
             <div className="flex-1">
-              <div className="text-md px-6 py-4 font-bold">零售数据同步</div>
+              <SheetHeader>
+                <SheetTitle>零售数据同步</SheetTitle>
+              </SheetHeader>
               <form className="px-6 py-4">
                 <FormItem>
                   <FormLabel className="flex !justify-start" title="类型：">
@@ -143,8 +148,8 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
               </Button>
             </div>
           </div>
-        </DrawerContent>
-      </Drawer>
+        </SheetContent>
+      </Sheet>
 
       <BatchActionModal<OrderData>
         columns={columns}

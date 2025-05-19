@@ -10,7 +10,7 @@ import { NotificationButton } from "@/app/(admin)/(layout)/components/notificati
 import { Logo } from "@/components/logo";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { UserMenu } from "@/components/user-menu/user-menu";
 import type { PortalMenuItem } from "@/features/portal-website-config";
 import { cn } from "@/lib/utils";
@@ -63,15 +63,13 @@ export function Topbar({
         <Navbar className="!min-h-[56px] !p-0">
           <NavbarStart className="gap-2">
             <div className="flex-none lg:hidden">
-              <Drawer
+              <Sheet
                 open={drawerOpened}
-                direction="right"
-                shouldScaleBackground
-                onClose={() => {
+                onOpenChange={() => {
                   setDrawerOpened(!drawerOpened);
                 }}
               >
-                <DrawerTrigger asChild>
+                <SheetTrigger asChild>
                   <Button
                     color="ghost"
                     onClick={() => {
@@ -80,8 +78,8 @@ export function Topbar({
                   >
                     <MenuIcon className="inline-block text-xl" />
                   </Button>
-                </DrawerTrigger>
-                <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
+                </SheetTrigger>
+                <SheetContent className="left-auto right-0 top-0 mt-0 rounded-none">
                   <Menu className="bg-base-100 text-base-content min-h-full w-80 gap-2 p-4">
                     <MenuItem className="font-medium">
                       <Logo
@@ -94,8 +92,8 @@ export function Topbar({
                       <NestedMenuItem item={item} key={`${index + 1}`} />
                     ))}
                   </Menu>
-                </DrawerContent>
-              </Drawer>
+                </SheetContent>
+              </Sheet>
             </div>
 
             <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />

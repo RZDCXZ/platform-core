@@ -9,13 +9,19 @@ import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { FormContainer, FormItem } from "@/components/edit-form";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStockStatusUiList } from "@/features/device";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
@@ -43,15 +49,13 @@ export function UpdateStockStatus() {
   const { resellers } = useStockItem();
   return (
     <>
-      <Drawer
+      <Sheet
         open={open}
-        direction="right"
-        shouldScaleBackground
-        onClose={() => {
+        onOpenChange={() => {
           setOpen(false);
         }}
       >
-        <DrawerTrigger asChild>
+        <SheetTrigger asChild>
           <DropdownMenu>
             <DropdownMenuTrigger>
               <Button color="primary" size="sm">
@@ -85,10 +89,12 @@ export function UpdateStockStatus() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-        </DrawerTrigger>
-        <DrawerContent className="left-auto right-0 top-0 mt-0 rounded-none">
-          <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
-            <div className="flex-none pb-4 font-medium">{`设备${statusToUpdate?.actionText}`}</div>
+        </SheetTrigger>
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
+          <div className="flex h-full w-96 flex-col p-4 text-[14px]">
+            <SheetHeader>
+              <SheetTitle>{`设备${statusToUpdate?.actionText}`}</SheetTitle>
+            </SheetHeader>
             <div className="grow space-y-3 overflow-y-scroll">
               {statusToUpdate?.value === "STOCK_OUT" && (
                 <FormContainer className="lg:grid-cols-1">
@@ -176,8 +182,8 @@ export function UpdateStockStatus() {
               </Button>
             </div>
           </div>
-        </DrawerContent>
-      </Drawer>
+        </SheetContent>
+      </Sheet>
       <BatchActionModal<UpdateStockStatusDto>
         columns={updateStockStatusColumns}
         isOpen={showProcess}
