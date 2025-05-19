@@ -1,9 +1,9 @@
 "use client";
 
-import { Input } from "@repo/ui/input";
 import { useState } from "react";
 
 import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
+import { ControlledInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 
 function SnSearch() {
@@ -14,15 +14,17 @@ function SnSearch() {
     <div className="flex items-center justify-center">
       <div className="flex h-8 flex-col items-center justify-start gap-2">
         <div className="flex items-center justify-center gap-2">
-          <Input
-            className="focus:!outline-0 lg:w-[512px]"
+          <ControlledInput
             onChange={(e) => {
               setIsError(false);
               setSn(e.target.value);
             }}
             placeholder="请输入 SN 号"
-            showClear
-            size="sm"
+            allowClear
+            className={{
+              wrapper: "lg:w-[512px]",
+            }}
+            value={sn}
           />
           <Button
             color="primary"
@@ -34,7 +36,7 @@ function SnSearch() {
                 setIsError(true);
               }
             }}
-            size="sm"
+            size="lg"
           >
             检索
           </Button>

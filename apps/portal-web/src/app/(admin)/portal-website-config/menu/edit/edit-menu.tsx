@@ -1,12 +1,13 @@
 "use client";
 
-import { FormInput } from "@repo/ui/forms";
 import { Check, Plus, X, Loader2 } from "lucide-react";
-import { useFieldArray, FormProvider, useFormContext } from "react-hook-form";
+import { useFieldArray, useFormContext } from "react-hook-form";
 
 import { FormAction, FormContainer } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
 import { permissions } from "@/lib/route";
 
 import { useEditPortalMenu } from "./use-edit-menu";
@@ -21,7 +22,7 @@ export function EditPortalMenu() {
   });
 
   return (
-    <FormProvider {...formMethods}>
+    <Form {...formMethods}>
       <form onSubmit={onSubmit}>
         <FormContainer className="w-1/2 !grid-cols-1">
           {/* 新增一级菜单 */}
@@ -52,30 +53,19 @@ export function EditPortalMenu() {
                   <div className="grid flex-1 grid-cols-3">
                     <div>
                       <FormInput
-                        borderOffset={false}
-                        bordered={false}
-                        className="w-full focus:!border-transparent focus:!outline-0"
                         control={control}
-                        data-cy="menu-title-input"
                         id={`items.${index}.title`}
                         name={`items.${index}.title`}
                         placeholder="请输入菜单名"
-                        size="sm"
-                        wrapperClassName="!border-r-0 !rounded-br-none !rounded-tr-none"
                       />
                     </div>
                     <div className="col-span-2">
                       <FormInput
-                        borderOffset={false}
-                        bordered={false}
-                        className="w-full focus:!border-transparent focus:!outline-0"
                         control={control}
                         data-cy="menu-url-input"
                         id={`items.${index}.url`}
                         name={`items.${index}.url`}
                         placeholder="请输入跳转链接"
-                        size="sm"
-                        wrapperClassName="!rounded-bl-none !rounded-tl-none"
                       />
                     </div>
                   </div>
@@ -126,7 +116,7 @@ export function EditPortalMenu() {
           </Button>
         </FormAction>
       </form>
-    </FormProvider>
+    </Form>
   );
 }
 
@@ -177,28 +167,18 @@ function MenuItemField({
               <div className="grid flex-1 grid-cols-3">
                 <div>
                   <FormInput
-                    borderOffset={false}
-                    bordered={false}
-                    className="w-full focus:!border-transparent focus:!outline-0"
                     control={control}
                     id={`${parentName}.${nestIndex}.children.${index}.title`}
                     name={`${parentName}.${nestIndex}.children.${index}.title`}
                     placeholder="请输入菜单名"
-                    size="sm"
-                    wrapperClassName="!border-r-0 !rounded-br-none !rounded-tr-none"
                   />
                 </div>
                 <div className="col-span-2">
                   <FormInput
-                    borderOffset={false}
-                    bordered={false}
-                    className="w-full focus:!border-transparent focus:!outline-0"
                     control={control}
                     id={`${parentName}.${nestIndex}.children.${index}.url`}
                     name={`${parentName}.${nestIndex}.children.${index}.url`}
                     placeholder="请输入跳转链接"
-                    size="sm"
-                    wrapperClassName="!rounded-bl-none !rounded-tl-none"
                   />
                 </div>
               </div>

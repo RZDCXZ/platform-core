@@ -31,7 +31,7 @@ const useHook = ({ scopes }: HookProp) => {
     [scopes],
   );
 
-  const { control, handleSubmit, setError } = useForm<CreatePartnerSchemaType>({
+  const form = useForm<CreatePartnerSchemaType>({
     resolver: zodResolver(createPartnerSchema),
     defaultValues: {
       name: "",
@@ -39,6 +39,8 @@ const useHook = ({ scopes }: HookProp) => {
       loginNsKey: "",
     },
   });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -67,7 +69,7 @@ const useHook = ({ scopes }: HookProp) => {
   };
 
   return {
-    control,
+    form,
     onSubmit,
     handleCancel,
     isLoading,

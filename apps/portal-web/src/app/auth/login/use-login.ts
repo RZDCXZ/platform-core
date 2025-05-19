@@ -24,7 +24,7 @@ const useLogin = () => {
 
   type LoginSchemaType = z.infer<typeof loginSchema>;
 
-  const methods = useForm<LoginSchemaType>({
+  const form = useForm<LoginSchemaType>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
@@ -33,8 +33,7 @@ const useLogin = () => {
     },
   });
 
-  const { control, handleSubmit, setError } = methods;
-  const { setValue } = methods;
+  const { handleSubmit, setError, setValue } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -91,7 +90,7 @@ const useLogin = () => {
     isLoading,
     loginFailed,
     partnerNotFound,
-    control,
+    form,
     onSubmit,
     setValue,
     getLoginNsKeyByEmailDomain,

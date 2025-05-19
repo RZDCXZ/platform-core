@@ -182,13 +182,7 @@ const useHook = ({
     },
   ];
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-  } = useForm<SearchCharacterSchemaType>({
+  const filterForm = useForm<SearchCharacterSchemaType>({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
       id: "",
@@ -197,6 +191,8 @@ const useHook = ({
       status: undefined,
     },
   });
+
+  const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchCharacterSchemaType>(
@@ -241,7 +237,7 @@ const useHook = ({
     sortList,
     setSortList,
     tagsOptions,
-    filterControl,
+    filterForm,
     statusOptions,
     reset,
     handleSearch,

@@ -4,7 +4,7 @@ import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
 import { Menu } from "lucide-react";
 
 import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
-import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
+// import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
 import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/components/user-menu";
@@ -39,7 +39,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
         >
           <Menu className="inline-block" size={20} />
         </Button>
-        <SearchButton />
+        {/* <SearchButton /> */}
       </NavbarStart>
       <NavbarCenter />
       <NavbarEnd className="gap-1.5">

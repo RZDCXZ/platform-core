@@ -29,14 +29,14 @@ const useHook = ({ myInfo }: EditUserProfileProps) => {
 
   type FormSchemaType = z.infer<typeof formSchema>;
 
-  const { control, formState, handleSubmit, setError } =
-    useForm<FormSchemaType>({
-      resolver: zodResolver(formSchema),
-      defaultValues: {
-        nickname: myInfo?.nickname || "",
-        avatar: myInfo?.avatar || "",
-      },
-    });
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      nickname: myInfo?.nickname || "",
+      avatar: myInfo?.avatar || "",
+    },
+  });
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -65,8 +65,7 @@ const useHook = ({ myInfo }: EditUserProfileProps) => {
   };
 
   return {
-    formState,
-    control,
+    form,
     onSubmit,
     handleCancel,
     myInfo,

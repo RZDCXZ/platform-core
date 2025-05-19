@@ -1,27 +1,25 @@
 "use client";
 
-import { FormInput, FormSelect } from "@repo/ui/forms";
+import { FormSelect } from "@repo/ui/forms";
 
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+import { FormInput } from "@/components/forms/input";
 import { SearchForm } from "@/components/search-form";
 
 function ChatTopicTechInfoSearchBar() {
-  const { filterControl, reset, handleSearch, tunedLlmOptions } =
-    useChatTopic();
+  const { filterForm, reset, handleSearch, tunedLlmOptions } = useChatTopic();
   const safeTunedLlmOptions = tunedLlmOptions ?? [];
   const techColumns = [
     {
       label: "标题",
-      name: "title",
+      name: "title_like",
       renderComponent: (
         <FormInput
-          className="w-full grow !border-0 text-base focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="title_like"
           name="title_like"
           placeholder="标题"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -31,7 +29,7 @@ function ChatTopicTechInfoSearchBar() {
       renderComponent: (
         <FormSelect
           className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="tunedLLMId"
           name="tunedLLMId"
           options={safeTunedLlmOptions}
@@ -48,6 +46,7 @@ function ChatTopicTechInfoSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

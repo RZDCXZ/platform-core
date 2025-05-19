@@ -20,14 +20,15 @@ const useHook = ({ reseller }: HookProp) => {
   const toaster = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const { control, handleSubmit, setError, formState } =
-    useForm<EditResellerSchemaType>({
-      resolver: zodResolver(editResellerSchema),
-      defaultValues: {
-        name: reseller.name,
-        description: reseller.description,
-      },
-    });
+  const form = useForm<EditResellerSchemaType>({
+    resolver: zodResolver(editResellerSchema),
+    defaultValues: {
+      name: reseller.name,
+      description: reseller.description,
+    },
+  });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -54,11 +55,10 @@ const useHook = ({ reseller }: HookProp) => {
   };
 
   return {
-    control,
     onSubmit,
     handleCancel,
     isLoading,
-    formState,
+    form,
   };
 };
 

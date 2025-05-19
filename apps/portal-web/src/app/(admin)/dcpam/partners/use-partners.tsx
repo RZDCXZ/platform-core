@@ -32,13 +32,7 @@ const useHook = ({
 }: HookProp) => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const {
-    control: filterControl,
-    setValue,
-    getValues,
-    reset,
-    handleSubmit,
-  } = useForm({
+  const filterForm = useForm({
     defaultValues: {
       name_like: "",
       fullName_like: "",
@@ -48,6 +42,8 @@ const useHook = ({
       contactNum: "",
     },
   });
+  const { setValue, getValues, reset, handleSubmit } = filterForm;
+
   useEffect(() => {
     parseAndSetFormValues<SearchPartnerSchemaType>(
       searchParams,
@@ -86,7 +82,7 @@ const useHook = ({
   return {
     reset,
     partners,
-    filterControl,
+    filterForm,
     handleSearch,
     handlePageChange,
     handleSortChange,

@@ -6,7 +6,7 @@ import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { SearchForm } from "@/components/search-form";
 
 function BaseInfoSearchBar() {
-  const { filterControl, reset, handleSearch, tagOptions, genderOptions } =
+  const { filterForm, reset, handleSearch, tagOptions, genderOptions } =
     useCharacter();
   const baseColumns = [
     {
@@ -15,7 +15,7 @@ function BaseInfoSearchBar() {
       renderComponent: (
         <FormSelect
           className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="gender"
           name="gender"
           options={genderOptions}
@@ -31,7 +31,7 @@ function BaseInfoSearchBar() {
       renderComponent: (
         <FormSelect
           className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="tagIds"
           isMulti
           name="tagIds"
@@ -50,6 +50,7 @@ function BaseInfoSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

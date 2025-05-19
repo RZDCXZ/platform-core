@@ -28,14 +28,15 @@ const useHook = ({ warehouseList, id }: HookProp) => {
 
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  const { control, handleSubmit, setError, reset } =
-    useForm<WdtWarehouseEditSchemaType>({
-      resolver: zodResolver(wdtWarehouseEditSchema),
-      defaultValues: {
-        type: "",
-        name: "",
-      },
-    });
+  const form = useForm<WdtWarehouseEditSchemaType>({
+    resolver: zodResolver(wdtWarehouseEditSchema),
+    defaultValues: {
+      type: "",
+      name: "",
+    },
+  });
+
+  const { handleSubmit, setError, reset } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -139,7 +140,7 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     isLoading,
     warehouseList,
     handleCreateWarehouse,
-    control,
+    form,
     showCreateModal,
     setShowCreateModal,
   };

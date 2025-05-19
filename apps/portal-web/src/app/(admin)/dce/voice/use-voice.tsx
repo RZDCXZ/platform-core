@@ -139,13 +139,14 @@ const useHook = ({
     }
   };
 
-  const { control, handleSubmit, setError, reset } =
-    useForm<VoiceCreateSchemaType>({
-      resolver: zodResolver(createVoiceSchema),
-      defaultValues: {
-        name: "",
-      },
-    });
+  const form = useForm<VoiceCreateSchemaType>({
+    resolver: zodResolver(createVoiceSchema),
+    defaultValues: {
+      name: "",
+    },
+  });
+
+  const { handleSubmit, setError, reset } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -187,7 +188,7 @@ const useHook = ({
     canEdit,
     toBeDelete,
     handleCreateVoice,
-    control,
+    form,
   };
 };
 

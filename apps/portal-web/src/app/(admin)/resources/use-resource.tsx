@@ -57,13 +57,7 @@ const useHook = ({
     [labels],
   );
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    getValues,
-    setValue,
-  } = useForm<SearchResourceSchemaType>({
+  const filterForm = useForm<SearchResourceSchemaType>({
     resolver: zodResolver(searchResourceSchema),
     defaultValues: {
       id: "",
@@ -72,6 +66,8 @@ const useHook = ({
       contentTypeStart: "",
     },
   });
+
+  const { handleSubmit, reset, getValues, setValue } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchResourceSchemaType>(
@@ -138,7 +134,7 @@ const useHook = ({
     sorting,
     resourceLabelOptions,
     resource,
-    filterControl,
+    filterForm,
     resourceToBeDelete,
     showDeleteResourceConfirmation,
     handleDeleteResource,

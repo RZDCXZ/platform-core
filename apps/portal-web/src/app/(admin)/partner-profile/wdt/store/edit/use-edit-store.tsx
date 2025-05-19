@@ -34,15 +34,16 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
 
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  const { control, handleSubmit, setError, reset } =
-    useForm<WdtStoreEditSchemaType>({
-      resolver: zodResolver(wdtStoreEditSchema),
-      defaultValues: {
-        name: "",
-        reseller: "",
-        outboundType: "",
-      },
-    });
+  const form = useForm<WdtStoreEditSchemaType>({
+    resolver: zodResolver(wdtStoreEditSchema),
+    defaultValues: {
+      name: "",
+      reseller: "",
+      outboundType: "",
+    },
+  });
+
+  const { handleSubmit, setError, reset } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -145,7 +146,7 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     isLoading,
     storeList,
     handleCreateStore,
-    control,
+    form,
     resellers,
   };
 };

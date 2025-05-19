@@ -52,13 +52,7 @@ const useHook = ({
   const [toBeDelete, setToBeDelete] = useState<Product>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    getValues,
-    setValue,
-  } = useForm<SearchProductSchemaType>({
+  const filterForm = useForm<SearchProductSchemaType>({
     resolver: zodResolver(searchProductSchema),
     defaultValues: {
       id: "",
@@ -68,6 +62,8 @@ const useHook = ({
       barcode: "",
     },
   });
+
+  const { handleSubmit, reset, getValues, setValue } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchProductSchemaType>(
@@ -129,18 +125,19 @@ const useHook = ({
     }
   };
 
-  const {
-    control: createControl,
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = useForm<CreateProductSchemaType>({
+  const createForm = useForm<CreateProductSchemaType>({
     resolver: zodResolver(createProductSchema),
     defaultValues: {
       name: "",
       sku: "",
     },
   });
+
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
 
   const handleCreateProduct = handleSubmitCreate(async (data) => {
     setIsLoading(true);
@@ -205,14 +202,14 @@ const useHook = ({
     pageSize,
     sorting,
     total,
-    filterControl,
+    filterForm,
     handleSearch,
     reset,
     products,
     handleSortChange,
     handlePageChange,
     handleUpdateProduct,
-    createControl,
+    createForm,
     handleCreateProduct,
     showCreateModal,
     setShowCreateModal,

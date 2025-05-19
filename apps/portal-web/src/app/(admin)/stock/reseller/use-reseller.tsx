@@ -41,18 +41,13 @@ const useHook = ({
   const [resellerToBeDelete, setResellerToBeDelete] = useState<Reseller>();
 
   // 数据检索
-  const {
-    handleSubmit,
-    setValue,
-    getValues,
-    control: filterControl,
-    reset,
-  } = useForm<SearchResellerSchemaType>({
+  const filterForm = useForm<SearchResellerSchemaType>({
     resolver: zodResolver(searchResellerSchema),
     defaultValues: {
       name_like: "",
     },
   });
+  const { handleSubmit, setValue, getValues, reset } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchResellerSchemaType>(
@@ -113,7 +108,7 @@ const useHook = ({
   return {
     resellers,
     reset,
-    filterControl,
+    filterForm,
     handleSearch,
     handlePageChange,
     handleSortChange,

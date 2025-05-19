@@ -1,26 +1,23 @@
 "use client";
 
-import { FormInput } from "@repo/ui/forms";
-
+import { FormInput } from "@/components/forms/input";
 import { SearchForm } from "@/components/search-form";
 
 import { useProduct } from "./use-product";
 
 function ProductSearchBar() {
-  const { filterControl, reset, handleSearch } = useProduct();
+  const { filterForm, reset, handleSearch } = useProduct();
   const baseColumns = [
     {
       label: "产品 ID",
       name: "id",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="id"
           name="id"
           placeholder="产品ID"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -29,13 +26,11 @@ function ProductSearchBar() {
       name: "name",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="name"
           name="name"
           placeholder="产品名"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -44,13 +39,11 @@ function ProductSearchBar() {
       name: "model",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="model"
           name="model"
           placeholder="产品代号"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -59,13 +52,11 @@ function ProductSearchBar() {
       name: "sku",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="sku"
           name="sku"
           placeholder="SKU"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -74,13 +65,11 @@ function ProductSearchBar() {
       name: "barCode",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="barcode"
           name="barcode"
           placeholder="条码"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -92,6 +81,7 @@ function ProductSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

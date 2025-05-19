@@ -143,9 +143,6 @@ export const getBaseInfoColumns = ({
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="age"
-        editorProps={{
-          className: "w-full",
-        }}
         onlyNumber
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.age}
@@ -160,9 +157,6 @@ export const getBaseInfoColumns = ({
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="genderString"
-        editorProps={{
-          className: "w-full",
-        }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.genderString}
         table={table}
@@ -176,9 +170,6 @@ export const getBaseInfoColumns = ({
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="ageString"
-        editorProps={{
-          className: "w-full",
-        }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.ageString}
         table={table}

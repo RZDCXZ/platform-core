@@ -1,11 +1,12 @@
 "use client";
 
 import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormSelect } from "@repo/ui/forms";
+import { FormSelect } from "@repo/ui/forms";
 import { Loader2, Plus } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormItem } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -27,6 +28,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import { permissions } from "@/lib/route";
 
@@ -44,7 +46,7 @@ export function EditPortalAppList() {
     showCreateModal,
     setShowCreateModal,
     handleCreatePortalApp,
-    control,
+    form,
     handleReorderField,
   } = useEditPortalAppList();
 
@@ -110,114 +112,87 @@ export function EditPortalAppList() {
 
       <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
         <DialogContent>
-          <form onSubmit={handleCreatePortalApp}>
-            <DialogHeader>
-              <DialogTitle>创建 Portal App</DialogTitle>
-              <FormLayout className="lg:grid-cols-2">
-                <FormContainer className="gap-8">
-                  <FormItem>
-                    <FormLabel htmlFor="icon" title="APP 图标" />
-                    <FormUploadWithResource
-                      accept="image/*"
-                      allowedResourceTypes={["image/"]}
-                      control={control}
-                      dir="portal/settings"
-                      listType="media"
-                      mode="media"
-                      name="icon"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="name" title="名称" />
-                    <FormInput
-                      className="w-full !border-0 focus:!outline-0"
-                      control={control}
-                      id="name"
-                      name="name"
-                      placeholder="APP 名称"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="appId" title="APP ID" />
-                    <FormInput
-                      className="w-full !border-0 focus:!outline-0"
-                      control={control}
-                      id="appId"
-                      name="appId"
-                      placeholder="APP ID"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="notes" title="备注" />
-                    <FormInput
-                      className="w-full !border-0 focus:!outline-0"
-                      control={control}
-                      id="notes"
-                      name="notes"
-                      placeholder="备注"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="runParams" title="APP Run Params" />
-                    <FormInput
-                      className="w-full !border-0 focus:!outline-0"
-                      control={control}
-                      id="runParams"
-                      name="runParams"
-                      placeholder="APP Run Params"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="appPermId" title="APP Permission ID" />
-                    <FormInput
-                      className="w-full !border-0 focus:!outline-0"
-                      control={control}
-                      id="appPermId"
-                      name="appPermId"
-                      placeholder="APP Permission ID"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="showInList" title="是否上线" />
-                    <FormSelect
-                      className="w-full border-0 text-base"
-                      control={control}
-                      id="showInList"
-                      instanceId="showInList"
-                      name="showInList"
-                      options={[
-                        { label: "是", value: "true" },
-                        { label: "否", value: "false" },
-                      ]}
-                      placeholder="是否上线"
-                      size="sm"
-                    />
-                  </FormItem>
-                </FormContainer>
-              </FormLayout>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="secondary">
-                  取消
+          <Form {...form}>
+            <form onSubmit={handleCreatePortalApp}>
+              <DialogHeader>
+                <DialogTitle>创建 Portal App</DialogTitle>
+                <FormItem>
+                  <FormLabel htmlFor="icon" title="APP 图标" />
+                  <FormUploadWithResource
+                    accept="image/*"
+                    allowedResourceTypes={["image/"]}
+                    control={form.control}
+                    dir="portal/settings"
+                    listType="media"
+                    mode="media"
+                    name="icon"
+                  />
+                </FormItem>
+                <FormInput
+                  name="name"
+                  placeholder="APP 名称"
+                  label="APP 名称"
+                  control={form.control}
+                />
+                <FormInput
+                  name="appId"
+                  placeholder="APP ID"
+                  label="APP ID"
+                  control={form.control}
+                />
+                <FormInput
+                  name="notes"
+                  placeholder="备注"
+                  label="备注"
+                  control={form.control}
+                />
+                <FormInput
+                  name="runParams"
+                  placeholder="APP Run Params"
+                  label="APP Run Params"
+                  control={form.control}
+                />
+                <FormInput
+                  name="appPermId"
+                  placeholder="APP Permission ID"
+                  label="APP Permission ID"
+                  control={form.control}
+                />
+                <FormItem>
+                  <FormLabel htmlFor="showInList" title="是否上线" />
+                  <FormSelect
+                    className="w-full border-0 text-base"
+                    control={form.control}
+                    id="showInList"
+                    instanceId="showInList"
+                    name="showInList"
+                    options={[
+                      { label: "是", value: "true" },
+                      { label: "否", value: "false" },
+                    ]}
+                    placeholder="是否上线"
+                    size="sm"
+                  />
+                </FormItem>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button type="button" variant="secondary">
+                    取消
+                  </Button>
+                </DialogClose>
+                <Button
+                  color="primary"
+                  disabled={isLoading}
+                  size="sm"
+                  type="submit"
+                >
+                  {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+                  确定
                 </Button>
-              </DialogClose>
-              <Button
-                color="primary"
-                disabled={isLoading}
-                size="sm"
-                type="submit"
-              >
-                {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
-                确定
-              </Button>
-            </DialogFooter>
-          </form>
+              </DialogFooter>
+            </form>
+          </Form>
         </DialogContent>
       </Dialog>
     </>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Input, type InputProps } from "@repo/ui/input";
 import { NumberInput, type NumberInputProps } from "@repo/ui/number-input";
 import { useEffect, useRef, useState } from "react";
 
@@ -8,12 +7,16 @@ import type {
   EditableCellProps,
   UpdateFieldDto,
 } from "@/components/data-table/types";
+import {
+  ControlledInput,
+  type ControlledInputProps,
+} from "@/components/forms/input";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
 
 interface EditableCellInputProps extends EditableCellProps {
-  editorProps?: Pick<InputProps, "className">;
+  editorProps?: Pick<ControlledInputProps, "className">;
   onlyNumber?: boolean;
 }
 
@@ -88,21 +91,19 @@ export function EditableCellInput({
       value={Number(value) as NumberInputProps["value"]}
     />
   ) : (
-    <Input
+    <ControlledInput
       {...rest}
-      className={cn(
-        "w-full border p-2 focus:border-transparent focus:outline-0",
-        className,
-      )}
+      className={{
+        wrapper: cn("w-full", className?.wrapper),
+        input: cn("", className?.input),
+      }}
       onBlur={(e) => {
         validateAndUpdate(e.target.value);
       }}
       onChange={(e) => {
         setValue(e.target.value);
       }}
-      ref={inputRef}
-      size="sm"
-      value={value as InputProps["value"]}
+      value={value as ControlledInputProps["value"]}
     />
   );
 

@@ -22,12 +22,14 @@ const useForgotPassword = () => {
 
   type FormSchemaType = z.infer<typeof formSchema>;
 
-  const { control, handleSubmit, setError } = useForm<FormSchemaType>({
+  const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "admin@daisyui.com",
     },
   });
+
+  const { handleSubmit, setError } = form;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
   const setErrors = (errors: Record<string, any>) => {
@@ -53,7 +55,7 @@ const useForgotPassword = () => {
 
   return {
     isLoading,
-    control,
+    form,
     onSubmit,
   };
 };

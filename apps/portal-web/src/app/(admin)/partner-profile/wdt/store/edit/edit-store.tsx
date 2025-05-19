@@ -1,12 +1,13 @@
 "use client";
 
 import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormSelect } from "@repo/ui/forms";
+import { FormSelect } from "@repo/ui/forms";
 import { Loader2, Plus } from "lucide-react";
 import React from "react";
 
 import { ControlledDataTable } from "@/components/data-table";
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormItem } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -28,6 +29,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
 import { permissions } from "@/lib/route";
 
 import { getEditStoreColumns } from "./columns";
@@ -42,7 +44,7 @@ export function EditPortalStoreList() {
     isLoading,
     storeList,
     handleCreateStore,
-    control,
+    form,
     resellers,
     showCreateModal,
     setShowCreateModal,
@@ -108,71 +110,64 @@ export function EditPortalStoreList() {
 
       <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
         <DialogContent>
-          <form onSubmit={handleCreateStore}>
-            <DialogHeader>
-              <DialogTitle>创建店铺</DialogTitle>
-              <FormLayout>
-                <FormContainer className="gap-8">
-                  <FormItem>
-                    <FormLabel htmlFor="name" title="店铺名" />
-                    <FormInput
-                      className="w-full !border-0 focus:!outline-0"
-                      control={control}
-                      id="name"
-                      name="name"
-                      placeholder="店铺名"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="reseller" title="经销商" />
-                    <FormSelect
-                      className="w-full border-0 text-base"
-                      control={control}
-                      id="reseller"
-                      instanceId="reseller"
-                      name="reseller"
-                      options={resellers}
-                      placeholder="经销商"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="outboundType" title="销售类型" />
-                    <FormSelect
-                      className="w-full border-0 text-base"
-                      control={control}
-                      id="outboundType"
-                      instanceId="outboundType"
-                      name="outboundType"
-                      options={[
-                        { label: "零售", value: "RETAIL" },
-                        { label: "批发", value: "WHOLESALE" },
-                      ]}
-                      placeholder="销售类型"
-                      size="sm"
-                    />
-                  </FormItem>
-                </FormContainer>
-              </FormLayout>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="secondary">
-                  取消
+          <Form {...form}>
+            <form onSubmit={handleCreateStore}>
+              <DialogHeader>
+                <DialogTitle>创建店铺</DialogTitle>
+                <FormInput
+                  label="店铺名"
+                  placeholder="店铺名"
+                  control={form.control}
+                  name="name"
+                />
+                <FormItem>
+                  <FormLabel htmlFor="reseller" title="经销商" />
+                  <FormSelect
+                    className="w-full border-0 text-base"
+                    control={form.control}
+                    id="reseller"
+                    instanceId="reseller"
+                    name="reseller"
+                    options={resellers}
+                    placeholder="经销商"
+                    size="sm"
+                  />
+                </FormItem>
+                <FormItem>
+                  <FormLabel htmlFor="outboundType" title="销售类型" />
+                  <FormSelect
+                    className="w-full border-0 text-base"
+                    control={form.control}
+                    id="outboundType"
+                    instanceId="outboundType"
+                    name="outboundType"
+                    options={[
+                      { label: "零售", value: "RETAIL" },
+                      { label: "批发", value: "WHOLESALE" },
+                    ]}
+                    placeholder="销售类型"
+                    size="sm"
+                  />
+                </FormItem>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button type="button" variant="secondary">
+                    取消
+                  </Button>
+                </DialogClose>
+                <Button
+                  color="primary"
+                  disabled={isLoading}
+                  size="sm"
+                  type="submit"
+                >
+                  {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+                  确定
                 </Button>
-              </DialogClose>
-              <Button
-                color="primary"
-                disabled={isLoading}
-                size="sm"
-                type="submit"
-              >
-                {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
-                确定
-              </Button>
-            </DialogFooter>
-          </form>
+              </DialogFooter>
+            </form>
+          </Form>
         </DialogContent>
       </Dialog>
     </>

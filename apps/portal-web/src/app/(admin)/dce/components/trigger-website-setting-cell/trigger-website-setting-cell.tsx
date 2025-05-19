@@ -1,7 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -15,8 +14,10 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormItem } from "@/components/edit-form";
 import { FilePreview } from "@/components/file-preview";
+import { FormInput } from "@/components/forms/input";
+import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import {
   MediaAssetsEdit,
@@ -104,17 +105,18 @@ export function TriggerWebsiteSettingEditCell({
   });
 
   const [formKey, setFormKey] = useState(0);
-  const { control, handleSubmit, reset, formState } =
-    useForm<TriggerWebsiteSettingsSchemaType>({
-      resolver: zodResolver(triggerWebsiteSettingsSchema),
-      defaultValues: {
-        h201: {
-          audioUrl: setting?.h201?.audioUrl,
-          buyLink: setting?.h201?.buyLink,
-        },
-        redirectTo: setting?.redirectTo,
+  const form = useForm<TriggerWebsiteSettingsSchemaType>({
+    resolver: zodResolver(triggerWebsiteSettingsSchema),
+    defaultValues: {
+      h201: {
+        audioUrl: setting?.h201?.audioUrl,
+        buyLink: setting?.h201?.buyLink,
       },
-    });
+      redirectTo: setting?.redirectTo,
+    },
+  });
+
+  const { control, handleSubmit, reset, formState } = form;
 
   const handleUpdate = handleSubmit(async (data) => {
     const assetsValues = getAssetsValue();
@@ -149,56 +151,44 @@ export function TriggerWebsiteSettingEditCell({
         return formState.isValid && assetsFormState.isValid;
       }}
       renderEdit={() => (
-        <FormLayout>
-          <FormContainer className="gap-8">
-            <FormItem>
-              <MediaAssetsEdit
-                mediaAssets={mediaAssets}
-                control={assetsControl}
-                setValue={setAssetsValue}
-                dir="portal/character"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="h201AudioUrl" title="展示音频" />
-              <FormUploadWithResource
-                accept="audio/*"
-                key={`${formKey}-audio`} // 强制重置
-                allowedResourceTypes={["audio/"]} // 允许的资源类型
-                control={control}
-                defaultFiles={
-                  setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
-                }
-                dir="portal/character"
-                listType="media"
-                mode="media"
-                name="h201.audioUrl"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="h201BuyLink" title="购买链接" />
-              <FormInput
-                className="w-full !border-0 focus:!outline-0"
-                control={control}
-                id="h201BuyLink"
-                name="h201.buyLink"
-                placeholder="请输入"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="redirectTo" title="跳转链接" />
-              <FormInput
-                className="w-full !border-0 focus:!outline-0"
-                control={control}
-                id="redirectTo"
-                name="redirectTo"
-                placeholder="请输入"
-                size="sm"
-              />
-            </FormItem>
-          </FormContainer>
-        </FormLayout>
+        <Form {...form}>
+          <FormItem>
+            <MediaAssetsEdit
+              mediaAssets={mediaAssets}
+              control={assetsControl}
+              setValue={setAssetsValue}
+              dir="portal/character"
+            />
+          </FormItem>
+          <FormItem>
+            <FormLabel htmlFor="h201AudioUrl" title="展示音频" />
+            <FormUploadWithResource
+              accept="audio/*"
+              key={`${formKey}-audio`} // 强制重置
+              allowedResourceTypes={["audio/"]} // 允许的资源类型
+              control={control}
+              defaultFiles={
+                setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
+              }
+              dir="portal/character"
+              listType="media"
+              mode="media"
+              name="h201.audioUrl"
+            />
+          </FormItem>
+          <FormInput
+            label="购买链接"
+            name="h201.buyLink"
+            control={form.control}
+            placeholder="请输入"
+          />
+          <FormInput
+            label="跳转链接"
+            name="redirectTo"
+            control={form.control}
+            placeholder="请输入"
+          />
+        </Form>
       )}
     />
   );
