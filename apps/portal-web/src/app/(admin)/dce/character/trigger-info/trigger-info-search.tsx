@@ -1,12 +1,11 @@
 "use client";
 
-import { FormInput } from "@repo/ui/forms";
-
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import { FormInput } from "@/components/forms/input";
 import { SearchForm } from "@/components/search-form";
 
 function TriggerInfoSearchBar() {
-  const { filterControl, reset, handleSearch } = useCharacter();
+  const { filterForm, reset, handleSearch } = useCharacter();
 
   const triggerColumns = [
     {
@@ -14,13 +13,11 @@ function TriggerInfoSearchBar() {
       name: "name",
       renderComponent: (
         <FormInput
-          className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="name"
           name="name"
           placeholder="请输入"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -32,6 +29,7 @@ function TriggerInfoSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

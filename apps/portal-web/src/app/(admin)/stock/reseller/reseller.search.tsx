@@ -1,14 +1,14 @@
 "use client";
 
-import { FormInput } from "@repo/ui/forms";
 import React from "react";
 
+import { FormInput } from "@/components/forms/input";
 import { SearchForm } from "@/components/search-form";
 
 import { useReseller } from "./use-reseller";
 
 function ResellerSearchBar() {
-  const { reset, handleSearch, filterControl } = useReseller();
+  const { reset, handleSearch, filterForm } = useReseller();
 
   const searchColumns = [
     {
@@ -16,13 +16,11 @@ function ResellerSearchBar() {
       name: "name_like",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="name_like"
           name="name_like"
           placeholder="经销商名"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

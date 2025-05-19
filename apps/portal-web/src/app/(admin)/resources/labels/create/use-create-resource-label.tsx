@@ -26,17 +26,18 @@ const useHook = ({ id }: { id: string }) => {
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
-  const { control, handleSubmit, setError } =
-    useForm<CreateResourceLabelSchema>({
-      resolver: zodResolver(createResourceLabelSchema),
-      defaultValues: {
-        name: "",
-        key: "",
-        description: "",
-        color: "",
-        partnerId: id,
-      },
-    });
+  const form = useForm<CreateResourceLabelSchema>({
+    resolver: zodResolver(createResourceLabelSchema),
+    defaultValues: {
+      name: "",
+      key: "",
+      description: "",
+      color: "",
+      partnerId: id,
+    },
+  });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -73,7 +74,7 @@ const useHook = ({ id }: { id: string }) => {
   };
 
   return {
-    control,
+    form,
     onSubmit,
     handleCancel,
     isLoading,

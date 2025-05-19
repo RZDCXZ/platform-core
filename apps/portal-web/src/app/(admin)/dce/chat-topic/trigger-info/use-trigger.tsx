@@ -73,12 +73,7 @@ const useHook = () => {
     }
   };
 
-  const {
-    control: createControl,
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = useForm<EditTriggerInfoSchemaType>({
+  const createForm = useForm<EditTriggerInfoSchemaType>({
     resolver: zodResolver(editTriggerInfoSchema),
     defaultValues: {
       description: "",
@@ -86,6 +81,12 @@ const useHook = () => {
       type: "CHAT_TOPIC",
     },
   });
+
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
 
   const handleCreateTrigger = handleSubmitCreate(async (data) => {
     if (!chatTopic) return;
@@ -185,7 +186,7 @@ const useHook = () => {
     handleDelete,
     isLoading,
     showDeleteConfirm,
-    createControl,
+    createForm,
     handleUpdateWebsiteSettingInfo,
     setShowCreateModal,
     showCreateModal,

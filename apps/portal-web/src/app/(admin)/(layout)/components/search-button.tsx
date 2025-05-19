@@ -1,6 +1,5 @@
 "use client";
 
-import { Input } from "@repo/ui/input";
 import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
 import {
   FilePlus,
@@ -17,6 +16,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 
 export function SearchButton() {
   return (
@@ -46,11 +46,8 @@ export function SearchButton() {
         <div className="rounded-box flex flex-row items-center p-2 px-5">
           <Search className="text-base-content/70" size={18} />
           <Input
-            borderOffset={false}
-            bordered={false}
             className="w-full text-base focus:!border-transparent focus:!outline-0"
             placeholder="Search along dashboard"
-            size="sm"
           />
           <form method="dialog">
             <Button aria-label="Close search modal" color="ghost" size="sm">

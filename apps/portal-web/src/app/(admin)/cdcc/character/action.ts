@@ -21,7 +21,6 @@ import { permissions } from "@/lib/route";
 export const listCharactersWithDigitalContents = makeAction(
   async (query: ListCharacterWithAccessPolicyQuery) => {
     const { scope, chatTopicTitle, limit = 10, offset = 0, ...rest } = query;
-
     // 获取所有角色和访问策略
     const [charactersRes, policiesRes] = await Promise.all([
       listCharacters({

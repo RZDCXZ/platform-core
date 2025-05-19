@@ -27,9 +27,11 @@ const useRegister = () => {
 
   type RegisterSchemaType = z.infer<typeof registerSchema>;
 
-  const { control, handleSubmit, setError } = useForm<RegisterSchemaType>({
+  const form = useForm<RegisterSchemaType>({
     resolver: zodResolver(registerSchema),
   });
+
+  const { handleSubmit, setError } = form;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
   const setErrors = (errors: Record<string, any>) => {
@@ -56,7 +58,7 @@ const useRegister = () => {
 
   return {
     isLoading,
-    control,
+    form,
     onSubmit,
   };
 };

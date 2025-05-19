@@ -1,11 +1,12 @@
 "use client";
 
 import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormSelect } from "@repo/ui/forms";
+import { FormSelect } from "@repo/ui/forms";
 import { Loader2, Plus } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormItem } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -27,6 +28,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
 import { permissions } from "@/lib/route";
 
 import { getEditWarehouseColumns } from "./columns";
@@ -41,7 +43,7 @@ export function EditPortalWarehouseList() {
     isLoading,
     warehouseList,
     handleCreateWarehouse,
-    control,
+    form,
     showCreateModal,
     setShowCreateModal,
   } = useEditPortalWarehouseList();
@@ -106,58 +108,51 @@ export function EditPortalWarehouseList() {
 
       <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
         <DialogContent>
-          <form onSubmit={handleCreateWarehouse}>
-            <DialogHeader>
-              <DialogTitle>创建仓库</DialogTitle>
-              <FormLayout>
-                <FormContainer className="gap-8">
-                  <FormItem>
-                    <FormLabel htmlFor="name" title="仓库名" />
-                    <FormInput
-                      className="w-full !border-0 focus:!outline-0"
-                      control={control}
-                      id="name"
-                      name="name"
-                      placeholder="仓库名"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem>
-                    <FormLabel htmlFor="type" title="仓库属性" />
-                    <FormSelect
-                      className="w-full border-0 text-base"
-                      control={control}
-                      id="type"
-                      instanceId="type"
-                      name="type"
-                      options={[
-                        { label: "普通仓", value: "NORMAL" },
-                        { label: "售后仓", value: "AFTER_SALE" },
-                      ]}
-                      placeholder="仓库属性"
-                      size="sm"
-                    />
-                  </FormItem>
-                </FormContainer>
-              </FormLayout>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="secondary">
-                  取消
+          <Form {...form}>
+            <form onSubmit={handleCreateWarehouse}>
+              <DialogHeader>
+                <DialogTitle>创建仓库</DialogTitle>
+                <FormInput
+                  control={form.control}
+                  name="name"
+                  placeholder="仓库名"
+                  label="仓库名"
+                />
+                <FormItem>
+                  <FormLabel htmlFor="type" title="仓库属性" />
+                  <FormSelect
+                    className="w-full border-0 text-base"
+                    control={form.control}
+                    id="type"
+                    instanceId="type"
+                    name="type"
+                    options={[
+                      { label: "普通仓", value: "NORMAL" },
+                      { label: "售后仓", value: "AFTER_SALE" },
+                    ]}
+                    placeholder="仓库属性"
+                    size="sm"
+                  />
+                </FormItem>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button type="button" variant="secondary">
+                    取消
+                  </Button>
+                </DialogClose>
+                <Button
+                  color="primary"
+                  disabled={isLoading}
+                  size="sm"
+                  type="submit"
+                >
+                  {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+                  确定
                 </Button>
-              </DialogClose>
-              <Button
-                color="primary"
-                disabled={isLoading}
-                size="sm"
-                type="submit"
-              >
-                {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
-                确定
-              </Button>
-            </DialogFooter>
-          </form>
+              </DialogFooter>
+            </form>
+          </Form>
         </DialogContent>
       </Dialog>
     </>

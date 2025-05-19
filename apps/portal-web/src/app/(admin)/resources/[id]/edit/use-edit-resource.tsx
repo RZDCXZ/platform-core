@@ -34,18 +34,19 @@ const useHook = ({ resource, labels, id }: HookProp) => {
         })),
     [labels],
   );
-  const { control, handleSubmit, setValue, setError, formState } =
-    useForm<EditResourceSchemaType>({
-      resolver: zodResolver(editResourceSchema),
-      defaultValues: {
-        name: resource.name,
-        url: resource.url,
-        labelIds: (resource.labels || []).map((label) => label.id),
-        key: resource.key,
-        contentType: resource.contentType || "",
-        partnerId: id,
-      },
-    });
+  const form = useForm<EditResourceSchemaType>({
+    resolver: zodResolver(editResourceSchema),
+    defaultValues: {
+      name: resource.name,
+      url: resource.url,
+      labelIds: (resource.labels || []).map((label) => label.id),
+      key: resource.key,
+      contentType: resource.contentType || "",
+      partnerId: id,
+    },
+  });
+
+  const { handleSubmit, setValue, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -74,14 +75,13 @@ const useHook = ({ resource, labels, id }: HookProp) => {
   };
 
   return {
-    control,
+    form,
     setValue,
     onSubmit,
     handleCancel,
     resource,
     isLoading,
     labelOptions,
-    formState,
   };
 };
 

@@ -24,7 +24,7 @@ const useHook = ({ appList }: HookProp) => {
   const [toBeDelete, setToBeDelete] = useState<PortalApp>();
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  const { control, handleSubmit, setError } = useForm<PortalAppEditSchemaType>({
+  const form = useForm<PortalAppEditSchemaType>({
     resolver: zodResolver(portalAppEditSchema),
     defaultValues: {
       icon: "",
@@ -36,6 +36,8 @@ const useHook = ({ appList }: HookProp) => {
       showInList: "true",
     },
   });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -134,7 +136,7 @@ const useHook = ({ appList }: HookProp) => {
     isLoading,
     appList,
     handleCreatePortalApp,
-    control,
+    form,
     showCreateModal,
     setShowCreateModal,
     handleReorderField,

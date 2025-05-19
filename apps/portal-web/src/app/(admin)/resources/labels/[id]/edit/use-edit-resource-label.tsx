@@ -34,7 +34,7 @@ const useHook = ({ resourceLabel, id }: HookProp) => {
   const [isColorPicker, setIsColorPicker] = useState(false);
   const colorInputRef = useRef<HTMLInputElement>(null);
 
-  const { control, handleSubmit, setError } = useForm<EditResourceLabelSchema>({
+  const form = useForm<EditResourceLabelSchema>({
     resolver: zodResolver(editResourceLabelSchema),
     defaultValues: {
       name: resourceLabel.name,
@@ -44,6 +44,8 @@ const useHook = ({ resourceLabel, id }: HookProp) => {
       partnerId: id,
     },
   });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -96,7 +98,7 @@ const useHook = ({ resourceLabel, id }: HookProp) => {
   };
 
   return {
-    control,
+    form,
     onSubmit,
     handleCancel,
     isLoading,

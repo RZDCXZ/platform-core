@@ -6,7 +6,7 @@ import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { SearchForm } from "@/components/search-form";
 
 function TechInfoSearchBar() {
-  const { filterControl, reset, handleSearch, voiceOptions, tunedLlmOptions } =
+  const { filterForm, reset, handleSearch, voiceOptions, tunedLlmOptions } =
     useCharacter();
 
   const techColumns = [
@@ -16,7 +16,7 @@ function TechInfoSearchBar() {
       renderComponent: (
         <FormSelect
           className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="voiceId"
           name="voiceId"
           options={voiceOptions}
@@ -32,7 +32,7 @@ function TechInfoSearchBar() {
       renderComponent: (
         <FormSelect
           className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="tunedLLMId"
           name="tunedLLMId"
           options={tunedLlmOptions}
@@ -50,6 +50,7 @@ function TechInfoSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

@@ -178,13 +178,7 @@ const useHook = ({
     },
   ];
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-  } = useForm<SearchChatTopicSchemaType>({
+  const filterForm = useForm<SearchChatTopicSchemaType>({
     resolver: zodResolver(searchChatTopicSchema),
     defaultValues: {
       id: "",
@@ -192,6 +186,8 @@ const useHook = ({
       status: undefined,
     },
   });
+
+  const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchChatTopicSchemaType>(
@@ -235,7 +231,6 @@ const useHook = ({
     chatTopics,
     sortList,
     setSortList,
-    filterControl,
     statusOptions,
     reset,
     handleSearch,
@@ -265,6 +260,7 @@ const useHook = ({
     isAllUnlisted,
     listedCount,
     canPublish,
+    filterForm,
   };
 };
 

@@ -67,19 +67,15 @@ const useHook = ({
     [tunedLlms],
   );
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-  } = useForm<SearchDceChatTopicSchemaType>({
+  const filterForm = useForm<SearchDceChatTopicSchemaType>({
     resolver: zodResolver(searchDceChatTopicSchema),
     defaultValues: {
       title_like: "",
       tunedLLMId: "",
     },
   });
+
+  const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchDceChatTopicSchemaType>(
@@ -141,17 +137,18 @@ const useHook = ({
     }
   };
 
-  const {
-    control: createControl,
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = useForm<CreateChatTopicSchemaType>({
+  const createForm = useForm<CreateChatTopicSchemaType>({
     resolver: zodResolver(createChatTopicSchema),
     defaultValues: {
       title: "",
     },
   });
+
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
 
   const handleCreateChatTopic = handleSubmitCreate(async (data) => {
     setIsLoading(true);
@@ -223,7 +220,7 @@ const useHook = ({
     pageSize,
     sorting,
     total,
-    filterControl,
+    filterForm,
     handleSearch,
     reset,
     tunedLlmOptions,
@@ -231,7 +228,7 @@ const useHook = ({
     handleSortChange,
     handlePageChange,
     handleUpdateChatTopic,
-    createControl,
+    createForm,
     handleCreateChatTopic,
     showCreateModal,
     setShowCreateModal,

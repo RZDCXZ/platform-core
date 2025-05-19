@@ -67,25 +67,26 @@ const useHook = ({
     }));
   }, [products]);
 
-  const { control, handleSubmit, setError, formState } =
-    useForm<EditPartnerSchemaType>({
-      resolver: zodResolver(editPartnerSchema),
-      defaultValues: {
-        name: partner.name,
-        loginNsKey: partner.loginNsKey,
-        loginEmailDomain: partner.loginEmailDomain,
-        acl: {
-          roles: partner.acl?.roles || [],
-          namespaces: partner.acl?.namespaces || [],
-          products: partner.acl?.products || [],
-        },
-        fullName: partner.fullName || "",
-        usciCode: partner.usciCode || "",
-        contactName: partner.contactName || "",
-        contactNum: partner.contactNum || "",
-        licensePic: partner.licensePic || "",
+  const form = useForm<EditPartnerSchemaType>({
+    resolver: zodResolver(editPartnerSchema),
+    defaultValues: {
+      name: partner.name,
+      loginNsKey: partner.loginNsKey,
+      loginEmailDomain: partner.loginEmailDomain,
+      acl: {
+        roles: partner.acl?.roles || [],
+        namespaces: partner.acl?.namespaces || [],
+        products: partner.acl?.products || [],
       },
-    });
+      fullName: partner.fullName || "",
+      usciCode: partner.usciCode || "",
+      contactName: partner.contactName || "",
+      contactNum: partner.contactNum || "",
+      licensePic: partner.licensePic || "",
+    },
+  });
+
+  const { handleSubmit, setError, formState } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -114,7 +115,7 @@ const useHook = ({
   };
 
   return {
-    control,
+    form,
     onSubmit,
     handleCancel,
     partner,

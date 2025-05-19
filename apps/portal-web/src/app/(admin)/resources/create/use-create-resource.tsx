@@ -33,15 +33,16 @@ const useHook = ({ labels, id }: HookProp) => {
     [labels],
   );
 
-  const { control, handleSubmit, setError, setValue } =
-    useForm<CreateResourceSchemaType>({
-      resolver: zodResolver(createResourceSchema),
-      defaultValues: {
-        name: "",
-        url: "",
-        partnerId: id || "",
-      },
-    });
+  const form = useForm<CreateResourceSchemaType>({
+    resolver: zodResolver(createResourceSchema),
+    defaultValues: {
+      name: "",
+      url: "",
+      partnerId: id || "",
+    },
+  });
+
+  const { handleSubmit, setError, setValue } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -71,7 +72,7 @@ const useHook = ({ labels, id }: HookProp) => {
 
   return {
     setValue,
-    control,
+    form,
     onSubmit,
     handleCancel,
     isLoading,

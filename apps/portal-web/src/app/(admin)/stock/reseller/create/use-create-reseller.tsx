@@ -19,16 +19,16 @@ const useHook = ({ bu }: { bu: string }) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
-  const { control, handleSubmit, setError } = useForm<CreateResellerSchemaType>(
-    {
-      resolver: zodResolver(createResellerSchema),
-      defaultValues: {
-        name: "",
-        description: "",
-        bu,
-      },
+  const form = useForm<CreateResellerSchemaType>({
+    resolver: zodResolver(createResellerSchema),
+    defaultValues: {
+      name: "",
+      description: "",
+      bu,
     },
-  );
+  });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -55,7 +55,7 @@ const useHook = ({ bu }: { bu: string }) => {
   };
 
   return {
-    control,
+    form,
     onSubmit,
     handleCancel,
     isLoading,

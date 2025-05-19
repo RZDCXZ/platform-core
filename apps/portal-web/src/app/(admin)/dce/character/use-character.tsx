@@ -123,13 +123,7 @@ const useHook = ({
     [series],
   );
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-  } = useForm<SearchDceCharacterSchemaType>({
+  const filterForm = useForm<SearchDceCharacterSchemaType>({
     resolver: zodResolver(searchDceCharacterSchema),
     defaultValues: {
       voiceId: "",
@@ -139,6 +133,8 @@ const useHook = ({
       name: "",
     },
   });
+
+  const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchDceCharacterSchemaType>(
@@ -226,17 +222,17 @@ const useHook = ({
     }
   };
 
-  const {
-    control: createControl,
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = useForm<CreateCharacterSchemaType>({
+  const createForm = useForm<CreateCharacterSchemaType>({
     resolver: zodResolver(createCharacterSchema),
     defaultValues: {
       name: "",
     },
   });
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
 
   const handleCreateCharacter = handleSubmitCreate(async (data) => {
     setIsLoading(true);
@@ -309,7 +305,7 @@ const useHook = ({
     pageSize,
     sorting,
     total,
-    filterControl,
+    filterForm,
     handleSearch,
     reset,
     voiceOptions,
@@ -320,7 +316,7 @@ const useHook = ({
     handleSortChange,
     handlePageChange,
     handleUpdateCharacter,
-    createControl,
+    createForm,
     handleCreateCharacter,
     showCreateModal,
     setShowCreateModal,

@@ -3,7 +3,6 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import { Divider } from "@repo/ui/divider";
 import { FilePreview } from "@repo/ui/file-preview";
-import { Input } from "@repo/ui/input";
 import { LoadingOverlay } from "@repo/ui/loading";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -11,6 +10,7 @@ import {
   listPresetResourceLabelByPartner,
   listResourceByPartner,
 } from "@/app/(admin)/action";
+import { ControlledInput } from "@/components/forms/input";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -224,10 +224,9 @@ export function ResourceSelectModal({
                   文本筛选
                 </div>
                 <div>
-                  <Input
-                    className="w-full focus:!outline-0"
-                    onClear={() => {
-                      setKeywords("");
+                  <ControlledInput
+                    onChange={(e) => {
+                      setKeywords(e.target.value);
                     }}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
@@ -235,8 +234,8 @@ export function ResourceSelectModal({
                       }
                     }}
                     placeholder="请输入资源名称"
-                    showClear
-                    size="sm"
+                    allowClear
+                    value={keywords}
                   />
                 </div>
               </div>

@@ -31,16 +31,17 @@ const useHook = ({ roles, ns }: HookProp) => {
     [roles],
   );
 
-  const { control, handleSubmit, setError, formState } =
-    useForm<CreateUserSchemaType>({
-      resolver: zodResolver(createUserSchema),
-      defaultValues: {
-        nickname: "",
-        roles: [],
-        password: "",
-        email: "",
-      },
-    });
+  const form = useForm<CreateUserSchemaType>({
+    resolver: zodResolver(createUserSchema),
+    defaultValues: {
+      nickname: "",
+      roles: [],
+      password: "",
+      email: "",
+    },
+  });
+
+  const { handleSubmit, setError, formState } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -60,6 +61,7 @@ const useHook = ({ roles, ns }: HookProp) => {
       toaster.success("用户创建成功");
       router.push(routes.apps.partnerProfile.user.view.path);
     } else if (response.errors) {
+      console.error("on", response.errors);
       setErrors(response.errors);
     } else {
       toaster.error(response.message || "部门创建失败");
@@ -72,7 +74,7 @@ const useHook = ({ roles, ns }: HookProp) => {
   };
 
   return {
-    control,
+    form,
     onSubmit,
     handleCancel,
     isLoading,

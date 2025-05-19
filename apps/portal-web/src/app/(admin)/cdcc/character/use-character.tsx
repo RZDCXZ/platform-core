@@ -56,13 +56,7 @@ const useHook = ({
       })),
     [chatTopics],
   );
-  const {
-    control: filterControl,
-    setValue,
-    reset,
-    handleSubmit,
-    getValues,
-  } = useForm({
+  const filterForm = useForm({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
       name_like: "",
@@ -70,17 +64,15 @@ const useHook = ({
       series: "",
       gender: "",
       tagIds: [],
-      designer: {
-        name: "",
-      },
-      animator: {
-        name: "",
-      },
+      designerName: "",
+      animatorName: "",
       albumIds: [],
       chatThemeIds: [],
       chatTopicTitle: [],
     },
   });
+  const { setValue, reset, handleSubmit, getValues } = filterForm;
+
   useEffect(() => {
     parseAndSetFormValues<SearchCharacterSchemaType>(
       searchParams,
@@ -121,7 +113,6 @@ const useHook = ({
     characters,
     tagsOptions,
     chatTopicOptions,
-    filterControl,
     handleSearch,
     handlePageChange,
     handleSortChange,
@@ -129,6 +120,7 @@ const useHook = ({
     pageIndex,
     pageSize,
     sorting,
+    filterForm,
   };
 };
 

@@ -1,9 +1,9 @@
 "use client";
 
-import { Input } from "@repo/ui/input";
 import { useState } from "react";
 
 import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
+import { ControlledInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 
 function SalesOrderNoSearch() {
@@ -14,15 +14,17 @@ function SalesOrderNoSearch() {
     <div className="flex items-center justify-center">
       <div className="flex h-8 flex-col items-center justify-start gap-2">
         <div className="flex items-center justify-center gap-2">
-          <Input
-            className="focus:!outline-0 lg:w-[512px]"
+          <ControlledInput
             onChange={(e) => {
               setIsError(false);
               setSalesOrderNo(e.target.value);
             }}
             placeholder="请输入订单号"
-            showClear
-            size="sm"
+            value={salesOrderNo}
+            allowClear
+            className={{
+              wrapper: "lg:w-[512px]",
+            }}
           />
           <Button
             color="primary"
@@ -34,7 +36,7 @@ function SalesOrderNoSearch() {
                 setIsError(true);
               }
             }}
-            size="sm"
+            size="lg"
           >
             检索
           </Button>
