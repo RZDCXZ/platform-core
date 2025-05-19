@@ -1847,6 +1847,9 @@ importers:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@rive-app/react-canvas':
+        specifier: ^4.18.7
+        version: 4.18.8(react@19.1.0)
       '@tanstack/react-table':
         specifier: ^8.20.6
         version: 8.21.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -1895,6 +1898,12 @@ importers:
       path-to-regexp:
         specifier: 0.1.7
         version: 0.1.7
+      pdfjs-dist:
+        specifier: ^4.10.38
+        version: 4.10.38
+      plyr-react:
+        specifier: ^5.3.0
+        version: 5.3.0(plyr@3.7.8)(react@19.1.0)
       qs:
         specifier: ^6.11.2
         version: 6.14.0
@@ -10968,7 +10977,7 @@ packages:
   eslint-config-next@15.3.2:
     resolution: {integrity: sha512-FerU4DYccO4FgeYFFglz0SnaKRe1ejXQrDb8kWUkTAg036YWi+jUsgg4sIGNCDhAsDITsZaL4MzBWKB6f4G1Dg==}
     peerDependencies:
-      eslint: 8.57.1
+      eslint: ^7.23.0 || ^8.0.0 || ^9.0.0
       typescript: 5.5.4
     peerDependenciesMeta:
       typescript:

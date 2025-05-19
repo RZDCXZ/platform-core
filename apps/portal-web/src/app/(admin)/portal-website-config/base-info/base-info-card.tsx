@@ -1,14 +1,12 @@
 "use client";
 
-import { FilePreview } from "@repo/ui/file-preview";
-import React from "react";
-
 import logoImg from "@/assets/images/logo/logo.svg";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
+import { FilePreview } from "@/components/file-preview";
 import { Card, CardContent } from "@/components/ui/card";
 import type { PortalBaseInfo } from "@/features/portal-website-config";
 
@@ -25,7 +23,7 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
         <Description>
           <DescriptionContent className="lg:grid-cols-2">
             <DescriptionItem key="1" label="logo:">
-              <FilePreview file={logoUrl} thumbnailFit="contain" />
+              <FilePreview file={logoUrl} />
             </DescriptionItem>
             <DescriptionItem key="2" label="联系电话:">
               <p className="mt-2 text-gray-500" data-cy="base-info-contact">

@@ -1,6 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FilePreview } from "@repo/ui/file-preview";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
 import { useState } from "react";
@@ -17,6 +16,7 @@ import {
   DescriptionItem,
 } from "@/components/description";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FilePreview } from "@/components/file-preview";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import {
   MediaAssetsEdit,

@@ -1,10 +1,10 @@
 "use client";
 
-import { FilePreview } from "@repo/ui/file-preview";
 import { DiscAlbum, MessageCircleHeart } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
 import { TextTruncate } from "@/components/text-truncate";
 import { Badge } from "@/components/ui/badge";

@@ -1,8 +1,7 @@
 "use client";
 
-import { FilePreview } from "@repo/ui/file-preview";
-
 import type { ColumnDef } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import type { PortalApp } from "@/features/portal-website-config";
 
 export const portalAppListColumns: ColumnDef<PortalApp>[] = [

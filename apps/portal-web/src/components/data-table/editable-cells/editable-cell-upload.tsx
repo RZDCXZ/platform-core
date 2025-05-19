@@ -1,12 +1,12 @@
 "use client";
 
-import { FilePreview } from "@repo/ui/file-preview";
 import { FileUpload, type FileUploadProps } from "@repo/ui/file-upload";
 
 import type {
   EditableCellProps,
   UpdateFieldDto,
 } from "@/components/data-table/types";
+import { FilePreview } from "@/components/file-preview";
 
 import { useFieldValidator } from "./use-field-validator";
 

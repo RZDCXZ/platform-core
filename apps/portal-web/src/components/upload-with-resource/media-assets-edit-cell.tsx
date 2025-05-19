@@ -1,6 +1,5 @@
 "use client";
 
-import { FilePreview } from "@repo/ui/file-preview";
 import { Check } from "lucide-react";
 import {
   type Control,
@@ -15,6 +14,7 @@ import {
   type TableType,
 } from "@/components/data-table";
 import { FormItem } from "@/components/edit-form";
+import { FilePreview } from "@/components/file-preview";
 import type { Asset, MediaAssets } from "@/features/character/types";
 
 import { FormUploadWithResource } from "./form-upload-with-resource";

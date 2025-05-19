@@ -2,7 +2,6 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { Divider } from "@repo/ui/divider";
-import { FilePreview } from "@repo/ui/file-preview";
 import { Input } from "@repo/ui/input";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -10,6 +9,7 @@ import {
   listPresetResourceLabelByPartner,
   listResourceByPartner,
 } from "@/app/(admin)/action";
+import { FilePreview } from "@/components/file-preview";
 import { LoadingOverlay } from "@/components/loading";
 import { Badge } from "@/components/ui/badge";
 import {

@@ -1,13 +1,13 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { FilePreview } from "@repo/ui/file-preview";
 
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
+import { FilePreview } from "@/components/file-preview";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Resource } from "@/features/resource";

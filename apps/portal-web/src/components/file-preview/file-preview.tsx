@@ -1,0 +1,135 @@
+"use client";
+
+import { Eye } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog.tsx";
+import { cn } from "@/lib/utils.ts";
+
+import FileThumbnail from "./file-thumbnail"; // 之前的 FileThumbnail 组件
+import { getFileTypeFromFile, getThumbnailUrl } from "./helpers.ts";
+import { MediaPreview } from "./media-preview";
+import { PdfPreview } from "./pdf-preview";
+import { RivePreview } from "./rive-preview";
+import { FileTypes } from "./types.ts";
+
+import type { HTMLAttributes } from "react";
+// eslint-disable-next-line import/order -- disable rule for next line
+import type { FileThumbnailProps } from "./file-thumbnail";
+
+// 获取文件类型的预览组件
+const getFilePreview = (file: string | Blob, fileType?: FileTypes) => {
+  const normalizedFileType = fileType || getFileTypeFromFile(file);
+  switch (normalizedFileType) {
+    case FileTypes.IMAGE:
+      return (
+        <div className="flex size-full items-center justify-center">
+          <Image alt="file preview" fill src={getThumbnailUrl(file)} />
+        </div>
+      );
+    case FileTypes.VIDEO:
+    case FileTypes.AUDIO:
+      return <MediaPreview file={file} />;
+    case FileTypes.PDF:
+      return <PdfPreview file={file} />;
+    case FileTypes.RIVE:
+      return <RivePreview file={file} />;
+    default:
+      return <div>不支持的文件类型</div>;
+  }
+};
+
+// 文件预览组件
+export type FilePreviewProps = HTMLAttributes<HTMLDivElement> &
+  FileThumbnailProps & {
+    thumbnailClassName?: string;
+    controllPreview?: boolean; // 是否控制预览
+    showPreview?: boolean; // 是否显示预览
+    onClosePreview?: () => void; // 关闭预览的回调函数
+  };
+
+function FilePreview({
+  file,
+  fileType,
+  className,
+  thumbnailClassName,
+  controllPreview = false,
+  showPreview = false,
+  onClosePreview,
+  ...props
+}: FilePreviewProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleClickThumbnail = () => {
+    setIsModalOpen(true);
+  };
+  const handleCloseModal = (open: boolean) => {
+    if (!open) {
+      onClosePreview?.();
+      setIsModalOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    if (controllPreview) {
+      if (showPreview) {
+        handleClickThumbnail();
+      }
+    }
+  }, [controllPreview, showPreview]);
+
+  return (
+    <div
+      className={cn(
+        "bg-muted/20 group relative h-24 w-24 overflow-hidden",
+        className,
+      )}
+      {...props}
+    >
+      {/* 缩略图 */}
+      <FileThumbnail
+        className={cn("h-full w-full", thumbnailClassName)}
+        file={file}
+        fileType={fileType}
+      />
+
+      {/* 遮罩操作栏（hover 显示） */}
+      {controllPreview ? null : (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="flex h-full items-center justify-center gap-2 text-sm text-white">
+            <Eye
+              className="cursor-pointer !text-white"
+              onClick={handleClickThumbnail}
+              size={18}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* 弹窗显示文件预览 */}
+      <Dialog open={isModalOpen} onOpenChange={handleCloseModal}>
+        <DialogContent
+          className={cn("min-h-[512px] min-w-[512px]", {
+            "overflow-visible":
+              (fileType || getFileTypeFromFile(file)) === FileTypes.AUDIO,
+          })}
+        >
+          <DialogHeader className="hidden">
+            <DialogTitle />
+            <DialogDescription />
+          </DialogHeader>
+          {isModalOpen ? getFilePreview(file, fileType) : null}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export default FilePreview;
