@@ -16,7 +16,6 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { LoadingOverlay } from "@repo/ui/loading";
 import {
   flexRender,
   getCoreRowModel,
@@ -38,6 +37,7 @@ import {
 } from "react";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
+import { LoadingOverlay } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
   Table,

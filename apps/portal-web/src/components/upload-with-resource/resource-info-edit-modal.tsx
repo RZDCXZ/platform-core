@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormSelect } from "@repo/ui/forms";
-import { LoadingOverlay } from "@repo/ui/loading";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FormContainer, FormItem } from "src/components/edit-form";
@@ -14,6 +13,7 @@ import {
   listResourceLabelsByPartner,
   upsertResouce,
 } from "@/app/(admin)/action";
+import { LoadingOverlay } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

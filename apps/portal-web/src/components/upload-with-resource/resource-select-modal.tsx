@@ -4,13 +4,13 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Divider } from "@repo/ui/divider";
 import { FilePreview } from "@repo/ui/file-preview";
 import { Input } from "@repo/ui/input";
-import { LoadingOverlay } from "@repo/ui/loading";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   listPresetResourceLabelByPartner,
   listResourceByPartner,
 } from "@/app/(admin)/action";
+import { LoadingOverlay } from "@/components/loading";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,

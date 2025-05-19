@@ -1,10 +1,10 @@
 "use client";
 
-import { Loading } from "@repo/ui/loading";
 import { usePathname } from "next/navigation";
 import { useMemo, useEffect, useState } from "react";
 
 import Page403 from "@/app/403/page";
+import { Loading } from "@/components/loading";
 import { useAuthContext } from "@/contexts/auth";
 import { findPermissionForPath } from "@/lib/route";
 
@@ -40,7 +40,7 @@ export function AccessControl({ children }: { children: ReactNode }) {
   if (!isMounted) {
     return (
       <div className="flex h-screen w-screen items-center justify-center">
-        <Loading color="primary" size="lg" />
+        <Loading variant="beat" />
       </div>
     );
   }

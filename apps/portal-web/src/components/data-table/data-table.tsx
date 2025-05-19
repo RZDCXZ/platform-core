@@ -1,6 +1,5 @@
 "use client";
 
-import { LoadingOverlay } from "@repo/ui/loading";
 import {
   flexRender,
   getCoreRowModel,
@@ -16,6 +15,7 @@ import {
 import { forwardRef, useImperativeHandle, useState } from "react";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
+import { LoadingOverlay } from "@/components/loading";
 import {
   Table,
   TableBody,

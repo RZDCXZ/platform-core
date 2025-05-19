@@ -5,7 +5,6 @@ import {
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
 } from "@repo/ts-utils/helpers";
-import { Loading } from "@repo/ui/loading";
 import { useState } from "react";
 
 import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
@@ -15,6 +14,7 @@ import {
   DescriptionItem,
   DescriptionTitle,
 } from "@/components/description";
+import { Loading } from "@/components/loading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -76,7 +76,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
           <div className="flex h-full w-[400px] flex-col p-4">
             {isLoading ? (
               <div className="flex size-full items-center justify-center">
-                <Loading color="primary" />
+                <Loading />
               </div>
             ) : (
               <>
