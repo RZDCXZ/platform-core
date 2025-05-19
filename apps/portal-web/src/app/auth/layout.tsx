@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { type ReactNode, Suspense } from "react";
+import { Suspense } from "react";
 
 import { RedirectIfAuthedSuspense } from "@/app/auth/redirect-if-authed.tsx";
 import authImage from "@/assets/images/auth/auth-hero.png";
 
-function AuthLayout({ children }: { children: ReactNode }) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- 类型不固定
+function AuthLayout({ children }: { children: any }) {
   return (
     <Suspense>
       <RedirectIfAuthedSuspense>
