@@ -192,7 +192,7 @@ const OrganizationListPage: React.FC = () => {
     });
   };
 
-  const handleRefreshNamespaces = () => listNamespaces({ parent_scope: search.ns_scope });
+  const handleRefreshNamespaces = () => listNamespaces({ parent_scope: search.ns_scope, _limit: 1000 });
 
   const handlenamespaceDeleteCheck = (newOpen: boolean) => {
     if (!newOpen) {
