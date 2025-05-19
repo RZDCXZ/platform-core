@@ -2,12 +2,12 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { Checkbox } from "@repo/ui/checkbox";
-import { Tree } from "@repo/ui/tree";
 import { CirclePlus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
+import { Tree } from "@/components/tree";
 import {
   Tooltip,
   TooltipContent,
