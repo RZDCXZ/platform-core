@@ -1862,6 +1862,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      date-fns:
+        specifier: ^4.1.0
+        version: 4.1.0
       dayjs:
         specifier: ^1.11.13
         version: 1.11.13
@@ -1904,6 +1907,9 @@ importers:
       react-arborist:
         specifier: ^3.4.2
         version: 3.4.3(@types/hoist-non-react-statics@3.3.6)(@types/node@20.17.30)(@types/react@19.1.4)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react-datepicker:
+        specifier: ^8.2.1
+        version: 8.3.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       react-dom:
         specifier: 19.1.0
         version: 19.1.0(react@19.1.0)
@@ -20998,6 +21004,14 @@ snapshots:
       react-dom: 19.1.0(react@18.2.0)
       tabbable: 6.2.0
 
+  '@floating-ui/react@0.27.7(react-dom@19.1.0(react@19.1.0))(react@19.1.0)':
+    dependencies:
+      '@floating-ui/react-dom': 2.1.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      '@floating-ui/utils': 0.2.9
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
+      tabbable: 6.2.0
+
   '@floating-ui/utils@0.2.9': {}
 
   '@formatjs/intl-localematcher@0.5.10':
@@ -34755,6 +34769,14 @@ snapshots:
       date-fns: 4.1.0
       react: 19.1.0
       react-dom: 19.1.0(react@18.2.0)
+
+  react-datepicker@8.3.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
+    dependencies:
+      '@floating-ui/react': 0.27.7(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      clsx: 2.1.1
+      date-fns: 4.1.0
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
 
   react-dev-utils@12.0.1(eslint@8.57.1)(typescript@5.5.4)(webpack@5.99.5):
     dependencies:
