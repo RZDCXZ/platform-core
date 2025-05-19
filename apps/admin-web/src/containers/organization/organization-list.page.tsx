@@ -157,6 +157,7 @@ const OrganizationListPage: React.FC = () => {
   );
   const [{ result: namespaces = [], loading: listNamespacesLoading }, listNamespaces] = useNamespaceList({
     parent_scope: isArray(search.scope) ? search.scope : [search.scope || defaultQuery.scope],
+    _limit: 1000,
   });
 
   const { _limit: limit = 10, _offset: offset = 0 } = request;
