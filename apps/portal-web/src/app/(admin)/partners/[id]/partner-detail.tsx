@@ -1,13 +1,13 @@
 "use client";
 
+import { FilePreview } from "@repo/ui/file-preview";
+
 import {
   Description,
   DescriptionTitle,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-import { FilePreview } from "@repo/ui/file-preview";
-
+} from "@/components/description";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Partner } from "@/features/partner";

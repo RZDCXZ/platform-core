@@ -1,14 +1,14 @@
 "use client";
 
 import { formatTime } from "@repo/ts-utils/helpers";
+
+import { DataTable } from "@/components/data-table";
+import type { ColumnDef } from "@/components/data-table";
 import {
   Description,
   DescriptionContent,
   DescriptionTitle,
-} from "@repo/ui/description";
-
-import { DataTable } from "@/components/data-table";
-import type { ColumnDef } from "@/components/data-table";
+} from "@/components/description";
 import type { Payment } from "@/features/payments";
 
 import { ContentCard } from "./content.card";

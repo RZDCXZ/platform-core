@@ -1,13 +1,14 @@
 "use client";
+
+import { FilePreview } from "@repo/ui/file-preview";
+
+import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from "@repo/ui/description";
-import { FilePreview } from "@repo/ui/file-preview";
-
-import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
+} from "@/components/description";
 
 import { ContentCard } from "./content.card";
 

@@ -3,8 +3,7 @@ import {
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from "@repo/ui/description";
-
+} from "@/components/description";
 import {
   type Device,
   toDeviceStatusText,

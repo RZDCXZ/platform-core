@@ -1,10 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  Description,
-  DescriptionContent,
-  DescriptionItem,
-} from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput } from "@repo/ui/forms";
@@ -16,6 +11,11 @@ import {
   EditableCellCustomForm,
   type TableType,
 } from "@/components/data-table";
+import {
+  Description,
+  DescriptionContent,
+  DescriptionItem,
+} from "@/components/description";
 import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import {

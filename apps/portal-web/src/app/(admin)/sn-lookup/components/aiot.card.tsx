@@ -1,13 +1,13 @@
 "use client";
 
 import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/helpers";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from "@repo/ui/description";
-
+} from "@/components/description";
 import type { Gear } from "@/features/gear/type";
 
 import { ContentCard } from "./content.card";

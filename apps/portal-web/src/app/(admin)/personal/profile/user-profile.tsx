@@ -1,10 +1,10 @@
+import React from "react";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-import React from "react";
-
+} from "@/components/description";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 

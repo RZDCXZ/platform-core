@@ -1,9 +1,9 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Description, DescriptionTitle } from "@repo/ui/description";
 import { Copy } from "lucide-react";
 
+import { Description, DescriptionTitle } from "@/components/description";
 import {
   Tooltip,
   TooltipContent,

@@ -1,13 +1,13 @@
 "use client";
 
+import { FilePreview } from "@repo/ui/file-preview";
+import { PhoneCall } from "lucide-react";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-import { FilePreview } from "@repo/ui/file-preview";
-import { PhoneCall } from "lucide-react";
-
+} from "@/components/description";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Partner } from "@/features/partner";
 

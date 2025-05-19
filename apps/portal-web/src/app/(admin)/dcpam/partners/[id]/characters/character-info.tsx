@@ -1,12 +1,12 @@
 import dayjs from "@repo/ts-utils/dayjs";
 import { ymdhms } from "@repo/ts-utils/helpers";
+import Image from "next/image";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-import Image from "next/image";
-
+} from "@/components/description";
 import { Badge } from "@/components/ui/badge";
 import type { Character } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";

@@ -1,13 +1,13 @@
 "use client";
 
 import { toFriendlyTimeFormat } from "@repo/ts-utils/helpers";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from "@repo/ui/description";
-
+} from "@/components/description";
 import type { VirtualDeviceWithChar } from "@/features/virtual-devices";
 
 import { ContentCard } from "./content.card";

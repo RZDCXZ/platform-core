@@ -5,16 +5,16 @@ import {
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
 } from "@repo/ts-utils/helpers";
+import { Loading } from "@repo/ui/loading";
+import { useState } from "react";
+
+import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from "@repo/ui/description";
-import { Loading } from "@repo/ui/loading";
-import { useState } from "react";
-
-import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
+} from "@/components/description";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";

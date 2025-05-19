@@ -1,13 +1,13 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { useState } from "react";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-import { useState } from "react";
-
+} from "@/components/description";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

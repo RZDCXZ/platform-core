@@ -1,12 +1,12 @@
 import { lodash } from "@repo/ts-utils/lodash";
+import { useMemo } from "react";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from "@repo/ui/description";
-import { useMemo } from "react";
-
+} from "@/components/description";
 import type { SnInfo } from "@/features/sn";
 import { formatBatchDate } from "@/lib/date";
 

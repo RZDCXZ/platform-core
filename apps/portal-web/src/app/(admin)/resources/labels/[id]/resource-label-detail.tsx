@@ -2,12 +2,12 @@
 
 import { ymdhms } from "@repo/ts-utils/helpers";
 import { ColorPicker } from "@repo/ui/color-picker";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-
+} from "@/components/description";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ResourceLabel } from "@/features/resource-label/types";
 

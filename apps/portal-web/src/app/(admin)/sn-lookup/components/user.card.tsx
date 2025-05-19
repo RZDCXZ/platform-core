@@ -5,14 +5,14 @@ import {
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
 } from "@repo/ts-utils/helpers";
+
+import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
   DescriptionTitle,
-} from "@repo/ui/description";
-
-import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
+} from "@/components/description";
 import { Badge } from "@/components/ui/badge";
 
 import { ContentCard } from "./content.card";

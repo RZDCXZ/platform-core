@@ -1,14 +1,14 @@
 "use client";
 
-import {
-  Description,
-  DescriptionContent,
-  DescriptionItem,
-} from "@repo/ui/description";
 import { FilePreview } from "@repo/ui/file-preview";
 import React from "react";
 
 import logoImg from "@/assets/images/logo/logo.svg";
+import {
+  Description,
+  DescriptionContent,
+  DescriptionItem,
+} from "@/components/description";
 import { Card, CardContent } from "@/components/ui/card";
 import type { PortalBaseInfo } from "@/features/portal-website-config";
 
