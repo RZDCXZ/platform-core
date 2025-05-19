@@ -1847,6 +1847,18 @@ importers:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@rpldy/upload-button':
+        specifier: ^1.9.1
+        version: 1.9.1(react@19.1.0)
+      '@rpldy/upload-drop-zone':
+        specifier: ^1.9.1
+        version: 1.9.1(react@19.1.0)
+      '@rpldy/upload-url-input':
+        specifier: ^1.9.1
+        version: 1.9.1(react@19.1.0)
+      '@rpldy/uploady':
+        specifier: ^1.9.1
+        version: 1.9.1(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       '@rive-app/react-canvas':
         specifier: ^4.18.7
         version: 4.18.8(react@19.1.0)
@@ -23869,6 +23881,15 @@ snapshots:
       '@rpldy/uploader': 1.9.1
       react: 19.1.0
       react-dom: 19.1.0(react@18.2.0)
+
+  '@rpldy/uploady@1.9.1(react-dom@19.1.0(react@19.1.0))(react@19.1.0)':
+    dependencies:
+      '@rpldy/life-events': 1.9.1
+      '@rpldy/shared': 1.9.1
+      '@rpldy/shared-ui': 1.9.1(react@19.1.0)
+      '@rpldy/uploader': 1.9.1
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
 
   '@rtsao/scc@1.1.0': {}
 

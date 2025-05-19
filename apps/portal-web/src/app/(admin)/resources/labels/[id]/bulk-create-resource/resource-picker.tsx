@@ -1,6 +1,6 @@
 "use client";
 
-import { FileUpload } from "@repo/ui/file-upload";
+import { FileUpload } from "@/components/file-upload";
 
 import { ResourceCreationState } from "./types";
 import { useBulkCreateResource } from "./use-bulk-create-resource";

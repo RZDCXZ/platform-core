@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { read, utils } from "xlsx";
 
 import type { SortingState } from "@/components/data-table";
+import type { UploadFile } from "@/components/file-upload";
 import {
   erpSyncTemplateUiList,
   type ERPSyncRecord,
@@ -18,8 +19,6 @@ import {
   createErpSyncRecordWithBaseInfo,
   deleteErpSyncRecordById,
 } from "./action";
-
-import type { UploadFile } from "@repo/ui/file-upload";
 
 interface HookProps {
   erpSyncRecords: ERPSyncRecord[];
