@@ -1,13 +1,13 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Alert } from "@repo/ui/alert";
 import { FormLabel } from "@repo/ui/form";
 import { FormInput, FormInputPassword } from "@repo/ui/forms";
 import { KeyRound, Loader2, LogIn, Mail, XCircle } from "lucide-react";
 import React, { useEffect, useState, useCallback } from "react";
 import { useWatch } from "react-hook-form";
 
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
 import { useLogin } from "./use-login";
@@ -73,12 +73,14 @@ function LoginAuth() {
     <form onSubmit={onSubmit}>
       <div>
         {loginFailed && !partnerNotFound ? (
-          <Alert icon={<XCircle />} status="error">
+          <Alert variant="destructive">
+            <XCircle className="size-4" />
             <span>邮箱或密码错误，请重新输入后重试</span>
           </Alert>
         ) : null}
         {partnerNotFound ? (
-          <Alert icon={<XCircle />} status="error">
+          <Alert variant="destructive">
+            <XCircle className="size-4" />
             <span>您所属的企业还不是该portal系统的合作伙伴，请联系管理员</span>
           </Alert>
         ) : null}
