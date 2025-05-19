@@ -157,6 +157,7 @@ const OrganizationListPage: React.FC = () => {
   );
   const [{ result: namespaces = [], loading: listNamespacesLoading }, listNamespaces] = useNamespaceList({
     parent_scope: isArray(search.scope) ? search.scope : [search.scope || defaultQuery.scope],
+    _limit: 1000,
   });
 
   const { _limit: limit = 10, _offset: offset = 0 } = request;
@@ -191,7 +192,7 @@ const OrganizationListPage: React.FC = () => {
     });
   };
 
-  const handleRefreshNamespaces = () => listNamespaces({ parent_scope: search.ns_scope });
+  const handleRefreshNamespaces = () => listNamespaces({ parent_scope: search.ns_scope, _limit: 1000 });
 
   const handlenamespaceDeleteCheck = (newOpen: boolean) => {
     if (!newOpen) {
