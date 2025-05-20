@@ -1,9 +1,9 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
 import React from "react";
 
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 import { useResource } from "./use-resource";
@@ -44,7 +44,6 @@ function ResourceSearchBar() {
       name: "labelIds",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="labelIds"
           instanceId="labelIds"
@@ -52,8 +51,7 @@ function ResourceSearchBar() {
           name="labelIds"
           options={resourceLabelOptions}
           placeholder="标签"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

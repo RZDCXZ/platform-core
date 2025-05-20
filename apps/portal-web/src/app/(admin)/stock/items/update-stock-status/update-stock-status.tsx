@@ -1,13 +1,11 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import Image from "next/image";
 import React, { useState } from "react";
 
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
-import { FormContainer, FormItem } from "@/components/edit-form";
+import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -97,48 +95,32 @@ export function UpdateStockStatus() {
             </SheetHeader>
             <div className="grow space-y-3 overflow-y-scroll">
               {statusToUpdate?.value === "STOCK_OUT" && (
-                <FormContainer className="lg:grid-cols-1">
-                  <FormItem className="flex w-full flex-nowrap items-center gap-2">
-                    <FormLabel
-                      className="flex-none"
-                      htmlFor="outboundType"
-                      title="出库类型 :"
-                    />
-                    <FormSelect
-                      className="w-full grow border-0 text-base"
-                      control={control}
-                      id="outboundType"
-                      instanceId="outboundType"
-                      name="outboundType"
-                      options={stockTxnOutboundTypeUiList.map((item) => ({
-                        label: item.text,
-                        value: item.value,
-                      }))}
-                      placeholder="出库类型"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem className="flex w-full flex-nowrap items-center gap-2">
-                    <FormLabel
-                      className="flex-none"
-                      htmlFor="resellerId"
-                      title="经销商 :"
-                    />
-                    <FormSelect
-                      className="w-full grow border-0 text-base"
-                      control={control}
-                      id="resellerId"
-                      instanceId="resellerId"
-                      name="resellerId"
-                      options={resellers.map((item) => ({
-                        label: item.name,
-                        value: item.id,
-                      }))}
-                      placeholder="经销商"
-                      size="sm"
-                    />
-                  </FormItem>
-                </FormContainer>
+                <>
+                  <FormSelect
+                    control={control}
+                    id="outboundType"
+                    instanceId="outboundType"
+                    name="outboundType"
+                    options={stockTxnOutboundTypeUiList.map((item) => ({
+                      label: item.text,
+                      value: item.value,
+                    }))}
+                    placeholder="出库类型"
+                    label="出库类型"
+                  />
+                  <FormSelect
+                    control={control}
+                    id="resellerId"
+                    instanceId="resellerId"
+                    name="resellerId"
+                    options={resellers.map((item) => ({
+                      label: item.name,
+                      value: item.id,
+                    }))}
+                    placeholder="经销商"
+                    label="经销商"
+                  />
+                </>
               )}
 
               <UploadableTextarea

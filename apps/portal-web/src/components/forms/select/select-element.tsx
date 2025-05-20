@@ -1,0 +1,147 @@
+"use client";
+
+import { useMemo } from "react";
+import {
+  type GroupBase,
+  type OnChangeValue,
+  type OptionsOrGroups,
+  type Props as ReactSelectProps,
+} from "react-select";
+import CreatableSelect from "react-select/creatable";
+
+type ValueType = string | number;
+
+type SelectElementOption<T> = {
+  value: ValueType;
+} & T;
+
+export type SelectElementOptions<T> = OptionsOrGroups<
+  SelectElementOption<T>,
+  GroupBase<SelectElementOption<T>>
+>;
+
+export type SelectElementProps<
+  T = unknown,
+  IsMulti extends boolean = boolean,
+> = Omit<
+  ReactSelectProps<SelectElementOption<T>, IsMulti>,
+  "options" | "onChange" | "value"
+> & {
+  options: SelectElementOptions<T>;
+  onChange?: (value: ValueType | ValueType[]) => void;
+  size?: "xs" | "sm" | "md" | "lg";
+  value?: string | string[];
+  allowClear?: boolean;
+  onlyNumbers?: boolean;
+  canCreate?: boolean;
+};
+
+export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
+  bProps: SelectElementProps<T, IsMulti>,
+) {
+  const {
+    options,
+    onChange,
+    value,
+    allowClear,
+    onlyNumbers = false,
+    canCreate = false,
+    ...props
+  } = bProps;
+
+  const handleChange = (
+    newValue: OnChangeValue<SelectElementOption<T>, IsMulti>,
+  ) => {
+    if (onChange) {
+      if (newValue === null) {
+        onChange(props.isMulti ? [] : ""); // 清除内容
+      } else if (newValue instanceof Array) {
+        onChange(newValue.map((v) => v.value));
+      } else {
+        onChange(newValue.value);
+      }
+    }
+  };
+
+  const valueObject = useMemo(() => {
+    const nOptions: SelectElementOption<T>[] = [];
+    (Array.isArray(options) ? options : [options]).forEach((option) => {
+      // 确保 option 是一个有效的对象
+      if (option && typeof option === "object") {
+        if ("options" in option) {
+          // 添加类型断言以确保类型安全
+          const groupOption = option as GroupBase<SelectElementOption<T>>;
+          if (Array.isArray(groupOption.options)) {
+            nOptions.push(...(groupOption.options as SelectElementOption<T>[]));
+          }
+        } else if ("value" in option) {
+          // 添加类型断言以确保类型安全
+          nOptions.push(option as SelectElementOption<T>);
+        }
+      }
+    });
+    const nValue =
+      // eslint-disable-next-line no-nested-ternary, eqeqeq -- 模板遗留问题，暂时忽略
+      value != undefined
+        ? value instanceof Array
+          ? value
+          : [value]
+        : undefined;
+    // eslint-disable-next-line eqeqeq -- 模板遗留问题，暂时忽略
+    if (nValue == undefined) {
+      return [];
+    }
+    // eslint-disable-next-line @typescript-eslint/no-shadow -- 模板遗留问题，暂时忽略
+    const checkInArray = <T,>(value: T, array: T[]) => array.includes(value);
+
+    // 查找匹配现有选项的值
+    const matchedOptions = nOptions.filter((option) =>
+      checkInArray(option.value, nValue),
+    );
+
+    // 处理不在预定义选项中的自定义值（CreatableSelect 场景）
+    const customOptions: SelectElementOption<T>[] = [];
+    nValue.forEach((val) => {
+      // 检查该值是否已经在匹配的选项中或者是空字符串
+      const exists =
+        matchedOptions.some((option) => option.value === val) || val === "";
+      if (!exists) {
+        // 创建一个新的选项对象，使用类型断言确保类型兼容
+        const customOption = {
+          value: val,
+          label: String(val),
+        } as unknown as SelectElementOption<T>;
+        customOptions.push(customOption);
+      }
+    });
+
+    // 合并匹配的选项和自定义选项
+    return [...matchedOptions, ...customOptions];
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 模板遗留问题，暂时忽略
+  }, [value]);
+
+  return (
+    <CreatableSelect<SelectElementOption<T>, IsMulti>
+      {...props}
+      className={`react-select react-select__size-${props.size || "sm"} ${props.className}`}
+      classNamePrefix="react-select"
+      closeMenuOnSelect={!props.isMulti}
+      formatCreateLabel={(inputValue) => `创建 "${inputValue}"`}
+      hideSelectedOptions={false}
+      isClearable={allowClear ? valueObject.length > 0 : false}
+      isValidNewOption={(inputValue) => {
+        if (!inputValue) return false;
+        if (!canCreate) return false; // 如果不允许创建，则直接返回 false
+        if (onlyNumbers) {
+          // 验证输入是否为数字
+          return /^-?\d+(?:\.\d+)?$/.test(inputValue);
+        }
+        return true;
+      }}
+      noOptionsMessage={() => "无匹配项"}
+      onChange={handleChange}
+      options={options}
+      value={valueObject}
+    />
+  );
+}

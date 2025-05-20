@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -33,20 +31,16 @@ export function EditUser() {
               placeholder="请输入邮箱"
               name="email"
             />
-            <FormItem>
-              <FormLabel htmlFor="roles" title="角色" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                id="roles"
-                instanceId="roles"
-                isMulti
-                name="roles"
-                options={roleOptions}
-                placeholder="角色"
-                size="sm"
-              />
-            </FormItem>
+            <FormSelect
+              control={form.control}
+              id="roles"
+              instanceId="roles"
+              isMulti
+              name="roles"
+              options={roleOptions}
+              placeholder="角色"
+              label="角色"
+            />
           </CardContent>
           <CardFooter>
             <Button

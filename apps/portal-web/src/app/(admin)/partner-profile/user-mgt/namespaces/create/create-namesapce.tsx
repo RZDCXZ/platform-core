@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -33,20 +31,16 @@ export function CreateNamespace() {
               placeholder="请输入部门 ID"
               control={form.control}
             />
-            <FormItem>
-              <FormLabel htmlFor="registerDefaultRoles" title="默认角色" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                id="registerDefaultRoles"
-                instanceId="registerDefaultRoles"
-                isMulti
-                name="registerDefaultRoles"
-                options={roleOptions}
-                placeholder="默认角色"
-                size="sm"
-              />
-            </FormItem>
+            <FormSelect
+              control={form.control}
+              id="registerDefaultRoles"
+              instanceId="registerDefaultRoles"
+              isMulti
+              name="registerDefaultRoles"
+              options={roleOptions}
+              placeholder="默认角色"
+              label="默认角色"
+            />
           </form>
         </Form>
       </CardContent>

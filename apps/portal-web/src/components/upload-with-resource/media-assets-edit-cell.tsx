@@ -13,7 +13,6 @@ import {
   EditableCellCustomForm,
   type TableType,
 } from "@/components/data-table";
-import { FormItem } from "@/components/edit-form";
 import { FilePreview } from "@/components/file-preview";
 import type { Asset, MediaAssets } from "@/features/character/types";
 
@@ -145,61 +144,59 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
       : [];
 
     return (
-      <FormItem className="m-0">
-        <FormUploadWithResource
-          accept={accept}
-          allowedResourceTypes={allowedResourceTypes}
-          className="!gap-0"
-          control={control}
-          defaultFiles={defaultFiles}
-          dir={dir}
-          listType="media"
-          mode="media"
-          name={`${field}.${assetType}` as Path<T>}
-          hashFile
-          onUploadResult={(files) => {
-            if (files.length > 0) {
-              const uploadedFile = files[0];
-              const { url, mimeType } = uploadedFile;
+      <FormUploadWithResource
+        accept={accept}
+        allowedResourceTypes={allowedResourceTypes}
+        className="!gap-0"
+        control={control}
+        defaultFiles={defaultFiles}
+        dir={dir}
+        listType="media"
+        mode="media"
+        name={`${field}.${assetType}` as Path<T>}
+        hashFile
+        onUploadResult={(files) => {
+          if (files.length > 0) {
+            const uploadedFile = files[0];
+            const { url, mimeType } = uploadedFile;
 
-              // 获取当前字段的所有值
-              const formValues = { ...control._formValues };
-
-              // 确保字段存在
-              if (!formValues[field]) {
-                formValues[field] = {};
-              }
-
-              // 更新特定资源类型，保留其他类型
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
-              setValue(field as Path<T>, {
-                ...formValues[field],
-                [assetType]: {
-                  url,
-                  mimeType,
-                },
-              });
-            }
-          }}
-          onSyncResourceInfo={(data) => {
-            const { settings, mimeType } = data;
+            // 获取当前字段的所有值
             const formValues = { ...control._formValues };
-            const defaultValue = formValues[field] as MediaAssets;
 
-            setValue(
-              field as Path<T>,
-              {
-                ...defaultValue,
-                [assetType]: {
-                  url: defaultValue[assetType]?.url || "",
-                  mimeType,
-                  settings,
-                },
-              } as PathValue<T, Path<T>>,
-            );
-          }}
-        />
-      </FormItem>
+            // 确保字段存在
+            if (!formValues[field]) {
+              formValues[field] = {};
+            }
+
+            // 更新特定资源类型，保留其他类型
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+            setValue(field as Path<T>, {
+              ...formValues[field],
+              [assetType]: {
+                url,
+                mimeType,
+              },
+            });
+          }
+        }}
+        onSyncResourceInfo={(data) => {
+          const { settings, mimeType } = data;
+          const formValues = { ...control._formValues };
+          const defaultValue = formValues[field] as MediaAssets;
+
+          setValue(
+            field as Path<T>,
+            {
+              ...defaultValue,
+              [assetType]: {
+                url: defaultValue[assetType]?.url || "",
+                mimeType,
+                settings,
+              },
+            } as PathValue<T, Path<T>>,
+          );
+        }}
+      />
     );
   };
 

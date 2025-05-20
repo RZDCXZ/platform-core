@@ -1,9 +1,8 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 function CharactersSearchBar() {
@@ -48,7 +47,6 @@ function CharactersSearchBar() {
       name: "tagIds",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="tagIds"
           instanceId="tagIds"
@@ -56,8 +54,7 @@ function CharactersSearchBar() {
           name="tagIds"
           options={tagsOptions}
           placeholder="标签"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -72,8 +69,7 @@ function CharactersSearchBar() {
           name="tunedLLMId"
           options={tunedLlmOptions}
           placeholder="大模型"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -88,8 +84,7 @@ function CharactersSearchBar() {
           name="status"
           options={statusOptions}
           placeholder="上下架状态"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

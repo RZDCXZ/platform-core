@@ -1,10 +1,9 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
 import React, { type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Form } from "@/components/ui/form";
+import { Form, FormLabel } from "@/components/ui/form";
 
 export interface SearchFormColumn {
   /** 表单项标签 */
@@ -52,13 +51,11 @@ export function SearchForm({
           {/* 表单项 */}
           <div className="grid flex-1 grid-cols-1 gap-x-1 gap-y-2 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {columns.map((column) => (
-              <div className="grid w-full grid-cols-12" key={column.name}>
-                <FormLabel
-                  className="col-span-5 !justify-end self-start truncate"
-                  htmlFor={column.name}
-                  title={`${column.label}：`}
-                />
-                <div className="col-span-7">{column.renderComponent}</div>
+              <div className="flex w-full items-center gap-2" key={column.name}>
+                <FormLabel className="truncate" htmlFor={column.name}>
+                  {`${column.label}：`}
+                </FormLabel>
+                <div className="w-full">{column.renderComponent}</div>
               </div>
             ))}
           </div>

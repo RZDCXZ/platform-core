@@ -1,13 +1,16 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Select, type SelectProps } from "@repo/ui/select";
 import { useEffect, useState } from "react";
 
 import type {
   EditableCellProps,
   UpdateFieldDto,
 } from "@/components/data-table/types";
+import {
+  ControlledSelect,
+  type ControlledSelectProps,
+} from "@/components/forms/select";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +18,7 @@ import { useFieldValidator } from "./use-field-validator";
 
 interface EditableCellSelectProps extends EditableCellProps {
   editorProps?: Pick<
-    SelectProps,
+    ControlledSelectProps,
     | "className"
     | "options"
     | "isMulti"
@@ -140,7 +143,7 @@ export function EditableCellSelect({
   return (
     <div className="relative size-full">
       {!disableEdit && isEditing ? (
-        <Select
+        <ControlledSelect
           {...rest}
           className={cn("w-full border-0 p-2 transition-all", className)}
           isMulti={isMulti}
@@ -153,7 +156,7 @@ export function EditableCellSelect({
             setValue(v);
           }}
           options={options || []}
-          value={value as SelectProps["value"]}
+          value={value as ControlledSelectProps["value"]}
         />
       ) : (
         <div

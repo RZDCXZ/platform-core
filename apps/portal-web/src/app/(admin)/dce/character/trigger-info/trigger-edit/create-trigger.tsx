@@ -1,10 +1,8 @@
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Loader2 } from "lucide-react";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -44,19 +42,15 @@ export function CreateTriggerModal() {
                 control={createForm.control}
                 placeholder="请输入"
               />
-              <FormItem>
-                <FormLabel htmlFor="type" title="触发器类型" />
-                <FormSelect
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createForm.control}
-                  id="type"
-                  name="type"
-                  instanceId="type"
-                  options={triggerOptions}
-                  placeholder="请输入"
-                  size="sm"
-                />
-              </FormItem>
+              <FormSelect
+                label="触发器类型"
+                control={createForm.control}
+                id="type"
+                name="type"
+                instanceId="type"
+                options={triggerOptions}
+                placeholder="请输入"
+              />
             </DialogHeader>
             <DialogFooter>
               <DialogClose asChild>

@@ -1,9 +1,8 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 function ChatTopicTechInfoSearchBar() {
@@ -28,14 +27,12 @@ function ChatTopicTechInfoSearchBar() {
       name: "tunedLLMId",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="tunedLLMId"
           name="tunedLLMId"
           options={safeTunedLlmOptions}
           placeholder="预训练大模型"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

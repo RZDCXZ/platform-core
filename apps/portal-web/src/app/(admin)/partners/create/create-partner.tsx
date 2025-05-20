@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -27,20 +25,17 @@ function CreatePartner() {
               name="name"
               control={form.control}
             />
-            <FormItem>
-              <FormLabel htmlFor="loginNsKey" title="Login Ns Key" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                data-cy="partner-login-ns-key"
-                id="loginNsKey"
-                instanceId="loginNsKey"
-                name="loginNsKey"
-                options={scopeOptions}
-                placeholder="Login Ns Key"
-                size="sm"
-              />
-            </FormItem>
+            <FormSelect
+              className="w-full border-0 text-base"
+              control={form.control}
+              data-cy="partner-login-ns-key"
+              id="loginNsKey"
+              instanceId="loginNsKey"
+              name="loginNsKey"
+              options={scopeOptions}
+              placeholder="Login Ns Key"
+              label="Login Ns Key"
+            />
             <FormInput
               label="Login Email Domain"
               placeholder="Login Email Domain"

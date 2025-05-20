@@ -1,8 +1,7 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 function BaseInfoSearchBar() {
@@ -14,14 +13,12 @@ function BaseInfoSearchBar() {
       name: "gender",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="gender"
           name="gender"
           options={genderOptions}
           placeholder="角色性别"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -30,15 +27,13 @@ function BaseInfoSearchBar() {
       name: "tagIds",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="tagIds"
           isMulti
           name="tagIds"
           options={tagOptions}
           placeholder="标签"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

@@ -4,15 +4,9 @@ import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/ad
 import { Check, Loader2, Plus } from "lucide-react";
 import React, { useEffect } from "react";
 
-import {
-  FormContainer,
-  FormLayout,
-  FormItem,
-  FormAction,
-} from "@/components/edit-form";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { permissions } from "@/lib/route";
 
 import { AdInputItem, isFieldData } from "./ad-input-item";
@@ -55,65 +49,60 @@ export function EditPortalAd() {
     <Card>
       <CardContent>
         <form onSubmit={onSubmit}>
-          <FormLayout className="lg:grid-cols-4">
-            <FormContainer className="!grid-cols-1 !gap-1">
-              <PermissionGuard
-                requiredPermissions={[permissions.portalWebsiteConfig.create]}
-              >
-                <FormItem className="flex items-center gap-2">
-                  <Button
-                    className="!justify-start gap-3 !pl-0 text-base !no-underline"
-                    color="ghost"
-                    data-cy="ad-add"
-                    onClick={() => {
-                      prepend({ image: "" });
-                    }}
-                    size="sm"
-                    variant="link"
-                  >
-                    <Plus size={16} />
-                    新增图片
-                  </Button>
-                  <span className="text-[12px] text-black/35">
-                    建议图片尺寸：1280*400
-                  </span>
-                </FormItem>
-              </PermissionGuard>
-
-              <div
-                className="flex flex-col gap-2"
-                data-cy="ad-edit-image-container"
-              >
-                {fields.map((field, index) => (
-                  <FormItem className="lg:col-span-1" key={field.id}>
-                    <AdInputItem
-                      control={control}
-                      field={field}
-                      index={index}
-                      remove={remove}
-                    />
-                  </FormItem>
-                ))}
-              </div>
-            </FormContainer>
-            <FormAction className="justify-start">
+          <PermissionGuard
+            requiredPermissions={[permissions.portalWebsiteConfig.create]}
+          >
+            <div className="flex items-center gap-2">
               <Button
-                className="min-w-[200px] md:w-[350px]"
-                color="primary"
-                data-cy="ad-save"
-                disabled={isLoading}
+                className="!justify-start gap-3 !pl-0 text-base !no-underline"
+                color="ghost"
+                data-cy="ad-add"
+                onClick={() => {
+                  prepend({ image: "" });
+                }}
                 size="sm"
-                type="submit"
+                variant="link"
               >
-                {isLoading ? (
-                  <Loader2 className="animate-spin" size={16} />
-                ) : (
-                  <Check size={18} />
-                )}
-                保存
+                <Plus size={16} />
+                新增图片
               </Button>
-            </FormAction>
-          </FormLayout>
+              <span className="text-[12px] text-black/35">
+                建议图片尺寸：1280*400
+              </span>
+            </div>
+          </PermissionGuard>
+
+          <div
+            className="flex flex-col gap-2"
+            data-cy="ad-edit-image-container"
+          >
+            {fields.map((field, index) => (
+              <AdInputItem
+                key={field.id}
+                control={control}
+                field={field}
+                index={index}
+                remove={remove}
+              />
+            ))}
+          </div>
+          <CardFooter>
+            <Button
+              className="min-w-[200px] md:w-[350px]"
+              color="primary"
+              data-cy="ad-save"
+              disabled={isLoading}
+              size="sm"
+              type="submit"
+            >
+              {isLoading ? (
+                <Loader2 className="animate-spin" size={16} />
+              ) : (
+                <Check size={18} />
+              )}
+              保存
+            </Button>
+          </CardFooter>
         </form>
       </CardContent>
     </Card>

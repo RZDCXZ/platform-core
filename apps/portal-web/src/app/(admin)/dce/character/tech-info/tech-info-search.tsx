@@ -1,8 +1,7 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 function TechInfoSearchBar() {
@@ -15,14 +14,12 @@ function TechInfoSearchBar() {
       name: "voiceId",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="voiceId"
           name="voiceId"
           options={voiceOptions}
           placeholder="声音资源"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -31,14 +28,12 @@ function TechInfoSearchBar() {
       name: "tunedLLMId",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="tunedLLMId"
           name="tunedLLMId"
           options={tunedLlmOptions}
           placeholder="预训练大模型"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

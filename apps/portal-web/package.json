@@ -76,7 +76,7 @@
     "react-dom": "19.1.0",
     "react-hook-form": "^7.55.0",
     "react-quill": "^2.0.0",
-    "react-select": "^5.8.0",
+    "react-select": "^5.10.1",
     "react-spinners": "^0.17.0",
     "react-svg-worldmap": "^2.0.0-alpha.16",
     "react-use": "^17.5.0",

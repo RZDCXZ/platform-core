@@ -1,11 +1,11 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { FormSelect } from "@repo/ui/forms";
 import { Bug } from "lucide-react";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { DatePicker } from "@/components/date-picker";
+import { ControlledSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -27,7 +27,6 @@ export function LogFilter() {
     onTypeChange,
     onTimeChange,
     generateLogUrl,
-    control,
     selectedTypes,
   } = useLog();
 
@@ -38,9 +37,8 @@ export function LogFilter() {
       <CardContent className="flex !flex-row items-center justify-between !p-0">
         <div className="flex items-center text-sm">
           <div className="w-14">类别：</div>
-          <FormSelect
+          <ControlledSelect
             className="w-[200px] border-0 text-base"
-            control={control}
             id="type"
             instanceId="type"
             isMulti
@@ -50,8 +48,7 @@ export function LogFilter() {
             }}
             options={deviceLogTypeUiList}
             placeholder="请选择"
-            showClear
-            size="sm"
+            allowClear
             value={selectedTypes}
           />
         </div>

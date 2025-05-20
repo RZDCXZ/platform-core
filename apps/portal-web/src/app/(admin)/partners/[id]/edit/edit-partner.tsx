@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -37,71 +35,55 @@ function EditPartner() {
               placeholder="名称"
               control={form.control}
             />
-            <FormItem>
-              <FormLabel htmlFor="loginNsKey" title="Login Ns Key" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                data-cy="partner-login-ns-key"
-                id="loginNsKey"
-                instanceId="loginNsKey"
-                name="loginNsKey"
-                options={scopeOptions}
-                placeholder="登录命名空间"
-                size="sm"
-              />
-            </FormItem>
+            <FormSelect
+              control={form.control}
+              data-cy="partner-login-ns-key"
+              id="loginNsKey"
+              instanceId="loginNsKey"
+              name="loginNsKey"
+              options={scopeOptions}
+              placeholder="登录命名空间"
+              label="登录命名空间"
+            />
             <FormInput
               label="Login Email Domain"
               name="loginEmailDomain"
               placeholder="Login Email Domain"
               control={form.control}
             />
-            <FormItem>
-              <FormLabel htmlFor="acl.roles" title="角色范围" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                data-cy="partner-acl-roles"
-                id="acl.roles"
-                instanceId="acl.roles"
-                isMulti
-                name="acl.roles"
-                options={roleOptions}
-                placeholder="角色范围"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="acl.namespaces" title="报告的用户范围" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                data-cy="partner-acl-namespaces"
-                id="acl.namespaces"
-                instanceId="acl.namespaces"
-                isMulti
-                name="acl.namespaces"
-                options={namespaceOptions}
-                placeholder="报告的用户范围"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="acl.products" title="产品数据范围" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                data-cy="partner-acl-products"
-                id="roles"
-                instanceId="acl.products"
-                isMulti
-                name="acl.products"
-                options={skuOptions}
-                placeholder="产品数据范围"
-                size="sm"
-              />
-            </FormItem>
+            <FormSelect
+              control={form.control}
+              data-cy="partner-acl-roles"
+              id="acl.roles"
+              instanceId="acl.roles"
+              isMulti
+              name="acl.roles"
+              options={roleOptions}
+              placeholder="角色范围"
+              label="角色范围"
+            />
+            <FormSelect
+              control={form.control}
+              data-cy="partner-acl-namespaces"
+              id="acl.namespaces"
+              instanceId="acl.namespaces"
+              isMulti
+              name="acl.namespaces"
+              options={namespaceOptions}
+              placeholder="报告的用户范围"
+              label="报告的用户范围"
+            />
+            <FormSelect
+              control={form.control}
+              data-cy="partner-acl-products"
+              id="roles"
+              instanceId="acl.products"
+              isMulti
+              name="acl.products"
+              options={skuOptions}
+              placeholder="产品数据范围"
+              label="产品数据范围"
+            />
             <FormInput
               label="企业全称"
               name="fullName"

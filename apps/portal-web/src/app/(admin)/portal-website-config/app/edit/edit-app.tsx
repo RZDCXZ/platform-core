@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Loader2, Plus } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -116,18 +114,16 @@ export function EditPortalAppList() {
             <form onSubmit={handleCreatePortalApp}>
               <DialogHeader>
                 <DialogTitle>创建 Portal App</DialogTitle>
-                <FormItem>
-                  <FormLabel htmlFor="icon" title="APP 图标" />
-                  <FormUploadWithResource
-                    accept="image/*"
-                    allowedResourceTypes={["image/"]}
-                    control={form.control}
-                    dir="portal/settings"
-                    listType="media"
-                    mode="media"
-                    name="icon"
-                  />
-                </FormItem>
+                <FormUploadWithResource
+                  accept="image/*"
+                  allowedResourceTypes={["image/"]}
+                  control={form.control}
+                  dir="portal/settings"
+                  listType="media"
+                  mode="media"
+                  name="icon"
+                  label="APP 图标"
+                />
                 <FormInput
                   name="name"
                   placeholder="APP 名称"
@@ -158,22 +154,18 @@ export function EditPortalAppList() {
                   label="APP Permission ID"
                   control={form.control}
                 />
-                <FormItem>
-                  <FormLabel htmlFor="showInList" title="是否上线" />
-                  <FormSelect
-                    className="w-full border-0 text-base"
-                    control={form.control}
-                    id="showInList"
-                    instanceId="showInList"
-                    name="showInList"
-                    options={[
-                      { label: "是", value: "true" },
-                      { label: "否", value: "false" },
-                    ]}
-                    placeholder="是否上线"
-                    size="sm"
-                  />
-                </FormItem>
+                <FormSelect
+                  control={form.control}
+                  id="showInList"
+                  instanceId="showInList"
+                  name="showInList"
+                  options={[
+                    { label: "是", value: "true" },
+                    { label: "否", value: "false" },
+                  ]}
+                  placeholder="是否上线"
+                  label="是否上线"
+                />
               </DialogHeader>
               <DialogFooter>
                 <DialogClose asChild>

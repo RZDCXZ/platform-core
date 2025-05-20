@@ -1,8 +1,7 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 import { useChatTopic } from "./use-chat-topics";
@@ -40,14 +39,12 @@ function ChatTopicSearchBar() {
       name: "status",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="status"
           name="status"
           options={statusOptions}
           placeholder="上下架状态"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

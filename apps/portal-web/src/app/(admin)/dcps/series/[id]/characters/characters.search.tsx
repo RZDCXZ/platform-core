@@ -1,9 +1,8 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { useCharactersInSeries } from "@/app/(admin)/dcps/series/[id]/characters/use-characters";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 function CharactersSearchBarInSeries() {
@@ -42,7 +41,6 @@ function CharactersSearchBarInSeries() {
       name: "tagIds",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="tagIds"
           instanceId="tagIds"
@@ -50,8 +48,7 @@ function CharactersSearchBarInSeries() {
           name="tagIds"
           options={tagsOptions}
           placeholder="角色标签"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -66,8 +63,7 @@ function CharactersSearchBarInSeries() {
           name="status"
           options={statusOptions}
           placeholder="上下架状态"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },

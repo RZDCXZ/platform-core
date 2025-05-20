@@ -3,7 +3,6 @@
 import { Check, Plus, X, Loader2 } from "lucide-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 
-import { FormAction, FormContainer } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
@@ -24,7 +23,7 @@ export function EditPortalMenu() {
   return (
     <Form {...formMethods}>
       <form onSubmit={onSubmit}>
-        <FormContainer className="w-1/2 !grid-cols-1">
+        <div className="w-1/2 !grid-cols-1">
           {/* 新增一级菜单 */}
           <PermissionGuard
             requiredPermissions={[permissions.portalWebsiteConfig.create]}
@@ -97,8 +96,8 @@ export function EditPortalMenu() {
               <MenuItemField nestIndex={index} parentName="items" />
             </div>
           ))}
-        </FormContainer>
-        <FormAction>
+        </div>
+        <div>
           <Button
             className="w-full md:w-auto"
             color="primary"
@@ -114,7 +113,7 @@ export function EditPortalMenu() {
             )}
             保存
           </Button>
-        </FormAction>
+        </div>
       </form>
     </Form>
   );

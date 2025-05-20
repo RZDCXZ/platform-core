@@ -1,13 +1,11 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { Select } from "@repo/ui/select";
 import { UploadIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
-import { FormItem } from "@/components/edit-form";
+import { ControlledSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -72,51 +70,45 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                 <SheetTitle>零售数据同步</SheetTitle>
               </SheetHeader>
               <form className="px-6 py-4">
-                <FormItem>
-                  <FormLabel className="flex !justify-start" title="类型：">
-                    <Select
-                      className="w-[280px] bg-[#F5F5F5]"
-                      isDisabled
-                      name="type"
-                      options={selectOptions}
+                <div className="flex items-center gap-2">
+                  <div>类型：</div>
+                  <ControlledSelect
+                    className="w-[280px] bg-[#F5F5F5]"
+                    isDisabled
+                    name="type"
+                    options={selectOptions}
+                    value="RETAIL"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <div>零售数据：</div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      color="primary"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleClickUpload();
+                      }}
                       size="sm"
-                      value="RETAIL"
+                    >
+                      <UploadIcon size={14} />
+                      上传文件
+                    </Button>
+                    <input
+                      accept=".xlsx, .xls"
+                      hidden
+                      onChange={handleFileChange}
+                      ref={fileInputRef}
+                      type="file"
                     />
-                  </FormLabel>
-                </FormItem>
-                <FormItem>
-                  <FormLabel
-                    className="flex !items-center !justify-start gap-2"
-                    title="零售数据："
-                  >
-                    <div className="flex items-center gap-2">
-                      <Button
-                        color="primary"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          handleClickUpload();
-                        }}
-                        size="sm"
-                      >
-                        <UploadIcon size={14} />
-                        上传文件
-                      </Button>
-                      <input
-                        accept=".xlsx, .xls"
-                        hidden
-                        onChange={handleFileChange}
-                        ref={fileInputRef}
-                        type="file"
-                      />
-                      <Link
-                        className="text-[12px] text-blue-500 hover:!text-blue-800"
-                        href="/templates/关联订单号模板.xlsx"
-                      >
-                        下载文件模板
-                      </Link>
-                    </div>
-                  </FormLabel>
+                    <Link
+                      className="text-[12px] text-blue-500 hover:!text-blue-800"
+                      href="/templates/关联订单号模板.xlsx"
+                    >
+                      下载文件模板
+                    </Link>
+                  </div>
                   {parsedData.length > 0 && (
                     <div className="mt-2 text-sm">
                       <div className="ml-[84px] mt-1 text-xs text-black/50">
@@ -131,7 +123,7 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                       </div>
                     </div>
                   ) : null}
-                </FormItem>
+                </div>
               </form>
             </div>
             <div className="flex items-center justify-end gap-4 px-6 py-4 text-[16px]">

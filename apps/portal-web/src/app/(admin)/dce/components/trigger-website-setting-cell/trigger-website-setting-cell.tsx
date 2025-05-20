@@ -1,6 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FormLabel } from "@repo/ui/form";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -14,7 +13,6 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FormItem } from "@/components/edit-form";
 import { FilePreview } from "@/components/file-preview";
 import { FormInput } from "@/components/forms/input";
 import { Form } from "@/components/ui/form";
@@ -152,30 +150,26 @@ export function TriggerWebsiteSettingEditCell({
       }}
       renderEdit={() => (
         <Form {...form}>
-          <FormItem>
-            <MediaAssetsEdit
-              mediaAssets={mediaAssets}
-              control={assetsControl}
-              setValue={setAssetsValue}
-              dir="portal/character"
-            />
-          </FormItem>
-          <FormItem>
-            <FormLabel htmlFor="h201AudioUrl" title="展示音频" />
-            <FormUploadWithResource
-              accept="audio/*"
-              key={`${formKey}-audio`} // 强制重置
-              allowedResourceTypes={["audio/"]} // 允许的资源类型
-              control={control}
-              defaultFiles={
-                setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
-              }
-              dir="portal/character"
-              listType="media"
-              mode="media"
-              name="h201.audioUrl"
-            />
-          </FormItem>
+          <MediaAssetsEdit
+            mediaAssets={mediaAssets}
+            control={assetsControl}
+            setValue={setAssetsValue}
+            dir="portal/character"
+          />
+          <FormUploadWithResource
+            accept="audio/*"
+            key={`${formKey}-audio`} // 强制重置
+            allowedResourceTypes={["audio/"]} // 允许的资源类型
+            control={control}
+            defaultFiles={
+              setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
+            }
+            dir="portal/character"
+            listType="media"
+            mode="media"
+            name="h201.audioUrl"
+            label="展示音频"
+          />
           <FormInput
             label="购买链接"
             name="h201.buyLink"

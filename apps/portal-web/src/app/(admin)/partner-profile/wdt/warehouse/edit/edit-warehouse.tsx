@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Loader2, Plus } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -118,22 +116,18 @@ export function EditPortalWarehouseList() {
                   placeholder="仓库名"
                   label="仓库名"
                 />
-                <FormItem>
-                  <FormLabel htmlFor="type" title="仓库属性" />
-                  <FormSelect
-                    className="w-full border-0 text-base"
-                    control={form.control}
-                    id="type"
-                    instanceId="type"
-                    name="type"
-                    options={[
-                      { label: "普通仓", value: "NORMAL" },
-                      { label: "售后仓", value: "AFTER_SALE" },
-                    ]}
-                    placeholder="仓库属性"
-                    size="sm"
-                  />
-                </FormItem>
+                <FormSelect
+                  control={form.control}
+                  id="type"
+                  instanceId="type"
+                  name="type"
+                  options={[
+                    { label: "普通仓", value: "NORMAL" },
+                    { label: "售后仓", value: "AFTER_SALE" },
+                  ]}
+                  placeholder="仓库属性"
+                  label="仓库属性"
+                />
               </DialogHeader>
               <DialogFooter>
                 <DialogClose asChild>

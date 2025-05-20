@@ -1,13 +1,13 @@
 "use client";
 
 import { FileType2, Package } from "lucide-react";
-import { type UploadMediaCustomAction } from "node_modules/@repo/ui/src/components/file-upload/types";
 import { useMemo, useRef, useState } from "react";
 
 import {
   EditableCellUpload,
   type EditableCellUploadProps,
 } from "@/components/data-table";
+import { type UploadMediaCustomAction } from "@/components/file-upload/types";
 import { type PresetLabelKey } from "@/features/resource-label";
 
 import { ResourceInfoEditModal } from "./resource-info-edit-modal";

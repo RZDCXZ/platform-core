@@ -1,11 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { FormItem } from "src/components/edit-form";
 
 import {
   getResourceByKey,
@@ -14,6 +11,7 @@ import {
   upsertResouce,
 } from "@/app/(admin)/action";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { LoadingOverlay } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
@@ -164,19 +162,15 @@ export function ResourceInfoEditModal({
                 placeholder="请输入"
                 label="资源 Key"
               />
-              <FormItem>
-                <FormLabel htmlFor="labelIds" title="标签" />
-                <FormSelect
-                  className="w-full !border-0 focus:!outline-0"
-                  control={control}
-                  id="labelIds"
-                  name="labelIds"
-                  placeholder="请选择"
-                  size="sm"
-                  isMulti
-                  options={labelOptions}
-                />
-              </FormItem>
+              <FormSelect
+                control={control}
+                id="labelIds"
+                name="labelIds"
+                placeholder="请选择"
+                isMulti
+                options={labelOptions}
+                label="标签"
+              />
               <FormInput
                 control={control}
                 id="mimeType"

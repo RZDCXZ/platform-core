@@ -1,10 +1,10 @@
 "use client";
 
-import { Select } from "@repo/ui/select";
 import { Plus, Trash } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
 import { FileUpload } from "@/components/file-upload";
+import { ControlledSelect } from "@/components/forms/select";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -140,7 +140,7 @@ export function ErpSyncTable() {
             ) : null}
             <div className="mx-auto -mt-2 mb-4 w-fit text-center text-base">
               表格模板:
-              <Select
+              <ControlledSelect
                 className="border-none"
                 onChange={(value) => {
                   if (typeof value === "string" || typeof value === "number") {
@@ -155,7 +155,6 @@ export function ErpSyncTable() {
                   }
                 }}
                 options={templateOptions}
-                size="sm"
                 value={syncTemplateOption.value}
               />
             </div>

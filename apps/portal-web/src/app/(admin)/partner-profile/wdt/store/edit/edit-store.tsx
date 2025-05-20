@@ -1,13 +1,11 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Loader2, Plus } from "lucide-react";
 import React from "react";
 
 import { ControlledDataTable } from "@/components/data-table";
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -120,35 +118,27 @@ export function EditPortalStoreList() {
                   control={form.control}
                   name="name"
                 />
-                <FormItem>
-                  <FormLabel htmlFor="reseller" title="经销商" />
-                  <FormSelect
-                    className="w-full border-0 text-base"
-                    control={form.control}
-                    id="reseller"
-                    instanceId="reseller"
-                    name="reseller"
-                    options={resellers}
-                    placeholder="经销商"
-                    size="sm"
-                  />
-                </FormItem>
-                <FormItem>
-                  <FormLabel htmlFor="outboundType" title="销售类型" />
-                  <FormSelect
-                    className="w-full border-0 text-base"
-                    control={form.control}
-                    id="outboundType"
-                    instanceId="outboundType"
-                    name="outboundType"
-                    options={[
-                      { label: "零售", value: "RETAIL" },
-                      { label: "批发", value: "WHOLESALE" },
-                    ]}
-                    placeholder="销售类型"
-                    size="sm"
-                  />
-                </FormItem>
+                <FormSelect
+                  control={form.control}
+                  id="reseller"
+                  instanceId="reseller"
+                  name="reseller"
+                  options={resellers}
+                  placeholder="经销商"
+                  label="经销商"
+                />
+                <FormSelect
+                  control={form.control}
+                  id="outboundType"
+                  instanceId="outboundType"
+                  name="outboundType"
+                  options={[
+                    { label: "零售", value: "RETAIL" },
+                    { label: "批发", value: "WHOLESALE" },
+                  ]}
+                  placeholder="销售类型"
+                  label="销售类型"
+                />
               </DialogHeader>
               <DialogFooter>
                 <DialogClose asChild>

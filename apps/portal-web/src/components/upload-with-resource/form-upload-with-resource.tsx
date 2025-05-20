@@ -1,9 +1,9 @@
 "use client";
 
 import { FileType2, Package } from "lucide-react";
-import { type UploadMediaCustomAction } from "node_modules/@repo/ui/src/components/file-upload/types";
 import { useMemo, useRef, useState } from "react";
 
+import { type UploadMediaCustomAction } from "@/components/file-upload/types";
 import { FormUpload, type FormUploadProps } from "@/components/forms/upload";
 import { type MediaAssets } from "@/features/character";
 import { type PresetLabelKey } from "@/features/resource-label";
@@ -13,9 +13,8 @@ import { ResourceInfoEditModal } from "./resource-info-edit-modal";
 import { ResourceSelectModal } from "./resource-select-modal";
 import { type ResourceInfoEditSchemaType } from "./schema";
 
-import type { FieldValues } from "react-hook-form";
-// eslint-disable-next-line import/order -- disable rule for this file
 import type { ResourceSelectType } from "./resource-select-modal";
+import type { FieldValues } from "react-hook-form";
 
 type FormUploadWithResourceProps<T extends FieldValues> = Omit<
   FormUploadProps<T>,

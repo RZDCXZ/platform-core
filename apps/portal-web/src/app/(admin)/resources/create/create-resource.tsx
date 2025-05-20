@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -51,21 +49,16 @@ function CreateResource() {
                 }
               }}
             />
-
-            <FormItem>
-              <FormLabel htmlFor="labelIds" title="标签:" />
-              <FormSelect
-                className="w-full border-0 text-base"
-                control={form.control}
-                id="labelIds"
-                instanceId="labelIds"
-                isMulti
-                name="labelIds"
-                options={labelOptions}
-                placeholder="请选择"
-                size="sm"
-              />
-            </FormItem>
+            <FormSelect
+              control={form.control}
+              id="labelIds"
+              instanceId="labelIds"
+              isMulti
+              name="labelIds"
+              options={labelOptions}
+              placeholder="请选择"
+              label="标签"
+            />
             <FormInput
               control={form.control}
               name="contentType"

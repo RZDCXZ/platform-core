@@ -1,8 +1,7 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
 import { SearchForm } from "@/components/search-form";
 
 import { useCharacters } from "./use-character";
@@ -56,7 +55,6 @@ function CharacterSearchBar() {
       name: "gender",
       renderComponent: (
         <FormSelect
-          className="w-full !border-0 focus:!outline-0"
           control={filterForm.control}
           id="gender"
           name="gender"
@@ -75,8 +73,7 @@ function CharacterSearchBar() {
             },
           ]}
           placeholder="角色性别"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -85,7 +82,6 @@ function CharacterSearchBar() {
       name: "tags",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="tags"
           instanceId="tags"
@@ -93,8 +89,7 @@ function CharacterSearchBar() {
           name="tagIds"
           options={tagsOptions}
           placeholder="标签"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
@@ -127,15 +122,13 @@ function CharacterSearchBar() {
       name: "chatTopicTitle",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="chatTopicTitle"
           isMulti
           name="chatTopicTitle"
           options={chatTopicOptions}
           placeholder="已配置聊天主题"
-          showClear
-          size="sm"
+          allowClear
         />
       ),
     },
