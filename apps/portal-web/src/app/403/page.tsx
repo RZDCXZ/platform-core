@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, type JSX } from "react";
+import { useEffect } from "react";
 
 import error403Image from "@/assets/images/landscape/error-403.svg";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/route";
 
-function ForbiddenPage(): JSX.Element {
+function ForbiddenPage() {
   useEffect(() => {
     document.title = "Forbidden - Haivivi Portal";
   }, []);

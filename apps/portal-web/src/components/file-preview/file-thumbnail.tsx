@@ -19,7 +19,7 @@ import { VideoThumbnail } from "./video-thumbnail.tsx";
 import type { HTMLAttributes } from "react";
 
 // 文件图标组件
-function FileIcon({ type }: { type: FileTypes }): JSX.Element {
+function FileIcon({ type }: { type: FileTypes }) {
   switch (type) {
     case FileTypes.IMAGE:
       return <ImageIcon className="size-full bg-gray-200" />;
