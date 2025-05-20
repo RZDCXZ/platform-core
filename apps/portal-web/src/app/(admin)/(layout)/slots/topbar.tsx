@@ -1,7 +1,5 @@
 "use client";
 
-import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
-
 import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
 // import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
@@ -18,23 +16,22 @@ interface ITopbarProps {
 
 function Topbar({ className, avatar, name, scope }: ITopbarProps) {
   return (
-    <Navbar
+    <div
       className={cn(
-        "topbar-wrapper border-border !bg-card z-10 !min-h-[56px] border-b !px-[56px]",
+        "topbar-wrapper border-border !bg-card z-10 flex !min-h-[56px] items-center justify-between border-b !px-[56px]",
         className,
       )}
     >
-      <NavbarStart className="gap-3">
+      <div className="flex items-center justify-start gap-3">
         <SidebarTrigger />
         {/* <SearchButton /> */}
-      </NavbarStart>
-      <NavbarCenter />
-      <NavbarEnd className="gap-1.5">
+      </div>
+      <div className="flex items-center justify-end gap-1.5">
         <ThemeToggleButton color="ghost" size="sm" />
         <NotificationButton />
         <UserMenu avatar={avatar} className="ml-2" name={name} scope={scope} />
-      </NavbarEnd>
-    </Navbar>
+      </div>
+    </div>
   );
 }
 

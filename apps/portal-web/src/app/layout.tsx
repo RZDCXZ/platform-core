@@ -1,5 +1,4 @@
 import "@/assets/css/main.css";
-import "@repo/ui/styles.css";
 
 import { type Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";
