@@ -45,7 +45,7 @@ function PartnerTableAction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard
-        requiredPermissions={[routes.apps.dcpam.partner.show.permission]}
+        requiredPermissions={routes.apps.dcpam.partner.show.permission}
       >
         <Link
           aria-label="Show partner link"

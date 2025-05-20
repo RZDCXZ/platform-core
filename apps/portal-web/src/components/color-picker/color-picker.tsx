@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题  */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题 */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题 */
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { ChromePicker } from "react-color";
 

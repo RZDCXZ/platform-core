@@ -36,7 +36,7 @@ function SeriesTableTaction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit">
       <PermissionGuard
-        requiredPermissions={[routes.apps.dcps.series.show.permission]}
+        requiredPermissions={routes.apps.dcps.series.show.permission}
       >
         <Link
           aria-label="Show series link"

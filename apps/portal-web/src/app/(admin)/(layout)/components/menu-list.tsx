@@ -1,78 +1,15 @@
 "use client";
 
-import { Menu, MenuDetails, MenuItem, MenuTitle } from "@repo/ui/menu";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 
+import { SidebarGroup } from "@/components/ui/sidebar";
 import { useApplicationContext } from "@/contexts/application";
 import { menuHelper } from "@/helpers";
 import { checkPermission } from "@/lib/route";
-import { cn } from "@/lib/utils";
 import type { IMenuItem } from "@/types/layout/admin";
 
-function LeftMenuItem({
-  menuItem,
-  activated,
-}: {
-  menuItem: IMenuItem;
-  activated: Set<string>;
-}) {
-  const { icon: Icon, isTitle, label, children, url } = menuItem;
-
-  const selected = activated.has(menuItem.key);
-
-  if (isTitle) {
-    if (url) {
-      return (
-        <MenuTitle className="font-semibold">
-          <Link href={url}>{label}</Link>
-        </MenuTitle>
-      );
-    }
-    return <MenuTitle className="font-semibold">{label}</MenuTitle>;
-  }
-
-  if (!children) {
-    return (
-      <MenuItem className="mb-0.5 pl-4">
-        <Link
-          className={cn({
-            active: selected,
-          })}
-          href={url ?? ""}
-        >
-          <div className="flex items-center gap-2">
-            {Icon ? <Icon size={18} /> : null}
-            {label}
-          </div>
-        </Link>
-      </MenuItem>
-    );
-  }
-
-  return (
-    <MenuItem className="mb-0.5 pl-4">
-      <MenuDetails
-        label={
-          <div className="flex items-center gap-2">
-            {Icon ? <Icon size={18} /> : null}
-            {label}
-          </div>
-        }
-        open
-      >
-        {children.map((item, index) => (
-          <LeftMenuItem
-            activated={activated}
-            key={`${index + 1}`}
-            menuItem={item}
-          />
-        ))}
-      </MenuDetails>
-    </MenuItem>
-  );
-}
+import { MenuGroup } from "./menu-group";
 
 interface MenuListProps {
   menuItems?: IMenuItem[];
@@ -82,19 +19,18 @@ export function MenuList({ menuItems = [] }: MenuListProps) {
   const pathname = usePathname();
   const { permissions } = useApplicationContext();
 
-  const filteredMenuItems = useMemo(() => {
-    const filteredItems = menuItems.filter((item) => {
-      const hasPermission = checkPermission({
-        requiredPermissions: item.permissions || [],
-        userPermissions: permissions,
-      });
-      return hasPermission;
-    });
+  const filteredMenuItems = useMemo(
+    () =>
+      menuItems.filter((item) =>
+        checkPermission({
+          requiredPermissions: item.permissions || [],
+          userPermissions: permissions,
+        }),
+      ),
+    [menuItems, permissions],
+  );
 
-    return filteredItems;
-  }, [menuItems, permissions]);
-
-  const activatedParents = useMemo(
+  const activeKeys = useMemo(
     () =>
       new Set(
         menuHelper.getActivatedItemParentKeys(filteredMenuItems, pathname),
@@ -103,14 +39,10 @@ export function MenuList({ menuItems = [] }: MenuListProps) {
   );
 
   return (
-    <Menu className="mb-6">
-      {filteredMenuItems.map((item, index) => (
-        <LeftMenuItem
-          activated={activatedParents}
-          key={`${index + 1}`}
-          menuItem={item}
-        />
+    <SidebarGroup>
+      {filteredMenuItems.map((item) => (
+        <MenuGroup key={item.key} menuItem={item} activeKeys={activeKeys} />
       ))}
-    </Menu>
+    </SidebarGroup>
   );
 }

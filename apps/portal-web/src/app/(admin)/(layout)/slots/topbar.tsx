@@ -1,14 +1,12 @@
 "use client";
 
 import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
-import { Menu } from "lucide-react";
 
 import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
 // import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
-import { Button } from "@/components/ui/button";
+import { SidebarTrigger } from "@/components/ui/sidebar";
 import { UserMenu } from "@/components/user-menu";
-import { useLayoutContext } from "@/contexts/layout";
 import { cn } from "@/lib/utils";
 
 interface ITopbarProps {
@@ -19,8 +17,6 @@ interface ITopbarProps {
 }
 
 function Topbar({ className, avatar, name, scope }: ITopbarProps) {
-  const { hideLeftbar, state } = useLayoutContext();
-
   return (
     <Navbar
       className={cn(
@@ -29,16 +25,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
       )}
     >
       <NavbarStart className="gap-3">
-        <Button
-          aria-label="Leftmenu toggle"
-          color="ghost"
-          onClick={() => {
-            hideLeftbar(!state.leftbar.hide);
-          }}
-          size="sm"
-        >
-          <Menu className="inline-block" size={20} />
-        </Button>
+        <SidebarTrigger />
         {/* <SearchButton /> */}
       </NavbarStart>
       <NavbarCenter />

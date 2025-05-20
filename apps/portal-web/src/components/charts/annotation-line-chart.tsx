@@ -28,7 +28,7 @@ function AnnotationLineChart({
   height = 380,
   annotations,
   options = {},
-}: AnnotationLineChartProps): JSX.Element {
+}: AnnotationLineChartProps) {
   const chartOption = useMemo((): ApexOptions => {
     const defaultOptions: ApexOptions = {
       chart: {
@@ -62,6 +62,7 @@ function AnnotationLineChart({
       },
       tooltip: {
         y: {
+          // eslint-disable-next-line @typescript-eslint/restrict-plus-operands, @typescript-eslint/no-unsafe-member-access -- 历史遗留问题
           formatter: (val) => `${currencyHelper.sign + val.toString()}K`,
         },
       },

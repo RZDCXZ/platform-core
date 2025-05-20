@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import SimpleBar from "simplebar-react";
-import "simplebar-react/dist/simplebar.min.css";
 
 import { Logo } from "@/components/logo";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+} from "@/components/ui/sidebar";
 import { useApplicationContext } from "@/contexts/application";
 import { routes } from "@/lib/route";
-import { cn } from "@/lib/utils";
 
 import type SimpleBarCore from "simplebar-core";
 
@@ -43,23 +45,20 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
   }, [pathname]);
 
   return (
-    <div className={cn("leftmenu-wrapper !bg-card !border-border")}>
-      <Link
-        className="flex h-16 items-center justify-center"
-        href={routes.home.index.path}
-      >
-        <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
-      </Link>
-      <SimpleBar className="h-[calc(100vh-64px)] lg:h-full" ref={scrollRef}>
+    <Sidebar>
+      <SidebarHeader>
         <Link
-          className="inline-block px-6 pt-2 text-base font-normal"
+          className="flex h-16 items-center justify-center"
           href={routes.home.index.path}
         >
-          返回 {scope}
+          <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
         </Link>
-        {children}
-      </SimpleBar>
-    </div>
+      </SidebarHeader>
+      <SidebarHeader>
+        <Link href={routes.home.index.path}>返回 {scope}</Link>
+      </SidebarHeader>
+      <SidebarContent>{children}</SidebarContent>
+    </Sidebar>
   );
 }
 

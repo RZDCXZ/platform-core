@@ -1,3 +1,6 @@
+// @ts-expect-error express 引用 0.1.7 版本
+import pathToRegexp from "path-to-regexp";
+
 import type { IMenuItem } from "@/types/layout/admin";
 
 const findItem = (menuItems: IMenuItem[], url: string): IMenuItem | null => {
@@ -9,6 +12,15 @@ const findItem = (menuItems: IMenuItem[], url: string): IMenuItem | null => {
     }
     if (item.url === url) {
       return item; // 完全匹配，直接返回
+    }
+    if (item.matchRegex) {
+      // 使用 path-to-regexp 将路径模板转为正则表达式
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-assignment -- path-to-regexp 版本问题，暂时忽略
+      const pathRegex = pathToRegexp(item.matchRegex);
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- path-to-regexp 版本问题，暂时忽略
+      if (pathRegex.test(url)) {
+        return item;
+      }
     }
     if (item.children) {
       const found = findItem(item.children, url);
