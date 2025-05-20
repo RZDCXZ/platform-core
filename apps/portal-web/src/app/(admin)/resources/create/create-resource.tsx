@@ -1,12 +1,13 @@
 "use client";
 
 import { FormLabel } from "@repo/ui/form";
-import { FormSelect, FormUpload } from "@repo/ui/forms";
+import { FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
 import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -34,24 +35,22 @@ function CreateResource() {
               label="资源 KEY"
               placeholder="请输入"
             />
-            <FormItem>
-              <FormLabel htmlFor="url" title="内容:" />
-              <FormUpload
-                control={form.control}
-                dir="portal/resources"
-                listType="media"
-                mode="media"
-                name="url"
-                onUploadResult={(files) => {
-                  if (files[0]) {
-                    setValue(
-                      "contentType",
-                      files[0].mimeType || files[0].extension,
-                    );
-                  }
-                }}
-              />
-            </FormItem>
+            <FormUpload
+              label="内容"
+              control={form.control}
+              dir="portal/resources"
+              listType="media"
+              mode="media"
+              name="url"
+              onUploadResult={(files) => {
+                if (files[0]) {
+                  setValue(
+                    "contentType",
+                    files[0].mimeType || files[0].extension,
+                  );
+                }
+              }}
+            />
 
             <FormItem>
               <FormLabel htmlFor="labelIds" title="标签:" />

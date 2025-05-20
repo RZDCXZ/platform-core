@@ -1,12 +1,13 @@
 "use client";
 
 import { FormLabel } from "@repo/ui/form";
-import { FormSelect, FormUpload } from "@repo/ui/forms";
+import { FormSelect } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
 import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -125,18 +126,16 @@ function EditPartner() {
               placeholder="企业联系方式"
               control={form.control}
             />
-            <FormItem className="lg:col-span-2">
-              <FormLabel htmlFor="licensePic" title="营业执照" />
-              <FormUpload
-                accept="image/*"
-                control={form.control}
-                defaultFiles={partner.licensePic ? [partner.licensePic] : []}
-                dir="portal/partner"
-                listType="media"
-                mode="media"
-                name="licensePic"
-              />
-            </FormItem>
+            <FormUpload
+              label="营业执照"
+              accept="image/*"
+              control={form.control}
+              defaultFiles={partner.licensePic ? [partner.licensePic] : []}
+              dir="portal/partner"
+              listType="media"
+              mode="media"
+              name="licensePic"
+            />
           </CardContent>
           <CardFooter>
             <Button

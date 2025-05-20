@@ -1,0 +1,88 @@
+import {
+  type FieldValues,
+  type Path,
+  type ControllerProps,
+} from "react-hook-form";
+
+import {
+  FileUpload,
+  type FileUploadProps,
+  type UploadFile,
+} from "@/components/file-upload";
+import {
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+
+export interface FormUploadProps<T extends FieldValues>
+  extends Omit<FileUploadProps, "value" | "onChange"> {
+  name: Path<T>;
+  control: ControllerProps<T>["control"];
+  label?: string;
+  description?: string;
+  defaultFiles?: (UploadFile | string)[];
+  onUploadResult?: (files: UploadFile[]) => void;
+}
+export function FormUpload<T extends FieldValues>({
+  name,
+  control,
+  label,
+  description,
+  defaultFiles = [],
+  onUploadResult,
+  ...rest
+}: FormUploadProps<T>) {
+  return (
+    <FormField
+      name={name}
+      control={control}
+      render={({ field }) => (
+        <FormItem>
+          {label ? <FormLabel>{label}</FormLabel> : null}
+          <FormControl>
+            <FileUpload
+              {...rest}
+              defaultFiles={defaultFiles}
+              onUploadDone={(files) => {
+                const result =
+                  rest.multiple || (rest.maxFiles ?? 1) > 1
+                    ? files.map((f) => f.url)
+                    : (files[0]?.url ?? "");
+                field.onChange(result);
+                onUploadResult?.(files);
+              }}
+              onDelete={(file) => {
+                const currentValue =
+                  rest.multiple || (rest.maxFiles ?? 1) > 1
+                    ? (Array.isArray(field.value)
+                        ? field.value
+                        : [field.value]
+                      ).filter(Boolean)
+                    : field.value;
+
+                let newValue: string | string[] = "";
+                if (Array.isArray(currentValue)) {
+                  newValue = currentValue.filter((url) => url !== file.url);
+                }
+
+                field.onChange(newValue);
+                onUploadResult?.([]);
+                if (rest.onDelete) {
+                  rest.onDelete(file);
+                }
+              }}
+            />
+          </FormControl>
+          {description ? (
+            <FormDescription>{description}</FormDescription>
+          ) : null}
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+}

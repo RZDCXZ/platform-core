@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormUpload } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -21,23 +19,17 @@ export function EditPortalBaseInfo() {
       <Form {...form}>
         <form onSubmit={onSubmit}>
           <CardContent>
-            <FormItem className="w-full">
-              <div className="flex items-baseline gap-2">
-                <FormLabel htmlFor="logo" title="logo:" />
-                <span className="text-[12px] text-black/35">
-                  建议尺寸：120px * 40px
-                </span>
-              </div>
-              <FormUpload
-                accept="image/*"
-                control={form.control}
-                defaultFiles={baseInfo?.logo ? [baseInfo.logo] : []}
-                dir="portal/settings"
-                listType="media"
-                mode="media"
-                name="logo"
-              />
-            </FormItem>
+            <FormUpload
+              description="建议尺寸：120px * 40px"
+              label="logo"
+              accept="image/*"
+              control={form.control}
+              defaultFiles={baseInfo?.logo ? [baseInfo.logo] : []}
+              dir="portal/settings"
+              listType="media"
+              mode="media"
+              name="logo"
+            />
             <FormInput
               label="联系电话"
               placeholder="联系电话"

@@ -1,12 +1,10 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormUpload } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
 import { FormInput } from "@/components/forms/input";
+import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -21,23 +19,18 @@ export function EditUserProfile() {
       <Form {...form}>
         <form onSubmit={onSubmit}>
           <CardContent>
-            <FormItem>
-              <div className="flex items-center gap-2">
-                <FormLabel htmlFor="avatar" title="头像:" />
-                <span className="text-[12px] text-black/35">
-                  建议尺寸 144*144
-                </span>
-              </div>
-              <FormUpload
-                accept="image/*"
-                control={form.control}
-                defaultFiles={myInfo?.avatar ? [myInfo.avatar] : []}
-                dir="portal/personal"
-                listType="media"
-                mode="media"
-                name="avatar"
-              />
-            </FormItem>
+            <FormUpload
+              description="建议尺寸 144*144"
+              label="头像"
+              accept="image/*"
+              control={form.control}
+              defaultFiles={myInfo?.avatar ? [myInfo.avatar] : []}
+              dir="portal/personal"
+              listType="media"
+              mode="media"
+              name="avatar"
+            />
+
             <FormInput
               control={form.control}
               name="nickname"
