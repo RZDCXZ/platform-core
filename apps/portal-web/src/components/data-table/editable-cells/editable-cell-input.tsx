@@ -1,6 +1,5 @@
 "use client";
 
-import { NumberInput, type NumberInputProps } from "@repo/ui/number-input";
 import { useEffect, useRef, useState } from "react";
 
 import type {
@@ -11,6 +10,10 @@ import {
   ControlledInput,
   type ControlledInputProps,
 } from "@/components/forms/input";
+import {
+  NumberInput,
+  type NumberInputProps,
+} from "@/components/forms/number-input";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -79,7 +82,10 @@ export function EditableCellInput({
   const inputComponent = onlyNumber ? (
     <NumberInput
       {...rest}
-      className={cn("", className)}
+      className={{
+        wrapper: cn("w-full", className?.wrapper),
+        input: cn("", className?.input),
+      }}
       onBlur={() => {
         validateAndUpdate(value);
       }}
@@ -87,7 +93,6 @@ export function EditableCellInput({
         setValue(Number(val));
       }}
       ref={inputRef}
-      size="sm"
       value={Number(value) as NumberInputProps["value"]}
     />
   ) : (
