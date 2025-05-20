@@ -1,13 +1,12 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { FormLabel } from "@repo/ui/form";
-import { FormInputPassword } from "@repo/ui/forms";
 import { KeyRound, Loader2, LogIn, Mail, XCircle } from "lucide-react";
 import React, { useEffect, useState, useCallback } from "react";
 import { useWatch } from "react-hook-form";
 
 import { FormInput } from "@/components/forms/input";
+import { FormPasswordInput } from "@/components/forms/password-input";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
@@ -97,17 +96,13 @@ function LoginAuth() {
             prefix={<Mail className="text-base-content/80" size={18} />}
           />
           <div className="form-control mt-3">
-            <FormLabel htmlFor="password" title="密码" />
-            <FormInputPassword
-              borderOffset={false}
-              bordered={false}
-              className="w-full focus:!border-transparent focus:!outline-0"
+            <FormPasswordInput
+              label="密码"
               control={form.control}
               id="password"
               name="password"
               placeholder="请输入密码"
-              showClear={false}
-              size="sm"
+              size={16}
               startIcon={
                 <KeyRound className="text-base-content/80" size={18} />
               }

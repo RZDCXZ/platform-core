@@ -1,48 +1,40 @@
 "use client";
 
 import { Checkbox } from "@repo/ui/checkbox";
-import { FormLabel } from "@repo/ui/form";
-import { FormInputPassword } from "@repo/ui/forms";
 import { Check, KeyRound, Loader2 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
+import { FormPasswordInput } from "@/components/forms/password-input";
 import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
 import { routes } from "@/lib/route";
 
 import { useResetPassword } from "./use-reset-password";
 
 function ResetPasswordAuth() {
-  const { isLoading, control, onSubmit } = useResetPassword();
+  const { isLoading, control, onSubmit, form } = useResetPassword();
 
   return (
-    <>
+    <Form {...form}>
       <div>
         <div className="form-control">
-          <FormLabel htmlFor="password" title="Password" />
-          <FormInputPassword
-            borderOffset={false}
-            bordered={false}
-            className="w-full focus:border-transparent focus:outline-0"
+          <FormPasswordInput
+            label="Password"
             control={control}
             id="password"
             name="password"
             placeholder="Password"
-            size="sm"
             startIcon={<KeyRound className="text-base-content/80" size={18} />}
           />
         </div>
         <div className="form-control mt-3">
-          <FormLabel htmlFor="confirmPassword" title="Confirm Password" />
-          <FormInputPassword
-            borderOffset={false}
-            bordered={false}
-            className="w-full focus:border-transparent focus:outline-0"
+          <FormPasswordInput
+            label="Confirm Password"
             control={control}
             id="confirmPassword"
             name="confirmPassword"
             placeholder="Confirm Password"
-            size="sm"
             startIcon={<KeyRound className="text-base-content/80" size={18} />}
           />
         </div>
@@ -79,7 +71,7 @@ function ResetPasswordAuth() {
           Login
         </Link>
       </p>
-    </>
+    </Form>
   );
 }
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { Checkbox } from "@repo/ui/checkbox";
-import { FormInputPassword } from "@repo/ui/forms";
 import { KeyRound, Loader2, User, UserPlus, UserSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +8,7 @@ import React from "react";
 
 import googleMiniImage from "@/assets/images/brand-logo/google-mini.svg";
 import { FormInput } from "@/components/forms/input";
+import { FormPasswordInput } from "@/components/forms/password-input";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { routes } from "@/lib/route";
@@ -42,14 +42,10 @@ function RegisterAuth() {
               prefix={<UserSquare className="text-base-content/80" size={18} />}
             />
 
-            <FormInputPassword
-              borderOffset={false}
-              bordered={false}
-              className="w-full focus:border-transparent focus:outline-0"
+            <FormPasswordInput
               control={form.control}
               name="password"
               placeholder="Password"
-              size="sm"
               startIcon={
                 <KeyRound className="text-base-content/80" size={18} />
               }
