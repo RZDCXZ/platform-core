@@ -1871,6 +1871,9 @@ importers:
       '@tanstack/react-table':
         specifier: ^8.20.6
         version: 8.21.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      '@types/react-color':
+        specifier: ^3.0.13
+        version: 3.0.13(@types/react@19.1.4)
       apexcharts:
         specifier: 3.49.0
         version: 3.49.0
@@ -1934,6 +1937,9 @@ importers:
       react-arborist:
         specifier: ^3.4.2
         version: 3.4.3(@types/hoist-non-react-statics@3.3.6)(@types/node@20.17.30)(@types/react@19.1.4)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react-color:
+        specifier: ^2.19.3
+        version: 2.19.3(react@19.1.0)
       react-datepicker:
         specifier: ^8.2.1
         version: 8.3.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)

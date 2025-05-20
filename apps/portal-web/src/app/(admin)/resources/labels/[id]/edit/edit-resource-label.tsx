@@ -1,11 +1,9 @@
 "use client";
 
-import { FormLabel } from "@repo/ui/form";
-import { FormColorPicker } from "@repo/ui/forms";
 import { Check, Loader2 } from "lucide-react";
 import React from "react";
 
-import { FormItem } from "@/components/edit-form";
+import { FormColorPicker } from "@/components/forms/color-picker";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -39,17 +37,13 @@ function EditResourceLabel() {
               placeholder="请输入"
               label="标签描述"
             />
-            <FormItem>
-              <FormLabel htmlFor="color" title="标签颜色:" />
-              <FormColorPicker
-                className="!w-full"
-                control={form.control}
-                name="color"
-                placeholder="请选择"
-                showText
-                size="sm"
-              />
-            </FormItem>
+            <FormColorPicker
+              label="标签颜色"
+              control={form.control}
+              name="color"
+              placeholder="请选择"
+              showText
+            />
           </CardContent>
           <CardFooter>
             <Button

@@ -1,7 +1,6 @@
 "use client";
 
-import { ColorPicker, type ColorPickerProps } from "@repo/ui/color-picker";
-
+import { ColorPicker, type ColorPickerProps } from "@/components/color-picker";
 import type {
   EditableCellProps,
   UpdateFieldDto,
@@ -68,7 +67,6 @@ export function EditableCellColorPicker({
           reset();
         }}
         showText
-        size="sm"
         disabled={disable}
       />
       {error ? (

@@ -1,8 +1,8 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { ColorPicker } from "@repo/ui/color-picker";
 
+import { ColorPicker } from "@/components/color-picker";
 import {
   Description,
   DescriptionContent,
@@ -32,13 +32,7 @@ export function ResourceLabelDetail({ resourceLabel }: ResourceLabelProps) {
             </DescriptionItem>
             {resourceLabel.color ? (
               <DescriptionItem key="color" label="标签颜色:">
-                <ColorPicker
-                  bordered={false}
-                  readonly
-                  showText
-                  size="sm"
-                  value={resourceLabel.color}
-                />
+                <ColorPicker readonly showText value={resourceLabel.color} />
               </DescriptionItem>
             ) : null}
             <DescriptionItem key="createAt" label="创建时间:">
