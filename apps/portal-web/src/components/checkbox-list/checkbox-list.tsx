@@ -4,12 +4,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Checkbox } from "@repo/ui/checkbox";
 import { XIcon } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Sheet,
   SheetContent,
@@ -46,8 +46,8 @@ export function CheckboxList({
   const [checkedOptions, setCheckedOptions] =
     useState<string[]>(normalizedValue);
 
-  const onCheckAllChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCheckedOptions(e.target.checked ? lodash.map(options, valueProp) : []);
+  const onCheckAllChange = (checked: boolean) => {
+    setCheckedOptions(checked ? lodash.map(options, valueProp) : []);
   };
 
   useEffect(() => {
@@ -105,14 +105,14 @@ export function CheckboxList({
           </SheetHeader>
           <div className="flex flex-nowrap items-center gap-2 pb-2 pt-4">
             <Checkbox
-              checked={checkedOptions.length === options.length}
-              color="primary"
-              indeterminate={
+              checked={
                 checkedOptions.length > 0 &&
                 checkedOptions.length < options.length
+                  ? "indeterminate"
+                  : checkedOptions.length === options.length
               }
-              onChange={onCheckAllChange}
-              size="xs"
+              color="primary"
+              onCheckedChange={onCheckAllChange}
             />
             全选
           </div>
@@ -130,8 +130,7 @@ export function CheckboxList({
                       ) >= 0
                     }
                     color="primary"
-                    onChange={(e) => {
-                      const checked = e.target.checked;
+                    onCheckedChange={(checked) => {
                       if (checked) {
                         setCheckedOptions([
                           ...checkedOptions,
@@ -145,7 +144,6 @@ export function CheckboxList({
                         );
                       }
                     }}
-                    size="xs"
                   />
                   {item[labelProp]}
                 </div>

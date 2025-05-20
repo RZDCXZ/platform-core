@@ -1,7 +1,6 @@
 "use client";
 
 import { currencyHelper, formatted } from "@repo/ts-utils/helpers";
-import { Checkbox } from "@repo/ui/checkbox";
 import { Download, Eye, Trash } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
@@ -10,6 +9,7 @@ import type { IEcommerceDashboardOrder } from "@/app/(admin)/dashboard/ecommerce
 import { useEcommerceDashboard } from "@/app/(admin)/dashboard/use-ecommerce-dashboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Table,
   TableBody,
@@ -41,7 +41,6 @@ function OrderRow({ order }: { order: IEcommerceDashboardOrder }) {
           checked={checked}
           id={`checked-order-${order.id}`}
           // onChange={() => {}}
-          size="xs"
         />
       </TableCell>
 
@@ -146,12 +145,14 @@ function DashboardRecentOrder() {
                   {" "}
                   <Checkbox
                     aria-label="checked-all-order"
-                    checked={orderTableSelectionState === "all"}
-                    indeterminate={orderTableSelectionState === "indeterminate"}
+                    checked={
+                      orderTableSelectionState === "indeterminate"
+                        ? "indeterminate"
+                        : orderTableSelectionState === "all"
+                    }
                     onChange={() => {
                       onOrderTableAllSelection();
                     }}
-                    size="xs"
                   />
                 </TableHead>
                 <TableHead>Product</TableHead>

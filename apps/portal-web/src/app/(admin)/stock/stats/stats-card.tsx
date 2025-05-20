@@ -1,11 +1,11 @@
 "use client";
 
-import { AnnotationLineChart } from "@repo/ui/charts/line";
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { useStockStats } from "@/app/(admin)/stock/stats/use-stock-stats";
+import AnnotationLineChart from "@/components/annotation-line-chart/annotation-line-chart";
 import { Card } from "@/components/ui/card";
 import {
   Dialog,

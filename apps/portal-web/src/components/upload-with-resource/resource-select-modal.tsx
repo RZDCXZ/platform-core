@@ -1,7 +1,6 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Divider } from "@repo/ui/divider";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -18,6 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
@@ -240,7 +240,10 @@ export function ResourceSelectModal({
                 </div>
               </div>
             </div>
-            <Divider className="mx-0 shrink-0" horizontal />
+            <Separator
+              className="mx-4 min-h-[330px] shrink-0"
+              orientation="vertical"
+            />
             <div className="grow">
               <div className="mb-8 flex items-end justify-start gap-2">
                 <div className="font-bold">资源</div>

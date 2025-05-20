@@ -1,13 +1,13 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Checkbox } from "@repo/ui/checkbox";
 import { CirclePlus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Tree } from "@/components/tree";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Tooltip,
   TooltipContent,
@@ -110,7 +110,6 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
           onClick={() => {
             setIsCheck((check) => !check);
           }}
-          size="sm"
         />
         <span>包含子分组成员</span>
       </div>

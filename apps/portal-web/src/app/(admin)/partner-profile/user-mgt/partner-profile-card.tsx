@@ -1,7 +1,5 @@
 "use client";
 
-import { Divider } from "@repo/ui/divider";
-
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,6 +11,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 import { NamespaceTree } from "./namespace-tree";
 import { usePartnerProfile } from "./use-partner-profile";
@@ -34,7 +33,10 @@ function PartnerProfileCard() {
         <CardContent className="p-0">
           <div className="flex items-start justify-start overflow-x-auto">
             <NamespaceTree className="h-full w-[200px] shrink-0" />
-            <Divider className="mx-0 shrink-0" horizontal />
+            <Separator
+              className="mx-4 min-h-[630px] shrink-0"
+              orientation="vertical"
+            />
             <UserTable className="min-w-[400px] grow" />
           </div>
         </CardContent>

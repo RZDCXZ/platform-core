@@ -1,12 +1,12 @@
 "use client";
 
-import { Checkbox } from "@repo/ui/checkbox";
 import { Loader2, Mail, MailPlus } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Form } from "@/components/ui/form";
 import { routes } from "@/lib/route";
 
@@ -29,12 +29,7 @@ function ForgotPasswordAuth() {
             />
           </div>
           <div className="mt-4 flex items-center gap-3 md:mt-6">
-            <Checkbox
-              color="primary"
-              id="agreement"
-              name="agreement"
-              size="xs"
-            />
+            <Checkbox color="primary" id="agreement" name="agreement" />
             <label htmlFor="agreement">
               I agree with{" "}
               <span className="text-primary cursor-pointer underline">

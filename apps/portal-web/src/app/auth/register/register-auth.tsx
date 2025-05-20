@@ -1,6 +1,5 @@
 "use client";
 
-import { Checkbox } from "@repo/ui/checkbox";
 import { KeyRound, Loader2, User, UserPlus, UserSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +9,7 @@ import googleMiniImage from "@/assets/images/brand-logo/google-mini.svg";
 import { FormInput } from "@/components/forms/input";
 import { FormPasswordInput } from "@/components/forms/password-input";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Form } from "@/components/ui/form";
 import { routes } from "@/lib/route";
 
@@ -52,12 +52,7 @@ function RegisterAuth() {
             />
           </div>
           <div className="mt-4 flex items-center gap-3 md:mt-6">
-            <Checkbox
-              color="primary"
-              id="agreement"
-              name="agreement"
-              size="xs"
-            />
+            <Checkbox color="primary" id="agreement" name="agreement" />
             <label htmlFor="agreement">
               I agree with{" "}
               <span className="text-primary cursor-pointer underline">
