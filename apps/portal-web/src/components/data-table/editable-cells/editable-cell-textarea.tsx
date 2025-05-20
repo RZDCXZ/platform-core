@@ -1,12 +1,12 @@
 "use client";
 
-import { Textarea, type TextareaProps } from "@repo/ui/textarea";
 import { useEffect, useState } from "react";
 
 import type {
   EditableCellProps,
   UpdateFieldDto,
 } from "@/components/data-table/types";
+import { type TextareaProps } from "@/components/forms/textarea";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -17,6 +17,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -133,7 +134,6 @@ export function EditableCellTextarea({
               setValue(e.target.value);
             }}
             rows={10}
-            size="sm"
             value={value as TextareaProps["value"]}
           />
           {error ? (
