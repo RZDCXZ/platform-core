@@ -1,11 +1,11 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { FileThumbnail } from "@repo/ui/file-preview";
 import { Eye, Pencil, Trash } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
+import { FileThumbnail } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
