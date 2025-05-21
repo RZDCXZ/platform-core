@@ -69,7 +69,7 @@ export function PdfPreview({ file }: PDFPreviewProps) {
         );
 
         setPages(renderedPages);
-      } catch (err) {
+      } catch {
         setError(true);
       } finally {
         setIsLoading(false);

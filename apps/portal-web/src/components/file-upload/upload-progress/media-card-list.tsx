@@ -111,7 +111,7 @@ function MediaCard({
         <div className="absolute inset-0 overflow-visible bg-black/30 opacity-0 transition group-hover:opacity-100">
           <div className="flex h-full items-center justify-center gap-2 text-sm">
             <Eye
-              className="cursor-pointer !text-white"
+              className="text-white! cursor-pointer"
               onClick={() => {
                 setShowPreview(true);
               }}
@@ -119,7 +119,7 @@ function MediaCard({
             />
             <DropdownMenu>
               <DropdownMenuTrigger>
-                <Edit3 className="cursor-pointer !text-white" size={18} />
+                <Edit3 className="text-white! cursor-pointer" size={18} />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenu>
@@ -188,7 +188,7 @@ function MediaCard({
           </AlertDialogHeader>
           <AlertDialogDescription>
             <UploadUrlInput
-              className="file-input input-sm file-input-bordered w-full transition-all focus:!outline-0 focus:!outline-offset-0"
+              className="file-input input-sm file-input-bordered focus:outline-0! focus:outline-offset-0! w-full transition-all"
               placeholder="请输入 URL"
               uploadRef={urlUploadRef}
             />

@@ -139,7 +139,6 @@
     "@chromatic-com/storybook": "^3.2.2",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.5.0",
     "@repo/eslint-config": "workspace:*",
-    "@repo/tailwind-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@storybook/addon-docs": "^8.6.2",
     "@storybook/addon-essentials": "^8.6.2",

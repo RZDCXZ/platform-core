@@ -24,6 +24,7 @@ export class AccessControlService {
       return null;
     }
     if (endsWith(filePath, "json")) {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- 历史遗留问题，暂时忽略
       return require(path.resolve(filePath));
     }
     if (endsWith(filePath, "yaml") || endsWith(filePath, "yml")) {

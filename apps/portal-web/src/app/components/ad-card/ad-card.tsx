@@ -28,7 +28,7 @@ export function AdCard({ images, className }: AdCardProps) {
       className={cn("overflow-hidden border-none", className)}
       data-cy="ad-card"
     >
-      <CardContent className="relative size-full !p-0">
+      <CardContent className="p-0! relative size-full">
         <Carousel
           plugins={[plugin.current]}
           className="w-full"

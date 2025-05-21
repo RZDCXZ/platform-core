@@ -1,4 +1,4 @@
-export * from "./dto";
+export type * from "./dto";
 export * from "./service";
-export * from "./type";
+export type * from "./type";
 export * from "./constants";

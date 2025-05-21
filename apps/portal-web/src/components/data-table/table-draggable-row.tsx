@@ -3,11 +3,11 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
-import type { CSSProperties, ReactElement } from "react";
+import type { CSSProperties } from "react";
 
 interface TableDraggableRow {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The TableDraggableRow component is generic and can accept any type of data.
-  children?: ReactElement[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 类型不固定
+  children?: any[];
   id?: string;
 }
 function TableDraggableRow({ id, children }: TableDraggableRow) {

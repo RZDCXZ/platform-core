@@ -32,7 +32,7 @@ function SalesOrderNoSearch() {
             onClick={async () => {
               try {
                 await handleHistoricalSearchSalesOrderNo(salesOrderNo);
-              } catch (error) {
+              } catch {
                 setIsError(true);
               }
             }}

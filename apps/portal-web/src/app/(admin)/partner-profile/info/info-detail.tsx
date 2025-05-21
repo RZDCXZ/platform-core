@@ -36,7 +36,7 @@ function InfoDetail({ info }: { info: Partner | undefined }) {
               {info?.licensePic ? (
                 <FilePreview
                   file={info.licensePic}
-                  thumbnailClassName="!w-48 !h-fit"
+                  thumbnailClassName="w-48! h-fit!"
                 />
               ) : (
                 <p className="text-base-content/80 text-sm">暂无</p>

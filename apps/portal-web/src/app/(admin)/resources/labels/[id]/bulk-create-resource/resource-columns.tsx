@@ -26,7 +26,7 @@ export const ResourceCreationMap = {
     text: "成功",
   },
   [ResourceCreationState.FAILED]: {
-    // icon: <XCircle className="!text-error/70" size={16} />,
+    // icon: <XCircle className="text-error/70!" size={16} />,
     text: "失败",
   },
 };
@@ -115,7 +115,7 @@ export const getResourceCreationColumns = ({
         {row.original.state === ResourceCreationState.WAITING ? (
           <Button
             aria-label="Dummy delete resource"
-            className="!text-error/70 hover:!bg-error/20"
+            className="text-error/70! hover:bg-error/20!"
             color="ghost"
             disabled={loading}
             onClick={(event) => {

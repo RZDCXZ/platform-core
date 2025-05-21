@@ -62,7 +62,7 @@ export function EditPortalAppList() {
               requiredPermissions={[permissions.portalWebsiteConfig.create]}
             >
               <Button
-                className="!no-underline"
+                className="no-underline!"
                 onClick={() => {
                   setShowCreateModal(true);
                 }}

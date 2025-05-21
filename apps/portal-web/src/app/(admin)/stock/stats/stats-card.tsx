@@ -154,11 +154,11 @@ function ChartModal({
           <DialogTitle>
             <div className="flex w-full items-center justify-between">
               <div className="flex items-center gap-4">
-                <span className="!text-[14px] font-bold text-black/85">
+                <span className="text-[14px]! font-bold text-black/85">
                   {title}
                 </span>
                 <Link
-                  className="flex items-center gap-1 text-[12px] text-[#1677ff] focus:outline-none"
+                  className="focus:outline-hidden flex items-center gap-1 text-[12px] text-[#1677ff]"
                   href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ""}`}
                 >
                   <Search className="size-3.5" />

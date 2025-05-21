@@ -1,5 +1,5 @@
 import type { FILE_STATES } from "@rpldy/uploady";
-import type { ReactNode } from "react";
+import type { JSX } from "react";
 
 export interface UploadResponse {
   success: boolean;
@@ -42,6 +42,6 @@ export type ListType = "file" | "media";
 
 export interface UploadMediaCustomAction {
   label: string;
-  icon: ReactNode;
+  icon: JSX.Element;
   onClick: (appendToList?: (url: string[], download?: boolean) => void) => void;
 }

@@ -55,9 +55,9 @@ type ItemState =
       closestEdge: Edge | null;
     };
 
-const stateStyles: {
-  [Key in ItemState["type"]]?: HTMLAttributes<HTMLDivElement>["className"];
-} = {
+const stateStyles: Partial<
+  Record<ItemState["type"], HTMLAttributes<HTMLDivElement>["className"]>
+> = {
   "is-dragging": "opacity-40",
 };
 

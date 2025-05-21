@@ -63,7 +63,7 @@ export function EditPortalStoreList() {
               requiredPermissions={[permissions.partnerProfile.create]}
             >
               <Button
-                className="!no-underline !outline-none"
+                className="no-underline! outline-hidden!"
                 onClick={() => {
                   setShowCreateModal(true);
                 }}

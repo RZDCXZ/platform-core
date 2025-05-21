@@ -2,13 +2,13 @@ import { PageTitle } from "@/components/page-title/page-title";
 import type { PageTitleProps } from "@/components/page-title/page-title";
 import { cn } from "@/lib/utils";
 
-import type { ReactNode } from "react";
+import type { JSX } from "react";
 
 export interface PageContainerProps {
-  children: ReactNode;
+  children?: JSX.Element | JSX.Element[];
   className?: string;
   contentClassName?: string;
-  title: string | ReactNode;
+  title: string | JSX.Element;
   breadCrumbItems?: PageTitleProps["breadCrumbItems"];
   layout?: "vertical" | "horizontal";
 }

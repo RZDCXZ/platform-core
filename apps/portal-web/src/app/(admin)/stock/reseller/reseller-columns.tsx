@@ -87,7 +87,7 @@ function ResellerTableAction({
       <PermissionGuard requiredPermissions={[permissions.reseller.delete]}>
         <Button
           aria-label="Delete reseller"
-          className="!text-error/70 hover:!bg-error/20"
+          className="text-error/70! hover:bg-error/20!"
           color="ghost"
           onClick={(event) => {
             event.stopPropagation();

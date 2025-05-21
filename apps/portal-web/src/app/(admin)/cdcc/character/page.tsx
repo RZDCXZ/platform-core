@@ -17,6 +17,8 @@ import { CharactersProvider } from "./use-character";
 
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "角色数字内容配置 - Portal",
 };

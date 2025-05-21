@@ -32,7 +32,7 @@ function SnSearch() {
             onClick={() => {
               try {
                 handleHistoricalSearchSn(sn);
-              } catch (error) {
+              } catch {
                 setIsError(true);
               }
             }}

@@ -63,7 +63,7 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
         </Description>
         <DialogFooter>
           <Button
-            className="!h-[32px] !min-h-[32px] w-[100px] !rounded-lg !text-[12px]"
+            className="h-[32px]! min-h-[32px]! rounded-lg! text-[12px]! w-[100px]"
             color="neutral"
             onClick={copyAndClose}
           >

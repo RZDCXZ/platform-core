@@ -134,7 +134,7 @@ export function UploadableTextarea({
         已输入 {validContent.length + invalidContent.length} 个条件
       </p>
       <Textarea
-        className="w-full focus:!outline-0"
+        className="focus:outline-0! w-full"
         onChange={handleTextareaInputChange} // Update content and call onChange when modified
         rows={10}
         value={content} // Use the state variable for the textarea content

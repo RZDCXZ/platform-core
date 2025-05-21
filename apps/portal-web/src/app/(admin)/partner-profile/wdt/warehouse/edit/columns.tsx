@@ -51,7 +51,7 @@ export const getEditWarehouseColumns = ({
             { label: "普通仓", value: "NORMAL" },
             { label: "售后仓", value: "AFTER_SALE" },
           ],
-          className: "w-full !w-[500px]",
+          className: "w-full w-[500px]!",
         }}
         rowIndex={row.index}
         schema={wdtWarehouseEditSchema.shape.type}
@@ -84,7 +84,7 @@ function WarehouseEditTableAction({
       >
         <Button
           aria-label="Dummy delete partner"
-          className="!text-error/70 hover:!bg-error/20"
+          className="text-error/70! hover:bg-error/20!"
           color="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {

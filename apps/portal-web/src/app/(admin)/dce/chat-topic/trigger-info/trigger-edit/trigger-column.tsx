@@ -66,7 +66,7 @@ export const getTriggerEditColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
+                className="text-error/70! hover:bg-error/20!"
                 color="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {

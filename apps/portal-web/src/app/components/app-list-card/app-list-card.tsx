@@ -21,7 +21,7 @@ export function AppListCard({ className, apps }: AppListCardProps) {
       className={cn("bg-base-100 border-none py-[4px]", className)}
       data-cy="app-list-card"
     >
-      <CardContent className="flex !flex-row flex-wrap !gap-8 !px-[32px] !py-[24px]">
+      <CardContent className="flex-row! gap-8! px-[32px]! py-[24px]! flex flex-wrap">
         {apps.map((app) => (
           <Link
             className="flex flex-col items-center justify-center gap-2"

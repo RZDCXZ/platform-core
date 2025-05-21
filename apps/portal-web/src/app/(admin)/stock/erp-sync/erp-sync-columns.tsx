@@ -88,7 +88,7 @@ export const getErpSyncRecordColumns = ({
         <PermissionGuard requiredPermissions={[permissions.erpSync.delete]}>
           <Button
             aria-label="Dummy delete reseller"
-            className="!text-error/70 hover:!bg-error/20"
+            className="text-error/70! hover:bg-error/20!"
             color="ghost"
             onClick={(event) => {
               event.stopPropagation();

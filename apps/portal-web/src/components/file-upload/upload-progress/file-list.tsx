@@ -46,7 +46,7 @@ function UploadItem({
           )}
           <Button
             aria-label="Remove file"
-            className="!text-error/70 hover:!bg-error/20"
+            className="text-error/70! hover:bg-error/20!"
             color="ghost"
             onClick={(event) => {
               event.stopPropagation();
@@ -69,7 +69,7 @@ function UploadItem({
           <div className="text-error text-sm">{name}</div>
           <Button
             aria-label="Remove file"
-            className="!text-error/70 hover:!bg-error/20"
+            className="text-error/70! hover:bg-error/20!"
             color="ghost"
             onClick={(event) => {
               event.stopPropagation();

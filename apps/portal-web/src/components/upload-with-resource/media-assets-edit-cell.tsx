@@ -147,7 +147,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
       <FormUploadWithResource
         accept={accept}
         allowedResourceTypes={allowedResourceTypes}
-        className="!gap-0"
+        className="gap-0!"
         control={control}
         defaultFiles={defaultFiles}
         dir={dir}

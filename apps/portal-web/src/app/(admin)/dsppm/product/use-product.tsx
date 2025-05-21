@@ -118,7 +118,7 @@ const useHook = ({
       } else {
         toaster.error(response.message || "产品列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -189,7 +189,7 @@ const useHook = ({
         } else {
           toaster.error(response.message || "产品删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);

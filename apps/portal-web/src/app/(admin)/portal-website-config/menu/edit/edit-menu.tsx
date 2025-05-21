@@ -23,13 +23,13 @@ export function EditPortalMenu() {
   return (
     <Form {...formMethods}>
       <form onSubmit={onSubmit}>
-        <div className="w-1/2 !grid-cols-1">
+        <div className="grid-cols-1! w-1/2">
           {/* 新增一级菜单 */}
           <PermissionGuard
             requiredPermissions={[permissions.portalWebsiteConfig.create]}
           >
             <Button
-              className="!justify-start gap-3 !pl-0 text-base !no-underline"
+              className="justify-start! pl-0! no-underline! gap-3 text-base"
               color="ghost"
               data-cy="add-main-menu"
               onClick={() => {
@@ -77,7 +77,7 @@ export function EditPortalMenu() {
                       {/* 删除菜单按钮 */}
                       <Button
                         aria-label="Dummy delete partner"
-                        className="!text-error/70 hover:!bg-error/20"
+                        className="text-error/70! hover:bg-error/20!"
                         color="ghost"
                         data-cy="delete-button"
                         onClick={() => {
@@ -140,7 +140,7 @@ function MenuItemField({
         requiredPermissions={[permissions.portalWebsiteConfig.create]}
       >
         <Button
-          className="!justify-start gap-3 !pl-0 text-base !no-underline"
+          className="justify-start! pl-0! no-underline! gap-3 text-base"
           color="ghost"
           data-cy="add-submenu"
           onClick={() => {
@@ -188,7 +188,7 @@ function MenuItemField({
                   {/* 删除子菜单按钮 */}
                   <Button
                     aria-label="Dummy delete partner"
-                    className="!text-error/70 hover:!bg-error/20"
+                    className="text-error/70! hover:bg-error/20!"
                     color="ghost"
                     data-cy="delete-button"
                     onClick={() => {

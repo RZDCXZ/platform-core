@@ -43,7 +43,7 @@ export default function TriggerInfoDrawer() {
             <div className="flex items-center justify-start gap-6">
               <PermissionGuard requiredPermissions={[permissions.dce.create]}>
                 <Button
-                  className="flex items-center justify-center gap-[10px] !outline-none"
+                  className="outline-hidden! flex items-center justify-center gap-[10px]"
                   onClick={() => {
                     setShowCreateModal(true);
                   }}

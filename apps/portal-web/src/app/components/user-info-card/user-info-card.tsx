@@ -29,14 +29,14 @@ export function UserInfoCard({
       className={cn("bg-base-100 border-none", className)}
       data-cy="user-info-card"
     >
-      <CardContent className="!gap-[20px] !px-[32px] !py-[24px]">
+      <CardContent className="gap-[20px]! px-[32px]! py-[24px]!">
         <div className="flex items-start justify-between">
           <div className="flex items-stretch justify-start gap-[16px]">
             <Avatar className="size-[56px]">
               <AvatarImage src={avatar} alt="avatar" />
             </Avatar>
             <div className="flex flex-col gap-2">
-              <div className="text-base-content/85 text-lg font-[600]">
+              <div className="text-base-content/85 text-lg font-semibold">
                 {name}
               </div>
               <div className="dark:text-base-content/35 flex items-center text-black/35">
@@ -52,7 +52,7 @@ export function UserInfoCard({
           ) : null}
         </div>
         <div>
-          <div className="text-base-content/85 text-[24px] font-[600] leading-6">
+          <div className="text-base-content/85 text-[24px] font-semibold leading-6">
             {welcome}
           </div>
           <div className="dark:text-base-content/85 top-1 mt-[16px] text-[14px] text-black/85">

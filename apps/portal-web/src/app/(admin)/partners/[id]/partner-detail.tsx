@@ -15,7 +15,7 @@ import { getRoleText } from "@/features/role";
 function PartnerDetail({ partner }: { partner: Partner }) {
   return (
     <Card>
-      <CardContent className="!grid !gap-6 lg:grid-cols-2">
+      <CardContent className="gap-6! !grid lg:grid-cols-2">
         <Description>
           <DescriptionTitle title="配置信息" />
           <DescriptionContent className="lg:grid-cols-2">
@@ -121,7 +121,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
               {partner.licensePic ? (
                 <FilePreview
                   file={partner.licensePic}
-                  thumbnailClassName="!w-48 !h-fit"
+                  thumbnailClassName="w-48! h-fit!"
                 />
               ) : (
                 <p className="text-base-content/80 text-sm">暂无</p>

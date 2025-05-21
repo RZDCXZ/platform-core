@@ -9,6 +9,8 @@ interface AppLayoutLayoutProps {
   children: React.ReactNode;
 }
 
+export const dynamic = "force-dynamic";
+
 const menuItems: IMenuItem[] = [
   {
     key: "cdcc-title",

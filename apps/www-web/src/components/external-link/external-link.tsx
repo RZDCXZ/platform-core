@@ -1,4 +1,3 @@
-/* eslint-disable tailwindcss/migration-from-tailwind-2 -- 历史遗留问题 */
 "use client";
 
 import { Dialog } from "@headlessui/react";

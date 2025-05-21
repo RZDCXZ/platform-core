@@ -22,11 +22,7 @@ function OrderSearchPage() {
       className="h-full"
       title="订单号检索"
     >
-      <div className="bg-base-100 flex h-full items-center justify-center rounded-[8px]">
-        <div className="mt-[-25vh] w-full max-w-lg">
-          <SalesOrderNoSearch />
-        </div>
-      </div>
+      <SalesOrderNoSearch />
     </PageContainer>
   );
 }

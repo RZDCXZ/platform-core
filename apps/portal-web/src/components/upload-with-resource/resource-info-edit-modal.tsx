@@ -147,7 +147,7 @@ export function ResourceInfoEditModal({
             <LoadingOverlay
               className="w-full"
               isLoading={loading}
-              overlayClassName="!bg-white/50"
+              overlayClassName="bg-white/50!"
             >
               <FormInput
                 control={control}

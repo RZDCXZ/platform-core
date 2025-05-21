@@ -1,4 +1,4 @@
-import "@/assets/css/main.css";
+import "./globals.css";
 
 import { type Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";

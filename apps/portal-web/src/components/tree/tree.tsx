@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { TreeNode } from "./tree-node";
 
 import type { NodeToolbarProps, TreeData } from "./types";
-import type { ComponentType, HTMLAttributes, ReactElement } from "react";
+import type { ComponentType, HTMLAttributes } from "react";
 
 export type TreeProps = HTMLAttributes<HTMLDivElement> & {
   data: TreeData[];
@@ -37,7 +37,7 @@ function Tree({
   onCreateChildNode,
   canCreate = false,
   ...props
-}: TreeProps): ReactElement {
+}: TreeProps) {
   const classes = cn("", className, {});
   const { ref, width, height } = useResizeObserver();
 
@@ -56,7 +56,7 @@ function Tree({
             onViewNode={(node, e) => onViewNode?.(node, e)}
           />
         )}
-        className="!overflow-visible"
+        className="overflow-visible!"
         data={data}
         disableDrag={disableDrag}
         disableMultiSelection={disableMultiSelection}

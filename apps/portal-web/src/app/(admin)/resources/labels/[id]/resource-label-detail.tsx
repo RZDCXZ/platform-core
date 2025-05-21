@@ -18,7 +18,7 @@ interface ResourceLabelProps {
 export function ResourceLabelDetail({ resourceLabel }: ResourceLabelProps) {
   return (
     <Card>
-      <CardContent className="!grid !gap-6 lg:grid-cols-1">
+      <CardContent className="gap-6! !grid lg:grid-cols-1">
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
             <DescriptionItem key="key" label="标签 Key:">

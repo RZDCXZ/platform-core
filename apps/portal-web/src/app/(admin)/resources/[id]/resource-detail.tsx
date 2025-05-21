@@ -15,7 +15,7 @@ import type { Resource } from "@/features/resource";
 function ResourceDetail({ resource }: { resource: Resource }) {
   return (
     <Card>
-      <CardContent className="!grid !gap-6 lg:grid-cols-1">
+      <CardContent className="gap-6! !grid lg:grid-cols-1">
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
             <DescriptionItem key="1" label="资源 ID:">

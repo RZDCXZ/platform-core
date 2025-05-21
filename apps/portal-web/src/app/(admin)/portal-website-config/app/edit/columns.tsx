@@ -124,7 +124,7 @@ export const getPortalAppEditColumns = ({
             { label: "是", value: "true" },
             { label: "否", value: "false" },
           ],
-          className: "w-full !w-[100px]",
+          className: "w-full w-[100px]!",
         }}
         rowIndex={row.index}
         schema={portalAppEditSchema.shape.showInList}
@@ -159,7 +159,7 @@ function PortalAppEditTableAction({
       >
         <Button
           aria-label="Dummy delete partner"
-          className="!text-error/70 hover:!bg-error/20"
+          className="text-error/70! hover:bg-error/20!"
           color="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {

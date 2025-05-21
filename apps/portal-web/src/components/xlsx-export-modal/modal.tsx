@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/switch-exhaustiveness-check -- 历史遗留问题，暂时忽略 */
 import { lodash } from "@repo/ts-utils/lodash";
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";

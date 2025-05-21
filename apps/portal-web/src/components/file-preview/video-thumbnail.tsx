@@ -21,7 +21,7 @@ export function VideoThumbnail({ file }: { file: string | Blob }) {
           setThumbnailUrl(url);
           setIsLoading(false);
         }
-      } catch (error) {
+      } catch {
         if (isMounted) {
           setHasError(true);
           setIsLoading(false);

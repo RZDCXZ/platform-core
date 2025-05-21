@@ -64,7 +64,7 @@ export const getTriggerEditColumns = ({
         columnId="type"
         editorProps={{
           options: triggerOptions,
-          className: "w-full !min-w-24",
+          className: "w-full min-w-24!",
           placeholder: "请选择触发器类型",
           menuPosition: "absolute",
         }}
@@ -95,7 +95,7 @@ export const getTriggerEditColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
+                className="text-error/70! hover:bg-error/20!"
                 color="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {

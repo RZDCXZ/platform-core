@@ -1,13 +1,11 @@
 "use client";
 
-// eslint-disable-next-line import/order -- disable import/order rule for this file
-
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
-function ThemeToggleButton(props: ButtonProps) {
+function ThemeToggleButton(props: React.ComponentProps<typeof Button>) {
   const { theme, setTheme } = useTheme();
   const handleChangeTheme = () => {
     if (theme === "dark") {

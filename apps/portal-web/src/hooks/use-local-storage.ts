@@ -15,7 +15,7 @@ const useLocalStorage = <T>(key: string | undefined, initialValue: T) => {
             ...JSON.parse(item),
           } as T)
         : initialValue;
-    } catch (error) {
+    } catch {
       return initialValue;
     }
   });

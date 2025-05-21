@@ -103,7 +103,7 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                       type="file"
                     />
                     <Link
-                      className="text-[12px] text-blue-500 hover:!text-blue-800"
+                      className="hover:text-blue-800! text-[12px] text-blue-500"
                       href="/templates/关联订单号模板.xlsx"
                     >
                       下载文件模板

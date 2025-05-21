@@ -160,7 +160,7 @@ export function ResourceSelectModal({
         <LoadingOverlay
           className="w-full"
           isLoading={loading}
-          overlayClassName="!bg-white/50"
+          overlayClassName="bg-white/50!"
         >
           <div className="flex items-start justify-start overflow-x-auto">
             <div className="w-1/4 shrink-0 space-y-8">
@@ -255,7 +255,7 @@ export function ResourceSelectModal({
                     <Tooltip>
                       <TooltipTrigger>
                         <FilePreview
-                          className="hover:!border-primary !h-16 !w-16 cursor-pointer hover:!border"
+                          className="hover:border-primary! h-16! w-16! hover:border! cursor-pointer"
                           controllPreview
                           file={item.url || ""}
                           onClick={() => {

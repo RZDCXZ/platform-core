@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useAuthContext } from "@/contexts/auth";
 import { routes } from "@/lib/route";
@@ -42,8 +42,8 @@ export function RedirectIfAuthedSuspense({
   children: ReactNode;
 }) {
   return (
-    <Suspense>
-      <RedirectIfAuthed>{children}</RedirectIfAuthed>
-    </Suspense>
+    // <Suspense>
+    <RedirectIfAuthed>{children}</RedirectIfAuthed>
+    // </Suspense>
   );
 }

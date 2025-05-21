@@ -121,7 +121,7 @@ export function NumberInput({
       <Input
         {...props}
         className={cn(
-          "w-full outline-none !ring-0 transition-all focus:outline-0",
+          "outline-hidden ring-0! w-full transition-all focus:outline-0",
           className?.input,
         )}
         disabled={disabled}
@@ -143,7 +143,7 @@ export function NumberInput({
                 "border-0 text-gray-400 hover:bg-gray-50" +
                 "shadow-none hover:text-gray-400",
               {
-                "!bg-gray-200": disabled || (internalValue ?? 0) >= max,
+                "bg-gray-200!": disabled || (internalValue ?? 0) >= max,
               },
             )}
             disabled={disabled || (internalValue ?? 0) >= max}
@@ -162,7 +162,7 @@ export function NumberInput({
                 "border-0 border-t border-gray-200 hover:bg-gray-50" +
                 "shadow-none hover:text-gray-400",
               {
-                "!bg-gray-200": disabled || (internalValue ?? 0) <= min,
+                "bg-gray-200!": disabled || (internalValue ?? 0) <= min,
               },
             )}
             disabled={disabled || (internalValue ?? 0) <= min}

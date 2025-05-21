@@ -157,7 +157,7 @@ export function DatePicker({
   return (
     <ReactDatePicker
       className={cn(
-        "rounded-md border border-gray-300 px-3 py-2 text-sm outline-none",
+        "outline-hidden rounded-md border border-gray-300 px-3 py-2 text-sm",
         className,
       )}
       dateFormat={dateFormat}

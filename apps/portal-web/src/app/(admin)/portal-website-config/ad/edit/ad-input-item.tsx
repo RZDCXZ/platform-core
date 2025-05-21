@@ -52,9 +52,9 @@ type ItemState =
       closestEdge: Edge | null;
     };
 
-const stateStyles: {
-  [Key in ItemState["type"]]?: HTMLAttributes<HTMLDivElement>["className"];
-} = {
+const stateStyles: Partial<
+  Record<ItemState["type"], HTMLAttributes<HTMLDivElement>["className"]>
+> = {
   "is-dragging": "opacity-40",
 };
 
@@ -187,8 +187,8 @@ export function AdInputItem({
             listType="media"
             mode="media"
             name={`items.${index}.image`}
-            uploadInputClassName="!w-[640px] !h-[200px]"
-            uploadItemClassName="!w-[640px] !h-[200px]"
+            uploadInputClassName="w-[640px]! h-[200px]!"
+            uploadItemClassName="w-[640px]! h-[200px]!"
           />
         </div>
         <PermissionGuard
@@ -196,7 +196,7 @@ export function AdInputItem({
         >
           <Button
             aria-label="Delete image"
-            className="!text-error/70 hover:!bg-error/20"
+            className="text-error/70! hover:bg-error/20!"
             color="ghost"
             data-cy="ad-remove"
             onClick={() => {

@@ -65,7 +65,7 @@ export function ControlledInput(props: ControlledInputProps) {
         onChange={handleChange}
         disabled={disabled}
         className={cn(
-          "flex-1 border-0 bg-transparent p-0 shadow-none outline-none focus-visible:ring-0",
+          "outline-hidden flex-1 border-0 bg-transparent p-0 shadow-none focus-visible:ring-0",
           className?.input,
         )}
         {...rest}

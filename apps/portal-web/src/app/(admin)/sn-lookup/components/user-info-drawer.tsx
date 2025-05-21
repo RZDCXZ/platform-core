@@ -82,7 +82,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
               <>
                 <Description className="pl-4">
                   <DescriptionTitle
-                    className="!bg-transparent !pl-0"
+                    className="bg-transparent! pl-0!"
                     title="所属用户信息"
                   />
                   {userInfo ? (
@@ -161,7 +161,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                 </Description>
                 <div className="mr-4 mt-auto flex justify-end">
                   <Button
-                    className="!rounded-lg"
+                    className="rounded-lg!"
                     color="primary"
                     onClick={() => {
                       setOpen(false);

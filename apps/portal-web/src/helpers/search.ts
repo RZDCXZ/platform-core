@@ -64,9 +64,7 @@ export function parseAndSetFormValues<TSchema>(
  * @returns 生成的查询字符串。比如：`?key=value&arr=val1&arr=val2`
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的 data 是 Record<string, any>
-export function generateQueryString<TData extends Record<string, any>>(
-  data: TData,
-): string {
+export function generateQueryString(data: Record<string, any>): string {
   // 过滤数据，删除值为空或为空数组的字段
   const filteredData = Object.fromEntries(
     Object.entries(data).filter(([_, value]) => {

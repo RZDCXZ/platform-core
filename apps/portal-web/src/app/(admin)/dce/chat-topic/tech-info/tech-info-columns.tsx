@@ -66,7 +66,7 @@ export const getTechInfoColumns = ({
         dataFieldName="tunedLLM"
         editorProps={{
           options: tunedLlmOptions,
-          className: "w-full !w-[400px]",
+          className: "w-full w-[400px]!",
           placeholder: "请选择预训练大模型",
         }}
         rowIndex={row.index}
@@ -87,7 +87,7 @@ export const getTechInfoColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
+                className="text-error/70! hover:bg-error/20!"
                 color="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {

@@ -124,7 +124,7 @@ export const getProductColumns = ({
         columnId="capatibilities"
         editorProps={{
           options: capabilitiesOptions,
-          className: "w-full !min-w-24",
+          className: "w-full min-w-24!",
           placeholder: "请选择功能列表",
           menuPosition: "fixed",
           isMulti: true,
@@ -202,7 +202,7 @@ export const getProductColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
+                className="text-error/70! hover:bg-error/20!"
                 color="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {

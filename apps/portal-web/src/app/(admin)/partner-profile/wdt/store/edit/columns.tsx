@@ -49,7 +49,7 @@ export const getEditStoreColumns = ({
         columnId="reseller"
         editorProps={{
           options: resellers,
-          className: "w-full !w-[500px]",
+          className: "w-full w-[500px]!",
         }}
         rowIndex={row.index}
         schema={wdtStoreEditSchema.shape.reseller}
@@ -70,7 +70,7 @@ export const getEditStoreColumns = ({
             { label: "零售", value: "RETAIL" },
             { label: "批发", value: "WHOLESALE" },
           ],
-          className: "w-full !w-[500px]",
+          className: "w-full w-[500px]!",
         }}
         rowIndex={row.index}
         schema={wdtStoreEditSchema.shape.outboundType}
@@ -102,7 +102,7 @@ function StoreEditTableAction({
       >
         <Button
           aria-label="Dummy delete partner"
-          className="!text-error/70 hover:!bg-error/20"
+          className="text-error/70! hover:bg-error/20!"
           color="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {

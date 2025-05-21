@@ -34,7 +34,7 @@ function StockItemSearchBar() {
 
   return (
     <Card className="px-6 py-3">
-      <CardContent className="!p-0">
+      <CardContent className="p-0!">
         <form className="flex gap-2">
           <div
             className={cn(

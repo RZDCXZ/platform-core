@@ -14,14 +14,14 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-import type { ReactNode } from "react";
-
 interface EditableCellCustomFormProps {
   title: string;
   onSubmit: () => boolean | Promise<boolean>;
   onEdit?: () => void;
-  renderView: () => ReactNode;
-  renderEdit: () => ReactNode;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 类型不固定
+  renderView: () => any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 类型不固定
+  renderEdit: () => any;
   table?: TableType;
 }
 
@@ -42,7 +42,7 @@ export function EditableCellCustomForm({
           <DialogTrigger asChild>
             <Button variant="link">查看</Button>
           </DialogTrigger>
-          <DialogContent className="!w-[800px] !max-w-[800px]">
+          <DialogContent className="w-[800px]! max-w-[800px]!">
             <DialogHeader>
               <DialogTitle>{title}</DialogTitle>
               {renderView()}
@@ -69,7 +69,7 @@ export function EditableCellCustomForm({
           onEdit?.();
         }}
       >
-        <DialogContent className="!w-[800px] !max-w-[800px]">
+        <DialogContent className="w-[800px]! max-w-[800px]!">
           <form
             onSubmit={async () => {
               const shouldClose = await onSubmit();

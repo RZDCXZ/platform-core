@@ -92,7 +92,7 @@ const useHook = ({ warehouseList, id }: HookProp) => {
       } else {
         toaster.error(response.message || "仓库管理列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -124,7 +124,7 @@ const useHook = ({ warehouseList, id }: HookProp) => {
         } else {
           toaster.error(response.message || "仓库删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);

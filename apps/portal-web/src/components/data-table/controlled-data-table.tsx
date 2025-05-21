@@ -28,13 +28,7 @@ import {
   ChevronUpIcon,
   GripVertical,
 } from "lucide-react";
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useState,
-  type ForwardedRef,
-} from "react";
+import { useEffect, useImperativeHandle, useState } from "react";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
 import { LoadingOverlay } from "@/components/loading";
@@ -104,245 +98,243 @@ export interface TableInstaceProps<TData> {
   table: TableType<TData>;
 }
 
-const ControlledDataTable = forwardRef(
-  (
-    {
-      columns: originColumn,
-      data,
-      loading = false,
-      className,
-      total,
-      pageSize,
-      pageIndex,
-      onPageChange,
-      onSortChange,
-      sorting,
-      showPagination = true,
-      context,
-      canDrag = false,
-      onRowDragEnd,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
-    }: ControlledDataTableProps<any, any>,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
-    ref: ForwardedRef<TableInstaceProps<any>>,
-  ) => {
-    const [localData, setLocalData] = useState(data);
-    const [dataIds, setDataIds] = useState<string[]>([]);
+function ControlledDataTable({
+  ref,
+  columns: originColumn,
+  data,
+  loading = false,
+  className,
+  total,
+  pageSize,
+  pageIndex,
+  onPageChange,
+  onSortChange,
+  sorting,
+  showPagination = true,
+  context,
+  canDrag = false,
+  onRowDragEnd,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
+}: ControlledDataTableProps<any, any> & {
+  ref?: React.RefObject<unknown>;
+}) {
+  const [localData, setLocalData] = useState(data);
+  const [dataIds, setDataIds] = useState<string[]>([]);
 
-    const columns = canDrag
-      ? [
-          {
-            id: "drag-handler",
-            header: "排序",
-            cell: RowDragHandlerCell,
-            size: 32,
-          },
-          ...originColumn,
-        ]
-      : originColumn;
-
-    const table = useReactTable({
-      data: localData,
-      rowCount: total,
-      columns,
-      defaultColumn: {
-        enableSorting: false,
-        sortUndefined: "last",
-        size: undefined, // 去掉默认的150px列宽
-      },
-      getCoreRowModel: getCoreRowModel(),
-      getSortedRowModel: getSortedRowModel(),
-      manualPagination: true,
-      manualSorting: true, // 启用服务端排序
-      enableMultiSort: false,
-      enableSortingRemoval: true,
-      sortDescFirst: false,
-      state: { sorting },
-      onSortingChange: (updater) => {
-        const newSorting =
-          typeof updater === "function" ? updater(sorting ?? []) : updater;
-        onSortChange?.(newSorting);
-      },
-      meta: {
-        updateData: (rowIndex: number, columnId: string, value: unknown) => {
-          const newData = localData.map(
-            (row: Record<string, unknown>, index: number) => {
-              if (index === rowIndex) {
-                return {
-                  ...row,
-                  [columnId]: value,
-                };
-              }
-              return row;
-            },
-          );
-          setLocalData(newData);
+  const columns = canDrag
+    ? [
+        {
+          id: "drag-handler",
+          header: "排序",
+          cell: RowDragHandlerCell,
+          size: 32,
         },
-        context: context || {},
-      },
-    });
+        ...originColumn,
+      ]
+    : originColumn;
 
-    useImperativeHandle(ref, () => ({ table }));
-
-    useEffect(() => {
-      setLocalData(data);
-      setDataIds(data.map((_, index) => index.toString()));
-    }, [data]);
-
-    const sensors = useSensors(
-      useSensor(MouseSensor, {}),
-      useSensor(TouchSensor, {}),
-      useSensor(KeyboardSensor, {}),
-    );
-
-    function handleDragEnd(event: DragEndEvent) {
-      const { active, over } = event;
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- active 有可能是 undefined
-      if (active && over && active.id !== over.id) {
-        const oldIndex = dataIds.indexOf(active.id as string);
-        const newIndex = dataIds.indexOf(over.id as string);
-        const newData = arrayMove(localData, oldIndex, newIndex);
-        onRowDragEnd?.(newData);
+  const table = useReactTable({
+    data: localData,
+    rowCount: total,
+    columns,
+    defaultColumn: {
+      enableSorting: false,
+      sortUndefined: "last",
+      size: undefined, // 去掉默认的150px列宽
+    },
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    manualPagination: true,
+    manualSorting: true, // 启用服务端排序
+    enableMultiSort: false,
+    enableSortingRemoval: true,
+    sortDescFirst: false,
+    state: { sorting },
+    onSortingChange: (updater) => {
+      const newSorting =
+        typeof updater === "function" ? updater(sorting ?? []) : updater;
+      onSortChange?.(newSorting);
+    },
+    meta: {
+      updateData: (rowIndex: number, columnId: string, value: unknown) => {
+        const newData = localData.map(
+          (row: Record<string, unknown>, index: number) => {
+            if (index === rowIndex) {
+              return {
+                ...row,
+                [columnId]: value,
+              };
+            }
+            return row;
+          },
+        );
         setLocalData(newData);
-      }
+      },
+      context: context || {},
+    },
+  });
+
+  useImperativeHandle(ref, () => ({ table }));
+
+  useEffect(() => {
+    setLocalData(data);
+    setDataIds(data.map((_, index) => index.toString()));
+  }, [data]);
+
+  const sensors = useSensors(
+    useSensor(MouseSensor, {}),
+    useSensor(TouchSensor, {}),
+    useSensor(KeyboardSensor, {}),
+  );
+
+  function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event;
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- active 有可能是 undefined
+    if (active && over && active.id !== over.id) {
+      const oldIndex = dataIds.indexOf(active.id as string);
+      const newIndex = dataIds.indexOf(over.id as string);
+      const newData = arrayMove(localData, oldIndex, newIndex);
+      onRowDragEnd?.(newData);
+      setLocalData(newData);
     }
+  }
 
-    const RowComponent = canDrag ? TableDraggableRow : TableRow;
+  const RowComponent = canDrag ? TableDraggableRow : TableRow;
 
-    return (
-      <div className={cn("", className)}>
-        <LoadingOverlay
-          className="w-full flex-1 overflow-auto"
-          isLoading={loading}
-          overlayClassName="!bg-white/50"
-          overlayText="加载中..."
+  return (
+    <div className={cn("", className)}>
+      <LoadingOverlay
+        className="w-full flex-1 overflow-auto"
+        isLoading={loading}
+        overlayClassName="bg-white/50!"
+        overlayText="加载中..."
+      >
+        <DndContext
+          collisionDetection={closestCenter}
+          modifiers={[restrictToVerticalAxis]}
+          onDragEnd={handleDragEnd}
+          sensors={sensors}
         >
-          <DndContext
-            collisionDetection={closestCenter}
-            modifiers={[restrictToVerticalAxis]}
-            onDragEnd={handleDragEnd}
-            sensors={sensors}
-          >
-            <Table className="rounded-box">
-              <TableHeader className="bg-black/5">
-                {table.getHeaderGroups().map((headerGroup) => (
-                  <TableRow key={headerGroup.id}>
-                    {headerGroup.headers.map((header) => (
-                      <TableHead key={header.id}>
-                        <span
-                          className="text-base-content/80 cursor-pointer text-sm font-medium"
-                          onClick={
-                            header.column.columnDef.enableSorting
-                              ? header.column.getToggleSortingHandler()
-                              : () => null
-                          }
-                        >
-                          {header.isPlaceholder
-                            ? null
-                            : flexRender(
-                                header.column.columnDef.header,
-                                header.getContext(),
-                              )}
-                          {header.column.getCanSort() &&
-                            header.column.columnDef.enableSorting === true &&
-                            (() => {
-                              switch (header.column.getIsSorted()) {
-                                case "asc":
-                                  return (
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <ChevronUpIcon className="inline-block w-7 pl-2" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>点击降序</TooltipContent>
-                                    </Tooltip>
-                                  );
-                                case "desc":
-                                  return (
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <ChevronDownIcon className="inline-block w-7 pl-2" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>点击升序</TooltipContent>
-                                    </Tooltip>
-                                  );
-                                default:
-                                  return (
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>点击排序</TooltipContent>
-                                    </Tooltip>
-                                  );
-                              }
-                            })()}
-                        </span>
-                      </TableHead>
-                    ))}
-                  </TableRow>
-                ))}
-              </TableHeader>
-              <TableBody>
-                <SortableContext
-                  items={dataIds}
-                  strategy={verticalListSortingStrategy}
-                >
-                  {table.getRowModel().rows.length ? (
-                    table.getRowModel().rows.map((row, index) => (
-                      <RowComponent key={row.id} id={index.toString()}>
-                        {row.getVisibleCells().map((cell) => {
-                          const cellWidth = cell.column.columnDef.size
-                            ? `${cell.column.columnDef.size}px`
-                            : undefined;
-
-                          return (
-                            <TableCell
-                              className="whitespace-nowrap"
-                              key={cell.id}
-                              style={{
-                                width: cellWidth,
-                                maxWidth: cellWidth,
-                                minWidth: cellWidth,
-                              }}
-                            >
-                              {flexRender(
-                                cell.column.columnDef.cell,
-                                cell.getContext(),
-                              )}
-                            </TableCell>
-                          );
-                        })}
-                      </RowComponent>
-                    ))
-                  ) : (
-                    <TableRow>
-                      <TableCell
-                        colSpan={columns.length}
-                        className="h-24 text-center"
+          <Table className="rounded-box">
+            <TableHeader className="bg-black/5">
+              {table.getHeaderGroups().map((headerGroup) => (
+                <TableRow key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <TableHead key={header.id}>
+                      <span
+                        className="text-base-content/80 cursor-pointer text-sm font-medium"
+                        onClick={
+                          header.column.columnDef.enableSorting
+                            ? header.column.getToggleSortingHandler()
+                            : () => null
+                        }
                       >
-                        暂无数据
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </SortableContext>
-              </TableBody>
-            </Table>
-          </DndContext>
-        </LoadingOverlay>
-        {showPagination ? (
-          <ControlledPagination
-            current={pageIndex}
-            onPageChange={onPageChange}
-            pageSize={pageSize}
-            showSizeChanger
-            showTotal
-            total={total}
-          />
-        ) : null}
-      </div>
-    );
-  },
-);
+                        {header.isPlaceholder
+                          ? null
+                          : flexRender(
+                              header.column.columnDef.header,
+                              header.getContext(),
+                            )}
+                        {header.column.getCanSort() &&
+                          header.column.columnDef.enableSorting === true &&
+                          (() => {
+                            // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- getCanSort 做保障
+                            switch (header.column.getIsSorted()) {
+                              case "asc":
+                                return (
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <ChevronUpIcon className="inline-block w-7 pl-2" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>点击降序</TooltipContent>
+                                  </Tooltip>
+                                );
+                              case "desc":
+                                return (
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <ChevronDownIcon className="inline-block w-7 pl-2" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>点击升序</TooltipContent>
+                                  </Tooltip>
+                                );
+                              default:
+                                return (
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>点击排序</TooltipContent>
+                                  </Tooltip>
+                                );
+                            }
+                          })()}
+                      </span>
+                    </TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              <SortableContext
+                items={dataIds}
+                strategy={verticalListSortingStrategy}
+              >
+                {table.getRowModel().rows.length ? (
+                  table.getRowModel().rows.map((row, index) => (
+                    <RowComponent key={row.id} id={index.toString()}>
+                      {row.getVisibleCells().map((cell) => {
+                        const cellWidth = cell.column.columnDef.size
+                          ? `${cell.column.columnDef.size}px`
+                          : undefined;
+
+                        return (
+                          <TableCell
+                            className="whitespace-nowrap"
+                            key={cell.id}
+                            style={{
+                              width: cellWidth,
+                              maxWidth: cellWidth,
+                              minWidth: cellWidth,
+                            }}
+                          >
+                            {flexRender(
+                              cell.column.columnDef.cell,
+                              cell.getContext(),
+                            )}
+                          </TableCell>
+                        );
+                      })}
+                    </RowComponent>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      colSpan={columns.length}
+                      className="h-24 text-center"
+                    >
+                      暂无数据
+                    </TableCell>
+                  </TableRow>
+                )}
+              </SortableContext>
+            </TableBody>
+          </Table>
+        </DndContext>
+      </LoadingOverlay>
+      {showPagination ? (
+        <ControlledPagination
+          current={pageIndex}
+          onPageChange={onPageChange}
+          pageSize={pageSize}
+          showSizeChanger
+          showTotal
+          total={total}
+        />
+      ) : null}
+    </div>
+  );
+}
 
 ControlledDataTable.displayName = "ControlledDataTable";
 

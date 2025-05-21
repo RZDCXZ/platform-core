@@ -27,6 +27,7 @@ import type { FileThumbnailProps } from "./file-thumbnail";
 // 获取文件类型的预览组件
 const getFilePreview = (file: string | Blob, fileType?: FileTypes) => {
   const normalizedFileType = fileType || getFileTypeFromFile(file);
+  // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- 仅支持部分类型文件的预览
   switch (normalizedFileType) {
     case FileTypes.IMAGE:
       return (
@@ -105,7 +106,7 @@ function FilePreview({
         <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
           <div className="flex h-full items-center justify-center gap-2 text-sm text-white">
             <Eye
-              className="cursor-pointer !text-white"
+              className="text-white! cursor-pointer"
               onClick={handleClickThumbnail}
               size={18}
             />

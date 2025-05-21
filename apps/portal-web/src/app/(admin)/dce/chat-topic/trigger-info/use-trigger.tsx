@@ -66,7 +66,7 @@ const useHook = () => {
       } else {
         toaster.error("触发器列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -132,7 +132,7 @@ const useHook = () => {
         } else {
           toaster.error(response.message || "触发器删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
@@ -163,7 +163,7 @@ const useHook = () => {
       } else {
         toaster.error(response.message || "弹出网页设置更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);

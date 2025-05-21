@@ -125,7 +125,7 @@ function ResourceTableAction({
       <PermissionGuard requiredPermissions={[permissions.resource.delete]}>
         <Button
           aria-label="Dummy delete resource"
-          className="!text-error/70 hover:!bg-error/20"
+          className="text-error/70! hover:bg-error/20!"
           color="ghost"
           onClick={(event) => {
             event.stopPropagation();

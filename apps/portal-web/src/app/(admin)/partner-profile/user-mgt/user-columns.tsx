@@ -98,7 +98,7 @@ function UserTableAction({
       >
         <Button
           aria-label="Delete user"
-          className="!text-error/70 hover:!bg-error/20"
+          className="text-error/70! hover:bg-error/20!"
           color="ghost"
           data-cy="user-delete"
           onClick={(event) => {

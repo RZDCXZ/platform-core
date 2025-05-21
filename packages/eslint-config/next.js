@@ -6,7 +6,7 @@ module.exports = {
   root: true,
   plugins: ["@typescript-eslint/eslint-plugin", "unicorn"],
   extends: [
-    "plugin:tailwindcss/recommended",
+    // "plugin:tailwindcss/recommended",
     "plugin:@typescript-eslint/recommended",
     "plugin:import/recommended",
     "plugin:@eslint-community/eslint-comments/recommended",
@@ -83,6 +83,9 @@ module.exports = {
     "jsx-a11y/no-static-element-interactions": "off", // 禁用静态元素交互
     "@typescript-eslint/use-unknown-in-catch-callback-variable": "off", // 禁用在 catch 中使用 unknown
     "tailwindcss/classnames-order": "off", // 禁用 tailwindcss 类名顺序检查
+    "@typescript-eslint/dot-notation": "off", // TypeScript 规则，要求使用点号表示法
+    "@typescript-eslint/no-empty-function": "off", // 禁用空函数
+    "@typescript-eslint/no-unused-expressions": "off", // 禁用未使用的表达式
     // 导入顺序规则
     "import/order": [
       "error",

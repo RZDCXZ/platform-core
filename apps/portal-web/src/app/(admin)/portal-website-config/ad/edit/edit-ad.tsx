@@ -54,7 +54,7 @@ export function EditPortalAd() {
           >
             <div className="flex items-center gap-2">
               <Button
-                className="!justify-start gap-3 !pl-0 text-base !no-underline"
+                className="justify-start! pl-0! no-underline! gap-3 text-base"
                 color="ghost"
                 data-cy="ad-add"
                 onClick={() => {

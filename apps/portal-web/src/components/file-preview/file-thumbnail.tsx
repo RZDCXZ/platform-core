@@ -20,6 +20,7 @@ import type { HTMLAttributes } from "react";
 
 // 文件图标组件
 function FileIcon({ type }: { type: FileTypes }) {
+  // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- 其他的都使用默认 icon
   switch (type) {
     case FileTypes.IMAGE:
       return <ImageIcon className="size-full bg-gray-200" />;

@@ -86,7 +86,7 @@ export function EditableCellTextarea({
               <DialogTrigger asChild>
                 <Button variant="link">查看</Button>
               </DialogTrigger>
-              <DialogContent className="!w-[800px] !max-w-[800px]">
+              <DialogContent className="w-[800px]! max-w-[800px]!">
                 <DialogHeader>
                   <DialogTitle>{title}</DialogTitle>
                   {value}
@@ -123,7 +123,7 @@ export function EditableCellTextarea({
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="!w-[800px] !max-w-[800px]">
+        <DialogContent className="w-[800px]! max-w-[800px]!">
           <DialogHeader>
             <DialogTitle>编辑{title}</DialogTitle>
           </DialogHeader>

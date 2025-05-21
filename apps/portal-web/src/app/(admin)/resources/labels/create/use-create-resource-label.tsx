@@ -62,7 +62,7 @@ const useHook = ({ id }: { id: string }) => {
       } else {
         toaster.error(response.message || "标签创建失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("标签创建失败");
     } finally {
       setIsLoading(false);

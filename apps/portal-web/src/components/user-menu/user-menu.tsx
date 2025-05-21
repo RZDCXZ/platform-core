@@ -52,7 +52,7 @@ export function UserMenu({ avatar, name, scope }: UserMenuProps) {
               <AvatarImage src={avatar} alt="avatar" />
             </Avatar>
             <div>
-              <div className="text-base-content/85 mb-2 text-[24px] font-[600]">
+              <div className="text-base-content/85 mb-2 text-[24px] font-semibold">
                 {name}
               </div>
               <div className="dark:text-base-content/35 flex items-center text-[14px] text-black/35">

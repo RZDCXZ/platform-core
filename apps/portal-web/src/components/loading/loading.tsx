@@ -30,7 +30,6 @@ import { cn } from "@/lib/utils";
 export type LoadingVariant =
   | "clip"
   | "beat"
-  | "ring"
   | "bounce"
   | "bar"
   | "sync"

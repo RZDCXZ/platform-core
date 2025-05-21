@@ -124,7 +124,7 @@ const useHook = () => {
       SerialNumber.decodeSn(sn);
       addSnHistory(sn);
       router.push(routes.apps.snLookup.sn.baseInfo.path(sn));
-    } catch (error) {
+    } catch {
       throw new Error("设备 SN 格式错误");
     }
   };

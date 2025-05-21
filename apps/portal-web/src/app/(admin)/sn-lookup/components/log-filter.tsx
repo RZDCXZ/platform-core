@@ -34,7 +34,7 @@ export function LogFilter() {
 
   return (
     <Card className="mb-6 px-6 py-3">
-      <CardContent className="flex !flex-row items-center justify-between !p-0">
+      <CardContent className="flex-row! p-0! flex items-center justify-between">
         <div className="flex items-center text-sm">
           <div className="w-14">类别：</div>
           <ControlledSelect

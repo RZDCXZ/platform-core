@@ -69,7 +69,7 @@ export const getAllCardInfo = makeAction(
     let serialNumber = null;
     try {
       serialNumber = SerialNumber.decodeSn(sn);
-    } catch (error) {
+    } catch {
       serialNumber = null;
     }
 
@@ -326,7 +326,7 @@ export const toHumanReadableLog = async (log: DeviceLog) => {
     if (log.payload) {
       data = JSON.parse(log.payload) as DeviceLogPayload;
     }
-  } catch (error) {
+  } catch {
     // ignore
   }
 

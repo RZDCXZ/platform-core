@@ -54,7 +54,7 @@ async function SnBaseInfoPage(props: {
           active: true,
         },
       ]}
-      contentClassName="bg-[#F2F5F8] !p-0"
+      contentClassName="bg-[#F2F5F8] p-0!"
       title={`设备 SN: ${params.sn}`}
     >
       <div className="space-y-6">

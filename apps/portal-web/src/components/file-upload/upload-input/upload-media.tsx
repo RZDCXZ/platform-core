@@ -99,7 +99,7 @@ export function UploadMedia({
           </AlertDialogHeader>
           <AlertDialogDescription>
             <UploadUrlInput
-              className="file-input input-sm file-input-bordered w-full transition-all focus:!outline-0 focus:!outline-offset-0"
+              className="file-input input-sm file-input-bordered focus:outline-0! focus:outline-offset-0! w-full transition-all"
               placeholder="请输入 URL"
               uploadRef={urlUploadRef}
             />

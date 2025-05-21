@@ -43,7 +43,7 @@ async function SnListPage(props: {
             请选择订单号 {params.salesOrderNo} 下的设备：
           </div>
           <Table>
-            <TableHeader className="bg-gray-100 !text-[14px] !text-black">
+            <TableHeader className="text-[14px]! text-black! bg-gray-100">
               <TableRow>
                 <TableHead>设备 SN</TableHead>
                 <TableHead>操作</TableHead>

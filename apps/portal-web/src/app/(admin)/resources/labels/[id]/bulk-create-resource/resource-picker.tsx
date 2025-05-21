@@ -28,7 +28,7 @@ function ResourcePicker() {
         }}
         mode="drag"
         multiple
-        uploadInputClassName="!h-[500px] !bg-opacity-0"
+        uploadInputClassName="h-[500px]! !bg-opacity-0"
       />
     </div>
   );

@@ -36,12 +36,12 @@ export function CharacterTable({
   return (
     <>
       <Card className="flex grow flex-col overflow-hidden">
-        <CardContent className="h-full !pb-0">
+        <CardContent className="pb-0! h-full">
           <div className="flex flex-none items-center justify-between">
             <CharacterTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="!no-underline !outline-none"
+                className="no-underline! outline-hidden!"
                 onClick={() => {
                   setShowCreateModal(true);
                 }}

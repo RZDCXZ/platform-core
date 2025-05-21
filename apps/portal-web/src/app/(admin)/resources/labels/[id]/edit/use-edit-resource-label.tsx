@@ -86,7 +86,7 @@ const useHook = ({ resourceLabel, id }: HookProp) => {
       } else {
         toaster.error(response.message || "标签更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("标签更新失败");
     } finally {
       setIsLoading(false);

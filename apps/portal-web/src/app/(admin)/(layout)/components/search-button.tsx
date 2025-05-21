@@ -13,7 +13,7 @@ export function SearchButton() {
         <div>
           <Button
             aria-label="Search button"
-            className="!border-base-content/20 hover:!bg-base-content/20 !hidden h-9 w-48 items-center !justify-start gap-3 hover:!border-transparent sm:!flex"
+            className="!border-base-content/20 hover:!bg-base-content/20 hidden! justify-start! hover:border-transparent! sm:flex! h-9 w-48 items-center gap-3"
             size="sm"
             variant="outline"
           >
@@ -22,7 +22,7 @@ export function SearchButton() {
           </Button>
           <Button
             aria-label="Search button"
-            className="!border-base-content/20 hover:!bg-base-content/20 !flex hover:!border-transparent sm:!hidden"
+            className="!border-base-content/20 hover:!bg-base-content/20 flex! hover:border-transparent! sm:hidden!"
             size="sm"
             variant="outline"
           >
@@ -34,7 +34,7 @@ export function SearchButton() {
         <div className="rounded-box flex flex-row items-center p-2 px-5">
           <Search className="text-base-content/70" size={18} />
           <Input
-            className="w-full text-base focus:!border-transparent focus:!outline-0"
+            className="focus:border-transparent! focus:outline-0! w-full text-base"
             placeholder="Search along dashboard"
           />
           <form method="dialog">

@@ -93,7 +93,7 @@ export const extractVideoThumbnail = (
           // 转换为图片URL
           const thumbnailUrl = canvas.toDataURL("image/jpeg");
           resolve(thumbnailUrl);
-        } catch (e) {
+        } catch {
           // 如果仍然失败，返回一个错误
           reject(new Error("Failed to generate thumbnail"));
         }
@@ -111,7 +111,7 @@ export const extractVideoThumbnail = (
         }
         reject(new Error("Failed to load video"));
       };
-    } catch (error) {
+    } catch {
       reject(new Error("Failed to load video"));
     }
   });

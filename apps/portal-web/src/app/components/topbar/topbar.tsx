@@ -56,7 +56,7 @@ export function Topbar({
   return (
     <div
       className={cn(
-        "bg-card fixed inset-x-0 top-0 z-[60] backdrop-blur-sm transition-all duration-500",
+        "bg-card z-60 backdrop-blur-xs fixed inset-x-0 top-0 transition-all duration-500",
         {
           "border-base-content/10 bg-card z-20 border-b lg:bg-opacity-90 dark:lg:bg-opacity-95":
             !atTop,
@@ -66,7 +66,7 @@ export function Topbar({
       data-cy="landing-page-topbar"
     >
       <div className="mx-auto max-w-[1920px] px-[16px] sm:px-[24px] md:px-[32px] lg:px-[56px]">
-        <div className="flex !min-h-[56px] justify-between !p-0">
+        <div className="min-h-[56px]! p-0! flex justify-between">
           <div className="flex items-center justify-start gap-2">
             <div className="flex-none lg:hidden">
               <Sheet
