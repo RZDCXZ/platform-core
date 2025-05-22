@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { BatchActionModal } from "@/components/batch-action-modal";
 import { Button } from "@/components/ui/button";
@@ -82,7 +82,7 @@ export function UpdateStatus() {
           </DropdownMenu>
         </SheetTrigger>
         <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-          <div className="flex h-full w-96 flex-col p-4 text-[14px]">
+          <div className="flex h-full w-96 flex-col p-4 text-sm">
             <SheetHeader>
               <SheetTitle>{`修改销售状态: ${statusToUpdate?.text}`}</SheetTitle>
             </SheetHeader>

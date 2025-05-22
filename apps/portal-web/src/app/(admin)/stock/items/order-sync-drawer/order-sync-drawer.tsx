@@ -64,7 +64,7 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
         }}
       >
         <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-          <div className="flex h-full w-[380px] flex-col text-[14px]">
+          <div className="flex h-full w-[380px] flex-col text-sm">
             <div className="flex-1">
               <SheetHeader>
                 <SheetTitle>零售数据同步</SheetTitle>

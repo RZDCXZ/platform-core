@@ -33,7 +33,7 @@ export const getCharacterColumns = ({
   columnHelper.accessor("name", {
     header: "角色",
     cell: ({ row }) => (
-      <div className="inline-flex items-center justify-center gap-[10px] text-[14px] leading-6">
+      <div className="inline-flex items-center justify-center gap-[10px] text-sm leading-6">
         <Image
           alt="avatar"
           height={24}

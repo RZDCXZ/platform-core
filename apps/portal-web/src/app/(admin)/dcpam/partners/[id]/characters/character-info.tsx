@@ -22,7 +22,7 @@ function CharacterInfo({ character }: { character?: Character }) {
           src={character?.avatar ?? ""}
           width={80}
         />
-        <div className="flex flex-col items-start justify-center gap-4 text-[14px] leading-6">
+        <div className="flex flex-col items-start justify-center gap-4 text-sm leading-6">
           <div className="flex items-center justify-start gap-2">
             <span className="font-semibold text-black">
               {character?.name ?? "--"}

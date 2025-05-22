@@ -27,7 +27,7 @@ const tabItems: TabItem[] = [
 export default function ChatTopicTab() {
   const pathname = usePathname();
   return (
-    <div className="flex items-start gap-8 text-[14px] leading-6">
+    <div className="flex items-start gap-8 text-sm leading-6">
       {tabItems.map((tab) => (
         <Link
           className={tab.url === pathname ? "text-[#1677FF] underline" : ""}

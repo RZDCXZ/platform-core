@@ -1,5 +1,6 @@
 "use client";
 
+import { House } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -45,8 +46,8 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
   }, [pathname]);
 
   return (
-    <Sidebar>
-      <SidebarHeader>
+    <Sidebar className="border-r-[0.5px]! border-[#2222220D]">
+      <SidebarHeader className="p-0!">
         <Link
           className="flex h-16 items-center justify-center"
           href={routes.home.index.path}
@@ -54,8 +55,14 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
           <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
         </Link>
       </SidebarHeader>
-      <SidebarHeader>
-        <Link href={routes.home.index.path}>返回 {scope}</Link>
+      <SidebarHeader className="px-5!">
+        <Link
+          href={routes.home.index.path}
+          className="flex items-center justify-start gap-2"
+        >
+          <House size={16} />
+          <span>返回 {scope}</span>
+        </Link>
       </SidebarHeader>
       <SidebarContent>{children}</SidebarContent>
     </Sidebar>

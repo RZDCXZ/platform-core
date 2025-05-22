@@ -24,8 +24,9 @@ import invariant from "tiny-invariant";
 
 import { DropIndicator } from "@/app/(admin)/portal-website-config/ad/edit/drop-indicator";
 
-import type { ItemPosition } from "./sort-list";
+// eslint-disable-next-line import/order -- disable rule for next line
 import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
+import type { ItemPosition } from "./sort-list";
 
 interface SortListItemProps {
   index: number;
@@ -235,9 +236,7 @@ export function SortListItem({
               src={item.chatTopic?.avatarUrl ?? ""}
               width={24}
             />
-            <span className="text-[14px] leading-6">
-              {item.chatTopic?.title}
-            </span>
+            <span className="text-sm leading-6">{item.chatTopic?.title}</span>
           </div>
           <MoveIndicators
             index={index}

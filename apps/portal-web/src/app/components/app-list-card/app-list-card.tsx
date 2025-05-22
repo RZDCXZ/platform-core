@@ -35,7 +35,7 @@ export function AppListCard({ className, apps }: AppListCardProps) {
                 <Image alt={app.name} src={app.icon} fill objectFit="cover" />
               </div>
             </div>
-            <p className="w-full max-w-[136px] text-center text-[14px] leading-5">
+            <p className="w-full max-w-[136px] text-center text-sm leading-5">
               {app.name}
             </p>
           </Link>

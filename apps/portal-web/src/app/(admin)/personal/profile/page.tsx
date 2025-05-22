@@ -24,13 +24,13 @@ async function ProfilePage() {
           path: routes.apps.personal.index.path,
         },
         {
-          label: "个人信息",
+          label: "基本信息",
           active: true,
         },
       ]}
       title={
-        <div className="flex items-center justify-start gap-2">
-          <div>个人信息</div>
+        <div className="flex items-center justify-start gap-3">
+          <span>基本信息</span>
           <Link href={routes.apps.personal.profile.edit.path}>
             <PencilLineIcon
               className="text-2xl text-[#1677FF]"

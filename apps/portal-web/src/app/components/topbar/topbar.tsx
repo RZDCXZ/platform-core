@@ -115,7 +115,7 @@ export function Topbar({
               <div className="hidden sm:block">
                 <div className="dark:text-base-content/35 flex items-center gap-2 text-[rgba(0,0,0,0.35)]">
                   <PhoneCall className="inline-block" width={24} />
-                  <span className="inline-flex items-center text-[14px] leading-none">
+                  <span className="inline-flex items-center text-sm leading-none">
                     {contactNum}
                   </span>
                 </div>

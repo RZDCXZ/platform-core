@@ -39,11 +39,11 @@ async function SnListPage(props: {
     >
       <Card>
         <CardContent>
-          <div className="text-[14px]">
+          <div className="text-sm">
             请选择订单号 {params.salesOrderNo} 下的设备：
           </div>
           <Table>
-            <TableHeader className="text-[14px]! text-black! bg-gray-100">
+            <TableHeader className="text-sm! text-black! bg-gray-100">
               <TableRow>
                 <TableHead>设备 SN</TableHead>
                 <TableHead>操作</TableHead>

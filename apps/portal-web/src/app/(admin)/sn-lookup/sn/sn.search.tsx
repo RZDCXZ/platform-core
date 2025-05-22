@@ -42,7 +42,7 @@ function SnSearch() {
           </Button>
         </div>
         {isError ? (
-          <span className="text-error text-[14px]">设备 SN 格式错误</span>
+          <span className="text-error text-sm">设备 SN 格式错误</span>
         ) : null}
       </div>
     </div>

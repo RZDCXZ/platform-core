@@ -35,7 +35,7 @@ export default function TriggerInfoDrawer() {
         }}
       >
         <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none">
-          <div className="flex h-full flex-col gap-6 p-6 text-[14px]">
+          <div className="flex h-full flex-col gap-6 p-6 text-sm">
             <SheetHeader>
               <SheetTitle>{`${chatTopic?.title} 的触发器`}</SheetTitle>
             </SheetHeader>

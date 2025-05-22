@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash2, AlertCircle } from "lucide-react";
+import { AlertCircle, Trash2 } from "lucide-react";
 import Link from "next/link";
 
 import {
@@ -81,7 +81,7 @@ export function SnLookupLeftbar() {
                         },
                       )}
                     >
-                      <span className="truncate text-[14px]">{sn}</span>
+                      <span className="truncate text-sm">{sn}</span>
                     </div>
                   </Link>
                 </SidebarMenuButton>
@@ -142,7 +142,7 @@ export function SnLookupLeftbar() {
                         },
                       )}
                     >
-                      <span className="truncate text-[14px]">{order}</span>
+                      <span className="truncate text-sm">{order}</span>
                     </div>
                   </Link>
                 </SidebarMenuButton>

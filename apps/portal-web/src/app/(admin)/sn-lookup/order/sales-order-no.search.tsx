@@ -42,7 +42,7 @@ function SalesOrderNoSearch() {
           </Button>
         </div>
         {isError ? (
-          <span className="text-error text-[14px]">该订单号不存在</span>
+          <span className="text-error text-sm">该订单号不存在</span>
         ) : null}
       </div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
@@ -89,7 +89,7 @@ export function UpdateStockStatus() {
           </DropdownMenu>
         </SheetTrigger>
         <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-          <div className="flex h-full w-96 flex-col p-4 text-[14px]">
+          <div className="flex h-full w-96 flex-col p-4 text-sm">
             <SheetHeader>
               <SheetTitle>{`设备${statusToUpdate?.actionText}`}</SheetTitle>
             </SheetHeader>

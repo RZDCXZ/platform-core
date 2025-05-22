@@ -26,7 +26,7 @@ function StockStatsSearchBar() {
         <form className="flex gap-2">
           <div
             className={cn(
-              "flex h-10 items-center whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
+              "flex h-10 items-center whitespace-nowrap rounded-lg px-4 py-2 text-sm",
               {
                 "bg-[#2962FF26]": hasValue,
                 "bg-[#0000000D]": !hasValue,

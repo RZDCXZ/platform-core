@@ -5,7 +5,7 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { XIcon } from "lucide-react";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -65,7 +65,7 @@ export function CheckboxList({
       <SheetTrigger asChild>
         <div
           className={cn(
-            "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
+            "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm",
             {
               "bg-[#2962FF26]": normalizedValue.length > 0,
               "bg-[#0000000D]": normalizedValue.length === 0,
@@ -73,7 +73,7 @@ export function CheckboxList({
           )}
         >
           <div
-            className="flex flex-nowrap items-center justify-between gap-4 text-[14px]"
+            className="flex flex-nowrap items-center justify-between gap-4 text-sm"
             onClick={(e) => {
               e.stopPropagation();
               setOpen(true);
@@ -99,7 +99,7 @@ export function CheckboxList({
         </div>
       </SheetTrigger>
       <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-        <div className="flex h-full w-96 flex-col p-4 text-[14px]">
+        <div className="flex h-full w-96 flex-col p-4 text-sm">
           <SheetHeader>
             <SheetTitle>{`筛选: ${label}`}</SheetTitle>
           </SheetHeader>

@@ -92,7 +92,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
         }
       >
         <div
-          className="flex cursor-pointer items-center gap-x-2 text-[14px] leading-6"
+          className="flex cursor-pointer items-center gap-x-2 text-sm leading-6"
           data-cy="ns-create-button"
           onClick={() => {
             router.push(
@@ -104,7 +104,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
           <span>新建部门</span>
         </div>
       </PermissionGuard>
-      <div className="flex items-center gap-x-2 text-[14px] leading-6">
+      <div className="flex items-center gap-x-2 text-sm leading-6">
         <Checkbox
           checked={isCheck}
           onClick={() => {

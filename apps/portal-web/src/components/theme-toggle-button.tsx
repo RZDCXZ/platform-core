@@ -20,6 +20,7 @@ function ThemeToggleButton(props: React.ComponentProps<typeof Button>) {
       aria-label="Theme toggler"
       variant="ghost"
       onClick={handleChangeTheme}
+      className="size-8"
     >
       {theme === "dark" && <Sun size={20} />}
       {theme === "light" && <Moon size={20} />}

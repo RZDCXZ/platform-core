@@ -154,7 +154,7 @@ function ChartModal({
           <DialogTitle>
             <div className="flex w-full items-center justify-between">
               <div className="flex items-center gap-4">
-                <span className="text-[14px]! font-bold text-black/85">
+                <span className="text-sm! font-bold text-black/85">
                   {title}
                 </span>
                 <Link
@@ -238,7 +238,7 @@ export function StatsCard({
       >
         <div className="flex flex-col justify-between p-4">
           <div>
-            <div className="text-[14px] text-gray-500">{title}</div>
+            <div className="text-sm text-gray-500">{title}</div>
             <div className="text-[24px] font-bold text-black/85">
               {formatNumber(latest)}
             </div>
@@ -254,7 +254,7 @@ export function StatsCard({
 
           <div className="my-[10px] h-px bg-black/5" />
 
-          <div className="flex text-[14px] text-black/35">
+          <div className="flex text-sm text-black/35">
             <div>{yesterdayTitle}</div>
             <div className="ml-2">{formatNumber(yesterdayTotal)}</div>
           </div>
