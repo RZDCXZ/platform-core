@@ -157,10 +157,10 @@ msgstr ""
 msgid "嗨，伙伴！\\n好久不见你啦，\\n让我们\\n一起跳进泥坑\\n玩游戏吧！"
 msgstr ""
 "Hi buddy!\n"
-"Let’s jump\n"
-"in mud puddles\n"
-"and play some\n"
-"games!"
+"Ride my\n"
+"somersault cloud!\n"
+"Let’s see what\n"
+"lies ahead!"
 
 #: apps/www-com/src/components/store-button.tsx:29
 #: apps/www-web/src/components/store-button.tsx:28
