@@ -5,14 +5,10 @@ import Image from "next/image";
 import React from "react";
 
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+
+import { CarouselWithDots } from "./carousel-with-dots";
 
 interface AdCardProps {
   images: string[];
@@ -25,11 +21,11 @@ export function AdCard({ images, className }: AdCardProps) {
   );
   return (
     <Card
-      className={cn("overflow-hidden border-none", className)}
+      className={cn("overflow-hidden rounded-lg border-none py-0", className)}
       data-cy="ad-card"
     >
-      <CardContent className="p-0! relative size-full">
-        <Carousel
+      <CardContent className="relative size-full p-0">
+        <CarouselWithDots
           plugins={[plugin.current]}
           className="w-full"
           onMouseEnter={plugin.current.stop}
@@ -47,9 +43,7 @@ export function AdCard({ images, className }: AdCardProps) {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
+        </CarouselWithDots>
       </CardContent>
     </Card>
   );
