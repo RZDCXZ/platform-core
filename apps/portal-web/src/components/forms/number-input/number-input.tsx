@@ -19,7 +19,7 @@ export type NumberInputProps = Omit<
   value?: number;
   onChange?: (value: number) => void;
   hideControls?: boolean;
-  className?: {
+  classNames?: {
     input?: string;
     wrapper?: string;
   };
@@ -41,7 +41,7 @@ export function NumberInput({
   defaultValue,
   value,
   onChange,
-  className,
+  classNames,
   hideControls = false,
   disabled = false,
   onBlur,
@@ -112,7 +112,7 @@ export function NumberInput({
 
   return (
     <div
-      className={cn("flex items-stretch rounded", className?.wrapper, {
+      className={cn("flex items-stretch rounded", classNames?.wrapper, {
         "bg-gray-200": disabled,
       })}
       ref={containerRef}
@@ -122,7 +122,7 @@ export function NumberInput({
         {...props}
         className={cn(
           "outline-hidden ring-0! w-full transition-all focus:outline-0",
-          className?.input,
+          classNames?.input,
         )}
         disabled={disabled}
         max={max}

@@ -21,7 +21,7 @@ function SnSearch() {
             }}
             placeholder="请输入 SN 号"
             allowClear
-            className={{
+            classNames={{
               wrapper: "lg:w-[512px]",
             }}
             value={sn}

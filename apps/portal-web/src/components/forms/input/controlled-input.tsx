@@ -12,7 +12,7 @@ export interface ControlledInputProps
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
   allowClear?: boolean;
-  className?: {
+  classNames?: {
     input?: string;
     wrapper?: string;
     clearButton?: string;
@@ -25,7 +25,7 @@ export function ControlledInput(props: ControlledInputProps) {
     prefix,
     suffix,
     allowClear,
-    className,
+    classNames,
     value = "", // 保证 value 是 string，避免 undefined
     onChange,
     disabled,
@@ -52,9 +52,9 @@ export function ControlledInput(props: ControlledInputProps) {
   return (
     <div
       className={cn(
-        "flex items-center rounded-md border bg-white px-2 py-1 text-sm dark:bg-black",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-white px-3 py-2 text-sm dark:bg-black",
         disabled && "cursor-not-allowed opacity-50",
-        className?.wrapper,
+        classNames?.wrapper,
       )}
     >
       {prefix ? (
@@ -66,7 +66,7 @@ export function ControlledInput(props: ControlledInputProps) {
         disabled={disabled}
         className={cn(
           "outline-hidden flex-1 border-0 bg-transparent p-0 shadow-none focus-visible:ring-0",
-          className?.input,
+          classNames?.input,
         )}
         {...rest}
       />
@@ -76,7 +76,7 @@ export function ControlledInput(props: ControlledInputProps) {
           onClick={handleClear}
           className={cn(
             "bg-muted text-muted-foreground hover:text-foreground ml-2 rounded-full p-1",
-            className?.clearButton,
+            classNames?.clearButton,
           )}
         >
           <X className="size-4" />

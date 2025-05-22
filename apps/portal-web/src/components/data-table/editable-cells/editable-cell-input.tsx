@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { useFieldValidator } from "./use-field-validator";
 
 interface EditableCellInputProps extends EditableCellProps {
-  editorProps?: Pick<ControlledInputProps, "className">;
+  editorProps?: Pick<ControlledInputProps, "classNames">;
   onlyNumber?: boolean;
 }
 
@@ -77,14 +77,14 @@ export function EditableCellInput({
     }
   }, [isEditing]);
 
-  const { className, ...rest } = editorProps || {};
+  const { classNames, ...rest } = editorProps || {};
 
   const inputComponent = onlyNumber ? (
     <NumberInput
       {...rest}
-      className={{
-        wrapper: cn("w-full", className?.wrapper),
-        input: cn("", className?.input),
+      classNames={{
+        wrapper: cn("w-full", classNames?.wrapper),
+        input: cn("", classNames?.input),
       }}
       onBlur={() => {
         validateAndUpdate(value);
@@ -98,9 +98,9 @@ export function EditableCellInput({
   ) : (
     <ControlledInput
       {...rest}
-      className={{
-        wrapper: cn("w-full", className?.wrapper),
-        input: cn("", className?.input),
+      classNames={{
+        wrapper: cn("w-full", classNames?.wrapper),
+        input: cn("", classNames?.input),
       }}
       onBlur={(e) => {
         validateAndUpdate(e.target.value);

@@ -56,7 +56,7 @@ function LoginAuth() {
     if (trimmedEmail !== emailField) {
       setValue("email", trimmedEmail);
     }
-    if (trimmedEmail) {
+    if (trimmedEmail && !showScopeInput) {
       debouncedGetScope(trimmedEmail);
     }
 
@@ -64,7 +64,7 @@ function LoginAuth() {
     return () => {
       debouncedGetScope.cancel();
     };
-  }, [emailField, setValue, debouncedGetScope]);
+  }, [emailField, setValue, debouncedGetScope, showScopeInput]);
 
   useEffect(() => {
     setScope(scopeField);
@@ -73,7 +73,7 @@ function LoginAuth() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>
-        <div>
+        <div className="space-y-3">
           {loginFailed && !partnerNotFound ? (
             <Alert variant="destructive">
               <XCircle className="size-4" />
@@ -93,34 +93,32 @@ function LoginAuth() {
             control={form.control}
             name="email"
             placeholder="请输入邮箱地址"
-            prefix={<Mail className="text-base-content/80" size={18} />}
+            prefix={<Mail className="text-base-content/80" size={14} />}
           />
-          <div className="form-control mt-3">
-            <FormPasswordInput
-              label="密码"
-              control={form.control}
-              id="password"
-              name="password"
-              placeholder="请输入密码"
-              size={16}
-              startIcon={
-                <KeyRound className="text-base-content/80" size={18} />
-              }
-            />
-          </div>
+          <FormPasswordInput
+            label="密码"
+            control={form.control}
+            id="password"
+            name="password"
+            placeholder="请输入密码"
+            size={16}
+            startIcon={<KeyRound className="text-base-content/80" size={14} />}
+          />
           <div
-            className={`mt-3 flex items-center justify-between text-sm ${showScopeInput || !scope ? "hidden" : ""}`}
+            className={`text-foreground/60 flex items-center justify-between text-sm ${showScopeInput || !scope ? "hidden" : ""}`}
           >
             <div>企业：{scope}</div>
-            <button
-              className="text-primary hover:underline"
+            <Button
+              variant="link"
+              className="text-primary cursor-pointer hover:underline"
               onClick={() => {
                 setShowScopeInput(true);
+                void form.trigger("scope");
               }}
               type="button"
             >
               不是该企业
-            </button>
+            </Button>
           </div>
           {showScopeInput ? (
             <FormInput
@@ -133,14 +131,14 @@ function LoginAuth() {
         </div>
         <div className="mt-4 md:mt-6">
           <Button
-            className="w-full gap-3 text-base"
+            className="w-full gap-3 rounded-lg text-sm"
             color="primary"
             type="submit"
           >
             {isLoading ? (
-              <Loader2 className="animate-spin" size={16} />
+              <Loader2 className="animate-spin" size={12} />
             ) : (
-              <LogIn size={16} />
+              <LogIn size={12} />
             )}
             登录
           </Button>

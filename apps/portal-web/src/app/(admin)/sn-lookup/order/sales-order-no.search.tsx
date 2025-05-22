@@ -22,7 +22,7 @@ function SalesOrderNoSearch() {
             placeholder="请输入订单号"
             value={salesOrderNo}
             allowClear
-            className={{
+            classNames={{
               wrapper: "lg:w-[512px]",
             }}
           />
