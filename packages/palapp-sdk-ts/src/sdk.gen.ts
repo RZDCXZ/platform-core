@@ -346,7 +346,7 @@ export const getVirtualDeviceLog = <ThrowOnError extends boolean = true>(options
 export const getVirtualDeviceLogFromBackup = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetVirtualDeviceLogFromBackupData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetVirtualDeviceLogFromBackupResponse, GetVirtualDeviceLogFromBackupError, ThrowOnError>({
         ...options,
-        url: '/palapp/v1/virtual-devices/{virtualDeviceId}/logs/backups/{deviceLogBackupId}/logs/{deviceLogId}',
+        url: '/palapp/v1/virtual-devices/{virtualDeviceId}/logs/backups/{deviceLogBackupId}/device-logs/{deviceLogId}',
         responseTransformer: GetVirtualDeviceLogFromBackupResponseTransformer
     });
 };

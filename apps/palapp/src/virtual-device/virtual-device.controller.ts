@@ -628,7 +628,9 @@ export class VirtualDeviceController {
     description: "The virtualDevice log with expected id.",
     type: PalAppVirtualDeviceLog,
   })
-  @Get(":virtualDeviceId/logs/backups/:deviceLogBackupId/logs/:deviceLogId")
+  @Get(
+    ":virtualDeviceId/logs/backups/:deviceLogBackupId/device-logs/:deviceLogId",
+  )
   async getVirtualDeviceLogFromBackup(
     @Request() req: RequestWithPassport,
     @Param("virtualDeviceId") virtualDeviceId: string,
