@@ -348,9 +348,6 @@ jobs:
                         "tag": "a",
                         "text": "${{ github.event.pull_request.title }}\n",
                         "href": "${{ github.event.pull_request.html_url }}"
-                      },{
-                        "tag": "text",
-                        "text": "'"${MESSAGE}"'"
                       }]
                     ]
                   }
@@ -458,9 +455,6 @@ jobs:
                         "tag": "a",
                         "text": "${{ github.event.pull_request.title }}\n",
                         "href": "${{ github.event.pull_request.html_url }}"
-                      },{
-                        "tag": "text",
-                        "text": "'"$MESSAGE"'"
                       }]
                     ]
                   }
