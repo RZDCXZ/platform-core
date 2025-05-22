@@ -1,5 +1,5 @@
 {
-  "hash": "19282276d494ac93982e9ad44247a21d1992b549aa0de240b2fcb8fb84a10b49",
+  "hash": "5e0042f89338cdc8f566f9cec71af8aceb4378394f0312a073258bb74ca558e0",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2555,7 +2555,7 @@
         ]
       }
     },
-    "/palapp/v1/virtual-devices/{virtualDeviceId}/logs/backups/{deviceLogBackupId}/logs/{deviceLogId}": {
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/logs/backups/{deviceLogBackupId}/device-logs/{deviceLogId}": {
       "get": {
         "operationId": "getVirtualDeviceLogFromBackup",
         "summary": "",
