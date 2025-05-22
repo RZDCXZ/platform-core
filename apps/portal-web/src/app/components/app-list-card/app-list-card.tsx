@@ -1,6 +1,5 @@
 "use client";
 
-import { Settings } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,30 +17,25 @@ export function AppListCard({ className, apps }: AppListCardProps) {
   }
   return (
     <Card
-      className={cn("bg-base-100 border-none py-[4px]", className)}
+      className={cn(
+        "rounded-lg border-none p-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]",
+        className,
+      )}
       data-cy="app-list-card"
     >
-      <CardContent className="flex-row! gap-8! px-[32px]! py-[24px]! flex flex-wrap">
+      <CardContent className="p-0! grid grid-cols-3 gap-y-8 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
         {apps.map((app) => (
           <Link
-            className="flex flex-col items-center justify-center gap-2"
+            className="flex w-full flex-col items-center justify-start gap-2"
             href={app.runParams}
             key={app.appId}
           >
-            <div className="flex size-16 items-center justify-center overflow-hidden rounded-[8px] transition-colors">
-              {app.icon ? (
-                <Image
-                  alt={app.name}
-                  className="flex size-full items-center justify-center object-cover"
-                  height={56}
-                  src={app.icon}
-                  width={56}
-                />
-              ) : (
-                <Settings />
-              )}
+            <div className="bg-primary flex size-[72px] items-center justify-center overflow-hidden rounded-[20px]">
+              <div className="relative size-10">
+                <Image alt={app.name} src={app.icon} fill objectFit="cover" />
+              </div>
             </div>
-            <p className="dark:text-base-content/85 w-full truncate text-center text-[14px] text-black/85">
+            <p className="w-full max-w-[136px] text-center text-[14px] leading-5">
               {app.name}
             </p>
           </Link>
