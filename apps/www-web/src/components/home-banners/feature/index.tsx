@@ -123,8 +123,8 @@ function PeppaCard({ lang }: { lang: string }) {
         setIsHover(false);
       }}
     >
-      <div className="absolute inset-0 z-0 rounded-[20px] bg-[#F4DFF7]" />
-      <div className="absolute left-[12%] top-1/2 z-10 w-[56.25%] -translate-y-[72px] text-[#A66BAB]">
+      <div className="absolute inset-0 bg-[#FCF0B9] z-0 rounded-[20px]" />
+      <div className="absolute z-10 text-[#AC5F3B] w-[56.25%] top-1/2 -translate-y-[72px] left-[12%]">
         <Context
           context={t`嗨，伙伴！\n好久不见你啦，\n让我们\n一起跳进泥坑\n玩游戏吧！`}
           hover={isHover}
@@ -134,9 +134,9 @@ function PeppaCard({ lang }: { lang: string }) {
       <div className="absolute -right-[20%] bottom-0 z-10 aspect-[5/4] h-[90%] overflow-hidden">
         <div className="absolute left-0 top-0 h-[140%] w-full -scale-x-100">
           <Image
-            alt="peppapig"
+            alt="monkey"
             fill
-            src="/assets/home-feature/peppapig.gif"
+            src="/assets/home-feature/monkey.gif"
             style={{
               objectFit: "cover",
               objectPosition: "center",
