@@ -5,11 +5,11 @@
 
 @theme inline {
   --font-*: initial;
-  --font-body: DM Sans, sans-serif;
+  --font-body: PingFang SC, DM Sans, sans-serif;
 
-  --text-xs: 11px;
-  --text-sm: 13px;
-  --text-base: 15px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);

@@ -14,7 +14,11 @@ export interface PasswordInputProps
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   allowToggle?: boolean;
-  className?: {
+  /*
+   * 接口里面请不要将className定义为object 实测定义为object是不能将属性正确传递的
+   * 这里将参数名由className改为classNames 属性可正确传递
+   */
+  classNames?: {
     input?: string;
     wrapper?: string;
     toggleButton?: string;
@@ -27,7 +31,7 @@ export function PasswordInput(props: PasswordInputProps) {
     startIcon,
     endIcon,
     allowToggle = true,
-    className,
+    classNames,
     value = "",
     onChange,
     disabled,
@@ -42,9 +46,9 @@ export function PasswordInput(props: PasswordInputProps) {
   return (
     <div
       className={cn(
-        "flex items-center rounded-md border bg-white px-2 py-1 text-sm dark:bg-black",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-white px-3 py-2 text-sm dark:bg-black",
         disabled && "cursor-not-allowed opacity-50",
-        className?.wrapper,
+        classNames?.wrapper,
       )}
     >
       {startIcon ? (
@@ -56,8 +60,8 @@ export function PasswordInput(props: PasswordInputProps) {
         onChange={handleChange}
         disabled={disabled}
         className={cn(
-          "outline-hidden flex-1 border-0 bg-transparent p-0 shadow-none focus-visible:ring-0",
-          className?.input,
+          "outline-hidden placeholder:text-foreground/40 flex-1 border-0 bg-transparent p-0 text-sm leading-5 shadow-none placeholder:text-sm focus-visible:ring-0",
+          classNames?.input,
         )}
         {...rest}
       />
@@ -69,7 +73,7 @@ export function PasswordInput(props: PasswordInputProps) {
           }}
           className={cn(
             "text-muted-foreground hover:text-foreground ml-2 p-1",
-            className?.toggleButton,
+            classNames?.toggleButton,
           )}
           tabIndex={-1}
         >
