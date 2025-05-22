@@ -42,7 +42,11 @@ export function FormUpload<T extends FieldValues>({
       control={control}
       render={({ field }) => (
         <FormItem>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel className="text-foreground/60 text-sm font-normal leading-5">
+              {label}
+            </FormLabel>
+          ) : null}
           <FormControl>
             <FileUpload
               {...rest}

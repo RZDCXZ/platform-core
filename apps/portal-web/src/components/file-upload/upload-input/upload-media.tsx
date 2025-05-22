@@ -2,7 +2,7 @@
 
 import { type UploadMethod, UploadUrlInput } from "@rpldy/upload-url-input";
 import { useUploady } from "@rpldy/uploady";
-import { LinkIcon, PlusIcon, UploadIcon } from "lucide-react";
+import { LinkIcon, PenLine, UploadIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
 import type { UploadMediaCustomAction } from "@/components/file-upload/types";
@@ -53,8 +53,7 @@ export function UploadMedia({
           className,
         )}
       >
-        <PlusIcon className="mb-1" size={24} />
-        <span className="text-sm">上传</span>
+        <PenLine size={20} stroke="black" />
 
         {/* 蒙板 */}
         <div className="absolute left-0 top-0 size-full rounded-lg bg-black/50 opacity-0 transition-opacity duration-300 hover:opacity-100">

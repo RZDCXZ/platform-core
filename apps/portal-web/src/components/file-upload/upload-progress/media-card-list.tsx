@@ -43,12 +43,14 @@ function MediaCard({
   upload,
   onDelete,
   className,
+  previewClassName,
   customActions,
 }: {
   id: string;
   upload: Upload;
   onDelete: (id: string) => void;
   className?: string;
+  previewClassName?: string;
   customActions?: UploadMediaCustomAction[];
 }) {
   const { url, state, success } = upload;
@@ -92,7 +94,7 @@ function MediaCard({
         {/* 缩略图或占位图 */}
         {success && url ? (
           <FilePreview
-            className="size-full"
+            className={cn("size-full", previewClassName)}
             controllPreview
             file={url}
             onClosePreview={() => {
@@ -215,11 +217,13 @@ export function MediaCardList({
   uploads,
   onDelete,
   uploadItemClassName,
+  uploadItemPreviewClassName,
   customActions,
 }: {
   uploads: UploadsState;
   onDelete: (id: string) => void;
   uploadItemClassName?: string;
+  uploadItemPreviewClassName?: string;
   customActions?: UploadMediaCustomAction[];
 }) {
   return (
@@ -227,6 +231,7 @@ export function MediaCardList({
       {Object.entries(uploads).map(([id, upload]) => (
         <MediaCard
           className={uploadItemClassName}
+          previewClassName={uploadItemPreviewClassName}
           customActions={customActions}
           id={id}
           key={id}

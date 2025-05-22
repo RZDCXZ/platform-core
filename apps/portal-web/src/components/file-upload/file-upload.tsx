@@ -32,6 +32,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     debug?: boolean;
     uploadInputClassName?: string;
     uploadItemClassName?: string;
+    uploadItemPreviewClassName?: string;
     dir?: string;
     directory?: true; // make the type either true or undefined. uploady enable directory even if the value is false
     uploadMediaCustomActions?: UploadMediaCustomAction[];
@@ -56,6 +57,7 @@ function FileUpload({
   directory, // Default to false for backward compatibility
   uploadInputClassName = "",
   uploadItemClassName = "",
+  uploadItemPreviewClassName = "",
   uploadMediaCustomActions,
   hashFile,
   ...props
@@ -150,6 +152,7 @@ function FileUpload({
             onUploadDone={onUploadDone}
             setUploads={setUploads}
             uploadItemClassName={uploadItemClassName}
+            uploadItemPreviewClassName={uploadItemPreviewClassName}
             uploadMediaCustomActions={uploadMediaCustomActions}
             uploads={uploads}
           />

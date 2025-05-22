@@ -20,7 +20,7 @@ function DescriptionItem({
     >
       <div
         className={cn(
-          "dark:text-base-content/35 mb-2 h-6 text-black/35",
+          "dark:text-base-content/35 text-foreground/60 mb-2 h-6",
           layout === "horizontal" && "mr-1",
         )}
       >

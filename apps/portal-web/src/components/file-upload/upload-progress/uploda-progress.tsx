@@ -28,6 +28,7 @@ interface UploadProgressProps {
   setUploads: React.Dispatch<React.SetStateAction<UploadsState>>;
   listType?: ListType;
   uploadItemClassName?: string;
+  uploadItemPreviewClassName?: string;
   uploadMediaCustomActions?: UploadMediaCustomAction[];
 }
 
@@ -36,6 +37,7 @@ export function UploadProgress({
   setUploads,
   listType = "file",
   uploadItemClassName,
+  uploadItemPreviewClassName,
   uploadMediaCustomActions,
   onUploadDone,
   onDelete,
@@ -190,6 +192,7 @@ export function UploadProgress({
       customActions={uploadMediaCustomActions}
       onDelete={handleDelete}
       uploadItemClassName={uploadItemClassName}
+      uploadItemPreviewClassName={uploadItemPreviewClassName}
       uploads={uploads}
     />
   );

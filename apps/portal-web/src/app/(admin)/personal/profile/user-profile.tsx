@@ -15,16 +15,16 @@ interface UserProfileProps {
 
 export function UserProfile({ avatar, nickname }: UserProfileProps) {
   return (
-    <Card>
-      <CardContent>
+    <Card className="h-[284px] w-[360px] rounded py-5">
+      <CardContent className="px-5">
         <Description>
-          <DescriptionContent className="lg:grid-cols-2">
-            <DescriptionItem label="头像:">
-              <Avatar className="size-[100px]">
+          <DescriptionContent>
+            <DescriptionItem label="头像">
+              <Avatar className="-mt-1 size-[144px]">
                 <AvatarImage src={avatar} alt="avatar" />
               </Avatar>
             </DescriptionItem>
-            <DescriptionItem data-cy="user-nickname" label="昵称:">
+            <DescriptionItem data-cy="user-nickname" label="昵称">
               {nickname}
             </DescriptionItem>
           </DescriptionContent>

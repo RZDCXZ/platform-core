@@ -39,6 +39,7 @@ async function ProfilePage() {
           </Link>
         </div>
       }
+      contentClassName="bg-transparent"
     >
       <UserProfile
         avatar={myInfo?.avatar || defaultAvatar.src}
