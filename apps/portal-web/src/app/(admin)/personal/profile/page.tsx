@@ -1,4 +1,4 @@
-import { PencilLineIcon } from "lucide-react";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 
 import { getLoginUserInfo } from "@/app/action";
@@ -32,10 +32,7 @@ async function ProfilePage() {
         <div className="flex items-center justify-start gap-3">
           <span>基本信息</span>
           <Link href={routes.apps.personal.profile.edit.path}>
-            <PencilLineIcon
-              className="text-2xl text-[#1677FF]"
-              data-cy="edit-button"
-            />
+            <PenLine className="text-primary text-2xl" data-cy="edit-button" />
           </Link>
         </div>
       }

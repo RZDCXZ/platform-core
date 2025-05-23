@@ -1,4 +1,4 @@
-import { Info, SquareMenu, Image, LayoutGrid } from "lucide-react";
+import { Image, Info, LayoutGrid, SquareMenu } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";

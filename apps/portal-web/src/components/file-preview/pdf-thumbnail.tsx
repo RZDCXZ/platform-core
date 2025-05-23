@@ -73,6 +73,7 @@ export function PDFThumbnail({ src }: { src: string }) {
       alt="PDF thumbnail"
       className="size-full object-cover"
       fill
+      objectFit="cover"
       src={thumbnail}
     />
   );

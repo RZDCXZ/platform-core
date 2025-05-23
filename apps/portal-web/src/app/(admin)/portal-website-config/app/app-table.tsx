@@ -1,5 +1,5 @@
+import { NakedCard } from "@/components/card-container";
 import { DataTable } from "@/components/data-table";
-import { Card, CardContent } from "@/components/ui/card";
 import type { PortalApp } from "@/features/portal-website-config";
 
 import { portalAppListColumns } from "./app-columns";
@@ -10,15 +10,13 @@ interface PartnerTableProps {
 
 function PortalAppListTable({ appList }: PartnerTableProps) {
   return (
-    <Card>
-      <CardContent>
-        <DataTable
-          columns={portalAppListColumns}
-          data={appList}
-          showPagination={false}
-        />
-      </CardContent>
-    </Card>
+    <NakedCard>
+      <DataTable
+        columns={portalAppListColumns}
+        data={appList}
+        showPagination={false}
+      />
+    </NakedCard>
   );
 }
 

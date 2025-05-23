@@ -10,7 +10,7 @@ export const portalAppListColumns: ColumnDef<PortalApp>[] = [
     header: "APP 图标",
     cell: ({ row }) => (
       <div className="min-w-[64px] shrink-0">
-        <FilePreview file={row.original.icon} thumbnailClassName="w-16 h-16" />
+        <FilePreview file={row.original.icon} />
       </div>
     ),
   },

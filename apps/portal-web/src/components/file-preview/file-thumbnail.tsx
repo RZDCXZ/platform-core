@@ -48,6 +48,7 @@ const getFileTypeIcon = (
         alt="file-thumbnail"
         fill
         className={cn("h-full w-full", fileThumbnailClassName)}
+        objectFit="cover"
         src={getThumbnailUrl(file)}
       />
     );

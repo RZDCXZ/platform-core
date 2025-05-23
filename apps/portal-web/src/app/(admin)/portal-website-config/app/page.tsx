@@ -1,4 +1,4 @@
-import { PencilLineIcon } from "lucide-react";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 
 import { getAppList } from "@/app/(admin)/portal-website-config/action";
@@ -30,7 +30,7 @@ async function PortalApplicationPage() {
         },
       ]}
       title={
-        <div className="flex items-center justify-start gap-2">
+        <div className="flex items-center justify-start gap-3">
           <div>APP 列表</div>
           <PermissionGuard
             requiredPermissions={
@@ -38,8 +38,8 @@ async function PortalApplicationPage() {
             }
           >
             <Link href={routes.apps.portalWebsiteConfig.app.edit.path}>
-              <PencilLineIcon
-                className="text-2xl text-[#1677FF]"
+              <PenLine
+                className="text-primary text-2xl"
                 data-cy="app-edit-button"
               />
             </Link>

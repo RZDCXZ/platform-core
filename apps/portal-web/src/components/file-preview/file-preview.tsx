@@ -102,7 +102,7 @@ function FilePreview({
   return (
     <div
       className={cn(
-        "bg-muted/20 group relative h-24 w-24 overflow-hidden",
+        "bg-muted/20 group relative h-14 w-14 overflow-hidden rounded-xl",
         className,
       )}
       {...props}

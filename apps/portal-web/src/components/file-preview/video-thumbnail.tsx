@@ -49,6 +49,7 @@ export function VideoThumbnail({ file }: { file: string | Blob }) {
       alt="video-thumbnail"
       className="size-full object-cover"
       fill
+      objectFit="cover"
       src={thumbnailUrl}
     />
   );

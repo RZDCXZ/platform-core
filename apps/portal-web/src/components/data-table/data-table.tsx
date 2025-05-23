@@ -96,13 +96,13 @@ function DataTable({
         overlayText="加载中..."
       >
         <Table className="rounded-box">
-          <TableHeader className="bg-black/5">
+          <TableHeader className="h-[52px] [&_tr]:border-b-[0.5px] [&_tr]:border-[#222222]/5">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="p-4">
                     <span
-                      className="text-base-content/80 cursor-pointer text-sm font-medium"
+                      className="text-foreground/60 cursor-pointer text-sm font-medium"
                       onClick={
                         header.column.columnDef.enableSorting
                           ? header.column.getToggleSortingHandler()
@@ -155,15 +155,19 @@ function DataTable({
               </TableRow>
             ))}
           </TableHeader>
-          <TableBody className="min-h-20 w-full" data-cy="table-body">
+          <TableBody
+            className="min-h-20 w-full [&_tr]:border-b-[0.5px] [&_tr]:border-[#222222]/5"
+            data-cy="table-body"
+          >
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
+                  className="max-h-[88px]"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell className="whitespace-nowrap" key={cell.id}>
+                    <TableCell className="whitespace-nowrap p-4" key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext(),
