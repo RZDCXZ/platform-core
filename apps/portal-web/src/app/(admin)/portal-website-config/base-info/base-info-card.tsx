@@ -18,20 +18,23 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- safe to assume
   const logoUrl = baseInfo?.logo || (logoImg.src as string);
   return (
-    <Card>
-      <CardContent>
+    <Card className="h-[260px] w-[360px] rounded border-none p-5">
+      <CardContent className="p-0">
         <Description>
-          <DescriptionContent className="lg:grid-cols-2">
-            <DescriptionItem key="1" label="logo:">
-              <FilePreview file={logoUrl} />
+          <DescriptionContent className="flex flex-col gap-6">
+            <DescriptionItem key="1" label="logo">
+              <FilePreview
+                file={logoUrl}
+                className="h-[48px]"
+                fileThumbnailClassName="object-contain"
+                filePreviewClassName="object-contain"
+              />
             </DescriptionItem>
-            <DescriptionItem key="2" label="联系电话:">
-              <p className="mt-2 text-gray-500" data-cy="base-info-contact">
-                {baseInfo?.contactNum || "--"}
-              </p>
+            <DescriptionItem key="2" label="联系电话">
+              <p data-cy="base-info-contact">{baseInfo?.contactNum || "--"}</p>
             </DescriptionItem>
-            <DescriptionItem key="3" label="欢迎语:">
-              <p className="mt-2 text-gray-500" data-cy="base-info-welcome">
+            <DescriptionItem key="3" label="欢迎语">
+              <p data-cy="base-info-welcome ">
                 {baseInfo?.welcomeMessage || "--"}
               </p>
             </DescriptionItem>

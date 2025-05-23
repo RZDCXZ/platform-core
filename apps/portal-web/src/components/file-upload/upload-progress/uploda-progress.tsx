@@ -29,6 +29,8 @@ interface UploadProgressProps {
   listType?: ListType;
   uploadItemClassName?: string;
   uploadItemPreviewClassName?: string;
+  fileThumbnailClassName?: string;
+  filePreviewClassName?: string;
   uploadMediaCustomActions?: UploadMediaCustomAction[];
 }
 
@@ -38,6 +40,8 @@ export function UploadProgress({
   listType = "file",
   uploadItemClassName,
   uploadItemPreviewClassName,
+  fileThumbnailClassName,
+  filePreviewClassName,
   uploadMediaCustomActions,
   onUploadDone,
   onDelete,
@@ -193,6 +197,8 @@ export function UploadProgress({
       onDelete={handleDelete}
       uploadItemClassName={uploadItemClassName}
       uploadItemPreviewClassName={uploadItemPreviewClassName}
+      fileThumbnailClassName={fileThumbnailClassName}
+      filePreviewClassName={filePreviewClassName}
       uploads={uploads}
     />
   );

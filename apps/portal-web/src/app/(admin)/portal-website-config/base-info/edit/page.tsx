@@ -26,11 +26,12 @@ async function EditPortalBaseInfoPage() {
           path: routes.apps.portalWebsiteConfig.baseInfo.index.path,
         },
         {
-          label: "编辑",
+          label: "编辑基本信息",
           active: true,
         },
       ]}
       title="编辑基本信息"
+      contentClassName="bg-transparent"
     >
       <EditPortalBaseInfoProvider baseInfo={baseInfo}>
         <EditPortalBaseInfo />

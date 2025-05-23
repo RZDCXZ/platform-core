@@ -1,3 +1,5 @@
+import { Info, SquareMenu, Image, LayoutGrid } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
@@ -16,24 +18,28 @@ const menuItems: IMenuItem[] = [
     label: "基本信息",
     url: routes.apps.portalWebsiteConfig.baseInfo.index.path,
     permissions: routes.apps.portalWebsiteConfig.baseInfo.index.permissions,
+    icon: <Info size={16} />,
   },
   {
     key: "portal-website-config-menu",
     label: "菜单",
     url: routes.apps.portalWebsiteConfig.menu.index.path,
     permissions: routes.apps.portalWebsiteConfig.menu.index.permissions,
+    icon: <SquareMenu size={16} />,
   },
   {
     key: "portal-website-config-ad",
     label: "广告图片",
     url: routes.apps.portalWebsiteConfig.ad.index.path,
     permissions: routes.apps.portalWebsiteConfig.ad.index.permissions,
+    icon: <Image size={16} />,
   },
   {
     key: "portal-website-config-app",
     label: "APP 列表",
     url: routes.apps.portalWebsiteConfig.app.index.path,
     permissions: routes.apps.portalWebsiteConfig.app.index.permissions,
+    icon: <LayoutGrid size={16} />,
   },
 ];
 

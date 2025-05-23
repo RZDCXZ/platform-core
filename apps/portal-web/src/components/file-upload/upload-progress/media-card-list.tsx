@@ -44,6 +44,8 @@ function MediaCard({
   onDelete,
   className,
   previewClassName,
+  fileThumbnailClassName,
+  filePreviewClassName,
   customActions,
 }: {
   id: string;
@@ -51,6 +53,8 @@ function MediaCard({
   onDelete: (id: string) => void;
   className?: string;
   previewClassName?: string;
+  fileThumbnailClassName?: string;
+  filePreviewClassName?: string;
   customActions?: UploadMediaCustomAction[];
 }) {
   const { url, state, success } = upload;
@@ -102,6 +106,8 @@ function MediaCard({
             }}
             showPreview={showPreview}
             thumbnailClassName="w-full h-full object-cover"
+            fileThumbnailClassName={fileThumbnailClassName}
+            filePreviewClassName={filePreviewClassName}
           />
         ) : (
           <div className="text-muted flex size-full items-center justify-center">
@@ -218,12 +224,16 @@ export function MediaCardList({
   onDelete,
   uploadItemClassName,
   uploadItemPreviewClassName,
+  fileThumbnailClassName,
+  filePreviewClassName,
   customActions,
 }: {
   uploads: UploadsState;
   onDelete: (id: string) => void;
   uploadItemClassName?: string;
   uploadItemPreviewClassName?: string;
+  fileThumbnailClassName?: string;
+  filePreviewClassName?: string;
   customActions?: UploadMediaCustomAction[];
 }) {
   return (
@@ -232,6 +242,8 @@ export function MediaCardList({
         <MediaCard
           className={uploadItemClassName}
           previewClassName={uploadItemPreviewClassName}
+          fileThumbnailClassName={fileThumbnailClassName}
+          filePreviewClassName={filePreviewClassName}
           customActions={customActions}
           id={id}
           key={id}

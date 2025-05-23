@@ -36,14 +36,18 @@ function FileIcon({ type }: { type: FileTypes }) {
 }
 
 // 根据文件类型返回对应的图标或缩略图
-const getFileTypeIcon = (file: string | Blob, fileType?: FileTypes) => {
+const getFileTypeIcon = (
+  file: string | Blob,
+  fileType?: FileTypes,
+  fileThumbnailClassName?: string,
+) => {
   const resolvedFileType = fileType || getFileTypeFromFile(file);
   if (resolvedFileType === FileTypes.IMAGE) {
     return (
       <Image
         alt="file-thumbnail"
         fill
-        className={cn("h-full w-full")}
+        className={cn("h-full w-full", fileThumbnailClassName)}
         src={getThumbnailUrl(file)}
       />
     );
@@ -62,19 +66,21 @@ const getFileTypeIcon = (file: string | Blob, fileType?: FileTypes) => {
 export type FileThumbnailProps = HTMLAttributes<HTMLDivElement> & {
   file: string | Blob;
   fileType?: FileTypes; // 可选的文件类型字段
+  fileThumbnailClassName?: string;
 };
 
 function FileThumbnail({
   className,
   file,
   fileType,
+  fileThumbnailClassName,
   ...props
 }: FileThumbnailProps) {
   const classes = cn("w-14 h-14 flex items-center justify-center ", className);
 
   return (
     <div {...props} className={classes}>
-      {getFileTypeIcon(file, fileType)}
+      {getFileTypeIcon(file, fileType, fileThumbnailClassName)}
     </div>
   );
 }

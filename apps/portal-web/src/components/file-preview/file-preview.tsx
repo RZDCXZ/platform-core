@@ -25,14 +25,23 @@ import type { HTMLAttributes } from "react";
 import type { FileThumbnailProps } from "./file-thumbnail";
 
 // 获取文件类型的预览组件
-const getFilePreview = (file: string | Blob, fileType?: FileTypes) => {
+const getFilePreview = (
+  file: string | Blob,
+  fileType?: FileTypes,
+  filePreviewClassName?: string,
+) => {
   const normalizedFileType = fileType || getFileTypeFromFile(file);
   // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- 仅支持部分类型文件的预览
   switch (normalizedFileType) {
     case FileTypes.IMAGE:
       return (
         <div className="flex size-full items-center justify-center">
-          <Image alt="file preview" fill src={getThumbnailUrl(file)} />
+          <Image
+            alt="file preview"
+            fill
+            src={getThumbnailUrl(file)}
+            className={cn("", filePreviewClassName)}
+          />
         </div>
       );
     case FileTypes.VIDEO:
@@ -54,6 +63,8 @@ export type FilePreviewProps = HTMLAttributes<HTMLDivElement> &
     controllPreview?: boolean; // 是否控制预览
     showPreview?: boolean; // 是否显示预览
     onClosePreview?: () => void; // 关闭预览的回调函数
+    fileThumbnailClassName?: string;
+    filePreviewClassName?: string;
   };
 
 function FilePreview({
@@ -64,6 +75,8 @@ function FilePreview({
   controllPreview = false,
   showPreview = false,
   onClosePreview,
+  fileThumbnailClassName,
+  filePreviewClassName,
   ...props
 }: FilePreviewProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -99,6 +112,7 @@ function FilePreview({
         className={cn("h-full w-full", thumbnailClassName)}
         file={file}
         fileType={fileType}
+        fileThumbnailClassName={fileThumbnailClassName}
       />
 
       {/* 遮罩操作栏（hover 显示） */}
@@ -126,7 +140,9 @@ function FilePreview({
             <DialogTitle />
             <DialogDescription />
           </DialogHeader>
-          {isModalOpen ? getFilePreview(file, fileType) : null}
+          {isModalOpen
+            ? getFilePreview(file, fileType, filePreviewClassName)
+            : null}
         </DialogContent>
       </Dialog>
     </div>
