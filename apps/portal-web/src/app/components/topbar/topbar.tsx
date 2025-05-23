@@ -227,7 +227,7 @@ export function Topbar({
           <div className="inline-flex items-center justify-start gap-1.5">
             {contactNum ? (
               <div className="hidden sm:block">
-                <div className="dark:text-base-content/35 flex items-center gap-2.5 px-1.5 text-neutral-800">
+                <div className="flex items-center gap-2.5 px-1.5">
                   <Phone className="h-4 w-4" />
                   <span className="inline-flex items-center text-sm leading-none">
                     {contactNum}

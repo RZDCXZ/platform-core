@@ -27,7 +27,7 @@ export function UserInfoCard({
 }: UserInfoCardProps) {
   return (
     <Card
-      className={cn("rounded-lg border-none p-5", className)}
+      className={cn("rounded-lg border-[0.5px] p-5", className)}
       data-cy="user-info-card"
     >
       <CardContent className="flex flex-col gap-[20px] p-0">
@@ -41,11 +41,11 @@ export function UserInfoCard({
                 <div className="text-2xl font-medium leading-8">{name}</div>
                 {canEdit ? (
                   <Link href={routes.apps.personal.profile.edit.path}>
-                    <PenLine className="text-xl text-[#2CADE4]" />
+                    <PenLine className="text-primary text-xl" />
                   </Link>
                 ) : null}
               </div>
-              <div className="flex items-center gap-2 text-[#1E232899]">
+              <div className="text-foreground/60 flex items-center gap-2">
                 <BriefcaseBusiness
                   className="inline-block"
                   width={16}
@@ -56,10 +56,10 @@ export function UserInfoCard({
             </div>
           </div>
         </div>
-        <Separator className="h-[0.5px]! bg-[#1E232833]" />
+        <Separator className="h-[0.5px]! bg-card-foreground/20" />
         <div className="flex flex-col gap-2">
           <div className="text-lg font-medium leading-7">{welcome}</div>
-          <div className="text-sm leading-[20px] text-[#1E2328CC]">
+          <div className="text-foreground/80 text-sm leading-[20px]">
             <span>{dayjs().format("YYYY年M月D日  dddd")}</span>
           </div>
         </div>

@@ -111,18 +111,10 @@ function NotificationButton() {
         </div>
         <hr className="border-base-content/10 -mx-2 mt-2" />
         <div className="flex items-center justify-between pt-2">
-          <Button
-            className="text-base-content/80 hover:bg-base-content/10"
-            color="ghost"
-            size="sm"
-          >
+          <Button className="" size="sm">
             View All
           </Button>
-          <Button
-            className="text-base-content/80 hover:bg-base-content/10"
-            color="ghost"
-            size="sm"
-          >
+          <Button className="" size="sm">
             Mark as read
           </Button>
         </div>
