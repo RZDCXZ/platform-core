@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu as MenuIcon, PhoneCall, ChevronDown } from "lucide-react";
+import { Menu as MenuIcon, Phone, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -110,7 +110,7 @@ export function Topbar({
       data-cy="landing-page-topbar"
     >
       <div className="mx-auto max-w-[1920px] px-[16px] sm:px-[24px] md:px-[32px] lg:px-[56px]">
-        <div className="min-h-[56px]! p-0! flex justify-between">
+        <div className="min-h-16! p-0! flex justify-between">
           <div className="flex items-center justify-start gap-2">
             <div className="flex-none lg:hidden">
               <DropdownMenu>
@@ -128,111 +128,122 @@ export function Topbar({
               </DropdownMenu>
             </div>
 
-            <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
-            <div className="ml-7 mr-4 hidden h-[20px] w-[1px] bg-gray-200 lg:block" />
-            <div className="hidden flex-none lg:inline-flex">
-              {menuItems.map((item, idx) => {
-                const hasChildren = item.children && item.children.length > 0;
-                const hasUrl = !!item.url;
-                if (hasChildren) {
-                  return (
-                    <DropdownMenu
-                      key={item.title}
-                      open={openIndex === idx}
-                      onOpenChange={(open) => {
-                        setOpenIndex(open ? idx : null);
-                      }}
-                      modal={false}
-                    >
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          className="flex cursor-pointer items-center gap-1 text-sm font-medium focus:!ring-0"
-                          onMouseEnter={() => {
-                            setOpenIndex(idx);
-                          }}
-                        >
-                          {hasUrl ? (
-                            <Link
-                              href={item.url}
-                              className="flex h-full flex-1 items-center"
-                              style={{ minWidth: 0 }}
-                              onClick={(e) => {
-                                if (
-                                  (e.target as HTMLElement).closest(
-                                    ".dropdown-arrow",
-                                  )
-                                ) {
-                                  e.preventDefault();
-                                }
-                              }}
-                            >
-                              {item.title}
-                            </Link>
-                          ) : (
-                            <span className="flex h-full flex-1 items-center">
-                              {item.title}
-                            </span>
-                          )}
-                          <span
-                            className="dropdown-arrow ml-1 flex items-center"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                            }}
-                            onMouseDown={(e) => {
-                              e.stopPropagation();
+            <div className="inline-flex items-center justify-start gap-8">
+              <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
+              <div className="flex hidden items-center justify-start gap-2.5 px-2 lg:block">
+                <div className="h-5 w-[0.50px] bg-neutral-800/20" />
+              </div>
+              <div className="-ml-4 hidden flex-none lg:inline-flex">
+                {menuItems.map((item, idx) => {
+                  const hasChildren = item.children && item.children.length > 0;
+                  const hasUrl = !!item.url;
+                  if (hasChildren) {
+                    return (
+                      <DropdownMenu
+                        key={item.title}
+                        open={openIndex === idx}
+                        onOpenChange={(open) => {
+                          setOpenIndex(open ? idx : null);
+                        }}
+                        modal={false}
+                      >
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            className="flex cursor-pointer items-center gap-1 text-sm font-medium focus:!ring-0"
+                            onMouseEnter={() => {
+                              setOpenIndex(idx);
                             }}
                           >
-                            <ChevronDown
-                              className={`inline-block transition-transform duration-200 ${openIndex === idx ? "rotate-180" : ""}`}
-                              size={16}
-                            />
-                          </span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        align="start"
-                        className="mt-2"
-                        onMouseLeave={() => {
-                          setOpenIndex(null);
-                        }}
-                        onCloseAutoFocus={(e) => {
-                          e.preventDefault();
-                        }}
-                      >
-                        {Array.isArray(item.children) &&
-                          item.children.map((child) => renderMenuItem(child))}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                            {hasUrl ? (
+                              <Link
+                                href={item.url}
+                                className="flex h-full flex-1 items-center"
+                                style={{ minWidth: 0 }}
+                                onClick={(e) => {
+                                  if (
+                                    (e.target as HTMLElement).closest(
+                                      ".dropdown-arrow",
+                                    )
+                                  ) {
+                                    e.preventDefault();
+                                  }
+                                }}
+                              >
+                                {item.title}
+                              </Link>
+                            ) : (
+                              <span className="flex h-full flex-1 items-center">
+                                {item.title}
+                              </span>
+                            )}
+                            <span
+                              className="dropdown-arrow ml-1 flex items-center"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                              }}
+                              onMouseDown={(e) => {
+                                e.stopPropagation();
+                              }}
+                            >
+                              <ChevronDown
+                                className={`inline-block transition-transform duration-200 ${openIndex === idx ? "rotate-180" : ""}`}
+                                size={16}
+                              />
+                            </span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="start"
+                          className="mt-2"
+                          onMouseLeave={() => {
+                            setOpenIndex(null);
+                          }}
+                          onCloseAutoFocus={(e) => {
+                            e.preventDefault();
+                          }}
+                        >
+                          {Array.isArray(item.children) &&
+                            item.children.map((child) => renderMenuItem(child))}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    );
+                  }
+                  return (
+                    <Button
+                      key={item.title}
+                      asChild
+                      variant="ghost"
+                      className="text-sm font-medium !ring-0"
+                    >
+                      <Link href={item.url}>{item.title}</Link>
+                    </Button>
                   );
-                }
-                return (
-                  <Button
-                    key={item.title}
-                    asChild
-                    variant="ghost"
-                    className="text-sm font-medium !ring-0"
-                  >
-                    <Link href={item.url}>{item.title}</Link>
-                  </Button>
-                );
-              })}
+                })}
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-1.5">
+          <div className="inline-flex items-center justify-start gap-1.5">
             {contactNum ? (
               <div className="hidden sm:block">
-                <div className="dark:text-base-content/35 flex items-center gap-2 text-[rgba(0,0,0,0.35)]">
-                  <PhoneCall className="inline-block" width={24} />
+                <div className="dark:text-base-content/35 flex items-center gap-2.5 px-1.5 text-neutral-800">
+                  <Phone className="h-4 w-4" />
                   <span className="inline-flex items-center text-sm leading-none">
                     {contactNum}
                   </span>
                 </div>
               </div>
             ) : null}
-            <ThemeToggleButton color="ghost" size="sm" />
-            <NotificationButton />
+            <div className="flex hidden items-center justify-start gap-2.5 px-2 sm:block">
+              <div className="h-5 w-[0.50px] bg-neutral-800/20" />
+            </div>
+            <div className="flex h-8 w-8 items-center justify-center gap-2.5">
+              <ThemeToggleButton color="ghost" size="sm" />
+            </div>
+            <div className="flex h-8 w-8 items-center justify-center gap-2.5">
+              <NotificationButton />
+            </div>
             <UserMenu avatar={avatar} name={name} scope={scope} />
           </div>
         </div>

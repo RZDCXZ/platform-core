@@ -65,21 +65,22 @@
 
 @utility container {
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: 0.5rem;
   @media (width >= theme(--breakpoint-sm)) {
-    padding-inline: 2rem;
+    padding-inline: 1.5rem;
   }
   @media (width >= theme(--breakpoint-md)) {
-    padding-inline: 3rem;
+    padding-inline: 2.5rem;
   }
   @media (width >= theme(--breakpoint-lg)) {
-    padding-inline: 4rem;
+    padding-inline: 3.5rem;
   }
   @media (width >= theme(--breakpoint-xl)) {
-    padding-inline: 5rem;
+    padding-inline: 4.5rem;
   }
   @media (width >= theme(--breakpoint-2xl)) {
-    padding-inline: 6rem;
+    padding-inline: 9.5rem;
+    max-width: 120rem;
   }
 }
 

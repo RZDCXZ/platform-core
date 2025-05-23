@@ -17,7 +17,12 @@ function NotificationButton() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <Bell size={20} />
+        <Button
+          variant="ghost"
+          className="flex h-8 w-8 items-center justify-center"
+        >
+          <Bell className="h-5 w-5" />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <div className="flex items-center justify-between p-2">
