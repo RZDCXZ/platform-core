@@ -55,7 +55,7 @@ export function EditPortalAppList() {
 
   return (
     <>
-      <Card className="h-[94%]">
+      <Card className="rounded">
         <CardContent className="h-full">
           <div className="flex flex-none justify-end">
             <PermissionGuard

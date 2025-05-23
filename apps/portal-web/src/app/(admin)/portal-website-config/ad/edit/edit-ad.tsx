@@ -58,14 +58,14 @@ export function EditPortalAd() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>
-        <Card className="min-w-[580px] rounded border-none p-5">
+        <Card className="min-w-[580px] rounded border-[0.5px] p-5">
           <CardContent className="flex flex-col gap-4 p-0">
             <PermissionGuard
               requiredPermissions={[permissions.portalWebsiteConfig.create]}
             >
               <div className="flex items-center gap-3">
                 <Button
-                  className="justify-start gap-1.5 rounded bg-white pl-0 text-xs"
+                  className="bg-sidebar-background justify-start gap-1.5 rounded pl-0 text-xs"
                   data-cy="ad-add"
                   onClick={() => {
                     prepend({ image: "" });

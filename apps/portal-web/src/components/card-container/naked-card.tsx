@@ -9,7 +9,7 @@ type NakedCardProps = React.ComponentProps<typeof CardContent>;
 
 export function NakedCard({ className, ...props }: NakedCardProps) {
   return (
-    <Card className="p-0! rounded-lg border-none shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+    <Card className="p-0! rounded-lg border-[0.5px] shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
       <CardContent className={cn("p-0!", className)} {...props} />
     </Card>
   );

@@ -18,7 +18,7 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- safe to assume
   const logoUrl = baseInfo?.logo || (logoImg.src as string);
   return (
-    <Card className="h-[260px] w-[360px] rounded border-none p-5">
+    <Card className="h-[260px] w-[360px] rounded border-[0.5px] p-5">
       <CardContent className="p-0">
         <Description>
           <DescriptionContent className="flex flex-col gap-6">

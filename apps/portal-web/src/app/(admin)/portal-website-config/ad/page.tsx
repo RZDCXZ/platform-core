@@ -48,7 +48,7 @@ async function PortalAdPage() {
       }
       contentClassName="bg-transparent"
     >
-      <Card className="w-[744px] rounded border-none p-5">
+      <Card className="w-[744px] rounded border-[0.5px] p-5">
         <CardContent className="flex flex-col gap-5 p-0">
           {ads.data?.images.map((image, index) => (
             <Image
