@@ -41,7 +41,7 @@ export function MenuItem({ item, activeKeys }: MenuItemProps) {
         asChild
         isActive={activeKeys.has(item.key)}
         disabled={item.disabled}
-        className="data-[active=true]:rounded-lg data-[active=true]:bg-[#EEF0F2] data-[active=true]:font-normal"
+        className="data-[active=true]:bg-sidebar-primary data-[active=true]:rounded-lg data-[active=true]:font-normal"
       >
         <Link href={item.url || ""} className="px-3">
           {Icon ? Icon : null}

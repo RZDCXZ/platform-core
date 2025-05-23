@@ -1,5 +1,3 @@
-import React from "react";
-
 import {
   Description,
   DescriptionContent,
@@ -15,7 +13,7 @@ interface UserProfileProps {
 
 export function UserProfile({ avatar, nickname }: UserProfileProps) {
   return (
-    <Card className="h-[284px] w-[360px] rounded py-5">
+    <Card className="border-border h-[284px] w-[360px] rounded border-[0.5px] py-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
       <CardContent className="px-5">
         <Description>
           <DescriptionContent>

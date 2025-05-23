@@ -21,7 +21,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
   return (
     <div
       className={cn(
-        "topbar-wrapper bg-card! min-h-[64px]! px-4! py-2! border-b-[0.5px]! z-10 flex items-center justify-between border-[#2222220D]",
+        "topbar-wrapper bg-sidebar! min-h-[64px]! px-4! py-2! border-b-[0.5px]! z-10 flex items-center justify-between border-[#2222220D]",
         className,
       )}
     >
