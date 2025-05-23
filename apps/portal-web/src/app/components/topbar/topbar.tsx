@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu as MenuIcon, PhoneCall } from "lucide-react";
+import { Menu as MenuIcon, PhoneCall, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -9,14 +9,14 @@ import { Logo } from "@/components/logo";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
 import { Button } from "@/components/ui/button";
 import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+} from "@/components/ui/dropdown-menu";
 import { UserMenu } from "@/components/user-menu/user-menu";
 import type { PortalMenuItem } from "@/features/portal-website-config";
 import { cn } from "@/lib/utils";
@@ -42,8 +42,8 @@ export function Topbar({
   scope,
   menuItems = [],
 }: ITopbarProps) {
-  const [drawerOpened, setDrawerOpened] = useState(false);
   const [atTop, setAtTop] = useState(true);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const onWindowScroll = () => {
@@ -52,6 +52,50 @@ export function Topbar({
     window.addEventListener("scroll", onWindowScroll);
     onWindowScroll();
   }, []);
+
+  // 递归渲染多级菜单
+  function renderMenuItem(item: PortalMenuItem) {
+    const hasChildren = item.children && item.children.length > 0;
+    const hasUrl = !!item.url;
+    if (hasChildren) {
+      return (
+        <DropdownMenuSub key={item.title}>
+          <DropdownMenuSubTrigger className="flex cursor-pointer items-center">
+            {hasUrl ? (
+              <Link
+                href={item.url}
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+                className="flex-1"
+              >
+                {item.title}
+              </Link>
+            ) : (
+              item.title
+            )}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            {item.children?.map((child) => renderMenuItem(child))}
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      );
+    }
+    if (hasUrl) {
+      return (
+        <DropdownMenuItem key={item.title} asChild>
+          <Link className="cursor-pointer" href={item.url}>
+            {item.title}
+          </Link>
+        </DropdownMenuItem>
+      );
+    }
+    return (
+      <DropdownMenuItem className="cursor-pointer" key={item.title}>
+        {item.title}
+      </DropdownMenuItem>
+    );
+  }
 
   return (
     <div
@@ -69,44 +113,110 @@ export function Topbar({
         <div className="min-h-[56px]! p-0! flex justify-between">
           <div className="flex items-center justify-start gap-2">
             <div className="flex-none lg:hidden">
-              <Sheet
-                open={drawerOpened}
-                onOpenChange={() => {
-                  setDrawerOpened(!drawerOpened);
-                }}
-              >
-                <SheetTrigger asChild>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
                   <Button
-                    color="ghost"
-                    onClick={() => {
-                      setDrawerOpened(true);
-                    }}
+                    variant="ghost"
+                    className="h-12 w-12 cursor-pointer !ring-0"
                   >
-                    <MenuIcon className="inline-block text-xl" />
+                    <MenuIcon className="inline-block !h-6 !w-6" />
                   </Button>
-                </SheetTrigger>
-                <SheetContent className="left-auto right-0 top-0 mt-0 rounded-none">
-                  {/* 移动端的菜单 */}
-                </SheetContent>
-              </Sheet>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="mt-2 w-48">
+                  {menuItems.map((item) => renderMenuItem(item))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
 
             <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
+            <div className="ml-7 mr-4 hidden h-[20px] w-[1px] bg-gray-200 lg:block" />
             <div className="hidden flex-none lg:inline-flex">
-              <NavigationMenu>
-                <NavigationMenuList>
-                  {menuItems.map((item, index) => (
-                    <NavigationMenuItem key={`${index + 1}`}>
-                      <NavigationMenuTrigger>
-                        <Link href={item.url}> {item.title}</Link>
-                      </NavigationMenuTrigger>
-                      <NavigationMenuContent>
-                        <NavigationMenuLink>Link</NavigationMenuLink>
-                      </NavigationMenuContent>
-                    </NavigationMenuItem>
-                  ))}
-                </NavigationMenuList>
-              </NavigationMenu>
+              {menuItems.map((item, idx) => {
+                const hasChildren = item.children && item.children.length > 0;
+                const hasUrl = !!item.url;
+                if (hasChildren) {
+                  return (
+                    <DropdownMenu
+                      key={item.title}
+                      open={openIndex === idx}
+                      onOpenChange={(open) => {
+                        setOpenIndex(open ? idx : null);
+                      }}
+                      modal={false}
+                    >
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          className="flex cursor-pointer items-center gap-1 text-sm font-medium focus:!ring-0"
+                          onMouseEnter={() => {
+                            setOpenIndex(idx);
+                          }}
+                        >
+                          {hasUrl ? (
+                            <Link
+                              href={item.url}
+                              className="flex h-full flex-1 items-center"
+                              style={{ minWidth: 0 }}
+                              onClick={(e) => {
+                                if (
+                                  (e.target as HTMLElement).closest(
+                                    ".dropdown-arrow",
+                                  )
+                                ) {
+                                  e.preventDefault();
+                                }
+                              }}
+                            >
+                              {item.title}
+                            </Link>
+                          ) : (
+                            <span className="flex h-full flex-1 items-center">
+                              {item.title}
+                            </span>
+                          )}
+                          <span
+                            className="dropdown-arrow ml-1 flex items-center"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                            }}
+                            onMouseDown={(e) => {
+                              e.stopPropagation();
+                            }}
+                          >
+                            <ChevronDown
+                              className={`inline-block transition-transform duration-200 ${openIndex === idx ? "rotate-180" : ""}`}
+                              size={16}
+                            />
+                          </span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="start"
+                        className="mt-2"
+                        onMouseLeave={() => {
+                          setOpenIndex(null);
+                        }}
+                        onCloseAutoFocus={(e) => {
+                          e.preventDefault();
+                        }}
+                      >
+                        {Array.isArray(item.children) &&
+                          item.children.map((child) => renderMenuItem(child))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  );
+                }
+                return (
+                  <Button
+                    key={item.title}
+                    asChild
+                    variant="ghost"
+                    className="text-sm font-medium !ring-0"
+                  >
+                    <Link href={item.url}>{item.title}</Link>
+                  </Button>
+                );
+              })}
             </div>
           </div>
 
