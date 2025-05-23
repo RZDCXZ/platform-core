@@ -25,7 +25,7 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
             <DescriptionItem key="1" label="logo">
               <FilePreview
                 file={logoUrl}
-                className="h-[48px]"
+                className="h-[48px] w-[144px] rounded"
                 fileThumbnailClassName="object-contain"
                 filePreviewClassName="object-contain"
               />

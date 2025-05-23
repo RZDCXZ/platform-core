@@ -20,10 +20,10 @@ function AdminLayout({ children, leftbar }: IAdminLayoutProps) {
         <Leftbar darkLogo={darkLogo} lightLogo={lightLogo}>
           {leftbar}
         </Leftbar>
-        <div className="grow overflow-auto">
+        <div className="grow overflow-hidden">
           <div className="flex h-full flex-col">
             <Topbar avatar={avatar} name={name} scope={scope} />
-            <div className="bg-background! p-6!">{children}</div>
+            <div className="bg-background! p-6! overflow-auto">{children}</div>
           </div>
         </div>
       </div>

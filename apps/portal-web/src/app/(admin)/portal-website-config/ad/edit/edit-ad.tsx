@@ -1,20 +1,30 @@
 "use client";
 
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { Check, Loader2, Plus } from "lucide-react";
+import { Loader2, Plus, Save, X } from "lucide-react";
 import React, { useEffect } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { Form } from "@/components/ui/form";
 import { permissions } from "@/lib/route";
 
 import { AdInputItem, isFieldData } from "./ad-input-item";
 import { useEditPortalAd } from "./use-edit-ad";
 
 export function EditPortalAd() {
-  const { fields, onSubmit, isLoading, control, prepend, remove, move } =
-    useEditPortalAd();
+  const {
+    form,
+    fields,
+    onSubmit,
+    isLoading,
+    control,
+    prepend,
+    remove,
+    move,
+    handleCancel,
+  } = useEditPortalAd();
 
   useEffect(
     () =>
@@ -46,65 +56,77 @@ export function EditPortalAd() {
   );
 
   return (
-    <Card>
-      <CardContent>
-        <form onSubmit={onSubmit}>
-          <PermissionGuard
-            requiredPermissions={[permissions.portalWebsiteConfig.create]}
-          >
-            <div className="flex items-center gap-2">
-              <Button
-                className="justify-start! pl-0! no-underline! gap-3 text-base"
-                color="ghost"
-                data-cy="ad-add"
-                onClick={() => {
-                  prepend({ image: "" });
-                }}
-                size="sm"
-                variant="link"
-              >
-                <Plus size={16} />
-                新增图片
-              </Button>
-              <span className="text-[12px] text-black/35">
-                建议图片尺寸：1280*400
-              </span>
-            </div>
-          </PermissionGuard>
-
-          <div
-            className="flex flex-col gap-2"
-            data-cy="ad-edit-image-container"
-          >
-            {fields.map((field, index) => (
-              <AdInputItem
-                key={field.id}
-                control={control}
-                field={field}
-                index={index}
-                remove={remove}
-              />
-            ))}
-          </div>
-          <CardFooter>
-            <Button
-              className="min-w-[200px] md:w-[350px]"
-              color="primary"
-              data-cy="ad-save"
-              disabled={isLoading}
-              size="sm"
-              type="submit"
+    <Form {...form}>
+      <form onSubmit={onSubmit}>
+        <Card className="min-w-[580px] rounded border-none p-5">
+          <CardContent className="flex flex-col gap-4 p-0">
+            <PermissionGuard
+              requiredPermissions={[permissions.portalWebsiteConfig.create]}
             >
-              {isLoading ? (
-                <Loader2 className="animate-spin" size={16} />
-              ) : (
-                <Check size={18} />
-              )}
-              保存
-            </Button>
-          </CardFooter>
-        </form>
-      </CardContent>
-    </Card>
+              <div className="flex items-center gap-3">
+                <Button
+                  className="justify-start gap-1.5 rounded bg-white pl-0 text-xs"
+                  data-cy="ad-add"
+                  onClick={() => {
+                    prepend({ image: "" });
+                  }}
+                  size="sm"
+                  variant="outline"
+                >
+                  <Plus size={16} />
+                  新增广告图片
+                </Button>
+                <span className="text-foreground/40 text-xs">
+                  建议尺寸1280x400像素
+                </span>
+              </div>
+            </PermissionGuard>
+
+            <div
+              className="flex flex-col gap-5"
+              data-cy="ad-edit-image-container"
+            >
+              {fields.map((field, index) => (
+                <AdInputItem
+                  key={field.id}
+                  control={control}
+                  field={field}
+                  index={index}
+                  remove={remove}
+                />
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="mt-6 flex min-w-[580px] justify-end gap-3">
+          <Button
+            className="h-[32px] w-[70px] rounded text-xs"
+            color="primary"
+            data-cy="ad-save"
+            disabled={isLoading}
+            size="sm"
+            type="submit"
+          >
+            {isLoading ? (
+              <Loader2 className="animate-spin" size={12} />
+            ) : (
+              <Save size={12} />
+            )}
+            保存
+          </Button>
+          <Button
+            className="h-[32px] w-[70px] rounded text-xs"
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleCancel}
+          >
+            <X size={12} />
+            取消
+          </Button>
+        </div>
+      </form>
+    </Form>
   );
 }

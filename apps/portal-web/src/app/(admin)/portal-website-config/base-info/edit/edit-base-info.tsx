@@ -34,6 +34,7 @@ export function EditPortalBaseInfo() {
               uploadItemClassName="w-[320px] h-[106px] rounded border-0"
               fileThumbnailClassName="object-contain"
               filePreviewClassName="object-contain"
+              uploadItemPreviewClassName="rounded"
             />
             <FormInput
               label="联系电话"

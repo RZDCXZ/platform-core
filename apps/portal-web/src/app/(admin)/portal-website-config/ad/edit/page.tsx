@@ -25,11 +25,12 @@ async function EditPortalAdPage() {
           path: routes.apps.portalWebsiteConfig.ad.index.path,
         },
         {
-          label: "编辑",
+          label: "编辑广告图片",
           active: true,
         },
       ]}
       title="编辑广告图片"
+      contentClassName="bg-transparent"
     >
       <EditPortalAdProvider images={ad.data?.images || []}>
         <EditPortalAd />
