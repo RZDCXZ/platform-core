@@ -46,7 +46,7 @@ export function PasswordInput(props: PasswordInputProps) {
   return (
     <div
       className={cn(
-        "flex h-9 items-center rounded-lg border-[0.5px] bg-white px-3 py-2 text-sm dark:bg-black",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm dark:bg-black",
         disabled && "cursor-not-allowed opacity-50",
         classNames?.wrapper,
       )}
@@ -60,7 +60,7 @@ export function PasswordInput(props: PasswordInputProps) {
         onChange={handleChange}
         disabled={disabled}
         className={cn(
-          "outline-hidden placeholder:text-foreground/40 flex-1 border-0 bg-transparent p-0 text-sm leading-5 shadow-none placeholder:text-sm focus-visible:ring-0",
+          "outline-hidden placeholder:text-placeholder! flex-1 border-0 bg-transparent p-0 text-sm leading-5 shadow-none placeholder:text-sm focus-visible:ring-0",
           classNames?.input,
         )}
         {...rest}

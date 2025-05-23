@@ -40,7 +40,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
         {/* <SearchButton /> */}
       </div>
       <div className="flex items-center justify-end gap-1.5">
-        <ThemeToggleButton color="ghost" size="sm" />
+        <ThemeToggleButton color="ghost" size="sm" className="border-none" />
         {/* <NotificationButton /> */}
         <UserMenu avatar={avatar} name={name} scope={scope} />
       </div>

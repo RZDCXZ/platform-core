@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu as MenuIcon, Phone, ChevronDown } from "lucide-react";
+import { ChevronDown, Menu as MenuIcon, Phone } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -10,12 +10,12 @@ import { ThemeToggleButton } from "@/components/theme-toggle-button";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSub,
-  DropdownMenuSubTrigger,
   DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserMenu } from "@/components/user-menu/user-menu";
 import type { PortalMenuItem } from "@/features/portal-website-config";
@@ -239,7 +239,11 @@ export function Topbar({
               <div className="h-5 w-[0.50px] bg-neutral-800/20" />
             </div>
             <div className="flex h-8 w-8 items-center justify-center gap-2.5">
-              <ThemeToggleButton color="ghost" size="sm" />
+              <ThemeToggleButton
+                color="ghost"
+                size="sm"
+                className="border-none"
+              />
             </div>
             <div className="flex h-8 w-8 items-center justify-center gap-2.5">
               <NotificationButton />

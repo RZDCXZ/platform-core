@@ -2,7 +2,7 @@
 
 import { lodash } from "@repo/ts-utils/lodash";
 import { KeyRound, Loader2, LogIn, Mail, XCircle } from "lucide-react";
-import React, { useEffect, useState, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useWatch } from "react-hook-form";
 
 import { FormInput } from "@/components/forms/input";

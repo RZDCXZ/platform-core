@@ -8,7 +8,6 @@ import { ThemeProvider } from "@/components/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AccessControl } from "@/contexts/access-control";
 import { AuthContextProvider } from "@/contexts/auth";
-import { GlobalContextProvider } from "@/contexts/global";
 
 export const metadata: Metadata = {
   title: {
@@ -47,14 +46,12 @@ export default function RootLayout({ children }: { children: any }) {
           enableSystem
           disableTransitionOnChange
         >
-          <GlobalContextProvider>
-            <AuthContextProvider>
-              <AccessControl>
-                <TooltipProvider>{children}</TooltipProvider>
-              </AccessControl>
-            </AuthContextProvider>
-            <Toaster className="toaster-container" richColors />
-          </GlobalContextProvider>
+          <AuthContextProvider>
+            <AccessControl>
+              <TooltipProvider>{children}</TooltipProvider>
+            </AccessControl>
+          </AuthContextProvider>
+          <Toaster className="toaster-container" richColors />
         </ThemeProvider>
       </body>
     </html>

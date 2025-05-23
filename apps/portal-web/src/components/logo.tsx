@@ -16,14 +16,14 @@ interface ILogoProp {
 }
 
 function Logo({ size = 24, darkLogo, lightLogo }: ILogoProp) {
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
   return (
     <div className="relative inline w-[90px]" style={{ height: `${size}px` }}>
       <Image
         alt="logo-dark"
         className={cn("object-contain", {
-          hidden: theme === "light",
-          inline: theme === "dark",
+          hidden: resolvedTheme === "light",
+          inline: resolvedTheme === "dark",
         })}
         fill
         priority
@@ -32,8 +32,8 @@ function Logo({ size = 24, darkLogo, lightLogo }: ILogoProp) {
       <Image
         alt="logo-light"
         className={cn("object-contain", {
-          hidden: theme === "dark",
-          inline: theme === "light",
+          hidden: resolvedTheme === "dark",
+          inline: resolvedTheme === "light",
         })}
         fill
         priority

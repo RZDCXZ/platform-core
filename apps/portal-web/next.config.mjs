@@ -19,7 +19,7 @@ const nextConfig = {
   },
   logging: {
     incomingRequests: {
-      ignore: [/^\/src.*/, /^\/_next.*/],
+      ignore: [/\/src\//, /^\/_next.*/],
     },
   },
 };
