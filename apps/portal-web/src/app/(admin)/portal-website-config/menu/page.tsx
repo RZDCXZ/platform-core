@@ -1,4 +1,4 @@
-import { PencilLineIcon } from "lucide-react";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 
 import { getMenu } from "@/app/(admin)/portal-website-config/action";
@@ -38,8 +38,9 @@ async function PortalMenuPage() {
             }
           >
             <Link href={routes.apps.portalWebsiteConfig.menu.edit.path}>
-              <PencilLineIcon
-                className="text-2xl text-[#1677FF]"
+              <PenLine
+                className="text-primary cursor-pointer"
+                size={20}
                 data-cy="menu-edit-button"
               />
             </Link>

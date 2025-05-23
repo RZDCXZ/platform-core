@@ -39,11 +39,14 @@ export function PageTitle({
               <React.Fragment key={`${index + 1}`}>
                 <BreadcrumbItem>
                   {breadCrumbItem.active ? (
-                    <span className="text-foreground font-normal">
+                    <span className="text-foreground text-sm font-normal">
                       {breadCrumbItem.label}
                     </span>
                   ) : (
-                    <BreadcrumbLink href={breadCrumbItem.path}>
+                    <BreadcrumbLink
+                      className="text-foreground text-sm font-normal"
+                      href={breadCrumbItem.path}
+                    >
                       {breadCrumbItem.label}
                     </BreadcrumbLink>
                   )}

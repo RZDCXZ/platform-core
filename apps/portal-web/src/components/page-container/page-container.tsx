@@ -31,7 +31,6 @@ export function PageContainer({
           "flex-1",
           "min-[320px]:mt-4",
           "md:mt-6",
-          "bg-[#F2F5F8]",
           contentClassName,
         )}
       >
