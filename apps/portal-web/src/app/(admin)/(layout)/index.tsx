@@ -15,15 +15,15 @@ function AdminLayout({ children, leftbar }: IAdminLayoutProps) {
   const { name, scope, darkLogo, lightLogo, avatar } = useApplicationContext();
 
   return (
-    <div className="size-full">
-      <div className="flex overflow-hidden">
-        <Leftbar darkLogo={darkLogo} lightLogo={lightLogo}>
-          {leftbar}
-        </Leftbar>
+    <div className="flex grow overflow-hidden">
+      <Leftbar darkLogo={darkLogo} lightLogo={lightLogo}>
+        {leftbar}
+      </Leftbar>
+      <div className="flex grow flex-col overflow-hidden">
+        <Topbar avatar={avatar} name={name} scope={scope} />
         <div className="grow overflow-hidden">
-          <div className="flex h-full flex-col">
-            <Topbar avatar={avatar} name={name} scope={scope} />
-            <div className="bg-background! p-6! overflow-auto">{children}</div>
+          <div className="bg-background! size-full overflow-auto p-6">
+            {children}
           </div>
         </div>
       </div>

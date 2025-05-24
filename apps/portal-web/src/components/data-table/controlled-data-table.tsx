@@ -68,9 +68,9 @@ declare module "@tanstack/react-table" {
 
 function RowDragHandlerCell() {
   return (
-    <div className="flex items-center">
-      <Button className="size-8 min-h-0 p-0" color="ghost" size="sm">
-        <GripVertical size={16} />
+    <div className="flex items-center justify-center">
+      <Button className="size-4 min-h-0 p-0" variant="ghost" size="sm">
+        <GripVertical size={20} className="size-5" />
       </Button>
     </div>
   );
@@ -125,9 +125,9 @@ function ControlledDataTable({
     ? [
         {
           id: "drag-handler",
-          header: "排序",
+          header: "",
           cell: RowDragHandlerCell,
-          size: 32,
+          size: 36,
         },
         ...originColumn,
       ]
@@ -200,6 +200,7 @@ function ControlledDataTable({
   }
 
   const RowComponent = canDrag ? TableDraggableRow : TableRow;
+  const CellComponent = canDrag ? "div" : TableCell;
 
   return (
     <div className={cn("", className)}>
@@ -216,11 +217,11 @@ function ControlledDataTable({
           sensors={sensors}
         >
           <Table className="rounded-box">
-            <TableHeader className="bg-black/5">
+            <TableHeader className="[&_tr]:border-boorder-table! h-[52px] border-b-[0.5px] [&_tr]:border-none">
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="p-4">
                       <span
                         className="text-base-content/80 cursor-pointer text-sm font-medium"
                         onClick={
@@ -275,7 +276,7 @@ function ControlledDataTable({
                 </TableRow>
               ))}
             </TableHeader>
-            <TableBody>
+            <TableBody className="[&_tr]:border-border-table! min-h-20 w-full [&_tr]:border-b-[0.5px]">
               <SortableContext
                 items={dataIds}
                 strategy={verticalListSortingStrategy}
@@ -289,8 +290,8 @@ function ControlledDataTable({
                           : undefined;
 
                         return (
-                          <TableCell
-                            className="whitespace-nowrap"
+                          <CellComponent
+                            className="whitespace-nowrap p-0 pl-4"
                             key={cell.id}
                             style={{
                               width: cellWidth,
@@ -302,7 +303,7 @@ function ControlledDataTable({
                               cell.column.columnDef.cell,
                               cell.getContext(),
                             )}
-                          </TableCell>
+                          </CellComponent>
                         );
                       })}
                     </RowComponent>

@@ -39,7 +39,11 @@ export function FormSelect<T extends FieldValues>({
       control={control}
       render={({ field }) => (
         <FormItem>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel className="text-foreground/60 text-sm font-normal">
+              {label}
+            </FormLabel>
+          ) : null}
           <FormControl>
             <ControlledSelect {...selectProps} {...field} />
           </FormControl>

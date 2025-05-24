@@ -62,6 +62,7 @@ const useHook = ({ appList }: HookProp) => {
     } else {
       toaster.error(response.message || "portal App 列表创建失败");
     }
+    form.reset();
     setIsLoading(false);
   });
 
@@ -111,6 +112,7 @@ const useHook = ({ appList }: HookProp) => {
 
   const handleDelete = async () => {
     if (toBeDelete) {
+      setIsLoading(true);
       const newList = appList.filter(({ appId }) => appId !== toBeDelete.appId);
       try {
         const response = await upsertAppList(newList);

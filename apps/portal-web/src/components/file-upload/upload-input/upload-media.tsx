@@ -3,6 +3,7 @@
 import { type UploadMethod, UploadUrlInput } from "@rpldy/upload-url-input";
 import { useUploady } from "@rpldy/uploady";
 import { LinkIcon, PenLine, UploadIcon } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useRef, useState } from "react";
 
 import type { UploadMediaCustomAction } from "@/components/file-upload/types";
@@ -26,6 +27,8 @@ export function UploadMedia({
   customActions?: UploadMediaCustomAction[];
 }) {
   const { upload, showFileUpload } = useUploady();
+
+  const { resolvedTheme } = useTheme();
 
   const [isUrlInputOpen, setIsUrlInputOpen] = useState(false);
   const urlUploadRef = useRef<UploadMethod>(null as unknown as UploadMethod);
@@ -53,7 +56,10 @@ export function UploadMedia({
           className,
         )}
       >
-        <PenLine size={20} stroke="black" />
+        <PenLine
+          size={20}
+          stroke={resolvedTheme === "light" ? "black" : "white"}
+        />
 
         {/* 蒙板 */}
         <div className="absolute left-0 top-0 size-full rounded-lg bg-black/50 opacity-0 transition-opacity duration-300 hover:opacity-100">

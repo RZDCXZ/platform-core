@@ -13,8 +13,9 @@ import { ResourceInfoEditModal } from "./resource-info-edit-modal";
 import { ResourceSelectModal } from "./resource-select-modal";
 import { type ResourceInfoEditSchemaType } from "./schema";
 
-import type { ResourceSelectType } from "./resource-select-modal";
 import type { FieldValues } from "react-hook-form";
+// eslint-disable-next-line import/order -- disable rule for next line
+import type { ResourceSelectType } from "./resource-select-modal";
 
 type FormUploadWithResourceProps<T extends FieldValues> = Omit<
   FormUploadProps<T>,
@@ -34,7 +35,7 @@ export function FormUploadWithResource<T extends FieldValues>({
   const { control, name } = rest;
   const [fileName, setFileName] = useState<string>("");
   const [isEmpty, setIsEmpty] = useState<boolean>(
-    rest.defaultFiles?.length === 0,
+    !rest.defaultFiles || rest.defaultFiles.length === 0,
   );
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
   const [showResourceSelectModal, setShowResourceSelectModal] =

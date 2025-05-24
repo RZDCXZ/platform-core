@@ -47,7 +47,7 @@ export function EditableCellUpload({
   });
 
   return (
-    <div className="relative size-full py-3">
+    <div className="relative size-full py-4">
       {!disableEdit ? (
         <FileUpload
           {...editorProps}

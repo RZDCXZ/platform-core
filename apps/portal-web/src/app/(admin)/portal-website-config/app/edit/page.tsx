@@ -15,6 +15,8 @@ async function EditPortalApplicationPage() {
   const { data: appList } = await getAppList();
   return (
     <PageContainer
+      className="h-full"
+      contentClassName="overflow-hidden"
       breadCrumbItems={[
         {
           label: "Portal 设置",

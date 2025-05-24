@@ -87,7 +87,7 @@ function MediaCard({
     <>
       <div
         className={cn(
-          "border-border bg-muted/20 group relative h-24 w-24 overflow-visible rounded-md border",
+          "border-border bg-muted/20 group relative size-14 overflow-visible rounded-xl border",
           {
             "border-error": state === FILE_STATES.ERROR,
             "border-border": state !== FILE_STATES.ERROR,
@@ -105,7 +105,7 @@ function MediaCard({
               setShowPreview(false);
             }}
             showPreview={showPreview}
-            thumbnailClassName="w-full h-full object-cover"
+            thumbnailClassName="object-cover"
             fileThumbnailClassName={fileThumbnailClassName}
             filePreviewClassName={filePreviewClassName}
           />
@@ -116,7 +116,7 @@ function MediaCard({
         )}
 
         {/* 遮罩操作栏 */}
-        <div className="absolute inset-0 overflow-visible bg-black/30 opacity-0 transition group-hover:opacity-100">
+        <div className="absolute inset-0 overflow-visible rounded-xl bg-black/30 opacity-0 transition group-hover:opacity-100">
           <div className="flex h-full items-center justify-center gap-2 text-sm">
             <Eye
               className="text-white! cursor-pointer"

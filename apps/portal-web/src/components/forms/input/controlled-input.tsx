@@ -52,7 +52,7 @@ export function ControlledInput(props: ControlledInputProps) {
   return (
     <div
       className={cn(
-        "bg-background flex h-9 items-center rounded-lg border-[0.5px] px-3 py-2 text-sm dark:bg-black",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm dark:bg-black",
         disabled && "cursor-not-allowed opacity-50",
         classNames?.wrapper,
       )}

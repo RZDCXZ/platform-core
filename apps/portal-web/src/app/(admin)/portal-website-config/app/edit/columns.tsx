@@ -1,13 +1,13 @@
 "use client";
 
-import { Trash } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
+import type { UpdateFieldDto } from "@/components/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
 } from "@/components/data-table";
-import type { UpdateFieldDto } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
@@ -160,15 +160,14 @@ function PortalAppEditTableAction({
         <Button
           aria-label="Dummy delete partner"
           className="text-error/70! hover:bg-error/20!"
-          color="ghost"
+          variant="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={20} className="size-5" />
         </Button>
       </PermissionGuard>
     </div>

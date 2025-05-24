@@ -142,6 +142,14 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
       onChange={handleChange}
       options={options}
       value={valueObject}
+      classNames={{
+        control: () => "border-border! border-[0.5px]! bg-transparent!",
+        singleValue: () => "text-foreground!",
+        placeholder: () => "text-placeholder!",
+        multiValue: () => "text-foreground!",
+        menu: () => "bg-card! border-border! border-[0.5px]",
+        option: () => "hover:bg-sidebar-primary! hover:text-foreground!",
+      }}
     />
   );
 }

@@ -96,7 +96,7 @@ function DataTable({
         overlayText="加载中..."
       >
         <Table className="rounded-box">
-          <TableHeader className="h-[52px] [&_tr]:border-b-[0.5px] [&_tr]:border-[#222222]/5">
+          <TableHeader className="[&_tr]:border-border-table h-[52px] [&_tr]:border-b-[0.5px]">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -156,7 +156,7 @@ function DataTable({
             ))}
           </TableHeader>
           <TableBody
-            className="min-h-20 w-full [&_tr]:border-b-[0.5px] [&_tr]:border-[#222222]/5"
+            className="[&_tr]:border-border-table min-h-20 w-full [&_tr]:border-b-[0.5px]"
             data-cy="table-body"
           >
             {table.getRowModel().rows.length ? (
@@ -164,7 +164,6 @@ function DataTable({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
-                  className="max-h-[88px]"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell className="whitespace-nowrap p-4" key={cell.id}>

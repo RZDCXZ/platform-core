@@ -21,7 +21,7 @@ async function Layout({ children }: { children: React.ReactNode }) {
       permissions={getPermissionsByRoles(myInfo?.roles || [])}
       scope={myInfo?.scope || ""}
     >
-      <SidebarProvider>{children}</SidebarProvider>
+      <SidebarProvider className="h-svh">{children}</SidebarProvider>
     </ApplicationContextProvider>
   );
 }

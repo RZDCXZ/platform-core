@@ -1,7 +1,8 @@
 "use client";
 
-import { Loader2, Plus } from "lucide-react";
+import { Check, Loader2, Plus, X } from "lucide-react";
 
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { FormInput } from "@/components/forms/input";
 import { FormSelect } from "@/components/forms/select";
@@ -17,7 +18,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogClose,
@@ -55,65 +55,87 @@ export function EditPortalAppList() {
 
   return (
     <>
-      <Card className="rounded">
-        <CardContent className="h-full">
-          <div className="flex flex-none justify-end">
-            <PermissionGuard
-              requiredPermissions={[permissions.portalWebsiteConfig.create]}
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
+          <PermissionGuard
+            requiredPermissions={[permissions.portalWebsiteConfig.create]}
+          >
+            <Button
+              onClick={() => {
+                setShowCreateModal(true);
+              }}
+              variant="outline"
+              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             >
-              <Button
-                className="no-underline!"
-                onClick={() => {
-                  setShowCreateModal(true);
-                }}
-                variant="link"
-              >
-                <Plus size={16} />
-                新增
-              </Button>
-            </PermissionGuard>
-          </div>
-
-          <div className="flex-1 overflow-auto">
-            <ControlledDataTable
-              columns={columns}
-              data={appList}
-              showPagination={false}
-              tableScroll={false}
-              canDrag
-              onRowDragEnd={handleReorderField}
-            />
-          </div>
-        </CardContent>
-      </Card>
+              <Plus size={16} />
+              新增APP
+            </Button>
+          </PermissionGuard>
+        </div>
+        <div className="bg-card grow overflow-auto">
+          <ControlledDataTable
+            columns={columns}
+            data={appList}
+            showPagination={false}
+            tableScroll={false}
+            canDrag
+            onRowDragEnd={handleReorderField}
+          />
+        </div>
+      </NakedCard>
 
       <AlertDialog open={!!toBeDelete}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>确认删除</AlertDialogTitle>
-            <AlertDialogDescription>
+        <AlertDialogContent className="w-[460px] gap-0 px-5 py-0">
+          <AlertDialogHeader className="gap-0">
+            <AlertDialogTitle className="py-4 text-sm font-normal leading-5">
+              确认删除
+            </AlertDialogTitle>
+            <AlertDialogDescription className="test-sm text-foreground min-h-[100px] py-5 leading-5">
               您即将删除 Portal App <b>{toBeDelete?.name}</b>。您确定要继续吗？
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="gap-3 py-3">
+            <AlertDialogAction
+              disabled={isLoading}
+              onClick={handleDelete}
+              className="w-[70px] cursor-pointer gap-1.5 rounded-lg text-xs leading-[18px]"
+            >
+              {isLoading ? (
+                <Loader2 size={16} className="size-4 animate-spin" />
+              ) : (
+                <Check size={16} className="size-4" />
+              )}
+              确定
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="w-[70px] cursor-pointer gap-1.5 rounded-lg text-xs leading-[18px]"
               onClick={() => {
                 showDeleteConfirmation();
               }}
             >
+              <X size={16} className="size-4" />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>删除</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
-      <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
-        <DialogContent>
+      <Dialog
+        open={showCreateModal}
+        onOpenChange={(open) => {
+          if (!open) {
+            form.reset();
+          }
+          setShowCreateModal(open);
+        }}
+      >
+        <DialogContent className="bg-card gap-0 p-0">
+          <DialogHeader className="border-border border-b-[0.5px] px-5 py-4">
+            <DialogTitle className="text-sm font-normal">新增APP</DialogTitle>
+          </DialogHeader>
           <Form {...form}>
             <form onSubmit={handleCreatePortalApp}>
-              <DialogHeader>
-                <DialogTitle>创建 Portal App</DialogTitle>
+              <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
                 <FormUploadWithResource
                   accept="image/*"
                   allowedResourceTypes={["image/"]}
@@ -123,34 +145,35 @@ export function EditPortalAppList() {
                   mode="media"
                   name="icon"
                   label="APP 图标"
+                  uploadItemClassName="size-24"
                 />
                 <FormInput
                   name="name"
-                  placeholder="APP 名称"
+                  placeholder="请输入"
                   label="APP 名称"
                   control={form.control}
                 />
                 <FormInput
                   name="appId"
-                  placeholder="APP ID"
+                  placeholder="请输入"
                   label="APP ID"
                   control={form.control}
                 />
                 <FormInput
                   name="notes"
-                  placeholder="备注"
+                  placeholder="请输入"
                   label="备注"
                   control={form.control}
                 />
                 <FormInput
                   name="runParams"
-                  placeholder="APP Run Params"
+                  placeholder="请输入"
                   label="APP Run Params"
                   control={form.control}
                 />
                 <FormInput
                   name="appPermId"
-                  placeholder="APP Permission ID"
+                  placeholder="请输入"
                   label="APP Permission ID"
                   control={form.control}
                 />
@@ -163,25 +186,37 @@ export function EditPortalAppList() {
                     { label: "是", value: "true" },
                     { label: "否", value: "false" },
                   ]}
-                  placeholder="是否上线"
+                  placeholder="请选择"
                   label="是否上线"
                 />
-              </DialogHeader>
-              <DialogFooter>
-                <DialogClose asChild>
-                  <Button type="button" variant="secondary">
-                    取消
-                  </Button>
-                </DialogClose>
+              </div>
+
+              <DialogFooter className="gap-3 px-5 py-3">
                 <Button
                   color="primary"
                   disabled={isLoading}
-                  size="sm"
                   type="submit"
+                  size="sm"
+                  className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
                 >
-                  {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+                  {isLoading ? (
+                    <Loader2 size={16} className="size-4 animate-spin" />
+                  ) : (
+                    <Check size={16} className="size-4" />
+                  )}
                   确定
                 </Button>
+                <DialogClose asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+                  >
+                    <X size={16} className="size-4" />
+                    取消
+                  </Button>
+                </DialogClose>
               </DialogFooter>
             </form>
           </Form>

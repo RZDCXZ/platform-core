@@ -3,6 +3,8 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
+import { TableCell, TableRow } from "@/components/ui/table";
+
 import type { CSSProperties } from "react";
 
 interface TableDraggableRow {
@@ -30,7 +32,7 @@ function TableDraggableRow({ id, children }: TableDraggableRow) {
   };
 
   return (
-    <tr
+    <TableRow
       ref={(node) => {
         setNodeRef(node);
       }}
@@ -38,19 +40,22 @@ function TableDraggableRow({ id, children }: TableDraggableRow) {
     >
       {children?.map((child, i) =>
         i === 0 ? (
-          <td
+          <TableCell
             key={`row-${i + 1}`}
             {...listeners}
             {...attributes}
             aria-describedby="DndDescribedBy-0"
+            className="p-0"
           >
             {child}
-          </td>
+          </TableCell>
         ) : (
-          <td key={`row-${i + 1}`}>{child}</td>
+          <TableCell key={`row-${i + 1}`} className="p-0">
+            {child}
+          </TableCell>
         ),
       )}
-    </tr>
+    </TableRow>
   );
 }
 
