@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
@@ -25,33 +25,55 @@ export function CreateVoiceModal() {
     isLoading,
   } = useVoice();
   return (
-    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
-      <DialogContent>
+    <Dialog
+      open={showCreateModal}
+      onOpenChange={(open) => {
+        if (!open) {
+          form.reset();
+        }
+        setShowCreateModal(open);
+      }}
+    >
+      <DialogContent className="bg-card gap-0 p-0">
+        <DialogHeader className="border-border border-b-[0.5px] px-5 py-4">
+          <DialogTitle className="text-sm font-normal">创建声音</DialogTitle>
+        </DialogHeader>
         <Form {...form}>
           <form onSubmit={handleCreateVoice}>
-            <DialogHeader>
-              <DialogTitle>创建声音</DialogTitle>
+            <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
               <FormInput
                 name="name"
-                placeholder="声音名称"
+                placeholder="请输入"
+                label="声音名称"
                 control={form.control}
               />
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="secondary">
-                  取消
-                </Button>
-              </DialogClose>
+            </div>
+            <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"
                 disabled={isLoading}
-                size="sm"
                 type="submit"
+                size="sm"
+                className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
               >
-                {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+                {isLoading ? (
+                  <Loader2 size={16} className="size-4 animate-spin" />
+                ) : (
+                  <Check size={16} className="size-4" />
+                )}
                 确定
               </Button>
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+                >
+                  <X size={16} className="size-4" />
+                  取消
+                </Button>
+              </DialogClose>
             </DialogFooter>
           </form>
         </Form>
