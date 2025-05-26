@@ -5,6 +5,7 @@ import { t } from "@lingui/macro";
 import { Language } from "@repo/ui/language";
 import { useScroll } from "ahooks";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 
 import LangInMenu from "../lang-in-menu";
@@ -16,10 +17,17 @@ interface HeaderProps {
 }
 
 export function Header({ lang, initTextWhite = true }: HeaderProps) {
+  const searchParams = useSearchParams();
+  const hideLayout = searchParams.get("hideLayout") === "true";
+
   const [showMenu, setShowMenu] = useState(false);
   const scroll = useScroll(
     typeof window !== "undefined" ? window.document : null,
   );
+
+  if (hideLayout) {
+    return null;
+  }
 
   const scrollTop = scroll?.top || 0;
 
