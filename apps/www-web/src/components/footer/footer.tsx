@@ -5,6 +5,7 @@ import { XMarkIcon } from "@heroicons/react/20/solid";
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import useElementPosition from "src/hooks/use-element-position";
 
@@ -12,12 +13,16 @@ import { Beian } from "../beian";
 import { Language } from "../language";
 
 export function Footer({ lang }: { lang: string }) {
+  const searchParams = useSearchParams();
+  const hideLayout = searchParams.get("hideLayout") === "true";
+
   const { ref, position } = useElementPosition();
   const { top } = position;
   const [bgHeight, setBgHeight] = useState(0);
   const [opacity, setOpacity] = useState(0);
 
   useEffect(() => {
+    if (hideLayout) return;
     const viewHeight = window.innerHeight;
     if (ref.current) {
       if (top < viewHeight) {
@@ -30,7 +35,12 @@ export function Footer({ lang }: { lang: string }) {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
-  }, [top]);
+  }, [top, hideLayout, ref]);
+
+  if (hideLayout) {
+    return null;
+  }
+
   return (
     <footer
       className="slim:w-full slim:h-[308px] slim:relative slim:flex slim:justify-center slim:items-center hidden"
@@ -202,6 +212,9 @@ export function Footer({ lang }: { lang: string }) {
 }
 
 export function FooterMobile({ lang }: { lang: string }) {
+  const searchParams = useSearchParams();
+  const hideLayout = searchParams.get("hideLayout") === "true";
+
   const { ref, position } = useElementPosition();
   const { top } = position;
   const [bgHeight, setBgHeight] = useState(0);
@@ -212,6 +225,7 @@ export function FooterMobile({ lang }: { lang: string }) {
   }
 
   useEffect(() => {
+    if (hideLayout) return;
     const viewHeight = window.innerHeight;
     if (ref.current) {
       if (top < viewHeight) {
@@ -222,7 +236,11 @@ export function FooterMobile({ lang }: { lang: string }) {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
-  }, [top]);
+  }, [top, hideLayout, ref]);
+
+  if (hideLayout) {
+    return null;
+  }
 
   return (
     <>
