@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import { editCharacterBaseInfoSchema } from "@/app/(admin)/dce/character/schema";
 import {
@@ -68,6 +68,9 @@ export const getBaseInfoColumns = ({
         schema={editCharacterBaseInfoSchema.shape.avatar}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 rounded-full border-0"
+        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -91,6 +94,9 @@ export const getBaseInfoColumns = ({
         schema={editCharacterBaseInfoSchema.shape.portraitPhotoUrl}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 rounded-full border-0"
+        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -326,15 +332,14 @@ export const getBaseInfoColumns = ({
               <Button
                 aria-label="Dummy delete partner"
                 className="text-error/70! hover:bg-error/20!"
-                color="ghost"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} className="size-5" />
               </Button>
             </div>
           ),

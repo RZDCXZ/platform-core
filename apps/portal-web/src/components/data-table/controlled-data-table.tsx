@@ -206,7 +206,7 @@ function ControlledDataTable({
     <div className={cn("flex h-full flex-col", className)}>
       <div className="flex-1 overflow-auto">
         <LoadingOverlay
-          className="w-full flex-1 overflow-auto"
+          className="h-full w-full"
           isLoading={loading}
           overlayClassName="bg-white/50!"
           overlayText="加载中..."
@@ -284,7 +284,11 @@ function ControlledDataTable({
                 >
                   {table.getRowModel().rows.length ? (
                     table.getRowModel().rows.map((row, index) => (
-                      <RowComponent key={row.id} id={index.toString()}>
+                      <RowComponent
+                        key={row.id}
+                        id={index.toString()}
+                        className="min-h-19 h-19"
+                      >
                         {row.getVisibleCells().map((cell) => {
                           const cellWidth = cell.column.columnDef.size
                             ? `${cell.column.columnDef.size}px`
@@ -326,14 +330,16 @@ function ControlledDataTable({
         </LoadingOverlay>
       </div>
       {showPagination ? (
-        <ControlledPagination
-          current={pageIndex}
-          onPageChange={onPageChange}
-          pageSize={pageSize}
-          showSizeChanger
-          showTotal={false}
-          total={total}
-        />
+        <div className="flex-none border-t">
+          <ControlledPagination
+            current={pageIndex}
+            onPageChange={onPageChange}
+            pageSize={pageSize}
+            showSizeChanger
+            showTotal={false}
+            total={total}
+          />
+        </div>
       ) : null}
     </div>
   );

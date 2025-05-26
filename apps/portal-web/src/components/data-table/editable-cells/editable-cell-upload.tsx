@@ -84,7 +84,6 @@ export function EditableCellUpload({
               validateAndUpdate(result);
             });
           }}
-          className="gap-0!"
           uploadInputClassName={uploadInputClassName}
           uploadItemClassName={uploadItemClassName}
           uploadItemPreviewClassName={uploadItemPreviewClassName}

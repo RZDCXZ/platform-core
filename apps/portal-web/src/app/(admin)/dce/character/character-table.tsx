@@ -2,7 +2,6 @@
 
 import { Plus } from "lucide-react";
 
-import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -35,20 +34,21 @@ export function CharacterTable({
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-auto">
-        <CardContent className="pb-0! h-full">
+      <Card className="flex grow flex-col overflow-hidden !rounded-lg !py-4 !pb-0 shadow-sm">
+        <CardContent className="flex h-full flex-col !px-0 !pb-0">
           <div className="flex flex-none items-center justify-between">
-            <CharacterTab />
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-              <Button
-                className="no-underline! outline-hidden!"
-                onClick={() => {
-                  setShowCreateModal(true);
-                }}
-                variant="link"
-              >
-                <Plus size={16} /> 新增
-              </Button>
+              <div className="w-full border-b">
+                <Button
+                  className="no-underline! outline-hidden! mb-4 ml-4 rounded-lg border text-sm font-normal"
+                  onClick={() => {
+                    setShowCreateModal(true);
+                  }}
+                  variant="ghost"
+                >
+                  <Plus size={16} /> 新增角色
+                </Button>
+              </div>
             </PermissionGuard>
           </div>
 

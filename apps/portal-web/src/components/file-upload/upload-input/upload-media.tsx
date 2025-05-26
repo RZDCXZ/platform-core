@@ -64,7 +64,7 @@ export function UploadMedia({
         {/* 蒙板 */}
         <div className="absolute left-0 top-0 size-full rounded-lg bg-black/50 opacity-0 transition-opacity duration-300 hover:opacity-100">
           <div className="flex h-full items-center justify-center">
-            <div className="flex flex-col items-start gap-2 text-sm text-white">
+            <div className="flex flex-col items-start gap-1 text-sm text-white">
               <div
                 className="hover:text-primary flex cursor-pointer items-center gap-1"
                 onClick={handleClickUpload}

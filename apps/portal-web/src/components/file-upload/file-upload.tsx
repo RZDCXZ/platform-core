@@ -122,7 +122,7 @@ function FileUpload({
     <FileUploadProvider>
       <div
         className={cn("", className, {
-          "flex flex-wrap items-center justify-start gap-5":
+          "flex flex-wrap items-center justify-start":
             mode === "media" && listType === "media",
         })}
         {...props}

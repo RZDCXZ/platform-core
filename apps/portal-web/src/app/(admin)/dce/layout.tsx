@@ -1,8 +1,9 @@
+import { AudioLines, Baby, MessageCircleMore } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
 import { type IMenuItem } from "@/types/layout/admin";
-
 export const dynamic = "force-dynamic";
 interface AppLayoutLayoutProps {
   children: React.ReactNode;
@@ -20,6 +21,7 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.character.baseInfo.permissions,
     url: routes.apps.dce.character.baseInfo.path,
     matchRegex: "/dce/character/:id",
+    icon: <Baby size={16} />,
   },
   {
     key: "dce-voice",
@@ -27,6 +29,7 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.voice.baseInfo.permissions,
     url: routes.apps.dce.voice.baseInfo.path,
     matchRegex: "/dce/voice/:id",
+    icon: <AudioLines size={16} />,
   },
   {
     key: "dce-chat-topic",
@@ -34,6 +37,7 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.chatTopic.baseInfo.permissions,
     url: routes.apps.dce.chatTopic.baseInfo.path,
     matchRegex: "/dce/chat-topic/:id",
+    icon: <MessageCircleMore size={16} />,
   },
 ];
 
