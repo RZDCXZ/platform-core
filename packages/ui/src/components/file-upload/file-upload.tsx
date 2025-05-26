@@ -122,7 +122,7 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
       <FileUploadProvider>
         <div
           className={cn("", className, {
-            "ui-flex ui-justify-start ui-items-center ui-flex-wrap ui-gap-5":
+            "ui-flex ui-justify-start ui-items-center ui-flex-wrap":
               mode === "media" && listType === "media",
           })}
           ref={ref}
