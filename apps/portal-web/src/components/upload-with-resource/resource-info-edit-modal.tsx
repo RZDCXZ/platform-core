@@ -7,7 +7,6 @@ import { useForm } from "react-hook-form";
 import {
   getResourceByKey,
   listPresetResourceLabelByPartner,
-  listResourceLabelsByPartner,
   upsertResouce,
 } from "@/app/(admin)/action";
 import { FormInput } from "@/components/forms/input";
@@ -23,12 +22,15 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import { type PresetLabelKey } from "@/features/resource-label";
+import {
+  type PresetLabelKey,
+  type ResourceLabel,
+} from "@/features/resource-label";
 import { getUploadMetadata } from "@/lib/metadata";
 
 import {
-  type ResourceInfoEditSchemaType,
   resourceInfoEditSchema,
+  type ResourceInfoEditSchemaType,
 } from "./schema";
 
 export function ResourceInfoEditModal({
@@ -46,6 +48,7 @@ export function ResourceInfoEditModal({
 }) {
   const [loading, setLoading] = useState<boolean>(true);
   const modalRef = useRef<HTMLDialogElement | null>(null);
+  const [labels, setLabels] = useState<ResourceLabel[]>([]);
   const [labelOptions, setLabelOptions] = useState<
     { label: string; value: string }[]
   >([]);
@@ -82,11 +85,15 @@ export function ResourceInfoEditModal({
         setLoading(false);
         return;
       }
-      const labels = await listPresetResourceLabelByPartner(presetLabelKeys);
+
       setValue("key", key);
       setValue(
         "labelIds",
-        labels.data?.map((item) => item.id),
+        labels
+          .filter((label) =>
+            (presetLabelKeys as string[]).includes(label.key ?? ""),
+          )
+          .map((item) => item.id),
       );
       setValue(
         "mimeType",
@@ -95,7 +102,7 @@ export function ResourceInfoEditModal({
       );
       setLoading(false);
     },
-    [setValue, presetLabelKeys, defaultValues],
+    [setValue, labels, defaultValues?.mimeType, presetLabelKeys],
   );
 
   useEffect(() => {
@@ -111,15 +118,16 @@ export function ResourceInfoEditModal({
 
   useEffect(() => {
     const fetchLabels = async () => {
-      const labels = await listResourceLabelsByPartner({});
-      const options = labels.data?.map((label) => ({
+      const res = await listPresetResourceLabelByPartner(presetLabelKeys);
+      const options = res.data?.map((label) => ({
         label: label.name,
         value: label.id,
       }));
       setLabelOptions(options || []);
+      setLabels(res.data ?? []);
     };
     void fetchLabels();
-  }, []);
+  }, [presetLabelKeys]);
 
   const handleClick = handleSubmit(async (data) => {
     const { name, key = "", labelIds, allowSync, ...rest } = data;
