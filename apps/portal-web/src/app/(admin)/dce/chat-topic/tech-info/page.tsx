@@ -4,6 +4,7 @@ import {
   listAllChatTopics,
   listAllTunedLlm,
 } from "@/app/(admin)/dce/chat-topic/action";
+import ChatTopicTab from "@/app/(admin)/dce/chat-topic/chat-topic-tab";
 import { ChatTopicProvider } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { PageTitle } from "@/components/page-title";
 import type { ListChatTopicQuery } from "@/features/chat-topics";
@@ -38,7 +39,7 @@ export default async function TechInfoPage(props: {
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
@@ -65,7 +66,8 @@ export default async function TechInfoPage(props: {
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
       >
-        <div className="flex grow flex-col gap-y-4 overflow-hidden">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <ChatTopicTab />
           <ChatTopicTechInfoSearchBar />
           <ChatTopicTechInfoTable />
         </div>

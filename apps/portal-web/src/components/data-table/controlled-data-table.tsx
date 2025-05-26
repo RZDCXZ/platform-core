@@ -203,126 +203,128 @@ function ControlledDataTable({
   const CellComponent = canDrag ? "div" : TableCell;
 
   return (
-    <div className={cn("", className)}>
-      <LoadingOverlay
-        className="w-full flex-1 overflow-auto"
-        isLoading={loading}
-        overlayClassName="bg-white/50!"
-        overlayText="加载中..."
-      >
-        <DndContext
-          collisionDetection={closestCenter}
-          modifiers={[restrictToVerticalAxis]}
-          onDragEnd={handleDragEnd}
-          sensors={sensors}
+    <div className={cn("flex h-full flex-col", className)}>
+      <div className="flex-1 overflow-auto">
+        <LoadingOverlay
+          className="w-full flex-1 overflow-auto"
+          isLoading={loading}
+          overlayClassName="bg-white/50!"
+          overlayText="加载中..."
         >
-          <Table className="rounded-box">
-            <TableHeader className="[&_tr]:border-boorder-table! h-[52px] border-b-[0.5px] [&_tr]:border-none">
-              {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id} className="p-4">
-                      <span
-                        className="text-base-content/80 cursor-pointer text-sm font-medium"
-                        onClick={
-                          header.column.columnDef.enableSorting
-                            ? header.column.getToggleSortingHandler()
-                            : () => null
-                        }
-                      >
-                        {header.isPlaceholder
-                          ? null
-                          : flexRender(
-                              header.column.columnDef.header,
-                              header.getContext(),
-                            )}
-                        {header.column.getCanSort() &&
-                          header.column.columnDef.enableSorting === true &&
-                          (() => {
-                            // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- getCanSort 做保障
-                            switch (header.column.getIsSorted()) {
-                              case "asc":
-                                return (
-                                  <Tooltip>
-                                    <TooltipTrigger asChild>
-                                      <ChevronUpIcon className="inline-block w-7 pl-2" />
-                                    </TooltipTrigger>
-                                    <TooltipContent>点击降序</TooltipContent>
-                                  </Tooltip>
-                                );
-                              case "desc":
-                                return (
-                                  <Tooltip>
-                                    <TooltipTrigger asChild>
-                                      <ChevronDownIcon className="inline-block w-7 pl-2" />
-                                    </TooltipTrigger>
-                                    <TooltipContent>点击升序</TooltipContent>
-                                  </Tooltip>
-                                );
-                              default:
-                                return (
-                                  <Tooltip>
-                                    <TooltipTrigger asChild>
-                                      <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
-                                    </TooltipTrigger>
-                                    <TooltipContent>点击排序</TooltipContent>
-                                  </Tooltip>
-                                );
-                            }
-                          })()}
-                      </span>
-                    </TableHead>
-                  ))}
-                </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody className="[&_tr]:border-border-table! min-h-20 w-full [&_tr]:border-b-[0.5px]">
-              <SortableContext
-                items={dataIds}
-                strategy={verticalListSortingStrategy}
-              >
-                {table.getRowModel().rows.length ? (
-                  table.getRowModel().rows.map((row, index) => (
-                    <RowComponent key={row.id} id={index.toString()}>
-                      {row.getVisibleCells().map((cell) => {
-                        const cellWidth = cell.column.columnDef.size
-                          ? `${cell.column.columnDef.size}px`
-                          : undefined;
-
-                        return (
-                          <CellComponent
-                            className="whitespace-nowrap p-0 pl-4"
-                            key={cell.id}
-                            style={{
-                              width: cellWidth,
-                              maxWidth: cellWidth,
-                              minWidth: cellWidth,
-                            }}
-                          >
-                            {flexRender(
-                              cell.column.columnDef.cell,
-                              cell.getContext(),
-                            )}
-                          </CellComponent>
-                        );
-                      })}
-                    </RowComponent>
-                  ))
-                ) : (
-                  <TableRow>
-                    <TableCell
-                      colSpan={columns.length}
-                      className="h-24 text-center"
-                    >
-                      暂无数据
-                    </TableCell>
+          <DndContext
+            collisionDetection={closestCenter}
+            modifiers={[restrictToVerticalAxis]}
+            onDragEnd={handleDragEnd}
+            sensors={sensors}
+          >
+            <Table className="rounded-box">
+              <TableHeader className="[&_tr]:border-boorder-table! h-[52px] border-b-[0.5px] [&_tr]:border-none">
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <TableRow key={headerGroup.id}>
+                    {headerGroup.headers.map((header) => (
+                      <TableHead key={header.id} className="p-4">
+                        <span
+                          className="text-base-content/80 cursor-pointer text-sm font-medium"
+                          onClick={
+                            header.column.columnDef.enableSorting
+                              ? header.column.getToggleSortingHandler()
+                              : () => null
+                          }
+                        >
+                          {header.isPlaceholder
+                            ? null
+                            : flexRender(
+                                header.column.columnDef.header,
+                                header.getContext(),
+                              )}
+                          {header.column.getCanSort() &&
+                            header.column.columnDef.enableSorting === true &&
+                            (() => {
+                              // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- getCanSort 做保障
+                              switch (header.column.getIsSorted()) {
+                                case "asc":
+                                  return (
+                                    <Tooltip>
+                                      <TooltipTrigger asChild>
+                                        <ChevronUpIcon className="inline-block w-7 pl-2" />
+                                      </TooltipTrigger>
+                                      <TooltipContent>点击降序</TooltipContent>
+                                    </Tooltip>
+                                  );
+                                case "desc":
+                                  return (
+                                    <Tooltip>
+                                      <TooltipTrigger asChild>
+                                        <ChevronDownIcon className="inline-block w-7 pl-2" />
+                                      </TooltipTrigger>
+                                      <TooltipContent>点击升序</TooltipContent>
+                                    </Tooltip>
+                                  );
+                                default:
+                                  return (
+                                    <Tooltip>
+                                      <TooltipTrigger asChild>
+                                        <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
+                                      </TooltipTrigger>
+                                      <TooltipContent>点击排序</TooltipContent>
+                                    </Tooltip>
+                                  );
+                              }
+                            })()}
+                        </span>
+                      </TableHead>
+                    ))}
                   </TableRow>
-                )}
-              </SortableContext>
-            </TableBody>
-          </Table>
-        </DndContext>
-      </LoadingOverlay>
+                ))}
+              </TableHeader>
+              <TableBody className="[&_tr]:border-border-table! min-h-20 w-full [&_tr]:border-b-[0.5px]">
+                <SortableContext
+                  items={dataIds}
+                  strategy={verticalListSortingStrategy}
+                >
+                  {table.getRowModel().rows.length ? (
+                    table.getRowModel().rows.map((row, index) => (
+                      <RowComponent key={row.id} id={index.toString()}>
+                        {row.getVisibleCells().map((cell) => {
+                          const cellWidth = cell.column.columnDef.size
+                            ? `${cell.column.columnDef.size}px`
+                            : undefined;
+
+                          return (
+                            <CellComponent
+                              className="whitespace-nowrap p-0 pl-4"
+                              key={cell.id}
+                              style={{
+                                width: cellWidth,
+                                maxWidth: cellWidth,
+                                minWidth: cellWidth,
+                              }}
+                            >
+                              {flexRender(
+                                cell.column.columnDef.cell,
+                                cell.getContext(),
+                              )}
+                            </CellComponent>
+                          );
+                        })}
+                      </RowComponent>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell
+                        colSpan={columns.length}
+                        className="h-24 text-center"
+                      >
+                        暂无数据
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </SortableContext>
+              </TableBody>
+            </Table>
+          </DndContext>
+        </LoadingOverlay>
+      </div>
       {showPagination ? (
         <ControlledPagination
           current={pageIndex}

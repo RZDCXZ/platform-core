@@ -22,9 +22,7 @@ function AdminLayout({ children, leftbar }: IAdminLayoutProps) {
       <div className="flex grow flex-col overflow-hidden">
         <Topbar avatar={avatar} name={name} scope={scope} />
         <div className="grow overflow-hidden">
-          <div className="bg-background! size-full overflow-auto p-6">
-            {children}
-          </div>
+          <div className="bg-background! size-full p-6">{children}</div>
         </div>
       </div>
     </div>

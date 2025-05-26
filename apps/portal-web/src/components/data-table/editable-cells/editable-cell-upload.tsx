@@ -13,6 +13,9 @@ export interface EditableCellUploadProps
   extends Omit<EditableCellProps, "value"> {
   editorProps?: Omit<FileUploadProps, "onUploadDone" | "mode" | "listType">;
   value?: string | string[];
+  uploadInputClassName?: string;
+  uploadItemClassName?: string;
+  uploadItemPreviewClassName?: string;
 }
 
 export function EditableCellUpload({
@@ -25,6 +28,9 @@ export function EditableCellUpload({
   error: initialError,
   table,
   value,
+  uploadInputClassName,
+  uploadItemClassName,
+  uploadItemPreviewClassName,
 }: EditableCellUploadProps) {
   const disableEdit = table.options.meta?.context.disableEdit;
 
@@ -78,6 +84,10 @@ export function EditableCellUpload({
               validateAndUpdate(result);
             });
           }}
+          className="gap-0!"
+          uploadInputClassName={uploadInputClassName}
+          uploadItemClassName={uploadItemClassName}
+          uploadItemPreviewClassName={uploadItemPreviewClassName}
         />
       ) : (
         <div className="flex items-center gap-3">

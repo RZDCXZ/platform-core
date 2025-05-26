@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import { editChatTopicTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
 import { createColumnHelper, EditableCellInput } from "@/components/data-table";
@@ -61,15 +61,14 @@ export const getTriggerInfoColumns = ({
               <Button
                 aria-label="Dummy delete partner"
                 className="text-error/70! hover:bg-error/20!"
-                color="ghost"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} />
               </Button>
             </div>
           ),

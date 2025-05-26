@@ -47,7 +47,7 @@ export function SearchForm({
   return (
     <Form {...form}>
       <form>
-        <div className="bg-base-100 flex flex-col gap-2 rounded-[8px] p-5 xl:flex-row">
+        <div className="bg-card flex flex-col gap-2 rounded-lg border p-5 shadow-sm xl:flex-row">
           {/* 表单项 */}
           <div className="grid flex-1 grid-cols-1 gap-x-1 gap-y-2 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {columns.map((column) => (

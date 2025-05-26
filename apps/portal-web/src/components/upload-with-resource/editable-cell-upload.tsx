@@ -18,11 +18,17 @@ import type { ResourceSelectType } from "./resource-select-modal";
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
+  uploadInputClassName?: string;
+  uploadItemClassName?: string;
+  uploadItemPreviewClassName?: string;
 }
 
 export function EditableCellUploadWithResource({
   allowedResourceTypes,
   presetLabelKeys,
+  uploadInputClassName,
+  uploadItemClassName,
+  uploadItemPreviewClassName,
   ...rest
 }: EditableCellUploadWithResourceProps) {
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
@@ -69,6 +75,9 @@ export function EditableCellUploadWithResource({
           hashFile: true,
           dir: rest.editorProps?.dir ?? `portal/${rest.columnId}`,
         }}
+        uploadInputClassName={uploadInputClassName}
+        uploadItemClassName={uploadItemClassName}
+        uploadItemPreviewClassName={uploadItemPreviewClassName}
       />
       {showResourceSelectModal ? (
         <ResourceSelectModal
