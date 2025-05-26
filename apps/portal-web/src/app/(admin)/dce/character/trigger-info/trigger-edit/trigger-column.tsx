@@ -125,24 +125,33 @@ export const triggerExportColumns = [
     header: "触发器类型",
   }),
   columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.avatar?.image?.url,
+    (row) => row.websiteSettings?.h201?.character?.image?.url,
     {
-      id: "avatarImage",
-      header: "头像图片",
+      id: "characterImage",
+      header: "角色图片",
     },
   ),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.gif?.url, {
-    id: "avatarGif",
-    header: "头像GIF",
-  }),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.riv?.url, {
-    id: "avatarRiv",
-    header: "头像RIV",
-  }),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.mp4?.url, {
-    id: "avatarMp4",
-    header: "头像视频",
-  }),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.character?.gif?.url,
+    {
+      id: "characterGif",
+      header: "角色GIF",
+    },
+  ),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.character?.riv?.url,
+    {
+      id: "characterRiv",
+      header: "角色RIV",
+    },
+  ),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.character?.mp4?.url,
+    {
+      id: "characterMp4",
+      header: "角色视频",
+    },
+  ),
   columnHelper.accessor(
     (row) => row.websiteSettings?.h201?.signature?.image?.url,
     {

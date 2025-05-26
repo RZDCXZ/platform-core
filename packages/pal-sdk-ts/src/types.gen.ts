@@ -1513,6 +1513,10 @@ export type CreateTriggerDto = {
      */
     key: string;
     /**
+     * 名称
+     */
+    name?: string;
+    /**
      * 目标角色
      */
     target: string;
@@ -2283,9 +2287,9 @@ export type GetMembershipByUserDto = {
 
 export type H201TriggerWebsite = {
     /**
-     * 头像
+     * 角色
      */
-    avatar?: (MediaAssets);
+    character?: (MediaAssets);
     /**
      * 签名
      */
@@ -3331,6 +3335,10 @@ export type Trigger = {
      */
     key: string;
     /**
+     * 名称
+     */
+    name?: string;
+    /**
      * 目标角色
      */
     target: string;
@@ -3370,12 +3378,18 @@ export type Trigger = {
 export type TriggerType = 'CHARACTER_SKIN' | 'CHARACTER_AD' | 'CHARACTER' | 'ALBUM' | 'CHAT_TOPIC';
 
 export type TriggerWebsiteSettings = {
+    type: TriggerWebsiteType;
     h201?: H201TriggerWebsite;
     /**
      * 跳转链接
      */
     redirectTo?: string;
 };
+
+/**
+ * 跳转类型
+ */
+export type TriggerWebsiteType = 'H201' | 'REDIRECT';
 
 export type TtsModel = {
     /**
@@ -4121,6 +4135,10 @@ export type UpdateTriggerDto = {
      * 唯一key
      */
     key?: string;
+    /**
+     * 名称
+     */
+    name?: string;
     /**
      * 目标角色
      */
@@ -9832,6 +9850,10 @@ export type ListTriggersData = {
          */
         key?: string;
         /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
          * 目标角色
          */
         target?: string;
@@ -9864,7 +9886,7 @@ export type ListTriggersError = unknown;
 
 export type GetTriggerData = {
     path: {
-        triggerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -9875,7 +9897,7 @@ export type GetTriggerError = unknown;
 export type UpdateTriggerData = {
     body: UpdateTriggerDto;
     path: {
-        triggerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -9885,7 +9907,7 @@ export type UpdateTriggerError = unknown;
 
 export type DeleteTriggerData = {
     path: {
-        triggerId: string;
+        searchCriteria: string;
     };
 };
 

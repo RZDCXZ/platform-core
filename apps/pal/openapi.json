@@ -1,5 +1,5 @@
 {
-  "hash": "8e3b797e74a05bdf53bf4b877c82d5db88519947ba999c5f2836f34c77ceb38b",
+  "hash": "32fb3fd5de47ea4305db51f389009c9213e3d5157732bccdd504f16649ba426b",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15570,6 +15570,15 @@
             }
           },
           {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "description_like",
             "required": false,
             "in": "query",
@@ -15730,14 +15739,14 @@
         ]
       }
     },
-    "/pal/v1/triggers/{triggerId}": {
+    "/pal/v1/triggers/{searchCriteria}": {
       "get": {
         "operationId": "getTrigger",
         "summary": "",
         "description": "Find trigger by id",
         "parameters": [
           {
-            "name": "triggerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -15772,7 +15781,7 @@
         "description": "Update trigger",
         "parameters": [
           {
-            "name": "triggerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -15817,7 +15826,7 @@
         "description": "Delete trigger",
         "parameters": [
           {
-            "name": "triggerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -22955,11 +22964,19 @@
           "CHAT_TOPIC"
         ]
       },
+      "TriggerWebsiteType": {
+        "type": "string",
+        "description": "跳转类型",
+        "enum": [
+          "H201",
+          "REDIRECT"
+        ]
+      },
       "H201TriggerWebsite": {
         "type": "object",
         "properties": {
-          "avatar": {
-            "description": "头像",
+          "character": {
+            "description": "角色",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MediaAssets"
@@ -22987,6 +23004,9 @@
       "TriggerWebsiteSettings": {
         "type": "object",
         "properties": {
+          "type": {
+            "$ref": "#/components/schemas/TriggerWebsiteType"
+          },
           "h201": {
             "$ref": "#/components/schemas/H201TriggerWebsite"
           },
@@ -22994,7 +23014,10 @@
             "type": "string",
             "description": "跳转链接"
           }
-        }
+        },
+        "required": [
+          "type"
+        ]
       },
       "CreateTriggerDto": {
         "type": "object",
@@ -23005,6 +23028,10 @@
           "key": {
             "type": "string",
             "description": "唯一key"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
           },
           "target": {
             "type": "string",
@@ -23038,6 +23065,10 @@
           "key": {
             "type": "string",
             "description": "唯一key"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
           },
           "target": {
             "type": "string",
@@ -23094,6 +23125,10 @@
           "key": {
             "type": "string",
             "description": "唯一key"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
           },
           "target": {
             "type": "string",

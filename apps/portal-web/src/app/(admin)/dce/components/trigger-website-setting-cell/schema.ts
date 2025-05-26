@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const triggerMediaAssetsSchema = z.object({
-  avatar: z
+  character: z
     .object({
       image: z
         .object({
@@ -60,6 +60,7 @@ export const triggerMediaAssetsSchema = z.object({
 });
 
 export const triggerWebsiteSettingsSchema = z.object({
+  type: z.enum(["H201", "REDIRECT"]),
   h201: z
     .object({
       audioUrl: z.string().optional(),

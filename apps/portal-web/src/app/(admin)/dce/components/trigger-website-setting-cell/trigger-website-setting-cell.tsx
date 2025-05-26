@@ -36,9 +36,9 @@ export function TriggerWebsiteSettingView({
 }) {
   const mediaAssets = [
     {
-      label: "头像",
-      field: "avatar",
-      mediaAssets: setting?.h201?.avatar || {},
+      label: "角色",
+      field: "character",
+      mediaAssets: setting?.h201?.character || {},
     },
     {
       label: "签名",
@@ -77,9 +77,9 @@ export function TriggerWebsiteSettingEditCell({
 }) {
   const mediaAssets = [
     {
-      label: "头像",
-      field: "avatar",
-      mediaAssets: setting?.h201?.avatar || {},
+      label: "角色",
+      field: "character",
+      mediaAssets: setting?.h201?.character || {},
     },
     {
       label: "签名",
@@ -97,7 +97,7 @@ export function TriggerWebsiteSettingEditCell({
   } = useForm({
     resolver: zodResolver(triggerMediaAssetsSchema),
     defaultValues: {
-      avatar: setting?.h201?.avatar || {},
+      character: setting?.h201?.character || {},
       signature: setting?.h201?.signature || {},
     },
   });
@@ -106,6 +106,7 @@ export function TriggerWebsiteSettingEditCell({
   const form = useForm<TriggerWebsiteSettingsSchemaType>({
     resolver: zodResolver(triggerWebsiteSettingsSchema),
     defaultValues: {
+      type: setting?.type,
       h201: {
         audioUrl: setting?.h201?.audioUrl,
         buyLink: setting?.h201?.buyLink,
@@ -119,6 +120,7 @@ export function TriggerWebsiteSettingEditCell({
   const handleUpdate = handleSubmit(async (data) => {
     const assetsValues = getAssetsValue();
     const dto: TriggerWebsiteSettings = {
+      type: data.type,
       ...(data.h201 && {
         h201: {
           ...data.h201,

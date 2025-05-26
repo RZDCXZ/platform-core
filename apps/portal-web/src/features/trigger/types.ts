@@ -1,13 +1,16 @@
 import { type MediaAssets } from "@/features/character";
 
 export interface H201TriggerWebsite {
-  avatar?: MediaAssets;
+  character?: MediaAssets;
   signature?: MediaAssets;
   audioUrl?: string;
   buyLink?: string;
 }
 
+export type TriggerWebsiteType = "H201" | "REDIRECT";
+
 export interface TriggerWebsiteSettings {
+  type: TriggerWebsiteType;
   h201?: H201TriggerWebsite;
   redirectTo?: string;
 }
@@ -45,6 +48,7 @@ export interface ListTriggersQuery {
 }
 
 export interface CreateTriggerDto {
+  name?: string;
   type: TriggerType;
   key: string;
   target: string;

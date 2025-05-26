@@ -2230,7 +2230,7 @@ export const listTriggers = <ThrowOnError extends boolean = true>(options?: Opti
 export const getTrigger = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetTriggerData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetTriggerResponse, GetTriggerError, ThrowOnError>({
         ...options,
-        url: '/pal/v1/triggers/{triggerId}',
+        url: '/pal/v1/triggers/{searchCriteria}',
         responseTransformer: GetTriggerResponseTransformer
     });
 };
@@ -2241,7 +2241,7 @@ export const getTrigger = <ThrowOnError extends boolean = true>(options: Options
 export const updateTrigger = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateTriggerData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateTriggerResponse, UpdateTriggerError, ThrowOnError>({
         ...options,
-        url: '/pal/v1/triggers/{triggerId}',
+        url: '/pal/v1/triggers/{searchCriteria}',
         responseTransformer: UpdateTriggerResponseTransformer
     });
 };
@@ -2252,6 +2252,6 @@ export const updateTrigger = <ThrowOnError extends boolean = true>(options: Opti
 export const deleteTrigger = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<DeleteTriggerData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteTriggerResponse, DeleteTriggerError, ThrowOnError>({
         ...options,
-        url: '/pal/v1/triggers/{triggerId}'
+        url: '/pal/v1/triggers/{searchCriteria}'
     });
 };
