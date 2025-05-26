@@ -1,8 +1,9 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useMemo } from "react";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -39,6 +40,7 @@ function ControlledPagination({
       currentPage: current,
       pageSize,
       total,
+      maxVisiblePages: 5,
     });
     return [visiblePages.length > 0 ? visiblePages : [1], totalPages];
   }, [current, pageSize, total]);
@@ -52,21 +54,41 @@ function ControlledPagination({
     [pageSizeOptions],
   );
 
+  // 页码跳转输入框
+  const [inputValue, setInputValue] = useState("");
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // 只允许数字
+    const val = e.target.value.replace(/[^\d]/g, "");
+    setInputValue(val);
+  };
+  const handleInputConfirm = () => {
+    if (!inputValue) return;
+    let page = Number(inputValue);
+    if (isNaN(page)) return;
+    page = Math.max(1, Math.min(page, pageCount));
+    if (page - 1 !== current) {
+      onPageChange?.(page - 1, pageSize);
+    }
+    setInputValue("");
+  };
+
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2 px-5 pb-5 pt-3">
+    <div className="flex flex-wrap items-center justify-end gap-1 px-5 pb-5 pt-3">
       {showTotal ? (
-        <div className="whitespace-nowrap">共 {total} 条</div>
+        <div className="whitespace-nowrap px-2 text-xs">共 {total} 条</div>
       ) : null}
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1">
         <Button
           disabled={current === 0 || disabled}
           onClick={() => {
             onPageChange?.(current - 1, pageSize);
           }}
           size="sm"
+          variant="outline"
+          className="border-input/50 h-8 w-8 rounded bg-transparent p-0 shadow-none"
         >
-          <ChevronLeft size={16} />
+          <ChevronsLeft className="size-3" />
         </Button>
         {pages.map((page, index) => (
           <Button
@@ -77,10 +99,31 @@ function ControlledPagination({
               onPageChange?.(Number(page) - 1, pageSize);
             }}
             size="sm"
+            variant={current === Number(page) - 1 ? "default" : "outline"}
+            className={`border-input/50 h-8 w-8 rounded p-0 text-xs font-medium shadow-none ${
+              current === Number(page) - 1
+                ? "bg-primary text-primary-foreground"
+                : "bg-transparent"
+            }`}
           >
             {page}
           </Button>
         ))}
+        {/* 跳转页码输入框 */}
+        <Input
+          className="placeholder:text-placeholder! border-input/50 disabled:bg-muted-foreground/10 text-xs! focus-visible:border-input/50 h-8 w-16 rounded bg-transparent px-2 py-0 text-center shadow-none outline-none focus-visible:ring-0"
+          placeholder="请输入"
+          value={inputValue}
+          disabled={disabled || pageCount <= 1}
+          onChange={handleInputChange}
+          onBlur={handleInputConfirm}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleInputConfirm();
+            }
+          }}
+          inputMode="numeric"
+        />
         <Button
           aria-label="pagination-next"
           disabled={current + 1 >= pageCount || disabled}
@@ -88,8 +131,10 @@ function ControlledPagination({
             onPageChange?.(current + 1, pageSize);
           }}
           size="sm"
+          variant="outline"
+          className="border-input/50 h-8 w-8 rounded bg-transparent p-0 shadow-none"
         >
-          <ChevronRight size={16} />
+          <ChevronsRight className="size-3" />
         </Button>
       </div>
 
@@ -102,7 +147,7 @@ function ControlledPagination({
             }
           }}
         >
-          <SelectTrigger className="h-8 w-fit">
+          <SelectTrigger className="h-8! border-input/50 min-w-24 rounded px-3 text-xs font-normal shadow-none">
             <SelectValue
               placeholder={
                 pageSizeOptionsFormatted.find(
@@ -113,7 +158,7 @@ function ControlledPagination({
           </SelectTrigger>
           <SelectContent side="top">
             {pageSizeOptionsFormatted.map(({ label, value }) => (
-              <SelectItem key={value} value={value}>
+              <SelectItem key={value} value={value} className="text-xs">
                 {label}
               </SelectItem>
             ))}

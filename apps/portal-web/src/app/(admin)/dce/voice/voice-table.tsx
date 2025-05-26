@@ -31,7 +31,7 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-hidden">
+      <Card className="flex grow flex-col overflow-auto">
         <CardContent className="pb-0! h-full">
           <div className="flex flex-none items-center justify-between">
             <VoiceTab />

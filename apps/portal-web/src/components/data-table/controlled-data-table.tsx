@@ -331,7 +331,7 @@ function ControlledDataTable({
           onPageChange={onPageChange}
           pageSize={pageSize}
           showSizeChanger
-          showTotal
+          showTotal={false}
           total={total}
         />
       ) : null}
