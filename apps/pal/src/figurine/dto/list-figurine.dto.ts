@@ -21,7 +21,7 @@ export class ListFigurineQuery extends OmitType(QueryDto, ["_sort"]) {
    */
   @IsOptional()
   @IsMongoId()
-  "character"?: string;
+  "characterId"?: string;
 
   /**
    * 排序参数

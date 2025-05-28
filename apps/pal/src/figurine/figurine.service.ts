@@ -41,14 +41,29 @@ export class FigurineService {
   }
 
   count(query: ListFigurineQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
-    return this.figurineModel.countDocuments(filter).exec();
+    const { characterId, ...restQuery } = query;
+    const { filter } = buildMongooseQuery(restQuery);
+    const finalFilter = {
+      ...filter,
+      ...(characterId && { character: characterId }),
+    };
+    return this.figurineModel.countDocuments(finalFilter).exec();
   }
 
   list(query: ListFigurineQuery): Promise<FigurineDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const { characterId, ...restQuery } = query;
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(restQuery);
+    const finalFilter = {
+      ...filter,
+      ...(characterId && { character: characterId }),
+    };
     return this.figurineModel
-      .find(filter)
+      .find(finalFilter)
       .sort(sort)
       .skip(offset)
       .limit(limit)

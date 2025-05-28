@@ -12,7 +12,7 @@ export const figurineSearchItems: SearchFormItem[] = [
   },
   {
     label: '角色 ID',
-    name: 'character',
+    name: 'characterId',
     element: <Input placeholder="请输入角色 ID" allowClear />,
     rules: [{ validator: validateMongoId, message: '请输入有效的角色 ID' }],
   },
