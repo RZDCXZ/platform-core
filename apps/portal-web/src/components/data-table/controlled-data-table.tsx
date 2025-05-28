@@ -92,6 +92,10 @@ export interface ControlledDataTableProps<TData, TValue> {
   canDrag?: boolean;
   onRowDragEnd?: (data: TData[]) => void;
   className?: string;
+  toolbarComponent?: React.ComponentType<{
+    table?: TableType<TData>;
+    pagination?: React.ReactNode;
+  }>;
 }
 
 export interface TableInstaceProps<TData> {
@@ -114,6 +118,7 @@ function ControlledDataTable({
   context,
   canDrag = false,
   onRowDragEnd,
+  toolbarComponent: DataTableToolbar,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
 }: ControlledDataTableProps<any, any> & {
   ref?: React.RefObject<unknown>;
@@ -202,8 +207,22 @@ function ControlledDataTable({
   const RowComponent = canDrag ? TableDraggableRow : TableRow;
   const CellComponent = canDrag ? "div" : TableCell;
 
+  const paginationComponent = (
+    <ControlledPagination
+      current={pageIndex}
+      onPageChange={onPageChange}
+      pageSize={pageSize}
+      showSizeChanger
+      showTotal={false}
+      total={total}
+    />
+  );
+
   return (
     <div className={cn("flex h-full flex-col", className)}>
+      {DataTableToolbar ? (
+        <DataTableToolbar table={table} pagination={paginationComponent} />
+      ) : null}
       <div className="flex-1 overflow-auto">
         <LoadingOverlay
           className="h-full w-full"
@@ -218,7 +237,7 @@ function ControlledDataTable({
             sensors={sensors}
           >
             <Table className="rounded-box">
-              <TableHeader className="[&_tr]:border-boorder-table! h-[52px] border-b-[0.5px] [&_tr]:border-none">
+              <TableHeader className="[&_tr]:border-border-table! h-[52px] border-b-[0.5px] [&_tr]:border-none">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => (
@@ -330,15 +349,8 @@ function ControlledDataTable({
         </LoadingOverlay>
       </div>
       {showPagination ? (
-        <div className="flex-none border-t">
-          <ControlledPagination
-            current={pageIndex}
-            onPageChange={onPageChange}
-            pageSize={pageSize}
-            showSizeChanger
-            showTotal={false}
-            total={total}
-          />
+        <div className="flex-none border-t px-5 pb-5 pt-3">
+          {paginationComponent}
         </div>
       ) : null}
     </div>

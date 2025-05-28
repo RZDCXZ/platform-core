@@ -45,6 +45,10 @@ export interface DataTableProps<TData, TValue> {
   showPagination?: boolean;
   allowScroll?: boolean;
   className?: string;
+  toolbarComponent?: React.ComponentType<{
+    table?: TableType<TData>;
+    pagination?: React.ReactNode;
+  }>;
 }
 
 export interface TableInstaceProps<TData> {
@@ -58,6 +62,7 @@ function DataTable({
   loading = false,
   className,
   showPagination = true,
+  toolbarComponent: DataTableToolbar,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The DataTable component is generic and can accept any type of data.
 }: DataTableProps<any, any> & {
   ref?: React.RefObject<unknown>;
@@ -87,119 +92,133 @@ function DataTable({
 
   useImperativeHandle(ref, () => ({ table }));
 
+  const paginationComponent = (
+    <ControlledPagination
+      current={table.getState().pagination.pageIndex}
+      onPageChange={(index: number, size: number) => {
+        table.setPageIndex(index);
+        table.setPageSize(size);
+      }}
+      pageSize={table.getState().pagination.pageSize}
+      showSizeChanger
+      showTotal
+      total={table.getRowCount()}
+    />
+  );
+
   return (
-    <div className={cn("", className)}>
-      <LoadingOverlay
-        className="w-full"
-        isLoading={loading}
-        overlayClassName="bg-white/50!"
-        overlayText="加载中..."
-      >
-        <Table className="rounded-box">
-          <TableHeader className="[&_tr]:border-separator h-[52px] [&_tr]:border-b-[0.5px]">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="p-4">
-                    <span
-                      className="text-foreground/60 cursor-pointer text-sm font-medium"
-                      onClick={
-                        header.column.columnDef.enableSorting
-                          ? header.column.getToggleSortingHandler()
-                          : () => null
-                      }
-                    >
-                      {header.isPlaceholder
-                        ? null
-                        : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
-                      {header.column.getCanSort() &&
-                        header.column.columnDef.enableSorting === true &&
-                        (() => {
-                          // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- getCanSort 做保障
-                          switch (header.column.getIsSorted()) {
-                            case "asc":
-                              return (
-                                <Tooltip>
-                                  <TooltipTrigger asChild>
-                                    <ChevronUpIcon className="inline-block w-7 pl-2" />
-                                  </TooltipTrigger>
-                                  <TooltipContent>点击降序</TooltipContent>
-                                </Tooltip>
-                              );
-                            case "desc":
-                              return (
-                                <Tooltip>
-                                  <TooltipTrigger asChild>
-                                    <ChevronDownIcon className="inline-block w-7 pl-2" />
-                                  </TooltipTrigger>
-                                  <TooltipContent>点击升序</TooltipContent>
-                                </Tooltip>
-                              );
-                            default:
-                              return (
-                                <Tooltip>
-                                  <TooltipTrigger asChild>
-                                    <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
-                                  </TooltipTrigger>
-                                  <TooltipContent>点击排序</TooltipContent>
-                                </Tooltip>
-                              );
-                          }
-                        })()}
-                    </span>
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody
-            className="[&_tr]:border-separator min-h-20 w-full [&_tr]:border-b-[0.5px]"
-            data-cy="table-body"
-          >
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() && "selected"}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell className="whitespace-nowrap p-4" key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
-                    </TableCell>
+    <div className={cn("flex h-full flex-col", className)}>
+      {DataTableToolbar ? (
+        <DataTableToolbar table={table} pagination={paginationComponent} />
+      ) : null}
+      <div className="flex-1 overflow-auto">
+        <LoadingOverlay
+          className="h-full w-full"
+          isLoading={loading}
+          overlayClassName="bg-white/50!"
+          overlayText="加载中..."
+        >
+          <Table className="rounded-box">
+            <TableHeader className="[&_tr]:border-separator h-[52px] [&_tr]:border-b-[0.5px]">
+              {table.getHeaderGroups().map((headerGroup) => (
+                <TableRow key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <TableHead key={header.id} className="p-4">
+                      <span
+                        className="text-foreground/60 cursor-pointer text-sm font-medium"
+                        onClick={
+                          header.column.columnDef.enableSorting
+                            ? header.column.getToggleSortingHandler()
+                            : () => null
+                        }
+                      >
+                        {header.isPlaceholder
+                          ? null
+                          : flexRender(
+                              header.column.columnDef.header,
+                              header.getContext(),
+                            )}
+                        {header.column.getCanSort() &&
+                          header.column.columnDef.enableSorting === true &&
+                          (() => {
+                            // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- getCanSort 做保障
+                            switch (header.column.getIsSorted()) {
+                              case "asc":
+                                return (
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <ChevronUpIcon className="inline-block w-7 pl-2" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>点击降序</TooltipContent>
+                                  </Tooltip>
+                                );
+                              case "desc":
+                                return (
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <ChevronDownIcon className="inline-block w-7 pl-2" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>点击升序</TooltipContent>
+                                  </Tooltip>
+                                );
+                              default:
+                                return (
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>点击排序</TooltipContent>
+                                  </Tooltip>
+                                );
+                            }
+                          })()}
+                      </span>
+                    </TableHead>
                   ))}
                 </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-24 text-center"
-                >
-                  暂无数据
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </LoadingOverlay>
+              ))}
+            </TableHeader>
+            <TableBody
+              className="[&_tr]:border-separator min-h-20 w-full [&_tr]:border-b-[0.5px]"
+              data-cy="table-body"
+            >
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableRow
+                    key={row.id}
+                    data-state={row.getIsSelected() && "selected"}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        className="whitespace-nowrap p-4"
+                        key={cell.id}
+                      >
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell
+                    colSpan={columns.length}
+                    className="h-24 text-center"
+                  >
+                    暂无数据
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </LoadingOverlay>
+      </div>
       {showPagination ? (
-        <ControlledPagination
-          current={table.getState().pagination.pageIndex}
-          onPageChange={(index: number, size: number) => {
-            table.setPageIndex(index);
-            table.setPageSize(size);
-          }}
-          pageSize={table.getState().pagination.pageSize}
-          showSizeChanger
-          showTotal
-          total={table.getRowCount()}
-        />
+        <div className="flex-none border-t px-5 pb-5 pt-3">
+          {paginationComponent}
+        </div>
       ) : null}
     </div>
   );
