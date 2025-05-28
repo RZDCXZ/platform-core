@@ -58,6 +58,7 @@ import FeedbackInfoPage from 'src/containers/pal-mgt/feedbacks/feedback-info.pag
 import FeedbackListPage from 'src/containers/pal-mgt/feedbacks/feedback.list.page';
 import FigurineDetailLayout from 'src/containers/pal-mgt/figurine/figurine-detail.layout';
 import FigurineDebugPage from 'src/containers/pal-mgt/figurine/figurine.debug';
+import FigurineEditorPage from 'src/containers/pal-mgt/figurine/figurine.editor.page';
 import FigurineInfoPage from 'src/containers/pal-mgt/figurine/figurine.info';
 import FigurineListPage from 'src/containers/pal-mgt/figurine/figurine.list.page';
 import GearCheckInListPage from 'src/containers/pal-mgt/gear-checkin/gear-checkin-list.page';
@@ -985,6 +986,29 @@ export const palMgtEntries: Entry[] = [
                 isLeaf: true,
                 children: [
                   { index: true, element: <FigurineListPage /> },
+                  {
+                    path: 'new',
+                    title: '新建',
+                    element: <FigurineEditorPage />,
+                  },
+                  {
+                    path: 'edit',
+                    children: [
+                      {
+                        path: ':id',
+                        crumbRender: (params) => [
+                          {
+                            title: `${params.id.slice(-6)}`,
+                            path: `info/${params.id}`,
+                          },
+                          {
+                            title: `编辑`,
+                          },
+                        ],
+                        element: <FigurineEditorPage />,
+                      },
+                    ],
+                  },
                   {
                     path: ':id',
                     title: `详情`,

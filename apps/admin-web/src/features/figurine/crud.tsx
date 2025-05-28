@@ -21,4 +21,8 @@ export const useFigurine = (figurineId: string) => {
 /**
  * Api Error
  */
-export const figurineApiErrorMap: { [key: string]: { [key: string]: string } } = {};
+export const figurineApiErrorMap: { [key: string]: { [key: string]: string } } = {
+  CHARACTER_NOT_FOUND: {
+    characterId: '角色 ID不存在',
+  },
+};

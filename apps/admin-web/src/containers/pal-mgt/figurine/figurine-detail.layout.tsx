@@ -44,6 +44,7 @@ const FigurineDetailLayout: React.FC<FigurineDetailLayoutProps> = ({ entities })
 
   const operators: OperatorProps[] = [
     {
+      url: `/pal/setting/characters/figurines/edit/${id}`,
       label: '编辑',
     },
     {

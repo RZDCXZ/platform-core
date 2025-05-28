@@ -1,6 +1,7 @@
 import { ListFigurineRequest } from '@haivivi/pal-sdk-ts';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
+import { useNavigate } from 'react-router-dom';
 
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
@@ -41,7 +42,7 @@ const FigurineListPage: React.FC = () => {
   const [search, setSearch] = useSearch<SearchValues>({ _sort: ListFigurineRequest.Sort.CREATE_AT_DESC });
   const [listFigurineState, listFigurines] = useFigurineList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listFigurineState.request || {};
-
+  const navigate = useNavigate();
   const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
     setSearch({
       ...search, // 上一次留存的查询条件
@@ -66,7 +67,9 @@ const FigurineListPage: React.FC = () => {
       <AdTable
         loading={listFigurineState.loading}
         title="小塑像管理"
-        onAddNew={() => {}}
+        onAddNew={() => {
+          navigate('/pal/setting/characters/figurines/new');
+        }}
         columns={columns}
         dataSource={listFigurineState.result}
         onChange={handleSearch}
