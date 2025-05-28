@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import { editVoiceBaseInfoSchema } from "@/app/(admin)/dce/voice/schema";
 import {
@@ -69,6 +69,9 @@ export const getVoiceBaseInfoColumns = ({
         schema={editVoiceBaseInfoSchema.shape.avatar}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 rounded-full border-0"
+        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -99,7 +102,7 @@ export const getVoiceBaseInfoColumns = ({
           accept: "audio/*",
           defaultFiles: row.original.showcaseAudio
             ? [row.original.showcaseAudio]
-            : undefined,
+            : [],
           multiple: false,
           maxFiles: 1,
           dir: "portal/voice",
@@ -108,6 +111,9 @@ export const getVoiceBaseInfoColumns = ({
         schema={editVoiceBaseInfoSchema.shape.showcaseAudio}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 rounded-full border-0"
+        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -121,7 +127,7 @@ export const getVoiceBaseInfoColumns = ({
           accept: "audio/*",
           defaultFiles: row.original.originalVoice
             ? [row.original.originalVoice]
-            : undefined,
+            : [],
           multiple: false,
           maxFiles: 1,
           dir: "portal/voice",
@@ -131,6 +137,9 @@ export const getVoiceBaseInfoColumns = ({
         table={table}
         updateField={handleUpdate}
         presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
+        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 rounded-full border-0"
+        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -144,7 +153,7 @@ export const getVoiceBaseInfoColumns = ({
               <Button
                 aria-label="Dummy delete partner"
                 className="text-error/70! hover:bg-error/20!"
-                color="ghost"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
@@ -152,7 +161,7 @@ export const getVoiceBaseInfoColumns = ({
                 }}
                 size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} className="size-5" />
               </Button>
             </div>
           ),

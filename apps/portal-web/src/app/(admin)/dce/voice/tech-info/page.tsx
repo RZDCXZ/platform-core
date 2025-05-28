@@ -5,6 +5,7 @@ import {
   listAllVoices,
 } from "@/app/(admin)/dce/voice/action";
 import { VoiceProvider } from "@/app/(admin)/dce/voice/use-voice";
+import { VoiceTab } from "@/app/(admin)/dce/voice/voice-tab";
 import { PageTitle } from "@/components/page-title";
 import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
@@ -62,7 +63,8 @@ export default async function VoiceTechInfoPage(props: {
         ttsModels={ttsModels}
         voices={voiceRes.data?.result || []}
       >
-        <div className="flex grow flex-col overflow-hidden">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <VoiceTab />
           <VoiceTechInfoTable />
         </div>
       </VoiceProvider>
