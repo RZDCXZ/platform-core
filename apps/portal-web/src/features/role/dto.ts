@@ -42,6 +42,10 @@ export const ptAppTextList = [
     value: "hvv.cdcc",
     text: "角色数字内容配置",
   },
+  {
+    value: "hvv.dsppm",
+    text: "产品参数管理",
+  },
 ];
 
 /**
