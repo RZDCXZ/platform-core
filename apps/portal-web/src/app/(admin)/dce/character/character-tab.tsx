@@ -46,7 +46,7 @@ export default function CharacterTab() {
       <TabsList className="bg-card !p-0">
         {tabItems.map((tab) => (
           <TabsTrigger
-            className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 mx-2 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
             key={tab.url}
             value={tab.url}
           >

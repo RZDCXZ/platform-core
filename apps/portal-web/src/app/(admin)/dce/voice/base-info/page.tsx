@@ -31,7 +31,7 @@ export default async function VoiceBaseInfoPage(props: {
   const searchParams = await props.searchParams;
   const voiceRes = await listAllVoices(toQuery(searchParams));
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {

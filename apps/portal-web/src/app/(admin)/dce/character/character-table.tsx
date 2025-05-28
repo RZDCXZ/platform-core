@@ -40,7 +40,7 @@ export function CharacterTable({
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <div className="w-full border-b">
                 <Button
-                  className="no-underline! outline-hidden! mb-4 ml-4 rounded-lg border text-sm font-normal"
+                  className="no-underline! outline-hidden! mb-4 ml-4 rounded-lg border text-xs font-normal"
                   onClick={() => {
                     setShowCreateModal(true);
                   }}
