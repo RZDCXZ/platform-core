@@ -129,6 +129,7 @@ export const useExport = <K extends object, T extends object = object>(
           distFile: filename,
         });
 
+        setProgress(100); // 完成
         setStatus(ExportStatus.SUCCESS);
         options?.onSuccess?.();
       } catch (e) {
