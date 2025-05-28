@@ -11,7 +11,7 @@ export function NakedCard({ className, ...props }: NakedCardProps) {
   return (
     <Card
       className={cn(
-        "p-0! bg-card gap-0 rounded-lg border-none shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]",
+        "p-0! bg-card border-border gap-0 rounded-lg border-[0.5px] border-none shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]",
         className,
       )}
       {...props}

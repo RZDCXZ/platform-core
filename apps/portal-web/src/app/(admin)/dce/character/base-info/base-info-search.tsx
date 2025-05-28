@@ -2,6 +2,7 @@
 
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function BaseInfoSearchBar() {
@@ -17,8 +18,9 @@ function BaseInfoSearchBar() {
           id="gender"
           name="gender"
           options={genderOptions}
-          placeholder="角色性别"
+          placeholder="请选择"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -32,8 +34,9 @@ function BaseInfoSearchBar() {
           isMulti
           name="tagIds"
           options={tagOptions}
-          placeholder="标签"
+          placeholder="请选择"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },

@@ -2,6 +2,7 @@
 
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
 
 function TriggerInfoSearchBar() {
@@ -18,6 +19,7 @@ function TriggerInfoSearchBar() {
           name="title_like"
           placeholder="请输入"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

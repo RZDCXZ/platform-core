@@ -56,7 +56,7 @@ export function EditPortalAppList() {
   return (
     <>
       <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
+        <div className="bg-card border-separator flex flex-none justify-start border-b-[0.5px] p-4">
           <PermissionGuard
             requiredPermissions={[permissions.portalWebsiteConfig.create]}
           >

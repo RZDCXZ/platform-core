@@ -52,7 +52,7 @@ export function ControlledInput(props: ControlledInputProps) {
   return (
     <div
       className={cn(
-        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm dark:bg-black",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm",
         disabled && "cursor-not-allowed opacity-50",
         classNames?.wrapper,
       )}
@@ -75,7 +75,7 @@ export function ControlledInput(props: ControlledInputProps) {
           type="button"
           onClick={handleClear}
           className={cn(
-            "bg-muted text-muted-foreground hover:text-foreground ml-2 rounded-full p-1",
+            "bg-muted text-muted-foreground hover:text-foreground ml-2 size-[18px] rounded-full",
             classNames?.clearButton,
           )}
         >

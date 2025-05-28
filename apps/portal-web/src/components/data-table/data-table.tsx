@@ -96,7 +96,7 @@ function DataTable({
         overlayText="加载中..."
       >
         <Table className="rounded-box">
-          <TableHeader className="[&_tr]:border-border-table h-[52px] [&_tr]:border-b-[0.5px]">
+          <TableHeader className="[&_tr]:border-separator h-[52px] [&_tr]:border-b-[0.5px]">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -156,7 +156,7 @@ function DataTable({
             ))}
           </TableHeader>
           <TableBody
-            className="[&_tr]:border-border-table min-h-20 w-full [&_tr]:border-b-[0.5px]"
+            className="[&_tr]:border-separator min-h-20 w-full [&_tr]:border-b-[0.5px]"
             data-cy="table-body"
           >
             {table.getRowModel().rows.length ? (

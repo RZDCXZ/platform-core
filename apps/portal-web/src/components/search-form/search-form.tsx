@@ -1,6 +1,7 @@
 "use client";
 
-import React, { type ReactNode } from "react";
+import { RotateCcw, Search } from "lucide-react";
+import { type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Form, FormLabel } from "@/components/ui/form";
@@ -47,22 +48,30 @@ export function SearchForm({
   return (
     <Form {...form}>
       <form>
-        <div className="bg-card flex flex-col gap-2 rounded-lg border p-5 shadow-sm xl:flex-row">
+        <div className="bg-card border-border flex flex-wrap justify-between gap-2 rounded-lg border-[0.5px] p-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
           {/* 表单项 */}
-          <div className="grid flex-1 grid-cols-1 gap-x-1 gap-y-2 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <div className="grid flex-1 grid-cols-[repeat(auto-fill,280px)] items-start gap-3">
             {columns.map((column) => (
-              <div className="flex w-full items-center gap-2" key={column.name}>
-                <FormLabel className="truncate" htmlFor={column.name}>
-                  {`${column.label}：`}
+              <div
+                className="border-border flex w-full items-start gap-2 rounded-lg border-[0.5px] px-3 py-[7px]"
+                key={column.name}
+              >
+                <FormLabel
+                  className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
+                  htmlFor={column.name}
+                >
+                  {column.label}
                 </FormLabel>
+                <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
                 <div className="w-full">{column.renderComponent}</div>
               </div>
             ))}
           </div>
 
           {/* 查询和重置按钮 */}
-          <div className="ml-6 flex items-center justify-end gap-2 xl:self-start">
+          <div className="flex items-center justify-end gap-3 xl:self-start">
             <Button
+              className="w-[70px] rounded-lg text-xs leading-[18px]"
               color="primary"
               disabled={isLoading}
               onClick={(e) => {
@@ -73,10 +82,13 @@ export function SearchForm({
               size="sm"
               type="button"
             >
+              <Search />
               {searchText}
             </Button>
             <Button
+              className="w-[70px] rounded-lg text-xs leading-[18px]"
               disabled={isLoading}
+              variant="outline"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -86,6 +98,7 @@ export function SearchForm({
               size="sm"
               type="button"
             >
+              <RotateCcw />
               {resetText}
             </Button>
           </div>

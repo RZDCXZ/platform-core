@@ -40,7 +40,7 @@
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-border: var(--border);
-  --color-border-table: var(--border-table);
+  --color-separator: var(--separator);
   
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -131,7 +131,7 @@
   --destructive: hsl(0 84.2% 60.2%);
   --destructive-foreground: hsl(0 0% 98%);
   --border: hsl(0 0% 89.8%);
-  --border-table: hsla(0, 0%, 13%, 0.05);
+  --separator: hsla(0, 0%, 13%, 0.05);
   --input: hsla(210, 14%, 14%, 0.2);
   --input-foreground: hsla(210, 14%, 14%, 1);
   --ring: hsl(0 0% 3.9%);
@@ -175,7 +175,7 @@
   --destructive: hsl(0 62.8% 30.6%);
   --destructive-foreground: hsl(0 0% 98%);
   --border: hsla(0, 0%, 100%, 0.1);
-  --border-table: hsla(0, 0%, 87%, 0.05);
+  --separator: hsla(0, 0%, 87%, 0.05);
   --input: hsl(0 0% 14.9%);
   --ring: hsl(0 0% 83.1%);
   --chart-1: hsl(220 70% 50%);

@@ -2,7 +2,9 @@
 
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function ChatTopicTechInfoSearchBar() {
@@ -17,8 +19,9 @@ function ChatTopicTechInfoSearchBar() {
           control={filterForm.control}
           id="title_like"
           name="title_like"
-          placeholder="标题"
+          placeholder="请输入"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -31,8 +34,9 @@ function ChatTopicTechInfoSearchBar() {
           id="tunedLLMId"
           name="tunedLLMId"
           options={safeTunedLlmOptions}
-          placeholder="预训练大模型"
+          placeholder="请选择"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },

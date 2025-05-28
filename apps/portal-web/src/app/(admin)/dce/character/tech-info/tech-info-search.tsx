@@ -2,6 +2,7 @@
 
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function TechInfoSearchBar() {
@@ -18,8 +19,9 @@ function TechInfoSearchBar() {
           id="voiceId"
           name="voiceId"
           options={voiceOptions}
-          placeholder="声音资源"
+          placeholder="请选择"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -32,8 +34,9 @@ function TechInfoSearchBar() {
           id="tunedLLMId"
           name="tunedLLMId"
           options={tunedLlmOptions}
-          placeholder="预训练大模型"
+          placeholder="请选择"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },

@@ -2,6 +2,7 @@
 
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
 
 function ChatTopicBaseInfoSearchBar() {
@@ -15,8 +16,9 @@ function ChatTopicBaseInfoSearchBar() {
           control={filterForm.control}
           id="title_like"
           name="title_like"
-          placeholder="标题"
+          placeholder="请输入"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

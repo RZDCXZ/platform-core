@@ -1,8 +1,13 @@
 "use client";
 
+import { ChevronDown, X } from "lucide-react";
 import { useMemo } from "react";
 import {
+  type ClearIndicatorProps,
+  components,
+  type DropdownIndicatorProps,
   type GroupBase,
+  type InputProps,
   type OnChangeValue,
   type OptionsOrGroups,
   type Props as ReactSelectProps,
@@ -46,6 +51,7 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
     allowClear,
     onlyNumbers = false,
     canCreate = false,
+    classNames,
     ...props
   } = bProps;
 
@@ -142,6 +148,11 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
       onChange={handleChange}
       options={options}
       value={valueObject}
+      components={{
+        DropdownIndicator,
+        ClearIndicator,
+        Input,
+      }}
       classNames={{
         control: () => "border-border! border-[0.5px]! bg-transparent!",
         singleValue: () => "text-foreground!",
@@ -149,7 +160,45 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
         multiValue: () => "text-foreground!",
         menu: () => "bg-card! border-border! border-[0.5px]",
         option: () => "hover:bg-sidebar-primary! hover:text-foreground!",
+        menuList: () => "text-sm! py-0! overflow-hidden",
+        ...classNames,
       }}
     />
   );
+}
+
+function DropdownIndicator<T, IsMulti extends boolean = boolean>(
+  props: DropdownIndicatorProps<SelectElementOption<T>, IsMulti>,
+) {
+  return (
+    <components.DropdownIndicator {...props}>
+      <ChevronDown size={16} />
+    </components.DropdownIndicator>
+  );
+}
+
+function ClearIndicator<T, IsMulti extends boolean = boolean>(
+  props: ClearIndicatorProps<SelectElementOption<T>, IsMulti>,
+) {
+  const {
+    innerProps: { ref, ...rest },
+  } = props;
+  return (
+    <div
+      {...rest}
+      ref={ref}
+      className="bg-muted text-muted-foreground flex size-[18px] items-center justify-center rounded-full"
+    >
+      <X className="size-4" />
+    </div>
+  );
+}
+
+function Input<T, IsMulti extends boolean = boolean>(
+  props: InputProps<SelectElementOption<T>, IsMulti>,
+) {
+  if (props.hasValue) {
+    return <components.Input {...props} className="w-0! h-0!" />;
+  }
+  return <components.Input {...props} />;
 }
