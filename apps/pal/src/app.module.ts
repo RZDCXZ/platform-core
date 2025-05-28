@@ -31,6 +31,7 @@ import { DeviceLogModule } from "./device-log";
 import { DgcGenRecordModule } from "./dgc-gen-record";
 import { DiscountOrderTicketModule } from "./discount-order-ticket";
 import { FeedbackModule } from "./feedback";
+import { FigurineModule } from "./figurine";
 import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-record.module";
 import { HelloController } from "./hello.controller";
 import { InboxMessageModule } from "./inbox-message";
@@ -117,6 +118,7 @@ import { VoiceModule } from "./voice";
     UserCheckInRecordModule,
     GearCheckInRecordModule,
     ChatTopicModule,
+    FigurineModule,
   ],
   controllers: [HelloController],
   providers: [

@@ -1115,6 +1115,17 @@ export type CreateFeedbackDto = {
     content: string;
 };
 
+export type CreateFigurineDto = {
+    /**
+     * 角色ID
+     */
+    characterId: string;
+    /**
+     * 媒体资源
+     */
+    figure?: (MediaAssets);
+};
+
 export type CreateGearCheckInRecordDto = {
     type: GearCheckInType;
     /**
@@ -2198,6 +2209,37 @@ export type Feedback = {
  * 类型
  */
 export type FeedbackType = 'APP_WISH_LIST' | 'ABUSE_REPORT';
+
+export type Figurine = {
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 角色ID
+     */
+    character: (Character);
+    /**
+     * 媒体资源
+     */
+    figure?: (MediaAssets);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+};
 
 export type FreePlanDoc = {
     id: string;
@@ -3771,6 +3813,21 @@ export type UpdateFeedbackDto = {
      */
     uid?: string;
     content?: string;
+};
+
+export type UpdateFigurineDto = {
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 媒体资源
+     */
+    figure?: (MediaAssets);
 };
 
 export type UpdateInvitationDto = {
@@ -9893,6 +9950,110 @@ export type DeleteTriggerResponse = (void);
 
 export type DeleteTriggerError = unknown;
 
+export type CreateFigurineData = {
+    body: CreateFigurineDto;
+};
+
+export type CreateFigurineResponse = (Figurine);
+
+export type CreateFigurineError = unknown;
+
+export type ListFigurineData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 按角色Id筛选
+         */
+        character?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按Id筛选
+         */
+        id11?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListFigurineResponse = (Array<Figurine>);
+
+export type ListFigurineError = unknown;
+
+export type GetFigurineData = {
+    path: {
+        figurineId: string;
+    };
+};
+
+export type GetFigurineResponse = (Figurine);
+
+export type GetFigurineError = unknown;
+
+export type UpdateFigurineData = {
+    body: UpdateFigurineDto;
+    path: {
+        figurineId: string;
+    };
+};
+
+export type UpdateFigurineResponse = (Figurine);
+
+export type UpdateFigurineError = unknown;
+
+export type DeleteFigurineData = {
+    path: {
+        figurineId: string;
+    };
+};
+
+export type DeleteFigurineResponse = (void);
+
+export type DeleteFigurineError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -11608,5 +11769,47 @@ export type UpdateTriggerResponseTransformer = (data: any) => Promise<UpdateTrig
 
 export const UpdateTriggerResponseTransformer: UpdateTriggerResponseTransformer = async (data) => {
     TriggerModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateFigurineResponseTransformer = (data: any) => Promise<CreateFigurineResponse>;
+
+export type FigurineModelResponseTransformer = (data: any) => Figurine;
+
+export const FigurineModelResponseTransformer: FigurineModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateFigurineResponseTransformer: CreateFigurineResponseTransformer = async (data) => {
+    FigurineModelResponseTransformer(data);
+    return data;
+};
+
+export type ListFigurineResponseTransformer = (data: any) => Promise<ListFigurineResponse>;
+
+export const ListFigurineResponseTransformer: ListFigurineResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(FigurineModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetFigurineResponseTransformer = (data: any) => Promise<GetFigurineResponse>;
+
+export const GetFigurineResponseTransformer: GetFigurineResponseTransformer = async (data) => {
+    FigurineModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateFigurineResponseTransformer = (data: any) => Promise<UpdateFigurineResponse>;
+
+export const UpdateFigurineResponseTransformer: UpdateFigurineResponseTransformer = async (data) => {
+    FigurineModelResponseTransformer(data);
     return data;
 };
