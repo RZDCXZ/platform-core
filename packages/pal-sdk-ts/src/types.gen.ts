@@ -10003,7 +10003,7 @@ export type ListFigurineData = {
         /**
          * 按Id筛选
          */
-        id11?: Array<(string)>;
+        id?: Array<(string)>;
         /**
          * 更新时间大于该时间
          */

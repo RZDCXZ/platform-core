@@ -14,7 +14,7 @@ export class ListFigurineQuery extends OmitType(QueryDto, ["_sort"]) {
    */
   @IsOptional()
   @IsMongoId({ each: true })
-  "id11"?: string[];
+  "id"?: string[];
 
   /**
    * 按角色Id筛选

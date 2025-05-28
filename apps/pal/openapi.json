@@ -1,5 +1,5 @@
 {
-  "hash": "180cd2b74900b891b5f59733c02a9eb06ea80e3ee2850eade23b3939110800e1",
+  "hash": "94166bbff24776a6def58ae5f8a238fee2df2cb894ff866160c6fe56b42ba60b",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15898,7 +15898,7 @@
             }
           },
           {
-            "name": "id11",
+            "name": "id",
             "required": false,
             "in": "query",
             "description": "按Id筛选",
