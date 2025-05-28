@@ -1,5 +1,5 @@
 {
-  "hash": "3b8728ceff103e2bc4335abe959e87f222e8920efe154f8a6bdb853bb7b19016",
+  "hash": "180cd2b74900b891b5f59733c02a9eb06ea80e3ee2850eade23b3939110800e1",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -20181,6 +20181,10 @@
           "userScope": {
             "type": "string",
             "description": "用户 scope"
+          },
+          "palId": {
+            "type": "string",
+            "description": "pal ID"
           },
           "gtmLabels": {
             "description": "gtm 标签",

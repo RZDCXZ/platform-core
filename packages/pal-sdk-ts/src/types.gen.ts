@@ -2603,6 +2603,10 @@ export type Membership = {
      */
     userScope?: string;
     /**
+     * pal ID
+     */
+    palId?: string;
+    /**
      * gtm 标签
      */
     gtmLabels?: Array<(string)>;

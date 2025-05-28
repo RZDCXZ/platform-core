@@ -18,7 +18,7 @@ export const useTriggerList = (req: ListTriggersRequest) => {
  * @returns [state, getTrigger]
  */
 export const useTrigger = (triggerId: string) => {
-  const [state, getTrigger] = useQuery(pal.getTrigger, { triggerId });
+  const [state, getTrigger] = useQuery(pal.getTrigger, { searchCriteria: triggerId });
   return [state, getTrigger] as const;
 };
 

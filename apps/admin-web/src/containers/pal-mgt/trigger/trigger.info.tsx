@@ -31,8 +31,8 @@ function TriggerInfoPage() {
               </Link>
             </Descriptions.Item>
             <Descriptions.Item label="触发器描述">{trigger.description ?? '--'}</Descriptions.Item>
-            <Descriptions.Item label="头像">
-              <MediaAssetsDisplay assets={trigger.websiteSettings?.h201?.avatar} />
+            <Descriptions.Item label="角色">
+              <MediaAssetsDisplay assets={trigger.websiteSettings?.h201?.character} />
             </Descriptions.Item>
             <Descriptions.Item label="签名">
               <MediaAssetsDisplay assets={trigger.websiteSettings?.h201?.signature} />
