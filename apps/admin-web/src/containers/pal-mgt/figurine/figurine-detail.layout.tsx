@@ -1,11 +1,12 @@
-import { Spin } from 'antd';
-import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
+import { message, Spin } from 'antd';
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
 import ErrorBoundary from 'src/components/error-boundary';
 import { useFigurine } from 'src/features/figurine';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import { pal } from 'src/services';
 
 type FigurineDetailLayoutProps = {
   entities: Entry[];
@@ -15,6 +16,7 @@ const FigurineDetailLayout: React.FC<FigurineDetailLayoutProps> = ({ entities })
   const matches = useMatches() as UIMatch<any, RouteHandle>[];
   const { id } = useParams();
   const [{ result: figurine, fetched, error }] = useFigurine(id);
+  const navigate = useNavigate();
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
@@ -33,12 +35,19 @@ const FigurineDetailLayout: React.FC<FigurineDetailLayoutProps> = ({ entities })
     content: figurine?.id,
   };
 
+  const handleDelete = (id: string) => {
+    pal.deleteFigurine({ figurineId: id }).then(() => {
+      message.success('删除成功');
+      navigate('/pal/setting/characters/figurines');
+    });
+  };
+
   const operators: OperatorProps[] = [
     {
       label: '编辑',
     },
     {
-      customOp: <DeleteOperator func={() => {}} />,
+      customOp: <DeleteOperator func={() => handleDelete(id)} />,
     },
   ];
   return (
