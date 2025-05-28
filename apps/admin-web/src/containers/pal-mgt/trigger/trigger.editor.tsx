@@ -41,7 +41,7 @@ const TriggerEditor: React.FC = () => {
   const handleFinished = (values: CreateTriggerDto) => {
     if (isEdit) {
       updateTrigger({
-        searchCriteria: params.id,
+        triggerId: params.id,
         body: { ...values },
       });
     } else {

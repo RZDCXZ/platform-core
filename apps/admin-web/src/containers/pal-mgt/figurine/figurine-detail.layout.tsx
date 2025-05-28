@@ -1,0 +1,61 @@
+import { Spin } from 'antd';
+import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
+
+import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
+import ErrorBoundary from 'src/components/error-boundary';
+import { useFigurine } from 'src/features/figurine';
+import { ymdhms } from 'src/lib/lang/time';
+import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+
+type FigurineDetailLayoutProps = {
+  entities: Entry[];
+};
+
+const FigurineDetailLayout: React.FC<FigurineDetailLayoutProps> = ({ entities }) => {
+  const matches = useMatches() as UIMatch<any, RouteHandle>[];
+  const { id } = useParams();
+  const [{ result: figurine, fetched, error }] = useFigurine(id);
+
+  // 找到match的pathname中包含id的第一个match
+  const findMatch = matches.find((match) => match.pathname.includes(id));
+  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+
+  if (!fetched) {
+    return <Spin />;
+  }
+
+  if (error) {
+    return <ErrorBoundary error={error} resourceName="小塑像" />;
+  }
+
+  const title = {
+    label: '小塑像',
+    content: figurine?.id,
+  };
+
+  const operators: OperatorProps[] = [
+    {
+      label: '编辑',
+    },
+    {
+      customOp: <DeleteOperator func={() => {}} />,
+    },
+  ];
+  return (
+    <>
+      <DetailLayout
+        menuItems={menuItems}
+        title={title}
+        time={{
+          createAt: figurine?.createAt && ymdhms(figurine?.createAt),
+          updateAt: figurine?.updateAt && ymdhms(figurine?.updateAt),
+        }}
+        operators={operators}
+      />
+      <div style={{ marginTop: 24 }} />
+      <Outlet context={{ figurine }} />
+    </>
+  );
+};
+
+export default FigurineDetailLayout;

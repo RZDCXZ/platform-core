@@ -31,7 +31,7 @@ const TriggerDetailLayout: React.FC<TriggerDetailLayoutProps> = ({ entities }) =
   }
 
   const handleDelete = (id: string) => {
-    pal.deleteTrigger({ searchCriteria: id }).then(() => {
+    pal.deleteTrigger({ triggerId: id }).then(() => {
       message.success('删除成功');
       navigate('/pal/trigger');
     });

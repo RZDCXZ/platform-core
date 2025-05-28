@@ -56,6 +56,10 @@ import FeedbackDebugPage from 'src/containers/pal-mgt/feedbacks/feedback-debug.p
 import FeedbackDetailLayout from 'src/containers/pal-mgt/feedbacks/feedback-detail.layout';
 import FeedbackInfoPage from 'src/containers/pal-mgt/feedbacks/feedback-info.page';
 import FeedbackListPage from 'src/containers/pal-mgt/feedbacks/feedback.list.page';
+import FigurineDetailLayout from 'src/containers/pal-mgt/figurine/figurine-detail.layout';
+import FigurineDebugPage from 'src/containers/pal-mgt/figurine/figurine.debug';
+import FigurineInfoPage from 'src/containers/pal-mgt/figurine/figurine.info';
+import FigurineListPage from 'src/containers/pal-mgt/figurine/figurine.list.page';
 import GearCheckInListPage from 'src/containers/pal-mgt/gear-checkin/gear-checkin-list.page';
 import GearCheckInDebugPage from 'src/containers/pal-mgt/gear-checkin/gear-checkin.debug';
 import GearCheckInDetailLayout from 'src/containers/pal-mgt/gear-checkin/gear-checkin.detail.layout';
@@ -216,6 +220,11 @@ const chatTopicEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ChatTopicInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ChatTopicDebugPage /> },
+];
+const figurineEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <FigurineInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <FigurineDebugPage /> },
 ];
 
 const publishMessageEntries: Entry[] = [
@@ -967,6 +976,20 @@ export const palMgtEntries: Entry[] = [
                     title: `详情`,
                     element: <ChatTopicDetailLayout entities={chatTopicEntries} />,
                     children: chatTopicEntries,
+                  },
+                ],
+              },
+              {
+                title: '小塑像管理',
+                path: 'figurines',
+                isLeaf: true,
+                children: [
+                  { index: true, element: <FigurineListPage /> },
+                  {
+                    path: ':id',
+                    title: `详情`,
+                    element: <FigurineDetailLayout entities={figurineEntries} />,
+                    children: figurineEntries,
                   },
                 ],
               },

@@ -87,8 +87,8 @@ importers:
         specifier: 1.50.0-pr-215-52e2533941
         version: 1.50.0-pr-215-52e2533941
       '@haivivi/pal-sdk-ts':
-        specifier: 1.51.4-pr-410-72367de8fd
-        version: 1.51.4-pr-410-72367de8fd
+        specifier: 1.51.4-pr-428-94166bbff2
+        version: 1.51.4-pr-428-94166bbff2
       '@haivivi/pms-sdk-ts':
         specifier: 1.50.0-pr-269-ea51571491
         version: 1.50.0-pr-269-ea51571491
@@ -4896,8 +4896,8 @@ packages:
   '@haivivi/auth-sdk-ts@1.50.0-pr-215-52e2533941':
     resolution: {integrity: sha512-Z10g6Ols4aHPcdgn5m6kmQWVxswUPmsFvRFInZH+VlbNRk5wHxd2D6zLmlwXdzzWsrPJAB57jLsm2LeM8ZW7AA==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.50.0-pr-215-52e2533941/704b6c89239ec964bed0eda477f135d0a26062f7}
 
-  '@haivivi/pal-sdk-ts@1.51.4-pr-410-72367de8fd':
-    resolution: {integrity: sha512-Gs3xbobhfIhOP08tzGoslPQePhzDw9sEPGItQTgXNJ/oIEWTLnMAN4BFkpFfsdLKQbbm+4CXNRtmDi2kBVeuDg==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.51.4-pr-410-72367de8fd/09552e13f643c4ca3b370af7c0414b97e2714bc8}
+  '@haivivi/pal-sdk-ts@1.51.4-pr-428-94166bbff2':
+    resolution: {integrity: sha512-hdZXFJzwGQFRe/hgwwoTJgKQ0lDR6S3P+O/+BveBx7W9GRWoVC5hSJa+H+KMz7p0dsE0voeJ0E99q/74LfkiYA==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.51.4-pr-428-94166bbff2/4781d462f4f6e6f117c811e4315bf1ec9a041085}
 
   '@haivivi/pms-sdk-ts@1.50.0-pr-269-ea51571491':
     resolution: {integrity: sha512-XisPdalNgq35W2AI46PQlT6T7P+cwhF2z1+5UuuWnfprWJL8zbyHvTZxLHwujwk2yd6DkdUq9SFgisSPAUjLBA==, tarball: https://npm.pkg.github.com/download/@haivivi/pms-sdk-ts/1.50.0-pr-269-ea51571491/1775a635740e3909faaeefae2d3c2ca865583fbe}
@@ -20451,7 +20451,7 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@haivivi/pal-sdk-ts@1.51.4-pr-410-72367de8fd':
+  '@haivivi/pal-sdk-ts@1.51.4-pr-428-94166bbff2':
     dependencies:
       axios: 1.6.7(debug@4.4.0)
     transitivePeerDependencies:
