@@ -1,5 +1,5 @@
 {
-  "hash": "413418feb79513fc28d97254dbd26676d77de244c0afc4fe3570313949cc4bf6",
+  "hash": "b93f3085edb2a8cf7f16c6e6c4f7652acbaa099fe91d897a91add1e5e00dc26a",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -16595,6 +16595,310 @@
         ]
       }
     },
+    "/pal/v1/figurine-cards-gen-records": {
+      "post": {
+        "operationId": "createFigurineCardGenRecord",
+        "summary": "",
+        "description": "generate FigurineCardGenRecords",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFigurineCardGenRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The figurine card gen record has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FigurineCardGenRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listFigurineCardGenRecord",
+        "summary": "",
+        "description": "List FigurineCardGenRecords",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "生成状态",
+            "schema": {
+              "$ref": "#/components/schemas/FigurineCardGenRecordStatus"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按Id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "figurineId",
+            "required": false,
+            "in": "query",
+            "description": "按figurineId筛选",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "按characterId筛选",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "按描述模糊筛选",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of figurine  card gen records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FigurineCardGenRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/figurine-cards-gen-records/{figurineCardGenRecordId}": {
+      "get": {
+        "operationId": "getFigurineCardGenRecord",
+        "summary": "",
+        "description": "Find FigurineCardGenRecord by id",
+        "parameters": [
+          {
+            "name": "figurineCardGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The figurine with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FigurineCardGenRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteFigurineCardGenRecord",
+        "summary": "",
+        "description": "Delete FigurineCardGenRecord",
+        "parameters": [
+          {
+            "name": "figurineCardGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/user-figurine-tokens": {
       "post": {
         "operationId": "createUserFigurineToken",
@@ -24484,6 +24788,87 @@
         "required": [
           "figurine",
           "code",
+          "id"
+        ]
+      },
+      "CreateFigurineCardGenRecordDto": {
+        "type": "object",
+        "properties": {
+          "figurineId": {
+            "type": "string",
+            "description": "小塑像ID"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          }
+        },
+        "required": [
+          "figurineId",
+          "quantity"
+        ]
+      },
+      "FigurineCardGenRecordStatus": {
+        "type": "string",
+        "description": "生成状态",
+        "enum": [
+          "DOING",
+          "DONE",
+          "ERROR"
+        ]
+      },
+      "FigurineCardGenRecord": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/FigurineCardGenRecordStatus"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "figurine": {
+            "description": "figurine ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Figurine"
+              }
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          }
+        },
+        "required": [
+          "figurine",
+          "quantity",
           "id"
         ]
       },

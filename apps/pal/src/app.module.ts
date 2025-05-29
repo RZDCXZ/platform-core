@@ -33,6 +33,7 @@ import { DiscountOrderTicketModule } from "./discount-order-ticket";
 import { FeedbackModule } from "./feedback";
 import { FigurineModule } from "./figurine";
 import { FigurineCardModule } from "./figurine-card";
+import { FigurineCardGenRecordModule } from "./figurine-card-gen-record";
 import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-record.module";
 import { HelloController } from "./hello.controller";
 import { InboxMessageModule } from "./inbox-message";
@@ -122,6 +123,7 @@ import { VoiceModule } from "./voice";
     ChatTopicModule,
     FigurineModule,
     FigurineCardModule,
+    FigurineCardGenRecordModule,
     UserFigurineTokenModule,
   ],
   controllers: [HelloController],

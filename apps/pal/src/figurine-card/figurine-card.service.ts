@@ -12,6 +12,7 @@ import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateFigurineCardDto } from "./dto/create-figurine-card.dto";
+import { GenFigurineCardDto } from "./dto/gen-figurine-card.dto";
 import { ListFigurineCardQuery } from "./dto/list-figurine-card.dto";
 import {
   FigurineCard,
@@ -56,6 +57,14 @@ export class FigurineCardService {
     const createdFigurineCard = new this.figurineCardModel({
       ...createDto,
       figurine: figurine.id,
+      createBy: uid,
+    });
+    return await createdFigurineCard.save();
+  }
+
+  async generate(uid: string, genDto: GenFigurineCardDto) {
+    const createdFigurineCard = new this.figurineCardModel({
+      ...genDto,
       createBy: uid,
     });
     return await createdFigurineCard.save();

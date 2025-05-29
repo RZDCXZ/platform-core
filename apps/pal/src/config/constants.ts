@@ -39,3 +39,7 @@ export const ACTION_PUBLISH_MSG_FOLLOW_UP = "action-publish-msg-follow-up";
 
 export const JOB_DGC_GEN_RECORD = "pal-job-dgc-gen-record";
 export const ACTION_DGC_GEN_RECORD = "action-dgc-gen-record";
+
+export const JOB_FIGURINE_CARD_GEN_RECORD = "pal-job-figurine-card-gen-record";
+export const ACTION_FIGURINE_CARD_GEN_RECORD =
+  "action-figurine-card-gen-record";

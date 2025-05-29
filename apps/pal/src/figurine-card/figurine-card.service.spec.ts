@@ -44,7 +44,7 @@ const mockFigurine = (characterId: string): CreateFigurineDto => ({
     },
   },
 });
-const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-figurine-service-test`;
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-figurine-card-service-test`;
 jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));

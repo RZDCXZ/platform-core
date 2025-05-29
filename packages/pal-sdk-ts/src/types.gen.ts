@@ -1126,6 +1126,21 @@ export type CreateFigurineCardDto = {
     code: string;
 };
 
+export type CreateFigurineCardGenRecordDto = {
+    /**
+     * 小塑像ID
+     */
+    figurineId: string;
+    /**
+     * 生成数量
+     */
+    quantity: number;
+    /**
+     * 描述
+     */
+    description?: string;
+};
+
 export type CreateFigurineDto = {
     /**
      * 角色ID
@@ -2305,6 +2320,47 @@ export type FigurineCard = {
      */
     updateAt?: Date;
 };
+
+export type FigurineCardGenRecord = {
+    status?: FigurineCardGenRecordStatus;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * figurine ID
+     */
+    figurine: (Figurine);
+    /**
+     * 生成数量
+     */
+    quantity: number;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+};
+
+/**
+ * 生成状态
+ */
+export type FigurineCardGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
 
 export type FreePlanDoc = {
     id: string;
@@ -10334,6 +10390,111 @@ export type DeleteFigurineCardResponse = (void);
 
 export type DeleteFigurineCardError = unknown;
 
+export type CreateFigurineCardGenRecordData = {
+    body: CreateFigurineCardGenRecordDto;
+};
+
+export type CreateFigurineCardGenRecordResponse = (FigurineCardGenRecord);
+
+export type CreateFigurineCardGenRecordError = unknown;
+
+export type ListFigurineCardGenRecordData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 按characterId筛选
+         */
+        characterId?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按描述模糊筛选
+         */
+        description_like?: string;
+        /**
+         * 按figurineId筛选
+         */
+        figurineId?: string;
+        /**
+         * 按Id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 生成状态
+         */
+        status?: FigurineCardGenRecordStatus;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListFigurineCardGenRecordResponse = (Array<FigurineCardGenRecord>);
+
+export type ListFigurineCardGenRecordError = unknown;
+
+export type GetFigurineCardGenRecordData = {
+    path: {
+        figurineCardGenRecordId: string;
+    };
+};
+
+export type GetFigurineCardGenRecordResponse = (FigurineCardGenRecord);
+
+export type GetFigurineCardGenRecordError = unknown;
+
+export type DeleteFigurineCardGenRecordData = {
+    path: {
+        figurineCardGenRecordId: string;
+    };
+};
+
+export type DeleteFigurineCardGenRecordResponse = (void);
+
+export type DeleteFigurineCardGenRecordError = unknown;
+
 export type CreateUserFigurineTokenData = {
     body: CreateUserFigurineTokenDto;
 };
@@ -12285,6 +12446,41 @@ export type GetFigurineCardResponseTransformer = (data: any) => Promise<GetFigur
 
 export const GetFigurineCardResponseTransformer: GetFigurineCardResponseTransformer = async (data) => {
     FigurineCardModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateFigurineCardGenRecordResponseTransformer = (data: any) => Promise<CreateFigurineCardGenRecordResponse>;
+
+export type FigurineCardGenRecordModelResponseTransformer = (data: any) => FigurineCardGenRecord;
+
+export const FigurineCardGenRecordModelResponseTransformer: FigurineCardGenRecordModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateFigurineCardGenRecordResponseTransformer: CreateFigurineCardGenRecordResponseTransformer = async (data) => {
+    FigurineCardGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListFigurineCardGenRecordResponseTransformer = (data: any) => Promise<ListFigurineCardGenRecordResponse>;
+
+export const ListFigurineCardGenRecordResponseTransformer: ListFigurineCardGenRecordResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(FigurineCardGenRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetFigurineCardGenRecordResponseTransformer = (data: any) => Promise<GetFigurineCardGenRecordResponse>;
+
+export const GetFigurineCardGenRecordResponseTransformer: GetFigurineCardGenRecordResponseTransformer = async (data) => {
+    FigurineCardGenRecordModelResponseTransformer(data);
     return data;
 };
 
