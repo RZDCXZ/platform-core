@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, X } from "lucide-react";
 import { useState } from "react";
 
 import { type TableType } from "@/components/data-table/types";
@@ -13,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 interface EditableCellCustomFormProps {
   title: string;
@@ -23,6 +25,11 @@ interface EditableCellCustomFormProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 类型不固定
   renderEdit: () => any;
   table?: TableType;
+  classNames?: {
+    title?: string;
+    editContent?: string;
+    viewContent?: string;
+  };
 }
 
 export function EditableCellCustomForm({
@@ -32,6 +39,7 @@ export function EditableCellCustomForm({
   renderView,
   renderEdit,
   table,
+  classNames,
 }: EditableCellCustomFormProps) {
   const disableEdit = table?.options.meta?.context.disableEdit;
   const [open, setOpen] = useState(false);
@@ -42,9 +50,21 @@ export function EditableCellCustomForm({
           <DialogTrigger asChild>
             <Button variant="link">查看</Button>
           </DialogTrigger>
-          <DialogContent className="w-[800px]! max-w-[800px]!">
-            <DialogHeader>
-              <DialogTitle>{title}</DialogTitle>
+          <DialogContent
+            className={cn(
+              "w-[800px]! max-w-[800px]! px-0 pb-3 pt-4",
+              classNames?.viewContent,
+            )}
+          >
+            <DialogHeader className="gap-0">
+              <DialogTitle
+                className={cn(
+                  "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
+                  classNames?.title,
+                )}
+              >
+                {title}
+              </DialogTitle>
               {renderView()}
             </DialogHeader>
           </DialogContent>
@@ -69,39 +89,55 @@ export function EditableCellCustomForm({
           onEdit?.();
         }}
       >
-        <DialogContent className="w-[800px]! max-w-[800px]!">
-          <form
-            onSubmit={async () => {
-              const shouldClose = await onSubmit();
-              if (shouldClose) {
-                setOpen(false);
-              }
-            }}
-          >
-            <DialogHeader>
-              <DialogTitle>{title}</DialogTitle>
-            </DialogHeader>
-            {renderEdit()}
-            <DialogFooter>
-              <DialogClose>
+        <DialogContent
+          className={cn(
+            "w-[800px]! max-w-[800px]! px-0 pb-3 pt-4",
+            classNames?.editContent,
+          )}
+        >
+          <DialogHeader className="gap-0">
+            <DialogTitle
+              className={cn(
+                "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
+                classNames?.title,
+              )}
+            >
+              {title}
+            </DialogTitle>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const shouldClose = await onSubmit();
+                if (shouldClose) {
+                  setOpen(false);
+                }
+              }}
+            >
+              {renderEdit()}
+              <DialogFooter className="border-border border-t-[0.5px] px-5 pt-3">
                 <Button
-                  color="error"
-                  data-cy="delete-confirmation-cancel"
+                  data-cy="delete-confirmation"
                   size="sm"
+                  type="submit"
+                  className="gap-[6px] rounded-lg"
                 >
-                  取消
+                  <Check size={16} />
+                  确定
                 </Button>
-              </DialogClose>
-              <Button
-                color="primary"
-                data-cy="delete-confirmation"
-                size="sm"
-                type="submit"
-              >
-                确定
-              </Button>
-            </DialogFooter>
-          </form>
+                <DialogClose asChild>
+                  <Button
+                    data-cy="delete-confirmation-cancel"
+                    size="sm"
+                    variant="outline"
+                    className="gap-[6px] rounded-lg"
+                  >
+                    <X size={16} />
+                    取消
+                  </Button>
+                </DialogClose>
+              </DialogFooter>
+            </form>
+          </DialogHeader>
         </DialogContent>
       </Dialog>
     </div>

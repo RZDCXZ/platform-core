@@ -34,39 +34,35 @@ export default function TriggerInfoDrawer() {
           setOpenDrawer(false);
         }}
       >
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none">
-          <div className="flex h-full flex-col gap-6 p-6 text-sm">
-            <SheetHeader>
-              <SheetTitle>{`${chatTopic?.title} 的触发器`}</SheetTitle>
-            </SheetHeader>
-
-            <div className="flex items-center justify-start gap-6">
-              <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-                <Button
-                  className="outline-hidden! flex items-center justify-center gap-[10px]"
-                  onClick={() => {
-                    setShowCreateModal(true);
-                  }}
-                  size="sm"
-                >
-                  <Plus />
-                  新建
-                </Button>
-              </PermissionGuard>
-
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none pb-4">
+          <SheetHeader className="px-6">
+            <SheetTitle className="text-sm font-medium">{`${chatTopic?.title} 的触发器`}</SheetTitle>
+          </SheetHeader>
+          <div className="flex items-center justify-start gap-3 px-6">
+            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button
-                className="flex items-center justify-center gap-[10px]"
+                className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
                 onClick={() => {
-                  setExportVisible(true);
+                  setShowCreateModal(true);
                 }}
                 size="sm"
               >
-                <Download />
-                导出
+                <Plus />
+                新建
               </Button>
-            </div>
-            <TriggerEditTable />
+            </PermissionGuard>
+            <Button
+              className="flex items-center justify-center gap-[10px] rounded-lg"
+              onClick={() => {
+                setExportVisible(true);
+              }}
+              size="sm"
+            >
+              <Download />
+              导出
+            </Button>
           </div>
+          <TriggerEditTable />
         </SheetContent>
       </Sheet>
       <CreateTriggerModal />

@@ -62,7 +62,7 @@ export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
 const renderAsset = (asset?: Asset) => {
   if (!asset?.url) {
     return (
-      <div className="flex size-[96px] items-center justify-center text-black/35">
+      <div className="flex size-[56px] items-center justify-center text-black/35">
         无
       </div>
     );
@@ -78,7 +78,7 @@ export function MediaAssetsView({
 }) {
   return (
     <div className="w-full">
-      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+      <div className="border-border text-foreground/60 grid grid-cols-6 gap-4 border-b-[0.5px] border-t-[0.5px] bg-transparent py-4 text-sm font-medium leading-5">
         <div className="col-span-1" />
         <div className="col-span-1 text-center">图片</div>
         <div className="col-span-1 text-center">GIF</div>
@@ -87,8 +87,8 @@ export function MediaAssetsView({
         <div className="col-span-1 text-center">已填</div>
       </div>
       {mediaAssets.map((item) => (
-        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
-          <div className="col-span-1 flex items-center justify-center font-medium">
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-3">
+          <div className="col-span-1 flex items-center justify-center text-sm font-normal leading-5">
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
@@ -153,6 +153,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         dir={dir}
         listType="media"
         mode="media"
+        uploadItemClassName="size-24"
         name={`${field}.${assetType}` as Path<T>}
         hashFile
         onUploadResult={(files) => {
@@ -202,7 +203,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+      <div className="border-border text-foreground/60 grid grid-cols-6 gap-4 border-b-[0.5px] border-t-[0.5px] bg-transparent py-4 text-sm font-medium leading-5">
         <div className="col-span-1" />
         <div className="col-span-1 text-center">图片</div>
         <div className="col-span-1 text-center">GIF</div>
@@ -211,8 +212,8 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         <div className="col-span-1 text-center">已填</div>
       </div>
       {mediaAssets.map((item) => (
-        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
-          <div className="col-span-1 flex items-center justify-center font-medium">
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-3">
+          <div className="col-span-1 flex items-center justify-center text-sm font-normal leading-5">
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">

@@ -42,5 +42,13 @@ export const triggerTypeUiList: TriggerTypeUiItem[] = [
   },
 ];
 
+export const triggerWebsiteTypeUiList = [
+  { value: "H201", label: "h201专属页面" },
+  { value: "REDIRECT", label: "自定义跳转页面" },
+];
+
 export const toTriggerTypeText = (type: TriggerType) =>
   triggerTypeUiList.find((item) => item.value === type)?.text;
+
+export const toTriggerWebsiteTypeLabel = (value: string) =>
+  triggerWebsiteTypeUiList.find((item) => item.value === value)?.label;

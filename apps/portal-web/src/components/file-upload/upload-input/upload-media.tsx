@@ -52,7 +52,7 @@ export function UploadMedia({
     <>
       <div
         className={cn(
-          "relative flex h-24 w-24 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 text-gray-400 transition-colors duration-200 hover:border-none",
+          "bg-foreground/10 relative flex h-24 w-24 cursor-pointer flex-col items-center justify-center rounded-xl text-gray-400 transition-colors duration-200 hover:border-none",
           className,
         )}
       >
@@ -62,7 +62,7 @@ export function UploadMedia({
         />
 
         {/* 蒙板 */}
-        <div className="absolute left-0 top-0 size-full rounded-lg bg-black/50 opacity-0 transition-opacity duration-300 hover:opacity-100">
+        <div className="absolute left-0 top-0 size-full rounded-xl bg-black/50 opacity-0 transition-opacity duration-300 hover:opacity-100">
           <div className="flex h-full items-center justify-center">
             <div className="flex flex-col items-start gap-1 text-sm text-white">
               <div

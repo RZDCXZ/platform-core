@@ -22,13 +22,14 @@ export function TriggerEditTable() {
   );
 
   return (
-    <div className="flex-1 overflow-auto">
+    <div className="flex-1 overflow-auto px-6">
       <ControlledDataTable
         className="h-full"
         columns={columns}
         data={triggers}
         tableScroll={false}
         context={{ disableEdit: !canEdit }}
+        showPagination={false}
       />
     </div>
   );

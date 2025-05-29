@@ -13,12 +13,13 @@ import {
 export async function listTriggers(
   query: ListTriggersQuery = {},
 ): Promise<IResponsePaginated<Trigger>> {
-  const { limit, offset, sort, ...filter } = query;
+  const { limit, offset, sort, count, ...filter } = query;
   const res = await pal.listTriggers({
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });

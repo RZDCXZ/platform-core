@@ -15,13 +15,18 @@ import {
 } from "@/components/description";
 import { FilePreview } from "@/components/file-preview";
 import { FormInput } from "@/components/forms/input";
+import { FormRadioGroup } from "@/components/forms/radio-group";
 import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import {
   MediaAssetsEdit,
   MediaAssetsView,
 } from "@/components/upload-with-resource/media-assets-edit-cell";
-import { type TriggerWebsiteSettings } from "@/features/trigger";
+import {
+  toTriggerWebsiteTypeLabel,
+  triggerWebsiteTypeUiList,
+  type TriggerWebsiteSettings,
+} from "@/features/trigger";
 
 import {
   triggerMediaAssetsSchema,
@@ -46,21 +51,33 @@ export function TriggerWebsiteSettingView({
       mediaAssets: setting?.h201?.signature || {},
     },
   ];
-  return (
-    <Description>
+  return !setting ? (
+    <span className="text-muted-foreground flex h-full w-full items-center justify-center text-sm leading-5">
+      暂无数据
+    </span>
+  ) : (
+    <Description className="px-5 pb-3 pt-4">
       <DescriptionContent>
-        <MediaAssetsView mediaAssets={mediaAssets} />
-        <DescriptionItem label="展示音频">
-          {setting?.h201?.audioUrl ? (
-            <FilePreview file={setting.h201.audioUrl} />
-          ) : null}
+        <DescriptionItem label="打开网页">
+          {toTriggerWebsiteTypeLabel(setting.type)}
         </DescriptionItem>
-        <DescriptionItem label="购买链接">
-          {setting?.h201?.buyLink ?? "--"}
-        </DescriptionItem>
-        <DescriptionItem label="跳转链接">
-          {setting?.redirectTo ?? "--"}
-        </DescriptionItem>
+        {setting.type === "H201" ? (
+          <>
+            <MediaAssetsView mediaAssets={mediaAssets} />
+            <DescriptionItem label="展示音频">
+              {setting.h201?.audioUrl ? (
+                <FilePreview file={setting.h201.audioUrl} />
+              ) : null}
+            </DescriptionItem>
+            <DescriptionItem label="购买链接">
+              {setting.h201?.buyLink ?? "--"}
+            </DescriptionItem>
+          </>
+        ) : (
+          <DescriptionItem label="跳转链接">
+            {setting.redirectTo ?? "--"}
+          </DescriptionItem>
+        )}
       </DescriptionContent>
     </Description>
   );
@@ -106,29 +123,33 @@ export function TriggerWebsiteSettingEditCell({
   const form = useForm<TriggerWebsiteSettingsSchemaType>({
     resolver: zodResolver(triggerWebsiteSettingsSchema),
     defaultValues: {
-      type: setting?.type,
+      type: setting?.type ?? "H201",
       h201: {
         audioUrl: setting?.h201?.audioUrl,
         buyLink: setting?.h201?.buyLink,
       },
-      redirectTo: setting?.redirectTo,
+      redirectTo: setting?.redirectTo ?? "",
     },
   });
 
-  const { control, handleSubmit, reset, formState } = form;
+  const { control, handleSubmit, reset, formState, watch } = form;
 
   const handleUpdate = handleSubmit(async (data) => {
     const assetsValues = getAssetsValue();
+    const h201 =
+      data.type === "H201" && data.h201
+        ? {
+            ...data.h201,
+            ...assetsValues,
+            audioUrl: data.h201.audioUrl || undefined,
+            buyLink: data.h201.buyLink || undefined,
+          }
+        : undefined;
+    const redirectTo = data.type === "REDIRECT" ? data.redirectTo : "";
     const dto: TriggerWebsiteSettings = {
       type: data.type,
-      ...(data.h201 && {
-        h201: {
-          ...data.h201,
-          ...assetsValues,
-          audioUrl: data.h201.audioUrl || undefined,
-        },
-      }),
-      redirectTo: data.redirectTo,
+      h201,
+      redirectTo,
     };
     await handleUpdateWebsiteSettingInfo({
       id,
@@ -150,41 +171,58 @@ export function TriggerWebsiteSettingEditCell({
         await handleUpdate();
         return formState.isValid && assetsFormState.isValid;
       }}
+      classNames={{
+        viewContent: "min-w-[460px]! min-h-[200px]! w-auto!",
+        editContent: "",
+      }}
       renderEdit={() => (
-        <Form {...form}>
-          <MediaAssetsEdit
-            mediaAssets={mediaAssets}
-            control={assetsControl}
-            setValue={setAssetsValue}
-            dir="portal/character"
-          />
-          <FormUploadWithResource
-            accept="audio/*"
-            key={`${formKey}-audio`} // 强制重置
-            allowedResourceTypes={["audio/"]} // 允许的资源类型
-            control={control}
-            defaultFiles={
-              setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
-            }
-            dir="portal/character"
-            listType="media"
-            mode="media"
-            name="h201.audioUrl"
-            label="展示音频"
-          />
-          <FormInput
-            label="购买链接"
-            name="h201.buyLink"
-            control={form.control}
-            placeholder="请输入"
-          />
-          <FormInput
-            label="跳转链接"
-            name="redirectTo"
-            control={form.control}
-            placeholder="请输入"
-          />
-        </Form>
+        <div className="flex flex-col gap-6 p-5">
+          <Form {...form}>
+            <FormRadioGroup
+              items={triggerWebsiteTypeUiList}
+              label="打开网页"
+              name="type"
+              control={form.control}
+            />
+            {watch("type") === "H201" ? (
+              <>
+                <MediaAssetsEdit
+                  mediaAssets={mediaAssets}
+                  control={assetsControl}
+                  setValue={setAssetsValue}
+                  dir="portal/character"
+                />
+                <FormUploadWithResource
+                  accept="audio/*"
+                  key={`${formKey}-audio`} // 强制重置
+                  allowedResourceTypes={["audio/"]} // 允许的资源类型
+                  control={control}
+                  defaultFiles={
+                    setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
+                  }
+                  dir="portal/character"
+                  listType="media"
+                  mode="media"
+                  name="h201.audioUrl"
+                  label="展示音频"
+                />
+                <FormInput
+                  label="购买链接"
+                  name="h201.buyLink"
+                  control={form.control}
+                  placeholder="请输入"
+                />
+              </>
+            ) : (
+              <FormInput
+                label="跳转链接"
+                name="redirectTo"
+                control={form.control}
+                placeholder="请输入"
+              />
+            )}
+          </Form>
+        </div>
       )}
     />
   );

@@ -124,6 +124,7 @@ export const listTriggersAction = makeAction(
     const res = await listTriggers({
       target,
       limit: 1000,
+      count: false,
       type: ["CHARACTER", "CHARACTER_AD", "CHARACTER_SKIN"],
     });
     return res.result;

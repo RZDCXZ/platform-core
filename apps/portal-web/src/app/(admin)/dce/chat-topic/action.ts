@@ -88,6 +88,7 @@ export const listTriggersAction = makeAction(
     const res = await listTriggers({
       target,
       limit: 1000,
+      count: false,
       type: ["CHAT_TOPIC"],
     });
     return res.result;

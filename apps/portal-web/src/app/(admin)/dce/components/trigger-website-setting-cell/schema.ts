@@ -59,16 +59,26 @@ export const triggerMediaAssetsSchema = z.object({
     .optional(),
 });
 
-export const triggerWebsiteSettingsSchema = z.object({
-  type: z.enum(["H201", "REDIRECT"]),
-  h201: z
-    .object({
-      audioUrl: z.string().optional(),
-      buyLink: z.string().optional(),
-    })
-    .optional(),
-  redirectTo: z.string().optional(),
-});
+export const triggerWebsiteSettingsSchema = z
+  .object({
+    type: z.enum(["H201", "REDIRECT"]),
+    h201: z
+      .object({
+        audioUrl: z.string().optional(),
+        buyLink: z.string().optional(),
+      })
+      .optional(),
+    redirectTo: z.string().optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.type === "REDIRECT" && !data.redirectTo) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "请填写跳转链接",
+        path: ["redirectTo"],
+      });
+    }
+  });
 
 export type TriggerMediaAssetsSchemaType = z.infer<
   typeof triggerMediaAssetsSchema
