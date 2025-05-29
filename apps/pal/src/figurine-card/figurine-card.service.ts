@@ -65,19 +65,26 @@ export class FigurineCardService {
     characterId?: string,
     figurineId?: string,
   ): Promise<string[]> {
-    const ids: string[] = [];
+    if (characterId && figurineId) {
+      const match = await this.figurineModel.exists({
+        _id: figurineId,
+        character: characterId,
+      });
+      return match ? [figurineId] : [];
+    }
+
     if (characterId) {
       const figurines = await this.figurineModel
         .find({ character: characterId }, { _id: 1 })
         .lean();
-      ids.push(...figurines.map((f) => f._id.toString()));
+      return figurines.map((f) => f._id.toString());
     }
 
     if (figurineId) {
-      ids.push(figurineId);
+      return [figurineId];
     }
 
-    return Array.from(new Set(ids));
+    return null;
   }
   async count(query: ListFigurineCardQuery): Promise<number> {
     const { characterId, figurineId, ...restQuery } = query;
@@ -89,7 +96,7 @@ export class FigurineCardService {
     const { filter } = buildMongooseQuery(restQuery);
     const finalFilter = {
       ...filter,
-      ...(figurineIds.length > 0 && { figurine: { $in: figurineIds } }),
+      ...(figurineIds && { figurine: { $in: figurineIds } }),
     };
     return this.figurineCardModel.countDocuments(finalFilter).exec();
   }
@@ -109,7 +116,7 @@ export class FigurineCardService {
     } = buildMongooseQuery(restQuery);
     const finalFilter = {
       ...filter,
-      ...(figurineIds.length > 0 && { figurine: { $in: figurineIds } }),
+      ...(figurineIds && { figurine: { $in: figurineIds } }),
     };
     return this.figurineCardModel
       .find(finalFilter)
