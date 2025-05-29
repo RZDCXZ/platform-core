@@ -9962,13 +9962,21 @@ export type ListAccessPolicyData = {
          */
         createAt_lte?: Date;
         /**
-         * 排序值
+         * 排序值大于
          */
         displayOrder_gt?: number;
         /**
-         * 是否对resource进行populate
+         * 排序值大于等于
          */
-        enablePopulate?: boolean;
+        displayOrder_gte?: number;
+        /**
+         * 排序值小于
+         */
+        displayOrder_lt?: number;
+        /**
+         * 排序值小于等于
+         */
+        displayOrder_lte?: number;
         /**
          * filters数组的过滤条件，mongodb查询语句的json字符串
          */
@@ -9978,6 +9986,10 @@ export type ListAccessPolicyData = {
          */
         id?: Array<(string)>;
         /**
+         * 是否对resource进行populate
+         */
+        populate?: boolean;
+        /**
          * 资源
          */
         resource?: string;
@@ -9986,17 +9998,13 @@ export type ListAccessPolicyData = {
          */
         resourceType?: ResourceType;
         /**
-         * scope
+         * scopes查询，每个元素格式为scopeLevel:scope
          */
-        scope?: Array<(string)>;
+        scopes?: Array<(string)>;
         /**
-         * 范围层级
+         * title 模糊查询
          */
-        scopeLevel?: ScopeLevel;
-        /**
-         * 标题
-         */
-        title?: string;
+        title_like?: string;
         /**
          * 更新时间大于该时间
          */

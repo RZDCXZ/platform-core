@@ -1,5 +1,5 @@
 {
-  "hash": "b93f3085edb2a8cf7f16c6e6c4f7652acbaa099fe91d897a91add1e5e00dc26a",
+  "hash": "0d85d1f4385632e884e455c3e1a9f979563e58e690562bc811e567d7aecd5db1",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15231,15 +15231,6 @@
         "description": "List accessPolicys",
         "parameters": [
           {
-            "name": "scopeLevel",
-            "required": false,
-            "in": "query",
-            "description": "范围层级",
-            "schema": {
-              "$ref": "#/components/schemas/ScopeLevel"
-            }
-          },
-          {
             "name": "resourceType",
             "required": false,
             "in": "query",
@@ -15266,15 +15257,12 @@
             }
           },
           {
-            "name": "id",
+            "name": "title_like",
             "required": false,
             "in": "query",
-            "description": "按id筛选",
+            "description": "title 模糊查询",
             "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
+              "type": "string"
             }
           },
           {
@@ -15287,10 +15275,10 @@
             }
           },
           {
-            "name": "scope",
+            "name": "scopes",
             "required": false,
             "in": "query",
-            "description": "scope",
+            "description": "scopes查询，每个元素格式为scopeLevel:scope",
             "schema": {
               "type": "array",
               "items": {
@@ -15302,27 +15290,45 @@
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
-            "description": "排序值",
+            "description": "排序值大于",
             "schema": {
               "type": "number"
             }
           },
           {
-            "name": "enablePopulate",
+            "name": "displayOrder_gte",
+            "required": false,
+            "in": "query",
+            "description": "排序值大于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lt",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lte",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "populate",
             "required": false,
             "in": "query",
             "description": "是否对resource进行populate",
             "schema": {
               "type": "boolean"
-            }
-          },
-          {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "标题",
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -15332,6 +15338,18 @@
             "description": "资源",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {

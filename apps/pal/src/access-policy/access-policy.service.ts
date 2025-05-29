@@ -41,8 +41,28 @@ const buildFiltersQuery = (filters: string) => {
   }
 };
 
+const buildScopesQuery = (scopes: string[]) => {
+  if (!scopes) return {};
+  let scopeArray = scopes;
+  if (typeof scopes === "string") {
+    scopeArray = [scopes as string];
+  }
+  const orConditions = [];
+  scopeArray.forEach((v) => {
+    const [scopeLevel, scope] = v.split(":");
+    if (scopeLevel && scope) {
+      orConditions.push({ $and: [{ scopeLevel }, { scope }] });
+    } else if (scope && !scopeLevel) {
+      orConditions.push({ scope });
+    } else if (!scope && scopeLevel) {
+      orConditions.push({ scopeLevel });
+    }
+  });
+  return { $or: orConditions };
+};
+
 const changeListQueryDto = (query: ListAccessPolicyQuery) => {
-  const { enablePopulate, filters, ...restQuery } = query;
+  const { populate, filters, scopes, ...restQuery } = query;
   const {
     limit = 10,
     sort,
@@ -50,14 +70,16 @@ const changeListQueryDto = (query: ListAccessPolicyQuery) => {
     filter,
   } = buildMongooseQuery(restQuery);
   const filtersCondition = buildFiltersQuery(filters);
+  const scopesCondition = buildScopesQuery(scopes);
   return {
     limit,
     sort,
     offset,
-    enablePopulate,
+    populate,
     filter: {
       ...filter,
       ...filtersCondition,
+      ...scopesCondition,
     },
   };
 };
@@ -337,8 +359,7 @@ export class AccessPolicyService {
   }
 
   async list(query: ListAccessPolicyQuery): Promise<AccessPolicyListResult[]> {
-    const { limit, sort, offset, filter, enablePopulate } =
-      changeListQueryDto(query);
+    const { limit, sort, offset, filter, populate } = changeListQueryDto(query);
     const result = await this.accessPolicyModel
       .find(filter)
       .sort(sort)
@@ -346,7 +367,7 @@ export class AccessPolicyService {
       .limit(limit)
       .exec();
 
-    if (Boolean(enablePopulate)) {
+    if (Boolean(populate)) {
       const voiceIds = [];
       const characterIds = [];
       const chatTopicIds = [];
