@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import { FigurineModule } from "src/figurine";
+import { Figurine, FigurineModule, FigurineSchema } from "src/figurine";
 
 import {
   FigurineCard,
@@ -16,6 +16,10 @@ import { FigurineCardService } from "./figurine-card.service";
       {
         name: FigurineCard.name,
         schema: FigurineCardSchema,
+      },
+      {
+        name: Figurine.name,
+        schema: FigurineSchema,
       },
     ]),
     FigurineModule,

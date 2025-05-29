@@ -24,6 +24,13 @@ export class ListFigurineCardQuery extends OmitType(QueryDto, ["_sort"]) {
   "figurineId"?: string;
 
   /**
+   * 按角色Id筛选
+   */
+  @IsOptional()
+  @IsMongoId()
+  "characterId"?: string;
+
+  /**
    * 按Code筛选
    */
   @IsOptional()

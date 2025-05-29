@@ -8,7 +8,7 @@ import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
-import { FigurineService } from "src/figurine/figurine.service";
+import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateFigurineCardDto } from "./dto/create-figurine-card.dto";
@@ -23,6 +23,8 @@ export class FigurineCardService {
   constructor(
     @InjectModel(FigurineCard.name)
     private readonly figurineCardModel: Model<FigurineCardDocument>,
+    @InjectModel(Figurine.name)
+    private readonly figurineModel: Model<FigurineDocument>,
     private readonly figurineService: FigurineService,
   ) {}
 
@@ -59,18 +61,46 @@ export class FigurineCardService {
     return await createdFigurineCard.save();
   }
 
-  count(query: ListFigurineCardQuery): Promise<number> {
-    const { figurineId, ...restQuery } = query;
+  async getFigurineIdsFromQuery(
+    characterId?: string,
+    figurineId?: string,
+  ): Promise<string[]> {
+    const ids: string[] = [];
+    if (characterId) {
+      const figurines = await this.figurineModel
+        .find({ character: characterId }, { _id: 1 })
+        .lean();
+      ids.push(...figurines.map((f) => f._id.toString()));
+    }
+
+    if (figurineId) {
+      ids.push(figurineId);
+    }
+
+    return Array.from(new Set(ids));
+  }
+  async count(query: ListFigurineCardQuery): Promise<number> {
+    const { characterId, figurineId, ...restQuery } = query;
+    // 查询符合 characterId 的 figurineIds
+    const figurineIds = await this.getFigurineIdsFromQuery(
+      characterId,
+      figurineId,
+    );
     const { filter } = buildMongooseQuery(restQuery);
     const finalFilter = {
       ...filter,
-      ...(figurineId && { figurine: figurineId }),
+      ...(figurineIds.length > 0 && { figurine: { $in: figurineIds } }),
     };
     return this.figurineCardModel.countDocuments(finalFilter).exec();
   }
 
-  list(query: ListFigurineCardQuery): Promise<FigurineCardDocument[]> {
-    const { figurineId, ...restQuery } = query;
+  async list(query: ListFigurineCardQuery): Promise<FigurineCardDocument[]> {
+    const { characterId, figurineId, ...restQuery } = query;
+    // 查询符合 characterId 的 figurineIds
+    const figurineIds = await this.getFigurineIdsFromQuery(
+      characterId,
+      figurineId,
+    );
     const {
       limit = 10,
       sort,
@@ -79,9 +109,8 @@ export class FigurineCardService {
     } = buildMongooseQuery(restQuery);
     const finalFilter = {
       ...filter,
-      ...(figurineId && { figurine: figurineId }),
+      ...(figurineIds.length > 0 && { figurine: { $in: figurineIds } }),
     };
-
     return this.figurineCardModel
       .find(finalFilter)
       .sort(sort)

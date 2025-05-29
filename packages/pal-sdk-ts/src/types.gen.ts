@@ -10139,6 +10139,10 @@ export type ListFigurineCardData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 按角色Id筛选
+         */
+        characterId?: string;
+        /**
          * 按Code筛选
          */
         code?: string;
