@@ -50,6 +50,7 @@ import { cookChatTopics } from 'src/features/mock/mock/chat-topics';
 import { cookDeviceLogBackups } from 'src/features/mock/mock/device-log-backup';
 import { cookDiscountOrderTickets } from 'src/features/mock/mock/discount-order-ticket';
 import { cookFigurines } from 'src/features/mock/mock/figurine';
+import { cookFigurineCards } from 'src/features/mock/mock/figurine-card';
 import { cookPartner } from 'src/features/mock/mock/partner';
 import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
 import { cookPushChannels } from 'src/features/mock/mock/push/channels';
@@ -114,6 +115,7 @@ const initState: State = {
     },
     { id: 'init-chat-topics', name: '初始化聊天主题', status: 'waiting', handle: cookChatTopics },
     { id: 'init-figurine', name: '初始化小塑像', status: 'waiting', handle: cookFigurines },
+    { id: 'init-figurineCard', name: '初始化F卡', status: 'waiting', handle: cookFigurineCards },
     { id: 'init-virtual-devices', name: '初始化虚拟设备', status: 'waiting', handle: cookVirtualDevices },
     { id: 'init-achievement-progress', name: '初始化成就进度', status: 'waiting', handle: cookAchievementProgress },
     { id: 'init-devices', name: '初始化物理设备', status: 'waiting', handle: cookDevices },

@@ -56,6 +56,10 @@ import FeedbackDebugPage from 'src/containers/pal-mgt/feedbacks/feedback-debug.p
 import FeedbackDetailLayout from 'src/containers/pal-mgt/feedbacks/feedback-detail.layout';
 import FeedbackInfoPage from 'src/containers/pal-mgt/feedbacks/feedback-info.page';
 import FeedbackListPage from 'src/containers/pal-mgt/feedbacks/feedback.list.page';
+import FigurineCardDetailLayout from 'src/containers/pal-mgt/figurine-card/figurine-card-detail.layout';
+import FigurineCardDebugPage from 'src/containers/pal-mgt/figurine-card/figurine-card.debug';
+import FigurineCardInfoPage from 'src/containers/pal-mgt/figurine-card/figurine-card.info';
+import FigurineCardListPage from 'src/containers/pal-mgt/figurine-card/figurine-card.list.page';
 import FigurineDetailLayout from 'src/containers/pal-mgt/figurine/figurine-detail.layout';
 import FigurineDebugPage from 'src/containers/pal-mgt/figurine/figurine.debug';
 import FigurineEditorPage from 'src/containers/pal-mgt/figurine/figurine.editor.page';
@@ -257,6 +261,16 @@ const deviceGiftCardEntries: Entry[] = [
     element: <DeviceGiftCardInfoPage />,
   },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeviceGiftCardDebugPage /> },
+];
+const figurineCardEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  {
+    title: '基本信息',
+    path: 'info',
+    no_breadcrumb: true,
+    element: <FigurineCardInfoPage />,
+  },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <FigurineCardDebugPage /> },
 ];
 
 const inboxMessageEntries: Entry[] = [
@@ -646,6 +660,20 @@ export const palMgtEntries: Entry[] = [
                 path: 'new',
                 title: '新建',
                 element: <DgcGenRecordEditor />,
+              },
+            ],
+          },
+          {
+            title: 'F卡管理',
+            isLeaf: true,
+            path: 'figurine-cards',
+            children: [
+              { index: true, element: <FigurineCardListPage /> },
+              {
+                path: ':id',
+                title: 'F卡管理详情',
+                element: <FigurineCardDetailLayout entities={figurineCardEntries} />,
+                children: figurineCardEntries,
               },
             ],
           },
