@@ -1618,6 +1618,17 @@ export type CreateUserCheckInRecordDto = {
     checkInIp?: string;
 };
 
+export type CreateUserFigurineTokenDto = {
+    /**
+     * 小塑像资源 ID
+     */
+    figurineId: string;
+    /**
+     * 拥有者userId
+     */
+    owner: string;
+};
+
 export type CreateVirtualDeviceDto = {
     gender?: Gender;
     /**
@@ -4300,6 +4311,17 @@ export type UpdateTunedLLMDto = {
     parameter?: string;
 };
 
+export type UpdateUserFigurineTokenDto = {
+    /**
+     * 在此时间后，可以转移
+     */
+    transferUnlockAt?: Date;
+    /**
+     * 在此时间后，拥有者可以取消转移
+     */
+    withdrawableAfter?: Date;
+};
+
 export type UpdateVdFamilyMemberDto = {
     relationship?: FamilyMemberRelationship;
 };
@@ -4530,6 +4552,57 @@ export type UserCheckInRecord = {
  * 类型
  */
 export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
+
+export type UserFigurineToken = {
+    /**
+     * 小塑像资源ID
+     */
+    figurine: (Figurine);
+    /**
+     * F卡资源ID
+     */
+    figurineCard?: (FigurineCard);
+    /**
+     * 拥有者userId
+     */
+    owner: string;
+    /**
+     * 接收时间
+     */
+    obtainAt?: Date;
+    /**
+     * 转移目标用户 userId
+     */
+    transferringTo?: string;
+    /**
+     * 在此时间后，拥有者可以取消转移
+     */
+    withdrawableAfter?: Date;
+    /**
+     * 在此时间后，可以转移
+     */
+    transferUnlockAt?: Date;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
 
 export type VdFamilyMember = {
     relationship?: FamilyMemberRelationship;
@@ -6488,6 +6561,10 @@ export type ListVirtualDevicesData = {
          */
         gearId?: string;
         /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
          * 名称 模糊查询
          */
         name_like?: string;
@@ -6568,6 +6645,10 @@ export type CountVirtualDevicesData = {
          * aiot 的 gearId
          */
         gearId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 名称 模糊查询
          */
@@ -7306,6 +7387,10 @@ export type ListMembershipsData = {
          */
         expireAt_lte?: string;
         /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
          * 用户 Id
          */
         uid?: string;
@@ -7616,6 +7701,10 @@ export type ListDeviceGiftCardsData = {
          */
         genRecordId?: string;
         /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
          * 订单 ID
          */
         orderId?: string;
@@ -7876,6 +7965,10 @@ export type ListPaymentsData = {
          * 订单外部ID
          */
         externalId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 订单时间大于
          */
@@ -8565,6 +8658,10 @@ export type ListTagsData = {
          */
         createAt_lte?: Date;
         /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
          * 标签名称 精确查询
          */
         name?: Array<(string)>;
@@ -9201,6 +9298,10 @@ export type ListInvitationsData = {
          */
         creatorScope?: string;
         /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;
@@ -9438,6 +9539,10 @@ export type ListDgcGenRecordsData = {
          * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         status?: DgcGenRecordStatus;
         /**
          * 标签
@@ -9539,6 +9644,10 @@ export type ListHourlyCharAggData = {
          * 更新时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 更新时间大于该时间
          */
@@ -9649,6 +9758,10 @@ export type ListHourlyAggregationData = {
          * 更新时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 更新时间大于该时间
          */
@@ -10220,6 +10333,142 @@ export type DeleteFigurineCardData = {
 export type DeleteFigurineCardResponse = (void);
 
 export type DeleteFigurineCardError = unknown;
+
+export type CreateUserFigurineTokenData = {
+    body: CreateUserFigurineTokenDto;
+};
+
+export type CreateUserFigurineTokenResponse = (UserFigurineToken);
+
+export type CreateUserFigurineTokenError = unknown;
+
+export type ListUserFigurineTokensData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 角色ID
+         */
+        characterId?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 小塑像资源 ID
+         */
+        figurineId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 拥有者userId
+         */
+        owner?: string;
+        /**
+         * 用来查询与某个用户有关的数据， owner 或 transferringTo
+         */
+        relatedTo?: string;
+        /**
+         * 转移目标用户 userId
+         */
+        transferringTo?: string;
+        /**
+         * 是否在交易状态
+         */
+        transferringTo_exists?: boolean;
+        /**
+         * 解除锁定时间大于大于该时间
+         */
+        transferUnlockAt_gt?: Date;
+        /**
+         * 解除锁定时间大于大于等于该时间
+         */
+        transferUnlockAt_gte?: Date;
+        /**
+         * 解除锁定时间大于小于该时间
+         */
+        transferUnlockAt_lt?: Date;
+        /**
+         * 解除锁定时间小于等于该时间
+         */
+        transferUnlockAt_lte?: Date;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListUserFigurineTokensResponse = (Array<UserFigurineToken>);
+
+export type ListUserFigurineTokensError = unknown;
+
+export type GetUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type GetUserFigurineTokenResponse = (UserFigurineToken);
+
+export type GetUserFigurineTokenError = unknown;
+
+export type UpdateUserFigurineTokenData = {
+    body: UpdateUserFigurineTokenDto;
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type UpdateUserFigurineTokenResponse = (UserFigurineToken);
+
+export type UpdateUserFigurineTokenError = unknown;
+
+export type DeleteUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type DeleteUserFigurineTokenResponse = (void);
+
+export type DeleteUserFigurineTokenError = unknown;
 
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
@@ -12016,5 +12265,56 @@ export type GetFigurineCardResponseTransformer = (data: any) => Promise<GetFigur
 
 export const GetFigurineCardResponseTransformer: GetFigurineCardResponseTransformer = async (data) => {
     FigurineCardModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateUserFigurineTokenResponseTransformer = (data: any) => Promise<CreateUserFigurineTokenResponse>;
+
+export type UserFigurineTokenModelResponseTransformer = (data: any) => UserFigurineToken;
+
+export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelResponseTransformer = data => {
+    if (data?.obtainAt) {
+        data.obtainAt = new Date(data.obtainAt);
+    }
+    if (data?.withdrawableAfter) {
+        data.withdrawableAfter = new Date(data.withdrawableAfter);
+    }
+    if (data?.transferUnlockAt) {
+        data.transferUnlockAt = new Date(data.transferUnlockAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateUserFigurineTokenResponseTransformer: CreateUserFigurineTokenResponseTransformer = async (data) => {
+    UserFigurineTokenModelResponseTransformer(data);
+    return data;
+};
+
+export type ListUserFigurineTokensResponseTransformer = (data: any) => Promise<ListUserFigurineTokensResponse>;
+
+export const ListUserFigurineTokensResponseTransformer: ListUserFigurineTokensResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(UserFigurineTokenModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetUserFigurineTokenResponseTransformer = (data: any) => Promise<GetUserFigurineTokenResponse>;
+
+export const GetUserFigurineTokenResponseTransformer: GetUserFigurineTokenResponseTransformer = async (data) => {
+    UserFigurineTokenModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateUserFigurineTokenResponseTransformer = (data: any) => Promise<UpdateUserFigurineTokenResponse>;
+
+export const UpdateUserFigurineTokenResponseTransformer: UpdateUserFigurineTokenResponseTransformer = async (data) => {
+    UserFigurineTokenModelResponseTransformer(data);
     return data;
 };

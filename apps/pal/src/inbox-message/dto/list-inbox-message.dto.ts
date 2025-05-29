@@ -18,7 +18,7 @@ export class ListInboxMessageQuery extends IntersectionType(
   PartialType(
     PickType(InboxMessageDoc, ["type", "uid", "status", "userScope"] as const),
   ),
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDto, ["id", "_sort"]),
 ) {
   /**
    * 通知id

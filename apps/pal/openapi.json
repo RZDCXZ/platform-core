@@ -1,5 +1,5 @@
 {
-  "hash": "955d501201acd4bfb6be4fdd4bc2db8e112beea360bfff08a06a4908c4ee6463",
+  "hash": "1d45b6889b790d853c51f2a4d5b16bfb1ee66e7d8008aad7a81f8977a6076619",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -2114,6 +2114,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -2219,18 +2231,6 @@
             "description": "用户 scope",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -4323,6 +4323,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -4428,18 +4440,6 @@
             "description": "用户 scope",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -4750,6 +4750,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -4953,6 +4965,18 @@
             "description": "用户 scope",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -7272,6 +7296,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -8332,6 +8368,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -9166,6 +9214,18 @@
             "description": "订单外部ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -11011,6 +11071,18 @@
             "example": "#ffffff",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -13042,6 +13114,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -13815,6 +13899,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -14073,6 +14169,18 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -14492,6 +14600,18 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -16467,6 +16587,398 @@
         },
         "tags": [
           "figurineCards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens": {
+      "post": {
+        "operationId": "createUserFigurineToken",
+        "summary": "",
+        "description": "Create userFigurineToken",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserFigurineTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The userFigurineToken has been created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listUserFigurineTokens",
+        "summary": "",
+        "description": "List userFigurineTokens",
+        "parameters": [
+          {
+            "name": "transferringTo_exists",
+            "required": false,
+            "in": "query",
+            "description": "是否在交易状态",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "relatedTo",
+            "required": false,
+            "in": "query",
+            "description": "用来查询与某个用户有关的数据， owner 或 transferringTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner",
+            "required": false,
+            "in": "query",
+            "description": "拥有者userId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "figurineId",
+            "required": false,
+            "in": "query",
+            "description": "小塑像资源 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferringTo",
+            "required": false,
+            "in": "query",
+            "description": "转移目标用户 userId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of userFigurineTokens.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserFigurineToken"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}": {
+      "get": {
+        "operationId": "getUserFigurineToken",
+        "summary": "",
+        "description": "Find userFigurineToken by id",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get the userFigurineToken with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateUserFigurineToken",
+        "summary": "",
+        "description": "Update userFigurineToken",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserFigurineTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteUserFigurineToken",
+        "summary": "",
+        "description": "Delete userFigurineToken",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
         ],
         "security": [
           {
@@ -23913,6 +24425,109 @@
           "code",
           "id"
         ]
+      },
+      "CreateUserFigurineTokenDto": {
+        "type": "object",
+        "properties": {
+          "figurineId": {
+            "type": "string",
+            "description": "小塑像资源 ID"
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          }
+        },
+        "required": [
+          "figurineId",
+          "owner"
+        ]
+      },
+      "UserFigurineToken": {
+        "type": "object",
+        "properties": {
+          "figurine": {
+            "description": "小塑像资源ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Figurine"
+              }
+            ]
+          },
+          "figurineCard": {
+            "description": "F卡资源ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FigurineCard"
+              }
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          },
+          "obtainAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "接收时间"
+          },
+          "transferringTo": {
+            "type": "string",
+            "description": "转移目标用户 userId"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          },
+          "transferUnlockAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，可以转移"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "figurine",
+          "owner",
+          "id"
+        ]
+      },
+      "UpdateUserFigurineTokenDto": {
+        "type": "object",
+        "properties": {
+          "transferUnlockAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，可以转移"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          }
+        }
       }
     }
   }

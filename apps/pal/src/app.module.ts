@@ -55,6 +55,7 @@ import { TunedLLMModule } from "./tuned-llm";
 import { UploaderModule } from "./uploader";
 import { UserModule } from "./user/user.module";
 import { UserCheckInRecordModule } from "./user-check-in-record/user-check-in-record.module";
+import { UserFigurineTokenModule } from "./user-figurine-token";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
 
@@ -121,6 +122,7 @@ import { VoiceModule } from "./voice";
     ChatTopicModule,
     FigurineModule,
     FigurineCardModule,
+    UserFigurineTokenModule,
   ],
   controllers: [HelloController],
   providers: [
