@@ -21,4 +21,14 @@ export const useFigurineCard = (searchCriteria: string) => {
 /**
  * Api Error
  */
-export const figurineCardApiErrorMap: { [key: string]: { [key: string]: string } } = {};
+export const figurineCardApiErrorMap: { [key: string]: { [key: string]: string } } = {
+  DUPLICATE: {
+    code: 'code已存在，请重新输入',
+  },
+  FIGURINE_CARD_CODE_INVALID: {
+    code: 'code不合法，不是以FIG开头',
+  },
+  FIGURINE_NOT_FOUND: {
+    figurineId: '未找到该小塑像 ID',
+  },
+};

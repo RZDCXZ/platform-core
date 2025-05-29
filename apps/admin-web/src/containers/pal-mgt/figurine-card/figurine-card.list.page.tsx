@@ -2,6 +2,7 @@ import { ListFigurineCardRequest } from '@haivivi/pal-sdk-ts';
 import { MenuProps } from 'antd';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
+import { useNavigate } from 'react-router-dom';
 
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
@@ -39,6 +40,7 @@ const toQuery = (values: SearchValues): ListFigurineCardRequest => {
 };
 
 const FigurineCardListPage: React.FC = () => {
+  const nav = useNavigate();
   const [search, setSearch] = useSearch<SearchValues>({ _sort: ListFigurineCardRequest.Sort.CREATE_AT_DESC });
   const [listFigurineState, listFigurines] = useFigurineCardList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listFigurineState.request || {};
@@ -57,7 +59,14 @@ const FigurineCardListPage: React.FC = () => {
       key: '1',
       label: (
         // eslint-disable-next-line jsx-a11y/anchor-is-valid
-        <a rel="noopener noreferrer">单条新增</a>
+        <a
+          rel="noopener noreferrer"
+          onClick={() => {
+            nav('/pal/gtm/figurine-cards/new');
+          }}
+        >
+          单条新增
+        </a>
       ),
     },
     {

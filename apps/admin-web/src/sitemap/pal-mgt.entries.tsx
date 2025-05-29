@@ -60,6 +60,7 @@ import FigurineCardDetailLayout from 'src/containers/pal-mgt/figurine-card/figur
 import FigurineCardDebugPage from 'src/containers/pal-mgt/figurine-card/figurine-card.debug';
 import FigurineCardInfoPage from 'src/containers/pal-mgt/figurine-card/figurine-card.info';
 import FigurineCardListPage from 'src/containers/pal-mgt/figurine-card/figurine-card.list.page';
+import FigurineCardEditorPage from 'src/containers/pal-mgt/figurine-card/figurine.editor.page';
 import FigurineDetailLayout from 'src/containers/pal-mgt/figurine/figurine-detail.layout';
 import FigurineDebugPage from 'src/containers/pal-mgt/figurine/figurine.debug';
 import FigurineEditorPage from 'src/containers/pal-mgt/figurine/figurine.editor.page';
@@ -669,6 +670,11 @@ export const palMgtEntries: Entry[] = [
             path: 'figurine-cards',
             children: [
               { index: true, element: <FigurineCardListPage /> },
+              {
+                path: 'new',
+                title: '新建',
+                element: <FigurineCardEditorPage />,
+              },
               {
                 path: ':id',
                 title: 'F卡管理详情',
